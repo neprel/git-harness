@@ -1,0 +1,18 @@
+{
+  "old_artifacts": [
+    {
+      "original_path": "works/dist/git_harness-1.0.2-py3-none-any.whl",
+      "preserved_path": "works/dist/task050-prior-artifacts/git_harness-1.0.2-py3-none-any.whl",
+      "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868",
+      "bytes": 325657
+    },
+    {
+      "original_path": "works/dist/git_harness-1.0.2.tar.gz",
+      "preserved_path": "works/dist/task050-prior-artifacts/git_harness-1.0.2.tar.gz",
+      "sha256": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e",
+      "bytes": 336300
+    }
+  ],
+  "original23_and_R1_evidence_byte_identical": true,
+  "dependency_lock_change": "local project version only"
+}

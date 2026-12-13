@@ -1,0 +1,33 @@
+# TASK050 worker correction and exact evidence
+
+Local worker readiness only; formal independent review and any required hosted gates remain pending. Exact11 existing paths frozen in source.json/source.patch, base17ad76368c5a0460e7fd9a6dab6a4101214813c1, canonical440 `09c835b18c02b1b046a68ecfd0b22875c70921a3e9bbe762c461f70a910a9b0c`. Index empty. No source commit/push/CI/publication/version change or owner action.
+
+## Requirements and resulting behavior
+
+Original owner observation remains unchanged. Current owner registration/check was healthy, while configured hooks used legacy --no-daemon discovery. No owner hook payload/inner exception was captured. Baseline controlled app-server/remote starts refused5, direct embedded classifier accepted, and unpaired End refused5 without writes. Ordinary Python exec/PTY independently reproduced helper-warning escape. Baseline provenance is controlled-source.json; original controlled program/facts describe pre-implementation source.
+
+The approved correction recognizes only the structural existing owned native/immediate isolated helper/canonical routing context, using current process snapshots, known argv/dispatch and cwd/home agreement. It returns0 without stdout or registration/sync/stop/history/worker mutation. It reads no descriptor/launch.json or Native RPC and introduces no proof/receipt protocol, package rehash/installed_invocation gate, environment variable or capability. Unknown contexts retain legacy handling/refusal; direct --no-daemon registration and unpaired End guards are unchanged. Existing owning helper registration/finalization receipts retain all authority.
+
+After validating Codex helper arguments and selected routing, the existing run_with_diagnostics wraps its unchanged run. Opening failure returns1 before Native; deferred IO, signals/nonzero status, original cleanup and inherited fd2 retain shared semantics. Real Python PTY checks prove warnings append with Core to the same target-derived file while direct/child fd2 remain on PTY. No shared diagnostic code change. Two docs describe owned acknowledgement/direct limits, normal Native hook trust, future approved update/config guidance and Codex+Claude helper warning routing.
+
+## Verification
+
+Focused202passed0failed2.04s in existing Codex registration/config/owned launch, shared diagnostics and interactive diagnostics homes. Includes representative structural/context negatives, no current-descriptor authority borrowing, repeated inert callbacks, legacy refusal, no extra package rehash, configured cold guard, actual exec/PTY and the actual consent-parser ANSI regression/unknown-inventory no-input. Ruff/check+format9 Python paths, whitespace, requirement map complete, Native collection18 and Native compile pass. No broad suite repeated.
+
+Actual fresh-official Linux ARM Docker Codex0.177.4 passed1case34.58s using installed candidate product/local mocks/network-none and existing audit. Actual registration.main return codes are observed through the unchanged installed guard/exec parent in the existing private executed-hooks.json: sticky SessionStart0 and SessionEnd0, first-turn Start0 true. Normal startup consent and /hooks browser review succeeded without model requests. All original five views/exits[0,0,5,0,0], Main/history/queue/import/timer/stale-receipt/cleanup oracles remain. Provider8requests0rejections; no forced cleanup or remaining known Native. Installed112 product files equal current source. All executed changed source files match current; only a nonexecuted docs/configuration.md trust clarification followed Native completion.
+
+Native warnings were preserved:3871 additional-field warning lines across the three final target diagnostic files, and none of five Native terminal captures contained that Python warning. Unit PTY also establishes that Native/direct fd2 was not redirected. No dedup/suppression introduced.
+
+This valid-hook run produced a saved zero-turn Native source. The preserved oracle therefore reports source_absent=false/fresh_sid=false/warning_recorded=false and new_owner/same_registration/no_inference=true; it correctly resumes the saved SID. Do not require all six booleans true or pretend this run exercised the absent-source branch. The prior exact-source hosted absent-branch evidence is historical; its source/qualification remains intact.
+
+## Diagnosed fixture failures retained
+
+Initial positive-oracle FAIL4.23s: no actual hook observations (not observed handler5), provider2/0rejections. Approved normal /hooks attempt was interrupted only at the exact private Python controller to use its existing export/finally: actual UI rejected synthetic fixture_user_setting, installed0. Thus the earlier trust-only inference was superseded by a proven parser setup error. Replace it with Native-supported description and preserve that metadata.
+
+Next valid config exposed the normal four-hook startup consent BEFORE Core registration. Spaced-only then whitespace-only fixture matching missed its raw ANSI UI; existing startup budget expired with0requests/normal cleanup. Retained raw UI proved the precise match gap; existing pump now strips CSI and validates the known four commands before its same normal2/Enter choice. No new deadline/short wait, bypass flag, injected trust DB, product auto-trust, new process/path or protocol. Subsequent concrete fixture corrections stayed within approved11; each failure/cleanup/provenance is retained in closed facts/receipts, not erased as a pass. All five owned containers stopped.
+
+## Limits and owner guidance
+
+Actual owner0.165.0 was not invoked or changed; no claim of a captured owner inner exception. Latest isolated0.177.4 evidence does not claim hostedMac qualification yet. Native trust prompts still use native policy and the existing bounded startup; no new unlimited review promise or product timeout change. The tested candidate keeps1.0.2 metadata only because no version/release preparation is authorized; it is not a new published1.0.2 artifact. After an independently verified/authorized future patch, owner upgrades and reruns config to refresh binding, grants normal Native trust and launches themselves. Do not repair live registration/history, replay owner hooks or restart the in-use session. Earlier1.0.2 release authority does not authorize a new publication.
+
+Root LICENSE `fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341`, release workflow and owner overlays preserved. Safe inventory excludes private context/profile paths, raw terminal/body/auth/config exports, installed profiles, upstream/tree/raw failure logs and Docker build log. Evidence is source/checks, closed Native/process/diagnostic facts, bounded failed-setup records and focused XML/log.

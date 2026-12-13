@@ -1,0 +1,27 @@
+[
+  {
+    "name": "identity",
+    "annotations": []
+  },
+  {
+    "name": "build",
+    "annotations": []
+  },
+  {
+    "name": "publish",
+    "annotations": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/neprel/git-harness/blob/17ad76368c5a0460e7fd9a6dab6a4101214813c1/.github",
+        "start_line": 115,
+        "start_column": null,
+        "end_line": 115,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Generating and uploading digital attestations",
+        "raw_details": ""
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "result": "failed before registration",
+  "seconds": 16.42,
+  "provider_requests": 0,
+  "observed_hook_exits": null,
+  "normal_startup_hook_permission_dialog": {
+    "known_fixture_hooks": 4,
+    "options": [
+      "Review hooks",
+      "Trust all and continue",
+      "Continue without trusting"
+    ]
+  },
+  "cause": "Existing private pump only matched spaced Trust all and continue; actual raw Native output compressed spaces, so consent was never sent and existing startup budget expired.",
+  "remaining_known_native": [],
+  "forced_cleanup": false,
+  "product_deadline_changed": false,
+  "fix": "Existing normal fixture consent uses whitespace-normalized known label plus four-hook guard. After registration /hooks verifies 2 installed/2 active for each event if already trusted; ordinary t remains for untrusted browser."
+}

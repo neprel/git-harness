@@ -1,0 +1,32 @@
+{
+  "head": "17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+  "proposed_paths": [
+    "works/src/git_harness/harnesses/codex/registration.py",
+    "works/src/git_harness/harnesses/codex/launch.py",
+    "works/src/git_harness/harnesses/codex/configuration.py",
+    "works/tests/unit/test_codex_registration.py",
+    "works/tests/unit/test_codex_owned_launch.py",
+    "works/tests/unit/test_codex_configuration.py",
+    "works/tests/integration/test_interactive_diagnostics.py",
+    "works/tests/native/codex/capsule.py",
+    "works/tests/native/codex/controller.py",
+    "works/docs/configuration.md",
+    "works/docs/cli.md"
+  ],
+  "source_edited": false,
+  "owner_observation_sha256": "0784f5eeb31d581022501b2415eb67ccba6f7e3e1033174599b230ee233d004f",
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "current_path_hashes": {
+    "works/src/git_harness/harnesses/codex/registration.py": "ab4c1a777558453436a501ff7aaaaea444eb403febe8e835392c02ce3900d214",
+    "works/src/git_harness/harnesses/codex/launch.py": "9c3a245dcea03ab4437ef99a8f9541d76b40be4f9c54b6a4eec88fd1f296914c",
+    "works/src/git_harness/harnesses/codex/configuration.py": "de1fb1623f576aae61f8e203dba85ed10940ee7520e2ced7cf3d65e245a680c4",
+    "works/tests/unit/test_codex_registration.py": "89d4ab9d1f09c9b6621518ae8d5292e111eef77e7da542d58ec798e42fe4120b",
+    "works/tests/unit/test_codex_owned_launch.py": "1c7b8f538b0c532c17cf273f7ad77e4cbd9165417155f4fe4e240f30676a99ad",
+    "works/tests/unit/test_codex_configuration.py": "2ecd8baa4300fda9b67842d0bbde217c3ee47df6b9eb76c509d7db79c9e50bb0",
+    "works/tests/integration/test_interactive_diagnostics.py": "b42010eb6b8bc7c098e918ceb6fd92f4a68d7e98f060db67b8eba3197722df87",
+    "works/tests/native/codex/capsule.py": "39a5cd46e7cd48887c1f744570d4aea9ccae258d06b14a9d59360c5ac7b1f1ee",
+    "works/tests/native/codex/controller.py": "613f0c48b6858b2f2b09dca7f19f7a037f1bd66e8a87b1015327a3817809fdd9",
+    "works/docs/configuration.md": "6444f3ce755e1cb41bb57a8a5a851b4056fbbf9a39ba0aaadfbb23e6eefa912c",
+    "works/docs/cli.md": "6ba3b0cbe9bec7a257d1d72d1da20e946e9783e0e3a6d03b225946ff555792e1"
+  }
+}

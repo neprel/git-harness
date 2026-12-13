@@ -1,0 +1,9 @@
+{
+  "result": "failed before registration",
+  "result_tail": "F                                                                        [100%]\n=========================== short test summary info ============================\nFAILED tests/native/test_codex.py::test_owned_core_composition - AssertionErr...\n1 failed in 16.48s\n",
+  "provider_requests": 0,
+  "remaining_known_native": [],
+  "reason": "Whitespace-only detector missed ANSI sequences between Trust/all/continue. The retained actual UI matches after CSI removal.",
+  "correction": "Existing Native pump strips CSI before matching its same normal consent choice; two meaningful unit cases prove known4 consent2/Enter and unknown3 refusal/no input.",
+  "new_timeout_or_probe": false
+}

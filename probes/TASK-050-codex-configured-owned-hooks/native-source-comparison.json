@@ -1,0 +1,6 @@
+{
+  "all_executed_changed_sources_match": true,
+  "nonexecuted_differences": {
+    "works/docs/configuration.md": "documentation-only clarification added after Native pass; not executed by Native/guard"
+  }
+}

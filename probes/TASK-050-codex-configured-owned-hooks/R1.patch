@@ -1,0 +1,13 @@
+--- a/works/tests/unit/test_codex_configuration.py
++++ b/works/tests/unit/test_codex_configuration.py
+@@ -94,8 +94,8 @@
+ def test_real_cold_installed_hook_quoting_and_direct_refusal(workspace, event):
+     req = request(workspace)
+     data = json.loads(hook_edit(req).after)
+-    for event, expected in (("SessionStart", 15), ("SessionEnd", 3)):
+-        timeout = data["hooks"][event][0]["hooks"][0]["timeout"]
++    for hook_event, expected in (("SessionStart", 15), ("SessionEnd", 3)):
++        timeout = data["hooks"][hook_event][0]["hooks"][0]["timeout"]
+         assert type(timeout) is int and timeout == expected
+     command = data["hooks"][event][0]["hooks"][0]["command"]
+     result = subprocess.run(

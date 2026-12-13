@@ -1,0 +1,33 @@
+{
+  "version": "1.0.3",
+  "candidate_only": true,
+  "artifacts": [
+    {
+      "path": "works/dist/git_harness-1.0.3-py3-none-any.whl",
+      "bytes": 326436,
+      "sha256": "d2d38caaec166ae1a5537096ad3d3c4011ddce83881a3201801b0ced0b60e9f2"
+    },
+    {
+      "path": "works/dist/git_harness-1.0.3.tar.gz",
+      "bytes": 337250,
+      "sha256": "52da75d516779be743fee58a08d5a4c9a31edb660fee16c536fc775711d9d415"
+    }
+  ],
+  "package_files_each": 112,
+  "both_archives_match_current_product_sources": true,
+  "sdist_cli_and_configuration_docs_match": true,
+  "old1.0.2pair_preserved": [
+    {
+      "original_path": "works/dist/git_harness-1.0.2-py3-none-any.whl",
+      "preserved_path": "works/dist/task050-prior-artifacts/git_harness-1.0.2-py3-none-any.whl",
+      "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868",
+      "bytes": 325657
+    },
+    {
+      "original_path": "works/dist/git_harness-1.0.2.tar.gz",
+      "preserved_path": "works/dist/task050-prior-artifacts/git_harness-1.0.2.tar.gz",
+      "sha256": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e",
+      "bytes": 336300
+    }
+  ]
+}

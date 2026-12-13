@@ -1,0 +1,28 @@
+{
+  "run_id": 49072216355,
+  "attempt": 1,
+  "head": "17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+  "source": "a1fa1a7433e75fe666ac0f5c6d3168d0d0517a02",
+  "manifest": "272dba2918c70543ee43413c967caa18a31704edb74501bad94689377885737d",
+  "watch_session": null,
+  "watch_log": "watch.log",
+  "watch_command": "gh run watch 49072216355 --exit-status --interval 20",
+  "state": "completed success; second same-source green verified",
+  "sole_observer": "reviewer/1",
+  "prior_successful_run": 49067045390,
+  "required_final": [
+    "authoritative terminal API and13 job conclusions",
+    "new12 original ZIP/22 reports",
+    "new both Codex six strict bools",
+    "new both actual cycle diagnostic payloads",
+    "new per-OS safe provenance",
+    "exact440 preservation; no historical hang causal claim"
+  ],
+  "no_dispatch_retry_cancel": true,
+  "last_observed_jobs": "13success",
+  "retained_original_bundles": 12,
+  "watch_exit": 0,
+  "final_watch_session": 39077,
+  "active_watchers": 0,
+  "final_verification": "final-verification.json"
+}

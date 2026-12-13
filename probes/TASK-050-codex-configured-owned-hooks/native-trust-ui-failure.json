@@ -1,0 +1,17 @@
+{
+  "result": "interrupted private Python controller to preserve actual UI through existing finally",
+  "native_binary_unchanged": "0.177.4/8258eb0e4ebc1e36afd199f9f043b3b7c81fd3bbd164f497838d5a3c0566c8a5",
+  "normal_slash_hooks_browser_observed": true,
+  "actual_ui_error": "unknown field fixture_user_setting, expected description or hooks",
+  "installed_hooks_in_ui": 0,
+  "trust_all_present": false,
+  "details_present": true,
+  "completed_hook_events": null,
+  "provider_requests": 0,
+  "provider_rejections": [],
+  "forced_cleanup": true,
+  "remaining_known_native": [],
+  "correction_to_preliminary_inference": "The first missing observation was caused by rejected private hooks.json. Trust is a current documented requirement but was not reached or tested in this UI attempt. This does not diagnose the owner payload or prove a handler refusal.",
+  "proposed_minimal_fix": "Two existing Native fixtures only: description metadata replaces unsupported fixture_user_setting; assert preservation; normalized observed UI and immediate parse-error rejection; normal t trust remains, no bypass/injected trust or weakened actual Start+End0 oracle.",
+  "further_native_run": "not started; manager direction requested"
+}

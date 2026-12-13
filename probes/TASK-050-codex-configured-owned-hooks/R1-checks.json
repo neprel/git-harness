@@ -1,0 +1,18 @@
+{
+  "configuration_unit_passed": 11,
+  "seconds": 0.75,
+  "failures": 0,
+  "event_parameters": [
+    "SessionStart",
+    "SessionEnd"
+  ],
+  "timeout_inventory_unchanged": [
+    15,
+    3
+  ],
+  "stdout_and_no_target_assertions_retained": true,
+  "ruff": "pass one file",
+  "format": "one file unchanged",
+  "native_or_full_or_build_repeated": false,
+  "original202_scope": "retained unchanged; its two parameterized cases previously exercised End twice; corrected Start/End now covered by this11-unit run"
+}

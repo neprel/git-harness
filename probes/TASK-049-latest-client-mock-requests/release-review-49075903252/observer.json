@@ -1,0 +1,25 @@
+{
+  "run_id": 49075903252,
+  "head": "17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+  "event": "workflow_dispatch",
+  "attempt": 1,
+  "source_manifest": "272dba2918c70543ee43413c967caa18a31704edb74501bad94689377885737d",
+  "required_ci": 49072216355,
+  "watch_session": null,
+  "watch_log": "watch.log",
+  "state": "completed success; identity/build PASS, publish skipped; artifacts independently verified",
+  "expected_jobs": {
+    "identity": "success",
+    "build": "success",
+    "publish": "skipped"
+  },
+  "expected_version": "1.0.2",
+  "expected_hashes": {
+    "wheel": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868",
+    "sdist": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e"
+  },
+  "final_watch_session": 40983,
+  "watch_exit": 0,
+  "active_watchers": 0,
+  "verification": "verification.json"
+}

@@ -1,0 +1,20 @@
+{
+  "ASSESSMENT.md": "112300bdf99975e1292355f7560124258f0d9da8cdbbc5f5944b2edb0aac2b81",
+  "artifact-downloads.json": "d380d1339eba0ddbae43614ed50bdf627921aea7b6d90a5d77817153b5d844d9",
+  "artifacts/distributions-17ad76368c5a0460e7fd9a6dab6a4101214813c1/git_harness-1.0.2-py3-none-any.whl": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868",
+  "artifacts/distributions-17ad76368c5a0460e7fd9a6dab6a4101214813c1/git_harness-1.0.2.tar.gz": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e",
+  "final-annotations.json": "d0ea201b9f96bb973a540ed504c7d6d788a909435b24852e6ef0b5aa539fbe0d",
+  "final-artifacts.json": "3108be9af1fd59a7123856ce1dfd27ade89950ec23f1cc05aaf335336f996a1c",
+  "final-jobs.json": "34db7ca89bf2e031fd74458bb70c986dde8813ec843a56699954cc0b6e5161ad",
+  "final-run.json": "190878ef652d497d9b24bae3255e9a0bec57144deef70f90ca9b98416a55186b",
+  "harvest.py": "b1c36a519af9bd8e5591c20c0774fac39d1e9ad11d8cffb9dbb07406c698925d",
+  "initial-run.json": "cc8a8b4e9b8fb11485d2dd441987572b0282fee82b1bbd9835c292ffb1cf2b48",
+  "latest-ci-runs.json": "feee46a10c9578497178b4a9029dddff4e57a5da8657d85681de91b59745bf46",
+  "observer.json": "1ec4e17e307561d7af6a8722168ffdf4c65e69ef5e8f55938837b8bbe9e39878",
+  "official-logs/1_build.txt": "27e5243d238b5e64b0147114f3b347b583238dcfbc9c46b82449c49b72dd054f",
+  "official-logs/2_identity.txt": "f17ace804ec75ed0ef33f5bf204b94f1ed4079888ad9896e5a6992e8006ccdc9",
+  "original-artifacts/distributions-17ad76368c5a0460e7fd9a6dab6a4101214813c1.zip": "bd83d45b8a77a018cecb2b26a644282c77be0e7debec19342653c2ede7b42123",
+  "selected-ci-jobs.json": "2505cb5654e75a49d86d94bbf2e6f30d0fce1f1e457318e185e1e966a3066f1b",
+  "selected-ci-run.json": "37d3624390997168d618e53f0bd98a187d909117adb07995b41036acbc04d909",
+  "verification.json": "ab7d69f1fdbf9d222884c6d22d6b83db94fb281a750cfc11be31c3ee4b0193d3"
+}

@@ -1,0 +1,16 @@
+{
+  "selected_unit_homes": [
+    "test_invocation",
+    "test_ci_release",
+    "test_release_ci_result"
+  ],
+  "passed": 198,
+  "seconds": 2.22,
+  "distribution_checks": 29,
+  "distribution_result": "passed",
+  "dependency_records_unchanged": true,
+  "metadata_edits": "three exact local version lines only",
+  "environment": "Only works/.venv development metadata refreshed by locked uv; distribution verifier uses temporary isolated homes/tools, no owner installation",
+  "native_or_broad_suite_repeated": false,
+  "no_publication_or_owner_actions": true
+}

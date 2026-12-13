@@ -1,0 +1,7 @@
+{
+  "original_packet_sha256": "c44cfd4a4ccb86b6f4c54c5f284de7f94ba85c47732829683049db77882e6828",
+  "original_manifest": "09c835b18c02b1b046a68ecfd0b22875c70921a3e9bbe762c461f70a910a9b0c",
+  "path": "works/tests/unit/test_codex_configuration.py",
+  "before_sha256": "ad859d14659a0e32ae131f8e4d0b24b052a6f9d8671a5cffd035e3ae29e64d53",
+  "after_sha256": "61e9271fce895b6c7d0655f201e3c962b3c00a599a6720668c330db18dfb7755"
+}

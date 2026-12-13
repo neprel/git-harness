@@ -1,0 +1,9 @@
+# TASK050 R1 narrow recheck — local readiness PASS
+
+Reviewer/1, 2026-12-13. New uncommitted frozen4407fffca18291eefd278b3120b57696e39e1cc2af45d24d7e187062305c5135fcc at base17ad. **R1 RESOLVED; LOCAL READINESS PASS.** No formal acceptance or task transition.
+
+Inspected exact R1.patch: only two timeout-inventory loop references event→hook_event in existing test_codex_configuration.py. Parameter event, actual command and payload selection, distinct Start/End assertions,15/3timeout validation, code5/no stdout/no registration-write checks preserved. Static AST confirms no event Store in the function, loop variable hook_event, so each parameter now controls the subprocess. Original existing unit-home XML11P0.75s/zero F/E/skips includes both distinct parameter IDs; one-file Ruff/format receipt pass. No reviewer rerun.
+
+Independently verified all440 disk hashes/canonical digest, exact one-test-file delta from original09c835, other439 unchanged; all original23 and newR1 seven safe evidence hashes verify unchanged. Product112 and Native-executed files unchanged; corrected unit file not executed by Native. Retained actual guarded main Start0/End0, first-turn Start0, five old exits/provider/cleanup assertions, saved-source false/false/true/true/true/false mapping and diagnostics evidence remain correctly source-qualified. Original202 evidence is historical with its explicitly recorded duplicate-End coverage gap; new11-unit proof supplies corrected Start/End coverage. No full/Native/build repeat needed for this test-only change.
+
+Other approved11 scope findings remain unchanged from LOCAL-READINESS.md: no concrete product/diagnostics/authority/configuration/fixture-history/docs blocker. This limited recheck does not reopen that review. Shared index empty and root LICENSE preserved. No source/commit/index/CI/owner/publication/test/Native action by reviewer. Manager controls source window, commit and hosted gates; TASK050 remains WORK.

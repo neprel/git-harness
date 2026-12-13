@@ -1,0 +1,29 @@
+{
+  "scope": "R1 narrow correction only; previous other-scope review reused",
+  "reviewer": "reviewer/1",
+  "R1": "RESOLVED",
+  "verdict": "LOCAL READINESS PASS",
+  "base": "17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+  "prior_manifest": "09c835b18c02b1b046a68ecfd0b22875c70921a3e9bbe762c461f70a910a9b0c",
+  "manifest": "7fffca18291eefd278b3120b57696e39e1cc2af45d24d7e187062305c5135fcc",
+  "all440_disk_match": true,
+  "delta": [
+    "works/tests/unit/test_codex_configuration.py"
+  ],
+  "other439_unchanged": true,
+  "original23_and_R1_7_evidence_hashes_verified": true,
+  "corrected_unit_xml": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.75,
+    "both_Start_End_parameters_present": true
+  },
+  "AST_event_parameter_not_overwritten": true,
+  "product112_native_executed_sources_unchanged": true,
+  "old202_source_qualification_preserved": true,
+  "index_empty_license_preserved": true,
+  "no_tests_native_full_build_rerun_by_reviewer": true,
+  "formal_acceptance_or_transition": false
+}

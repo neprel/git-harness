@@ -1,0 +1,13 @@
+{
+  "version-prep.patch": "e0c59a6753792d8a19e93e843d29a04d2d5af42979c52319ef20f533c13e385a",
+  "version-prior-artifacts.json": "e5c9e9c0bf9073fc58a97869862bde88bf70d021717bf21ec8bf8b0e929f749a",
+  "version-source.json": "b188c8729fedbf3bf466216cb9bec701928c59f6ad34f8d66ca15f11e34b1020",
+  "version-source.patch": "55503e426bc551411b96c5e43e733ab5e829be1c180edeeefcd3a604b2d6a70e",
+  "version-artifacts.json": "489a18de48cc9721e2183eb3bc07d34238b8ca051e688e7185b429c30c69b7c2",
+  "version-checks.json": "1c19420d1b04623853ed41b9c28937b8e0bdcaec44f07d2279e3b3d670dddc0d",
+  "version-unit.log": "a858ede9f4dff4ced3700c465111ef45e2ca9d941c986c7d49aae3d3bf2ef498",
+  "version-unit.xml": "071ee8fa2bf5b075c9e9c27b240aa7a5000238c39a3bfc00144a688da929e287",
+  "version-build.log": "717969e948a92a6ff80c2dd3258a27c20e08de031c91b6d01f993cba68cdbf40",
+  "version-distribution.log": "b2f0751ec46bdc2c8ad41a4d792f1c4905eb11cb98074ff6c80047ba7c5a1ecd",
+  "VERSION-PREP.md": "ec00a20eab453c235a8f6a538a2a8755122295fffe7c517a5a8a5b0c76161738"
+}

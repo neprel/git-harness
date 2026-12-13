@@ -1,0 +1,59 @@
+{
+  "verdict": "PACKAGING-ONLY LOCAL READINESS PASS",
+  "manifest": "2a55e96187f1416319a61d976322f79babb1d6b9b033899857cc4b14455466d5",
+  "base": "17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+  "delta_exact3_version_lines": true,
+  "previous11_functional_paths_unchanged": true,
+  "other437_unchanged_from_R1": true,
+  "dependencies_unchanged": true,
+  "safe_inventories_verified": {
+    "original": 23,
+    "R1": 7,
+    "version": 11
+  },
+  "unit_xml_198_pass": true,
+  "distribution_actual_output": {
+    "artifacts": [
+      "git_harness-1.0.3-py3-none-any.whl",
+      "git_harness-1.0.3.tar.gz"
+    ],
+    "checks": 29,
+    "result": "passed"
+  },
+  "artifacts": [
+    {
+      "path": "works/dist/git_harness-1.0.3-py3-none-any.whl",
+      "bytes": 326436,
+      "sha256": "d2d38caaec166ae1a5537096ad3d3c4011ddce83881a3201801b0ced0b60e9f2",
+      "metadata_version": "1.0.3",
+      "runtime112_verified": true,
+      "resources": [
+        "git_harness/harnesses/opencode/plugin.ts",
+        "git_harness/harnesses/opencode/registration.ts",
+        "git_harness/harnesses/pi/extension.ts"
+      ],
+      "docs_verified": []
+    },
+    {
+      "path": "works/dist/git_harness-1.0.3.tar.gz",
+      "bytes": 337250,
+      "sha256": "52da75d516779be743fee58a08d5a4c9a31edb660fee16c536fc775711d9d415",
+      "metadata_version": "1.0.3",
+      "runtime112_verified": true,
+      "resources": [
+        "git_harness/harnesses/opencode/plugin.ts",
+        "git_harness/harnesses/opencode/registration.ts",
+        "git_harness/harnesses/pi/extension.ts"
+      ],
+      "docs_verified": [
+        "docs/cli.md",
+        "docs/configuration.md"
+      ]
+    }
+  ],
+  "old_pair_preserved": true,
+  "native_source_qualification": "prior actual Native private1.0.2 metadata;111 nonversion runtime files and Native executed fixture bytes unchanged; actual1.0.3bothOS pending hosted",
+  "root_license_index_preserved": true,
+  "no_repeated_tests_native_build_by_reviewer": true,
+  "task_transition_formal_acceptance_or_publication": false
+}

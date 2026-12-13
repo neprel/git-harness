@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-13",
+  "product_release": "1.0.2",
+  "pane": "%37",
+  "target": "agents/supervisor/1",
+  "owner_state_changed": false,
+  "native_client_invoked": false,
+  "native_hook_executed_by_manager": false,
+  "ui_hook_exit": 5,
+  "hook_payload_not_captured": true,
+  "native_version_observed_from_ui_and_process_path": "0.165.0",
+  "configured_hook_events": [
+    "SessionStart",
+    "SessionEnd"
+  ],
+  "configured_git_harness_version": "1.0.2",
+  "current_launch": [
+    "git-harness run --harness codex",
+    "owned app-server --listen unix://private-control.sock",
+    "remote TUI --remote unix://private-control.sock"
+  ],
+  "registered_current_owner_pid": 70742,
+  "registration_sid": "01a26ed7-2c9e-7281-8d9d-bd9cd5fe675b",
+  "check": {
+    "exit": 0,
+    "available": true,
+    "status": "idle",
+    "native_transport_available": true,
+    "history": "disabled",
+    "watchers": [],
+    "timers": []
+  },
+  "diagnostics_file": "agents/supervisor/1/.harness/.agent.json.runtime/diagnostics.log",
+  "diagnostics_only_observed_line": "warning: codex has no saved native history; starting a new empty session",
+  "additional_field_warning_names": [
+    "agentNickname",
+    "agentRole",
+    "daybreakEnabled",
+    "environments",
+    "extra",
+    "forkedFromId",
+    "historyMode",
+    "model",
+    "originator",
+    "projectId",
+    "reasoningEffort",
+    "recencyAt",
+    "section",
+    "sectionEnteredAt",
+    "threadSource"
+  ],
+  "source_observation": "Codex registration._mode requires --no-daemon embedded argv; actual owned native parent uses app-server. Both hook handlers can return5. Exact failed hook payload and inner predicate are not captured.",
+  "pane_diagnostic_problem": "Python additional-field warnings visibly interleave with native TUI; not present in runtime diagnostics file."
+}

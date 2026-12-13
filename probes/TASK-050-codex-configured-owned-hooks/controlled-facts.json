@@ -1,0 +1,38 @@
+{
+  "owner_state_accessed": false,
+  "native_client_invoked": false,
+  "mode_classifier": {
+    "embedded": true,
+    "app_server": false,
+    "remote_tui": false
+  },
+  "synthetic_hook_entries": {
+    "app_server": {
+      "exit": 5,
+      "stdout_empty": true,
+      "fixed_refusal": true,
+      "target_created": false
+    },
+    "remote_tui": {
+      "exit": 5,
+      "stdout_empty": true,
+      "fixed_refusal": true,
+      "target_created": false
+    }
+  },
+  "unpaired_end": {
+    "exit": 5,
+    "history_sync_refused": true,
+    "trigger_stop_refused": true
+  },
+  "child_stdout_empty": true,
+  "exec_diagnostic_boundary": {
+    "exit": 0,
+    "core_warning_in_sink": true,
+    "helper_warning_in_sink": false,
+    "helper_warning_escaped_to_pty": true,
+    "direct_fd2_in_pty": true,
+    "child_fd2_in_pty": true,
+    "native_fd2_redirected": false
+  }
+}

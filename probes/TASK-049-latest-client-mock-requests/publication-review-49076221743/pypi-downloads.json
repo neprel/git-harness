@@ -1,0 +1,60 @@
+[
+  {
+    "filename": "git_harness-1.0.2-py3-none-any.whl",
+    "size": 325657,
+    "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868",
+    "url": "https://files.pythonhosted.org/packages/98/60/0c6ce5426f8399e016037d99d8d23160c545daaa15431c8d74190497f30d/git_harness-1.0.2-py3-none-any.whl",
+    "provenance_url": "https://pypi.org/integrity/git-harness/1.0.2/git_harness-1.0.2-py3-none-any.whl/provenance",
+    "publisher": {
+      "environment": "pypi",
+      "kind": "GitHub",
+      "repository": "neprel/git-harness",
+      "workflow": "release.yml"
+    },
+    "statement": {
+      "_type": "https://in-toto.io/Statement/v1",
+      "subject": [
+        {
+          "name": "git_harness-1.0.2-py3-none-any.whl",
+          "digest": {
+            "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868"
+          }
+        }
+      ],
+      "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+      "predicate": null
+    },
+    "certificate_expected_exact_workflow_tag_commit_run": true,
+    "transparency_entries_present": true,
+    "cryptographic_chain_signature_transparency_proof_independently_validated": false
+  },
+  {
+    "filename": "git_harness-1.0.2.tar.gz",
+    "size": 336300,
+    "sha256": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e",
+    "url": "https://files.pythonhosted.org/packages/87/02/3d164b27f2cb83c2f4d7894d1a6fab13853597419e6f20b19133370f5da3/git_harness-1.0.2.tar.gz",
+    "provenance_url": "https://pypi.org/integrity/git-harness/1.0.2/git_harness-1.0.2.tar.gz/provenance",
+    "publisher": {
+      "environment": "pypi",
+      "kind": "GitHub",
+      "repository": "neprel/git-harness",
+      "workflow": "release.yml"
+    },
+    "statement": {
+      "_type": "https://in-toto.io/Statement/v1",
+      "subject": [
+        {
+          "name": "git_harness-1.0.2.tar.gz",
+          "digest": {
+            "sha256": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e"
+          }
+        }
+      ],
+      "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+      "predicate": null
+    },
+    "certificate_expected_exact_workflow_tag_commit_run": true,
+    "transparency_entries_present": true,
+    "cryptographic_chain_signature_transparency_proof_independently_validated": false
+  }
+]

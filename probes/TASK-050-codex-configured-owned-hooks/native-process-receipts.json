@@ -1,0 +1,132 @@
+[
+  {
+    "container": "gh-task050-codex",
+    "image_id": "sha256:6869131edc317594bc0234f09c344686721f98920c2dc5e3b92a53d344017458",
+    "state": {
+      "Status": "exited",
+      "ExitCode": 1,
+      "StartedAt": "2026-12-13T10:20:17.379358742Z",
+      "FinishedAt": "2026-12-13T10:20:22.21310999Z"
+    },
+    "isolation": {
+      "NetworkMode": "none",
+      "NanoCpus": 2000000000,
+      "Memory": 2147483648,
+      "PidsLimit": 256,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        "CAP_SYS_PTRACE"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ]
+    },
+    "result_tail": "F                                                                        [100%]\n=========================== short test summary info ============================\nFAILED tests/native/test_codex.py::test_owned_core_composition - AssertionErr...\n1 failed in 4.23s\n"
+  },
+  {
+    "container": "gh-task050-codex-trust",
+    "image_id": "sha256:6869131edc317594bc0234f09c344686721f98920c2dc5e3b92a53d344017458",
+    "state": {
+      "Status": "exited",
+      "ExitCode": 1,
+      "StartedAt": "2026-12-13T10:28:45.626147194Z",
+      "FinishedAt": "2026-12-13T10:30:41.70091234Z"
+    },
+    "isolation": {
+      "NetworkMode": "none",
+      "NanoCpus": 2000000000,
+      "Memory": 2147483648,
+      "PidsLimit": 256,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        "CAP_SYS_PTRACE"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ]
+    },
+    "result_tail": "F                                                                        [100%]\n=========================== short test summary info ============================\nFAILED tests/native/test_codex.py::test_owned_core_composition - AssertionErr...\n1 failed in 115.63s (0:01:55)\n"
+  },
+  {
+    "container": "gh-task050-codex-reviewed",
+    "image_id": "sha256:6869131edc317594bc0234f09c344686721f98920c2dc5e3b92a53d344017458",
+    "state": {
+      "Status": "exited",
+      "ExitCode": 1,
+      "StartedAt": "2026-12-13T10:33:26.935060988Z",
+      "FinishedAt": "2026-12-13T10:33:43.810129249Z"
+    },
+    "isolation": {
+      "NetworkMode": "none",
+      "NanoCpus": 2000000000,
+      "Memory": 2147483648,
+      "PidsLimit": 256,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        "CAP_SYS_PTRACE"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ]
+    },
+    "result_tail": "F                                                                        [100%]\n=========================== short test summary info ============================\nFAILED tests/native/test_codex.py::test_owned_core_composition - AssertionErr...\n1 failed in 16.42s\n"
+  },
+  {
+    "container": "gh-task050-codex-consented",
+    "image_id": "sha256:6869131edc317594bc0234f09c344686721f98920c2dc5e3b92a53d344017458",
+    "state": {
+      "Status": "exited",
+      "ExitCode": 1,
+      "StartedAt": "2026-12-13T10:36:43.146288434Z",
+      "FinishedAt": "2026-12-13T10:37:00.081174264Z"
+    },
+    "isolation": {
+      "NetworkMode": "none",
+      "NanoCpus": 2000000000,
+      "Memory": 2147483648,
+      "PidsLimit": 256,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        "CAP_SYS_PTRACE"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ]
+    },
+    "result_tail": "F                                                                        [100%]\n=========================== short test summary info ============================\nFAILED tests/native/test_codex.py::test_owned_core_composition - AssertionErr...\n1 failed in 16.48s\n"
+  },
+  {
+    "container": "gh-task050-codex-ui-fixed",
+    "image_id": "sha256:6869131edc317594bc0234f09c344686721f98920c2dc5e3b92a53d344017458",
+    "state": {
+      "Status": "exited",
+      "ExitCode": 0,
+      "StartedAt": "2026-12-13T10:39:04.295974709Z",
+      "FinishedAt": "2026-12-13T10:39:39.356306705Z"
+    },
+    "isolation": {
+      "NetworkMode": "none",
+      "NanoCpus": 2000000000,
+      "Memory": 2147483648,
+      "PidsLimit": 256,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        "CAP_SYS_PTRACE"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ]
+    },
+    "result_tail": ".                                                                        [100%]\n1 passed in 34.58s\n"
+  }
+]

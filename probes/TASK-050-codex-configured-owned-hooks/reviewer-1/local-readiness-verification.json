@@ -1,0 +1,45 @@
+{
+  "reviewer": "reviewer/1",
+  "scope": "TASK050 bounded local readiness only",
+  "verdict": "CHANGES REQUESTED",
+  "base": "17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+  "manifest": "09c835b18c02b1b046a68ecfd0b22875c70921a3e9bbe762c461f70a910a9b0c",
+  "all440_disk_match": true,
+  "exact_approved11": true,
+  "other429_unchanged": true,
+  "safe23_evidence_hashes_verified": true,
+  "focused_xml": {
+    "tests": 202,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "effective_coverage_gap": "event parameter shadowed; both cold subprocess parameter cases run SessionEnd"
+  },
+  "finding": {
+    "id": "R1",
+    "path": "works/tests/unit/test_codex_configuration.py",
+    "line": 97,
+    "required": "Rename timeout-loop variable so parameter controls actual SessionStart and SessionEnd command/payload/assertion",
+    "minimal_reverification": "existing test_codex_configuration.py plus appropriate lint; no product/Native changes or broad rerun"
+  },
+  "actual_native": {
+    "tests": 1,
+    "seconds": 34.58,
+    "managed_actual_main_exits": {
+      "SessionStart": 0,
+      "SessionEnd": 0
+    },
+    "saved_source_observations": {
+      "source_absent": false,
+      "fresh_sid": false,
+      "new_owner": true,
+      "same_registration": true,
+      "no_inference": true,
+      "warning_recorded": false
+    },
+    "scope_qualification": "current executed changes match; only nonexecuted docs after pass"
+  },
+  "source_index_owner_ci_publication_actions_by_reviewer": false,
+  "task_transition": false,
+  "tests_native_repeated_by_reviewer": false
+}

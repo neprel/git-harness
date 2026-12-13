@@ -1,0 +1,67 @@
+{
+  "verdict": "PASS: exact-head manual build-only Release",
+  "run_id": 49075903252,
+  "head": "17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+  "event": "workflow_dispatch",
+  "conclusion": "success",
+  "jobs": {
+    "identity": "success",
+    "build": "success",
+    "publish": "skipped"
+  },
+  "identity_actual_output": {
+    "ci_run_id": 49072216355,
+    "ci_run_attempt": 1,
+    "commit": "17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+    "version": "1.0.2",
+    "mode": "build-only"
+  },
+  "latest_current_attempt_ci_all13_success": true,
+  "distribution_actual_output": {
+    "artifacts": [
+      "git_harness-1.0.2-py3-none-any.whl",
+      "git_harness-1.0.2.tar.gz"
+    ],
+    "checks": 29,
+    "result": "passed"
+  },
+  "artifacts": [
+    {
+      "name": "git_harness-1.0.2-py3-none-any.whl",
+      "bytes": 325657,
+      "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868",
+      "matches_expected_prepared_bytes": true,
+      "runtime_files_verified": 112,
+      "non_python_resources_verified": [
+        "git_harness/harnesses/opencode/plugin.ts",
+        "git_harness/harnesses/opencode/registration.ts",
+        "git_harness/harnesses/pi/extension.ts"
+      ],
+      "metadata_name": "git-harness",
+      "metadata_version": "1.0.2",
+      "updated_sdist_docs_verified": []
+    },
+    {
+      "name": "git_harness-1.0.2.tar.gz",
+      "bytes": 336300,
+      "sha256": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e",
+      "matches_expected_prepared_bytes": true,
+      "runtime_files_verified": 112,
+      "non_python_resources_verified": [
+        "git_harness/harnesses/opencode/plugin.ts",
+        "git_harness/harnesses/opencode/registration.ts",
+        "git_harness/harnesses/pi/extension.ts"
+      ],
+      "metadata_name": "git-harness",
+      "metadata_version": "1.0.2",
+      "updated_sdist_docs_verified": [
+        "docs/cli.md",
+        "docs/history.md"
+      ]
+    }
+  ],
+  "source_manifest": "272dba2918c70543ee43413c967caa18a31704edb74501bad94689377885737d",
+  "all440_git_disk_match": true,
+  "root_license_index_preserved": true,
+  "limitations": "Build-only does not exercise tagged owner guards, Trusted Publisher exchange, upload or PyPI availability. No tag/publication/owner action by reviewer; manager controls remaining gates."
+}

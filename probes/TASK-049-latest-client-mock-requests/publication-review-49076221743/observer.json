@@ -1,0 +1,28 @@
+{
+  "run_id": 49076221743,
+  "head": "17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+  "tag": "v1.0.2",
+  "event": "push",
+  "attempt": 1,
+  "watch_session": null,
+  "watch_log": "watch.log",
+  "state": "completed success; actual PyPI bytes and provenance content verified",
+  "expected_ci": 49072216355,
+  "expected_jobs": [
+    "identity",
+    "build",
+    "publish"
+  ],
+  "required_final": [
+    "actual identity latest exact CI/current13 jobs and tagged guards",
+    "build29 and tagged artifact pair",
+    "publish success and PyPI actual bytes",
+    "HTTPS PyPI provenance subject/publisher/certificate identity; bound crypto claims"
+  ],
+  "no_retry_cancel_tag_pub_settings_owner_action": true,
+  "final_watch_session": 10009,
+  "watch_exit": 0,
+  "active_watchers": 0,
+  "verification": "verification.json",
+  "manager_isolated_install": "original structured receipt reviewed:7/7P, temporary removed, owner unchanged; no repeat installation"
+}

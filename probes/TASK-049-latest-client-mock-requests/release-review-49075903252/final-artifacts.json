@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 16660231797,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY2MDIzMTc5Nw==",
+      "name": "distributions-17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+      "size_in_bytes": 651486,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16660231797",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16660231797/zip",
+      "expired": false,
+      "digest": "sha256:bd83d45b8a77a018cecb2b26a644282c77be0e7debec19342653c2ede7b42123",
+      "created_at": "2026-12-13T06:18:44Z",
+      "updated_at": "2026-12-13T06:18:44Z",
+      "expires_at": "2026-12-27T06:18:42Z",
+      "workflow_run": {
+        "id": 49075903252,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "17ad76368c5a0460e7fd9a6dab6a4101214813c1"
+      }
+    }
+  ]
+}

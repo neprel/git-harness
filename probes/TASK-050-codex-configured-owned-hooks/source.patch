@@ -1,0 +1,667 @@
+diff --git a/works/docs/cli.md b/works/docs/cli.md
+index 91039a23..eb453fe5 100644
+--- a/works/docs/cli.md
++++ b/works/docs/cli.md
+@@ -244,8 +244,8 @@ Interactive runs append Git Harness Python warnings and diagnostics to
+ The path uses the resolved target, including `GIT_HARNESS_DIR`,
+ `GIT_HARNESS_FILE` and explicit registration-file paths. For the default layout,
+ read `.harness/.agent.json.runtime/diagnostics.log`; for `.sessions/cycle.json`,
+-read `.sessions/.cycle.json.runtime/diagnostics.log`. Core and the owned Claude
+-helper use the same private file. Native terminal I/O stays unchanged.
++read `.sessions/.cycle.json.runtime/diagnostics.log`. Core and the owned Codex/Claude
++helpers use the same private file. Native terminal I/O stays unchanged.
+ `run --print` and other ordinary CLI commands still warn on stderr.
+ 
+ If the file cannot open, run returns 1 before starting Native. Write or flush
+diff --git a/works/docs/configuration.md b/works/docs/configuration.md
+index ac9d0e21..bf25ad46 100644
+--- a/works/docs/configuration.md
++++ b/works/docs/configuration.md
+@@ -26,7 +26,7 @@ Harness.configure for native integrations under `--config-dir` (default `.`).
+ The adapter owns its native file paths, schema, Python-built hook dictionaries
+ and package resources. The shared command has no native installation branches.
+ OpenCode uses its configured native TUI registration/probe integration. Codex
+-uses the owned embedded TUI. Claude and Pi setup is described
++uses its owned native backend and remote TUI. Claude and Pi setup is described
+ below; see [Antigravity setup](antigravity.md) for its configured native commands.
+ Each adapter requires its documented native interfaces, configured mode and normal trust.
+ Portable/fake tests alone do not establish native compatibility.
+@@ -34,9 +34,15 @@ Portable/fake tests alone do not establish native compatibility.
+ `config --harness codex` selectively merges Python-generated SessionStart and
+ SessionEnd commands into `.codex/hooks.json`. It preserves unrelated commands,
+ group settings, file modes and native configuration. Enable the native hooks
+-feature and grant normal project trust yourself. Hook registration is verified
++feature and grant normal native trust yourself. Where Codex asks to review new or
++changed hooks, use its normal Review hooks dialog or `/hooks` for the exact
++definitions. Config does not grant that trust. In an owned run, managed hooks
++acknowledge the verified foreground context without registering or cleaning up;
++Core retains its original startup/finalization receipt. Direct hook registration is verified
+ for the explicit embedded TUI; a manual shell's CODEX_THREAD_ID alone
+-is insufficient discovery. Direct native sessions require `git-harness stop`
++is insufficient discovery. After upgrading, rerun config to refresh the installed
++version/origin/resource binding, then launch normally; do not edit live registration
++or history to repair hooks. Direct native sessions require `git-harness stop`
+ for trigger cleanup because SessionEnd does not carry an original Core receipt.
+ 
+ Codex `run`, native queue and history require the actual backend/TUI and history
+diff --git a/works/src/git_harness/harnesses/codex/configuration.py b/works/src/git_harness/harnesses/codex/configuration.py
+index 0464c055..8d75a03b 100644
+--- a/works/src/git_harness/harnesses/codex/configuration.py
++++ b/works/src/git_harness/harnesses/codex/configuration.py
+@@ -69,7 +69,9 @@ def configure(request):
+         (ConfigurationChange(edit.path, edit.action, "Codex native hooks"),),
+         (
+             "Native hooks require the native hooks feature and normal project trust.",
+-            "Hooks require the configured owned embedded TUI and its actual process identity.",
++            "Owned-run hooks acknowledge the verified foreground context; Core owns its lifecycle.",
++            "Direct hook registration requires the explicit embedded TUI "
++            "and actual process identity.",
+             "Direct native sessions require git-harness stop for trigger cleanup.",
+             "Owned run, native queue and history require their actual native contracts.",
+         ),
+diff --git a/works/src/git_harness/harnesses/codex/launch.py b/works/src/git_harness/harnesses/codex/launch.py
+index 6b85d322..f9b84890 100644
+--- a/works/src/git_harness/harnesses/codex/launch.py
++++ b/works/src/git_harness/harnesses/codex/launch.py
+@@ -19,6 +19,7 @@ import psutil
+ 
+ from ...activation import Budget
+ from ...defaults import DEFAULTS
++from ...diagnostics import DiagnosticFileError, run_with_diagnostics
+ from ...errors import ExitCode, GitHarnessError
+ from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
+ from ...invocation import GUARD, installed_invocation
+@@ -372,13 +373,15 @@ def main(arguments=None):
+         from .. import HARNESSES
+         from .runtime import OwnedAdapter
+ 
+-        return run(
+-            Target(path, cwd),
+-            cwd,
+-            dict(os.environ),
+-            session_id(requested) if requested else None,
+-            {**HARNESSES, "codex": OwnedAdapter()},
++        sid = session_id(requested) if requested else None
++        target = Target(path, cwd)
++        return run_with_diagnostics(
++            target,
++            lambda: run(target, cwd, dict(os.environ), sid, {**HARNESSES, "codex": OwnedAdapter()}),
+         )
++    except DiagnosticFileError as error:
++        print(f"{error.code}: {error}", file=sys.stderr)
++        return int(ExitCode.FAILURE)
+     except KeyboardInterrupt:
+         return 130
+     except _Termination:
+diff --git a/works/src/git_harness/harnesses/codex/registration.py b/works/src/git_harness/harnesses/codex/registration.py
+index fe4b3cac..faaf7afb 100644
+--- a/works/src/git_harness/harnesses/codex/registration.py
++++ b/works/src/git_harness/harnesses/codex/registration.py
+@@ -15,6 +15,7 @@ import psutil
+ 
+ from ...defaults import DEFAULTS, Environment
+ from ...errors import ExitCode, GitHarnessError
++from ...invocation import COMMAND_MARKER
+ from ...processes import ProcessIdentity
+ from ...session import NativeSession, RuntimeOwner, Target, process_alive, register, resolve_target
+ from ...validation import duration
+@@ -286,6 +287,83 @@ def end():
+     return int(ExitCode.UNCERTAIN)
+ 
+ 
++def _owned_callback(payload):
++    """Acknowledge our existing foreground children; grant no callback authority."""
++    if payload.get("hook_event_name") not in ("SessionStart", "SessionEnd"):
++        return False
++    selected = os.environ.get(REGISTRATION)
++    if selected is None:
++        return False
++    parent = _parent()
++    facts = _snapshot(parent)
++    identity, uid, binary, arguments, cwd, environment = facts
++    if len(arguments) < 2 or arguments[1] not in {"app-server", "--remote"}:
++        return False
++    if len(arguments) == 4 and arguments[1:3] == ("app-server", "--listen"):
++        endpoint = arguments[3]
++    elif len(arguments) in {3, 5} and arguments[1] == "--remote":
++        endpoint = arguments[2]
++        if len(arguments) == 5 and (
++            arguments[3] != "resume" or session_id(arguments[4]) != arguments[4]
++        ):
++            raise uncertain()
++    else:
++        raise uncertain()
++    target = selected_file(selected)
++    if (
++        not _supported_platform()
++        or uid != os.getuid()
++        or process_alive(identity) is not True
++        or not endpoint.startswith("unix://")
++        or not Path(endpoint[7:]).is_absolute()
++        or not entry_matches(binary, arguments, cwd, environment)
++    ):
++        raise uncertain()
++    if payload["hook_event_name"] == "SessionStart":
++        session_id(payload.get("session_id"))
++        if (
++            not isinstance(payload.get("cwd"), str)
++            or not Path(payload["cwd"]).is_absolute()
++            or Path(payload["cwd"]).resolve() != cwd
++        ):
++            raise uncertain()
++    helper = psutil.Process(parent.ppid())
++    helper_facts = _snapshot(helper)
++    helper_identity, helper_uid, helper_binary, argv, helper_cwd, helper_environment = helper_facts
++    dispatch = (
++        "from git_harness.harnesses.codex.launch import main\n"
++        "raise SystemExit(main(sys.argv[4:]))\n"
++    )
++    if (
++        helper_uid != uid
++        or process_alive(helper_identity) is not True
++        or len(argv) != 11
++        or argv[1:4] != ("-I", "-B", "-c")
++        or not argv[4].startswith(COMMAND_MARKER + "\n")
++        or not argv[4].endswith(dispatch)
++        or argv[-3:-1] != (str(target), str(cwd))
++        or not entry_matches(helper_binary, argv, helper_cwd, helper_environment)
++    ):
++        raise uncertain()
++    if argv[-1]:
++        session_id(argv[-1])
++    home = native_home(environment)
++    if any(
++        values.get(REGISTRATION) != selected or native_home(values) != home
++        for values in (os.environ, environment, helper_environment)
++    ):
++        raise uncertain()
++    if (
++        _snapshot(parent) != facts
++        or _snapshot(helper) != helper_facts
++        or parent.ppid() != helper_identity.pid
++        or process_alive(identity) is not True
++        or process_alive(helper_identity) is not True
++    ):
++        raise uncertain()
++    return True
++
++
+ def main():
+     """Installed private hook entry. No stdout, user text or native client launches."""
+     try:
+@@ -295,10 +373,12 @@ def main():
+         payload = _json(raw)
+         if not isinstance(payload, dict):
+             raise uncertain()
++        if _owned_callback(payload):
++            return 0
+         if payload.get("hook_event_name") == "SessionEnd":
+             return end()
+         register_start(DiscoverRequest(Path.cwd(), dict(os.environ), hook_payload=payload))
+-    except (GitHarnessError, OSError, ValueError, RuntimeError) as error:
++    except (GitHarnessError, OSError, ValueError, RuntimeError, psutil.Error) as error:
+         # Do not print exceptions from JSON/filesystem/native payload parsing.
+         print("git-harness: Codex hook registration refused", file=sys.stderr)
+         return int(error.exit_code) if isinstance(error, GitHarnessError) else 5
+diff --git a/works/tests/integration/test_interactive_diagnostics.py b/works/tests/integration/test_interactive_diagnostics.py
+index 9685d556..73fb6a65 100644
+--- a/works/tests/integration/test_interactive_diagnostics.py
++++ b/works/tests/integration/test_interactive_diagnostics.py
+@@ -19,7 +19,10 @@ pytestmark = pytest.mark.integration
+ SID = "10000000-0000-4000-8000-000000000001"
+ 
+ 
+-def test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty(tmp_path):
++@pytest.mark.parametrize("harness", ["claude", "codex"])
++def test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty(
++    tmp_path, harness
++):
+     helper = r"""
+ import os,subprocess,sys
+ from pathlib import Path
+@@ -36,6 +39,18 @@ def supervise(*args,**kwargs):
+ launch.supervisor.supervise=supervise
+ raise SystemExit(launch.main([target,cwd,str(Path(sys.executable).resolve()),sid,"new"]))
+ """
++    if harness == "codex":
++        helper = helper.replace("harnesses.claude", "harnesses.codex")
++        helper = helper.replace("launch.REGISTRATION", "launch.registration.REGISTRATION")
++        helper = helper.replace("launch.supervisor.supervise=supervise", "launch.run=supervise")
++        helper = helper.replace(
++            '[target,cwd,str(Path(sys.executable).resolve()),sid,"new"]', "[target,cwd,sid]"
++        )
++        helper = helper.replace(
++            'print("HELPER_PY_WARNING",file=sys.stderr)',
++            "from git_harness.harnesses.codex.history import _warn_fields; "
++            '_warn_fields({"HELPER_PY_WARNING":True},set())',
++        )
+     core = r"""
+ import os,subprocess,sys
+ from git_harness.cli import main
+@@ -80,7 +95,13 @@ raise SystemExit(main(["run","--target",project,"--harness","claude"]))
+         assert result.returncode == 0, terminal.decode(errors="replace")
+         assert result.stdout == b""
+         path = tmp_path / "selected/.worker.json.runtime/diagnostics.log"
+-        assert path.read_text() == "CORE_PY_WARNING\nHELPER_PY_WARNING\n"
++        if harness == "claude":
++            assert path.read_text() == "CORE_PY_WARNING\nHELPER_PY_WARNING\n"
++        else:
++            assert (
++                path.read_text() == "CORE_PY_WARNING\n"
++                "warning: Codex read_history: additional native field 'HELPER_PY_WARNING'\n"
++            )
+         assert (
+             b"CORE_DIRECT_FD2" in terminal
+             and b"HELPER_DIRECT_FD2" in terminal
+diff --git a/works/tests/native/codex/capsule.py b/works/tests/native/codex/capsule.py
+index 218d06b5..30e60f7a 100644
+--- a/works/tests/native/codex/capsule.py
++++ b/works/tests/native/codex/capsule.py
+@@ -4,6 +4,7 @@ import hashlib
+ import json
+ import platform
+ import runpy
++import shlex
+ import subprocess
+ import sys
+ import threading
+@@ -220,7 +221,7 @@ def exercise(request, monkeypatch, out, workspace_root):
+                     'wire_api = "responses"\nrequires_openai_auth = false\n'
+                 )
+                 hooks = {
+-                    "fixture_user_setting": 42,
++                    "description": "controlled fixture user hooks",
+                     "hooks": {
+                         event: [
+                             {"hooks": [{"type": "command", "command": "/bin/true", "timeout": 3}]}
+@@ -257,12 +258,35 @@ def exercise(request, monkeypatch, out, workspace_root):
+                 }
+                 assert setup.returncode == 0 and config.read_bytes() == before
+                 merged = json.loads(hook_path.read_text())
+-                assert merged["fixture_user_setting"] == 42
++                assert merged["description"] == hooks["description"]
+                 for event in ["SessionStart", "SessionEnd"]:
+                     assert merged["hooks"][event][0] == hooks["hooks"][event][0]
+                     assert len(merged["hooks"][event]) == 2
++                assert set(merged["hooks"]) == {"SessionStart", "SessionEnd"}
+                 report["whole_configuration_preserved_by_Core_config"] = True
+                 (out / "executed-hooks.json").write_text(json.dumps(merged, indent=2) + "\n")
++                # Observe actual main() exits in the existing evidence file, retaining
++                # the exec/Native parent and installed guard; never record hook input.
++                for event in ("SessionStart", "SessionEnd"):
++                    managed = merged["hooks"][event][-1]["hooks"][0]
++                    argv = shlex.split(managed["command"])
++                    assert argv.pop(0) == "exec"
++                    observer = (
++                        "_hook_exit = main()\nimport fcntl,os\n"
++                        "with (Path(os.environ['GIT_HARNESS_NATIVE_EVIDENCE']) / "
++                        "'executed-hooks.json').open('r+', encoding='utf-8') as _file:\n"
++                        "    fcntl.flock(_file, fcntl.LOCK_EX)\n"
++                        "    _value = json.load(_file)\n"
++                        "    _events = _value.setdefault('completed_hook_events', {})\n"
++                        f"    _events[{event!r}] = _events.get({event!r}, 0) or _hook_exit\n"
++                        "    _file.seek(0)\n    json.dump(_value, _file)\n    _file.truncate()\n"
++                        "raise SystemExit(_hook_exit)"
++                    )
++                    assert argv[4].count("raise SystemExit(main())") == 1
++                    argv[4] = argv[4].replace("raise SystemExit(main())", observer)
++                    managed["command"] = "exec " + shlex.join(argv)
++                hook_path.write_text(json.dumps(merged))
++                report["private_hook_exit_observer_preserves_guard_and_parent"] = True
+                 try:
+                     report["audited_root_invocations"] += 1
+                     checkpoint(out, "capsule", "controller_wait")
+@@ -282,6 +306,9 @@ def exercise(request, monkeypatch, out, workspace_root):
+                     provider.assert_clean()
+                 checkpoint(out, "capsule", "oracles")
+                 report["controller"] = json.loads((out / "controller.json").read_text())
++                observed = json.loads((out / "executed-hooks.json").read_text())
++                assert observed.get("completed_hook_events") == {"SessionStart": 0, "SessionEnd": 0}
++                report["completed_hook_events"] = observed["completed_hook_events"]
+                 assert result.returncode == 0 and report["controller"]["result"] == "passed"
+                 assert (
+                     len(report["controller"]["views"]) == 5
+diff --git a/works/tests/native/codex/controller.py b/works/tests/native/codex/controller.py
+index 38079a31..05088b40 100644
+--- a/works/tests/native/codex/controller.py
++++ b/works/tests/native/codex/controller.py
+@@ -357,7 +357,12 @@ class View:
+             self.transcript.extend(chunk)
+             if b"\x1b[6n" in chunk:
+                 os.write(self.master, b"\x1b[1;1R")
+-            if b"Trust all and continue" in self.transcript and self.trust_seen is None:
++            plain = re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", self.transcript)
++            compact = re.sub(rb"\s+", b"", plain)
++            if b"Trustallandcontinue" in compact and self.trust_seen is None:
++                if b"hooksareneworchanged" in compact:
++                    assert b"4hooksareneworchanged" in compact, "unexpected startup hook inventory"
++                    self.state["normal_fixture_startup_hook_consent"] = True
+                 self.trust_seen = now
+         if self.status is None:
+             waited, value = os.waitpid(self.pid, os.WNOHANG)
+@@ -378,6 +383,46 @@ class View:
+                 return
+             assert self.status is None, "Core run exited while active"
+ 
++    def review_fixture_hooks(self):
++        """Use the normal native browser for only this fixture's four commands."""
++        before = http_count()
++        mark = 0
++
++        def output():
++            raw = self.transcript[mark:]
++            raw = re.sub(rb"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", b"", raw)
++            return re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", raw)
++
++        self.wait(lambda: b"?forshortcuts" in re.sub(rb"\s+", b"", output()))
++        mark = len(self.transcript)
++        os.write(self.master, b"/hooks")
++        self.wait(lambda: b"/hooks" in output())
++        os.write(self.master, b"\r")
++
++        def hooks_browser():
++            compact = re.sub(rb"\s+", b"", output()).lower()
++            assert b"failedtoparsehooksconfig" not in compact, "Native rejected fixture hooks"
++            return b"lifecyclehooksfromconfigandenabledplugins." in compact and (
++                b"trustall" in compact or b"details" in compact
++            )
++
++        self.wait(hooks_browser)
++        compact = re.sub(rb"\s+", b"", output()).lower()
++        if b"trustall" in compact:
++            assert b"4hooksneedreview" in compact, "unexpected fixture hook inventory"
++            mark = len(self.transcript)
++            os.write(self.master, b"t")
++            self.wait(lambda: b"details" in output())
++        else:
++            assert b"sessionstart22" in compact and b"sessionend22" in compact, (
++                "fixture hooks are not all active"
++            )
++        mark = len(self.transcript)
++        os.write(self.master, b"\x1b")
++        self.wait(lambda: b"?forshortcuts" in re.sub(rb"\s+", b"", output()))
++        assert http_count() == before, "hook review made a model request"
++        self.state["normal_fixture_hooks_reviewed"] = True
++
+     def probe(self):
+         return ADAPTER.probe(ProbeRequest(self.native, remaining()))
+ 
+@@ -438,6 +483,15 @@ class View:
+         }
+         assert self.state["quit_echo_observed"] and self.state["quit_enter_sent"]
+         assert self.state["exit"] == expected, self.state
++        hook_output = re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", self.transcript).lower()
++        assert not any(
++            marker in hook_output
++            for marker in (
++                b"hook failed",
++                b"hook exited with code",
++                b"codex hook registration refused",
++            )
++        ), "configured managed hook failed"
+         assert process_alive(self.owner.process) is False and process_alive(self.tui) is False
+         timer_alive = process_alive(self.timer) if self.timer is not None else False
+         if timer_alive is not False:
+@@ -676,10 +730,14 @@ try:
+     assert not any(t.path.exists() for t in (target_a, target_b, target_c))
+     checkpoint(OUT, "controller", "view_new_a")
+     a = View(target_a, "new-a")
++    a.review_fixture_hooks()
+     a.timer_start()
+     cli("check", "--target", str(target_a.path), "--json")
+     a.message("TASK011_CORE_IDLE")
+     a.wait(lambda: completed(a, ["TASK011_CORE_IDLE"]))
++    hooks = json.loads((OUT / "executed-hooks.json").read_text())
++    assert hooks.get("completed_hook_events", {}).get("SessionStart") == 0
++    report["configured_start_hook_zero_after_first_turn"] = True
+     a.message("TASK011_CORE_BUSY")
+ 
+     def busy_observed():
+diff --git a/works/tests/unit/test_codex_configuration.py b/works/tests/unit/test_codex_configuration.py
+index ba86f9b5..ed234c76 100644
+--- a/works/tests/unit/test_codex_configuration.py
++++ b/works/tests/unit/test_codex_configuration.py
+@@ -90,24 +90,28 @@ def test_unverified_invocation_is_refused(workspace):
+         hook_edit(replace(request(workspace), executable=("git-harness",)))
+ 
+ 
+-def test_real_cold_installed_hook_quoting_and_end_refusal(workspace):
++@pytest.mark.parametrize("event", ["SessionStart", "SessionEnd"])
++def test_real_cold_installed_hook_quoting_and_direct_refusal(workspace, event):
+     req = request(workspace)
+     data = json.loads(hook_edit(req).after)
+     for event, expected in (("SessionStart", 15), ("SessionEnd", 3)):
+         timeout = data["hooks"][event][0]["hooks"][0]["timeout"]
+         assert type(timeout) is int and timeout == expected
+-    command = data["hooks"]["SessionEnd"][0]["hooks"][0]["command"]
++    command = data["hooks"][event][0]["hooks"][0]["command"]
+     result = subprocess.run(
+         ["/bin/sh", "-c", command],
+-        input=b'{"hook_event_name":"SessionEnd"}',
++        input=json.dumps({"hook_event_name": event}).encode(),
+         cwd=workspace.work,
+         capture_output=True,
+         env=workspace.environment,
+     )
+     assert result.returncode == 5, result.stderr
+     assert result.stdout == b""
+-    assert b"history sync refused" in result.stderr
+-    assert b"trigger stop refused" in result.stderr
++    if event == "SessionEnd":
++        assert b"history sync refused" in result.stderr
++        assert b"trigger stop refused" in result.stderr
++    else:
++        assert b"hook registration refused" in result.stderr
+     assert not (workspace.work / ".harness").exists()
+ 
+ 
+diff --git a/works/tests/unit/test_codex_owned_launch.py b/works/tests/unit/test_codex_owned_launch.py
+index b5423470..997ecef2 100644
+--- a/works/tests/unit/test_codex_owned_launch.py
++++ b/works/tests/unit/test_codex_owned_launch.py
+@@ -1091,3 +1091,63 @@ def test_native_guard_removal_during_normal_exit_is_not_cleanup_failure(removed)
+                 captured.physical.unlink()
+             launch._cleanup_endpoint(root, alias, captured)
+             assert not root.exists() and not captured.physical.exists()
++
++
++def test_validated_helper_diagnostic_open_failure_precedes_native(workspace, monkeypatch, capsys):
++    selected = workspace.work / "selected.json"
++    target = Target(selected, workspace.work)
++    path = target.runtime_directory / "diagnostics.log"
++    path.mkdir(parents=True)
++    monkeypatch.setenv(registration.REGISTRATION, str(selected))
++    monkeypatch.setattr(launch, "run", lambda *args: pytest.fail("Native spawn"))
++    assert launch.main([str(selected), str(workspace.work), ""]) == 1
++    assert str(path) in capsys.readouterr().err
++
++
++@pytest.mark.parametrize("count", [4, 3])
++def test_existing_native_fixture_consent_handles_ansi_without_trusting_unknown_inventory(count):
++    import ast
++    import re
++
++    source = Path(__file__).parents[1] / "native/codex/controller.py"
++    tree = ast.parse(source.read_text())
++    view = next(
++        node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "View"
++    )
++    pump = next(
++        node for node in view.body if isinstance(node, ast.FunctionDef) and node.name == "pump"
++    )
++    chunk = str(count).encode() + b" hooks are new or changed. 2.Trust\x1b[5Call\x1b[1Candcontinue"
++    chunks = [chunk, b"", b""]
++    times = iter([0.0, 0.3, 0.6])
++    writes = []
++    namespace = {
++        "ProcessIdentity": ProcessIdentity,
++        "re": re,
++        "errno": __import__("errno"),
++        "time": SimpleNamespace(monotonic=lambda: next(times)),
++        "select": SimpleNamespace(select=lambda *a: ([1], [], [])),
++        "os": SimpleNamespace(
++            read=lambda *a: chunks.pop(0), write=lambda fd, value: writes.append(value)
++        ),
++    }
++    exec(compile(ast.Module(body=[pump], type_ignores=[]), str(source), "exec"), namespace)
++    state = SimpleNamespace(
++        proof=None,
++        master=1,
++        transcript=bytearray(),
++        status=0,
++        trust_seen=None,
++        trust_selected=None,
++        trust_confirmed=False,
++        state={},
++    )
++    if count != 4:
++        with pytest.raises(AssertionError, match="inventory"):
++            namespace["pump"](state)
++        assert not writes
++    else:
++        for _ in range(3):
++            namespace["pump"](state)
++        assert writes == [b"2", b"\r"]
++        assert state.state["normal_fixture_startup_hook_consent"] is True
+diff --git a/works/tests/unit/test_codex_registration.py b/works/tests/unit/test_codex_registration.py
+index 6005839e..61efce20 100644
+--- a/works/tests/unit/test_codex_registration.py
++++ b/works/tests/unit/test_codex_registration.py
+@@ -566,3 +566,137 @@ def test_start_callback_handoff_rechecks_previous_adapter(
+         assert error.value.exit_code == (5 if previous_available is None else 6)
+         assert target.path.read_bytes() == before
+     assert len(calls) >= 1
++
++
++@pytest.fixture
++def owned_hook(workspace, monkeypatch):
++    import sys
++
++    from git_harness.invocation import COMMAND_MARKER
++    from git_harness.processes import ProcessIdentity
++
++    target = workspace.work / "selected.json"
++    environment = {**workspace.environment, bridge.REGISTRATION: str(target)}
++    for key, value in environment.items():
++        monkeypatch.setenv(key, value)
++    executable = workspace.work / "synthetic-native"
++    executable.write_text("not an executable; no Native invocation")
++    native = SimpleNamespace(ppid=lambda: 12346)
++    helper = object()
++    script = (
++        COMMAND_MARKER + "\nfrom git_harness.harnesses.codex.launch import main\n"
++        "raise SystemExit(main(sys.argv[4:]))\n"
++    )
++    helper_args = (
++        sys.executable,
++        "-I",
++        "-B",
++        "-c",
++        script,
++        "binding-already-checked",
++        "unused-origin",
++        "unused-digest",
++        str(target),
++        str(workspace.work),
++        "",
++    )
++    facts = [
++        ProcessIdentity(12345, 1.0),
++        os.getuid(),
++        executable,
++        (str(executable), "app-server", "--listen", "unix:///tmp/synthetic-control.sock"),
++        workspace.work,
++        environment,
++    ]
++    helper_facts = [
++        ProcessIdentity(12346, 2.0),
++        os.getuid(),
++        Path(sys.executable),
++        helper_args,
++        workspace.work,
++        environment,
++    ]
++    monkeypatch.setattr(bridge, "_parent", lambda: native)
++    monkeypatch.setattr(
++        bridge, "_snapshot", lambda process: tuple(facts if process is native else helper_facts)
++    )
++    monkeypatch.setattr(bridge.psutil, "Process", lambda pid: helper)
++    monkeypatch.setattr(bridge, "process_alive", lambda identity: True)
++    monkeypatch.setattr(
++        bridge, "register_start", lambda *args: pytest.fail("owned callback registered")
++    )
++    return SimpleNamespace(target=target, facts=facts, helper=helper_facts, environment=environment)
++
++
++@pytest.mark.parametrize("remote", [False, True])
++@pytest.mark.parametrize("event", ["SessionStart", "SessionEnd"])
++def test_owned_callbacks_acknowledge_without_reading_or_changing_current_state(
++    owned_hook, workspace, monkeypatch, capsys, remote, event
++):
++    import io
++
++    case = owned_hook
++    if remote:
++        case.facts[3] = (
++            str(case.facts[2]),
++            "--remote",
++            "unix:///tmp/synthetic-control.sock",
++            "resume",
++            "10000000-0000-4000-8000-000000000001",
++        )
++    # Arbitrary prior descriptor is not parsed to borrow an owner or callback receipt.
++    case.target.write_bytes(b"previous descriptor must remain untouched")
++    monkeypatch.setattr(
++        "git_harness.invocation.installed_invocation", lambda: pytest.fail("rehash")
++    )
++    payload = {
++        "hook_event_name": event,
++        "session_id": "10000000-0000-4000-8000-000000000001",
++        "cwd": str(workspace.work),
++    }
++    for _ in range(2):
++        monkeypatch.setattr(
++            bridge.sys, "stdin", io.TextIOWrapper(io.BytesIO(json.dumps(payload).encode()))
++        )
++        assert bridge.main() == 0
++    assert case.target.read_bytes() == b"previous descriptor must remain untouched"
++    assert not list(workspace.work.rglob("diagnostics.log"))
++    assert capsys.readouterr() == ("", "")
++
++
++@pytest.mark.parametrize(
++    "change", ["native-argv", "helper-dispatch", "helper-target", "home", "birth", "payload-cwd"]
++)
++def test_owned_callback_unrecognized_context_still_refuses(
++    owned_hook, workspace, monkeypatch, capsys, change
++):
++    import io
++
++    case = owned_hook
++    payload = {
++        "hook_event_name": "SessionStart",
++        "session_id": "10000000-0000-4000-8000-000000000001",
++        "cwd": str(workspace.work),
++    }
++    if change == "native-argv":
++        case.facts[3] += ("unknown",)
++    elif change == "helper-dispatch":
++        case.helper[3] = (*case.helper[3][:4], "unrelated Python", *case.helper[3][5:])
++    elif change == "helper-target":
++        case.helper[3] = (
++            *case.helper[3][:-3],
++            str(workspace.work / "other.json"),
++            *case.helper[3][-2:],
++        )
++    elif change == "home":
++        case.helper[5] = {**case.environment, "CODEX_HOME": str(workspace.work / "other-home")}
++    elif change == "birth":
++        monkeypatch.setattr(bridge, "process_alive", lambda identity: None)
++    else:
++        payload["cwd"] = "relative"
++    monkeypatch.setattr(
++        bridge.sys, "stdin", io.TextIOWrapper(io.BytesIO(json.dumps(payload).encode()))
++    )
++    assert bridge.main() == 5
++    assert not case.target.exists()
++    assert capsys.readouterr().out == ""

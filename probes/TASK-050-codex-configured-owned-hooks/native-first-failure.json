@@ -1,0 +1,23 @@
+{
+  "native_version": "0.177.4",
+  "native_binary_sha256": "8258eb0e4ebc1e36afd199f9f043b3b7c81fd3bbd164f497838d5a3c0566c8a5",
+  "result": "failed",
+  "seconds": 4.23,
+  "last_assertion": "missing observed SessionStart exit after first turn",
+  "completed_hook_events": null,
+  "provider_requests": 2,
+  "provider_rejections": [],
+  "forced_cleanup": true,
+  "remaining_known_native": [],
+  "installed_hook_observer_present_in_saved_config": true,
+  "observer_python_syntax_valid": true,
+  "fixture_features_hooks": true,
+  "fixture_explicit_hook_trust_configured": false,
+  "private_tty_hook_failure_markers_present": false,
+  "official_contract": "Nonmanaged new/changed hooks are skipped until reviewed and trusted for the exact definition.",
+  "official_documentation": "https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks",
+  "official_tag_config_source": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/core/src/config/mod.rs",
+  "interpretation": "A current trust setup gap is established. Absence of callback observations is consistent with skipped untrusted hooks; no actual callback code5 or inner exception is observed.",
+  "public_tag_tree_api": "403 rate limit; no Native source probe or owner operation performed",
+  "proposed_correction": "Existing private controller/capsule normal /hooks review/trust of known fixture commands before first turn; retain installed guard, real parent, sticky actualmain statuses and all previous Native oracles; manager review before next Native."
+}

@@ -1,0 +1,40 @@
+{
+  "version": "1.0.2",
+  "source": "https://pypi.org/simple",
+  "release_head": "17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+  "isolated_home_venv_cache": true,
+  "native_clients_invoked": false,
+  "owner_install_changed": false,
+  "checks": [
+    {
+      "check": "isolated-venv",
+      "exit": 0
+    },
+    {
+      "check": "install-from-pypi",
+      "exit": 0
+    },
+    {
+      "check": "cli-version",
+      "exit": 0
+    },
+    {
+      "check": "git-subcommand-version",
+      "exit": 0
+    },
+    {
+      "check": "cli-help",
+      "exit": 0
+    },
+    {
+      "check": "cli-prime",
+      "exit": 0
+    },
+    {
+      "check": "installed-package-origin-and-version",
+      "exit": 0
+    }
+  ],
+  "temporary_environment_removed": true,
+  "result": "passed"
+}

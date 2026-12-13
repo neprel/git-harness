@@ -1,0 +1,124 @@
+{
+  "verdict": "PUBLISHED AND FILE BYTES VERIFIED",
+  "run_id": 49076221743,
+  "head": "17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+  "tag": "v1.0.2",
+  "event": "push",
+  "conclusion": "success",
+  "jobs": {
+    "identity": "success",
+    "build": "success",
+    "publish": "success"
+  },
+  "identity_actual_output": {
+    "ci_run_id": 49072216355,
+    "ci_run_attempt": 1,
+    "commit": "17ad76368c5a0460e7fd9a6dab6a4101214813c1",
+    "version": "1.0.2",
+    "mode": "tag-release"
+  },
+  "latest_ci_current_attempt_confirmed": true,
+  "owner_repository_environment_tag_guards_independent_readonly_check": "PASS via existing verify_owner_guards on retained actual API records",
+  "distribution_actual_output": {
+    "artifacts": [
+      "git_harness-1.0.2-py3-none-any.whl",
+      "git_harness-1.0.2.tar.gz"
+    ],
+    "checks": 29,
+    "result": "passed"
+  },
+  "pypi_files": [
+    {
+      "filename": "git_harness-1.0.2-py3-none-any.whl",
+      "size": 325657,
+      "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868",
+      "url": "https://files.pythonhosted.org/packages/98/60/0c6ce5426f8399e016037d99d8d23160c545daaa15431c8d74190497f30d/git_harness-1.0.2-py3-none-any.whl",
+      "provenance_url": "https://pypi.org/integrity/git-harness/1.0.2/git_harness-1.0.2-py3-none-any.whl/provenance",
+      "publisher": {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "neprel/git-harness",
+        "workflow": "release.yml"
+      },
+      "statement": {
+        "_type": "https://in-toto.io/Statement/v1",
+        "subject": [
+          {
+            "name": "git_harness-1.0.2-py3-none-any.whl",
+            "digest": {
+              "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868"
+            }
+          }
+        ],
+        "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+        "predicate": null
+      },
+      "certificate_expected_exact_workflow_tag_commit_run": true,
+      "transparency_entries_present": true,
+      "cryptographic_chain_signature_transparency_proof_independently_validated": false,
+      "same_tag_build_and_reviewed_manual_build": true,
+      "source_metadata_resources_qualification": "byte-identical to manual build independently inspected metadata/version1.0.2 and all112 runtime files/resources"
+    },
+    {
+      "filename": "git_harness-1.0.2.tar.gz",
+      "size": 336300,
+      "sha256": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e",
+      "url": "https://files.pythonhosted.org/packages/87/02/3d164b27f2cb83c2f4d7894d1a6fab13853597419e6f20b19133370f5da3/git_harness-1.0.2.tar.gz",
+      "provenance_url": "https://pypi.org/integrity/git-harness/1.0.2/git_harness-1.0.2.tar.gz/provenance",
+      "publisher": {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "neprel/git-harness",
+        "workflow": "release.yml"
+      },
+      "statement": {
+        "_type": "https://in-toto.io/Statement/v1",
+        "subject": [
+          {
+            "name": "git_harness-1.0.2.tar.gz",
+            "digest": {
+              "sha256": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e"
+            }
+          }
+        ],
+        "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+        "predicate": null
+      },
+      "certificate_expected_exact_workflow_tag_commit_run": true,
+      "transparency_entries_present": true,
+      "cryptographic_chain_signature_transparency_proof_independently_validated": false,
+      "same_tag_build_and_reviewed_manual_build": true,
+      "source_metadata_resources_qualification": "byte-identical to manual build independently inspected metadata/version1.0.2 and all112 runtime files/resources"
+    }
+  ],
+  "publish_log_facts": [
+    "2026-12-13T06:22:35.5963569Z   attestations: true",
+    "2026-12-13T06:22:35.7129050Z   attestations: true",
+    "2026-12-13T06:22:35.7827043Z ##[command]/usr/bin/docker run --name ghcriopypaghactionpypipublish7245906fb61fa33a13554f9d5fb856fe61758086_3ef477 --label 27c371 --workdir /github/workspace --rm -e \"INPUT_USER\" -e \"INPUT_PASSWORD\" -e \"INPUT_REPOSITORY-URL\" -e \"INPUT_PACKAGES-DIR\" -e \"INPUT_VERIFY-METADATA\" -e \"INPUT_SKIP-EXISTING\" -e \"INPUT_VERBOSE\" -e \"INPUT_PRINT-HASH\" -e \"INPUT_ATTESTATIONS\" -e \"HOME\" -e \"GITHUB_JOB\" -e \"GITHUB_REF\" -e \"GITHUB_SHA\" -e \"GITHUB_REPOSITORY\" -e \"GITHUB_REPOSITORY_OWNER\" -e \"GITHUB_REPOSITORY_OWNER_ID\" -e \"GITHUB_RUN_ID\" -e \"GITHUB_RUN_NUMBER\" -e \"GITHUB_RETENTION_DAYS\" -e \"GITHUB_RUN_ATTEMPT\" -e \"GITHUB_ACTOR_ID\" -e \"GITHUB_ACTOR\" -e \"GITHUB_WORKFLOW\" -e \"GITHUB_HEAD_REF\" -e \"GITHUB_BASE_REF\" -e \"GITHUB_EVENT_NAME\" -e \"GITHUB_SERVER_URL\" -e \"GITHUB_API_URL\" -e \"GITHUB_GRAPHQL_URL\" -e \"GITHUB_REF_NAME\" -e \"GITHUB_REF_PROTECTED\" -e \"GITHUB_REF_TYPE\" -e \"GITHUB_WORKFLOW_REF\" -e \"GITHUB_WORKFLOW_SHA\" -e \"GITHUB_REPOSITORY_ID\" -e \"GITHUB_TRIGGERING_ACTOR\" -e \"GITHUB_WORKSPACE\" -e \"GITHUB_ACTION\" -e \"GITHUB_EVENT_PATH\" -e \"GITHUB_ACTION_REPOSITORY\" -e \"GITHUB_ACTION_REF\" -e \"GITHUB_PATH\" -e \"GITHUB_ENV\" -e \"GITHUB_STEP_SUMMARY\" -e \"GITHUB_STATE\" -e \"GITHUB_OUTPUT\" -e \"GITHUB_ARTIFACTS\" -e \"GITHUB_ARTIFACTS_LIST\" -e \"GITHUB_ACTION_PATH\" -e \"RUNNER_OS\" -e \"RUNNER_ARCH\" -e \"RUNNER_NAME\" -e \"RUNNER_ENVIRONMENT\" -e \"RUNNER_TOOL_CACHE\" -e \"RUNNER_TEMP\" -e \"RUNNER_WORKSPACE\" -e \"ACTIONS_RUNTIME_URL\" -e \"ACTIONS_RUNTIME_TOKEN\" -e \"ACTIONS_CACHE_URL\" -e \"ACTIONS_ID_TOKEN_REQUEST_URL\" -e \"ACTIONS_ID_TOKEN_REQUEST_TOKEN\" -e \"ACTIONS_RESULTS_URL\" -e \"ACTIONS_CACHE_MODE\" -e \"ACTIONS_ORCHESTRATION_ID\" -e GITHUB_ACTIONS=true -e CI=true -v \"/var/run/docker.sock\":\"/var/run/docker.sock\" -v \"/home/runner/work/_temp\":\"/github/runner_temp\" -v \"/home/runner/work/_temp/_github_home\":\"/github/home\" -v \"/home/runner/work/_temp/_github_workflow\":\"/github/workflow\" -v \"/home/runner/work/_temp/_runner_file_commands\":\"/github/file_commands\" -v \"/home/runner/work/git-harness/git-harness\":\"/github/workspace\" ghcr.io/pypa/gh-action-pypi-publish:7245906fb61fa33a13554f9d5fb856fe61758086",
+    "2026-12-13T06:22:42.6082109Z ##[notice]Generating and uploading digital attestations",
+    "2026-12-13T06:22:43.9541839Z DSSE PAE: b'DSSEv1 28 application/vnd.in-toto+json 259 {\"_type\":\"https://in-toto.io/Statement/v1\",\"subject\":[{\"name\":\"git_harness-1.0.2.tar.gz\",\"digest\":{\"sha256\":\"ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e\"}}],\"predicateType\":\"https://docs.pypi.org/attestations/publish/v1\",\"predicate\":null}'",
+    "2026-12-13T06:22:44.3942411Z DSSE PAE: b'DSSEv1 28 application/vnd.in-toto+json 269 {\"_type\":\"https://in-toto.io/Statement/v1\",\"subject\":[{\"name\":\"git_harness-1.0.2-py3-none-any.whl\",\"digest\":{\"sha256\":\"8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868\"}}],\"predicateType\":\"https://docs.pypi.org/attestations/publish/v1\",\"predicate\":null}'",
+    "2026-12-13T06:22:44.7822261Z /github/workspace/dist/git_harness-1.0.2.tar.gz.publish.attestation",
+    "2026-12-13T06:22:44.7827130Z /github/workspace/dist/git_harness-1.0.2-py3-none-any.whl.publish.attestation",
+    "2026-12-13T06:22:45.3891623Z Uploading distributions to https://upload.pypi.org/legacy/"
+  ],
+  "source": {
+    "manifest": "272dba2918c70543ee43413c967caa18a31704edb74501bad94689377885737d",
+    "all440_git_disk_match": true,
+    "tag_target_match": true,
+    "root_license_index_preserved": true,
+    "manual18_evidence_hashes_unchanged": true
+  },
+  "limits": "PyPI HTTPS publisher/subject/certificate identity and transparency entry presence checked; no independent Sigstore trust-chain/signature/transparency-proof validation. Manager isolated published-install receipt inspected; no repeat installation or tag/publish/settings/owner action by reviewer.",
+  "manager_published_install": {
+    "evidence": "published-install-verification.json",
+    "receipt_sha256": "7945bed41080b205b64b13e211828a5c12b00fca08ef10774f425e8af90404e8",
+    "checks": 7,
+    "all_exit_zero": true,
+    "isolated": true,
+    "temporary_removed": true,
+    "native_clients_invoked": false,
+    "owner_install_changed": false,
+    "review_scope": "inspected manager structured receipt; no independent installation rerun"
+  }
+}

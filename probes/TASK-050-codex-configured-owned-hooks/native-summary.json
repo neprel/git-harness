@@ -1,0 +1,60 @@
+{
+  "result": "passed",
+  "tests": 1,
+  "seconds": 34.58,
+  "client": {
+    "version": "0.177.4",
+    "sha256": "8258eb0e4ebc1e36afd199f9f043b3b7c81fd3bbd164f497838d5a3c0566c8a5",
+    "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881"
+  },
+  "provider_requests": 8,
+  "provider_rejections": [],
+  "completed_hook_events": {
+    "SessionStart": 0,
+    "SessionEnd": 0
+  },
+  "configured_start_hook_zero_after_first_turn": true,
+  "views": [
+    {
+      "name": "new-a",
+      "exit": 0
+    },
+    {
+      "name": "new-b-failed-sync",
+      "exit": 0
+    },
+    {
+      "name": "reopen-zero-turn-b",
+      "exit": 5
+    },
+    {
+      "name": "resume-a",
+      "exit": 0
+    },
+    {
+      "name": "imported-c",
+      "exit": 0
+    }
+  ],
+  "normal_startup_hook_consent": true,
+  "normal_hooks_browser_review": true,
+  "forced_cleanup": [],
+  "remaining_known_native": [],
+  "zero_turn_same_target_reopen": {
+    "source_absent": false,
+    "fresh_sid": false,
+    "new_owner": true,
+    "same_registration": true,
+    "no_inference": true,
+    "warning_recorded": false
+  },
+  "selective_configuration_preserved": true,
+  "hooks_observer": "actual main() return, installed guard/exec parent preserved, sticky safe event exits, existing evidence file only",
+  "platform": "linux",
+  "architecture": "aarch64",
+  "node": {
+    "version": "22.19.0",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  }
+}
