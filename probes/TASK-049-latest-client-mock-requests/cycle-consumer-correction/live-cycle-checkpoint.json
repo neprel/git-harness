@@ -1,0 +1,15 @@
+{
+  "observation_source": "tool output during actual run, not original artifact copy",
+  "checkpoint": {
+    "result": "incomplete",
+    "case": "shared-cycle",
+    "phase": "registration-wait",
+    "counts": {
+      "phase_index": 5,
+      "completed_phases": 5,
+      "main_requests": 4,
+      "auxiliary_requests": 0,
+      "provider_rejections": 0
+    }
+  }
+}

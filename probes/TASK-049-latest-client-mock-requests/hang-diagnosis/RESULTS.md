@@ -1,0 +1,9 @@
+# CI490177 liveness diagnosis
+
+Developer/1, read-only source at05fe8/440d165. Root cause remains unproved. No product fix, timeout increase or CI rerun is justified by this evidence.
+
+Official Linux Codex1P30.76s and Claude3P84.40s completed. The retained OpenCode family/controller-return marker is a last exported checkpoint, not an exact last executed case. A faithful local runner/full-four OpenCode reproduction completed4P48.65s. During its later send case, live parent SIGUSR1 stack showed Processes.capture waiting for strace, whose live child was send_controller.py, while the public report still held family/controller-return. Therefore the official small JSON cannot establish the cancellation-time process or operation.
+
+Earlier private current-source Docker checks: Codex1P30.17s, five views, eight requests, zero rejections or forced cleanup; OpenCode family1P10.46s. These are local diagnostics, not replacements for hosted qualification. The full OpenCode run reused original runner, resource limits, capabilities/host mappings/report mount, Node, network-none and audit. All112 installed package bytes match prepared1.0.2 wheel. Codex/Node binary hashes match hosted ARM; hosted OpenCode ARM functional pin was not exported. The x86_64 foundation report cannot prove it. Host kernel/architecture and image identity differ. Private signal handlers/checkpoints are a documented diagnostic delta.
+
+macOS completed all five adapter cohorts then entered shared cycle; no finer retained phase exists. Reviewer handles that source branch. No raw private native homes, bodies, transcripts or traces are included here. Original hosted evidence unchanged. Three owned diagnostic containers exited0 and are stopped. Product source/index/CI/release/owner configuration untouched; root LICENSE preserved. No further repetitions performed.

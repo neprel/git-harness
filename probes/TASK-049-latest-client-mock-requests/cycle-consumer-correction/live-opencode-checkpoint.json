@@ -1,0 +1,8 @@
+{
+  "observation_source": "tool output during actual run, not original artifact copy",
+  "checkpoint": {
+    "result": "incomplete",
+    "case": "opencode-cases",
+    "phase": "startup"
+  }
+}

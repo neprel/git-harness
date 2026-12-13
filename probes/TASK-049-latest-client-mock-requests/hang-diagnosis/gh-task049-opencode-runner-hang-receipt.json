@@ -1,0 +1,27 @@
+{
+  "container": "gh-task049-opencode-runner-hang",
+  "image_id": "sha256:9856721c7f47807f1941086d66528d9eff2355a6071d7c7e262aa78cf0ea55b1",
+  "state": {
+    "Status": "exited",
+    "ExitCode": 0,
+    "StartedAt": "2026-12-13T03:50:54.706366015Z",
+    "FinishedAt": "2026-12-13T03:51:43.985920035Z"
+  },
+  "isolation": {
+    "NetworkMode": "none",
+    "NanoCpus": 2000000000,
+    "Memory": 2147483648,
+    "PidsLimit": 256,
+    "CapDrop": [
+      "ALL"
+    ],
+    "CapAdd": [
+      "CAP_NET_BIND_SERVICE",
+      "CAP_SYS_PTRACE"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges"
+    ]
+  },
+  "result_tail": "{\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 101, \"ipv6\": 101, \"dns\": 101}}\n....                                                                     [100%]\n4 passed in 48.65s\n"
+}

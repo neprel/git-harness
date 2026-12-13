@@ -1,0 +1,204 @@
+{
+  "run_id": 49017760479,
+  "verdict": "BLOCKED: both Native jobs cancelled by platform six-hour maximum; incomplete cohort, no formal acceptance",
+  "bundles": 12,
+  "json_files": 18,
+  "completed_reports": 17,
+  "incomplete_reports": [
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-opencode.json",
+      "result": "incomplete",
+      "case": "opencode-family",
+      "phase": "controller-return",
+      "controller": {
+        "result": "passed",
+        "forced_tui": false,
+        "forced_server": false,
+        "tui_exit": 0,
+        "server_exit": 0
+      }
+    }
+  ],
+  "codex_actual_observations": {
+    "darwin": {
+      "source_absent": true,
+      "fresh_sid": true,
+      "new_owner": true,
+      "same_registration": true,
+      "no_inference": true,
+      "warning_recorded": true
+    },
+    "linux": {
+      "source_absent": true,
+      "fresh_sid": true,
+      "new_owner": true,
+      "same_registration": true,
+      "no_inference": true,
+      "warning_recorded": true
+    }
+  },
+  "completed_native_reports": [
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "tests": 2,
+      "pin": {
+        "version": "1.5.30",
+        "sha256": "2dcd2bae87fdf081ae931fcce9069fce545aad230b2be0ba1cc8cd62ba5bfdea",
+        "archive_sha256": "3551bf334a3f408a5bf1a208b63968e2fa5e61843d4e55d3e8180c19cc02dcb5",
+        "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.30/agy_cli_mac_x64.tar.gz",
+        "release_tag": "1.5.30",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      }
+    },
+    {
+      "platform": "darwin",
+      "client": "claude",
+      "tests": 3,
+      "pin": {
+        "version": "2.1.346",
+        "sha256": "f82a20200d901a49b42fcfba618eabcce33c6f51858f96220ab3c6634bc63fba",
+        "lock_sha256": "d1ccfd7810dee7f14366716c6f01f5e64d2b1764f70addc0f418b3746d7b786c",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      }
+    },
+    {
+      "platform": "darwin",
+      "client": "codex",
+      "tests": 1,
+      "pin": {
+        "version": "0.177.3",
+        "sha256": "c55dde71aca623ba749c57dd0ef70415d7d0f64a952ba4c247b42ccde6306a97",
+        "lock_sha256": "66aed60ac12ab0638181083476b6770fdbab71d1936c3d234fdb7b7df6168f3d",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      }
+    },
+    {
+      "platform": "darwin",
+      "client": "opencode",
+      "tests": 4,
+      "pin": {
+        "version": "2.5.1",
+        "sha256": "2597d42cb7b5397ffa2616a1ddc169574b187d5bdc4aa8319d8f257ff3afb4d8",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "package": "@opencode/cli",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      }
+    },
+    {
+      "platform": "darwin",
+      "client": "pi",
+      "tests": 1,
+      "pin": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "3d2f6a05a9a5b249335df7bb61af82567021958bea8f64b5a5b1c7f0d272ef0a",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      }
+    },
+    {
+      "platform": "linux",
+      "client": "claude",
+      "tests": 3,
+      "pin": {
+        "version": "2.1.346",
+        "sha256": "da5e5a2b886c5d1322ceaeb7f187007f7fb43bed5420e570d8de7f136d2f9efb",
+        "lock_sha256": "d1ccfd7810dee7f14366716c6f01f5e64d2b1764f70addc0f418b3746d7b786c",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      }
+    },
+    {
+      "platform": "linux",
+      "client": "codex",
+      "tests": 1,
+      "pin": {
+        "version": "0.177.3",
+        "sha256": "84ca8a7c07da3efff57c517d4e7936b73c6297d6be744c2281acebcd48de82f8",
+        "lock_sha256": "66aed60ac12ab0638181083476b6770fdbab71d1936c3d234fdb7b7df6168f3d",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      }
+    }
+  ],
+  "cycles": [],
+  "missing": [
+    "Linux OpenCode final report",
+    "Linux Pi acceptance",
+    "Linux Antigravity acceptance",
+    "Linux shared cycle",
+    "macOS shared cycle"
+  ],
+  "linux_last_phase": {
+    "case": "opencode-family",
+    "phase": "controller-return",
+    "controller_result": "passed",
+    "forced_tui": false,
+    "forced_server": false,
+    "tui_exit": 0,
+    "server_exit": 0,
+    "boundary": "checkpoint written after controller cleanup, before print/SystemExit; parent audited runner and remaining fixture assertions not proved complete",
+    "interpretation_correction": "Last retained checkpoint only; proven stale during subsequent send case in successful faithful local full4 reproduction. Active hosted case/process at cancellation unknown."
+  },
+  "macos_last_phase": {
+    "case": "shared native cycle",
+    "phase": "no narrower checkpoint exported",
+    "evidence": "five adapter reports exit0; sequential workflow then invokes cycle; no cycle JSON or diagnostics exported"
+  },
+  "root_cause": "not determined by retained logs/checkpoint; six-hour limit explains cancellation, not underlying stall",
+  "source_verification": "final-source-verification.json",
+  "no_rerun_or_source_changes": true,
+  "native_outbound_messaging": "unavailable in current exposed tools despite inbound manager/developer delivery",
+  "diagnosis_evidence": "../hang-diagnosis/RESULTS.md"
+}

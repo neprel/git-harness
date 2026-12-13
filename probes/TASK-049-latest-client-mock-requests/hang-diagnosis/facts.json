@@ -1,0 +1,39 @@
+{
+  "source_head": "05fe8b7210baa4a8f631549b88bd2e391c1268a1",
+  "source_manifest": "d165cf98606af7d6b67a23ac1c0415718804c06c3cd0d1600f7590dde5fb4c50",
+  "installed_package_files_compared": 112,
+  "package_mismatches": [],
+  "compared_wheel_sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868",
+  "hosted_codex_node_exact_pin_match": true,
+  "hosted_linux_arm_opencode_pin": "not retained in incomplete functional report; x86_64 foundation is not equivalent",
+  "diagnostic_changes": [
+    "private copies only: Linux Codex checkpoint enabled",
+    "SIGUSR1 faulthandler for private pytest/runner and Codex/OpenCode-family controllers"
+  ],
+  "live_parent_stack": [
+    "subprocess.py:_try_wait",
+    "subprocess.py:_wait",
+    "subprocess.py:wait",
+    "workspace.py:81:capture",
+    "native_isolation.py:285:_run_traced",
+    "native_isolation.py:373:run_audited_client",
+    "test_opencode.py:124:_exercise",
+    "test_opencode.py:187:test_send_queue_and_retirement"
+  ],
+  "live_process_chain": [
+    "pytest/runner PID11",
+    "strace PID549",
+    "send_controller.py PID552",
+    "OpenCode server558/TUI566"
+  ],
+  "concurrent_public_checkpoint": {
+    "case": "opencode-family",
+    "phase": "controller-return",
+    "controller_result": "passed"
+  },
+  "interpretation": "Family checkpoint is stale while subsequent send case runs; does not identify current blocked case or operation. Observed wait is normal during local successful run.",
+  "root_cause": "not established",
+  "hosted_qualification": "still blocked",
+  "no_more_runs": true,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

@@ -1,0 +1,184 @@
+[
+  {
+    "container": "gh-task049-opencode-correction",
+    "image_id": "sha256:9856721c7f47807f1941086d66528d9eff2355a6071d7c7e262aa78cf0ea55b1",
+    "state": {
+      "Status": "exited",
+      "ExitCode": 0,
+      "StartedAt": "2026-12-13T04:18:02.145444863Z",
+      "FinishedAt": "2026-12-13T04:18:51.782975987Z"
+    },
+    "resource_configuration": {
+      "NetworkMode": "none",
+      "NanoCpus": 2000000000,
+      "Memory": 2147483648,
+      "PidsLimit": 256,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        "CAP_NET_BIND_SERVICE",
+        "CAP_SYS_PTRACE"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ]
+    },
+    "safe_case_start_provenance": {
+      "client": "opencode",
+      "suite": "acceptance",
+      "platform": "linux",
+      "architecture": "aarch64",
+      "clients": {
+        "opencode": {
+          "version": "2.5.1",
+          "sha256": "4b96d3cd2390ee0479eb9214510a3885b144f7d61f25cbfe913afa12bb58efd3",
+          "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+          "platform": "linux",
+          "architecture": "aarch64"
+        }
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      }
+    },
+    "result_lines": [
+      "....                                                                     [100%]",
+      "4 passed in 48.97s"
+    ],
+    "diagnostics_text_excluded": false
+  },
+  {
+    "container": "gh-task049-cycle-correction",
+    "image_id": "sha256:9856721c7f47807f1941086d66528d9eff2355a6071d7c7e262aa78cf0ea55b1",
+    "state": {
+      "Status": "exited",
+      "ExitCode": 0,
+      "StartedAt": "2026-12-13T04:19:44.686210863Z",
+      "FinishedAt": "2026-12-13T04:20:32.547861104Z"
+    },
+    "resource_configuration": {
+      "NetworkMode": "none",
+      "NanoCpus": 2000000000,
+      "Memory": 2147483648,
+      "PidsLimit": 256,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        "CAP_NET_BIND_SERVICE",
+        "CAP_SYS_PTRACE"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ]
+    },
+    "safe_case_start_provenance": {
+      "client": "codex",
+      "suite": "cycle",
+      "platform": "linux",
+      "architecture": "aarch64",
+      "clients": {
+        "codex": {
+          "version": "0.177.3",
+          "sha256": "84ca8a7c07da3efff57c517d4e7936b73c6297d6be744c2281acebcd48de82f8",
+          "lock_sha256": "66aed60ac12ab0638181083476b6770fdbab71d1936c3d234fdb7b7df6168f3d",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "claude": {
+          "version": "2.1.346",
+          "sha256": "da5e5a2b886c5d1322ceaeb7f187007f7fb43bed5420e570d8de7f136d2f9efb",
+          "lock_sha256": "d1ccfd7810dee7f14366716c6f01f5e64d2b1764f70addc0f418b3746d7b786c",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "opencode": {
+          "version": "2.5.1",
+          "sha256": "4b96d3cd2390ee0479eb9214510a3885b144f7d61f25cbfe913afa12bb58efd3",
+          "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "pi": {
+          "version": "1.10.0",
+          "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+          "lock_sha256": "3d2f6a05a9a5b249335df7bb61af82567021958bea8f64b5a5b1c7f0d272ef0a",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "antigravity": {
+          "version": "1.5.30",
+          "sha256": "6c4c301c7aaf7387d9dfd79fdee3a6807b7a65834e99b9652be7162e063c29df",
+          "archive_sha256": "7e03cd5ba796e4ee2c961e3085a1fe6561e7bb554e5f27f4c7535171c33ed192",
+          "release_tag": "1.5.30",
+          "platform": "linux",
+          "architecture": "aarch64"
+        }
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      }
+    },
+    "result_lines": [
+      ".                                                                        [100%]",
+      "1 passed in 47.23s"
+    ],
+    "diagnostics_text_excluded": true
+  },
+  {
+    "container": "gh-task049-opencode-correction-final",
+    "image_id": "sha256:9856721c7f47807f1941086d66528d9eff2355a6071d7c7e262aa78cf0ea55b1",
+    "state": {
+      "Status": "exited",
+      "ExitCode": 0,
+      "StartedAt": "2026-12-13T04:21:02.596269609Z",
+      "FinishedAt": "2026-12-13T04:21:51.64490765Z"
+    },
+    "resource_configuration": {
+      "NetworkMode": "none",
+      "NanoCpus": 2000000000,
+      "Memory": 2147483648,
+      "PidsLimit": 256,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        "CAP_NET_BIND_SERVICE",
+        "CAP_SYS_PTRACE"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ]
+    },
+    "safe_case_start_provenance": {
+      "client": "opencode",
+      "suite": "acceptance",
+      "platform": "linux",
+      "architecture": "aarch64",
+      "clients": {
+        "opencode": {
+          "version": "2.5.1",
+          "sha256": "4b96d3cd2390ee0479eb9214510a3885b144f7d61f25cbfe913afa12bb58efd3",
+          "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+          "platform": "linux",
+          "architecture": "aarch64"
+        }
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      }
+    },
+    "result_lines": [
+      "....                                                                     [100%]",
+      "4 passed in 48.43s"
+    ],
+    "diagnostics_text_excluded": false
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "CYCLE-PROPOSAL.md": "d06affc2c9bf11247363efd2bee8f7edc580ac5bd56d75990461ed47453ff1f3",
+  "NEXT-CORRECTION-PROPOSAL.md": "da79f965f639767f6d06901e478022c5359fa3bf9b662051e736ceb6e618d378",
+  "RESULTS.md": "905b05ef0f1597299a6830cfc7707199c9541a8d5cb8c4beccc910a5ab78d345",
+  "cycle-consumer-controls.json": "cc8219ce6d15831057c2aabdb6f7bde21cc6f5b8e06f15d2820daa95178f5c59",
+  "cycle-local-report.json": "f0d03b188374be78c7c0ff51bf0d2a67981ed64a1dc42f7ffec45f7779818820",
+  "cycle-receipt.json": "d2c412cd6d6de623314d3385d791d91bf62aa5a8dd6a778a5beace7bdf3c45de",
+  "facts.json": "7e8cba69349f308880ccfa097213c304ef56f05e05680210bc3fbeecb3278210",
+  "gh-task049-codex-hang-receipt.json": "92b277be2dc824a13b84521c25431fd3388347804a19d29d2678f2f61ea11189",
+  "gh-task049-opencode-hang-receipt.json": "d32f1a36fdc6b2dd2f2bd0d4afeaece9fdce8a8e32a04b848fa7178ee2a9d7d9",
+  "gh-task049-opencode-runner-hang-receipt.json": "6a4c941be8e51360450b51a4c4cca9346844946c7151da717f9d5d6875077d48",
+  "next-correction-source-list.json": "aabf2407574acc173af23b79326ee899c5c5a56d7033fda3486d80028cc95d55",
+  "opencode-local-report.json": "2be7b8003e29c11932348f633801c51cd06d5c9207abfc1f4253b313fafd66f1"
+}

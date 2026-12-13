@@ -1,0 +1,26 @@
+{
+  "container": "gh-task049-codex-hang",
+  "image_id": "sha256:9856721c7f47807f1941086d66528d9eff2355a6071d7c7e262aa78cf0ea55b1",
+  "state": {
+    "Status": "exited",
+    "ExitCode": 0,
+    "StartedAt": "2026-12-13T03:47:36.711421814Z",
+    "FinishedAt": "2026-12-13T03:48:07.603305046Z"
+  },
+  "isolation": {
+    "NetworkMode": "none",
+    "NanoCpus": 2000000000,
+    "Memory": 2147483648,
+    "PidsLimit": 256,
+    "CapDrop": [
+      "ALL"
+    ],
+    "CapAdd": [
+      "CAP_SYS_PTRACE"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges"
+    ]
+  },
+  "result_tail": ".                                                                        [100%]\n1 passed in 30.17s\n"
+}

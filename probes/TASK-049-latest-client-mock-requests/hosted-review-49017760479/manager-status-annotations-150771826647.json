@@ -1,0 +1,50 @@
+[
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/neprel/git-harness/blob/05fe8b7210baa4a8f631549b88bd2e391c1268a1/.github",
+    "start_line": 1,
+    "start_column": null,
+    "end_line": 1,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "",
+    "message": "The job has exceeded the maximum execution time of 6h0m0s",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/neprel/git-harness/blob/05fe8b7210baa4a8f631549b88bd2e391c1268a1/.github",
+    "start_line": 35,
+    "start_column": null,
+    "end_line": 35,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "",
+    "message": "The operation was canceled.",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/neprel/git-harness/blob/05fe8b7210baa4a8f631549b88bd2e391c1268a1/.github",
+    "start_line": 97,
+    "start_column": null,
+    "end_line": 97,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "",
+    "message": "These files were overwritten during the `brew link` step:",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/neprel/git-harness/blob/05fe8b7210baa4a8f631549b88bd2e391c1268a1/.github",
+    "start_line": 18,
+    "start_column": null,
+    "end_line": 18,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "",
+    "message": "You are using macOS on Intel x86_64.\nWe do not provide support for this platform (as-of September 2026, announced August 2025).\n\nApple have dropped Intel x86_64 support in macOS Golden Gate (27).\nGitHub Actions are dropping macOS Intel x86_64 runners in 2027.\nHomebrew is a non-profit project run entirely by volunteers, not employees.\nIf the biggest companies in the world cannot support macOS Intel x86_64\nany longer, sadly neither can we.\n\nHomebrew no longer builds bottles for this configuration.\nConsider MacPorts, which provides binary packages for this macOS version:\n  https://www.macports.org",
+    "raw_details": ""
+  }
+]

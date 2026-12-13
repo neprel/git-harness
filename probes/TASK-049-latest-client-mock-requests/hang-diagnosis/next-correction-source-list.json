@@ -1,0 +1,37 @@
+{
+  "base_head": "05fe8b7210baa4a8f631549b88bd2e391c1268a1",
+  "compatibility": [
+    "works/tests/native/claude/capsule.py",
+    "works/tests/native/cycle_protocol.py",
+    "works/tests/native/cycle_provider.py",
+    "works/tests/unit/test_cycle_protocol.py"
+  ],
+  "checkpoint_reporting": [
+    "works/scripts/run_native.py",
+    "works/tests/native/test_opencode.py",
+    "works/tests/native/opencode/family_controller.py",
+    "works/tests/native/opencode/cases_controller.py",
+    "works/tests/native/opencode/send_controller.py",
+    "works/tests/native/opencode/cold_controller.py",
+    "works/tests/native/test_cross_harness_cycle.py",
+    "works/tests/native/cycle_controller.py",
+    "works/tests/native/cycle_provider.py",
+    "works/tests/unit/test_native_incomplete_report.py"
+  ],
+  "union": [
+    "works/scripts/run_native.py",
+    "works/tests/native/claude/capsule.py",
+    "works/tests/native/cycle_controller.py",
+    "works/tests/native/cycle_protocol.py",
+    "works/tests/native/cycle_provider.py",
+    "works/tests/native/opencode/cases_controller.py",
+    "works/tests/native/opencode/cold_controller.py",
+    "works/tests/native/opencode/family_controller.py",
+    "works/tests/native/opencode/send_controller.py",
+    "works/tests/native/test_cross_harness_cycle.py",
+    "works/tests/native/test_opencode.py",
+    "works/tests/unit/test_cycle_protocol.py",
+    "works/tests/unit/test_native_incomplete_report.py"
+  ],
+  "source_edited": false
+}

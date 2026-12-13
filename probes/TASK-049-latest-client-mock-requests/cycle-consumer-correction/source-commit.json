@@ -1,0 +1,25 @@
+{
+  "commit": "a1fa1a7433e75fe666ac0f5c6d3168d0d0517a02",
+  "parent": "05fe8b7210baa4a8f631549b88bd2e391c1268a1",
+  "paths": [
+    "works/scripts/run_native.py",
+    "works/tests/native/claude/capsule.py",
+    "works/tests/native/cycle_controller.py",
+    "works/tests/native/cycle_protocol.py",
+    "works/tests/native/cycle_provider.py",
+    "works/tests/native/opencode/cases_controller.py",
+    "works/tests/native/opencode/cold_controller.py",
+    "works/tests/native/opencode/family_controller.py",
+    "works/tests/native/opencode/send_controller.py",
+    "works/tests/native/test_cross_harness_cycle.py",
+    "works/tests/native/test_opencode.py",
+    "works/tests/unit/test_cycle_protocol.py",
+    "works/tests/unit/test_native_incomplete_report.py"
+  ],
+  "all440_git_and_disk_match": true,
+  "manifest": "272dba2918c70543ee43413c967caa18a31704edb74501bad94689377885737d",
+  "index_empty": true,
+  "root_license_preserved": true,
+  "release_workflow_preserved": true,
+  "source_only_window_complete": true
+}

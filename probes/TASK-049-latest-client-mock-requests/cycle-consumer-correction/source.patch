@@ -1,0 +1,1246 @@
+diff --git a/works/scripts/run_native.py b/works/scripts/run_native.py
+index 42e8a17d..5adb5d64 100644
+--- a/works/scripts/run_native.py
++++ b/works/scripts/run_native.py
+@@ -99,7 +99,7 @@ def cycle_diagnostics(directory):
+         return {"status": "unavailable"}
+ 
+ 
+-def write_incomplete_report(path, case, phase, *, controller=None):
++def write_incomplete_report(path, case, phase, *, controller=None, counts=None):
+     """Last observed stage only; this is never a test result or a cause."""
+     phases = {
+         "antigravity": {"pytest"},
+@@ -126,6 +126,53 @@ def write_incomplete_report(path, case, phase, *, controller=None):
+             "controller-return",
+         },
+     }
++    opencode_phases = {
++        "entry",
++        "controller-wait",
++        "controller-return",
++        "oracles",
++        "provider-teardown",
++        "provider-closed",
++        "workspace-teardown",
++        "configure",
++        "startup",
++        "readiness",
++        "message",
++        "reply",
++        "retirement",
++        "history-read",
++        "import",
++        "resume",
++        "cleanup-io",
++        "cleanup-server",
++        "cleanup",
++    }
++    for case_name in ("family", "cases", "send", "cold"):
++        phases.setdefault("opencode-" + case_name, set()).update(opencode_phases)
++    phases["shared-cycle"] = {
++        "pytest",
++        "entry",
++        "controller-wait",
++        "controller-return",
++        "oracles",
++        "workspace-teardown",
++        "setup",
++        "source-seed",
++        "phase-start",
++        "registration-wait",
++        "registered",
++        "input",
++        "completion-wait",
++        "checkpointed",
++        "normal-close",
++        "closed",
++        "cleanup-view",
++        "cleanup-export",
++        "provider-shutdown",
++        "provider-close",
++        "provider-join",
++        "provider-closed",
++    }
+     if path is None:
+         return
+     if (
+@@ -151,6 +198,21 @@ def write_incomplete_report(path, case, phase, *, controller=None):
+                 for key in ("tui_exit", "server_exit")
+             },
+         }
++    if type(counts) is dict:
++        limits = {
++            "phase_index": 5,
++            "completed_phases": 6,
++            "main_requests": 5,
++            "auxiliary_requests": 6,
++            "provider_rejections": 9,
++        }
++        selected = {
++            key: number
++            for key, maximum in limits.items()
++            if type(number := counts.get(key)) is int and 0 <= number <= maximum
++        }
++        if selected:
++            value["counts"] = selected
+     with suppress(OSError, ValueError, TypeError):
+         path = Path(path)
+         path.parent.mkdir(parents=True, exist_ok=True)
+@@ -414,12 +476,48 @@ def main(argv=None):
+             progress_report = (
+                 args.report.resolve()
+                 if args.report
+-                and sys.platform == "linux"
+-                and args.client in {"antigravity", "opencode"}
+-                and args.suite in {"adapter", "acceptance"}
++                and (
++                    args.suite == "cycle"
++                    or args.client == "opencode"
++                    and args.suite in {"adapter", "acceptance"}
++                    or sys.platform == "linux"
++                    and args.client == "antigravity"
++                    and args.suite in {"adapter", "acceptance"}
++                )
+                 else None
+             )
+-            write_incomplete_report(progress_report, args.client, "pytest")
++            write_incomplete_report(
++                progress_report, "shared-cycle" if args.suite == "cycle" else args.client, "pytest"
++            )
++            # Safe provenance is printed before any Native case can block.
++            with suppress(OSError, ValueError, KeyError, TypeError):
++                manifest = json.loads(args.manifest.read_text())
++                print(
++                    json.dumps(
++                        {
++                            "native_case_start": {
++                                "client": args.client,
++                                "suite": args.suite,
++                                "platform": sys.platform,
++                                "architecture": platform.machine(),
++                                "clients": {
++                                    name: {
++                                        key: record[key]
++                                        for key in CLIENT_REPORT_FIELDS
++                                        if key in record and key not in {"source", "package"}
++                                    }
++                                    for name, record in manifest["clients"].items()
++                                    if args.suite == "cycle" or name == args.client
++                                },
++                                "node": {
++                                    key: manifest["node"][key]
++                                    for key in ("version", "sha256", "archive_sha256")
++                                },
++                            }
++                        }
++                    ),
++                    flush=True,
++                )
+             with tempfile.TemporaryDirectory(prefix="native-tests-") as directory:
+                 result = pytest.main(
+                     [
+diff --git a/works/tests/native/claude/capsule.py b/works/tests/native/claude/capsule.py
+index 654a40dc..d2e97051 100644
+--- a/works/tests/native/claude/capsule.py
++++ b/works/tests/native/claude/capsule.py
+@@ -29,16 +29,16 @@ TITLE_JSON_FORMAT = {
+ }
+ 
+ 
+-def title_reply(request):
++def title_reply(request, *, title="Owned fixture"):
+     output = request.get("output_config")
+     if output is None or isinstance(output, dict) and output.get("format") is None:
+-        return "Owned fixture"
++        return title
+     if (
+         isinstance(output, dict)
+         and output.get("format") == TITLE_JSON_FORMAT
+         and output["format"]["schema"]["additionalProperties"] is False
+     ):
+-        return json.dumps({"title": "Owned fixture"})
++        return json.dumps({"title": title})
+     raise ValueError("unrecognized fixed title response format")
+ 
+ 
+diff --git a/works/tests/native/cycle_controller.py b/works/tests/native/cycle_controller.py
+index 34e08f55..03ce4d26 100644
+--- a/works/tests/native/cycle_controller.py
++++ b/works/tests/native/cycle_controller.py
+@@ -38,6 +38,7 @@ from git_harness.session import (
+     registered_owner,
+ )
+ from git_harness.validation import duration
++from scripts.run_native import write_incomplete_report
+ from tests.native.antigravity.oracle import consent as gemini_consent
+ from tests.native.antigravity.oracle import input_equals
+ from tests.native.antigravity.protocol import SELECTOR as GEMINI_SELECTOR
+@@ -800,8 +801,28 @@ class Cycle:
+             registration_present=(self.cwd / ".sessions/initialize.json").exists(),
+         )
+ 
++    def progress(self, phase):
++        path = getattr(self, "progress_report", None)
++        if path is None:
++            return
++        counts = None
++        with suppress(AttributeError, KeyError, TypeError, ValueError):
++            counts = {
++                "phase_index": self.report["phases"][-1]["phase"]
++                if self.report["phases"]
++                else self.server.state.phase,
++                "completed_phases": sum(
++                    row.get("stage") == "closed" for row in self.report["phases"]
++                ),
++                "main_requests": sum(self.server.state.main),
++                "auxiliary_requests": sum(self.server.state.aux),
++                "provider_rejections": len(self.server.rejections),
++            }
++        write_incomplete_report(path, "shared-cycle", phase, counts=counts)
++
+     def run(self):
+         self.initialize_antigravity()
++        self.progress("source-seed")
+         first_sid = seed_source(self.target, self.env, timeout=self.positive_timeout())
+         assert not self.server.requests, "source fixture setup made a model request"
+         for phase, name in enumerate(ORDER):
+@@ -814,6 +835,7 @@ class Cycle:
+                 "before_events": len(before.events),
+             }
+             self.report["phases"].append(row)
++            self.progress("phase-start")
+             actions, seen, self.responses = [], {}, set()
+             row["consent_actions"] = actions
+             self.view = View(
+@@ -832,6 +854,7 @@ class Cycle:
+                 self.env,
+                 self.cwd,
+             )
++            self.progress("registration-wait")
+             native = self.wait(
+                 name,
+                 actions,
+@@ -844,6 +867,7 @@ class Cycle:
+                 native_birth=native.owner.process.created_at,
+                 stage="registered",
+             )
++            self.progress("registered")
+             if phase == 0:
+                 assert native.session_id == first_sid
+             mapping = self.store.snapshot().sessions[SourceIdentity(name, native.session_id).key]
+@@ -854,7 +878,9 @@ class Cycle:
+             assert mapping.boundary.last_event_id == before.events[-1].event_id
+             self.server.state.begin(phase, native.session_id)
+             if phase:
++                self.progress("input")
+                 self.enter(name, actions, seen, USERS[phase])
++            self.progress("completion-wait")
+             readback = self.wait(
+                 name,
+                 actions,
+@@ -886,11 +912,14 @@ class Cycle:
+                 consent_actions=actions,
+                 stage="checkpointed",
+             )
++            self.progress("checkpointed")
++            self.progress("normal-close")
+             self.close_normally(name, actions, seen)
+             row["foreground_exit"] = 0
+             row["known_original_owner_gone"] = process_alive(native.owner.process) is False
+             assert row["known_original_owner_gone"], "original Native owner did not end"
+             row["stage"] = "closed"
++            self.progress("closed")
+         assert self.server.state.main == [0, 1, 1, 1, 1, 1]
+         assert len(self.store.snapshot().events) == 12
+         assert self.report["phases"][-1]["sid"] != first_sid
+@@ -909,6 +938,12 @@ def main():
+         sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
+     ) or (sys.platform == "darwin" and platform.machine() == "x86_64")
+     assert "site-packages" in Path(git_harness.__file__).parts
++    progress_report = None
++    if "--progress-report" in sys.argv[4:]:
++        index = sys.argv.index("--progress-report", 4)
++        progress_report = Path(sys.argv[index + 1])
++        del sys.argv[index : index + 2]
++    write_incomplete_report(progress_report, "shared-cycle", "setup")
+     assert len(sys.argv) in {4, 5}
+     observe_startup = len(sys.argv) == 5
+     assert not observe_startup or sys.argv[4] in {
+@@ -922,9 +957,10 @@ def main():
+     out.mkdir(parents=True, exist_ok=True)
+     manifest = json.loads(manifest_path.read_text())
+     case = None
+-    with provider() as server:
++    with provider(progress_report=progress_report) if progress_report else provider() as server:
+         try:
+             case = Cycle(root, out, manifest, server)
++            case.progress_report = progress_report
+             if observe_startup and sys.argv[4] == "--observe-codex-completion":
+                 case.observe_codex_completion()
+             elif observe_startup and sys.argv[4] == "--observe-opencode-startup":
+@@ -951,8 +987,12 @@ def main():
+             cleanup_complete = False
+             try:
+                 if case is not None:
++                    if progress_report is not None:
++                        case.progress("cleanup-view")
+                     if case.view is not None:
+                         case.report["forced_cleanup"] = case.view.close()
++                    if progress_report is not None:
++                        case.progress("cleanup-export")
+                     case.report.update(
+                         main=server.state.main,
+                         aux=server.state.aux,
+@@ -974,6 +1014,7 @@ def main():
+                     cleanup_complete = True
+             finally:
+                 export_diagnostics(case, out, cleanup_complete=cleanup_complete)
++                write_incomplete_report(progress_report, "shared-cycle", "controller-return")
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/works/tests/native/cycle_protocol.py b/works/tests/native/cycle_protocol.py
+index 52405628..aebb88d7 100644
+--- a/works/tests/native/cycle_protocol.py
++++ b/works/tests/native/cycle_protocol.py
+@@ -11,6 +11,7 @@ import threading
+ from pathlib import Path
+ 
+ from tests.native.antigravity import protocol as gemini
++from tests.native.claude.capsule import TITLE_TOOLS_PREFIX, title_reply
+ from tests.native.codex.protocol import TITLE_FORMAT, TITLE_PREFIX, TITLE_REPLY
+ 
+ UNRELATED = "TASK015_UNRELATED_NATIVE_PROFILE_FIXTURE"
+@@ -149,17 +150,26 @@ class State:
+                 ):
+                     raise ValueError("unexpected Codex title payload")
+                 title = True
+-            elif name == "claude" and messages == [
+-                {
+-                    "role": "user",
+-                    "content": [
+-                        {
+-                            "type": "text",
+-                            "text": CLAUDE["title_template"].format(payload=USERS[phase]),
+-                        }
+-                    ],
+-                }
+-            ]:
++            elif name == "claude" and any(
++                messages
++                == [
++                    {
++                        "role": "user",
++                        "content": [
++                            {
++                                "type": "text",
++                                "text": candidate,
++                            }
++                        ],
++                    }
++                ]
++                for candidate in (
++                    CLAUDE["title_template"].format(payload=USERS[phase]),
++                    TITLE_TOOLS_PREFIX
++                    + "\n"
++                    + CLAUDE["title_template"].format(payload=USERS[phase].replace("\n", " ")),
++                )
++            ):
+                 title = True
+             elif (
+                 name == "opencode"
+@@ -176,8 +186,13 @@ class State:
+             if title:
+                 if self.aux[phase] != 0:
+                     raise ValueError("auxiliary request ceiling")
++                reply = (
++                    title_reply(body, title="Cycle fixture")
++                    if name == "claude"
++                    else (TITLE_REPLY if name == "codex" else "Cycle fixture")
++                )
+                 self.aux[phase] += 1
+-                return TITLE_REPLY if name == "codex" else "Cycle fixture"
++                return reply
+             if name == "codex":
+                 self._codex_identity(body)
+                 if body.get("text") is not None:
+diff --git a/works/tests/native/cycle_provider.py b/works/tests/native/cycle_provider.py
+index 21a9fa00..574c85d8 100644
+--- a/works/tests/native/cycle_provider.py
++++ b/works/tests/native/cycle_provider.py
+@@ -5,6 +5,7 @@ import threading
+ from contextlib import contextmanager
+ from urllib.parse import urlsplit
+ 
++from scripts.run_native import write_incomplete_report
+ from tests.native.antigravity import protocol as gemini
+ from tests.native.cycle_protocol import MODELS, TITLE_FORMAT, TITLE_PREFIX, USERS, State, text
+ from tests.support.offline_provider import Handler, OfflineProvider, Step, strict_object
+@@ -134,7 +135,7 @@ class CycleHandler(Handler):
+                     raise ValueError
+                 body = json.loads(raw, object_pairs_hook=strict_object)
+                 self.server.requests.append((self.path, body))
+-            if self.path == gemini.AUX + "?alt=sse":
++            if gemini.auxiliary_route(self.path):
+                 reply = self.server.state.admit_gemini_title(raw)
+             elif self.path in (
+                 gemini.PREFIX + ":generateContent",
+@@ -159,7 +160,7 @@ class CycleHandler(Handler):
+ 
+ 
+ @contextmanager
+-def provider():
++def provider(*, progress_report=None):
+     # Five receiving Main + four known bounded optional titles. Initial Codex
+     # source loads its controlled fixture without a fabricated discovery turn.
+     server = OfflineProvider((), 4 * 1024**2, 9)
+@@ -173,7 +174,11 @@ def provider():
+         yield server
+     finally:
+         server.release.set()
++        write_incomplete_report(progress_report, "shared-cycle", "provider-shutdown")
+         server.shutdown()
++        write_incomplete_report(progress_report, "shared-cycle", "provider-close")
+         server.server_close()
++        write_incomplete_report(progress_report, "shared-cycle", "provider-join")
+         thread.join()
+         assert not thread.is_alive(), "cycle mock did not terminate"
++        write_incomplete_report(progress_report, "shared-cycle", "provider-closed")
+diff --git a/works/tests/native/opencode/cases_controller.py b/works/tests/native/opencode/cases_controller.py
+index 4f956b4b..280adf11 100644
+--- a/works/tests/native/opencode/cases_controller.py
++++ b/works/tests/native/opencode/cases_controller.py
+@@ -16,9 +16,22 @@ import threading
+ import time
+ from pathlib import Path
+ 
++# Same public partial report as the parent fixture; never a test result.
+ sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
++from scripts.run_native import write_incomplete_report
+ from tests.native.opencode.readiness import wait_initial
+ 
++progress_report = (
++    Path(sys.argv[sys.argv.index("--progress-report") + 1])
++    if "--progress-report" in sys.argv[2:]
++    else None
++)
++
++
++def progress(phase):
++    write_incomplete_report(progress_report, "opencode-cases", phase)
++
++
+ out = Path(os.environ["TASK013_EVIDENCE"])
+ client = sys.argv[1]
+ root = Path.cwd()
+@@ -117,6 +130,7 @@ def launch_case(label, cwd, argument, selected, names):
+     closed = False
+     stop_io = threading.Event()
+     status = None
++    progress("startup")
+     pid, master = pty.fork()
+     if pid == 0:
+         os.chdir(cwd)
+@@ -164,6 +178,7 @@ def launch_case(label, cwd, argument, selected, names):
+     wait_for(lambda: text.encode() in transcript)
+     os.write(master, b"\r")
+     wait_for(lambda: selected.is_file())
++    progress("readiness")
+     data = read_registration(target)
+     original = target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes()
+     enrolled = binding(target, data)
+@@ -194,6 +209,7 @@ def launch_case(label, cwd, argument, selected, names):
+     api = Client(Endpoint(connection["url"], password=connection["password"]), connection["pid"])
+     wait_for(lambda: not api.busy(sid, cwd, 3))
+     message = "LAUNCH_CORE_MESSAGE_" + label
++    progress("message")
+     sent = cli(
+         ["message", "--target", str(selected), message],
+         {**env, "OPENCODE_PASSWORD": "unrelated-caller"},
+@@ -208,6 +224,7 @@ def launch_case(label, cwd, argument, selected, names):
+             if event.kind == EventKind.MESSAGE and event.role == Role.USER
+         ]
+ 
++    progress("reply")
+     wait_for(lambda: texts() == [text, message])
+     wait_for(lambda: not api.busy(sid, cwd, 3))
+     assert env == before and not any("error" in row for row in rows()), rows()
+@@ -217,6 +234,7 @@ def launch_case(label, cwd, argument, selected, names):
+     record["backend_alive_after_view"] = psutil.Process(connection["pid"]).is_running()
+     assert record["backend_alive_after_view"]
+     assert b"native integration did not confirm init" not in transcript
++    progress("cleanup-io")
+     stop_io.set()
+     drainer.join()
+     os.close(master)
+@@ -228,6 +246,7 @@ def launch_case(label, cwd, argument, selected, names):
+     return target, env
+ 
+ 
++progress("configure")
+ try:
+     import git_harness
+     from git_harness.defaults import DEFAULTS
+@@ -287,6 +306,7 @@ except Exception as error:
+     report["error"] = repr(error)
+     report["traceback"] = traceback.format_exc()
+ finally:
++    progress("cleanup")
+     if pid and status is None:
+         try:
+             exit_tui()
+@@ -296,16 +316,19 @@ finally:
+                 os.kill(pid, signal.SIGKILL)
+             with contextlib.suppress(ChildProcessError):
+                 os.waitpid(pid, 0)
++    progress("cleanup-io")
+     stop_io.set()
+     if drainer:
+         drainer.join()
+     if master is not None:
+         os.close(master)
++    progress("cleanup-server")
+     stopped = subprocess.run([client, "service", "stop"], env=base, capture_output=True, text=True)
+     report["native_service_stop_exit"] = stopped.returncode
+     (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
+     if master is not None:
+         (out / "failed-case.tui.bin").write_bytes(transcript)
++progress("controller-return")
+ print(json.dumps(report, indent=2))
+ raise SystemExit(
+     0
+diff --git a/works/tests/native/opencode/cold_controller.py b/works/tests/native/opencode/cold_controller.py
+index e4f39f61..f10ee86a 100644
+--- a/works/tests/native/opencode/cold_controller.py
++++ b/works/tests/native/opencode/cold_controller.py
+@@ -16,6 +16,21 @@ import threading
+ import time
+ from pathlib import Path
+ 
++# Same public partial report as the parent fixture; never a test result.
++sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
++from scripts.run_native import write_incomplete_report
++
++progress_report = (
++    Path(sys.argv[sys.argv.index("--progress-report") + 1])
++    if "--progress-report" in sys.argv[2:]
++    else None
++)
++
++
++def progress(phase):
++    write_incomplete_report(progress_report, "opencode-cold", phase)
++
++
+ out = Path(os.environ["TASK013_EVIDENCE"])
+ client = sys.argv[1]
+ root = Path.cwd()
+@@ -99,6 +114,7 @@ def start_view(label, target, resume=False):
+     closed = False
+     stop_io = threading.Event()
+     status = None
++    progress("startup")
+     pid, master = pty.fork()
+     if pid == 0:
+         os.chdir(target.launch_directory)
+@@ -142,6 +158,7 @@ def finish_view(label):
+     exit_tui()
+     code = os.waitstatus_to_exitcode(status)
+     assert code == 0
++    progress("cleanup-io")
+     stop_io.set()
+     drainer.join()
+     os.close(master)
+@@ -152,6 +169,7 @@ def finish_view(label):
+     return code
+ 
+ 
++progress("configure")
+ try:
+     import psutil
+ 
+@@ -170,7 +188,6 @@ try:
+     )
+ 
+     assert Path(git_harness.__file__).resolve() == Path(os.environ["TASK013_PACKAGE"]).resolve()
+-    sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
+     from tests.support.history_harness import HistoryHarness
+ 
+     bin_dir = Path(os.environ["TASK013_WORKSPACE"]) / "bin"
+@@ -300,6 +317,7 @@ try:
+         (target.runtime_directory / "owners.json").read_bytes(),
+         store.index_path.read_bytes(),
+     )
++    progress("history-read")
+     repeated = cli(["sync", "--target", str(target.path), "--json"], base, launch)
+     assert repeated.returncode == 0, (repeated.stdout, repeated.stderr)
+     assert json.loads(repeated.stdout)["added_count"] == 0
+@@ -437,6 +455,7 @@ try:
+         provider["new_turn_has_imported_context"]
+         and provider["unrelated_requests"] == before_provider
+     )
++    progress("reply")
+     report["result"] = "passed"
+ except Exception as error:
+     import traceback
+@@ -445,6 +464,7 @@ except Exception as error:
+     report["error"] = repr(error)
+     report["traceback"] = traceback.format_exc()
+ finally:
++    progress("cleanup")
+     if pid and status is None:
+         try:
+             exit_tui()
+@@ -454,16 +474,19 @@ finally:
+                 os.kill(pid, signal.SIGKILL)
+             with contextlib.suppress(ChildProcessError):
+                 os.waitpid(pid, 0)
++    progress("cleanup-io")
+     stop_io.set()
+     if drainer:
+         drainer.join()
+     if master is not None:
+         os.close(master)
++    progress("cleanup-server")
+     stopped = subprocess.run([client, "service", "stop"], env=base, capture_output=True, text=True)
+     report["native_service_stop_exit"] = stopped.returncode
+     (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
+     if master is not None:
+         (out / "failed-case.tui.bin").write_bytes(transcript)
++progress("controller-return")
+ print(json.dumps(report, indent=2))
+ raise SystemExit(
+     0
+diff --git a/works/tests/native/opencode/family_controller.py b/works/tests/native/opencode/family_controller.py
+index 52321e2d..f6d2dadf 100644
+--- a/works/tests/native/opencode/family_controller.py
++++ b/works/tests/native/opencode/family_controller.py
+@@ -340,12 +340,14 @@ finally:
+             os.kill(pid, signal.SIGKILL)
+         with contextlib.suppress(ChildProcessError):
+             os.waitpid(pid, 0)
++    progress("cleanup-io")
+     stop_io.set()
+     if drainer:
+         drainer.join()
+     if master is not None:
+         os.close(master)
+     if server:
++        progress("cleanup-server")
+         server.stdin.close()
+         try:
+             report["server_exit"] = server.wait(
+diff --git a/works/tests/native/opencode/send_controller.py b/works/tests/native/opencode/send_controller.py
+index 08e7c110..d6230a68 100644
+--- a/works/tests/native/opencode/send_controller.py
++++ b/works/tests/native/opencode/send_controller.py
+@@ -21,9 +21,22 @@ import urllib.request
+ import uuid
+ from pathlib import Path
+ 
++# Same public partial report as the parent fixture; never a test result.
+ sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
++from scripts.run_native import write_incomplete_report
+ from tests.native.opencode.readiness import wait_initial
+ 
++progress_report = (
++    Path(sys.argv[sys.argv.index("--progress-report") + 1])
++    if "--progress-report" in sys.argv[2:]
++    else None
++)
++
++
++def progress(phase):
++    write_incomplete_report(progress_report, "opencode-send", phase)
++
++
+ out = Path(os.environ["TASK013_EVIDENCE"])
+ client = sys.argv[1]
+ server = None
+@@ -142,6 +155,7 @@ def exercise(url, sid, target, environment):
+     envelope = json.dumps({"from": str(sender), "message": idle_text}, ensure_ascii=False)
+     busy_text = "SEND_BUSY\nUnicode 世界"
+     transition_text = "SEND_TRANSITION_EXACTLY_ONCE"
++    progress("readiness")
+     check = wait_initial(
+         target,
+         data,
+@@ -155,6 +169,7 @@ def exercise(url, sid, target, environment):
+         check.stderr,
+     )
+     before = target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes()
++    progress("message")
+     idle = cli(
+         ["message", "--target", str(target.path), "--from", str(sender.parent.parent), idle_text],
+         caller,
+@@ -223,6 +238,7 @@ def exercise(url, sid, target, environment):
+ 
+         return ClientWithControlledReturn(), backend
+ 
++    progress("retirement")
+     operation.native_client = wrapped_client
+     output, error = io.StringIO(), io.StringIO()
+     try:
+@@ -245,6 +261,7 @@ def exercise(url, sid, target, environment):
+     assert not read_workers(target, "timers"), "retired activation did not clean its own timer"
+     report["retired_activation_cleaned_own_timer"] = True
+     Path(os.environ["TASK013_RELEASE"]).write_text("release fixed local response")
++    progress("reply")
+     api = Client(Endpoint(url, password="local-dummy"), server.pid)
+     while True:
+         assert not closed, "TUI ended before reply completion"
+@@ -269,6 +286,7 @@ def exercise(url, sid, target, environment):
+     report["registration_proof_unchanged"] = True
+ 
+ 
++progress("configure")
+ try:
+     import git_harness
+     from git_harness.harnesses import HARNESSES
+@@ -293,6 +311,7 @@ try:
+         port = reserve.getsockname()[1]
+     url = f"http://127.0.0.1:{port}"
+     report["backend_url"] = url
++    progress("startup")
+     server = subprocess.Popen(
+         [client, "serve", "--stdio", "--hostname", "127.0.0.1", "--port", str(port)],
+         env=env,
+@@ -345,6 +364,7 @@ except Exception as exc:
+     report["error"] = repr(exc)
+     report["traceback"] = traceback.format_exc()
+ finally:
++    progress("cleanup")
+     Path(os.environ["TASK013_RELEASE"]).write_text(
+         "always release own fixed response during cleanup"
+     )
+@@ -354,12 +374,14 @@ finally:
+             os.kill(pid, signal.SIGKILL)
+         with contextlib.suppress(ChildProcessError):
+             os.waitpid(pid, 0)
++    progress("cleanup-io")
+     stop_io.set()
+     if drainer:
+         drainer.join()
+     if master is not None:
+         os.close(master)
+     if server:
++        progress("cleanup-server")
+         server.stdin.close()
+         try:
+             report["server_exit"] = server.wait(
+@@ -376,6 +398,7 @@ finally:
+         server.stdout.close()
+     (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
+     (out / "tui.bin").write_bytes(transcript)
++progress("controller-return")
+ print(json.dumps(report, indent=2))
+ raise SystemExit(
+     0
+diff --git a/works/tests/native/test_cross_harness_cycle.py b/works/tests/native/test_cross_harness_cycle.py
+index e5e337e2..69e710d2 100644
+--- a/works/tests/native/test_cross_harness_cycle.py
++++ b/works/tests/native/test_cross_harness_cycle.py
+@@ -63,6 +63,14 @@ def record_cycle_failure(out, report, state):
+ def exercise(
+     request, tmp_path, *, observe_startup=False, observe_opencode=False, observe_codex=False
+ ):
++    from scripts.run_native import write_incomplete_report
++
++    progress = getattr(getattr(request.config, "option", None), "native_progress_report", None)
++
++    def checkpoint(phase):
++        write_incomplete_report(progress, "shared-cycle", phase)
++
++    checkpoint("entry")
+     assert sum((observe_startup, observe_opencode, observe_codex)) <= 1
+     mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+     assert (
+@@ -119,6 +127,7 @@ def exercise(
+             "sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name='__main__')"
+         )
+         try:
++            checkpoint("controller-wait")
+             result = run_audited_client(
+                 [
+                     sys.executable,
+@@ -131,6 +140,7 @@ def exercise(
+                     str(root),
+                     str(evidence),
+                     str(manifest_path),
++                    *(["--progress-report", str(progress)] if progress else []),
+                     *(
+                         ["--observe-codex-completion"]
+                         if observe_codex
+@@ -150,7 +160,9 @@ def exercise(
+                 trace=out / "network.trace",
+                 strace=None if mac else "/usr/bin/strace",
+             )
++            checkpoint("controller-return")
+             report["controller_exit"] = result.returncode
++            checkpoint("oracles")
+             state = json.loads((evidence / "controller.json").read_text())
+             if result.returncode != 0:
+                 record_cycle_failure(out, report, state)
+@@ -190,6 +202,7 @@ def exercise(
+                 assert not state["provider_rejections"] and not state.get("forced_cleanup")
+                 report["result"] = "passed"
+         finally:
++            checkpoint("workspace-teardown")
+             if evidence.exists():
+                 shutil.copytree(evidence, out / "observations")
+             report["runtime_unchanged"] = current_runtime() == before
+diff --git a/works/tests/native/test_opencode.py b/works/tests/native/test_opencode.py
+index 5e9b56e7..f129980d 100644
+--- a/works/tests/native/test_opencode.py
++++ b/works/tests/native/test_opencode.py
+@@ -16,6 +16,7 @@ from pathlib import Path
+ import pytest
+ 
+ import git_harness
++from scripts.run_native import write_incomplete_report
+ from tests.support.native_isolation import record_failure, run_audited_client, verify_isolation
+ from tests.support.offline_provider import Handler, Step, offline_provider
+ from tests.support.provisioning import NODE_VERSION, sha256, verify_client
+@@ -27,6 +28,12 @@ SUPPORT = Path(__file__).with_name("opencode")
+ 
+ 
+ def _exercise(request, monkeypatch, scenario):
++    progress = request.config.getoption("--native-progress-report", default=None)
++
++    def checkpoint(phase):
++        write_incomplete_report(progress, "opencode-" + scenario, phase)
++
++    checkpoint("entry")
+     # Assert confinement before looking up or invoking any native executable.
+     verify_isolation()
+     manifest_path = request.config.getoption("--native-manifest")
+@@ -99,74 +106,85 @@ def _exercise(request, monkeypatch, scenario):
+         }[scenario]
+         maximum = 16 if scenario == "cases" else 8
+         with offline_provider(steps=(Step(text=reply),) * maximum) as provider:
+-            config = workspace.work / "opencode.json"
+-            config.write_text(
+-                json.dumps(
+-                    {
+-                        "model": "fixture/test",
+-                        "warming": False,
+-                        "disabled_providers": ["opencode"],
+-                        "providers": {
+-                            "fixture": {
+-                                "package": "@opencode/ai/providers/openai-compatible",
+-                                "settings": {
+-                                    "apiKey": "local-dummy",
+-                                    "baseURL": provider.url + "/v1",
+-                                },
+-                                "models": {"test": {"limit": {"context": 64000, "output": 4096}}},
+-                            }
+-                        },
+-                    }
++            try:
++                config = workspace.work / "opencode.json"
++                config.write_text(
++                    json.dumps(
++                        {
++                            "model": "fixture/test",
++                            "warming": False,
++                            "disabled_providers": ["opencode"],
++                            "providers": {
++                                "fixture": {
++                                    "package": "@opencode/ai/providers/openai-compatible",
++                                    "settings": {
++                                        "apiKey": "local-dummy",
++                                        "baseURL": provider.url + "/v1",
++                                    },
++                                    "models": {
++                                        "test": {"limit": {"context": 64000, "output": 4096}}
++                                    },
++                                }
++                            },
++                        }
++                    )
+                 )
+-            )
+-            environment["OPENCODE_CONFIG"] = str(config)
+-            progress = request.config.getoption("--native-progress-report", default=None)
+-            result = run_audited_client(
+-                [
+-                    sys.executable,
+-                    "-I",
+-                    str(SUPPORT / f"{scenario}_controller.py"),
+-                    str(client),
+-                    *(
+-                        ["--progress-report", str(progress)]
+-                        if scenario == "family" and progress
+-                        else []
+-                    ),
+-                ],
+-                environment=environment,
+-                cwd=workspace.work,
+-                trace=out / "native.trace",
+-                strace="/usr/bin/strace",
+-            )
+-            if result.returncode:
+-                controller_path = out / "controller.json"
+-                state = json.loads(controller_path.read_text()) if controller_path.is_file() else {}
+-                facts = record_failure(
+-                    out,
+-                    "opencode-" + scenario,
+-                    {"result": "failed", "controller": state, "controller_exit": result.returncode},
+-                    result.stderr,
++                environment["OPENCODE_CONFIG"] = str(config)
++                checkpoint("controller-wait")
++                result = run_audited_client(
++                    [
++                        sys.executable,
++                        "-I",
++                        str(SUPPORT / f"{scenario}_controller.py"),
++                        str(client),
++                        *(["--progress-report", str(progress)] if progress else []),
++                    ],
++                    environment=environment,
++                    cwd=workspace.work,
++                    trace=out / "native.trace",
++                    strace="/usr/bin/strace",
+                 )
+-                pytest.fail(json.dumps(facts), pytrace=False)
+-            report = json.loads((out / "controller.json").read_text())
+-            assert report["result"] == "passed" and not report["forced_tui"]
+-            if scenario in {"family", "send"}:
+-                assert not report["forced_server"] and report["server_exit"] == 0
+-            else:
+-                assert report["native_service_stop_exit"] == 0
+-            provider.assert_clean()
+-            assert (8 if scenario == "cases" else 1) <= len(provider.requests) <= maximum
+-            if sys.platform == "linux":
+-                assert "127.0.0.1" in (out / "native.trace").read_text()
+-            # On Darwin run_audited_client verifies inherited child confinement;
+-            # the observed fixed provider requests above prove actual loopback IO.
+-            if scenario == "cold":
+-                counter = json.loads((out / "provider-count.json").read_text())
+-                assert counter["requests"] == len(provider.requests) == 3
+-                assert counter["new_turn_requests"] == 1
+-                assert counter["new_turn_has_imported_context"]
+-                assert report["infrastructure_inference_delta"] == 0
+-            return report
++                checkpoint("controller-return")
++                if result.returncode:
++                    controller_path = out / "controller.json"
++                    state = (
++                        json.loads(controller_path.read_text()) if controller_path.is_file() else {}
++                    )
++                    facts = record_failure(
++                        out,
++                        "opencode-" + scenario,
++                        {
++                            "result": "failed",
++                            "controller": state,
++                            "controller_exit": result.returncode,
++                        },
++                        result.stderr,
++                    )
++                    pytest.fail(json.dumps(facts), pytrace=False)
++                checkpoint("oracles")
++                report = json.loads((out / "controller.json").read_text())
++                assert report["result"] == "passed" and not report["forced_tui"]
++                if scenario in {"family", "send"}:
++                    assert not report["forced_server"] and report["server_exit"] == 0
++                else:
++                    assert report["native_service_stop_exit"] == 0
++                provider.assert_clean()
++                assert (8 if scenario == "cases" else 1) <= len(provider.requests) <= maximum
++                if sys.platform == "linux":
++                    assert "127.0.0.1" in (out / "native.trace").read_text()
++                # On Darwin run_audited_client verifies inherited child confinement;
++                # the observed fixed provider requests above prove actual loopback IO.
++                if scenario == "cold":
++                    counter = json.loads((out / "provider-count.json").read_text())
++                    assert counter["requests"] == len(provider.requests) == 3
++                    assert counter["new_turn_requests"] == 1
++                    assert counter["new_turn_has_imported_context"]
++                    assert report["infrastructure_inference_delta"] == 0
++            finally:
++                checkpoint("provider-teardown")
++        checkpoint("provider-closed")
++        checkpoint("workspace-teardown")
++        return report
+ 
+ 
+ def test_root_family(request, monkeypatch):
+diff --git a/works/tests/unit/test_cycle_protocol.py b/works/tests/unit/test_cycle_protocol.py
+index 04655004..b85e0ff3 100644
+--- a/works/tests/unit/test_cycle_protocol.py
++++ b/works/tests/unit/test_cycle_protocol.py
+@@ -324,3 +324,97 @@ def test_refusal_facts_accept_malformed_shapes_without_exposing_unknown_values()
+     value["client_metadata"] = [secret]
+     value["input"] = secret
+     assert refusal_shape(value, "responses", 2, state_for(5), ValueError())["input_roles"] == []
++
++
++@pytest.mark.parametrize("prefixed", [False, True])
++@pytest.mark.parametrize("formatted", [False, True])
++def test_claude_known_cycle_title_keeps_exact_payload_reply_format_and_quota(prefixed, formatted):
++    from tests.native.claude.capsule import TITLE_JSON_FORMAT, TITLE_TOOLS_PREFIX
++
++    value, protocol = body(1)
++    title = p.CLAUDE["title_template"].format(payload=p.USERS[1])
++    if prefixed:
++        title = TITLE_TOOLS_PREFIX + "\n" + title
++    value["messages"] = [{"role": "user", "content": [{"type": "text", "text": title}]}]
++    if formatted:
++        value["output_config"] = {"format": copy.deepcopy(TITLE_JSON_FORMAT)}
++    state = state_for(1)
++    assert state.admit(value, protocol) == (
++        json.dumps({"title": "Cycle fixture"}) if formatted else "Cycle fixture"
++    )
++    assert state.main[1] == 0 and state.aux[1] == 1
++    with pytest.raises(ValueError, match="ceiling"):
++        state.admit(value, protocol)
++    assert state.admit(*body(1)) == p.REPLIES[1]
++
++
++@pytest.mark.parametrize(
++    "change", ["prefix", "payload", "role", "extra", "schema", "zero", "float"]
++)
++def test_claude_cycle_unknown_title_or_schema_refuses_without_consuming_quota(change):
++    from tests.native.claude.capsule import TITLE_JSON_FORMAT, TITLE_TOOLS_PREFIX
++
++    value, protocol = body(1)
++    title = TITLE_TOOLS_PREFIX + "\n" + p.CLAUDE["title_template"].format(payload=p.USERS[1])
++    value["messages"] = [{"role": "user", "content": [{"type": "text", "text": title}]}]
++    value["output_config"] = {"format": copy.deepcopy(TITLE_JSON_FORMAT)}
++    if change == "prefix":
++        value["messages"][0]["content"][0]["text"] = "unknown" + title
++    elif change == "payload":
++        value["messages"][0]["content"][0]["text"] += "unknown"
++    elif change == "role":
++        value["messages"][0]["role"] = "assistant"
++    elif change == "extra":
++        value["messages"].append(copy.deepcopy(value["messages"][0]))
++    elif change == "schema":
++        value["output_config"]["format"]["schema"]["required"] = ["other"]
++    else:
++        value["output_config"]["format"]["schema"]["additionalProperties"] = (
++            0 if change == "zero" else 0.0
++        )
++    state = state_for(1)
++    with pytest.raises(ValueError):
++        state.admit(value, protocol)
++    assert not state.main[1] and not state.aux[1]
++
++
++@pytest.mark.parametrize("change", [None, "hash", "length", "query", "primary", "auth"])
++def test_cycle_aux_model_route_retains_phase_digest_body_query_and_quota(monkeypatch, change):
++    import hashlib
++
++    from tests.native.antigravity import protocol as gemini
++    from tests.native.cycle_provider import provider
++
++    # Controlled unit recipe: actual Native original digest stays unchanged.
++    raw = b'{"unit":"' + b"x" * 836 + b'"}'
++    assert len(raw) == 847
++    monkeypatch.setattr(gemini, "AUX_SHA", hashlib.sha256(raw).hexdigest())
++    path = "/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent?alt=sse"
++    if change == "hash":
++        raw = raw.replace(b"x", b"y")
++    elif change == "length":
++        raw += b" "
++    elif change == "query":
++        path += "&unknown=true"
++    elif change == "primary":
++        path = gemini.PREFIX + ":streamGenerateContent?alt=sse"
++    with provider() as server:
++        server.state = state_for(4)
++        request = urllib.request.Request(
++            server.url + path,
++            data=raw,
++            headers={
++                "Content-Type": "application/json",
++                "x-goog-api-key": "other" if change == "auth" else "local-dummy",
++            },
++        )
++        if change is not None:
++            with pytest.raises(urllib.error.HTTPError):
++                urllib.request.urlopen(request)
++            assert not server.state.aux[4] and not server.state.main[4]
++        else:
++            assert urllib.request.urlopen(request).status == 200
++            assert server.state.aux[4] == 1 and not server.state.main[4]
++            with pytest.raises(urllib.error.HTTPError):
++                urllib.request.urlopen(request)
++            assert server.state.aux[4] == 1
+diff --git a/works/tests/unit/test_native_incomplete_report.py b/works/tests/unit/test_native_incomplete_report.py
+index b44e1426..3c365247 100644
+--- a/works/tests/unit/test_native_incomplete_report.py
++++ b/works/tests/unit/test_native_incomplete_report.py
+@@ -11,13 +11,22 @@ import pytest
+ from scripts import report_ci, run_native
+ 
+ 
+-@pytest.mark.parametrize("client", ["antigravity", "opencode"])
++@pytest.mark.parametrize(
++    "client,platform,suite",
++    [
++        ("antigravity", "linux", "acceptance"),
++        ("opencode", "linux", "acceptance"),
++        ("opencode", "darwin", "acceptance"),
++        ("codex", "linux", "cycle"),
++        ("codex", "darwin", "cycle"),
++    ],
++)
+ @pytest.mark.parametrize("interrupted", [True, False])
+ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
+-    monkeypatch, tmp_path, client, interrupted
++    monkeypatch, tmp_path, capsys, client, platform, suite, interrupted
+ ):
+     monkeypatch.chdir(run_native.ROOT)
+-    monkeypatch.setattr(run_native.sys, "platform", "linux")
++    monkeypatch.setattr(run_native.sys, "platform", platform)
+     monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
+     monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
+     monkeypatch.setattr(
+@@ -27,7 +36,9 @@ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
+     manifest.write_text(
+         json.dumps(
+             {
+-                "clients": {client: {"version": "controlled"}},
++                "clients": {
++                    client: {"version": "controlled", "executable": "/PRIVATE", "auth": "PRIVATE"}
++                },
+                 "node": {
+                     "version": "controlled",
+                     "sha256": "controlled",
+@@ -41,7 +52,11 @@ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
+ 
+     def exercise(arguments):
+         initial = json.loads(path.read_text())
+-        assert initial == {"result": "incomplete", "case": client, "phase": "pytest"}
++        assert initial == {
++            "result": "incomplete",
++            "case": "shared-cycle" if suite == "cycle" else client,
++            "phase": "pytest",
++        }
+         index = arguments.index("--native-progress-report")
+         assert Path(arguments[index + 1]) == path.resolve()
+         run_native.write_incomplete_report(
+@@ -62,6 +77,15 @@ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
+                     "server_exit": 0,
+                 },
+             )
++        if client == "opencode":
++            # The next case replaces even a passed family's final marker.
++            run_native.write_incomplete_report(path, "opencode-send", "entry")
++            assert json.loads(path.read_text())["case"] == "opencode-send"
++        elif suite == "cycle":
++            run_native.write_incomplete_report(
++                path, "shared-cycle", "provider-close", counts={"phase_index": 1}
++            )
++            assert json.loads(path.read_text())["phase"] == "provider-close"
+         if interrupted:
+             raise KeyboardInterrupt("controlled interruption, no Native")
+         return 0
+@@ -72,7 +96,7 @@ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
+         "--client",
+         client,
+         "--suite",
+-        "acceptance",
++        suite,
+         "--manifest",
+         str(manifest),
+         "--report",
+@@ -92,6 +116,13 @@ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
+         assert final["tests"] == 2 and final["exit"] == 0
+         assert not {"result", "phase", "case", "launch", "controller"} & final.keys()
+ 
++    lines = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
++    start = next(line["native_case_start"] for line in lines if "native_case_start" in line)
++    assert start["client"] == client and start["suite"] == suite
++    assert start["clients"][client] == {"version": "controlled"}
++    assert start["node"]["version"] == "controlled"
++    assert "PRIVATE" not in json.dumps(start)
++
+ 
+ @pytest.mark.parametrize(
+     "case,phase", [("antigravity-checkpoint", "seed-primary"), ("opencode-family", "readiness")]
+@@ -133,7 +164,7 @@ def test_fixed_schema_bounded_replacement_privacy_and_unwritable_path(tmp_path):
+         ("PRIVATE", "exit"),
+         ("opencode-family", "PRIVATE"),
+         ([], {}),
+-        ("opencode-cases", "readiness"),
++        ("opencode-private", "readiness"),
+     ]:
+         run_native.write_incomplete_report(path, case, phase)
+         assert path.read_bytes() == before
+@@ -233,3 +264,72 @@ def test_missing_or_malformed_family_controller_does_not_fabricate_cleanup(tmp_p
+         ["result", "forced_tui", "forced_server", "tui_exit", "server_exit"]
+     )
+     assert "PRIVATE" not in path.read_text()
++
++
++@pytest.mark.parametrize(
++    "counts",
++    [
++        None,
++        [],
++        True,
++        "PRIVATE",
++        {"phase_index": True, "private": "PRIVATE"},
++        {"phase_index": -1, "main_requests": 6},
++        {"phase_index": 0.0},
++    ],
++)
++def test_bad_optional_counts_still_replace_phase_without_exposing_data(tmp_path, counts):
++    path = tmp_path / "report.json"
++    run_native.write_incomplete_report(path, "opencode-family", "controller-return")
++    run_native.write_incomplete_report(path, "shared-cycle", "cleanup-view", counts=counts)
++    assert json.loads(path.read_text()) == {
++        "result": "incomplete",
++        "case": "shared-cycle",
++        "phase": "cleanup-view",
++    }
++
++
++def test_progress_counts_are_closed_and_final_cleanup_replaces_prior_case(tmp_path):
++    path = tmp_path / "report.json"
++    run_native.write_incomplete_report(path, "opencode-send", "retirement")
++    run_native.write_incomplete_report(
++        path,
++        "shared-cycle",
++        "provider-close",
++        counts={
++            "phase_index": 5,
++            "completed_phases": 6,
++            "main_requests": 5,
++            "auxiliary_requests": 6,
++            "provider_rejections": 9,
++            "private": "PRIVATE",
++        },
++    )
++    v = json.loads(path.read_text())
++    assert v["case"] == "shared-cycle" and v["phase"] == "provider-close"
++    assert v["counts"] == dict(
++        phase_index=5,
++        completed_phases=6,
++        main_requests=5,
++        auxiliary_requests=6,
++        provider_rejections=9,
++    )
++    assert "PRIVATE" not in path.read_text()
++
++
++def test_cycle_missing_optional_count_state_still_writes_milestone(tmp_path):
++    from tests.native.cycle_controller import Cycle
++
++    case = object.__new__(Cycle)
++    case.progress_report = tmp_path / "report.json"
++    case.server = object()
++    case.report = {}
++    case.progress("cleanup-view")
++    assert json.loads(case.progress_report.read_text()) == {
++        "result": "incomplete",
++        "case": "shared-cycle",
++        "phase": "cleanup-view",
++    }
++    # No reporting option means no access to optional state at all.
++    del case.progress_report
++    case.progress("cleanup-export")

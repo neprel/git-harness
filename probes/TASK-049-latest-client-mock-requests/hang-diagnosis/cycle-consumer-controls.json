@@ -1,0 +1,67 @@
+{
+  "old": {
+    "accepted": true,
+    "reply_is_json": false,
+    "main": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aux": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "observed_prefix": {
+    "accepted": false,
+    "reason": "ordered receiving context or request ceiling differs",
+    "main": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aux": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "old_with_json_format": {
+    "accepted": true,
+    "reply_is_json": false,
+    "main": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aux": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "agy_route": {
+    "individual_auxiliary_route": true,
+    "cycle_exact_aux_route": false,
+    "body_validity_not_tested": true
+  }
+}

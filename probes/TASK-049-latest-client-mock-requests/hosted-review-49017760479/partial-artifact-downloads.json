@@ -1,0 +1,82 @@
+[
+  {
+    "id": 16635825544,
+    "name": "native-codex-1",
+    "sha256": "4202f42c3db878b2aa29d814c16d7c889323efcb9163794c0870f04f24990c93",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16635771296,
+    "name": "portable-ubuntu-latest-3.13-1",
+    "sha256": "71cb8366c300ac664d07d45da818bb7210a20fe2a4a8beee1aa72cecce27437b",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16635417525,
+    "name": "portable-ubuntu-latest-3.12-1",
+    "sha256": "5f9ec39f23c0b6676d3c7a7bf370755bb6092e26a93a1d47258c4129a5279d35",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16635257582,
+    "name": "native-claude-1",
+    "sha256": "6dbf51e4f08e7c320580666e0d95e17cc255d07aa33882da9a7e36c192c94cb9",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16634873758,
+    "name": "native-pi-1",
+    "sha256": "5efa24f100715abcbaa86ff2c16a5b4a23f3a137dfce92e1fa962900e5232aa1",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16634863758,
+    "name": "native-opencode-1",
+    "sha256": "baffdd3fdcc84216e70d827506e735cfc10c2af18ab9e2eb75ceab3412feb6f8",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16635732834,
+    "name": "portable-macos-15-intel-3.12-1",
+    "sha256": "85d818765e7d50dbd8d6cfcf4d3b3f0bdaa0c7e340183091b5e27582d21558d1",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16635682923,
+    "name": "portable-macos-15-intel-3.13-1",
+    "sha256": "f1191ba7200706bb91814c88b3a81760d26de1a354da139a11d0ba72a4cc6785",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16635206836,
+    "name": "portable-ubuntu-latest-3.11-1",
+    "sha256": "597699a97c3b7b1490d042afd3e854fad8f6664221babbdb7f6b4f788bb2b29c",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16635748574,
+    "name": "portable-macos-15-intel-3.11-1",
+    "sha256": "074fe48f717b89595c41b368d6c25a213f271aee545830dd291d71e3741cd836",
+    "files": [
+      "portable.json"
+    ]
+  }
+]

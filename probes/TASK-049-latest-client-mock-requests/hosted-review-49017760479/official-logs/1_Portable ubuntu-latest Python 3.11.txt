@@ -1,0 +1,727 @@
+﻿2026-12-12T19:42:30.9530609Z Current runner version: '2.338.2'
+2026-12-12T19:42:30.9558639Z ##[group]Runner Image Provisioner
+2026-12-12T19:42:30.9559537Z Hosted Compute Agent
+2026-12-12T19:42:30.9560132Z Version: 20261111.635
+2026-12-12T19:42:30.9560893Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T19:42:30.9561741Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T19:42:30.9562513Z Worker ID: {87ce4d6f-bed0-40d8-9ffd-a9ba20f3cfdb}
+2026-12-12T19:42:30.9563263Z Region: westus
+2026-12-12T19:42:30.9563804Z Cloud: Azure
+2026-12-12T19:42:30.9564418Z ##[endgroup]
+2026-12-12T19:42:30.9566719Z ##[group]Operating System
+2026-12-12T19:42:30.9567449Z Ubuntu
+2026-12-12T19:42:30.9567994Z 26.04.1
+2026-12-12T19:42:30.9568497Z LTS
+2026-12-12T19:42:30.9569067Z ##[endgroup]
+2026-12-12T19:42:30.9569660Z ##[group]Runner Image
+2026-12-12T19:42:30.9570324Z Image: ubuntu-26.04
+2026-12-12T19:42:30.9570901Z Version: 20261129.15.1
+2026-12-12T19:42:30.9572213Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-12T19:42:30.9573847Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-12T19:42:30.9574848Z ##[endgroup]
+2026-12-12T19:42:30.9576283Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T19:42:30.9578401Z Contents: read
+2026-12-12T19:42:30.9579085Z Metadata: read
+2026-12-12T19:42:30.9579639Z ##[endgroup]
+2026-12-12T19:42:30.9581825Z Secret source: Actions
+2026-12-12T19:42:30.9582773Z Cache mode: write
+2026-12-12T19:42:30.9583543Z Prepare workflow directory
+2026-12-12T19:42:31.0018030Z Prepare all required actions
+2026-12-12T19:42:31.0091400Z Getting action download info
+2026-12-12T19:42:31.4533534Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-12T19:42:31.5627574Z Download action repository 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d' (SHA:1db35dd8eee11c5894872e0b383ae6c406cf738d)
+2026-12-12T19:42:31.9659937Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-12T19:42:32.1440232Z Complete job name: Portable ubuntu-latest Python 3.11
+2026-12-12T19:42:32.2438228Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-12T19:42:32.2439515Z with:
+2026-12-12T19:42:32.2440012Z   persist-credentials: false
+2026-12-12T19:42:32.2440597Z   repository: neprel/git-harness
+2026-12-12T19:42:32.2445455Z   token: ***
+2026-12-12T19:42:32.2445950Z   ssh-strict: true
+2026-12-12T19:42:32.2446424Z   ssh-user: git
+2026-12-12T19:42:32.2446888Z   clean: true
+2026-12-12T19:42:32.2447386Z   sparse-checkout-cone-mode: true
+2026-12-12T19:42:32.2447966Z   fetch-depth: 1
+2026-12-12T19:42:32.2448460Z   fetch-tags: false
+2026-12-12T19:42:32.2448963Z   show-progress: true
+2026-12-12T19:42:32.2449457Z   lfs: false
+2026-12-12T19:42:32.2449908Z   submodules: false
+2026-12-12T19:42:32.2450401Z   set-safe-directory: true
+2026-12-12T19:42:32.2450989Z   allow-unsafe-pr-checkout: false
+2026-12-12T19:42:32.2452300Z ##[endgroup]
+2026-12-12T19:42:32.6586689Z Syncing repository: neprel/git-harness
+2026-12-12T19:42:32.6590887Z ##[group]Getting Git version info
+2026-12-12T19:42:32.6592687Z Working directory is '/home/runner/work/git-harness/git-harness'
+2026-12-12T19:42:32.6594503Z [command]/usr/bin/git version
+2026-12-12T19:42:32.6646410Z git version 2.56.1
+2026-12-12T19:42:32.6672780Z ##[endgroup]
+2026-12-12T19:42:32.6684902Z Temporarily overriding HOME='/home/runner/work/_temp/1b79a131-0650-4f1e-9e52-e02d1804f398' before making global git config changes
+2026-12-12T19:42:32.6689781Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T19:42:32.6694066Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/git-harness/git-harness
+2026-12-12T19:42:32.6809768Z Deleting the contents of '/home/runner/work/git-harness/git-harness'
+2026-12-12T19:42:32.6814361Z ##[group]Determining repository object format
+2026-12-12T19:42:32.6819348Z ##[endgroup]
+2026-12-12T19:42:32.6822124Z ##[group]Initializing the repository
+2026-12-12T19:42:32.6824806Z [command]/usr/bin/git init /home/runner/work/git-harness/git-harness
+2026-12-12T19:42:32.6987670Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T19:42:32.6990694Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T19:42:32.6993602Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T19:42:32.6996326Z hint: call:
+2026-12-12T19:42:32.6997721Z hint:
+2026-12-12T19:42:32.7000021Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T19:42:32.7002609Z hint:
+2026-12-12T19:42:32.7005156Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T19:42:32.7010547Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T19:42:32.7014453Z hint:
+2026-12-12T19:42:32.7016440Z hint: 	git branch -m <name>
+2026-12-12T19:42:32.7018697Z hint:
+2026-12-12T19:42:32.7021579Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T19:42:32.7026570Z Initialized empty Git repository in /home/runner/work/git-harness/git-harness/.git/
+2026-12-12T19:42:32.7033434Z [command]/usr/bin/git remote add origin https://github.com/neprel/git-harness
+2026-12-12T19:42:32.7101769Z ##[endgroup]
+2026-12-12T19:42:32.7104236Z ##[group]Disabling automatic garbage collection
+2026-12-12T19:42:32.7107350Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T19:42:32.7162380Z ##[endgroup]
+2026-12-12T19:42:32.7166151Z ##[group]Setting up auth
+2026-12-12T19:42:32.7169442Z Removing SSH command configuration
+2026-12-12T19:42:32.7179494Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T19:42:32.7239445Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T19:42:32.7903899Z Removing HTTP extra header
+2026-12-12T19:42:32.7912146Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T19:42:32.7958131Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T19:42:32.8247119Z Removing includeIf entries pointing to credentials config files
+2026-12-12T19:42:32.8252072Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T19:42:32.8291385Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T19:42:32.8597683Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-788ee370-893b-4de7-80b6-0500fc3b3e80.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T19:42:32.8644334Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/git-harness/git-harness/.git.path /home/runner/work/_temp/git-credentials-788ee370-893b-4de7-80b6-0500fc3b3e80.config
+2026-12-12T19:42:32.8681771Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-788ee370-893b-4de7-80b6-0500fc3b3e80.config
+2026-12-12T19:42:32.8719949Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-788ee370-893b-4de7-80b6-0500fc3b3e80.config
+2026-12-12T19:42:32.8756817Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-788ee370-893b-4de7-80b6-0500fc3b3e80.config
+2026-12-12T19:42:32.8791971Z ##[endgroup]
+2026-12-12T19:42:32.8794668Z ##[group]Fetching the repository
+2026-12-12T19:42:32.8801690Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +05fe8b7210baa4a8f631549b88bd2e391c1268a1:refs/remotes/origin/main
+2026-12-12T19:42:36.9414123Z From https://github.com/neprel/git-harness
+2026-12-12T19:42:36.9416935Z  * [new ref]         05fe8b7210baa4a8f631549b88bd2e391c1268a1 -> origin/main
+2026-12-12T19:42:36.9425458Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-12T19:42:36.9456116Z   origin/main
+2026-12-12T19:42:36.9466001Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-12T19:42:36.9494288Z 05fe8b7210baa4a8f631549b88bd2e391c1268a1
+2026-12-12T19:42:36.9498802Z ##[endgroup]
+2026-12-12T19:42:36.9499347Z ##[group]Determining the checkout info
+2026-12-12T19:42:36.9500330Z ##[endgroup]
+2026-12-12T19:42:36.9505064Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T19:42:36.9570046Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T19:42:36.9607216Z ##[group]Checking out the ref
+2026-12-12T19:42:36.9611718Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-12T19:42:37.9995817Z Updating files:  49% (10317/20762)
+2026-12-12T19:42:38.0193678Z Updating files:  50% (10381/20762)
+2026-12-12T19:42:38.0295146Z Updating files:  51% (10589/20762)
+2026-12-12T19:42:38.0367906Z Updating files:  52% (10797/20762)
+2026-12-12T19:42:38.0454259Z Updating files:  53% (11004/20762)
+2026-12-12T19:42:38.0543834Z Updating files:  54% (11212/20762)
+2026-12-12T19:42:38.0631612Z Updating files:  55% (11420/20762)
+2026-12-12T19:42:38.0713799Z Updating files:  56% (11627/20762)
+2026-12-12T19:42:38.0814618Z Updating files:  57% (11835/20762)
+2026-12-12T19:42:38.0906632Z Updating files:  58% (12042/20762)
+2026-12-12T19:42:38.1104837Z Updating files:  59% (12250/20762)
+2026-12-12T19:42:38.1306106Z Updating files:  60% (12458/20762)
+2026-12-12T19:42:38.1842483Z Updating files:  61% (12665/20762)
+2026-12-12T19:42:38.1998661Z Updating files:  62% (12873/20762)
+2026-12-12T19:42:38.2139427Z Updating files:  63% (13081/20762)
+2026-12-12T19:42:38.2295199Z Updating files:  64% (13288/20762)
+2026-12-12T19:42:38.2478170Z Updating files:  65% (13496/20762)
+2026-12-12T19:42:38.2673893Z Updating files:  66% (13703/20762)
+2026-12-12T19:42:38.2818925Z Updating files:  67% (13911/20762)
+2026-12-12T19:42:38.2996810Z Updating files:  68% (14119/20762)
+2026-12-12T19:42:38.3265031Z Updating files:  69% (14326/20762)
+2026-12-12T19:42:38.3329956Z Updating files:  70% (14534/20762)
+2026-12-12T19:42:38.3491454Z Updating files:  71% (14742/20762)
+2026-12-12T19:42:38.3827038Z Updating files:  72% (14949/20762)
+2026-12-12T19:42:38.3932182Z Updating files:  73% (15157/20762)
+2026-12-12T19:42:38.4083751Z Updating files:  74% (15364/20762)
+2026-12-12T19:42:38.4200345Z Updating files:  75% (15572/20762)
+2026-12-12T19:42:38.4313909Z Updating files:  76% (15780/20762)
+2026-12-12T19:42:38.4418552Z Updating files:  77% (15987/20762)
+2026-12-12T19:42:38.4513838Z Updating files:  78% (16195/20762)
+2026-12-12T19:42:38.4606887Z Updating files:  79% (16402/20762)
+2026-12-12T19:42:38.4700591Z Updating files:  80% (16610/20762)
+2026-12-12T19:42:38.4827529Z Updating files:  81% (16818/20762)
+2026-12-12T19:42:38.4968535Z Updating files:  82% (17025/20762)
+2026-12-12T19:42:38.5123236Z Updating files:  83% (17233/20762)
+2026-12-12T19:42:38.5260612Z Updating files:  84% (17441/20762)
+2026-12-12T19:42:38.5392941Z Updating files:  85% (17648/20762)
+2026-12-12T19:42:38.5551917Z Updating files:  86% (17856/20762)
+2026-12-12T19:42:38.5751680Z Updating files:  87% (18063/20762)
+2026-12-12T19:42:38.5934226Z Updating files:  88% (18271/20762)
+2026-12-12T19:42:38.6059928Z Updating files:  89% (18479/20762)
+2026-12-12T19:42:38.6184031Z Updating files:  90% (18686/20762)
+2026-12-12T19:42:38.6365513Z Updating files:  91% (18894/20762)
+2026-12-12T19:42:38.6538116Z Updating files:  92% (19102/20762)
+2026-12-12T19:42:38.6728854Z Updating files:  93% (19309/20762)
+2026-12-12T19:42:38.6829602Z Updating files:  94% (19517/20762)
+2026-12-12T19:42:38.7008678Z Updating files:  95% (19724/20762)
+2026-12-12T19:42:38.7159920Z Updating files:  96% (19932/20762)
+2026-12-12T19:42:38.7403421Z Updating files:  97% (20140/20762)
+2026-12-12T19:42:38.7542969Z Updating files:  98% (20347/20762)
+2026-12-12T19:42:38.7726078Z Updating files:  99% (20555/20762)
+2026-12-12T19:42:38.7726581Z Updating files: 100% (20762/20762)
+2026-12-12T19:42:38.7727030Z Updating files: 100% (20762/20762), done.
+2026-12-12T19:42:38.7952745Z Switched to a new branch 'main'
+2026-12-12T19:42:38.7959080Z branch 'main' set up to track 'origin/main'.
+2026-12-12T19:42:38.8059047Z ##[endgroup]
+2026-12-12T19:42:38.8121660Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T19:42:38.8169501Z 05fe8b7210baa4a8f631549b88bd2e391c1268a1
+2026-12-12T19:42:38.8180616Z ##[group]Removing auth
+2026-12-12T19:42:38.8181085Z Removing SSH command configuration
+2026-12-12T19:42:38.8184496Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T19:42:38.8222661Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T19:42:38.8552292Z Removing HTTP extra header
+2026-12-12T19:42:38.8558397Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T19:42:38.8600977Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T19:42:38.8933011Z Removing includeIf entries pointing to credentials config files
+2026-12-12T19:42:38.8951806Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T19:42:38.8974157Z includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path
+2026-12-12T19:42:38.8975588Z includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-12T19:42:38.8976757Z includeif.gitdir:/github/workspace/.git.path
+2026-12-12T19:42:38.8977502Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T19:42:38.8987047Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path
+2026-12-12T19:42:38.9016873Z /home/runner/work/_temp/git-credentials-788ee370-893b-4de7-80b6-0500fc3b3e80.config
+2026-12-12T19:42:38.9031073Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-788ee370\-893b\-4de7\-80b6\-0500fc3b3e80\.config
+2026-12-12T19:42:38.9107616Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-12T19:42:38.9134550Z /home/runner/work/_temp/git-credentials-788ee370-893b-4de7-80b6-0500fc3b3e80.config
+2026-12-12T19:42:38.9144736Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-788ee370\-893b\-4de7\-80b6\-0500fc3b3e80\.config
+2026-12-12T19:42:38.9186760Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-12T19:42:38.9214283Z /github/runner_temp/git-credentials-788ee370-893b-4de7-80b6-0500fc3b3e80.config
+2026-12-12T19:42:38.9224948Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-788ee370\-893b\-4de7\-80b6\-0500fc3b3e80\.config
+2026-12-12T19:42:38.9268922Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T19:42:38.9292864Z /github/runner_temp/git-credentials-788ee370-893b-4de7-80b6-0500fc3b3e80.config
+2026-12-12T19:42:38.9301772Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-788ee370\-893b\-4de7\-80b6\-0500fc3b3e80\.config
+2026-12-12T19:42:38.9338958Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T19:42:38.9656666Z Removing credentials config '/home/runner/work/_temp/git-credentials-788ee370-893b-4de7-80b6-0500fc3b3e80.config'
+2026-12-12T19:42:38.9667699Z ##[endgroup]
+2026-12-12T19:42:38.9960874Z ##[group]Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+2026-12-12T19:42:38.9961306Z with:
+2026-12-12T19:42:38.9961503Z   version: 0.13.0
+2026-12-12T19:42:38.9961722Z   python-version: 3.11
+2026-12-12T19:42:38.9961967Z   working-directory: works
+2026-12-12T19:42:38.9962207Z   enable-cache: true
+2026-12-12T19:42:38.9962437Z   cache-dependency-glob: uv.lock
+2026-12-12T19:42:38.9962698Z   require-checksums: true
+2026-12-12T19:42:38.9962945Z   activate-environment: false
+2026-12-12T19:42:38.9963192Z   no-project: false
+2026-12-12T19:42:38.9965936Z   github-token: ***
+2026-12-12T19:42:38.9966171Z   restore-cache: true
+2026-12-12T19:42:38.9966411Z   save-cache: auto
+2026-12-12T19:42:38.9966625Z   prune-cache: false
+2026-12-12T19:42:38.9966843Z   cache-python: false
+2026-12-12T19:42:38.9967077Z   ignore-nothing-to-cache: false
+2026-12-12T19:42:38.9967345Z   ignore-empty-workdir: false
+2026-12-12T19:42:38.9967611Z   download-from-astral-mirror: true
+2026-12-12T19:42:38.9967931Z   add-problem-matchers: true
+2026-12-12T19:42:38.9968174Z   quiet: false
+2026-12-12T19:42:38.9968394Z   resolution-strategy: highest
+2026-12-12T19:42:38.9968649Z ##[endgroup]
+2026-12-12T19:42:39.1959698Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-12T19:42:39.2847615Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.0/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-12T19:42:39.4693000Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/65954f85-c9a7-49e2-820b-139a4270626d -f /home/runner/work/_temp/ad870fb9-eb66-47ac-b7db-ab0c0e2cc88e
+2026-12-12T19:42:39.6824586Z Added /home/runner/.local/bin to the path
+2026-12-12T19:42:39.6831205Z Added /opt/hostedtoolcache/uv-1468ebd5a5541121837c5a2817b9972ba6090fa6caa3d142620850a47fb75154/0.13.0/x86_64 to the path
+2026-12-12T19:42:39.6833126Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-12T19:42:39.6833977Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-12T19:42:39.6834602Z Set UV_PYTHON to 3.11
+2026-12-12T19:42:39.6864142Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-12T19:42:39.6864837Z Successfully installed uv version 0.13.0
+2026-12-12T19:42:39.6866017Z Searching files using cache dependency glob: /home/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-12T19:42:39.6904287Z /home/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-12T19:42:39.6922953Z Found 1 files to hash.
+2026-12-12T19:42:39.7011122Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.11-07adacc30be6e598bf25334e8313b2550257b2fa8cf203c78ff38b6b430d92f5
+2026-12-12T19:42:39.9329447Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.11-07adacc30be6e598bf25334e8313b2550257b2fa8cf203c78ff38b6b430d92f5
+2026-12-12T19:42:41.2189267Z Received 0 of 15251540 (0.0%), 0.0 MBs/sec
+2026-12-12T19:42:41.3847759Z Received 15251540 of 15251540 (100.0%), 12.5 MBs/sec
+2026-12-12T19:42:41.3848528Z Cache Size: ~15 MB (15251540 B)
+2026-12-12T19:42:41.3978940Z [command]/usr/bin/tar -xf /home/runner/work/_temp/1e612db8-894b-4628-9479-5f49e13f6d6d/cache.tzst -P -C /home/runner/work/git-harness/git-harness --use-compress-program unzstd
+2026-12-12T19:42:41.5759737Z Cache restored successfully
+2026-12-12T19:42:41.5772108Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.11-07adacc30be6e598bf25334e8313b2550257b2fa8cf203c78ff38b6b430d92f5
+2026-12-12T19:42:41.6943288Z ##[group]Run uv sync --locked --dev
+2026-12-12T19:42:41.6943728Z [36;1muv sync --locked --dev[0m
+2026-12-12T19:42:41.6986661Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T19:42:41.6987129Z env:
+2026-12-12T19:42:41.6987492Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-12T19:42:41.6987950Z   UV_PYTHON: 3.11
+2026-12-12T19:42:41.6988292Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-12T19:42:41.6988705Z ##[endgroup]
+2026-12-12T19:42:41.8256976Z Downloading cpython-3.11.17-linux-x86_64-gnu (download) (29.4MiB)
+2026-12-12T19:42:42.3724278Z  Downloaded cpython-3.11.17-linux-x86_64-gnu (download)
+2026-12-12T19:42:42.5069871Z Using CPython 3.11.17
+2026-12-12T19:42:42.5070457Z Creating virtual environment at: .venv
+2026-12-12T19:42:42.5091212Z Resolved 16 packages in 0.70ms
+2026-12-12T19:42:42.5108756Z    Building git-harness @ file:///home/runner/work/git-harness/git-harness/works
+2026-12-12T19:42:43.0343297Z       Built git-harness @ file:///home/runner/work/git-harness/git-harness/works
+2026-12-12T19:42:43.0361662Z Prepared 1 package in 525ms
+2026-12-12T19:42:43.0511614Z Installed 15 packages in 14ms
+2026-12-12T19:42:43.0512251Z  + coverage==7.17.5
+2026-12-12T19:42:43.0512744Z  + croniter==7.0.0
+2026-12-12T19:42:43.0513505Z  + git-harness==1.0.2 (from file:///home/runner/work/git-harness/git-harness/works)
+2026-12-12T19:42:43.0514513Z  + iniconfig==2.3.1
+2026-12-12T19:42:43.0514994Z  + packaging==26.4
+2026-12-12T19:42:43.0517022Z  + pluggy==1.7.0
+2026-12-12T19:42:43.0517554Z  + psutil==7.2.2
+2026-12-12T19:42:43.0518027Z  + pygments==2.21.0
+2026-12-12T19:42:43.0518536Z  + pytest==9.2.0
+2026-12-12T19:42:43.0519024Z  + pytest-cov==7.1.0
+2026-12-12T19:42:43.0519572Z  + python-dateutil==4.0.0
+2026-12-12T19:42:43.0520128Z  + ruff==0.17.6
+2026-12-12T19:42:43.0520618Z  + tzdata==2026.6
+2026-12-12T19:42:43.0521116Z  + unique-namer==1.6.2
+2026-12-12T19:42:43.0521649Z  + watchdog==7.1.1
+2026-12-12T19:42:43.0660141Z ##[group]Run uv run --locked ruff check src tests scripts
+2026-12-12T19:42:43.0660722Z [36;1muv run --locked ruff check src tests scripts[0m
+2026-12-12T19:42:43.0661278Z [36;1muv run --locked ruff format --check src tests scripts[0m
+2026-12-12T19:42:43.0661868Z [36;1muv run --locked python scripts/report_ci.py --requirements[0m
+2026-12-12T19:42:43.0696117Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T19:42:43.0696579Z env:
+2026-12-12T19:42:43.0696944Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-12T19:42:43.0697409Z   UV_PYTHON: 3.11
+2026-12-12T19:42:43.0697746Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-12T19:42:43.0698164Z ##[endgroup]
+2026-12-12T19:42:43.2080423Z All checks passed!
+2026-12-12T19:42:43.3117689Z 345 files already formatted
+2026-12-12T19:42:43.3991303Z ##[group]Run uv run --locked pytest --junitxml="$RUNNER_TEMP/portable.xml" --cov-report="json:$RUNNER_TEMP/coverage.json"
+2026-12-12T19:42:43.3992902Z [36;1muv run --locked pytest --junitxml="$RUNNER_TEMP/portable.xml" --cov-report="json:$RUNNER_TEMP/coverage.json"[0m
+2026-12-12T19:42:43.4042171Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T19:42:43.4042830Z env:
+2026-12-12T19:42:43.4043351Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-12T19:42:43.4044004Z   UV_PYTHON: 3.11
+2026-12-12T19:42:43.4044497Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-12T19:42:43.4045075Z ##[endgroup]
+2026-12-12T19:42:57.0952410Z ============================= test session starts ==============================
+2026-12-12T19:42:57.0953337Z platform linux -- Python 3.11.17, pytest-9.2.0, pluggy-1.7.0
+2026-12-12T19:42:57.0954135Z rootdir: /home/runner/work/git-harness/git-harness/works
+2026-12-12T19:42:57.0954941Z configfile: pyproject.toml
+2026-12-12T19:42:57.0955738Z testpaths: tests
+2026-12-12T19:42:57.0956134Z plugins: cov-7.1.0
+2026-12-12T19:42:57.0956645Z collected 5564 items / 30 deselected / 5534 selected
+2026-12-12T19:42:57.0957064Z 
+2026-12-12T19:42:57.3738865Z tests/integration/test_claude_finalization.py .....                      [  0%]
+2026-12-12T19:42:57.7761747Z tests/integration/test_claude_materialization.py ....                    [  0%]
+2026-12-12T19:43:01.0654361Z tests/integration/test_config_command.py ............................... [  0%]
+2026-12-12T19:43:07.0916864Z ....................                                                     [  1%]
+2026-12-12T19:43:15.2760176Z tests/integration/test_cross_harness_routes.py ......................    [  1%]
+2026-12-12T19:43:16.1594853Z tests/integration/test_entrypoints.py ...                                [  1%]
+2026-12-12T19:43:16.8193449Z tests/integration/test_history_recovery.py ................              [  1%]
+2026-12-12T19:43:17.1829584Z tests/integration/test_interactive_diagnostics.py ....                   [  1%]
+2026-12-12T19:43:17.7379976Z tests/integration/test_interfaces.py .......                             [  2%]
+2026-12-12T19:43:19.4457499Z tests/integration/test_launch_handoff.py ............................... [  2%]
+2026-12-12T19:43:19.8431528Z ...                                                                      [  2%]
+2026-12-12T19:43:20.1460763Z tests/integration/test_message.py ........................               [  3%]
+2026-12-12T19:43:20.6748121Z tests/integration/test_opencode_materialization.py ....                  [  3%]
+2026-12-12T19:43:22.1733384Z tests/integration/test_pi_cold_checkpoint.py ..........                  [  3%]
+2026-12-12T19:43:23.4255503Z tests/integration/test_pi_import_selection.py ............               [  3%]
+2026-12-12T19:43:23.4960786Z tests/integration/test_pi_public.py ....                                 [  3%]
+2026-12-12T19:43:23.5598642Z tests/integration/test_prime.py .                                        [  3%]
+2026-12-12T19:43:23.6525676Z tests/integration/test_probe_selection.py ....                           [  3%]
+2026-12-12T19:43:23.9172778Z tests/integration/test_registration.py ..............                    [  3%]
+2026-12-12T19:43:32.0088164Z tests/integration/test_run_command.py .................................. [  4%]
+2026-12-12T19:43:34.1648416Z ........                                                                 [  4%]
+2026-12-12T19:43:34.5367756Z tests/integration/test_sync_command.py ............                      [  4%]
+2026-12-12T19:43:36.3161319Z tests/integration/test_synchronization.py .............................. [  5%]
+2026-12-12T19:43:36.6332747Z .........                                                                [  5%]
+2026-12-12T19:43:39.3751656Z tests/integration/test_timer.py .......                                  [  5%]
+2026-12-12T19:43:47.1967052Z tests/integration/test_watcher.py ...................                    [  6%]
+2026-12-12T19:43:50.8701349Z tests/integration/test_worker_lifecycle.py ................              [  6%]
+2026-12-12T19:43:51.1917780Z tests/integration/test_worker_shutdown.py .......                        [  6%]
+2026-12-12T19:43:57.3155769Z tests/unit/test_activation.py .......................................... [  7%]
+2026-12-12T19:44:01.1129989Z ........................................................................ [  8%]
+2026-12-12T19:44:02.5531590Z ........................                                                 [  9%]
+2026-12-12T19:44:03.1047507Z tests/unit/test_activation_io.py .....                                   [  9%]
+2026-12-12T19:44:04.2651693Z tests/unit/test_antigravity_acceptance_protocol.py ..................... [  9%]
+2026-12-12T19:44:13.1574995Z ........................................................................ [ 10%]
+2026-12-12T19:44:13.8360746Z ................................                                         [ 11%]
+2026-12-12T19:44:14.9994751Z tests/unit/test_antigravity_checkpoint.py .............................. [ 11%]
+2026-12-12T19:44:16.0295826Z .........................                                                [ 12%]
+2026-12-12T19:44:16.0947181Z tests/unit/test_antigravity_cli_error_facts.py ...............           [ 12%]
+2026-12-12T19:44:16.1710697Z tests/unit/test_antigravity_compaction.py .........                      [ 12%]
+2026-12-12T19:44:16.2335020Z tests/unit/test_antigravity_delivery.py ................                 [ 13%]
+2026-12-12T19:44:16.2887046Z tests/unit/test_antigravity_foreground.py ............                   [ 13%]
+2026-12-12T19:44:16.6019318Z tests/unit/test_antigravity_history.py ................................. [ 13%]
+2026-12-12T19:44:16.7420560Z .................                                                        [ 14%]
+2026-12-12T19:44:16.9153930Z tests/unit/test_antigravity_images.py ...................                [ 14%]
+2026-12-12T19:44:17.4038504Z tests/unit/test_antigravity_integration.py ............................. [ 15%]
+2026-12-12T19:44:17.9986542Z ........................................................................ [ 16%]
+2026-12-12T19:44:18.0669316Z .......                                                                  [ 16%]
+2026-12-12T19:44:18.3874266Z tests/unit/test_antigravity_native.py .................................. [ 17%]
+2026-12-12T19:44:18.7810236Z ......................................                                   [ 17%]
+2026-12-12T19:44:18.8482558Z tests/unit/test_antigravity_registration.py ...                          [ 17%]
+2026-12-12T19:44:19.0586951Z tests/unit/test_antigravity_selection.py .............                   [ 18%]
+2026-12-12T19:44:19.1546185Z tests/unit/test_antigravity_terminal.py .............                    [ 18%]
+2026-12-12T19:44:19.5778454Z tests/unit/test_antigravity_tools.py ................................... [ 18%]
+2026-12-12T19:44:19.5894359Z .                                                                        [ 18%]
+2026-12-12T19:44:21.2806173Z tests/unit/test_antigravity_write.py ........................            [ 19%]
+2026-12-12T19:44:21.5223432Z tests/unit/test_boot_identity.py .........                               [ 19%]
+2026-12-12T19:44:21.9724151Z tests/unit/test_channel_core_wait.py .....                               [ 19%]
+2026-12-12T19:44:22.2344989Z tests/unit/test_ci_release.py .......................................... [ 20%]
+2026-12-12T19:44:22.9648019Z ........................................................................ [ 21%]
+2026-12-12T19:44:23.2388386Z ................................                                         [ 22%]
+2026-12-12T19:44:23.2647248Z tests/unit/test_claude_attach_path.py ......                             [ 22%]
+2026-12-12T19:44:23.3501944Z tests/unit/test_claude_busy_fixture.py ..................                [ 22%]
+2026-12-12T19:44:23.5202018Z tests/unit/test_claude_channel.py ...................................... [ 23%]
+2026-12-12T19:44:26.1201579Z .................................                                        [ 24%]
+2026-12-12T19:44:27.4799786Z tests/unit/test_claude_channel_end.py .....................              [ 24%]
+2026-12-12T19:44:27.5759627Z tests/unit/test_claude_channel_failure_capture.py ...................... [ 24%]
+2026-12-12T19:44:27.9965102Z ..................                                                       [ 25%]
+2026-12-12T19:44:28.0436436Z tests/unit/test_claude_channel_failure_frames.py ...........             [ 25%]
+2026-12-12T19:44:28.5740012Z tests/unit/test_claude_channel_history.py ....................           [ 25%]
+2026-12-12T19:44:28.6840422Z tests/unit/test_claude_channel_native_proof.py ......................... [ 26%]
+2026-12-12T19:44:29.1724500Z ...........................................                              [ 26%]
+2026-12-12T19:44:29.9516202Z tests/unit/test_claude_channel_native_suite.py ......................... [ 27%]
+2026-12-12T19:44:42.9021810Z ........................................................................ [ 28%]
+2026-12-12T19:44:43.3102178Z ....................................                                     [ 29%]
+2026-12-12T19:44:43.4542399Z tests/unit/test_claude_channel_readiness.py ............................ [ 29%]
+2026-12-12T19:44:43.7079638Z ................................................                         [ 30%]
+2026-12-12T19:44:44.1246377Z tests/unit/test_claude_channel_startup_budget.py ...................     [ 31%]
+2026-12-12T19:44:44.2510581Z tests/unit/test_claude_composer.py ................................      [ 31%]
+2026-12-12T19:44:45.0962639Z tests/unit/test_claude_configuration.py ..................               [ 31%]
+2026-12-12T19:44:45.8014585Z tests/unit/test_claude_core_stderr_capture.py .............              [ 32%]
+2026-12-12T19:44:45.9336397Z tests/unit/test_claude_darwin_metadata.py .............................. [ 32%]
+2026-12-12T19:44:45.9349488Z                                                                          [ 32%]
+2026-12-12T19:44:46.0461348Z tests/unit/test_claude_darwin_native_fixture.py ........................ [ 33%]
+2026-12-12T19:44:46.3547300Z ........................................................................ [ 34%]
+2026-12-12T19:44:46.4681526Z ...........................                                              [ 34%]
+2026-12-12T19:44:46.5947936Z tests/unit/test_claude_exit_readiness.py ............................... [ 35%]
+2026-12-12T19:44:46.7036399Z ..........................                                               [ 35%]
+2026-12-12T19:44:46.8366418Z tests/unit/test_claude_failure_details.py .............................. [ 36%]
+2026-12-12T19:44:46.9022982Z ...............                                                          [ 36%]
+2026-12-12T19:44:47.1840237Z tests/unit/test_claude_failure_evidence.py ...............               [ 37%]
+2026-12-12T19:44:47.4942704Z tests/unit/test_claude_failure_stdout.py ............................... [ 37%]
+2026-12-12T19:44:47.5007694Z .                                                                        [ 37%]
+2026-12-12T19:44:47.6902190Z tests/unit/test_claude_failure_text.py ................................. [ 38%]
+2026-12-12T19:44:47.8090484Z ...........................                                              [ 38%]
+2026-12-12T19:44:47.9026891Z tests/unit/test_claude_full_failure_content.py .......................   [ 39%]
+2026-12-12T19:44:48.1908780Z tests/unit/test_claude_history.py ...................................... [ 39%]
+2026-12-12T19:44:48.5209025Z ...............................                                          [ 40%]
+2026-12-12T19:44:48.9757614Z tests/unit/test_claude_import_activity.py .............................. [ 40%]
+2026-12-12T19:44:49.0727017Z ......                                                                   [ 41%]
+2026-12-12T19:44:49.0795226Z tests/unit/test_claude_ingress_binding.py .                              [ 41%]
+2026-12-12T19:44:49.3000416Z tests/unit/test_claude_launch.py ......                                  [ 41%]
+2026-12-12T19:44:49.6450814Z tests/unit/test_claude_managed.py ................                       [ 41%]
+2026-12-12T19:44:49.8229020Z tests/unit/test_claude_message_capture.py .............................. [ 41%]
+2026-12-12T19:44:49.9051450Z ................                                                         [ 42%]
+2026-12-12T19:44:49.9458178Z tests/unit/test_claude_message_pump.py .......                           [ 42%]
+2026-12-12T19:44:50.1616534Z tests/unit/test_claude_metadata.py ..................................... [ 43%]
+2026-12-12T19:44:50.1728187Z ..                                                                       [ 43%]
+2026-12-12T19:44:50.3004973Z tests/unit/test_claude_native_context.py ............................... [ 43%]
+2026-12-12T19:44:50.3343515Z ........                                                                 [ 43%]
+2026-12-12T19:44:50.8856283Z tests/unit/test_claude_native_gate.py ................                   [ 44%]
+2026-12-12T19:44:51.0378364Z tests/unit/test_claude_observation.py .................................  [ 44%]
+2026-12-12T19:44:51.1761611Z tests/unit/test_claude_optional_start.py ............................... [ 45%]
+2026-12-12T19:44:51.2623785Z .....................                                                    [ 45%]
+2026-12-12T19:44:51.3428778Z tests/unit/test_claude_partial_menu.py ...................               [ 45%]
+2026-12-12T19:44:51.4353246Z tests/unit/test_claude_read_context.py .....................             [ 46%]
+2026-12-12T19:44:51.5594080Z tests/unit/test_claude_resume_history.py ..........................      [ 46%]
+2026-12-12T19:44:51.6687565Z tests/unit/test_claude_selection_evidence.py ........................... [ 47%]
+2026-12-12T19:44:51.6933969Z ......                                                                   [ 47%]
+2026-12-12T19:44:52.0427395Z tests/unit/test_claude_storage.py .....................................  [ 48%]
+2026-12-12T19:44:52.1641041Z tests/unit/test_claude_supervisor.py ......................              [ 48%]
+2026-12-12T19:44:52.1738030Z tests/unit/test_claude_support.py ..                                     [ 48%]
+2026-12-12T19:44:52.2995135Z tests/unit/test_claude_targeted_failure.py ............................. [ 49%]
+2026-12-12T19:44:52.3783998Z ...................                                                      [ 49%]
+2026-12-12T19:44:52.4912649Z tests/unit/test_claude_timeout_projection.py ........................... [ 49%]
+2026-12-12T19:44:52.6356512Z ..................................                                       [ 50%]
+2026-12-12T19:44:53.1209093Z tests/unit/test_cli.py ................................................. [ 51%]
+2026-12-12T19:44:53.9018613Z ........................................................................ [ 52%]
+2026-12-12T19:44:54.3091474Z ...........................                                              [ 53%]
+2026-12-12T19:44:54.8991916Z tests/unit/test_codex_adapter.py ........                                [ 53%]
+2026-12-12T19:44:55.2234521Z tests/unit/test_codex_api.py ........................................... [ 54%]
+2026-12-12T19:44:55.8965948Z ...................................................                      [ 55%]
+2026-12-12T19:44:56.2781676Z tests/unit/test_codex_configuration.py ..........                        [ 55%]
+2026-12-12T19:44:56.3581011Z tests/unit/test_codex_darwin_writer.py .................                 [ 55%]
+2026-12-12T19:44:58.2958661Z tests/unit/test_codex_handoff.py ....................................... [ 56%]
+2026-12-12T19:44:58.5014050Z ....                                                                     [ 56%]
+2026-12-12T19:44:58.7809735Z tests/unit/test_codex_history.py ....................................... [ 56%]
+2026-12-12T19:44:58.7976899Z ..                                                                       [ 57%]
+2026-12-12T19:45:00.1594890Z tests/unit/test_codex_import_config.py ......                            [ 57%]
+2026-12-12T19:45:00.4534075Z tests/unit/test_codex_native_gate.py ..............                      [ 57%]
+2026-12-12T19:45:00.8307016Z tests/unit/test_codex_owned_launch.py .................................. [ 57%]
+2026-12-12T19:45:01.5550188Z ...............................................                          [ 58%]
+2026-12-12T19:45:02.0449489Z tests/unit/test_codex_owned_runtime.py ................................. [ 59%]
+2026-12-12T19:45:02.2116329Z ............                                                             [ 59%]
+2026-12-12T19:45:02.4659759Z tests/unit/test_codex_probe.py ......................................... [ 60%]
+2026-12-12T19:45:02.4894095Z ...                                                                      [ 60%]
+2026-12-12T19:45:03.0495956Z tests/unit/test_codex_progress.py ...................................... [ 61%]
+2026-12-12T19:45:03.1954545Z ....................                                                     [ 61%]
+2026-12-12T19:45:03.4950319Z tests/unit/test_codex_registration.py .................................. [ 62%]
+2026-12-12T19:45:03.8083172Z ..........................................                               [ 62%]
+2026-12-12T19:45:04.4440172Z tests/unit/test_codex_storage.py ....................................... [ 63%]
+2026-12-12T19:45:04.7009496Z ..................                                                       [ 63%]
+2026-12-12T19:45:04.8992044Z tests/unit/test_codex_terminal.py ...................................... [ 64%]
+2026-12-12T19:45:05.2338160Z ..........................................................               [ 65%]
+2026-12-12T19:45:05.4263668Z tests/unit/test_configuration.py ................................        [ 66%]
+2026-12-12T19:45:05.5212651Z tests/unit/test_cycle_claude_observation.py ...................          [ 66%]
+2026-12-12T19:45:05.9150113Z tests/unit/test_cycle_controller.py .................................... [ 67%]
+2026-12-12T19:45:06.0403158Z ................                                                         [ 67%]
+2026-12-12T19:45:06.1105814Z tests/unit/test_cycle_macos.py ..............                            [ 67%]
+2026-12-12T19:45:06.1949657Z tests/unit/test_cycle_pi_probe_pump.py ...........                       [ 67%]
+2026-12-12T19:45:06.4731640Z tests/unit/test_cycle_protocol.py ...................................... [ 68%]
+2026-12-12T19:45:06.5053882Z .....                                                                    [ 68%]
+2026-12-12T19:45:06.5867954Z tests/unit/test_diagnostics.py ................                          [ 69%]
+2026-12-12T19:45:06.6035462Z tests/unit/test_fixture_corpus.py ...                                    [ 69%]
+2026-12-12T19:45:12.1331234Z tests/unit/test_foundation.py ...........                                [ 69%]
+2026-12-12T19:45:12.2583997Z tests/unit/test_history_codec.py ..............................          [ 69%]
+2026-12-12T19:45:12.4625795Z tests/unit/test_history_preview.py ......                                [ 69%]
+2026-12-12T19:45:15.5701170Z tests/unit/test_history_rotation.py ..........                           [ 70%]
+2026-12-12T19:45:16.4694146Z tests/unit/test_history_store.py ....................................... [ 70%]
+2026-12-12T19:45:17.0230216Z .........................                                                [ 71%]
+2026-12-12T19:45:17.0593975Z tests/unit/test_identity_environment.py .........                        [ 71%]
+2026-12-12T19:45:17.1973197Z tests/unit/test_import_candidate.py ....                                 [ 71%]
+2026-12-12T19:45:18.1196780Z tests/unit/test_invocation.py ...........                                [ 71%]
+2026-12-12T19:45:18.6126782Z tests/unit/test_launch.py ................................               [ 72%]
+2026-12-12T19:45:19.2828903Z tests/unit/test_native_contexts.py ..........................            [ 72%]
+2026-12-12T19:45:19.7463082Z tests/unit/test_native_incomplete_report.py ............................ [ 73%]
+2026-12-12T19:45:19.7680663Z .....                                                                    [ 73%]
+2026-12-12T19:45:20.1030811Z tests/unit/test_native_isolation.py .................................... [ 73%]
+2026-12-12T19:45:20.1977291Z ...............                                                          [ 74%]
+2026-12-12T19:45:20.7949440Z tests/unit/test_offline_provider.py ...............................      [ 74%]
+2026-12-12T19:45:20.9275652Z tests/unit/test_offline_provider_cleanup.py .............                [ 75%]
+2026-12-12T19:45:21.3699440Z tests/unit/test_opencode_api.py ........................................ [ 75%]
+2026-12-12T19:45:22.2802205Z ...............................................                          [ 76%]
+2026-12-12T19:45:23.8309453Z tests/unit/test_opencode_cold.py ....................................... [ 77%]
+2026-12-12T19:45:27.1298248Z ...................                                                      [ 77%]
+2026-12-12T19:45:27.5135177Z tests/unit/test_opencode_configuration.py ....                           [ 77%]
+2026-12-12T19:45:27.7413983Z tests/unit/test_opencode_history.py .................................... [ 78%]
+2026-12-12T19:45:27.9589309Z ................................                                         [ 78%]
+2026-12-12T19:45:29.1948712Z tests/unit/test_opencode_launch.py .........                             [ 79%]
+2026-12-12T19:45:29.8589197Z tests/unit/test_opencode_missing.py ...................................  [ 79%]
+2026-12-12T19:45:30.2278826Z tests/unit/test_opencode_origin.py ..................................... [ 80%]
+2026-12-12T19:45:30.3243747Z ..........                                                               [ 80%]
+2026-12-12T19:45:30.5239872Z tests/unit/test_opencode_readiness_fixture.py ...................        [ 80%]
+2026-12-12T19:45:31.3109488Z tests/unit/test_opencode_registration.py ..................              [ 81%]
+2026-12-12T19:45:33.3136517Z tests/unit/test_opencode_witness.py .................................... [ 81%]
+2026-12-12T19:45:33.5430840Z ....                                                                     [ 82%]
+2026-12-12T19:45:33.6347355Z tests/unit/test_opencode_write.py ................                       [ 82%]
+2026-12-12T19:45:33.7007631Z tests/unit/test_pi_configuration.py ...                                  [ 82%]
+2026-12-12T19:45:33.9652690Z tests/unit/test_pi_history.py .......................................... [ 83%]
+2026-12-12T19:45:34.3089296Z .......................................................                  [ 84%]
+2026-12-12T19:45:34.5157416Z tests/unit/test_pi_launch.py .......                                     [ 84%]
+2026-12-12T19:45:34.7838240Z tests/unit/test_pi_managed.py ...........................                [ 84%]
+2026-12-12T19:45:36.0949866Z tests/unit/test_pi_native.py ........................................... [ 85%]
+2026-12-12T19:45:37.9799845Z ........................................................................ [ 86%]
+2026-12-12T19:45:38.4179739Z ..............................                                           [ 87%]
+2026-12-12T19:45:39.8435176Z tests/unit/test_pi_native_suite.py ..................................... [ 88%]
+2026-12-12T19:45:41.2374476Z ...............................................................          [ 89%]
+2026-12-12T19:45:41.3611904Z tests/unit/test_pi_protocol.py ......................                    [ 89%]
+2026-12-12T19:45:41.5371735Z tests/unit/test_pi_read_context.py ..................................    [ 90%]
+2026-12-12T19:45:41.8229716Z tests/unit/test_pi_registration.py ..................................... [ 90%]
+2026-12-12T19:45:41.8871562Z ...............                                                          [ 91%]
+2026-12-12T19:45:42.0042092Z tests/unit/test_pi_storage.py ............                               [ 91%]
+2026-12-12T19:45:42.0171003Z tests/unit/test_pi_support.py ...                                        [ 91%]
+2026-12-12T19:45:42.1792237Z tests/unit/test_process_file_capture.py ...............                  [ 91%]
+2026-12-12T19:45:42.3941662Z tests/unit/test_provisioning.py ........................................ [ 92%]
+2026-12-12T19:45:42.4958853Z ...................                                                      [ 92%]
+2026-12-12T19:45:42.6484243Z tests/unit/test_release_ci_result.py ................................... [ 93%]
+2026-12-12T19:45:42.6783678Z ......                                                                   [ 93%]
+2026-12-12T19:45:43.0870210Z tests/unit/test_session.py .........................................     [ 94%]
+2026-12-12T19:45:43.1519070Z tests/unit/test_timer_command.py ....                                    [ 94%]
+2026-12-12T19:45:43.3966605Z tests/unit/test_timers.py ..............................                 [ 94%]
+2026-12-12T19:45:43.5428901Z tests/unit/test_tmux.py ..............................                   [ 95%]
+2026-12-12T19:45:43.5964400Z tests/unit/test_tmux_darwin_tty.py .............                         [ 95%]
+2026-12-12T19:45:43.7467147Z tests/unit/test_tmux_foreground.py ..................................... [ 96%]
+2026-12-12T19:45:43.7519958Z .                                                                        [ 96%]
+2026-12-12T19:45:44.2098496Z tests/unit/test_values.py .............................................. [ 97%]
+2026-12-12T19:45:44.2960795Z .....................                                                    [ 97%]
+2026-12-12T19:45:44.3809376Z tests/unit/test_watcher_batches.py ...................                   [ 97%]
+2026-12-12T19:45:44.4670804Z tests/unit/test_watcher_command.py .....                                 [ 97%]
+2026-12-12T19:45:44.5655739Z tests/unit/test_watcher_options.py ..........                            [ 98%]
+2026-12-12T19:45:44.7309986Z tests/unit/test_watcher_runtime.py ..........................            [ 98%]
+2026-12-12T19:45:47.3811334Z tests/unit/test_worker_gc.py .................................           [ 99%]
+2026-12-12T19:45:47.5454717Z tests/unit/test_worker_session.py ..............                         [ 99%]
+2026-12-12T19:45:55.0994627Z tests/unit/test_workers.py .................................             [100%]
+2026-12-12T19:45:55.0995564Z 
+2026-12-12T19:45:55.0995995Z ----------- generated xml file: /home/runner/work/_temp/portable.xml -----------
+2026-12-12T19:45:55.0996855Z ================================ tests coverage ================================
+2026-12-12T19:45:55.0997635Z _______________ coverage: platform linux, python 3.11.17-final-0 _______________
+2026-12-12T19:45:55.0998176Z 
+2026-12-12T19:45:55.0998496Z Name                                                     Stmts   Miss Branch BrPart  Cover   Missing
+2026-12-12T19:45:55.0999361Z ----------------------------------------------------------------------------------------------------
+2026-12-12T19:45:55.1000308Z src/git_harness/__init__.py                                  1      0      0      0   100%
+2026-12-12T19:45:55.1001225Z src/git_harness/__main__.py                                  2      2      0      0     0%   3-5
+2026-12-12T19:45:55.1003331Z src/git_harness/activation.py                              549     56    224     43    87%   114, 135-137, 146, 188, 191, 202, 210, 277, 281, 336, 347, 382-383, 432-434, 440, 453-454, 464-465, 522-524, 549, 554, 556-557, 566, 621, 625, 631, 662, 667, 677, 682, 688, 701, 723->722, 727, 745, 748, 768, 790, 793, 798, 800, 802, 804, 812, 840, 850, 883, 913, 919
+2026-12-12T19:45:55.1005635Z src/git_harness/cli.py                                      54      0     12      0   100%
+2026-12-12T19:45:55.1006561Z src/git_harness/commands/__init__.py                        12      0      0      0   100%
+2026-12-12T19:45:55.1007508Z src/git_harness/commands/base.py                             6      0      0      0   100%
+2026-12-12T19:45:55.1008485Z src/git_harness/commands/check.py                           26      0     12      1    97%   40->35
+2026-12-12T19:45:55.1009463Z src/git_harness/commands/config.py                         133      3     70      1    98%   122-123, 209
+2026-12-12T19:45:55.1010426Z src/git_harness/commands/init.py                            61      2     24      1    96%   94-96
+2026-12-12T19:45:55.1011823Z src/git_harness/commands/message.py                         27      0      6      1    97%   51->53
+2026-12-12T19:45:55.1012833Z src/git_harness/commands/prime.py                           11      0      0      0   100%
+2026-12-12T19:45:55.1013666Z src/git_harness/commands/run.py                             32      0      4      0   100%
+2026-12-12T19:45:55.1014563Z src/git_harness/commands/stop.py                            64      5     26      2    90%   80-89, 103->105
+2026-12-12T19:45:55.1015804Z src/git_harness/commands/sync.py                            49      0     14      0   100%
+2026-12-12T19:45:55.1016626Z src/git_harness/commands/timer.py                           45      0      8      1    98%   77->82
+2026-12-12T19:45:55.1017920Z src/git_harness/commands/watcher.py                        409     25    148     12    93%   141->145, 149, 260-278, 397-398, 401->exit, 434->exit, 449->exit, 467, 475->482, 488->exit, 492-497, 500->exit, 503, 577
+2026-12-12T19:45:55.1019309Z src/git_harness/configuration.py                           162      6     62      5    95%   51, 68, 99, 118, 221, 223
+2026-12-12T19:45:55.1020160Z src/git_harness/defaults.py                                 47      0      0      0   100%
+2026-12-12T19:45:55.1020979Z src/git_harness/delivery.py                                 84      5     30      3    93%   84, 101, 107, 117-118
+2026-12-12T19:45:55.1022133Z src/git_harness/diagnostics.py                              56      5      6      1    90%   22, 55, 57-59
+2026-12-12T19:45:55.1022947Z src/git_harness/errors.py                                   16      1      0      0    94%   25
+2026-12-12T19:45:55.1023728Z src/git_harness/harnesses/__init__.py                        9      0      0      0   100%
+2026-12-12T19:45:55.1024567Z src/git_harness/harnesses/antigravity/__init__.py            0      0      0      0   100%
+2026-12-12T19:45:55.1025769Z src/git_harness/harnesses/antigravity/adapter.py           118      9     42      3    91%   103, 107, 116-117, 124, 134-135, 141-142
+2026-12-12T19:45:55.1026902Z src/git_harness/harnesses/antigravity/checkpoint.py        110      9     52      9    89%   43, 60, 82, 85, 88, 130, 181, 183, 221
+2026-12-12T19:45:55.1028143Z src/git_harness/harnesses/antigravity/configuration.py      97     13     36     11    82%   19, 33->35, 36, 38, 40-41, 49->51, 57-58, 65, 68, 84, 93, 95, 98
+2026-12-12T19:45:55.1029286Z src/git_harness/harnesses/antigravity/delivery.py           23      0     12      0   100%
+2026-12-12T19:45:55.1030286Z src/git_harness/harnesses/antigravity/foreground.py        133     24     40      3    81%   51, 155, 174-175, 193-196, 205-221
+2026-12-12T19:45:55.1031609Z src/git_harness/harnesses/antigravity/history.py           471     18    208     17    95%   80, 127, 135, 212, 384->382, 401, 412-413, 524, 577, 585, 622, 639, 648, 727, 774-775, 868, 888
+2026-12-12T19:45:55.1033261Z src/git_harness/harnesses/antigravity/native.py            357     30    130     22    89%   81, 101, 108, 181, 185, 188, 195, 202->205, 244, 251, 272, 361, 364, 391, 414, 424, 509, 512-515, 522, 548, 562, 579, 588-591, 595-596
+2026-12-12T19:45:55.1034750Z src/git_harness/harnesses/antigravity/read_context.py      108      9     30      9    87%   26, 58, 71, 78, 110, 112, 117, 202, 206
+2026-12-12T19:45:55.1036071Z src/git_harness/harnesses/antigravity/registration.py       86     20     20      5    73%   26-43, 59, 65, 70->94, 132, 146
+2026-12-12T19:45:55.1037458Z src/git_harness/harnesses/antigravity/runtime.py           333     18    158     17    92%   60, 80, 106, 129->125, 132, 163, 296->300, 375->377, 388, 404, 412-413, 429, 439, 463, 488, 491, 496-498, 512
+2026-12-12T19:45:55.1039068Z src/git_harness/harnesses/antigravity/selection.py         241     22     68     17    87%   44, 47, 51, 53-54, 160->157, 162-163, 186, 196, 206, 243, 268, 274, 290, 295, 332, 344, 369-370, 386, 389, 404
+2026-12-12T19:45:55.1040645Z src/git_harness/harnesses/antigravity/storage.py            63     10     20      6    78%   34, 43-47, 51, 64, 70, 75->77, 82-83
+2026-12-12T19:45:55.1041756Z src/git_harness/harnesses/antigravity/terminal.py           60     10     22      8    78%   24, 36, 42, 46, 49, 66, 79, 85, 108-117
+2026-12-12T19:45:55.1042875Z src/git_harness/harnesses/antigravity/wire.py               68      9     34      8    83%   16, 27, 33->43, 35, 48, 71, 82, 89, 91-92
+2026-12-12T19:45:55.1043935Z src/git_harness/harnesses/antigravity/write.py              59      8     16      8    79%   21, 31, 41, 44, 48, 52, 58, 88
+2026-12-12T19:45:55.1044850Z src/git_harness/harnesses/base.py                          143      0      8      0   100%
+2026-12-12T19:45:55.1045834Z src/git_harness/harnesses/claude/__init__.py                 0      0      0      0   100%
+2026-12-12T19:45:55.1046718Z src/git_harness/harnesses/claude/adapter.py                 31      2      0      0    94%   60-62
+2026-12-12T19:45:55.1047635Z src/git_harness/harnesses/claude/channel.py                124      2     34      0    99%   194-195
+2026-12-12T19:45:55.1048633Z src/git_harness/harnesses/claude/channel_binding.py        150      4     56      5    96%   43->48, 151, 171, 232, 273
+2026-12-12T19:45:55.1049790Z src/git_harness/harnesses/claude/channel_server.py         202      8     58     11    93%   65, 78, 115, 118, 121, 175, 178->193, 197->203, 267, 273->275, 322
+2026-12-12T19:45:55.1051286Z src/git_harness/harnesses/claude/channel_wire.py           121      4     56      5    95%   48, 50, 92, 151->exit, 165->167, 174
+2026-12-12T19:45:55.1052281Z src/git_harness/harnesses/claude/composer.py                23      0     10      0   100%
+2026-12-12T19:45:55.1053229Z src/git_harness/harnesses/claude/configuration.py           63      5     24      5    89%   18, 40, 44, 48, 99
+2026-12-12T19:45:55.1054605Z src/git_harness/harnesses/claude/history.py                432     25    220     21    93%   149-150, 160, 196, 234, 255, 285, 288, 384, 387, 415, 433, 445->436, 448, 450, 454, 562, 572-573, 595, 676-677, 679, 681, 703-704, 728->750
+2026-12-12T19:45:55.1056123Z src/git_harness/harnesses/claude/hooks.py                   33      6      8      1    83%   14, 58-62
+2026-12-12T19:45:55.1057136Z src/git_harness/harnesses/claude/import_activity.py        107      8     40      8    89%   41, 46, 48, 57, 62, 83, 115, 124
+2026-12-12T19:45:55.1058173Z src/git_harness/harnesses/claude/launch.py                  81      8     20      5    87%   61, 75, 79, 98, 106, 127-129
+2026-12-12T19:45:55.1059356Z src/git_harness/harnesses/claude/managed.py                159     22     58     16    82%   38, 47, 59, 61, 80, 148, 158-160, 175, 228-231, 253, 264, 286, 295, 299, 306, 311, 317
+2026-12-12T19:45:55.1060621Z src/git_harness/harnesses/claude/metadata.py               186     12     62      9    92%   51, 65, 77, 109, 112, 121, 124-125, 136, 146, 221, 342
+2026-12-12T19:45:55.1061669Z src/git_harness/harnesses/claude/observation.py             75      2     20      2    96%   37, 93
+2026-12-12T19:45:55.1062589Z src/git_harness/harnesses/claude/read_context.py            25      0     10      0   100%
+2026-12-12T19:45:55.1063734Z src/git_harness/harnesses/claude/storage.py                226     19     90     16    88%   61, 66, 76, 79, 84-86, 114->118, 129, 133, 146, 205, 214, 229, 240, 248, 264, 326, 349, 365
+2026-12-12T19:45:55.1064926Z src/git_harness/harnesses/claude/supervisor.py             130      6     30      3    94%   119, 122, 217-220
+2026-12-12T19:45:55.1066057Z src/git_harness/harnesses/codex/__init__.py                  0      0      0      0   100%
+2026-12-12T19:45:55.1066909Z src/git_harness/harnesses/codex/adapter.py                  51      0     16      0   100%
+2026-12-12T19:45:55.1067973Z src/git_harness/harnesses/codex/api.py                     283     13    112      4    95%   61-73, 220, 316, 448-449
+2026-12-12T19:45:55.1068940Z src/git_harness/harnesses/codex/configuration.py            45      0     16      0   100%
+2026-12-12T19:45:55.1069873Z src/git_harness/harnesses/codex/handoff.py                  66      4     30      4    92%   52, 90, 94, 111
+2026-12-12T19:45:55.1071311Z src/git_harness/harnesses/codex/history.py                 277     20    142     19    91%   83, 93-95, 171, 194, 285, 294-295, 298, 304, 313, 321, 328->332, 330->329, 347, 367, 376, 380, 386, 418, 481
+2026-12-12T19:45:55.1072632Z src/git_harness/harnesses/codex/import_config.py            57      7     12      4    84%   73-83, 88->90, 93, 96->98, 97
+2026-12-12T19:45:55.1073898Z src/git_harness/harnesses/codex/launch.py                  246     20     72     12    89%   65-71, 91, 101, 108, 140, 173-174, 185, 247->253, 255, 284, 300, 309, 313, 335->343, 340-341, 358
+2026-12-12T19:45:55.1075042Z src/git_harness/harnesses/codex/owned.py                    92      2     34      1    98%   69, 75
+2026-12-12T19:45:55.1076073Z src/git_harness/harnesses/codex/probe.py                    85      0     24      0   100%
+2026-12-12T19:45:55.1076930Z src/git_harness/harnesses/codex/read_context.py             26      0     10      0   100%
+2026-12-12T19:45:55.1077862Z src/git_harness/harnesses/codex/registration.py            146      2     54      2    98%   108, 123
+2026-12-12T19:45:55.1078967Z src/git_harness/harnesses/codex/runtime.py                 239     15     94     11    92%   48, 59, 107, 109-110, 113, 118, 235, 242, 255, 276, 278-280, 302, 333
+2026-12-12T19:45:55.1080296Z src/git_harness/harnesses/codex/storage.py                 258     24    100     16    87%   57, 62, 76-78, 191, 195, 211, 230, 251-255, 268, 284, 306, 315, 329, 354, 394, 427-428, 444
+2026-12-12T19:45:55.1081686Z src/git_harness/harnesses/codex/terminal.py                115      0     56      0   100%
+2026-12-12T19:45:55.1082541Z src/git_harness/harnesses/opencode/__init__.py               0      0      0      0   100%
+2026-12-12T19:45:55.1083503Z src/git_harness/harnesses/opencode/adapter.py               46      8      6      2    81%   80, 87, 95-97, 100-102, 105-107
+2026-12-12T19:45:55.1084759Z src/git_harness/harnesses/opencode/api.py                  216      8     66      5    95%   160, 182-183, 225, 273, 310, 312->314, 373-374
+2026-12-12T19:45:55.1086108Z src/git_harness/harnesses/opencode/cold.py                 101     10     30      8    85%   50->52, 57->61, 68, 101-104, 106, 118, 135, 178, 180
+2026-12-12T19:45:55.1087126Z src/git_harness/harnesses/opencode/configuration.py         26      0     10      0   100%
+2026-12-12T19:45:55.1088728Z src/git_harness/harnesses/opencode/history.py              366     37    188     33    87%   74, 119-120, 126-127, 129, 136->135, 163, 168, 170-171, 177, 180, 194, 202, 248, 274, 282, 303, 309, 428, 430->432, 444, 447-448, 456, 458->380, 463, 466, 470, 483, 490, 577, 580, 584, 586-587, 627, 660-662
+2026-12-12T19:45:55.1090353Z src/git_harness/harnesses/opencode/launch.py                47      9     22      3    77%   47-50, 60, 67-70
+2026-12-12T19:45:55.1091402Z src/git_harness/harnesses/opencode/origin.py               137     18     60     10    84%   20, 29, 38, 62-65, 123, 148, 170-175, 186, 204, 217
+2026-12-12T19:45:55.1092461Z src/git_harness/harnesses/opencode/profile.py               35      2     16      2    92%   28, 44
+2026-12-12T19:45:55.1093392Z src/git_harness/harnesses/opencode/read.py                  74      5     28      3    92%   42, 82, 86-87, 114
+2026-12-12T19:45:55.1094349Z src/git_harness/harnesses/opencode/read_context.py          60      4     22      4    90%   29, 44, 53, 87
+2026-12-12T19:45:55.1095659Z src/git_harness/harnesses/opencode/registration.py         156     22     44      6    85%   47-58, 90, 119, 126-128, 141, 155-156, 196, 235, 268, 272
+2026-12-12T19:45:55.1096737Z src/git_harness/harnesses/opencode/send.py                  30      0      6      0   100%
+2026-12-12T19:45:55.1097890Z src/git_harness/harnesses/opencode/witness.py              195     29     82     20    82%   48, 64, 77, 85-97, 99, 113, 121, 124, 163, 183, 191, 194, 215, 217, 252, 268, 273, 300, 305, 323, 344
+2026-12-12T19:45:55.1099066Z src/git_harness/harnesses/opencode/write.py                 42      1      6      1    96%   39
+2026-12-12T19:45:55.1100127Z src/git_harness/harnesses/pi/__init__.py                     0      0      0      0   100%
+2026-12-12T19:45:55.1101033Z src/git_harness/harnesses/pi/activity.py                    94     10     40      5    87%   51, 64, 68, 101-102, 104-112
+2026-12-12T19:45:55.1101941Z src/git_harness/harnesses/pi/adapter.py                     30      0      0      0   100%
+2026-12-12T19:45:55.1102789Z src/git_harness/harnesses/pi/configuration.py               22      0      4      0   100%
+2026-12-12T19:45:55.1104145Z src/git_harness/harnesses/pi/history.py                    435     28    236     27    92%   60, 138-139, 186, 192, 195, 201, 208, 212, 219, 224-226, 263, 268->272, 334->336, 394, 403, 408, 411, 451, 486, 532, 554, 623-624, 702, 764-766, 810->732, 812, 822
+2026-12-12T19:45:55.1105734Z src/git_harness/harnesses/pi/launch.py                      72      5     28      5    90%   27, 58, 73, 77, 99
+2026-12-12T19:45:55.1106739Z src/git_harness/harnesses/pi/managed.py                    154      8     50      8    92%   75, 81, 146, 195, 224-227, 239->241, 292, 301
+2026-12-12T19:45:55.1107733Z src/git_harness/harnesses/pi/native.py                     166      6     82      6    95%   38, 55, 59, 169, 223, 230
+2026-12-12T19:45:55.1108685Z src/git_harness/harnesses/pi/protocol.py                    90     14     34      6    82%   29-41, 43, 87, 102, 107, 131
+2026-12-12T19:45:55.1109872Z src/git_harness/harnesses/pi/read_context.py                82      5     38      4    92%   32, 34, 45, 57, 155
+2026-12-12T19:45:55.1110979Z src/git_harness/harnesses/pi/registration.py               190     21     72     14    86%   27, 39, 64, 66, 87, 89, 121, 153, 156, 158, 163, 232, 245, 319, 322-328
+2026-12-12T19:45:55.1112079Z src/git_harness/harnesses/pi/storage.py                    110      8     30      5    89%   31, 36-38, 66, 105, 130, 186
+2026-12-12T19:45:55.1114907Z src/git_harness/history.py                                1445     94    602     83    91%   197-198, 278, 291, 301, 310, 329, 472, 528, 555, 558-559, 562, 573, 575-576, 623, 632, 666, 675, 683, 701, 707, 710, 715, 717, 719, 759, 765, 777, 787, 821, 832, 844, 846, 909, 916, 931, 990, 1014, 1017, 1021, 1061-1062, 1069, 1071->1073, 1084, 1086, 1095-1097, 1104, 1112, 1119, 1121, 1127, 1140, 1160, 1164, 1171, 1181->1187, 1184, 1322, 1397, 1447, 1458, 1519, 1602, 1619, 1720, 1728, 1743, 1774-1775, 1783, 1790->exit, 1801, 1805, 1958, 1978, 1990, 2070, 2089, 2098, 2110, 2169, 2178, 2205, 2252, 2260, 2266-2267, 2270, 2279, 2329, 2377, 2383
+2026-12-12T19:45:55.1117749Z src/git_harness/invocation.py                               28      0      4      0   100%
+2026-12-12T19:45:55.1118825Z src/git_harness/launch.py                                  272     21    120     13    91%   64, 109, 152->148, 161, 174, 195, 197, 236, 361, 368, 371-377, 389, 474-477, 508->517, 515-516, 519-522
+2026-12-12T19:45:55.1119850Z src/git_harness/options.py                                  18      0      2      0   100%
+2026-12-12T19:45:55.1121628Z src/git_harness/processes.py                               531     48    204     37    88%   123-125, 144->142, 149, 228-229, 233-234, 351, 353, 370, 395, 401, 413, 421, 428, 432, 437-439, 444, 447-448, 488, 525-527, 550, 554, 559, 565->572, 566->565, 568->565, 573, 577->583, 597, 617->623, 644, 749, 751, 772-773, 776-777, 787-788, 807-808, 812, 814, 818, 847, 912-914, 961->967, 967->970
+2026-12-12T19:45:55.1123949Z src/git_harness/session.py                                 612     25    276     20    95%   137, 206, 257->254, 261, 267, 309, 372, 390-397, 489, 513->516, 516->519, 547-550, 586-587, 629, 687, 690, 697-699, 766->768, 773, 793, 1026, 1092->1094, 1105-1107
+2026-12-12T19:45:55.1125261Z src/git_harness/timers.py                                  180      4     46      2    97%   163, 177-178, 255
+2026-12-12T19:45:55.1126268Z src/git_harness/tmux.py                                    151      8     46      4    94%   163, 176-177, 186, 225-226, 232, 239
+2026-12-12T19:45:55.1127301Z src/git_harness/validation.py                               62      0     20      0   100%
+2026-12-12T19:45:55.1128540Z src/git_harness/worker_gc.py                               193     33     94     15    82%   37, 52, 67, 86, 87->89, 101, 108, 118, 123->94, 125-128, 135-136, 138, 143-146, 151-152, 169, 191-194, 210-211, 218-221, 243-244, 251-252, 264-265
+2026-12-12T19:45:55.1129766Z ----------------------------------------------------------------------------------------------------
+2026-12-12T19:45:55.1130508Z TOTAL                                                    14947   1050   5724    745    91%
+2026-12-12T19:45:55.1131159Z Coverage JSON written to file /home/runner/work/_temp/coverage.json
+2026-12-12T19:45:55.4463886Z Required test coverage of 85% reached. Total coverage: 90.98%
+2026-12-12T19:45:55.4464980Z =============== 5534 passed, 30 deselected in 191.00s (0:03:11) ================
+2026-12-12T19:45:56.1176900Z ##[group]Run uv run --locked python scripts/report_ci.py --junit "$RUNNER_TEMP/portable.xml" --coverage "$RUNNER_TEMP/coverage.json" --output reports/portable.json
+2026-12-12T19:45:56.1178334Z [36;1muv run --locked python scripts/report_ci.py --junit "$RUNNER_TEMP/portable.xml" --coverage "$RUNNER_TEMP/coverage.json" --output reports/portable.json[0m
+2026-12-12T19:45:56.1212766Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T19:45:56.1213212Z env:
+2026-12-12T19:45:56.1213773Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-12T19:45:56.1214236Z   UV_PYTHON: 3.11
+2026-12-12T19:45:56.1214582Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-12T19:45:56.1214991Z ##[endgroup]
+2026-12-12T19:45:56.2078766Z ##[group]Run uv build
+2026-12-12T19:45:56.2079125Z [36;1muv build[0m
+2026-12-12T19:45:56.2079516Z [36;1muv run --locked python scripts/verify_distribution.py[0m
+2026-12-12T19:45:56.2113732Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T19:45:56.2114154Z env:
+2026-12-12T19:45:56.2114492Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-12T19:45:56.2114914Z   UV_PYTHON: 3.11
+2026-12-12T19:45:56.2115234Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-12T19:45:56.2115859Z ##[endgroup]
+2026-12-12T19:45:56.2274196Z Building source distribution...
+2026-12-12T19:45:56.6797578Z Building wheel from source distribution...
+2026-12-12T19:45:57.0109735Z Successfully built dist/git_harness-1.0.2.tar.gz
+2026-12-12T19:45:57.0111084Z Successfully built dist/git_harness-1.0.2-py3-none-any.whl
+2026-12-12T19:46:22.7356202Z {"artifacts": ["git_harness-1.0.2-py3-none-any.whl", "git_harness-1.0.2.tar.gz"], "checks": 29, "result": "passed"}
+2026-12-12T19:46:22.7632467Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-12T19:46:22.7632932Z with:
+2026-12-12T19:46:22.7633169Z   name: portable-ubuntu-latest-3.11-1
+2026-12-12T19:46:22.7633472Z   path: works/reports/*.json
+2026-12-12T19:46:22.7633742Z   if-no-files-found: warn
+2026-12-12T19:46:22.7633995Z   retention-days: 7
+2026-12-12T19:46:22.7634231Z   compression-level: 6
+2026-12-12T19:46:22.7634469Z   overwrite: false
+2026-12-12T19:46:22.7634716Z   include-hidden-files: false
+2026-12-12T19:46:22.7634972Z   archive: true
+2026-12-12T19:46:22.7635177Z env:
+2026-12-12T19:46:22.7635744Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-12T19:46:22.7636104Z   UV_PYTHON: 3.11
+2026-12-12T19:46:22.7636384Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-12T19:46:22.7636714Z ##[endgroup]
+2026-12-12T19:46:22.9193706Z With the provided path, there will be 1 file uploaded
+2026-12-12T19:46:22.9195656Z Artifact name is valid!
+2026-12-12T19:46:22.9196589Z Root directory input is valid!
+2026-12-12T19:46:23.3211615Z Uploading artifact: portable-ubuntu-latest-3.11-1.zip
+2026-12-12T19:46:23.3254638Z Beginning upload of artifact content to blob storage
+2026-12-12T19:46:23.6415736Z Uploaded bytes 266
+2026-12-12T19:46:23.7179610Z Finished uploading artifact content to blob storage!
+2026-12-12T19:46:23.7181759Z SHA256 digest of uploaded artifact is 597699a97c3b7b1490d042afd3e854fad8f6664221babbdb7f6b4f788bb2b29c
+2026-12-12T19:46:23.7183506Z Finalizing artifact upload
+2026-12-12T19:46:24.2027019Z Artifact portable-ubuntu-latest-3.11-1 successfully finalized. Artifact ID 16635206836
+2026-12-12T19:46:24.2029799Z Artifact portable-ubuntu-latest-3.11-1 has been successfully uploaded! Final size is 266 bytes. Artifact ID is 16635206836
+2026-12-12T19:46:24.2032812Z Artifact download URL: https://github.com/neprel/git-harness/actions/runs/49017760479/artifacts/16635206836
+2026-12-12T19:46:24.2288692Z Post job cleanup.
+2026-12-12T19:46:24.3555634Z UV_CACHE_DIR is already set to /home/runner/work/_temp/setup-uv-cache
+2026-12-12T19:46:24.3559028Z UV_PYTHON_INSTALL_DIR is already set to /home/runner/work/_temp/uv-python-dir
+2026-12-12T19:46:24.3561851Z Cache hit occurred on key setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.11-07adacc30be6e598bf25334e8313b2550257b2fa8cf203c78ff38b6b430d92f5, not saving cache.
+2026-12-12T19:46:24.4778371Z Post job cleanup.
+2026-12-12T19:46:24.5773182Z [command]/usr/bin/git version
+2026-12-12T19:46:24.5827197Z git version 2.56.1
+2026-12-12T19:46:24.5871852Z Temporarily overriding HOME='/home/runner/work/_temp/26f490d4-1773-491d-8723-a4e98d41d34d' before making global git config changes
+2026-12-12T19:46:24.5873499Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T19:46:24.5878881Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/git-harness/git-harness
+2026-12-12T19:46:24.5920804Z Removing SSH command configuration
+2026-12-12T19:46:24.5940132Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T19:46:24.5996530Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T19:46:24.6401075Z Removing HTTP extra header
+2026-12-12T19:46:24.6408770Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T19:46:24.6462197Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T19:46:24.6836466Z Removing includeIf entries pointing to credentials config files
+2026-12-12T19:46:24.6844251Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T19:46:24.6888276Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T19:46:24.7397844Z Cleaning up orphan processes

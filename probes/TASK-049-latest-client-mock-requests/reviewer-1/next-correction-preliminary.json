@@ -1,0 +1,26 @@
+{
+  "scope": "preliminary WIP13 only; not freeze or acceptance",
+  "baseline_source": "38064e60085e2591973be25a72e6bf1a14b91094",
+  "baseline_manifest": "d165cf98606af7d6b67a23ac1c0415718804c06c3cd0d1600f7590dde5fb4c50",
+  "changed_files": {
+    "works/scripts/run_native.py": "677d684f331962893e51ca080d6a625d324f39816ae8f089e7a711113fc20bc7",
+    "works/tests/native/claude/capsule.py": "87d0373d9cd0a4017043f2d9fb558d0ee9bf855c07e03378d0bb3371288191c3",
+    "works/tests/native/cycle_controller.py": "62ecbf3e80dc098ba5fb40875b788ffdf3cf44fc06d91aada9ef818a6701ddb7",
+    "works/tests/native/cycle_protocol.py": "1ea03edc5f952da2b728ecd6f0cb21be7e518a92331f637913067f44b28be1f7",
+    "works/tests/native/cycle_provider.py": "cbeabd48902065cf43c4f9d2029c790ff5b5e6caeccd31efe606a41b37c32333",
+    "works/tests/native/opencode/cases_controller.py": "63138dc1afe2fc4b96231633119f35e5e747888f233ce9d022c9f877bbce1035",
+    "works/tests/native/opencode/cold_controller.py": "398c52a731fc22f42357eb9834761cbd99e61c88ea7ab46fb03a71975746f9f3",
+    "works/tests/native/opencode/family_controller.py": "703f94085fa4206898edfe4453ddfc3d15d04c6c497424dc26af4a3072628ee8",
+    "works/tests/native/opencode/send_controller.py": "06414f165a5f924f03337f788170e0ff81a77f87b4a6733f21a735572dae352e",
+    "works/tests/native/test_cross_harness_cycle.py": "86acad26cd59fbfe858056327aa1dd262f48739739182a3981967d5c1bfac3ab",
+    "works/tests/native/test_opencode.py": "98e8dcfa8dbb02b4b031db9e26ea46dddd6dcb33684db396cd99d1ae920614bf",
+    "works/tests/unit/test_cycle_protocol.py": "c101b7de64746c3576081093eb0c5243c476bed116feca945079526fd66ffd73",
+    "works/tests/unit/test_native_incomplete_report.py": "b719e24307af1a2aa67f5857cd0ccb421465b3bdcc1abd8e55ff9a347a504879"
+  },
+  "changed_exactly_approved13": true,
+  "other427_unchanged": true,
+  "index_empty": true,
+  "license_preserved": true,
+  "reviewer_native_and_tests_run": false,
+  "verdict": "preliminary scope PASS; final review pending freeze/evidence"
+}

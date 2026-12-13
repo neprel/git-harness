@@ -1,0 +1,52 @@
+{
+  "run_id": 49017760479,
+  "head": "05fe8b7210baa4a8f631549b88bd2e391c1268a1",
+  "source": "38064e60085e2591973be25a72e6bf1a14b91094",
+  "attempt": 1,
+  "session_id": 44391,
+  "command": "gh run watch 49017760479 --exit-status",
+  "state": "running",
+  "sole_observer": true,
+  "log": "watch-4.log",
+  "transport_interruption": {
+    "session_id": 4510,
+    "exit_code": 1,
+    "reason": "gh API TCP read operation timed out; run authoritative API still in_progress/11success2running",
+    "original_log": "watch.log",
+    "not_ci_failure": true
+  },
+  "retained_partial_bundles": 10,
+  "last_observed_stage": "11 successful jobs; Native Linux and Native macOS in_progress; no final result",
+  "required_final_checks": [
+    "13 required jobs",
+    "12 original bundles/22 JSON reports",
+    "both actual cycle payloads",
+    "both Codex observations exactly6strictbooleans",
+    "current client/Node provenance",
+    "exact440 Git/disk source"
+  ],
+  "live_job_log_read": "One read-only Linux job-log API attempt returned404 while job running; not a CI failure",
+  "transport_interruptions": [
+    {
+      "session_id": 4510,
+      "exit_code": 1,
+      "reason": "gh API TCP read operation timed out; run authoritative API still in_progress/11success2running",
+      "original_log": "watch.log",
+      "not_ci_failure": true
+    },
+    {
+      "session_id": 76605,
+      "exit_code": 1,
+      "reason": "gh check-run annotations API TCP read timeout; run authoritative API remains in_progress/11success2Native running",
+      "original_log": "watch-2.log",
+      "not_ci_failure": true
+    },
+    {
+      "session_id": 53782,
+      "exit_code": 1,
+      "reason": "gh run API TCP read timeout; authoritative API still in_progress/11success2Native running",
+      "original_log": "watch-3.log",
+      "not_ci_failure": true
+    }
+  ]
+}

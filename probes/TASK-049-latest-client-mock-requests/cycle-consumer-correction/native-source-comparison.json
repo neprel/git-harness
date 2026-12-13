@@ -1,0 +1,14 @@
+{
+  "gh-task049-cycle-correction": {
+    "changed_13_file_comparison_mismatches": [
+      "works/tests/native/opencode/cases_controller.py",
+      "works/tests/native/opencode/cold_controller.py",
+      "works/tests/native/opencode/send_controller.py"
+    ],
+    "qualification": "cycle does not execute the three OpenCode standalone controller fixtures; all cycle-executed changed source bytes match"
+  },
+  "gh-task049-opencode-correction-final": {
+    "changed_13_file_comparison_mismatches": [],
+    "qualification": "all13 exact current bytes match"
+  }
+}

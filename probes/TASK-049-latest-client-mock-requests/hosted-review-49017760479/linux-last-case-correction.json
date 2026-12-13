@@ -1,0 +1,57 @@
+{
+  "disposition": "Correction to manager message: Linux Codex/Claude completed; last demonstrated case is OpenCode family/controller-return, not first Codex. Underlying blocked process remains unproved.",
+  "official_linux_log_sha256": "9f672570846de38828c77bcb5c8c168e7f4987a5fbe53a55239b01ab6c280bfa",
+  "official_linux_lines": [
+    "2026-12-12T19:44:10.4832935Z 1 passed in 30.76s",
+    "2026-12-12T19:45:35.9544025Z 3 passed in 84.40s (0:01:24)",
+    "2026-12-12T19:45:36.6034990Z {\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 101, \"ipv6\": 101, \"dns\": 101}}",
+    "2026-12-13T01:42:44.4650473Z ##[error]The operation was canceled."
+  ],
+  "reports": {
+    "codex": {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-codex.json",
+      "sha256": "e49e87128e50d1df25a3a89835f2557aabdc48bc50d3af2c942004a95713a865",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "observations": [
+        {
+          "source_absent": true,
+          "fresh_sid": true,
+          "new_owner": true,
+          "same_registration": true,
+          "no_inference": true,
+          "warning_recorded": true
+        }
+      ]
+    },
+    "claude": {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-claude.json",
+      "sha256": "cc48af6ad14a782ce6957288df7da8a9a5ccc41b67dc1b9f8f05d445e3eca184",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "observations": []
+    },
+    "opencode": {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-opencode.json",
+      "sha256": "166cfdf28dee7346d0d9413fc6ae696894e0410daeced238df66e2a98886a865",
+      "result": "incomplete",
+      "case": "opencode-family",
+      "phase": "controller-return",
+      "controller": {
+        "result": "passed",
+        "forced_tui": false,
+        "forced_server": false,
+        "tui_exit": 0,
+        "server_exit": 0
+      }
+    }
+  },
+  "no_additional_native_or_ci_execution": true,
+  "checkpoint_interpretation_correction": "OpenCode family/controller-return persists across subsequent send case in successful full4 local runner. Do not identify exact last executed or blocked case from this marker."
+}

@@ -1,0 +1,12 @@
+# Shared-cycle consumer diagnosis and bounded proposal
+
+The single manager-authorized faithful existing Docker runner --suite cycle completed1P48.91s, exit0. Versions match all five captured macOS versions; platform/binary equivalence is not claimed. Existing final assertions require all six phases closed0, original owners ended, main[0,1,1,1,1,1], exact canonical event counts2..12, zero provider rejections/forced cleanup. Live checkpoints reached phase5 with auxiliary counts all0; the Claude/Antigravity auxiliary compatibility branches were not exercised. No hang reproduced. Neither this result nor the following controls establish the hosted six-hour cause.
+
+Read-only controlled State.admit inputs confirm an independent compatibility gap: old Claude title is accepted; the previously observed tools-used prefix plus the same exact cycle payload is rejected without quota mutation; old title plus known JSON-title schema is accepted but answered as plain text. The renamed Agy auxiliary path passes the individual auxiliary_route classifier but not the cycle exact-old-AUX equality. This route-only control does not claim body acceptance. Prior TASK049 actual observations remain the source for the known wrapper/schema/847-byte digest behavior.
+
+Proposed minimal fixture-only correction, pending manager authorization:
+- cycle_protocol.py: accept only existing old exact title or the individually observed exact tools prefix/newline/title recipe with cycle payload; validate the identical known JSON-title schema including strict boolean additionalProperties false; return JSON title only when requested, retaining Cycle fixture title. Keep one auxiliary per phase, main/model/context/ordering guards. Reuse the already reviewed individual title constants/format validation where this avoids duplication; no generic validator.
+- cycle_provider.py: use existing gemini.auxiliary_route for title route classification; keep admit_gemini_title phase4, original847/AUX_SHA and one auxiliary ceiling unchanged; primary route precedence/exclusion remains strict.
+- existing test_cycle_protocol.py home: meaningful controls for old/new title, JSON reply and unknown/numeric schema refusal, duplicate quota, renamed Agy HTTP route with existing body/hash/quota/primary negative checks.
+
+No source correction, commit/index/CI rerun or extra Native run has occurred. This is a consumer compatibility proposal, not a liveness fix. Hosted hang remains unlocated and release blocked. Original hosted evidence and root LICENSE preserved.
