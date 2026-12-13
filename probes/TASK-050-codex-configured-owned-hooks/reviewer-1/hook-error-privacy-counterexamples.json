@@ -1,0 +1,29 @@
+{
+  "method": "actual collector AST and actual record_failure, synthetic data, no Native/model/test-suite run",
+  "cases": [
+    {
+      "case": "partial-object",
+      "sensitive_fixture_text_survives_collector": true,
+      "sensitive_fixture_text_survives_record_failure": true,
+      "sensitive_fixture_text_survives_persisted_native_failure": true,
+      "safe_reason_preserved": true,
+      "synthetic_sanitized_output": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 InvalidJsonError errno22 response {\"body\":\"PRIVATE_PAYLOAD_FRAGMENT\""
+    },
+    {
+      "case": "json-array",
+      "sensitive_fixture_text_survives_collector": true,
+      "sensitive_fixture_text_survives_record_failure": true,
+      "sensitive_fixture_text_survives_persisted_native_failure": true,
+      "safe_reason_preserved": true,
+      "synthetic_sanitized_output": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 InvalidJsonError errno22 response [\"PRIVATE_ARRAY_BODY\"]"
+    },
+    {
+      "case": "quoted-credential",
+      "sensitive_fixture_text_survives_collector": true,
+      "sensitive_fixture_text_survives_record_failure": true,
+      "sensitive_fixture_text_survives_persisted_native_failure": true,
+      "safe_reason_preserved": true,
+      "synthetic_sanitized_output": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 AuthError errno13 password=[credential omitted] PASSWORD TAIL\""
+    }
+  ]
+}

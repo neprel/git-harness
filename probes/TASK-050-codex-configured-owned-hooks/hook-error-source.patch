@@ -1,0 +1,440 @@
+diff --git a/works/tests/native/codex/controller.py b/works/tests/native/codex/controller.py
+index 3d8d8ccb..1cc0c454 100644
+--- a/works/tests/native/codex/controller.py
++++ b/works/tests/native/codex/controller.py
+@@ -65,6 +65,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+ from git_harness.defaults import DEFAULTS  # noqa: E402
+ from git_harness.validation import duration  # noqa: E402
+ from tests.support.codex_progress import checkpoint  # noqa: E402
++from tests.support.native_isolation import closed_codex_hook_error  # noqa: E402
+ 
+ # This fixture requires an explicitly confined native-test environment.
+ assert (sys.platform == "linux" and Path("/.dockerenv").is_file()) or (
+@@ -154,6 +155,54 @@ def http_count():
+     return sum(len(provider_state()[kind]) for kind in ("main", "title", "unknown"))
+ 
+ 
++def hook_error_text(transcript, environment, paths, browser=(0, 0)):
++    """Capture only Native feedback-shaped text; keep other markers unattributed."""
++    start, end = browser
++    regions = (
++        ("runtime", transcript[:start]),
++        ("browser", transcript[start:end]),
++        ("runtime", transcript[end:]),
++    )
++    unattributed = []
++    for context, raw in regions:
++        raw = re.sub(rb"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", b"", raw)
++        legacy = re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", raw).lower()
++        if any(
++            m in legacy
++            for m in (b"hook failed", b"hook exited with code", b"codex hook registration refused")
++        ):
++            unattributed.append(context)
++        # Styling is not a text boundary; cursor/erase operations are.
++        plain = re.sub(
++            rb"\x1b\[[0-?]*[ -/]*[@-~]",
++            lambda match: b"" if match[0].endswith(b"m") else b"\n",
++            raw,
++        ).decode(errors="replace")
++        lines = plain.splitlines()
++        for index, line in enumerate(lines):
++            if not re.fullmatch(r"[ \t]*[•●][ \t]+Hook failed[ \t]*", line):
++                continue
++            block = [f"Native hook feedback ({context}):", "• Hook failed"]
++            for detail in lines[index + 1 : index + 10]:
++                if not detail.strip() and len(block) == 2:
++                    continue
++                if not re.match(r"^(?:[ \t]*[└│]|[ \t]{4,}\S)", detail):
++                    break
++                block.append(detail)
++            secrets = [
++                value
++                for key, value in environment.items()
++                if key.endswith(("_API_KEY", "_TOKEN", "_SECRET", "_PASSWORD"))
++            ]
++            return closed_codex_hook_error("\n".join(block), secrets=secrets, paths=paths)
++    if unattributed:
++        context = unattributed[0] if len(set(unattributed)) == 1 else "unlocated"
++        return closed_codex_hook_error(
++            f"Unattributed hook marker ({context}); no Native feedback header captured."
++        )
++    return None
++
++
+ class View:
+     def __init__(self, target, name, *, expected_sid=None, environment=None):
+         global active
+@@ -386,6 +435,7 @@ class View:
+     def review_fixture_hooks(self):
+         """Use the normal native browser for only this fixture's four commands."""
+         before = http_count()
++        browser_start = len(self.transcript)
+         mark = 0
+ 
+         def output():
+@@ -422,6 +472,7 @@ class View:
+         self.wait(lambda: b"?forshortcuts" in re.sub(rb"\s+", b"", output()))
+         assert http_count() == before, "hook review made a model request"
+         self.state["normal_fixture_hooks_reviewed"] = True
++        self.hook_browser_range = (browser_start, len(self.transcript))
+ 
+     def probe(self):
+         return ADAPTER.probe(ProbeRequest(self.native, remaining()))
+@@ -476,6 +527,16 @@ class View:
+         self.state["exit"] = (
+             os.waitstatus_to_exitcode(self.status) if self.status is not None else None
+         )
++        while select.select([self.master], [], [], 0)[0]:
++            try:
++                chunk = os.read(self.master, 65536)
++            except OSError as error:
++                if error.errno == errno.EIO:
++                    break
++                raise
++            if not chunk:
++                break
++            self.transcript.extend(chunk)
+         self.state["close_warnings"] = {
+             "owner_stop_warning": b"Codex original-owner worker stop failed" in self.transcript,
+             "final_sync_warning": b"Codex final history sync failed" in self.transcript,
+@@ -525,6 +586,12 @@ class View:
+                         observation[f"hook_{label}_code"] = code
+         except (OSError, ValueError):
+             pass  # Missing diagnostics must not replace the original hook failure.
++        report["hook_error"] = hook_error_text(
++            self.transcript,
++            os.environ,
++            (str(HOME), str(WORK), str(OUT)),
++            getattr(self, "hook_browser_range", (0, 0)),
++        )
+         assert not any(
+             marker in hook_output
+             for marker in (
+diff --git a/works/tests/support/native_isolation.py b/works/tests/support/native_isolation.py
+index 1894739b..04c72375 100644
+--- a/works/tests/support/native_isolation.py
++++ b/works/tests/support/native_isolation.py
+@@ -44,6 +44,51 @@ def junit_failure_locations(path: Path) -> list[dict]:
+     return result
+ 
+ 
++def closed_codex_hook_error(value, *, secrets=(), paths=()):
++    """One bounded fixture SYSTEM block; no terminal/conversation fallback."""
++    if type(value) is not str:
++        return None
++    contexts = ("runtime", "browser", "unlocated")
++    if value in {
++        f"Unattributed hook marker ({context}); no Native feedback header captured."
++        for context in contexts
++    }:
++        return value
++    lines = value.splitlines()
++    if (
++        len(lines) < 2
++        or lines[0] not in {f"Native hook feedback ({context}):" for context in contexts}
++        or lines[1] != "• Hook failed"
++        or any(
++            not re.match(r"^(?:[ \t]*[└│]|[ \t]{4,}\S|\[truncated\]$)", line) for line in lines[2:]
++        )
++    ):
++        return None
++    for secret in sorted((s for s in secrets if type(s) is str and s), key=len, reverse=True):
++        value = value.replace(secret, "[fixture credential]")
++    for path in sorted((p for p in paths if type(p) is str and p), key=len, reverse=True):
++        value = value.replace(path, "[fixture path]")
++    value = re.sub(r"(?i)\b(?:bearer|basic)\s+[^\s,;]+", "[authorization omitted]", value)
++    value = re.sub(
++        r"(?i)\b((?:api[_-]?key|token|secret|password|credential)\s*[:=]\s*)"
++        r"(?:\[credential omitted\]|[^\s,;]+)",
++        r"\1[credential omitted]",
++        value,
++    )
++    value = re.sub(r"\bsk-[A-Za-z0-9_-]+", "[credential omitted]", value)
++    value = re.sub(r"(https?://)[^/\s@]+@", r"\1[credentials omitted]@", value)
++    value = re.sub(r"/(?:Users|home|private|tmp|workspace)/[^\s:'\"<>]+", "[path omitted]", value)
++    value = re.sub(r"(?s)\{.*\}", "[hook data omitted]", value)
++    value = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "[control omitted]", value)
++    lines = value.splitlines()
++    truncated = len(lines) > 8 or len(value.encode()) > 2048
++    value = "\n".join(lines[:7] if truncated else lines)
++    if truncated:
++        value = value.encode()[: 2048 - len("\n[truncated]")].decode(errors="ignore")
++        value += "\n[truncated]"
++    return value
++
++
+ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -> dict:
+     """Persist bounded facts and validated Claude diagnostic text, never buffers."""
+     if report.get("result") == "passed":
+@@ -109,6 +154,10 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
+         "timer",
+     }:
+         facts["observation"]["failed_command"] = observation["failed_command"]
++    if case == "codex":
++        hook_error = closed_codex_hook_error(state.get("hook_error"))
++        if hook_error is not None:
++            facts["hook_error"] = hook_error
+     if case in {"claude-ordinary", "claude-imported", "claude-channels"}:
+         with suppress(Exception):
+             from tests.native.claude.failure_projection import (
+diff --git a/works/tests/unit/test_codex_progress.py b/works/tests/unit/test_codex_progress.py
+index e233e418..ff2a0b70 100644
+--- a/works/tests/unit/test_codex_progress.py
++++ b/works/tests/unit/test_codex_progress.py
+@@ -118,6 +118,7 @@ def test_actual_finish_records_exit_expectation_and_existing_warning_flags_befor
+ 
+     scope = {
+         "re": re,
++        "select": SimpleNamespace(select=lambda *args: ([], [], [])),
+         "checkpoint": lambda *args: None,
+         "OUT": tmp_path,
+         "os": SimpleNamespace(
+@@ -259,10 +260,16 @@ def test_finish_hook_failure_facts_retain_closed_codes_and_markers_without_priva
+     scope = {
+         "re": re,
+         "json": json,
++        "select": SimpleNamespace(select=lambda *args: ([], [], [])),
++        "hook_error_text": lambda *args: None,
++        "HOME": tmp_path,
++        "WORK": tmp_path,
+         "report": report,
+         "checkpoint": lambda *args: None,
+         "OUT": tmp_path,
+-        "os": SimpleNamespace(write=write, waitstatus_to_exitcode=os.waitstatus_to_exitcode),
++        "os": SimpleNamespace(
++            write=write, waitstatus_to_exitcode=os.waitstatus_to_exitcode, environ={}
++        ),
+     }
+     exec(compile(ast.Module(body=[fn], type_ignores=[]), str(source), "exec"), scope)
+     if marker:
+@@ -290,6 +297,221 @@ def test_finish_hook_failure_facts_retain_closed_codes_and_markers_without_priva
+     assert writes == [b"/quit", b"\r"]
+ 
+ 
++@pytest.fixture
++def codex_hook_capture():
++    import ast
++    import re
++
++    from tests.support.native_isolation import closed_codex_hook_error
++
++    source = Path(__file__).resolve().parents[1] / "native/codex/controller.py"
++    function = next(
++        node
++        for node in ast.parse(source.read_text()).body
++        if isinstance(node, ast.FunctionDef) and node.name == "hook_error_text"
++    )
++    scope = {"re": re, "closed_codex_hook_error": closed_codex_hook_error}
++    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), scope)
++    return scope["hook_error_text"]
++
++
++@pytest.mark.parametrize(
++    "raw,verified",
++    [
++        (b'command: print("hook failed")', False),
++        (b'command: print("\xe2\x80\xa2 Hook failed")', False),
++        (b"Help: hook failed is a status description", False),
++        (b"hook \x1b[2Kfailed", False),
++        ("• Hook failed\n  └ hook timed out after 3s\n".encode(), True),
++        ("\x1b[31m•\x1b[0m Hook failed\x1b[3;1H  └ wait error 13\n".encode(), True),
++    ],
++)
++def test_codex_system_capture_distinguishes_feedback_from_ordinary_markers(
++    tmp_path, codex_hook_capture, raw, verified
++):
++    from tests.support.native_isolation import record_failure
++
++    value = codex_hook_capture(raw, {}, ())
++    assert value.startswith("Native hook feedback") is verified
++    if verified:
++        assert "timed out after 3s" in value or "wait error 13" in value
++    else:
++        assert value == "Unattributed hook marker (runtime); no Native feedback header captured."
++        assert "command:" not in value and "Help:" not in value
++    facts = record_failure(tmp_path / "case", "codex", {"controller": {"hook_error": value}})
++    assert facts["hook_error"] == value
++    assert json.loads((tmp_path / "native-failure.json").read_text())["hook_error"] == value
++
++
++def test_codex_system_capture_redacts_values_but_retains_unknown_error_reason(
++    tmp_path, codex_hook_capture
++):
++    from tests.support.native_isolation import record_failure
++
++    raw = (
++        "• Hook failed\n"
++        "  └ UnrecognizedPermissionError errno13 opening /tmp/fixed-home/file "
++        "FIXTURESECRET token=TOKENVALUE Bearer BEARERVALUE sk-KEYVALUE "
++        "https://user:pass@localhost/path\n"
++        '    invalid JSON {"body":"PRIVATEBODY"} EIO5\n'
++        "\nPRIVATE_CONVERSATION_BODY\n"
++    ).encode()
++    value = codex_hook_capture(raw, {"FIXTURE_API_KEY": "FIXTURESECRET"}, ("/tmp/fixed-home",))
++    for protected in (
++        "FIXTURESECRET",
++        "TOKENVALUE",
++        "BEARERVALUE",
++        "sk-KEYVALUE",
++        "user:pass",
++        "/tmp/fixed-home",
++        "PRIVATEBODY",
++        "PRIVATE_CONVERSATION_BODY",
++    ):
++        assert protected not in value
++    assert "UnrecognizedPermissionError errno13" in value and "invalid JSON" in value
++    assert "EIO5" in value and "[hook data omitted]" in value
++    facts = record_failure(tmp_path / "case", "codex", {"controller": {"hook_error": value}})
++    assert facts["hook_error"] == value
++    other = record_failure(tmp_path / "case", "other", {"controller": {"hook_error": value}})
++    assert "hook_error" not in other
++
++
++def test_codex_system_capture_preserves_browser_context_bounds_and_no_marker(
++    codex_hook_capture,
++):
++    ordinary = b"quoted hook failed command\n"
++    assert "(browser)" in codex_hook_capture(ordinary, {}, (), (0, len(ordinary)))
++    assert codex_hook_capture(b"ordinary fixture reply", {}, ()) is None
++    raw = (
++        "• Hook failed\n  └ UsefulUnknownError " + "λ" * 2000 + "\n" + "    detail\n" * 12
++    ).encode()
++    value = codex_hook_capture(raw, {}, ())
++    assert "UsefulUnknownError" in value and value.endswith("[truncated]")
++    assert len(value.encode()) <= 2048 and len(value.splitlines()) <= 8
++
++
++@pytest.mark.parametrize(
++    "value",
++    [
++        None,
++        [],
++        {},
++        "raw chat hook failed",
++        "Native hook feedback (runtime):\n• Hook failed\nCHAT_BODY",
++    ],
++)
++def test_closed_codex_projection_rejects_non_system_payloads(tmp_path, value):
++    from tests.support.native_isolation import record_failure
++
++    facts = record_failure(tmp_path / "case", "codex", {"controller": {"hook_error": value}})
++    assert "hook_error" not in facts
++
++
++@pytest.mark.parametrize("ending", ["not-ready", "EOF", "EIO"])
++def test_actual_finish_drains_only_ready_postexit_detail_before_unchanged_assertion(
++    tmp_path, codex_hook_capture, ending
++):
++    import ast
++    import copy
++    import errno
++    import re
++    from types import SimpleNamespace
++
++    from tests.support.native_isolation import record_failure
++
++    source = Path(__file__).resolve().parents[1] / "native/codex/controller.py"
++    cls = next(
++        n
++        for n in ast.parse(source.read_text()).body
++        if isinstance(n, ast.ClassDef) and n.name == "View"
++    )
++    pump = copy.deepcopy(
++        next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "pump")
++    )
++    finish = copy.deepcopy(
++        next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "finish")
++    )
++    stop = next(
++        i
++        for i, node in enumerate(finish.body)
++        if isinstance(node, ast.Assert)
++        and isinstance(node.msg, ast.Constant)
++        and node.msg.value == "configured managed hook failed"
++    )
++    finish.body = finish.body[: stop + 1]
++    (tmp_path / "executed-hooks.json").write_text(
++        json.dumps({"completed_hook_events": {"SessionStart": 0, "SessionEnd": 0}})
++    )
++    header = "• Hook failed\n".encode()
++    detail = "  └ hook timed out after 3s\n".encode()
++    chunks, writes, waits, selects, reads = [b"/quit\r\n", header, detail], [], [], [], []
++    view = SimpleNamespace(
++        proof=None,
++        state={},
++        trust_seen=None,
++        trust_selected=None,
++        trust_confirmed=False,
++        master=7,
++        pid=100,
++        status=None,
++        transcript=bytearray(),
++    )
++
++    def read(fd, size):
++        reads.append(size)
++        if chunks:
++            return chunks.pop(0)
++        if ending == "EIO":
++            raise OSError(errno.EIO, "controlled PTY end")
++        return b""
++
++    def selected(r, w, x, timeout):
++        selects.append(timeout)
++        if view.status is not None and ending == "not-ready":
++            return [], [], []
++        return [view.master], [], []
++
++    def waitpid(pid, flags):
++        waits.append(True)
++        return (0, 0) if len(waits) == 1 else (view.pid, 0)
++
++    report = {"known_native": []}
++    scope = {
++        "checkpoint": lambda *args: None,
++        "OUT": tmp_path,
++        "HOME": tmp_path,
++        "WORK": tmp_path,
++        "report": report,
++        "re": re,
++        "json": json,
++        "errno": errno,
++        "time": SimpleNamespace(monotonic=lambda: 1),
++        "select": SimpleNamespace(select=selected),
++        "hook_error_text": codex_hook_capture,
++        "os": SimpleNamespace(
++            read=read,
++            write=lambda fd, raw: writes.append(raw),
++            waitpid=waitpid,
++            waitstatus_to_exitcode=os.waitstatus_to_exitcode,
++            WNOHANG=os.WNOHANG,
++            environ={},
++        ),
++    }
++    exec(compile(ast.Module(body=[pump, finish], type_ignores=[]), str(source), "exec"), scope)
++    view.pump = lambda: scope["pump"](view)
++    with pytest.raises(AssertionError, match="configured managed hook failed"):
++        scope["finish"](view)
++    assert writes == [b"/quit", b"\r"] and view.status == 0 and len(waits) == 2
++    assert selects[:2] == [0.02, 0.02] and all(value == 0 for value in selects[2:])
++    assert (detail in view.transcript) is (ending != "not-ready")
++    assert len(reads) == (2 if ending == "not-ready" else 4)
++    assert report["failure_observation"]["hook_start_code"] == 0
++    assert report["failure_observation"]["hook_end_code"] == 0
++    facts = record_failure(tmp_path / "case", "codex", {"controller": report})
++    assert facts["hook_error"].startswith("Native hook feedback (runtime):")
++    assert ("hook timed out after 3s" in facts["hook_error"]) is (ending != "not-ready")
++
++
+ @pytest.fixture
+ def generated_codex_observer():
+     import ast
+@@ -485,6 +707,7 @@ def test_old_quit_text_or_premature_exit_cannot_trigger_enter_without_fresh_echo
+     view.pump = pump
+     scope = {
+         "re": re,
++        "select": SimpleNamespace(select=lambda *args: ([], [], [])),
+         "checkpoint": lambda *args: None,
+         "OUT": tmp_path,
+         "os": SimpleNamespace(

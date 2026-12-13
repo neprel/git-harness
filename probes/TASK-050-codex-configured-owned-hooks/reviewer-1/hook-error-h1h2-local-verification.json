@@ -1,0 +1,53 @@
+{
+  "reviewer": "reviewer/1",
+  "scope": "TASK050 H1/H2 same-reviewer narrow recheck",
+  "verdict": "LOCAL READINESS PASS",
+  "base": "cf9eeda026f3f0efb6800d67660a4d64d227904e",
+  "manifest": "f4382fd6a39cd25443ecbc146c083a4adfa72823164676d89d871182073954a4",
+  "all440_disk_match": true,
+  "exact_base_union3": [
+    "works/tests/native/codex/controller.py",
+    "works/tests/support/native_isolation.py",
+    "works/tests/unit/test_codex_progress.py"
+  ],
+  "exact_rejection_delta2": [
+    "works/tests/support/native_isolation.py",
+    "works/tests/unit/test_codex_progress.py"
+  ],
+  "controller_drain_and_original_oracles_byte_identical_to_rejected_snapshot": true,
+  "runtime_and_other437_unchanged": true,
+  "index_empty": true,
+  "license_preserved": true,
+  "evidence_hash_counts_verified": {
+    "hook-error-h1h2-evidence-hashes.json": 5,
+    "evidence-hashes.json": 23,
+    "R1-evidence-hashes.json": 7,
+    "version-evidence-hashes.json": 11,
+    "diagnostic-evidence-hashes.json": 10,
+    "agy-linux-once/evidence-hashes.json": 6,
+    "observer-evidence-hashes.json": 20,
+    "cycle-linux-once/evidence-hashes.json": 8,
+    "hosted-review-49102194621/evidence-hashes.json": 76,
+    "hosted-review-49114757999/evidence-hashes.json": 69,
+    "hosted-review-49125940590/evidence-hashes.json": 61,
+    "hook-error-evidence-hashes.json": 9
+  },
+  "unit_xml": {
+    "tests": 162,
+    "groups": {
+      "test_codex_progress": 111,
+      "test_native_isolation": 51
+    },
+    "specific_H1H2_controls": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "H1_closed": true,
+  "H2_closed": true,
+  "primary_evidence": "hook-error-h1h2-counterexample-recheck.json",
+  "new_Native_model_CI_source_index_publication": false,
+  "formal_acceptance_or_transition": false,
+  "historic_Mac_cause": "UNKNOWN",
+  "previous_hosted_packets_remain_blocked": true
+}

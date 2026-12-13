@@ -1,0 +1,105 @@
+{
+  "current_GUARD_has_literal": {
+    "hook failed": false,
+    "hook exited with code": false,
+    "codex hook registration refused": false
+  },
+  "current_observer_has_literal": {
+    "hook failed": false,
+    "hook exited with code": false,
+    "codex hook registration refused": false
+  },
+  "generated_current_managed_program_has_literal": {
+    "hook failed": false,
+    "hook exited with code": false,
+    "codex hook registration refused": false
+  },
+  "fixture_user_command": "/bin/true",
+  "retained_old_passing_Linux_TTY": [
+    {
+      "view": "new-a",
+      "retained": true,
+      "bytes": 24813,
+      "sha256": "067dc0ff785a01edd8950515ccfe52e433768595287ae4cc726828b31753d4ed",
+      "raw_marker_counts": {
+        "hook failed": 0,
+        "hook exited with code": 0,
+        "codex hook registration refused": 0
+      },
+      "same_existing_CSI_stripped_counts": {
+        "hook failed": 0,
+        "hook exited with code": 0,
+        "codex hook registration refused": 0
+      },
+      "native_failed_header_count": 0
+    },
+    {
+      "view": "new-b-failed-sync",
+      "retained": true,
+      "bytes": 6303,
+      "sha256": "834aa2e62324fffadf773bb4d0857a6fe6dfda9821e99877be6689f732f04440",
+      "raw_marker_counts": {
+        "hook failed": 0,
+        "hook exited with code": 0,
+        "codex hook registration refused": 0
+      },
+      "same_existing_CSI_stripped_counts": {
+        "hook failed": 0,
+        "hook exited with code": 0,
+        "codex hook registration refused": 0
+      },
+      "native_failed_header_count": 0
+    },
+    {
+      "view": "reopen-zero-turn-b",
+      "retained": true,
+      "bytes": 3856,
+      "sha256": "62d31ad57664873ca8d73b905e20abfb8342c3f11f8db0a273a7c4011ed02a14",
+      "raw_marker_counts": {
+        "hook failed": 0,
+        "hook exited with code": 0,
+        "codex hook registration refused": 0
+      },
+      "same_existing_CSI_stripped_counts": {
+        "hook failed": 0,
+        "hook exited with code": 0,
+        "codex hook registration refused": 0
+      },
+      "native_failed_header_count": 0
+    },
+    {
+      "view": "resumed-a",
+      "retained": false
+    },
+    {
+      "view": "imported-c",
+      "retained": true,
+      "bytes": 8864,
+      "sha256": "cf9700235887d6139a9d12b9c2e5908ba40e882d5be5a13ffd7e91ad736ea12f",
+      "raw_marker_counts": {
+        "hook failed": 0,
+        "hook exited with code": 0,
+        "codex hook registration refused": 0
+      },
+      "same_existing_CSI_stripped_counts": {
+        "hook failed": 0,
+        "hook exited with code": 0,
+        "codex hook registration refused": 0
+      },
+      "native_failed_header_count": 0
+    }
+  ],
+  "qualification": "Retained direct-pytest prior0.177.4 pass, not current159 Mac failingTTY. Current runner privateTTY removed by existing TemporaryDirectory; no new Native/container start.",
+  "raw_TTY_or_commands_exported": false,
+  "static_matcher_counterexamples": [
+    {
+      "kind": "ordinary quoted command, not Native feedback",
+      "existing_substring_predicate_matches": true
+    },
+    {
+      "kind": "erase control joins text that was erased on screen",
+      "existing_substring_predicate_matches": true,
+      "actual_Mac_equivalence": "not established"
+    }
+  ]
+}

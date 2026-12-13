@@ -1,0 +1,5 @@
+# TASK050 immediate hosted blocker
+
+Reviewer/1: HOSTED BLOCKED. CI49125940590 exactcf9eeda/sourceb8e326/440159eb826. Actual MacNative job151117599316 completed FAILURE: Codex1F, controller811 first finish528 same hook-marker rejection. Exported hook_failed=true, hook_exit=false, hook_refused=false; Native numeric code=null/reason=null; Startseen/code0 and Endseen/code0. Main0 is not whole-command0. Exact failed handler/event, Native command status/reason and historic Mac cause remain UNKNOWN; transparent observer correction does not clear this marker failure.
+
+Other Mac4adapters and sharedcycle pass. Previous partial11ZIP/16JSON/Linux+sixportable pass retained. Standard sole watcher66823 terminated normally with exit1; no observer remains. All13 jobs terminal; full terminal verification still being finalized. No retry/cancel/dispatch/source/owner/pub action or formal acceptance/transition. Task WORK. See immediate-macos-blocker.json and original Mac artifact. Outbound native absent; persist/final relay authorized.

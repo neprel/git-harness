@@ -1,0 +1,37 @@
+{
+  "unit_command": "uv run --locked --offline pytest -o addopts= -q tests/unit/test_codex_progress.py tests/unit/test_native_isolation.py --junitxml=../probes/TASK-050-codex-configured-owned-hooks/hook-error-unit-corrected.xml",
+  "unit_exit": 0,
+  "unit_result": "150 passed in 2.66s",
+  "first_control_result": "4 failed, 146 passed in 3.08s; retained hook-error-unit.xml. One non-idempotent token sentinel and three missing CRLF in controlled quit echo; corrected within exact3.",
+  "ruff_check": {
+    "exit": 0,
+    "output": "All checks passed!"
+  },
+  "ruff_format_check": {
+    "exit": 0,
+    "output": "3 files already formatted"
+  },
+  "git_diff_check": {
+    "exit": 0
+  },
+  "preserved_hash_packets": {
+    "evidence-hashes.json": 23,
+    "R1-evidence-hashes.json": 7,
+    "version-evidence-hashes.json": 11,
+    "diagnostic-evidence-hashes.json": 10,
+    "agy-linux-once/evidence-hashes.json": 6,
+    "observer-evidence-hashes.json": 20,
+    "cycle-linux-once/evidence-hashes.json": 8,
+    "hosted-review-49102194621/evidence-hashes.json": 76,
+    "hosted-review-49114757999/evidence-hashes.json": 69,
+    "hosted-review-49125940590/evidence-hashes.json": 61
+  },
+  "index_empty": true,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "native_or_model_run": false,
+  "limitations": [
+    "Controlled ordinary Python tests only; actual Mac cause remains unknown.",
+    "No hosted requalification, formal review/acceptance or publication.",
+    "Feedback-shaped header/detail provides useful text, not event/handler attribution; ordinary marker remains unattributed."
+  ]
+}

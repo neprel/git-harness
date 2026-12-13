@@ -1,0 +1,95 @@
+[
+  {
+    "id": 16681935141,
+    "name": "portable-macos-15-intel-3.11-1",
+    "sha256": "e67e371f49e900b54b77cedc13890ac165416191d2386b0fb998b9df037373c8",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16681865171,
+    "name": "portable-macos-15-intel-3.12-1",
+    "sha256": "68aa69a3a46312bcd050f7fded47d8e843320064e712e223cdf4634591ff3952",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16681695677,
+    "name": "native-opencode-1",
+    "sha256": "b193d3b06cbf39ca8aa23d33771eab1d09ab63338c24b4af1578ee7f8867ff02",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16681561085,
+    "name": "native-acceptance-all-1",
+    "sha256": "1ae4b68b1293e2f26d559d89f8d64f1b573ba63cefac46e6ac6596936624690e",
+    "files": [
+      "native-acceptance-antigravity.json",
+      "native-acceptance-claude.json",
+      "native-acceptance-codex.json",
+      "native-acceptance-cycle.json",
+      "native-acceptance-opencode.json",
+      "native-acceptance-pi.json"
+    ]
+  },
+  {
+    "id": 16681071987,
+    "name": "native-pi-1",
+    "sha256": "b2565c90f37492d4ecb2592a2a8454e1edc6e475b9fa8bae28169fc227279fff",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16681022476,
+    "name": "portable-ubuntu-latest-3.12-1",
+    "sha256": "a942fb075ca78495f671c2c7d433bbf1afa92dd127e27cbe4eae8cad29d1d466",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16680982871,
+    "name": "portable-ubuntu-latest-3.11-1",
+    "sha256": "ddad2ce02e72ae45c5c985298188467c2d2d0bc914899e87e99abdbdedc4d078",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16680908578,
+    "name": "portable-macos-15-intel-3.13-1",
+    "sha256": "b2e6c96ee192a2774e23aa2a4d63428f8a901d688691216e519021d6f97fc117",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16680584273,
+    "name": "portable-ubuntu-latest-3.13-1",
+    "sha256": "32fdfa2e04e8266c68a7e8b5f651e6346b3f2c6ddf5125cf87efefc276d0e26c",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16680369676,
+    "name": "native-codex-1",
+    "sha256": "a74d073c31539d4adaa2f4600d9c25c9e5f6b8fef67b6f4eb0bea3d641674e93",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16680229473,
+    "name": "native-claude-1",
+    "sha256": "b37cb4ffbad5eab36a250eb4ccadd04ff0cc76df61a15a593290c8e26dcfefa8",
+    "files": [
+      "native-foundation.json"
+    ]
+  }
+]

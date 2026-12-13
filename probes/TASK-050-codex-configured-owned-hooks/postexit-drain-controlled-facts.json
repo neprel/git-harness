@@ -1,0 +1,34 @@
+{
+  "source": "works/tests/native/codex/controller.py",
+  "source_sha256": "5643ef13d5966ff8297e0979fb67686d6f7443235215ddac0ff9015fa24c8ab6",
+  "controlled_actual_AST_pump_and_finish_prefix": true,
+  "no_real_PTY_process_Native_model_or_test_suite": true,
+  "before": {
+    "verified_exit": 0,
+    "header_captured": true,
+    "detail_captured": false,
+    "already_ready_chunks_unread": 1,
+    "pump_reads": 2,
+    "quit_and_separate_enter": true
+  },
+  "proposed_ready_only_drain_model": {
+    "detail_captured": true,
+    "ready_chunks_unread": 0,
+    "last_select_timeout": 0,
+    "no_extra_input": true
+  },
+  "actual_Mac_equivalence": "not established",
+  "original_marker_assertion_unchanged_and_failed": true,
+  "proposed_EOF_EIO_stop_models": [
+    {
+      "ready_read_result": "empty",
+      "read_calls": 1,
+      "stopped_without_wait": true
+    },
+    {
+      "ready_read_result": "EIO",
+      "read_calls": 1,
+      "stopped_without_wait": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "reviewer": "reviewer/1",
+  "scope": "TASK050 exact3 bounded hook error capture local readiness",
+  "verdict": "CHANGES REQUESTED",
+  "base": "cf9eeda026f3f0efb6800d67660a4d64d227904e",
+  "manifest": "1d260b71af861ae15fd6e9b396e33afb194d7fe4a7123eb1723f2d9af4c6f038",
+  "all440_disk_match": true,
+  "exact3_delta": [
+    "works/tests/native/codex/controller.py",
+    "works/tests/support/native_isolation.py",
+    "works/tests/unit/test_codex_progress.py"
+  ],
+  "other437_unchanged": true,
+  "frozen_patch_matches_git_diff": true,
+  "index_empty": true,
+  "license_preserved": true,
+  "evidence_hash_counts_verified": {
+    "hook-error-evidence-hashes.json": 9,
+    "evidence-hashes.json": 23,
+    "R1-evidence-hashes.json": 7,
+    "version-evidence-hashes.json": 11,
+    "diagnostic-evidence-hashes.json": 10,
+    "agy-linux-once/evidence-hashes.json": 6,
+    "observer-evidence-hashes.json": 20,
+    "cycle-linux-once/evidence-hashes.json": 8,
+    "hosted-review-49102194621/evidence-hashes.json": 76,
+    "hosted-review-49114757999/evidence-hashes.json": 69,
+    "hosted-review-49125940590/evidence-hashes.json": 61
+  },
+  "corrected_unit_xml": {
+    "tests": 150,
+    "groups": {
+      "test_codex_progress": 99,
+      "test_native_isolation": 51
+    },
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "first_control_xml": {
+    "tests": 150,
+    "failures": 4,
+    "preserved": true
+  },
+  "findings": [
+    "H1 incomplete-object and array hook payload survives collector/exporter",
+    "H2 quoted credential with whitespace only partially redacted"
+  ],
+  "ready_only_drain_and_original_oracles_preserved": true,
+  "new_Native_model_CI_source_index_publication": false,
+  "formal_transition": false,
+  "historic_Mac_cause": "UNKNOWN"
+}

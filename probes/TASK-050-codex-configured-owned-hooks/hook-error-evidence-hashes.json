@@ -1,0 +1,11 @@
+{
+  "HOOK-ERROR-CAPTURE-PROPOSAL.md": "961e052f09f8b0abea20b30d27d25593b4847648b63717c333137b27ce3c3bdf",
+  "HOOK-ERROR-RESULTS.md": "b9fde9f847acfd4aea08e6a4dbe6030cd3a4210b5666a4bea4eac6c15210e55e",
+  "hook-marker-source-retained-facts.json": "c205bc2d66cc4808c2146964a10f79cca241bde4a91620b887138e22e403355a",
+  "postexit-drain-controlled-facts.json": "9c88ddcd756d68a07fe39424d7b68d9cd48d42c3f42e4053cf4b636441088b5d",
+  "hook-error-source.json": "b6dfca9643a0ecf512c72c9853e2494fa57fa7b14775757ca2bb40d6a998319c",
+  "hook-error-source.patch": "56238a29cc853b9e21ae5f0b5f325152acdee4131a3f57d9f7849391244c3daf",
+  "hook-error-checks.json": "389e8ce28779109bcc445ead4471bc4512f8631479445dcb3804a60dcae3f670",
+  "hook-error-unit.xml": "a61114b14c5fd751273f140d3594f3630f14e9bd3f58097e44e9d225d7a48d22",
+  "hook-error-unit-corrected.xml": "d3f7dc74ba64a248ea2e8f1d96dad8bdd272564fd251e38dc8200ad1cd9f217c"
+}

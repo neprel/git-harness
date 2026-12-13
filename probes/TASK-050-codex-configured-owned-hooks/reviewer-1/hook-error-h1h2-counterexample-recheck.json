@@ -1,0 +1,32 @@
+{
+  "method": "same3 original reviewer cases, actual collector AST/record_failure/persisted native-failure.json, no Native/model/test-suite",
+  "cases": [
+    {
+      "case": "partial-object",
+      "payload_or_credential_fully_omitted": true,
+      "useful_reason_errno_retained": true,
+      "safe_trailing_explanation_retained": false,
+      "idempotent_and_bounded": true,
+      "persisted_actual_export_matches": true,
+      "synthetic_sanitized_output": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 InvalidJsonError errno22 response [hook data omitted]"
+    },
+    {
+      "case": "json-array",
+      "payload_or_credential_fully_omitted": true,
+      "useful_reason_errno_retained": true,
+      "safe_trailing_explanation_retained": true,
+      "idempotent_and_bounded": true,
+      "persisted_actual_export_matches": true,
+      "synthetic_sanitized_output": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 InvalidJsonError errno22 response [hook data omitted] EIO5"
+    },
+    {
+      "case": "quoted-credential",
+      "payload_or_credential_fully_omitted": true,
+      "useful_reason_errno_retained": true,
+      "safe_trailing_explanation_retained": true,
+      "idempotent_and_bounded": true,
+      "persisted_actual_export_matches": true,
+      "synthetic_sanitized_output": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 AuthError errno13 password=[credential omitted] EIO5"
+    }
+  ]
+}

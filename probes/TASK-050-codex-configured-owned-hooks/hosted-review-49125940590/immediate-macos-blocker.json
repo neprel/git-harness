@@ -1,0 +1,48 @@
+{
+  "verdict": "HOSTED BLOCKED",
+  "run": 49125940590,
+  "head": "cf9eeda026f3f0efb6800d67660a4d64d227904e",
+  "source_manifest": "159eb826460bf1660496f276a272d313cf310b9b251f2252d1927b43951697cb",
+  "job": 151117599316,
+  "report": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json",
+  "report_sha256": "ed9747741db6ddf8995032d254d4e7fa1e9edb20666fb8f36ef7ba5681862224",
+  "failure_facts": [
+    {
+      "case": "codex",
+      "error_type": "AssertionError",
+      "frames": [
+        {
+          "file": "controller.py",
+          "line": 811,
+          "function": "<module>"
+        },
+        {
+          "file": "controller.py",
+          "line": 528,
+          "function": "finish"
+        }
+      ],
+      "stage": null,
+      "error_line": null,
+      "controller_exit": null,
+      "audited_exit": null,
+      "closing_worker": {},
+      "observation": {
+        "hook_failed_marker": true,
+        "hook_exit_marker": false,
+        "hook_refused_marker": false,
+        "hook_native_exit_code": null,
+        "hook_native_reason": null,
+        "hook_start_seen": true,
+        "hook_start_code": 0,
+        "hook_end_seen": true,
+        "hook_end_code": 0
+      }
+    }
+  ],
+  "cause": "UNKNOWN",
+  "whole_command_exit_code": null,
+  "handler_event_attribution": null,
+  "watch_session66823_closed_exit1": true,
+  "formal_acceptance": false
+}

@@ -1,0 +1,11 @@
+# TASK-050 H1/H2 correction
+
+Developer/1. Exact new440 `f4382fd6a39cd25443ecbc146c083a4adfa72823164676d89d871182073954a4`, basecf9/sourceb8. The original rejected1d260b71 snapshot, review and evidence remain unchanged. See hook-error-h1h2-source.json/patch/checks/unit.xml. Only existing sanitizer and progress unit home changed since rejection; controller bytes, ready-only drain and all original functional assertions remain identical. Union remains the approved exact3 paths; runtime/package unchanged.
+
+H1: the sanitizer omits complete embedded JSON objects/arrays using the existing stdlib decoder to locate their boundary, preserving the useful surrounding explanation. An incomplete container has no reliable end, so its remaining block is omitted. Redaction sentinels are not treated as JSON arrays. This covers incomplete object/array, nested containers, multiline incomplete bodies and multiple complete containers without exporting their synthetic body values. Error class/errno before the payload and trailing EIO5 after complete containers remain.
+
+H2: credential assignment and authorization value patterns consume an entire single/double quoted value, including spaces and escaped quotes. An unclosed quoted value consumes the remaining block. Known fixture secrets are replaced after explicit credential-value filtering, so overlapping exact replacements cannot leave a split sentinel. Revalidation is idempotent. No generic failure framework, runtime dependency, process or artifact channel added.
+
+Twelve new focused parameter controls execute the actual collector and actual record_failure, inspect the persisted native-failure.json, assert complete body/suffix omission, useful error/errno/reason, idempotence and bounds. Existing progress+isolation homes:162 passed in3.62s; ruff check, format check and git diff --check pass. No Native/model or hosted run; actual Mac cause remains unknown. Earlier150-pass and4-failure controls remain source-qualified historical evidence, not overwritten.
+
+All300 prior safe hash entries across11 packets (including the rejected snapshot9 and terminal61) verified unchanged. Root LICENSE preserved, index empty, no source staging/commit/push/CI/publication or owner-state action. WORK; request same reviewer/1 narrow H1/H2 recheck through manager, without formal transition or self-review.
