@@ -148,6 +148,104 @@ def test_actual_finish_records_exit_expectation_and_existing_warning_flags_befor
     assert writes == [b"/quit", b"\r"]
 
 
+@pytest.mark.parametrize(
+    "marker,events,seen,codes",
+    [
+        (b"hook failed", {"SessionStart": 0, "SessionEnd": 5}, (True, True), (0, 5)),
+        (b"hook exited with code", {"SessionStart": 5, "SessionEnd": 0}, (True, True), (5, 0)),
+        (b"codex hook registration refused", {}, (False, False), (None, None)),
+        (b"hook failed", "missing", (None, None), (None, None)),
+        (b"hook failed", "invalid-json", (None, None), (None, None)),
+        (b"hook failed", "PRIVATE_UNKNOWN_EVENTS", (None, None), (None, None)),
+        (b"hook failed", {"SessionStart": True, "SessionEnd": 999}, (True, True), (None, None)),
+        (b"", {"SessionStart": 0, "SessionEnd": 0}, (True, True), (0, 0)),
+    ],
+)
+def test_finish_hook_failure_facts_retain_closed_codes_and_markers_without_private_text(
+    tmp_path, marker, events, seen, codes
+):
+    import ast
+    import copy
+    import re
+    from types import SimpleNamespace
+
+    from tests.support.native_isolation import record_failure
+
+    source = Path(__file__).resolve().parents[1] / "native/codex/controller.py"
+    cls = next(
+        n
+        for n in ast.parse(source.read_text()).body
+        if isinstance(n, ast.ClassDef) and n.name == "View"
+    )
+    fn = copy.deepcopy(
+        next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "finish")
+    )
+    index = next(
+        i
+        for i, node in enumerate(fn.body)
+        if isinstance(node, ast.Assert)
+        and isinstance(node.msg, ast.Constant)
+        and node.msg.value == "configured managed hook failed"
+    )
+    fn.body = fn.body[: index + 1]
+    hooks = tmp_path / "executed-hooks.json"
+    if events == "invalid-json":
+        hooks.write_text("PRIVATE_INVALID_JSON")
+    elif events != "missing":
+        hooks.write_text(
+            json.dumps({"completed_hook_events": events, "command": "PRIVATE_COMMAND_PAYLOAD"})
+        )
+    view = SimpleNamespace(
+        master=123,
+        state={},
+        status=None,
+        transcript=bytearray(b"PRIVATE_TRANSCRIPT \x1b[31m" + marker.upper() + b"\x1b[0m\n"),
+    )
+    writes = []
+
+    def write(fd, raw):
+        writes.append(raw)
+        if raw == b"/quit":
+            view.transcript.extend(raw)
+
+    def pump():
+        if b"\r" in writes:
+            view.status = 0
+
+    view.pump = pump
+    report = {}
+    scope = {
+        "re": re,
+        "json": json,
+        "report": report,
+        "checkpoint": lambda *args: None,
+        "OUT": tmp_path,
+        "os": SimpleNamespace(write=write, waitstatus_to_exitcode=os.waitstatus_to_exitcode),
+    }
+    exec(compile(ast.Module(body=[fn], type_ignores=[]), str(source), "exec"), scope)
+    if marker:
+        with pytest.raises(AssertionError, match="configured managed hook failed"):
+            scope["finish"](view)
+    else:
+        scope["finish"](view)
+    expected = {
+        "hook_failed_marker": marker == b"hook failed",
+        "hook_exit_marker": marker == b"hook exited with code",
+        "hook_refused_marker": marker == b"codex hook registration refused",
+        "hook_start_seen": seen[0],
+        "hook_start_code": codes[0],
+        "hook_end_seen": seen[1],
+        "hook_end_code": codes[1],
+    }
+    assert report["failure_observation"] == expected
+    report.update(result="failed", error="AssertionError('PRIVATE_EXCEPTION')")
+    facts = record_failure(tmp_path / "native", "codex", {"controller": report})
+    assert facts["observation"] == expected
+    assert json.loads((tmp_path / "native-failure.json").read_text()) == facts
+    assert "PRIVATE" not in json.dumps(facts)
+    assert writes == [b"/quit", b"\r"]
+
+
 @pytest.mark.parametrize("premature", [0, 5])
 def test_old_quit_text_or_premature_exit_cannot_trigger_enter_without_fresh_echo(
     tmp_path, premature

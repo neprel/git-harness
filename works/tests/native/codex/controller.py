@@ -484,6 +484,26 @@ class View:
         assert self.state["quit_echo_observed"] and self.state["quit_enter_sent"]
         assert self.state["exit"] == expected, self.state
         hook_output = re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", self.transcript).lower()
+        observation = report.setdefault("failure_observation", {})
+        observation.update(
+            hook_failed_marker=b"hook failed" in hook_output,
+            hook_exit_marker=b"hook exited with code" in hook_output,
+            hook_refused_marker=b"codex hook registration refused" in hook_output,
+        )
+        for label in ("start", "end"):
+            observation[f"hook_{label}_seen"] = None
+            observation[f"hook_{label}_code"] = None
+        try:
+            hooks = json.loads((OUT / "executed-hooks.json").read_text())
+            events = hooks.get("completed_hook_events") if type(hooks) is dict else None
+            if type(events) is dict:
+                for event, label in (("SessionStart", "start"), ("SessionEnd", "end")):
+                    observation[f"hook_{label}_seen"] = event in events
+                    code = events.get(event)
+                    if type(code) is int and 0 <= code <= 255:
+                        observation[f"hook_{label}_code"] = code
+        except (OSError, ValueError):
+            pass  # Missing diagnostics must not replace the original hook failure.
         assert not any(
             marker in hook_output
             for marker in (

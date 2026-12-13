@@ -897,6 +897,31 @@ def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, m
     session, _, _, _, _ = current
     original_popen, original_read, original_kill = subprocess.Popen, os.read, os.killpg
     children, closes, waits, kills = [], [], [], []
+    cleanup_attempts = []
+
+    @contextlib.contextmanager
+    def observe(operation):
+        receipt = {"operation": operation, "exception": None}
+        cleanup_attempts.append(receipt)
+        try:
+            yield
+        except (OSError, ValueError, GitHarnessError, subprocess.TimeoutExpired) as error:
+            receipt["exception"] = next(
+                (
+                    name
+                    for name in (
+                        "OSError",
+                        "ValueError",
+                        "GitHarnessError",
+                        "TimeoutExpired",
+                        "ProcessLookupError",
+                        "PermissionError",
+                    )
+                    if type(error).__name__ == name
+                ),
+                "other",
+            )
+            raise
 
     class Pipe:
         def __init__(self, stream, name):
@@ -907,9 +932,10 @@ def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, m
 
         def close(self):
             closes.append(self.name)
-            self.stream.close()
-            if fault == self.name:
-                raise ValueError("PRIVATE pipe close failure")
+            with observe(self.name):
+                self.stream.close()
+                if fault == self.name:
+                    raise ValueError("PRIVATE pipe close failure")
 
     def popen(argv, **kwargs):
         child = original_popen(
@@ -919,13 +945,14 @@ def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, m
         original_wait = child.wait
 
         def wait(timeout=None):
-            status = original_wait(timeout=timeout)
             waits.append(timeout)
-            if fault == "wait" and timeout == 0.5:
-                raise OSError("PRIVATE failure after real owned reap")
-            if fault == "wait-timeout" and timeout == 0.5:
-                raise subprocess.TimeoutExpired(["controlled"], 0.5)
-            return status
+            with observe("cleanup-wait" if timeout == 0.5 else "reply-wait"):
+                status = original_wait(timeout=timeout)
+                if fault == "wait" and timeout == 0.5:
+                    raise OSError("PRIVATE failure after real owned reap")
+                if fault == "wait-timeout" and timeout == 0.5:
+                    raise subprocess.TimeoutExpired(["controlled"], 0.5)
+                return status
 
         child.wait = wait
         child.stdout, child.stderr = Pipe(child.stdout, "stdout"), Pipe(child.stderr, "stderr")
@@ -934,10 +961,11 @@ def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, m
     def kill(pid, sig):
         assert pid == children[0].pid
         kills.append(pid)
-        with contextlib.suppress(ProcessLookupError):
-            original_kill(pid, sig)
-        if fault == "kill":
-            raise OSError("PRIVATE failure after owned group signal")
+        with observe("kill"):
+            with contextlib.suppress(ProcessLookupError):
+                original_kill(pid, sig)
+            if fault == "kill":
+                raise OSError("PRIVATE failure after owned group signal")
 
     def read(fd, size):
         if fault == "read" and children and fd == children[0].stdout.fileno():
@@ -969,24 +997,26 @@ def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, m
             SimpleNamespace(**dict(vars(selectors), DefaultSelector=ClosingSelector)),
         )
     result = native.invoke(session, "get-conversation-metadata", 15)
-    assert len(children) == 1 and children[0].poll() is not None
-    assert result.started and not result.complete and not result.ok
+    assert len(children) == 1 and children[0].poll() is not None, cleanup_attempts
+    assert result.started and not result.complete and not result.ok, cleanup_attempts
     assert result.error == (
         "native reply incomplete"
         if fault in {"setup", "read", "selector-close"}
         else "native client cleanup unconfirmed"
+    ), cleanup_attempts
+    assert len(kills) == 1 and waits.count(0.5) == 1 and closes == ["stdout", "stderr"], (
+        cleanup_attempts
     )
-    assert len(kills) == 1 and waits.count(0.5) == 1 and closes == ["stdout", "stderr"]
-    assert children[0].stdout.closed and children[0].stderr.closed
-    assert "PRIVATE" not in result.error
+    assert children[0].stdout.closed and children[0].stderr.closed, cleanup_attempts
+    assert "PRIVATE" not in result.error, cleanup_attempts
     monkeypatch.setattr(native, "invoke", lambda *args, **kwargs: result)
     translated = delivery.send(
         SimpleNamespace(
             session=session, message="CONTROLLED", expected_owner=session.owner, timeout=15
         )
     )
-    assert translated.status == DeliveryStatus.UNCERTAIN
-    assert len(children) == 1  # No retry/fallback invocation.
+    assert translated.status == DeliveryStatus.UNCERTAIN, cleanup_attempts
+    assert len(children) == 1, cleanup_attempts  # No retry/fallback invocation.
 
 
 @pytest.mark.parametrize("kind", [OSError, ValueError, GitHarnessError])
