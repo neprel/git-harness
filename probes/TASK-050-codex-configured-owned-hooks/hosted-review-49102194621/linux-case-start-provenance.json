@@ -1,0 +1,103 @@
+[
+  {
+    "client": "codex",
+    "suite": "acceptance",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "clients": {
+      "codex": {
+        "version": "0.177.4",
+        "sha256": "8258eb0e4ebc1e36afd199f9f043b3b7c81fd3bbd164f497838d5a3c0566c8a5",
+        "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881",
+        "platform": "linux",
+        "architecture": "aarch64"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+      "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+    }
+  },
+  {
+    "client": "claude",
+    "suite": "acceptance",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "clients": {
+      "claude": {
+        "version": "2.1.346",
+        "sha256": "da5e5a2b886c5d1322ceaeb7f187007f7fb43bed5420e570d8de7f136d2f9efb",
+        "lock_sha256": "d1ccfd7810dee7f14366716c6f01f5e64d2b1764f70addc0f418b3746d7b786c",
+        "platform": "linux",
+        "architecture": "aarch64"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+      "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+    }
+  },
+  {
+    "client": "opencode",
+    "suite": "acceptance",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "clients": {
+      "opencode": {
+        "version": "2.5.1",
+        "sha256": "4b96d3cd2390ee0479eb9214510a3885b144f7d61f25cbfe913afa12bb58efd3",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "platform": "linux",
+        "architecture": "aarch64"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+      "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+    }
+  },
+  {
+    "client": "pi",
+    "suite": "acceptance",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "clients": {
+      "pi": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "3d2f6a05a9a5b249335df7bb61af82567021958bea8f64b5a5b1c7f0d272ef0a",
+        "platform": "linux",
+        "architecture": "aarch64"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+      "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+    }
+  },
+  {
+    "client": "antigravity",
+    "suite": "acceptance",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "clients": {
+      "antigravity": {
+        "version": "1.5.30",
+        "sha256": "6c4c301c7aaf7387d9dfd79fdee3a6807b7a65834e99b9652be7162e063c29df",
+        "archive_sha256": "7e03cd5ba796e4ee2c961e3085a1fe6561e7bb554e5f27f4c7535171c33ed192",
+        "release_tag": "1.5.30",
+        "platform": "linux",
+        "architecture": "aarch64"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+      "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+    }
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "tests": 5593,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "branch_coverage": 85.72670375521558,
+  "commit": "29aaaec546550c7c6e5b8a88d906d58d384a606f"
+}

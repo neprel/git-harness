@@ -1,0 +1,59 @@
+{
+  "scope": "six portable cohorts only; Native ongoing",
+  "reports": [
+    {
+      "cohort": "portable-macos-15-intel-3.11-1",
+      "tests": 5593,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.72670375521558,
+      "sha256": "749214f393843466d68b146a9e65a07bc9e184bc55b78ac859ef7fca9366666f"
+    },
+    {
+      "cohort": "portable-macos-15-intel-3.12-1",
+      "tests": 5593,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.72670375521558,
+      "sha256": "fd47237def49b768de8ee619434b286450dff8f77bb7a89e2b5150f7a5f074c8"
+    },
+    {
+      "cohort": "portable-macos-15-intel-3.13-1",
+      "tests": 5593,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.74408901251739,
+      "sha256": "104ee05c85349a41b5d03e5e2008dfcff4d3b2f9c625aada172a0f00dd4865da"
+    },
+    {
+      "cohort": "portable-ubuntu-latest-3.11-1",
+      "tests": 5581,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.76147426981919,
+      "sha256": "c0f748a0c5506be362b3580a72e7b950aa57a40afb321fa7e0228aaa9d6a9df0"
+    },
+    {
+      "cohort": "portable-ubuntu-latest-3.12-1",
+      "tests": 5581,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.76147426981919,
+      "sha256": "c0f748a0c5506be362b3580a72e7b950aa57a40afb321fa7e0228aaa9d6a9df0"
+    },
+    {
+      "cohort": "portable-ubuntu-latest-3.13-1",
+      "tests": 5581,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.778859527121,
+      "sha256": "1cc904f18fd143798d56a2457056264d674a4a854ad1ff91f8d825d9c51bbe37"
+    }
+  ]
+}

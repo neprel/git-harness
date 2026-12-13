@@ -1,0 +1,47 @@
+{
+  "reviewer": "reviewer/1",
+  "scope": "TASK050 exact3 test-only diagnostic readiness; no product fix or hosted qualification",
+  "verdict": "NARROW DIAGNOSTIC LOCAL READINESS PASS",
+  "base": "29aaaec546550c7c6e5b8a88d906d58d384a606f",
+  "manifest": "25f05cc907c267bad987fad652f043a00951ce17e85e7085605601287cf404c0",
+  "changed_paths": [
+    "works/tests/native/codex/controller.py",
+    "works/tests/unit/test_antigravity_native.py",
+    "works/tests/unit/test_codex_progress.py"
+  ],
+  "all440_disk_match": true,
+  "other437_unchanged": true,
+  "all_runtime112_and_shared_schema_unchanged": true,
+  "evidence_hash_counts_verified": {
+    "original": 23,
+    "R1": 7,
+    "version": 11,
+    "diagnostic": 10,
+    "hosted": 76
+  },
+  "unit_xml": {
+    "tests": 74,
+    "groups": {
+      "test_antigravity_native": 8,
+      "test_codex_progress": 66
+    },
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "diagnostic_contract": {
+    "receipts_before_existing_calls": true,
+    "same_exception_rethrown": true,
+    "original_error_strings_cleanup_uncertainty_no_retry_assertions_preserved": true,
+    "same3marker_rejection_retained": true,
+    "strict_code_int0to255_otherwise_null": true,
+    "seen_membership_not_success": true,
+    "missing_or_unreadable_data_unknown_safe": true,
+    "existing_failure_observation_record_failure_only": true,
+    "privacy_export_fixed_bool_int_null_only": true,
+    "shared_exporter_unchanged": true
+  },
+  "hosted10P2F1cancel_remains_blocking": true,
+  "no_new_Native_tests_build_CI_source_index_owner_actions_by_reviewer": true,
+  "formal_acceptance_or_transition": false
+}

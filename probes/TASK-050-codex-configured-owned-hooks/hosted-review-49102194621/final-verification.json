@@ -1,0 +1,128 @@
+{
+  "verdict": "BLOCKED / NOT ACCEPTED: two completed failures, Linux cohort cancelled by manager",
+  "run_id": 49102194621,
+  "attempt": 1,
+  "head": "29aaaec546550c7c6e5b8a88d906d58d384a606f",
+  "source": "04431e3754b86ebe313573a0c884d9680138da4f",
+  "manifest": "2a55e96187f1416319a61d976322f79babb1d6b9b033899857cc4b14455466d5",
+  "official_conclusion": "cancelled",
+  "jobs": {
+    "success": 10,
+    "failure": 2,
+    "cancelled": 1
+  },
+  "original_bundles": 12,
+  "json_files": 21,
+  "completed_reports": 20,
+  "incomplete_reports": [
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+      "sha256": "9ca2611cbcf81cd7af43da7e04c8ecf0dd3ab7180eb64649dbd4f0e9516ffc27",
+      "result": "incomplete",
+      "case": "antigravity-checkpoint",
+      "phase": "controller-return"
+    }
+  ],
+  "aggregate_completed_failures_errors_skips": {
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "codex": {
+    "darwin": {
+      "exit": 1,
+      "failures": 1,
+      "observations": [],
+      "failure_facts": [
+        {
+          "case": "codex",
+          "error_type": "AssertionError",
+          "frames": [
+            {
+              "file": "controller.py",
+              "line": 770,
+              "function": "<module>"
+            },
+            {
+              "file": "controller.py",
+              "line": 487,
+              "function": "finish"
+            }
+          ],
+          "stage": null,
+          "error_line": null,
+          "controller_exit": null,
+          "audited_exit": null,
+          "closing_worker": {},
+          "observation": {}
+        }
+      ],
+      "exact_hook_code_or_marker": "not exported; do not infer code5 or actual callback values"
+    },
+    "linux": {
+      "exit": 0,
+      "tests": 1,
+      "observation": {
+        "source_absent": false,
+        "fresh_sid": false,
+        "new_owner": true,
+        "same_registration": true,
+        "no_inference": true,
+        "warning_recorded": false
+      },
+      "hook_main_start_end_zero": "established by passing exact-source case and unconditional capsule.py310 predicate; codes not separately exported",
+      "first_turn_start_zero": "established by passing exact-source controller predicate; not separately exported",
+      "old5view_exit_history_queue_cleanup_oracles": "retained successful-case assertions"
+    }
+  },
+  "linux_completed_cases": {
+    "codex": 1,
+    "claude": 3,
+    "opencode": 4,
+    "pi": 1
+  },
+  "linux_last_retained_stage": {
+    "case": "antigravity-checkpoint",
+    "phase": "controller-return",
+    "interpretation": "last exported milestone only; not controller result or exact current operation; only checkpoint case receives progress path, marker may persist into later delivery case",
+    "linux_antigravity_final_or_cycle_pass": "NOT ESTABLISHED"
+  },
+  "macos_actual_passed_cases": {
+    "claude": 3,
+    "opencode": 4,
+    "pi": 1,
+    "antigravity": 2,
+    "cycle": 1
+  },
+  "failure_details": [
+    "early-failure-disposition.json",
+    "early-macos-native-verification.json"
+  ],
+  "cycles": [
+    {
+      "platform": "darwin",
+      "status": "captured",
+      "bytes": 30789,
+      "sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+      "text_bytes": 30789,
+      "text_sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+      "redacted": false,
+      "lines": 431,
+      "distinct_lines": 101,
+      "unexpected_error_or_escape_lines": [],
+      "log": "darwin-cycle-diagnostics.log"
+    }
+  ],
+  "provenance_record_count": {
+    "darwin": 6,
+    "linux": 5
+  },
+  "provenance_matches_completed_reports": true,
+  "source_preservation": "final-source-verification.json; original23/R1seven/version11 and partial packet hashes unchanged",
+  "cancellation": "manager explicitly cancelled after two completed failures; not inferred cause, platform limit, or reviewer action",
+  "linux_underlying_cause": "UNPROVED",
+  "observer_transport_reconnects": 1,
+  "reviewer_tests_source_retry_cancel_dispatch_owner_publication_actions": false,
+  "formal_acceptance_or_transition": false,
+  "TTY_scope": "actual local exec/PTY and prior Docker warning-vs-TTY facts retain their source qualification; hosted exported JSON lacks per-view TTY-warning metrics. Linux hook-main zero established via successful mandatory case assertions; failed Mac case does not prove those values."
+}

@@ -1,0 +1,25 @@
+{
+  "canonical_manifest_sha256": "25f05cc907c267bad987fad652f043a00951ce17e85e7085605601287cf404c0",
+  "scope": "diagnostic-only; not a hosted failure reproduction or qualification",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "python": "3.13.0",
+  "unit": {
+    "command": "uv run --locked --offline pytest -o addopts= -q tests/unit/test_antigravity_native.py::test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup tests/unit/test_codex_progress.py --junitxml=../probes/TASK-050-codex-configured-owned-hooks/diagnostic-unit.xml",
+    "exit": 0,
+    "passed": 74,
+    "antigravity_existing_cases": 8,
+    "codex_progress_cases": 66,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "pytest_seconds": 0.93
+  },
+  "ruff_check_exit": 0,
+  "ruff_format_check_exit": 0,
+  "git_diff_check_exit": 0,
+  "native_or_ci_executions": 0,
+  "existing_predicates_and_deadlines_unchanged": true,
+  "source_bounds_exact_three": true,
+  "hosted_failures_remain_blocking": true
+}

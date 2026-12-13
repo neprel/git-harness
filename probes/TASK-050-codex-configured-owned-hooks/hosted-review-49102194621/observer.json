@@ -1,0 +1,41 @@
+{
+  "run_id": 49102194621,
+  "attempt": 1,
+  "head": "29aaaec546550c7c6e5b8a88d906d58d384a606f",
+  "source": "04431e3754b86ebe313573a0c884d9680138da4f",
+  "manifest": "2a55e96187f1416319a61d976322f79babb1d6b9b033899857cc4b14455466d5",
+  "version": "1.0.3",
+  "watch_session": null,
+  "watch_log": "watch-2.log",
+  "watch_command": "gh run watch 49102194621 --exit-status --interval20",
+  "state": "completed/cancelled by manager after two actual failures; final evidence retained, qualification BLOCKED",
+  "sole_observer": "reviewer/1",
+  "required_final": [
+    "terminal13 job conclusions",
+    "new12 ZIP/22 actual reports",
+    "bothOS configured hooks actual-case assertions; distinguish emitted fields vs proof from unconditional passing case",
+    "conditional Codex6strictbooleans saved/absent mapping",
+    "newbothcycles payloads",
+    "nativewarnings/TTY scope, provenance and source/originaloracles"
+  ],
+  "no_retry_cancel_dispatch_or_owner_action": true,
+  "last_observed_jobs": "10success/2failure/1cancelled",
+  "early_failure_log": "early-macos-python311-job.log",
+  "retained_original_bundles": 12,
+  "early_failure": "early-failure-disposition.json",
+  "early_native_failure_log": "early-macos-native-job.log",
+  "mac_native_failure": "early-macos-native-verification.json",
+  "previous_watchers": [
+    {
+      "session": 69079,
+      "log": "watch.log",
+      "exit": 1,
+      "reason": "API TCP operation timed out; authoritativeAPI in_progress10success/2failure/LinuxNativein_progress; not another workflow failure"
+    }
+  ],
+  "final_watch_session": 50233,
+  "watch_exit": 1,
+  "active_watchers": 0,
+  "final_verification": "final-verification.json",
+  "cancellation": "manager action; no reviewer retry/cancel/dispatch"
+}

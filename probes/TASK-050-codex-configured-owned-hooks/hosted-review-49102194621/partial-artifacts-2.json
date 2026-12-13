@@ -1,0 +1,225 @@
+{
+  "total_count": 11,
+  "artifacts": [
+    {
+      "id": 16672857778,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY3Mjg1Nzc3OA==",
+      "name": "macos-native-acceptance-all-1",
+      "size_in_bytes": 5943,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16672857778",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16672857778/zip",
+      "expired": false,
+      "digest": "sha256:3adcd45618006445ee3c6e60e2fa67ca38f695c16c692a7797450224c37bed99",
+      "created_at": "2026-12-13T12:00:35Z",
+      "updated_at": "2026-12-13T12:00:35Z",
+      "expires_at": "2026-12-20T12:00:34Z",
+      "workflow_run": {
+        "id": 49102194621,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "29aaaec546550c7c6e5b8a88d906d58d384a606f"
+      }
+    },
+    {
+      "id": 16671935439,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY3MTkzNTQzOQ==",
+      "name": "portable-macos-15-intel-3.13-1",
+      "size_in_bytes": 266,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671935439",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671935439/zip",
+      "expired": false,
+      "digest": "sha256:381ff3b3dd4367ef06f3f27e918a579951e41903415d5fc610249b71562251a2",
+      "created_at": "2026-12-13T11:17:48Z",
+      "updated_at": "2026-12-13T11:17:48Z",
+      "expires_at": "2026-12-20T11:17:46Z",
+      "workflow_run": {
+        "id": 49102194621,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "29aaaec546550c7c6e5b8a88d906d58d384a606f"
+      }
+    },
+    {
+      "id": 16671755205,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY3MTc1NTIwNQ==",
+      "name": "portable-ubuntu-latest-3.12-1",
+      "size_in_bytes": 266,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671755205",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671755205/zip",
+      "expired": false,
+      "digest": "sha256:298285440cacfee1049163c8c7c90fdc9b64c58d9bd58c8406fb0d24c0172142",
+      "created_at": "2026-12-13T11:12:41Z",
+      "updated_at": "2026-12-13T11:12:41Z",
+      "expires_at": "2026-12-20T11:12:40Z",
+      "workflow_run": {
+        "id": 49102194621,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "29aaaec546550c7c6e5b8a88d906d58d384a606f"
+      }
+    },
+    {
+      "id": 16671412417,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY3MTQxMjQxNw==",
+      "name": "portable-ubuntu-latest-3.11-1",
+      "size_in_bytes": 266,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671412417",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671412417/zip",
+      "expired": false,
+      "digest": "sha256:8b2a71d4621825ce70543e404dcfd4d1b9e16395f4bd2a90c29f2c011850885a",
+      "created_at": "2026-12-13T11:13:58Z",
+      "updated_at": "2026-12-13T11:13:58Z",
+      "expires_at": "2026-12-20T11:13:56Z",
+      "workflow_run": {
+        "id": 49102194621,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "29aaaec546550c7c6e5b8a88d906d58d384a606f"
+      }
+    },
+    {
+      "id": 16671322287,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY3MTMyMjI4Nw==",
+      "name": "native-claude-1",
+      "size_in_bytes": 612,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671322287",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671322287/zip",
+      "expired": false,
+      "digest": "sha256:e594af94abf3a43088b3ea0a7b0eeecd6ab0c0de369bf6821c689af48d24e56b",
+      "created_at": "2026-12-13T11:11:43Z",
+      "updated_at": "2026-12-13T11:11:43Z",
+      "expires_at": "2026-12-20T11:11:42Z",
+      "workflow_run": {
+        "id": 49102194621,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "29aaaec546550c7c6e5b8a88d906d58d384a606f"
+      }
+    },
+    {
+      "id": 16671112269,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY3MTExMjI2OQ==",
+      "name": "native-opencode-1",
+      "size_in_bytes": 601,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671112269",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671112269/zip",
+      "expired": false,
+      "digest": "sha256:75ea8f96a1520b754a1de39874317103a4961d91a402eca26bfed26a977713e5",
+      "created_at": "2026-12-13T11:12:11Z",
+      "updated_at": "2026-12-13T11:12:11Z",
+      "expires_at": "2026-12-20T11:12:11Z",
+      "workflow_run": {
+        "id": 49102194621,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "29aaaec546550c7c6e5b8a88d906d58d384a606f"
+      }
+    },
+    {
+      "id": 16671052426,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY3MTA1MjQyNg==",
+      "name": "portable-ubuntu-latest-3.13-1",
+      "size_in_bytes": 264,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671052426",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671052426/zip",
+      "expired": false,
+      "digest": "sha256:77b5f10ad19e77dba9f1c027d66ae7e7ef12c44588f834eb231e69df83094174",
+      "created_at": "2026-12-13T11:12:35Z",
+      "updated_at": "2026-12-13T11:12:35Z",
+      "expires_at": "2026-12-20T11:12:34Z",
+      "workflow_run": {
+        "id": 49102194621,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "29aaaec546550c7c6e5b8a88d906d58d384a606f"
+      }
+    },
+    {
+      "id": 16671013321,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY3MTAxMzMyMQ==",
+      "name": "native-pi-1",
+      "size_in_bytes": 616,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671013321",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16671013321/zip",
+      "expired": false,
+      "digest": "sha256:f63c5c3bbdd0d3d7537575262fc24ee2d75ae4b4e7b4ba5c7bc2359d769a275e",
+      "created_at": "2026-12-13T11:11:14Z",
+      "updated_at": "2026-12-13T11:11:14Z",
+      "expires_at": "2026-12-20T11:11:14Z",
+      "workflow_run": {
+        "id": 49102194621,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "29aaaec546550c7c6e5b8a88d906d58d384a606f"
+      }
+    },
+    {
+      "id": 16670959730,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY3MDk1OTczMA==",
+      "name": "portable-macos-15-intel-3.11-1",
+      "size_in_bytes": 267,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16670959730",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16670959730/zip",
+      "expired": false,
+      "digest": "sha256:28b7245b57dc98728fae5536ef8885a83f2295bc12d0724358c06ad427cd71f9",
+      "created_at": "2026-12-13T11:18:37Z",
+      "updated_at": "2026-12-13T11:18:37Z",
+      "expires_at": "2026-12-20T11:18:36Z",
+      "workflow_run": {
+        "id": 49102194621,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "29aaaec546550c7c6e5b8a88d906d58d384a606f"
+      }
+    },
+    {
+      "id": 16670888573,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY3MDg4ODU3Mw==",
+      "name": "portable-macos-15-intel-3.12-1",
+      "size_in_bytes": 265,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16670888573",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16670888573/zip",
+      "expired": false,
+      "digest": "sha256:b94b5e8e016971f2136e7e32e098be791caa1630757eb15e648651a167e8ddec",
+      "created_at": "2026-12-13T11:20:25Z",
+      "updated_at": "2026-12-13T11:20:25Z",
+      "expires_at": "2026-12-20T11:20:24Z",
+      "workflow_run": {
+        "id": 49102194621,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "29aaaec546550c7c6e5b8a88d906d58d384a606f"
+      }
+    },
+    {
+      "id": 16670189949,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY3MDE4OTk0OQ==",
+      "name": "native-codex-1",
+      "size_in_bytes": 602,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16670189949",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16670189949/zip",
+      "expired": false,
+      "digest": "sha256:b5d85bddd7775367ef153e053999a628f20467be4e0b26bb228c4d969644edae",
+      "created_at": "2026-12-13T11:11:30Z",
+      "updated_at": "2026-12-13T11:11:30Z",
+      "expires_at": "2026-12-20T11:11:29Z",
+      "workflow_run": {
+        "id": 49102194621,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "29aaaec546550c7c6e5b8a88d906d58d384a606f"
+      }
+    }
+  ]
+}

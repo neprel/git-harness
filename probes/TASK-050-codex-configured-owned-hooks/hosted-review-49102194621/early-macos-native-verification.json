@@ -1,0 +1,146 @@
+{
+  "scope": "completed macOS Native cohort only; Linux Native still ongoing",
+  "job_id": 151042660617,
+  "job_conclusion": "failure",
+  "reports": [
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json",
+      "sha256": "685a1d38e0cb627e9ae8c5294449ee77d4e66f081f96515efc47091f9a6fecc1",
+      "client": "antigravity",
+      "suite": "acceptance",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "failure_facts": [],
+      "observations": [
+        {
+          "primary_native_canonical_events": 7,
+          "final_history_after_normal_exit": true,
+          "persisted_native_core_equal": true,
+          "persisted_native_loss_counts_equal": true,
+          "displayed_trigger_events_not_persisted": 3
+        }
+      ]
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json",
+      "sha256": "34f2d90e47fd3a70e601c1c17e349546febc287af6bc7c5c6197650ce2cca55c",
+      "client": "claude",
+      "suite": "acceptance",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "failure_facts": [],
+      "observations": []
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json",
+      "sha256": "ef0cac2734a0816e016ecefe989d1dc2ac84c41b42dd69b7fcbc067d0371e440",
+      "client": "codex",
+      "suite": "acceptance",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "failure_facts": [
+        {
+          "case": "codex",
+          "error_type": "AssertionError",
+          "frames": [
+            {
+              "file": "controller.py",
+              "line": 770,
+              "function": "<module>"
+            },
+            {
+              "file": "controller.py",
+              "line": 487,
+              "function": "finish"
+            }
+          ],
+          "stage": null,
+          "error_line": null,
+          "controller_exit": null,
+          "audited_exit": null,
+          "closing_worker": {},
+          "observation": {}
+        }
+      ],
+      "observations": []
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-cycle.json",
+      "sha256": "85230c1d541e0ce95765ea4f8ffe78b2ab13cb39e31f1dbad2ec5ea2eb694dcb",
+      "client": "codex",
+      "suite": "cycle",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "failure_facts": [],
+      "observations": []
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json",
+      "sha256": "b1e03db95dccc61ab03cb9273520520de3115ef94b3224ef54ba3e1bb2dfd9ea",
+      "client": "opencode",
+      "suite": "acceptance",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "failure_facts": [],
+      "observations": []
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-pi.json",
+      "sha256": "d0ada10aa4cff8a823bfc91736c715dcaa97375d19fe3caefe214b907bce3f2d",
+      "client": "pi",
+      "suite": "acceptance",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "failure_facts": [],
+      "observations": []
+    }
+  ],
+  "failed_case": {
+    "client": "codex",
+    "test": "tests/native/test_codex.py::test_owned_core_composition",
+    "tests": 1,
+    "failures": 1,
+    "seconds": 50.22,
+    "frames": [
+      "controller.py:770 module a.finish()",
+      "controller.py:487 finish() hook_output marker rejection"
+    ],
+    "source_predicate": "TUI transcript must contain none of: hook failed / hook exited with code / codex hook registration refused",
+    "what_is_proved": "first view finish reached hook-error-marker assertion; case is FAILED",
+    "not_proved": "which marker/exact native hook message/callback exit code/underlying cause; no wholecase hook success or six Boolean observation",
+    "observations_exported": []
+  },
+  "passed_other_cases": {
+    "claude": 3,
+    "opencode": 4,
+    "pi": 1,
+    "antigravity": 2,
+    "shared_cycle": 1
+  },
+  "actual_cycle_diagnostics": {
+    "bytes": 30789,
+    "sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+    "lines": 431,
+    "distinct": 101,
+    "unexpected_error_or_escape_lines": []
+  },
+  "no_retry_cancel_dispatch_source_owner_actions": true
+}

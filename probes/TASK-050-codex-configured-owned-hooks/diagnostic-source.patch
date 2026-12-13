@@ -1,0 +1,261 @@
+diff --git a/works/tests/native/codex/controller.py b/works/tests/native/codex/controller.py
+index 05088b40..c2c3ebb5 100644
+--- a/works/tests/native/codex/controller.py
++++ b/works/tests/native/codex/controller.py
+@@ -484,6 +484,26 @@ class View:
+         assert self.state["quit_echo_observed"] and self.state["quit_enter_sent"]
+         assert self.state["exit"] == expected, self.state
+         hook_output = re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", self.transcript).lower()
++        observation = report.setdefault("failure_observation", {})
++        observation.update(
++            hook_failed_marker=b"hook failed" in hook_output,
++            hook_exit_marker=b"hook exited with code" in hook_output,
++            hook_refused_marker=b"codex hook registration refused" in hook_output,
++        )
++        for label in ("start", "end"):
++            observation[f"hook_{label}_seen"] = None
++            observation[f"hook_{label}_code"] = None
++        try:
++            hooks = json.loads((OUT / "executed-hooks.json").read_text())
++            events = hooks.get("completed_hook_events") if type(hooks) is dict else None
++            if type(events) is dict:
++                for event, label in (("SessionStart", "start"), ("SessionEnd", "end")):
++                    observation[f"hook_{label}_seen"] = event in events
++                    code = events.get(event)
++                    if type(code) is int and 0 <= code <= 255:
++                        observation[f"hook_{label}_code"] = code
++        except (OSError, ValueError):
++            pass  # Missing diagnostics must not replace the original hook failure.
+         assert not any(
+             marker in hook_output
+             for marker in (
+diff --git a/works/tests/unit/test_antigravity_native.py b/works/tests/unit/test_antigravity_native.py
+index 90fc41a8..5b6ec691 100644
+--- a/works/tests/unit/test_antigravity_native.py
++++ b/works/tests/unit/test_antigravity_native.py
+@@ -897,6 +897,31 @@ def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, m
+     session, _, _, _, _ = current
+     original_popen, original_read, original_kill = subprocess.Popen, os.read, os.killpg
+     children, closes, waits, kills = [], [], [], []
++    cleanup_attempts = []
++
++    @contextlib.contextmanager
++    def observe(operation):
++        receipt = {"operation": operation, "exception": None}
++        cleanup_attempts.append(receipt)
++        try:
++            yield
++        except (OSError, ValueError, GitHarnessError, subprocess.TimeoutExpired) as error:
++            receipt["exception"] = next(
++                (
++                    name
++                    for name in (
++                        "OSError",
++                        "ValueError",
++                        "GitHarnessError",
++                        "TimeoutExpired",
++                        "ProcessLookupError",
++                        "PermissionError",
++                    )
++                    if type(error).__name__ == name
++                ),
++                "other",
++            )
++            raise
+ 
+     class Pipe:
+         def __init__(self, stream, name):
+@@ -907,9 +932,10 @@ def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, m
+ 
+         def close(self):
+             closes.append(self.name)
+-            self.stream.close()
+-            if fault == self.name:
+-                raise ValueError("PRIVATE pipe close failure")
++            with observe(self.name):
++                self.stream.close()
++                if fault == self.name:
++                    raise ValueError("PRIVATE pipe close failure")
+ 
+     def popen(argv, **kwargs):
+         child = original_popen(
+@@ -919,13 +945,14 @@ def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, m
+         original_wait = child.wait
+ 
+         def wait(timeout=None):
+-            status = original_wait(timeout=timeout)
+             waits.append(timeout)
+-            if fault == "wait" and timeout == 0.5:
+-                raise OSError("PRIVATE failure after real owned reap")
+-            if fault == "wait-timeout" and timeout == 0.5:
+-                raise subprocess.TimeoutExpired(["controlled"], 0.5)
+-            return status
++            with observe("cleanup-wait" if timeout == 0.5 else "reply-wait"):
++                status = original_wait(timeout=timeout)
++                if fault == "wait" and timeout == 0.5:
++                    raise OSError("PRIVATE failure after real owned reap")
++                if fault == "wait-timeout" and timeout == 0.5:
++                    raise subprocess.TimeoutExpired(["controlled"], 0.5)
++                return status
+ 
+         child.wait = wait
+         child.stdout, child.stderr = Pipe(child.stdout, "stdout"), Pipe(child.stderr, "stderr")
+@@ -934,10 +961,11 @@ def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, m
+     def kill(pid, sig):
+         assert pid == children[0].pid
+         kills.append(pid)
+-        with contextlib.suppress(ProcessLookupError):
+-            original_kill(pid, sig)
+-        if fault == "kill":
+-            raise OSError("PRIVATE failure after owned group signal")
++        with observe("kill"):
++            with contextlib.suppress(ProcessLookupError):
++                original_kill(pid, sig)
++            if fault == "kill":
++                raise OSError("PRIVATE failure after owned group signal")
+ 
+     def read(fd, size):
+         if fault == "read" and children and fd == children[0].stdout.fileno():
+@@ -969,24 +997,26 @@ def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, m
+             SimpleNamespace(**dict(vars(selectors), DefaultSelector=ClosingSelector)),
+         )
+     result = native.invoke(session, "get-conversation-metadata", 15)
+-    assert len(children) == 1 and children[0].poll() is not None
+-    assert result.started and not result.complete and not result.ok
++    assert len(children) == 1 and children[0].poll() is not None, cleanup_attempts
++    assert result.started and not result.complete and not result.ok, cleanup_attempts
+     assert result.error == (
+         "native reply incomplete"
+         if fault in {"setup", "read", "selector-close"}
+         else "native client cleanup unconfirmed"
++    ), cleanup_attempts
++    assert len(kills) == 1 and waits.count(0.5) == 1 and closes == ["stdout", "stderr"], (
++        cleanup_attempts
+     )
+-    assert len(kills) == 1 and waits.count(0.5) == 1 and closes == ["stdout", "stderr"]
+-    assert children[0].stdout.closed and children[0].stderr.closed
+-    assert "PRIVATE" not in result.error
++    assert children[0].stdout.closed and children[0].stderr.closed, cleanup_attempts
++    assert "PRIVATE" not in result.error, cleanup_attempts
+     monkeypatch.setattr(native, "invoke", lambda *args, **kwargs: result)
+     translated = delivery.send(
+         SimpleNamespace(
+             session=session, message="CONTROLLED", expected_owner=session.owner, timeout=15
+         )
+     )
+-    assert translated.status == DeliveryStatus.UNCERTAIN
+-    assert len(children) == 1  # No retry/fallback invocation.
++    assert translated.status == DeliveryStatus.UNCERTAIN, cleanup_attempts
++    assert len(children) == 1, cleanup_attempts  # No retry/fallback invocation.
+ 
+ 
+ @pytest.mark.parametrize("kind", [OSError, ValueError, GitHarnessError])
+diff --git a/works/tests/unit/test_codex_progress.py b/works/tests/unit/test_codex_progress.py
+index 7e15aea3..e3da432f 100644
+--- a/works/tests/unit/test_codex_progress.py
++++ b/works/tests/unit/test_codex_progress.py
+@@ -148,6 +148,104 @@ def test_actual_finish_records_exit_expectation_and_existing_warning_flags_befor
+     assert writes == [b"/quit", b"\r"]
+ 
+ 
++@pytest.mark.parametrize(
++    "marker,events,seen,codes",
++    [
++        (b"hook failed", {"SessionStart": 0, "SessionEnd": 5}, (True, True), (0, 5)),
++        (b"hook exited with code", {"SessionStart": 5, "SessionEnd": 0}, (True, True), (5, 0)),
++        (b"codex hook registration refused", {}, (False, False), (None, None)),
++        (b"hook failed", "missing", (None, None), (None, None)),
++        (b"hook failed", "invalid-json", (None, None), (None, None)),
++        (b"hook failed", "PRIVATE_UNKNOWN_EVENTS", (None, None), (None, None)),
++        (b"hook failed", {"SessionStart": True, "SessionEnd": 999}, (True, True), (None, None)),
++        (b"", {"SessionStart": 0, "SessionEnd": 0}, (True, True), (0, 0)),
++    ],
++)
++def test_finish_hook_failure_facts_retain_closed_codes_and_markers_without_private_text(
++    tmp_path, marker, events, seen, codes
++):
++    import ast
++    import copy
++    import re
++    from types import SimpleNamespace
++
++    from tests.support.native_isolation import record_failure
++
++    source = Path(__file__).resolve().parents[1] / "native/codex/controller.py"
++    cls = next(
++        n
++        for n in ast.parse(source.read_text()).body
++        if isinstance(n, ast.ClassDef) and n.name == "View"
++    )
++    fn = copy.deepcopy(
++        next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "finish")
++    )
++    index = next(
++        i
++        for i, node in enumerate(fn.body)
++        if isinstance(node, ast.Assert)
++        and isinstance(node.msg, ast.Constant)
++        and node.msg.value == "configured managed hook failed"
++    )
++    fn.body = fn.body[: index + 1]
++    hooks = tmp_path / "executed-hooks.json"
++    if events == "invalid-json":
++        hooks.write_text("PRIVATE_INVALID_JSON")
++    elif events != "missing":
++        hooks.write_text(
++            json.dumps({"completed_hook_events": events, "command": "PRIVATE_COMMAND_PAYLOAD"})
++        )
++    view = SimpleNamespace(
++        master=123,
++        state={},
++        status=None,
++        transcript=bytearray(b"PRIVATE_TRANSCRIPT \x1b[31m" + marker.upper() + b"\x1b[0m\n"),
++    )
++    writes = []
++
++    def write(fd, raw):
++        writes.append(raw)
++        if raw == b"/quit":
++            view.transcript.extend(raw)
++
++    def pump():
++        if b"\r" in writes:
++            view.status = 0
++
++    view.pump = pump
++    report = {}
++    scope = {
++        "re": re,
++        "json": json,
++        "report": report,
++        "checkpoint": lambda *args: None,
++        "OUT": tmp_path,
++        "os": SimpleNamespace(write=write, waitstatus_to_exitcode=os.waitstatus_to_exitcode),
++    }
++    exec(compile(ast.Module(body=[fn], type_ignores=[]), str(source), "exec"), scope)
++    if marker:
++        with pytest.raises(AssertionError, match="configured managed hook failed"):
++            scope["finish"](view)
++    else:
++        scope["finish"](view)
++    expected = {
++        "hook_failed_marker": marker == b"hook failed",
++        "hook_exit_marker": marker == b"hook exited with code",
++        "hook_refused_marker": marker == b"codex hook registration refused",
++        "hook_start_seen": seen[0],
++        "hook_start_code": codes[0],
++        "hook_end_seen": seen[1],
++        "hook_end_code": codes[1],
++    }
++    assert report["failure_observation"] == expected
++    report.update(result="failed", error="AssertionError('PRIVATE_EXCEPTION')")
++    facts = record_failure(tmp_path / "native", "codex", {"controller": report})
++    assert facts["observation"] == expected
++    assert json.loads((tmp_path / "native-failure.json").read_text()) == facts
++    assert "PRIVATE" not in json.dumps(facts)
++    assert writes == [b"/quit", b"\r"]
++
++
+ @pytest.mark.parametrize("premature", [0, 5])
+ def test_old_quit_text_or_premature_exit_cannot_trigger_enter_without_fresh_echo(
+     tmp_path, premature

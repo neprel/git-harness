@@ -1,0 +1,17 @@
+{
+  "source_commit": "e71fcdd1f85cb152f2e01a51fed5712ea7e57e16",
+  "parent": "29aaaec546550c7c6e5b8a88d906d58d384a606f",
+  "canonical_manifest_sha256": "25f05cc907c267bad987fad652f043a00951ce17e85e7085605601287cf404c0",
+  "paths": [
+    "works/tests/native/codex/controller.py",
+    "works/tests/unit/test_antigravity_native.py",
+    "works/tests/unit/test_codex_progress.py"
+  ],
+  "all440_git_and_disk_verified": true,
+  "index_empty": true,
+  "root_license_preserved": true,
+  "release_workflow_preserved": true,
+  "window_released": true,
+  "no_push": true,
+  "no_task_probe_owner_staging": true
+}

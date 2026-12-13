@@ -1,0 +1,31 @@
+# TASK050 hosted failures: retained-fact diagnosis and minimum proposal
+
+Developer/1. CI49102194621, push HEAD29aaaec546550c7c6e5b8a88d906d58d384a606f, source04431e3754b86ebe313573a0c884d9680138da4f, canonical4402a55e96187f1416319a61d976322f79babb1d6b9b033899857cc4b14455466d5. This is bounded source/retained-fact diagnosis, not a fix, a passing qualification or a terminal Linux verdict. No tests, Native, product edits, index or owner actions were performed for this diagnosis. Manager requested cancellation of the irrecoverably non-green remainder; reviewer remains sole observer.
+
+## Antigravity macOS Python3.11
+
+Retained `hosted-review-49102194621/early-failure-disposition.json` and original `early-macos-python311-job.log:599-700` establish the exact `[read]` failure: expected `native reply incomplete`, actual `native client cleanup unconfirmed`. Other cleanup assertions after the error comparison were not reached. Test and adapter paths were unchanged by TASK050.
+
+Source `works/src/git_harness/harnesses/antigravity/native.py::_run` returns cleanup-unconfirmed only when at least one real finalization operation raises a caught exception: group signal, bounded wait(0.5), stdout close or stderr close. That return intentionally has priority over incomplete reply. The injected read exception alone does not set cleanup_failed. Thus the failure includes an additional caught cleanup failure, not merely a different spelling of the injected read diagnostic.
+
+The current unit fixture does not retain which operation failed. Its `waits.append(timeout)` occurs **after** the real wait returns: a real TimeoutExpired/OSError is absent from that list. The subsequent `children[0].poll()` can observe/reap a child after the cleanup attempt and therefore cannot prove that the prior bounded wait completed. The wrapper can also expose a real group-signal or stream-close exception. The retained log contains no operation/class receipt, so none can be selected as the actual cause. In particular, a timing flake, need for a longer timeout or product regression is NOT established.
+
+Minimum next diagnosis: in the existing parameterized unit test only, retain finite operation identifiers and exception class identifiers around its existing real kill/wait/close wrappers; record attempts before the operation and re-raise unchanged. Include this closed information on the existing assertions. Keep all expected diagnostic strings, uncertainty/no-retry assertions, cleanup attempts and production deadlines unchanged. One targeted execution of the existing eight-case parameterization after authorization can validate the instrumentation; a pass would not reproduce or clear the hosted failure. No production change or test synchronization fix is justified until the additional failure is identified.
+
+## Codex actual macOS first-view finish
+
+Retained `hosted-review-49102194621/early-macos-native-verification.json` and actual `artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json` establish first `a.finish()` -> `View.finish()` hook-marker AssertionError. The exact predicate rejects these three fixed byte markers after the existing CSI removal/lowercase operation: `hook failed`, `hook exited with code`, `codex hook registration refused`. Which one was found and which callback returned what are not exported. Do not identify code5, SessionEnd, a guard predicate, Darwin process inspection or lifecycle timing as the cause.
+
+The existing fixture already records sticky actual `registration.main()` codes in private `executed-hooks.json`, with one SessionStart/SessionEnd entry. Controller first-turn Start assertion precedes the failing finish in source, but this does not supply a retained callback-code report or prove whole-case hook success. Capsule reads controller.json before its own positive callback assertion. Controller saves its report in finally on the failing branch. `tests/support/native_isolation.py::record_failure` already exports finite snake-case integer/Boolean/None `failure_observation` fields into the existing native-failure.json and hosted report. Therefore no shared schema change, new artifact, exporter framework, raw TTY/config/hook payload export or workflow change is needed.
+
+Minimum next diagnosis: immediately before the unchanged marker assertion in View.finish, place three fixed marker Booleans and the two existing sticky hook entries (separate seen Boolean and bounded integer/None code) into controller report.failure_observation. Best-effort observation must not replace the original failure; unobserved/unreadable codes remain explicit unknowns. Preserve the same predicate, callback commands/parent relation, all positive Start/End0 checks, normal trust, first-turn assertion, functional lifecycle/history/cleanup oracles and deadlines. The same existing failure projection then retains the safe facts even when finish fails. No new hook invocation or product instrumentation.
+
+## Exact proposed source bounds and validation
+
+Proposal only; source remains frozen until manager authorization:
+
+1. `works/tests/unit/test_antigravity_native.py`: finite cleanup-operation/class receipt on the existing injected-fault test, original behavior/assertions retained.
+2. `works/tests/native/codex/controller.py`: fixed marker flags and existing callback-code projection before the unchanged failure predicate.
+3. `works/tests/unit/test_codex_progress.py`: existing-home verification that actual finish still rejects each marker and safe facts survive existing record_failure projection without transcript/payload/private data, with unknown-code handling.
+
+After approval, run only the existing Antigravity eight-case parameterization, relevant Codex progress unit home and focused Ruff/format. No Native rerun is proposed as already authorized: hosted macOS is needed to observe the missing actual failure facts, so a separate concrete manager decision is required after this diagnostic-only source/proof is ready. Preserve the original failed run and all prior proof packets. Do not rerun broad CI, weaken expected diagnostics, add deadlines/dependencies/workflows or infer a Linux cause from elapsed time/cancellation. Root LICENSE and owner overlays remain unchanged.

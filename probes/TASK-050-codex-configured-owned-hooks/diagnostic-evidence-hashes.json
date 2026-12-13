@@ -1,0 +1,12 @@
+{
+  "HOSTED-FAILURE-DIAGNOSIS.md": "4a8bfaac1954738c4a09a6b82f294d626e64de847ada76463c1d5a58d332b6fa",
+  "DIAGNOSTIC-RESULTS.md": "ae2545a9ce995e89d8f07b05eb9f0143207ce736bd1ce1b6ba6d606bbbbaa721",
+  "diagnostic-source.json": "99bacfa324772810eb7fde4c80c95824dab2d9eabca6c90ea1695bff8daaafe4",
+  "diagnostic-source.patch": "e85756c611912dff41a2061657fb91b95e20a699764bf769235450e6ec2e3738",
+  "diagnostic-checks.json": "c631714150b17d3a75a3b768095d9d3ac4abad5fdeb028df69eca04aa0256e31",
+  "diagnostic-unit.xml": "36fe670646b6d62f9114ebf5ad554d130387de161136a0ea330172c1ced2449a",
+  "diagnostic-unit.log": "93bc7ad3a61879238c32ae3a9e659c947da5c486a29bf1ebd01c3a3da2a821ef",
+  "diagnostic-lint.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+  "diagnostic-format.log": "eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd",
+  "diagnostic-whitespace.log": "02a713f76226c52a198adae80526740fc4d6057636326bc8dec49635db8ae7a7"
+}

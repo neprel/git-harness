@@ -1,0 +1,21 @@
+{
+  "scope": "early actual completed job failure; overall run and both Native jobs still ongoing",
+  "run_id": 49102194621,
+  "head": "29aaaec546550c7c6e5b8a88d906d58d384a606f",
+  "job_id": 151042660811,
+  "job": "Portable macos-15-intel Python3.11",
+  "conclusion": "failure",
+  "test": "tests/unit/test_antigravity_native.py::test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup[read]",
+  "line": 974,
+  "expected": "native reply incomplete",
+  "actual": "native client cleanup unconfirmed",
+  "reported_failed": 1,
+  "reported_passed": 5592,
+  "deselected_native": 18,
+  "elapsed_seconds": 470.53,
+  "test_path_unchanged_by_TASK050": true,
+  "root_cause": "unproved; do not infer TASK050 hook failure or timing flake from current evidence",
+  "original_job_log": "early-macos-python311-job.log",
+  "original_job_log_sha256": "39ec24c437c40d69883955eb805153cd69c3f776419053e13c71db834444f1dc",
+  "no_test_retry_cancel_dispatch_or_source_actions": true
+}

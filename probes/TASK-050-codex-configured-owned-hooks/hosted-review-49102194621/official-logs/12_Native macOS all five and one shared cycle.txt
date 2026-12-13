@@ -1,0 +1,957 @@
+﻿2026-12-13T11:10:00.8853400Z Current runner version: '2.338.2'
+2026-12-13T11:10:00.8882190Z ##[group]Runner Image Provisioner
+2026-12-13T11:10:00.8883240Z Hosted Compute Agent
+2026-12-13T11:10:00.8883940Z Version: 20261207.648
+2026-12-13T11:10:00.8884690Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-13T11:10:00.8885590Z Build Date: 2026-12-07T12:11:09Z
+2026-12-13T11:10:00.8886410Z Worker ID: {2db41ca1-f245-4fea-9f97-2e8e9be634ba}
+2026-12-13T11:10:00.8887320Z Region: westus
+2026-12-13T11:10:00.8887980Z Cloud: MacCloud
+2026-12-13T11:10:00.8888640Z ##[endgroup]
+2026-12-13T11:10:00.8890830Z ##[group]Operating System
+2026-12-13T11:10:00.8891590Z macOS
+2026-12-13T11:10:00.8892190Z 15.8.3
+2026-12-13T11:10:00.8892800Z 24H241
+2026-12-13T11:10:00.8893400Z ##[endgroup]
+2026-12-13T11:10:00.8894040Z ##[group]Runner Image
+2026-12-13T11:10:00.8894730Z Image: macos-15
+2026-12-13T11:10:00.8895400Z Version: 20261207.0896.2
+2026-12-13T11:10:00.8897060Z Included Software: https://github.com/actions/runner-images/blob/macos-15/20261207.0896/images/macos/macos-15-Readme.md
+2026-12-13T11:10:00.8899130Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15%2F20261207.0896
+2026-12-13T11:10:00.8900450Z ##[endgroup]
+2026-12-13T11:10:00.8901920Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T11:10:00.8904780Z Contents: read
+2026-12-13T11:10:00.8905480Z Metadata: read
+2026-12-13T11:10:00.8906140Z ##[endgroup]
+2026-12-13T11:10:00.8909300Z Secret source: Actions
+2026-12-13T11:10:00.8910430Z Cache mode: write
+2026-12-13T11:10:00.8911570Z Prepare workflow directory
+2026-12-13T11:10:00.9603400Z Prepare all required actions
+2026-12-13T11:10:00.9750730Z Getting action download info
+2026-12-13T11:10:01.3258870Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-13T11:10:01.6776630Z Download action repository 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d' (SHA:1db35dd8eee11c5894872e0b383ae6c406cf738d)
+2026-12-13T11:10:02.6870300Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-13T11:10:03.1026150Z Complete job name: Native macOS all five and one shared cycle
+2026-12-13T11:10:03.2764750Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-13T11:10:03.2767700Z with:
+2026-12-13T11:10:03.2769040Z   persist-credentials: false
+2026-12-13T11:10:03.2770910Z   repository: neprel/git-harness
+2026-12-13T11:10:03.2782170Z   token: ***
+2026-12-13T11:10:03.2783180Z   ssh-strict: true
+2026-12-13T11:10:03.2784030Z   ssh-user: git
+2026-12-13T11:10:03.2810350Z   clean: true
+2026-12-13T11:10:03.2812670Z   sparse-checkout-cone-mode: true
+2026-12-13T11:10:03.2877130Z   fetch-depth: 1
+2026-12-13T11:10:03.2962280Z   fetch-tags: false
+2026-12-13T11:10:03.2967420Z   show-progress: true
+2026-12-13T11:10:03.2975680Z   lfs: false
+2026-12-13T11:10:03.2983160Z   submodules: false
+2026-12-13T11:10:03.2989350Z   set-safe-directory: true
+2026-12-13T11:10:03.3046350Z   allow-unsafe-pr-checkout: false
+2026-12-13T11:10:03.3064540Z ##[endgroup]
+2026-12-13T11:10:04.3054740Z Syncing repository: neprel/git-harness
+2026-12-13T11:10:04.3060010Z ##[group]Getting Git version info
+2026-12-13T11:10:04.3062720Z Working directory is '/Users/runner/work/git-harness/git-harness'
+2026-12-13T11:10:04.3065610Z [command]/usr/local/bin/git version
+2026-12-13T11:10:04.3407670Z git version 2.55.0
+2026-12-13T11:10:04.3576450Z ##[endgroup]
+2026-12-13T11:10:04.3606280Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/3a27f7ba-7a05-4e8a-b64d-1002253b6c11/.gitconfig'
+2026-12-13T11:10:04.3637520Z Temporarily overriding HOME='/Users/runner/work/_temp/3a27f7ba-7a05-4e8a-b64d-1002253b6c11' before making global git config changes
+2026-12-13T11:10:04.3649260Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T11:10:04.3666330Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/git-harness/git-harness
+2026-12-13T11:10:04.3951740Z Deleting the contents of '/Users/runner/work/git-harness/git-harness'
+2026-12-13T11:10:04.4005510Z ##[group]Determining repository object format
+2026-12-13T11:10:04.4009500Z ##[endgroup]
+2026-12-13T11:10:04.4041110Z ##[group]Initializing the repository
+2026-12-13T11:10:04.4074220Z [command]/usr/local/bin/git init /Users/runner/work/git-harness/git-harness
+2026-12-13T11:10:04.4362380Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T11:10:04.4382840Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T11:10:04.4392090Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T11:10:04.4418250Z hint: call:
+2026-12-13T11:10:04.4446970Z hint:
+2026-12-13T11:10:04.4475960Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T11:10:04.4488740Z hint:
+2026-12-13T11:10:04.4505550Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T11:10:04.4519650Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T11:10:04.4553310Z hint:
+2026-12-13T11:10:04.4554530Z hint: 	git branch -m <name>
+2026-12-13T11:10:04.4583550Z hint:
+2026-12-13T11:10:04.4621070Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T11:10:04.4626370Z Initialized empty Git repository in /Users/runner/work/git-harness/git-harness/.git/
+2026-12-13T11:10:04.4725840Z [command]/usr/local/bin/git remote add origin https://github.com/neprel/git-harness
+2026-12-13T11:10:04.4777740Z ##[endgroup]
+2026-12-13T11:10:04.4808180Z ##[group]Disabling automatic garbage collection
+2026-12-13T11:10:04.4838520Z [command]/usr/local/bin/git config --local gc.auto 0
+2026-12-13T11:10:04.4876940Z ##[endgroup]
+2026-12-13T11:10:04.4888430Z ##[group]Setting up auth
+2026-12-13T11:10:04.4915460Z Removing SSH command configuration
+2026-12-13T11:10:04.4917130Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T11:10:04.4961390Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T11:10:04.6856440Z Removing HTTP extra header
+2026-12-13T11:10:04.6926310Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T11:10:04.7023980Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T11:10:04.9162400Z Removing includeIf entries pointing to credentials config files
+2026-12-13T11:10:04.9188370Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T11:10:04.9271790Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T11:10:05.1160190Z [command]/usr/local/bin/git config --file /Users/runner/work/_temp/git-credentials-97fefce0-5a4a-49a8-85ec-b12ab653b12c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T11:10:05.1307070Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/git-harness/git-harness/.git.path /Users/runner/work/_temp/git-credentials-97fefce0-5a4a-49a8-85ec-b12ab653b12c.config
+2026-12-13T11:10:05.1438710Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/git-harness/git-harness/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-97fefce0-5a4a-49a8-85ec-b12ab653b12c.config
+2026-12-13T11:10:05.1579250Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-97fefce0-5a4a-49a8-85ec-b12ab653b12c.config
+2026-12-13T11:10:05.1692460Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-97fefce0-5a4a-49a8-85ec-b12ab653b12c.config
+2026-12-13T11:10:05.1790340Z ##[endgroup]
+2026-12-13T11:10:05.1823510Z ##[group]Fetching the repository
+2026-12-13T11:10:05.1829100Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +29aaaec546550c7c6e5b8a88d906d58d384a606f:refs/remotes/origin/main
+2026-12-13T11:10:35.2804330Z ##[error]fatal: unable to access 'https://github.com/neprel/git-harness/': Could not resolve host: github.com
+2026-12-13T11:10:35.2820680Z The process '/usr/local/bin/git' failed with exit code 128
+2026-12-13T11:10:35.2821960Z Waiting 18 seconds before trying again
+2026-12-13T11:10:53.2889250Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +29aaaec546550c7c6e5b8a88d906d58d384a606f:refs/remotes/origin/main
+2026-12-13T11:11:00.6873110Z From https://github.com/neprel/git-harness
+2026-12-13T11:11:00.6881780Z  * [new ref]         29aaaec546550c7c6e5b8a88d906d58d384a606f -> origin/main
+2026-12-13T11:11:00.6893240Z [command]/usr/local/bin/git branch --list --remote origin/main
+2026-12-13T11:11:00.7055450Z   origin/main
+2026-12-13T11:11:00.7074590Z [command]/usr/local/bin/git rev-parse refs/remotes/origin/main
+2026-12-13T11:11:00.7180000Z 29aaaec546550c7c6e5b8a88d906d58d384a606f
+2026-12-13T11:11:00.7224190Z ##[endgroup]
+2026-12-13T11:11:00.7262920Z ##[group]Determining the checkout info
+2026-12-13T11:11:00.7269170Z ##[endgroup]
+2026-12-13T11:11:00.7281170Z [command]/usr/local/bin/git sparse-checkout disable
+2026-12-13T11:11:00.7377460Z [command]/usr/local/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T11:11:00.7546260Z ##[group]Checking out the ref
+2026-12-13T11:11:00.7554430Z [command]/usr/local/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-13T11:11:01.8775420Z Updating files:   5% (1237/21122)
+2026-12-13T11:11:01.9779550Z Updating files:   6% (1268/21122)
+2026-12-13T11:11:02.0187850Z Updating files:   7% (1479/21122)
+2026-12-13T11:11:02.2525270Z Updating files:   8% (1690/21122)
+2026-12-13T11:11:02.3428590Z Updating files:   9% (1901/21122)
+2026-12-13T11:11:02.4270820Z Updating files:  10% (2113/21122)
+2026-12-13T11:11:02.6376640Z Updating files:  11% (2324/21122)
+2026-12-13T11:11:02.6811850Z Updating files:  12% (2535/21122)
+2026-12-13T11:11:02.7921660Z Updating files:  13% (2746/21122)
+2026-12-13T11:11:02.8190530Z Updating files:  14% (2958/21122)
+2026-12-13T11:11:02.8250610Z Updating files:  14% (3148/21122)
+2026-12-13T11:11:02.9126080Z Updating files:  15% (3169/21122)
+2026-12-13T11:11:03.0007080Z Updating files:  16% (3380/21122)
+2026-12-13T11:11:03.2829630Z Updating files:  17% (3591/21122)
+2026-12-13T11:11:03.3833450Z Updating files:  18% (3802/21122)
+2026-12-13T11:11:03.4839880Z Updating files:  19% (4014/21122)
+2026-12-13T11:11:03.5842910Z Updating files:  20% (4225/21122)
+2026-12-13T11:11:03.7170200Z Updating files:  21% (4436/21122)
+2026-12-13T11:11:03.8104700Z Updating files:  22% (4647/21122)
+2026-12-13T11:11:03.8190700Z Updating files:  22% (4842/21122)
+2026-12-13T11:11:03.9586820Z Updating files:  23% (4859/21122)
+2026-12-13T11:11:04.0925750Z Updating files:  24% (5070/21122)
+2026-12-13T11:11:04.2401050Z Updating files:  25% (5281/21122)
+2026-12-13T11:11:04.3402890Z Updating files:  26% (5492/21122)
+2026-12-13T11:11:04.5129070Z Updating files:  27% (5703/21122)
+2026-12-13T11:11:04.6133630Z Updating files:  28% (5915/21122)
+2026-12-13T11:11:04.7134780Z Updating files:  29% (6126/21122)
+2026-12-13T11:11:04.8137130Z Updating files:  30% (6337/21122)
+2026-12-13T11:11:04.8961790Z Updating files:  31% (6548/21122)
+2026-12-13T11:11:04.9113910Z Updating files:  31% (6592/21122)
+2026-12-13T11:11:05.2222820Z Updating files:  32% (6760/21122)
+2026-12-13T11:11:05.4218860Z Updating files:  33% (6971/21122)
+2026-12-13T11:11:05.5219770Z Updating files:  34% (7182/21122)
+2026-12-13T11:11:05.6033930Z Updating files:  35% (7393/21122)
+2026-12-13T11:11:05.7909260Z Updating files:  36% (7604/21122)
+2026-12-13T11:11:05.8145080Z Updating files:  37% (7816/21122)
+2026-12-13T11:11:05.8551090Z Updating files:  37% (7877/21122)
+2026-12-13T11:11:05.9296100Z Updating files:  38% (8027/21122)
+2026-12-13T11:11:05.9969950Z Updating files:  39% (8238/21122)
+2026-12-13T11:11:06.0744330Z Updating files:  40% (8449/21122)
+2026-12-13T11:11:06.1544170Z Updating files:  41% (8661/21122)
+2026-12-13T11:11:06.3062180Z Updating files:  42% (8872/21122)
+2026-12-13T11:11:06.6071070Z Updating files:  43% (9083/21122)
+2026-12-13T11:11:06.6587150Z Updating files:  44% (9294/21122)
+2026-12-13T11:11:06.6590400Z Updating files:  45% (9505/21122)
+2026-12-13T11:11:06.7351200Z Updating files:  46% (9717/21122)
+2026-12-13T11:11:06.8071830Z Updating files:  47% (9928/21122)
+2026-12-13T11:11:06.8119120Z Updating files:  48% (10139/21122)
+2026-12-13T11:11:07.1691040Z Updating files:  48% (10151/21122)
+2026-12-13T11:11:07.3915710Z Updating files:  49% (10350/21122)
+2026-12-13T11:11:07.5923820Z Updating files:  50% (10561/21122)
+2026-12-13T11:11:07.6927690Z Updating files:  51% (10773/21122)
+2026-12-13T11:11:07.7788520Z Updating files:  52% (10984/21122)
+2026-12-13T11:11:07.8791070Z Updating files:  53% (11195/21122)
+2026-12-13T11:11:07.9794200Z Updating files:  53% (11306/21122)
+2026-12-13T11:11:08.0799050Z Updating files:  54% (11406/21122)
+2026-12-13T11:11:08.1801800Z Updating files:  55% (11618/21122)
+2026-12-13T11:11:08.2365040Z Updating files:  56% (11829/21122)
+2026-12-13T11:11:08.3126540Z Updating files:  57% (12040/21122)
+2026-12-13T11:11:08.5300370Z Updating files:  58% (12251/21122)
+2026-12-13T11:11:08.6645380Z Updating files:  59% (12462/21122)
+2026-12-13T11:11:08.8129600Z Updating files:  60% (12674/21122)
+2026-12-13T11:11:08.9308400Z Updating files:  60% (12845/21122)
+2026-12-13T11:11:09.0306980Z Updating files:  61% (12885/21122)
+2026-12-13T11:11:09.1227250Z Updating files:  62% (13096/21122)
+2026-12-13T11:11:09.1459720Z Updating files:  63% (13307/21122)
+2026-12-13T11:11:09.2471670Z Updating files:  64% (13519/21122)
+2026-12-13T11:11:09.3475160Z Updating files:  65% (13730/21122)
+2026-12-13T11:11:09.5749050Z Updating files:  66% (13941/21122)
+2026-12-13T11:11:09.6915790Z Updating files:  67% (14152/21122)
+2026-12-13T11:11:09.9043780Z Updating files:  68% (14363/21122)
+2026-12-13T11:11:10.0045660Z Updating files:  68% (14465/21122)
+2026-12-13T11:11:10.0539240Z Updating files:  69% (14575/21122)
+2026-12-13T11:11:10.0594480Z Updating files:  70% (14786/21122)
+2026-12-13T11:11:10.1747550Z Updating files:  71% (14997/21122)
+2026-12-13T11:11:10.2367780Z Updating files:  72% (15208/21122)
+2026-12-13T11:11:10.4186570Z Updating files:  73% (15420/21122)
+2026-12-13T11:11:10.4907820Z Updating files:  74% (15631/21122)
+2026-12-13T11:11:10.5564000Z Updating files:  75% (15842/21122)
+2026-12-13T11:11:10.6220210Z Updating files:  76% (16053/21122)
+2026-12-13T11:11:10.6917670Z Updating files:  77% (16264/21122)
+2026-12-13T11:11:10.7648000Z Updating files:  78% (16476/21122)
+2026-12-13T11:11:10.8528450Z Updating files:  79% (16687/21122)
+2026-12-13T11:11:10.9533170Z Updating files:  79% (16782/21122)
+2026-12-13T11:11:11.0275930Z Updating files:  80% (16898/21122)
+2026-12-13T11:11:11.1796010Z Updating files:  81% (17109/21122)
+2026-12-13T11:11:11.2928650Z Updating files:  82% (17321/21122)
+2026-12-13T11:11:11.3661060Z Updating files:  83% (17532/21122)
+2026-12-13T11:11:11.4469530Z Updating files:  84% (17743/21122)
+2026-12-13T11:11:11.5626260Z Updating files:  85% (17954/21122)
+2026-12-13T11:11:11.7672610Z Updating files:  86% (18165/21122)
+2026-12-13T11:11:11.8676540Z Updating files:  87% (18377/21122)
+2026-12-13T11:11:11.9251460Z Updating files:  87% (18489/21122)
+2026-12-13T11:11:12.0079930Z Updating files:  88% (18588/21122)
+2026-12-13T11:11:12.0879750Z Updating files:  89% (18799/21122)
+2026-12-13T11:11:12.1680440Z Updating files:  90% (19010/21122)
+2026-12-13T11:11:12.2691610Z Updating files:  91% (19222/21122)
+2026-12-13T11:11:12.3433090Z Updating files:  92% (19433/21122)
+2026-12-13T11:11:12.4608810Z Updating files:  93% (19644/21122)
+2026-12-13T11:11:12.6960420Z Updating files:  94% (19855/21122)
+2026-12-13T11:11:12.7908430Z Updating files:  95% (20066/21122)
+2026-12-13T11:11:12.8178730Z Updating files:  96% (20278/21122)
+2026-12-13T11:11:12.8741650Z Updating files:  96% (20342/21122)
+2026-12-13T11:11:12.9561390Z Updating files:  97% (20489/21122)
+2026-12-13T11:11:13.0285370Z Updating files:  98% (20700/21122)
+2026-12-13T11:11:13.1001850Z Updating files:  99% (20911/21122)
+2026-12-13T11:11:13.1035350Z Updating files: 100% (21122/21122)
+2026-12-13T11:11:13.1044440Z Updating files: 100% (21122/21122), done.
+2026-12-13T11:11:13.1468780Z Switched to a new branch 'main'
+2026-12-13T11:11:13.1523840Z branch 'main' set up to track 'origin/main'.
+2026-12-13T11:11:13.1602850Z ##[endgroup]
+2026-12-13T11:11:13.1828040Z [command]/usr/local/bin/git log -1 --format=%H
+2026-12-13T11:11:13.1878990Z 29aaaec546550c7c6e5b8a88d906d58d384a606f
+2026-12-13T11:11:13.1975580Z ##[group]Removing auth
+2026-12-13T11:11:13.2017340Z Removing SSH command configuration
+2026-12-13T11:11:13.2033230Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T11:11:13.2115260Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T11:11:13.4021500Z Removing HTTP extra header
+2026-12-13T11:11:13.4025430Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T11:11:13.4135780Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T11:11:13.5707170Z Removing includeIf entries pointing to credentials config files
+2026-12-13T11:11:13.5709440Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T11:11:13.5820020Z includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git.path
+2026-12-13T11:11:13.5821030Z includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-13T11:11:13.5830640Z includeif.gitdir:/github/workspace/.git.path
+2026-12-13T11:11:13.5831720Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-13T11:11:13.5837630Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git.path
+2026-12-13T11:11:13.5942260Z /Users/runner/work/_temp/git-credentials-97fefce0-5a4a-49a8-85ec-b12ab653b12c.config
+2026-12-13T11:11:13.5964540Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-97fefce0\-5a4a\-49a8\-85ec\-b12ab653b12c\.config
+2026-12-13T11:11:13.6117310Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-13T11:11:13.6226960Z /Users/runner/work/_temp/git-credentials-97fefce0-5a4a-49a8-85ec-b12ab653b12c.config
+2026-12-13T11:11:13.6397510Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-97fefce0\-5a4a\-49a8\-85ec\-b12ab653b12c\.config
+2026-12-13T11:11:13.6425900Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-13T11:11:13.6521010Z /github/runner_temp/git-credentials-97fefce0-5a4a-49a8-85ec-b12ab653b12c.config
+2026-12-13T11:11:13.6533720Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-97fefce0\-5a4a\-49a8\-85ec\-b12ab653b12c\.config
+2026-12-13T11:11:13.6672490Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-13T11:11:13.6786940Z /github/runner_temp/git-credentials-97fefce0-5a4a-49a8-85ec-b12ab653b12c.config
+2026-12-13T11:11:13.6801500Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-97fefce0\-5a4a\-49a8\-85ec\-b12ab653b12c\.config
+2026-12-13T11:11:13.7103850Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T11:11:13.8668010Z Removing credentials config '/Users/runner/work/_temp/git-credentials-97fefce0-5a4a-49a8-85ec-b12ab653b12c.config'
+2026-12-13T11:11:13.8684420Z ##[endgroup]
+2026-12-13T11:11:13.9241400Z ##[group]Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+2026-12-13T11:11:13.9242110Z with:
+2026-12-13T11:11:13.9242420Z   version: 0.13.0
+2026-12-13T11:11:13.9242760Z   python-version: 3.12
+2026-12-13T11:11:13.9243150Z   working-directory: works
+2026-12-13T11:11:13.9243540Z   enable-cache: true
+2026-12-13T11:11:13.9243920Z   cache-dependency-glob: uv.lock
+2026-12-13T11:11:13.9244390Z   require-checksums: true
+2026-12-13T11:11:13.9244800Z   activate-environment: false
+2026-12-13T11:11:13.9245220Z   no-project: false
+2026-12-13T11:11:13.9249710Z   github-token: ***
+2026-12-13T11:11:13.9250090Z   restore-cache: true
+2026-12-13T11:11:13.9250450Z   save-cache: auto
+2026-12-13T11:11:13.9250800Z   prune-cache: false
+2026-12-13T11:11:13.9251160Z   cache-python: false
+2026-12-13T11:11:13.9251540Z   ignore-nothing-to-cache: false
+2026-12-13T11:11:13.9252010Z   ignore-empty-workdir: false
+2026-12-13T11:11:13.9252460Z   download-from-astral-mirror: true
+2026-12-13T11:11:13.9253000Z   add-problem-matchers: true
+2026-12-13T11:11:13.9253410Z   quiet: false
+2026-12-13T11:11:13.9253780Z   resolution-strategy: highest
+2026-12-13T11:11:13.9254210Z ##[endgroup]
+2026-12-13T11:11:14.2437950Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-13T11:11:14.3284270Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.0/uv-x86_64-apple-darwin.tar.gz" ...
+2026-12-13T11:11:14.6447810Z [command]/usr/bin/tar xz -C /Users/runner/work/_temp/ab892eb2-9484-44b4-8f36-a198d7115810 -f /Users/runner/work/_temp/5729972b-aa22-4127-86a5-bac0317c6bfc
+2026-12-13T11:11:14.9782600Z Added /Users/runner/.local/bin to the path
+2026-12-13T11:11:14.9797020Z Added /Users/runner/hostedtoolcache/uv-5f44dcbde809b632f47c36fadb241cb4d6f9af71d0c8f172b5d2026d3dde742c/0.13.0/x86_64 to the path
+2026-12-13T11:11:14.9799950Z Set UV_PYTHON_INSTALL_DIR to /Users/runner/work/_temp/uv-python-dir
+2026-12-13T11:11:14.9803290Z Added /Users/runner/work/_temp/uv-python-dir to the path
+2026-12-13T11:11:14.9806390Z Set UV_PYTHON to 3.12
+2026-12-13T11:11:14.9848350Z Set UV_CACHE_DIR to /Users/runner/work/_temp/setup-uv-cache
+2026-12-13T11:11:14.9849320Z Successfully installed uv version 0.13.0
+2026-12-13T11:11:14.9850440Z Searching files using cache dependency glob: /Users/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-13T11:11:14.9905240Z /Users/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-13T11:11:14.9929190Z Found 1 files to hash.
+2026-12-13T11:11:14.9938330Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-apple-darwin-macos-15-3.12-f5e38a7ede4ab9fe13a494e066eca52707a94195ace7f3c60182c8d4797f9501
+2026-12-13T11:11:15.0629280Z No GitHub Actions cache found for key: setup-uv-2-x86_64-apple-darwin-macos-15-3.12-f5e38a7ede4ab9fe13a494e066eca52707a94195ace7f3c60182c8d4797f9501
+2026-12-13T11:11:15.2257810Z ##[group]Run brew install tmux
+2026-12-13T11:11:15.2258480Z [36;1mbrew install tmux[0m
+2026-12-13T11:11:15.2258960Z [36;1muv sync --locked --dev[0m
+2026-12-13T11:11:15.2259990Z [36;1muv run --locked python scripts/check_native_acceptance.py[0m
+2026-12-13T11:11:15.2261200Z [36;1muv run --locked python scripts/provision_native.py --destination "$RUNNER_TEMP/git-harness-native" --client all[0m
+2026-12-13T11:11:15.2262260Z [36;1muv build[0m
+2026-12-13T11:11:15.2262900Z [36;1muv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl[0m
+2026-12-13T11:11:15.2264190Z [36;1mtest "$GITHUB_ACTIONS" = true[0m
+2026-12-13T11:11:15.2264740Z [36;1mtest "$RUNNER_OS" = macOS[0m
+2026-12-13T11:11:15.2265700Z [36;1mprintf '%s\n' '127.0.0.1 api.anthropic.com platform.claude.com' | sudo -n /usr/bin/tee -a /etc/hosts >/dev/null[0m
+2026-12-13T11:11:15.2338820Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T11:11:15.2339460Z env:
+2026-12-13T11:11:15.2340070Z   UV_PYTHON_INSTALL_DIR: /Users/runner/work/_temp/uv-python-dir
+2026-12-13T11:11:15.2340730Z   UV_PYTHON: 3.12
+2026-12-13T11:11:15.2341230Z   UV_CACHE_DIR: /Users/runner/work/_temp/setup-uv-cache
+2026-12-13T11:11:15.2345830Z   GITHUB_TOKEN: ***
+2026-12-13T11:11:15.2346240Z ##[endgroup]
+2026-12-13T11:11:18.8606790Z ##[warning]You are using macOS on Intel x86_64.
+We do not provide support for this platform (as-of September 2026, announced August 2025).
+
+Apple have dropped Intel x86_64 support in macOS Golden Gate (27).
+GitHub Actions are dropping macOS Intel x86_64 runners in 2027.
+Homebrew is a non-profit project run entirely by volunteers, not employees.
+If the biggest companies in the world cannot support macOS Intel x86_64
+any longer, sadly neither can we.
+
+Homebrew no longer builds bottles for this configuration.
+Consider MacPorts, which provides binary packages for this macOS version:
+  https://www.macports.org
+2026-12-13T11:11:18.8908200Z 
+2026-12-13T11:11:20.3663540Z [34m==>[0m [1mWould install 1 formula:[0m
+2026-12-13T11:11:20.3668560Z tmux 3.8
+2026-12-13T11:11:20.3688360Z [34m==>[0m [1mWould install 5 dependencies for tmux:[0m
+2026-12-13T11:11:20.3690150Z openssl@4  4.1.1
+2026-12-13T11:11:20.3692440Z libevent   2.1.13_1
+2026-12-13T11:11:20.3693930Z ncurses    6.6
+2026-12-13T11:11:20.3695360Z utf8proc   2.12.0
+2026-12-13T11:11:20.3697450Z jemalloc   5.4.0
+2026-12-13T11:11:20.3700810Z [34m==>[0m [1mWould upgrade 3 dependencies for tmux:[0m
+2026-12-13T11:11:20.3702670Z ca-certificates  2026-08-13 -> 2026-12-03
+2026-12-13T11:11:20.3704820Z pkgconf          3.0.6      -> 3.0.11
+2026-12-13T11:11:20.3707090Z cmake            4.4.3      -> 4.5.1
+2026-12-13T11:11:20.3709140Z [34m==>[0m [1m7 homebrew/core formulae that would build from source[0m
+2026-12-13T11:11:20.3711910Z tmux
+2026-12-13T11:11:20.3712960Z openssl@4
+2026-12-13T11:11:20.3713480Z pkgconf
+2026-12-13T11:11:20.3713980Z libevent
+2026-12-13T11:11:20.3714460Z cmake
+2026-12-13T11:11:20.3715000Z utf8proc
+2026-12-13T11:11:20.3715550Z jemalloc
+2026-12-13T11:11:21.4994160Z [34m==>[0m [1mDownloading https://raw.githubusercontent.com/Homebrew/homebrew-core/6a9d8017425c08c32e43db26dbd7a8e65e8fbe1c/Formula/o/openssl@4.rb[0m
+2026-12-13T11:11:21.5997360Z Already downloaded: /Users/runner/Library/Caches/Homebrew/downloads/6381cf703453e51cf719c8eed15c7a4ef2c558b3ccdbd285768b4862c34a8933--openssl@4.rb
+2026-12-13T11:11:22.8166770Z [34m==>[0m [1mDownloading https://raw.githubusercontent.com/Homebrew/homebrew-core/6a9d8017425c08c32e43db26dbd7a8e65e8fbe1c/Formula/p/pkgconf.rb[0m
+2026-12-13T11:11:22.8193670Z Already downloaded: /Users/runner/Library/Caches/Homebrew/downloads/2dbfc9e1969d3b214a74570c94066931a42910eb7bb28a34dd056ec7ea9a14db--pkgconf.rb
+2026-12-13T11:11:24.2669390Z [34m==>[0m [1mDownloading https://raw.githubusercontent.com/Homebrew/homebrew-core/6a9d8017425c08c32e43db26dbd7a8e65e8fbe1c/Formula/lib/libevent.rb[0m
+2026-12-13T11:11:24.3359700Z Already downloaded: /Users/runner/Library/Caches/Homebrew/downloads/d60054eccdb9e5c71160fd0836a31334791e895e421b36f4eb5063038d0db297--libevent.rb
+2026-12-13T11:11:25.3424640Z [34m==>[0m [1mDownloading https://raw.githubusercontent.com/Homebrew/homebrew-core/6a9d8017425c08c32e43db26dbd7a8e65e8fbe1c/Formula/c/cmake.rb[0m
+2026-12-13T11:11:25.3481790Z Already downloaded: /Users/runner/Library/Caches/Homebrew/downloads/02dad8af0067c9833209b1c6a18be1a829bd62d1a64ac99ec78c48a1eb4ec7e8--cmake.rb
+2026-12-13T11:11:26.3478580Z [34m==>[0m [1mDownloading https://raw.githubusercontent.com/Homebrew/homebrew-core/6a9d8017425c08c32e43db26dbd7a8e65e8fbe1c/Formula/u/utf8proc.rb[0m
+2026-12-13T11:11:26.3505850Z Already downloaded: /Users/runner/Library/Caches/Homebrew/downloads/59cc2dfe241c5d44e706ce91f03e95af8b6370caa10ed7a7992540cf3542a57b--utf8proc.rb
+2026-12-13T11:11:27.9451300Z [34m==>[0m [1mDownloading https://raw.githubusercontent.com/Homebrew/homebrew-core/6a9d8017425c08c32e43db26dbd7a8e65e8fbe1c/Formula/j/jemalloc.rb[0m
+2026-12-13T11:11:27.9589470Z Already downloaded: /Users/runner/Library/Caches/Homebrew/downloads/0254750e6b167d18fae2e3a8248fee79935d9ff5b0ed74ad24eb63c87b8f7b02--jemalloc.rb
+2026-12-13T11:11:29.0597050Z [32m==>[0m [1mFetching downloads for: [32mtmux[39m[0m
+2026-12-13T11:11:29.0746820Z ✔︎ API Source tmux.rb
+2026-12-13T11:11:29.0748720Z ✔︎ Bottle Manifest ca-certificates (2026-12-03)
+2026-12-13T11:11:29.0750250Z ✔︎ Bottle ca-certificates (2026-12-03)
+2026-12-13T11:11:29.0751270Z ✔︎ API Source openssl@4.rb
+2026-12-13T11:11:29.0752030Z ✔︎ Formula openssl@4 (4.1.1)
+2026-12-13T11:11:29.0752760Z ✔︎ API Source pkgconf.rb
+2026-12-13T11:11:29.0753530Z ✔︎ Formula pkgconf (3.0.11)
+2026-12-13T11:11:29.0754190Z ✔︎ API Source libevent.rb
+2026-12-13T11:11:29.0754770Z ✔︎ Formula libevent (2.1.13)
+2026-12-13T11:11:29.0755230Z ✔︎ Bottle Manifest ncurses (6.6)
+2026-12-13T11:11:29.0755830Z ✔︎ API Source cmake.rb
+2026-12-13T11:11:29.0756760Z ✔︎ Formula cmake (4.5.1)
+2026-12-13T11:11:29.0757380Z ✔︎ API Source utf8proc.rb
+2026-12-13T11:11:29.0758400Z ✔︎ Formula utf8proc (2.12.0)
+2026-12-13T11:11:29.0759050Z ✔︎ API Source jemalloc.rb
+2026-12-13T11:11:29.0759570Z ✔︎ Formula jemalloc (5.4.0)
+2026-12-13T11:11:29.1699940Z ✔︎ Formula tmux (3.8)
+2026-12-13T11:11:30.0567100Z ✔︎ Bottle ncurses (6.6)
+2026-12-13T11:11:30.9214010Z [32m==>[0m [1mInstalling dependencies for tmux:[0m [32mpkgconf[39m, [32mca-certificates[39m, [32mopenssl@4[39m, [32mlibevent[39m, [32mncurses[39m, [32mcmake[39m, [32mutf8proc[39m and [32mjemalloc[39m[0m
+2026-12-13T11:11:30.9478240Z [32m==>[0m [1mUpgrading tmux dependency: [32mpkgconf[39m (3.0.6 -> 3.0.11)[0m
+2026-12-13T11:11:37.1699410Z [34m==>[0m [1m./configure --disable-silent-rules --with-pkg-config-dir=/usr/local/lib/pkgc[0m
+2026-12-13T11:12:01.8538580Z [34m==>[0m [1mmake[0m
+2026-12-13T11:12:11.1102420Z [34m==>[0m [1mmake install[0m
+2026-12-13T11:12:13.5757710Z 🍺  /usr/local/Cellar/pkgconf/3.0.11: 35 files, 608.2KB, built in 42 seconds
+2026-12-13T11:12:13.5810650Z [32m==>[0m [1mUpgrading tmux dependency: [32mca-certificates[39m (2026-08-13 -> 2026-12-03)[0m
+2026-12-13T11:12:13.5890500Z [34m==>[0m [1mPouring ca-certificates--2026-12-03.all.bottle.tar.gz[0m
+2026-12-13T11:12:32.7893600Z 🍺  /usr/local/Cellar/ca-certificates/2026-12-03: 5 files, 184.7KB
+2026-12-13T11:12:32.7901990Z [32m==>[0m [1mInstalling tmux dependency: [32mopenssl@4[39m (4.1.1)[0m
+2026-12-13T11:12:40.1429390Z [34m==>[0m [1mperl ./Configure --prefix=/usr/local/Cellar/openssl@4/4.1.1 --openssldir=/us[0m
+2026-12-13T11:13:25.5362140Z [34m==>[0m [1mmake[0m
+2026-12-13T11:19:45.8328030Z [34m==>[0m [1mmake install MANDIR=/usr/local/Cellar/openssl@4/4.1.1/share/man MANSUFFIX=ss[0m
+2026-12-13T11:20:37.1985560Z Unlinking /usr/local/Cellar/openssl@3/3.6.3... 6565 symlinks removed.
+2026-12-13T11:20:40.1978610Z /usr/local/bin/openssl
+2026-12-13T11:20:40.1979050Z 
+2026-12-13T11:20:40.1980300Z They have been backed up to: /Users/runner/Library/Caches/Homebrew/Backup
+2026-12-13T11:20:40.2136510Z ##[warning]These files were overwritten during the `brew link` step:
+2026-12-13T11:20:45.8141970Z [34m==>[0m [1mSummary[0m
+2026-12-13T11:20:45.9097210Z 🍺  /usr/local/Cellar/openssl@4/4.1.1: 6,864 files, 25.2MB, built in 8 minutes
+2026-12-13T11:20:45.9098420Z [32m==>[0m [1mInstalling tmux dependency: [32mlibevent[39m (2.1.13_1)[0m
+2026-12-13T11:20:47.9594550Z [34m==>[0m [1m./configure --disable-debug-mode[0m
+2026-12-13T11:21:26.3521370Z [34m==>[0m [1mmake[0m
+2026-12-13T11:21:40.6821360Z [34m==>[0m [1mmake install[0m
+2026-12-13T11:21:43.0815610Z 🍺  /usr/local/Cellar/libevent/2.1.13_1: 58 files, 2.1MB, built in 56 seconds
+2026-12-13T11:21:43.0820250Z [32m==>[0m [1mInstalling tmux dependency: [32mncurses[39m (6.6)[0m
+2026-12-13T11:21:43.0939830Z [34m==>[0m [1mPouring ncurses--6.6.sonoma.bottle.tar.gz[0m
+2026-12-13T11:21:48.7646840Z 🍺  /usr/local/Cellar/ncurses/6.6: 4,086 files, 9.9MB
+2026-12-13T11:21:48.7799250Z [32m==>[0m [1mUpgrading tmux dependency: [32mcmake[39m (4.4.3 -> 4.5.1)[0m
+2026-12-13T11:22:06.8644890Z [34m==>[0m [1m./bootstrap --prefix=/usr/local/Cellar/cmake/4.5.1 --no-system-libs --parall[0m
+2026-12-13T11:30:16.5585930Z [34m==>[0m [1mmake[0m
+2026-12-13T11:44:56.6930830Z [34m==>[0m [1mmake install[0m
+2026-12-13T11:45:19.9104700Z 🍺  /usr/local/Cellar/cmake/4.5.1: 4,291 files, 75.4MB, built in 23 minutes
+2026-12-13T11:45:19.9121120Z [32m==>[0m [1mInstalling tmux dependency: [32mutf8proc[39m (2.12.0)[0m
+2026-12-13T11:45:21.3873120Z [34m==>[0m [1mcmake -S . -B build -DBUILD_SHARED_LIBS=ON[0m
+2026-12-13T11:45:22.7047470Z [34m==>[0m [1mcmake --build build[0m
+2026-12-13T11:45:23.7437130Z [34m==>[0m [1mcmake --install build[0m
+2026-12-13T11:45:25.0514010Z 🍺  /usr/local/Cellar/utf8proc/2.12.0: 15 files, 440.9KB, built in 5 seconds
+2026-12-13T11:45:25.0526500Z [32m==>[0m [1mInstalling tmux dependency: [32mjemalloc[39m (5.4.0)[0m
+2026-12-13T11:45:27.2785040Z [34m==>[0m [1m./configure --with-jemalloc-prefix=[0m
+2026-12-13T11:45:57.2830240Z [34m==>[0m [1mmake[0m
+2026-12-13T11:46:32.6074610Z [34m==>[0m [1mmake install[0m
+2026-12-13T11:46:34.2723530Z 🍺  /usr/local/Cellar/jemalloc/5.4.0: 17 files, 3MB, built in 1 minute 9 seconds
+2026-12-13T11:46:34.2729270Z [32m==>[0m [1mInstalling [32mtmux[39m[0m
+2026-12-13T11:46:35.6180930Z [34m==>[0m [1m./configure --enable-sixel --sysconfdir=/usr/local/etc --enable-utf8proc[0m
+2026-12-13T11:46:59.7529130Z [34m==>[0m [1mmake install[0m
+2026-12-13T11:47:15.2432330Z 🍺  /usr/local/Cellar/tmux/3.8: 9 files, 1.6MB, built in 40 seconds
+2026-12-13T11:47:15.2446780Z [32m==>[0m [1mCaveats[0m
+2026-12-13T11:47:15.2447570Z Bash completion has been installed to:
+2026-12-13T11:47:15.2448260Z   /usr/local/etc/bash_completion.d
+2026-12-13T11:47:15.2448870Z Emacs Lisp files have been installed to:
+2026-12-13T11:47:15.2449570Z   /usr/local/share/emacs/site-lisp/cmake
+2026-12-13T11:47:15.2450240Z [34m==>[0m [1mcmake[0m
+2026-12-13T11:47:15.2450710Z To install the CMake documentation, run:
+2026-12-13T11:47:15.2451180Z   brew install cmake-docs
+2026-12-13T11:47:15.2451640Z [34m==>[0m [1mtmux[0m
+2026-12-13T11:47:15.2452060Z Example configuration has been installed to:
+2026-12-13T11:47:15.2452680Z   /usr/local/opt/tmux/share/tmux
+2026-12-13T11:47:15.2724030Z 
+2026-12-13T11:47:15.2724940Z This is a Tier 3 configuration:
+2026-12-13T11:47:15.2736710Z   [4mhttps://docs.brew.sh/Support-Tiers#tier-3[24m
+2026-12-13T11:47:15.2737840Z Please do not file Homebrew issues for problems specific to Tier 3.
+2026-12-13T11:47:15.2738710Z Ask the community on Homebrew Discussions:
+2026-12-13T11:47:15.2739800Z   [4mhttps://github.com/orgs/Homebrew/discussions[24m
+2026-12-13T11:47:15.9122880Z Using CPython 3.12.10 interpreter at: /usr/local/bin/python3.12
+2026-12-13T11:47:15.9130520Z Creating virtual environment at: .venv
+2026-12-13T11:47:15.9778140Z Resolved 16 packages in 39ms
+2026-12-13T11:47:16.0197490Z    Building git-harness @ file:///Users/runner/work/git-harness/git-harness/works
+2026-12-13T11:47:16.1555130Z Downloading pygments (1.2MiB)
+2026-12-13T11:47:16.3856600Z Downloading ruff (9.7MiB)
+2026-12-13T11:47:16.8701000Z  Downloaded pygments
+2026-12-13T11:47:17.0811670Z  Downloaded ruff
+2026-12-13T11:47:18.2406850Z       Built git-harness @ file:///Users/runner/work/git-harness/git-harness/works
+2026-12-13T11:47:18.2584860Z Prepared 15 packages in 2.26s
+2026-12-13T11:47:18.5333020Z Installed 15 packages in 190ms
+2026-12-13T11:47:18.5433060Z  + coverage==7.17.5
+2026-12-13T11:47:18.5486730Z  + croniter==7.0.0
+2026-12-13T11:47:18.5516860Z  + git-harness==1.0.3 (from file:///Users/runner/work/git-harness/git-harness/works)
+2026-12-13T11:47:18.5635230Z  + iniconfig==2.3.1
+2026-12-13T11:47:18.5700760Z  + packaging==26.4
+2026-12-13T11:47:18.5797840Z  + pluggy==1.7.0
+2026-12-13T11:47:18.5850240Z  + psutil==7.2.2
+2026-12-13T11:47:18.5898080Z  + pygments==2.21.0
+2026-12-13T11:47:18.5898750Z  + pytest==9.2.0
+2026-12-13T11:47:18.5946010Z  + pytest-cov==7.1.0
+2026-12-13T11:47:18.5973300Z  + python-dateutil==4.0.0
+2026-12-13T11:47:18.6002290Z  + ruff==0.17.6
+2026-12-13T11:47:18.6052910Z  + tzdata==2026.6
+2026-12-13T11:47:18.6113930Z  + unique-namer==1.6.2
+2026-12-13T11:47:18.6198960Z  + watchdog==7.1.1
+2026-12-13T11:47:18.7350690Z {"complete": true, "requirements": []}
+2026-12-13T11:48:35.7257500Z {"manifest": "/Users/runner/work/_temp/git-harness-native/manifest.json", "clients": ["codex", "claude", "opencode", "pi", "antigravity"]}
+2026-12-13T11:48:35.7924220Z Building source distribution...
+2026-12-13T11:48:37.3260890Z Building wheel from source distribution...
+2026-12-13T11:48:38.1488910Z Successfully built dist/git_harness-1.0.3.tar.gz
+2026-12-13T11:48:38.2492120Z Successfully built dist/git_harness-1.0.3-py3-none-any.whl
+2026-12-13T11:48:38.3024720Z Resolved 1 package in 3ms
+2026-12-13T11:48:38.4274380Z Prepared 1 package in 129ms
+2026-12-13T11:48:38.4553600Z Uninstalled 1 package in 4ms
+2026-12-13T11:48:38.4674310Z Installed 1 package in 6ms
+2026-12-13T11:48:38.4818140Z  - git-harness==1.0.3 (from file:///Users/runner/work/git-harness/git-harness/works)
+2026-12-13T11:48:38.4846150Z  + git-harness==1.0.3 (from file:///Users/runner/work/git-harness/git-harness/works/dist/git_harness-1.0.3-py3-none-any.whl)
+2026-12-13T11:48:38.6417440Z ##[group]Run harness_failed=0
+2026-12-13T11:48:38.6418750Z [36;1mharness_failed=0[0m
+2026-12-13T11:48:38.6419570Z [36;1mfor harness_case in codex claude opencode pi antigravity cycle; do[0m
+2026-12-13T11:48:38.6420530Z [36;1m  harness_client=$harness_case[0m
+2026-12-13T11:48:38.6421180Z [36;1m  harness_suite=acceptance[0m
+2026-12-13T11:48:38.6427750Z [36;1m  if [ "$harness_case" = cycle ]; then harness_client=codex; harness_suite=cycle; fi[0m
+2026-12-13T11:48:38.6442770Z [36;1m  if uv run --locked --no-sync python scripts/run_native.py --manifest "$RUNNER_TEMP/git-harness-native/manifest.json" --client "$harness_client" --suite "$harness_suite" --report "reports/macos-native-acceptance-$harness_case.json"; then[0m
+2026-12-13T11:48:38.6444920Z [36;1m    :[0m
+2026-12-13T11:48:38.6445370Z [36;1m  else[0m
+2026-12-13T11:48:38.6445880Z [36;1m    harness_failed=1[0m
+2026-12-13T11:48:38.6446370Z [36;1m  fi[0m
+2026-12-13T11:48:38.6489960Z [36;1mdone[0m
+2026-12-13T11:48:38.6490540Z [36;1mexit "$harness_failed"[0m
+2026-12-13T11:48:38.7172220Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T11:48:38.7173120Z env:
+2026-12-13T11:48:38.7173740Z   UV_PYTHON_INSTALL_DIR: /Users/runner/work/_temp/uv-python-dir
+2026-12-13T11:48:38.7174490Z   UV_PYTHON: 3.12
+2026-12-13T11:48:38.7175080Z   UV_CACHE_DIR: /Users/runner/work/_temp/setup-uv-cache
+2026-12-13T11:48:38.7175810Z ##[endgroup]
+2026-12-13T11:49:32.3214220Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+2026-12-13T11:49:32.3262670Z {"native_case_start": {"client": "codex", "suite": "acceptance", "platform": "darwin", "architecture": "x86_64", "clients": {"codex": {"version": "0.177.4", "sha256": "bad17514757c689e7cec0f0a62af85b6e7fc19890e3f2b6c12a0cebe8b9c91d2", "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881", "platform": "darwin", "architecture": "x86_64"}}, "node": {"version": "22.19.0", "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133", "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"}}}
+2026-12-13T11:49:32.3269530Z F                                                                        [100%]
+2026-12-13T11:49:32.3271920Z =================================== FAILURES ===================================
+2026-12-13T11:49:32.3273880Z _________________________ test_owned_core_composition __________________________
+2026-12-13T11:49:32.3280490Z 
+2026-12-13T11:49:32.3281830Z request = <FixtureRequest for <Function test_owned_core_composition>>
+2026-12-13T11:49:32.3283530Z monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10aa08950>
+2026-12-13T11:49:32.3285660Z tmp_path = PosixPath('/private/tmp/as-native-4qsrx8o0/tmpdir/native-tests-frhqtf0z/test_owned_core_composition0')
+2026-12-13T11:49:32.3287790Z 
+2026-12-13T11:49:32.3288900Z     def test_owned_core_composition(request, monkeypatch, tmp_path):
+2026-12-13T11:49:32.3292640Z         with tempfile.TemporaryDirectory(prefix="gh-codex-suite-", dir="/tmp") as directory:
+2026-12-13T11:49:32.3294250Z >           report = exercise(
+2026-12-13T11:49:32.3295840Z                 request, monkeypatch, tmp_path / "codex-evidence", Path(directory) / "native"
+2026-12-13T11:49:32.3297320Z             )
+2026-12-13T11:49:32.3298240Z 
+2026-12-13T11:49:32.3299330Z /Users/runner/work/git-harness/git-harness/works/tests/native/test_codex.py:19: 
+2026-12-13T11:49:32.3301000Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-13T11:49:32.3302150Z 
+2026-12-13T11:49:32.3303340Z request = <FixtureRequest for <Function test_owned_core_composition>>
+2026-12-13T11:49:32.3304920Z monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10aa08950>
+2026-12-13T11:49:32.3307540Z out = PosixPath('/private/tmp/as-native-4qsrx8o0/tmpdir/native-tests-frhqtf0z/test_owned_core_composition0/codex-evidence')
+2026-12-13T11:49:32.3309660Z workspace_root = PosixPath('/tmp/gh-codex-suite-58v4ps1v/native')
+2026-12-13T11:49:32.3311040Z 
+2026-12-13T11:49:32.3313870Z     def exercise(request, monkeypatch, out, workspace_root):
+2026-12-13T11:49:32.3318330Z         mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+2026-12-13T11:49:32.3319720Z         assert mac or (
+2026-12-13T11:49:32.3321700Z             sys.platform == "linux"
+2026-12-13T11:49:32.3323170Z             and platform.machine() == "aarch64"
+2026-12-13T11:49:32.3324430Z             and Path("/.dockerenv").is_file()
+2026-12-13T11:49:32.3325700Z         ), (
+2026-12-13T11:49:32.3327050Z             "Codex native acceptance requires private Linux ARM Docker or macOS Intel "
+2026-12-13T11:49:32.3328530Z             "before client lookup"
+2026-12-13T11:49:32.3329760Z         )
+2026-12-13T11:49:32.3330810Z         out = Path(out)
+2026-12-13T11:49:32.3331940Z         out.mkdir()
+2026-12-13T11:49:32.3333460Z         report = {
+2026-12-13T11:49:32.3334990Z             "package": str(Path(git_harness.__file__).resolve()),
+2026-12-13T11:49:32.3348830Z             "runtime_environment": (
+2026-12-13T11:49:32.3352270Z                 "current Python package; installed-wheel provenance is a separate package gate"
+2026-12-13T11:49:32.3354650Z             ),
+2026-12-13T11:49:32.3356450Z             "audited_root_invocations": 0,
+2026-12-13T11:49:32.3358200Z             "native_views_limit": 5,
+2026-12-13T11:49:32.3360130Z             "main_requests_limit": 6,
+2026-12-13T11:49:32.3361820Z             "auxiliary_title_limit": 6,
+2026-12-13T11:49:32.3363490Z             "HTTP_requests_limit": 12,
+2026-12-13T11:49:32.3365520Z             "private_exception_capture": "not installed; controller/PTY diagnostics retained",
+2026-12-13T11:49:32.3367450Z         }
+2026-12-13T11:49:32.3369350Z         proxy = None
+2026-12-13T11:49:32.3371390Z         proxy_thread = None
+2026-12-13T11:49:32.3373400Z         proxy_requests = []
+2026-12-13T11:49:32.3375090Z         workspace = None
+2026-12-13T11:49:32.3376640Z         provider = None
+2026-12-13T11:49:32.3378390Z         exporter = runpy.run_path(str(SUPPORT / "exporter.py"))
+2026-12-13T11:49:32.3380360Z         protocol = runpy.run_path(str(SUPPORT / "protocol.py"))
+2026-12-13T11:49:32.3382190Z         state = {"main": [], "title": [], "unknown": []}
+2026-12-13T11:49:32.3383920Z         state_lock = threading.Lock()
+2026-12-13T11:49:32.3385560Z         http_attempts = []
+2026-12-13T11:49:32.3387260Z         try:
+2026-12-13T11:49:32.3388900Z             checkpoint(out, "capsule", "setup")
+2026-12-13T11:49:32.3391560Z             enable_loopback()
+2026-12-13T11:49:32.3393210Z             report["isolation"] = verify_isolation()
+2026-12-13T11:49:32.3395010Z             foundation = ROOT / "tests/support/native_isolation.py"
+2026-12-13T11:49:32.3397060Z             report["foundation_sha256"] = hashlib.sha256(foundation.read_bytes()).hexdigest()
+2026-12-13T11:49:32.3399410Z             manifest_path = request.config.getoption("--native-manifest")
+2026-12-13T11:49:32.3402080Z             assert request.config.getoption("--native-client") == "codex" and manifest_path, (
+2026-12-13T11:49:32.3404380Z                 "explicit Codex manifest/client required"
+2026-12-13T11:49:32.3406400Z             )
+2026-12-13T11:49:32.3407630Z             manifest = json.loads(manifest_path.read_text())
+2026-12-13T11:49:32.3409410Z             assert manifest["schema_version"] == 1
+2026-12-13T11:49:32.3411120Z             pin = manifest["clients"]["codex"]
+2026-12-13T11:49:32.3415750Z             client = pin["executable"]
+2026-12-13T11:49:32.3417740Z             verify_client(pin)
+2026-12-13T11:49:32.3419790Z             report["client"] = {k: pin[k] for k in ["version", "sha256", "lock_sha256"]}
+2026-12-13T11:49:32.3422240Z             node = manifest["node"]
+2026-12-13T11:49:32.3426240Z             assert node["version"] == "22.19.0"
+2026-12-13T11:49:32.3431150Z             assert (
+2026-12-13T11:49:32.3433570Z                 hashlib.sha256((Path(node["directory"]) / "bin/node").read_bytes()).hexdigest()
+2026-12-13T11:49:32.3435740Z                 == node["sha256"]
+2026-12-13T11:49:32.3438160Z                 == (
+2026-12-13T11:49:32.3470140Z                     "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
+2026-12-13T11:49:32.3472350Z                     if mac
+2026-12-13T11:49:32.3474080Z                     else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+2026-12-13T11:49:32.3477240Z                 )
+2026-12-13T11:49:32.3479470Z             )
+2026-12-13T11:49:32.3481660Z             workspace = Workspace(workspace_root)
+2026-12-13T11:49:32.3484570Z             env = workspace.environment
+2026-12-13T11:49:32.3486570Z             (workspace.bin / "codex").symlink_to(client)
+2026-12-13T11:49:32.3488630Z             env.update(
+2026-12-13T11:49:32.3490520Z                 PATH=str(workspace.bin)
+2026-12-13T11:49:32.3492530Z                 + ":"
+2026-12-13T11:49:32.3494660Z                 + str(Path(sys.executable).parent)
+2026-12-13T11:49:32.3496730Z                 + ":"
+2026-12-13T11:49:32.3498550Z                 + node["directory"]
+2026-12-13T11:49:32.3500600Z                 + "/bin:/usr/local/bin:/usr/bin:/bin",
+2026-12-13T11:49:32.3502540Z                 FIXTURE_API_KEY="local-dummy",
+2026-12-13T11:49:32.3504680Z                 TERM="xterm-256color",
+2026-12-13T11:49:32.3506710Z                 GIT_HARNESS_DIR="unused-configured",
+2026-12-13T11:49:32.3508690Z                 GIT_HARNESS_FILE="unused-agent.json",
+2026-12-13T11:49:32.3510750Z                 GIT_HARNESS_NATIVE_MANIFEST=str(manifest_path.resolve()),
+2026-12-13T11:49:32.3513000Z                 GIT_HARNESS_NATIVE_PACKAGE=str(Path(git_harness.__file__).resolve()),
+2026-12-13T11:49:32.3515200Z                 GIT_HARNESS_NATIVE_EVIDENCE=str(out.resolve()),
+2026-12-13T11:49:32.3517300Z                 GIT_HARNESS_NATIVE_SUPPORT=str(SUPPORT),
+2026-12-13T11:49:32.3519380Z             )
+2026-12-13T11:49:32.3521270Z             report["audit_control"] = (
+2026-12-13T11:49:32.3523420Z                 {"network_observation": "inherited macOS confinement verified"}
+2026-12-13T11:49:32.3525510Z                 if mac
+2026-12-13T11:49:32.3527720Z                 else verify_audit(environment=env, cwd=workspace.work, strace="/usr/bin/strace")
+2026-12-13T11:49:32.3529880Z             )
+2026-12-13T11:49:32.3531790Z     
+2026-12-13T11:49:32.3533710Z             class RejectProxy(BaseHTTPRequestHandler):
+2026-12-13T11:49:32.3535700Z                 def log_message(self, *args):
+2026-12-13T11:49:32.3539150Z                     pass
+2026-12-13T11:49:32.3542820Z     
+2026-12-13T11:49:32.3544530Z                 def do_CONNECT(self):
+2026-12-13T11:49:32.3546190Z                     proxy_requests.append(
+2026-12-13T11:49:32.3550040Z                         {"destination": self.path, "action": "rejected_without_tunnel"}
+2026-12-13T11:49:32.3552170Z                     )
+2026-12-13T11:49:32.3554240Z                     self.send_error(503, "offline fixture: no upstream route")
+2026-12-13T11:49:32.3556290Z     
+2026-12-13T11:49:32.3558300Z             proxy = ThreadingHTTPServer(("127.0.0.1", 0), RejectProxy)
+2026-12-13T11:49:32.3560660Z             proxy_thread = threading.Thread(target=proxy.serve_forever)
+2026-12-13T11:49:32.3563750Z             proxy_thread.start()
+2026-12-13T11:49:32.3568350Z             env.update(
+2026-12-13T11:49:32.3570280Z                 HTTPS_PROXY=f"http://127.0.0.1:{proxy.server_port}",
+2026-12-13T11:49:32.3810270Z                 HTTP_PROXY=f"http://127.0.0.1:{proxy.server_port}",
+2026-12-13T11:49:32.3812150Z                 NO_PROXY="127.0.0.1,localhost,::1",
+2026-12-13T11:49:32.3816560Z             )
+2026-12-13T11:49:32.3818370Z             original_parse = Handler.parse_request
+2026-12-13T11:49:32.3820180Z     
+2026-12-13T11:49:32.3822170Z             def parse_request(self):
+2026-12-13T11:49:32.3824640Z                 ok = original_parse(self)
+2026-12-13T11:49:32.3826230Z                 if ok:
+2026-12-13T11:49:32.3827550Z                     with state_lock:
+2026-12-13T11:49:32.3829570Z                         http_attempts.append({"method": self.command, "path": self.path})
+2026-12-13T11:49:32.3831270Z                         pending = out / "provider-http.pending"
+2026-12-13T11:49:32.3833050Z                         pending.write_text(json.dumps(http_attempts, indent=2) + "\n")
+2026-12-13T11:49:32.3834440Z                         pending.replace(out / "provider-http.json")
+2026-12-13T11:49:32.3835740Z                 return ok
+2026-12-13T11:49:32.3836830Z     
+2026-12-13T11:49:32.3838050Z             monkeypatch.setattr(Handler, "parse_request", parse_request)
+2026-12-13T11:49:32.3839570Z             (out / "provider-http.json").write_text("[]\n")
+2026-12-13T11:49:32.3840890Z             original_responses = Handler._responses
+2026-12-13T11:49:32.3842130Z     
+2026-12-13T11:49:32.3843240Z             def response(self, request, step, sequence):
+2026-12-13T11:49:32.3844540Z                 destination = out / "provider-live"
+2026-12-13T11:49:32.3845920Z                 destination.mkdir(exist_ok=True)
+2026-12-13T11:49:32.3847310Z                 raw = json.dumps(request, ensure_ascii=False, indent=2) + "\n"
+2026-12-13T11:49:32.3848830Z                 (destination / f"{sequence:02d}.json").write_text(raw)
+2026-12-13T11:49:32.3850150Z                 try:
+2026-12-13T11:49:32.3851450Z                     active_root = json.loads((out / "selected-root.json").read_text())
+2026-12-13T11:49:32.3853030Z                     recognized = protocol["recognize"](request, active_root)
+2026-12-13T11:49:32.3854400Z                     with state_lock:
+2026-12-13T11:49:32.3855610Z                         kind = recognized["kind"]
+2026-12-13T11:49:32.3856850Z                         if kind == "main":
+2026-12-13T11:49:32.3858140Z                             assert len(state["main"]) < 6 and not any(
+2026-12-13T11:49:32.3859740Z                                 item["marker"] == recognized["marker"] for item in state["main"]
+2026-12-13T11:49:32.3861350Z                             ), "duplicate or excess main request"
+2026-12-13T11:49:32.3862620Z                         else:
+2026-12-13T11:49:32.3864070Z                             assert len(state["title"]) < 6, "excess auxiliary title request"
+2026-12-13T11:49:32.3865520Z                         recognized.update(
+2026-12-13T11:49:32.3866780Z                             sequence=sequence,
+2026-12-13T11:49:32.3868060Z                             http_path=self.path,
+2026-12-13T11:49:32.3869410Z                             raw_sha256=hashlib.sha256(raw.encode()).hexdigest(),
+2026-12-13T11:49:32.3871380Z                         )
+2026-12-13T11:49:32.3872570Z                         state[kind].append(recognized)
+2026-12-13T11:49:32.3873980Z                         temporary = out / "provider-state.pending"
+2026-12-13T11:49:32.3875380Z                         temporary.write_text(json.dumps(state))
+2026-12-13T11:49:32.3876800Z                         temporary.replace(out / "provider-state.json")
+2026-12-13T11:49:32.3878740Z                     if kind == "main" and recognized["marker"] == "TASK011_CORE_BUSY":
+2026-12-13T11:49:32.3881270Z                         busy_pending = out / "busy-provider-entered.pending"
+2026-12-13T11:49:32.3883720Z                         busy_pending.write_text(json.dumps(recognized))
+2026-12-13T11:49:32.3885740Z                         busy_pending.replace(out / "busy-provider-entered.json")
+2026-12-13T11:49:32.3887910Z                         while not (out / "release-busy-provider").exists():
+2026-12-13T11:49:32.3889970Z                             time.sleep(0.02)
+2026-12-13T11:49:32.3921300Z                         assert (out / "release-busy-provider").exists(), (
+2026-12-13T11:49:32.3923230Z                             "fixture semantic busy hold exceeded finite allowance"
+2026-12-13T11:49:32.3925200Z                         )
+2026-12-13T11:49:32.3927000Z                     return original_responses(
+2026-12-13T11:49:32.3928870Z                         self, request, replace(step, text=recognized["reply"]), sequence
+2026-12-13T11:49:32.3930870Z                     )
+2026-12-13T11:49:32.3933160Z                 except Exception as error:
+2026-12-13T11:49:32.3934900Z                     with state_lock:
+2026-12-13T11:49:32.3936570Z                         state["unknown"].append(
+2026-12-13T11:49:32.3938330Z                             {
+2026-12-13T11:49:32.3941250Z                                 "sequence": sequence,
+2026-12-13T11:49:32.3943050Z                                 "http_path": self.path,
+2026-12-13T11:49:32.3945690Z                                 "error": repr(error),
+2026-12-13T11:49:32.3950830Z                                 "raw_file": f"{sequence:02d}.json",
+2026-12-13T11:49:32.3952120Z                             }
+2026-12-13T11:49:32.3954830Z                         )
+2026-12-13T11:49:32.3957240Z                         temporary = out / "provider-state.pending"
+2026-12-13T11:49:32.3959340Z                         temporary.write_text(json.dumps(state))
+2026-12-13T11:49:32.3960880Z                         temporary.replace(out / "provider-state.json")
+2026-12-13T11:49:32.3962510Z                     self.reject(422, "unrecognized_or_excess_fixture_request")
+2026-12-13T11:49:32.3966390Z     
+2026-12-13T11:49:32.3967940Z             monkeypatch.setattr(Handler, "_responses", response)
+2026-12-13T11:49:32.3969720Z             checkpoint(out, "capsule", "provider_start")
+2026-12-13T11:49:32.3971540Z             with offline_provider(steps=(Step(),) * 12, max_requests=12) as provider:
+2026-12-13T11:49:32.3973310Z                 try:
+2026-12-13T11:49:32.3974860Z                     checkpoint(out, "capsule", "configuration")
+2026-12-13T11:49:32.3976590Z                     config = Path(env["CODEX_HOME"]) / "config.toml"
+2026-12-13T11:49:32.3978250Z                     config.write_text(
+2026-12-13T11:49:32.3979920Z                         'model = "fixture-model"\nmodel_provider = "fixture"\n'
+2026-12-13T11:49:32.3981700Z                         "check_for_update_on_startup = false\n"
+2026-12-13T11:49:32.3983480Z                         "[analytics]\nenabled = false\n[feedback]\nenabled = false\n"
+2026-12-13T11:49:32.3985340Z                         '[otel]\nexporter = "none"\ntrace_exporter = "none"\n'
+2026-12-13T11:49:32.3987080Z                         'metrics_exporter = "none"\n'
+2026-12-13T11:49:32.3988870Z                         "[features]\nhooks = true\nremote_models = false\nplugins = false\n"
+2026-12-13T11:49:32.3990780Z                         "remote_plugin = false\nrecommended_plugins = false\n"
+2026-12-13T11:49:32.3993250Z                         '[model_providers.fixture]\nname = "TASK011 loopback"\n'
+2026-12-13T11:49:32.3995140Z                         + f'base_url = "{provider.url}/v1"\nenv_key = "FIXTURE_API_KEY"\n'
+2026-12-13T11:49:32.3997020Z                         'wire_api = "responses"\nrequires_openai_auth = false\n'
+2026-12-13T11:49:32.3998730Z                     )
+2026-12-13T11:49:32.4001900Z                     hooks = {
+2026-12-13T11:49:32.4003670Z                         "description": "controlled fixture user hooks",
+2026-12-13T11:49:32.4005800Z                         "hooks": {
+2026-12-13T11:49:32.4007660Z                             event: [
+2026-12-13T11:49:32.4011080Z                                 {"hooks": [{"type": "command", "command": "/bin/true", "timeout": 3}]}
+2026-12-13T11:49:32.4012980Z                             ]
+2026-12-13T11:49:32.4014690Z                             for event in ["SessionStart", "SessionEnd"]
+2026-12-13T11:49:32.4017830Z                         },
+2026-12-13T11:49:32.4021390Z                     }
+2026-12-13T11:49:32.4023480Z                     hook_path = Path(env["CODEX_HOME"]) / "hooks.json"
+2026-12-13T11:49:32.4024860Z                     hook_path.write_text(json.dumps(hooks))
+2026-12-13T11:49:32.4027980Z                     before = config.read_bytes()
+2026-12-13T11:49:32.4029160Z                     config_args = [
+2026-12-13T11:49:32.4030280Z                         sys.executable,
+2026-12-13T11:49:32.4031450Z                         "-I",
+2026-12-13T11:49:32.4032850Z                         "-m",
+2026-12-13T11:49:32.4034530Z                         "git_harness",
+2026-12-13T11:49:32.4035680Z                         "config",
+2026-12-13T11:49:32.4036770Z                         "--harness",
+2026-12-13T11:49:32.4037880Z                         "codex",
+2026-12-13T11:49:32.4038970Z                         "--config-dir",
+2026-12-13T11:49:32.4040090Z                         env["HOME"],
+2026-12-13T11:49:32.4041190Z                     ]
+2026-12-13T11:49:32.4042260Z                     setup = subprocess.run(
+2026-12-13T11:49:32.4043400Z                         config_args,
+2026-12-13T11:49:32.4044510Z                         env=env,
+2026-12-13T11:49:32.4045890Z                         cwd=workspace.work,
+2026-12-13T11:49:32.4046930Z                         capture_output=True,
+2026-12-13T11:49:32.4048080Z                         text=True,
+2026-12-13T11:49:32.4049170Z                     )
+2026-12-13T11:49:32.4050250Z                     report["public_configuration"] = {
+2026-12-13T11:49:32.4051460Z                         "argv": config_args,
+2026-12-13T11:49:32.4052630Z                         "exit": setup.returncode,
+2026-12-13T11:49:32.4053800Z                         "stdout": setup.stdout,
+2026-12-13T11:49:32.4054980Z                         "stderr": setup.stderr,
+2026-12-13T11:49:32.4056120Z                     }
+2026-12-13T11:49:32.4057320Z                     assert setup.returncode == 0 and config.read_bytes() == before
+2026-12-13T11:49:32.4058720Z                     merged = json.loads(hook_path.read_text())
+2026-12-13T11:49:32.4060050Z                     assert merged["description"] == hooks["description"]
+2026-12-13T11:49:32.4061390Z                     for event in ["SessionStart", "SessionEnd"]:
+2026-12-13T11:49:32.4062760Z                         assert merged["hooks"][event][0] == hooks["hooks"][event][0]
+2026-12-13T11:49:32.4064150Z                         assert len(merged["hooks"][event]) == 2
+2026-12-13T11:49:32.4065510Z                     assert set(merged["hooks"]) == {"SessionStart", "SessionEnd"}
+2026-12-13T11:49:32.4066990Z                     report["whole_configuration_preserved_by_Core_config"] = True
+2026-12-13T11:49:32.4068580Z                     (out / "executed-hooks.json").write_text(json.dumps(merged, indent=2) + "\n")
+2026-12-13T11:49:32.4070220Z                     # Observe actual main() exits in the existing evidence file, retaining
+2026-12-13T11:49:32.4071810Z                     # the exec/Native parent and installed guard; never record hook input.
+2026-12-13T11:49:32.4075940Z                     for event in ("SessionStart", "SessionEnd"):
+2026-12-13T11:49:32.4078520Z                         managed = merged["hooks"][event][-1]["hooks"][0]
+2026-12-13T11:49:32.4080200Z                         argv = shlex.split(managed["command"])
+2026-12-13T11:49:32.4081700Z                         assert argv.pop(0) == "exec"
+2026-12-13T11:49:32.4083300Z                         observer = (
+2026-12-13T11:49:32.4085200Z                             "_hook_exit = main()\nimport fcntl,os\n"
+2026-12-13T11:49:32.4086610Z                             "with (Path(os.environ['GIT_HARNESS_NATIVE_EVIDENCE']) / "
+2026-12-13T11:49:32.4088140Z                             "'executed-hooks.json').open('r+', encoding='utf-8') as _file:\n"
+2026-12-13T11:49:32.4089580Z                             "    fcntl.flock(_file, fcntl.LOCK_EX)\n"
+2026-12-13T11:49:32.4090880Z                             "    _value = json.load(_file)\n"
+2026-12-13T11:49:32.4092220Z                             "    _events = _value.setdefault('completed_hook_events', {})\n"
+2026-12-13T11:49:32.4093780Z                             f"    _events[{event!r}] = _events.get({event!r}, 0) or _hook_exit\n"
+2026-12-13T11:49:32.4095390Z                             "    _file.seek(0)\n    json.dump(_value, _file)\n    _file.truncate()\n"
+2026-12-13T11:49:32.4096810Z                             "raise SystemExit(_hook_exit)"
+2026-12-13T11:49:32.4097980Z                         )
+2026-12-13T11:49:32.4099690Z                         assert argv[4].count("raise SystemExit(main())") == 1
+2026-12-13T11:49:32.4101160Z                         argv[4] = argv[4].replace("raise SystemExit(main())", observer)
+2026-12-13T11:49:32.4102560Z                         managed["command"] = "exec " + shlex.join(argv)
+2026-12-13T11:49:32.4103860Z                     hook_path.write_text(json.dumps(merged))
+2026-12-13T11:49:32.4105280Z                     report["private_hook_exit_observer_preserves_guard_and_parent"] = True
+2026-12-13T11:49:32.4106670Z                     try:
+2026-12-13T11:49:32.4107790Z                         report["audited_root_invocations"] += 1
+2026-12-13T11:49:32.4109100Z                         checkpoint(out, "capsule", "controller_wait")
+2026-12-13T11:49:32.4110360Z                         result = run_audited_client(
+2026-12-13T11:49:32.4111720Z                             [sys.executable, "-I", str(SUPPORT / "controller.py"), client],
+2026-12-13T11:49:32.4113080Z                             environment=env,
+2026-12-13T11:49:32.4114240Z                             cwd=workspace.work,
+2026-12-13T11:49:32.4115430Z                             trace=out / "owned-core.trace",
+2026-12-13T11:49:32.4116700Z                             strace=None if mac else "/usr/bin/strace",
+2026-12-13T11:49:32.4117920Z                         )
+2026-12-13T11:49:32.4119110Z                         (out / "owned-core.stdout").write_bytes(result.stdout)
+2026-12-13T11:49:32.4120520Z                         (out / "owned-core.stderr").write_bytes(result.stderr)
+2026-12-13T11:49:32.4121800Z                     finally:
+2026-12-13T11:49:32.4122930Z                         (out / "release-busy-provider").touch()
+2026-12-13T11:49:32.4124270Z                         report["provider_requests"] = len(provider.requests)
+2026-12-13T11:49:32.4125650Z                         report["provider_rejections"] = provider.rejections
+2026-12-13T11:49:32.4127080Z                         provider.assert_clean()
+2026-12-13T11:49:32.4128280Z                     checkpoint(out, "capsule", "oracles")
+2026-12-13T11:49:32.4129720Z                     report["controller"] = json.loads((out / "controller.json").read_text())
+2026-12-13T11:49:32.4131290Z                     observed = json.loads((out / "executed-hooks.json").read_text())
+2026-12-13T11:49:32.4132940Z                     assert observed.get("completed_hook_events") == {"SessionStart": 0, "SessionEnd": 0}
+2026-12-13T11:49:32.4134610Z                     report["completed_hook_events"] = observed["completed_hook_events"]
+2026-12-13T11:49:32.4136770Z                     assert result.returncode == 0 and report["controller"]["result"] == "passed"
+2026-12-13T11:49:32.4138200Z                     assert (
+2026-12-13T11:49:32.4139620Z                         len(report["controller"]["views"]) == 5
+2026-12-13T11:49:32.4140780Z                         and not report["controller"]["forced_cleanup"]
+2026-12-13T11:49:32.4142140Z                         and not report["controller"]["remaining_known_native"]
+2026-12-13T11:49:32.4143390Z                     )
+2026-12-13T11:49:32.4144670Z                     assert [row["exit"] for row in report["controller"]["views"]] == [0, 0, 5, 0, 0]
+2026-12-13T11:49:32.4146330Z                     assert len(state["main"]) == 6 and len(state["title"]) <= 6 and not state["unknown"]
+2026-12-13T11:49:32.4148030Z                     assert report["provider_requests"] == len(state["main"]) + len(state["title"]) <= 12
+2026-12-13T11:49:32.4149530Z                     assert len(http_attempts) <= 12
+2026-12-13T11:49:32.4150760Z                     report["recognized_requests"] = state
+2026-12-13T11:49:32.4151920Z     
+2026-12-13T11:49:32.4152930Z                     def has_text(body, role, text):
+2026-12-13T11:49:32.4154090Z                         return any(
+2026-12-13T11:49:32.4155220Z                             item.get("role") == role
+2026-12-13T11:49:32.4164710Z                             and any(
+2026-12-13T11:49:32.4166320Z                                 block.get("text") == text
+2026-12-13T11:49:32.4171000Z                                 for block in item.get("content", [])
+2026-12-13T11:49:32.4172380Z                                 if isinstance(block, dict)
+2026-12-13T11:49:32.4173580Z                             )
+2026-12-13T11:49:32.4174690Z                             for item in body["input"]
+2026-12-13T11:49:32.4176000Z                             if isinstance(item, dict)
+2026-12-13T11:49:32.4177230Z                         )
+2026-12-13T11:49:32.4178270Z     
+2026-12-13T11:49:32.4179520Z                     for marker in ["TASK011_CORE_RESUME", "TASK011_CORE_IMPORTED"]:
+2026-12-13T11:49:32.4181090Z                         entry = next(item for item in state["main"] if item["marker"] == marker)
+2026-12-13T11:49:32.4182500Z                         body = json.loads(
+2026-12-13T11:49:32.4183840Z                             (out / "provider-live" / f"{entry['sequence']:02d}.json").read_text()
+2026-12-13T11:49:32.4185190Z                         )
+2026-12-13T11:49:32.4186310Z                         for previous in [
+2026-12-13T11:49:32.4187480Z                             "TASK011_CORE_IDLE",
+2026-12-13T11:49:32.4188650Z                             "TASK011_CORE_BUSY",
+2026-12-13T11:49:32.4189850Z                             "TASK011_CORE_QUEUED",
+2026-12-13T11:49:32.4191230Z                             "TASK011_CORE_UNCERTAIN",
+2026-12-13T11:49:32.4192390Z                         ]:
+2026-12-13T11:49:32.4193690Z                             assert has_text(body, "user", previous) and has_text(
+2026-12-13T11:49:32.4195160Z                                 body, "assistant", protocol["REPLIES"][previous]
+2026-12-13T11:49:32.4196530Z                             ), ("missing prior main context", marker, previous)
+2026-12-13T11:49:32.4197850Z                         if marker == "TASK011_CORE_IMPORTED":
+2026-12-13T11:49:32.4199250Z                             assert has_text(body, "user", "TASK011_CORE_RESUME") and has_text(
+2026-12-13T11:49:32.4200940Z                                 body, "assistant", protocol["REPLIES"]["TASK011_CORE_RESUME"]
+2026-12-13T11:49:32.4202390Z                             )
+2026-12-13T11:49:32.4203510Z                     if not mac:
+2026-12-13T11:49:32.4204740Z                         assert "127.0.0.1" in (out / "owned-core.trace").read_text()
+2026-12-13T11:49:32.4206180Z                 finally:
+2026-12-13T11:49:32.4207330Z                     checkpoint(out, "capsule", "provider_teardown")
+2026-12-13T11:49:32.4208720Z             assert all(
+2026-12-13T11:49:32.4210640Z                 item["destination"] == "raw.githubusercontent.com:443" for item in proxy_requests
+2026-12-13T11:49:32.4212040Z             )
+2026-12-13T11:49:32.4213060Z             report["result"] = "passed"
+2026-12-13T11:49:32.4214210Z         except Exception as error:
+2026-12-13T11:49:32.4215370Z             import traceback
+2026-12-13T11:49:32.4216580Z     
+2026-12-13T11:49:32.4217890Z             report.update(result="failed", error=repr(error), traceback=traceback.format_exc())
+2026-12-13T11:49:32.4219450Z         finally:
+2026-12-13T11:49:32.4220550Z             (out / "release-busy-provider").touch()
+2026-12-13T11:49:32.4221880Z             report["recognized_requests"] = state
+2026-12-13T11:49:32.4223220Z             report["native_provider_HTTP_attempts"] = http_attempts
+2026-12-13T11:49:32.4224550Z             checkpoint(out, "capsule", "final_exports")
+2026-12-13T11:49:32.4225720Z             try:
+2026-12-13T11:49:32.4226880Z                 if provider is not None:
+2026-12-13T11:49:32.4228290Z                     report["provider_final_export"] = exporter["export_provider_requests"](
+2026-12-13T11:49:32.4229750Z                         provider.requests, out / "provider-final"
+2026-12-13T11:49:32.4230960Z                     )
+2026-12-13T11:49:32.4232190Z                 if workspace is not None:
+2026-12-13T11:49:32.4233530Z                     report["final_state_export"] = exporter["export_roots"](
+2026-12-13T11:49:32.4235210Z                         {"core": workspace.work, "native": Path(workspace.environment["CODEX_HOME"])},
+2026-12-13T11:49:32.4237620Z                         out / "capsule-final",
+2026-12-13T11:49:32.4238670Z                     )
+2026-12-13T11:49:32.4239870Z                     assert report["final_state_export"]["complete_regular_files"]
+2026-12-13T11:49:32.4241460Z             except Exception as error:
+2026-12-13T11:49:32.4242650Z                 report["final_export_error"] = repr(error)
+2026-12-13T11:49:32.4246680Z                 report["result"] = "failed"
+2026-12-13T11:49:32.4248540Z             checkpoint(out, "capsule", "proxy_teardown")
+2026-12-13T11:49:32.4250460Z             if proxy:
+2026-12-13T11:49:32.4251660Z                 proxy.shutdown()
+2026-12-13T11:49:32.4254490Z                 proxy.server_close()
+2026-12-13T11:49:32.4255660Z                 proxy_thread.join()
+2026-12-13T11:49:32.4256850Z             report["proxy_requests"] = proxy_requests
+2026-12-13T11:49:32.4258220Z             (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+2026-12-13T11:49:32.4260330Z         facts = record_failure(out, "codex", report)
+2026-12-13T11:49:32.4262330Z >       assert report["result"] == "passed", json.dumps(facts)
+2026-12-13T11:49:32.4263720Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T11:49:32.4266710Z E       AssertionError: {"case": "codex", "error_type": "AssertionError", "frames": [{"file": "controller.py", "line": 770, "function": "<module>"}, {"file": "controller.py", "line": 487, "function": "finish"}], "stage": null, "error_line": null, "controller_exit": null, "audited_exit": null, "closing_worker": {}, "observation": {}}
+2026-12-13T11:49:32.4270100Z 
+2026-12-13T11:49:32.4271370Z /Users/runner/work/git-harness/git-harness/works/tests/native/codex/capsule.py:393: AssertionError
+2026-12-13T11:49:32.4273020Z =========================== short test summary info ============================
+2026-12-13T11:49:32.4274730Z FAILED tests/native/test_codex.py::test_owned_core_composition - AssertionErr...
+2026-12-13T11:49:32.4276260Z 1 failed in 50.22s
+2026-12-13T11:54:39.1289100Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+2026-12-13T11:54:39.1293210Z {"native_case_start": {"client": "claude", "suite": "acceptance", "platform": "darwin", "architecture": "x86_64", "clients": {"claude": {"version": "2.1.346", "sha256": "f82a20200d901a49b42fcfba618eabcce33c6f51858f96220ab3c6634bc63fba", "lock_sha256": "d1ccfd7810dee7f14366716c6f01f5e64d2b1764f70addc0f418b3746d7b786c", "platform": "darwin", "architecture": "x86_64"}}, "node": {"version": "22.19.0", "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133", "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"}}}
+2026-12-13T11:54:39.1297990Z ...                                                                      [100%]
+2026-12-13T11:54:39.1298520Z 3 passed in 305.93s (0:05:05)
+2026-12-13T11:56:15.7055310Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+2026-12-13T11:56:15.7059320Z {"native_case_start": {"client": "opencode", "suite": "acceptance", "platform": "darwin", "architecture": "x86_64", "clients": {"opencode": {"version": "2.5.1", "sha256": "2597d42cb7b5397ffa2616a1ddc169574b187d5bdc4aa8319d8f257ff3afb4d8", "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25", "platform": "darwin", "architecture": "x86_64"}}, "node": {"version": "22.19.0", "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133", "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"}}}
+2026-12-13T11:56:15.7063140Z ....                                                                     [100%]
+2026-12-13T11:56:15.7063670Z 4 passed in 95.72s (0:01:35)
+2026-12-13T11:57:04.1747440Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+2026-12-13T11:57:04.1752520Z {"native_case_start": {"client": "pi", "suite": "acceptance", "platform": "darwin", "architecture": "x86_64", "clients": {"pi": {"version": "1.10.0", "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774", "lock_sha256": "3d2f6a05a9a5b249335df7bb61af82567021958bea8f64b5a5b1c7f0d272ef0a", "platform": "darwin", "architecture": "x86_64"}}, "node": {"version": "22.19.0", "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133", "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"}}}
+2026-12-13T11:57:04.1757040Z .                                                                        [100%]
+2026-12-13T11:57:04.1757590Z 1 passed in 47.62s
+2026-12-13T11:58:56.9833620Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+2026-12-13T11:58:56.9838500Z {"native_case_start": {"client": "antigravity", "suite": "acceptance", "platform": "darwin", "architecture": "x86_64", "clients": {"antigravity": {"version": "1.5.30", "sha256": "2dcd2bae87fdf081ae931fcce9069fce545aad230b2be0ba1cc8cd62ba5bfdea", "archive_sha256": "3551bf334a3f408a5bf1a208b63968e2fa5e61843d4e55d3e8180c19cc02dcb5", "release_tag": "1.5.30", "platform": "darwin", "architecture": "x86_64"}}, "node": {"version": "22.19.0", "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133", "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"}}}
+2026-12-13T11:58:56.9842820Z ..                                                                       [100%]
+2026-12-13T11:58:56.9843370Z 2 passed in 111.98s (0:01:51)
+2026-12-13T12:00:31.2135010Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+2026-12-13T12:00:31.2145810Z {"native_case_start": {"client": "codex", "suite": "cycle", "platform": "darwin", "architecture": "x86_64", "clients": {"codex": {"version": "0.177.4", "sha256": "bad17514757c689e7cec0f0a62af85b6e7fc19890e3f2b6c12a0cebe8b9c91d2", "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881", "platform": "darwin", "architecture": "x86_64"}, "claude": {"version": "2.1.346", "sha256": "f82a20200d901a49b42fcfba618eabcce33c6f51858f96220ab3c6634bc63fba", "lock_sha256": "d1ccfd7810dee7f14366716c6f01f5e64d2b1764f70addc0f418b3746d7b786c", "platform": "darwin", "architecture": "x86_64"}, "opencode": {"version": "2.5.1", "sha256": "2597d42cb7b5397ffa2616a1ddc169574b187d5bdc4aa8319d8f257ff3afb4d8", "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25", "platform": "darwin", "architecture": "x86_64"}, "pi": {"version": "1.10.0", "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774", "lock_sha256": "3d2f6a05a9a5b249335df7bb61af82567021958bea8f64b5a5b1c7f0d272ef0a", "platform": "darwin", "architecture": "x86_64"}, "antigravity": {"version": "1.5.30", "sha256": "2dcd2bae87fdf081ae931fcce9069fce545aad230b2be0ba1cc8cd62ba5bfdea", "archive_sha256": "3551bf334a3f408a5bf1a208b63968e2fa5e61843d4e55d3e8180c19cc02dcb5", "release_tag": "1.5.30", "platform": "darwin", "architecture": "x86_64"}}, "node": {"version": "22.19.0", "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133", "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"}}}
+2026-12-13T12:00:31.2158070Z .                                                                        [100%]
+2026-12-13T12:00:31.2158630Z 1 passed in 93.31s (0:01:33)
+2026-12-13T12:00:31.2427280Z ##[error]Process completed with exit code 1.
+2026-12-13T12:00:31.2992800Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-13T12:00:31.2994040Z with:
+2026-12-13T12:00:31.2994420Z   name: macos-native-acceptance-all-1
+2026-12-13T12:00:31.2994940Z   path: works/reports/macos-native-acceptance-*.json
+2026-12-13T12:00:31.2995470Z   if-no-files-found: error
+2026-12-13T12:00:31.2995850Z   retention-days: 7
+2026-12-13T12:00:31.2996180Z   compression-level: 6
+2026-12-13T12:00:31.2996530Z   overwrite: false
+2026-12-13T12:00:31.2996990Z   include-hidden-files: false
+2026-12-13T12:00:31.2997460Z   archive: true
+2026-12-13T12:00:31.2997890Z env:
+2026-12-13T12:00:31.2998390Z   UV_PYTHON_INSTALL_DIR: /Users/runner/work/_temp/uv-python-dir
+2026-12-13T12:00:31.2998970Z   UV_PYTHON: 3.12
+2026-12-13T12:00:31.2999370Z   UV_CACHE_DIR: /Users/runner/work/_temp/setup-uv-cache
+2026-12-13T12:00:31.2999880Z ##[endgroup]
+2026-12-13T12:00:34.2494650Z With the provided path, there will be 6 files uploaded
+2026-12-13T12:00:34.2501420Z Artifact name is valid!
+2026-12-13T12:00:34.2502030Z Root directory input is valid!
+2026-12-13T12:00:34.4723930Z Uploading artifact: macos-native-acceptance-all-1.zip
+2026-12-13T12:00:34.4773640Z Beginning upload of artifact content to blob storage
+2026-12-13T12:00:34.5879250Z Uploaded bytes 5943
+2026-12-13T12:00:34.6041120Z Finished uploading artifact content to blob storage!
+2026-12-13T12:00:34.6042480Z SHA256 digest of uploaded artifact is 3adcd45618006445ee3c6e60e2fa67ca38f695c16c692a7797450224c37bed99
+2026-12-13T12:00:34.6043450Z Finalizing artifact upload
+2026-12-13T12:00:34.9160700Z Artifact macos-native-acceptance-all-1 successfully finalized. Artifact ID 16672857778
+2026-12-13T12:00:34.9162510Z Artifact macos-native-acceptance-all-1 has been successfully uploaded! Final size is 5943 bytes. Artifact ID is 16672857778
+2026-12-13T12:00:34.9170090Z Artifact download URL: https://github.com/neprel/git-harness/actions/runs/49102194621/artifacts/16672857778
+2026-12-13T12:00:34.9686260Z Post job cleanup.
+2026-12-13T12:00:35.1480280Z [command]/usr/local/bin/git version
+2026-12-13T12:00:35.1614940Z git version 2.55.0
+2026-12-13T12:00:35.1656490Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/421fcb75-46ae-4d36-ac82-30d9f448b876/.gitconfig'
+2026-12-13T12:00:35.1675260Z Temporarily overriding HOME='/Users/runner/work/_temp/421fcb75-46ae-4d36-ac82-30d9f448b876' before making global git config changes
+2026-12-13T12:00:35.1676940Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T12:00:35.1680480Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/git-harness/git-harness
+2026-12-13T12:00:35.1799900Z Removing SSH command configuration
+2026-12-13T12:00:35.1806530Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T12:00:35.1908580Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T12:00:35.4403920Z Removing HTTP extra header
+2026-12-13T12:00:35.4411560Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T12:00:35.4697640Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T12:00:35.7043710Z Removing includeIf entries pointing to credentials config files
+2026-12-13T12:00:35.7051720Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T12:00:35.7147710Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T12:00:35.9930640Z Cleaning up orphan processes

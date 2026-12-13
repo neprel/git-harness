@@ -33,3 +33,8 @@ New4407fffca18, only timeout-loop variable renamed; other439 files and original2
 ## Packaging-only local readiness — PASS2a55e961
 
 Only three exact1.0.3 version lines changed from R1; prior11 functional files unchanged. All440 disk hashes, original23/R1seven/version11 evidence hashes,198-unit XML/29distribution result,112 runtime files per archive/resources/two sdist docs and preserved1.0.2 pair independently verified. [Packaging-only review](VERSION-LOCAL-READINESS.md), [verification](version-local-verification.json). No tests/build/Native repeated, no formal acceptance/transition/publication; actual1.0.3 hostedbothOS remains pending.
+
+
+## Narrow diagnostic local readiness — PASS25f05cc9
+
+Exact3 test-only diagnostic delta inspected; all440/source437 unchanged/runtime112/sharedschema boundaries and original74 XML/safe10+prior23/7/11/76 hashes independently verified. Receipts rethrow original errors and retain assertions; fixed marker/seen/code values use existing failure_observation/record_failure, original rejection unchanged, no privacy data exported. [Narrow review](DIAGNOSTIC-LOCAL-READINESS.md), [verification](diagnostic-local-verification.json). This is diagnostic readiness ONLY; actual hosted10P2F1cancel remains BLOCKED, no newNative/test/CI/source/owner action or formal acceptance.

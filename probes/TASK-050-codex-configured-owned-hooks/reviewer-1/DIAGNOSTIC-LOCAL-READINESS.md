@@ -1,0 +1,19 @@
+# TASK050 narrow diagnostic local readiness — PASS
+
+Reviewer/1, 2026-12-13. Exact uncommitted three-test-file candidate at base29aaaec546550c7c6e5b8a88d906d58d384a606f, canonical44025f05cc907c267bad987fad652f043a00951ce17e85e7085605601287cf404c0. **NARROW DIAGNOSTIC LOCAL READINESS PASS.** No product correction or actual macOS qualification is claimed; original hosted10P/2F/1manager-cancel remains BLOCKED. TASK050 WORK, no formal acceptance/transition.
+
+## Exact diagnostic bounds
+
+Antigravity existing eight-fault test records fixed operation attempts before the same calls, including wait attempt before original_wait. Pipe close, group signal and waits execute original operations. Bounded exception-class identifier is recorded and the SAME caught error is re-raised; existing expected result.error strings, child reaping/pipe closure/cleanup-attempt checks, uncertainty translation and no second invocation/retry assertions are retained. Original process/control/timeouts/injected faults unchanged. Receipt is an attempt record, not independent cleanup-success authority; no exception message/argv/path/payload exported.
+
+Codex actual View.finish records three fixed marker Booleans and existing sticky event observation immediately BEFORE the SAME original three-marker assertion. No pattern change, bypass, retry or weakened predicate. Missing/unreadable/invalid JSON/events remains unknown; missing dictionary key is seen=false/code=null. Seen means membership, not successful callback. Only type(code) is int and0≤code≤255 is exported; Boolean/out-of-range values stay null, not success. Expected file/JSON errors cannot replace original marker failure. The diagnostic does not call hooks, grant authority or alter existing callback instrumentation.
+
+At the known failed predicate, global report.failure_observation is populated before the exception; existing record_failure reads it and exports bounded lowercase keys with primitive values. Later worker observation assignment is after the marker assertion and cannot erase this marker-triggered failure path. Existing cleanup/finally retains original error/report behavior. No shared projection/schema/exporter was changed. New eight control cases compile the actual existing finish method through its assertion, cover all markers/unknown-safe shapes/invalid code types/no-marker path, then pass facts through original record_failure/native-failure.json and explicitly reject private transcript/command/exception strings. These controls are meaningful projection checks, not an actual Native reproduction or success claim.
+
+## Verified evidence
+
+Independently verified all440 disk hashes/canonical digest and exactly three paths: tests/native/codex/controller.py, tests/unit/test_antigravity_native.py, tests/unit/test_codex_progress.py. Other437 source files unchanged from prior frozen candidate; all112 runtime package files and shared native isolation/projection identical. No product/version/config/docs/dependency/workflow or ownership/timeout change. Index empty/root LICENSE preserved.
+
+Original diagnostic XML74cases: existing Antigravity8 + Codex progress66, zero failures/errors/skips; original Ruff/check/format/whitespace receipts pass. All10 new safe evidence hashes and prior original23/R1seven/version11/hosted76 hashes verified unchanged. No tests, Native, full suite, build, CI or owner actions by reviewer; prior exact-source evidence reused without relabeling. Published1.0.2 proofs remain historical and untouched.
+
+No concrete blocker in this diagnostic delta. Manager decides the next necessary actual macOS diagnostic run; this verdict authorizes no automatic rerun, source commit/window, product fix, acceptance or publication. New observations can identify a future failed marker/event/operation, but current hosted exact marker/callback codes and Linux Agy blocked operation remain unproved. See diagnostic-local-verification.json for machine-readable scope.
