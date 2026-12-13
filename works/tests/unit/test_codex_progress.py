@@ -343,6 +343,74 @@ def test_codex_system_capture_distinguishes_feedback_from_ordinary_markers(
     assert json.loads((tmp_path / "native-failure.json").read_text())["hook_error"] == value
 
 
+@pytest.mark.parametrize(
+    "detail,retained",
+    [
+        ("└\x1b[1CREASON", True),
+        ("  └\x1b[CREASON", True),
+        ("  └\x1b[0CREASON", True),
+        ("  └\x1b[120CREASON", True),
+        ("  └\x1b[1C\x1b[2CREASON", True),
+        ("  └\x1b[121CREASON", False),
+        ("  └\x1b[9999CREASON", False),
+        ("  └\x1b[5GREASON", False),
+        ("  └\x1b[1DREASON", False),
+        ("  └\x1b[2KREASON", False),
+        ("  └\x1b[1AREASON", False),
+        ("  └\x1b[1C\x1b[5GREASON", False),
+        ("  └\x1b[1C\x1b[2KREASON", False),
+        ("  └\x1b[5G\x1b[1CREASON", False),
+    ],
+)
+def test_codex_system_capture_forward_padding_only_in_verified_detail(
+    tmp_path, codex_hook_capture, detail, retained
+):
+    from tests.support.native_isolation import closed_codex_hook_error, record_failure
+
+    reason = 'UsefulUnknownError errno13 password="PRIVATE PASSWORD TAIL" ["PRIVATE_JSON"] EIO5'
+    raw = ("• Hook failed\n" + detail.replace("REASON", reason) + "\n").encode()
+    value = codex_hook_capture(raw, {}, ())
+    assert ("UsefulUnknownError errno13" in value) is retained
+    assert ("EIO5" in value) is retained
+    assert "PRIVATE" not in value and "PASSWORD TAIL" not in value and "\x1b" not in value
+    assert closed_codex_hook_error(value) == value
+    assert len(value.encode()) <= 2048 and len(value.splitlines()) <= 8
+    facts = record_failure(tmp_path / "case", "codex", {"controller": {"hook_error": value}})
+    assert facts["hook_error"] == value
+    assert json.loads((tmp_path / "native-failure.json").read_text())["hook_error"] == value
+    assert "PRIVATE" not in json.dumps(facts)
+
+
+@pytest.mark.parametrize("later_detail", ["", "  └ LaterError errno5", "    LaterError errno5"])
+def test_codex_system_capture_prefers_complete_candidate_without_merging(
+    tmp_path, codex_hook_capture, later_detail
+):
+    from tests.support.native_isolation import record_failure
+
+    early = "• Hook failed\n└\nordinary boundary\n".encode()
+    later = ("• Hook failed\n└\n" + later_detail + "\n").encode()
+    value = codex_hook_capture(early + later, {}, (), (0, len(early)))
+    expected_context = "runtime" if later_detail else "browser"
+    assert value.startswith(f"Native hook feedback ({expected_context}):")
+    assert value.count("• Hook failed") == 1 and "ordinary boundary" not in value
+    assert ("LaterError errno5" in value) is bool(later_detail)
+    if not later_detail:
+        assert value == "Native hook feedback (browser):\n• Hook failed\n└"
+    facts = record_failure(tmp_path / "case", "codex", {"controller": {"hook_error": value}})
+    assert facts["hook_error"] == value
+
+
+def test_codex_system_capture_forward_padding_does_not_create_header_or_merge_blocks(
+    codex_hook_capture,
+):
+    unverified = "•\x1b[1C Hook failed\n  └ Private-looking ordinary text\n".encode()
+    assert codex_hook_capture(unverified, {}, ()).startswith("Unattributed hook marker")
+    first = "• Hook failed\n  └ FirstError errno13\nordinary boundary\n".encode()
+    second = "• Hook failed\n  └ LaterError errno5\n".encode()
+    value = codex_hook_capture(first + second, {}, ())
+    assert "FirstError errno13" in value and "LaterError" not in value
+
+
 def test_codex_system_capture_redacts_values_but_retains_unknown_error_reason(
     tmp_path, codex_hook_capture
 ):

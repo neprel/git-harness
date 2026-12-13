@@ -164,6 +164,7 @@ def hook_error_text(transcript, environment, paths, browser=(0, 0)):
         ("runtime", transcript[end:]),
     )
     unattributed = []
+    bare = None
     for context, raw in regions:
         raw = re.sub(rb"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", b"", raw)
         legacy = re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", raw).lower()
@@ -172,10 +173,18 @@ def hook_error_text(transcript, environment, paths, browser=(0, 0)):
             for m in (b"hook failed", b"hook exited with code", b"codex hook registration refused")
         ):
             unattributed.append(context)
-        # Styling is not a text boundary; cursor/erase operations are.
+
+        def boundary(match):
+            if match[0].endswith(b"m"):
+                return b""
+            forward = re.fullmatch(rb"\x1b\[([0-9]{0,3})C", match[0])
+            if forward and int(forward[1] or b"1") <= 120:
+                return match[0]  # Interpret padding only inside a verified detail.
+            return b"\n"
+
         plain = re.sub(
             rb"\x1b\[[0-?]*[ -/]*[@-~]",
-            lambda match: b"" if match[0].endswith(b"m") else b"\n",
+            boundary,
             raw,
         ).decode(errors="replace")
         lines = plain.splitlines()
@@ -188,13 +197,25 @@ def hook_error_text(transcript, environment, paths, browser=(0, 0)):
                     continue
                 if not re.match(r"^(?:[ \t]*[└│]|[ \t]{4,}\S)", detail):
                     break
+                detail = re.sub(
+                    r"\x1b\[([0-9]{0,3})C",
+                    lambda match: " " * max(1, int(match[1] or "1")),
+                    detail,
+                )
                 block.append(detail)
             secrets = [
                 value
                 for key, value in environment.items()
                 if key.endswith(("_API_KEY", "_TOKEN", "_SECRET", "_PASSWORD"))
             ]
-            return closed_codex_hook_error("\n".join(block), secrets=secrets, paths=paths)
+            candidate = closed_codex_hook_error("\n".join(block), secrets=secrets, paths=paths)
+            if candidate is not None:
+                if any(line.strip(" \t└│") for line in candidate.splitlines()[2:]):
+                    return candidate
+                if bare is None:
+                    bare = candidate
+    if bare is not None:
+        return bare
     if unattributed:
         context = unattributed[0] if len(set(unattributed)) == 1 else "unlocated"
         return closed_codex_hook_error(
