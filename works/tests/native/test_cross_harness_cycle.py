@@ -63,6 +63,14 @@ def record_cycle_failure(out, report, state):
 def exercise(
     request, tmp_path, *, observe_startup=False, observe_opencode=False, observe_codex=False
 ):
+    from scripts.run_native import write_incomplete_report
+
+    progress = getattr(getattr(request.config, "option", None), "native_progress_report", None)
+
+    def checkpoint(phase):
+        write_incomplete_report(progress, "shared-cycle", phase)
+
+    checkpoint("entry")
     assert sum((observe_startup, observe_opencode, observe_codex)) <= 1
     mac = sys.platform == "darwin" and platform.machine() == "x86_64"
     assert (
@@ -119,6 +127,7 @@ def exercise(
             "sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name='__main__')"
         )
         try:
+            checkpoint("controller-wait")
             result = run_audited_client(
                 [
                     sys.executable,
@@ -131,6 +140,7 @@ def exercise(
                     str(root),
                     str(evidence),
                     str(manifest_path),
+                    *(["--progress-report", str(progress)] if progress else []),
                     *(
                         ["--observe-codex-completion"]
                         if observe_codex
@@ -150,7 +160,9 @@ def exercise(
                 trace=out / "network.trace",
                 strace=None if mac else "/usr/bin/strace",
             )
+            checkpoint("controller-return")
             report["controller_exit"] = result.returncode
+            checkpoint("oracles")
             state = json.loads((evidence / "controller.json").read_text())
             if result.returncode != 0:
                 record_cycle_failure(out, report, state)
@@ -190,6 +202,7 @@ def exercise(
                 assert not state["provider_rejections"] and not state.get("forced_cleanup")
                 report["result"] = "passed"
         finally:
+            checkpoint("workspace-teardown")
             if evidence.exists():
                 shutil.copytree(evidence, out / "observations")
             report["runtime_unchanged"] = current_runtime() == before

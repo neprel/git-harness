@@ -340,12 +340,14 @@ finally:
             os.kill(pid, signal.SIGKILL)
         with contextlib.suppress(ChildProcessError):
             os.waitpid(pid, 0)
+    progress("cleanup-io")
     stop_io.set()
     if drainer:
         drainer.join()
     if master is not None:
         os.close(master)
     if server:
+        progress("cleanup-server")
         server.stdin.close()
         try:
             report["server_exit"] = server.wait(

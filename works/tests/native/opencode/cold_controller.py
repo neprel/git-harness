@@ -16,6 +16,21 @@ import threading
 import time
 from pathlib import Path
 
+# Same public partial report as the parent fixture; never a test result.
+sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
+from scripts.run_native import write_incomplete_report
+
+progress_report = (
+    Path(sys.argv[sys.argv.index("--progress-report") + 1])
+    if "--progress-report" in sys.argv[2:]
+    else None
+)
+
+
+def progress(phase):
+    write_incomplete_report(progress_report, "opencode-cold", phase)
+
+
 out = Path(os.environ["TASK013_EVIDENCE"])
 client = sys.argv[1]
 root = Path.cwd()
@@ -99,6 +114,7 @@ def start_view(label, target, resume=False):
     closed = False
     stop_io = threading.Event()
     status = None
+    progress("startup")
     pid, master = pty.fork()
     if pid == 0:
         os.chdir(target.launch_directory)
@@ -142,6 +158,7 @@ def finish_view(label):
     exit_tui()
     code = os.waitstatus_to_exitcode(status)
     assert code == 0
+    progress("cleanup-io")
     stop_io.set()
     drainer.join()
     os.close(master)
@@ -152,6 +169,7 @@ def finish_view(label):
     return code
 
 
+progress("configure")
 try:
     import psutil
 
@@ -170,7 +188,6 @@ try:
     )
 
     assert Path(git_harness.__file__).resolve() == Path(os.environ["TASK013_PACKAGE"]).resolve()
-    sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
     from tests.support.history_harness import HistoryHarness
 
     bin_dir = Path(os.environ["TASK013_WORKSPACE"]) / "bin"
@@ -300,6 +317,7 @@ try:
         (target.runtime_directory / "owners.json").read_bytes(),
         store.index_path.read_bytes(),
     )
+    progress("history-read")
     repeated = cli(["sync", "--target", str(target.path), "--json"], base, launch)
     assert repeated.returncode == 0, (repeated.stdout, repeated.stderr)
     assert json.loads(repeated.stdout)["added_count"] == 0
@@ -437,6 +455,7 @@ try:
         provider["new_turn_has_imported_context"]
         and provider["unrelated_requests"] == before_provider
     )
+    progress("reply")
     report["result"] = "passed"
 except Exception as error:
     import traceback
@@ -445,6 +464,7 @@ except Exception as error:
     report["error"] = repr(error)
     report["traceback"] = traceback.format_exc()
 finally:
+    progress("cleanup")
     if pid and status is None:
         try:
             exit_tui()
@@ -454,16 +474,19 @@ finally:
                 os.kill(pid, signal.SIGKILL)
             with contextlib.suppress(ChildProcessError):
                 os.waitpid(pid, 0)
+    progress("cleanup-io")
     stop_io.set()
     if drainer:
         drainer.join()
     if master is not None:
         os.close(master)
+    progress("cleanup-server")
     stopped = subprocess.run([client, "service", "stop"], env=base, capture_output=True, text=True)
     report["native_service_stop_exit"] = stopped.returncode
     (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
     if master is not None:
         (out / "failed-case.tui.bin").write_bytes(transcript)
+progress("controller-return")
 print(json.dumps(report, indent=2))
 raise SystemExit(
     0

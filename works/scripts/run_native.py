@@ -99,7 +99,7 @@ def cycle_diagnostics(directory):
         return {"status": "unavailable"}
 
 
-def write_incomplete_report(path, case, phase, *, controller=None):
+def write_incomplete_report(path, case, phase, *, controller=None, counts=None):
     """Last observed stage only; this is never a test result or a cause."""
     phases = {
         "antigravity": {"pytest"},
@@ -126,6 +126,53 @@ def write_incomplete_report(path, case, phase, *, controller=None):
             "controller-return",
         },
     }
+    opencode_phases = {
+        "entry",
+        "controller-wait",
+        "controller-return",
+        "oracles",
+        "provider-teardown",
+        "provider-closed",
+        "workspace-teardown",
+        "configure",
+        "startup",
+        "readiness",
+        "message",
+        "reply",
+        "retirement",
+        "history-read",
+        "import",
+        "resume",
+        "cleanup-io",
+        "cleanup-server",
+        "cleanup",
+    }
+    for case_name in ("family", "cases", "send", "cold"):
+        phases.setdefault("opencode-" + case_name, set()).update(opencode_phases)
+    phases["shared-cycle"] = {
+        "pytest",
+        "entry",
+        "controller-wait",
+        "controller-return",
+        "oracles",
+        "workspace-teardown",
+        "setup",
+        "source-seed",
+        "phase-start",
+        "registration-wait",
+        "registered",
+        "input",
+        "completion-wait",
+        "checkpointed",
+        "normal-close",
+        "closed",
+        "cleanup-view",
+        "cleanup-export",
+        "provider-shutdown",
+        "provider-close",
+        "provider-join",
+        "provider-closed",
+    }
     if path is None:
         return
     if (
@@ -151,6 +198,21 @@ def write_incomplete_report(path, case, phase, *, controller=None):
                 for key in ("tui_exit", "server_exit")
             },
         }
+    if type(counts) is dict:
+        limits = {
+            "phase_index": 5,
+            "completed_phases": 6,
+            "main_requests": 5,
+            "auxiliary_requests": 6,
+            "provider_rejections": 9,
+        }
+        selected = {
+            key: number
+            for key, maximum in limits.items()
+            if type(number := counts.get(key)) is int and 0 <= number <= maximum
+        }
+        if selected:
+            value["counts"] = selected
     with suppress(OSError, ValueError, TypeError):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -414,12 +476,48 @@ def main(argv=None):
             progress_report = (
                 args.report.resolve()
                 if args.report
-                and sys.platform == "linux"
-                and args.client in {"antigravity", "opencode"}
-                and args.suite in {"adapter", "acceptance"}
+                and (
+                    args.suite == "cycle"
+                    or args.client == "opencode"
+                    and args.suite in {"adapter", "acceptance"}
+                    or sys.platform == "linux"
+                    and args.client == "antigravity"
+                    and args.suite in {"adapter", "acceptance"}
+                )
                 else None
             )
-            write_incomplete_report(progress_report, args.client, "pytest")
+            write_incomplete_report(
+                progress_report, "shared-cycle" if args.suite == "cycle" else args.client, "pytest"
+            )
+            # Safe provenance is printed before any Native case can block.
+            with suppress(OSError, ValueError, KeyError, TypeError):
+                manifest = json.loads(args.manifest.read_text())
+                print(
+                    json.dumps(
+                        {
+                            "native_case_start": {
+                                "client": args.client,
+                                "suite": args.suite,
+                                "platform": sys.platform,
+                                "architecture": platform.machine(),
+                                "clients": {
+                                    name: {
+                                        key: record[key]
+                                        for key in CLIENT_REPORT_FIELDS
+                                        if key in record and key not in {"source", "package"}
+                                    }
+                                    for name, record in manifest["clients"].items()
+                                    if args.suite == "cycle" or name == args.client
+                                },
+                                "node": {
+                                    key: manifest["node"][key]
+                                    for key in ("version", "sha256", "archive_sha256")
+                                },
+                            }
+                        }
+                    ),
+                    flush=True,
+                )
             with tempfile.TemporaryDirectory(prefix="native-tests-") as directory:
                 result = pytest.main(
                     [

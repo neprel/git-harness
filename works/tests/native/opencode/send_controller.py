@@ -21,8 +21,21 @@ import urllib.request
 import uuid
 from pathlib import Path
 
+# Same public partial report as the parent fixture; never a test result.
 sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
+from scripts.run_native import write_incomplete_report
 from tests.native.opencode.readiness import wait_initial
+
+progress_report = (
+    Path(sys.argv[sys.argv.index("--progress-report") + 1])
+    if "--progress-report" in sys.argv[2:]
+    else None
+)
+
+
+def progress(phase):
+    write_incomplete_report(progress_report, "opencode-send", phase)
+
 
 out = Path(os.environ["TASK013_EVIDENCE"])
 client = sys.argv[1]
@@ -142,6 +155,7 @@ def exercise(url, sid, target, environment):
     envelope = json.dumps({"from": str(sender), "message": idle_text}, ensure_ascii=False)
     busy_text = "SEND_BUSY\nUnicode 世界"
     transition_text = "SEND_TRANSITION_EXACTLY_ONCE"
+    progress("readiness")
     check = wait_initial(
         target,
         data,
@@ -155,6 +169,7 @@ def exercise(url, sid, target, environment):
         check.stderr,
     )
     before = target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes()
+    progress("message")
     idle = cli(
         ["message", "--target", str(target.path), "--from", str(sender.parent.parent), idle_text],
         caller,
@@ -223,6 +238,7 @@ def exercise(url, sid, target, environment):
 
         return ClientWithControlledReturn(), backend
 
+    progress("retirement")
     operation.native_client = wrapped_client
     output, error = io.StringIO(), io.StringIO()
     try:
@@ -245,6 +261,7 @@ def exercise(url, sid, target, environment):
     assert not read_workers(target, "timers"), "retired activation did not clean its own timer"
     report["retired_activation_cleaned_own_timer"] = True
     Path(os.environ["TASK013_RELEASE"]).write_text("release fixed local response")
+    progress("reply")
     api = Client(Endpoint(url, password="local-dummy"), server.pid)
     while True:
         assert not closed, "TUI ended before reply completion"
@@ -269,6 +286,7 @@ def exercise(url, sid, target, environment):
     report["registration_proof_unchanged"] = True
 
 
+progress("configure")
 try:
     import git_harness
     from git_harness.harnesses import HARNESSES
@@ -293,6 +311,7 @@ try:
         port = reserve.getsockname()[1]
     url = f"http://127.0.0.1:{port}"
     report["backend_url"] = url
+    progress("startup")
     server = subprocess.Popen(
         [client, "serve", "--stdio", "--hostname", "127.0.0.1", "--port", str(port)],
         env=env,
@@ -345,6 +364,7 @@ except Exception as exc:
     report["error"] = repr(exc)
     report["traceback"] = traceback.format_exc()
 finally:
+    progress("cleanup")
     Path(os.environ["TASK013_RELEASE"]).write_text(
         "always release own fixed response during cleanup"
     )
@@ -354,12 +374,14 @@ finally:
             os.kill(pid, signal.SIGKILL)
         with contextlib.suppress(ChildProcessError):
             os.waitpid(pid, 0)
+    progress("cleanup-io")
     stop_io.set()
     if drainer:
         drainer.join()
     if master is not None:
         os.close(master)
     if server:
+        progress("cleanup-server")
         server.stdin.close()
         try:
             report["server_exit"] = server.wait(
@@ -376,6 +398,7 @@ finally:
         server.stdout.close()
     (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
     (out / "tui.bin").write_bytes(transcript)
+progress("controller-return")
 print(json.dumps(report, indent=2))
 raise SystemExit(
     0

@@ -11,6 +11,7 @@ import threading
 from pathlib import Path
 
 from tests.native.antigravity import protocol as gemini
+from tests.native.claude.capsule import TITLE_TOOLS_PREFIX, title_reply
 from tests.native.codex.protocol import TITLE_FORMAT, TITLE_PREFIX, TITLE_REPLY
 
 UNRELATED = "TASK015_UNRELATED_NATIVE_PROFILE_FIXTURE"
@@ -149,17 +150,26 @@ class State:
                 ):
                     raise ValueError("unexpected Codex title payload")
                 title = True
-            elif name == "claude" and messages == [
-                {
-                    "role": "user",
-                    "content": [
-                        {
-                            "type": "text",
-                            "text": CLAUDE["title_template"].format(payload=USERS[phase]),
-                        }
-                    ],
-                }
-            ]:
+            elif name == "claude" and any(
+                messages
+                == [
+                    {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": candidate,
+                            }
+                        ],
+                    }
+                ]
+                for candidate in (
+                    CLAUDE["title_template"].format(payload=USERS[phase]),
+                    TITLE_TOOLS_PREFIX
+                    + "\n"
+                    + CLAUDE["title_template"].format(payload=USERS[phase].replace("\n", " ")),
+                )
+            ):
                 title = True
             elif (
                 name == "opencode"
@@ -176,8 +186,13 @@ class State:
             if title:
                 if self.aux[phase] != 0:
                     raise ValueError("auxiliary request ceiling")
+                reply = (
+                    title_reply(body, title="Cycle fixture")
+                    if name == "claude"
+                    else (TITLE_REPLY if name == "codex" else "Cycle fixture")
+                )
                 self.aux[phase] += 1
-                return TITLE_REPLY if name == "codex" else "Cycle fixture"
+                return reply
             if name == "codex":
                 self._codex_identity(body)
                 if body.get("text") is not None:

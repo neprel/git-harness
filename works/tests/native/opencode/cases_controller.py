@@ -16,8 +16,21 @@ import threading
 import time
 from pathlib import Path
 
+# Same public partial report as the parent fixture; never a test result.
 sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
+from scripts.run_native import write_incomplete_report
 from tests.native.opencode.readiness import wait_initial
+
+progress_report = (
+    Path(sys.argv[sys.argv.index("--progress-report") + 1])
+    if "--progress-report" in sys.argv[2:]
+    else None
+)
+
+
+def progress(phase):
+    write_incomplete_report(progress_report, "opencode-cases", phase)
+
 
 out = Path(os.environ["TASK013_EVIDENCE"])
 client = sys.argv[1]
@@ -117,6 +130,7 @@ def launch_case(label, cwd, argument, selected, names):
     closed = False
     stop_io = threading.Event()
     status = None
+    progress("startup")
     pid, master = pty.fork()
     if pid == 0:
         os.chdir(cwd)
@@ -164,6 +178,7 @@ def launch_case(label, cwd, argument, selected, names):
     wait_for(lambda: text.encode() in transcript)
     os.write(master, b"\r")
     wait_for(lambda: selected.is_file())
+    progress("readiness")
     data = read_registration(target)
     original = target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes()
     enrolled = binding(target, data)
@@ -194,6 +209,7 @@ def launch_case(label, cwd, argument, selected, names):
     api = Client(Endpoint(connection["url"], password=connection["password"]), connection["pid"])
     wait_for(lambda: not api.busy(sid, cwd, 3))
     message = "LAUNCH_CORE_MESSAGE_" + label
+    progress("message")
     sent = cli(
         ["message", "--target", str(selected), message],
         {**env, "OPENCODE_PASSWORD": "unrelated-caller"},
@@ -208,6 +224,7 @@ def launch_case(label, cwd, argument, selected, names):
             if event.kind == EventKind.MESSAGE and event.role == Role.USER
         ]
 
+    progress("reply")
     wait_for(lambda: texts() == [text, message])
     wait_for(lambda: not api.busy(sid, cwd, 3))
     assert env == before and not any("error" in row for row in rows()), rows()
@@ -217,6 +234,7 @@ def launch_case(label, cwd, argument, selected, names):
     record["backend_alive_after_view"] = psutil.Process(connection["pid"]).is_running()
     assert record["backend_alive_after_view"]
     assert b"native integration did not confirm init" not in transcript
+    progress("cleanup-io")
     stop_io.set()
     drainer.join()
     os.close(master)
@@ -228,6 +246,7 @@ def launch_case(label, cwd, argument, selected, names):
     return target, env
 
 
+progress("configure")
 try:
     import git_harness
     from git_harness.defaults import DEFAULTS
@@ -287,6 +306,7 @@ except Exception as error:
     report["error"] = repr(error)
     report["traceback"] = traceback.format_exc()
 finally:
+    progress("cleanup")
     if pid and status is None:
         try:
             exit_tui()
@@ -296,16 +316,19 @@ finally:
                 os.kill(pid, signal.SIGKILL)
             with contextlib.suppress(ChildProcessError):
                 os.waitpid(pid, 0)
+    progress("cleanup-io")
     stop_io.set()
     if drainer:
         drainer.join()
     if master is not None:
         os.close(master)
+    progress("cleanup-server")
     stopped = subprocess.run([client, "service", "stop"], env=base, capture_output=True, text=True)
     report["native_service_stop_exit"] = stopped.returncode
     (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
     if master is not None:
         (out / "failed-case.tui.bin").write_bytes(transcript)
+progress("controller-return")
 print(json.dumps(report, indent=2))
 raise SystemExit(
     0

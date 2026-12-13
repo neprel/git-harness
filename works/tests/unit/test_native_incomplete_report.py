@@ -11,13 +11,22 @@ import pytest
 from scripts import report_ci, run_native
 
 
-@pytest.mark.parametrize("client", ["antigravity", "opencode"])
+@pytest.mark.parametrize(
+    "client,platform,suite",
+    [
+        ("antigravity", "linux", "acceptance"),
+        ("opencode", "linux", "acceptance"),
+        ("opencode", "darwin", "acceptance"),
+        ("codex", "linux", "cycle"),
+        ("codex", "darwin", "cycle"),
+    ],
+)
 @pytest.mark.parametrize("interrupted", [True, False])
 def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
-    monkeypatch, tmp_path, client, interrupted
+    monkeypatch, tmp_path, capsys, client, platform, suite, interrupted
 ):
     monkeypatch.chdir(run_native.ROOT)
-    monkeypatch.setattr(run_native.sys, "platform", "linux")
+    monkeypatch.setattr(run_native.sys, "platform", platform)
     monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
     monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
     monkeypatch.setattr(
@@ -27,7 +36,9 @@ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
     manifest.write_text(
         json.dumps(
             {
-                "clients": {client: {"version": "controlled"}},
+                "clients": {
+                    client: {"version": "controlled", "executable": "/PRIVATE", "auth": "PRIVATE"}
+                },
                 "node": {
                     "version": "controlled",
                     "sha256": "controlled",
@@ -41,7 +52,11 @@ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
 
     def exercise(arguments):
         initial = json.loads(path.read_text())
-        assert initial == {"result": "incomplete", "case": client, "phase": "pytest"}
+        assert initial == {
+            "result": "incomplete",
+            "case": "shared-cycle" if suite == "cycle" else client,
+            "phase": "pytest",
+        }
         index = arguments.index("--native-progress-report")
         assert Path(arguments[index + 1]) == path.resolve()
         run_native.write_incomplete_report(
@@ -62,6 +77,15 @@ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
                     "server_exit": 0,
                 },
             )
+        if client == "opencode":
+            # The next case replaces even a passed family's final marker.
+            run_native.write_incomplete_report(path, "opencode-send", "entry")
+            assert json.loads(path.read_text())["case"] == "opencode-send"
+        elif suite == "cycle":
+            run_native.write_incomplete_report(
+                path, "shared-cycle", "provider-close", counts={"phase_index": 1}
+            )
+            assert json.loads(path.read_text())["phase"] == "provider-close"
         if interrupted:
             raise KeyboardInterrupt("controlled interruption, no Native")
         return 0
@@ -72,7 +96,7 @@ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
         "--client",
         client,
         "--suite",
-        "acceptance",
+        suite,
         "--manifest",
         str(manifest),
         "--report",
@@ -91,6 +115,13 @@ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
         final = json.loads(path.read_text())
         assert final["tests"] == 2 and final["exit"] == 0
         assert not {"result", "phase", "case", "launch", "controller"} & final.keys()
+
+    lines = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    start = next(line["native_case_start"] for line in lines if "native_case_start" in line)
+    assert start["client"] == client and start["suite"] == suite
+    assert start["clients"][client] == {"version": "controlled"}
+    assert start["node"]["version"] == "controlled"
+    assert "PRIVATE" not in json.dumps(start)
 
 
 @pytest.mark.parametrize(
@@ -133,7 +164,7 @@ def test_fixed_schema_bounded_replacement_privacy_and_unwritable_path(tmp_path):
         ("PRIVATE", "exit"),
         ("opencode-family", "PRIVATE"),
         ([], {}),
-        ("opencode-cases", "readiness"),
+        ("opencode-private", "readiness"),
     ]:
         run_native.write_incomplete_report(path, case, phase)
         assert path.read_bytes() == before
@@ -233,3 +264,72 @@ def test_missing_or_malformed_family_controller_does_not_fabricate_cleanup(tmp_p
         ["result", "forced_tui", "forced_server", "tui_exit", "server_exit"]
     )
     assert "PRIVATE" not in path.read_text()
+
+
+@pytest.mark.parametrize(
+    "counts",
+    [
+        None,
+        [],
+        True,
+        "PRIVATE",
+        {"phase_index": True, "private": "PRIVATE"},
+        {"phase_index": -1, "main_requests": 6},
+        {"phase_index": 0.0},
+    ],
+)
+def test_bad_optional_counts_still_replace_phase_without_exposing_data(tmp_path, counts):
+    path = tmp_path / "report.json"
+    run_native.write_incomplete_report(path, "opencode-family", "controller-return")
+    run_native.write_incomplete_report(path, "shared-cycle", "cleanup-view", counts=counts)
+    assert json.loads(path.read_text()) == {
+        "result": "incomplete",
+        "case": "shared-cycle",
+        "phase": "cleanup-view",
+    }
+
+
+def test_progress_counts_are_closed_and_final_cleanup_replaces_prior_case(tmp_path):
+    path = tmp_path / "report.json"
+    run_native.write_incomplete_report(path, "opencode-send", "retirement")
+    run_native.write_incomplete_report(
+        path,
+        "shared-cycle",
+        "provider-close",
+        counts={
+            "phase_index": 5,
+            "completed_phases": 6,
+            "main_requests": 5,
+            "auxiliary_requests": 6,
+            "provider_rejections": 9,
+            "private": "PRIVATE",
+        },
+    )
+    v = json.loads(path.read_text())
+    assert v["case"] == "shared-cycle" and v["phase"] == "provider-close"
+    assert v["counts"] == dict(
+        phase_index=5,
+        completed_phases=6,
+        main_requests=5,
+        auxiliary_requests=6,
+        provider_rejections=9,
+    )
+    assert "PRIVATE" not in path.read_text()
+
+
+def test_cycle_missing_optional_count_state_still_writes_milestone(tmp_path):
+    from tests.native.cycle_controller import Cycle
+
+    case = object.__new__(Cycle)
+    case.progress_report = tmp_path / "report.json"
+    case.server = object()
+    case.report = {}
+    case.progress("cleanup-view")
+    assert json.loads(case.progress_report.read_text()) == {
+        "result": "incomplete",
+        "case": "shared-cycle",
+        "phase": "cleanup-view",
+    }
+    # No reporting option means no access to optional state at all.
+    del case.progress_report
+    case.progress("cleanup-export")

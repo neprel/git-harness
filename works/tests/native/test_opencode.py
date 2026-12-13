@@ -16,6 +16,7 @@ from pathlib import Path
 import pytest
 
 import git_harness
+from scripts.run_native import write_incomplete_report
 from tests.support.native_isolation import record_failure, run_audited_client, verify_isolation
 from tests.support.offline_provider import Handler, Step, offline_provider
 from tests.support.provisioning import NODE_VERSION, sha256, verify_client
@@ -27,6 +28,12 @@ SUPPORT = Path(__file__).with_name("opencode")
 
 
 def _exercise(request, monkeypatch, scenario):
+    progress = request.config.getoption("--native-progress-report", default=None)
+
+    def checkpoint(phase):
+        write_incomplete_report(progress, "opencode-" + scenario, phase)
+
+    checkpoint("entry")
     # Assert confinement before looking up or invoking any native executable.
     verify_isolation()
     manifest_path = request.config.getoption("--native-manifest")
@@ -99,74 +106,85 @@ def _exercise(request, monkeypatch, scenario):
         }[scenario]
         maximum = 16 if scenario == "cases" else 8
         with offline_provider(steps=(Step(text=reply),) * maximum) as provider:
-            config = workspace.work / "opencode.json"
-            config.write_text(
-                json.dumps(
-                    {
-                        "model": "fixture/test",
-                        "warming": False,
-                        "disabled_providers": ["opencode"],
-                        "providers": {
-                            "fixture": {
-                                "package": "@opencode/ai/providers/openai-compatible",
-                                "settings": {
-                                    "apiKey": "local-dummy",
-                                    "baseURL": provider.url + "/v1",
-                                },
-                                "models": {"test": {"limit": {"context": 64000, "output": 4096}}},
-                            }
+            try:
+                config = workspace.work / "opencode.json"
+                config.write_text(
+                    json.dumps(
+                        {
+                            "model": "fixture/test",
+                            "warming": False,
+                            "disabled_providers": ["opencode"],
+                            "providers": {
+                                "fixture": {
+                                    "package": "@opencode/ai/providers/openai-compatible",
+                                    "settings": {
+                                        "apiKey": "local-dummy",
+                                        "baseURL": provider.url + "/v1",
+                                    },
+                                    "models": {
+                                        "test": {"limit": {"context": 64000, "output": 4096}}
+                                    },
+                                }
+                            },
+                        }
+                    )
+                )
+                environment["OPENCODE_CONFIG"] = str(config)
+                checkpoint("controller-wait")
+                result = run_audited_client(
+                    [
+                        sys.executable,
+                        "-I",
+                        str(SUPPORT / f"{scenario}_controller.py"),
+                        str(client),
+                        *(["--progress-report", str(progress)] if progress else []),
+                    ],
+                    environment=environment,
+                    cwd=workspace.work,
+                    trace=out / "native.trace",
+                    strace="/usr/bin/strace",
+                )
+                checkpoint("controller-return")
+                if result.returncode:
+                    controller_path = out / "controller.json"
+                    state = (
+                        json.loads(controller_path.read_text()) if controller_path.is_file() else {}
+                    )
+                    facts = record_failure(
+                        out,
+                        "opencode-" + scenario,
+                        {
+                            "result": "failed",
+                            "controller": state,
+                            "controller_exit": result.returncode,
                         },
-                    }
-                )
-            )
-            environment["OPENCODE_CONFIG"] = str(config)
-            progress = request.config.getoption("--native-progress-report", default=None)
-            result = run_audited_client(
-                [
-                    sys.executable,
-                    "-I",
-                    str(SUPPORT / f"{scenario}_controller.py"),
-                    str(client),
-                    *(
-                        ["--progress-report", str(progress)]
-                        if scenario == "family" and progress
-                        else []
-                    ),
-                ],
-                environment=environment,
-                cwd=workspace.work,
-                trace=out / "native.trace",
-                strace="/usr/bin/strace",
-            )
-            if result.returncode:
-                controller_path = out / "controller.json"
-                state = json.loads(controller_path.read_text()) if controller_path.is_file() else {}
-                facts = record_failure(
-                    out,
-                    "opencode-" + scenario,
-                    {"result": "failed", "controller": state, "controller_exit": result.returncode},
-                    result.stderr,
-                )
-                pytest.fail(json.dumps(facts), pytrace=False)
-            report = json.loads((out / "controller.json").read_text())
-            assert report["result"] == "passed" and not report["forced_tui"]
-            if scenario in {"family", "send"}:
-                assert not report["forced_server"] and report["server_exit"] == 0
-            else:
-                assert report["native_service_stop_exit"] == 0
-            provider.assert_clean()
-            assert (8 if scenario == "cases" else 1) <= len(provider.requests) <= maximum
-            if sys.platform == "linux":
-                assert "127.0.0.1" in (out / "native.trace").read_text()
-            # On Darwin run_audited_client verifies inherited child confinement;
-            # the observed fixed provider requests above prove actual loopback IO.
-            if scenario == "cold":
-                counter = json.loads((out / "provider-count.json").read_text())
-                assert counter["requests"] == len(provider.requests) == 3
-                assert counter["new_turn_requests"] == 1
-                assert counter["new_turn_has_imported_context"]
-                assert report["infrastructure_inference_delta"] == 0
-            return report
+                        result.stderr,
+                    )
+                    pytest.fail(json.dumps(facts), pytrace=False)
+                checkpoint("oracles")
+                report = json.loads((out / "controller.json").read_text())
+                assert report["result"] == "passed" and not report["forced_tui"]
+                if scenario in {"family", "send"}:
+                    assert not report["forced_server"] and report["server_exit"] == 0
+                else:
+                    assert report["native_service_stop_exit"] == 0
+                provider.assert_clean()
+                assert (8 if scenario == "cases" else 1) <= len(provider.requests) <= maximum
+                if sys.platform == "linux":
+                    assert "127.0.0.1" in (out / "native.trace").read_text()
+                # On Darwin run_audited_client verifies inherited child confinement;
+                # the observed fixed provider requests above prove actual loopback IO.
+                if scenario == "cold":
+                    counter = json.loads((out / "provider-count.json").read_text())
+                    assert counter["requests"] == len(provider.requests) == 3
+                    assert counter["new_turn_requests"] == 1
+                    assert counter["new_turn_has_imported_context"]
+                    assert report["infrastructure_inference_delta"] == 0
+            finally:
+                checkpoint("provider-teardown")
+        checkpoint("provider-closed")
+        checkpoint("workspace-teardown")
+        return report
 
 
 def test_root_family(request, monkeypatch):

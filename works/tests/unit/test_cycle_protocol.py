@@ -324,3 +324,97 @@ def test_refusal_facts_accept_malformed_shapes_without_exposing_unknown_values()
     value["client_metadata"] = [secret]
     value["input"] = secret
     assert refusal_shape(value, "responses", 2, state_for(5), ValueError())["input_roles"] == []
+
+
+@pytest.mark.parametrize("prefixed", [False, True])
+@pytest.mark.parametrize("formatted", [False, True])
+def test_claude_known_cycle_title_keeps_exact_payload_reply_format_and_quota(prefixed, formatted):
+    from tests.native.claude.capsule import TITLE_JSON_FORMAT, TITLE_TOOLS_PREFIX
+
+    value, protocol = body(1)
+    title = p.CLAUDE["title_template"].format(payload=p.USERS[1])
+    if prefixed:
+        title = TITLE_TOOLS_PREFIX + "\n" + title
+    value["messages"] = [{"role": "user", "content": [{"type": "text", "text": title}]}]
+    if formatted:
+        value["output_config"] = {"format": copy.deepcopy(TITLE_JSON_FORMAT)}
+    state = state_for(1)
+    assert state.admit(value, protocol) == (
+        json.dumps({"title": "Cycle fixture"}) if formatted else "Cycle fixture"
+    )
+    assert state.main[1] == 0 and state.aux[1] == 1
+    with pytest.raises(ValueError, match="ceiling"):
+        state.admit(value, protocol)
+    assert state.admit(*body(1)) == p.REPLIES[1]
+
+
+@pytest.mark.parametrize(
+    "change", ["prefix", "payload", "role", "extra", "schema", "zero", "float"]
+)
+def test_claude_cycle_unknown_title_or_schema_refuses_without_consuming_quota(change):
+    from tests.native.claude.capsule import TITLE_JSON_FORMAT, TITLE_TOOLS_PREFIX
+
+    value, protocol = body(1)
+    title = TITLE_TOOLS_PREFIX + "\n" + p.CLAUDE["title_template"].format(payload=p.USERS[1])
+    value["messages"] = [{"role": "user", "content": [{"type": "text", "text": title}]}]
+    value["output_config"] = {"format": copy.deepcopy(TITLE_JSON_FORMAT)}
+    if change == "prefix":
+        value["messages"][0]["content"][0]["text"] = "unknown" + title
+    elif change == "payload":
+        value["messages"][0]["content"][0]["text"] += "unknown"
+    elif change == "role":
+        value["messages"][0]["role"] = "assistant"
+    elif change == "extra":
+        value["messages"].append(copy.deepcopy(value["messages"][0]))
+    elif change == "schema":
+        value["output_config"]["format"]["schema"]["required"] = ["other"]
+    else:
+        value["output_config"]["format"]["schema"]["additionalProperties"] = (
+            0 if change == "zero" else 0.0
+        )
+    state = state_for(1)
+    with pytest.raises(ValueError):
+        state.admit(value, protocol)
+    assert not state.main[1] and not state.aux[1]
+
+
+@pytest.mark.parametrize("change", [None, "hash", "length", "query", "primary", "auth"])
+def test_cycle_aux_model_route_retains_phase_digest_body_query_and_quota(monkeypatch, change):
+    import hashlib
+
+    from tests.native.antigravity import protocol as gemini
+    from tests.native.cycle_provider import provider
+
+    # Controlled unit recipe: actual Native original digest stays unchanged.
+    raw = b'{"unit":"' + b"x" * 836 + b'"}'
+    assert len(raw) == 847
+    monkeypatch.setattr(gemini, "AUX_SHA", hashlib.sha256(raw).hexdigest())
+    path = "/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent?alt=sse"
+    if change == "hash":
+        raw = raw.replace(b"x", b"y")
+    elif change == "length":
+        raw += b" "
+    elif change == "query":
+        path += "&unknown=true"
+    elif change == "primary":
+        path = gemini.PREFIX + ":streamGenerateContent?alt=sse"
+    with provider() as server:
+        server.state = state_for(4)
+        request = urllib.request.Request(
+            server.url + path,
+            data=raw,
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": "other" if change == "auth" else "local-dummy",
+            },
+        )
+        if change is not None:
+            with pytest.raises(urllib.error.HTTPError):
+                urllib.request.urlopen(request)
+            assert not server.state.aux[4] and not server.state.main[4]
+        else:
+            assert urllib.request.urlopen(request).status == 200
+            assert server.state.aux[4] == 1 and not server.state.main[4]
+            with pytest.raises(urllib.error.HTTPError):
+                urllib.request.urlopen(request)
+            assert server.state.aux[4] == 1

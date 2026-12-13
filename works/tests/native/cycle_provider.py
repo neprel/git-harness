@@ -5,6 +5,7 @@ import threading
 from contextlib import contextmanager
 from urllib.parse import urlsplit
 
+from scripts.run_native import write_incomplete_report
 from tests.native.antigravity import protocol as gemini
 from tests.native.cycle_protocol import MODELS, TITLE_FORMAT, TITLE_PREFIX, USERS, State, text
 from tests.support.offline_provider import Handler, OfflineProvider, Step, strict_object
@@ -134,7 +135,7 @@ class CycleHandler(Handler):
                     raise ValueError
                 body = json.loads(raw, object_pairs_hook=strict_object)
                 self.server.requests.append((self.path, body))
-            if self.path == gemini.AUX + "?alt=sse":
+            if gemini.auxiliary_route(self.path):
                 reply = self.server.state.admit_gemini_title(raw)
             elif self.path in (
                 gemini.PREFIX + ":generateContent",
@@ -159,7 +160,7 @@ class CycleHandler(Handler):
 
 
 @contextmanager
-def provider():
+def provider(*, progress_report=None):
     # Five receiving Main + four known bounded optional titles. Initial Codex
     # source loads its controlled fixture without a fabricated discovery turn.
     server = OfflineProvider((), 4 * 1024**2, 9)
@@ -173,7 +174,11 @@ def provider():
         yield server
     finally:
         server.release.set()
+        write_incomplete_report(progress_report, "shared-cycle", "provider-shutdown")
         server.shutdown()
+        write_incomplete_report(progress_report, "shared-cycle", "provider-close")
         server.server_close()
+        write_incomplete_report(progress_report, "shared-cycle", "provider-join")
         thread.join()
         assert not thread.is_alive(), "cycle mock did not terminate"
+        write_incomplete_report(progress_report, "shared-cycle", "provider-closed")

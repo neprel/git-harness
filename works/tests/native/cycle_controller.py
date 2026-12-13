@@ -38,6 +38,7 @@ from git_harness.session import (
     registered_owner,
 )
 from git_harness.validation import duration
+from scripts.run_native import write_incomplete_report
 from tests.native.antigravity.oracle import consent as gemini_consent
 from tests.native.antigravity.oracle import input_equals
 from tests.native.antigravity.protocol import SELECTOR as GEMINI_SELECTOR
@@ -800,8 +801,28 @@ class Cycle:
             registration_present=(self.cwd / ".sessions/initialize.json").exists(),
         )
 
+    def progress(self, phase):
+        path = getattr(self, "progress_report", None)
+        if path is None:
+            return
+        counts = None
+        with suppress(AttributeError, KeyError, TypeError, ValueError):
+            counts = {
+                "phase_index": self.report["phases"][-1]["phase"]
+                if self.report["phases"]
+                else self.server.state.phase,
+                "completed_phases": sum(
+                    row.get("stage") == "closed" for row in self.report["phases"]
+                ),
+                "main_requests": sum(self.server.state.main),
+                "auxiliary_requests": sum(self.server.state.aux),
+                "provider_rejections": len(self.server.rejections),
+            }
+        write_incomplete_report(path, "shared-cycle", phase, counts=counts)
+
     def run(self):
         self.initialize_antigravity()
+        self.progress("source-seed")
         first_sid = seed_source(self.target, self.env, timeout=self.positive_timeout())
         assert not self.server.requests, "source fixture setup made a model request"
         for phase, name in enumerate(ORDER):
@@ -814,6 +835,7 @@ class Cycle:
                 "before_events": len(before.events),
             }
             self.report["phases"].append(row)
+            self.progress("phase-start")
             actions, seen, self.responses = [], {}, set()
             row["consent_actions"] = actions
             self.view = View(
@@ -832,6 +854,7 @@ class Cycle:
                 self.env,
                 self.cwd,
             )
+            self.progress("registration-wait")
             native = self.wait(
                 name,
                 actions,
@@ -844,6 +867,7 @@ class Cycle:
                 native_birth=native.owner.process.created_at,
                 stage="registered",
             )
+            self.progress("registered")
             if phase == 0:
                 assert native.session_id == first_sid
             mapping = self.store.snapshot().sessions[SourceIdentity(name, native.session_id).key]
@@ -854,7 +878,9 @@ class Cycle:
             assert mapping.boundary.last_event_id == before.events[-1].event_id
             self.server.state.begin(phase, native.session_id)
             if phase:
+                self.progress("input")
                 self.enter(name, actions, seen, USERS[phase])
+            self.progress("completion-wait")
             readback = self.wait(
                 name,
                 actions,
@@ -886,11 +912,14 @@ class Cycle:
                 consent_actions=actions,
                 stage="checkpointed",
             )
+            self.progress("checkpointed")
+            self.progress("normal-close")
             self.close_normally(name, actions, seen)
             row["foreground_exit"] = 0
             row["known_original_owner_gone"] = process_alive(native.owner.process) is False
             assert row["known_original_owner_gone"], "original Native owner did not end"
             row["stage"] = "closed"
+            self.progress("closed")
         assert self.server.state.main == [0, 1, 1, 1, 1, 1]
         assert len(self.store.snapshot().events) == 12
         assert self.report["phases"][-1]["sid"] != first_sid
@@ -909,6 +938,12 @@ def main():
         sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
     ) or (sys.platform == "darwin" and platform.machine() == "x86_64")
     assert "site-packages" in Path(git_harness.__file__).parts
+    progress_report = None
+    if "--progress-report" in sys.argv[4:]:
+        index = sys.argv.index("--progress-report", 4)
+        progress_report = Path(sys.argv[index + 1])
+        del sys.argv[index : index + 2]
+    write_incomplete_report(progress_report, "shared-cycle", "setup")
     assert len(sys.argv) in {4, 5}
     observe_startup = len(sys.argv) == 5
     assert not observe_startup or sys.argv[4] in {
@@ -922,9 +957,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(manifest_path.read_text())
     case = None
-    with provider() as server:
+    with provider(progress_report=progress_report) if progress_report else provider() as server:
         try:
             case = Cycle(root, out, manifest, server)
+            case.progress_report = progress_report
             if observe_startup and sys.argv[4] == "--observe-codex-completion":
                 case.observe_codex_completion()
             elif observe_startup and sys.argv[4] == "--observe-opencode-startup":
@@ -951,8 +987,12 @@ def main():
             cleanup_complete = False
             try:
                 if case is not None:
+                    if progress_report is not None:
+                        case.progress("cleanup-view")
                     if case.view is not None:
                         case.report["forced_cleanup"] = case.view.close()
+                    if progress_report is not None:
+                        case.progress("cleanup-export")
                     case.report.update(
                         main=server.state.main,
                         aux=server.state.aux,
@@ -974,6 +1014,7 @@ def main():
                     cleanup_complete = True
             finally:
                 export_diagnostics(case, out, cleanup_complete=cleanup_complete)
+                write_incomplete_report(progress_report, "shared-cycle", "controller-return")
 
 
 if __name__ == "__main__":
