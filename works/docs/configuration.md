@@ -26,7 +26,7 @@ Harness.configure for native integrations under `--config-dir` (default `.`).
 The adapter owns its native file paths, schema, Python-built hook dictionaries
 and package resources. The shared command has no native installation branches.
 OpenCode uses its configured native TUI registration/probe integration. Codex
-uses the owned embedded TUI. Claude and Pi setup is described
+uses its owned native backend and remote TUI. Claude and Pi setup is described
 below; see [Antigravity setup](antigravity.md) for its configured native commands.
 Each adapter requires its documented native interfaces, configured mode and normal trust.
 Portable/fake tests alone do not establish native compatibility.
@@ -34,9 +34,15 @@ Portable/fake tests alone do not establish native compatibility.
 `config --harness codex` selectively merges Python-generated SessionStart and
 SessionEnd commands into `.codex/hooks.json`. It preserves unrelated commands,
 group settings, file modes and native configuration. Enable the native hooks
-feature and grant normal project trust yourself. Hook registration is verified
+feature and grant normal native trust yourself. Where Codex asks to review new or
+changed hooks, use its normal Review hooks dialog or `/hooks` for the exact
+definitions. Config does not grant that trust. In an owned run, managed hooks
+acknowledge the verified foreground context without registering or cleaning up;
+Core retains its original startup/finalization receipt. Direct hook registration is verified
 for the explicit embedded TUI; a manual shell's CODEX_THREAD_ID alone
-is insufficient discovery. Direct native sessions require `git-harness stop`
+is insufficient discovery. After upgrading, rerun config to refresh the installed
+version/origin/resource binding, then launch normally; do not edit live registration
+or history to repair hooks. Direct native sessions require `git-harness stop`
 for trigger cleanup because SessionEnd does not carry an original Core receipt.
 
 Codex `run`, native queue and history require the actual backend/TUI and history

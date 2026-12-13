@@ -566,3 +566,137 @@ def test_start_callback_handoff_rechecks_previous_adapter(
         assert error.value.exit_code == (5 if previous_available is None else 6)
         assert target.path.read_bytes() == before
     assert len(calls) >= 1
+
+
+@pytest.fixture
+def owned_hook(workspace, monkeypatch):
+    import sys
+
+    from git_harness.invocation import COMMAND_MARKER
+    from git_harness.processes import ProcessIdentity
+
+    target = workspace.work / "selected.json"
+    environment = {**workspace.environment, bridge.REGISTRATION: str(target)}
+    for key, value in environment.items():
+        monkeypatch.setenv(key, value)
+    executable = workspace.work / "synthetic-native"
+    executable.write_text("not an executable; no Native invocation")
+    native = SimpleNamespace(ppid=lambda: 12346)
+    helper = object()
+    script = (
+        COMMAND_MARKER + "\nfrom git_harness.harnesses.codex.launch import main\n"
+        "raise SystemExit(main(sys.argv[4:]))\n"
+    )
+    helper_args = (
+        sys.executable,
+        "-I",
+        "-B",
+        "-c",
+        script,
+        "binding-already-checked",
+        "unused-origin",
+        "unused-digest",
+        str(target),
+        str(workspace.work),
+        "",
+    )
+    facts = [
+        ProcessIdentity(12345, 1.0),
+        os.getuid(),
+        executable,
+        (str(executable), "app-server", "--listen", "unix:///tmp/synthetic-control.sock"),
+        workspace.work,
+        environment,
+    ]
+    helper_facts = [
+        ProcessIdentity(12346, 2.0),
+        os.getuid(),
+        Path(sys.executable),
+        helper_args,
+        workspace.work,
+        environment,
+    ]
+    monkeypatch.setattr(bridge, "_parent", lambda: native)
+    monkeypatch.setattr(
+        bridge, "_snapshot", lambda process: tuple(facts if process is native else helper_facts)
+    )
+    monkeypatch.setattr(bridge.psutil, "Process", lambda pid: helper)
+    monkeypatch.setattr(bridge, "process_alive", lambda identity: True)
+    monkeypatch.setattr(
+        bridge, "register_start", lambda *args: pytest.fail("owned callback registered")
+    )
+    return SimpleNamespace(target=target, facts=facts, helper=helper_facts, environment=environment)
+
+
+@pytest.mark.parametrize("remote", [False, True])
+@pytest.mark.parametrize("event", ["SessionStart", "SessionEnd"])
+def test_owned_callbacks_acknowledge_without_reading_or_changing_current_state(
+    owned_hook, workspace, monkeypatch, capsys, remote, event
+):
+    import io
+
+    case = owned_hook
+    if remote:
+        case.facts[3] = (
+            str(case.facts[2]),
+            "--remote",
+            "unix:///tmp/synthetic-control.sock",
+            "resume",
+            "10000000-0000-4000-8000-000000000001",
+        )
+    # Arbitrary prior descriptor is not parsed to borrow an owner or callback receipt.
+    case.target.write_bytes(b"previous descriptor must remain untouched")
+    monkeypatch.setattr(
+        "git_harness.invocation.installed_invocation", lambda: pytest.fail("rehash")
+    )
+    payload = {
+        "hook_event_name": event,
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "cwd": str(workspace.work),
+    }
+    for _ in range(2):
+        monkeypatch.setattr(
+            bridge.sys, "stdin", io.TextIOWrapper(io.BytesIO(json.dumps(payload).encode()))
+        )
+        assert bridge.main() == 0
+    assert case.target.read_bytes() == b"previous descriptor must remain untouched"
+    assert not list(workspace.work.rglob("diagnostics.log"))
+    assert capsys.readouterr() == ("", "")
+
+
+@pytest.mark.parametrize(
+    "change", ["native-argv", "helper-dispatch", "helper-target", "home", "birth", "payload-cwd"]
+)
+def test_owned_callback_unrecognized_context_still_refuses(
+    owned_hook, workspace, monkeypatch, capsys, change
+):
+    import io
+
+    case = owned_hook
+    payload = {
+        "hook_event_name": "SessionStart",
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "cwd": str(workspace.work),
+    }
+    if change == "native-argv":
+        case.facts[3] += ("unknown",)
+    elif change == "helper-dispatch":
+        case.helper[3] = (*case.helper[3][:4], "unrelated Python", *case.helper[3][5:])
+    elif change == "helper-target":
+        case.helper[3] = (
+            *case.helper[3][:-3],
+            str(workspace.work / "other.json"),
+            *case.helper[3][-2:],
+        )
+    elif change == "home":
+        case.helper[5] = {**case.environment, "CODEX_HOME": str(workspace.work / "other-home")}
+    elif change == "birth":
+        monkeypatch.setattr(bridge, "process_alive", lambda identity: None)
+    else:
+        payload["cwd"] = "relative"
+    monkeypatch.setattr(
+        bridge.sys, "stdin", io.TextIOWrapper(io.BytesIO(json.dumps(payload).encode()))
+    )
+    assert bridge.main() == 5
+    assert not case.target.exists()
+    assert capsys.readouterr().out == ""

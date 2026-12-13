@@ -69,7 +69,9 @@ def configure(request):
         (ConfigurationChange(edit.path, edit.action, "Codex native hooks"),),
         (
             "Native hooks require the native hooks feature and normal project trust.",
-            "Hooks require the configured owned embedded TUI and its actual process identity.",
+            "Owned-run hooks acknowledge the verified foreground context; Core owns its lifecycle.",
+            "Direct hook registration requires the explicit embedded TUI "
+            "and actual process identity.",
             "Direct native sessions require git-harness stop for trigger cleanup.",
             "Owned run, native queue and history require their actual native contracts.",
         ),

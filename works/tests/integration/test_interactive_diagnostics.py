@@ -19,7 +19,10 @@ pytestmark = pytest.mark.integration
 SID = "10000000-0000-4000-8000-000000000001"
 
 
-def test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty(tmp_path):
+@pytest.mark.parametrize("harness", ["claude", "codex"])
+def test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty(
+    tmp_path, harness
+):
     helper = r"""
 import os,subprocess,sys
 from pathlib import Path
@@ -36,6 +39,18 @@ def supervise(*args,**kwargs):
 launch.supervisor.supervise=supervise
 raise SystemExit(launch.main([target,cwd,str(Path(sys.executable).resolve()),sid,"new"]))
 """
+    if harness == "codex":
+        helper = helper.replace("harnesses.claude", "harnesses.codex")
+        helper = helper.replace("launch.REGISTRATION", "launch.registration.REGISTRATION")
+        helper = helper.replace("launch.supervisor.supervise=supervise", "launch.run=supervise")
+        helper = helper.replace(
+            '[target,cwd,str(Path(sys.executable).resolve()),sid,"new"]', "[target,cwd,sid]"
+        )
+        helper = helper.replace(
+            'print("HELPER_PY_WARNING",file=sys.stderr)',
+            "from git_harness.harnesses.codex.history import _warn_fields; "
+            '_warn_fields({"HELPER_PY_WARNING":True},set())',
+        )
     core = r"""
 import os,subprocess,sys
 from git_harness.cli import main
@@ -80,7 +95,13 @@ raise SystemExit(main(["run","--target",project,"--harness","claude"]))
         assert result.returncode == 0, terminal.decode(errors="replace")
         assert result.stdout == b""
         path = tmp_path / "selected/.worker.json.runtime/diagnostics.log"
-        assert path.read_text() == "CORE_PY_WARNING\nHELPER_PY_WARNING\n"
+        if harness == "claude":
+            assert path.read_text() == "CORE_PY_WARNING\nHELPER_PY_WARNING\n"
+        else:
+            assert (
+                path.read_text() == "CORE_PY_WARNING\n"
+                "warning: Codex read_history: additional native field 'HELPER_PY_WARNING'\n"
+            )
         assert (
             b"CORE_DIRECT_FD2" in terminal
             and b"HELPER_DIRECT_FD2" in terminal

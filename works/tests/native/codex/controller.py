@@ -357,7 +357,12 @@ class View:
             self.transcript.extend(chunk)
             if b"\x1b[6n" in chunk:
                 os.write(self.master, b"\x1b[1;1R")
-            if b"Trust all and continue" in self.transcript and self.trust_seen is None:
+            plain = re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", self.transcript)
+            compact = re.sub(rb"\s+", b"", plain)
+            if b"Trustallandcontinue" in compact and self.trust_seen is None:
+                if b"hooksareneworchanged" in compact:
+                    assert b"4hooksareneworchanged" in compact, "unexpected startup hook inventory"
+                    self.state["normal_fixture_startup_hook_consent"] = True
                 self.trust_seen = now
         if self.status is None:
             waited, value = os.waitpid(self.pid, os.WNOHANG)
@@ -377,6 +382,46 @@ class View:
             if predicate():
                 return
             assert self.status is None, "Core run exited while active"
+
+    def review_fixture_hooks(self):
+        """Use the normal native browser for only this fixture's four commands."""
+        before = http_count()
+        mark = 0
+
+        def output():
+            raw = self.transcript[mark:]
+            raw = re.sub(rb"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", b"", raw)
+            return re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", raw)
+
+        self.wait(lambda: b"?forshortcuts" in re.sub(rb"\s+", b"", output()))
+        mark = len(self.transcript)
+        os.write(self.master, b"/hooks")
+        self.wait(lambda: b"/hooks" in output())
+        os.write(self.master, b"\r")
+
+        def hooks_browser():
+            compact = re.sub(rb"\s+", b"", output()).lower()
+            assert b"failedtoparsehooksconfig" not in compact, "Native rejected fixture hooks"
+            return b"lifecyclehooksfromconfigandenabledplugins." in compact and (
+                b"trustall" in compact or b"details" in compact
+            )
+
+        self.wait(hooks_browser)
+        compact = re.sub(rb"\s+", b"", output()).lower()
+        if b"trustall" in compact:
+            assert b"4hooksneedreview" in compact, "unexpected fixture hook inventory"
+            mark = len(self.transcript)
+            os.write(self.master, b"t")
+            self.wait(lambda: b"details" in output())
+        else:
+            assert b"sessionstart22" in compact and b"sessionend22" in compact, (
+                "fixture hooks are not all active"
+            )
+        mark = len(self.transcript)
+        os.write(self.master, b"\x1b")
+        self.wait(lambda: b"?forshortcuts" in re.sub(rb"\s+", b"", output()))
+        assert http_count() == before, "hook review made a model request"
+        self.state["normal_fixture_hooks_reviewed"] = True
 
     def probe(self):
         return ADAPTER.probe(ProbeRequest(self.native, remaining()))
@@ -438,6 +483,15 @@ class View:
         }
         assert self.state["quit_echo_observed"] and self.state["quit_enter_sent"]
         assert self.state["exit"] == expected, self.state
+        hook_output = re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", self.transcript).lower()
+        assert not any(
+            marker in hook_output
+            for marker in (
+                b"hook failed",
+                b"hook exited with code",
+                b"codex hook registration refused",
+            )
+        ), "configured managed hook failed"
         assert process_alive(self.owner.process) is False and process_alive(self.tui) is False
         timer_alive = process_alive(self.timer) if self.timer is not None else False
         if timer_alive is not False:
@@ -676,10 +730,14 @@ try:
     assert not any(t.path.exists() for t in (target_a, target_b, target_c))
     checkpoint(OUT, "controller", "view_new_a")
     a = View(target_a, "new-a")
+    a.review_fixture_hooks()
     a.timer_start()
     cli("check", "--target", str(target_a.path), "--json")
     a.message("TASK011_CORE_IDLE")
     a.wait(lambda: completed(a, ["TASK011_CORE_IDLE"]))
+    hooks = json.loads((OUT / "executed-hooks.json").read_text())
+    assert hooks.get("completed_hook_events", {}).get("SessionStart") == 0
+    report["configured_start_hook_zero_after_first_turn"] = True
     a.message("TASK011_CORE_BUSY")
 
     def busy_observed():

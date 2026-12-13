@@ -1091,3 +1091,63 @@ def test_native_guard_removal_during_normal_exit_is_not_cleanup_failure(removed)
                 captured.physical.unlink()
             launch._cleanup_endpoint(root, alias, captured)
             assert not root.exists() and not captured.physical.exists()
+
+
+def test_validated_helper_diagnostic_open_failure_precedes_native(workspace, monkeypatch, capsys):
+    selected = workspace.work / "selected.json"
+    target = Target(selected, workspace.work)
+    path = target.runtime_directory / "diagnostics.log"
+    path.mkdir(parents=True)
+    monkeypatch.setenv(registration.REGISTRATION, str(selected))
+    monkeypatch.setattr(launch, "run", lambda *args: pytest.fail("Native spawn"))
+    assert launch.main([str(selected), str(workspace.work), ""]) == 1
+    assert str(path) in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("count", [4, 3])
+def test_existing_native_fixture_consent_handles_ansi_without_trusting_unknown_inventory(count):
+    import ast
+    import re
+
+    source = Path(__file__).parents[1] / "native/codex/controller.py"
+    tree = ast.parse(source.read_text())
+    view = next(
+        node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "View"
+    )
+    pump = next(
+        node for node in view.body if isinstance(node, ast.FunctionDef) and node.name == "pump"
+    )
+    chunk = str(count).encode() + b" hooks are new or changed. 2.Trust\x1b[5Call\x1b[1Candcontinue"
+    chunks = [chunk, b"", b""]
+    times = iter([0.0, 0.3, 0.6])
+    writes = []
+    namespace = {
+        "ProcessIdentity": ProcessIdentity,
+        "re": re,
+        "errno": __import__("errno"),
+        "time": SimpleNamespace(monotonic=lambda: next(times)),
+        "select": SimpleNamespace(select=lambda *a: ([1], [], [])),
+        "os": SimpleNamespace(
+            read=lambda *a: chunks.pop(0), write=lambda fd, value: writes.append(value)
+        ),
+    }
+    exec(compile(ast.Module(body=[pump], type_ignores=[]), str(source), "exec"), namespace)
+    state = SimpleNamespace(
+        proof=None,
+        master=1,
+        transcript=bytearray(),
+        status=0,
+        trust_seen=None,
+        trust_selected=None,
+        trust_confirmed=False,
+        state={},
+    )
+    if count != 4:
+        with pytest.raises(AssertionError, match="inventory"):
+            namespace["pump"](state)
+        assert not writes
+    else:
+        for _ in range(3):
+            namespace["pump"](state)
+        assert writes == [b"2", b"\r"]
+        assert state.state["normal_fixture_startup_hook_consent"] is True

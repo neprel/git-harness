@@ -15,6 +15,7 @@ import psutil
 
 from ...defaults import DEFAULTS, Environment
 from ...errors import ExitCode, GitHarnessError
+from ...invocation import COMMAND_MARKER
 from ...processes import ProcessIdentity
 from ...session import NativeSession, RuntimeOwner, Target, process_alive, register, resolve_target
 from ...validation import duration
@@ -286,6 +287,83 @@ def end():
     return int(ExitCode.UNCERTAIN)
 
 
+def _owned_callback(payload):
+    """Acknowledge our existing foreground children; grant no callback authority."""
+    if payload.get("hook_event_name") not in ("SessionStart", "SessionEnd"):
+        return False
+    selected = os.environ.get(REGISTRATION)
+    if selected is None:
+        return False
+    parent = _parent()
+    facts = _snapshot(parent)
+    identity, uid, binary, arguments, cwd, environment = facts
+    if len(arguments) < 2 or arguments[1] not in {"app-server", "--remote"}:
+        return False
+    if len(arguments) == 4 and arguments[1:3] == ("app-server", "--listen"):
+        endpoint = arguments[3]
+    elif len(arguments) in {3, 5} and arguments[1] == "--remote":
+        endpoint = arguments[2]
+        if len(arguments) == 5 and (
+            arguments[3] != "resume" or session_id(arguments[4]) != arguments[4]
+        ):
+            raise uncertain()
+    else:
+        raise uncertain()
+    target = selected_file(selected)
+    if (
+        not _supported_platform()
+        or uid != os.getuid()
+        or process_alive(identity) is not True
+        or not endpoint.startswith("unix://")
+        or not Path(endpoint[7:]).is_absolute()
+        or not entry_matches(binary, arguments, cwd, environment)
+    ):
+        raise uncertain()
+    if payload["hook_event_name"] == "SessionStart":
+        session_id(payload.get("session_id"))
+        if (
+            not isinstance(payload.get("cwd"), str)
+            or not Path(payload["cwd"]).is_absolute()
+            or Path(payload["cwd"]).resolve() != cwd
+        ):
+            raise uncertain()
+    helper = psutil.Process(parent.ppid())
+    helper_facts = _snapshot(helper)
+    helper_identity, helper_uid, helper_binary, argv, helper_cwd, helper_environment = helper_facts
+    dispatch = (
+        "from git_harness.harnesses.codex.launch import main\n"
+        "raise SystemExit(main(sys.argv[4:]))\n"
+    )
+    if (
+        helper_uid != uid
+        or process_alive(helper_identity) is not True
+        or len(argv) != 11
+        or argv[1:4] != ("-I", "-B", "-c")
+        or not argv[4].startswith(COMMAND_MARKER + "\n")
+        or not argv[4].endswith(dispatch)
+        or argv[-3:-1] != (str(target), str(cwd))
+        or not entry_matches(helper_binary, argv, helper_cwd, helper_environment)
+    ):
+        raise uncertain()
+    if argv[-1]:
+        session_id(argv[-1])
+    home = native_home(environment)
+    if any(
+        values.get(REGISTRATION) != selected or native_home(values) != home
+        for values in (os.environ, environment, helper_environment)
+    ):
+        raise uncertain()
+    if (
+        _snapshot(parent) != facts
+        or _snapshot(helper) != helper_facts
+        or parent.ppid() != helper_identity.pid
+        or process_alive(identity) is not True
+        or process_alive(helper_identity) is not True
+    ):
+        raise uncertain()
+    return True
+
+
 def main():
     """Installed private hook entry. No stdout, user text or native client launches."""
     try:
@@ -295,10 +373,12 @@ def main():
         payload = _json(raw)
         if not isinstance(payload, dict):
             raise uncertain()
+        if _owned_callback(payload):
+            return 0
         if payload.get("hook_event_name") == "SessionEnd":
             return end()
         register_start(DiscoverRequest(Path.cwd(), dict(os.environ), hook_payload=payload))
-    except (GitHarnessError, OSError, ValueError, RuntimeError) as error:
+    except (GitHarnessError, OSError, ValueError, RuntimeError, psutil.Error) as error:
         # Do not print exceptions from JSON/filesystem/native payload parsing.
         print("git-harness: Codex hook registration refused", file=sys.stderr)
         return int(error.exit_code) if isinstance(error, GitHarnessError) else 5

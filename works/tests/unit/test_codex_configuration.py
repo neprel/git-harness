@@ -90,24 +90,28 @@ def test_unverified_invocation_is_refused(workspace):
         hook_edit(replace(request(workspace), executable=("git-harness",)))
 
 
-def test_real_cold_installed_hook_quoting_and_end_refusal(workspace):
+@pytest.mark.parametrize("event", ["SessionStart", "SessionEnd"])
+def test_real_cold_installed_hook_quoting_and_direct_refusal(workspace, event):
     req = request(workspace)
     data = json.loads(hook_edit(req).after)
-    for event, expected in (("SessionStart", 15), ("SessionEnd", 3)):
-        timeout = data["hooks"][event][0]["hooks"][0]["timeout"]
+    for hook_event, expected in (("SessionStart", 15), ("SessionEnd", 3)):
+        timeout = data["hooks"][hook_event][0]["hooks"][0]["timeout"]
         assert type(timeout) is int and timeout == expected
-    command = data["hooks"]["SessionEnd"][0]["hooks"][0]["command"]
+    command = data["hooks"][event][0]["hooks"][0]["command"]
     result = subprocess.run(
         ["/bin/sh", "-c", command],
-        input=b'{"hook_event_name":"SessionEnd"}',
+        input=json.dumps({"hook_event_name": event}).encode(),
         cwd=workspace.work,
         capture_output=True,
         env=workspace.environment,
     )
     assert result.returncode == 5, result.stderr
     assert result.stdout == b""
-    assert b"history sync refused" in result.stderr
-    assert b"trigger stop refused" in result.stderr
+    if event == "SessionEnd":
+        assert b"history sync refused" in result.stderr
+        assert b"trigger stop refused" in result.stderr
+    else:
+        assert b"hook registration refused" in result.stderr
     assert not (workspace.work / ".harness").exists()
 
 

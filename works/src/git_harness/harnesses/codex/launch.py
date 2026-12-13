@@ -19,6 +19,7 @@ import psutil
 
 from ...activation import Budget
 from ...defaults import DEFAULTS
+from ...diagnostics import DiagnosticFileError, run_with_diagnostics
 from ...errors import ExitCode, GitHarnessError
 from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...invocation import GUARD, installed_invocation
@@ -372,13 +373,15 @@ def main(arguments=None):
         from .. import HARNESSES
         from .runtime import OwnedAdapter
 
-        return run(
-            Target(path, cwd),
-            cwd,
-            dict(os.environ),
-            session_id(requested) if requested else None,
-            {**HARNESSES, "codex": OwnedAdapter()},
+        sid = session_id(requested) if requested else None
+        target = Target(path, cwd)
+        return run_with_diagnostics(
+            target,
+            lambda: run(target, cwd, dict(os.environ), sid, {**HARNESSES, "codex": OwnedAdapter()}),
         )
+    except DiagnosticFileError as error:
+        print(f"{error.code}: {error}", file=sys.stderr)
+        return int(ExitCode.FAILURE)
     except KeyboardInterrupt:
         return 130
     except _Termination:
