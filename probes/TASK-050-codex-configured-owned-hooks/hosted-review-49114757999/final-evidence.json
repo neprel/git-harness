@@ -1,0 +1,633 @@
+{
+  "run_id": 49114757999,
+  "attempt": 1,
+  "head": "c97a82e17d5416bfa54924b44d4dcbd34eb1da8a",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "jobs": [
+    {
+      "id": 151082391914,
+      "name": "Native macOS all five and one shared cycle",
+      "conclusion": "failure"
+    },
+    {
+      "id": 151082392071,
+      "name": "Portable macos-15-intel Python 3.13",
+      "conclusion": "success"
+    },
+    {
+      "id": 151082392084,
+      "name": "Portable ubuntu-latest Python 3.11",
+      "conclusion": "success"
+    },
+    {
+      "id": 151082392103,
+      "name": "Portable ubuntu-latest Python 3.12",
+      "conclusion": "success"
+    },
+    {
+      "id": 151082392137,
+      "name": "Native versions opencode",
+      "conclusion": "success"
+    },
+    {
+      "id": 151082392150,
+      "name": "Native Linux all five and one shared cycle",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 151082392189,
+      "name": "Native versions pi",
+      "conclusion": "success"
+    },
+    {
+      "id": 151082392234,
+      "name": "Portable macos-15-intel Python 3.11",
+      "conclusion": "success"
+    },
+    {
+      "id": 151082392237,
+      "name": "Portable macos-15-intel Python 3.12",
+      "conclusion": "success"
+    },
+    {
+      "id": 151082392247,
+      "name": "Native versions claude",
+      "conclusion": "success"
+    },
+    {
+      "id": 151082392248,
+      "name": "Workflow lint",
+      "conclusion": "success"
+    },
+    {
+      "id": 151082392259,
+      "name": "Native versions codex",
+      "conclusion": "success"
+    },
+    {
+      "id": 151082392312,
+      "name": "Portable ubuntu-latest Python 3.13",
+      "conclusion": "success"
+    }
+  ],
+  "bundles": 11,
+  "reports": [
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json",
+      "sha256": "685a1d38e0cb627e9ae8c5294449ee77d4e66f081f96515efc47091f9a6fecc1",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "antigravity",
+      "suite": "acceptance",
+      "platform": "darwin"
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json",
+      "sha256": "34f2d90e47fd3a70e601c1c17e349546febc287af6bc7c5c6197650ce2cca55c",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "claude",
+      "suite": "acceptance",
+      "platform": "darwin"
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json",
+      "sha256": "a2ee98c63358ca0dcc4ad2d517e87b9018f9606083d8cd46bfb7fbbbdff450f3",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "client": "codex",
+      "suite": "acceptance",
+      "platform": "darwin"
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-cycle.json",
+      "sha256": "85230c1d541e0ce95765ea4f8ffe78b2ab13cb39e31f1dbad2ec5ea2eb694dcb",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "cycle",
+      "platform": "darwin"
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json",
+      "sha256": "b1e03db95dccc61ab03cb9273520520de3115ef94b3224ef54ba3e1bb2dfd9ea",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "opencode",
+      "suite": "acceptance",
+      "platform": "darwin"
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-pi.json",
+      "sha256": "d0ada10aa4cff8a823bfc91736c715dcaa97375d19fe3caefe214b907bce3f2d",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "pi",
+      "suite": "acceptance",
+      "platform": "darwin"
+    },
+    {
+      "path": "artifacts/native-claude-1/native-foundation.json",
+      "sha256": "8a0331304d054fe801713398fa8dccfe47a7ca500d2238328a3d2d7529768e8a",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "claude",
+      "suite": "foundation",
+      "platform": "linux"
+    },
+    {
+      "path": "artifacts/native-codex-1/native-foundation.json",
+      "sha256": "6a06799ad68de50bd7d67de3647d5d0a737e898130dd1bdbdc241852cf58dca0",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "foundation",
+      "platform": "linux"
+    },
+    {
+      "path": "artifacts/native-opencode-1/native-foundation.json",
+      "sha256": "881274db179643125a58bd83e14c8c047ae7cd3e7ee997e4402a0b10287710c3",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "opencode",
+      "suite": "foundation",
+      "platform": "linux"
+    },
+    {
+      "path": "artifacts/native-pi-1/native-foundation.json",
+      "sha256": "948fc87d0d5eed1dc9d1d0327d92a90c7621f9622f3cdb078d38c07c686f14a4",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "pi",
+      "suite": "foundation",
+      "platform": "linux"
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+      "sha256": "d031a6d2a0591976c2856f62cd85259510bf50338e3b6bfdc7a3e37c96c484c4",
+      "tests": 5601,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.72670375521558
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+      "sha256": "d031a6d2a0591976c2856f62cd85259510bf50338e3b6bfdc7a3e37c96c484c4",
+      "tests": 5601,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.72670375521558
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+      "sha256": "7522d63fb6c3010b1212673743b7232d4826dd90dec16730786076d28f09dafd",
+      "tests": 5601,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.74408901251739
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+      "sha256": "1977dcc8e3eb8cb252961ba68df8a42dc7a61d1d52e4035cdcf5fddc2e85f9b6",
+      "tests": 5589,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.76147426981919
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+      "sha256": "1977dcc8e3eb8cb252961ba68df8a42dc7a61d1d52e4035cdcf5fddc2e85f9b6",
+      "tests": 5589,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.76147426981919
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+      "sha256": "5f6226e01a162d740ad63983cbf458e8a8f2b61f0f070fbbf4ab4004da5f856e",
+      "tests": 5589,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.778859527121
+    }
+  ],
+  "aggregate": {
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cycles": [
+    {
+      "platform": "darwin",
+      "status": "captured",
+      "bytes": 30789,
+      "sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+      "text_bytes": 30789,
+      "text_sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+      "redacted": false,
+      "lines": 431,
+      "distinct_lines": 101,
+      "unexpected_error_or_escape_lines": [],
+      "log": "darwin-cycle-diagnostics.log"
+    }
+  ],
+  "provenance": [
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json",
+      "pin": {
+        "version": "1.5.30",
+        "sha256": "2dcd2bae87fdf081ae931fcce9069fce545aad230b2be0ba1cc8cd62ba5bfdea",
+        "archive_sha256": "3551bf334a3f408a5bf1a208b63968e2fa5e61843d4e55d3e8180c19cc02dcb5",
+        "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.30/agy_cli_mac_x64.tar.gz",
+        "release_tag": "1.5.30",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "same_previous_released_ci48503772943": false,
+      "differences": {
+        "pin": {
+          "prior": {
+            "version": "1.5.28",
+            "sha256": "e33aad2c7e6f1894f8cbddd3966990f06aa8a4882ac1ffa4d42908de62f8de95",
+            "archive_sha256": "ef2d68f91b503eef46546019098a23e657caf8156b714ae30d49d30b055a9271",
+            "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.28/agy_cli_mac_x64.tar.gz",
+            "release_tag": "1.5.28",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          },
+          "current": {
+            "version": "1.5.30",
+            "sha256": "2dcd2bae87fdf081ae931fcce9069fce545aad230b2be0ba1cc8cd62ba5bfdea",
+            "archive_sha256": "3551bf334a3f408a5bf1a208b63968e2fa5e61843d4e55d3e8180c19cc02dcb5",
+            "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.30/agy_cli_mac_x64.tar.gz",
+            "release_tag": "1.5.30",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        }
+      }
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json",
+      "pin": {
+        "version": "2.1.346",
+        "sha256": "f82a20200d901a49b42fcfba618eabcce33c6f51858f96220ab3c6634bc63fba",
+        "lock_sha256": "d1ccfd7810dee7f14366716c6f01f5e64d2b1764f70addc0f418b3746d7b786c",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "same_previous_released_ci48503772943": false,
+      "differences": {
+        "pin": {
+          "prior": {
+            "version": "2.1.337",
+            "sha256": "c42fbaf51be2563b983cc7ec7926688fa1dc994857c1c550220b0099fcdf4d8f",
+            "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+            "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+            "package": "@anthropic-ai/claude-code",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          },
+          "current": {
+            "version": "2.1.346",
+            "sha256": "f82a20200d901a49b42fcfba618eabcce33c6f51858f96220ab3c6634bc63fba",
+            "lock_sha256": "d1ccfd7810dee7f14366716c6f01f5e64d2b1764f70addc0f418b3746d7b786c",
+            "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+            "package": "@anthropic-ai/claude-code",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        }
+      }
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json",
+      "pin": {
+        "version": "0.177.4",
+        "sha256": "bad17514757c689e7cec0f0a62af85b6e7fc19890e3f2b6c12a0cebe8b9c91d2",
+        "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "same_previous_released_ci48503772943": false,
+      "differences": {
+        "pin": {
+          "prior": {
+            "version": "0.175.0",
+            "sha256": "0202833d13666f3e40948691576b02e98776e34173fff1bb48fcc104c5aa06b7",
+            "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+            "source": "https://registry.npmjs.org/@openai/codex",
+            "package": "@openai/codex",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          },
+          "current": {
+            "version": "0.177.4",
+            "sha256": "bad17514757c689e7cec0f0a62af85b6e7fc19890e3f2b6c12a0cebe8b9c91d2",
+            "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881",
+            "source": "https://registry.npmjs.org/@openai/codex",
+            "package": "@openai/codex",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        }
+      }
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-cycle.json",
+      "pin": {
+        "version": "0.177.4",
+        "sha256": "bad17514757c689e7cec0f0a62af85b6e7fc19890e3f2b6c12a0cebe8b9c91d2",
+        "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "same_previous_released_ci48503772943": false,
+      "differences": {
+        "pin": {
+          "prior": {
+            "version": "0.175.0",
+            "sha256": "0202833d13666f3e40948691576b02e98776e34173fff1bb48fcc104c5aa06b7",
+            "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+            "source": "https://registry.npmjs.org/@openai/codex",
+            "package": "@openai/codex",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          },
+          "current": {
+            "version": "0.177.4",
+            "sha256": "bad17514757c689e7cec0f0a62af85b6e7fc19890e3f2b6c12a0cebe8b9c91d2",
+            "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881",
+            "source": "https://registry.npmjs.org/@openai/codex",
+            "package": "@openai/codex",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        }
+      }
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json",
+      "pin": {
+        "version": "2.5.1",
+        "sha256": "2597d42cb7b5397ffa2616a1ddc169574b187d5bdc4aa8319d8f257ff3afb4d8",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "package": "@opencode/cli",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "same_previous_released_ci48503772943": true,
+      "differences": {}
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-pi.json",
+      "pin": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "3d2f6a05a9a5b249335df7bb61af82567021958bea8f64b5a5b1c7f0d272ef0a",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "same_previous_released_ci48503772943": false,
+      "differences": {
+        "pin": {
+          "prior": {
+            "version": "1.9.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "4562a5a231c113e5469891e39084f148b0019e652da670c4be9a05a2f09566b2",
+            "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+            "package": "@earendil-works/pi-coding-agent",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          },
+          "current": {
+            "version": "1.10.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "3d2f6a05a9a5b249335df7bb61af82567021958bea8f64b5a5b1c7f0d272ef0a",
+            "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+            "package": "@earendil-works/pi-coding-agent",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-claude-1/native-foundation.json",
+      "pin": {
+        "version": "2.1.346",
+        "sha256": "b76dfbed1b73751a5485bb8d44ea15325854909ac82010a77143b6210c220d06",
+        "lock_sha256": "d1ccfd7810dee7f14366716c6f01f5e64d2b1764f70addc0f418b3746d7b786c",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+        "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+      },
+      "same_previous_released_ci48503772943": false,
+      "differences": {
+        "pin": {
+          "prior": {
+            "version": "2.1.337",
+            "sha256": "e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282",
+            "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+            "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+            "package": "@anthropic-ai/claude-code",
+            "platform": "linux",
+            "architecture": "x86_64"
+          },
+          "current": {
+            "version": "2.1.346",
+            "sha256": "b76dfbed1b73751a5485bb8d44ea15325854909ac82010a77143b6210c220d06",
+            "lock_sha256": "d1ccfd7810dee7f14366716c6f01f5e64d2b1764f70addc0f418b3746d7b786c",
+            "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+            "package": "@anthropic-ai/claude-code",
+            "platform": "linux",
+            "architecture": "x86_64"
+          }
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-codex-1/native-foundation.json",
+      "pin": {
+        "version": "0.177.4",
+        "sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+        "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+        "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+      },
+      "same_previous_released_ci48503772943": false,
+      "differences": {
+        "pin": {
+          "prior": {
+            "version": "0.175.0",
+            "sha256": "fa832e9d70ff4dd36ae29ac1fa3bfa58f37d4a54e5c0ebfa7b05829bdadf28b0",
+            "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+            "source": "https://registry.npmjs.org/@openai/codex",
+            "package": "@openai/codex",
+            "platform": "linux",
+            "architecture": "x86_64"
+          },
+          "current": {
+            "version": "0.177.4",
+            "sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+            "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881",
+            "source": "https://registry.npmjs.org/@openai/codex",
+            "package": "@openai/codex",
+            "platform": "linux",
+            "architecture": "x86_64"
+          }
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-opencode-1/native-foundation.json",
+      "pin": {
+        "version": "2.5.1",
+        "sha256": "68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "package": "@opencode/cli",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+        "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+      },
+      "same_previous_released_ci48503772943": true,
+      "differences": {}
+    },
+    {
+      "path": "artifacts/native-pi-1/native-foundation.json",
+      "pin": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "3d2f6a05a9a5b249335df7bb61af82567021958bea8f64b5a5b1c7f0d272ef0a",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+        "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+      },
+      "same_previous_released_ci48503772943": false,
+      "differences": {
+        "pin": {
+          "prior": {
+            "version": "1.9.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "4562a5a231c113e5469891e39084f148b0019e652da670c4be9a05a2f09566b2",
+            "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+            "package": "@earendil-works/pi-coding-agent",
+            "platform": "linux",
+            "architecture": "x86_64"
+          },
+          "current": {
+            "version": "1.10.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "3d2f6a05a9a5b249335df7bb61af82567021958bea8f64b5a5b1c7f0d272ef0a",
+            "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+            "package": "@earendil-works/pi-coding-agent",
+            "platform": "linux",
+            "architecture": "x86_64"
+          }
+        }
+      }
+    }
+  ],
+  "active_watchers": 0,
+  "scope": "one exact release-head CI; no new three-run repeat requested"
+}

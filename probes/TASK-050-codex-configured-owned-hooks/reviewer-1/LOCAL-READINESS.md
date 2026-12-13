@@ -38,3 +38,6 @@ Only three exact1.0.3 version lines changed from R1; prior11 functional files un
 ## Narrow diagnostic local readiness — PASS25f05cc9
 
 Exact3 test-only diagnostic delta inspected; all440/source437 unchanged/runtime112/sharedschema boundaries and original74 XML/safe10+prior23/7/11/76 hashes independently verified. Receipts rethrow original errors and retain assertions; fixed marker/seen/code values use existing failure_observation/record_failure, original rejection unchanged, no privacy data exported. [Narrow review](DIAGNOSTIC-LOCAL-READINESS.md), [verification](diagnostic-local-verification.json). This is diagnostic readiness ONLY; actual hosted10P2F1cancel remains BLOCKED, no newNative/test/CI/source/owner action or formal acceptance.
+
+
+2026-12-13 reviewer/1 subsequent observer/precondition scope: LOCAL READINESS PASS at440159eb826, basec97. Exact4 test-only delta and evidence independently verified; no concrete findings. See [scoped review](OBSERVER-LOCAL-READINESS.md) and [verification](observer-local-verification.json). Historical Mac cause UNKNOWN; prior hosted packets remain blocked. WORK/no formal acceptance. Earlier R1 finding/resolution and later scoped reviews remain intact.

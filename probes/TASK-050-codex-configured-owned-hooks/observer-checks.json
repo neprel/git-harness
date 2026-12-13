@@ -1,0 +1,70 @@
+{
+  "source_manifest": "159eb826460bf1660496f276a272d313cf310b9b251f2252d1927b43951697cb",
+  "base_commit": "c97a82e17d5416bfa54924b44d4dcbd34eb1da8a",
+  "unit": {
+    "passed": 91,
+    "existing_Agy_cases": 8,
+    "Codex_progress_cases": 83,
+    "pytest_seconds": 0.79,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "xml": "observer-unit.xml"
+  },
+  "ruff_check_exit": 0,
+  "ruff_format_check_exit": 0,
+  "git_diff_check_exit": 0,
+  "Native_collection": {
+    "cases": 18,
+    "exit": 0
+  },
+  "actual_Native": {
+    "suite_runs": 1,
+    "passed": 1,
+    "pytest_seconds": 33.81,
+    "report": "observer-native-once/reports/native-acceptance-codex.json",
+    "provenance": "observer-native-once/provenance.json"
+  },
+  "files_frozen": 440,
+  "changed_paths": [
+    "works/tests/native/codex/capsule.py",
+    "works/tests/native/codex/controller.py",
+    "works/tests/unit/test_antigravity_native.py",
+    "works/tests/unit/test_codex_progress.py"
+  ],
+  "runtime_product_unchanged": true,
+  "index_empty": true,
+  "root_license_preserved": true,
+  "release_workflow_preserved": true,
+  "preserved_prior_packets": {
+    "evidence-hashes.json": {
+      "sha256": "c44cfd4a4ccb86b6f4c54c5f284de7f94ba85c47732829683049db77882e6828",
+      "entries_verified": 23
+    },
+    "R1-evidence-hashes.json": {
+      "sha256": "f30c4763fd7942d94a9a9a32cf2f15006c1c9cd99ad1c76b830b97a4056ea9f2",
+      "entries_verified": 7
+    },
+    "version-evidence-hashes.json": {
+      "sha256": "7a016c9fbe5ae03a018a4f58e8a5625eebe226e66e9d868849a658a780707765",
+      "entries_verified": 11
+    },
+    "diagnostic-evidence-hashes.json": {
+      "sha256": "a46d5287b918938eae135eeab81e739884e6e7dae2971ff19e82006cd6db30e6",
+      "entries_verified": 10
+    },
+    "hosted-review-49102194621/evidence-hashes.json": {
+      "sha256": "d935213802789677444f86063626d626666dde423cd98f82350b1281a2cbd11d",
+      "entries_verified": 76
+    },
+    "hosted-review-49114757999/evidence-hashes.json": {
+      "sha256": "25768e1f4a261b27538216584ce292880f7cccb1935eb6216e6f98eb99b45609",
+      "entries_verified": 69
+    },
+    "agy-linux-once/evidence-hashes.json": {
+      "sha256": "3daded1a48ed180510d9628368aa36da66022b30e06512dcf91014d9ea00a399",
+      "entries_verified": 6
+    }
+  },
+  "no_hosted_failure_clearance_or_Mac_IO_cause_claim": true
+}

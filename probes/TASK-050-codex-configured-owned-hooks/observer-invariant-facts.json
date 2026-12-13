@@ -1,0 +1,22 @@
+{
+  "source": "works/tests/native/codex/capsule.py existing observer literal",
+  "controlled_Python_not_Native": true,
+  "controlled_fault": "observer file open after main return",
+  "results": [
+    {
+      "main_return": 0,
+      "main_calls": 1,
+      "observed_exception_class": "ObserverOnlyError",
+      "requested_SystemExit_not_reached": true
+    },
+    {
+      "main_return": 5,
+      "main_calls": 1,
+      "observed_exception_class": "ObserverOnlyError",
+      "requested_SystemExit_not_reached": true
+    }
+  ],
+  "first_setup_receipt": "observer-invariant-first-setup-facts.json accidentally omitted evidence environment, so failed earlier with KeyError; retained unchanged and not counted as an open-failure proof",
+  "actual_Mac_observer_IO_cause": "not established",
+  "no_product_test_source_changes_or_Native_execution": true
+}

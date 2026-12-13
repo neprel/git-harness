@@ -1,0 +1,32 @@
+{
+  "run_id": 49114757999,
+  "attempt": 1,
+  "head": "c97a82e17d5416bfa54924b44d4dcbd34eb1da8a",
+  "source": "e71fcdd1f85cb152f2e01a51fed5712ea7e57e16",
+  "manifest": "25f05cc907c267bad987fad652f043a00951ce17e85e7085605601287cf404c0",
+  "watch_session": null,
+  "watch_log": "watch.log",
+  "state": "terminal completed/cancelled by manager; BLOCKED; final evidence retained, Linux upload loss explicit",
+  "purpose": "diagnostic actual Mac facts; not a product fix or old-error clearance",
+  "required_early_facts": [
+    "Mac311Agy cleanup operation/class receipt if failed",
+    "MacCodex3marker flags/seen+sticky code values if failed",
+    "official actual case/predicate evidence paths"
+  ],
+  "required_final": [
+    "terminal API and all actual scopes",
+    "original artifacts/diagnostic payloads/provenance/source qualification"
+  ],
+  "no_retry_cancel_dispatch_source_owner_pub_actions": true,
+  "last_observed_jobs": "11success/1failure/1cancelled",
+  "retained_original_bundles": 11,
+  "Mac311Agy_old_failure": "not reproduced in this completed job; cause remains unproved",
+  "completed_failure": "early-macos-native-verification.json",
+  "partial_assessment": "PARTIAL-ASSESSMENT.md",
+  "resume": "no active watcher remains; no new observer needed",
+  "final_watch_session": 89993,
+  "watch_exit": 1,
+  "active_watchers": 0,
+  "final_verification": "final-verification.json",
+  "cancellation": "one manager action after actual Mac facts; not reviewer action"
+}

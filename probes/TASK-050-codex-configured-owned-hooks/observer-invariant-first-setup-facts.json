@@ -1,0 +1,21 @@
+{
+  "source": "works/tests/native/codex/capsule.py existing observer literal",
+  "source_only_controlled_Python_not_Native": true,
+  "controlled_fault": "observer file open after main return",
+  "results": [
+    {
+      "main_return": 0,
+      "main_calls": 1,
+      "observed_exception_class": "KeyError",
+      "requested_SystemExit_not_reached": true
+    },
+    {
+      "main_return": 5,
+      "main_calls": 1,
+      "observed_exception_class": "KeyError",
+      "requested_SystemExit_not_reached": true
+    }
+  ],
+  "actual_Mac_observer_IO_cause": "not established",
+  "no_source_changes": true
+}

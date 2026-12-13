@@ -1,0 +1,18 @@
+{
+  "retained_container": "gh-task050-codex-ui-fixed",
+  "case_result": "passed",
+  "native_version": "0.177.4 (existing TASK050 native-summary qualification)",
+  "rollout_files_read": 4,
+  "event_counts": {
+    "task_started": 6,
+    "thread_settings_applied": 4,
+    "item_completed": 10,
+    "token_count": 6,
+    "task_complete": 6,
+    "user_message": 6,
+    "agent_message": 6
+  },
+  "hook_summaries": [],
+  "raw_history_paths_payloads_exported": false,
+  "no_container_start_or_native_execution": true
+}

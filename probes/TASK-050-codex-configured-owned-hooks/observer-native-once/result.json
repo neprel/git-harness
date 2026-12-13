@@ -1,0 +1,36 @@
+{
+  "suite_runs": 1,
+  "passed": 1,
+  "pytest_seconds": 33.81,
+  "container": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-13T14:43:47.668517544Z",
+    "FinishedAt": "2026-12-13T14:44:22.302186527Z"
+  },
+  "source_manifest": "159eb826460bf1660496f276a272d313cf310b9b251f2252d1927b43951697cb",
+  "actual_positive_oracles": "Successful execution includes unchanged actual main Start0/End0, first-turnStart0, same three-marker rejection, five original views/exits/history/queue/import/cleanup. Public report does not separately export callback codes/counts.",
+  "zero_turn_observations": {
+    "source_absent": false,
+    "fresh_sid": false,
+    "new_owner": true,
+    "same_registration": true,
+    "no_inference": true,
+    "warning_recorded": false
+  },
+  "no_old_Mac_cause_claim": true,
+  "no_repeat": true,
+  "network": "none",
+  "actual_child_egress_denials": {
+    "ipv4": 101,
+    "ipv6": 101,
+    "dns": 101
+  }
+}

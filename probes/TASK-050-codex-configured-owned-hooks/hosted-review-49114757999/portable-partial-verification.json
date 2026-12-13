@@ -1,0 +1,53 @@
+{
+  "scope": "new six portable cohorts pass; not old-failure cause/clearance; Native pending",
+  "reports": [
+    {
+      "cohort": "portable-macos-15-intel-3.11-1",
+      "tests": 5601,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.72670375521558
+    },
+    {
+      "cohort": "portable-macos-15-intel-3.12-1",
+      "tests": 5601,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.72670375521558
+    },
+    {
+      "cohort": "portable-macos-15-intel-3.13-1",
+      "tests": 5601,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.74408901251739
+    },
+    {
+      "cohort": "portable-ubuntu-latest-3.11-1",
+      "tests": 5589,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.76147426981919
+    },
+    {
+      "cohort": "portable-ubuntu-latest-3.12-1",
+      "tests": 5589,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.76147426981919
+    },
+    {
+      "cohort": "portable-ubuntu-latest-3.13-1",
+      "tests": 5589,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.778859527121
+    }
+  ]
+}

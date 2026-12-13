@@ -1,0 +1,35 @@
+{
+  "suite_runs": 1,
+  "native_tests": 2,
+  "passed": 2,
+  "pytest_seconds": 33.12,
+  "runner_exit": 0,
+  "container": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-13T13:23:09.589964927Z",
+    "FinishedAt": "2026-12-13T13:23:43.528512513Z"
+  },
+  "source_commit": "e71fcdd1f85cb152f2e01a51fed5712ea7e57e16",
+  "canonical_manifest_sha256": "25f05cc907c267bad987fad652f043a00951ce17e85e7085605601287cf404c0",
+  "network": "none",
+  "loopback": "connected",
+  "actual_child_egress_denials": {
+    "ipv4": 101,
+    "ipv6": 101,
+    "dns": 101
+  },
+  "report": "reports/native-acceptance-antigravity.json",
+  "no_source_or_behavior_changes": true,
+  "prior_hosted_incomplete_cause": "not established; this pass does not diagnose the prior run",
+  "no_native_host_or_owner_actions": true,
+  "no_repeat": true,
+  "initial_build_argument_error": "unsupported antigravity npm provisioner selector; corrected to existing CI all image before any Native run"
+}

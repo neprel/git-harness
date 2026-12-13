@@ -1,0 +1,152 @@
+[
+  {
+    "client": "codex",
+    "suite": "acceptance",
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "clients": {
+      "codex": {
+        "version": "0.177.4",
+        "sha256": "bad17514757c689e7cec0f0a62af85b6e7fc19890e3f2b6c12a0cebe8b9c91d2",
+        "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+      "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+    }
+  },
+  {
+    "client": "claude",
+    "suite": "acceptance",
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "clients": {
+      "claude": {
+        "version": "2.1.346",
+        "sha256": "f82a20200d901a49b42fcfba618eabcce33c6f51858f96220ab3c6634bc63fba",
+        "lock_sha256": "d1ccfd7810dee7f14366716c6f01f5e64d2b1764f70addc0f418b3746d7b786c",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+      "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+    }
+  },
+  {
+    "client": "opencode",
+    "suite": "acceptance",
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "clients": {
+      "opencode": {
+        "version": "2.5.1",
+        "sha256": "2597d42cb7b5397ffa2616a1ddc169574b187d5bdc4aa8319d8f257ff3afb4d8",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+      "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+    }
+  },
+  {
+    "client": "pi",
+    "suite": "acceptance",
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "clients": {
+      "pi": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "3d2f6a05a9a5b249335df7bb61af82567021958bea8f64b5a5b1c7f0d272ef0a",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+      "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+    }
+  },
+  {
+    "client": "antigravity",
+    "suite": "acceptance",
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "clients": {
+      "antigravity": {
+        "version": "1.5.30",
+        "sha256": "2dcd2bae87fdf081ae931fcce9069fce545aad230b2be0ba1cc8cd62ba5bfdea",
+        "archive_sha256": "3551bf334a3f408a5bf1a208b63968e2fa5e61843d4e55d3e8180c19cc02dcb5",
+        "release_tag": "1.5.30",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+      "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+    }
+  },
+  {
+    "client": "codex",
+    "suite": "cycle",
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "clients": {
+      "codex": {
+        "version": "0.177.4",
+        "sha256": "bad17514757c689e7cec0f0a62af85b6e7fc19890e3f2b6c12a0cebe8b9c91d2",
+        "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "claude": {
+        "version": "2.1.346",
+        "sha256": "f82a20200d901a49b42fcfba618eabcce33c6f51858f96220ab3c6634bc63fba",
+        "lock_sha256": "d1ccfd7810dee7f14366716c6f01f5e64d2b1764f70addc0f418b3746d7b786c",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "opencode": {
+        "version": "2.5.1",
+        "sha256": "2597d42cb7b5397ffa2616a1ddc169574b187d5bdc4aa8319d8f257ff3afb4d8",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "pi": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "3d2f6a05a9a5b249335df7bb61af82567021958bea8f64b5a5b1c7f0d272ef0a",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "antigravity": {
+        "version": "1.5.30",
+        "sha256": "2dcd2bae87fdf081ae931fcce9069fce545aad230b2be0ba1cc8cd62ba5bfdea",
+        "archive_sha256": "3551bf334a3f408a5bf1a208b63968e2fa5e61843d4e55d3e8180c19cc02dcb5",
+        "release_tag": "1.5.30",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+      "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+    }
+  }
+]

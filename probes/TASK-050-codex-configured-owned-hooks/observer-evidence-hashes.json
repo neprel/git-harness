@@ -1,0 +1,22 @@
+{
+  "AGY-READ-FIXTURE-PROPOSAL.md": "45d636c2601226b2a571ac8c4cf5ae28d6690379435e15e00f654235c924775d",
+  "WHOLE-HOOK-ATTRIBUTION.md": "393050632e1d1cd98e0944033b1015b8cc3e3d4bc95fccfdb9f14893ee2d09cc",
+  "whole-hook-retained-rollout-facts.json": "bb16bca81b5efba9a1d9443ae978aa4968201a60ecf9eb37cbf61e3bb29a556a",
+  "OBSERVER-INVARIANT-PROPOSAL.md": "8dbc99ca60cc54143d191d8fbdd374ef1038a43e6f27bea5226ad532a0ac6957",
+  "observer-invariant-facts.json": "32a6b144153de8438487d0ecff8bb34f8d9ad8a68daa7c72283e8e584a99922f",
+  "observer-invariant-first-setup-facts.json": "e65b8a44f8100a7d06ad49af41c092c57462713da391803ca025f1de884904d9",
+  "OBSERVER-RESULTS.md": "e97d802d06e208488c25524678de15e4cca09e0ae5552b39b808f8f059b6cf74",
+  "observer-source.json": "bade3e0c5a399232c5e7e98b28b9ec0b042b5e8650c4557eed81ca5707d330b6",
+  "observer-source.patch": "ebc888645f0df91d1a0966099ab0fb26d334f35dee65b910845f820630fc9368",
+  "observer-checks.json": "8b09310f1ce38ef42c9a8820f9186b52047ecd2f57819cb102fd172f8fd4c64b",
+  "observer-unit.xml": "cd65a30c19d5eebee81dc37a74ac5abc0e975bf63eeb760fc472e8dba42090b8",
+  "observer-unit.log": "fabba80f026f97a9eee211edfa06984464869f85d975c82b782ee83a2af091c6",
+  "observer-lint.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+  "observer-format.log": "177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de",
+  "observer-collection.log": "4df8f0222c5e31e856b4c4a36b22b7aeb1e7e3e1518bd14ea81c19fe29bb5e52",
+  "observer-native-once/command.json": "e36bc4864e88090aa761ddc1648554d5803d3d1f5e0222ec04710f1015caf68c",
+  "observer-native-once/container-id.txt": "e1558110bb3b750e55d3ff44fbc79e01d9125fe7fb8b65a6fea10c21bd5cf71e",
+  "observer-native-once/provenance.json": "82c88233c30fd225668821f8cfc8de5ce7dba03bf3925e3ee32a9701e296280b",
+  "observer-native-once/result.json": "317bd3ed83622f953a5acdad948a1db4c238de637c3c9140046bdc6d30ed137d",
+  "observer-native-once/reports/native-acceptance-codex.json": "a4d2be1fd682327a941ba638ddf466126006825d5b9d0a2834ef12c2d4728e91"
+}

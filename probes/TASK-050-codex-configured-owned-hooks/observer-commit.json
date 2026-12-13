@@ -1,0 +1,18 @@
+{
+  "source_commit": "b8e3260593384c3831db0e0b10bcf885597c79fb",
+  "parent": "c97a82e17d5416bfa54924b44d4dcbd34eb1da8a",
+  "canonical_manifest_sha256": "159eb826460bf1660496f276a272d313cf310b9b251f2252d1927b43951697cb",
+  "changed_paths": [
+    "works/tests/native/codex/capsule.py",
+    "works/tests/native/codex/controller.py",
+    "works/tests/unit/test_antigravity_native.py",
+    "works/tests/unit/test_codex_progress.py"
+  ],
+  "all440_git_and_disk_verified": true,
+  "index_empty": true,
+  "LICENSE_preserved": true,
+  "release_workflow_preserved": true,
+  "no_task_probe_owner_staging": true,
+  "no_push": true,
+  "window_released": true
+}

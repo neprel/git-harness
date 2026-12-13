@@ -1,0 +1,47 @@
+{
+  "suite_runs": 1,
+  "passed": 1,
+  "pytest_seconds": 49.92,
+  "source_commit": "b8e3260593384c3831db0e0b10bcf885597c79fb",
+  "source_manifest": "159eb826460bf1660496f276a272d313cf310b9b251f2252d1927b43951697cb",
+  "container": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-13T15:04:30.526137127Z",
+    "FinishedAt": "2026-12-13T15:05:21.616256051Z"
+  },
+  "all_original_cycle_oracles_executed_successfully": true,
+  "actual_child_egress_denials": {
+    "ipv4": 101,
+    "ipv6": 101,
+    "dns": 101
+  },
+  "no_repeat_or_old_cause_claim": true,
+  "private_inspection_attempt": "Existing report showed final phase5 completion-wait; by attempted read-only docker exec the container had already exited normally, so no inspection process ran and no stop/export intervention was needed",
+  "diagnostics": {
+    "status": "captured",
+    "bytes": 30789,
+    "sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+    "text_bytes": 30789,
+    "text_sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+    "redacted": false,
+    "lines": 431,
+    "distinct_lines": 101,
+    "unexpected_error_or_escape_lines": [],
+    "actual_new_payload_from": "reports/native-acceptance-cycle.json diagnostics.text",
+    "additional_field_name_only_unique": 99,
+    "other_known_projection_privacy_unique": 2,
+    "previous_Mac_payload_same_hash_but_actual_new_report_validated": true
+  },
+  "all440_disk_verified_after_run": true,
+  "prior_observer20_entries_verified": true,
+  "index_empty": true,
+  "root_license_preserved": true
+}

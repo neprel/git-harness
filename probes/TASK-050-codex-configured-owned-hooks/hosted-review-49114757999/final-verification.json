@@ -1,0 +1,134 @@
+{
+  "verdict": "BLOCKED: actual macOS marker failure; Linux cancelled by manager and report-upload lost",
+  "run_id": 49114757999,
+  "head": "c97a82e17d5416bfa54924b44d4dcbd34eb1da8a",
+  "source": "e71fcdd1f85cb152f2e01a51fed5712ea7e57e16",
+  "manifest": "25f05cc907c267bad987fad652f043a00951ce17e85e7085605601287cf404c0",
+  "official_conclusion": "cancelled",
+  "jobs": {
+    "success": 11,
+    "failure": 1,
+    "cancelled": 1
+  },
+  "original_bundles": 11,
+  "actual_json_reports": 16,
+  "aggregate_exported_reports": {
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "macos_codex": {
+    "case_failure": true,
+    "facts": [
+      {
+        "case": "codex",
+        "error_type": "AssertionError",
+        "frames": [
+          {
+            "file": "controller.py",
+            "line": 790,
+            "function": "<module>"
+          },
+          {
+            "file": "controller.py",
+            "line": 507,
+            "function": "finish"
+          }
+        ],
+        "stage": null,
+        "error_line": null,
+        "controller_exit": null,
+        "audited_exit": null,
+        "closing_worker": {},
+        "observation": {
+          "hook_failed_marker": true,
+          "hook_exit_marker": true,
+          "hook_refused_marker": false,
+          "hook_start_seen": true,
+          "hook_start_code": 0,
+          "hook_end_seen": true,
+          "hook_end_code": 0
+        }
+      }
+    ],
+    "main_return_observation": {
+      "hook_failed_marker": true,
+      "hook_exit_marker": true,
+      "hook_refused_marker": false,
+      "hook_start_seen": true,
+      "hook_start_code": 0,
+      "hook_end_seen": true,
+      "hook_end_code": 0
+    },
+    "whole_command_success": "NOT ESTABLISHED; main0 is not wholehook0",
+    "numeric_native_command_exit_or_event_attribution": "not exported",
+    "six_bool_reopen_observations": []
+  },
+  "macos_other4_and_cycle": "PASS:3Claude/4OC/1Pi/2Agy/1cycle",
+  "portable": "all6PASS Linux5589/Mac5601; old Agy3.11 error not reproduced, cause remains unproved",
+  "linux": {
+    "pytest_stdout_cohorts": {
+      "codex": {
+        "passed": 1,
+        "seconds": 29.15
+      },
+      "claude": {
+        "passed": 3,
+        "seconds": 74.19
+      },
+      "opencode": {
+        "passed": 4,
+        "seconds": 46.33
+      },
+      "pi": {
+        "passed": 1,
+        "seconds": 9.77
+      },
+      "antigravity": {
+        "passed": 2,
+        "seconds": 28.78
+      }
+    },
+    "cycle_start": "2026-12-13T13:25:33.3516615Z",
+    "cancel": "2026-12-13T14:28:00.4543694Z",
+    "cycle_result_and_current_phase": "UNKNOWN: no retained phase or completion report",
+    "upload_failure": "6 report files selected; Failed to CreateArtifact ETIMEDOUT14:30:13.4215361Z",
+    "linux_JSON_reports_retained": 0,
+    "six_bool_values": "NOT RETAINED; do not substitute old saved/absent proof",
+    "whole_container_result_after_pytest": "not independently retained; do not turn cancelled job into complete PASS",
+    "old_Agy_checkpoint_reuse": false
+  },
+  "linux_log_facts": [
+    "2026-12-13T13:22:50.3908570Z 1 passed in 29.15s",
+    "2026-12-13T13:24:05.3935773Z 3 passed in 74.19s (0:01:14)",
+    "2026-12-13T13:24:52.5147480Z 4 passed in 46.33s",
+    "2026-12-13T13:25:03.0621099Z 1 passed in 9.77s",
+    "2026-12-13T13:25:32.6494977Z 2 passed in 28.78s",
+    "2026-12-13T14:28:00.4543694Z ##[error]The operation was canceled.",
+    "2026-12-13T14:28:00.5518378Z With the provided path, there will be 6 files uploaded",
+    "2026-12-13T14:30:13.4215361Z ##[error]Failed to CreateArtifact: Unable to make request: ETIMEDOUT"
+  ],
+  "safe_provenance_records": {
+    "linux": 6,
+    "darwin": 6
+  },
+  "macos_provenance_matches_reports": true,
+  "actual_cycle": {
+    "platform": "darwin",
+    "status": "captured",
+    "bytes": 30789,
+    "sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+    "text_bytes": 30789,
+    "text_sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+    "redacted": false,
+    "lines": 431,
+    "distinct_lines": 101,
+    "unexpected_error_or_escape_lines": [],
+    "log": "darwin-cycle-diagnostics.log"
+  },
+  "source_preservation": "final-source-verification.json; original23/R1seven/version11/diagnostic10/oldhosted76/currentpartial38 hashes verified",
+  "cancellation": "one manager ghcancel after needed actualMacdiagnostic; no reviewer cancellation or platform-timeout cause claim",
+  "reviewer_retry_cancel_dispatch_source_tests_Native_owner_publication_actions": false,
+  "active_watchers": 0,
+  "formal_acceptance_or_transition": false
+}

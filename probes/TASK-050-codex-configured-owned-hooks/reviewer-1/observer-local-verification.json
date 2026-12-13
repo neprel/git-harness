@@ -1,0 +1,74 @@
+{
+  "reviewer": "reviewer/1",
+  "thread": "01a220e2-cf30-7a21-bd3d-cc2b16bdf087",
+  "scope": "TASK050 four-file observer/precondition local readiness",
+  "verdict": "LOCAL READINESS PASS",
+  "base": "c97a82e17d5416bfa54924b44d4dcbd34eb1da8a",
+  "manifest": "159eb826460bf1660496f276a272d313cf310b9b251f2252d1927b43951697cb",
+  "all440_disk_match": true,
+  "exact_four_delta": [
+    "works/tests/native/codex/capsule.py",
+    "works/tests/native/codex/controller.py",
+    "works/tests/unit/test_antigravity_native.py",
+    "works/tests/unit/test_codex_progress.py"
+  ],
+  "other436_unchanged": true,
+  "frozen_patch_matches_git_diff": true,
+  "runtime112_and_fixture8_match_native_provenance": true,
+  "index_empty": true,
+  "root_license_preserved": true,
+  "evidence_hash_counts_verified": {
+    "observer-evidence-hashes.json": 20,
+    "evidence-hashes.json": 23,
+    "R1-evidence-hashes.json": 7,
+    "version-evidence-hashes.json": 11,
+    "diagnostic-evidence-hashes.json": 10,
+    "hosted-review-49102194621/evidence-hashes.json": 76,
+    "hosted-review-49114757999/evidence-hashes.json": 69,
+    "agy-linux-once/evidence-hashes.json": 6
+  },
+  "unit_xml": {
+    "tests": 91,
+    "groups": {
+      "test_antigravity_native": 8,
+      "test_codex_progress": 83
+    },
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "actual_linux_native": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "seconds": 33.81,
+    "version": "0.177.4",
+    "observations": [
+      {
+        "source_absent": false,
+        "fresh_sid": false,
+        "new_owner": true,
+        "same_registration": true,
+        "no_inference": true,
+        "warning_recorded": false
+      }
+    ]
+  },
+  "formal_acceptance_or_transition": false,
+  "historic_Mac_cause": "UNKNOWN",
+  "prior_hosted_packets_remain_blocked": true,
+  "new_tests_or_native_runs_by_reviewer": 0,
+  "review_contract": {
+    "main_outside_observer_catch": true,
+    "primary_exceptions_and_BaseException_preserved": true,
+    "compact_file_all_consumers_inspected": true,
+    "configuration_assertions_preserved": true,
+    "mandatory_first_Start0_and_final_StartEnd0_preserved": true,
+    "same_three_marker_rejection": true,
+    "bounded_native_code_reason_unknown_safe": true,
+    "no_event_handler_attribution_guess": true,
+    "same_child_prereap_original_cleanup_uncertainty_no_retry_live_controls": true
+  }
+}

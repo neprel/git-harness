@@ -1,0 +1,123 @@
+{
+  "scope": "IMMEDIATE completed macOS Native failure relay; Linux still observed by existing session89993",
+  "run_id": 49114757999,
+  "head": "c97a82e17d5416bfa54924b44d4dcbd34eb1da8a",
+  "source": "e71fcdd1f85cb152f2e01a51fed5712ea7e57e16",
+  "manifest": "25f05cc907c267bad987fad652f043a00951ce17e85e7085605601287cf404c0",
+  "job_id": 151082391914,
+  "job_conclusion": "failure",
+  "failed_case": "tests/native/test_codex.py::test_owned_core_composition",
+  "failed_predicate": "controller.py507 View.finish unchanged three-marker rejection; module790 first a.finish()",
+  "actual_failure_facts": [
+    {
+      "case": "codex",
+      "error_type": "AssertionError",
+      "frames": [
+        {
+          "file": "controller.py",
+          "line": 790,
+          "function": "<module>"
+        },
+        {
+          "file": "controller.py",
+          "line": 507,
+          "function": "finish"
+        }
+      ],
+      "stage": null,
+      "error_line": null,
+      "controller_exit": null,
+      "audited_exit": null,
+      "closing_worker": {},
+      "observation": {
+        "hook_failed_marker": true,
+        "hook_exit_marker": true,
+        "hook_refused_marker": false,
+        "hook_start_seen": true,
+        "hook_start_code": 0,
+        "hook_end_seen": true,
+        "hook_end_code": 0
+      }
+    }
+  ],
+  "actual_sticky_main_return_codes": {
+    "SessionStart": 0,
+    "SessionEnd": 0
+  },
+  "what_is_proved": "both fixed Native UI error markers present; no registration-refused marker; recorded main returns were0 and both event keys seen; case FAILED",
+  "not_proved": "exact Native message/numeric native command exit/event attribution; all wrapper/pre-main/timeout success; underlying cause; do not infer main nonzero or waive original marker assertion",
+  "Mac_other4_adapters_and_cycle": "PASS:Claude3/OC4/Pi1/Agy2/cycle1",
+  "Mac311_Agy_error": "not reproduced: current all6portableP; original failure/cause remains historical/unproved, no cleanup exception receipt emitted on success",
+  "Mac_reports": [
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json",
+      "sha256": "685a1d38e0cb627e9ae8c5294449ee77d4e66f081f96515efc47091f9a6fecc1",
+      "client": "antigravity",
+      "suite": "acceptance",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json",
+      "sha256": "34f2d90e47fd3a70e601c1c17e349546febc287af6bc7c5c6197650ce2cca55c",
+      "client": "claude",
+      "suite": "acceptance",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json",
+      "sha256": "a2ee98c63358ca0dcc4ad2d517e87b9018f9606083d8cd46bfb7fbbbdff450f3",
+      "client": "codex",
+      "suite": "acceptance",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-cycle.json",
+      "sha256": "85230c1d541e0ce95765ea4f8ffe78b2ab13cb39e31f1dbad2ec5ea2eb694dcb",
+      "client": "codex",
+      "suite": "cycle",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json",
+      "sha256": "b1e03db95dccc61ab03cb9273520520de3115ef94b3224ef54ba3e1bb2dfd9ea",
+      "client": "opencode",
+      "suite": "acceptance",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-pi.json",
+      "sha256": "d0ada10aa4cff8a823bfc91736c715dcaa97375d19fe3caefe214b907bce3f2d",
+      "client": "pi",
+      "suite": "acceptance",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    }
+  ],
+  "Linux": "still in_progress; no final conclusion or current operation assigned",
+  "existing_watch_session": 89993,
+  "existing_watch_log": "watch.log",
+  "no_new_retry_cancel_dispatch_source_owner_Native_actions": true
+}
