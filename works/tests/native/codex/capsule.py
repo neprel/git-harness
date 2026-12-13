@@ -264,7 +264,9 @@ def exercise(request, monkeypatch, out, workspace_root):
                     assert len(merged["hooks"][event]) == 2
                 assert set(merged["hooks"]) == {"SessionStart", "SessionEnd"}
                 report["whole_configuration_preserved_by_Core_config"] = True
-                (out / "executed-hooks.json").write_text(json.dumps(merged, indent=2) + "\n")
+                (out / "executed-hooks.json").write_text(
+                    json.dumps({"completed_hook_events": {}}) + "\n"
+                )
                 # Observe actual main() exits in the existing evidence file, retaining
                 # the exec/Native parent and installed guard; never record hook input.
                 for event in ("SessionStart", "SessionEnd"):
@@ -272,14 +274,16 @@ def exercise(request, monkeypatch, out, workspace_root):
                     argv = shlex.split(managed["command"])
                     assert argv.pop(0) == "exec"
                     observer = (
-                        "_hook_exit = main()\nimport fcntl,os\n"
-                        "with (Path(os.environ['GIT_HARNESS_NATIVE_EVIDENCE']) / "
+                        "_hook_exit = main()\ntry:\n    import fcntl,os\n"
+                        "    with (Path(os.environ['GIT_HARNESS_NATIVE_EVIDENCE']) / "
                         "'executed-hooks.json').open('r+', encoding='utf-8') as _file:\n"
-                        "    fcntl.flock(_file, fcntl.LOCK_EX)\n"
-                        "    _value = json.load(_file)\n"
-                        "    _events = _value.setdefault('completed_hook_events', {})\n"
-                        f"    _events[{event!r}] = _events.get({event!r}, 0) or _hook_exit\n"
-                        "    _file.seek(0)\n    json.dump(_value, _file)\n    _file.truncate()\n"
+                        "        fcntl.flock(_file, fcntl.LOCK_EX)\n"
+                        "        _value = json.load(_file)\n"
+                        "        _events = _value.setdefault('completed_hook_events', {})\n"
+                        f"        _events[{event!r}] = _events.get({event!r}, 0) or _hook_exit\n"
+                        "        _file.seek(0)\n        json.dump(_value, _file)\n"
+                        "        _file.truncate()\n"
+                        "except Exception:\n    pass\n"
                         "raise SystemExit(_hook_exit)"
                     )
                     assert argv[4].count("raise SystemExit(main())") == 1

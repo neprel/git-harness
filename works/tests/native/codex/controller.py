@@ -490,6 +490,27 @@ class View:
             hook_exit_marker=b"hook exited with code" in hook_output,
             hook_refused_marker=b"codex hook registration refused" in hook_output,
         )
+        codes = {
+            int(value)
+            for value in re.findall(rb"\bhook exited with code ([0-9]{1,3})\b", hook_output)
+            if int(value) <= 255
+        }
+        # Closed Native-system-error reasons: 1 exit code, 2 no code, 3 invalid JSON.
+        reasons = {1} if codes else set()
+        if any(
+            text in hook_output
+            for text in (
+                b"hook exited without a status code",
+                b"hook process terminated without an exit code",
+            )
+        ):
+            reasons.add(2)
+        if b"hook returned invalid session start json output" in hook_output:
+            reasons.add(3)
+        observation.update(
+            hook_native_exit_code=next(iter(codes)) if len(codes) == 1 else None,
+            hook_native_reason=next(iter(reasons)) if len(reasons) == 1 else None,
+        )
         for label in ("start", "end"):
             observation[f"hook_{label}_seen"] = None
             observation[f"hook_{label}_code"] = None

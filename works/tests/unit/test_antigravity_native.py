@@ -969,6 +969,7 @@ def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, m
 
     def read(fd, size):
         if fault == "read" and children and fd == children[0].stdout.fileno():
+            assert children[0].wait() == 0, cleanup_attempts
             raise OSError("PRIVATE pipe read failure")
         return original_read(fd, size)
 
