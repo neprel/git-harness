@@ -1,0 +1,50 @@
+{
+  "reviewer": "reviewer/1",
+  "scope": "TASK050 exact2 CSI collector readiness",
+  "verdict": "LOCAL READINESS PASS",
+  "base": "156bf91017af95dc2cba8695588021d1591b7146",
+  "manifest": "1731b2f8b8fba1b988dbd42b13ecd25c2b0680e8c8adc26cbf59ec2aca38bc03",
+  "all440_disk_match": true,
+  "exact2_delta": [
+    "works/tests/native/codex/controller.py",
+    "works/tests/unit/test_codex_progress.py"
+  ],
+  "other438_unchanged": true,
+  "controller_AST_except_hook_error_text_identical": true,
+  "sanitizer_H1H2_drain_oracles_unchanged": true,
+  "index_empty": true,
+  "license_preserved": true,
+  "evidence_hash_counts_verified": {
+    "hook-error-csi-correction-evidence-hashes.json": 5,
+    "evidence-hashes.json": 23,
+    "R1-evidence-hashes.json": 7,
+    "version-evidence-hashes.json": 11,
+    "diagnostic-evidence-hashes.json": 10,
+    "agy-linux-once/evidence-hashes.json": 6,
+    "observer-evidence-hashes.json": 20,
+    "cycle-linux-once/evidence-hashes.json": 8,
+    "hosted-review-49102194621/evidence-hashes.json": 76,
+    "hosted-review-49114757999/evidence-hashes.json": 69,
+    "hosted-review-49125940590/evidence-hashes.json": 61,
+    "hook-error-evidence-hashes.json": 9,
+    "hook-error-h1h2-evidence-hashes.json": 5,
+    "hosted-review-49136384914/evidence-hashes.json": 66,
+    "hook-error-csi-evidence-hashes.json": 3
+  },
+  "unit_xml": {
+    "tests": 180,
+    "groups": {
+      "test_codex_progress": 129,
+      "test_native_isolation": 51
+    },
+    "CSI_specific_cases": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "actual_path_recheck": "hook-error-csi-counterexample-recheck.json",
+  "new_Native_model_CI_source_index_owner_publication": false,
+  "formal_acceptance_or_transition": false,
+  "actual_Mac_cause": "UNKNOWN",
+  "previous_hosted_blockers_remain": true
+}

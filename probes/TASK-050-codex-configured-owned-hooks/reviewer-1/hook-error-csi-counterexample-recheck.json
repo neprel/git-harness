@@ -1,0 +1,26 @@
+{
+  "method": "3 original concern cases through actual collector AST,actual record_failure and persisted file; no Native/model/test suite",
+  "cases": [
+    {
+      "case": "forward-padding",
+      "actual_collector_export_persisted_match": true,
+      "expected_reason_context_and_privacy": true,
+      "bounded_idempotent": true,
+      "synthetic_sanitized_value": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514 UsefulUnknownError errno13 password=[credential omitted] [hook data omitted] EIO5"
+    },
+    {
+      "case": "later-complete",
+      "actual_collector_export_persisted_match": true,
+      "expected_reason_context_and_privacy": true,
+      "bounded_idempotent": true,
+      "synthetic_sanitized_value": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 UsefulUnknownError errno13 password=[credential omitted] [hook data omitted] EIO5"
+    },
+    {
+      "case": "erase-boundary",
+      "actual_collector_export_persisted_match": true,
+      "expected_reason_context_and_privacy": true,
+      "bounded_idempotent": true,
+      "synthetic_sanitized_value": "Unattributed hook marker (runtime); no Native feedback header captured."
+    }
+  ]
+}

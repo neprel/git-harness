@@ -1,0 +1,52 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "HOSTED BLOCKED",
+  "run": 49136384914,
+  "head": "156bf91017af95dc2cba8695588021d1591b7146",
+  "source": "7fdef005b58123976ad2eee1db807b15c3313a9c",
+  "manifest": "f4382fd6a39cd25443ecbc146c083a4adfa72823164676d89d871182073954a4",
+  "job": 151151003213,
+  "job_counts": {
+    "success": 12,
+    "failure": 1
+  },
+  "failure_facts": {
+    "case": "codex",
+    "error_type": "AssertionError",
+    "frames": [
+      {
+        "file": "controller.py",
+        "line": 878,
+        "function": "<module>"
+      },
+      {
+        "file": "controller.py",
+        "line": 595,
+        "function": "finish"
+      }
+    ],
+    "stage": null,
+    "error_line": null,
+    "controller_exit": null,
+    "audited_exit": null,
+    "closing_worker": {},
+    "observation": {
+      "hook_failed_marker": true,
+      "hook_exit_marker": false,
+      "hook_refused_marker": false,
+      "hook_native_exit_code": null,
+      "hook_native_reason": null,
+      "hook_start_seen": true,
+      "hook_start_code": 0,
+      "hook_end_seen": true,
+      "hook_end_code": 0
+    },
+    "hook_error": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514"
+  },
+  "actual_sanitized_hook_error": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514",
+  "qualification": "Feedback-shaped runtime block captured; detail contains only branch glyph, no explanatory reason. Context is collector interval classification, not event/handler identity. No raw original line or cause inferred.",
+  "actual_native_cause": "UNKNOWN",
+  "watcher71602_closed_exit1": true,
+  "active_watchers": 0,
+  "formal_acceptance": false
+}

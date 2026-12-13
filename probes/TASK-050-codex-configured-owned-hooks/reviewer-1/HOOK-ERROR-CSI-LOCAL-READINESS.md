@@ -1,0 +1,17 @@
+# TASK050 CSI collector narrow readiness
+
+Reviewer/1 verdict: **LOCAL READINESS PASS** at canonical440 `1731b2f8b8fba1b988dbd42b13ecd25c2b0680e8c8adc26cbf59ec2aca38bc03`, base156bf91017af95dc2cba8695588021d1591b7146. No concrete finding remains in the assigned two-file CSI/candidate correction. Task WORK; no formal acceptance/transition or hosted clearance.
+
+The collector retains only bounded forward CSI C (default/zero→1, numeric up to120) during initial parsing and converts it to spaces only after the existing detail prefix verifies. Other motion/erase/unsupported counts remain boundaries. It cannot construct a verified header from forward padding. This is a local text collector correction, not terminal-screen reconstruction. Separate complete candidates take precedence over a prior bare fallback; first complete wins, and a genuine empty candidate remains fallback. No text/context/header is merged between candidates or promoted to event/handler identity.
+
+Independent ordinary in-memory actual collector→record_failure→persisted native-failure.json recheck confirms the original forward-C information loss is corrected, a separate later complete runtime block can replace an earlier bare browser block without merging, and erase-created common-substring matches remain unattributed. Useful unknown error/errno/EIO5 are retained; quoted-credential and JSON-body values stay omitted, outputs idempotent and within8lines/2048UTF-8 bytes. [Actual-path proof](hook-error-csi-counterexample-recheck.json). No test-suite/Native/model run by reviewer.
+
+All440 disk hashes/canonical encoding, exact2 base delta and frozen patch verified. Other438 source files unchanged. Controller AST excluding hook_error_text is identical to base: entire View/drain, quit+separate Enter, SAME3marker/realStartEnd0 and original lifecycle/history/ownership/cleanup oracles remain unchanged. Shared sanitizer/H1/H2 is byte-identical, no dependency/framework/process/subscriber/deadline added. Index empty/LICENSE preserved. Five new correction hashes and374 prior entries across14 immutable packets independently match.
+
+Worker existing-home XML180 cases (129progress+51isolation),zero failures/errors/skips;18 new focused CSI/candidate cases. Controls include default/zero/1/120/repeated padding, excessive counts, absolute/backward/vertical/erase boundaries, mixed controls, H1/H2 privacy, context selection/no merging, genuine empty fallback and first-complete stability. Existing lint/format/whitespace receipts pass; broader tests are not justified by this scope.
+
+Actual Mac missing-detail cause remains UNKNOWN. Arbitrary cursor motion is outside this limited correction; a legitimately empty Native entry also remains possible. Latest hosted49136384914 stays BLOCKED12P1F, actual header/bare branch only. Local controls do not prove that CSI C or partial-candidate selection occurred on that Mac run, nor promise that any detail exists. All earlier findings and source-qualified blocked evidence remain intact.
+
+No reviewer Native/model/CI/retry/cancel/product/index/owner/publication action. Manager controls next source window and actual hosted qualification; no formal task routing performed. Outbound native unavailable: persisted verdict/final reply use the existing developer relay.
+
+[Verification](hook-error-csi-local-verification.json); upstream [results](../HOOK-ERROR-CSI-RESULTS.md), [source](../hook-error-csi-source.json), [checks](../hook-error-csi-checks.json).

@@ -1,0 +1,19 @@
+{
+  "commit": "47fbe6cbe4bdb4b70f01ca9d7303613b6807ab8f",
+  "parent": "156bf91017af95dc2cba8695588021d1591b7146",
+  "canonical_manifest_sha256": "1731b2f8b8fba1b988dbd42b13ecd25c2b0680e8c8adc26cbf59ec2aca38bc03",
+  "source_files": 440,
+  "committed_paths": [
+    "works/tests/native/codex/controller.py",
+    "works/tests/unit/test_codex_progress.py"
+  ],
+  "exact_staged_paths_and_hashes_verified": true,
+  "all_440_git_and_disk_verified": true,
+  "index_empty": true,
+  "source_worktree_clean": true,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "source_index_window": "released",
+  "push_ci_native_publication": false,
+  "task_state": "WORK",
+  "actual_mac_cause": "unknown"
+}

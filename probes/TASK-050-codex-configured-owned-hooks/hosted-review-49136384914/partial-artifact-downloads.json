@@ -1,0 +1,95 @@
+[
+  {
+    "id": 16686420563,
+    "name": "portable-macos-15-intel-3.12-1",
+    "sha256": "2c35f1affab79222b65232af40b587f211fbc2027e5dd5810be10e106666d915",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16686235124,
+    "name": "native-acceptance-all-1",
+    "sha256": "36b20af7031cbc306124a951c0a3a2efdca6414809a104e2f73efc7fb92d11e8",
+    "files": [
+      "native-acceptance-antigravity.json",
+      "native-acceptance-codex.json",
+      "native-acceptance-claude.json",
+      "native-acceptance-cycle.json",
+      "native-acceptance-opencode.json",
+      "native-acceptance-pi.json"
+    ]
+  },
+  {
+    "id": 16686186951,
+    "name": "portable-macos-15-intel-3.11-1",
+    "sha256": "54a35cd7605f650b9d4d9cb98203244e7004854ef3d51049a6cb112958ac3b62",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16686010080,
+    "name": "native-pi-1",
+    "sha256": "ce94d39bfb9d0aa56b89fbefa9fc15f24f151a18cf3159155b586bdc1cdcc170",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16685816600,
+    "name": "native-claude-1",
+    "sha256": "63dea37145759291ce2a4f78f2a454bcc7d9e7b7d516fe100dac260afaf4ac19",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16685771815,
+    "name": "native-codex-1",
+    "sha256": "33f8c6c8652b5f28d8eef1a07b097ead3d5c5e2e3c0fc3bd4abe86070af836d4",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16685758456,
+    "name": "portable-macos-15-intel-3.13-1",
+    "sha256": "760fcc73221fa127bd339a6713576ce9bf77bd58ee557f62b93adc40a1039657",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16685717709,
+    "name": "portable-ubuntu-latest-3.11-1",
+    "sha256": "e7b48782d306ee890f40250919c66e73cf26200a356f7787ed43ce012ab2577b",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16685631699,
+    "name": "native-opencode-1",
+    "sha256": "9c41276c4f0f4f87540146a608ad823faf3f5800d48a3f9f038bc6e19164ea64",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16685422404,
+    "name": "portable-ubuntu-latest-3.13-1",
+    "sha256": "f5dc88acd7dfc115ae699a7e23a39f9bf1473aff682a814715766751211181b9",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16685313237,
+    "name": "portable-ubuntu-latest-3.12-1",
+    "sha256": "f5765164dea9d095009030e163a2dece7b5dee1544e98f6ba09812603a612eca",
+    "files": [
+      "portable.json"
+    ]
+  }
+]

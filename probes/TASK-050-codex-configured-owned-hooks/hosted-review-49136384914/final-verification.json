@@ -1,0 +1,129 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "HOSTED BLOCKED",
+  "run": 49136384914,
+  "head": "156bf91017af95dc2cba8695588021d1591b7146",
+  "source": "7fdef005b58123976ad2eee1db807b15c3313a9c",
+  "manifest": "f4382fd6a39cd25443ecbc146c083a4adfa72823164676d89d871182073954a4",
+  "status": "completed",
+  "conclusion": "failure",
+  "job_counts": {
+    "success": 12,
+    "failure": 1,
+    "cancelled": 0
+  },
+  "original_zip_count": 12,
+  "all_artifact_hashes_extracted_bytes_match": true,
+  "reports": 22,
+  "aggregate": {
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "actual_Mac_failure_facts": {
+    "case": "codex",
+    "error_type": "AssertionError",
+    "frames": [
+      {
+        "file": "controller.py",
+        "line": 878,
+        "function": "<module>"
+      },
+      {
+        "file": "controller.py",
+        "line": 595,
+        "function": "finish"
+      }
+    ],
+    "stage": null,
+    "error_line": null,
+    "controller_exit": null,
+    "audited_exit": null,
+    "closing_worker": {},
+    "observation": {
+      "hook_failed_marker": true,
+      "hook_exit_marker": false,
+      "hook_refused_marker": false,
+      "hook_native_exit_code": null,
+      "hook_native_reason": null,
+      "hook_start_seen": true,
+      "hook_start_code": 0,
+      "hook_end_seen": true,
+      "hook_end_code": 0
+    },
+    "hook_error": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514"
+  },
+  "actual_sanitized_hook_error": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514",
+  "diagnostic_limit": "Feedback-shaped runtime block contains only bare branch glyph; no reason/error/errno/status/handler/event or underlying cause established. No inference about why detail absent.",
+  "main0_is_not_whole_command0": true,
+  "linux_saved_source_six_bools": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    false
+  ],
+  "cycles": [
+    {
+      "platform": "darwin",
+      "status": "captured",
+      "bytes": 30789,
+      "sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+      "text_bytes": 30789,
+      "text_sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+      "redacted": false,
+      "lines": 431,
+      "distinct_lines": 101,
+      "unexpected_error_or_escape_lines": [],
+      "log": "darwin-cycle-diagnostics.log"
+    },
+    {
+      "platform": "linux",
+      "status": "captured",
+      "bytes": 30789,
+      "sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+      "text_bytes": 30789,
+      "text_sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+      "redacted": false,
+      "lines": 431,
+      "distinct_lines": 101,
+      "unexpected_error_or_escape_lines": [],
+      "log": "linux-cycle-diagnostics.log"
+    }
+  ],
+  "source_verification": {
+    "head": "156bf91017af95dc2cba8695588021d1591b7146",
+    "source": "7fdef005b58123976ad2eee1db807b15c3313a9c",
+    "manifest": "f4382fd6a39cd25443ecbc146c083a4adfa72823164676d89d871182073954a4",
+    "all440_git_job_match": true,
+    "all440_disk_match": true,
+    "index_empty": true,
+    "index_paths_observed_read_only": [],
+    "license_release_preserved": true,
+    "old045_evidence_unchanged": true
+  },
+  "preserved_inventory_entries_verified": {
+    "evidence-hashes.json": 23,
+    "R1-evidence-hashes.json": 7,
+    "version-evidence-hashes.json": 11,
+    "diagnostic-evidence-hashes.json": 10,
+    "agy-linux-once/evidence-hashes.json": 6,
+    "observer-evidence-hashes.json": 20,
+    "cycle-linux-once/evidence-hashes.json": 8,
+    "hosted-review-49102194621/evidence-hashes.json": 76,
+    "hosted-review-49114757999/evidence-hashes.json": 69,
+    "hosted-review-49125940590/evidence-hashes.json": 61,
+    "hook-error-evidence-hashes.json": 9,
+    "hook-error-h1h2-evidence-hashes.json": 5,
+    "reviewer-1/evidence-hashes.json": 16,
+    "hosted-review-49136384914/partial-evidence-hashes.json": 38,
+    "hosted-review-49136384914/immediate-evidence-hashes.json": 14
+  },
+  "preserved_entries_total": 373,
+  "candidate1_0_3_and_preserved1_0_2_packages_byte_exact": true,
+  "watcher71602_exit": 1,
+  "active_watchers": 0,
+  "reviewer_new_Native_tests_retry_cancel_dispatch_source_index_owner_publication": false,
+  "formal_acceptance_or_transition": false
+}

@@ -1,0 +1,164 @@
+{
+  "method": "Actual frozen collector AST + actual pure sanitizer, controlled in-memory strings; source-only upstream read. No Native/model/test suite or source edit. Native renderer examples below are direct Python models of Rust push_full_hook_output_entry, not Rust executions.",
+  "upstream": {
+    "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/tui/src/history_cell/hook_cell.rs",
+    "sha256": "6f0b4ee4fb089261eb18e6fde2abc5e88871327931a8c62a700490f5e656f9ff",
+    "preserved_path": "hook-cell-rust-v0.177.4.rs",
+    "line_ranges": [
+      "272-342",
+      "390-402"
+    ]
+  },
+  "controller_sha256": "526404d36055bed88d6b6732bbbb41cd963f37f9c3905c48dbbb2c79c5e0ea15",
+  "cases": [
+    {
+      "case": "plain",
+      "synthetic_input": "\u2022 Hook failed\n  \u2514 UsefulUnknownError errno13 opening fixture\n",
+      "collector_normalized_lines": [
+        "\u2022 Hook failed",
+        "  \u2514 UsefulUnknownError errno13 opening fixture"
+      ],
+      "actual_collector_result": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 UsefulUnknownError errno13 opening fixture",
+      "reason_present_in_input": true,
+      "reason_retained": true,
+      "revalidation_equal": true
+    },
+    {
+      "case": "sgr_only",
+      "synthetic_input": "\u2022 Hook failed\n  \u2514\u001b[31m UsefulUnknownError errno13 opening fixture\u001b[0m\n",
+      "collector_normalized_lines": [
+        "\u2022 Hook failed",
+        "  \u2514 UsefulUnknownError errno13 opening fixture"
+      ],
+      "actual_collector_result": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 UsefulUnknownError errno13 opening fixture",
+      "reason_present_in_input": true,
+      "reason_retained": true,
+      "revalidation_equal": true
+    },
+    {
+      "case": "cursor_forward_after_branch",
+      "synthetic_input": "\u2022 Hook failed\n\u2514\u001b[1CUsefulUnknownError errno13 opening fixture\n",
+      "collector_normalized_lines": [
+        "\u2022 Hook failed",
+        "\u2514",
+        "UsefulUnknownError errno13 opening fixture"
+      ],
+      "actual_collector_result": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514",
+      "reason_present_in_input": true,
+      "reason_retained": false,
+      "revalidation_equal": true
+    },
+    {
+      "case": "cursor_column_after_branch",
+      "synthetic_input": "\u2022 Hook failed\n\u2514\u001b[5GUsefulUnknownError errno13 opening fixture\n",
+      "collector_normalized_lines": [
+        "\u2022 Hook failed",
+        "\u2514",
+        "UsefulUnknownError errno13 opening fixture"
+      ],
+      "actual_collector_result": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514",
+      "reason_present_in_input": true,
+      "reason_retained": false,
+      "revalidation_equal": true
+    },
+    {
+      "case": "cursor_then_indented_reason",
+      "synthetic_input": "\u2022 Hook failed\n\u2514\u001b[1C    UsefulUnknownError errno13 opening fixture\n",
+      "collector_normalized_lines": [
+        "\u2022 Hook failed",
+        "\u2514",
+        "    UsefulUnknownError errno13 opening fixture"
+      ],
+      "actual_collector_result": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514\n    UsefulUnknownError errno13 opening fixture",
+      "reason_present_in_input": true,
+      "reason_retained": true,
+      "revalidation_equal": true
+    },
+    {
+      "case": "two_cursor_boundaries_then_indented_reason",
+      "synthetic_input": "\u2022 Hook failed\n\u2514\u001b[1C\u001b[5G    UsefulUnknownError errno13 opening fixture\n",
+      "collector_normalized_lines": [
+        "\u2022 Hook failed",
+        "\u2514",
+        "",
+        "    UsefulUnknownError errno13 opening fixture"
+      ],
+      "actual_collector_result": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514",
+      "reason_present_in_input": true,
+      "reason_retained": false,
+      "revalidation_equal": true
+    },
+    {
+      "case": "empty_entry_render",
+      "synthetic_input": "\u2022 Hook failed\n  \u2514 \n",
+      "collector_normalized_lines": [
+        "\u2022 Hook failed",
+        "  \u2514 "
+      ],
+      "actual_collector_result": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 ",
+      "reason_present_in_input": false,
+      "reason_retained": false,
+      "revalidation_equal": true
+    },
+    {
+      "case": "earlier_partial_later_complete",
+      "synthetic_input": "\u2022 Hook failed\n\u2514\u001b[1CUsefulUnknownError errno13 opening fixture\nordinary boundary\n\u2022 Hook failed\n  \u2514 UsefulUnknownError errno13 opening fixture\n",
+      "collector_normalized_lines": [
+        "\u2022 Hook failed",
+        "\u2514",
+        "UsefulUnknownError errno13 opening fixture",
+        "ordinary boundary",
+        "\u2022 Hook failed",
+        "  \u2514 UsefulUnknownError errno13 opening fixture"
+      ],
+      "actual_collector_result": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514",
+      "reason_present_in_input": true,
+      "reason_retained": false,
+      "revalidation_equal": true
+    },
+    {
+      "case": "erase_counterexample",
+      "synthetic_input": "hook \u001b[2Kfailed",
+      "collector_normalized_lines": [
+        "hook ",
+        "failed"
+      ],
+      "actual_collector_result": "Unattributed hook marker (runtime); no Native feedback header captured.",
+      "reason_present_in_input": false,
+      "reason_retained": false,
+      "revalidation_equal": true
+    }
+  ],
+  "direct_render_models": [
+    {
+      "entry_kind": "Error",
+      "entry_text": "",
+      "modeled_hook_cell_lines": [
+        "\u2022 Hook failed",
+        "  \u2514 "
+      ]
+    },
+    {
+      "entry_kind": "Error",
+      "entry_text": "\nsecond line",
+      "modeled_hook_cell_lines": [
+        "\u2022 Hook failed",
+        "  \u2514 ",
+        "    second line"
+      ]
+    },
+    {
+      "entry_kind": "Error",
+      "entry_text": "first line\nsecond line",
+      "modeled_hook_cell_lines": [
+        "\u2022 Hook failed",
+        "  \u2514 first line",
+        "    second line"
+      ]
+    }
+  ],
+  "limits": [
+    "Both collector loss and a Native empty entry can produce a bare branch. No failed Mac raw TTY exists in this public packet, so neither is established as actual cause.",
+    "Terminal cursor coordinates and authenticated feedback identity are not reconstructed by the current collector."
+  ]
+}
