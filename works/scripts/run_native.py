@@ -480,8 +480,7 @@ def main(argv=None):
                     args.suite == "cycle"
                     or args.client == "opencode"
                     and args.suite in {"adapter", "acceptance"}
-                    or sys.platform == "linux"
-                    and args.client == "antigravity"
+                    or args.client == "antigravity"
                     and args.suite in {"adapter", "acceptance"}
                 )
                 else None

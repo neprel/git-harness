@@ -179,7 +179,7 @@ def hook_error_text(transcript, environment, paths, browser=(0, 0)):
                 return b""
             forward = re.fullmatch(rb"\x1b\[([0-9]{0,3})C", match[0])
             if forward and int(forward[1] or b"1") <= 120:
-                return match[0]  # Interpret padding only inside a verified detail.
+                return match[0]  # Keep bounded padding for structural header/detail checks.
             return b"\n"
 
         plain = re.sub(
@@ -189,7 +189,7 @@ def hook_error_text(transcript, environment, paths, browser=(0, 0)):
         ).decode(errors="replace")
         lines = plain.splitlines()
         for index, line in enumerate(lines):
-            if not re.fullmatch(r"[ \t]*[•●][ \t]+Hook failed[ \t]*", line):
+            if not re.fullmatch(r"[ \t]*[•●](?:[ \t]|\x1b\[[0-9]{0,3}C)+Hook failed[ \t]*", line):
                 continue
             block = [f"Native hook feedback ({context}):", "• Hook failed"]
             for detail in lines[index + 1 : index + 10]:

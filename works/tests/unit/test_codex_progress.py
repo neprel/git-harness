@@ -344,6 +344,53 @@ def test_codex_system_capture_distinguishes_feedback_from_ordinary_markers(
 
 
 @pytest.mark.parametrize(
+    "header,verified",
+    [
+        ("•\x1b[1CHook failed", True),
+        ("•\x1b[CHook failed", True),
+        ("•\x1b[0CHook failed", True),
+        ("●\x1b[120CHook failed", True),
+        ("  • \x1b[1C\tHook failed", True),
+        ("•\x1b[1C\x1b[2CHook failed", True),
+        ("\x1b[31m•\x1b[0m\x1b[1C\x1b[31mHook failed\x1b[0m", True),
+        ("•\x1b[121CHook failed", False),
+        ("•\x1b[9999CHook failed", False),
+        ("•\x1b[5GHook failed", False),
+        ("•\x1b[1DHook failed", False),
+        ("•\x1b[1AHook failed", False),
+        ("•\x1b[2KHook failed", False),
+        ("•Hook failed", False),
+        ("• Hook\x1b[1C failed", False),
+        ("• Hook failed\x1b[1C", False),
+        ("\x1b[1C• Hook failed", False),
+        ('command: print("•\x1b[1CHook failed")', False),
+    ],
+)
+def test_codex_system_capture_forward_padding_only_in_structural_header_gap(
+    tmp_path, codex_hook_capture, header, verified
+):
+    from tests.support.native_isolation import closed_codex_hook_error, record_failure
+
+    raw = (
+        header + "\n  └ UsefulUnknownError errno2 hook exited with code 127 "
+        'password="PRIVATE PASSWORD TAIL" {"body":"PRIVATE_JSON"} EIO5\n'
+    ).encode()
+    value = codex_hook_capture(raw, {}, ())
+    assert value.startswith("Native hook feedback (runtime):") is verified
+    if verified:
+        assert "UsefulUnknownError errno2 hook exited with code 127" in value
+        assert "EIO5" in value and "[hook data omitted]" in value
+    else:
+        assert value == "Unattributed hook marker (runtime); no Native feedback header captured."
+    assert "PRIVATE" not in value and "PASSWORD TAIL" not in value and "\x1b" not in value
+    assert closed_codex_hook_error(value) == value
+    assert len(value.encode()) <= 2048 and len(value.splitlines()) <= 8
+    facts = record_failure(tmp_path / "case", "codex", {"controller": {"hook_error": value}})
+    assert facts["hook_error"] == value
+    assert json.loads((tmp_path / "native-failure.json").read_text())["hook_error"] == value
+
+
+@pytest.mark.parametrize(
     "detail,retained",
     [
         ("└\x1b[1CREASON", True),
@@ -400,10 +447,10 @@ def test_codex_system_capture_prefers_complete_candidate_without_merging(
     assert facts["hook_error"] == value
 
 
-def test_codex_system_capture_forward_padding_does_not_create_header_or_merge_blocks(
+def test_codex_system_capture_forward_padding_does_not_create_arbitrary_header_or_merge_blocks(
     codex_hook_capture,
 ):
-    unverified = "•\x1b[1C Hook failed\n  └ Private-looking ordinary text\n".encode()
+    unverified = "• Hook\x1b[1C failed\n  └ Private-looking ordinary text\n".encode()
     assert codex_hook_capture(unverified, {}, ()).startswith("Unattributed hook marker")
     first = "• Hook failed\n  └ FirstError errno13\nordinary boundary\n".encode()
     second = "• Hook failed\n  └ LaterError errno5\n".encode()

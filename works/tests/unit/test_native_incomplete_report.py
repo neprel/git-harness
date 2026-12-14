@@ -15,6 +15,8 @@ from scripts import report_ci, run_native
     "client,platform,suite",
     [
         ("antigravity", "linux", "acceptance"),
+        ("antigravity", "darwin", "acceptance"),
+        ("antigravity", "darwin", "adapter"),
         ("opencode", "linux", "acceptance"),
         ("opencode", "darwin", "acceptance"),
         ("codex", "linux", "cycle"),
