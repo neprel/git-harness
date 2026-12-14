@@ -1,0 +1,7 @@
+{
+  "job_logs_endpoint_exit": 1,
+  "CLI_message": "the response contains terminal escape sequences; pass --allow-escape-sequences to output it anyway",
+  "raw_job_log_not_retained_by_this_request": true,
+  "actual_failure_and_timeout_proof": "original Mac JSON and official annotations",
+  "terminal_full_run_log_ZIP_reconciliation_pending": true
+}

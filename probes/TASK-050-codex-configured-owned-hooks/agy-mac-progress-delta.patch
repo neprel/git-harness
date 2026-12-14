@@ -1,0 +1,27 @@
+diff --git a/works/scripts/run_native.py b/works/scripts/run_native.py
+index 5adb5d64..e566d6ce 100644
+--- a/works/scripts/run_native.py
++++ b/works/scripts/run_native.py
+@@ -480,8 +480,7 @@ def main(argv=None):
+                     args.suite == "cycle"
+                     or args.client == "opencode"
+                     and args.suite in {"adapter", "acceptance"}
+-                    or sys.platform == "linux"
+-                    and args.client == "antigravity"
++                    or args.client == "antigravity"
+                     and args.suite in {"adapter", "acceptance"}
+                 )
+                 else None
+diff --git a/works/tests/unit/test_native_incomplete_report.py b/works/tests/unit/test_native_incomplete_report.py
+index 3c365247..dc10c56d 100644
+--- a/works/tests/unit/test_native_incomplete_report.py
++++ b/works/tests/unit/test_native_incomplete_report.py
+@@ -15,6 +15,8 @@ from scripts import report_ci, run_native
+     "client,platform,suite",
+     [
+         ("antigravity", "linux", "acceptance"),
++        ("antigravity", "darwin", "acceptance"),
++        ("antigravity", "darwin", "adapter"),
+         ("opencode", "linux", "acceptance"),
+         ("opencode", "darwin", "acceptance"),
+         ("codex", "linux", "cycle"),

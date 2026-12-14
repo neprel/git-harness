@@ -1,0 +1,429 @@
+{
+  "method": "Pure AST condition evaluation only; proposed AST removes only one OS operand in memory. No source edit, write_incomplete_report invocation, suite/process/Native/model/CI run.",
+  "run_native_sha256": "677d684f331962893e51ca080d6a625d324f39816ae8f089e7a711113fc20bc7",
+  "condition_matrix": [
+    {
+      "platform": "linux",
+      "client": "antigravity",
+      "suite": "foundation",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "antigravity",
+      "suite": "foundation",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "antigravity",
+      "suite": "adapter",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "antigravity",
+      "suite": "adapter",
+      "report": true,
+      "current_enabled": true,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "linux",
+      "client": "antigravity",
+      "suite": "acceptance",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "antigravity",
+      "suite": "acceptance",
+      "report": true,
+      "current_enabled": true,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "linux",
+      "client": "antigravity",
+      "suite": "cycle",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "antigravity",
+      "suite": "cycle",
+      "report": true,
+      "current_enabled": true,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "linux",
+      "client": "opencode",
+      "suite": "foundation",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "opencode",
+      "suite": "foundation",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "opencode",
+      "suite": "adapter",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "opencode",
+      "suite": "adapter",
+      "report": true,
+      "current_enabled": true,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "linux",
+      "client": "opencode",
+      "suite": "acceptance",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "opencode",
+      "suite": "acceptance",
+      "report": true,
+      "current_enabled": true,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "linux",
+      "client": "opencode",
+      "suite": "cycle",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "opencode",
+      "suite": "cycle",
+      "report": true,
+      "current_enabled": true,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "linux",
+      "client": "codex",
+      "suite": "foundation",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "codex",
+      "suite": "foundation",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "codex",
+      "suite": "adapter",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "codex",
+      "suite": "adapter",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "codex",
+      "suite": "acceptance",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "codex",
+      "suite": "acceptance",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "codex",
+      "suite": "cycle",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "linux",
+      "client": "codex",
+      "suite": "cycle",
+      "report": true,
+      "current_enabled": true,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "foundation",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "foundation",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "adapter",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "adapter",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "acceptance",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "acceptance",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "cycle",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "cycle",
+      "report": true,
+      "current_enabled": true,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "darwin",
+      "client": "opencode",
+      "suite": "foundation",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "opencode",
+      "suite": "foundation",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "opencode",
+      "suite": "adapter",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "opencode",
+      "suite": "adapter",
+      "report": true,
+      "current_enabled": true,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "darwin",
+      "client": "opencode",
+      "suite": "acceptance",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "opencode",
+      "suite": "acceptance",
+      "report": true,
+      "current_enabled": true,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "darwin",
+      "client": "opencode",
+      "suite": "cycle",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "opencode",
+      "suite": "cycle",
+      "report": true,
+      "current_enabled": true,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "darwin",
+      "client": "codex",
+      "suite": "foundation",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "codex",
+      "suite": "foundation",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "codex",
+      "suite": "adapter",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "codex",
+      "suite": "adapter",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "codex",
+      "suite": "acceptance",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "codex",
+      "suite": "acceptance",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "codex",
+      "suite": "cycle",
+      "report": false,
+      "current_enabled": false,
+      "proposed_enabled": false
+    },
+    {
+      "platform": "darwin",
+      "client": "codex",
+      "suite": "cycle",
+      "report": true,
+      "current_enabled": true,
+      "proposed_enabled": true
+    }
+  ],
+  "only_changed_combinations": [
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "adapter",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": true
+    },
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "acceptance",
+      "report": true,
+      "current_enabled": false,
+      "proposed_enabled": true
+    }
+  ],
+  "proposed_condition": "args.report.resolve() if args.report and (args.suite == 'cycle' or (args.client == 'opencode' and args.suite in {'adapter', 'acceptance'}) or (args.client == 'antigravity' and args.suite in {'adapter', 'acceptance'})) else None",
+  "source_paths": {
+    "runner": "works/scripts/run_native.py:476",
+    "capsule": "works/tests/native/antigravity/capsule.py:80",
+    "controller": "works/tests/native/antigravity/controller.py:751",
+    "option": "works/tests/conftest.py:43",
+    "tests": "works/tests/unit/test_native_incomplete_report.py",
+    "workflow": ".github/workflows/ci.yml:257"
+  },
+  "limits": [
+    "Only checkpoint_only passes report to controller; delivery_only does not.",
+    "Initial seed is after isolation, imports and node lookup, not proof of earlier startup.",
+    "Source suitability is not actual macOS execution or historic cause."
+  ],
+  "preservation": {
+    "header_candidate_manifest": "36f22f16c9a76da9a5505d21fd273b78423988e4bd84d229be58484c7d8ef138",
+    "all440_disk_verified": true,
+    "index_empty": true,
+    "root_license_preserved": true,
+    "run_native_unchanged": true
+  }
+}

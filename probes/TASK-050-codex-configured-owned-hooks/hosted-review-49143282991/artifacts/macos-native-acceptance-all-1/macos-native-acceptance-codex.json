@@ -1,0 +1,62 @@
+{
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [
+    {
+      "case": "codex",
+      "error_type": "AssertionError",
+      "frames": [
+        {
+          "file": "controller.py",
+          "line": 899,
+          "function": "<module>"
+        },
+        {
+          "file": "controller.py",
+          "line": 616,
+          "function": "finish"
+        }
+      ],
+      "stage": null,
+      "error_line": null,
+      "controller_exit": null,
+      "audited_exit": null,
+      "closing_worker": {},
+      "observation": {
+        "hook_failed_marker": true,
+        "hook_exit_marker": true,
+        "hook_refused_marker": false,
+        "hook_native_exit_code": 127,
+        "hook_native_reason": 1,
+        "hook_start_seen": true,
+        "hook_start_code": 0,
+        "hook_end_seen": true,
+        "hook_end_code": 0
+      },
+      "hook_error": "Unattributed hook marker (runtime); no Native feedback header captured."
+    }
+  ],
+  "observations": [],
+  "client": "codex",
+  "suite": "acceptance",
+  "exit": 1,
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "os_release": "24.6.0",
+  "pin": {
+    "version": "0.177.4",
+    "sha256": "bad17514757c689e7cec0f0a62af85b6e7fc19890e3f2b6c12a0cebe8b9c91d2",
+    "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "package": "@openai/codex",
+    "platform": "darwin",
+    "architecture": "x86_64"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+    "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+  }
+}

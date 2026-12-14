@@ -1,0 +1,26 @@
+{
+  "method": "3 focused actual collector AST/record_failure/persisted artifact ordinary in-memory controls;no Native/model/test suite",
+  "cases": [
+    {
+      "case": "structural-gap",
+      "expected_structural_verification": true,
+      "actual_collector_export_and_persisted_match": true,
+      "reason_privacy_bounds_idempotence": true,
+      "synthetic_output": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 UsefulUnknownError errno2 hook exited with code 127 password=[credential omitted] [hook data omitted] EIO5"
+    },
+    {
+      "case": "inside-words",
+      "expected_structural_verification": false,
+      "actual_collector_export_and_persisted_match": true,
+      "reason_privacy_bounds_idempotence": true,
+      "synthetic_output": "Unattributed hook marker (runtime); no Native feedback header captured."
+    },
+    {
+      "case": "excessive-padding",
+      "expected_structural_verification": false,
+      "actual_collector_export_and_persisted_match": true,
+      "reason_privacy_bounds_idempotence": true,
+      "synthetic_output": "Unattributed hook marker (runtime); no Native feedback header captured."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# TASK050 partial:12 jobs pass, Native Mac pending
+
+ExactHEAD1fd12b0f55bae99784ea86bcd54ecbe9bbe717f3/source47fbe6cbe4bdb4b70f01ca9d7303613b6807ab8f/canonical4401731b2f8.440Git/disk/index verified.11originalZIP/16actualJSON retained/zero F/E/skips:6portable,4foundations,6Linux acceptance/cycle. Actual LinuxCodex1/Claude3/OC4/Pi1/Agy2/cycle1P; Codex saved-source sixbools false/false/true/true/true/false. Actual mainStartEnd0/firstStart0+same3marker/alloracles qualified by passing exact-source case, no separate exported codes/counts. Current cycle independently decoded30789B/53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7/431lines101distinct expected additional-field/loss/privacy warnings; verified byte-identical to previously inspected content/no substitute/no errors/escape lines.
+
+MacNative job151172936854 still preparing renderer/clients. No actual Mac outcome/hook_error/detail inferred. Sole standardwatch33455 remains active. No retry/cancel/dispatch/source/index/owner/pub/formalacceptance; WORK/olderblockers remainqualified/actualcausesUNKNOWN.

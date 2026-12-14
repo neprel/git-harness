@@ -1,0 +1,3 @@
+# TASK050 exact-source hosted observation
+
+Reviewer/1 sole standard gh run watch --exit-status session33455. Run49143282991 exactHEAD1fd12b0f55bae99784ea86bcd54ecbe9bbe717f3, canonical4401731b2f8. Source receipt verifies Git+disk440/index empty. First material failure must be persisted with actual sanitized hook_error/detail and immediately relayed by final reply; no event/handler/cause guesses or whole-command success from main0. Task WORK; previous blocked packets remain immutable. No dispatch/retry/cancel/source/index/owner/pub/formal acceptance. Same watcher may resume after immediate relay, no duplicate observer.

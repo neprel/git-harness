@@ -1,0 +1,3 @@
+# Second same-run monitoring transport recovery
+
+Reattached watcher1837 exited1 on TCP read timeout fetching the run itself; originalwatch-2.log retained. Fresh post-watch-2-run.json confirmed exactHEAD1fd12b0f stillin_progress,12success/only MacNative in_progress. No actual material test failure or annotation was available. Old watcher closed; same sole observer reattached standard gh run watch49143282991 --exit-status session43447,watch-3.log. No concurrent observers and no workflow retry/dispatch/cancel/source/index/owner/pub. This is transport recovery, not a Native cause/result or platform timeout.

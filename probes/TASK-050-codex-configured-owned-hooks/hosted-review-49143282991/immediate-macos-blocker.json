@@ -1,0 +1,75 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "HOSTED BLOCKED",
+  "run": 49143282991,
+  "head": "1fd12b0f55bae99784ea86bcd54ecbe9bbe717f3",
+  "source": "47fbe6cbe4bdb4b70f01ca9d7303613b6807ab8f",
+  "manifest": "1731b2f8b8fba1b988dbd42b13ecd25c2b0680e8c8adc26cbf59ec2aca38bc03",
+  "run_status": "completed",
+  "run_conclusion": "cancelled",
+  "job_counts": {
+    "success": 12,
+    "cancelled": 1
+  },
+  "Mac_job": 151172936854,
+  "Mac_job_conclusion": "cancelled",
+  "platform_limit_annotation": "The job has exceeded the maximum execution time of 6h0m0s",
+  "actual_Codex_failure_facts": {
+    "case": "codex",
+    "error_type": "AssertionError",
+    "frames": [
+      {
+        "file": "controller.py",
+        "line": 899,
+        "function": "<module>"
+      },
+      {
+        "file": "controller.py",
+        "line": 616,
+        "function": "finish"
+      }
+    ],
+    "stage": null,
+    "error_line": null,
+    "controller_exit": null,
+    "audited_exit": null,
+    "closing_worker": {},
+    "observation": {
+      "hook_failed_marker": true,
+      "hook_exit_marker": true,
+      "hook_refused_marker": false,
+      "hook_native_exit_code": 127,
+      "hook_native_reason": 1,
+      "hook_start_seen": true,
+      "hook_start_code": 0,
+      "hook_end_seen": true,
+      "hook_end_code": 0
+    },
+    "hook_error": "Unattributed hook marker (runtime); no Native feedback header captured."
+  },
+  "actual_sanitized_hook_error": "Unattributed hook marker (runtime); no Native feedback header captured.",
+  "actual_native_numeric_code": 127,
+  "actual_native_reason_code": 1,
+  "no_event_handler_command_or_underlying_cause_attribution": true,
+  "main0_not_whole_command0": true,
+  "retained_original_ZIPs": 12,
+  "retained_actual_JSON_reports": 20,
+  "missing_Mac_reports": [
+    "antigravity",
+    "cycle"
+  ],
+  "Mac_other_retained_outcomes": {
+    "claude": 3,
+    "opencode": 4,
+    "pi": 1
+  },
+  "observer_transport_failures": 3,
+  "watchers_closed": [
+    33455,
+    1837,
+    43447,
+    11798
+  ],
+  "active_watchers": 0,
+  "formal_acceptance_or_transition": false
+}

@@ -1,0 +1,83 @@
+{
+  "reviewer": "reviewer/1",
+  "scope": "TASK050 same-reviewer exact2 Agy Darwin progress delta, header approved separately",
+  "verdict": "LOCAL READINESS PASS",
+  "base": "1fd12b0f55bae99784ea86bcd54ecbe9bbe717f3",
+  "manifest": "a611f46b5c2b3e1f718db67dd8f42d6dd9254c35459be11015e726f0ba9e78ef",
+  "all440_disk_match": true,
+  "base_union4": [
+    "works/scripts/run_native.py",
+    "works/tests/native/codex/controller.py",
+    "works/tests/unit/test_codex_progress.py",
+    "works/tests/unit/test_native_incomplete_report.py"
+  ],
+  "delta_from_header36f22f16": [
+    "works/scripts/run_native.py",
+    "works/tests/unit/test_native_incomplete_report.py"
+  ],
+  "approved_header_bytes_identical": true,
+  "other436_runtime_workflow_unchanged": true,
+  "runner_AST_only_OS_operand_removed": true,
+  "condition_combinations_checked": 48,
+  "condition_changed_combinations": [
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "adapter",
+      "report": true,
+      "before": false,
+      "after": true
+    },
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "acceptance",
+      "report": true,
+      "before": false,
+      "after": true
+    }
+  ],
+  "index_empty": true,
+  "license_preserved": true,
+  "evidence_hash_counts_verified": {
+    "agy-mac-progress-evidence-hashes.json": 6,
+    "evidence-hashes.json": 23,
+    "R1-evidence-hashes.json": 7,
+    "version-evidence-hashes.json": 11,
+    "diagnostic-evidence-hashes.json": 10,
+    "agy-linux-once/evidence-hashes.json": 6,
+    "observer-evidence-hashes.json": 20,
+    "cycle-linux-once/evidence-hashes.json": 8,
+    "hosted-review-49102194621/evidence-hashes.json": 76,
+    "hosted-review-49114757999/evidence-hashes.json": 69,
+    "hosted-review-49125940590/evidence-hashes.json": 61,
+    "hook-error-evidence-hashes.json": 9,
+    "hook-error-h1h2-evidence-hashes.json": 5,
+    "hosted-review-49136384914/evidence-hashes.json": 66,
+    "hook-error-csi-evidence-hashes.json": 3,
+    "hook-error-csi-correction-evidence-hashes.json": 5,
+    "hosted-review-49143282991/evidence-hashes.json": 78,
+    "code127-evidence-hashes.json": 9,
+    "header-csi-evidence-hashes.json": 5,
+    "agy-mac-progress-proposal-hashes.json": 2
+  },
+  "unit_xml": {
+    "tests": 52,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_Darwin_runner_cases": [
+      "test_runner_seeds_before_pytest_and_final_report_replaces_stub[True-antigravity-darwin-acceptance]",
+      "test_runner_seeds_before_pytest_and_final_report_replaces_stub[True-antigravity-darwin-adapter]",
+      "test_runner_seeds_before_pytest_and_final_report_replaces_stub[False-antigravity-darwin-acceptance]",
+      "test_runner_seeds_before_pytest_and_final_report_replaces_stub[False-antigravity-darwin-adapter]"
+    ]
+  },
+  "same_report_path_option_writer_upload_finalreplacement_privacy": true,
+  "coverage_limit": "checkpoint_only; delivery_only may leave stale controller-return, not current delivery phase/result",
+  "seed_limit": "after isolation/imports/node lookup; no guarantee before seed or failed finalization",
+  "header198_evidence_reused_only_identical_bytes_not_combined_rerun": true,
+  "new_Native_model_CI_source_index_publication": false,
+  "formal_acceptance_or_transition": false,
+  "actual_Mac_cause_and_prior_missing_phase": "UNKNOWN"
+}

@@ -1,0 +1,9 @@
+{
+  "watch_session": 33455,
+  "exit": 1,
+  "error": "failed to get annotations: TCP read operation timed out for check-run151172936854",
+  "classification": "watch transport failure; not a product failure, Native result or platform timeout",
+  "same_run_post_watch_status": "in_progress",
+  "same_run_post_watch_conclusion": "",
+  "no_workflow_retry_cancel_dispatch": true
+}

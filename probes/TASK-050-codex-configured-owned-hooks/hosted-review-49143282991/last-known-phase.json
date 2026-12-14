@@ -1,0 +1,19 @@
+{
+  "retained_Mac_checkpoint_receipts": [],
+  "last_known_internal_blocked_phase": "UNKNOWN",
+  "last_confirmed_completed_case": {
+    "client": "pi",
+    "result": "1 passed",
+    "pytest_seconds": 47.27,
+    "stdout_emitted_at_UTC": "2026-12-13T18:39:54.4364680Z"
+  },
+  "later_stdout_event": {
+    "at_UTC": "2026-12-13T23:53:40.8511730Z",
+    "text": "The operation was canceled."
+  },
+  "Mac_Antigravity_and_cycle_reports": "ABSENT, not pass/fail",
+  "traceback_checkpoint_calls": "source-code excerpts, NOT executed checkpoint receipts",
+  "source_qualification": "run_native Mac outer owned.capture buffers child stdout/stderr until return; absence of next case-start cannot locate a blocked call. Agy incremental report is Linux-only here; no current Mac recovery receipt exists. Do not infer Agy/cycle entry or cause from loop order.",
+  "official_log": "official-logs/Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+  "official_log_sha256": "f7238c44688642e01e72deb5e613bc6f3f73a2aac8dac011b96398edbc156563"
+}

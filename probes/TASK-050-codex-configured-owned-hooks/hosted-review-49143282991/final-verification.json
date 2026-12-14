@@ -1,0 +1,142 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "HOSTED BLOCKED",
+  "run": 49143282991,
+  "head": "1fd12b0f55bae99784ea86bcd54ecbe9bbe717f3",
+  "source": "47fbe6cbe4bdb4b70f01ca9d7303613b6807ab8f",
+  "manifest": "1731b2f8b8fba1b988dbd42b13ecd25c2b0680e8c8adc26cbf59ec2aca38bc03",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "jobs": {
+    "success": 12,
+    "cancelled": 1,
+    "failure": 0
+  },
+  "Mac_platform_limit_annotation": "The job has exceeded the maximum execution time of 6h0m0s",
+  "original_ZIP_bundles": 12,
+  "actual_complete_JSON_reports": 20,
+  "aggregate": {
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "all_original_ZIP_hashes_and_extracted_bytes_match": true,
+  "actual_Mac_Codex_failure_facts": {
+    "case": "codex",
+    "error_type": "AssertionError",
+    "frames": [
+      {
+        "file": "controller.py",
+        "line": 899,
+        "function": "<module>"
+      },
+      {
+        "file": "controller.py",
+        "line": 616,
+        "function": "finish"
+      }
+    ],
+    "stage": null,
+    "error_line": null,
+    "controller_exit": null,
+    "audited_exit": null,
+    "closing_worker": {},
+    "observation": {
+      "hook_failed_marker": true,
+      "hook_exit_marker": true,
+      "hook_refused_marker": false,
+      "hook_native_exit_code": 127,
+      "hook_native_reason": 1,
+      "hook_start_seen": true,
+      "hook_start_code": 0,
+      "hook_end_seen": true,
+      "hook_end_code": 0
+    },
+    "hook_error": "Unattributed hook marker (runtime); no Native feedback header captured."
+  },
+  "code127_provenance": "closed unique numeric fallback from generic whole-transcript exit-code text; verified Native header and command/event/handler identity absent",
+  "underlying_cause": "UNKNOWN",
+  "main0_not_whole_command0": true,
+  "missing_Mac_reports": [
+    "antigravity",
+    "cycle"
+  ],
+  "last_known_phase": {
+    "retained_Mac_checkpoint_receipts": [],
+    "last_known_internal_blocked_phase": "UNKNOWN",
+    "last_confirmed_completed_case": {
+      "client": "pi",
+      "result": "1 passed",
+      "pytest_seconds": 47.27,
+      "stdout_emitted_at_UTC": "2026-12-13T18:39:54.4364680Z"
+    },
+    "later_stdout_event": {
+      "at_UTC": "2026-12-13T23:53:40.8511730Z",
+      "text": "The operation was canceled."
+    },
+    "Mac_Antigravity_and_cycle_reports": "ABSENT, not pass/fail",
+    "traceback_checkpoint_calls": "source-code excerpts, NOT executed checkpoint receipts",
+    "source_qualification": "run_native Mac outer owned.capture buffers child stdout/stderr until return; absence of next case-start cannot locate a blocked call. Agy incremental report is Linux-only here; no current Mac recovery receipt exists. Do not infer Agy/cycle entry or cause from loop order.",
+    "official_log": "official-logs/Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+    "official_log_sha256": "f7238c44688642e01e72deb5e613bc6f3f73a2aac8dac011b96398edbc156563"
+  },
+  "Linux_cycle": {
+    "platform": "linux",
+    "status": "captured",
+    "bytes": 30789,
+    "sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+    "text_bytes": 30789,
+    "text_sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+    "redacted": false,
+    "lines": 431,
+    "distinct_lines": 101,
+    "unexpected_error_or_escape_lines": [],
+    "log": "linux-cycle-diagnostics.log"
+  },
+  "Linux_Codex_sixbools": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    false
+  ],
+  "source_verification": {
+    "head": "1fd12b0f55bae99784ea86bcd54ecbe9bbe717f3",
+    "source": "47fbe6cbe4bdb4b70f01ca9d7303613b6807ab8f",
+    "manifest": "1731b2f8b8fba1b988dbd42b13ecd25c2b0680e8c8adc26cbf59ec2aca38bc03",
+    "all440_git_job_match": true,
+    "all440_disk_match": true,
+    "index_empty": true,
+    "index_paths_observed_read_only": [],
+    "license_release_preserved": true,
+    "old045_evidence_unchanged": true
+  },
+  "preserved_inventory_counts_verified": {
+    "evidence-hashes.json": 23,
+    "R1-evidence-hashes.json": 7,
+    "version-evidence-hashes.json": 11,
+    "diagnostic-evidence-hashes.json": 10,
+    "agy-linux-once/evidence-hashes.json": 6,
+    "observer-evidence-hashes.json": 20,
+    "cycle-linux-once/evidence-hashes.json": 8,
+    "hosted-review-49102194621/evidence-hashes.json": 76,
+    "hosted-review-49114757999/evidence-hashes.json": 69,
+    "hosted-review-49125940590/evidence-hashes.json": 61,
+    "hook-error-evidence-hashes.json": 9,
+    "hook-error-h1h2-evidence-hashes.json": 5,
+    "hosted-review-49136384914/evidence-hashes.json": 66,
+    "hook-error-csi-evidence-hashes.json": 3,
+    "hook-error-csi-correction-evidence-hashes.json": 5,
+    "reviewer-1/evidence-hashes.json": 19,
+    "hosted-review-49143282991/partial-evidence-hashes.json": 38,
+    "hosted-review-49143282991/immediate-evidence-hashes.json": 14
+  },
+  "preserved_entries_total": 450,
+  "candidate1_0_3_and_preserved1_0_2_package_pairs_byte_exact": true,
+  "monitor_transport_failures": 3,
+  "last_watch11798_exit": 1,
+  "active_watchers": 0,
+  "new_Native_model_tests_retry_cancel_dispatch_source_index_owner_publication_by_reviewer": false,
+  "formal_acceptance_or_transition": false
+}

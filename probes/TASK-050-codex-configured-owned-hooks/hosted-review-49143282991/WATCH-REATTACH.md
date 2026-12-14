@@ -1,0 +1,3 @@
+# Same-run sole observation reattached
+
+Standard watcher33455 exited1 on TCP read timeout while fetching check-run151172936854 annotations; original watch.log preserved. This is a monitoring transport error, not a Native/product result or workflow timeout. Fresh post-watch-run.json confirmed exactHEAD1fd12b0f stillin_progress,12successful jobs and only MacNative in_progress. Old watcher is closed. Reattached one standard gh run watch49143282991 --exit-status as session1837, outputwatch-2.log. One active observer, same run, no workflow retry/dispatch/cancel/source/index/owner/publication. Continue immediate material-failure relay and terminal evidence qualification.

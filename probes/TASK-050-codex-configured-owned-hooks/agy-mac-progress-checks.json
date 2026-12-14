@@ -1,0 +1,46 @@
+{
+  "unit_command": "uv run --locked --offline pytest -o addopts= -q tests/unit/test_native_incomplete_report.py --junitxml=../probes/TASK-050-codex-configured-owned-hooks/agy-mac-progress-unit.xml",
+  "unit_exit": 0,
+  "unit_result": "52 passed in 0.59s",
+  "earlier_header_source_qualified_controls": "198 passed in3.57s; header bytes unchanged, not rerun",
+  "ruff_check": {
+    "exit": 0,
+    "output": "All checks passed!"
+  },
+  "ruff_format_check": {
+    "exit": 0,
+    "output": "2 files already formatted"
+  },
+  "git_diff_check_exit": 0,
+  "preserved_hash_packets": {
+    "evidence-hashes.json": 23,
+    "R1-evidence-hashes.json": 7,
+    "version-evidence-hashes.json": 11,
+    "diagnostic-evidence-hashes.json": 10,
+    "agy-linux-once/evidence-hashes.json": 6,
+    "observer-evidence-hashes.json": 20,
+    "cycle-linux-once/evidence-hashes.json": 8,
+    "hosted-review-49102194621/evidence-hashes.json": 76,
+    "hosted-review-49114757999/evidence-hashes.json": 69,
+    "hosted-review-49125940590/evidence-hashes.json": 61,
+    "hook-error-evidence-hashes.json": 9,
+    "hook-error-h1h2-evidence-hashes.json": 5,
+    "hosted-review-49136384914/evidence-hashes.json": 66,
+    "hook-error-csi-evidence-hashes.json": 3,
+    "hook-error-csi-correction-evidence-hashes.json": 5,
+    "hosted-review-49143282991/evidence-hashes.json": 78,
+    "code127-evidence-hashes.json": 9,
+    "header-csi-evidence-hashes.json": 5,
+    "agy-mac-progress-proposal-hashes.json": 2
+  },
+  "index_empty": true,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "condition_matches_source_only_proposal": true,
+  "native_or_model_run": false,
+  "formal_acceptance": false,
+  "limitations": [
+    "Checkpoint-only stage coverage; delivery-only may leave last controller-return observation.",
+    "Seed is after isolation/imports/node lookup.",
+    "Controlled runner branches only, no actual Mac Native proof or old-cause claim."
+  ]
+}

@@ -1,0 +1,120 @@
+diff --git a/works/scripts/run_native.py b/works/scripts/run_native.py
+index 5adb5d64..e566d6ce 100644
+--- a/works/scripts/run_native.py
++++ b/works/scripts/run_native.py
+@@ -480,8 +480,7 @@ def main(argv=None):
+                     args.suite == "cycle"
+                     or args.client == "opencode"
+                     and args.suite in {"adapter", "acceptance"}
+-                    or sys.platform == "linux"
+-                    and args.client == "antigravity"
++                    or args.client == "antigravity"
+                     and args.suite in {"adapter", "acceptance"}
+                 )
+                 else None
+diff --git a/works/tests/native/codex/controller.py b/works/tests/native/codex/controller.py
+index 5d9f34d6..1fa933e3 100644
+--- a/works/tests/native/codex/controller.py
++++ b/works/tests/native/codex/controller.py
+@@ -179,7 +179,7 @@ def hook_error_text(transcript, environment, paths, browser=(0, 0)):
+                 return b""
+             forward = re.fullmatch(rb"\x1b\[([0-9]{0,3})C", match[0])
+             if forward and int(forward[1] or b"1") <= 120:
+-                return match[0]  # Interpret padding only inside a verified detail.
++                return match[0]  # Keep bounded padding for structural header/detail checks.
+             return b"\n"
+ 
+         plain = re.sub(
+@@ -189,7 +189,7 @@ def hook_error_text(transcript, environment, paths, browser=(0, 0)):
+         ).decode(errors="replace")
+         lines = plain.splitlines()
+         for index, line in enumerate(lines):
+-            if not re.fullmatch(r"[ \t]*[•●][ \t]+Hook failed[ \t]*", line):
++            if not re.fullmatch(r"[ \t]*[•●](?:[ \t]|\x1b\[[0-9]{0,3}C)+Hook failed[ \t]*", line):
+                 continue
+             block = [f"Native hook feedback ({context}):", "• Hook failed"]
+             for detail in lines[index + 1 : index + 10]:
+diff --git a/works/tests/unit/test_codex_progress.py b/works/tests/unit/test_codex_progress.py
+index 23da29dd..23a26c0a 100644
+--- a/works/tests/unit/test_codex_progress.py
++++ b/works/tests/unit/test_codex_progress.py
+@@ -343,6 +343,53 @@ def test_codex_system_capture_distinguishes_feedback_from_ordinary_markers(
+     assert json.loads((tmp_path / "native-failure.json").read_text())["hook_error"] == value
+ 
+ 
++@pytest.mark.parametrize(
++    "header,verified",
++    [
++        ("•\x1b[1CHook failed", True),
++        ("•\x1b[CHook failed", True),
++        ("•\x1b[0CHook failed", True),
++        ("●\x1b[120CHook failed", True),
++        ("  • \x1b[1C\tHook failed", True),
++        ("•\x1b[1C\x1b[2CHook failed", True),
++        ("\x1b[31m•\x1b[0m\x1b[1C\x1b[31mHook failed\x1b[0m", True),
++        ("•\x1b[121CHook failed", False),
++        ("•\x1b[9999CHook failed", False),
++        ("•\x1b[5GHook failed", False),
++        ("•\x1b[1DHook failed", False),
++        ("•\x1b[1AHook failed", False),
++        ("•\x1b[2KHook failed", False),
++        ("•Hook failed", False),
++        ("• Hook\x1b[1C failed", False),
++        ("• Hook failed\x1b[1C", False),
++        ("\x1b[1C• Hook failed", False),
++        ('command: print("•\x1b[1CHook failed")', False),
++    ],
++)
++def test_codex_system_capture_forward_padding_only_in_structural_header_gap(
++    tmp_path, codex_hook_capture, header, verified
++):
++    from tests.support.native_isolation import closed_codex_hook_error, record_failure
++
++    raw = (
++        header + "\n  └ UsefulUnknownError errno2 hook exited with code 127 "
++        'password="PRIVATE PASSWORD TAIL" {"body":"PRIVATE_JSON"} EIO5\n'
++    ).encode()
++    value = codex_hook_capture(raw, {}, ())
++    assert value.startswith("Native hook feedback (runtime):") is verified
++    if verified:
++        assert "UsefulUnknownError errno2 hook exited with code 127" in value
++        assert "EIO5" in value and "[hook data omitted]" in value
++    else:
++        assert value == "Unattributed hook marker (runtime); no Native feedback header captured."
++    assert "PRIVATE" not in value and "PASSWORD TAIL" not in value and "\x1b" not in value
++    assert closed_codex_hook_error(value) == value
++    assert len(value.encode()) <= 2048 and len(value.splitlines()) <= 8
++    facts = record_failure(tmp_path / "case", "codex", {"controller": {"hook_error": value}})
++    assert facts["hook_error"] == value
++    assert json.loads((tmp_path / "native-failure.json").read_text())["hook_error"] == value
++
++
+ @pytest.mark.parametrize(
+     "detail,retained",
+     [
+@@ -400,10 +447,10 @@ def test_codex_system_capture_prefers_complete_candidate_without_merging(
+     assert facts["hook_error"] == value
+ 
+ 
+-def test_codex_system_capture_forward_padding_does_not_create_header_or_merge_blocks(
++def test_codex_system_capture_forward_padding_does_not_create_arbitrary_header_or_merge_blocks(
+     codex_hook_capture,
+ ):
+-    unverified = "•\x1b[1C Hook failed\n  └ Private-looking ordinary text\n".encode()
++    unverified = "• Hook\x1b[1C failed\n  └ Private-looking ordinary text\n".encode()
+     assert codex_hook_capture(unverified, {}, ()).startswith("Unattributed hook marker")
+     first = "• Hook failed\n  └ FirstError errno13\nordinary boundary\n".encode()
+     second = "• Hook failed\n  └ LaterError errno5\n".encode()
+diff --git a/works/tests/unit/test_native_incomplete_report.py b/works/tests/unit/test_native_incomplete_report.py
+index 3c365247..dc10c56d 100644
+--- a/works/tests/unit/test_native_incomplete_report.py
++++ b/works/tests/unit/test_native_incomplete_report.py
+@@ -15,6 +15,8 @@ from scripts import report_ci, run_native
+     "client,platform,suite",
+     [
+         ("antigravity", "linux", "acceptance"),
++        ("antigravity", "darwin", "acceptance"),
++        ("antigravity", "darwin", "adapter"),
+         ("opencode", "linux", "acceptance"),
+         ("opencode", "darwin", "acceptance"),
+         ("codex", "linux", "cycle"),

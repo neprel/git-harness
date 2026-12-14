@@ -1,0 +1,11 @@
+{
+  "observed_UTC": "2026-12-13T23:21:21.683687+00:00",
+  "Mac_job_started": "2026-12-13T17:53:28Z",
+  "watch4_log_age_seconds": 3.1,
+  "watcher11798_alive": true,
+  "same_latest_watch_Mac_step": "Run each adapter once and the shared cycle once under private macOS confinement: in_progress",
+  "job_specific_timeout_in_ci_source": null,
+  "no_deadline_added_or_intervention": true,
+  "current_case_and_cause": "UNKNOWN",
+  "no_material_failure_observed": true
+}

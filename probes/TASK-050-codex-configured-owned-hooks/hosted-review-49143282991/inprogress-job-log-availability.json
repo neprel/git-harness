@@ -1,0 +1,11 @@
+{
+  "job": 151172936854,
+  "request": "GET actions/jobs/151172936854/logs via existing gh API",
+  "exit": 1,
+  "http": 404,
+  "body_error": "BlobNotFound",
+  "actual_job_log_available": false,
+  "no_case_failure_or_cause_inferred": true,
+  "watcher11798_remains_active": true,
+  "no_retry_cancel_dispatch_Native_source_index_owner_pub": true
+}

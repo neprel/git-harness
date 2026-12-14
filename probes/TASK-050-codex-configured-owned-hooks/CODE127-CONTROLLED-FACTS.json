@@ -1,0 +1,184 @@
+{
+  "method": "SOURCE/retained-only; actual collector and numeric-parser AST, controlled in-memory strings. Generated command is text only and never executed. No Native/model/test suite/source edit.",
+  "actual_retained_failure": {
+    "case": "codex",
+    "error_type": "AssertionError",
+    "frames": [
+      {
+        "file": "controller.py",
+        "line": 899,
+        "function": "<module>"
+      },
+      {
+        "file": "controller.py",
+        "line": 616,
+        "function": "finish"
+      }
+    ],
+    "stage": null,
+    "error_line": null,
+    "controller_exit": null,
+    "audited_exit": null,
+    "closing_worker": {},
+    "observation": {
+      "hook_failed_marker": true,
+      "hook_exit_marker": true,
+      "hook_refused_marker": false,
+      "hook_native_exit_code": 127,
+      "hook_native_reason": 1,
+      "hook_start_seen": true,
+      "hook_start_code": 0,
+      "hook_end_seen": true,
+      "hook_end_code": 0
+    },
+    "hook_error": "Unattributed hook marker (runtime); no Native feedback header captured."
+  },
+  "actual_client": {
+    "client": "codex",
+    "pin": {
+      "version": "0.177.4",
+      "sha256": "bad17514757c689e7cec0f0a62af85b6e7fc19890e3f2b6c12a0cebe8b9c91d2",
+      "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881",
+      "source": "https://registry.npmjs.org/@openai/codex",
+      "package": "@openai/codex",
+      "platform": "darwin",
+      "architecture": "x86_64"
+    }
+  },
+  "commands_source_qualified": [
+    {
+      "event": "SessionStart",
+      "kind": "user",
+      "command_shape": "/bin/true",
+      "timeout_seconds": 3
+    },
+    {
+      "event": "SessionStart",
+      "kind": "managed",
+      "command_shape": "exec ABS_INSTALLED_PYTHON -I -B -c MARKER_GUARD_OBSERVER VERSION ABS_PACKAGE_ORIGIN DIGEST",
+      "timeout_seconds": 15
+    },
+    {
+      "event": "SessionEnd",
+      "kind": "user",
+      "command_shape": "/bin/true",
+      "timeout_seconds": 3
+    },
+    {
+      "event": "SessionEnd",
+      "kind": "managed",
+      "command_shape": "exec ABS_INSTALLED_PYTHON -I -B -c MARKER_GUARD_OBSERVER VERSION ABS_PACKAGE_ORIGIN DIGEST",
+      "timeout_seconds": 3
+    }
+  ],
+  "generated_program_checks": {
+    "shlex_roundtrip": true,
+    "program_sha256_controlled_paths": "df0369e93ceb864b425ee1805ba217a39e6dc5c09189348f1a0029af6d98b48e",
+    "marker_presence": {
+      "hook failed": false,
+      "hook exited with code": false,
+      "codex hook registration refused": false
+    },
+    "observer_main_before_try": true,
+    "observer_catches_only_diagnostic_Exception": true,
+    "no_count_or_invocation_id_in_receipt": true
+  },
+  "controlled_actual_path_cases": [
+    {
+      "case": "full_native_shape",
+      "synthetic_input": "\u2022 Hook failed\n  \u2514 hook exited with code 127\n",
+      "actual_parser_observation": {
+        "hook_failed_marker": true,
+        "hook_exit_marker": true,
+        "hook_refused_marker": false,
+        "hook_native_exit_code": 127,
+        "hook_native_reason": 1
+      },
+      "actual_collector_result": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 hook exited with code 127",
+      "revalidation_equal": true
+    },
+    {
+      "case": "forward_C_inside_header",
+      "synthetic_input": "\u2022\u001b[1CHook failed\n  \u2514 hook exited with code 127\n",
+      "actual_parser_observation": {
+        "hook_failed_marker": true,
+        "hook_exit_marker": true,
+        "hook_refused_marker": false,
+        "hook_native_exit_code": 127,
+        "hook_native_reason": 1
+      },
+      "actual_collector_result": "Unattributed hook marker (runtime); no Native feedback header captured.",
+      "revalidation_equal": true
+    },
+    {
+      "case": "default_forward_C_inside_header",
+      "synthetic_input": "\u2022\u001b[CHook failed\n  \u2514 hook exited with code 127\n",
+      "actual_parser_observation": {
+        "hook_failed_marker": true,
+        "hook_exit_marker": true,
+        "hook_refused_marker": false,
+        "hook_native_exit_code": 127,
+        "hook_native_reason": 1
+      },
+      "actual_collector_result": "Unattributed hook marker (runtime); no Native feedback header captured.",
+      "revalidation_equal": true
+    },
+    {
+      "case": "quoted_ordinary_text",
+      "synthetic_input": "command: print(\"hook failed; hook exited with code 127\")\n",
+      "actual_parser_observation": {
+        "hook_failed_marker": true,
+        "hook_exit_marker": true,
+        "hook_refused_marker": false,
+        "hook_native_exit_code": 127,
+        "hook_native_reason": 1
+      },
+      "actual_collector_result": "Unattributed hook marker (runtime); no Native feedback header captured.",
+      "revalidation_equal": true
+    },
+    {
+      "case": "erase_joined_text",
+      "synthetic_input": "quoted hook failed; hook exited with co\u001b[2Kde 127\n",
+      "actual_parser_observation": {
+        "hook_failed_marker": true,
+        "hook_exit_marker": true,
+        "hook_refused_marker": false,
+        "hook_native_exit_code": 127,
+        "hook_native_reason": 1
+      },
+      "actual_collector_result": "Unattributed hook marker (runtime); no Native feedback header captured.",
+      "revalidation_equal": true
+    },
+    {
+      "case": "safe_useful_system_reason",
+      "synthetic_input": "\u2022 Hook failed\n  \u2514 UsefulUnknownError errno2 hook exited with code 127 token=CONTROLSECRET\n",
+      "actual_parser_observation": {
+        "hook_failed_marker": true,
+        "hook_exit_marker": true,
+        "hook_refused_marker": false,
+        "hook_native_exit_code": 127,
+        "hook_native_reason": 1
+      },
+      "actual_collector_result": "Native hook feedback (runtime):\n\u2022 Hook failed\n  \u2514 UsefulUnknownError errno2 hook exited with code 127 token=[credential omitted]",
+      "revalidation_equal": true
+    },
+    {
+      "case": "same_reason_header_padding",
+      "synthetic_input": "\u2022\u001b[1CHook failed\n  \u2514 UsefulUnknownError errno2 hook exited with code 127 token=CONTROLSECRET\n",
+      "actual_parser_observation": {
+        "hook_failed_marker": true,
+        "hook_exit_marker": true,
+        "hook_refused_marker": false,
+        "hook_native_exit_code": 127,
+        "hook_native_reason": 1
+      },
+      "actual_collector_result": "Unattributed hook marker (runtime); no Native feedback header captured.",
+      "revalidation_equal": true
+    }
+  ],
+  "scope_limits": [
+    "Code127 field is a regex text observation, not authenticated child exit status.",
+    "No actual failing Mac raw TTY, full generated hooks.json or whole-command receipt in public report.",
+    "No command/event/handler or platform cancellation internal cause inferred."
+  ]
+}
