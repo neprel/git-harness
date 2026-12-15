@@ -1,0 +1,68 @@
+{
+  "functional_result": "passed",
+  "main_events": {
+    "SessionStart": 0,
+    "SessionEnd": 0
+  },
+  "view_exits": [
+    0,
+    0,
+    5,
+    0,
+    0
+  ],
+  "forced_cleanup": false,
+  "remaining_known_native": false,
+  "provider_rejections": [],
+  "provider_requests": 8,
+  "actual_private_backend_logs": [
+    {
+      "bytes": 132263,
+      "sha256": "f3e891ae3bebda4903498059be8127797d7206d046dc9692c69fc5463646be4d",
+      "native_exact_target_close_records": 8,
+      "accepted_rows": null
+    },
+    {
+      "bytes": 10086,
+      "sha256": "2adde66bdcbd67f19a019d7b0e959e737423869d0dd9593bab39c58c227de964",
+      "native_exact_target_close_records": 4,
+      "accepted_rows": 4
+    },
+    {
+      "bytes": 135576,
+      "sha256": "f8f48f3bd72b673badfa4fac1e24f0d4692a6b908a7d590fa11ca25ead8e8111",
+      "native_exact_target_close_records": 4,
+      "accepted_rows": null
+    }
+  ],
+  "actual_closed_projection_present": true,
+  "actual_closed_projection": [
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 2,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 3,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 2,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 3,
+      "command_outcome": "completed"
+    }
+  ],
+  "replayed_projection_matches_capsule": true,
+  "completed_is_not_exit0": true,
+  "no_actual_mac_cause_claim": true
+}

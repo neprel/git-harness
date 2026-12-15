@@ -1,0 +1,20 @@
+{
+  "commit": "5291b9bbdee0f0cfb4348e9ebd2a708ccfc0be04",
+  "parent": "2332dcd5d0c3d2fe37a5f6694a61682f57823481",
+  "canonical_manifest_sha256": "70a11c02acb77d82000119ce312dd18d937d9208a040e9b4c4214662f62645cd",
+  "committed_paths": [
+    "works/docs/cli.md",
+    "works/src/git_harness/harnesses/codex/launch.py",
+    "works/tests/native/codex/capsule.py",
+    "works/tests/native/codex/exporter.py",
+    "works/tests/support/native_isolation.py",
+    "works/tests/unit/test_codex_owned_launch.py",
+    "works/tests/unit/test_codex_progress.py",
+    "works/tests/unit/test_native_isolation.py"
+  ],
+  "all440_git_match": true,
+  "all440_disk_match": true,
+  "index_empty_after": true,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "no_push": true
+}

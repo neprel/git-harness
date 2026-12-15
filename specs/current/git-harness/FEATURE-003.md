@@ -318,10 +318,16 @@ environment variable, logging service, rotation or retention mechanism is added.
 
 Apply this Python diagnostic boundary in Core and the separately executed Claude
 owned-launch helper. Preserve guarded entry/arguments and all ownership checks.
-Do not redirect OS fd2 or native stdin/stdout/stderr, change terminal behavior,
-filter diagnostics or weaken input/readiness assertions. `run --print` and other
-ordinary CLI commands keep their existing stderr behavior. The file does not
-become canonical conversation history.
+Do not redirect the parent OS fd2 or native TUI stdin/stdout/stderr, change
+terminal behavior, filter diagnostics or weaken input/readiness assertions.
+For the owned Codex `app-server` backend only, route its stderr to the same
+already-open target diagnostics file instead of discarding it. Keep backend
+stdin/stdout, TUI I/O, process ownership and lifecycle unchanged. This retains
+native diagnostic output under the native logging settings; Git Harness does
+not sanitize that stream or publish it. Direct native file-descriptor writes
+follow native I/O behavior and are not covered by the Python deferred-write-loss
+detection below. `run --print` and other ordinary CLI commands keep their
+existing stderr behavior. The file does not become canonical conversation history.
 
 Open the diagnostic file before preparation and before the helper starts its
 native child. If it cannot be opened, report a clear command-scoped error naming

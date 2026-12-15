@@ -1,0 +1,54 @@
+{
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server/src/lib.rs",
+      "sha256": "0968d6f9877499531dd8a0528bd4d0b0f8cf6ccdc6b505fd55ad7cd63affaca8",
+      "git_blob": "0aece23befd50db76b739935c051d7fde7ded1dd",
+      "matches_retained_tag_tree": true,
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server/src/bespoke_event_handling.rs",
+      "sha256": "ec290dc35d5e35269e23b207288c7dcecf614d70e07010c323758b4e28084179",
+      "git_blob": "5aed2c695176576c81a103fbee8e57ba7358902d",
+      "matches_retained_tag_tree": true,
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server-daemon/src/lib.rs",
+      "sha256": "cb1d3d6a5f9454fa0f5e0d1f9c4f86967731cf2bb9c8135e9d75bc4c755c40a6",
+      "git_blob": "fecc94a8dfef8f24c137836e2ce67077c783e788",
+      "matches_retained_tag_tree": true,
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server-daemon/src/backend/stderr_log.rs",
+      "sha256": "8ac4fef5b62cc35c1c0aae0bbd5aa85a74294ba690b1393177366d1e78d65db8",
+      "git_blob": "9c8968d5129a3ff03fcc717537785eb03e02dd79",
+      "matches_retained_tag_tree": true,
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/cli/src/main.rs",
+      "sha256": "94a458f877ae643304249a6050dabd7dc525807f3c3c7920e579ac7de94c846c",
+      "git_blob": "9e6de170975d2792cecd0654ba716e67a72435ad",
+      "matches_retained_tag_tree": true,
+      "read_in_memory_only": true
+    }
+  ],
+  "local_source_sha256": {
+    "works/src/git_harness/harnesses/codex/launch.py": "248d5d4477644ae5c2e6c95526066413ff84be44cfe18a42751a0bc2ac641a2d",
+    "works/src/git_harness/harnesses/codex/registration.py": "082a5b00930ddbeea6ad0bb3372ded65eb839c4ee6e27f0d809d29abf728b1d7",
+    "works/src/git_harness/harnesses/base.py": "59bbb952a739583c8bddd049da8eb012e5c9b89f53b74ebf9ff69a13ffff1d0c",
+    "works/src/git_harness/diagnostics.py": "ce737d25634b8548b95679585ad7b6edd4ada6f18f59c98defda33aefbc2948a",
+    "works/tests/native/codex/controller.py": "c1c01940c7a6a9dba37acfbf3f64c8c5db6d219d997d2ca6cfb9ec6d4fd26af7",
+    "works/tests/native/codex/capsule.py": "525369fe1281b32db6ee905d56b9fe7db8ea41403e81b7c667234f947046c9d3",
+    "works/tests/unit/test_codex_owned_launch.py": "1cd3f669f57cb8f160680156ca94ef952ce2d0c21e54c0f93498af97e61981f1"
+  },
+  "frozen_manifest_sha256": "3152a5e8e6cb464a3d15db6f29667f2c08d9a6178dd8d3fe606ed328e7c7c405",
+  "all440_disk_unchanged": true,
+  "index_empty": true,
+  "native_executed": false,
+  "source_edited": false,
+  "report_sha256": "798fd6cb9e648dfaaf871b538d2fa726e3f8bfcaf047156e1935f7d216e6e63c"
+}

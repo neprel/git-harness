@@ -1,0 +1,163 @@
+{
+  "native_executed_manifest": "3b7a3d893d07e80e76e9e9054e52d90b4ca7bdd0f8ed92f491fa8e28a91f7c9d",
+  "replay_only_not_a_native_rerun": true,
+  "original_projection_unchanged": true,
+  "before": {
+    "hook_commands": [
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 2,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 3,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 2,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 3,
+        "command_outcome": "completed"
+      }
+    ]
+  },
+  "after": {
+    "hook_commands": [
+      {
+        "event_name": "SessionStart",
+        "source": "user",
+        "display_order": 0,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionStart",
+        "source": "user",
+        "display_order": 1,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 2,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 3,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionStart",
+        "source": "user",
+        "display_order": 0,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionStart",
+        "source": "user",
+        "display_order": 1,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 2,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 3,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 2,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 3,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 2,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 3,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionStart",
+        "source": "user",
+        "display_order": 0,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionStart",
+        "source": "user",
+        "display_order": 1,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 2,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 3,
+        "command_outcome": "completed"
+      }
+    ]
+  },
+  "after_event_counts": {
+    "SessionStart": 6,
+    "SessionEnd": 10
+  },
+  "after_outcome_counts": {
+    "completed": 16
+  },
+  "same_original_log_bytes": [
+    {
+      "bytes": 132263,
+      "sha256": "f3e891ae3bebda4903498059be8127797d7206d046dc9692c69fc5463646be4d",
+      "before_rows": null,
+      "after_rows": 8
+    },
+    {
+      "bytes": 10086,
+      "sha256": "2adde66bdcbd67f19a019d7b0e959e737423869d0dd9593bab39c58c227de964",
+      "before_rows": 4,
+      "after_rows": 4
+    },
+    {
+      "bytes": 135576,
+      "sha256": "f8f48f3bd72b673badfa4fac1e24f0d4692a6b908a7d590fa11ca25ead8e8111",
+      "before_rows": null,
+      "after_rows": 4
+    }
+  ],
+  "all_events_and_source_are_observed_no_slot_mapping": true,
+  "no_exit0_or_actual_mac_cause_claim": true,
+  "same_existing_export_budget_bytes": 8388608
+}

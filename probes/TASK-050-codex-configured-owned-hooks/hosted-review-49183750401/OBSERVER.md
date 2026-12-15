@@ -1,0 +1,3 @@
+# TASK050 exact-source hosted observation
+
+Reviewer/1 sole standard gh run watch --exit-status session64704,run49183750401 exactHEAD2332dcd5d0c3d2fe37a5f6694a61682f57823481/canonical440a611f46b. Source receipt verifies Git+disk440/index empty. First material failure: persist actual hook_error/facts/limits and final immediately for existing developer relay; terminal reconciliation later with same observer. MacAgy emitted checkpoint is last observation only; stalecontroller-return is not current delivery phase or success. No retry/cancel/dispatch/source/index/owner/pub/formal acceptance. Prior blocked packets immutable. No repeated status-only relay.

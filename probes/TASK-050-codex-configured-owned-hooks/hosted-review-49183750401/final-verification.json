@@ -1,0 +1,172 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "HOSTED BLOCKED",
+  "run": 49183750401,
+  "head": "2332dcd5d0c3d2fe37a5f6694a61682f57823481",
+  "source": "1ce8a2a17c2db73dbed44106713fd4fe02c51b27",
+  "manifest": "a611f46b5c2b3e1f718db67dd8f42d6dd9254c35459be11015e726f0ba9e78ef",
+  "status": "completed",
+  "conclusion": "failure",
+  "job_counts": {
+    "success": 12,
+    "failure": 1,
+    "cancelled": 0
+  },
+  "ZIP_bundles": 12,
+  "complete_JSON_reports": 22,
+  "aggregate": {
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "all_original_ZIP_hashes_and_extracted_bytes_verified": true,
+  "actual_Mac_Codex_failure_facts": {
+    "case": "codex",
+    "error_type": "AssertionError",
+    "frames": [
+      {
+        "file": "controller.py",
+        "line": 899,
+        "function": "<module>"
+      },
+      {
+        "file": "controller.py",
+        "line": 616,
+        "function": "finish"
+      }
+    ],
+    "stage": null,
+    "error_line": null,
+    "controller_exit": null,
+    "audited_exit": null,
+    "closing_worker": {},
+    "observation": {
+      "hook_failed_marker": true,
+      "hook_exit_marker": false,
+      "hook_refused_marker": false,
+      "hook_native_exit_code": null,
+      "hook_native_reason": null,
+      "hook_start_seen": true,
+      "hook_start_code": 0,
+      "hook_end_seen": true,
+      "hook_end_code": 0
+    },
+    "hook_error": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514"
+  },
+  "current_code_reason": [
+    null,
+    null
+  ],
+  "prior127_not_reused": true,
+  "main0_not_whole_command0": true,
+  "cause_command_event_handler_identity": "UNKNOWN",
+  "chronology": "chronology.json",
+  "no_transient_failure_inference": true,
+  "Mac_Agy": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "intermediate_checkpoint_retained": false,
+    "observations": [
+      {
+        "primary_native_canonical_events": 7,
+        "final_history_after_normal_exit": true,
+        "persisted_native_core_equal": true,
+        "persisted_native_loss_counts_equal": true,
+        "displayed_trigger_events_not_persisted": 3
+      }
+    ]
+  },
+  "Mac_cycle": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0
+  },
+  "both_cycles": [
+    {
+      "platform": "darwin",
+      "status": "captured",
+      "bytes": 30789,
+      "sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+      "text_bytes": 30789,
+      "text_sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+      "redacted": false,
+      "lines": 431,
+      "distinct_lines": 101,
+      "unexpected_error_or_escape_lines": [],
+      "log": "darwin-cycle-diagnostics.log"
+    },
+    {
+      "platform": "linux",
+      "status": "captured",
+      "bytes": 30789,
+      "sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+      "text_bytes": 30789,
+      "text_sha256": "53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7",
+      "redacted": false,
+      "lines": 431,
+      "distinct_lines": 101,
+      "unexpected_error_or_escape_lines": [],
+      "log": "linux-cycle-diagnostics.log"
+    }
+  ],
+  "Linux_saved_source_sixbools": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    false
+  ],
+  "source_verification": {
+    "head": "2332dcd5d0c3d2fe37a5f6694a61682f57823481",
+    "source": "1ce8a2a17c2db73dbed44106713fd4fe02c51b27",
+    "manifest": "a611f46b5c2b3e1f718db67dd8f42d6dd9254c35459be11015e726f0ba9e78ef",
+    "all440_git_job_match": true,
+    "all440_disk_match": true,
+    "index_empty": true,
+    "index_paths_observed_read_only": [],
+    "license_release_preserved": true,
+    "old045_evidence_unchanged": true
+  },
+  "preserved_inventory_counts_verified": {
+    "evidence-hashes.json": 23,
+    "R1-evidence-hashes.json": 7,
+    "version-evidence-hashes.json": 11,
+    "diagnostic-evidence-hashes.json": 10,
+    "agy-linux-once/evidence-hashes.json": 6,
+    "observer-evidence-hashes.json": 20,
+    "cycle-linux-once/evidence-hashes.json": 8,
+    "hosted-review-49102194621/evidence-hashes.json": 76,
+    "hosted-review-49114757999/evidence-hashes.json": 69,
+    "hosted-review-49125940590/evidence-hashes.json": 61,
+    "hook-error-evidence-hashes.json": 9,
+    "hook-error-h1h2-evidence-hashes.json": 5,
+    "hosted-review-49136384914/evidence-hashes.json": 66,
+    "hook-error-csi-evidence-hashes.json": 3,
+    "hook-error-csi-correction-evidence-hashes.json": 5,
+    "hosted-review-49143282991/evidence-hashes.json": 78,
+    "code127-evidence-hashes.json": 9,
+    "header-csi-evidence-hashes.json": 5,
+    "agy-mac-progress-proposal-hashes.json": 2,
+    "agy-mac-progress-evidence-hashes.json": 6,
+    "reviewer-1/evidence-hashes.json": 26,
+    "hosted-review-49183750401/partial-evidence-hashes.json": 38,
+    "hosted-review-49183750401/immediate-evidence-hashes.json": 15
+  },
+  "preserved_entries_total": 558,
+  "candidate1_0_3_and_preserved1_0_2_package_pairs_byte_exact": true,
+  "watcher64704_exit": 1,
+  "active_watchers": 0,
+  "new_Native_model_tests_retry_cancel_dispatch_source_index_owner_publication_by_reviewer": false,
+  "formal_acceptance_or_transition": false,
+  "original_official_log_ZIP": {
+    "bytes": 281119,
+    "sha256": "d216f6c87179aa9ecf0c610789cfdf5693ad09beb42d7b4d545eec170a11758b",
+    "extracted_bytes_verified": true
+  }
+}

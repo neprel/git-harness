@@ -1,0 +1,70 @@
+{
+  "reviewer": "reviewer/1",
+  "thread": "01a220e2-cf30-7a21-bd3d-cc2b16bdf087",
+  "date": "2026-12-15",
+  "verdict": "LOCAL READINESS PASS",
+  "formal_acceptance": false,
+  "manifest": "3b7a3d893d07e80e76e9e9054e52d90b4ca7bdd0f8ed92f491fa8e28a91f7c9d",
+  "base": "2332dcd5d0c3d2fe37a5f6694a61682f57823481",
+  "canonical_files_verified": 440,
+  "exact_changed_paths": [
+    "works/docs/cli.md",
+    "works/src/git_harness/harnesses/codex/launch.py",
+    "works/tests/native/codex/capsule.py",
+    "works/tests/native/codex/exporter.py",
+    "works/tests/support/native_isolation.py",
+    "works/tests/unit/test_codex_owned_launch.py",
+    "works/tests/unit/test_codex_progress.py",
+    "works/tests/unit/test_native_isolation.py"
+  ],
+  "frozen_patch_byte_exact": true,
+  "new_hash_entries_verified": 7,
+  "prior_worker_hash_entries_verified": 556,
+  "prior_reviewer_files_verified": 31,
+  "runtime_delta": "Only backend stderr=subprocess.DEVNULL -> stderr=sys.stderr; reverse textual substitution equals base launch.py byte-for-byte. Other 111 runtime files unchanged.",
+  "developer_xml": {
+    "tests": 340,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "independent_test_result": "46 passed in 0.56s",
+  "independent_controls": [
+    "actual ordinary child FD routing with fake supervisor RPC/lifecycle",
+    "existing export/capsule AST/persisted failure pipeline",
+    "snapshot preference and aggregate overflow",
+    "malformed JSON/unknown/private field rejection",
+    "public independent validation"
+  ],
+  "source_provenance_hashes_verified": [
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/Cargo.lock",
+      "sha256": "0cc3dc3dd8dd7a0941d6b8412ce6f915186345ee171011d92cc0a035a43ae6ab",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tokio-rs/tracing/tracing-subscriber-0.3.22/tracing-subscriber/src/fmt/format/json.rs",
+      "sha256": "492b013ed9c799c47934226ebc059d257d65219b872698bec779a05bdb45cf60",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tokio-rs/tracing/tracing-subscriber-0.3.22/tracing-subscriber/src/fmt/fmt_layer.rs",
+      "sha256": "188daad40459b34988593aecd18931a9afa0cda44d8b1cb9204f34e8947f6489",
+      "read_in_memory_only": true
+    }
+  ],
+  "index_empty": true,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "native_model_ci_executed": false,
+  "limitations": [
+    "Source-qualified Native JSON only; no actual Native run",
+    "Private raw backend stderr is unsanitized",
+    "Direct Native FD writes bypass Python deferred-loss tracking",
+    "completed does not imply exit zero",
+    "Missing CLOSE does not prove cancellation or success",
+    "No snapshot merge or cross-file chronology/invocation/slot attribution",
+    "Existing package qualification invalidated; rebuild later under separate grant",
+    "Actual hosted Mac hook cause remains unknown"
+  ],
+  "native_messaging_tools_available": false
+}

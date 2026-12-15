@@ -1,0 +1,66 @@
+{
+  "intermediate_checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "548a1d",
+        "wall_time_seconds": 7.896163833,
+        "exit_code": 0,
+        "original_token_count": 105,
+        "output": "........................................................................ [ 21%]\n........................................................................ [ 42%]\n........................................................................ [ 63%]\n........................................................................ [ 85%]\n..................................................                       [100%]\n338 passed in 7.77s\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "999384",
+        "wall_time_seconds": 0.00001025,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "All checks passed!\n"
+      }
+    }
+  ],
+  "final_checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "1d00b3",
+        "wall_time_seconds": 4.894365917,
+        "exit_code": 0,
+        "original_token_count": 105,
+        "output": "........................................................................ [ 21%]\n........................................................................ [ 42%]\n........................................................................ [ 63%]\n........................................................................ [ 84%]\n....................................................                     [100%]\n340 passed in 4.83s\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "d8efad",
+        "wall_time_seconds": 0.000007333,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "All checks passed!\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "f1fe88",
+        "wall_time_seconds": 0.000008416,
+        "exit_code": 0,
+        "original_token_count": 7,
+        "output": "7 files already formatted\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "9711d5",
+        "wall_time_seconds": 0.000009375,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  ]
+}

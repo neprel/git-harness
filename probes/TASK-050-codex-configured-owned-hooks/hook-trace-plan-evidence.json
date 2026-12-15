@@ -1,0 +1,109 @@
+{
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/tui/src/startup_orchestration.rs",
+      "sha256": "38bdfe78453525ee5e6db6e9c0c800633a6a16771b912aeddc12cee6e4c9d105",
+      "git_blob": "fa1052c2e6d94c4a8cd6aef6718fe3d3819006c4",
+      "matches_retained_tag_tree": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/tui/src/lib.rs",
+      "sha256": "32540588c9e00400b64fe12b7e595c088f677fbe5cd07a4765f8039161ab459a",
+      "git_blob": "c62cd8f6c1377ec7ad74f8dc0d5108d44b924629",
+      "matches_retained_tag_tree": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/state/src/log_db.rs",
+      "sha256": "b13dbd2ca1ca39d89d6ee32d81c457efca291c72791c4da4d5cd59d849c61914",
+      "git_blob": "ef03ad85731b25eff7e74465adeb8d8f5707c8a4",
+      "matches_retained_tag_tree": true
+    }
+  ],
+  "retained_artifact_members": [
+    {
+      "artifact": "hosted-review-49183750401/original-artifacts/native-opencode-1.zip",
+      "members": [
+        "native-foundation.json"
+      ]
+    },
+    {
+      "artifact": "hosted-review-49183750401/original-artifacts/portable-ubuntu-latest-3.11-1.zip",
+      "members": [
+        "portable.json"
+      ]
+    },
+    {
+      "artifact": "hosted-review-49183750401/original-artifacts/portable-ubuntu-latest-3.13-1.zip",
+      "members": [
+        "portable.json"
+      ]
+    },
+    {
+      "artifact": "hosted-review-49183750401/original-artifacts/portable-ubuntu-latest-3.12-1.zip",
+      "members": [
+        "portable.json"
+      ]
+    },
+    {
+      "artifact": "hosted-review-49183750401/original-artifacts/native-codex-1.zip",
+      "members": [
+        "native-foundation.json"
+      ]
+    },
+    {
+      "artifact": "hosted-review-49183750401/original-artifacts/portable-macos-15-intel-3.13-1.zip",
+      "members": [
+        "portable.json"
+      ]
+    },
+    {
+      "artifact": "hosted-review-49183750401/original-artifacts/portable-macos-15-intel-3.11-1.zip",
+      "members": [
+        "portable.json"
+      ]
+    },
+    {
+      "artifact": "hosted-review-49183750401/original-artifacts/native-claude-1.zip",
+      "members": [
+        "native-foundation.json"
+      ]
+    },
+    {
+      "artifact": "hosted-review-49183750401/original-artifacts/native-pi-1.zip",
+      "members": [
+        "native-foundation.json"
+      ]
+    },
+    {
+      "artifact": "hosted-review-49183750401/original-artifacts/native-acceptance-all-1.zip",
+      "members": [
+        "native-acceptance-antigravity.json",
+        "native-acceptance-claude.json",
+        "native-acceptance-codex.json",
+        "native-acceptance-cycle.json",
+        "native-acceptance-opencode.json",
+        "native-acceptance-pi.json"
+      ]
+    },
+    {
+      "artifact": "hosted-review-49183750401/original-artifacts/macos-native-acceptance-all-1.zip",
+      "members": [
+        "macos-native-acceptance-claude.json",
+        "macos-native-acceptance-codex.json",
+        "macos-native-acceptance-cycle.json",
+        "macos-native-acceptance-antigravity.json",
+        "macos-native-acceptance-opencode.json",
+        "macos-native-acceptance-pi.json"
+      ]
+    },
+    {
+      "artifact": "hosted-review-49183750401/original-artifacts/portable-macos-15-intel-3.12-1.zip",
+      "members": [
+        "portable.json"
+      ]
+    }
+  ],
+  "plan_sha256": "40e9e1620c6e1ce5d5936c3277d57055710abb200acb6b8a0838a14d4090a816",
+  "native_executed": false,
+  "implementation_changed": false
+}

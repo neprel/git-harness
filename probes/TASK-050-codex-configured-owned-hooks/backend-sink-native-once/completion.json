@@ -1,0 +1,16 @@
+{
+  "docker_start_exit": 0,
+  "container": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-15T10:31:53.845107077Z",
+    "FinishedAt": "2026-12-15T10:32:29.333290335Z"
+  }
+}

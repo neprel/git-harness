@@ -1,0 +1,17 @@
+{
+  "IMMEDIATE-BLOCKER.md": "9b324e9b3e16ac1ca2872432113d065d9d72aa3f1bbe860e64c3a78e3e5205f1",
+  "immediate-macos-blocker.json": "2026bcaf5ac51bdc509d6b963925a9802996d186f9b7902d87328dbc8dd1568a",
+  "immediate-run.json": "163a4aa0ca332f8c17dbedd1dbde181e4a1b8e4091edfc937bfff65b60f51878",
+  "immediate-jobs.json": "466fa4cbcbd770e3ff39e6acb6b1ba58793c6ad9688a086304b99616d69cefae",
+  "immediate-artifacts.json": "b0d504ba7200355b022488ea077ff2a30b09096112537787f390fbaae5e2c3ad",
+  "immediate-macos-reports.json": "b7fad45ad0775a4caff2ecf167f0610fcdbb2e856d3afab34a9142e40a5df8ba",
+  "immediate-macos-annotations.json": "ca5f94a217aeb7f949cb53cb071ebd795bdccd38462507288e01035524896f77",
+  "immediate-artifact-downloads.json": "a662a45ac0ddd4ec7bbd94846389645c1faa7850cf83643424a2547149f9a2c4",
+  "original-artifacts/macos-native-acceptance-all-1.zip": "0b50002801084f046fc61cbe77cd6ec7c92e7ab34413518d855828dd8dfcb532",
+  "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json": "b1e03db95dccc61ab03cb9273520520de3115ef94b3224ef54ba3e1bb2dfd9ea",
+  "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json": "34f2d90e47fd3a70e601c1c17e349546febc287af6bc7c5c6197650ce2cca55c",
+  "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json": "ed1e89c48901dbaa51520786056e8ef21bab626ce51bfca872481d8c19cb90b4",
+  "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-pi.json": "d0ada10aa4cff8a823bfc91736c715dcaa97375d19fe3caefe214b907bce3f2d",
+  "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json": "685a1d38e0cb627e9ae8c5294449ee77d4e66f081f96515efc47091f9a6fecc1",
+  "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-cycle.json": "85230c1d541e0ce95765ea4f8ffe78b2ab13cb39e31f1dbad2ec5ea2eb694dcb"
+}

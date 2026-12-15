@@ -1,0 +1,729 @@
+diff --git a/works/docs/cli.md b/works/docs/cli.md
+index eb453fe5..2bb3a289 100644
+--- a/works/docs/cli.md
++++ b/works/docs/cli.md
+@@ -245,11 +245,15 @@ The path uses the resolved target, including `GIT_HARNESS_DIR`,
+ `GIT_HARNESS_FILE` and explicit registration-file paths. For the default layout,
+ read `.harness/.agent.json.runtime/diagnostics.log`; for `.sessions/cycle.json`,
+ read `.sessions/.cycle.json.runtime/diagnostics.log`. Core and the owned Codex/Claude
+-helpers use the same private file. Native terminal I/O stays unchanged.
++helpers use the same private file. The owned Codex app-server also sends its
++stderr to that already-open file; its stdin/stdout and the TUI terminal I/O stay
++unchanged. Native stderr is private, unsanitized diagnostic content and can contain
++sensitive data. Direct child-FD writes retain native I/O behavior; they do not use
++the Python deferred-write-loss detection described below.
+ `run --print` and other ordinary CLI commands still warn on stderr.
+ 
+-If the file cannot open, run returns 1 before starting Native. Write or flush
+-failure after opening does not interrupt preparation, Native or original cleanup.
++If the file cannot open, run returns 1 before starting Native. Python write or
++flush failure after opening does not interrupt preparation, Native or original cleanup.
+ It is reported on stderr at command completion, preserving any nonzero status
+ or returning 1 instead of success. The file remains readable during and after
+ the run and appends without rotation or truncation; it is not conversation history.
+diff --git a/works/src/git_harness/harnesses/codex/launch.py b/works/src/git_harness/harnesses/codex/launch.py
+index f9b84890..f8d573e3 100644
+--- a/works/src/git_harness/harnesses/codex/launch.py
++++ b/works/src/git_harness/harnesses/codex/launch.py
+@@ -267,7 +267,7 @@ def run(target, cwd, environment, requested, adapters):
+             env=dict(environment),
+             stdin=subprocess.DEVNULL,
+             stdout=subprocess.DEVNULL,
+-            stderr=subprocess.DEVNULL,
++            stderr=sys.stderr,
+             start_new_session=True,
+             close_fds=True,
+         )
+diff --git a/works/tests/native/codex/capsule.py b/works/tests/native/codex/capsule.py
+index 53dd494a..fd94efe5 100644
+--- a/works/tests/native/codex/capsule.py
++++ b/works/tests/native/codex/capsule.py
+@@ -16,6 +16,7 @@ from pathlib import Path
+ import git_harness
+ from tests.support.codex_progress import checkpoint
+ from tests.support.native_isolation import (
++    closed_codex_hook_commands,
+     enable_loopback,
+     record_failure,
+     run_audited_client,
+@@ -103,6 +104,8 @@ def exercise(request, monkeypatch, out, workspace_root):
+             + "/bin:/usr/local/bin:/usr/bin:/bin",
+             FIXTURE_API_KEY="local-dummy",
+             TERM="xterm-256color",
++            RUST_LOG="off,codex_hooks::engine::command_runner=trace",
++            LOG_FORMAT="json",
+             GIT_HARNESS_DIR="unused-configured",
+             GIT_HARNESS_FILE="unused-agent.json",
+             GIT_HARNESS_NATIVE_MANIFEST=str(manifest_path.resolve()),
+@@ -386,6 +389,22 @@ def exercise(request, monkeypatch, out, workspace_root):
+         except Exception as error:
+             report["final_export_error"] = repr(error)
+             report["result"] = "failed"
++        for exported in ("capsule-final", "after-cleanup"):
++            rows, observed_file = [], False
++            for relative in (
++                ".core-a.json.runtime/diagnostics.log",
++                "failed-sync/.core-b.json.runtime/diagnostics.log",
++                ".core-c.json.runtime/diagnostics.log",
++            ):
++                outcomes = exporter["hook_command_outcomes"](out / exported / "core" / relative)
++                if outcomes is not None:
++                    observed_file = True
++                    rows.extend(outcomes)
++            if observed_file:
++                hook_commands = closed_codex_hook_commands(rows)
++                if hook_commands is not None:
++                    report["hook_commands"] = hook_commands
++                break
+         checkpoint(out, "capsule", "proxy_teardown")
+         if proxy:
+             proxy.shutdown()
+diff --git a/works/tests/native/codex/exporter.py b/works/tests/native/codex/exporter.py
+index 39d0d113..fda76650 100644
+--- a/works/tests/native/codex/exporter.py
++++ b/works/tests/native/codex/exporter.py
+@@ -6,8 +6,89 @@ import os
+ import stat
+ from pathlib import Path
+ 
++from tests.support.native_isolation import closed_codex_hook_commands
+ 
+-def export_roots(roots, destination, *, max_bytes=32 * 1024**2, max_file=8 * 1024**2):
++MAX_FILE_BYTES = 8 * 1024**2
++
++
++def _unique_fields(pairs):
++    result = {}
++    for key, value in pairs:
++        if key in result:
++            raise ValueError("duplicate JSON field")
++        result[key] = value
++    return result
++
++
++def hook_command_outcomes(path):
++    """Project bounded existing native span CLOSE records, never raw context."""
++    limit = MAX_FILE_BYTES
++    try:
++        descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
++        with os.fdopen(descriptor, "rb") as stream:
++            info = os.fstat(stream.fileno())
++            if not stat.S_ISREG(info.st_mode) or info.st_size > limit:
++                return None
++            data = stream.read(limit + 1)
++        if len(data) > limit:
++            return None
++        text = data.decode("utf-8")
++    except (OSError, UnicodeError):
++        return None
++    rows = []
++    for line in text.splitlines(keepends=True):
++        if not line.endswith("\n") or len(line) > 8192:
++            continue
++        try:
++            record = json.loads(line, object_pairs_hook=_unique_fields)
++        except (ValueError, RecursionError):
++            continue
++        if not isinstance(record, dict):
++            continue
++        fields, span = record.get("fields"), record.get("span")
++        if (
++            record.get("target") != "codex_hooks::engine::command_runner"
++            or record.get("level") != "TRACE"
++            or not isinstance(fields, dict)
++            or fields.get("message") != "close"
++            or not isinstance(span, dict)
++            or set(span)
++            != {
++                "name",
++                "hook.event_name",
++                "hook.handler_type",
++                "hook.execution_mode",
++                "hook.scope",
++                "hook.source",
++                "hook.display_order",
++                "hook.timeout_sec",
++                "hook.command_outcome",
++            }
++            or span["name"] != "codex.hooks.command"
++            or span["hook.handler_type"] != "command"
++            or span["hook.execution_mode"] != "sync"
++            or span["hook.scope"] != "thread"
++            or type(span["hook.timeout_sec"]) is not int
++            or span["hook.timeout_sec"] not in {3, 15}
++        ):
++            continue
++        row = {
++            key: span["hook." + key]
++            for key in (
++                "event_name",
++                "source",
++                "display_order",
++                "command_outcome",
++            )
++        }
++        if closed_codex_hook_commands([row]) is not None:
++            rows.append(row)
++            if len(rows) > 32:
++                return None
++    return rows
++
++
++def export_roots(roots, destination, *, max_bytes=32 * 1024**2, max_file=MAX_FILE_BYTES):
+     """Copy regular files of explicitly supplied private fixture roots without following links.
+ 
+     A running SQLite/rollout export is evidence, not an atomic history snapshot.
+diff --git a/works/tests/support/native_isolation.py b/works/tests/support/native_isolation.py
+index fbe653d2..eec3bd8e 100644
+--- a/works/tests/support/native_isolation.py
++++ b/works/tests/support/native_isolation.py
+@@ -104,6 +104,30 @@ def closed_codex_hook_error(value, *, secrets=(), paths=()):
+     return value
+ 
+ 
++def closed_codex_hook_commands(value):
++    """Command-runner CLOSE facts only; completed does not mean exit zero."""
++    if type(value) is not list or len(value) > 32:
++        return None
++    keys = {"event_name", "source", "display_order", "command_outcome"}
++    outcomes = {"completed", "trust_error", "spawn_error", "stdin_error", "wait_error", "timeout"}
++    rows = []
++    for row in value:
++        if (
++            type(row) is not dict
++            or set(row) != keys
++            or type(row["event_name"]) is not str
++            or row["event_name"] not in {"SessionStart", "SessionEnd"}
++            or row["source"] != "user"
++            or type(row["display_order"]) is not int
++            or not 0 <= row["display_order"] <= 255
++            or type(row["command_outcome"]) is not str
++            or row["command_outcome"] not in outcomes
++        ):
++            return None
++        rows.append(dict(row))
++    return rows
++
++
+ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -> dict:
+     """Persist bounded facts and validated Claude diagnostic text, never buffers."""
+     if report.get("result") == "passed":
+@@ -173,6 +197,11 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
+         hook_error = closed_codex_hook_error(state.get("hook_error"))
+         if hook_error is not None:
+             facts["hook_error"] = hook_error
++        hook_commands = closed_codex_hook_commands(
++            state.get("hook_commands", report.get("hook_commands"))
++        )
++        if hook_commands is not None:
++            facts["hook_commands"] = hook_commands
+     if case in {"claude-ordinary", "claude-imported", "claude-channels"}:
+         with suppress(Exception):
+             from tests.native.claude.failure_projection import (
+diff --git a/works/tests/unit/test_codex_owned_launch.py b/works/tests/unit/test_codex_owned_launch.py
+index 997ecef2..cf2f61f3 100644
+--- a/works/tests/unit/test_codex_owned_launch.py
++++ b/works/tests/unit/test_codex_owned_launch.py
+@@ -217,6 +217,7 @@ class Child:
+ @pytest.fixture
+ def supervisor(workspace, monkeypatch):
+     events, children, argv = [], [], []
++    real_popen = subprocess.Popen
+     endpoint_holder = []
+     binary = workspace.executable("codex", "raise AssertionError('must not execute')")
+     selected = workspace.work / "selected.json"
+@@ -274,6 +275,7 @@ def supervisor(workspace, monkeypatch):
+ 
+     monkeypatch.setattr(launch, "finalize", finalize)
+     return SimpleNamespace(
++        real_popen=real_popen,
+         events=events,
+         children=children,
+         argv=argv,
+@@ -305,12 +307,62 @@ def test_supervisor_exact_two_children_idle_receipt_and_drain_before_sync(superv
+     assert server[0][1:] == ("app-server", "--listen", "unix://" + str(state.endpoint[0]))
+     assert tui[0][1:] == ("--remote", "unix://" + str(state.endpoint[0]))
+     assert server[1]["start_new_session"] is True
+-    assert all(server[1][key] == subprocess.DEVNULL for key in ("stdin", "stdout", "stderr"))
+-    assert "stdout" not in tui[1] and "start_new_session" not in tui[1]
++    assert all(server[1][key] == subprocess.DEVNULL for key in ("stdin", "stdout"))
++    assert server[1]["stderr"] is sys.stderr
++    assert "stdout" not in tui[1] and "stderr" not in tui[1] and "start_new_session" not in tui[1]
+     assert state.receipts[0].owner.agent_id == "captured-original"
+     assert not state.endpoint[0].parent.exists()
+ 
+ 
++def test_backend_child_fd_reuses_open_diagnostics_and_tui_keeps_terminal(
++    supervisor, workspace, monkeypatch, capfd
++):
++    from git_harness.diagnostics import run_with_diagnostics
++
++    state = supervisor
++    fake_spawn = launch.subprocess.Popen
++    streams = []
++
++    def spawn(arguments, **kwargs):
++        kind = "backend" if arguments[1] == "app-server" else "tui"
++        if kind == "backend":
++            streams.append(kwargs["stderr"])
++            assert kwargs["stderr"] is sys.stderr
++            assert kwargs["stderr"].fileno() != 2
++        child = state.real_popen(
++            [
++                sys.executable,
++                "-I",
++                "-c",
++                f"import os;os.write(1,b'{kind}-stdout\\n');os.write(2,b'{kind}-stderr\\n')",
++            ],
++            **kwargs,
++        )
++        assert child.wait(timeout=5) == 0
++        return fake_spawn(arguments, **kwargs)
++
++    monkeypatch.setattr(launch.subprocess, "Popen", spawn)
++    state.target.runtime_directory.mkdir()
++    path = state.target.runtime_directory / "diagnostics.log"
++    path.write_text("previous diagnostic\n")
++
++    def operation():
++        print("Python diagnostic", file=sys.stderr)
++        os.write(2, b"parent-os-fd2\n")
++        return launch.run(
++            state.target, workspace.work, state.environment, None, {"codex": object()}
++        )
++
++    assert run_with_diagnostics(state.target, operation) == 0
++    assert path.read_text() == "previous diagnostic\nPython diagnostic\nbackend-stderr\n"
++    terminal = capfd.readouterr()
++    assert terminal.out == "tui-stdout\n"
++    assert terminal.err == "parent-os-fd2\ntui-stderr\n"
++    assert streams[0].failed is False
++    assert streams[0].file.closed
++    assert state.events[-3:] == ["tui-exit", "server-term", "finalize"]
++
++
+ @pytest.mark.parametrize("failure", ["ready", "tui_spawn", "root", "register"])
+ def test_partial_startup_has_bounded_child_cleanup_and_no_invented_receipt(
+     supervisor, workspace, monkeypatch, failure
+diff --git a/works/tests/unit/test_codex_progress.py b/works/tests/unit/test_codex_progress.py
+index 23a26c0a..b908a4d0 100644
+--- a/works/tests/unit/test_codex_progress.py
++++ b/works/tests/unit/test_codex_progress.py
+@@ -11,6 +11,316 @@ import pytest
+ from tests.support import codex_progress as progress
+ 
+ 
++def hook_trace_line(event="SessionStart", outcome="completed", order=0, *, prefix=""):
++    span = {
++        "name": "codex.hooks.command",
++        "hook.event_name": event,
++        "hook.handler_type": "command",
++        "hook.execution_mode": "sync",
++        "hook.scope": "thread",
++        "hook.source": "user",
++        "hook.display_order": order,
++        "hook.timeout_sec": 3,
++        "hook.command_outcome": outcome,
++    }
++    return (
++        json.dumps(
++            {
++                "timestamp": "2026-12-15T00:00:00Z",
++                "level": "TRACE",
++                "fields": {"message": "close", "time.busy": "12.0µs", "time.idle": "1.00ms"},
++                "target": "codex_hooks::engine::command_runner",
++                "span": span,
++                "spans": [{"name": "parent", "payload": prefix}, span],
++            },
++            ensure_ascii=False,
++        )
++        + "\n"
++    )
++
++
++def hook_exporter():
++    import runpy
++
++    return runpy.run_path(str(Path(__file__).resolve().parents[1] / "native/codex/exporter.py"))
++
++
++def test_hook_trace_projects_actual_export_without_context_or_slot_inference(tmp_path):
++    exporter = hook_exporter()
++    native = tmp_path / "native"
++    log = native / "hook-trace/codex-tui.log"
++    log.parent.mkdir(parents=True)
++    private = 'session{path="/private/DO_NOT_EXPORT" payload="SECRET"}: '
++    log.write_text(
++        hook_trace_line(order=7, prefix=private)
++        + hook_trace_line("SessionEnd", "timeout", 19, prefix=private)
++        + hook_trace_line(order=7, prefix=private)
++    )
++    exporter["export_roots"]({"native": native}, tmp_path / "export")
++    rows = exporter["hook_command_outcomes"](tmp_path / "export/native/hook-trace/codex-tui.log")
++    assert rows == [
++        {
++            "event_name": "SessionStart",
++            "source": "user",
++            "display_order": 7,
++            "command_outcome": "completed",
++        },
++        {
++            "event_name": "SessionEnd",
++            "source": "user",
++            "display_order": 19,
++            "command_outcome": "timeout",
++        },
++        {
++            "event_name": "SessionStart",
++            "source": "user",
++            "display_order": 7,
++            "command_outcome": "completed",
++        },
++    ]
++    assert "SECRET" not in json.dumps(rows) and "path" not in json.dumps(rows)
++    assert all(
++        set(row) == {"event_name", "source", "display_order", "command_outcome"} for row in rows
++    )
++
++
++@pytest.mark.parametrize(
++    "outcome", ["completed", "trust_error", "spawn_error", "stdin_error", "wait_error", "timeout"]
++)
++def test_hook_trace_keeps_each_existing_outcome_without_claiming_exit(tmp_path, outcome):
++    log = tmp_path / "trace"
++    log.write_text(hook_trace_line(outcome=outcome))
++    row = hook_exporter()["hook_command_outcomes"](log)[0]
++    assert row["command_outcome"] == outcome
++    assert not {"exit", "exit_code", "success", "failed", "main_exit", "handler"} & row.keys()
++
++
++@pytest.mark.parametrize(
++    "change",
++    [
++        lambda s: s.replace('"message": "close"', '"message": "new"'),
++        lambda s: s.rstrip("\n"),
++        lambda s: s.replace(', "hook.command_outcome": "completed"', ""),
++        lambda s: s.replace(
++            '"hook.command_outcome": "completed"', '"hook.command_outcome": "SECRET"'
++        ),
++        lambda s: s.replace('"hook.event_name": "SessionStart"', '"hook.event_name": "SECRET"'),
++        lambda s: s.replace('"hook.source": "user"', '"hook.source": "project"'),
++        lambda s: s.replace(
++            '"hook.source": "user"', '"hook.source": "user", "hook.source": "user"'
++        ),
++        lambda s: s.replace('"hook.scope": "thread"', '"hook.scope": "turn"'),
++        lambda s: s.replace('"hook.execution_mode": "sync"', '"hook.execution_mode": "async"'),
++        lambda s: s.replace('"hook.handler_type": "command"', '"hook.handler_type": "prompt"'),
++        lambda s: s.replace('"hook.display_order": 0', '"hook.display_order": 256'),
++        lambda s: s.replace('"hook.display_order": 0', '"hook.display_order": -1'),
++        lambda s: s.replace('"hook.display_order": 0', '"hook.display_order": true'),
++        lambda s: s.replace('"hook.timeout_sec": 3', '"hook.timeout_sec": 9999999'),
++        lambda s: s.replace(
++            '"hook.timeout_sec": 3', '"hook.timeout_sec": 3, "hook.payload": "SECRET"'
++        ),
++        lambda s: s.replace(
++            '"target": "codex_hooks::engine::command_runner"', '"target": "unrelated"'
++        ),
++        lambda s: s.replace('"name": "codex.hooks.command"', '"name": "fakecodex.hooks.command"'),
++        lambda s: 'parent{payload="' + s,
++        lambda s: s.replace('"name": "parent"', '"name": "' + "X" * 8192 + '"'),
++        lambda s: s.replace('"level": "TRACE"', '"level": "INFO"'),
++        lambda s: s.replace('"message": "close"', '"message": "close", "message": "close"'),
++        lambda s: s.replace('"span": {', '"unused": {'),
++    ],
++)
++def test_hook_trace_rejects_nonreceipts_and_untrusted_fields(tmp_path, change):
++    log = tmp_path / "trace"
++    log.write_text(change(hook_trace_line()))
++    assert hook_exporter()["hook_command_outcomes"](log) == []
++
++
++def test_hook_trace_read_limits_missing_symlink_nonregular_and_invalid_utf8(tmp_path):
++    read = hook_exporter()["hook_command_outcomes"]
++    log = tmp_path / "trace"
++    assert read(log) is None
++    assert read(tmp_path) is None
++    os.mkfifo(log)
++    assert read(log) is None
++    log.unlink()
++    log.write_bytes(b"\xff\n")
++    assert read(log) is None
++    link = tmp_path / "link"
++    link.symlink_to(log)
++    assert read(link) is None
++    log.write_bytes(b"x" * (8 * 1024**2 + 1))
++    assert read(log) is None
++    log.write_text(hook_trace_line() * 33)
++    assert read(log) is None
++    log.write_text(hook_trace_line() * 32)
++    assert len(read(log)) == 32
++
++
++@pytest.mark.parametrize("size", [132263, 135576])
++def test_hook_reader_accepts_exported_diagnostics_above_old_reader_ceiling(tmp_path, size):
++    exporter = hook_exporter()
++    core = tmp_path / "core"
++    path = core / ".core-a.json.runtime/diagnostics.log"
++    path.parent.mkdir(parents=True)
++    receipt = hook_trace_line()
++    noise_bytes = size - len(receipt.encode()) - 1
++    path.write_bytes(
++        ("Python diagnostic\n" * (noise_bytes // 18)).encode()
++        + b"x" * (noise_bytes % 18)
++        + b"\n"
++        + receipt.encode()
++    )
++    assert path.stat().st_size == size
++    exported = exporter["export_roots"]({"core": core}, tmp_path / "export")
++    assert exported["complete_regular_files"]
++    rows = exporter["hook_command_outcomes"](
++        tmp_path / "export/core/.core-a.json.runtime/diagnostics.log"
++    )
++    assert rows == [
++        {
++            "event_name": "SessionStart",
++            "source": "user",
++            "display_order": 0,
++            "command_outcome": "completed",
++        }
++    ]
++
++
++def test_capsule_trace_configuration_uses_appserver_json_without_tui_log_dir(tmp_path):
++    import ast
++    import tomllib
++
++    source = Path(__file__).resolve().parents[1] / "native/codex/capsule.py"
++    tree = ast.parse(source.read_text())
++    env = {"CODEX_HOME": str(tmp_path / 'native "quoted" \\ private')}
++    config = tmp_path / "config.toml"
++    writes = [
++        n
++        for n in ast.walk(tree)
++        if isinstance(n, ast.Call) and ast.unparse(n.func) == "config.write_text"
++    ]
++    assert len(writes) == 1
++    provider = type("Provider", (), {"url": "http://127.0.0.1:1234"})()
++    scope = {"config": config, "env": env, "Path": Path, "json": json, "provider": provider}
++    exec(
++        compile(
++            ast.fix_missing_locations(
++                ast.Module(body=[ast.Expr(value=writes[0])], type_ignores=[])
++            ),
++            str(source),
++            "exec",
++        ),
++        scope,
++    )
++    configured = tomllib.loads(config.read_text())
++    assert "log_dir" not in configured
++    assert configured["otel"] == {
++        "exporter": "none",
++        "trace_exporter": "none",
++        "metrics_exporter": "none",
++    }
++    settings = [
++        kw.value.value
++        for n in ast.walk(tree)
++        if isinstance(n, ast.Call) and ast.unparse(n.func) == "env.update"
++        for kw in n.keywords
++        if kw.arg == "RUST_LOG"
++    ]
++    assert settings == ["off,codex_hooks::engine::command_runner=trace"]
++    formats = [
++        kw.value.value
++        for n in ast.walk(tree)
++        if isinstance(n, ast.Call) and ast.unparse(n.func) == "env.update"
++        for kw in n.keywords
++        if kw.arg == "LOG_FORMAT"
++    ]
++    assert formats == ["json"]
++    assert "assert setup.returncode == 0 and config.read_bytes() == before" in source.read_text()
++
++
++@pytest.mark.parametrize("exported", ["after-cleanup", "capsule-final", None])
++def test_capsule_projects_existing_export_to_same_persisted_failure(tmp_path, exported):
++    import ast
++
++    from tests.support.native_isolation import closed_codex_hook_commands, record_failure
++
++    source = Path(__file__).resolve().parents[1] / "native/codex/capsule.py"
++    tree = ast.parse(source.read_text())
++    loop = next(
++        n for n in ast.walk(tree) if isinstance(n, ast.For) and ast.unparse(n.target) == "exported"
++    )
++    if exported is not None:
++        log = tmp_path / exported / "core/.core-a.json.runtime/diagnostics.log"
++        log.parent.mkdir(parents=True)
++        log.write_text(hook_trace_line(outcome="stdin_error"))
++    report = {"result": "failed", "error": "AssertionError"}
++    exec(
++        compile(ast.Module(body=[loop], type_ignores=[]), str(source), "exec"),
++        {
++            "report": report,
++            "out": tmp_path,
++            "exporter": hook_exporter(),
++            "closed_codex_hook_commands": closed_codex_hook_commands,
++        },
++    )
++    private = tmp_path / "private"
++    private.mkdir()
++    facts = record_failure(private, "codex", report)
++    persisted = json.loads((tmp_path / "native-failure.json").read_text())
++    assert persisted == facts
++    if exported is None:
++        assert "hook_commands" not in facts
++    else:
++        assert facts["hook_commands"] == [
++            {
++                "event_name": "SessionStart",
++                "source": "user",
++                "display_order": 0,
++                "command_outcome": "stdin_error",
++            },
++        ]
++
++
++@pytest.mark.parametrize("overflow", [False, True])
++def test_capsule_never_merges_snapshots_or_exceeds_total_row_bound(tmp_path, overflow):
++    import ast
++
++    from tests.support.native_isolation import closed_codex_hook_commands
++
++    source = Path(__file__).resolve().parents[1] / "native/codex/capsule.py"
++    loop = next(
++        n
++        for n in ast.walk(ast.parse(source.read_text()))
++        if isinstance(n, ast.For) and ast.unparse(n.target) == "exported"
++    )
++    for snapshot, relative, count, outcome in [
++        ("after-cleanup", ".core-a.json.runtime/diagnostics.log", 1, "completed"),
++        ("capsule-final", ".core-a.json.runtime/diagnostics.log", 32 if overflow else 1, "timeout"),
++        ("capsule-final", "failed-sync/.core-b.json.runtime/diagnostics.log", 1, "wait_error"),
++    ]:
++        path = tmp_path / snapshot / "core" / relative
++        path.parent.mkdir(parents=True)
++        path.write_text("private Python diagnostic\n" + hook_trace_line(outcome=outcome) * count)
++    report = {}
++    exec(
++        compile(ast.Module(body=[loop], type_ignores=[]), str(source), "exec"),
++        {
++            "report": report,
++            "out": tmp_path,
++            "exporter": hook_exporter(),
++            "closed_codex_hook_commands": closed_codex_hook_commands,
++        },
++    )
++    if overflow:
++        assert "hook_commands" not in report
++    else:
++        assert [row["command_outcome"] for row in report["hook_commands"]] == [
++            "timeout",
++            "wait_error",
++        ]
++
++
+ @pytest.mark.parametrize("code", [None, 0, 5, -9])
+ def test_last_view_exit_is_distinct_from_missing_and_has_no_identity(code):
+     state = {
+diff --git a/works/tests/unit/test_native_isolation.py b/works/tests/unit/test_native_isolation.py
+index 34ce9800..ec3e2acd 100644
+--- a/works/tests/unit/test_native_isolation.py
++++ b/works/tests/unit/test_native_isolation.py
+@@ -11,6 +11,96 @@ from tests.support.native_isolation import IsolationUnavailable, audit_network,
+ pytestmark = pytest.mark.unit
+ 
+ 
++@pytest.mark.parametrize("in_controller", [False, True])
++def test_codex_command_outcomes_use_same_persisted_failure_with_only_closed_fields(
++    tmp_path, in_controller
++):
++    output = tmp_path / "private"
++    output.mkdir()
++    rows = [
++        {
++            "event_name": "SessionEnd",
++            "source": "user",
++            "display_order": 17,
++            "command_outcome": "completed",
++        },
++        {
++            "event_name": "SessionStart",
++            "source": "user",
++            "display_order": 2,
++            "command_outcome": "wait_error",
++        },
++    ]
++    report = {"controller": {}}
++    (report["controller"] if in_controller else report)["hook_commands"] = rows
++    facts = native_isolation.record_failure(output, "codex", report)
++    assert facts["hook_commands"] == rows
++    assert json.loads((output.parent / "native-failure.json").read_text()) == facts
++    assert not {"success", "exit_code", "handler", "command", "payload"} & facts.keys()
++    assert "hook_commands" not in native_isolation.record_failure(output, "other", report)
++
++
++@pytest.mark.parametrize(
++    "value",
++    [
++        None,
++        {},
++        "SECRET",
++        [None],
++        ["SECRET"],
++        [{"event_name": "SessionStart", "source": "user", "display_order": 0}],
++        *[
++            [
++                {
++                    "event_name": "SessionStart",
++                    "source": "user",
++                    "display_order": 0,
++                    "command_outcome": "completed",
++                    **patch,
++                }
++            ]
++            for patch in [
++                {"event_name": []},
++                {"event_name": "SECRET"},
++                {"source": "SECRET"},
++                {"display_order": True},
++                {"display_order": -1},
++                {"display_order": 256},
++                {"display_order": "0"},
++                {"command_outcome": []},
++                {"command_outcome": "SECRET"},
++                {"payload": "SECRET"},
++                {"exit_code": 0},
++            ]
++        ],
++        [
++            {
++                "event_name": "SessionEnd",
++                "source": "user",
++                "display_order": 0,
++                "command_outcome": "timeout",
++            }
++        ]
++        * 33,
++    ],
++)
++def test_codex_failure_rejects_invalid_command_projection(tmp_path, value):
++    output = tmp_path / "private"
++    output.mkdir()
++    facts = native_isolation.record_failure(output, "codex", {"hook_commands": value})
++    assert "hook_commands" not in facts
++    assert "SECRET" not in (output.parent / "native-failure.json").read_text()
++
++
++def test_codex_absent_or_empty_receipt_never_claims_success(tmp_path):
++    output = tmp_path / "private"
++    output.mkdir()
++    assert "hook_commands" not in native_isolation.record_failure(output, "codex", {})
++    facts = native_isolation.record_failure(output, "codex", {"hook_commands": []})
++    assert facts["hook_commands"] == []
++    assert "success" not in facts and "exit_code" not in facts
++
++
+ @pytest.mark.parametrize(
+     "name", ["config", "prime", "message", "sync", "stop", "watcher", "timer", "configure"]
+ )

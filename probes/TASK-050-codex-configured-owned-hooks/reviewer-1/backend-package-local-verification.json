@@ -1,0 +1,90 @@
+{
+  "reviewer": "reviewer/1",
+  "date": "2026-12-15",
+  "verdict": "PACKAGE LOCAL READINESS PASS",
+  "formal_acceptance": false,
+  "source_commit": "5291b9bbdee0f0cfb4348e9ebd2a708ccfc0be04",
+  "parent": "2332dcd5d0c3d2fe37a5f6694a61682f57823481",
+  "canonical_manifest": "70a11c02acb77d82000119ce312dd18d937d9208a040e9b4c4214662f62645cd",
+  "commit_inventory_exact_reviewed_eight": true,
+  "all440_commit_and_disk_hashes_verified": true,
+  "source_and_index_clean": true,
+  "owner_overlays_untouched": true,
+  "current_owner_exception_checked": true,
+  "new_evidence_hashes_verified": 9,
+  "prior_entries_verified": 583,
+  "prior_reviewer_files_verified": 35,
+  "fresh_artifacts": [
+    {
+      "path": "works/dist/git_harness-1.0.3-py3-none-any.whl",
+      "bytes": 326436,
+      "sha256": "ca2ff479714f453b8c97a075626ca73c134a46f10fc02b9ca060e1826868342a"
+    },
+    {
+      "path": "works/dist/git_harness-1.0.3.tar.gz",
+      "bytes": 337392,
+      "sha256": "f271ac5cb470f758dcf3fc5d2abfd606ad27ecdabf9d9f5c732fa803da64e108"
+    }
+  ],
+  "independent_static_archive_audit": {
+    "wheel_runtime112_source_exact": true,
+    "sdist_runtime112_source_exact": true,
+    "sdist17_docs_metadata_source_exact": true,
+    "wheel_notices_license_source_exact": true,
+    "wheel_entrypoint": "git-harness=git_harness.cli:main",
+    "version": "1.0.3",
+    "source_version_dependencies_lock_unchanged": true
+  },
+  "installed_evidence_review": {
+    "variants": 2,
+    "runtime_each": 112,
+    "all_runtime_manifest_hashes_match_source": true,
+    "six_recorded_commands_exit0": true,
+    "noneditable_origin_version_entrypoints_resources_asserted": true,
+    "verification_basis": "retained clean-install commands/results and independent archive audit; no install/test repeated"
+  },
+  "distribution_checks": {
+    "recorded_result": "29 checks passed",
+    "exact_fresh_pair": true,
+    "script_unchanged": true,
+    "no_repetition": true
+  },
+  "prior_artifacts_verified": {
+    "old1.0.3_pair_preserved": [
+      {
+        "original_path": "works/dist/git_harness-1.0.3-py3-none-any.whl",
+        "preserved_path": "works/dist/task050-prior-1.0.3-backend-sink/git_harness-1.0.3-py3-none-any.whl",
+        "bytes": 326436,
+        "sha256": "d2d38caaec166ae1a5537096ad3d3c4011ddce83881a3201801b0ced0b60e9f2"
+      },
+      {
+        "original_path": "works/dist/git_harness-1.0.3.tar.gz",
+        "preserved_path": "works/dist/task050-prior-1.0.3-backend-sink/git_harness-1.0.3.tar.gz",
+        "bytes": 337250,
+        "sha256": "52da75d516779be743fee58a08d5a4c9a31edb660fee16c536fc775711d9d415"
+      }
+    ],
+    "prior1.0.2_pair_unchanged": [
+      {
+        "original_path": "works/dist/git_harness-1.0.2-py3-none-any.whl",
+        "preserved_path": "works/dist/task050-prior-artifacts/git_harness-1.0.2-py3-none-any.whl",
+        "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868",
+        "bytes": 325657
+      },
+      {
+        "original_path": "works/dist/git_harness-1.0.2.tar.gz",
+        "preserved_path": "works/dist/task050-prior-artifacts/git_harness-1.0.2.tar.gz",
+        "sha256": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e",
+        "bytes": 336300
+      }
+    ]
+  },
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "limitations": [
+    "Package-local only; no new Native execution or macOS qualification",
+    "Original actual Native remains3b7/1PASS with partial4-row trace; corrected parser16-row replay separate",
+    "Actual Mac cause and hosted blocker remain open",
+    "No push/CI/publication/owner install actions",
+    "Native outbound tools unavailable; authorized file/final developer relay"
+  ]
+}

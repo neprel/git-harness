@@ -78,8 +78,12 @@ from Core and its owned Claude helper with default/custom registration directory
 and filename settings and an explicit file target. Verify append preservation,
 readability and documented location; ordinary CLI stderr remains unchanged.
 Use ordinary subprocess/PTY controls to prove Python diagnostics reach the file
-while native/direct-child fd2 remains the original terminal and guarded invocation
-checks remain intact. Verify opening failure prevents native spawn. After a
+while native TUI/direct-child fd2 remains the original terminal and guarded
+invocation checks remain intact. For the owned Codex app-server exception in
+FEATURE-003 R6, verify backend stderr reaches the same already-open diagnostics
+file, backend stdin/stdout remain unchanged and TUI stderr stays inherited.
+Use ordinary child controls; direct native writes do not imply Python deferred
+write-loss detection or sanitized native output. Verify opening failure prevents native spawn. After a
 successful open, verify write/flush failures during preparation before spawn,
 the native lifetime and final flush use the same deferred policy: preserve the
 existing launch/lifetime/cleanup, report at command completion after any native

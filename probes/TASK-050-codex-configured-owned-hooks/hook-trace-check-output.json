@@ -1,0 +1,66 @@
+{
+  "initial_checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "537b4d",
+        "wall_time_seconds": 5.12586625,
+        "exit_code": 1,
+        "original_token_count": 4360,
+        "output": "Warning: truncated output (original token count: 4360)\nTotal output lines: 165\n\n============================= test session starts ==============================\nplatform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/neprel/W/Dev/N/git-harness/works\nconfigfile: pyproject.toml\nplugins: cov-7.1.0\ncollected 247 items\n\ntests/unit/test_codex_progress.py ...........................F.......... [ 15%]\n........................................................................ [ 44%]\n.................................................................        [ 70%]\ntests/unit/test_native_isolation.py .................................... [ 85%]\n....................................\nERROR: Coverage failure: total of 7 is less than fail-under=85\n                                                                         [100%]\n\n=================================== FAILURES ===================================\n_____ test_capsule_trace_configuration_is_private_top_level_and_preserved ______\n\ntmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4125/test_capsule_trace_configurati0')\n\n    def test_capsule_trace_configuration_is_private_top_level_and_preserved(tmp_path):\n        import ast\n        import tomllib\n    \n        source = Path(__file__).resolve().parents[1] / \"native/codex/capsule.py\"\n        tree = ast.parse(source.read_text())\n        env = {\"CODEX_HOME\": str(tmp_path / 'native \"quoted\" \\\\ private')}\n        config = tmp_path / \"config.toml\"\n        writes = [\n            n\n            for n in ast.walk(tree)\n            if isinstance(n, ast.Call) and ast.unparse(n.func) == \"config.write_text\"\n        ]\n        assert len(writes) == 1\n        provider = type(\"Provider\", (), {\"url\": \"http://127.0.0.1:1234\"})()\n        scope = {\"config\": config, \"env\": env, \"Path\": Path, \"json\": json, \"provider\": provider}\n        exec(\n>           compile(ast.Module(body=[ast.Expr(value=writes[0])], type_ignores=[]), str(source), \"exec\"),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            scope,\n        )\nE       TypeError: required field \"lineno\" missing from stmt\n\n/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_progress.py:148: TypeError\n- generated xml file: /Users/neprel/W/Dev/N/git-harness/probes/TASK-050-codex-configured-owned-hooks/hook-trace-unit.xml -\n================================ tests coverage ================================\n_______________ coverage: platform darwin, python 3.13.0-final-0 _______________\n\nName                                                     Stmts   Miss Branch BrPart  Cover   Missing\n----------------------------------------------------------------------------------------------------\nsrc/git_harness/__init__.py                                  1      0      0      0   100%\nsrc/git_harness/__main__.py                                  2      2      0      0     0%   3-5\nsrc/git_harness/activation.py                              549    435    224      0    15%   113-115, 118-121, 125, 129, 133-137, 141, 145-147, 151-152, 156-166, 170-192, 196-203, 207-221, 225-239, 244-259, 269-303, 307-309, 313-318, 322, 327-329, 335-363, 367-369, 376-385, 389-395, 400-413, 417-419, 423-466, 470-478, 482-532, 536-557, 561-572, 576, 580-582, 588-638, 644-657, 661-670, 674-691, 695-728, 740-815, 819-920, 925-935\nsrc/git_harness/cli.py                                      54     54     12      0     0%   3-103\nsrc/git_harness/commands/__init__.py                        12     12      0      0     0%   3-15\nsrc/git_harness/commands/base.py                             6      6      0      0     0%   3-10\nsrc/git_harness/commands/check.py                           26     26     12      0     0%   3-44\nsrc/git_harness/commands/config.py                         133    133     70      0     0%   3-261\nsrc/git_harness/commands/init.py                            61     61     24      0     0%   3-126\nsrc/git_harness/commands/message.py                         27     27      6      0   …2360 tokens truncated…c/git_harness/harnesses/pi/history.py                    435    392    236      0     6%   58-63, 67-71, 77-79, 83-88, 92, 96-99, 103, 109-113, 117-126, 130-139, 143-149, 155-163, 168-201, 205-229, 256-587, 614-823\nsrc/git_harness/harnesses/pi/launch.py                      72     72     28      0     0%   3-111\nsrc/git_harness/harnesses/pi/managed.py                    154    154     50      0     0%   3-316\nsrc/git_harness/harnesses/pi/native.py                     166    142     82      0    10%   21-41, 46-68, 73-106, 111-131, 135-146, 164-172, 176-224, 228-272\nsrc/git_harness/harnesses/pi/protocol.py                    90     90     34      0     0%   3-166\nsrc/git_harness/harnesses/pi/read_context.py                82     66     38      0    13%   16-21, 25-40, 44-58, 63-78, 82-155, 160-167, 172-174\nsrc/git_harness/harnesses/pi/registration.py               190    190     72      0     0%   3-364\nsrc/git_harness/harnesses/pi/storage.py                    110    110     30      0     0%   7-189\nsrc/git_harness/history.py                                1445   1191    602      0    12%   138, 142, 146-152, 156-158, 162-168, 172-188, 192-198, 202-207, 211, 215-222, 226-236, 240-242, 246-303, 307-310, 314-329, 333, 337-339, 343-363, 367-369, 379, 418, 432, 436-438, 442-444, 448-462, 466-473, 477-488, 492-496, 500-501, 505-521, 527-533, 537-549, 553-563, 567-576, 580, 595-635, 650-694, 700-720, 733-745, 748-755, 758-778, 783-891, 903-921, 924-932, 938-939, 944-951, 954-967, 973-996, 1001-1006, 1009-1010, 1013-1063, 1066-1098, 1101-1131, 1134-1188, 1191-1232, 1239-1252, 1255-1258, 1261-1275, 1279-1280, 1286-1287, 1290-1297, 1300-1302, 1305-1315, 1318-1369, 1388-1513, 1516-1528, 1540-1566, 1580-1641, 1644-1649, 1686, 1713-1743, 1762-1787, 1790-1793, 1796, 1799-1806, 1809-1872, 1877-1888, 1891-1998, 2001-2011, 2027-2034, 2037-2062, 2067-2079, 2084-2140, 2143-2170, 2173-2179, 2201-2308, 2311-2351, 2366-2411\nsrc/git_harness/invocation.py                               28     14      4      0    44%   50-64, 68-82\nsrc/git_harness/launch.py                                  272    272    120      0     0%   3-522\nsrc/git_harness/options.py                                  18     18      2      0     0%   3-53\nsrc/git_harness/processes.py                               531    455    204      0    10%   68-73, 78-87, 91-104, 110, 114, 120-132, 136-138, 142-149, 153-164, 179-185, 189, 192-196, 203-218, 221-267, 271-300, 303-330, 335-386, 390-454, 458-459, 463, 476-484, 488, 506-675, 679-693, 708-828, 844-915, 920-921, 924-926, 929-930, 950-982\nsrc/git_harness/session.py                                 612    525    276      0    10%   74, 78, 85-119, 123-128, 134-146, 150-153, 157-177, 186-207, 226-279, 284-296, 301-343, 348-373, 377, 388-406, 412, 416-425, 429, 433, 437-462, 466, 470-492, 497-519, 523-533, 539-565, 569-574, 578-587, 594-632, 636-652, 657-668, 673-699, 712-818, 824-937, 958-1026, 1038-1136\nsrc/git_harness/timers.py                                  180    180     46      0     0%   3-256\nsrc/git_harness/tmux.py                                    151    126     46      0    13%   43-65, 70-126, 138-149, 153-164, 170-177, 181-226, 229-251, 260-332\nsrc/git_harness/validation.py                               62     44     20      0    22%   16-18, 22-24, 28-36, 40, 44-48, 52-55, 60-65, 69-75, 79-83, 87-100\nsrc/git_harness/worker_gc.py                               193    193     94      0     0%   3-268\n----------------------------------------------------------------------------------------------------\nTOTAL                                                    14995  13494   5752      0     7%\nFAIL Required test coverage of 85% not reached. Total coverage: 7.23%\n=========================== short test summary info ============================\nFAILED tests/unit/test_codex_progress.py::test_capsule_trace_configuration_is_private_top_level_and_preserved\n======================== 1 failed, 246 passed in 4.97s =========================\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "e70b32",
+        "wall_time_seconds": 0.000010791,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "All checks passed!\n"
+      }
+    }
+  ],
+  "final_checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "5d3716",
+        "wall_time_seconds": 2.715971584,
+        "exit_code": 0,
+        "original_token_count": 85,
+        "output": "........................................................................ [ 28%]\n........................................................................ [ 57%]\n........................................................................ [ 86%]\n...................................                                      [100%]\n251 passed in 2.69s\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "16bc11",
+        "wall_time_seconds": 0.000010583,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "All checks passed!\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "ef644a",
+        "wall_time_seconds": 0.000009833,
+        "exit_code": 0,
+        "original_token_count": 7,
+        "output": "5 files already formatted\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "964546",
+        "wall_time_seconds": 0.000011209,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  ]
+}

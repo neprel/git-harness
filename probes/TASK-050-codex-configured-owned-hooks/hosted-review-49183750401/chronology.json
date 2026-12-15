@@ -1,0 +1,76 @@
+{
+  "official_log": "official-logs/Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+  "official_log_sha256": "4cd3de83a5b3b592521fa1b021c6afa194ea19cb4f98030a852e3615d79d4a6f",
+  "log_emission_events": [
+    {
+      "at_UTC": "2026-12-14T01:07:16.3394310Z",
+      "line": 410,
+      "kind": "Codex closed failure-facts emission",
+      "hook_error": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514"
+    },
+    {
+      "at_UTC": "2026-12-14T01:07:16.3408340Z",
+      "line": 415,
+      "kind": "pytest summary emission",
+      "count": 1,
+      "outcome": "failed",
+      "pytest_seconds": 55.04
+    },
+    {
+      "at_UTC": "2026-12-14T01:16:39.3611020Z",
+      "line": 419,
+      "kind": "pytest summary emission",
+      "count": 3,
+      "outcome": "passed",
+      "pytest_seconds": 561.23
+    },
+    {
+      "at_UTC": "2026-12-14T01:18:52.9649210Z",
+      "line": 423,
+      "kind": "pytest summary emission",
+      "count": 4,
+      "outcome": "passed",
+      "pytest_seconds": 131.9
+    },
+    {
+      "at_UTC": "2026-12-14T01:19:46.8242270Z",
+      "line": 427,
+      "kind": "pytest summary emission",
+      "count": 1,
+      "outcome": "passed",
+      "pytest_seconds": 52.58
+    },
+    {
+      "at_UTC": "2026-12-14T01:21:58.7174670Z",
+      "line": 431,
+      "kind": "pytest summary emission",
+      "count": 2,
+      "outcome": "passed",
+      "pytest_seconds": 130.72
+    },
+    {
+      "at_UTC": "2026-12-14T01:24:04.9703860Z",
+      "line": 435,
+      "kind": "pytest summary emission",
+      "count": 1,
+      "outcome": "passed",
+      "pytest_seconds": 124.49
+    }
+  ],
+  "detected_failure_location": "controller899 first new-a.finish ->616 SAME marker assertion",
+  "source_qualified_first_View_sequence": [
+    "new-a constructed,fixture hooks reviewed,timer/check",
+    "idle turn completion and first Start0 assertion",
+    "busy/queued/uncertain message admission and completion",
+    "public sync",
+    "finish sends /quit,fresh echo then Enter,waits and ready-drains",
+    "expected TUI exit assertion precedes capture/marker rejection"
+  ],
+  "capture_scope": "whole View transcript including startup,browser review,runtime and post-exit ready tail",
+  "runtime_context_limit": "outside recorded browser interval; runtime covers both pre-browser and post-browser, no matched span/time exported",
+  "hook_error_occurrence_time": "UNKNOWN; failure-facts emission is not original appearance time",
+  "main_event_order_and_counts": "UNKNOWN; sticky Start/End0 fields carry no counts or relative timestamps",
+  "inner_case_start_timestamp_limit": "Mac outer owned.capture buffers child stdout until return; logged start receipts are emission timestamps, not wall-clock case entry",
+  "no_transient_or_handler_identity_inference": true,
+  "Mac_Agy_result": "complete2PASS/exit0,no retained intermediate checkpoint; does not prove prior hang/phase or causal repair"
+}

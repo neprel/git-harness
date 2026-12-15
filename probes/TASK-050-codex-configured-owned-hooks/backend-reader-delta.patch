@@ -1,0 +1,75 @@
+--- a/works/tests/native/codex/exporter.py
++++ b/works/tests/native/codex/exporter.py
+@@ -7,6 +7,8 @@
+ from pathlib import Path
+ 
+ from tests.support.native_isolation import closed_codex_hook_commands
++
++MAX_FILE_BYTES = 8 * 1024**2
+ 
+ 
+ def _unique_fields(pairs):
+@@ -20,7 +22,7 @@
+ 
+ def hook_command_outcomes(path):
+     """Project bounded existing native span CLOSE records, never raw context."""
+-    limit = 128 * 1024
++    limit = MAX_FILE_BYTES
+     try:
+         descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+         with os.fdopen(descriptor, "rb") as stream:
+@@ -86,7 +88,7 @@
+     return rows
+ 
+ 
+-def export_roots(roots, destination, *, max_bytes=32 * 1024**2, max_file=8 * 1024**2):
++def export_roots(roots, destination, *, max_bytes=32 * 1024**2, max_file=MAX_FILE_BYTES):
+     """Copy regular files of explicitly supplied private fixture roots without following links.
+ 
+     A running SQLite/rollout export is evidence, not an atomic history snapshot.
+--- a/works/tests/unit/test_codex_progress.py
++++ b/works/tests/unit/test_codex_progress.py
+@@ -149,12 +149,42 @@
+     link = tmp_path / "link"
+     link.symlink_to(log)
+     assert read(link) is None
+-    log.write_bytes(b"x" * (128 * 1024 + 1))
++    log.write_bytes(b"x" * (8 * 1024**2 + 1))
+     assert read(log) is None
+     log.write_text(hook_trace_line() * 33)
+     assert read(log) is None
+     log.write_text(hook_trace_line() * 32)
+     assert len(read(log)) == 32
++
++
++@pytest.mark.parametrize("size", [132263, 135576])
++def test_hook_reader_accepts_exported_diagnostics_above_old_reader_ceiling(tmp_path, size):
++    exporter = hook_exporter()
++    core = tmp_path / "core"
++    path = core / ".core-a.json.runtime/diagnostics.log"
++    path.parent.mkdir(parents=True)
++    receipt = hook_trace_line()
++    noise_bytes = size - len(receipt.encode()) - 1
++    path.write_bytes(
++        ("Python diagnostic\n" * (noise_bytes // 18)).encode()
++        + b"x" * (noise_bytes % 18)
++        + b"\n"
++        + receipt.encode()
++    )
++    assert path.stat().st_size == size
++    exported = exporter["export_roots"]({"core": core}, tmp_path / "export")
++    assert exported["complete_regular_files"]
++    rows = exporter["hook_command_outcomes"](
++        tmp_path / "export/core/.core-a.json.runtime/diagnostics.log"
++    )
++    assert rows == [
++        {
++            "event_name": "SessionStart",
++            "source": "user",
++            "display_order": 0,
++            "command_outcome": "completed",
++        }
++    ]
+ 
+ 
+ def test_capsule_trace_configuration_uses_appserver_json_without_tui_log_dir(tmp_path):

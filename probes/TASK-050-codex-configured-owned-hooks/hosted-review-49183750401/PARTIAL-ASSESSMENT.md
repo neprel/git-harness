@@ -1,0 +1,5 @@
+# TASK050 partial:12 successful jobs, Native Mac pending
+
+ExactHEAD2332dcd5d0c3d2fe37a5f6694a61682f57823481/source1ce8a2a17c2db73dbed44106713fd4fe02c51b27/canonical440a611f46b.440Git/disk/index verified.11originalZIP/16actualJSON retained/zeroF/E/skips:6portable,4foundations,6Linux acceptance/cycle. Actual LinuxCodex1/Claude3/OC4/Pi1/Agy2/cycle1P. Actual Codex saved-source sixbools false/false/true/true/true/false; mainStartEnd0/firstStart0+same3marker/alloracles qualified by passing exact-source case,not separately exported codes/counts. Linuxcycle independently decoded30789B/53183863b223c9c2044b48f914cf72862a244d0864998c477fc1cd6964dd09a7/431lines101distinct expected field/loss/privacy warnings; byte-identical to previously inspected content/no substitution/no error/escape lines.
+
+MacNative job151302476046 still pending. No Mac outcome/hook_error or Agy phase inferred. If new Agy checkpoint emitted, coverage remains checkpoint-only,stalecontroller-return not current delivery/result; no guarantee pre-seed or on failed finalization. Sole standardwatch64704 active. No retry/cancel/dispatch/source/index/owner/pub/formalacceptance;WORK/olderblocked retained.

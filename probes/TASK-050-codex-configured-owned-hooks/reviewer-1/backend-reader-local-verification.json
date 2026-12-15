@@ -1,0 +1,235 @@
+{
+  "reviewer": "reviewer/1",
+  "date": "2026-12-15",
+  "verdict": "LOCAL READINESS PASS; original Linux functional PASS / executed trace PARTIAL",
+  "formal_acceptance": false,
+  "manifest": "70a11c02acb77d82000119ce312dd18d937d9208a040e9b4c4214662f62645cd",
+  "native_executed_manifest": "3b7a3d893d07e80e76e9e9054e52d90b4ca7bdd0f8ed92f491fa8e28a91f7c9d",
+  "all_disk_canonical_files_verified": 440,
+  "reader_delta_paths": [
+    "works/tests/native/codex/exporter.py",
+    "works/tests/unit/test_codex_progress.py"
+  ],
+  "other_files_unchanged": 438,
+  "runtime_files_unchanged": 112,
+  "union_and_delta_patches_byte_exact": true,
+  "new_entries_verified": 8,
+  "prior_entries_verified": 575,
+  "original_native_packet_entries_verified": 12,
+  "prior_reviewer_files_verified": 33,
+  "unit_xml": {
+    "tests": 257,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "independent_test_result": "5 passed in 0.52s",
+  "independent_replay": {
+    "native_executed_manifest": "3b7a3d893d07e80e76e9e9054e52d90b4ca7bdd0f8ed92f491fa8e28a91f7c9d",
+    "replay_only_not_a_native_rerun": true,
+    "original_projection_unchanged": true,
+    "before": {
+      "hook_commands": [
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 2,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 3,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 2,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 3,
+          "command_outcome": "completed"
+        }
+      ]
+    },
+    "after": {
+      "hook_commands": [
+        {
+          "event_name": "SessionStart",
+          "source": "user",
+          "display_order": 0,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionStart",
+          "source": "user",
+          "display_order": 1,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 2,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 3,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionStart",
+          "source": "user",
+          "display_order": 0,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionStart",
+          "source": "user",
+          "display_order": 1,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 2,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 3,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 2,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 3,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 2,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 3,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionStart",
+          "source": "user",
+          "display_order": 0,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionStart",
+          "source": "user",
+          "display_order": 1,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 2,
+          "command_outcome": "completed"
+        },
+        {
+          "event_name": "SessionEnd",
+          "source": "user",
+          "display_order": 3,
+          "command_outcome": "completed"
+        }
+      ]
+    },
+    "after_event_counts": {
+      "SessionStart": 6,
+      "SessionEnd": 10
+    },
+    "after_outcome_counts": {
+      "completed": 16
+    },
+    "same_original_log_bytes": [
+      {
+        "bytes": 132263,
+        "sha256": "f3e891ae3bebda4903498059be8127797d7206d046dc9692c69fc5463646be4d",
+        "before_rows": null,
+        "after_rows": 8
+      },
+      {
+        "bytes": 10086,
+        "sha256": "2adde66bdcbd67f19a019d7b0e959e737423869d0dd9593bab39c58c227de964",
+        "before_rows": 4,
+        "after_rows": 4
+      },
+      {
+        "bytes": 135576,
+        "sha256": "f8f48f3bd72b673badfa4fac1e24f0d4692a6b908a7d590fa11ca25ead8e8111",
+        "before_rows": null,
+        "after_rows": 4
+      }
+    ],
+    "all_events_and_source_are_observed_no_slot_mapping": true,
+    "no_exit0_or_actual_mac_cause_claim": true,
+    "same_existing_export_budget_bytes": 8388608
+  },
+  "original_native_review": {
+    "retained_junit_tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "testcase_seconds": 34.534,
+    "platform": "Linux ARM64",
+    "codex": "0.177.4",
+    "preflight_runtime112_hashes_match_executed_manifest": true,
+    "command_checked_source439_and_installed112_before_execution": true,
+    "original_exporter_and_progress_unit_match_executed_manifest": true,
+    "network": "none; loopback connected and child IPv4/IPv6/DNS errno101",
+    "audit_control": "child_loopback_connect captured",
+    "audited_root_invocations": 1,
+    "provider_requests": 8,
+    "provider_rejections": 0,
+    "main_callbacks": {
+      "SessionStart": 0,
+      "SessionEnd": 0
+    },
+    "view_exits": [
+      0,
+      0,
+      5,
+      0,
+      0
+    ],
+    "forced_cleanup": false,
+    "remaining_known_native": false,
+    "original_projection_matches_replay": true,
+    "container_completion": "exited, exit0, Pid0, not OOM, per retained receipt",
+    "no_new_execution_by_reviewer": true
+  },
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "limitations": [
+    "Original Native execution remains 3b7; current parser independently replayed offline only",
+    "Retained logs prove16 exact-target CLOSE rows, not completeness of every invocation",
+    "completed is not exit0; no slot/handler/invocation inference",
+    "No Mac cause/qualification or hosted blocker clearance",
+    "Private raw Native evidence remains unsanitized and unexported",
+    "No independent rerun/live container interrogation; single-start and shutdown supported by retained receipts",
+    "Existing distribution qualification stale; rebuild later under manager sequencing"
+  ],
+  "native_outbound_tools_available": false
+}

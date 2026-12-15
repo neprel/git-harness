@@ -1,0 +1,10 @@
+{
+  "HOOK-TRACE-RESULTS.md": "839649a8cdeda2b4f36b8f60affa5e7efde0b06fe08c384ead6d9a9d5f5f5654",
+  "hook-trace-source.json": "ee8a8613a896082232bcb85de4b78cfcfa1bcdfd8972d25bfa2c9bae8a0c4445",
+  "hook-trace-source.patch": "2607fc781f0e386a8221993fedbcb2ce5206b59c0efa4d9fec56535d255ac0c8",
+  "hook-trace-checks.json": "d09d26f4a0e5adc0be6e074acba9e31b7d42a4b12ef532030d383fb5ce422947",
+  "hook-trace-check-output.json": "9d114d8ce7d09595d36a0341201b478178ed09be4013050a0cdb83bd413074f6",
+  "hook-trace-unit-initial.xml": "f3a4e7eb0d1df390cd89e5a499c25beed20fd1b47757862508797d6ed33be9af",
+  "hook-trace-unit-intermediate.xml": "05c7a1d37cc68d2c416f7f00ccc0a281362952f4303f7735d3747dd9ca1f5793",
+  "hook-trace-unit.xml": "c7407189ce7c4a11e0130442ba30b940c5554d0d017923e18cf9a3c08ddf5f1b"
+}

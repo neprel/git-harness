@@ -1,0 +1,49 @@
+{
+  "suite_runs": 1,
+  "passed": 1,
+  "pytest_seconds": 34.534,
+  "source_manifest": "3b7a3d893d07e80e76e9e9054e52d90b4ca7bdd0f8ed92f491fa8e28a91f7c9d",
+  "runtime112_installed_match": true,
+  "works439_image_match": true,
+  "workflow_source_host_verified": true,
+  "client": {
+    "version": "0.177.4",
+    "sha256": "8258eb0e4ebc1e36afd199f9f043b3b7c81fd3bbd164f497838d5a3c0566c8a5",
+    "lock_sha256": "14d7f672e380f43dd23e6d3f4b8f1c5bf294b1dd8b5ab024c1d0bb7da040c881"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  },
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "functional_qualification": "PASS unchanged original oracles",
+  "trace_qualification": "PARTIAL: real fd sink/JSON close projection verified, oversized A/C source logs omitted by existing reader; Start coverage not qualified",
+  "no_retry_or_source_tweak": true,
+  "no_actual_mac_cause_claim": true,
+  "formal_acceptance": false,
+  "package_requalification_still_required": true,
+  "index_empty": true,
+  "root_license_preserved": true,
+  "container": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-15T10:31:53.845107077Z",
+    "FinishedAt": "2026-12-15T10:32:29.333290335Z"
+  },
+  "private_evidence_collection_note": "Initial chmod followed a dangling pytest current symlink after successful copies; corrected bookkeeping skips symlinks. No Native rerun or content alteration."
+}
