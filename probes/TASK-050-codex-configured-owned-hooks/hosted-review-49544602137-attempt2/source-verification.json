@@ -1,0 +1,11 @@
+{
+  "run": 49544602137,
+  "attempt": 2,
+  "head": "f65bb2851c394e9003033ec151877d1083e9955b",
+  "source": "0af6e5bec19b8211da6950b903caf9f8778270cd",
+  "manifest": "b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78",
+  "all440_HEAD_disk_match": true,
+  "attempt1_61_files_verified_immutable": true,
+  "LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true
+}

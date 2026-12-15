@@ -1,0 +1,565 @@
+{
+  "task": "TASK-050",
+  "worker": "developer/1",
+  "transition": "work/developer/1 -> review/.unassigned",
+  "old_path": "tasks/work/developer/1/TASK-050-codex-configured-owned-hooks.md",
+  "new_path": "tasks/review/.unassigned/TASK-050-codex-configured-owned-hooks.md",
+  "method": "Darwin renamex_np RENAME_EXCL (0x00000004), same filesystem, atomic no-overwrite",
+  "old_absent": true,
+  "single_task_id": true,
+  "all_relative_links_rebased_and_resolved": 105,
+  "rebased_links": [
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/owner-observation.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/owner-observation.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/owner-observation.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/controlled-facts.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/controlled-facts.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/controlled-facts.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/controlled-diagnosis.py",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/controlled-diagnosis.py",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/controlled-diagnosis.py"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/PROPOSAL.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/PROPOSAL.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/PROPOSAL.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/proposal-source.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/proposal-source.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/proposal-source.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/RESULTS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/RESULTS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/RESULTS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/source.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/source.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/source.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/source.patch",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/source.patch",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/source.patch"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/checks.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/checks.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/checks.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/native-summary.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/native-summary.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/native-summary.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/evidence-hashes.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/evidence-hashes.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/evidence-hashes.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/HOSTED-FAILURE-DIAGNOSIS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/HOSTED-FAILURE-DIAGNOSIS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/HOSTED-FAILURE-DIAGNOSIS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/DIAGNOSTIC-RESULTS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/DIAGNOSTIC-RESULTS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/DIAGNOSTIC-RESULTS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/agy-linux-once/RESULTS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/agy-linux-once/RESULTS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/agy-linux-once/RESULTS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/OBSERVER-RESULTS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/OBSERVER-RESULTS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/OBSERVER-RESULTS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/cycle-linux-once/RESULTS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/cycle-linux-once/RESULTS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/cycle-linux-once/RESULTS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/FINAL-SUBMISSION.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/FINAL-SUBMISSION.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/FINAL-SUBMISSION.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/stability-summary.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/stability-summary.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/stability-summary.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/final-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/final-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/final-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/stability-summary.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/stability-summary.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt3/stability-summary.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt2/ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt2/ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt2/ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt2/final-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt2/final-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt2/final-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt2/chronology.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt2/chronology.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137-attempt2/chronology.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137/ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137/ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137/ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137/final-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137/final-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137/final-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137/chronology.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137/chronology.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49544602137/chronology.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/PORTABLE-TRUE-LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/PORTABLE-TRUE-LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/PORTABLE-TRUE-LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/portable-true-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/portable-true-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/portable-true-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/portable-true-controlled-recheck.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/portable-true-controlled-recheck.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/portable-true-controlled-recheck.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49522583956/ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49522583956/ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49522583956/ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49522583956/final-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49522583956/final-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49522583956/final-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49522583956/chronology.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49522583956/chronology.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49522583956/chronology.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49522583956/IMMEDIATE-FAILURE.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49522583956/IMMEDIATE-FAILURE.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49522583956/IMMEDIATE-FAILURE.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/BACKEND-PACKAGE-LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/BACKEND-PACKAGE-LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/BACKEND-PACKAGE-LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/backend-package-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/backend-package-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/backend-package-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/BACKEND-READER-LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/BACKEND-READER-LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/BACKEND-READER-LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/backend-reader-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/backend-reader-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/backend-reader-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/BACKEND-SINK-LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/BACKEND-SINK-LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/BACKEND-SINK-LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/backend-sink-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/backend-sink-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/backend-sink-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/APPSERVER-SINK-PROPOSAL-ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/APPSERVER-SINK-PROPOSAL-ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/APPSERVER-SINK-PROPOSAL-ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/appserver-sink-source-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/appserver-sink-source-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/appserver-sink-source-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HOOK-TRACE-LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HOOK-TRACE-LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HOOK-TRACE-LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-trace-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-trace-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-trace-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-trace-controlled-recheck.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-trace-controlled-recheck.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-trace-controlled-recheck.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/final-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/final-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/final-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/chronology.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/chronology.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/chronology.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/IMMEDIATE-BLOCKER.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/IMMEDIATE-BLOCKER.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/IMMEDIATE-BLOCKER.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/immediate-macos-blocker.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/immediate-macos-blocker.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49183750401/immediate-macos-blocker.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/AGY-MAC-PROGRESS-LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/AGY-MAC-PROGRESS-LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/AGY-MAC-PROGRESS-LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/agy-mac-progress-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/agy-mac-progress-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/agy-mac-progress-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HEADER-CSI-LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HEADER-CSI-LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HEADER-CSI-LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/header-csi-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/header-csi-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/header-csi-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/header-csi-counterexample-recheck.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/header-csi-counterexample-recheck.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/header-csi-counterexample-recheck.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/MAC-LAST-PHASE-RECHECK.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/MAC-LAST-PHASE-RECHECK.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/MAC-LAST-PHASE-RECHECK.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/mac-last-phase-recheck.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/mac-last-phase-recheck.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/mac-last-phase-recheck.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/final-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/final-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/final-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/last-known-phase.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/last-known-phase.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/last-known-phase.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/IMMEDIATE-BLOCKER.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/IMMEDIATE-BLOCKER.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/IMMEDIATE-BLOCKER.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/immediate-macos-blocker.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/immediate-macos-blocker.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49143282991/immediate-macos-blocker.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HOOK-ERROR-CSI-LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HOOK-ERROR-CSI-LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HOOK-ERROR-CSI-LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-csi-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-csi-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-csi-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-csi-counterexample-recheck.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-csi-counterexample-recheck.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-csi-counterexample-recheck.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49136384914/ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49136384914/ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49136384914/ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49136384914/final-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49136384914/final-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49136384914/final-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49136384914/IMMEDIATE-BLOCKER.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49136384914/IMMEDIATE-BLOCKER.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49136384914/IMMEDIATE-BLOCKER.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49136384914/immediate-macos-blocker.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49136384914/immediate-macos-blocker.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49136384914/immediate-macos-blocker.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HOOK-ERROR-H1H2-RECHECK.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HOOK-ERROR-H1H2-RECHECK.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HOOK-ERROR-H1H2-RECHECK.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-h1h2-counterexample-recheck.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-h1h2-counterexample-recheck.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-h1h2-counterexample-recheck.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-h1h2-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-h1h2-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-h1h2-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HOOK-ERROR-LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HOOK-ERROR-LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/HOOK-ERROR-LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-privacy-counterexamples.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-privacy-counterexamples.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-privacy-counterexamples.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/hook-error-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49125940590/ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49125940590/ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49125940590/ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49125940590/final-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49125940590/final-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49125940590/final-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49125940590/IMMEDIATE-BLOCKER.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49125940590/IMMEDIATE-BLOCKER.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49125940590/IMMEDIATE-BLOCKER.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49125940590/immediate-macos-blocker.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49125940590/immediate-macos-blocker.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49125940590/immediate-macos-blocker.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/OBSERVER-LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/OBSERVER-LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/OBSERVER-LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/observer-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/observer-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/observer-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49114757999/ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49114757999/ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49114757999/ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49114757999/final-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49114757999/final-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49114757999/final-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49114757999/PARTIAL-ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49114757999/PARTIAL-ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49114757999/PARTIAL-ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49114757999/early-macos-native-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49114757999/early-macos-native-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49114757999/early-macos-native-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/DIAGNOSTIC-LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/DIAGNOSTIC-LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/DIAGNOSTIC-LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/diagnostic-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/diagnostic-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/diagnostic-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/ASSESSMENT.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/ASSESSMENT.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/ASSESSMENT.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/final-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/final-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/final-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/early-macos-native-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/early-macos-native-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/early-macos-native-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/early-failure-disposition.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/early-failure-disposition.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/early-failure-disposition.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/portable-partial-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/portable-partial-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/hosted-review-49102194621/portable-partial-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/VERSION-LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/VERSION-LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/VERSION-LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/version-local-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/version-local-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/version-local-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/R1-RECHECK.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/R1-RECHECK.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/R1-RECHECK.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/R1-recheck-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/R1-recheck-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/R1-recheck-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/LOCAL-READINESS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/LOCAL-READINESS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/LOCAL-READINESS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/local-readiness-verification.json",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/reviewer-1/local-readiness-verification.json",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/reviewer-1/local-readiness-verification.json"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/HOOK-TRACE-RESULTS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/HOOK-TRACE-RESULTS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/HOOK-TRACE-RESULTS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/BACKEND-SINK-RESULTS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/BACKEND-SINK-RESULTS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/BACKEND-SINK-RESULTS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/backend-sink-native-once/RESULTS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/backend-sink-native-once/RESULTS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/backend-sink-native-once/RESULTS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/BACKEND-READER-RESULTS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/BACKEND-READER-RESULTS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/BACKEND-READER-RESULTS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/BACKEND-PACKAGE-RESULTS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/BACKEND-PACKAGE-RESULTS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/BACKEND-PACKAGE-RESULTS.md"
+    },
+    {
+      "old": "../../../../probes/TASK-050-codex-configured-owned-hooks/PORTABLE-TRUE-RESULTS.md",
+      "new": "../../../probes/TASK-050-codex-configured-owned-hooks/PORTABLE-TRUE-RESULTS.md",
+      "target": "probes/TASK-050-codex-configured-owned-hooks/PORTABLE-TRUE-RESULTS.md"
+    }
+  ],
+  "task_sha256": "81d7c2f68b9d96e9c9a9bee2b5bcad8b19427eb17497f37968dd93bc830ee7fb",
+  "submission_sha256": "7143cf45461cdc138f06e7d244ca93b09a05e9544c7b25256e98edaac7affc5e",
+  "head": "f65bb2851c394e9003033ec151877d1083e9955b",
+  "source_commit": "0af6e5bec19b8211da6950b903caf9f8778270cd",
+  "canonical_manifest_sha256": "b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78",
+  "all440_git_disk_match": true,
+  "all112_runtime_match": true,
+  "packages_and_prior_pairs_unchanged": true,
+  "hosted_packets": {
+    "hosted-review-49544602137": {
+      "verified_files": 61,
+      "inventory_sha256": "f4864a5cb450a78ee4cfa1fa5229c07a98b99afdedc82f11efa723855a4c6198"
+    },
+    "hosted-review-49544602137-attempt2": {
+      "verified_files": 62,
+      "inventory_sha256": "3e1a4e89d09beae5b05b7435323dc1889b7d49d679ec43fc2932d1c886c19e2d"
+    },
+    "hosted-review-49544602137-attempt3": {
+      "verified_files": 63,
+      "inventory_sha256": "499ce2b4c27b886c7806e104af5e75ca02ce0ff0cc3d1647eae9fbad7aa4c81c"
+    }
+  },
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "no_source_or_package_change": true,
+  "no_native_ci_push_publication": true,
+  "formal_acceptance": "pending independent reviewer; no self-review/closure"
+}

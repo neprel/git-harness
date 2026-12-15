@@ -1,0 +1,21 @@
+{
+  "id": 29676880416,
+  "node_id": "EN_kwDOV8tcSM8AAAAG6OFCIA",
+  "name": "pypi",
+  "url": "https://api.github.com/repos/neprel/git-harness/environments/pypi",
+  "html_url": "https://github.com/neprel/git-harness/deployments/activity_log?environments_filter=pypi",
+  "created_at": "2026-12-05T11:52:43Z",
+  "updated_at": "2026-12-05T11:52:43Z",
+  "can_admins_bypass": false,
+  "protection_rules": [
+    {
+      "id": 75350684,
+      "node_id": "GA_kwDOV8tcSM4EfcKc",
+      "type": "branch_policy"
+    }
+  ],
+  "deployment_branch_policy": {
+    "protected_branches": false,
+    "custom_branch_policies": true
+  }
+}

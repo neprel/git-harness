@@ -1,0 +1,126 @@
+{
+  "name": "main",
+  "commit": {
+    "sha": "f65bb2851c394e9003033ec151877d1083e9955b",
+    "node_id": "C_kwDOV8tcSNoAKGY2NWJiMjg1MWMzOTRlOTAwMzAzM2VjMTUxODc3ZDEwODNlOTk1NWI",
+    "commit": {
+      "author": {
+        "name": "Andrey",
+        "email": "andrey@n",
+        "date": "2026-12-15T12:53:35Z"
+      },
+      "committer": {
+        "name": "Andrey",
+        "email": "andrey@n",
+        "date": "2026-12-15T12:53:35Z"
+      },
+      "message": "Record portable hook fixture correction and blocked CI evidence",
+      "tree": {
+        "sha": "18131bd5668174090ab4f29bc88501a2c2d44379",
+        "url": "https://api.github.com/repos/neprel/git-harness/git/trees/18131bd5668174090ab4f29bc88501a2c2d44379"
+      },
+      "url": "https://api.github.com/repos/neprel/git-harness/git/commits/f65bb2851c394e9003033ec151877d1083e9955b",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neprel/git-harness/commits/f65bb2851c394e9003033ec151877d1083e9955b",
+    "html_url": "https://github.com/neprel/git-harness/commit/f65bb2851c394e9003033ec151877d1083e9955b",
+    "comments_url": "https://api.github.com/repos/neprel/git-harness/commits/f65bb2851c394e9003033ec151877d1083e9955b/comments",
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "0af6e5bec19b8211da6950b903caf9f8778270cd",
+        "url": "https://api.github.com/repos/neprel/git-harness/commits/0af6e5bec19b8211da6950b903caf9f8778270cd",
+        "html_url": "https://github.com/neprel/git-harness/commit/0af6e5bec19b8211da6950b903caf9f8778270cd"
+      }
+    ]
+  },
+  "_links": {
+    "self": "https://api.github.com/repos/neprel/git-harness/branches/main",
+    "html": "https://github.com/neprel/git-harness/tree/main"
+  },
+  "protected": true,
+  "protection": {
+    "enabled": true,
+    "required_status_checks": {
+      "enforcement_level": "non_admins",
+      "contexts": [
+        "Workflow lint",
+        "Native Linux all five and one shared cycle",
+        "Native macOS all five and one shared cycle",
+        "Portable ubuntu-latest Python 3.11",
+        "Portable ubuntu-latest Python 3.12",
+        "Portable ubuntu-latest Python 3.13",
+        "Portable macos-15-intel Python 3.11",
+        "Portable macos-15-intel Python 3.12",
+        "Portable macos-15-intel Python 3.13",
+        "Native versions codex",
+        "Native versions claude",
+        "Native versions opencode",
+        "Native versions pi"
+      ],
+      "checks": [
+        {
+          "context": "Workflow lint",
+          "app_id": 15368
+        },
+        {
+          "context": "Native Linux all five and one shared cycle",
+          "app_id": 15368
+        },
+        {
+          "context": "Native macOS all five and one shared cycle",
+          "app_id": 15368
+        },
+        {
+          "context": "Portable ubuntu-latest Python 3.11",
+          "app_id": 15368
+        },
+        {
+          "context": "Portable ubuntu-latest Python 3.12",
+          "app_id": 15368
+        },
+        {
+          "context": "Portable ubuntu-latest Python 3.13",
+          "app_id": 15368
+        },
+        {
+          "context": "Portable macos-15-intel Python 3.11",
+          "app_id": 15368
+        },
+        {
+          "context": "Portable macos-15-intel Python 3.12",
+          "app_id": 15368
+        },
+        {
+          "context": "Portable macos-15-intel Python 3.13",
+          "app_id": 15368
+        },
+        {
+          "context": "Native versions codex",
+          "app_id": 15368
+        },
+        {
+          "context": "Native versions claude",
+          "app_id": 15368
+        },
+        {
+          "context": "Native versions opencode",
+          "app_id": 15368
+        },
+        {
+          "context": "Native versions pi",
+          "app_id": 15368
+        }
+      ]
+    }
+  },
+  "protection_url": "https://api.github.com/repos/neprel/git-harness/branches/main/protection"
+}

@@ -1,0 +1,10 @@
+{
+  "ref": "refs/tags/v1.0.3",
+  "node_id": "REF_kwDOV8tcSLByZWZzL3RhZ3MvdjEuMC4z",
+  "url": "https://api.github.com/repos/neprel/git-harness/git/refs/tags/v1.0.3",
+  "object": {
+    "sha": "c9a01123543a421d80917bbc20754bb2951f5fe2",
+    "type": "tag",
+    "url": "https://api.github.com/repos/neprel/git-harness/git/tags/c9a01123543a421d80917bbc20754bb2951f5fe2"
+  }
+}

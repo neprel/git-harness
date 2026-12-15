@@ -1,0 +1,59 @@
+{
+  "reviewer": "reviewer/1",
+  "thread": "01a220e2-cf30-7a21-bd3d-cc2b16bdf087",
+  "date": "2026-12-15",
+  "verdict": "FORMAL ACCEPT",
+  "whole_task_review": true,
+  "task": "TASK-050",
+  "points_preserved": 3,
+  "worker": "developer/1",
+  "source_head": "f65bb2851c394e9003033ec151877d1083e9955b",
+  "source_commit": "0af6e5bec19b8211da6950b903caf9f8778270cd",
+  "runtime_source": "5291b9bbdee0f0cfb4348e9ebd2a708ccfc0be04",
+  "manifest": "b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78",
+  "task_pre_acceptance_sha256": "262ac3aba3623f7690c5ad5e1a694e04be1012f82c188dc0770eee692b408ed7",
+  "all_four_AC": "MET",
+  "requirements_checked": [
+    "FEATURE-007 R1/R2",
+    "FEATURE-006 R1/R3/R6",
+    "FEATURE-003 R6 current approved backend stderr exception",
+    "FEATURE-011 R7"
+  ],
+  "dependencies_closed": [
+    "TASK-048",
+    "TASK-049"
+  ],
+  "finding_disposition": {
+    "R1": "resolved; corrected test hash persists at final source",
+    "H1_H2": "resolved; accepted sanitizer functions AST unchanged, original counterexamples retained",
+    "TUI_trace_sink_proposal_contract_blocker": "superseded by explicit owner backend-only exception and corrected actual backend sink",
+    "old_hosted_failures": "preserved at exact revisions; current source qualifies through3fullPASS; historical exact cause not asserted"
+  },
+  "final_product_invariants": "Initial independently reviewed registration/configuration implementation unchanged; only later runtime changes are approved version metadata and backend stderr route. Original guard/receipt/ownership/queue/history/cleanup behavior preserved.",
+  "package_evidence": "Fresh ca2ff479714f453b8c97a075626ca73c134a46f10fc02b9ca060e1826868342a wheel/f271ac5cb470f758dcf3fc5d2abfd606ad27ecdabf9d9f5c732fa803da64e108 sdist,29distributionchecks,112 runtime per archive+clean install,17sdist docs/metadata; oldpairs preserved",
+  "hosted_evidence": "CI49544602137 attempts1/2/3 all13PASS each;36ZIP/66completeJSON/0F0E0skip; exactsource frozen",
+  "provenance_limit": "Attempt3 MacPi1.10.0 lock SHA differs; same reported version/executable SHA; whole environments not claimed identical",
+  "remaining_limits": [
+    "No authenticated cause/failed-handler attestation for every historical Mac error",
+    "CLOSE completed is wait completion, not exit0; passing reports supply no complete command trace",
+    "Raw backend stderr private unsanitized; direct NativeFD writes do not acquire Python deferred-loss tracking",
+    "Saved-source branch observed; older absent-source qualification stays separate",
+    "Owner session/config/trust/history unchanged; candidate1.0.3 unreleased; no publication or owner recovery performed"
+  ],
+  "owner_guidance": "After separately authorized verified release/install, refresh config from actual launch directory (dry-run then apply), grant normal Native review/trust, then launch normally; do not clear live registration/proofs/locks/history. Direct-native trigger cleanup still requires explicit stop.",
+  "new_tests_Native_CI_source_index_publication": false,
+  "formal_transition_authorized_by": "manager formal whole-task review request; tasks PLAYBOOK reviewer accept review/R/J -> done/W",
+  "planned_destination": "tasks/done/developer/TASK-050-codex-configured-owned-hooks.md",
+  "task_closure": "manager only",
+  "preservation": "formal-final-preservation.json",
+  "transition_receipt": "formal-final-transition.json",
+  "review_input_links_verified": {
+    "task": 105,
+    "FINAL_SUBMISSION": 19
+  },
+  "transition_completed": true,
+  "actual_state": "done/developer; manager closure pending",
+  "actual_destination_sha256": "729cbb1716fa5dafbac646e54bc48c609252b8dd852bfaf4e271e223764903cb",
+  "atomic_no_overwrite_operation": "Darwin renamex_np(RENAME_EXCL=0x4), one same-filesystem atomic no-overwrite rename",
+  "all107_rebased_task_links_verified": true
+}

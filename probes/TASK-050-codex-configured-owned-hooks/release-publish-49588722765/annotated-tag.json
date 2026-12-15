@@ -1,0 +1,24 @@
+{
+  "node_id": "TA_kwDOV8tcSNoAKGM5YTAxMTIzNTQzYTQyMWQ4MDkxN2JiYzIwNzU0YmIyOTUxZjVmZTI",
+  "sha": "c9a01123543a421d80917bbc20754bb2951f5fe2",
+  "url": "https://api.github.com/repos/neprel/git-harness/git/tags/c9a01123543a421d80917bbc20754bb2951f5fe2",
+  "tagger": {
+    "name": "Andrey",
+    "email": "andrey@n",
+    "date": "2026-12-15T16:23:59Z"
+  },
+  "object": {
+    "sha": "f65bb2851c394e9003033ec151877d1083e9955b",
+    "type": "commit",
+    "url": "https://api.github.com/repos/neprel/git-harness/git/commits/f65bb2851c394e9003033ec151877d1083e9955b"
+  },
+  "tag": "v1.0.3",
+  "message": "Release 1.0.3\n",
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

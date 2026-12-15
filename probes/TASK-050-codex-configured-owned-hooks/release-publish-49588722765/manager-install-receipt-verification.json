@@ -1,0 +1,13 @@
+{
+  "reviewer": "reviewer/1",
+  "manager_executed_not_repeated_by_reviewer": true,
+  "three_hashes_verified": true,
+  "commands9_exit0": true,
+  "PyPI_explicit_index_version": true,
+  "installed_audit_stdout_equals_runtime_receipt": true,
+  "runtime112_exact_accepted_source": true,
+  "product_version_and_five_help_commands_consistent": true,
+  "temporary_root_absent_verified": true,
+  "owner_install_unchanged_and_no_Native": "manager result plus disposable executable commands; no owner install command",
+  "environment_boundary": "private HOME/cache per manager receipt; command log independently proves disposable venv paths and cleanup, not a full environment-variable attestation"
+}

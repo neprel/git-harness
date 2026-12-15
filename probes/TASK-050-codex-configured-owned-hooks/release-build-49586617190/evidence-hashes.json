@@ -1,0 +1,17 @@
+{
+  "ASSESSMENT.md": "d6a8dd006d582a85817742b7dc1a890a62a60904fc427fcecf5e93bb4f39b146",
+  "artifact-downloads.json": "7c15e095680d752e2f89f2659ebbe0f0ab9f2a47bb8c2c04f43b0cf471ecf8e6",
+  "artifact-source-verification.json": "079bdf6b707da4900f237b66a45c65635aef74bc005cb0cbceb9d76643244735",
+  "artifacts/distributions-f65bb2851c394e9003033ec151877d1083e9955b/git_harness-1.0.3-py3-none-any.whl": "ca2ff479714f453b8c97a075626ca73c134a46f10fc02b9ca060e1826868342a",
+  "artifacts/distributions-f65bb2851c394e9003033ec151877d1083e9955b/git_harness-1.0.3.tar.gz": "f271ac5cb470f758dcf3fc5d2abfd606ad27ecdabf9d9f5c732fa803da64e108",
+  "final-annotations.json": "d0ea201b9f96bb973a540ed504c7d6d788a909435b24852e6ef0b5aa539fbe0d",
+  "final-artifacts.json": "c89d2800186d6a686dc344cbf4645d5c23a6ecca1cef963b758b938ef7e39845",
+  "final-jobs.json": "89035df4ed7abc6f37c75eedd8966194fad988aa832ba005db9588bc04a8c02c",
+  "final-run.json": "718ec33921a0200e38391f126de81e110a00cba06732f07f858f67a681849a38",
+  "initial-run.json": "873ff29c4c9dedfa120dc5a6304e69e9f768cdb686e14351852d74012216688c",
+  "original-artifacts/distributions-f65bb2851c394e9003033ec151877d1083e9955b.zip": "a4c17723565b72dc0ac8f1ad8641c62104bd576bd27381cfa28bfedffa468894",
+  "preservation-verification.json": "0d91ee14fb57a439f74b6f34bd84a8ebbfd3dc23c725c67c22c8343a5f2df7f9",
+  "source-verification.json": "96d8d8dec8056703fee792e2cd7fab49380ccf561d0481e4b3ed38601808a7b1",
+  "verification.json": "89d371f6233deff1fbd3edbff782950d98c84c4e3a0ed12a1d7dbcbf7ab06f72",
+  "watch-receipt.json": "0397aac18f292861b2d132dbdd543705cdf68e909863051fcc8c04054e401de3"
+}

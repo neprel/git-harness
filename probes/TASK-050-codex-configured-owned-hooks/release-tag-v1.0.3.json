@@ -1,0 +1,12 @@
+{
+  "actor": "manager/1",
+  "owner_authorization": "release",
+  "tag": "v1.0.3",
+  "tag_object": "c9a01123543a421d80917bbc20754bb2951f5fe2",
+  "commit": "f65bb2851c394e9003033ec151877d1083e9955b",
+  "push_exit": 0,
+  "expected_workflow": "release.yml",
+  "build_only_run": 49586617190,
+  "qualified_ci": 49544602137,
+  "qualified_ci_attempt": 3
+}

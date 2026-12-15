@@ -1,0 +1,205 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "HOSTED PASS for current exact revision",
+  "run": 49544602137,
+  "attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "head": "f65bb2851c394e9003033ec151877d1083e9955b",
+  "source": "0af6e5bec19b8211da6950b903caf9f8778270cd",
+  "runtime_source": "5291b9bbdee0f0cfb4348e9ebd2a708ccfc0be04",
+  "manifest": "b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78",
+  "job_counts": {
+    "success": 13
+  },
+  "ZIP_bundles": 12,
+  "complete_JSON_reports": 22,
+  "aggregate": {
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "all_original_ZIP_and_extracted_report_bytes_verified": true,
+  "mac_native_results": {
+    "codex": "1 passed in82.51s",
+    "claude": "3 passed in392.68s",
+    "opencode": "4 passed in123.17s",
+    "pi": "1 passed in52.47s",
+    "antigravity": "2 passed in122.18s",
+    "cycle": "1 passed in99.42s"
+  },
+  "linux_native_results": {
+    "codex": "1 passed in36.87s",
+    "claude": "3 passed in89.79s",
+    "opencode": "4 passed in66.25s",
+    "pi": "1 passed in13.85s",
+    "antigravity": "2 passed in37.25s",
+    "cycle": "1 passed in53.17s"
+  },
+  "portable_counts_each": {
+    "Linux": 5734,
+    "macOS": 5746
+  },
+  "actual_Codex_and_Agy_observations": {
+    "darwin": {
+      "codex": [
+        {
+          "source_absent": false,
+          "fresh_sid": false,
+          "new_owner": true,
+          "same_registration": true,
+          "no_inference": true,
+          "warning_recorded": false
+        }
+      ],
+      "antigravity": [
+        {
+          "primary_native_canonical_events": 8,
+          "final_history_after_normal_exit": true,
+          "persisted_native_core_equal": true,
+          "persisted_native_loss_counts_equal": true,
+          "displayed_trigger_events_not_persisted": 2
+        }
+      ]
+    },
+    "linux": {
+      "codex": [
+        {
+          "source_absent": false,
+          "fresh_sid": false,
+          "new_owner": true,
+          "same_registration": true,
+          "no_inference": true,
+          "warning_recorded": false
+        }
+      ],
+      "antigravity": [
+        {
+          "primary_native_canonical_events": 8,
+          "final_history_after_normal_exit": true,
+          "persisted_native_core_equal": true,
+          "persisted_native_loss_counts_equal": true,
+          "displayed_trigger_events_not_persisted": 2
+        }
+      ]
+    }
+  },
+  "failure_facts_all_empty": true,
+  "passing_public_reports_do_not_export_hook_error_or_command_CLOSE_projection": true,
+  "success_basis": "Actual successful original functional tests with unchanged mandatory main/marker/history/exit/lifecycle oracles, not absence of diagnostics",
+  "no_new_completed_equals_exit0_or_missing_equals_success_inference": true,
+  "native_pin_and_node_metadata_identical_to49522583956": true,
+  "cycles": [
+    {
+      "platform": "darwin",
+      "bytes": 32075,
+      "sha256": "270aeda6cacc300d2f04b58a57c6e90da63e8158d3d99ad451e26ef70c03faf9",
+      "lines": 443,
+      "distinct_lines": 107,
+      "native_ERROR_lines": [
+        "2026-12-15T13:50:58.319306Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+        "2026-12-15T13:51:46.362429Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load."
+      ],
+      "other_exception_traceback_lines": [],
+      "ansi_escape_present": false,
+      "warning_delta_from_actual_prior": {
+        "added": {},
+        "removed": {}
+      },
+      "interpretation": "Actual private Native diagnostics retained; trust notice on both platforms/bundled bubblewrap fallback on Linux, within successful cycles. No causal status inference."
+    },
+    {
+      "platform": "linux",
+      "bytes": 32625,
+      "sha256": "465a451aa2d5ba4bc7f8d369bd4c70386afb711e6ba83261594b3a3afcb5a809",
+      "lines": 445,
+      "distinct_lines": 109,
+      "native_ERROR_lines": [
+        "2026-12-15T12:59:34.894875Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+        "2026-12-15T12:59:34.895137Z ERROR codex_app_server: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.",
+        "2026-12-15T13:00:16.199573Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+        "2026-12-15T13:00:16.199685Z ERROR codex_app_server: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime."
+      ],
+      "other_exception_traceback_lines": [],
+      "ansi_escape_present": false,
+      "warning_delta_from_actual_prior": {
+        "added": {},
+        "removed": {}
+      },
+      "interpretation": "Actual private Native diagnostics retained; trust notice on both platforms/bundled bubblewrap fallback on Linux, within successful cycles. No causal status inference."
+    }
+  ],
+  "chronology": "chronology.json",
+  "Mac_job": "12:53:50\u201313:52:04Z",
+  "Mac_preparation": "12:54:32\u201313:37:08Z",
+  "Mac_case_step": "13:37:08\u201313:51:51Z",
+  "Mac_upload": "13:51:51\u201313:51:54Z",
+  "watch": {
+    "standard_watch_session": 34714,
+    "closed_exit": 0,
+    "sole_watch": true,
+    "active_watchers": 0,
+    "transport_recovery_count": 0,
+    "retry_cancel_dispatch": false
+  },
+  "source_verification": {
+    "head": "f65bb2851c394e9003033ec151877d1083e9955b",
+    "source": "0af6e5bec19b8211da6950b903caf9f8778270cd",
+    "manifest": "b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78",
+    "all440_git_source_HEAD_disk_match": true,
+    "source_commit_exact_single_capsule_path": true,
+    "index_empty": true,
+    "LICENSE_preserved": true,
+    "fresh_ca2ff479_f271ac5c_and_old1.0.3_1.0.2_pairs_preserved": true,
+    "active_watchers": 0
+  },
+  "preservation": {
+    "packets": {
+      "evidence-hashes.json": 23,
+      "R1-evidence-hashes.json": 7,
+      "version-evidence-hashes.json": 11,
+      "diagnostic-evidence-hashes.json": 10,
+      "agy-linux-once/evidence-hashes.json": 6,
+      "observer-evidence-hashes.json": 20,
+      "cycle-linux-once/evidence-hashes.json": 8,
+      "hosted-review-49102194621/evidence-hashes.json": 76,
+      "hosted-review-49114757999/evidence-hashes.json": 69,
+      "hosted-review-49125940590/evidence-hashes.json": 61,
+      "hook-error-evidence-hashes.json": 9,
+      "hook-error-h1h2-evidence-hashes.json": 5,
+      "hosted-review-49136384914/evidence-hashes.json": 66,
+      "hook-error-csi-evidence-hashes.json": 3,
+      "hook-error-csi-correction-evidence-hashes.json": 5,
+      "hosted-review-49143282991/evidence-hashes.json": 78,
+      "code127-evidence-hashes.json": 9,
+      "header-csi-evidence-hashes.json": 5,
+      "agy-mac-progress-proposal-hashes.json": 2,
+      "agy-mac-progress-evidence-hashes.json": 6,
+      "hosted-review-49183750401/evidence-hashes.json": 69,
+      "hook-trace-evidence-hashes.json": 8,
+      "backend-sink-evidence-hashes.json": 7,
+      "backend-sink-native-once/evidence-hashes.json": 12,
+      "backend-reader-evidence-hashes.json": 8,
+      "backend-package-evidence-hashes.json": 9,
+      "portable-true-evidence-hashes.json": 11,
+      "hosted-review-49522583956/evidence-hashes.json": 70,
+      "reviewer-1/evidence-hashes.json": 40,
+      "hosted-review-49544602137/partial-evidence-hashes.json": 28
+    },
+    "entries_verified": 741,
+    "original_ZIP_count": 12,
+    "original_members_byte_exact": 22
+  },
+  "official_logs_ZIP": {
+    "bytes": 454914,
+    "sha256": "2e385e71051bf163f2684fcdf09d2d57428193dfcecc6132438a610d1d62c1b1"
+  },
+  "limits": [
+    "Current corrected fixture passes Intel CI, older failure exact handler/cause not directly attested",
+    "Old12CLOSE/unbound127 facts remain historical at70a11; no substitution into passing current report",
+    "No complete Native trace/command status/invocation coverage claim from public passing reports",
+    "Native raw diagnostics remain private unsanitized fixture content",
+    "One assigned CI run, not an invented repeat matrix; no reviewer Native/retry/cancel/dispatch/source/index/pub/owner action",
+    "Task WORK; formal acceptance/closure/release sequencing remains with manager"
+  ]
+}

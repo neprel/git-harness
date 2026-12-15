@@ -1,0 +1,40 @@
+{
+  "darwin-antigravity": [
+    {
+      "primary_native_canonical_events": 8,
+      "final_history_after_normal_exit": true,
+      "persisted_native_core_equal": true,
+      "persisted_native_loss_counts_equal": true,
+      "displayed_trigger_events_not_persisted": 2
+    }
+  ],
+  "darwin-codex": [
+    {
+      "source_absent": false,
+      "fresh_sid": false,
+      "new_owner": true,
+      "same_registration": true,
+      "no_inference": true,
+      "warning_recorded": false
+    }
+  ],
+  "linux-antigravity": [
+    {
+      "primary_native_canonical_events": 8,
+      "final_history_after_normal_exit": true,
+      "persisted_native_core_equal": true,
+      "persisted_native_loss_counts_equal": true,
+      "displayed_trigger_events_not_persisted": 2
+    }
+  ],
+  "linux-codex": [
+    {
+      "source_absent": false,
+      "fresh_sid": false,
+      "new_owner": true,
+      "same_registration": true,
+      "no_inference": true,
+      "warning_recorded": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "actor": "manager/1",
+  "from": "tasks/review/.unassigned/TASK-050-codex-configured-owned-hooks.md",
+  "to": "tasks/review/reviewer/1/TASK-050-codex-configured-owned-hooks.md",
+  "method": "renamex_np RENAME_EXCL",
+  "rebased_links": 105,
+  "sha256": "262ac3aba3623f7690c5ad5e1a694e04be1012f82c188dc0770eee692b408ed7"
+}

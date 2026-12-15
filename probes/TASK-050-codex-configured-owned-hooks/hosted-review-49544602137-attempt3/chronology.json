@@ -1,0 +1,228 @@
+{
+  "native_jobs": [
+    {
+      "id": 152624510294,
+      "name": "Native macOS all five and one shared cycle",
+      "started_at": "2026-12-15T14:49:39Z",
+      "completed_at": "2026-12-15T15:57:23Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T14:49:40Z",
+          "completed_at": "2026-12-15T14:49:42Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T14:49:42Z",
+          "completed_at": "2026-12-15T14:50:18Z"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T14:50:18Z",
+          "completed_at": "2026-12-15T14:50:30Z"
+        },
+        {
+          "name": "Prepare existing renderer and all five latest clients",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T14:50:30Z",
+          "completed_at": "2026-12-15T15:40:46Z"
+        },
+        {
+          "name": "Run each adapter once and the shared cycle once under private macOS confinement",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T15:40:46Z",
+          "completed_at": "2026-12-15T15:57:04Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T15:57:04Z",
+          "completed_at": "2026-12-15T15:57:08Z"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-15T15:57:08Z",
+          "completed_at": "2026-12-15T15:57:09Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-15T15:57:09Z",
+          "completed_at": "2026-12-15T15:57:10Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T15:57:10Z",
+          "completed_at": "2026-12-15T15:57:12Z"
+        }
+      ]
+    },
+    {
+      "id": 152624511306,
+      "name": "Native Linux all five and one shared cycle",
+      "started_at": "2026-12-15T14:49:37Z",
+      "completed_at": "2026-12-15T14:55:52Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T14:49:38Z",
+          "completed_at": "2026-12-15T14:49:39Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T14:49:39Z",
+          "completed_at": "2026-12-15T14:49:44Z"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T14:49:44Z",
+          "completed_at": "2026-12-15T14:49:46Z"
+        },
+        {
+          "name": "Prepare verified prerequisites and latest clients",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T14:49:46Z",
+          "completed_at": "2026-12-15T14:50:50Z"
+        },
+        {
+          "name": "Run each adapter once and the shared cycle once inside offline Docker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T14:50:50Z",
+          "completed_at": "2026-12-15T14:55:49Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T14:55:49Z",
+          "completed_at": "2026-12-15T14:55:50Z"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-15T14:55:50Z",
+          "completed_at": "2026-12-15T14:55:50Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-15T14:55:50Z",
+          "completed_at": "2026-12-15T14:55:50Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T14:55:50Z",
+          "completed_at": "2026-12-15T14:55:50Z"
+        }
+      ]
+    }
+  ],
+  "actual_summaries": [
+    {
+      "platform": "darwin",
+      "official_log": "official-logs/12_Native macOS all five and one shared cycle.txt",
+      "summaries": [
+        {
+          "line": 515,
+          "text": "2026-12-15T15:42:21.8354080Z 1 passed in 89.73s (0:01:29)"
+        },
+        {
+          "line": 519,
+          "text": "2026-12-15T15:49:28.4468000Z 3 passed in 424.56s (0:07:04)"
+        },
+        {
+          "line": 523,
+          "text": "2026-12-15T15:51:43.5251190Z 4 passed in 133.47s (0:02:13)"
+        },
+        {
+          "line": 527,
+          "text": "2026-12-15T15:52:41.5430870Z 1 passed in 56.57s"
+        },
+        {
+          "line": 531,
+          "text": "2026-12-15T15:54:54.6790050Z 2 passed in 131.29s (0:02:11)"
+        },
+        {
+          "line": 535,
+          "text": "2026-12-15T15:57:04.9127730Z 1 passed in 128.66s (0:02:08)"
+        }
+      ],
+      "buffered_emissions_not_internal_event_timing": true
+    },
+    {
+      "platform": "linux",
+      "official_log": "official-logs/2_Native Linux all five and one shared cycle.txt",
+      "summaries": [
+        {
+          "line": 602,
+          "text": "2026-12-15T14:51:27.8938545Z 1 passed in 35.87s"
+        },
+        {
+          "line": 607,
+          "text": "2026-12-15T14:52:55.5449646Z 3 passed in 86.51s (0:01:26)"
+        },
+        {
+          "line": 612,
+          "text": "2026-12-15T14:54:02.1575647Z 4 passed in 65.50s (0:01:05)"
+        },
+        {
+          "line": 617,
+          "text": "2026-12-15T14:54:17.0536591Z 1 passed in 13.78s"
+        },
+        {
+          "line": 622,
+          "text": "2026-12-15T14:54:55.6664334Z 2 passed in 37.46s"
+        },
+        {
+          "line": 627,
+          "text": "2026-12-15T14:55:49.5119819Z 1 passed in 52.74s"
+        }
+      ],
+      "buffered_emissions_not_internal_event_timing": true
+    }
+  ]
+}

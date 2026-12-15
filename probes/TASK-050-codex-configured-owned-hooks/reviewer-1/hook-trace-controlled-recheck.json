@@ -1,0 +1,24 @@
+{
+  "method": "four focused ordinary-Python actual exporter/capsule/public failure controls, no Native/model/test-suite",
+  "controls": [
+    {
+      "case": "actual export->capsule loop->public validator->persisted32rows",
+      "passed": true,
+      "bytes": 3188,
+      "duplicates_and_input_order_retained": true,
+      "no_private_context_or_exit_success_claim": true
+    },
+    {
+      "case": "33rows unknown,not success",
+      "passed": true
+    },
+    {
+      "case": "missing post-cleanup uses existing final export fallback",
+      "passed": true
+    },
+    {
+      "case": "NEW/unknown produce empty no completion proof,independent extra-field rejection",
+      "passed": true
+    }
+  ]
+}

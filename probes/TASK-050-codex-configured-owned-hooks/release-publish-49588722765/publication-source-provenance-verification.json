@@ -1,0 +1,97 @@
+{
+  "identity_actual_output": {
+    "log": "official-logs/2_identity.txt",
+    "line": 303,
+    "timestamp": "2026-12-15T16:24:30.8016909Z",
+    "result": {
+      "ci_run_id": 49544602137,
+      "ci_run_attempt": 3,
+      "commit": "f65bb2851c394e9003033ec151877d1083e9955b",
+      "version": "1.0.3",
+      "mode": "tag-release"
+    }
+  },
+  "latest_exact_CI_attempt3_verified": true,
+  "current_owner_guards_pass_existing_function": true,
+  "distribution_actual_output": {
+    "log": "official-logs/1_build.txt",
+    "line": 300,
+    "timestamp": "2026-12-15T16:25:15.6630000Z",
+    "result": {
+      "artifacts": [
+        "git_harness-1.0.3-py3-none-any.whl",
+        "git_harness-1.0.3.tar.gz"
+      ],
+      "checks": 29,
+      "result": "passed"
+    }
+  },
+  "files": [
+    {
+      "filename": "git_harness-1.0.3-py3-none-any.whl",
+      "bytes": 326436,
+      "sha256": "ca2ff479714f453b8c97a075626ca73c134a46f10fc02b9ca060e1826868342a",
+      "tag_build_manual_accepted_PyPI_bytes_equal": true,
+      "runtime112_source_match": true,
+      "publisher": {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "neprel/git-harness",
+        "workflow": "release.yml"
+      },
+      "statement": {
+        "_type": "https://in-toto.io/Statement/v1",
+        "subject": [
+          {
+            "name": "git_harness-1.0.3-py3-none-any.whl",
+            "digest": {
+              "sha256": "ca2ff479714f453b8c97a075626ca73c134a46f10fc02b9ca060e1826868342a"
+            }
+          }
+        ],
+        "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+        "predicate": null
+      },
+      "certificate_expected_workflow_tag_commit_run_metadata": true,
+      "certificate_sha256": "32e9ec801cae2628fd4db1f7c0e75f7dc95514300ecf5a30734e28c0f4d408ff",
+      "transparency_entries_present": 1,
+      "signature_chain_transparency_proof_independently_validated": false
+    },
+    {
+      "filename": "git_harness-1.0.3.tar.gz",
+      "bytes": 337392,
+      "sha256": "f271ac5cb470f758dcf3fc5d2abfd606ad27ecdabf9d9f5c732fa803da64e108",
+      "tag_build_manual_accepted_PyPI_bytes_equal": true,
+      "runtime112_source_match": true,
+      "publisher": {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "neprel/git-harness",
+        "workflow": "release.yml"
+      },
+      "statement": {
+        "_type": "https://in-toto.io/Statement/v1",
+        "subject": [
+          {
+            "name": "git_harness-1.0.3.tar.gz",
+            "digest": {
+              "sha256": "f271ac5cb470f758dcf3fc5d2abfd606ad27ecdabf9d9f5c732fa803da64e108"
+            }
+          }
+        ],
+        "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+        "predicate": null
+      },
+      "certificate_expected_workflow_tag_commit_run_metadata": true,
+      "certificate_sha256": "32e9ec801cae2628fd4db1f7c0e75f7dc95514300ecf5a30734e28c0f4d408ff",
+      "transparency_entries_present": 1,
+      "signature_chain_transparency_proof_independently_validated": false
+    }
+  ],
+  "all440_HEAD_disk_match": true,
+  "tag_build_and_PyPI_both_runtime112_source_match": true,
+  "sdist17_docs_source_match": true,
+  "index_empty": true,
+  "LICENSE_preserved": true,
+  "no_independent_crypto_chain_validation_claim": true
+}

@@ -1,0 +1,11 @@
+{
+  "actor": "manager/1",
+  "verdict": "CLOSED",
+  "from": "tasks/done/developer/TASK-050-codex-configured-owned-hooks.md",
+  "to": "tasks/close/developer/TASK-050-codex-configured-owned-hooks.md",
+  "method": "renamex_np RENAME_EXCL",
+  "verified_relative_links": 107,
+  "unique_task_ids": 50,
+  "dependency_graph_acyclic": true,
+  "task_sha256": "f770b08657b8bb452fb4237925819187673aac8e7d02bb707f09ff38425c428d"
+}

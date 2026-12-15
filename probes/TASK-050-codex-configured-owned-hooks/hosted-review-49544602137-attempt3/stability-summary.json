@@ -1,0 +1,56 @@
+{
+  "run": 49544602137,
+  "attempts": [
+    {
+      "attempt": 1,
+      "packet": "hosted-review-49544602137",
+      "head": "f65bb2851c394e9003033ec151877d1083e9955b",
+      "source": "0af6e5bec19b8211da6950b903caf9f8778270cd",
+      "manifest": "b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78",
+      "jobs": 13,
+      "ZIP": 12,
+      "JSON": 22,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "verification_sha256": "b8a1d9aa5cd2a7c5435f6833ce6c3cd54a1f60108e1687f4f82ee9149cc3f054",
+      "immutable_inventory_sha256": "f4864a5cb450a78ee4cfa1fa5229c07a98b99afdedc82f11efa723855a4c6198"
+    },
+    {
+      "attempt": 2,
+      "packet": "hosted-review-49544602137-attempt2",
+      "head": "f65bb2851c394e9003033ec151877d1083e9955b",
+      "source": "0af6e5bec19b8211da6950b903caf9f8778270cd",
+      "manifest": "b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78",
+      "jobs": 13,
+      "ZIP": 12,
+      "JSON": 22,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "verification_sha256": "565099dfd383e63e9eb2b814f54beeda5bae063a73ac386e6813e81555c08b19",
+      "immutable_inventory_sha256": "3e1a4e89d09beae5b05b7435323dc1889b7d49d679ec43fc2932d1c886c19e2d"
+    },
+    {
+      "attempt": 3,
+      "packet": "hosted-review-49544602137-attempt3",
+      "head": "f65bb2851c394e9003033ec151877d1083e9955b",
+      "source": "0af6e5bec19b8211da6950b903caf9f8778270cd",
+      "manifest": "b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78",
+      "jobs": 13,
+      "ZIP": 12,
+      "JSON": 22,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "verification_sha256": "1b95a29150dea79d022fed26cf374ce6c90feb2096f3eb91d764650d534981f9"
+    }
+  ],
+  "total_successful_jobs": 39,
+  "total_original_ZIP": 36,
+  "total_complete_JSON": 66,
+  "same_source_HEAD_freeze": true,
+  "Native_metadata_limit": "Attempt3 MacPi lock SHA changed, same reported version/executable SHA; no identical entire environment claim",
+  "no_further_repeat": true,
+  "no_formal_acceptance_or_publication": true
+}

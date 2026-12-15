@@ -1,0 +1,103 @@
+[
+  {
+    "path": "artifacts/macos-native-acceptance-all-3/macos-native-acceptance-antigravity.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-3/macos-native-acceptance-claude.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-3/macos-native-acceptance-codex.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-3/macos-native-acceptance-cycle.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-3/macos-native-acceptance-opencode.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-3/macos-native-acceptance-pi.json",
+    "same_attempt2": false,
+    "differences": {
+      "pin": {
+        "attempt2": {
+          "version": "1.10.0",
+          "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+          "lock_sha256": "235fd9d9d69920b3a4bafc0b07dc5e1d484eebf729ae6f548adabf385ebc43b4",
+          "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+          "package": "@earendil-works/pi-coding-agent",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        },
+        "attempt3": {
+          "version": "1.10.0",
+          "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+          "lock_sha256": "1fefdcde65990d81a9dd3e4e55ee6c44c95eb8fb7fd629067194923ed4d263ab",
+          "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+          "package": "@earendil-works/pi-coding-agent",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        }
+      }
+    }
+  },
+  {
+    "path": "artifacts/native-acceptance-all-3/native-acceptance-antigravity.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-acceptance-all-3/native-acceptance-claude.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-acceptance-all-3/native-acceptance-codex.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-acceptance-all-3/native-acceptance-cycle.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-acceptance-all-3/native-acceptance-opencode.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-acceptance-all-3/native-acceptance-pi.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-claude-3/native-foundation.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-codex-3/native-foundation.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-opencode-3/native-foundation.json",
+    "same_attempt2": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-pi-3/native-foundation.json",
+    "same_attempt2": true,
+    "differences": {}
+  }
+]

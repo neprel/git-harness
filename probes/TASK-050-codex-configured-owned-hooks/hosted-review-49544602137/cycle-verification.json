@@ -1,0 +1,40 @@
+[
+  {
+    "platform": "darwin",
+    "bytes": 32075,
+    "sha256": "270aeda6cacc300d2f04b58a57c6e90da63e8158d3d99ad451e26ef70c03faf9",
+    "lines": 443,
+    "distinct_lines": 107,
+    "native_ERROR_lines": [
+      "2026-12-15T13:50:58.319306Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+      "2026-12-15T13:51:46.362429Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load."
+    ],
+    "other_exception_traceback_lines": [],
+    "ansi_escape_present": false,
+    "warning_delta_from_actual_prior": {
+      "added": {},
+      "removed": {}
+    },
+    "interpretation": "Actual private Native diagnostics retained; trust notice on both platforms/bundled bubblewrap fallback on Linux, within successful cycles. No causal status inference."
+  },
+  {
+    "platform": "linux",
+    "bytes": 32625,
+    "sha256": "465a451aa2d5ba4bc7f8d369bd4c70386afb711e6ba83261594b3a3afcb5a809",
+    "lines": 445,
+    "distinct_lines": 109,
+    "native_ERROR_lines": [
+      "2026-12-15T12:59:34.894875Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+      "2026-12-15T12:59:34.895137Z ERROR codex_app_server: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.",
+      "2026-12-15T13:00:16.199573Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+      "2026-12-15T13:00:16.199685Z ERROR codex_app_server: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime."
+    ],
+    "other_exception_traceback_lines": [],
+    "ansi_escape_present": false,
+    "warning_delta_from_actual_prior": {
+      "added": {},
+      "removed": {}
+    },
+    "interpretation": "Actual private Native diagnostics retained; trust notice on both platforms/bundled bubblewrap fallback on Linux, within successful cycles. No causal status inference."
+  }
+]

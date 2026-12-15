@@ -1,0 +1,27 @@
+# TASK-050 current hosted verification: PASS
+
+Reviewer/1. CI49544602137 attempt1 at exactHEADf65bb2851c394e9003033ec151877d1083e9955b, source0af6e5bec19b8211da6950b903caf9f8778270cd, canonical440b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78. **All13 jobs successful**, zero failure/cancellation. All12 original artifact ZIPs and22 complete JSON reports independently reconciled against ZIP member bytes; aggregate0 failures/errors/skips. No concrete findings in this assigned hosted review. Task remains WORK pending manager formal disposition; this is not release/publication approval.
+
+## Current actual qualification
+
+Mac Codex **1PASS82.51s**, Claude3PASS392.68s, OpenCode4PASS123.17s, Pi1PASS52.47s, Antigravity2PASS122.18s and shared cycle1PASS99.42s. Linux Codex1PASS36.87s, Claude3PASS89.79s, OpenCode4PASS66.25s, Pi1PASS13.85s, Agy2PASS37.25s and cycle1PASS53.17s. All six portable jobs pass:5734 tests each Linux Python3.11/3.12/3.13;5746 each macOS. Four native version jobs and workflow lint pass.
+
+The only source correction relative to the previous failed hosted source is the reviewed portable preserved-user hook literal `/bin/true`→`true`, plus list formatting, in capsule.py. All original config-preservation/main callback/marker/exit/history/ownership/lifecycle oracles remain unchanged. Passing the existing full composition therefore supplies current Intel CI qualification of the corrected fixture, including the previously blocked sequence. Success is based on actual tests, not missing diagnostics. Passing public reports have empty failure_facts and export no new hook_error or CLOSE projection; do not infer command exit status or full trace coverage from their absence.
+
+Actual current Codex saved-source observations on BOTH platforms are source_absent=false,fresh_sid=false,new_owner=true,same_registration=true,no_inference=true,warning_recorded=false. Actual Agy reports on both platforms record8 primary canonical events, final persisted native/Core history and loss equality,2 displayed trigger events excluded from persisted history. These are complete final reports, not a claim of retained intermediate checkpoints/current phases.
+
+## Source, native metadata and cycle evidence
+
+Verified all440 source-commit/HEAD/disk hashes against b571, exact source commit inventory containing only capsule.py, empty index and preserved LICENSE. Runtime112 stays at5291b9bb; unchanged ca2ff479/f271ac5c fresh1.0.3 pair and preserved old1.0.3/1.0.2 artifacts remain byte-exact. No fixture-only rebuild or reviewer Native execution. Native pin/node metadata in every applicable report is identical to49522583956: Codex0.177.4, Node22.19.0, Agy1.5.31, Claude2.1.347, with same per-platform hashes; exact receipts retained.
+
+Both actual current cycle diagnostic payloads independently extracted, hash/size validated and inspected: Mac32075B SHA270aeda6cacc300d2f04b58a57c6e90da63e8158d3d99ad451e26ef70c03faf9 (443 lines/107 distinct); Linux32625B SHA465a451aa2d5ba4bc7f8d369bd4c70386afb711e6ba83261594b3a3afcb5a809 (445/109). They are current bytes, not substituted prior logs. Warning multisets equal the prior actual cycle payloads. Both retain two Native ERROR-level project-trust notices; Linux also retains two bundled-bubblewrap fallback notices. No other exception/traceback or ANSI escape lines. These actual diagnostics occur within passing cycles, not a fabricated clean/error-free log or causal explanation of earlier Mac hook feedback. Raw Native content remains private unsanitized fixture diagnostics, including private fixture paths.
+
+## Chronology, preservation and limits
+
+Mac job12:53:50–13:52:04Z; preparation12:54:32–13:37:08Z; cases13:37:08–13:51:51Z; upload13:51:51–13:51:54Z. Actual Codex PASS summary emitted13:38:35.3901390Z; later summaries through cycle13:51:51.9103790Z. These are buffered log emission times, not internal hook event timing. Original official logs and annotations retained; annotations contain Homebrew warnings, no failure annotation.
+
+Independently verified741 immutable entries:583 historical worker+9 package+11 portable-true+70 previous failed hosted+40 reviewer+28 current partial. Older failed hosted evidence, 49522583956 twelve-CLOSE/unbound127 historical facts and first-new-a versus resume-a distinctions remain preserved at their own exact revisions. Current corrected source no longer reproduces that hosted blocker in this full run. The DarwinARM missing-path proof and this current Intel PASS are consistent with the selected portability correction, but do not directly attest the exact older failed handler or prove all historical failure causality. CLOSE completed remains successful wait, not exit0; missing trace remains unknown, not success.
+
+Sole standard watch34714 closed normally exit0, zero active watchers, no transport recovery/retry/cancel/dispatch or repeat matrix. No first material failure occurred in this run. No reviewer source/index/commit/push/publication/owner-state action or formal task transition. Native outbound tools unavailable; actionable final uses the authorized developer relay. Manager may sequence the next formal acceptance/qualification step within existing authority.
+
+[Definitive verification](final-verification.json), [source](final-source-verification.json), [chronology](chronology.json), [cycle bytes/limits](cycle-verification.json), [preservation](preservation-verification.json).

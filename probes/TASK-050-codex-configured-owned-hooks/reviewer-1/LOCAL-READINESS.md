@@ -41,3 +41,12 @@ Exact3 test-only diagnostic delta inspected; all440/source437 unchanged/runtime1
 
 
 2026-12-13 reviewer/1 subsequent observer/precondition scope: LOCAL READINESS PASS at440159eb826, basec97. Exact4 test-only delta and evidence independently verified; no concrete findings. See [scoped review](OBSERVER-LOCAL-READINESS.md) and [verification](observer-local-verification.json). Historical Mac cause UNKNOWN; prior hosted packets remain blocked. WORK/no formal acceptance. Earlier R1 finding/resolution and later scoped reviews remain intact.
+
+
+Subsequent exact3 hook-error review at4401d260b71/basecf9: CHANGES REQUESTED H1 incomplete-object/array payload export and H2 partially redacted quoted credential with spaces. See [review](HOOK-ERROR-LOCAL-READINESS.md), [actual-path counterexamples](hook-error-privacy-counterexamples.json). Other local scopes/history remain intact; historic Mac cause UNKNOWN, hosted BLOCKED, task WORK/no transition.
+
+
+Same-reviewer H1/H2 recheck at440f4382fd6/basecf9: LOCAL READINESS PASS, both concrete findings resolved via actual collector/exporter/persisted-output recheck;162P/300prior+5new hashes verified, controller unchanged. [Resolution](HOOK-ERROR-H1H2-RECHECK.md). Original rejected review/counterexamples remain unchanged. Historical Mac cause UNKNOWN, prior hosted BLOCKED; task WORK/no acceptance/transition.
+
+
+CSI narrow recheck at4401731b2f8/base156bf910: LOCAL READINESS PASS. Exact2 collector/unit scope, bounded verified-detail forward padding and separate complete candidate preference verified through actual collector/exporter;180P/5new+374prior hashes,other438/View AST/drain/H1H2/oracles unchanged. [Review](HOOK-ERROR-CSI-LOCAL-READINESS.md). Actual Mac cause UNKNOWN, previous hosted BLOCKED; task WORK/no formal acceptance/transition.

@@ -1,0 +1,98 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            35:37:99:79:5e:ea:f0:a3:03:c7:c9:17:7d:51:ed:99:04:65:c2:75
+        Signature Algorithm: ecdsa-with-SHA384
+        Issuer: O=sigstore.dev, CN=sigstore-intermediate
+        Validity
+            Not Before: Dec 15 16:25:32 2026 GMT
+            Not After : Dec 15 16:35:32 2026 GMT
+        Subject: 
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit field, 128 bit security level)
+                pub:
+                    04:84:49:9e:e1:c8:e2:e1:09:20:bf:a7:3c:ae:3b:f0:
+                    97:bc:28:f7:f4:59:ab:de:66:5b:47:6e:57:25:a7:f9:
+                    ab:d3:32:74:9d:f8:1f:9a:d4:c6:67:d7:fe:77:91:8f:
+                    0e:8c:cc:e9:64:47:cd:fe:a7:f9:46:33:07:2f:dd:3a:
+                    c6
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Digital Signature
+            X509v3 Extended Key Usage: 
+                Code Signing
+            X509v3 Authority Key Identifier: 
+                DF:D3:E9:CF:56:24:11:96:F9:A8:D8:E9:28:55:A2:C6:2E:18:64:3F
+            X509v3 Subject Alternative Name: critical
+                URI:https://github.com/neprel/git-harness/.github/workflows/release.yml@refs/tags/v1.0.3
+            1.3.6.1.4.1.57264.1.1: 
+                https://token.actions.githubusercontent.com
+            1.3.6.1.4.1.57264.1.2: 
+                push
+            1.3.6.1.4.1.57264.1.3: 
+                f65bb2851c394e9003033ec151877d1083e9955b
+            1.3.6.1.4.1.57264.1.4: 
+                Release
+            1.3.6.1.4.1.57264.1.5: 
+                neprel/git-harness
+            1.3.6.1.4.1.57264.1.6: 
+                refs/tags/v1.0.3
+            1.3.6.1.4.1.57264.1.8: 
+                .+https://token.actions.githubusercontent.com
+            1.3.6.1.4.1.57264.1.9: 
+                .Thttps://github.com/neprel/git-harness/.github/workflows/release.yml@refs/tags/v1.0.3
+            1.3.6.1.4.1.57264.1.10: 
+                .(f65bb2851c394e9003033ec151877d1083e9955b
+            1.3.6.1.4.1.57264.1.11: 
+                .github-hosted
+            1.3.6.1.4.1.57264.1.12: 
+                .%https://github.com/neprel/git-harness
+            1.3.6.1.4.1.57264.1.13: 
+                .(f65bb2851c394e9003033ec151877d1083e9955b
+            1.3.6.1.4.1.57264.1.14: 
+                ..refs/tags/v1.0.3
+            1.3.6.1.4.1.57264.1.15: 
+                .
+1472945224
+            1.3.6.1.4.1.57264.1.16: 
+                ..https://github.com/neprel
+            1.3.6.1.4.1.57264.1.17: 
+                ..976263
+            1.3.6.1.4.1.57264.1.18: 
+                .Thttps://github.com/neprel/git-harness/.github/workflows/release.yml@refs/tags/v1.0.3
+            1.3.6.1.4.1.57264.1.19: 
+                .(f65bb2851c394e9003033ec151877d1083e9955b
+            1.3.6.1.4.1.57264.1.20: 
+                ..push
+            1.3.6.1.4.1.57264.1.21: 
+                .Ihttps://github.com/neprel/git-harness/actions/runs/49588722765/attempts/1
+            1.3.6.1.4.1.57264.1.22: 
+                ..public
+            1.3.6.1.4.1.57264.1.23: 
+                ..pypi
+            1.3.6.1.4.1.57264.1.24: 
+                .:repo:neprel@976263/git-harness@1472945224:environment:pypi
+            CT Precertificate SCTs: 
+                Signed Certificate Timestamp:
+                    Version   : v1 (0x0)
+                    Log ID    : DD:3D:30:6A:C6:C7:11:32:63:19:1E:1C:99:67:37:02:
+                                A2:4A:5E:B8:DE:3C:AD:FF:87:8A:72:80:2F:29:EE:8E
+                    Timestamp : Dec 15 16:25:32.049 2026 GMT
+                    Extensions: none
+                    Signature : ecdsa-with-SHA256
+                                30:44:02:20:60:6B:EF:F2:95:99:93:E3:D5:95:FE:5F:
+                                98:61:45:0D:EC:11:16:21:BC:F5:99:06:23:D0:F8:D8:
+                                8B:5A:76:5E:02:20:1F:85:52:01:BB:10:D3:C0:8A:A1:
+                                6A:3F:DD:6D:91:1D:2F:4D:B1:3C:65:23:29:76:CB:DB:
+                                85:25:7D:CF:A0:7B
+    Signature Algorithm: ecdsa-with-SHA384
+    Signature Value:
+        30:66:02:31:00:df:64:c9:2d:04:67:81:34:62:9d:93:cf:7f:37:2e:1f:8a:58:fa:
+        95:a2:81:41:8d:be:c1:65:3e:9f:7a:c7:95:a8:e0:df:fe:52:1c:97:fd:70:5e:1a:
+        33:04:18:ee:ec:02:31:00:b3:43:9a:de:65:cf:63:65:93:a5:b9:00:2f:7b:c5:a0:
+        f4:c7:90:1b:85:c7:e9:08:78:ce:32:3d:25:4f:03:1d:b5:57:35:ea:b5:89:b1:5d:
+        c5:2b:df:8f:41:cc:82:da

@@ -1,0 +1,112 @@
+{
+  "reviewer": "reviewer/1",
+  "scope": "TASK050 additional last-known Mac phase reconciliation, retained evidence only",
+  "run": 49143282991,
+  "head": "1fd12b0f55bae99784ea86bcd54ecbe9bbe717f3",
+  "original_official_logs_ZIP_sha256": "4cd918d0333b41f4a6c054f11ae341872b6aed6dc96e6e263f8cdaff773f4b79",
+  "original_Mac_logs_scanned": [
+    "Native macOS all five and one shared cycle/system.txt",
+    "Native macOS all five and one shared cycle/1_Set up job.txt",
+    "Native macOS all five and one shared cycle/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+    "Native macOS all five and one shared cycle/3_Run astral-sh_setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d.txt",
+    "Native macOS all five and one shared cycle/4_Prepare existing renderer and all five latest clients.txt",
+    "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+    "Native macOS all five and one shared cycle/6_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+    "Native macOS all five and one shared cycle/12_Post Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+    "Native macOS all five and one shared cycle/13_Complete job.txt"
+  ],
+  "actual_case_start_receipts": [
+    {
+      "at_UTC": "2026-12-13T18:31:44.7983410Z",
+      "client": "codex",
+      "suite": "acceptance",
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 21
+    },
+    {
+      "at_UTC": "2026-12-13T18:37:24.5634700Z",
+      "client": "claude",
+      "suite": "acceptance",
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 417
+    },
+    {
+      "at_UTC": "2026-12-13T18:39:06.3137130Z",
+      "client": "opencode",
+      "suite": "acceptance",
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 421
+    },
+    {
+      "at_UTC": "2026-12-13T18:39:54.4349930Z",
+      "client": "pi",
+      "suite": "acceptance",
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 425
+    }
+  ],
+  "actual_checkpoint_receipts": [],
+  "traceback_source_call_classification": [
+    {
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 79,
+      "classification": "Python source excerpt in failure traceback; not checkpoint receipt"
+    },
+    {
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 217,
+      "classification": "Python source excerpt in failure traceback; not checkpoint receipt"
+    },
+    {
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 220,
+      "classification": "Python source excerpt in failure traceback; not checkpoint receipt"
+    },
+    {
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 307,
+      "classification": "Python source excerpt in failure traceback; not checkpoint receipt"
+    },
+    {
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 322,
+      "classification": "Python source excerpt in failure traceback; not checkpoint receipt"
+    },
+    {
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 372,
+      "classification": "Python source excerpt in failure traceback; not checkpoint receipt"
+    },
+    {
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 385,
+      "classification": "Python source excerpt in failure traceback; not checkpoint receipt"
+    },
+    {
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 400,
+      "classification": "Python source excerpt in failure traceback; not checkpoint receipt"
+    }
+  ],
+  "last_completed_and_cancel_stdout": [
+    {
+      "at_UTC": "2026-12-13T18:39:54.4364680Z",
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 427,
+      "text": "1 passed in 47.27s"
+    },
+    {
+      "at_UTC": "2026-12-13T23:53:40.8511730Z",
+      "original_log": "Native macOS all five and one shared cycle/5_Run each adapter once and the shared cycle once under private macOS confinement.txt",
+      "line": 428,
+      "text": "##[error]The operation was canceled."
+    }
+  ],
+  "last_confirmed_completed_case": "Pi acceptance1PASS47.27s,stdout18:39:54.4364680Z",
+  "last_known_blocked_internal_phase": "UNKNOWN: no current retained stage/checkpoint",
+  "missing_Agy_cycle_reports": "neither pass nor fail, no inferred entry/blocking call",
+  "code127_limit": "whole-transcript text-derived fallback, not authenticated command status/event/handler; fixed unattributed runtime string, main0 not whole-command0",
+  "source_only_CODE127_finding_sha256": "90d27503f1bdb31c221b0bf5a19317272348453142ff1d24b99e2746e4c1826b",
+  "prior_terminal78_safe_hashes_preserved": true,
+  "new_Native_run_watch_tests_source_index_publication": false
+}

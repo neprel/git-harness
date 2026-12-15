@@ -1,0 +1,40 @@
+[
+  {
+    "platform": "darwin",
+    "bytes": 32075,
+    "sha256": "cefd74b7aac262b9abbf96f79c3f9f4ec46272d3def44005791858b5d8194b0d",
+    "lines": 443,
+    "distinct_lines": 107,
+    "native_ERROR_lines": [
+      "2026-12-15T14:43:51.206790Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+      "2026-12-15T14:44:54.467060Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load."
+    ],
+    "other_exception_traceback_lines": [],
+    "ansi_escape_present": false,
+    "warning_delta_from_attempt1": {
+      "added": {},
+      "removed": {}
+    },
+    "not_substituted_from_attempt1": true
+  },
+  {
+    "platform": "linux",
+    "bytes": 32625,
+    "sha256": "950fc7a31f244c11d55faf3a385b5edd75d614e520cafef70b34f7b75996cda5",
+    "lines": 445,
+    "distinct_lines": 109,
+    "native_ERROR_lines": [
+      "2026-12-15T14:02:08.180507Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+      "2026-12-15T14:02:08.180652Z ERROR codex_app_server: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.",
+      "2026-12-15T14:02:47.767206Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+      "2026-12-15T14:02:47.767321Z ERROR codex_app_server: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime."
+    ],
+    "other_exception_traceback_lines": [],
+    "ansi_escape_present": false,
+    "warning_delta_from_attempt1": {
+      "added": {},
+      "removed": {}
+    },
+    "not_substituted_from_attempt1": true
+  }
+]

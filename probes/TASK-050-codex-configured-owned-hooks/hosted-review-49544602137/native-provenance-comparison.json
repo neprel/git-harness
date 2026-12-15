@@ -1,0 +1,82 @@
+[
+  {
+    "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-cycle.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-pi.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-acceptance-all-1/native-acceptance-claude.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-acceptance-all-1/native-acceptance-codex.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-acceptance-all-1/native-acceptance-cycle.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-acceptance-all-1/native-acceptance-opencode.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-acceptance-all-1/native-acceptance-pi.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-claude-1/native-foundation.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-codex-1/native-foundation.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-opencode-1/native-foundation.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  },
+  {
+    "path": "artifacts/native-pi-1/native-foundation.json",
+    "same_prior49522583956": true,
+    "differences": {}
+  }
+]
