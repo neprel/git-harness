@@ -226,9 +226,7 @@ def exercise(request, monkeypatch, out, workspace_root):
                 hooks = {
                     "description": "controlled fixture user hooks",
                     "hooks": {
-                        event: [
-                            {"hooks": [{"type": "command", "command": "/bin/true", "timeout": 3}]}
-                        ]
+                        event: [{"hooks": [{"type": "command", "command": "true", "timeout": 3}]}]
                         for event in ["SessionStart", "SessionEnd"]
                     },
                 }
