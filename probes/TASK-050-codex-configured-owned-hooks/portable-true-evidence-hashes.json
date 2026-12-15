@@ -1,0 +1,13 @@
+{
+  "PORTABLE-TRUE-RESULTS.md": "bc0a18274bae2b318d9da269c0b53576f7fdce680e47f8672c57860e1d103535",
+  "portable-true-source.json": "b859db011f47dd9e9685bb55d2fdc2974f993554f5b3f973b15b94377ee48016",
+  "portable-true-source.patch": "81d7abb0e96ba99f8740a1e57d16038407c23933d83fde2ff23865b8c59be091",
+  "portable-true-source-proof.json": "8d6727603a6f206e7d93f6d7c292e7e79567b5d60f91b4d4b02f7795c319a817",
+  "portable-true-checks.json": "33a3e9186738978628f8ecd6b4f872a8a6efc463863d7ce6ab94e8ad73745648",
+  "portable-true-check-output.json": "8528c298447bb49a04c9cdb2a0fb954fc8b80c2f2a18813b8b884d3a100e44d8",
+  "portable-true-unit.xml": "e771bbf8121e93295a0773ea384fbca09dbfbffe6dfa15d419ab99a6a05dbb9c",
+  "portable-true-unit-unformatted.xml": "7dac8dfb4cf8f00da349e9c4f1eef11505fd42f74d3db89bdfa031d53963e12e",
+  "portable-true-shell-facts.json": "2c1ab1501c8af0b56b58a457ab61d8c63cbb558e0035ede81430a4ee058ebc74",
+  "portable-true-primary-sources.json": "c06cc47d6be87609faedbacb10e3c02c19b2cb94e0c226e2539dc4f818f390e1",
+  "fixture-true-path-facts.json": "d9b2af23fe6880a34ffb90603801f1e08c83f6aef3c56ff2054203ae5d7e44a5"
+}

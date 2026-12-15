@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/true.html",
+    "sha256": "a7a97cf335002c2561e7a9900c01991fd99bb85a068c88e6fbee046108c5581d",
+    "read_in_memory_only": true,
+    "facts": {
+      "title_true_present": true,
+      "exit_status_zero_present": true,
+      "posix_null_utility": false
+    }
+  },
+  {
+    "url": "https://raw.githubusercontent.com/apple-oss-distributions/shell_cmds/main/xcconfigs/true.xcconfig",
+    "unavailable": "HTTPError"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/apple-oss-distributions/shell_cmds/main/xcconfigs/common.xcconfig",
+    "unavailable": "HTTPError"
+  }
+]

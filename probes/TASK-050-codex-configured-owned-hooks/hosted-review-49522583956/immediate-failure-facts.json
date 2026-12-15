@@ -1,0 +1,107 @@
+{
+  "case": "codex",
+  "error_type": "AssertionError",
+  "frames": [
+    {
+      "file": "controller.py",
+      "line": 976,
+      "function": "<module>"
+    },
+    {
+      "file": "controller.py",
+      "line": 616,
+      "function": "finish"
+    }
+  ],
+  "stage": null,
+  "error_line": null,
+  "controller_exit": null,
+  "audited_exit": null,
+  "closing_worker": {},
+  "observation": {
+    "hook_failed_marker": true,
+    "hook_exit_marker": true,
+    "hook_refused_marker": false,
+    "hook_native_exit_code": 127,
+    "hook_native_reason": 1,
+    "hook_start_seen": true,
+    "hook_start_code": 0,
+    "hook_end_seen": true,
+    "hook_end_code": 0
+  },
+  "hook_error": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514",
+  "hook_commands": [
+    {
+      "event_name": "SessionStart",
+      "source": "user",
+      "display_order": 0,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionStart",
+      "source": "user",
+      "display_order": 1,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 2,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 3,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionStart",
+      "source": "user",
+      "display_order": 0,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionStart",
+      "source": "user",
+      "display_order": 1,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 2,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 3,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 2,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 3,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 2,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 3,
+      "command_outcome": "completed"
+    }
+  ]
+}

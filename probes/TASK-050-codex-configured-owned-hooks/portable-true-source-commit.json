@@ -1,0 +1,21 @@
+{
+  "task": "TASK-050",
+  "worker": "developer/1",
+  "source_commit": "0af6e5bec19b8211da6950b903caf9f8778270cd",
+  "parent": "7a04c4062e5b1242c865fd82d5cc1acdc3132efa",
+  "canonical_manifest_sha256": "b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78",
+  "committed_paths": [
+    "works/tests/native/codex/capsule.py"
+  ],
+  "all_440_disk_and_git_hashes_match": true,
+  "index_empty": true,
+  "product_worktree_clean": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "packages_unchanged": {
+    "works/dist/git_harness-1.0.3.tar.gz": "f271ac5cb470f758dcf3fc5d2abfd606ad27ecdabf9d9f5c732fa803da64e108",
+    "works/dist/git_harness-1.0.3-py3-none-any.whl": "ca2ff479714f453b8c97a075626ca73c134a46f10fc02b9ca060e1826868342a"
+  },
+  "rebuild_performed": false,
+  "push_ci_native_publication_performed": false,
+  "status": "WORK; local reviewer PASS only; manager owns further sequencing"
+}

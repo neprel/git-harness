@@ -1,0 +1,52 @@
+{
+  "platform": "Darwin",
+  "machine": "arm64",
+  "paths": {
+    "/bin/true": {
+      "exists": false,
+      "executable": false
+    },
+    "/usr/bin/true": {
+      "exists": true,
+      "executable": true
+    }
+  },
+  "shell_controls": [
+    {
+      "shell": "/bin/sh",
+      "command": "/bin/true",
+      "exit": 127,
+      "stdout_bytes": 0,
+      "stderr_bytes": 46,
+      "stderr_mentions_no_such_file": true,
+      "stderr_mentions_not_found": false
+    },
+    {
+      "shell": "/bin/sh",
+      "command": "/usr/bin/true",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stderr_mentions_no_such_file": false,
+      "stderr_mentions_not_found": false
+    },
+    {
+      "shell": "/bin/zsh",
+      "command": "/bin/true",
+      "exit": 127,
+      "stdout_bytes": 0,
+      "stderr_bytes": 44,
+      "stderr_mentions_no_such_file": true,
+      "stderr_mentions_not_found": false
+    },
+    {
+      "shell": "/bin/zsh",
+      "command": "/usr/bin/true",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stderr_mentions_no_such_file": false,
+      "stderr_mentions_not_found": false
+    }
+  ]
+}

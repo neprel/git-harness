@@ -1,0 +1,59 @@
+{
+  "ordinary_only_no_native": true,
+  "rows": [
+    {
+      "shell": "/bin/sh",
+      "mode": "-c",
+      "path_available": true,
+      "command": "true",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "shell": "/bin/sh",
+      "mode": "-c",
+      "path_available": false,
+      "command": "true",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "shell": "/bin/sh",
+      "mode": "-lc",
+      "command": "true",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "shell": "/bin/zsh",
+      "mode": "-c",
+      "path_available": true,
+      "command": "true",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "shell": "/bin/zsh",
+      "mode": "-c",
+      "path_available": false,
+      "command": "true",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "shell": "/bin/zsh",
+      "mode": "-lc",
+      "command": "true",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    }
+  ],
+  "result": "passed",
+  "not_intel_ci_attestation": true
+}

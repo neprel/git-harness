@@ -1,0 +1,74 @@
+[
+  {
+    "path": "artifacts/native-claude-1/native-foundation.json",
+    "sha256": "e5dc7702b032e9d009d7e49fb275c90f55ebf2787d794cb149f859d3b8cbeffc",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "claude",
+    "suite": "foundation",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-codex-1/native-foundation.json",
+    "sha256": "6a06799ad68de50bd7d67de3647d5d0a737e898130dd1bdbdc241852cf58dca0",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "codex",
+    "suite": "foundation",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-opencode-1/native-foundation.json",
+    "sha256": "881274db179643125a58bd83e14c8c047ae7cd3e7ee997e4402a0b10287710c3",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "opencode",
+    "suite": "foundation",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-pi-1/native-foundation.json",
+    "sha256": "9061dcfc3aa2d13ce3e8d23790e430b13c93f509be40eb05332af9bef294c877",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "pi",
+    "suite": "foundation",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+    "sha256": "07f3a40192bcaaef684920b8c1bb9f91cd889f44ea6f11e35dd58c48794380d6",
+    "tests": 5734,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+    "sha256": "07f3a40192bcaaef684920b8c1bb9f91cd889f44ea6f11e35dd58c48794380d6",
+    "tests": 5734,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+    "sha256": "1d3bbd5366b18db286a32cc1a1e0bc3ff57ffef9aac1eb57025f590831dfde32",
+    "tests": 5734,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+]

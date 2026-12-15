@@ -1,0 +1,299 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "HOSTED BLOCKED",
+  "run": 49522583956,
+  "attempt": 1,
+  "head": "7a04c4062e5b1242c865fd82d5cc1acdc3132efa",
+  "source": "5291b9bbdee0f0cfb4348e9ebd2a708ccfc0be04",
+  "manifest": "70a11c02acb77d82000119ce312dd18d937d9208a040e9b4c4214662f62645cd",
+  "status": "completed",
+  "conclusion": "failure",
+  "job_counts": {
+    "success": 12,
+    "failure": 1
+  },
+  "ZIP_bundles": 12,
+  "complete_JSON_reports": 22,
+  "aggregate": {
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "all_original_ZIP_hashes_and_extracted_bytes_verified": true,
+  "actual_Mac_Codex_failure_facts": {
+    "case": "codex",
+    "error_type": "AssertionError",
+    "frames": [
+      {
+        "file": "controller.py",
+        "line": 976,
+        "function": "<module>"
+      },
+      {
+        "file": "controller.py",
+        "line": 616,
+        "function": "finish"
+      }
+    ],
+    "stage": null,
+    "error_line": null,
+    "controller_exit": null,
+    "audited_exit": null,
+    "closing_worker": {},
+    "observation": {
+      "hook_failed_marker": true,
+      "hook_exit_marker": true,
+      "hook_refused_marker": false,
+      "hook_native_exit_code": 127,
+      "hook_native_reason": 1,
+      "hook_start_seen": true,
+      "hook_start_code": 0,
+      "hook_end_seen": true,
+      "hook_end_code": 0
+    },
+    "hook_error": "Native hook feedback (runtime):\n\u2022 Hook failed\n\u2514",
+    "hook_commands": [
+      {
+        "event_name": "SessionStart",
+        "source": "user",
+        "display_order": 0,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionStart",
+        "source": "user",
+        "display_order": 1,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 2,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 3,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionStart",
+        "source": "user",
+        "display_order": 0,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionStart",
+        "source": "user",
+        "display_order": 1,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 2,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 3,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 2,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 3,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 2,
+        "command_outcome": "completed"
+      },
+      {
+        "event_name": "SessionEnd",
+        "source": "user",
+        "display_order": 3,
+        "command_outcome": "completed"
+      }
+    ]
+  },
+  "actual_failure_call": "controller.py976 resumed.finish() ->616 marker assertion; resumed TASK011_CORE_RESUME completion was checked before finish",
+  "prior_new_a_failure_not_substituted": true,
+  "current_127_reason1_unbound_transcript_projection_not_authenticated_command_status": true,
+  "actual_closed_rows": {
+    "SessionStart": 4,
+    "SessionEnd": 8,
+    "total": 12,
+    "all_completed_not_exit0": true,
+    "no_inferred_slot_handler_invocation_or_cause": true
+  },
+  "Mac_Codex_pytest": "1 failed in77.48s",
+  "Mac_other_results": {
+    "claude": "3 passed in413.50s",
+    "opencode": "4 passed in128.06s",
+    "pi": "1 passed in53.43s",
+    "antigravity": "2 passed in127.85s",
+    "cycle": "1 passed in121.73s"
+  },
+  "Mac_Agy_observations": [
+    {
+      "primary_native_canonical_events": 8,
+      "final_history_after_normal_exit": true,
+      "persisted_native_core_equal": true,
+      "persisted_native_loss_counts_equal": true,
+      "displayed_trigger_events_not_persisted": 2
+    }
+  ],
+  "Mac_Agy_report_complete_no_retained_intermediate_progress_claim": true,
+  "Linux_saved_source_observations": [
+    {
+      "source_absent": false,
+      "fresh_sid": false,
+      "new_owner": true,
+      "same_registration": true,
+      "no_inference": true,
+      "warning_recorded": false
+    }
+  ],
+  "portable_counts_each": {
+    "Linux": 5734,
+    "macOS": 5746
+  },
+  "both_actual_cycles": [
+    {
+      "platform": "darwin",
+      "bytes": 32075,
+      "sha256": "1365d45500a7c0dbf72873f2ed22dfe95d14580c37b65e05e66fdf3edebe7468",
+      "lines": 443,
+      "distinct_lines": 107,
+      "same_prior_hash": false,
+      "warning_lines_equal_prior_actual_payload": false,
+      "native_ERROR_lines": [
+        "2026-12-15T11:55:37.235844Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+        "2026-12-15T11:56:38.459317Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load."
+      ],
+      "native_ERROR_interpretation": "Actual newly captured native messages: project trust notice on both platforms; bundled bubblewrap fallback on Linux. Passing cycle outcomes remain unchanged; no causal attribution to separate Mac adapter failure.",
+      "ansi_escape_present": false,
+      "warning_count_delta_from_prior": {
+        "added": {
+          "warning: Antigravity read_history user-step payload: additional native field 19": 4
+        },
+        "removed": {}
+      }
+    },
+    {
+      "platform": "linux",
+      "bytes": 32625,
+      "sha256": "e4a598636c3ae2f0e84276d196f4a26984baed851ecb7fd7997a71d67ba12dca",
+      "lines": 445,
+      "distinct_lines": 109,
+      "same_prior_hash": false,
+      "warning_lines_equal_prior_actual_payload": false,
+      "native_ERROR_lines": [
+        "2026-12-15T10:53:29.140413Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+        "2026-12-15T10:53:29.140489Z ERROR codex_app_server: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.",
+        "2026-12-15T10:54:00.113060Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+        "2026-12-15T10:54:00.113138Z ERROR codex_app_server: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime."
+      ],
+      "native_ERROR_interpretation": "Actual newly captured native messages: project trust notice on both platforms; bundled bubblewrap fallback on Linux. Passing cycle outcomes remain unchanged; no causal attribution to separate Mac adapter failure.",
+      "ansi_escape_present": false,
+      "warning_count_delta_from_prior": {
+        "added": {
+          "warning: Antigravity read_history user-step payload: additional native field 19": 4
+        },
+        "removed": {}
+      }
+    }
+  ],
+  "provenance_comparison": "native-provenance-comparison.json",
+  "changed_provenance_packets": [
+    "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json",
+    "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json",
+    "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-pi.json",
+    "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+    "artifacts/native-acceptance-all-1/native-acceptance-claude.json",
+    "artifacts/native-acceptance-all-1/native-acceptance-pi.json",
+    "artifacts/native-claude-1/native-foundation.json",
+    "artifacts/native-pi-1/native-foundation.json"
+  ],
+  "chronology": "chronology.json",
+  "failure_facts_log_emission": "2026-12-15T11:42:31.1071100Z; buffered emission, not original UI appearance time",
+  "watch": {
+    "original_session": 96102,
+    "original_ended_at_owner_reported_internet_interruption": true,
+    "previous_absent_and_exact_run_verified_before_reattach": true,
+    "sole_reattached_session": 66955,
+    "reattached_exit": 1,
+    "closed": true,
+    "active_watchers": 0,
+    "no_retry_cancel_dispatch": true
+  },
+  "preservation": {
+    "packets": {
+      "evidence-hashes.json": 23,
+      "R1-evidence-hashes.json": 7,
+      "version-evidence-hashes.json": 11,
+      "diagnostic-evidence-hashes.json": 10,
+      "agy-linux-once/evidence-hashes.json": 6,
+      "observer-evidence-hashes.json": 20,
+      "cycle-linux-once/evidence-hashes.json": 8,
+      "hosted-review-49102194621/evidence-hashes.json": 76,
+      "hosted-review-49114757999/evidence-hashes.json": 69,
+      "hosted-review-49125940590/evidence-hashes.json": 61,
+      "hook-error-evidence-hashes.json": 9,
+      "hook-error-h1h2-evidence-hashes.json": 5,
+      "hosted-review-49136384914/evidence-hashes.json": 66,
+      "hook-error-csi-evidence-hashes.json": 3,
+      "hook-error-csi-correction-evidence-hashes.json": 5,
+      "hosted-review-49143282991/evidence-hashes.json": 78,
+      "code127-evidence-hashes.json": 9,
+      "header-csi-evidence-hashes.json": 5,
+      "agy-mac-progress-proposal-hashes.json": 2,
+      "agy-mac-progress-evidence-hashes.json": 6,
+      "hosted-review-49183750401/evidence-hashes.json": 69,
+      "hook-trace-evidence-hashes.json": 8,
+      "backend-sink-evidence-hashes.json": 7,
+      "backend-sink-native-once/evidence-hashes.json": 12,
+      "backend-reader-evidence-hashes.json": 8,
+      "backend-package-evidence-hashes.json": 9,
+      "reviewer-1/evidence-hashes.json": 37,
+      "hosted-review-49522583956/partial-evidence-hashes.json": 21,
+      "hosted-review-49522583956/immediate-evidence-hashes.json": 45
+    },
+    "entries_verified": 695,
+    "original_ZIPs_verified": 12,
+    "extracted_files_byte_exact": 22
+  },
+  "source_verification": {
+    "head": "7a04c4062e5b1242c865fd82d5cc1acdc3132efa",
+    "source": "5291b9bbdee0f0cfb4348e9ebd2a708ccfc0be04",
+    "manifest": "70a11c02acb77d82000119ce312dd18d937d9208a040e9b4c4214662f62645cd",
+    "all440_Git_disk_match": true,
+    "index_empty": true,
+    "LICENSE_preserved": true,
+    "fresh_package_pair_and_prior_pairs_unchanged": true
+  },
+  "official_log_ZIP": {
+    "bytes": 284855,
+    "sha256": "3599487221707bd239ae600c048ecc75bcbb64e94052e9da2e57f85bb3aae05d"
+  },
+  "limitations": [
+    "Native CLOSE completed is successful wait, not exit0; no actual exit/error command ID or invocation/summary link",
+    "Four Start/eight End rows do not prove every runtime invocation retained or identify configuration slots",
+    "127/reason1 are current whole-normalized-transcript tokens; not authenticated status from the bare header",
+    "No hook original appearance timestamp or matched span exported; runtime covers pre/post-browser transcript regions",
+    "Passing cycles and captured Native trust/bubblewrap fallback messages cannot diagnose separate Mac hook failure",
+    "Current failure is resume-a.finish, unlike older first-new-a cases; no transient/shutdown/causal inference",
+    "No self-review/formal acceptance/closure or source/index/retry/cancel/dispatch/Native/publication/owner state actions"
+  ]
+}

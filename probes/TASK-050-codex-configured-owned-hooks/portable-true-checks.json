@@ -1,0 +1,22 @@
+{
+  "unit_result": "257 passed in2.90s",
+  "unit_exit": 0,
+  "unit_command": "uv run --locked --offline pytest -o addopts= -q tests/unit/test_codex_progress.py tests/unit/test_native_isolation.py --junitxml=../probes/TASK-050-codex-configured-owned-hooks/portable-true-unit.xml",
+  "ruff_check_exit": 0,
+  "ruff_format_exit": 0,
+  "git_diff_check_exit": 0,
+  "initial_unit_result": "257passed3.76s; shortening literal required ruff line collapse; initial XML/output retained",
+  "ordinary_noop_shell_controls": 6,
+  "actual_both_event_shell_controls": 4,
+  "one_literal_ast_delta_proved": true,
+  "earlier_stderr_probe_controls": 48,
+  "stderr_probe_not_implemented_or_selected": true,
+  "source439_other_files_unchanged": true,
+  "runtime112_and_package_pair_unchanged": true,
+  "index_empty": true,
+  "root_license_preserved": true,
+  "native_or_ci_executed": false,
+  "not_intel_ci_attestation": true,
+  "no_formal_acceptance": true,
+  "all440_current_bytes_verified": true
+}

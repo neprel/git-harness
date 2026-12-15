@@ -1,0 +1,83 @@
+{
+  "source_manifest": "70a11c02acb77d82000119ce312dd18d937d9208a040e9b4c4214662f62645cd",
+  "workspace_client_rpc_methods": [
+    "config/read",
+    "initialize",
+    "thread/loaded/list",
+    "thread/queue/add",
+    "thread/read"
+  ],
+  "helper_bootstrap_client_scope": {
+    "line": 276,
+    "end_line": 306,
+    "tui_lifetime_wait_line": 307,
+    "closed_before_tui_lifetime_wait": true
+  },
+  "native_thread_read_params": [
+    "threadId",
+    "includeTurns"
+  ],
+  "read_only_subscribe_method_found": false,
+  "hook_delivery_thread_scoped_not_global": true,
+  "helper_or_test_rpc_subscriber_proof_found": false,
+  "no_native_or_tests_executed": true,
+  "source_and_index_unchanged": true,
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server-protocol/src/protocol/common.rs",
+      "sha256": "0723c3f69108b56c6b8ef2bf8b842754502c799de3ed9d0e1c4cd9f2de927392",
+      "git_blob": "32d49c03052c774bd100f08efbf5bbb931602443",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server-protocol/src/protocol/v2/thread.rs",
+      "sha256": "417383234084d92cf8a1a7e11e02526c1b39e0f6a8bcbfc04b9397967ed273d3",
+      "git_blob": "03349ac985ae19ea4b85b97aaf52a103c2ceadc4",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server/src/thread_state.rs",
+      "sha256": "fd554db3ca6421aec491503d6a5060c32f34b939a07eda42b7e7041f6e431006",
+      "git_blob": "77d2c7c483d3edccb57a7958baf11bcdaa9fd16b",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server/src/outgoing_message.rs",
+      "sha256": "31e2f066faa5494ba50b3c152f22c65734b808920a899535f14b14127c11a6f7",
+      "git_blob": "28ad5d789a29efd83df3dd6cd51005cc508f019e",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server/src/bespoke_event_handling.rs",
+      "sha256": "ec290dc35d5e35269e23b207288c7dcecf614d70e07010c323758b4e28084179",
+      "git_blob": "5aed2c695176576c81a103fbee8e57ba7358902d",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "sha256": "93bcf50a62ad74744b02b7fb5d4a6ffd65c74a3338656ce3cb21bcc7af295ea2",
+      "git_blob": "93393e91a3322bb70514b5e4d1b676b0001ebefa",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server/src/request_processors/thread_lifecycle.rs",
+      "sha256": "1fed285e5fa500bb6b325899ad8bb75192a976236effbe1d2a2d0486698694ac",
+      "git_blob": "4f4e8eccb24817f8cf2621ed449ab1e9b8034041",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server/src/request_processors/thread_queue_processor.rs",
+      "sha256": "091af2672c34bf497514fc06aeded81bab24c57c8f6f882b0faeb27309db69cd",
+      "git_blob": "323b496d0ff1a5b370f8e50ed043fde0abd95da7",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/app-server/src/message_processor.rs",
+      "sha256": "055ff1a7c095788f2c4f3d8f904c4120f076e065c098a66e2a385c3d61384e95",
+      "git_blob": "889630205fd7190dfbd5f00f999304921d0cc484",
+      "read_in_memory_only": true
+    }
+  ],
+  "initialize_only_registers_live_connection": true,
+  "guardian_review_not_passive_subscribe": true
+}

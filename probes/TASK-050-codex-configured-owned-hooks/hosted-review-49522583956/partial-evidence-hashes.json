@@ -1,0 +1,23 @@
+{
+  "artifacts/native-claude-1/native-foundation.json": "e5dc7702b032e9d009d7e49fb275c90f55ebf2787d794cb149f859d3b8cbeffc",
+  "artifacts/native-codex-1/native-foundation.json": "6a06799ad68de50bd7d67de3647d5d0a737e898130dd1bdbdc241852cf58dca0",
+  "artifacts/native-opencode-1/native-foundation.json": "881274db179643125a58bd83e14c8c047ae7cd3e7ee997e4402a0b10287710c3",
+  "artifacts/native-pi-1/native-foundation.json": "9061dcfc3aa2d13ce3e8d23790e430b13c93f509be40eb05332af9bef294c877",
+  "artifacts/portable-ubuntu-latest-3.11-1/portable.json": "07f3a40192bcaaef684920b8c1bb9f91cd889f44ea6f11e35dd58c48794380d6",
+  "artifacts/portable-ubuntu-latest-3.12-1/portable.json": "07f3a40192bcaaef684920b8c1bb9f91cd889f44ea6f11e35dd58c48794380d6",
+  "artifacts/portable-ubuntu-latest-3.13-1/portable.json": "1d3bbd5366b18db286a32cc1a1e0bc3ff57ffef9aac1eb57025f590831dfde32",
+  "initial-run.json": "487d53e336ba020ef0af4dbba61ec65c4301c611d2463363cb5ddf5ae495ad30",
+  "original-artifacts/native-claude-1.zip": "9496d751036de7ebc9bce4d95680c2385e46c6f0ea392f45e4d67b20d5e3f1ba",
+  "original-artifacts/native-codex-1.zip": "2a5e509b18a3ea1f4d770a4f41468ae835f887b0cdbaf3a0d1b2604e4c929271",
+  "original-artifacts/native-opencode-1.zip": "35637a43ed02a830a07caec8f61562f2af9027f8cab0ce10d6d57d5bac08c718",
+  "original-artifacts/native-pi-1.zip": "d66cf02f2d8e6c1394c169f85f4df84d5134a6620269d543f030cc1db9bcd45a",
+  "original-artifacts/portable-ubuntu-latest-3.11-1.zip": "5cc7a3b82d762615e9cb9409832feb9dd2c36f05a5651480f084dc214d01deeb",
+  "original-artifacts/portable-ubuntu-latest-3.12-1.zip": "c6c2a8a49abc71b90e0b85fb940c12a97f8c1568e1720dac4285acd97e52f679",
+  "original-artifacts/portable-ubuntu-latest-3.13-1.zip": "5a24debc36d1919201258130a189cbf38d85f1f10141d8bd00bbfe4ec4dd2194",
+  "partial-artifact-downloads.json": "a0f7e2be2e64ede385d5e48227dc1054eda7c0f8508ba9418a4e0ed4ecf8d5ae",
+  "partial-artifacts.json": "2bb12843a57c7b60f6143d42b1d42a598cb12fee59345086d51544fe54c56e4d",
+  "partial-jobs.json": "27bd39553c60a95269332204874c607e8eeee06ac5ab95915c3b66bc07fd705f",
+  "partial-reports.json": "a96e5402d8fb52251b550e93ca8c5dceb4cbc054e8b68acaad02c887bdf0c2eb",
+  "partial-run.json": "9ee738f23a50b7a6f3a0ea4e43896944989d33950d14b7031166c2e164711ce1",
+  "source-verification.json": "64141a289628ee2f42ea96e9be6d9a92e887b8f6340277c4e0ed17e37fb9357f"
+}

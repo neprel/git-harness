@@ -1,0 +1,67 @@
+{
+  "reviewer": "reviewer/1",
+  "date": "2026-12-15",
+  "verdict": "LOCAL READINESS PASS",
+  "formal_acceptance": false,
+  "manifest": "b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78",
+  "base": "7a04c4062e5b1242c865fd82d5cc1acdc3132efa",
+  "exact_changed_path": "works/tests/native/codex/capsule.py",
+  "all440_disk_canonical_hashes_verified": true,
+  "frozen_patch_byte_exact": true,
+  "whole_module_AST_equal_after_restoring_one_string_constant": true,
+  "other439_source_runtime112_unchanged": true,
+  "fresh_package_ca2ff479_f271ac5c_unchanged": true,
+  "new_hashes_verified": 11,
+  "prior_hosted_packet_files_verified": 70,
+  "prior_reviewer_files_verified": 37,
+  "unit_xml": {
+    "tests": 257,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0,
+    "intermediate_unformatted257_preserved": true
+  },
+  "independent_control_evidence": "portable-true-controlled-recheck.json",
+  "source_primary_hashes_independently_verified": [
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/core/src/session/mod.rs",
+      "sha256": "f30870e6e9783c42b06362165dd08979ee4c30b773e5e1843dd2a258cc125ba0",
+      "git_blob": "cb66dd82d8056b1e1c945b460926f0154eff3d84",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/hooks/src/registry.rs",
+      "sha256": "605e8a2b0320f5f3c0680c7369ddd7448a5d1803b245194678daa80a656ab7fc",
+      "git_blob": "804b4bec44bf699ebc715642aa2e77ce1ddae2c9",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/hooks/src/engine/command_runner.rs",
+      "sha256": "dae80b62e689c99edc366bf023587e716f1963faf925f98131110d141f5ad2d1",
+      "git_blob": "668b19a3c35b50eac569b97d37182cb5cd701c55",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/true.html",
+      "sha256": "a7a97cf335002c2561e7a9900c01991fd99bb85a068c88e6fbee046108c5581d",
+      "read_in_memory_only": true,
+      "facts": {
+        "title_true_present": true,
+        "exit_status_zero_present": true,
+        "posix_null_utility": false
+      }
+    }
+  ],
+  "fixture_shell_environment": "Workspace creates explicit fresh environment without SHELL; capsule adds no SHELL or hook-shell override. Native selects provided shell args or Unix SHELL/fallback /bin/sh -lc. sh/zsh -c/-lc controls succeed.",
+  "no_new_tests_or_broad_repetition": true,
+  "index_empty": true,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "limitations": [
+    "Ordinary DarwinARM missing /bin/true reproduces127, not an IntelCI failed-handler attestation",
+    "New fixture has no Native/hosted execution yet; CI49522583956 remains BLOCKED at prior70a11",
+    "Current hosted12CLOSE(allcompleted) are notexit0 or causal slot/handler proof",
+    "No new diagnostic machinery or product change; stderr exploration remains closed",
+    "No Native/CI/source/index/commit/pub/owner action"
+  ],
+  "native_outbound_tools_available": false
+}

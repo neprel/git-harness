@@ -1,0 +1,121 @@
+{
+  "job_id": 152465702444,
+  "job_started": "2026-12-15T10:49:08Z",
+  "job_completed": "2026-12-15T11:57:04Z",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-15T10:49:09Z",
+      "completed_at": "2026-12-15T10:49:13Z"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-15T10:49:13Z",
+      "completed_at": "2026-12-15T10:49:40Z"
+    },
+    {
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-15T10:49:40Z",
+      "completed_at": "2026-12-15T10:49:46Z"
+    },
+    {
+      "name": "Prepare existing renderer and all five latest clients",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-15T10:49:46Z",
+      "completed_at": "2026-12-15T11:41:10Z"
+    },
+    {
+      "name": "Run each adapter once and the shared cycle once under private macOS confinement",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 5,
+      "started_at": "2026-12-15T11:41:10Z",
+      "completed_at": "2026-12-15T11:56:44Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-15T11:56:44Z",
+      "completed_at": "2026-12-15T11:56:50Z"
+    },
+    {
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 11,
+      "started_at": "2026-12-15T11:56:50Z",
+      "completed_at": "2026-12-15T11:56:50Z"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-15T11:56:50Z",
+      "completed_at": "2026-12-15T11:56:51Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-12-15T11:56:51Z",
+      "completed_at": "2026-12-15T11:56:52Z"
+    }
+  ],
+  "official_main_log": "official-logs/4_Native macOS all five and one shared cycle.txt",
+  "emissions": [
+    {
+      "kind": "actual closed Codex failure facts emission",
+      "line": 911,
+      "timestamp": "2026-12-15T11:42:31.1071100Z",
+      "facts_equal_artifact": true
+    },
+    {
+      "kind": "pytest summary emission",
+      "line": 916,
+      "text": "2026-12-15T11:42:31.1107770Z 1 failed in 77.48s (0:01:17)"
+    },
+    {
+      "kind": "pytest summary emission",
+      "line": 920,
+      "text": "2026-12-15T11:49:26.3069400Z 3 passed in 413.50s (0:06:53)"
+    },
+    {
+      "kind": "pytest summary emission",
+      "line": 924,
+      "text": "2026-12-15T11:51:37.0797780Z 4 passed in 128.06s (0:02:08)"
+    },
+    {
+      "kind": "pytest summary emission",
+      "line": 928,
+      "text": "2026-12-15T11:52:31.9458480Z 1 passed in 53.43s"
+    },
+    {
+      "kind": "pytest summary emission",
+      "line": 932,
+      "text": "2026-12-15T11:54:41.2144960Z 2 passed in 127.85s (0:02:07)"
+    },
+    {
+      "kind": "pytest summary emission",
+      "line": 936,
+      "text": "2026-12-15T11:56:44.5158800Z 1 passed in 121.73s (0:02:01)"
+    }
+  ],
+  "source_failure_call": "controller.py976 resumed.finish() after completed(resumed,[TASK011_CORE_RESUME]); finish616 same marker assertion",
+  "not_measured": "hook appearance time, invocation timestamps and matched span; outer capture buffers stdout, so emissions are not original UI event times",
+  "no_shutdown_transient_or_cause_inference": true
+}

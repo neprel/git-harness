@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-15T11:24:23.657708+00:00",
+  "initial_session": 96102,
+  "user_reported_internet_interruption": true,
+  "previous_watch_process_absent_verified": true,
+  "fresh_exact_head_run_in_progress": true,
+  "same_run": 49522583956,
+  "action": "sole same-run standard watch reattachment; no workflow retry/cancel/dispatch",
+  "sole_reattached_session": 66955
+}

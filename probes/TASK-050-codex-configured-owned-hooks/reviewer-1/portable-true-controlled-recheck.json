@@ -1,0 +1,114 @@
+{
+  "one_AST_constant_only": true,
+  "source_extracted_both_events": true,
+  "ordinary_controls": [
+    {
+      "event": "SessionStart",
+      "shell": "/bin/sh",
+      "mode": "-c",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "PATH_unusable_for_c": true
+    },
+    {
+      "event": "SessionStart",
+      "shell": "/bin/sh",
+      "mode": "-lc",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "PATH_unusable_for_c": false
+    },
+    {
+      "event": "SessionStart",
+      "shell": "/bin/zsh",
+      "mode": "-c",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "PATH_unusable_for_c": true
+    },
+    {
+      "event": "SessionStart",
+      "shell": "/bin/zsh",
+      "mode": "-lc",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "PATH_unusable_for_c": false
+    },
+    {
+      "event": "SessionEnd",
+      "shell": "/bin/sh",
+      "mode": "-c",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "PATH_unusable_for_c": true
+    },
+    {
+      "event": "SessionEnd",
+      "shell": "/bin/sh",
+      "mode": "-lc",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "PATH_unusable_for_c": false
+    },
+    {
+      "event": "SessionEnd",
+      "shell": "/bin/zsh",
+      "mode": "-c",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "PATH_unusable_for_c": true
+    },
+    {
+      "event": "SessionEnd",
+      "shell": "/bin/zsh",
+      "mode": "-lc",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "PATH_unusable_for_c": false
+    }
+  ],
+  "no_Native_or_CI": true,
+  "not_Intel_CI_attestation": true,
+  "Darwin_ARM_path_controls": [
+    {
+      "shell": "/bin/sh",
+      "command": "/bin/true",
+      "exit": 127,
+      "stdout_bytes": 0,
+      "stderr_bytes": 46,
+      "no_such_file": true
+    },
+    {
+      "shell": "/bin/sh",
+      "command": "/usr/bin/true",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "no_such_file": false
+    },
+    {
+      "shell": "/bin/zsh",
+      "command": "/bin/true",
+      "exit": 127,
+      "stdout_bytes": 0,
+      "stderr_bytes": 44,
+      "no_such_file": true
+    },
+    {
+      "shell": "/bin/zsh",
+      "command": "/usr/bin/true",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "no_such_file": false
+    }
+  ]
+}

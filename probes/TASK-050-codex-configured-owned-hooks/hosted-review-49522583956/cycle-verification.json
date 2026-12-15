@@ -1,0 +1,46 @@
+[
+  {
+    "platform": "darwin",
+    "bytes": 32075,
+    "sha256": "1365d45500a7c0dbf72873f2ed22dfe95d14580c37b65e05e66fdf3edebe7468",
+    "lines": 443,
+    "distinct_lines": 107,
+    "same_prior_hash": false,
+    "warning_lines_equal_prior_actual_payload": false,
+    "native_ERROR_lines": [
+      "2026-12-15T11:55:37.235844Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+      "2026-12-15T11:56:38.459317Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load."
+    ],
+    "native_ERROR_interpretation": "Actual newly captured native messages: project trust notice on both platforms; bundled bubblewrap fallback on Linux. Passing cycle outcomes remain unchanged; no causal attribution to separate Mac adapter failure.",
+    "ansi_escape_present": false,
+    "warning_count_delta_from_prior": {
+      "added": {
+        "warning: Antigravity read_history user-step payload: additional native field 19": 4
+      },
+      "removed": {}
+    }
+  },
+  {
+    "platform": "linux",
+    "bytes": 32625,
+    "sha256": "e4a598636c3ae2f0e84276d196f4a26984baed851ecb7fd7997a71d67ba12dca",
+    "lines": 445,
+    "distinct_lines": 109,
+    "same_prior_hash": false,
+    "warning_lines_equal_prior_actual_payload": false,
+    "native_ERROR_lines": [
+      "2026-12-15T10:53:29.140413Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+      "2026-12-15T10:53:29.140489Z ERROR codex_app_server: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.",
+      "2026-12-15T10:54:00.113060Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.",
+      "2026-12-15T10:54:00.113138Z ERROR codex_app_server: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime."
+    ],
+    "native_ERROR_interpretation": "Actual newly captured native messages: project trust notice on both platforms; bundled bubblewrap fallback on Linux. Passing cycle outcomes remain unchanged; no causal attribution to separate Mac adapter failure.",
+    "ansi_escape_present": false,
+    "warning_count_delta_from_prior": {
+      "added": {
+        "warning: Antigravity read_history user-step payload: additional native field 19": 4
+      },
+      "removed": {}
+    }
+  }
+]

@@ -1,0 +1,15 @@
+diff --git a/works/tests/native/codex/capsule.py b/works/tests/native/codex/capsule.py
+index fd94efe5..64b66643 100644
+--- a/works/tests/native/codex/capsule.py
++++ b/works/tests/native/codex/capsule.py
+@@ -226,9 +226,7 @@ def exercise(request, monkeypatch, out, workspace_root):
+                 hooks = {
+                     "description": "controlled fixture user hooks",
+                     "hooks": {
+-                        event: [
+-                            {"hooks": [{"type": "command", "command": "/bin/true", "timeout": 3}]}
+-                        ]
++                        event: [{"hooks": [{"type": "command", "command": "true", "timeout": 3}]}]
+                         for event in ["SessionStart", "SessionEnd"]
+                     },
+                 }

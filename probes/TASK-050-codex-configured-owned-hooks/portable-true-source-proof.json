@@ -1,0 +1,79 @@
+{
+  "ast_only_one_literal_changed": true,
+  "formatter_only_other_delta": true,
+  "config_preservation_and_all_oracles_ast_unchanged": true,
+  "actual_fixture_both_event_shell_controls": [
+    {
+      "event": "SessionStart",
+      "shell": "/bin/sh",
+      "actual_fixture_command": {
+        "type": "command",
+        "command": "true",
+        "timeout": 3
+      },
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "event": "SessionStart",
+      "shell": "/bin/zsh",
+      "actual_fixture_command": {
+        "type": "command",
+        "command": "true",
+        "timeout": 3
+      },
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "event": "SessionEnd",
+      "shell": "/bin/sh",
+      "actual_fixture_command": {
+        "type": "command",
+        "command": "true",
+        "timeout": 3
+      },
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "event": "SessionEnd",
+      "shell": "/bin/zsh",
+      "actual_fixture_command": {
+        "type": "command",
+        "command": "true",
+        "timeout": 3
+      },
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    }
+  ],
+  "native_not_executed": true,
+  "not_intel_ci_attestation": true,
+  "native_posix_shell_source": "code127-upstream-command_runner.rs:default_shell_program/build_command; Unix -lc, SHELL or /bin/sh fallback",
+  "native_shell_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/core/src/session/mod.rs",
+      "sha256": "f30870e6e9783c42b06362165dd08979ee4c30b773e5e1843dd2a258cc125ba0",
+      "git_blob": "cb66dd82d8056b1e1c945b460926f0154eff3d84",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/hooks/src/registry.rs",
+      "sha256": "605e8a2b0320f5f3c0680c7369ddd7448a5d1803b245194678daa80a656ab7fc",
+      "git_blob": "804b4bec44bf699ebc715642aa2e77ce1ddae2c9",
+      "read_in_memory_only": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/hooks/src/engine/command_runner.rs",
+      "sha256": "dae80b62e689c99edc366bf023587e716f1963faf925f98131110d141f5ad2d1",
+      "git_blob": "668b19a3c35b50eac569b97d37182cb5cd701c55",
+      "read_in_memory_only": true
+    }
+  ],
+  "native_shell_chain": "Core hook config derives explicit environment shell args with use_login_shell=false when present; otherwise no shell override. Registry passes program/args. Command runner uses explicit shell, or Unix -lc and SHELL or /bin/sh fallback. Fixture supplies no explicit shell override/SHELL and runs only Linux/Darwin; ordinary sh/zsh -c and -lc true both verified."
+}
