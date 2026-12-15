@@ -1,0 +1,64 @@
+{
+  "reviewer": "reviewer/1",
+  "thread": "01a220e2-cf30-7a21-bd3d-cc2b16bdf087",
+  "date": "2026-12-15",
+  "verdict": "REQUIREMENT REVIEW PASS",
+  "material_findings": [],
+  "scope": "CHANGE-013 independent draft requirements review only; no implementation acceptance/owner approval substitute",
+  "base_revision": "7f34bbe3a577287cc72425e1553ad3b749108b4a",
+  "draft_files_sha256": {
+    "specs/changes/CHANGE-013-simple-compatible-hooks/CHANGE.md": "8a43984a6962574bd9ab83569b9e2038ed8d185c71b3a59cafcd2ae2b1866a1b",
+    "specs/changes/CHANGE-013-simple-compatible-hooks/git-harness/FEATURE-003.md": "2d3019315e94f63e3a5d8c419bb9d6d64d16c6bdd53ce424ca475ea3ddaad9a9",
+    "specs/changes/CHANGE-013-simple-compatible-hooks/git-harness/FEATURE-006.md": "8937098b751e637501839bd7f1d65a133d3f6722471fdebf73508bcc1bb4055b",
+    "specs/changes/CHANGE-013-simple-compatible-hooks/git-harness/FEATURE-011.md": "4164c2e1ecf4521dbd3e2440033577c7227c327b5510d0a983f55afc87dc3ff7",
+    "specs/changes/CHANGE-013-simple-compatible-hooks/git-harness/scenarios/FEATURE-006-compatible-hooks.feature": "99a798066d53a15b035938afe03e96cd144ebf37e51dfa333fc49e952c23b04e"
+  },
+  "canonical_draft_manifest_sha256": "dea34accb9b161bedf7c659af5d79afa3edbad3d60fcb5fb8ccc3d796e18ae59",
+  "base_current_files": {
+    "specs/current/git-harness/FEATURE-003.md": {
+      "base_sha256": "5508d823920f83fde2ac584584c2959f1f23a20bdccfe08a05d291fd46a57911",
+      "current_sha256": "5508d823920f83fde2ac584584c2959f1f23a20bdccfe08a05d291fd46a57911",
+      "current_equals_base": true
+    },
+    "specs/current/git-harness/FEATURE-006.md": {
+      "base_sha256": "90b2575820221780dbad93e8356163bc6c2908952530e64cac61a889790a38df",
+      "current_sha256": "90b2575820221780dbad93e8356163bc6c2908952530e64cac61a889790a38df",
+      "current_equals_base": true
+    },
+    "specs/current/git-harness/FEATURE-011.md": {
+      "base_sha256": "91e63142d69ee7ef59e9fb61a1613efeeda6f065c67046ec5860ce8c1bc7b152",
+      "current_sha256": "91e63142d69ee7ef59e9fb61a1613efeeda6f065c67046ec5860ce8c1bc7b152",
+      "current_equals_base": true
+    }
+  },
+  "new_scenario_absent_at_base": true,
+  "change_artifact_operations": "3 complete replacements +1 scenario addition, as listed; CHANGE.md records intent/base/owner decisions",
+  "owner_decision_alignment": [
+    "All five: Codex/Claude Code/OpenCode/Pi/Antigravity",
+    "One direct launch invocation; no inline program or package install fingerprint arguments",
+    "No own package version/origin/digest/resource-byte gates behind hook entry or plugin render comparison; preexisting F003R6 native release/hash pin ban retained",
+    "Stable supported callback entry/input/output semantics and known compatible old/new forms; existing optional/essential data behavior",
+    "Owner manually deletes old integration then config; no legacy-inline migration/wrapper support",
+    "KISS/SOLID; reuse existing invocation/adapter entry mechanics without new service/registry/process/dependency/public transport"
+  ],
+  "preservation_checks": [
+    "F003 prefix including native identity/stdio/backend diagnostic exception unchanged",
+    "F006 managed block and R2-R6 including lifecycle/selective merge unchanged",
+    "F011 R6 onward including existing R7/R8 latest isolated mock/native gates unchanged",
+    "Unrelated private Core-owned helper validation excluded only when not gating a hook call; no hidden hook-path exemption",
+    "TASK051 startup diagnosis separate; no timeout/startup/recovery authorization"
+  ],
+  "quality": "Obligations observable, testable in existing config/installed-entrypoint homes; Gherkin5adapter upgrade/previous payload/essential-missing failure cases consistent. No compulsory new diagram or historical binary matrix.",
+  "feasibility_inspection": "All five current configuration builders use shared installed GUARD dispatch and existing adapter callbacks; OpenCode/Pi render placeholders and callback entry checks are covered by explicit hidden-gate prohibition. Minimal module-entry glue/source list is manager/developer impact-analysis responsibility, not a new architecture obligation.",
+  "task_path_at_review": "tasks/work/developer/.unassigned/TASK-052-simple-compatible-hooks.md",
+  "task_AC_not_marked_complete": "AC1 also requires manager bounded implementation grant, not yet issued",
+  "index_observed": [],
+  "no_source_current_contract_draft_edits_tests_Native_CI_publication": true,
+  "owner_confirmation": "No repeated confirmation requested; direct owner decisions are the confirmed discovery handoff recorded in CHANGE.md",
+  "next_actor": "Manager records accepted/approved exact revision and bounded implementation source grant; reviewer does not authorize implementation",
+  "diffs": {
+    "FEATURE-003.md": "--- specs/current/git-harness/FEATURE-003.md\n+++ specs/changes/CHANGE-013-simple-compatible-hooks/git-harness/FEATURE-003.md\n@@ -361,8 +361,10 @@\n Removing release pins does not authorize new protocol modes or transports.\n \n Internal protocol/schema/codec format versions, history-prefix integrity,\n-source/cursor proofs, deterministic identifiers/socket names and installed Git\n-Harness resource checks remain in force. Do not reinterpret these as application\n-release pins. Preserve existing readable internal formats; do not add a history\n+source/cursor proofs and deterministic identifiers/socket names remain in force.\n+Generated hook/plugin callback invocations follow FEATURE-006 R1: no installed\n+Git Harness release, package origin/digest or resource-byte binding may gate a\n+hook call. Existing non-hook owned-launch helper validation is outside this\n+change. Do not reintroduce native application release pins. Preserve existing readable internal formats; do not add a history\n migration for this correction. Record native release provenance when available\n without inventing an old release value.\n",
+    "FEATURE-006.md": "--- specs/current/git-harness/FEATURE-006.md\n+++ specs/changes/CHANGE-013-simple-compatible-hooks/git-harness/FEATURE-006.md\n@@ -2,7 +2,32 @@\n \n ## R1 - config\n \n-Write a short managed block to AGENTS.md in current directory. --config-dir selects directory for harness integrations (default current directory). --harness repeatable selects one or more, default all. --dry-run shows files and changes without writes. Merge valid existing settings and preserve unrelated hooks/plugins. Refuse invalid files; do not overwrite user-owned content. Repeated config is idempotent. Use the verified installed Git Harness executable and cached or installed invocation for time-limited hooks; retain its installed version, origin and resource binding, and report missing executable or trust. Do not auto-trust hooks, install global config, or change permissions. Add Git ignore rules for temporary session artifacts without ignoring persistent history; honor configured directory names. Preserve symlinks. Document how to install links or explicit config at nested launch directories where harness does not inherit ancestor config.\n+Write a short managed block to AGENTS.md in current directory. --config-dir selects directory for harness integrations (default current directory). --harness repeatable selects one or more, default all. --dry-run shows files and changes without writes. Merge valid existing settings and preserve unrelated hooks/plugins. Refuse invalid files; do not overwrite user-owned content. Repeated config is idempotent. Use an installed Git Harness executable or module entry point for hook calls; report a missing executable or required native trust. Do not auto-trust hooks, install global config, or change permissions. Add Git ignore rules for temporary session artifacts without ignoring persistent history; honor configured directory names. Preserve symlinks. Document how to install links or explicit config at nested launch directories where harness does not inherit ancestor config.\n+\n+\n+For Codex, Claude Code, OpenCode, Pi and Antigravity, each generated hook command\n+MUST be one direct launch command with normal argument quoting. Do not embed a\n+Python or shell program, installation-version argument, package digest, expected\n+package origin or file-enumeration/hash check in that command. Do not perform the\n+same version/hash admission checks behind its entry point. A package upgrade at\n+the same installed executable/module location MUST NOT alone invalidate configured\n+hooks or require regenerating them. A moved or missing executable still requires\n+normal configuration of its actual location. Native plugin/extension code retains\n+its existing integration behavior; its Git Harness callback calls follow this\n+same direct, unbound invocation rule.\n+\n+Keep supported hook entry points and required input/output semantics backward\n+compatible when Git Harness is updated. Continue supporting previously accepted\n+native event/payload forms alongside newer compatible forms; follow FEATURE-003\n+R6 for unknown or missing optional fields and clear command-scoped errors for\n+missing essential data. Do not add release allowlists, compatibility registries or\n+extra processes. Runtime/session/target validation remains inside the existing\n+handlers and MUST NOT gain package version/hash checks.\n+\n+The owner will delete the previously generated integrations and run config again\n+for this release. Do not add automatic migration or support wrappers for the old\n+inline version-bound commands. Preserve unrelated user hooks, normal trust and\n+all existing lifecycle, registration, delivery and history behavior.\n \n Managed block (keep under 100 words):\n \n",
+    "FEATURE-011.md": "--- specs/current/git-harness/FEATURE-011.md\n+++ specs/changes/CHANGE-013-simple-compatible-hooks/git-harness/FEATURE-011.md\n@@ -18,6 +18,18 @@\n ## R5 - Defaults and configuration tests\n \n Test every default in FEATURE-001 R6. Test all three environment variables when unset, overridden, empty and invalid. Verify help and actual behavior use the same defaults. Test non-destructive configuration merge, including existing hook arrays, repeated configuration, invalid JSON and dry-run. Verify the wheel does not contain Codex or Claude JSON configuration templates.\n+\n+For all five adapters, verify the FEATURE-006 R1 direct hook/callback command\n+against actual generated configuration and installed entry points. A package\n+version/content update at the same executable/module location must not reject a\n+previously generated command. Check previously supported and newer compatible\n+hook payload forms, unknown optional fields, missing essential data, unchanged\n+native output and the original runtime/session/target/lifecycle outcomes. Test\n+selective merge, repeated config and unrelated user hooks without installing or\n+migrating the old inline bound commands. Reuse existing unit/integration/native\n+homes, latest-client mock endpoints and both-OS acceptance; do not add an old\n+binary-version matrix or spend real inference tokens.\n+\n \n ## R6 - Portable test suite\n \n"
+  }
+}
