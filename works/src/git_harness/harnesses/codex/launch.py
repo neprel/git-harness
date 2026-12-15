@@ -267,7 +267,7 @@ def run(target, cwd, environment, requested, adapters):
             env=dict(environment),
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            stderr=sys.stderr,
             start_new_session=True,
             close_fds=True,
         )

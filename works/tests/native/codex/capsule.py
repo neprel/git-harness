@@ -16,6 +16,7 @@ from pathlib import Path
 import git_harness
 from tests.support.codex_progress import checkpoint
 from tests.support.native_isolation import (
+    closed_codex_hook_commands,
     enable_loopback,
     record_failure,
     run_audited_client,
@@ -103,6 +104,8 @@ def exercise(request, monkeypatch, out, workspace_root):
             + "/bin:/usr/local/bin:/usr/bin:/bin",
             FIXTURE_API_KEY="local-dummy",
             TERM="xterm-256color",
+            RUST_LOG="off,codex_hooks::engine::command_runner=trace",
+            LOG_FORMAT="json",
             GIT_HARNESS_DIR="unused-configured",
             GIT_HARNESS_FILE="unused-agent.json",
             GIT_HARNESS_NATIVE_MANIFEST=str(manifest_path.resolve()),
@@ -386,6 +389,22 @@ def exercise(request, monkeypatch, out, workspace_root):
         except Exception as error:
             report["final_export_error"] = repr(error)
             report["result"] = "failed"
+        for exported in ("capsule-final", "after-cleanup"):
+            rows, observed_file = [], False
+            for relative in (
+                ".core-a.json.runtime/diagnostics.log",
+                "failed-sync/.core-b.json.runtime/diagnostics.log",
+                ".core-c.json.runtime/diagnostics.log",
+            ):
+                outcomes = exporter["hook_command_outcomes"](out / exported / "core" / relative)
+                if outcomes is not None:
+                    observed_file = True
+                    rows.extend(outcomes)
+            if observed_file:
+                hook_commands = closed_codex_hook_commands(rows)
+                if hook_commands is not None:
+                    report["hook_commands"] = hook_commands
+                break
         checkpoint(out, "capsule", "proxy_teardown")
         if proxy:
             proxy.shutdown()

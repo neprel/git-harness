@@ -245,11 +245,15 @@ The path uses the resolved target, including `GIT_HARNESS_DIR`,
 `GIT_HARNESS_FILE` and explicit registration-file paths. For the default layout,
 read `.harness/.agent.json.runtime/diagnostics.log`; for `.sessions/cycle.json`,
 read `.sessions/.cycle.json.runtime/diagnostics.log`. Core and the owned Codex/Claude
-helpers use the same private file. Native terminal I/O stays unchanged.
+helpers use the same private file. The owned Codex app-server also sends its
+stderr to that already-open file; its stdin/stdout and the TUI terminal I/O stay
+unchanged. Native stderr is private, unsanitized diagnostic content and can contain
+sensitive data. Direct child-FD writes retain native I/O behavior; they do not use
+the Python deferred-write-loss detection described below.
 `run --print` and other ordinary CLI commands still warn on stderr.
 
-If the file cannot open, run returns 1 before starting Native. Write or flush
-failure after opening does not interrupt preparation, Native or original cleanup.
+If the file cannot open, run returns 1 before starting Native. Python write or
+flush failure after opening does not interrupt preparation, Native or original cleanup.
 It is reported on stderr at command completion, preserving any nonzero status
 or returning 1 instead of success. The file remains readable during and after
 the run and appends without rotation or truncation; it is not conversation history.

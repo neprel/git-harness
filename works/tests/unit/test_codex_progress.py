@@ -11,6 +11,316 @@ import pytest
 from tests.support import codex_progress as progress
 
 
+def hook_trace_line(event="SessionStart", outcome="completed", order=0, *, prefix=""):
+    span = {
+        "name": "codex.hooks.command",
+        "hook.event_name": event,
+        "hook.handler_type": "command",
+        "hook.execution_mode": "sync",
+        "hook.scope": "thread",
+        "hook.source": "user",
+        "hook.display_order": order,
+        "hook.timeout_sec": 3,
+        "hook.command_outcome": outcome,
+    }
+    return (
+        json.dumps(
+            {
+                "timestamp": "2026-12-15T00:00:00Z",
+                "level": "TRACE",
+                "fields": {"message": "close", "time.busy": "12.0µs", "time.idle": "1.00ms"},
+                "target": "codex_hooks::engine::command_runner",
+                "span": span,
+                "spans": [{"name": "parent", "payload": prefix}, span],
+            },
+            ensure_ascii=False,
+        )
+        + "\n"
+    )
+
+
+def hook_exporter():
+    import runpy
+
+    return runpy.run_path(str(Path(__file__).resolve().parents[1] / "native/codex/exporter.py"))
+
+
+def test_hook_trace_projects_actual_export_without_context_or_slot_inference(tmp_path):
+    exporter = hook_exporter()
+    native = tmp_path / "native"
+    log = native / "hook-trace/codex-tui.log"
+    log.parent.mkdir(parents=True)
+    private = 'session{path="/private/DO_NOT_EXPORT" payload="SECRET"}: '
+    log.write_text(
+        hook_trace_line(order=7, prefix=private)
+        + hook_trace_line("SessionEnd", "timeout", 19, prefix=private)
+        + hook_trace_line(order=7, prefix=private)
+    )
+    exporter["export_roots"]({"native": native}, tmp_path / "export")
+    rows = exporter["hook_command_outcomes"](tmp_path / "export/native/hook-trace/codex-tui.log")
+    assert rows == [
+        {
+            "event_name": "SessionStart",
+            "source": "user",
+            "display_order": 7,
+            "command_outcome": "completed",
+        },
+        {
+            "event_name": "SessionEnd",
+            "source": "user",
+            "display_order": 19,
+            "command_outcome": "timeout",
+        },
+        {
+            "event_name": "SessionStart",
+            "source": "user",
+            "display_order": 7,
+            "command_outcome": "completed",
+        },
+    ]
+    assert "SECRET" not in json.dumps(rows) and "path" not in json.dumps(rows)
+    assert all(
+        set(row) == {"event_name", "source", "display_order", "command_outcome"} for row in rows
+    )
+
+
+@pytest.mark.parametrize(
+    "outcome", ["completed", "trust_error", "spawn_error", "stdin_error", "wait_error", "timeout"]
+)
+def test_hook_trace_keeps_each_existing_outcome_without_claiming_exit(tmp_path, outcome):
+    log = tmp_path / "trace"
+    log.write_text(hook_trace_line(outcome=outcome))
+    row = hook_exporter()["hook_command_outcomes"](log)[0]
+    assert row["command_outcome"] == outcome
+    assert not {"exit", "exit_code", "success", "failed", "main_exit", "handler"} & row.keys()
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda s: s.replace('"message": "close"', '"message": "new"'),
+        lambda s: s.rstrip("\n"),
+        lambda s: s.replace(', "hook.command_outcome": "completed"', ""),
+        lambda s: s.replace(
+            '"hook.command_outcome": "completed"', '"hook.command_outcome": "SECRET"'
+        ),
+        lambda s: s.replace('"hook.event_name": "SessionStart"', '"hook.event_name": "SECRET"'),
+        lambda s: s.replace('"hook.source": "user"', '"hook.source": "project"'),
+        lambda s: s.replace(
+            '"hook.source": "user"', '"hook.source": "user", "hook.source": "user"'
+        ),
+        lambda s: s.replace('"hook.scope": "thread"', '"hook.scope": "turn"'),
+        lambda s: s.replace('"hook.execution_mode": "sync"', '"hook.execution_mode": "async"'),
+        lambda s: s.replace('"hook.handler_type": "command"', '"hook.handler_type": "prompt"'),
+        lambda s: s.replace('"hook.display_order": 0', '"hook.display_order": 256'),
+        lambda s: s.replace('"hook.display_order": 0', '"hook.display_order": -1'),
+        lambda s: s.replace('"hook.display_order": 0', '"hook.display_order": true'),
+        lambda s: s.replace('"hook.timeout_sec": 3', '"hook.timeout_sec": 9999999'),
+        lambda s: s.replace(
+            '"hook.timeout_sec": 3', '"hook.timeout_sec": 3, "hook.payload": "SECRET"'
+        ),
+        lambda s: s.replace(
+            '"target": "codex_hooks::engine::command_runner"', '"target": "unrelated"'
+        ),
+        lambda s: s.replace('"name": "codex.hooks.command"', '"name": "fakecodex.hooks.command"'),
+        lambda s: 'parent{payload="' + s,
+        lambda s: s.replace('"name": "parent"', '"name": "' + "X" * 8192 + '"'),
+        lambda s: s.replace('"level": "TRACE"', '"level": "INFO"'),
+        lambda s: s.replace('"message": "close"', '"message": "close", "message": "close"'),
+        lambda s: s.replace('"span": {', '"unused": {'),
+    ],
+)
+def test_hook_trace_rejects_nonreceipts_and_untrusted_fields(tmp_path, change):
+    log = tmp_path / "trace"
+    log.write_text(change(hook_trace_line()))
+    assert hook_exporter()["hook_command_outcomes"](log) == []
+
+
+def test_hook_trace_read_limits_missing_symlink_nonregular_and_invalid_utf8(tmp_path):
+    read = hook_exporter()["hook_command_outcomes"]
+    log = tmp_path / "trace"
+    assert read(log) is None
+    assert read(tmp_path) is None
+    os.mkfifo(log)
+    assert read(log) is None
+    log.unlink()
+    log.write_bytes(b"\xff\n")
+    assert read(log) is None
+    link = tmp_path / "link"
+    link.symlink_to(log)
+    assert read(link) is None
+    log.write_bytes(b"x" * (8 * 1024**2 + 1))
+    assert read(log) is None
+    log.write_text(hook_trace_line() * 33)
+    assert read(log) is None
+    log.write_text(hook_trace_line() * 32)
+    assert len(read(log)) == 32
+
+
+@pytest.mark.parametrize("size", [132263, 135576])
+def test_hook_reader_accepts_exported_diagnostics_above_old_reader_ceiling(tmp_path, size):
+    exporter = hook_exporter()
+    core = tmp_path / "core"
+    path = core / ".core-a.json.runtime/diagnostics.log"
+    path.parent.mkdir(parents=True)
+    receipt = hook_trace_line()
+    noise_bytes = size - len(receipt.encode()) - 1
+    path.write_bytes(
+        ("Python diagnostic\n" * (noise_bytes // 18)).encode()
+        + b"x" * (noise_bytes % 18)
+        + b"\n"
+        + receipt.encode()
+    )
+    assert path.stat().st_size == size
+    exported = exporter["export_roots"]({"core": core}, tmp_path / "export")
+    assert exported["complete_regular_files"]
+    rows = exporter["hook_command_outcomes"](
+        tmp_path / "export/core/.core-a.json.runtime/diagnostics.log"
+    )
+    assert rows == [
+        {
+            "event_name": "SessionStart",
+            "source": "user",
+            "display_order": 0,
+            "command_outcome": "completed",
+        }
+    ]
+
+
+def test_capsule_trace_configuration_uses_appserver_json_without_tui_log_dir(tmp_path):
+    import ast
+    import tomllib
+
+    source = Path(__file__).resolve().parents[1] / "native/codex/capsule.py"
+    tree = ast.parse(source.read_text())
+    env = {"CODEX_HOME": str(tmp_path / 'native "quoted" \\ private')}
+    config = tmp_path / "config.toml"
+    writes = [
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Call) and ast.unparse(n.func) == "config.write_text"
+    ]
+    assert len(writes) == 1
+    provider = type("Provider", (), {"url": "http://127.0.0.1:1234"})()
+    scope = {"config": config, "env": env, "Path": Path, "json": json, "provider": provider}
+    exec(
+        compile(
+            ast.fix_missing_locations(
+                ast.Module(body=[ast.Expr(value=writes[0])], type_ignores=[])
+            ),
+            str(source),
+            "exec",
+        ),
+        scope,
+    )
+    configured = tomllib.loads(config.read_text())
+    assert "log_dir" not in configured
+    assert configured["otel"] == {
+        "exporter": "none",
+        "trace_exporter": "none",
+        "metrics_exporter": "none",
+    }
+    settings = [
+        kw.value.value
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Call) and ast.unparse(n.func) == "env.update"
+        for kw in n.keywords
+        if kw.arg == "RUST_LOG"
+    ]
+    assert settings == ["off,codex_hooks::engine::command_runner=trace"]
+    formats = [
+        kw.value.value
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Call) and ast.unparse(n.func) == "env.update"
+        for kw in n.keywords
+        if kw.arg == "LOG_FORMAT"
+    ]
+    assert formats == ["json"]
+    assert "assert setup.returncode == 0 and config.read_bytes() == before" in source.read_text()
+
+
+@pytest.mark.parametrize("exported", ["after-cleanup", "capsule-final", None])
+def test_capsule_projects_existing_export_to_same_persisted_failure(tmp_path, exported):
+    import ast
+
+    from tests.support.native_isolation import closed_codex_hook_commands, record_failure
+
+    source = Path(__file__).resolve().parents[1] / "native/codex/capsule.py"
+    tree = ast.parse(source.read_text())
+    loop = next(
+        n for n in ast.walk(tree) if isinstance(n, ast.For) and ast.unparse(n.target) == "exported"
+    )
+    if exported is not None:
+        log = tmp_path / exported / "core/.core-a.json.runtime/diagnostics.log"
+        log.parent.mkdir(parents=True)
+        log.write_text(hook_trace_line(outcome="stdin_error"))
+    report = {"result": "failed", "error": "AssertionError"}
+    exec(
+        compile(ast.Module(body=[loop], type_ignores=[]), str(source), "exec"),
+        {
+            "report": report,
+            "out": tmp_path,
+            "exporter": hook_exporter(),
+            "closed_codex_hook_commands": closed_codex_hook_commands,
+        },
+    )
+    private = tmp_path / "private"
+    private.mkdir()
+    facts = record_failure(private, "codex", report)
+    persisted = json.loads((tmp_path / "native-failure.json").read_text())
+    assert persisted == facts
+    if exported is None:
+        assert "hook_commands" not in facts
+    else:
+        assert facts["hook_commands"] == [
+            {
+                "event_name": "SessionStart",
+                "source": "user",
+                "display_order": 0,
+                "command_outcome": "stdin_error",
+            },
+        ]
+
+
+@pytest.mark.parametrize("overflow", [False, True])
+def test_capsule_never_merges_snapshots_or_exceeds_total_row_bound(tmp_path, overflow):
+    import ast
+
+    from tests.support.native_isolation import closed_codex_hook_commands
+
+    source = Path(__file__).resolve().parents[1] / "native/codex/capsule.py"
+    loop = next(
+        n
+        for n in ast.walk(ast.parse(source.read_text()))
+        if isinstance(n, ast.For) and ast.unparse(n.target) == "exported"
+    )
+    for snapshot, relative, count, outcome in [
+        ("after-cleanup", ".core-a.json.runtime/diagnostics.log", 1, "completed"),
+        ("capsule-final", ".core-a.json.runtime/diagnostics.log", 32 if overflow else 1, "timeout"),
+        ("capsule-final", "failed-sync/.core-b.json.runtime/diagnostics.log", 1, "wait_error"),
+    ]:
+        path = tmp_path / snapshot / "core" / relative
+        path.parent.mkdir(parents=True)
+        path.write_text("private Python diagnostic\n" + hook_trace_line(outcome=outcome) * count)
+    report = {}
+    exec(
+        compile(ast.Module(body=[loop], type_ignores=[]), str(source), "exec"),
+        {
+            "report": report,
+            "out": tmp_path,
+            "exporter": hook_exporter(),
+            "closed_codex_hook_commands": closed_codex_hook_commands,
+        },
+    )
+    if overflow:
+        assert "hook_commands" not in report
+    else:
+        assert [row["command_outcome"] for row in report["hook_commands"]] == [
+            "timeout",
+            "wait_error",
+        ]
+
+
 @pytest.mark.parametrize("code", [None, 0, 5, -9])
 def test_last_view_exit_is_distinct_from_missing_and_has_no_identity(code):
     state = {

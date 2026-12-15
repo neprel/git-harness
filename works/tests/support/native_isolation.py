@@ -104,6 +104,30 @@ def closed_codex_hook_error(value, *, secrets=(), paths=()):
     return value
 
 
+def closed_codex_hook_commands(value):
+    """Command-runner CLOSE facts only; completed does not mean exit zero."""
+    if type(value) is not list or len(value) > 32:
+        return None
+    keys = {"event_name", "source", "display_order", "command_outcome"}
+    outcomes = {"completed", "trust_error", "spawn_error", "stdin_error", "wait_error", "timeout"}
+    rows = []
+    for row in value:
+        if (
+            type(row) is not dict
+            or set(row) != keys
+            or type(row["event_name"]) is not str
+            or row["event_name"] not in {"SessionStart", "SessionEnd"}
+            or row["source"] != "user"
+            or type(row["display_order"]) is not int
+            or not 0 <= row["display_order"] <= 255
+            or type(row["command_outcome"]) is not str
+            or row["command_outcome"] not in outcomes
+        ):
+            return None
+        rows.append(dict(row))
+    return rows
+
+
 def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -> dict:
     """Persist bounded facts and validated Claude diagnostic text, never buffers."""
     if report.get("result") == "passed":
@@ -173,6 +197,11 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
         hook_error = closed_codex_hook_error(state.get("hook_error"))
         if hook_error is not None:
             facts["hook_error"] = hook_error
+        hook_commands = closed_codex_hook_commands(
+            state.get("hook_commands", report.get("hook_commands"))
+        )
+        if hook_commands is not None:
+            facts["hook_commands"] = hook_commands
     if case in {"claude-ordinary", "claude-imported", "claude-channels"}:
         with suppress(Exception):
             from tests.native.claude.failure_projection import (

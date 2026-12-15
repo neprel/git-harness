@@ -217,6 +217,7 @@ class Child:
 @pytest.fixture
 def supervisor(workspace, monkeypatch):
     events, children, argv = [], [], []
+    real_popen = subprocess.Popen
     endpoint_holder = []
     binary = workspace.executable("codex", "raise AssertionError('must not execute')")
     selected = workspace.work / "selected.json"
@@ -274,6 +275,7 @@ def supervisor(workspace, monkeypatch):
 
     monkeypatch.setattr(launch, "finalize", finalize)
     return SimpleNamespace(
+        real_popen=real_popen,
         events=events,
         children=children,
         argv=argv,
@@ -305,10 +307,60 @@ def test_supervisor_exact_two_children_idle_receipt_and_drain_before_sync(superv
     assert server[0][1:] == ("app-server", "--listen", "unix://" + str(state.endpoint[0]))
     assert tui[0][1:] == ("--remote", "unix://" + str(state.endpoint[0]))
     assert server[1]["start_new_session"] is True
-    assert all(server[1][key] == subprocess.DEVNULL for key in ("stdin", "stdout", "stderr"))
-    assert "stdout" not in tui[1] and "start_new_session" not in tui[1]
+    assert all(server[1][key] == subprocess.DEVNULL for key in ("stdin", "stdout"))
+    assert server[1]["stderr"] is sys.stderr
+    assert "stdout" not in tui[1] and "stderr" not in tui[1] and "start_new_session" not in tui[1]
     assert state.receipts[0].owner.agent_id == "captured-original"
     assert not state.endpoint[0].parent.exists()
+
+
+def test_backend_child_fd_reuses_open_diagnostics_and_tui_keeps_terminal(
+    supervisor, workspace, monkeypatch, capfd
+):
+    from git_harness.diagnostics import run_with_diagnostics
+
+    state = supervisor
+    fake_spawn = launch.subprocess.Popen
+    streams = []
+
+    def spawn(arguments, **kwargs):
+        kind = "backend" if arguments[1] == "app-server" else "tui"
+        if kind == "backend":
+            streams.append(kwargs["stderr"])
+            assert kwargs["stderr"] is sys.stderr
+            assert kwargs["stderr"].fileno() != 2
+        child = state.real_popen(
+            [
+                sys.executable,
+                "-I",
+                "-c",
+                f"import os;os.write(1,b'{kind}-stdout\\n');os.write(2,b'{kind}-stderr\\n')",
+            ],
+            **kwargs,
+        )
+        assert child.wait(timeout=5) == 0
+        return fake_spawn(arguments, **kwargs)
+
+    monkeypatch.setattr(launch.subprocess, "Popen", spawn)
+    state.target.runtime_directory.mkdir()
+    path = state.target.runtime_directory / "diagnostics.log"
+    path.write_text("previous diagnostic\n")
+
+    def operation():
+        print("Python diagnostic", file=sys.stderr)
+        os.write(2, b"parent-os-fd2\n")
+        return launch.run(
+            state.target, workspace.work, state.environment, None, {"codex": object()}
+        )
+
+    assert run_with_diagnostics(state.target, operation) == 0
+    assert path.read_text() == "previous diagnostic\nPython diagnostic\nbackend-stderr\n"
+    terminal = capfd.readouterr()
+    assert terminal.out == "tui-stdout\n"
+    assert terminal.err == "parent-os-fd2\ntui-stderr\n"
+    assert streams[0].failed is False
+    assert streams[0].file.closed
+    assert state.events[-3:] == ["tui-exit", "server-term", "finalize"]
 
 
 @pytest.mark.parametrize("failure", ["ready", "tui_spawn", "root", "register"])

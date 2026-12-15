@@ -11,6 +11,96 @@ from tests.support.native_isolation import IsolationUnavailable, audit_network, 
 pytestmark = pytest.mark.unit
 
 
+@pytest.mark.parametrize("in_controller", [False, True])
+def test_codex_command_outcomes_use_same_persisted_failure_with_only_closed_fields(
+    tmp_path, in_controller
+):
+    output = tmp_path / "private"
+    output.mkdir()
+    rows = [
+        {
+            "event_name": "SessionEnd",
+            "source": "user",
+            "display_order": 17,
+            "command_outcome": "completed",
+        },
+        {
+            "event_name": "SessionStart",
+            "source": "user",
+            "display_order": 2,
+            "command_outcome": "wait_error",
+        },
+    ]
+    report = {"controller": {}}
+    (report["controller"] if in_controller else report)["hook_commands"] = rows
+    facts = native_isolation.record_failure(output, "codex", report)
+    assert facts["hook_commands"] == rows
+    assert json.loads((output.parent / "native-failure.json").read_text()) == facts
+    assert not {"success", "exit_code", "handler", "command", "payload"} & facts.keys()
+    assert "hook_commands" not in native_isolation.record_failure(output, "other", report)
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        None,
+        {},
+        "SECRET",
+        [None],
+        ["SECRET"],
+        [{"event_name": "SessionStart", "source": "user", "display_order": 0}],
+        *[
+            [
+                {
+                    "event_name": "SessionStart",
+                    "source": "user",
+                    "display_order": 0,
+                    "command_outcome": "completed",
+                    **patch,
+                }
+            ]
+            for patch in [
+                {"event_name": []},
+                {"event_name": "SECRET"},
+                {"source": "SECRET"},
+                {"display_order": True},
+                {"display_order": -1},
+                {"display_order": 256},
+                {"display_order": "0"},
+                {"command_outcome": []},
+                {"command_outcome": "SECRET"},
+                {"payload": "SECRET"},
+                {"exit_code": 0},
+            ]
+        ],
+        [
+            {
+                "event_name": "SessionEnd",
+                "source": "user",
+                "display_order": 0,
+                "command_outcome": "timeout",
+            }
+        ]
+        * 33,
+    ],
+)
+def test_codex_failure_rejects_invalid_command_projection(tmp_path, value):
+    output = tmp_path / "private"
+    output.mkdir()
+    facts = native_isolation.record_failure(output, "codex", {"hook_commands": value})
+    assert "hook_commands" not in facts
+    assert "SECRET" not in (output.parent / "native-failure.json").read_text()
+
+
+def test_codex_absent_or_empty_receipt_never_claims_success(tmp_path):
+    output = tmp_path / "private"
+    output.mkdir()
+    assert "hook_commands" not in native_isolation.record_failure(output, "codex", {})
+    facts = native_isolation.record_failure(output, "codex", {"hook_commands": []})
+    assert facts["hook_commands"] == []
+    assert "success" not in facts and "exit_code" not in facts
+
+
 @pytest.mark.parametrize(
     "name", ["config", "prime", "message", "sync", "stop", "watcher", "timer", "configure"]
 )

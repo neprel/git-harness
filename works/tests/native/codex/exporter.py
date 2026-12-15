@@ -6,8 +6,89 @@ import os
 import stat
 from pathlib import Path
 
+from tests.support.native_isolation import closed_codex_hook_commands
 
-def export_roots(roots, destination, *, max_bytes=32 * 1024**2, max_file=8 * 1024**2):
+MAX_FILE_BYTES = 8 * 1024**2
+
+
+def _unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON field")
+        result[key] = value
+    return result
+
+
+def hook_command_outcomes(path):
+    """Project bounded existing native span CLOSE records, never raw context."""
+    limit = MAX_FILE_BYTES
+    try:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+        with os.fdopen(descriptor, "rb") as stream:
+            info = os.fstat(stream.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_size > limit:
+                return None
+            data = stream.read(limit + 1)
+        if len(data) > limit:
+            return None
+        text = data.decode("utf-8")
+    except (OSError, UnicodeError):
+        return None
+    rows = []
+    for line in text.splitlines(keepends=True):
+        if not line.endswith("\n") or len(line) > 8192:
+            continue
+        try:
+            record = json.loads(line, object_pairs_hook=_unique_fields)
+        except (ValueError, RecursionError):
+            continue
+        if not isinstance(record, dict):
+            continue
+        fields, span = record.get("fields"), record.get("span")
+        if (
+            record.get("target") != "codex_hooks::engine::command_runner"
+            or record.get("level") != "TRACE"
+            or not isinstance(fields, dict)
+            or fields.get("message") != "close"
+            or not isinstance(span, dict)
+            or set(span)
+            != {
+                "name",
+                "hook.event_name",
+                "hook.handler_type",
+                "hook.execution_mode",
+                "hook.scope",
+                "hook.source",
+                "hook.display_order",
+                "hook.timeout_sec",
+                "hook.command_outcome",
+            }
+            or span["name"] != "codex.hooks.command"
+            or span["hook.handler_type"] != "command"
+            or span["hook.execution_mode"] != "sync"
+            or span["hook.scope"] != "thread"
+            or type(span["hook.timeout_sec"]) is not int
+            or span["hook.timeout_sec"] not in {3, 15}
+        ):
+            continue
+        row = {
+            key: span["hook." + key]
+            for key in (
+                "event_name",
+                "source",
+                "display_order",
+                "command_outcome",
+            )
+        }
+        if closed_codex_hook_commands([row]) is not None:
+            rows.append(row)
+            if len(rows) > 32:
+                return None
+    return rows
+
+
+def export_roots(roots, destination, *, max_bytes=32 * 1024**2, max_file=MAX_FILE_BYTES):
     """Copy regular files of explicitly supplied private fixture roots without following links.
 
     A running SQLite/rollout export is evidence, not an atomic history snapshot.
