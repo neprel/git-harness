@@ -1,0 +1,37 @@
+{
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [],
+  "observations": [
+    {
+      "source_absent": false,
+      "fresh_sid": false,
+      "new_owner": true,
+      "same_registration": true,
+      "no_inference": true,
+      "warning_recorded": false
+    }
+  ],
+  "client": "codex",
+  "suite": "acceptance",
+  "exit": 0,
+  "platform": "linux",
+  "architecture": "aarch64",
+  "os_release": "7.0.0-1020-azure",
+  "pin": {
+    "version": "0.178.0",
+    "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+    "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "package": "@openai/codex",
+    "platform": "linux",
+    "architecture": "aarch64"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  }
+}

@@ -1,0 +1,42 @@
+﻿2026-12-16T13:02:21.1068483Z ##[group]Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+2026-12-16T13:02:21.1068817Z with:
+2026-12-16T13:02:21.1068992Z   version: 0.13.0
+2026-12-16T13:02:21.1069183Z   python-version: 3.12
+2026-12-16T13:02:21.1069379Z   working-directory: works
+2026-12-16T13:02:21.1069572Z   enable-cache: true
+2026-12-16T13:02:21.1069769Z   cache-dependency-glob: uv.lock
+2026-12-16T13:02:21.1069986Z   require-checksums: true
+2026-12-16T13:02:21.1070189Z   activate-environment: false
+2026-12-16T13:02:21.1070405Z   no-project: false
+2026-12-16T13:02:21.1072601Z   github-token: ***
+2026-12-16T13:02:21.1072807Z   restore-cache: true
+2026-12-16T13:02:21.1072990Z   save-cache: auto
+2026-12-16T13:02:21.1073168Z   prune-cache: false
+2026-12-16T13:02:21.1073354Z   cache-python: false
+2026-12-16T13:02:21.1073547Z   ignore-nothing-to-cache: false
+2026-12-16T13:02:21.1073779Z   ignore-empty-workdir: false
+2026-12-16T13:02:21.1074001Z   download-from-astral-mirror: true
+2026-12-16T13:02:21.1074231Z   add-problem-matchers: true
+2026-12-16T13:02:21.1074471Z   quiet: false
+2026-12-16T13:02:21.1074674Z   resolution-strategy: highest
+2026-12-16T13:02:21.1074912Z ##[endgroup]
+2026-12-16T13:02:21.2468874Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-16T13:02:21.3650847Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.0/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-16T13:02:21.5842097Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/38bee88b-0fb3-4e75-a802-8dc54e0b4be5 -f /home/runner/work/_temp/a19108ce-0a0b-4e46-9bda-6ee9bb5542b1
+2026-12-16T13:02:21.8859880Z Added /home/runner/.local/bin to the path
+2026-12-16T13:02:21.8862991Z Added /opt/hostedtoolcache/uv-1468ebd5a5541121837c5a2817b9972ba6090fa6caa3d142620850a47fb75154/0.13.0/x86_64 to the path
+2026-12-16T13:02:21.8864031Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-16T13:02:21.8864473Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-16T13:02:21.8864877Z Set UV_PYTHON to 3.12
+2026-12-16T13:02:21.8885187Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-16T13:02:21.8885517Z Successfully installed uv version 0.13.0
+2026-12-16T13:02:21.8885918Z Searching files using cache dependency glob: /home/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-16T13:02:21.8908410Z /home/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-16T13:02:21.8922388Z Found 1 files to hash.
+2026-12-16T13:02:21.8976423Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.12-a6668f7adc46e652b75e7fc117b4793e07592433984456fb3350b56c8f414389
+2026-12-16T13:02:22.0442623Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.12-a6668f7adc46e652b75e7fc117b4793e07592433984456fb3350b56c8f414389
+2026-12-16T13:02:22.9607984Z Received 12986474 of 12986474 (100.0%), 17.4 MBs/sec
+2026-12-16T13:02:22.9608616Z Cache Size: ~12 MB (12986474 B)
+2026-12-16T13:02:22.9706002Z [command]/usr/bin/tar -xf /home/runner/work/_temp/50debdec-f07e-4026-aa2c-39b2e625868c/cache.tzst -P -C /home/runner/work/git-harness/git-harness --use-compress-program unzstd
+2026-12-16T13:02:23.0539592Z Cache restored successfully
+2026-12-16T13:02:23.0548736Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.12-a6668f7adc46e652b75e7fc117b4793e07592433984456fb3350b56c8f414389

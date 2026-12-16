@@ -1,0 +1,129 @@
+[
+  {
+    "argv": [
+      "uv",
+      "venv",
+      "--python",
+      "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Using CPython 3.13.0 interpreter at: /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python\nCreating virtual environment at: /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv\nActivate with: source /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/bin/activate\n"
+  },
+  {
+    "argv": [
+      "uv",
+      "pip",
+      "install",
+      "--python",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/bin/python",
+      "--index-url",
+      "https://pypi.org/simple",
+      "git-harness==1.0.4"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Using Python 3.13.0 environment at: /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv\nResolved 7 packages in 2.79s\nPrepared 7 packages in 822ms\nInstalled 7 packages in 13ms\n + croniter==8.0.0\n + git-harness==1.0.4\n + psutil==7.2.2\n + python-dateutil==4.0.0\n + tzdata==2026.6\n + unique-namer==1.6.2\n + watchdog==7.1.1\n"
+  },
+  {
+    "argv": [
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/bin/python",
+      "-I",
+      "-B",
+      "-c",
+      "import pathlib,git_harness;print(pathlib.Path(git_harness.__file__).parent)"
+    ],
+    "exit_code": 0,
+    "stdout": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/lib/python3.13/site-packages/git_harness\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/bin/git-harness",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "git-harness 1.0.4\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/bin/git-harness",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: git-harness [-h] [--version]\n                   {config,prime,init,check,run,stop,sync,message,watcher,timer} ...\n\npositional arguments:\n  {config,prime,init,check,run,stop,sync,message,watcher,timer}\n    config              Plan and install local integration configuration.\n    prime               Print concise session usage.\n    init                Register a verified native session.\n    check               Inspect session availability without inference.\n    run                 Plan, start or resume a target harness.\n    stop                Stop owned triggers; preserve the harness and history.\n    sync                Checkpoint portable history or prepare a native\n                        session.\n    message             Submit text to the current harness.\n    watcher             Monitor filesystem changes and notify a target.\n    timer               Send scheduled notifications to a target.\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/bin/git-harness",
+      "config",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: git-harness config [-h] [--verbose | --quiet] [--config-dir CONFIG_DIR]\n                          [--harness {codex,claude,opencode,pi,antigravity}]\n                          [--dry-run]\n\nPlan and install local integration configuration.\n\noptions:\n  -h, --help            show this help message and exit\n  --verbose, -v         show detailed diagnostics (default: False)\n  --quiet, -q           suppress routine output (default: False)\n  --config-dir CONFIG_DIR\n                        integration directory; AGENTS.md uses the launch\n                        directory (default: .)\n  --harness {codex,claude,opencode,pi,antigravity}\n                        select a harness; repeatable, all supported by default\n                        (default: ('codex', 'claude', 'opencode', 'pi',\n                        'antigravity'))\n  --dry-run             show changes without writing (default: False)\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/bin/git-harness",
+      "run",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: git-harness run [-h] [--verbose | --quiet] [--target TARGET]\n                       [--timeout TIMEOUT]\n                       [--harness {codex,claude,opencode,pi,antigravity}]\n                       [--print]\n\nPlan, start or resume a target harness.\n\noptions:\n  -h, --help            show this help message and exit\n  --verbose, -v         show detailed diagnostics (default: False)\n  --quiet, -q           suppress routine output (default: False)\n  --target TARGET       registration file or target directory (default: .)\n  --timeout TIMEOUT     bounded operation budget (default: 15s)\n  --harness {codex,claude,opencode,pi,antigravity}\n                        saved harness if omitted; required for a new target\n                        (default: None)\n  --print               print the launch plan without writing or launching\n                        (default: False)\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/bin/git-harness",
+      "message",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: git-harness message [-h] [--verbose | --quiet] [--target TARGET]\n                           [--timeout TIMEOUT] [--from SENDER]\n                           [message]\n\nSubmit text to the current harness.\n\npositional arguments:\n  message            message text; read stdin if absent (default: None)\n\noptions:\n  -h, --help         show this help message and exit\n  --verbose, -v      show detailed diagnostics (default: False)\n  --quiet, -q        suppress routine output (default: False)\n  --target TARGET    registration file or target directory (default: .)\n  --timeout TIMEOUT  bounded operation budget (default: 15s)\n  --from SENDER      registered sender path for reply routing; absent by\n                     default (default: None)\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/bin/git-harness",
+      "watcher",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: git-harness watcher [-h] [--verbose | --quiet] [--target TARGET]\n                           [--timeout TIMEOUT] --path PATH [--ignore IGNORE]\n                           [--events EVENTS] [--debounce DEBOUNCE]\n                           [--max-wait MAX_WAIT] [--name NAME] [--background]\n                           [--log-file LOG_FILE]\n                           [--check-interval CHECK_INTERVAL]\n                           [--unavailable-timeout UNAVAILABLE_TIMEOUT]\n                           [--message MESSAGE]\n\nMonitor filesystem changes and notify a target.\n\noptions:\n  -h, --help            show this help message and exit\n  --verbose, -v         show detailed diagnostics (default: False)\n  --quiet, -q           suppress routine output (default: False)\n  --target TARGET       registration file or target directory (default: .)\n  --timeout TIMEOUT     bounded operation budget (default: 15s)\n  --path PATH           path/glob to monitor; repeatable, no default (default:\n                        None)\n  --ignore IGNORE       excluded glob; repeatable (default: [])\n  --events EVENTS       comma-separated event types (default: ('created',\n                        'modified', 'deleted', 'moved'))\n  --debounce DEBOUNCE   delay after last change (default: 10s)\n  --max-wait MAX_WAIT   maximum delay after first change (default: 60s)\n  --name NAME           optional display name; absent from record if omitted\n                        (default: None)\n  --background, -b      detach after worker initialization; foreground by\n                        default (default: False)\n  --log-file LOG_FILE   append a persistent log; none by default (default:\n                        None)\n  --check-interval CHECK_INTERVAL\n                        availability polling interval (default: 30s)\n  --unavailable-timeout UNAVAILABLE_TIMEOUT\n                        confirmed-offline budget; 0 immediately, never\n                        indefinitely (default: 10m)\n  --message MESSAGE     optional text included in the event; omitted by\n                        default (default: None)\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/bin/git-harness",
+      "timer",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: git-harness timer [-h] [--verbose | --quiet] [--target TARGET]\n                         [--timeout TIMEOUT] (--cron CRON | --every EVERY)\n                         [--timezone TIMEZONE] [--name NAME] [--background]\n                         [--log-file LOG_FILE]\n                         [--check-interval CHECK_INTERVAL]\n                         [--unavailable-timeout UNAVAILABLE_TIMEOUT]\n                         [--message MESSAGE]\n\nSend scheduled notifications to a target.\n\noptions:\n  -h, --help            show this help message and exit\n  --verbose, -v         show detailed diagnostics (default: False)\n  --quiet, -q           suppress routine output (default: False)\n  --target TARGET       registration file or target directory (default: .)\n  --timeout TIMEOUT     bounded operation budget (default: 15s)\n  --cron CRON           five-field cron expression; exactly one schedule is\n                        required (default: None)\n  --every EVERY         positive interval; first tick after one interval\n                        (default: None)\n  --timezone TIMEZONE   IANA zone; system local for cron if omitted, ignored\n                        for intervals (default: None)\n  --name NAME           optional display name; absent from record if omitted\n                        (default: None)\n  --background, -b      detach after worker initialization; foreground by\n                        default (default: False)\n  --log-file LOG_FILE   append a persistent log; none by default (default:\n                        None)\n  --check-interval CHECK_INTERVAL\n                        availability polling interval (default: 30s)\n  --unavailable-timeout UNAVAILABLE_TIMEOUT\n                        confirmed-offline budget; 0 immediately, never\n                        indefinitely (default: 10m)\n  --message MESSAGE     optional text included in the event; omitted by\n                        default (default: None)\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/bin/git-harness",
+      "stop",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: git-harness stop [-h] [--verbose | --quiet] [--target TARGET]\n                        [--timeout TIMEOUT] [--gc] [--agent-id AGENT_ID]\n                        [--session SESSION] [--watcher WATCHER]\n                        [--timer TIMER]\n\nStop owned triggers; preserve the harness and history.\n\noptions:\n  -h, --help           show this help message and exit\n  --verbose, -v        show detailed diagnostics (default: False)\n  --quiet, -q          suppress routine output (default: False)\n  --target TARGET      registration file or target directory (default: .)\n  --timeout TIMEOUT    bounded operation budget (default: 5s)\n  --gc                 collect orphan watchers/timers across targets; --target\n                       restricts scope (default: False)\n  --agent-id AGENT_ID  expected owner label; no filter by default (default:\n                       None)\n  --session SESSION    expected native ID; no filter by default (default:\n                       None)\n  --watcher WATCHER    watcher ID or exact name; all owned triggers if neither\n                       selector is set (default: None)\n  --timer TIMER        timer ID or exact name; all owned triggers if neither\n                       selector is set (default: None)\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-release-1.0.4-onkl079x/venv/bin/git-harness",
+      "sync",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: git-harness sync [-h] [--verbose | --quiet] [--target TARGET]\n                        [--timeout TIMEOUT]\n                        [--harness {codex,claude,opencode,pi,antigravity}]\n                        [--session SESSION] [--dry-run] [--json]\n\nCheckpoint portable history or prepare a native session.\n\noptions:\n  -h, --help            show this help message and exit\n  --verbose, -v         show detailed diagnostics (default: False)\n  --quiet, -q           suppress routine output (default: False)\n  --target TARGET       registration file or target directory (default: .)\n  --timeout TIMEOUT     bounded operation budget (default: 15s)\n  --harness {codex,claude,opencode,pi,antigravity}\n                        current or most recently used harness if omitted\n                        (default: None)\n  --session SESSION     saved native ID for the applicable harness if omitted\n                        (default: None)\n  --dry-run             show changes without writing (default: False)\n  --json                print machine-readable results (default: False)\n",
+    "stderr": ""
+  }
+]

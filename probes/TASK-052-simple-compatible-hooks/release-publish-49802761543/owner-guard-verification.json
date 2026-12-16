@@ -1,0 +1,5 @@
+{
+  "readonly_snapshots_existing_verify_owner_guards": "PASS",
+  "actual_tag_release_identity_output": "PASS; code returned after tag-only guard and unused-version checks",
+  "no_owner_policy_change": true
+}

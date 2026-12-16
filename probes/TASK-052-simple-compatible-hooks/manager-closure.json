@@ -10,5 +10,18 @@
     "specs/current/git-harness/FEATURE-011.md": "4164c2e1ecf4521dbd3e2440033577c7227c327b5510d0a983f55afc87dc3ff7",
     "specs/current/git-harness/scenarios/FEATURE-006-compatible-hooks.feature": "99a798066d53a15b035938afe03e96cd144ebf37e51dfa333fc49e952c23b04e"
   },
-  "norms_existing": 0
+  "norms_existing": 0,
+  "release_commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+  "exact_release_ci": 49789661465,
+  "release_review_request": "Same reviewer owns one standard watch and exact commit/source/artifact reconciliation; verify metadata-only change preserves canonical58290 and applied exact approved contracts/closed task. Existing conditional owner publication authorization remains. Required Release gates are not waived. No automatic CI retry, source edits or owner configuration changes.",
+  "exact_release_ci_verified": "PASS; reviewer ASSESSMENT49789661465;13jobs/12ZIP/22reports, second same-code successful run",
+  "manual_release_build_run": 49801436932,
+  "manual_release_review": "Reviewer sole watch identity/build with publish skipped; verify exactdeec CI identity/environment/publisher-policy checks,29 distribution checks and original wheel/sdist against accepted candidate hashes and safe metadata/runtime. No tag/publication by reviewer. Owner conditional publication approval remains.",
+  "manual_release_build_verified": "PASS;29 distribution checks/identity+build success,publish skipped; both archives byte-equal accepted pair",
+  "release_tag": "v1.0.4",
+  "tag_commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+  "tag_publish_run": 49802761543,
+  "publication_review_request": "Same reviewer sole watch actual tag identity/build/publish; download original run artifacts, compare exact accepted bytes, inspect actual PyPI1.0.4 project/files/provenance against tag/commit/run and subjects. No claim independent cryptographic trust-chain/transparency validation absent tooling/evidence. Manager verifies isolated clean install using PyPI bytes afterward; no owner tool/profile/config change.",
+  "publication_verified": "PASS: Release49802761543 identity/build/publish successful; PyPI1.0.4 original wheel/sdist byte-equal accepted pair; provenance metadata tag/commit/run/subjects verified (no independent cryptographic-chain claim)",
+  "isolated_install_verified": "PASS: normal PyPI declared-dependency install,112 runtime files exact,9 CLI version/help smoke commands pass; no Native/owner changes; temporary environment removed. Initial manager --no-deps invocation mistake preserved separately."
 }

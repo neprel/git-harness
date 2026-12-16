@@ -1,0 +1,21 @@
+﻿2026-12-16T13:02:59.5047243Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-12-16T13:02:59.5049432Z with:
+2026-12-16T13:02:59.5050647Z   name: distributions-deec1e38df799989c770ddeb9c2dd48b64fd691f
+2026-12-16T13:02:59.5052157Z   path: dist
+2026-12-16T13:02:59.5053143Z   merge-multiple: false
+2026-12-16T13:02:59.5054229Z   repository: neprel/git-harness
+2026-12-16T13:02:59.5055343Z   run-id: 49802761543
+2026-12-16T13:02:59.5056352Z   skip-decompress: false
+2026-12-16T13:02:59.5057652Z   digest-mismatch: error
+2026-12-16T13:02:59.5058927Z ##[endgroup]
+2026-12-16T13:02:59.8162883Z Downloading single artifact
+2026-12-16T13:03:00.1209169Z Preparing to download the following artifacts:
+2026-12-16T13:03:00.1212638Z - distributions-deec1e38df799989c770ddeb9c2dd48b64fd691f (ID: 17003385322, Size: 653938, Expected Digest: sha256:f922eda862716b731b04e49d30d26754e5f69b6d26acc4927712086616436ab4)
+2026-12-16T13:03:00.7325598Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/a59a1c7e-5e1f-889c-9553-05c54d09d75b/workflow-job-run-93a53f40-9b05-57e0-97d1-a814dbbcf8f6/artifacts/f86c62415d0b50f87006215c01ffb28baa8f804b0ebe15bfbb282ed92458f314.zip
+2026-12-16T13:03:00.7330959Z Starting download of artifact to: /home/runner/work/git-harness/git-harness/dist
+2026-12-16T13:03:01.0309532Z (node:2203) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-16T13:03:01.0311672Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T13:03:01.3318975Z SHA256 digest of downloaded artifact is f922eda862716b731b04e49d30d26754e5f69b6d26acc4927712086616436ab4
+2026-12-16T13:03:01.3321574Z Artifact download completed successfully.
+2026-12-16T13:03:01.3323394Z Total of 1 artifact(s) downloaded
+2026-12-16T13:03:01.3324518Z Download artifact has finished successfully

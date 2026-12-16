@@ -1,0 +1,34 @@
+﻿2026-12-16T13:02:14.6750427Z Current runner version: '2.338.2'
+2026-12-16T13:02:14.6772670Z ##[group]Runner Image Provisioner
+2026-12-16T13:02:14.6773406Z Hosted Compute Agent
+2026-12-16T13:02:14.6773963Z Version: 20261111.635
+2026-12-16T13:02:14.6774487Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T13:02:14.6775086Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T13:02:14.6775838Z Worker ID: {dc8fc106-91a1-4609-bcd2-364a1a5e2e00}
+2026-12-16T13:02:14.6776420Z Region: centralus
+2026-12-16T13:02:14.6776909Z Cloud: Azure
+2026-12-16T13:02:14.6777372Z ##[endgroup]
+2026-12-16T13:02:14.6778840Z ##[group]Operating System
+2026-12-16T13:02:14.6779516Z Ubuntu
+2026-12-16T13:02:14.6779960Z 26.04.1
+2026-12-16T13:02:14.6780420Z LTS
+2026-12-16T13:02:14.6780857Z ##[endgroup]
+2026-12-16T13:02:14.6781317Z ##[group]Runner Image
+2026-12-16T13:02:14.6781875Z Image: ubuntu-26.04
+2026-12-16T13:02:14.6782350Z Version: 20261129.15.1
+2026-12-16T13:02:14.6783189Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T13:02:14.6784705Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T13:02:14.6785517Z ##[endgroup]
+2026-12-16T13:02:14.6786467Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T13:02:14.6788812Z Contents: read
+2026-12-16T13:02:14.6789332Z Metadata: read
+2026-12-16T13:02:14.6789920Z ##[endgroup]
+2026-12-16T13:02:14.6791709Z Secret source: Actions
+2026-12-16T13:02:14.6792450Z Cache mode: write
+2026-12-16T13:02:14.6793107Z Prepare workflow directory
+2026-12-16T13:02:14.7124329Z Prepare all required actions
+2026-12-16T13:02:14.7180140Z Getting action download info
+2026-12-16T13:02:15.1077786Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-16T13:02:15.3284229Z Download action repository 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d' (SHA:1db35dd8eee11c5894872e0b383ae6c406cf738d)
+2026-12-16T13:02:15.8023612Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-16T13:02:15.9916275Z Complete job name: build

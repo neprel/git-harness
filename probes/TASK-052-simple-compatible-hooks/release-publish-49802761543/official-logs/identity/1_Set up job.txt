@@ -1,0 +1,33 @@
+﻿2026-12-16T13:01:56.1263804Z Current runner version: '2.338.2'
+2026-12-16T13:01:56.1285698Z ##[group]Runner Image Provisioner
+2026-12-16T13:01:56.1286497Z Hosted Compute Agent
+2026-12-16T13:01:56.1287014Z Version: 20261111.635
+2026-12-16T13:01:56.1287607Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T13:01:56.1288205Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T13:01:56.1288760Z Worker ID: {5847c254-43ac-42e1-82dc-19ec598b87c4}
+2026-12-16T13:01:56.1289398Z Region: centralus
+2026-12-16T13:01:56.1289951Z Cloud: Azure
+2026-12-16T13:01:56.1290775Z ##[endgroup]
+2026-12-16T13:01:56.1292126Z ##[group]Operating System
+2026-12-16T13:01:56.1292651Z Ubuntu
+2026-12-16T13:01:56.1293162Z 26.04.1
+2026-12-16T13:01:56.1293654Z LTS
+2026-12-16T13:01:56.1294104Z ##[endgroup]
+2026-12-16T13:01:56.1294726Z ##[group]Runner Image
+2026-12-16T13:01:56.1295220Z Image: ubuntu-26.04
+2026-12-16T13:01:56.1295724Z Version: 20261129.15.1
+2026-12-16T13:01:56.1296582Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T13:01:56.1298103Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T13:01:56.1298895Z ##[endgroup]
+2026-12-16T13:01:56.1300199Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T13:01:56.1302539Z Contents: read
+2026-12-16T13:01:56.1303397Z Metadata: read
+2026-12-16T13:01:56.1304058Z ##[endgroup]
+2026-12-16T13:01:56.1306294Z Secret source: Actions
+2026-12-16T13:01:56.1307513Z Cache mode: write
+2026-12-16T13:01:56.1308355Z Prepare workflow directory
+2026-12-16T13:01:56.1773528Z Prepare all required actions
+2026-12-16T13:01:56.1846944Z Getting action download info
+2026-12-16T13:01:56.5084012Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-16T13:01:56.6129375Z Download action repository 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d' (SHA:1db35dd8eee11c5894872e0b383ae6c406cf738d)
+2026-12-16T13:01:57.2169731Z Complete job name: identity

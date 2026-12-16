@@ -1,0 +1,13 @@
+# TASK-052 tag publication review
+
+reviewer/1: TAG RELEASE AND ACTUAL PYPI FILE PROVENANCE METADATA PASS. Release49802761543 attempt1 at deec1e38df799989c770ddeb9c2dd48b64fd691f completed with identity/build/publish all SUCCESS. Lightweight tagv1.0.4 binds that exact commit. Original watcher92636 completed0 and was collected without recovery or duplicate watch.
+
+Actual identity output (official-logs/2_identity.txt:290) binds exact latest CI49789661465 attempt1/version1.0.4/mode tag-release. Existing tag-only owner safeguards and unused-PyPI-version check therefore executed before success. Read-only branch/environment/tag-policy snapshots also pass the unchanged verify_owner_guards function. No policy changes. Actual build output (official-logs/1_build.txt:285) reports29 checks PASS. Publish log records digital attestations and successful PyPI project URL at line254.
+
+Original artifact17003385322 distribution ZIP and official log ZIP are preserved; every extracted byte verified. Both tag-build archives, accepted local pair, manual-build pair and actual downloaded PyPI files are byte-identical: wheel326792 bytes SHA894bd8e80231499b9c330dbad151d3f12d61f469675e6eca5877cf0ae7c832ab; sdist337782 bytes SHA024544fb5344e3918abe123df64eeb0017ffac746cff0158b7dd214cc2e0f585. Both112 runtime/resources and17 sdist auxiliary files source-exact. PyPI project1.0.4 exposes exactly those two files, neither yanked.
+
+Each original PyPI integrity provenance bundle identifies GitHub/neprel/git-harness/release.yml/environment pypi. Decoded in-toto statement binds correct filename and SHA256. Certificate SAN identifies exact workflow at refs/tags/v1.0.4; DER metadata includes exact deec commit and Release49802761543 attempt1 URL. Signatures and transparency entries are present. Independent signature/certificate-chain/Merkle/transparency proof validation was NOT performed; no such trust claim is made.
+
+All440 source HEAD/disk hashes remain canonical58290b4e, works/workflows unchanged from accepted85c.178 indexed prior entries,74 dist files, root LICENSE and empty index preserved. Reviewer initial annotated-tag assumption was corrected from original ref metadata: tag is lightweight at exact commit, with no product defect. Original evidence retained. No tests/Native/build/source/tag/publication/account actions by reviewer.
+
+[Verification](verification.json), [actual PyPI bytes and provenance](pypi-file-provenance-verification.json), [owner guards](owner-guard-verification.json). Manager isolated PyPI installation remains a separate final gate; reviewer has not installed or upgraded owner tools. Earlier cancelled/diagnostic and individual-callback qualifications remain unchanged. No task transition.

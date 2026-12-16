@@ -1,0 +1,14 @@
+[
+  {
+    "name": "identity",
+    "annotations": []
+  },
+  {
+    "name": "build",
+    "annotations": []
+  },
+  {
+    "name": "publish",
+    "annotations": []
+  }
+]

@@ -1,0 +1,39 @@
+﻿2026-12-16T12:55:12.5660645Z ##[group]Run uv sync --locked --dev
+2026-12-16T12:55:12.5661217Z [36;1muv sync --locked --dev[0m
+2026-12-16T12:55:12.5661528Z [36;1muv build[0m
+2026-12-16T12:55:12.5661833Z [36;1muv run --locked python scripts/verify_distribution.py[0m
+2026-12-16T12:55:12.5687015Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T12:55:12.5687493Z env:
+2026-12-16T12:55:12.5687785Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-16T12:55:12.5688118Z   UV_PYTHON: 3.12
+2026-12-16T12:55:12.5688384Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-16T12:55:12.5688714Z ##[endgroup]
+2026-12-16T12:55:12.7116578Z Downloading cpython-3.12.15-linux-x86_64-gnu (download) (32.7MiB)
+2026-12-16T12:55:13.1178395Z  Downloaded cpython-3.12.15-linux-x86_64-gnu (download)
+2026-12-16T12:55:13.2255333Z Using CPython 3.12.15
+2026-12-16T12:55:13.2255921Z Creating virtual environment at: .venv
+2026-12-16T12:55:13.2270076Z Resolved 16 packages in 0.56ms
+2026-12-16T12:55:13.2281040Z    Building git-harness @ file:///home/runner/work/git-harness/git-harness/works
+2026-12-16T12:55:13.6438402Z       Built git-harness @ file:///home/runner/work/git-harness/git-harness/works
+2026-12-16T12:55:13.6450618Z Prepared 1 package in 417ms
+2026-12-16T12:55:13.6520135Z Installed 15 packages in 6ms
+2026-12-16T12:55:13.6520700Z  + coverage==7.17.5
+2026-12-16T12:55:13.6521016Z  + croniter==7.0.0
+2026-12-16T12:55:13.6521378Z  + git-harness==1.0.4 (from file:///home/runner/work/git-harness/git-harness/works)
+2026-12-16T12:55:13.6521760Z  + iniconfig==2.3.1
+2026-12-16T12:55:13.6522003Z  + packaging==26.4
+2026-12-16T12:55:13.6522259Z  + pluggy==1.7.0
+2026-12-16T12:55:13.6522477Z  + psutil==7.2.2
+2026-12-16T12:55:13.6522687Z  + pygments==2.21.0
+2026-12-16T12:55:13.6522940Z  + pytest==9.2.0
+2026-12-16T12:55:13.6523193Z  + pytest-cov==7.1.0
+2026-12-16T12:55:13.6523441Z  + python-dateutil==4.0.0
+2026-12-16T12:55:13.6523680Z  + ruff==0.17.6
+2026-12-16T12:55:13.6523889Z  + tzdata==2026.6
+2026-12-16T12:55:13.6528292Z  + unique-namer==1.6.2
+2026-12-16T12:55:13.6528599Z  + watchdog==7.1.1
+2026-12-16T12:55:13.6943813Z Building source distribution...
+2026-12-16T12:55:14.0511497Z Building wheel from source distribution...
+2026-12-16T12:55:14.2916269Z Successfully built dist/git_harness-1.0.4.tar.gz
+2026-12-16T12:55:14.2916888Z Successfully built dist/git_harness-1.0.4-py3-none-any.whl
+2026-12-16T12:55:36.1815108Z {"artifacts": ["git_harness-1.0.4-py3-none-any.whl", "git_harness-1.0.4.tar.gz"], "checks": 29, "result": "passed"}

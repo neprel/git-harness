@@ -1,0 +1,35 @@
+﻿2026-12-16T12:54:54.4277797Z ##[group]Run uv sync --locked --dev
+2026-12-16T12:54:54.4278132Z [36;1muv sync --locked --dev[0m
+2026-12-16T12:54:54.4278429Z [36;1muv run --locked python scripts/verify_release.py[0m
+2026-12-16T12:54:54.4315474Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T12:54:54.4315775Z env:
+2026-12-16T12:54:54.4315962Z   DEFAULT_BRANCH: main
+2026-12-16T12:54:54.4316228Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-16T12:54:54.4316510Z   UV_PYTHON: 3.12
+2026-12-16T12:54:54.4316718Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-16T12:54:54.4316976Z ##[endgroup]
+2026-12-16T12:54:54.5803797Z Downloading cpython-3.12.15-linux-x86_64-gnu (download) (32.7MiB)
+2026-12-16T12:54:55.3043081Z  Downloaded cpython-3.12.15-linux-x86_64-gnu (download)
+2026-12-16T12:54:55.4160188Z Using CPython 3.12.15
+2026-12-16T12:54:55.4160627Z Creating virtual environment at: .venv
+2026-12-16T12:54:55.4177561Z Resolved 16 packages in 0.60ms
+2026-12-16T12:54:55.4190129Z    Building git-harness @ file:///home/runner/work/git-harness/git-harness/works
+2026-12-16T12:54:55.9415425Z       Built git-harness @ file:///home/runner/work/git-harness/git-harness/works
+2026-12-16T12:54:55.9428548Z Prepared 1 package in 524ms
+2026-12-16T12:54:55.9546826Z Installed 15 packages in 11ms
+2026-12-16T12:54:55.9547215Z  + coverage==7.17.5
+2026-12-16T12:54:55.9547503Z  + croniter==7.0.0
+2026-12-16T12:54:55.9547956Z  + git-harness==1.0.4 (from file:///home/runner/work/git-harness/git-harness/works)
+2026-12-16T12:54:55.9548456Z  + iniconfig==2.3.1
+2026-12-16T12:54:55.9548737Z  + packaging==26.4
+2026-12-16T12:54:55.9549004Z  + pluggy==1.7.0
+2026-12-16T12:54:55.9549262Z  + psutil==7.2.2
+2026-12-16T12:54:55.9549518Z  + pygments==2.21.0
+2026-12-16T12:54:55.9549830Z  + pytest==9.2.0
+2026-12-16T12:54:55.9550097Z  + pytest-cov==7.1.0
+2026-12-16T12:54:55.9550394Z  + python-dateutil==4.0.0
+2026-12-16T12:54:55.9550702Z  + ruff==0.17.6
+2026-12-16T12:54:55.9551021Z  + tzdata==2026.6
+2026-12-16T12:54:55.9551362Z  + unique-namer==1.6.2
+2026-12-16T12:54:55.9551687Z  + watchdog==7.1.1
+2026-12-16T12:54:57.8528427Z {"ci_run_id": 49789661465, "ci_run_attempt": 1, "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f", "version": "1.0.4", "mode": "build-only"}

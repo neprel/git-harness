@@ -1,0 +1,28 @@
+﻿2026-12-16T12:55:36.2011182Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-16T12:55:36.2011604Z with:
+2026-12-16T12:55:36.2011928Z   name: distributions-deec1e38df799989c770ddeb9c2dd48b64fd691f
+2026-12-16T12:55:36.2012303Z   path: works/dist/*.whl
+works/dist/*.tar.gz
+2026-12-16T12:55:36.2012601Z   if-no-files-found: error
+2026-12-16T12:55:36.2012901Z   retention-days: 14
+2026-12-16T12:55:36.2013133Z   compression-level: 6
+2026-12-16T12:55:36.2013394Z   overwrite: false
+2026-12-16T12:55:36.2013650Z   include-hidden-files: false
+2026-12-16T12:55:36.2013939Z   archive: true
+2026-12-16T12:55:36.2014153Z env:
+2026-12-16T12:55:36.2014414Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-16T12:55:36.2014770Z   UV_PYTHON: 3.12
+2026-12-16T12:55:36.2015240Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-16T12:55:36.2015597Z ##[endgroup]
+2026-12-16T12:55:36.3126180Z With the provided path, there will be 2 files uploaded
+2026-12-16T12:55:36.3127194Z Artifact name is valid!
+2026-12-16T12:55:36.3127803Z Root directory input is valid!
+2026-12-16T12:55:36.6503094Z Uploading artifact: distributions-deec1e38df799989c770ddeb9c2dd48b64fd691f.zip
+2026-12-16T12:55:36.6529487Z Beginning upload of artifact content to blob storage
+2026-12-16T12:55:36.7417999Z Uploaded bytes 653938
+2026-12-16T12:55:36.7576548Z Finished uploading artifact content to blob storage!
+2026-12-16T12:55:36.7577374Z SHA256 digest of uploaded artifact is f285ad48fabdb9938baf3cbbcbe9f43d24fdbd611f1cde6014430999c0d10673
+2026-12-16T12:55:36.7577934Z Finalizing artifact upload
+2026-12-16T12:55:37.1306117Z Artifact distributions-deec1e38df799989c770ddeb9c2dd48b64fd691f successfully finalized. Artifact ID 17001073628
+2026-12-16T12:55:37.1307305Z Artifact distributions-deec1e38df799989c770ddeb9c2dd48b64fd691f has been successfully uploaded! Final size is 653938 bytes. Artifact ID is 17001073628
+2026-12-16T12:55:37.1309004Z Artifact download URL: https://github.com/neprel/git-harness/actions/runs/49801436932/artifacts/17001073628

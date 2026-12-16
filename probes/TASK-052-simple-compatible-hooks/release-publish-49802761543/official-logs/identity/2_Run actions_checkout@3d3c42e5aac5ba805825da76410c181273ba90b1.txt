@@ -1,0 +1,178 @@
+﻿2026-12-16T13:01:57.2813821Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-16T13:01:57.2814683Z with:
+2026-12-16T13:01:57.2815053Z   persist-credentials: false
+2026-12-16T13:01:57.2815480Z   fetch-depth: 0
+2026-12-16T13:01:57.2815859Z   repository: neprel/git-harness
+2026-12-16T13:01:57.2819009Z   token: ***
+2026-12-16T13:01:57.2819379Z   ssh-strict: true
+2026-12-16T13:01:57.2819736Z   ssh-user: git
+2026-12-16T13:01:57.2820076Z   clean: true
+2026-12-16T13:01:57.2820444Z   sparse-checkout-cone-mode: true
+2026-12-16T13:01:57.2821013Z   fetch-tags: false
+2026-12-16T13:01:57.2821377Z   show-progress: true
+2026-12-16T13:01:57.2821757Z   lfs: false
+2026-12-16T13:01:57.2822090Z   submodules: false
+2026-12-16T13:01:57.2822454Z   set-safe-directory: true
+2026-12-16T13:01:57.2822864Z   allow-unsafe-pr-checkout: false
+2026-12-16T13:01:57.2823445Z env:
+2026-12-16T13:01:57.2823789Z   DEFAULT_BRANCH: main
+2026-12-16T13:01:57.2824165Z ##[endgroup]
+2026-12-16T13:01:57.5416485Z Syncing repository: neprel/git-harness
+2026-12-16T13:01:57.5418629Z ##[group]Getting Git version info
+2026-12-16T13:01:57.5419514Z Working directory is '/home/runner/work/git-harness/git-harness'
+2026-12-16T13:01:57.5420985Z [command]/usr/bin/git version
+2026-12-16T13:01:57.5454814Z git version 2.56.1
+2026-12-16T13:01:57.5475509Z ##[endgroup]
+2026-12-16T13:01:57.5491886Z Temporarily overriding HOME='/home/runner/work/_temp/8e056133-a072-4003-b4a3-67cdc88862df' before making global git config changes
+2026-12-16T13:01:57.5497017Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T13:01:57.5499493Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/git-harness/git-harness
+2026-12-16T13:01:57.5553112Z Deleting the contents of '/home/runner/work/git-harness/git-harness'
+2026-12-16T13:01:57.5555877Z ##[group]Determining repository object format
+2026-12-16T13:01:57.5558056Z ##[endgroup]
+2026-12-16T13:01:57.5559983Z ##[group]Initializing the repository
+2026-12-16T13:01:57.5562294Z [command]/usr/bin/git init /home/runner/work/git-harness/git-harness
+2026-12-16T13:01:57.5677606Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T13:01:57.5681501Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T13:01:57.5684382Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T13:01:57.5686782Z hint: call:
+2026-12-16T13:01:57.5688297Z hint:
+2026-12-16T13:01:57.5690662Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T13:01:57.5693504Z hint:
+2026-12-16T13:01:57.5695304Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T13:01:57.5698166Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T13:01:57.5701702Z hint:
+2026-12-16T13:01:57.5704002Z hint: 	git branch -m <name>
+2026-12-16T13:01:57.5705819Z hint:
+2026-12-16T13:01:57.5708220Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T13:01:57.5712498Z Initialized empty Git repository in /home/runner/work/git-harness/git-harness/.git/
+2026-12-16T13:01:57.5719994Z [command]/usr/bin/git remote add origin https://github.com/neprel/git-harness
+2026-12-16T13:01:57.5860185Z ##[endgroup]
+2026-12-16T13:01:57.5863642Z ##[group]Disabling automatic garbage collection
+2026-12-16T13:01:57.5866237Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T13:01:57.5964992Z ##[endgroup]
+2026-12-16T13:01:57.5970821Z ##[group]Setting up auth
+2026-12-16T13:01:57.5974036Z Removing SSH command configuration
+2026-12-16T13:01:57.5988852Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T13:01:57.6099402Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T13:01:57.6517543Z Removing HTTP extra header
+2026-12-16T13:01:57.6526530Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T13:01:57.6562436Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T13:01:57.6913941Z Removing includeIf entries pointing to credentials config files
+2026-12-16T13:01:57.6924060Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T13:01:57.6973113Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T13:01:57.7217867Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9530d2f5-59fd-4921-9c0b-eeb7da24acad.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T13:01:57.7255829Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/git-harness/git-harness/.git.path /home/runner/work/_temp/git-credentials-9530d2f5-59fd-4921-9c0b-eeb7da24acad.config
+2026-12-16T13:01:57.7287746Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9530d2f5-59fd-4921-9c0b-eeb7da24acad.config
+2026-12-16T13:01:57.7322249Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9530d2f5-59fd-4921-9c0b-eeb7da24acad.config
+2026-12-16T13:01:57.7353852Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9530d2f5-59fd-4921-9c0b-eeb7da24acad.config
+2026-12-16T13:01:57.7382729Z ##[endgroup]
+2026-12-16T13:01:57.7384765Z ##[group]Fetching the repository
+2026-12-16T13:01:57.7389781Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-16T13:02:00.9163988Z From https://github.com/neprel/git-harness
+2026-12-16T13:02:00.9165144Z  * [new branch]        main       -> origin/main
+2026-12-16T13:02:00.9165927Z  * [new tag]           v1.0.0     -> v1.0.0
+2026-12-16T13:02:00.9166770Z  * [new tag]           v1.0.1     -> v1.0.1
+2026-12-16T13:02:00.9167256Z  * [new tag]           v1.0.2     -> v1.0.2
+2026-12-16T13:02:00.9167647Z  * [new tag]           v1.0.3     -> v1.0.3
+2026-12-16T13:02:00.9168080Z  * [new tag]           v1.0.4     -> v1.0.4
+2026-12-16T13:02:00.9172747Z [command]/usr/bin/git tag --list v1.0.4
+2026-12-16T13:02:00.9201677Z v1.0.4
+2026-12-16T13:02:00.9208611Z [command]/usr/bin/git rev-parse refs/tags/v1.0.4^{commit}
+2026-12-16T13:02:00.9231984Z deec1e38df799989c770ddeb9c2dd48b64fd691f
+2026-12-16T13:02:00.9235742Z ##[endgroup]
+2026-12-16T13:02:00.9236173Z ##[group]Determining the checkout info
+2026-12-16T13:02:00.9236678Z ##[endgroup]
+2026-12-16T13:02:00.9239865Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T13:02:00.9285243Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T13:02:00.9311776Z ##[group]Checking out the ref
+2026-12-16T13:02:00.9314820Z [command]/usr/bin/git checkout --progress --force refs/tags/v1.0.4
+2026-12-16T13:02:01.9512136Z Updating files:  61% (13939/22492)
+2026-12-16T13:02:01.9626833Z Updating files:  62% (13946/22492)
+2026-12-16T13:02:01.9804283Z Updating files:  63% (14170/22492)
+2026-12-16T13:02:01.9953827Z Updating files:  64% (14395/22492)
+2026-12-16T13:02:02.0055068Z Updating files:  65% (14620/22492)
+2026-12-16T13:02:02.0268455Z Updating files:  66% (14845/22492)
+2026-12-16T13:02:02.0482444Z Updating files:  67% (15070/22492)
+2026-12-16T13:02:02.0603243Z Updating files:  68% (15295/22492)
+2026-12-16T13:02:02.0691119Z Updating files:  69% (15520/22492)
+2026-12-16T13:02:02.0791563Z Updating files:  70% (15745/22492)
+2026-12-16T13:02:02.0879083Z Updating files:  71% (15970/22492)
+2026-12-16T13:02:02.0956967Z Updating files:  72% (16195/22492)
+2026-12-16T13:02:02.1065236Z Updating files:  73% (16420/22492)
+2026-12-16T13:02:02.1139093Z Updating files:  74% (16645/22492)
+2026-12-16T13:02:02.1238781Z Updating files:  75% (16869/22492)
+2026-12-16T13:02:02.1397056Z Updating files:  76% (17094/22492)
+2026-12-16T13:02:02.1493476Z Updating files:  77% (17319/22492)
+2026-12-16T13:02:02.1580181Z Updating files:  78% (17544/22492)
+2026-12-16T13:02:02.1728952Z Updating files:  79% (17769/22492)
+2026-12-16T13:02:02.1852681Z Updating files:  80% (17994/22492)
+2026-12-16T13:02:02.2012704Z Updating files:  81% (18219/22492)
+2026-12-16T13:02:02.2129564Z Updating files:  82% (18444/22492)
+2026-12-16T13:02:02.2250851Z Updating files:  83% (18669/22492)
+2026-12-16T13:02:02.2417429Z Updating files:  84% (18894/22492)
+2026-12-16T13:02:02.2536054Z Updating files:  85% (19119/22492)
+2026-12-16T13:02:02.2670369Z Updating files:  86% (19344/22492)
+2026-12-16T13:02:02.2767356Z Updating files:  87% (19569/22492)
+2026-12-16T13:02:02.2910648Z Updating files:  88% (19793/22492)
+2026-12-16T13:02:02.3021400Z Updating files:  89% (20018/22492)
+2026-12-16T13:02:02.3153424Z Updating files:  90% (20243/22492)
+2026-12-16T13:02:02.3266292Z Updating files:  91% (20468/22492)
+2026-12-16T13:02:02.3379733Z Updating files:  92% (20693/22492)
+2026-12-16T13:02:02.3452750Z Updating files:  93% (20918/22492)
+2026-12-16T13:02:02.3528157Z Updating files:  94% (21143/22492)
+2026-12-16T13:02:02.3636892Z Updating files:  95% (21368/22492)
+2026-12-16T13:02:02.3735348Z Updating files:  96% (21593/22492)
+2026-12-16T13:02:02.3921799Z Updating files:  97% (21818/22492)
+2026-12-16T13:02:02.4055245Z Updating files:  98% (22043/22492)
+2026-12-16T13:02:02.4222098Z Updating files:  99% (22268/22492)
+2026-12-16T13:02:02.4222509Z Updating files: 100% (22492/22492)
+2026-12-16T13:02:02.4222859Z Updating files: 100% (22492/22492), done.
+2026-12-16T13:02:02.4411591Z Note: switching to 'refs/tags/v1.0.4'.
+2026-12-16T13:02:02.4411919Z 
+2026-12-16T13:02:02.4412155Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-16T13:02:02.4413078Z changes and commit them, and you can discard any commits you make in this
+2026-12-16T13:02:02.4413622Z state without impacting any branches by switching back to a branch.
+2026-12-16T13:02:02.4413919Z 
+2026-12-16T13:02:02.4414067Z If you want to create a new branch to retain commits you create, you may
+2026-12-16T13:02:02.4414433Z do so (now or later) by using -c with the switch command. Example:
+2026-12-16T13:02:02.4414625Z 
+2026-12-16T13:02:02.4414720Z   git switch -c <new-branch-name>
+2026-12-16T13:02:02.4414858Z 
+2026-12-16T13:02:02.4414950Z Or undo this operation with:
+2026-12-16T13:02:02.4415074Z 
+2026-12-16T13:02:02.4415154Z   git switch -
+2026-12-16T13:02:02.4415259Z 
+2026-12-16T13:02:02.4415425Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-16T13:02:02.4415754Z 
+2026-12-16T13:02:02.4416044Z HEAD is now at deec1e38 Close simple hook implementation and apply approved CHANGE-013
+2026-12-16T13:02:02.4489747Z ##[endgroup]
+2026-12-16T13:02:02.4533427Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T13:02:02.4557971Z deec1e38df799989c770ddeb9c2dd48b64fd691f
+2026-12-16T13:02:02.4567495Z ##[group]Removing auth
+2026-12-16T13:02:02.4567869Z Removing SSH command configuration
+2026-12-16T13:02:02.4571645Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T13:02:02.4601646Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T13:02:02.4872424Z Removing HTTP extra header
+2026-12-16T13:02:02.4875273Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T13:02:02.4905375Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T13:02:02.5174474Z Removing includeIf entries pointing to credentials config files
+2026-12-16T13:02:02.5177293Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T13:02:02.5202008Z includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path
+2026-12-16T13:02:02.5202696Z includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-16T13:02:02.5203057Z includeif.gitdir:/github/workspace/.git.path
+2026-12-16T13:02:02.5203350Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-16T13:02:02.5211674Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path
+2026-12-16T13:02:02.5234034Z /home/runner/work/_temp/git-credentials-9530d2f5-59fd-4921-9c0b-eeb7da24acad.config
+2026-12-16T13:02:02.5247040Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-9530d2f5\-59fd\-4921\-9c0b\-eeb7da24acad\.config
+2026-12-16T13:02:02.5279116Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-16T13:02:02.5300221Z /home/runner/work/_temp/git-credentials-9530d2f5-59fd-4921-9c0b-eeb7da24acad.config
+2026-12-16T13:02:02.5307191Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-9530d2f5\-59fd\-4921\-9c0b\-eeb7da24acad\.config
+2026-12-16T13:02:02.5343573Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-16T13:02:02.5365484Z /github/runner_temp/git-credentials-9530d2f5-59fd-4921-9c0b-eeb7da24acad.config
+2026-12-16T13:02:02.5372459Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-9530d2f5\-59fd\-4921\-9c0b\-eeb7da24acad\.config
+2026-12-16T13:02:02.5402825Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-16T13:02:02.5424467Z /github/runner_temp/git-credentials-9530d2f5-59fd-4921-9c0b-eeb7da24acad.config
+2026-12-16T13:02:02.5430878Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-9530d2f5\-59fd\-4921\-9c0b\-eeb7da24acad\.config
+2026-12-16T13:02:02.5462848Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T13:02:02.5725930Z Removing credentials config '/home/runner/work/_temp/git-credentials-9530d2f5-59fd-4921-9c0b-eeb7da24acad.config'
+2026-12-16T13:02:02.5735192Z ##[endgroup]

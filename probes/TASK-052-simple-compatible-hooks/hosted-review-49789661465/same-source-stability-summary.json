@@ -1,0 +1,192 @@
+{
+  "sources": [
+    "85c5afde1d33f1cf63f89958dbff2a5c46c70861",
+    "deec1e38df799989c770ddeb9c2dd48b64fd691f"
+  ],
+  "canonical_equal": true,
+  "same_works_and_workflows": true,
+  "runs": [
+    49775640083,
+    49789661465
+  ],
+  "successful_jobs": 26,
+  "separate_original_ZIPs": 24,
+  "complete_reports": 44,
+  "failures_errors_skips": 0,
+  "Native_provenance_comparisons": [
+    {
+      "platform": "darwin",
+      "client": "antigravity",
+      "suite": "acceptance",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "1.5.32",
+      "current_version": "1.5.32"
+    },
+    {
+      "platform": "darwin",
+      "client": "claude",
+      "suite": "acceptance",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "2.1.348",
+      "current_version": "2.1.348"
+    },
+    {
+      "platform": "darwin",
+      "client": "codex",
+      "suite": "acceptance",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "0.178.0",
+      "current_version": "0.178.0"
+    },
+    {
+      "platform": "darwin",
+      "client": "codex",
+      "suite": "cycle",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "0.178.0",
+      "current_version": "0.178.0"
+    },
+    {
+      "platform": "darwin",
+      "client": "opencode",
+      "suite": "acceptance",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "2.5.1",
+      "current_version": "2.5.1"
+    },
+    {
+      "platform": "darwin",
+      "client": "pi",
+      "suite": "acceptance",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "1.10.0",
+      "current_version": "1.10.0"
+    },
+    {
+      "platform": "linux",
+      "client": "antigravity",
+      "suite": "acceptance",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "1.5.32",
+      "current_version": "1.5.32"
+    },
+    {
+      "platform": "linux",
+      "client": "claude",
+      "suite": "acceptance",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "2.1.348",
+      "current_version": "2.1.348"
+    },
+    {
+      "platform": "linux",
+      "client": "claude",
+      "suite": "foundation",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "2.1.348",
+      "current_version": "2.1.348"
+    },
+    {
+      "platform": "linux",
+      "client": "codex",
+      "suite": "acceptance",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "0.178.0",
+      "current_version": "0.178.0"
+    },
+    {
+      "platform": "linux",
+      "client": "codex",
+      "suite": "cycle",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "0.178.0",
+      "current_version": "0.178.0"
+    },
+    {
+      "platform": "linux",
+      "client": "codex",
+      "suite": "foundation",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "0.178.0",
+      "current_version": "0.178.0"
+    },
+    {
+      "platform": "linux",
+      "client": "opencode",
+      "suite": "acceptance",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "2.5.1",
+      "current_version": "2.5.1"
+    },
+    {
+      "platform": "linux",
+      "client": "opencode",
+      "suite": "foundation",
+      "client_provenance_equal": true,
+      "Node_provenance_equal": true,
+      "previous_version": "2.5.1",
+      "current_version": "2.5.1"
+    },
+    {
+      "platform": "linux",
+      "client": "pi",
+      "suite": "acceptance",
+      "client_provenance_equal": false,
+      "Node_provenance_equal": true,
+      "previous_version": "1.10.0",
+      "current_version": "1.10.0"
+    },
+    {
+      "platform": "linux",
+      "client": "pi",
+      "suite": "foundation",
+      "client_provenance_equal": false,
+      "Node_provenance_equal": true,
+      "previous_version": "1.10.0",
+      "current_version": "1.10.0"
+    }
+  ],
+  "all_client_provenance_equal": false,
+  "all_Node_provenance_equal": true,
+  "exact_approved_contracts_still_applied": true,
+  "limit": "Same source and recorded provenance fields, not whole-environment identity or a universal future compatibility guarantee. No extra run was started by reviewer.",
+  "provenance_differences": [
+    {
+      "platform": "linux",
+      "client": "pi",
+      "suite": "acceptance",
+      "changes": {
+        "lock_sha256": {
+          "old": "d5d9fbc5996dd290198b5e9fdf4e7878ba783860f388a7f85593059d0f521604",
+          "new": "37a07dc4e06294f70f13816d88d6dee8e7061da98917256b294128cdb7580890"
+        }
+      },
+      "executable_sha256_unchanged": true
+    },
+    {
+      "platform": "linux",
+      "client": "pi",
+      "suite": "foundation",
+      "changes": {
+        "lock_sha256": {
+          "old": "d5d9fbc5996dd290198b5e9fdf4e7878ba783860f388a7f85593059d0f521604",
+          "new": "37a07dc4e06294f70f13816d88d6dee8e7061da98917256b294128cdb7580890"
+        }
+      },
+      "executable_sha256_unchanged": true
+    }
+  ]
+}

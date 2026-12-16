@@ -1,0 +1,96 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "TAG RELEASE AND ACTUAL PYPI FILE PROVENANCE METADATA PASS",
+  "run": 49802761543,
+  "attempt": 1,
+  "head": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+  "canonical440": "58290b4e2fd612ad618bb545e67c6d7db8da5ff93bdc5eade06f6a98369263d2",
+  "jobs": {
+    "identity": "success",
+    "build": "success",
+    "publish": "success"
+  },
+  "identity_output": {
+    "log": "official-logs/2_identity.txt",
+    "line": 290,
+    "result": {
+      "ci_run_id": 49789661465,
+      "ci_run_attempt": 1,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "version": "1.0.4",
+      "mode": "tag-release"
+    }
+  },
+  "distribution_output": {
+    "log": "official-logs/1_build.txt",
+    "line": 285,
+    "result": {
+      "artifacts": [
+        "git_harness-1.0.4-py3-none-any.whl",
+        "git_harness-1.0.4.tar.gz"
+      ],
+      "checks": 29,
+      "result": "passed"
+    }
+  },
+  "original_artifact": {
+    "name": "distributions-deec1e38df799989c770ddeb9c2dd48b64fd691f",
+    "id": 17003385322,
+    "bytes": 653938,
+    "sha256": "f922eda862716b731b04e49d30d26754e5f69b6d26acc4927712086616436ab4",
+    "files": [
+      "git_harness-1.0.4-py3-none-any.whl",
+      "git_harness-1.0.4.tar.gz"
+    ]
+  },
+  "archives": [
+    {
+      "file": "git_harness-1.0.4-py3-none-any.whl",
+      "bytes": 326792,
+      "sha256": "894bd8e80231499b9c330dbad151d3f12d61f469675e6eca5877cf0ae7c832ab",
+      "accepted_local_byte_exact": true
+    },
+    {
+      "file": "git_harness-1.0.4.tar.gz",
+      "bytes": 337782,
+      "sha256": "024544fb5344e3918abe123df64eeb0017ffac746cff0158b7dd214cc2e0f585",
+      "accepted_local_byte_exact": true
+    }
+  ],
+  "both_runtime112_byte_exact": true,
+  "sdist17_auxiliary_byte_exact": [
+    "uv.lock",
+    "docs/activation-ownership.md",
+    "docs/antigravity.md",
+    "docs/cli.md",
+    "docs/configuration.md",
+    "docs/delivery.md",
+    "docs/history.md",
+    "docs/interfaces.md",
+    "docs/registration.md",
+    "docs/testing.md",
+    "docs/timers.md",
+    "docs/watchers.md",
+    "docs/workers.md",
+    "LICENSE",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "pyproject.toml"
+  ],
+  "entrypoint_exact": true,
+  "source440_HEAD_and_disk_exact": true,
+  "works_and_workflows_unchanged_from_accepted85c": true,
+  "static_publisher_environment_policy_unchanged": true,
+  "preserved_prior_index_entries": 178,
+  "preserved_dist_files": 74,
+  "LICENSE_preserved": true,
+  "index_empty": true,
+  "watch92636_collected_exit0": true,
+  "reviewer_extra_tests_Native_build_publish_tag_changes": 0,
+  "limits": [
+    "Actual tag publication completed; PyPI downloaded bytes and provenance are independently verified in a separate receipt; isolated install remains manager-sequenced",
+    "Exact source/client/OS and prior Native scope limits remain; no old private hang cause inferred"
+  ],
+  "pypi_file_provenance_receipt": "pypi-file-provenance-verification.json",
+  "current_owner_guards_existing_function": "PASS; owner-guard-verification.json"
+}

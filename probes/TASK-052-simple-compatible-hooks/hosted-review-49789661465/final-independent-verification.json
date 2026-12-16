@@ -1,0 +1,1237 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "EXACT RELEASE-COMMIT CI PASS",
+  "run": 49789661465,
+  "attempt": 1,
+  "head": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+  "canonical440": "58290b4e2fd612ad618bb545e67c6d7db8da5ff93bdc5eade06f6a98369263d2",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 153393684448,
+      "name": "Native versions opencode",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:29Z",
+      "completed_at": "2026-12-16T11:51:28Z"
+    },
+    {
+      "id": 153393684691,
+      "name": "Native versions pi",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:29Z",
+      "completed_at": "2026-12-16T11:50:38Z"
+    },
+    {
+      "id": 153393684815,
+      "name": "Native Linux all five and one shared cycle",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:31Z",
+      "completed_at": "2026-12-16T11:55:27Z"
+    },
+    {
+      "id": 153393684821,
+      "name": "Portable macos-15-intel Python 3.12",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:29Z",
+      "completed_at": "2026-12-16T11:57:55Z"
+    },
+    {
+      "id": 153393684826,
+      "name": "Portable ubuntu-latest Python 3.12",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:29Z",
+      "completed_at": "2026-12-16T11:52:53Z"
+    },
+    {
+      "id": 153393684835,
+      "name": "Native versions claude",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:29Z",
+      "completed_at": "2026-12-16T11:50:56Z"
+    },
+    {
+      "id": 153393684852,
+      "name": "Native macOS all five and one shared cycle",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:30Z",
+      "completed_at": "2026-12-16T12:50:04Z"
+    },
+    {
+      "id": 153393684856,
+      "name": "Portable macos-15-intel Python 3.11",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:30Z",
+      "completed_at": "2026-12-16T12:01:03Z"
+    },
+    {
+      "id": 153393684876,
+      "name": "Native versions codex",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:34Z",
+      "completed_at": "2026-12-16T11:51:01Z"
+    },
+    {
+      "id": 153393684957,
+      "name": "Workflow lint",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:29Z",
+      "completed_at": "2026-12-16T11:49:40Z"
+    },
+    {
+      "id": 153393685044,
+      "name": "Portable ubuntu-latest Python 3.11",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:29Z",
+      "completed_at": "2026-12-16T11:53:09Z"
+    },
+    {
+      "id": 153393685066,
+      "name": "Portable macos-15-intel Python 3.13",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:29Z",
+      "completed_at": "2026-12-16T12:02:15Z"
+    },
+    {
+      "id": 153393685145,
+      "name": "Portable ubuntu-latest Python 3.13",
+      "conclusion": "success",
+      "started_at": "2026-12-16T11:49:29Z",
+      "completed_at": "2026-12-16T11:53:01Z"
+    }
+  ],
+  "original_ZIPs": [
+    {
+      "id": 17000441666,
+      "name": "macos-native-acceptance-all-1",
+      "bytes": 6326,
+      "sha256": "5cc9f10ffafcc885a82f97cb1806bcc91ffa6281bd041eb528bcc4c28cabc822",
+      "extracted_files": 6
+    },
+    {
+      "id": 16996835068,
+      "name": "portable-macos-15-intel-3.13-1",
+      "bytes": 266,
+      "sha256": "4be3b61eab0d0058d7f2a05db11829e82b63e68f3b7accbf0d062a587a3f8822",
+      "extracted_files": 1
+    },
+    {
+      "id": 16996320432,
+      "name": "native-codex-1",
+      "bytes": 601,
+      "sha256": "dab6cedc8e2db974922f8e082c6d443b582aa919f1fc84ba0ff522d117c146b8",
+      "extracted_files": 1
+    },
+    {
+      "id": 16995878900,
+      "name": "portable-macos-15-intel-3.12-1",
+      "bytes": 265,
+      "sha256": "aa5f2e836a14f35a6589d8895354d5331a22cf703757d9f75f5657f976a66674",
+      "extracted_files": 1
+    },
+    {
+      "id": 16995812923,
+      "name": "portable-ubuntu-latest-3.12-1",
+      "bytes": 266,
+      "sha256": "09ec23f28d0c736a9da1a3624b524fbe68181ce1ec975c9569677e0cd211d32a",
+      "extracted_files": 1
+    },
+    {
+      "id": 16995793637,
+      "name": "native-acceptance-all-1",
+      "bytes": 6420,
+      "sha256": "13cc854851fb2018b4d13115c81e4163a6a272f67f8f4e3a59a73b01cfa10a5f",
+      "extracted_files": 6
+    },
+    {
+      "id": 16995783196,
+      "name": "portable-ubuntu-latest-3.13-1",
+      "bytes": 265,
+      "sha256": "313fc1813ca2817fc2b2c07dd5af2b7aa6892e1100cf82589cd52f86ebbaa500",
+      "extracted_files": 1
+    },
+    {
+      "id": 16995542279,
+      "name": "native-opencode-1",
+      "bytes": 601,
+      "sha256": "1fc8d87e23dc01a4d30f78630b143968a041ac855c8c67d690979cda2209607c",
+      "extracted_files": 1
+    },
+    {
+      "id": 16995327367,
+      "name": "native-pi-1",
+      "bytes": 616,
+      "sha256": "e480c4620dafa1b1521e4b93507a2a60f29f574c7d079b47c632c148bb301f65",
+      "extracted_files": 1
+    },
+    {
+      "id": 16995158104,
+      "name": "native-claude-1",
+      "bytes": 613,
+      "sha256": "60f0ec7d3f0998071aaea148a8c82a6c46d0bce07fa50ebd5b8b6391fc5435d5",
+      "extracted_files": 1
+    },
+    {
+      "id": 16994859375,
+      "name": "portable-macos-15-intel-3.11-1",
+      "bytes": 265,
+      "sha256": "993cb9367eb02345de480e0e19ace068696d8939294124fa97d4af502269c3ce",
+      "extracted_files": 1
+    },
+    {
+      "id": 16994798003,
+      "name": "portable-ubuntu-latest-3.11-1",
+      "bytes": 266,
+      "sha256": "f73b94bbe910648514e2313c3a9a0978d5b333dc8368c0960e9e63e542aa4257",
+      "extracted_files": 1
+    }
+  ],
+  "reports": [
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json",
+      "sha256": "27c53421cf9496239d4416bbcc7ce049d0822b2bbc0321fec70ef03fd326b007",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "antigravity",
+      "suite": "acceptance",
+      "platform": "darwin",
+      "architecture": "x86_64",
+      "os_release": "24.6.0",
+      "pin": {
+        "version": "1.5.32",
+        "sha256": "5f83d858970591da146711de6df21ef4ae14ed92d4ab8cbcf6028121efa1c655",
+        "archive_sha256": "788ffe1d0044d2b927a3764d51abbc60d2a03cb45882489d4f149dfd473db992",
+        "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.32/agy_cli_mac_x64.tar.gz",
+        "release_tag": "1.5.32",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "observations": [
+        {
+          "primary_native_canonical_events": 8,
+          "final_history_after_normal_exit": true,
+          "persisted_native_core_equal": true,
+          "persisted_native_loss_counts_equal": true,
+          "displayed_trigger_events_not_persisted": 2
+        }
+      ]
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json",
+      "sha256": "76db32c10fc84d80013baa086359eadddede3bc1751b682a828785835490212a",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "claude",
+      "suite": "acceptance",
+      "platform": "darwin",
+      "architecture": "x86_64",
+      "os_release": "24.6.0",
+      "pin": {
+        "version": "2.1.348",
+        "sha256": "45ed6967930db0554af970dd7685b489b8e3462bc819a1191a60efa050c495d9",
+        "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "observations": []
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json",
+      "sha256": "4a35e3103c0fff648062cb3576645cd70f671af757a1edf731d08300f0f20f8e",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "acceptance",
+      "platform": "darwin",
+      "architecture": "x86_64",
+      "os_release": "24.6.0",
+      "pin": {
+        "version": "0.178.0",
+        "sha256": "d5bad4527864a89b5052b9e688d3ef58c0e06ac0e5f67059446a3836cd5fba7b",
+        "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "observations": [
+        {
+          "source_absent": false,
+          "fresh_sid": false,
+          "new_owner": true,
+          "same_registration": true,
+          "no_inference": true,
+          "warning_recorded": false
+        }
+      ]
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-cycle.json",
+      "sha256": "205b1d4bd487872ee06f0152ef704f1c7d4e5881589fd7eaa0438c97e78766eb",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "cycle",
+      "platform": "darwin",
+      "architecture": "x86_64",
+      "os_release": "24.6.0",
+      "pin": {
+        "version": "0.178.0",
+        "sha256": "d5bad4527864a89b5052b9e688d3ef58c0e06ac0e5f67059446a3836cd5fba7b",
+        "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "observations": [],
+      "clients": {
+        "codex": {
+          "version": "0.178.0",
+          "sha256": "d5bad4527864a89b5052b9e688d3ef58c0e06ac0e5f67059446a3836cd5fba7b",
+          "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        },
+        "claude": {
+          "version": "2.1.348",
+          "sha256": "45ed6967930db0554af970dd7685b489b8e3462bc819a1191a60efa050c495d9",
+          "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+          "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+          "package": "@anthropic-ai/claude-code",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        },
+        "opencode": {
+          "version": "2.5.1",
+          "sha256": "2597d42cb7b5397ffa2616a1ddc169574b187d5bdc4aa8319d8f257ff3afb4d8",
+          "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+          "source": "https://registry.npmjs.org/@opencode/cli",
+          "package": "@opencode/cli",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        },
+        "pi": {
+          "version": "1.10.0",
+          "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+          "lock_sha256": "37a07dc4e06294f70f13816d88d6dee8e7061da98917256b294128cdb7580890",
+          "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+          "package": "@earendil-works/pi-coding-agent",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        },
+        "antigravity": {
+          "version": "1.5.32",
+          "sha256": "5f83d858970591da146711de6df21ef4ae14ed92d4ab8cbcf6028121efa1c655",
+          "archive_sha256": "788ffe1d0044d2b927a3764d51abbc60d2a03cb45882489d4f149dfd473db992",
+          "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.32/agy_cli_mac_x64.tar.gz",
+          "release_tag": "1.5.32",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        }
+      }
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json",
+      "sha256": "b1e03db95dccc61ab03cb9273520520de3115ef94b3224ef54ba3e1bb2dfd9ea",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "opencode",
+      "suite": "acceptance",
+      "platform": "darwin",
+      "architecture": "x86_64",
+      "os_release": "24.6.0",
+      "pin": {
+        "version": "2.5.1",
+        "sha256": "2597d42cb7b5397ffa2616a1ddc169574b187d5bdc4aa8319d8f257ff3afb4d8",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "package": "@opencode/cli",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "observations": []
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-pi.json",
+      "sha256": "87b68b822b579f9dacc9c08993e4410a76620254bd6da8348bf27c0af9effff9",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "pi",
+      "suite": "acceptance",
+      "platform": "darwin",
+      "architecture": "x86_64",
+      "os_release": "24.6.0",
+      "pin": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "37a07dc4e06294f70f13816d88d6dee8e7061da98917256b294128cdb7580890",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+      "sha256": "662f03fc31379b6358f8bee4ab0cc40a390a606a1c88b1e31f9a1624d196a8a5",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "antigravity",
+      "suite": "acceptance",
+      "platform": "linux",
+      "architecture": "aarch64",
+      "os_release": "7.0.0-1020-azure",
+      "pin": {
+        "version": "1.5.32",
+        "sha256": "b84d0e9ee83d50bb920e4d8358f5027c765229cdf35b52374bb53b736af114fe",
+        "archive_sha256": "81645d3773b58e47a172b714110cc86ac98ff3533d60bd6169b736234817fa32",
+        "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.32/agy_cli_linux_arm64.tar.gz",
+        "release_tag": "1.5.32",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      },
+      "observations": [
+        {
+          "primary_native_canonical_events": 8,
+          "final_history_after_normal_exit": true,
+          "persisted_native_core_equal": true,
+          "persisted_native_loss_counts_equal": true,
+          "displayed_trigger_events_not_persisted": 2
+        }
+      ]
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-claude.json",
+      "sha256": "515a10df58c4efcd0c728556da301906a3e2bbb9744ce7a3b89f401b8a5aecbc",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "claude",
+      "suite": "acceptance",
+      "platform": "linux",
+      "architecture": "aarch64",
+      "os_release": "7.0.0-1020-azure",
+      "pin": {
+        "version": "2.1.348",
+        "sha256": "e39ac5dcb574a0bb2055c2e1b192f9ec81e4a2b9d42fd07e7fa119d04f06f8ee",
+        "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      },
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-codex.json",
+      "sha256": "bab9e0915c31855621e8bd70e16bc8b8c3d742d4b042facc980a014fd1d7b1c2",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "acceptance",
+      "platform": "linux",
+      "architecture": "aarch64",
+      "os_release": "7.0.0-1020-azure",
+      "pin": {
+        "version": "0.178.0",
+        "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+        "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      },
+      "observations": [
+        {
+          "source_absent": false,
+          "fresh_sid": false,
+          "new_owner": true,
+          "same_registration": true,
+          "no_inference": true,
+          "warning_recorded": false
+        }
+      ]
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-cycle.json",
+      "sha256": "6b37e541d102ba864fefabeafeb8e80ab84f541b67bb2a247c75de78f4351696",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "cycle",
+      "platform": "linux",
+      "architecture": "aarch64",
+      "os_release": "7.0.0-1020-azure",
+      "pin": {
+        "version": "0.178.0",
+        "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+        "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      },
+      "observations": [],
+      "clients": {
+        "codex": {
+          "version": "0.178.0",
+          "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+          "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "claude": {
+          "version": "2.1.348",
+          "sha256": "e39ac5dcb574a0bb2055c2e1b192f9ec81e4a2b9d42fd07e7fa119d04f06f8ee",
+          "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+          "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+          "package": "@anthropic-ai/claude-code",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "opencode": {
+          "version": "2.5.1",
+          "sha256": "4b96d3cd2390ee0479eb9214510a3885b144f7d61f25cbfe913afa12bb58efd3",
+          "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+          "source": "https://registry.npmjs.org/@opencode/cli",
+          "package": "@opencode/cli",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "pi": {
+          "version": "1.10.0",
+          "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+          "lock_sha256": "37a07dc4e06294f70f13816d88d6dee8e7061da98917256b294128cdb7580890",
+          "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+          "package": "@earendil-works/pi-coding-agent",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "antigravity": {
+          "version": "1.5.32",
+          "sha256": "b84d0e9ee83d50bb920e4d8358f5027c765229cdf35b52374bb53b736af114fe",
+          "archive_sha256": "81645d3773b58e47a172b714110cc86ac98ff3533d60bd6169b736234817fa32",
+          "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.32/agy_cli_linux_arm64.tar.gz",
+          "release_tag": "1.5.32",
+          "platform": "linux",
+          "architecture": "aarch64"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-opencode.json",
+      "sha256": "43696cd95f35718b3c2a82244ff6e6ff8fce347cd2d2a242b002246e69b6da7f",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "opencode",
+      "suite": "acceptance",
+      "platform": "linux",
+      "architecture": "aarch64",
+      "os_release": "7.0.0-1020-azure",
+      "pin": {
+        "version": "2.5.1",
+        "sha256": "4b96d3cd2390ee0479eb9214510a3885b144f7d61f25cbfe913afa12bb58efd3",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "package": "@opencode/cli",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      },
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-pi.json",
+      "sha256": "bd692fccdded95178568e1c95c7403bf12664c097815e973e8db218f915357b9",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "pi",
+      "suite": "acceptance",
+      "platform": "linux",
+      "architecture": "aarch64",
+      "os_release": "7.0.0-1020-azure",
+      "pin": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "37a07dc4e06294f70f13816d88d6dee8e7061da98917256b294128cdb7580890",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      },
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-claude-1/native-foundation.json",
+      "sha256": "751cc9cc55553fa23a22d261cc56eee4231e144f60c37ff1a538c605b82f03a3",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "claude",
+      "suite": "foundation",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "os_release": "7.0.0-1018-aws",
+      "pin": {
+        "version": "2.1.348",
+        "sha256": "4b9d91c439fe61367d06c797a894a59838b82b8b381425660361cf04cfcc5257",
+        "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+        "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+      },
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-codex-1/native-foundation.json",
+      "sha256": "53e53fb1fac9bf02cfa6a44f5633cc75408b0e0a357f044ba3f36351841ba1fb",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "foundation",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "os_release": "7.0.0-1024-azure",
+      "pin": {
+        "version": "0.178.0",
+        "sha256": "fd1a66f8a2b9da897fab5da8918ed8fa34c821e16ab15c1ecf3dc82dce89d3f4",
+        "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+        "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+      },
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-opencode-1/native-foundation.json",
+      "sha256": "881274db179643125a58bd83e14c8c047ae7cd3e7ee997e4402a0b10287710c3",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "opencode",
+      "suite": "foundation",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "os_release": "7.0.0-1020-azure",
+      "pin": {
+        "version": "2.5.1",
+        "sha256": "68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "package": "@opencode/cli",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+        "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+      },
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-pi-1/native-foundation.json",
+      "sha256": "0a0215df81e85e9dede090939b8956f8c8b31035f2be2c0bf56029c8c9225ef4",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "pi",
+      "suite": "foundation",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "os_release": "7.0.0-1020-azure",
+      "pin": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "37a07dc4e06294f70f13816d88d6dee8e7061da98917256b294128cdb7580890",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+        "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+      },
+      "observations": []
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+      "sha256": "89a70775454cb8df2a7695d94824597554e3d2068f3b1038fa587b7332dbf383",
+      "tests": 5786,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "branch_coverage": 85.72170301142263
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+      "sha256": "89a70775454cb8df2a7695d94824597554e3d2068f3b1038fa587b7332dbf383",
+      "tests": 5786,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "branch_coverage": 85.72170301142263
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+      "sha256": "60839e7ab2eb49cda213a410fa273b0b3b901938cda46a91be7a7e307755f848",
+      "tests": 5786,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "branch_coverage": 85.73901003807546
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+      "sha256": "1b6f539d027ec3266a30eb9189c9dad48d651f5ce820d8c14da63baaa2e57c14",
+      "tests": 5774,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "branch_coverage": 85.75631706472828
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+      "sha256": "1b6f539d027ec3266a30eb9189c9dad48d651f5ce820d8c14da63baaa2e57c14",
+      "tests": 5774,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "branch_coverage": 85.75631706472828
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+      "sha256": "36b5b082f8610cdacbd87dd126f41222fd371e4aed98df16daee5878eb188928",
+      "tests": 5774,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "branch_coverage": 85.7736240913811
+    }
+  ],
+  "portable_matrix": [
+    {
+      "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+      "sha256": "89a70775454cb8df2a7695d94824597554e3d2068f3b1038fa587b7332dbf383",
+      "tests": 5786,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "branch_coverage": 85.72170301142263
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+      "sha256": "89a70775454cb8df2a7695d94824597554e3d2068f3b1038fa587b7332dbf383",
+      "tests": 5786,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "branch_coverage": 85.72170301142263
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+      "sha256": "60839e7ab2eb49cda213a410fa273b0b3b901938cda46a91be7a7e307755f848",
+      "tests": 5786,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "branch_coverage": 85.73901003807546
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+      "sha256": "1b6f539d027ec3266a30eb9189c9dad48d651f5ce820d8c14da63baaa2e57c14",
+      "tests": 5774,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "branch_coverage": 85.75631706472828
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+      "sha256": "1b6f539d027ec3266a30eb9189c9dad48d651f5ce820d8c14da63baaa2e57c14",
+      "tests": 5774,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "branch_coverage": 85.75631706472828
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+      "sha256": "36b5b082f8610cdacbd87dd126f41222fd371e4aed98df16daee5878eb188928",
+      "tests": 5774,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "commit": "deec1e38df799989c770ddeb9c2dd48b64fd691f",
+      "branch_coverage": 85.7736240913811
+    }
+  ],
+  "Native_integrated_tests_each_platform": 12,
+  "diagnostics": {
+    "darwin": {
+      "bytes": 32075,
+      "sha256": "55b45672bf2e553c32e62e19e936685e2b811fa0aff3fa4c5a27b49de3a4b3ac",
+      "lines": 443,
+      "warning_lines": 435,
+      "distinct_warnings": 102,
+      "warning_multiset": {
+        "warning: Codex thread/read: additional native field 'agentNickname'": 2,
+        "warning: Codex thread/read: additional native field 'agentRole'": 2,
+        "warning: Codex thread/read: additional native field 'attachedToThreadId'": 2,
+        "warning: Codex thread/read: additional native field 'daybreakEnabled'": 2,
+        "warning: Codex thread/read: additional native field 'daybreakProgramPropagationEnrolled'": 2,
+        "warning: Codex thread/read: additional native field 'environments'": 2,
+        "warning: Codex thread/read: additional native field 'extra'": 2,
+        "warning: Codex thread/read: additional native field 'forkedFromId'": 2,
+        "warning: Codex thread/read: additional native field 'historyMode'": 2,
+        "warning: Codex thread/read: additional native field 'model'": 2,
+        "warning: Codex thread/read: additional native field 'originator'": 2,
+        "warning: Codex thread/read: additional native field 'projectId'": 2,
+        "warning: Codex thread/read: additional native field 'reasoningEffort'": 2,
+        "warning: Codex thread/read: additional native field 'recencyAt'": 2,
+        "warning: Codex thread/read: additional native field 'section'": 2,
+        "warning: Codex thread/read: additional native field 'sectionEnteredAt'": 2,
+        "warning: Codex thread/read: additional native field 'threadSource'": 2,
+        "warning: Codex read_history: additional native field 'thread_settings'": 33,
+        "warning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.": 5,
+        "warning: Claude read_history: additional native field 'entrypoint'": 12,
+        "warning: Claude read_history: additional native field 'origin'": 6,
+        "warning: Claude read_history: additional native field 'promptId'": 6,
+        "warning: Claude read_history: additional native field 'promptSource'": 6,
+        "warning: Claude read_history: additional native field 'turnOrigin'": 6,
+        "warning: Claude read_history: additional native field 'turnPromptId'": 6,
+        "warning: Claude read_history: additional native field 'apiBlockIndex'": 6,
+        "warning: Claude read_history: additional native field 'madeBy'": 6,
+        "warning: Claude read_history: additional native field 'perTurnEffort'": 6,
+        "warning: Claude read_history: additional native field 'promptCacheRequested'": 6,
+        "warning: Claude read_history: additional native field 'requestRef'": 6,
+        "warning: Claude read_history: additional native field 'requestedModel'": 6,
+        "warning: Claude read_history: additional native field 'session_id'": 6,
+        "warning: Claude read_history: additional native field 'stop_details'": 6,
+        "warning: OpenCode read_history: additional native field 'agent'": 18,
+        "warning: OpenCode read_history: additional native field 'cost'": 18,
+        "warning: OpenCode read_history: additional native field 'tokens'": 18,
+        "warning: OpenCode read_history: additional native field 'finish'": 8,
+        "warning: OpenCode read_history: additional native field 'model'": 14,
+        "warning: Destination projection reports losses; canonical originals remain available.": 4,
+        "warning: OpenCode read_history: additional native field 'outcome'": 4,
+        "warning: OpenCode read_history: additional native field 'busy'": 4,
+        "warning: OpenCode read_history: additional native field 'firstToken'": 8,
+        "warning: OpenCode read_history: additional native field 'agents'": 2,
+        "warning: OpenCode read_history: additional native field 'rawFinish'": 2,
+        "warning: Pi read_history: additional native field 'durationMs'": 2,
+        "warning: Pi read_history: additional native field 'rawStopReason'": 2,
+        "warning: Pi read_history: additional native field 'responseId'": 2,
+        "warning: Pi read_history: additional native field 'thinkingLevel'": 2,
+        "warning: Antigravity read_history assistant-step payload: additional native field 6": 56,
+        "warning: Antigravity read_history user-step payload: additional native field 3": 4,
+        "warning: Antigravity read_history user-step payload: additional native field 4": 4,
+        "warning: Antigravity read_history user-step payload: additional native field 12": 4,
+        "warning: Antigravity read_history user-step payload: additional native field 18": 4,
+        "warning: Antigravity read_history user-step payload: additional native field 19": 4,
+        "warning: Antigravity read_history system-step payload: additional native field 1": 4,
+        "warning: Antigravity read_history system-step payload: additional native field 2": 4,
+        "warning: Antigravity read_history agent message: additional native field 1": 4,
+        "warning: Antigravity read_history agent message: additional native field 2": 4,
+        "warning: Antigravity read_history agent message: additional native field 5": 4,
+        "warning: Antigravity read_history agent message: additional native field 6": 4,
+        "warning: Antigravity read_history assistant-step payload: additional native field 8": 4,
+        "warning: Antigravity read_history assistant-step payload: additional native field 12": 4,
+        "warning: Codex read_history: additional native field 'metadata'": 4,
+        "warning: Codex read_history: additional native field 'collaboration_mode_kind'": 1,
+        "warning: Codex read_history: additional native field 'model_context_window'": 1,
+        "warning: Codex read_history: additional native field 'root_turn_id'": 4,
+        "warning: Codex read_history: additional native field 'started_at'": 2,
+        "warning: Codex read_history: additional native field 'turn_attribution'": 1,
+        "warning: Codex read_history: additional native field 'turn_id'": 4,
+        "warning: Codex read_history: additional native field 'id'": 4,
+        "warning: Codex read_history: additional native field 'internal_chat_message_metadata_passthrough'": 4,
+        "warning: Codex read_history: additional native field 'full'": 1,
+        "warning: Codex read_history: additional native field 'state'": 1,
+        "warning: Codex read_history: additional native field 'active_permission_profile'": 1,
+        "warning: Codex read_history: additional native field 'approval_policy'": 1,
+        "warning: Codex read_history: additional native field 'approvals_reviewer'": 1,
+        "warning: Codex read_history: additional native field 'cwd'": 1,
+        "warning: Codex read_history: additional native field 'disabled_plugin_ids'": 1,
+        "warning: Codex read_history: additional native field 'model'": 2,
+        "warning: Codex read_history: additional native field 'multi_agent_version'": 1,
+        "warning: Codex read_history: additional native field 'permission_profile'": 1,
+        "warning: Codex read_history: additional native field 'realtime_active'": 1,
+        "warning: Codex read_history: additional native field 'sandbox_policy'": 1,
+        "warning: Codex read_history: additional native field 'summary'": 1,
+        "warning: Codex read_history: additional native field 'audio'": 1,
+        "warning: Codex read_history: additional native field 'client_id'": 1,
+        "warning: Codex read_history: additional native field 'local_audio'": 1,
+        "warning: Codex read_history: additional native field 'text_elements'": 1,
+        "warning: Codex read_history: additional native field 'memory_citation'": 1,
+        "warning: Codex read_history: additional native field 'status'": 1,
+        "warning: Codex read_history: additional native field 'annotations'": 1,
+        "warning: Codex read_history: additional native field 'response_id'": 1,
+        "warning: Codex read_history: additional native field 'session_id'": 1,
+        "warning: Codex read_history: additional native field 'thread_token_usage'": 1,
+        "warning: Codex read_history: additional native field 'turn_token_usage'": 1,
+        "warning: Codex read_history: additional native field 'usage'": 1,
+        "warning: Codex read_history: additional native field 'info'": 1,
+        "warning: Codex read_history: additional native field 'rate_limits'": 1,
+        "warning: Codex read_history: additional native field 'completed_at'": 1,
+        "warning: Codex read_history: additional native field 'duration_ms'": 1,
+        "warning: Codex read_history: additional native field 'last_agent_message'": 1,
+        "warning: Codex read_history: additional native field 'time_to_first_token_ms'": 1
+      },
+      "Traceback_present": false,
+      "ANSI_present": false,
+      "project_trust_notices": 2,
+      "bundled_bubblewrap_notices": 0,
+      "raw_fixture_text_remains_in_original_report": true
+    },
+    "linux": {
+      "bytes": 32625,
+      "sha256": "b32b8137707884ed9b162888eae084bcaeff9a3d7380788a1acd2e43b5c6a02b",
+      "lines": 445,
+      "warning_lines": 435,
+      "distinct_warnings": 102,
+      "warning_multiset": {
+        "warning: Codex thread/read: additional native field 'agentNickname'": 2,
+        "warning: Codex thread/read: additional native field 'agentRole'": 2,
+        "warning: Codex thread/read: additional native field 'attachedToThreadId'": 2,
+        "warning: Codex thread/read: additional native field 'daybreakEnabled'": 2,
+        "warning: Codex thread/read: additional native field 'daybreakProgramPropagationEnrolled'": 2,
+        "warning: Codex thread/read: additional native field 'environments'": 2,
+        "warning: Codex thread/read: additional native field 'extra'": 2,
+        "warning: Codex thread/read: additional native field 'forkedFromId'": 2,
+        "warning: Codex thread/read: additional native field 'historyMode'": 2,
+        "warning: Codex thread/read: additional native field 'model'": 2,
+        "warning: Codex thread/read: additional native field 'originator'": 2,
+        "warning: Codex thread/read: additional native field 'projectId'": 2,
+        "warning: Codex thread/read: additional native field 'reasoningEffort'": 2,
+        "warning: Codex thread/read: additional native field 'recencyAt'": 2,
+        "warning: Codex thread/read: additional native field 'section'": 2,
+        "warning: Codex thread/read: additional native field 'sectionEnteredAt'": 2,
+        "warning: Codex thread/read: additional native field 'threadSource'": 2,
+        "warning: Codex read_history: additional native field 'thread_settings'": 33,
+        "warning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.": 5,
+        "warning: Claude read_history: additional native field 'entrypoint'": 12,
+        "warning: Claude read_history: additional native field 'origin'": 6,
+        "warning: Claude read_history: additional native field 'promptId'": 6,
+        "warning: Claude read_history: additional native field 'promptSource'": 6,
+        "warning: Claude read_history: additional native field 'turnOrigin'": 6,
+        "warning: Claude read_history: additional native field 'turnPromptId'": 6,
+        "warning: Claude read_history: additional native field 'apiBlockIndex'": 6,
+        "warning: Claude read_history: additional native field 'madeBy'": 6,
+        "warning: Claude read_history: additional native field 'perTurnEffort'": 6,
+        "warning: Claude read_history: additional native field 'promptCacheRequested'": 6,
+        "warning: Claude read_history: additional native field 'requestRef'": 6,
+        "warning: Claude read_history: additional native field 'requestedModel'": 6,
+        "warning: Claude read_history: additional native field 'session_id'": 6,
+        "warning: Claude read_history: additional native field 'stop_details'": 6,
+        "warning: OpenCode read_history: additional native field 'agent'": 18,
+        "warning: OpenCode read_history: additional native field 'cost'": 18,
+        "warning: OpenCode read_history: additional native field 'tokens'": 18,
+        "warning: OpenCode read_history: additional native field 'finish'": 8,
+        "warning: OpenCode read_history: additional native field 'model'": 14,
+        "warning: Destination projection reports losses; canonical originals remain available.": 4,
+        "warning: OpenCode read_history: additional native field 'outcome'": 4,
+        "warning: OpenCode read_history: additional native field 'busy'": 4,
+        "warning: OpenCode read_history: additional native field 'firstToken'": 8,
+        "warning: OpenCode read_history: additional native field 'agents'": 2,
+        "warning: OpenCode read_history: additional native field 'rawFinish'": 2,
+        "warning: Pi read_history: additional native field 'durationMs'": 2,
+        "warning: Pi read_history: additional native field 'rawStopReason'": 2,
+        "warning: Pi read_history: additional native field 'responseId'": 2,
+        "warning: Pi read_history: additional native field 'thinkingLevel'": 2,
+        "warning: Antigravity read_history assistant-step payload: additional native field 6": 56,
+        "warning: Antigravity read_history user-step payload: additional native field 3": 4,
+        "warning: Antigravity read_history user-step payload: additional native field 4": 4,
+        "warning: Antigravity read_history user-step payload: additional native field 12": 4,
+        "warning: Antigravity read_history user-step payload: additional native field 18": 4,
+        "warning: Antigravity read_history user-step payload: additional native field 19": 4,
+        "warning: Antigravity read_history system-step payload: additional native field 1": 4,
+        "warning: Antigravity read_history system-step payload: additional native field 2": 4,
+        "warning: Antigravity read_history agent message: additional native field 1": 4,
+        "warning: Antigravity read_history agent message: additional native field 2": 4,
+        "warning: Antigravity read_history agent message: additional native field 5": 4,
+        "warning: Antigravity read_history agent message: additional native field 6": 4,
+        "warning: Antigravity read_history assistant-step payload: additional native field 8": 4,
+        "warning: Antigravity read_history assistant-step payload: additional native field 12": 4,
+        "warning: Codex read_history: additional native field 'metadata'": 4,
+        "warning: Codex read_history: additional native field 'collaboration_mode_kind'": 1,
+        "warning: Codex read_history: additional native field 'model_context_window'": 1,
+        "warning: Codex read_history: additional native field 'root_turn_id'": 4,
+        "warning: Codex read_history: additional native field 'started_at'": 2,
+        "warning: Codex read_history: additional native field 'turn_attribution'": 1,
+        "warning: Codex read_history: additional native field 'turn_id'": 4,
+        "warning: Codex read_history: additional native field 'id'": 4,
+        "warning: Codex read_history: additional native field 'internal_chat_message_metadata_passthrough'": 4,
+        "warning: Codex read_history: additional native field 'full'": 1,
+        "warning: Codex read_history: additional native field 'state'": 1,
+        "warning: Codex read_history: additional native field 'active_permission_profile'": 1,
+        "warning: Codex read_history: additional native field 'approval_policy'": 1,
+        "warning: Codex read_history: additional native field 'approvals_reviewer'": 1,
+        "warning: Codex read_history: additional native field 'cwd'": 1,
+        "warning: Codex read_history: additional native field 'disabled_plugin_ids'": 1,
+        "warning: Codex read_history: additional native field 'model'": 2,
+        "warning: Codex read_history: additional native field 'multi_agent_version'": 1,
+        "warning: Codex read_history: additional native field 'permission_profile'": 1,
+        "warning: Codex read_history: additional native field 'realtime_active'": 1,
+        "warning: Codex read_history: additional native field 'sandbox_policy'": 1,
+        "warning: Codex read_history: additional native field 'summary'": 1,
+        "warning: Codex read_history: additional native field 'audio'": 1,
+        "warning: Codex read_history: additional native field 'client_id'": 1,
+        "warning: Codex read_history: additional native field 'local_audio'": 1,
+        "warning: Codex read_history: additional native field 'text_elements'": 1,
+        "warning: Codex read_history: additional native field 'memory_citation'": 1,
+        "warning: Codex read_history: additional native field 'status'": 1,
+        "warning: Codex read_history: additional native field 'annotations'": 1,
+        "warning: Codex read_history: additional native field 'response_id'": 1,
+        "warning: Codex read_history: additional native field 'session_id'": 1,
+        "warning: Codex read_history: additional native field 'thread_token_usage'": 1,
+        "warning: Codex read_history: additional native field 'turn_token_usage'": 1,
+        "warning: Codex read_history: additional native field 'usage'": 1,
+        "warning: Codex read_history: additional native field 'info'": 1,
+        "warning: Codex read_history: additional native field 'rate_limits'": 1,
+        "warning: Codex read_history: additional native field 'completed_at'": 1,
+        "warning: Codex read_history: additional native field 'duration_ms'": 1,
+        "warning: Codex read_history: additional native field 'last_agent_message'": 1,
+        "warning: Codex read_history: additional native field 'time_to_first_token_ms'": 1
+      },
+      "Traceback_present": false,
+      "ANSI_present": false,
+      "project_trust_notices": 2,
+      "bundled_bubblewrap_notices": 2,
+      "raw_fixture_text_remains_in_original_report": true
+    }
+  },
+  "warning_multisets_equal": true,
+  "actual_distribution_checks_six_jobs": [
+    {
+      "path": "official-logs/1_Portable ubuntu-latest Python 3.13.txt",
+      "line": 1060,
+      "summary": {
+        "artifacts": [
+          "git_harness-1.0.4-py3-none-any.whl",
+          "git_harness-1.0.4.tar.gz"
+        ],
+        "checks": 29,
+        "result": "passed"
+      }
+    },
+    {
+      "path": "official-logs/2_Portable ubuntu-latest Python 3.11.txt",
+      "line": 671,
+      "summary": {
+        "artifacts": [
+          "git_harness-1.0.4-py3-none-any.whl",
+          "git_harness-1.0.4.tar.gz"
+        ],
+        "checks": 29,
+        "result": "passed"
+      }
+    },
+    {
+      "path": "official-logs/4_Portable macos-15-intel Python 3.12.txt",
+      "line": 734,
+      "summary": {
+        "artifacts": [
+          "git_harness-1.0.4-py3-none-any.whl",
+          "git_harness-1.0.4.tar.gz"
+        ],
+        "checks": 29,
+        "result": "passed"
+      }
+    },
+    {
+      "path": "official-logs/5_Portable macos-15-intel Python 3.11.txt",
+      "line": 745,
+      "summary": {
+        "artifacts": [
+          "git_harness-1.0.4-py3-none-any.whl",
+          "git_harness-1.0.4.tar.gz"
+        ],
+        "checks": 29,
+        "result": "passed"
+      }
+    },
+    {
+      "path": "official-logs/6_Portable macos-15-intel Python 3.13.txt",
+      "line": 1133,
+      "summary": {
+        "artifacts": [
+          "git_harness-1.0.4-py3-none-any.whl",
+          "git_harness-1.0.4.tar.gz"
+        ],
+        "checks": 29,
+        "result": "passed"
+      }
+    },
+    {
+      "path": "official-logs/7_Portable ubuntu-latest Python 3.12.txt",
+      "line": 668,
+      "summary": {
+        "artifacts": [
+          "git_harness-1.0.4-py3-none-any.whl",
+          "git_harness-1.0.4.tar.gz"
+        ],
+        "checks": 29,
+        "result": "passed"
+      }
+    }
+  ],
+  "official_log_archive": {
+    "bytes": 377022,
+    "sha256": "7d38791b205e27b0883b8adaebe9356d903200fd6b05ebfa77a9e07bf5875bfa"
+  },
+  "all440_disk_and_HEAD_verified": true,
+  "initial_prior_evidence_package_hashes_preserved": 275,
+  "current_and_prior_archives_preserved": 74,
+  "LICENSE": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty_no_untracked_product_paths": true,
+  "sole_watch20933_terminal_exit": {
+    "exit": 0,
+    "endedUTC": "2026-12-16T12:50:07.897518+00:00"
+  },
+  "all_watchers_collected_and_retired": true,
+  "limits": [
+    "Hosted proof at this exact source/client/OS combination, not a global future compatibility guarantee",
+    "Functional Native composition assertions, not absent error traces or old retired inline main0 instrumentation, establish success; completed is not an individual callback exit0 receipt",
+    "Agy Linux10canonical/0display-only and Mac8canonical/2display-only both retain required10 sum and native/Core/loss equality; platform differences are preserved",
+    "Raw cycle diagnostic text includes fixture paths and native notices; retained original without a sanitization claim",
+    "Old operational cancellations/local incomplete diagnostic scopes remain separate; current success does not independently reconstruct old private root cause",
+    "Task052 is formally accepted/manager-closed and CHANGE013 applied; this exact release CI passes but later release build/tag/PyPI/install gates remain manager-sequenced"
+  ],
+  "reviewer_extra_tests_Native_build_CI_mutations_publication": 0
+}

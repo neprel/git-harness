@@ -1,0 +1,34 @@
+﻿2026-12-16T13:02:57.6925519Z Current runner version: '2.338.2'
+2026-12-16T13:02:57.6950915Z ##[group]Runner Image Provisioner
+2026-12-16T13:02:57.6951805Z Hosted Compute Agent
+2026-12-16T13:02:57.6952493Z Version: 20261111.635
+2026-12-16T13:02:57.6953087Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T13:02:57.6953783Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T13:02:57.6954431Z Worker ID: {3b566d61-832a-4143-8bf0-66e7e39aea65}
+2026-12-16T13:02:57.6955124Z Region: westus
+2026-12-16T13:02:57.6955652Z Cloud: Azure
+2026-12-16T13:02:57.6956195Z ##[endgroup]
+2026-12-16T13:02:57.6958050Z ##[group]Operating System
+2026-12-16T13:02:57.6958672Z Ubuntu
+2026-12-16T13:02:57.6959195Z 26.04.1
+2026-12-16T13:02:57.6959693Z LTS
+2026-12-16T13:02:57.6960182Z ##[endgroup]
+2026-12-16T13:02:57.6960687Z ##[group]Runner Image
+2026-12-16T13:02:57.6961277Z Image: ubuntu-26.04
+2026-12-16T13:02:57.6961836Z Version: 20261129.15.1
+2026-12-16T13:02:57.6962821Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T13:02:57.6964438Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T13:02:57.6965365Z ##[endgroup]
+2026-12-16T13:02:57.6966315Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T13:02:57.6969304Z Metadata: read
+2026-12-16T13:02:57.6969876Z ##[endgroup]
+2026-12-16T13:02:57.6971901Z Secret source: Actions
+2026-12-16T13:02:57.6972771Z Cache mode: write
+2026-12-16T13:02:57.6973406Z Prepare workflow directory
+2026-12-16T13:02:57.7337086Z Prepare all required actions
+2026-12-16T13:02:57.7416221Z Getting action download info
+2026-12-16T13:02:58.2455117Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-12-16T13:02:58.6894895Z Download action repository 'pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086' (SHA:7245906fb61fa33a13554f9d5fb856fe61758086)
+2026-12-16T13:02:59.0599980Z Getting action download info
+2026-12-16T13:02:59.3111407Z Download action repository 'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405' (SHA:a309ff8b426b58ec0e2a45f0f869d46889d02405)
+2026-12-16T13:02:59.4199280Z Complete job name: publish

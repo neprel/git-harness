@@ -1,0 +1,10 @@
+{
+  "version": "1.0.4",
+  "index": "https://pypi.org/simple",
+  "runtime_files_matched": 112,
+  "isolated_install": "passed",
+  "smoke_commands": 9,
+  "owner_install_unchanged": true,
+  "native_clients_executed": false,
+  "temporary_environment_removed_on_exit": true
+}

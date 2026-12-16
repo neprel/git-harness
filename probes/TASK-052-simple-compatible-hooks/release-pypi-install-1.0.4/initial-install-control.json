@@ -1,0 +1,4 @@
+{
+  "result": "invalid smoke environment",
+  "cause": "Manager invoked uv pip install --no-deps; declared croniter dependency absent, CLI import failed. Not a package defect. Temporary environment removed. Corrected install includes normal declared dependencies."
+}
