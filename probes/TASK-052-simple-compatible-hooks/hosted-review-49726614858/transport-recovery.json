@@ -1,0 +1,14 @@
+{
+  "observedUTC": "2026-12-16T08:32:29.846591+00:00",
+  "old_watch_session": 85114,
+  "old_exit": 1,
+  "cause": "GitHub jobs API HTTP502; transport interruption, not a CI verdict",
+  "old_process_absent": true,
+  "run_id": 49726614858,
+  "head_sha": "b7b31f80ffaca52b5c183db4b2f0c859700f6f65",
+  "run_attempt": 1,
+  "status": "in_progress",
+  "conclusion": null,
+  "workflow_retry_or_dispatch": false,
+  "sole_reattached_watch_session": 81716
+}

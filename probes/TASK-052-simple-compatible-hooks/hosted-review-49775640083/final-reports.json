@@ -1,0 +1,242 @@
+[
+  {
+    "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json",
+    "sha256": "27c53421cf9496239d4416bbcc7ce049d0822b2bbc0321fec70ef03fd326b007",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "antigravity",
+    "suite": "acceptance",
+    "platform": "darwin"
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json",
+    "sha256": "76db32c10fc84d80013baa086359eadddede3bc1751b682a828785835490212a",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "claude",
+    "suite": "acceptance",
+    "platform": "darwin"
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json",
+    "sha256": "4a35e3103c0fff648062cb3576645cd70f671af757a1edf731d08300f0f20f8e",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "codex",
+    "suite": "acceptance",
+    "platform": "darwin"
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-cycle.json",
+    "sha256": "fb50192937fa89717758821dfc62a157f7b590da32abf13133cde1562d162cc9",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "codex",
+    "suite": "cycle",
+    "platform": "darwin"
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json",
+    "sha256": "b1e03db95dccc61ab03cb9273520520de3115ef94b3224ef54ba3e1bb2dfd9ea",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "opencode",
+    "suite": "acceptance",
+    "platform": "darwin"
+  },
+  {
+    "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-pi.json",
+    "sha256": "87b68b822b579f9dacc9c08993e4410a76620254bd6da8348bf27c0af9effff9",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "pi",
+    "suite": "acceptance",
+    "platform": "darwin"
+  },
+  {
+    "path": "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+    "sha256": "faf2d8e4066012a196285933b6a6d54aae9beaefa933e16ebe8d558a082f3f93",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "antigravity",
+    "suite": "acceptance",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-acceptance-all-1/native-acceptance-claude.json",
+    "sha256": "515a10df58c4efcd0c728556da301906a3e2bbb9744ce7a3b89f401b8a5aecbc",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "claude",
+    "suite": "acceptance",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-acceptance-all-1/native-acceptance-codex.json",
+    "sha256": "bab9e0915c31855621e8bd70e16bc8b8c3d742d4b042facc980a014fd1d7b1c2",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "codex",
+    "suite": "acceptance",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-acceptance-all-1/native-acceptance-cycle.json",
+    "sha256": "4f8dba4b975cc15b4e213d2864849c369418fcb6031c8e610f62b47b2a1f3adc",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "codex",
+    "suite": "cycle",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-acceptance-all-1/native-acceptance-opencode.json",
+    "sha256": "43696cd95f35718b3c2a82244ff6e6ff8fce347cd2d2a242b002246e69b6da7f",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "opencode",
+    "suite": "acceptance",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-acceptance-all-1/native-acceptance-pi.json",
+    "sha256": "472a73b180d3a0044cfd54dee3ee59dcb47f608e091ae5b2f45bb1a15d1cd4c3",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "pi",
+    "suite": "acceptance",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-claude-1/native-foundation.json",
+    "sha256": "751cc9cc55553fa23a22d261cc56eee4231e144f60c37ff1a538c605b82f03a3",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "claude",
+    "suite": "foundation",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-codex-1/native-foundation.json",
+    "sha256": "f45e8fc49c66a46633e5af4eecdbb87ed1b245cb4762c17888c8480281d836e0",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "codex",
+    "suite": "foundation",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-opencode-1/native-foundation.json",
+    "sha256": "fd4bf3c5bbc58f39df00cda0d527e4fd247a7ffe29ec3e8e0e5f8183a3cb15bf",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "opencode",
+    "suite": "foundation",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-pi-1/native-foundation.json",
+    "sha256": "dfccfe88da68d6025b0ab71f0b2a2d2fbfed236c12b4b0ed0779226b3b4576c3",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "pi",
+    "suite": "foundation",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+    "sha256": "f3bf35fdea91064dc0b5fd03b24804f2bbd039c95355a6fa638569f23e31e21a",
+    "tests": 5786,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+    "sha256": "f3bf35fdea91064dc0b5fd03b24804f2bbd039c95355a6fa638569f23e31e21a",
+    "tests": 5786,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+    "sha256": "4a2e2279cdba62a79dbe5a4eedd777b77d9f5ac2573871a605e248dd32075897",
+    "tests": 5786,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+    "sha256": "1da2dd70a4bb561abd19a443f2f9b997111ad2def81073f083d4c7aebdac491e",
+    "tests": 5774,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+    "sha256": "1da2dd70a4bb561abd19a443f2f9b997111ad2def81073f083d4c7aebdac491e",
+    "tests": 5774,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+    "sha256": "98e572c9ed69612ea0c4b6a248de426a71ac625d20a4debbd7c2ec24c9ca672b",
+    "tests": 5774,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+]

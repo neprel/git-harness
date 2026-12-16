@@ -1,0 +1,16 @@
+{
+  "attach_exit": 2,
+  "state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 2,
+    "Error": "",
+    "StartedAt": "2026-12-16T10:19:35.650451046Z",
+    "FinishedAt": "2026-12-16T10:22:10.430310497Z"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [],
+  "observations": [
+    {
+      "source_absent": false,
+      "fresh_sid": false,
+      "new_owner": true,
+      "same_registration": true,
+      "no_inference": true,
+      "warning_recorded": false
+    }
+  ],
+  "client": "codex",
+  "suite": "acceptance",
+  "exit": 0,
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "os_release": "24.6.0",
+  "pin": {
+    "version": "0.178.0",
+    "sha256": "d5bad4527864a89b5052b9e688d3ef58c0e06ac0e5f67059446a3836cd5fba7b",
+    "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "package": "@openai/codex",
+    "platform": "darwin",
+    "architecture": "x86_64"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+    "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+  }
+}

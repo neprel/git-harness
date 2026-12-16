@@ -1,0 +1,57 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.foundation
+#1 transferring dockerfile: 1.36kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 143B done
+#3 DONE 0.0s
+
+#4 [stage-0 1/9] FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+#4 resolve ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 80.32kB 0.1s done
+#5 DONE 0.1s
+
+#6 [stage-0 6/9] COPY . /workspace/works
+#6 CACHED
+
+#7 [stage-0 4/9] COPY .native-tools/uv .native-tools/uvx /usr/local/bin/
+#7 CACHED
+
+#8 [stage-0 5/9] RUN python -c "import subprocess; assert subprocess.check_output(['uv', '--version'], text=True).split()[:2] == ['uv', '0.13.0']"
+#8 CACHED
+
+#9 [stage-0 7/9] RUN uv sync --locked --dev --no-install-project
+#9 CACHED
+
+#10 [stage-0 2/9] RUN printf '%s\n' 'deb https://deb.debian.org/debian bookworm-backports main' > /etc/apt/sources.list.d/bookworm-backports.list     && apt-get update     && apt-get install --no-install-recommends --yes git strace tmux/bookworm-backports openssl     && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [stage-0 3/9] WORKDIR /workspace/works
+#11 CACHED
+
+#12 [stage-0 8/9] RUN uv build --wheel --out-dir /tmp/current-wheel && uv pip install --python .venv/bin/python --no-deps /tmp/current-wheel/*.whl
+#12 CACHED
+
+#13 [stage-0 9/9] RUN --mount=type=secret,id=github_token .venv/bin/python scripts/provision_native.py --destination /opt/native --client "all"
+#13 391.8 {"manifest": "/opt/native/manifest.json", "clients": ["codex", "claude", "opencode", "pi", "antigravity"]}
+#13 DONE 392.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 72.0s done
+#14 exporting manifest sha256:6f33bedef4d01abeb9d03e46573fd1bf23fc1612dcdfad22387800e35764007b 0.1s done
+#14 exporting config sha256:36860caa1d8ff4c06589b0ba5ef1a03272805080123de3d86211b2c8957954bd 0.0s done
+#14 exporting attestation manifest sha256:58d3020c632a7e2d82ada4322c0353f02008ae43d9ace72e8a084b770c60447f 0.0s done
+#14 exporting manifest list sha256:71c78e71fda8dfa6690210b960f353696acd0fb445a8b73886c1a690a14f7b47 done
+#14 naming to docker.io/library/git-harness-task052-antigravity-diagnostic:1.0.4 done
+#14 unpacking to docker.io/library/git-harness-task052-antigravity-diagnostic:1.0.4
+#14 unpacking to docker.io/library/git-harness-task052-antigravity-diagnostic:1.0.4 19.3s done
+#14 DONE 91.4s

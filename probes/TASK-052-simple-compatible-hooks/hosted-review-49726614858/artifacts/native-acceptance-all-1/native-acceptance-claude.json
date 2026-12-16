@@ -1,0 +1,28 @@
+{
+  "tests": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [],
+  "observations": [],
+  "client": "claude",
+  "suite": "acceptance",
+  "exit": 0,
+  "platform": "linux",
+  "architecture": "aarch64",
+  "os_release": "7.0.0-1020-azure",
+  "pin": {
+    "version": "2.1.348",
+    "sha256": "e39ac5dcb574a0bb2055c2e1b192f9ec81e4a2b9d42fd07e7fa119d04f06f8ee",
+    "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+    "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+    "package": "@anthropic-ai/claude-code",
+    "platform": "linux",
+    "architecture": "aarch64"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  }
+}

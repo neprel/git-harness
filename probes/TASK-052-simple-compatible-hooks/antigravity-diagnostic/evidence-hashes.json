@@ -1,0 +1,21 @@
+{
+  "preparation-command.json": "cd6f36af7c0545ec0efcf1194ce5bc5cf0f27c67d454ad5af42b9432f3ad9cad",
+  "preparation-exit.json": "8ef199e2ba32edcf45464649ce4dae0f2106f394db6f819c55faa6df8200c959",
+  "preparation.log": "81e0efa22acf6d941d624af57b8c1e6f6b434fdecc7959731d4e9822277bacde",
+  "PREPARATION-BLOCKER.md": "c433cec4b9736626076ccafa4b0898a2b844bdd6dcb70f9c33930145be2c9edb",
+  "supported-preparation-command.json": "45900f053484aa144f7d51e8dbca3f09d45714ff3efebb10d9787c1c8286c942",
+  "supported-preparation-exit.json": "5bc232b82de377a5655a39a2af9d7ae0fc868de5b9df957e18905cb914606c88",
+  "supported-preparation.log": "180f810e5b39a413d171236eb1a54a7bb9377d5b616c6b5063c27f92f3b3c066",
+  "diagnostic-command.json": "52f9c0344d93491e99578dd9dd9c1056ac56c6f68479fc962089cea43c687ee1",
+  "manifest.json": "162a7efe4b103e0a4d0cd6791948c373959b6a14e82c48a115109dc4c20da1c0",
+  "payload-proof.json": "fb7f8584c73b88a54efb087dfc986d056f1d767c7f484dcd4a333459c904ba08",
+  "read-only-snapshot-program.py": "c3d9c81f302fabd3ffc37e151ad3cc900ef009481f6a059a2f5c74f2e617aa70",
+  "read-only-rejection-program.py": "162e29b0938b1153666c5a0600997438248940fa8548e50dad9bb447de2b669f",
+  "read-only-verified-rejection-program.py": "f6bcb99868b0f23a13a0b91e2bcd02959b42843bcab84d245cfd282efc742c24",
+  "diagnostic-stop.json": "07222d23219c3a746bc433fdb7db2e8743442f799b9ff16a70bdb7aa5729066f",
+  "container-terminal.json": "896f890474f5a78f8d2f5a564f6c0acb9502ae8b146cafbb19c88346717e102a",
+  "RESULTS.json": "8cdac2c6b46c4a21395fac98cd9a13af6350c18572232a782e222b2590095919",
+  "RESULTS.md": "cc35e5c4deaaea37eebbc6ac32d526f5d4fdda9ece4e702dcc765fe81be7310b",
+  "private-file-hashes.json": "19f49f63b222f327fbf6bfacc8f38f328e87bc83b0207f886d578cacb1a920e9",
+  "cleanup.json": "343f97d956542a2a7a967997f1492fafe78253901dcff74ca903acd4e3001b8f"
+}

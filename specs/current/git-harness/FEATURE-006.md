@@ -2,7 +2,32 @@
 
 ## R1 - config
 
-Write a short managed block to AGENTS.md in current directory. --config-dir selects directory for harness integrations (default current directory). --harness repeatable selects one or more, default all. --dry-run shows files and changes without writes. Merge valid existing settings and preserve unrelated hooks/plugins. Refuse invalid files; do not overwrite user-owned content. Repeated config is idempotent. Use the verified installed Git Harness executable and cached or installed invocation for time-limited hooks; retain its installed version, origin and resource binding, and report missing executable or trust. Do not auto-trust hooks, install global config, or change permissions. Add Git ignore rules for temporary session artifacts without ignoring persistent history; honor configured directory names. Preserve symlinks. Document how to install links or explicit config at nested launch directories where harness does not inherit ancestor config.
+Write a short managed block to AGENTS.md in current directory. --config-dir selects directory for harness integrations (default current directory). --harness repeatable selects one or more, default all. --dry-run shows files and changes without writes. Merge valid existing settings and preserve unrelated hooks/plugins. Refuse invalid files; do not overwrite user-owned content. Repeated config is idempotent. Use an installed Git Harness executable or module entry point for hook calls; report a missing executable or required native trust. Do not auto-trust hooks, install global config, or change permissions. Add Git ignore rules for temporary session artifacts without ignoring persistent history; honor configured directory names. Preserve symlinks. Document how to install links or explicit config at nested launch directories where harness does not inherit ancestor config.
+
+
+For Codex, Claude Code, OpenCode, Pi and Antigravity, each generated hook command
+MUST be one direct launch command with normal argument quoting. Do not embed a
+Python or shell program, installation-version argument, package digest, expected
+package origin or file-enumeration/hash check in that command. Do not perform the
+same version/hash admission checks behind its entry point. A package upgrade at
+the same installed executable/module location MUST NOT alone invalidate configured
+hooks or require regenerating them. A moved or missing executable still requires
+normal configuration of its actual location. Native plugin/extension code retains
+its existing integration behavior; its Git Harness callback calls follow this
+same direct, unbound invocation rule.
+
+Keep supported hook entry points and required input/output semantics backward
+compatible when Git Harness is updated. Continue supporting previously accepted
+native event/payload forms alongside newer compatible forms; follow FEATURE-003
+R6 for unknown or missing optional fields and clear command-scoped errors for
+missing essential data. Do not add release allowlists, compatibility registries or
+extra processes. Runtime/session/target validation remains inside the existing
+handlers and MUST NOT gain package version/hash checks.
+
+The owner will delete the previously generated integrations and run config again
+for this release. Do not add automatic migration or support wrappers for the old
+inline version-bound commands. Preserve unrelated user hooks, normal trust and
+all existing lifecycle, registration, delivery and history behavior.
 
 Managed block (keep under 100 words):
 

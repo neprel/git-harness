@@ -1,0 +1,17 @@
+{
+  "observedUTC": "2026-12-16T06:45:22.224734+00:00",
+  "requested_scope": "Existing signed-in browser live console for exact Linux job153182556839 only",
+  "skill": "/Users/neprel/.codex/plugins/cache/openai-curated-remote/browser-act/0.1.6/skills/browser-act/SKILL.md",
+  "CLI_version": "1.4.2",
+  "core_skill_version": "2.0.2",
+  "returned_environment": {
+    "api_key": "not configured",
+    "browsers": "none",
+    "active_sessions": "none",
+    "directive": "No browsers configured; creation/management required"
+  },
+  "outcome": "Unavailable within granted already-configured browser scope",
+  "no_login_plugin_install_browser_creation_profile_import_or_configuration": true,
+  "no_live_console_or_last_completed_case_observed": true,
+  "sole_CLI_watch": 85114
+}

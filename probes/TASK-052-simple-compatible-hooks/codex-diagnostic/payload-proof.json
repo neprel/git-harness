@@ -1,0 +1,33 @@
+{
+  "container": "2a18418d53d10d04db084722260c88317c1eeed6d1c6b7cb0199afe9d496356c",
+  "image_id": "sha256:30dc38ad9d8e676af87fc80043c3f6a763012140d4c448469b09494e0799a240",
+  "image_architecture": "arm64",
+  "image_payload_wheel_sha256": "894bd8e80231499b9c330dbad151d3f12d61f469675e6eca5877cf0ae7c832ab",
+  "runtime112_exact_candidate": true,
+  "fixture_hashes": {
+    "works/tests/native/codex/capsule.py": "69d6c150ac22212527519024474658429d181bf8c75a92af1ba31bcc66315246",
+    "works/tests/native/codex/controller.py": "34c7251e04227de1dc197dd94d2c059ad5738c300bbf3f31ca68249425ecc836",
+    "works/tests/native/codex/LICENSE.openai": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc",
+    "works/tests/native/codex/exporter.py": "e89bd6ced195d54547bc66bc9e831c876a367518ff84c6981108c6720fa1bb1e",
+    "works/tests/native/codex/protocol.py": "0dadb7ce40f9d885452ef90e02077158335d53a5eece85e7418e6d0f3ef09d50"
+  },
+  "client": {
+    "version": "0.178.0",
+    "package": "@openai/codex",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+    "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+    "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+    "lock_file": "/opt/native/codex/package-lock.json"
+  },
+  "node": {
+    "version": "22.19.0",
+    "directory": "/opt/native/node-v22.19.0-linux-arm64",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  },
+  "hosted_client_equivalence_not_assumed": true,
+  "attempts_started": 0
+}

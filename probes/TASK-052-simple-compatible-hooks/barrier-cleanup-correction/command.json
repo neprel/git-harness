@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--locked",
+    "pytest",
+    "tests/unit/test_claude_busy_fixture.py",
+    "tests/unit/test_pi_native_suite.py",
+    "tests/unit/test_offline_provider_cleanup.py",
+    "tests/unit/test_claude_native_gate.py",
+    "--no-cov",
+    "-q",
+    "--junitxml=../probes/TASK-052-simple-compatible-hooks/barrier-cleanup-correction/focused.xml"
+  ],
+  "exit": 1
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "platform": "linux",
+  "architecture": "aarch64",
+  "node": {
+    "version": "22.19.0",
+    "directory": "/opt/native/node-v22.19.0-linux-arm64",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  },
+  "clients": {
+    "codex": {
+      "version": "0.178.0",
+      "package": "@openai/codex",
+      "platform": "linux",
+      "architecture": "aarch64",
+      "source": "https://registry.npmjs.org/@openai/codex",
+      "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+      "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+      "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+      "lock_file": "/opt/native/codex/package-lock.json"
+    }
+  }
+}

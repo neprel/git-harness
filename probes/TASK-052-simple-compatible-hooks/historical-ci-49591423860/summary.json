@@ -1,0 +1,199 @@
+{
+  "historical_run": 49591423860,
+  "historical_job": 152709579931,
+  "historical_head": "7f34bbe3a577287cc72425e1553ad3b749108b4a",
+  "historical_runtime": "1.0.3",
+  "historical_canonical": "b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78",
+  "current_candidate_canonical": "454b6b655c74e06e0942532ffb82f1dabce468777a8655cb1a56a5703fb85ce7",
+  "job_step": 5,
+  "failed_test": "tests/native/test_claude.py::test_channels_existing_tui",
+  "claude_tests": {
+    "tests": 3,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failure": {
+    "case": "claude-channels",
+    "error_type": "AssertionError",
+    "frames": [
+      {
+        "file": "channel_controller.py",
+        "line": 991,
+        "function": "run"
+      },
+      {
+        "file": "channel_controller.py",
+        "line": 832,
+        "function": "start_timer"
+      },
+      {
+        "file": "channel_controller.py",
+        "line": 539,
+        "function": "core"
+      }
+    ],
+    "stage": "channel_wait",
+    "error_line": 539,
+    "controller_exit": 1,
+    "audited_exit": null,
+    "error_file": "channel_controller.py",
+    "closing_worker": {},
+    "observation": {
+      "wait_call_line": 580,
+      "selection_error_at_call": null,
+      "selection_reject_predicate": null,
+      "selection_error_group": null,
+      "selection_missing_file_cause": null,
+      "selection_observed": true,
+      "cli_command_kind": 2,
+      "cli_operation": 8,
+      "cli_expected_exit": 0,
+      "cli_actual_exit": 5,
+      "timer_child_error_code": null,
+      "timer_child_reason": null,
+      "frame_theme_visible": false,
+      "frame_key_visible": false,
+      "frame_security_visible": false,
+      "frame_trust_visible": false,
+      "frame_mcp_visible": false,
+      "frame_dev_visible": false,
+      "frame_owned_warning": false,
+      "frame_channel_warning": false,
+      "frame_transport_warning": false,
+      "composer_prompt_form": 4,
+      "composer_lower_form": 2,
+      "composer_prompt_length": 0,
+      "composer_lower_length": 0,
+      "native_metadata_present": true,
+      "native_metadata_regular": true,
+      "native_metadata_size_ok": true,
+      "native_metadata_object": true,
+      "native_metadata_types_ok": false,
+      "native_metadata_error_group": null,
+      "native_metadata_missing_cause": null,
+      "native_metadata_pid_match": true,
+      "native_metadata_sid_match": true,
+      "native_metadata_cwd_match": true,
+      "native_metadata_version_match": false,
+      "native_metadata_kind_match": true,
+      "native_metadata_entrypoint_match": true,
+      "native_metadata_status": 1,
+      "native_metadata_domain_match": true,
+      "native_metadata_start_grammar": null,
+      "native_metadata_pid_known": true,
+      "native_metadata_sid_known": true,
+      "native_metadata_read": true,
+      "mcp_selected_option": null,
+      "onboard_theme_visible": false,
+      "onboard_key_visible": false,
+      "onboard_security_visible": false,
+      "onboard_trust_visible": false,
+      "onboard_mcp_visible": false,
+      "onboard_dev_warning_visible": false,
+      "onboard_shortcuts_visible": true,
+      "controller_theme_step_done": true,
+      "controller_key_step_done": true,
+      "controller_security_step_done": true,
+      "controller_trust_step_done": true,
+      "controller_mcp_step_done": true,
+      "controller_dev_step_done": true,
+      "channel_main_after_controller": 0,
+      "channel_rejects_after_controller": 0,
+      "channel_http_eval": 2,
+      "channel_http_policy": 2,
+      "channel_http_head": 0,
+      "channel_http_api_hello": 1,
+      "channel_http_oauth_hello": 1,
+      "channel_http_event_ack": 3,
+      "channel_http_settings_absent": 1,
+      "channel_http_metrics_enabled": 0,
+      "channel_http_metrics_ack": 0,
+      "channel_http_bootstrap": 1,
+      "channel_http_penguin": 1,
+      "channel_http_registry": 0,
+      "channel_http_registry_urls": 1,
+      "channel_http_main": 0,
+      "channel_http_title": 0,
+      "channel_failure_phase": null,
+      "channel_failure_type": null,
+      "channel_failure_site": null,
+      "channel_failure_last_callback": null,
+      "channel_failure_last_type": null,
+      "channel_failure_last_file": null,
+      "channel_failure_last_line": null,
+      "channel_failure_code": null,
+      "channel_failure_file": null,
+      "channel_failure_line": null,
+      "cli_reason": "worker did not initialize within timeout",
+      "cli_error_code": "worker_start_timeout",
+      "timer_child_log_status": "empty",
+      "channel_capture_status": "empty",
+      "channel_helper_lines": []
+    }
+  },
+  "claude_client": "2.1.347",
+  "other_reports": {
+    "macos-native-acceptance-antigravity.json": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    "macos-native-acceptance-codex.json": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    "macos-native-acceptance-cycle.json": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    "macos-native-acceptance-opencode.json": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    "macos-native-acceptance-pi.json": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    }
+  },
+  "unchanged_relevant_source": {
+    "works/src/git_harness/harnesses/claude/metadata.py": {
+      "historical_sha256": "e713011011bfe108479fd49eadee4444501137a5982d21494c715938ca8d761c",
+      "candidate_sha256": "e713011011bfe108479fd49eadee4444501137a5982d21494c715938ca8d761c",
+      "unchanged": true
+    },
+    "works/src/git_harness/harnesses/claude/read_context.py": {
+      "historical_sha256": "5adafbc0d619a6462a63c50e38bd64f218567769e1df80dc6cabe35126d618cf",
+      "candidate_sha256": "5adafbc0d619a6462a63c50e38bd64f218567769e1df80dc6cabe35126d618cf",
+      "unchanged": true
+    },
+    "works/src/git_harness/processes.py": {
+      "historical_sha256": "bc9afd23bdcfe57c98691ecdcf28833676c641076cd188ff3c5a2bfa3b46f741",
+      "candidate_sha256": "bc9afd23bdcfe57c98691ecdcf28833676c641076cd188ff3c5a2bfa3b46f741",
+      "unchanged": true
+    },
+    "works/tests/native/claude/failure_projection.py": {
+      "historical_sha256": "4066c0ca9b41ff80623928a0e7f451211f6e1b5420162460e862a52ee31599b5",
+      "candidate_sha256": "4066c0ca9b41ff80623928a0e7f451211f6e1b5420162460e862a52ee31599b5",
+      "unchanged": true
+    }
+  },
+  "exact_underlying_timeout_cause": "UNKNOWN",
+  "diagnostic_version_match_is_not_runtime_admission": true,
+  "current_candidate_failure_or_fix_inferred": false,
+  "no_new_execution_or_current_CI_watch": true
+}

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--locked",
+    "pytest",
+    "tests/unit/test_antigravity_integration.py",
+    "tests/unit/test_antigravity_checkpoint.py",
+    "tests/unit/test_antigravity_acceptance_protocol.py",
+    "--no-cov",
+    "-q",
+    "--junitxml=../probes/TASK-052-simple-compatible-hooks/antigravity-command-correction/focused.xml"
+  ],
+  "exit": 0
+}

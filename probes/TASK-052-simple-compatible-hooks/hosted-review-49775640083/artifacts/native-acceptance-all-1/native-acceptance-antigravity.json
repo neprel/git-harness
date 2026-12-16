@@ -1,0 +1,36 @@
+{
+  "tests": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [],
+  "observations": [
+    {
+      "primary_native_canonical_events": 10,
+      "final_history_after_normal_exit": true,
+      "persisted_native_core_equal": true,
+      "persisted_native_loss_counts_equal": true,
+      "displayed_trigger_events_not_persisted": 0
+    }
+  ],
+  "client": "antigravity",
+  "suite": "acceptance",
+  "exit": 0,
+  "platform": "linux",
+  "architecture": "aarch64",
+  "os_release": "7.0.0-1020-azure",
+  "pin": {
+    "version": "1.5.32",
+    "sha256": "b84d0e9ee83d50bb920e4d8358f5027c765229cdf35b52374bb53b736af114fe",
+    "archive_sha256": "81645d3773b58e47a172b714110cc86ac98ff3533d60bd6169b736234817fa32",
+    "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.32/agy_cli_linux_arm64.tar.gz",
+    "release_tag": "1.5.32",
+    "platform": "linux",
+    "architecture": "aarch64"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  }
+}

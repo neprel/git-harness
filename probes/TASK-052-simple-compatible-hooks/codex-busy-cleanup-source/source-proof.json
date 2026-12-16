@@ -1,0 +1,30 @@
+{
+  "source_hashes": {
+    "works/tests/native/codex/controller.py": "34c7251e04227de1dc197dd94d2c059ad5738c300bbf3f31ca68249425ecc836",
+    "works/tests/native/codex/capsule.py": "69d6c150ac22212527519024474658429d181bf8c75a92af1ba31bcc66315246",
+    "works/tests/support/offline_provider.py": "feec3bd2d16ac79c23b2076e1585d1b6c5d9cc5cb0a3b0e55b344bf7022062a4",
+    "works/tests/support/native_isolation.py": "1ceb0c1cc518ff1c0fa70529ea64aa3aae67d94dcb03ad520928a8baec795989",
+    "works/tests/support/workspace.py": "bbbefd89dc0954a302aca5daa12587cd3e14acf66f766b805d69df5d21b946dc",
+    "works/src/git_harness/harnesses/codex/runtime.py": "2acc68536ff9c46c044d60606296e55ed872faae08465fc092764a3fd9bb2626"
+  },
+  "canonical_candidate": "454b6b655c74e06e0942532ffb82f1dabce468777a8655cb1a56a5703fb85ce7",
+  "controller_finally_first_statement": {
+    "line": 1035,
+    "source": "(OUT / 'release-busy-provider').touch()"
+  },
+  "capsule_audited_call_finally_first_statement": {
+    "line": 280,
+    "source": "(out / 'release-busy-provider').touch()"
+  },
+  "capsule_provider_context_line": 209,
+  "capsule_provider_wrapper_finally": "checkpoint(out, 'capsule', 'provider_teardown')",
+  "uncertain_once_client_restoration": "api.Client = original",
+  "remaining_is_per_call_cap_not_deadline": true,
+  "uncertain_poll_has_no_total_bound": true,
+  "exception_before_normal_release_reaches_controller_release_before_cleanup": true,
+  "capsule_audited_failure_releases_before_provider_exit": true,
+  "no_exception_path_busy_barrier_join_deadlock_found": true,
+  "nonterminal_poll_cannot_reach_finally": true,
+  "current_CI_phase_or_cause_established": false,
+  "ordinary_reproduction_needed": false
+}

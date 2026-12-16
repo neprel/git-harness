@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "docker",
+    "build",
+    "--no-cache",
+    "--build-arg",
+    "NATIVE_CLIENT=codex",
+    "--file",
+    "tests/native/Dockerfile.foundation",
+    "--tag",
+    "git-harness-task052-codex-diagnostic:1.0.4",
+    "."
+  ],
+  "canonical": "454b6b655c74e06e0942532ffb82f1dabce468777a8655cb1a56a5703fb85ce7",
+  "source_verified": true,
+  "data_only_build_no_Native_execution": true
+}

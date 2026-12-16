@@ -1,0 +1,459 @@
+{
+  "reviewer": "reviewer/1",
+  "scope": "LINUX INTEGRATED GATE VERIFIED PASS; WHOLE HOSTED GATE STILL PENDING",
+  "run": 49775640083,
+  "attempt": 1,
+  "head": "85c5afde1d33f1cf63f89958dbff2a5c46c70861",
+  "canonical": "58290b4e2fd612ad618bb545e67c6d7db8da5ff93bdc5eade06f6a98369263d2",
+  "Linux_job": {
+    "id": 153345422964,
+    "name": "Native Linux all five and one shared cycle",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-16T10:30:51Z",
+    "completed_at": "2026-12-16T10:37:26Z"
+  },
+  "original_ZIPs_byte_verified": 8,
+  "available_reports": [
+    {
+      "path": "artifacts/native-codex-1/native-foundation.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "foundation",
+      "pin": {
+        "version": "0.178.0",
+        "sha256": "fd1a66f8a2b9da897fab5da8918ed8fa34c821e16ab15c1ecf3dc82dce89d3f4",
+        "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "branch_coverage": null,
+      "commit": null
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+      "tests": 5774,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "suite": null,
+      "pin": null,
+      "branch_coverage": 85.7736240913811,
+      "commit": "85c5afde1d33f1cf63f89958dbff2a5c46c70861"
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "antigravity",
+      "suite": "acceptance",
+      "pin": {
+        "version": "1.5.32",
+        "sha256": "b84d0e9ee83d50bb920e4d8358f5027c765229cdf35b52374bb53b736af114fe",
+        "archive_sha256": "81645d3773b58e47a172b714110cc86ac98ff3533d60bd6169b736234817fa32",
+        "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.32/agy_cli_linux_arm64.tar.gz",
+        "release_tag": "1.5.32",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "branch_coverage": null,
+      "commit": null,
+      "observations": [
+        {
+          "primary_native_canonical_events": 10,
+          "final_history_after_normal_exit": true,
+          "persisted_native_core_equal": true,
+          "persisted_native_loss_counts_equal": true,
+          "displayed_trigger_events_not_persisted": 0
+        }
+      ]
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-claude.json",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "claude",
+      "suite": "acceptance",
+      "pin": {
+        "version": "2.1.348",
+        "sha256": "e39ac5dcb574a0bb2055c2e1b192f9ec81e4a2b9d42fd07e7fa119d04f06f8ee",
+        "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "branch_coverage": null,
+      "commit": null,
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-codex.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "acceptance",
+      "pin": {
+        "version": "0.178.0",
+        "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+        "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "branch_coverage": null,
+      "commit": null,
+      "observations": [
+        {
+          "source_absent": false,
+          "fresh_sid": false,
+          "new_owner": true,
+          "same_registration": true,
+          "no_inference": true,
+          "warning_recorded": false
+        }
+      ]
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-cycle.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "cycle",
+      "pin": {
+        "version": "0.178.0",
+        "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+        "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "branch_coverage": null,
+      "commit": null,
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-opencode.json",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "opencode",
+      "suite": "acceptance",
+      "pin": {
+        "version": "2.5.1",
+        "sha256": "4b96d3cd2390ee0479eb9214510a3885b144f7d61f25cbfe913afa12bb58efd3",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "package": "@opencode/cli",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "branch_coverage": null,
+      "commit": null,
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-pi.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "pi",
+      "suite": "acceptance",
+      "pin": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "d5d9fbc5996dd290198b5e9fdf4e7878ba783860f388a7f85593059d0f521604",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "branch_coverage": null,
+      "commit": null,
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-claude-1/native-foundation.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "claude",
+      "suite": "foundation",
+      "pin": {
+        "version": "2.1.348",
+        "sha256": "4b9d91c439fe61367d06c797a894a59838b82b8b381425660361cf04cfcc5257",
+        "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "branch_coverage": null,
+      "commit": null
+    },
+    {
+      "path": "artifacts/native-opencode-1/native-foundation.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "opencode",
+      "suite": "foundation",
+      "pin": {
+        "version": "2.5.1",
+        "sha256": "68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "package": "@opencode/cli",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "branch_coverage": null,
+      "commit": null
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+      "tests": 5774,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "suite": null,
+      "pin": null,
+      "branch_coverage": 85.75631706472828,
+      "commit": "85c5afde1d33f1cf63f89958dbff2a5c46c70861"
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+      "tests": 5774,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "suite": null,
+      "pin": null,
+      "branch_coverage": 85.75631706472828,
+      "commit": "85c5afde1d33f1cf63f89958dbff2a5c46c70861"
+    },
+    {
+      "path": "artifacts/native-pi-1/native-foundation.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "pi",
+      "suite": "foundation",
+      "pin": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "d5d9fbc5996dd290198b5e9fdf4e7878ba783860f388a7f85593059d0f521604",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "branch_coverage": null,
+      "commit": null
+    }
+  ],
+  "Linux_integrated_reports": [
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "antigravity",
+      "suite": "acceptance",
+      "pin": {
+        "version": "1.5.32",
+        "sha256": "b84d0e9ee83d50bb920e4d8358f5027c765229cdf35b52374bb53b736af114fe",
+        "archive_sha256": "81645d3773b58e47a172b714110cc86ac98ff3533d60bd6169b736234817fa32",
+        "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.32/agy_cli_linux_arm64.tar.gz",
+        "release_tag": "1.5.32",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "branch_coverage": null,
+      "commit": null,
+      "observations": [
+        {
+          "primary_native_canonical_events": 10,
+          "final_history_after_normal_exit": true,
+          "persisted_native_core_equal": true,
+          "persisted_native_loss_counts_equal": true,
+          "displayed_trigger_events_not_persisted": 0
+        }
+      ]
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-claude.json",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "claude",
+      "suite": "acceptance",
+      "pin": {
+        "version": "2.1.348",
+        "sha256": "e39ac5dcb574a0bb2055c2e1b192f9ec81e4a2b9d42fd07e7fa119d04f06f8ee",
+        "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "branch_coverage": null,
+      "commit": null,
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-codex.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "acceptance",
+      "pin": {
+        "version": "0.178.0",
+        "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+        "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "branch_coverage": null,
+      "commit": null,
+      "observations": [
+        {
+          "source_absent": false,
+          "fresh_sid": false,
+          "new_owner": true,
+          "same_registration": true,
+          "no_inference": true,
+          "warning_recorded": false
+        }
+      ]
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-cycle.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "cycle",
+      "pin": {
+        "version": "0.178.0",
+        "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+        "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "branch_coverage": null,
+      "commit": null,
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-opencode.json",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "opencode",
+      "suite": "acceptance",
+      "pin": {
+        "version": "2.5.1",
+        "sha256": "4b96d3cd2390ee0479eb9214510a3885b144f7d61f25cbfe913afa12bb58efd3",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "package": "@opencode/cli",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "branch_coverage": null,
+      "commit": null,
+      "observations": []
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-pi.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "pi",
+      "suite": "acceptance",
+      "pin": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "d5d9fbc5996dd290198b5e9fdf4e7878ba783860f388a7f85593059d0f521604",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "branch_coverage": null,
+      "commit": null,
+      "observations": []
+    }
+  ],
+  "Linux_cycle_diagnostics_metadata": {
+    "bytes": 32625,
+    "sha256": "b0188f3edcf540b737e95a01e7ed3f82d60715eefa95b5b395ba5a9607e3366a",
+    "lines": 445,
+    "warning_lines": 435,
+    "Traceback_present": false,
+    "ANSI_present": false,
+    "project_trust_notices": 2,
+    "bundled_bubblewrap_notices": 2,
+    "raw_text_exported_to_new_file": false
+  },
+  "limits": [
+    "All five Linux adapters and shared cycle complete; not macOS or whole-task/whole-hosted acceptance",
+    "Native hook completed does not independently attest individual callback exit0; functional composition oracles supply tested behavior",
+    "Passing58290 fixtures do not retroactively attest old private settings/cause; old operational cancellations remain separate",
+    "No extra Native/test/retry/cancel/source mutation by reviewer"
+  ]
+}

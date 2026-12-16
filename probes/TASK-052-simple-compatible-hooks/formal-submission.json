@@ -1,0 +1,17 @@
+{
+  "worker": "developer/1",
+  "time_utc": "2026-12-16T11:42:29.591655+00:00",
+  "from": "tasks/work/developer/1/TASK-052-simple-compatible-hooks.md",
+  "to": "tasks/review/.unassigned/TASK-052-simple-compatible-hooks.md",
+  "atomic_operation": "Darwin renamex_np RENAME_EXCL",
+  "task_sha256": "ff37b8d764db88ab0bccc6e95318202bf1e1a6b158f54d6d051b666d07704627",
+  "evidence_links_rebased_and_verified": 58,
+  "source_commit": "85c5afde1d33f1cf63f89958dbff2a5c46c70861",
+  "canonical440": "58290b4e2fd612ad618bb545e67c6d7db8da5ff93bdc5eade06f6a98369263d2",
+  "source440_unchanged": true,
+  "AC1_to4_worker_verified": true,
+  "AC5_formal_independent_verdict_pending": true,
+  "task_formal_acceptance_or_closure": false,
+  "hosted_run": 49775640083,
+  "hosted_jobs_pass": 13
+}

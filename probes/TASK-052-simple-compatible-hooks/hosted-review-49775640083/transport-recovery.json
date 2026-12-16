@@ -1,0 +1,14 @@
+{
+  "observedUTC": "2026-12-16T11:19:49.683421+00:00",
+  "old_watch_session": 60796,
+  "old_exit": 1,
+  "cause": "GitHub jobs API connection reset by peer; transport interruption, not CI verdict",
+  "old_process_absent": true,
+  "run_id": 49775640083,
+  "head_sha": "85c5afde1d33f1cf63f89958dbff2a5c46c70861",
+  "run_attempt": 1,
+  "status": "in_progress",
+  "conclusion": null,
+  "workflow_retry_or_dispatch": false,
+  "sole_reattached_watch_session": 67254
+}

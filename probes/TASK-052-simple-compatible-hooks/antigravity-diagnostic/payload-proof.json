@@ -1,0 +1,40 @@
+{
+  "container": "66a96fea30aeea4507f76a2fb95ee1a68bebcd4aaa9c60c71dba89c32523d37d",
+  "image_id": "sha256:71c78e71fda8dfa6690210b960f353696acd0fb445a8b73886c1a690a14f7b47",
+  "image_architecture": "arm64",
+  "canonical": "6928a1d00b2f24cdb73499c2ed6f37e77b214fab620f9a6eb981c9ed004fa5ca",
+  "runtime112_exact_candidate": true,
+  "image_payload_wheel_sha256": "894bd8e80231499b9c330dbad151d3f12d61f469675e6eca5877cf0ae7c832ab",
+  "fixture_hashes": {
+    "works/tests/native/antigravity/capsule.py": "3a197116300ad52336e6315b77acf399f47d2da1b74ae5d187c8b48616cdb9ec",
+    "works/tests/native/antigravity/pin-macos-x64.json": "15737a3a442b6aa3a39710bc2ab908ce5f705bffca13260e0c854e461e10620f",
+    "works/tests/native/antigravity/controller.py": "d0417f9ddd7fcdf917b10b0431d37b6f519f4325a8673fde0ba2ebe6e273b76d",
+    "works/tests/native/antigravity/full_case.py": "dae42f3722693484701c78e1e5ba16541b0e190f09d4de034dd1e302f9810791",
+    "works/tests/native/antigravity/protocol.py": "4c9e70458b7d9a644f19db35cbe42e575832e6fedd508070a4dfa7acf0660895",
+    "works/tests/native/antigravity/hook.py": "e44e997f29e604c11cd65b62cb21e904928dcb434415c8343710e2184492d414",
+    "works/tests/native/antigravity/README.md": "260316876bef3746d9e65a7063a28b92a5fc2f714d8024d48ddd0b59d4f048f6",
+    "works/tests/native/antigravity/provision.py": "0cfe7eb1888dd2bf9c63b1c0647f47a449947a1d23efa178e30f610351be9875",
+    "works/tests/native/antigravity/pin.json": "124f4f2f0dd13472d8624dbff61747030235e3ba4ff9f7df8063b7ff2372d5ce",
+    "works/tests/native/antigravity/oracle.py": "33a43b969036a1de3146c171a2b7ba6f2c68f25d4e36f2d5f4739b823f2c8bd0"
+  },
+  "client": {
+    "version": "1.5.32",
+    "release_tag": "1.5.32",
+    "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.32/agy_cli_linux_arm64.tar.gz",
+    "executable": "/opt/native/antigravity/antigravity",
+    "sha256": "b84d0e9ee83d50bb920e4d8358f5027c765229cdf35b52374bb53b736af114fe",
+    "archive_file": "/opt/native/antigravity/latest.tar.gz",
+    "archive_sha256": "81645d3773b58e47a172b714110cc86ac98ff3533d60bd6169b736234817fa32",
+    "platform": "linux",
+    "architecture": "aarch64"
+  },
+  "node": {
+    "version": "22.19.0",
+    "directory": "/opt/native/node-v22.19.0-linux-arm64",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  },
+  "hosted_equivalence_not_assumed": true,
+  "other_clients_provisioned_but_not_executed": true,
+  "attempts_started": 0
+}

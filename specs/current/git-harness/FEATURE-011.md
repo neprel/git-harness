@@ -19,6 +19,18 @@ Verify that all ten commands have separate modules and implement Command. Verify
 
 Test every default in FEATURE-001 R6. Test all three environment variables when unset, overridden, empty and invalid. Verify help and actual behavior use the same defaults. Test non-destructive configuration merge, including existing hook arrays, repeated configuration, invalid JSON and dry-run. Verify the wheel does not contain Codex or Claude JSON configuration templates.
 
+For all five adapters, verify the FEATURE-006 R1 direct hook/callback command
+against actual generated configuration and installed entry points. A package
+version/content update at the same executable/module location must not reject a
+previously generated command. Check previously supported and newer compatible
+hook payload forms, unknown optional fields, missing essential data, unchanged
+native output and the original runtime/session/target/lifecycle outcomes. Test
+selective merge, repeated config and unrelated user hooks without installing or
+migrating the old inline bound commands. Reuse existing unit/integration/native
+homes, latest-client mock endpoints and both-OS acceptance; do not add an old
+binary-version matrix or spend real inference tokens.
+
+
 ## R6 - Portable test suite
 
 Use pytest. Keep test dependencies in the development dependency group. Commit `works/uv.lock`. Run product commands from `works/`. Separate tests into unit, integration and native groups. The default `uv run --locked pytest` runs the unit and synthetic integration groups without installed harnesses, tmux, model credentials, a GPU or a local model. Use explicit opt-in for native tests. Do not skip required tests because a harness is absent from the default environment.

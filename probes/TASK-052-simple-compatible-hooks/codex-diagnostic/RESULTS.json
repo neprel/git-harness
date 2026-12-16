@@ -1,0 +1,166 @@
+{
+  "attempts": 1,
+  "result": "passed",
+  "container_exit": 0,
+  "junit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "1",
+    "time": "35.377",
+    "timestamp": "2026-12-16T07:19:57.450974+00:00",
+    "hostname": "2a18418d53d1"
+  },
+  "canonical_candidate": "454b6b655c74e06e0942532ffb82f1dabce468777a8655cb1a56a5703fb85ce7",
+  "source_commit": "292a634129cea9510084a2effa2290e027b3da59",
+  "image_id": "sha256:30dc38ad9d8e676af87fc80043c3f6a763012140d4c448469b09494e0799a240",
+  "client": {
+    "version": "0.178.0",
+    "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+    "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632"
+  },
+  "platform": "linux",
+  "architecture": "aarch64",
+  "runtime112_image_exact": true,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "one_audited_controller": 1,
+  "configuration_preserved": true,
+  "configured_direct_hooks_first_turn_completed": true,
+  "views_exit": [
+    0,
+    0,
+    5,
+    0,
+    0
+  ],
+  "uncertainty": {
+    "queue_attempts": 1,
+    "status": "uncertain",
+    "transport": "native",
+    "fault": "fixture read-half shutdown after actual queue frame, separate real peer pending receipt"
+  },
+  "independent_pending_rows": 2,
+  "lost_response_pending_observed": true,
+  "busy_barrier_released": true,
+  "provider_counts": {
+    "main": 6,
+    "title": 2,
+    "unknown": 0
+  },
+  "http_attempts": 8,
+  "provider_rejections": 0,
+  "forced_cleanup": 0,
+  "remaining_known_native": 0,
+  "hook_commands": [
+    {
+      "event_name": "SessionStart",
+      "source": "user",
+      "display_order": 0,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionStart",
+      "source": "user",
+      "display_order": 1,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 2,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 3,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionStart",
+      "source": "user",
+      "display_order": 0,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionStart",
+      "source": "user",
+      "display_order": 1,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 2,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 3,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 2,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 3,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 2,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 3,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionStart",
+      "source": "user",
+      "display_order": 0,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionStart",
+      "source": "user",
+      "display_order": 1,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 2,
+      "command_outcome": "completed"
+    },
+    {
+      "event_name": "SessionEnd",
+      "source": "user",
+      "display_order": 3,
+      "command_outcome": "completed"
+    }
+  ],
+  "individual_hook_exit_inference": "no new individual Native exit receipt inferred",
+  "hosted_CI_equivalence": "not established; separate run/client resolution/architecture",
+  "raw_private_logs_exported": false
+}

@@ -1,0 +1,15 @@
+{
+  "observedUTC": "2026-12-16T06:41:54.462155+00:00",
+  "run": 49726614858,
+  "job": 153182556839,
+  "argv": [
+    "gh",
+    "api",
+    "repos/neprel/git-harness/actions/jobs/153182556839/logs"
+  ],
+  "exit": 1,
+  "stdout_bytes": 215,
+  "stderr": "gh: HTTP 404\n",
+  "one_attempt_only": true,
+  "limitation": "Job log unavailable while job in progress; no last completed case attested"
+}

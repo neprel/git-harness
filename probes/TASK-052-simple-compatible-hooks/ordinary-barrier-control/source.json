@@ -1,0 +1,25 @@
+{
+  "canonical": "454b6b655c74e06e0942532ffb82f1dabce468777a8655cb1a56a5703fb85ce7",
+  "source_hashes": {
+    "works/tests/native/claude/capsule.py": "1df308ea41259e594c7e30cd96b75130bb7a0404ac142ce6858b455a867e75c9",
+    "works/tests/native/claude/import_capsule.py": "1c85c39642b109b6815a6db3fdd7dbf5e15022fc4c516101689959db3a48fda1",
+    "works/tests/native/pi/capsule.py": "ba2ecd1a7f346ad8853087a371b2a95e49a2e1fb490eafd6d6b05455336fc94f",
+    "works/tests/support/offline_provider.py": "feec3bd2d16ac79c23b2076e1585d1b6c5d9cc5cb0a3b0e55b344bf7022062a4"
+  },
+  "one_ordinary_pytest_invocation": true,
+  "actual_control_cases": 3,
+  "Native_executed": false,
+  "argv": [
+    "uv",
+    "run",
+    "--locked",
+    "python",
+    "-m",
+    "pytest",
+    "-o",
+    "addopts=",
+    "-q",
+    "../probes/TASK-052-simple-compatible-hooks/ordinary-barrier-control/control.py",
+    "--junitxml=../probes/TASK-052-simple-compatible-hooks/ordinary-barrier-control/control.xml"
+  ]
+}

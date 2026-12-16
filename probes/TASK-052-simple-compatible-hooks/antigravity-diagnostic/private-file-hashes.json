@@ -1,0 +1,418 @@
+{
+  "rejection-command.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verified-rejection-command.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "container-console.log": {
+    "bytes": 245,
+    "sha256": "3880560faaaa41ccff487bee956a29670253421188c208a9ab92580fb185ea8a"
+  },
+  "snapshot-command.stderr": {
+    "bytes": 651,
+    "sha256": "4e803057c77b47ed871af640e7eb374163a318808e8c424ba7519ac90747db0a"
+  },
+  "container/fixture-root-path": {
+    "bytes": 34,
+    "sha256": "0d1d446f701fc4d9990291542cd4b746305ae89f51584f2519f4ee03bf3613d6"
+  },
+  "container/verified-rejection-facts.json": {
+    "bytes": 412,
+    "sha256": "f630b425cac426216aabb52e8247ce739ee639d76df740aec4bb31e6bed4a724"
+  },
+  "container/native.xml": {
+    "bytes": 275,
+    "sha256": "71b2c952d6e97a831b9640d2fc39e8ae40722fee2e9800f04ad2eba0822ba80a"
+  },
+  "container/rejection-facts.json": {
+    "bytes": 385,
+    "sha256": "6c96e4711ea48b83eab379d0876c5957d781acb86d1b228c0583dac9c070e1e9"
+  },
+  "container/progress.json": {
+    "bytes": 84,
+    "sha256": "cd80a52e2cef84dc4228c11ff36664f870f51abfa413addfcd2d9809fd38f341"
+  },
+  "container/snapshot-1.json": {
+    "bytes": 2015,
+    "sha256": "6101542877094c95e1fc755ad4355df424b6e8de29b456f06b700193e2fefeff"
+  },
+  "live-fixture/status.stderr": {
+    "bytes": 1180,
+    "sha256": "0df925f373d4aa0fb4267706c41acad69d325f29890a6a8546a33bfed5b4abc1"
+  },
+  "live-fixture/owner.json": {
+    "bytes": 235,
+    "sha256": "b4b9d1ddff47aa2e009b1f2bafa79c4beaf565469f78ae91b68f3ae98efa4804"
+  },
+  "live-fixture/evidence/hook-SessionStart-81.json": {
+    "bytes": 132,
+    "sha256": "5d446537f98c545fb9d8e14a8e727af27c01995fce40944708796ae5e93407cf"
+  },
+  "live-fixture/evidence/hook-Stop-94.json": {
+    "bytes": 174,
+    "sha256": "3d00e98acc21c75a15d26efe39e123a0ae88dd7bab5ed52c89d779de83f7e02d"
+  },
+  "live-fixture/work/agents/developer/1/.gitignore": {
+    "bytes": 185,
+    "sha256": "fb69a7e703725aa9b14bbec5bbb01e037e377b085f1f8b260541f2405d563222"
+  },
+  "live-fixture/work/agents/developer/1/AGENTS.md": {
+    "bytes": 375,
+    "sha256": "be898ce5ad00d1e38a0748dbea160aad09ac15ce8b45bcd5bbd53b21ce514e93"
+  },
+  "live-fixture/work/agents/developer/1/.sessions/chosen.json": {
+    "bytes": 151,
+    "sha256": "0fb51e1f696bcd9fdee4afeda7d8a456b770db19c93057053130a6ff4b5a5245"
+  },
+  "live-fixture/work/agents/developer/1/.agents/git-harness-antigravity-settings.json": {
+    "bytes": 267,
+    "sha256": "749d7e79d98bf3a92e537be374e047ec513acc2a591ac6315d6b106e7e805906"
+  },
+  "live-fixture/work/agents/developer/1/.agents/hooks.json": {
+    "bytes": 617,
+    "sha256": "d04324c2a9ec7aed5e9443efe11f90b6b3593e7b9874afdb9723a8a1bad3e583"
+  },
+  "live-fixture/work/agents/developer/1/.sessions/.chosen.json.runtime/mutation.lock": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "live-fixture/work/agents/developer/1/.sessions/.chosen.json.runtime/.gitignore": {
+    "bytes": 2,
+    "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+  },
+  "live-fixture/work/agents/developer/1/.sessions/.chosen.json.runtime/owners.json": {
+    "bytes": 2584,
+    "sha256": "f099d50c17452b8a92feb606af008490803381fb3890805b58641e8a1a4cda92"
+  },
+  "live-fixture/work/agents/developer/1/.sessions/.chosen.json.runtime/antigravity-2541cf62b646059aa0bc507ff53492ecbc79db6585f97b6d7f98528b56300cc4.json": {
+    "bytes": 1961,
+    "sha256": "7e707edd4956ca432993bdf46d311446ac891730dff27cea4b3e92bb0c4d5c74"
+  },
+  "live-fixture/home/.gemini/config/mcp_config.json": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "live-fixture/home/.gemini/config/.migrated": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "live-fixture/home/.gemini/config/config.json": {
+    "bytes": 65,
+    "sha256": "7d2ed9f26a1d21f4d6c4f2b085cabd550d50127ca0596ef94b8a0ee24d98ca75"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/conversation_summaries.db": {
+    "bytes": 53248,
+    "sha256": "ac1b1f00bb9d73a8658b663834d8b3c07926d121380044aa9fb1e0f01e02ae6f"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/jetski_state.pbtxt": {
+    "bytes": 583,
+    "sha256": "cdee58581aa5917bd9c77d58b5edb5f595403ec79555706e37d5071bafb73f44"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/installation_id": {
+    "bytes": 36,
+    "sha256": "7490f44ecf224e3407555767cec454c0250984f919bdd549ad94dc7e3eb47ff8"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/settings.json": {
+    "bytes": 251,
+    "sha256": "8c716ea35f8fbaf8485d4f6b57d80a660071f686b3c5c25f9f7e1902018c7f54"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/cli.log": {
+    "bytes": 23700,
+    "sha256": "9553ba66f4030ab807eb2fa2cf766c4de7216201696c49436204a2fe7755df44"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/history.jsonl": {
+    "bytes": 338,
+    "sha256": "a7eb090903b4f98e18d3257a568fb5303e7a2a2c9e5874d95ec163c779b52c7e"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/cache/onboarding.json": {
+    "bytes": 111,
+    "sha256": "1aa3e7b17067c259f56b1c7feb17094172729c977d4a7fcbea030f9247c0bbe4"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/cache/last_conversations.json": {
+    "bytes": 106,
+    "sha256": "23af7cce087a10a38ae3baefd1d2796b83da1fdbf5009fa9d797dcbc29c9fbc3"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/cache/default_project_id.txt": {
+    "bytes": 19,
+    "sha256": "31f9f362eeb86456e8dd4a3892f825bbcb090a5e19683e05d5b5847c13e1ee91"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/crashes/crash_35_1a14e8c9-7031-4aaf-a87c-0145a0415649.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/annotations/b2f31944-2e70-40a0-a175-fa951c71ded6.pbtxt": {
+    "bytes": 27,
+    "sha256": "9af9c87975b952eba8f0c55dd9011a7842c96843dcb95dd17d06e3ccc4571db7"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/presence/b2f31944-2e70-40a0-a175-fa951c71ded6.lock": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/conversations/b2f31944-2e70-40a0-a175-fa951c71ded6.db-wal": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/conversations/b2f31944-2e70-40a0-a175-fa951c71ded6.db-shm": {
+    "bytes": 32768,
+    "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/conversations/b2f31944-2e70-40a0-a175-fa951c71ded6.db": {
+    "bytes": 458752,
+    "sha256": "418677f5b99dbb2b417c4d36e00edbdb88a992e7251b0418d3e5169462d07d0e"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/implicit/a5d6f7ee-f1e8-4a9d-9394-d41800cf978e.pb": {
+    "bytes": 303,
+    "sha256": "30b54ce0ad37895db107a9b7eb4c72b031b2eee4309c2de060b6e54685f9780b"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/log/cli-20261216_101938.log": {
+    "bytes": 23700,
+    "sha256": "9553ba66f4030ab807eb2fa2cf766c4de7216201696c49436204a2fe7755df44"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/.checksum": {
+    "bytes": 145,
+    "sha256": "09fbc62e3863e7985b4aae79f97fa33d6a96ad26a2394a20a83e102bf216e570"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/keep.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/.manifest": {
+    "bytes": 1998,
+    "sha256": "95885341f194915cd90fc69bf542385d4cf8ed58c59c0486c78e7d9eca3f4ac8"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/contrib/keep.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/generative_ui/SKILL.md": {
+    "bytes": 7999,
+    "sha256": "850e8f6cfff62c36d4f5bfa34a2c6b463fca123dcea6f1910224692a2c2ab837"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/native_swarm_coordination/SKILL.md": {
+    "bytes": 21145,
+    "sha256": "6f9391fd6fbb04dfba57ce3b3ec29fb7dcf45f31be9613f3bcf660025bbeb409"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/native_swarm_coordination/logo.svg": {
+    "bytes": 9427,
+    "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/native_swarm/SKILL.md": {
+    "bytes": 20946,
+    "sha256": "7d958ec8aea222825d0accb324f528d7c45cb426d3f73c4797c666cf45c0c237"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/native_swarm/logo.svg": {
+    "bytes": 9427,
+    "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/swarm_pane/SKILL.md": {
+    "bytes": 2066,
+    "sha256": "64d9281a62c2568a54dffb5b446a93e580250611faeeb8fb0482f461e504e361"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/plugin/SKILL.md": {
+    "bytes": 22372,
+    "sha256": "494220012c9c91a1768e347b4add97b8b82db50da0c39445255d7a56969219e4"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/swarm_monitor/SKILL.md": {
+    "bytes": 5897,
+    "sha256": "462cd202225cb08e7ee8f3891940de91c44a61021869ed388f46767dda2cdf87"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/migrate-agent-settings/SKILL.md": {
+    "bytes": 10447,
+    "sha256": "8fe7bd2a9fded989fb07d2ab5a6bd3df086d25eb983a215770790791cbe894da"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/SKILL.md": {
+    "bytes": 5598,
+    "sha256": "1d1811ded3584ec955e925ea8b1347a3434ba6b153e182d3a159aae15fe728ad"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/mcp-app-development/SKILL.md": {
+    "bytes": 14949,
+    "sha256": "1ebe2b145534ef046e7594aff0e88c88b5ccd333a197527c2aa2f4906a8c508b"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/swarm_narrator/SKILL.md": {
+    "bytes": 11674,
+    "sha256": "beb1c6b476ca499a2f12eba18c5e15572dea9bbe84b425d0456eddc50498c8a6"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/theme/SKILL.md": {
+    "bytes": 7489,
+    "sha256": "e90138998692296fdd5e44d607ba4a76adf87f29650b8c10f0a0596bb9aa2c77"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/conversations/SKILL.md": {
+    "bytes": 7559,
+    "sha256": "a2c580b26b4d2aa35d33bf1d42da7d33d804c20f5ace2496e8c6fbfd31828178"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/document_deliverables/SKILL.md": {
+    "bytes": 575,
+    "sha256": "60b64caf64cb65410d8ab7fa9a4f7db942dde2cc6f96443f8fa558864c43be3e"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/native_swarm_sizing/SKILL.md": {
+    "bytes": 21405,
+    "sha256": "ee665e3eeb4ae9609061e43c920fee0c9f5f7f3ea040e072f9227af9a918befa"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/native_swarm_sizing/logo.svg": {
+    "bytes": 9427,
+    "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/automation/SKILL.md": {
+    "bytes": 30834,
+    "sha256": "109e39059537100a0dd20d856f931809109499482561a0be05ace4e4ab78a4b2"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/permissioned-github/SKILL.md": {
+    "bytes": 8293,
+    "sha256": "5779716732c7a75681aa980c76355ae8b675f881e742b74f93e4be14b4abfc9d"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/ui-plugin-navigation/SKILL.md": {
+    "bytes": 3753,
+    "sha256": "b7ca882ae6c76c3f99566a54e4466dd50efcbbae901863f3f18767b63dccdfcf"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/migrate-workflows/SKILL.md": {
+    "bytes": 6039,
+    "sha256": "ee8b18d875bba52c024c609f8cbdaf5bbf60396e0f826944c38ce191590cb787"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/run-workflow/SKILL.md": {
+    "bytes": 10749,
+    "sha256": "bde8cb6b380b00e08940211a08e7ac88e52ba22152f1bb1579a071287492bcc5"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/SKILL.md": {
+    "bytes": 8863,
+    "sha256": "6d1180a356d8783cf94a7779276706400f3d69c0a453208ae4d5f6f5e0d7413b"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/app.md": {
+    "bytes": 5523,
+    "sha256": "e9d65f5e42ae8feb1a7d8d26b7adf137e75f3157b6ad19b2ac2344c6f29c3d0e"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/cli.md": {
+    "bytes": 2633,
+    "sha256": "a5d13012fa6ca02c40bbba7e7cc4e17ac518ed859a6e7b82801f580db7f00ec2"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/ide.md": {
+    "bytes": 3980,
+    "sha256": "83636b7ddecc2522d324853d0a5766f99442e5047fa773d7b0216d0c9d7b82b4"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/sdk.md": {
+    "bytes": 3427,
+    "sha256": "0557c2c64f08e58f8b8fb324d023c33ddb5790d18686bdd85e30d2ad12073e02"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/plans-and-billing.md": {
+    "bytes": 13525,
+    "sha256": "d40934a33faeb8c7620dc3bd8a33e3fed9fa9c5d58446906ac1a70d9f00e6026"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/automation/references/verifying_delivery.md": {
+    "bytes": 14032,
+    "sha256": "320ec7869267e38dccfe5de03a2d73ed321c4602c4c105053aff72c5fb0bc9f3"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/json_configs.md": {
+    "bytes": 5704,
+    "sha256": "dc0c0a47794f48d1f22db99c01eed662b97cd162994ae1863141ee9aaaf0ad39"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/skills.md": {
+    "bytes": 2650,
+    "sha256": "c4eba3bc9a8775928704d1b7feede20871b25f8d427c6cd6757b7edd54b3ae60"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/plugins.md": {
+    "bytes": 4714,
+    "sha256": "6dc3064ac51957d0c3ade9aa9fb62f546f0ae64334a7653fab993598b69903a4"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/hooks.md": {
+    "bytes": 18974,
+    "sha256": "e68155616f4a6dd70ff4195a59689dcca9e7dc0daf26638c66cc4c7e3ea46e94"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/rules.md": {
+    "bytes": 1849,
+    "sha256": "3e34f2c4f7f3675c2cc84b874ff783442a079bf421c06b612bcee1c6d1608132"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/mcp_servers.md": {
+    "bytes": 3378,
+    "sha256": "7e34d5924e3574a60b75e8972d121de6923a3e7b9248c3c95434f26823fe18cf"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/plugin.json": {
+    "bytes": 131,
+    "sha256": "376e9002b623b8040310496fd65942a256ffdfd41dbac902146d7485c21510d7"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/README.md": {
+    "bytes": 15,
+    "sha256": "c68343f0d00d128571ef601acd6e9b0704847e10fb5962512868874c5eddcb7d"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/assets/logo.svg": {
+    "bytes": 9427,
+    "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/gif.js": {
+    "bytes": 17527,
+    "sha256": "ee8000859d39fffd31d97a2b34c309855140b3358cf0860fcee1f9a2f722e26f"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/board_cache.mjs": {
+    "bytes": 35598,
+    "sha256": "d37f15926bc5801af333913f88def587f68e574bd969df3c809fef139d757615"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/index.html": {
+    "bytes": 17578,
+    "sha256": "1b91d4a62ce50203c4a2199fbf4c1dfe131e663cc69a9d8b2f81bdf2d5a9399e"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/styles.css": {
+    "bytes": 44366,
+    "sha256": "4b1686c2e3ca8a2bb0aa39911a7f531de1856d1539556f95813276f024f248b9"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/README.md": {
+    "bytes": 25714,
+    "sha256": "4aa9ebf2f2463fde9812b8ee67aad9851a0e27f2b028e5a3a00babe9fd3db2d5"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/narrator_bootstrap.js": {
+    "bytes": 6593,
+    "sha256": "1a31f8c2f623a0f05eccccc588d9fabb0a6bc088ca77caf3806ce1854c41c4a7"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/package.json": {
+    "bytes": 117,
+    "sha256": "3fd619df42459ea6537017d4d0a67a8d1e5ebc889c2bcc82fd151dc893559d34"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/main.mjs": {
+    "bytes": 77158,
+    "sha256": "99b45525f5c34f88f386d5a655708b1318958c859e9679886ea6a33ece6aa134"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/sidecar.json": {
+    "bytes": 686,
+    "sha256": "025741e4fcff65af30ef0be5fd823a77387d636827e9582e7ff715242a8c2ca4"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/hive.css": {
+    "bytes": 44714,
+    "sha256": "a942374eff7ca50e849f3fe46b343e16c4527def042d44c8ec2e045782467200"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/hive.js": {
+    "bytes": 114471,
+    "sha256": "37a072948e777f34a00cf7573f249654286f0ab432c2fd250be48204d89b4a4d"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/app.js": {
+    "bytes": 162255,
+    "sha256": "3f05fc9e8419d3e979c589cfdddbf6c80783852c40f9feb8cb334ec5ecb5037d"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/channels.mjs": {
+    "bytes": 10421,
+    "sha256": "30d0a8f646ef69fa3e07a16197e95dae9f90bd4002fc2be09ef3f78ab16bfc02"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/brain/b2f31944-2e70-40a0-a175-fa951c71ded6/.system_generated/logs/transcript.jsonl": {
+    "bytes": 815,
+    "sha256": "ac1ebc0fcd8103bfdd7ed6749e0042ba719d2622dfc94283b6de257ea7a8eec4"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/brain/b2f31944-2e70-40a0-a175-fa951c71ded6/.system_generated/logs/transcript_full.jsonl": {
+    "bytes": 815,
+    "sha256": "ac1ebc0fcd8103bfdd7ed6749e0042ba719d2622dfc94283b6de257ea7a8eec4"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/brain/b2f31944-2e70-40a0-a175-fa951c71ded6/.system_generated/logs/chunks/transcript/00000000.jsonl": {
+    "bytes": 815,
+    "sha256": "ac1ebc0fcd8103bfdd7ed6749e0042ba719d2622dfc94283b6de257ea7a8eec4"
+  },
+  "live-fixture/home/.gemini/antigravity-cli/brain/b2f31944-2e70-40a0-a175-fa951c71ded6/.system_generated/logs/chunks/transcript_full/00000000.jsonl": {
+    "bytes": 815,
+    "sha256": "ac1ebc0fcd8103bfdd7ed6749e0042ba719d2622dfc94283b6de257ea7a8eec4"
+  },
+  "live-fixture/home/.gemini/config/projects/default-cli-project.json": {
+    "bytes": 87,
+    "sha256": "d3128db8397d3b0e751fa26d3b6290e107a87c24e4280d0f56044382b123cf38"
+  },
+  "container/basetemp/test_existing_tui_core_and_com0/antigravity-evidence/network.trace": {
+    "bytes": 4439404,
+    "sha256": "31546c66fbb83e35aa36d5b6938b544eb55abd4267a86647829cc25ce0466546"
+  }
+}

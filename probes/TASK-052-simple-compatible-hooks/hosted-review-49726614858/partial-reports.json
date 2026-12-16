@@ -1,0 +1,98 @@
+[
+  {
+    "path": "artifacts/native-claude-1/native-foundation.json",
+    "sha256": "fc182b695b13bedc3a8ce1a38b8d8f64672df67b8a03d3c2cad2122f4ba0c222",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "claude",
+    "suite": "foundation",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-codex-1/native-foundation.json",
+    "sha256": "8ee5e99c3af952d36dbaf8a745d0852403b291d322ab4c7bf73a05a154375987",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "codex",
+    "suite": "foundation",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-opencode-1/native-foundation.json",
+    "sha256": "881274db179643125a58bd83e14c8c047ae7cd3e7ee997e4402a0b10287710c3",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "opencode",
+    "suite": "foundation",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/native-pi-1/native-foundation.json",
+    "sha256": "16555d347a3c047ac036ebd3fe9e3d17e7b251314d731b8260c00d09bc42db4a",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "client": "pi",
+    "suite": "foundation",
+    "platform": "linux"
+  },
+  {
+    "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+    "sha256": "b6213642f04ca25da77b5753d8349eb1865f0cc0a05b1226522455ab4e6815b2",
+    "tests": 5779,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+    "sha256": "b6213642f04ca25da77b5753d8349eb1865f0cc0a05b1226522455ab4e6815b2",
+    "tests": 5779,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+    "sha256": "3dbb65812fd19baef93bcf0f5122b152070e55f33856195dfe1a54418a715d0c",
+    "tests": 5779,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+    "sha256": "c5e09ef37f538cdf9ba4ee046890d220503049ebd0935cf988c12dc6f66247c0",
+    "tests": 5767,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+    "sha256": "c5e09ef37f538cdf9ba4ee046890d220503049ebd0935cf988c12dc6f66247c0",
+    "tests": 5767,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+    "sha256": "ceb3ea8a9a35be9eccec17db179cd14c1b705edc61f3a90e116cbcf651c2cca0",
+    "tests": 5767,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+]

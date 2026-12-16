@@ -1,0 +1,189 @@
+diff --git a/works/tests/native/claude/capsule.py b/works/tests/native/claude/capsule.py
+index 8d9c7b53..a15b2826 100644
+--- a/works/tests/native/claude/capsule.py
++++ b/works/tests/native/claude/capsule.py
+@@ -344,6 +344,7 @@ def exercise(request, monkeypatch, output, root):
+                 (output / "owned.stderr").write_bytes(result.stderr)
+                 report["audited_exit"] = result.returncode
+             finally:
++                (output / "allow-response").touch()
+                 (output / "provider-requests.json").write_text(
+                     json.dumps(provider.requests, indent=2) + "\n"
+                 )
+diff --git a/works/tests/native/claude/import_capsule.py b/works/tests/native/claude/import_capsule.py
+index 6c4ec052..50fc4db8 100644
+--- a/works/tests/native/claude/import_capsule.py
++++ b/works/tests/native/claude/import_capsule.py
+@@ -363,6 +363,7 @@ def exercise(request, monkeypatch, output, root):
+                 (output / "owned.stderr").write_bytes(result.stderr)
+                 report["audited_exit"] = result.returncode
+             finally:
++                (output / "allow-response").touch()
+                 (output / "provider-requests.json").write_text(
+                     json.dumps(provider.requests, indent=2) + "\n"
+                 )
+diff --git a/works/tests/native/pi/capsule.py b/works/tests/native/pi/capsule.py
+index cb660b49..6a645e92 100644
+--- a/works/tests/native/pi/capsule.py
++++ b/works/tests/native/pi/capsule.py
+@@ -247,6 +247,7 @@ def exercise(request, monkeypatch, out, workspace_root):
+                     auxiliary_requests=0,
+                 )
+             finally:
++                (out / "release-main-1").touch()
+                 (out / "provider-requests.json").write_text(
+                     json.dumps(provider.requests, ensure_ascii=False, indent=2)
+                 )
+diff --git a/works/tests/unit/test_claude_busy_fixture.py b/works/tests/unit/test_claude_busy_fixture.py
+index 404d6825..1079ca11 100644
+--- a/works/tests/unit/test_claude_busy_fixture.py
++++ b/works/tests/unit/test_claude_busy_fixture.py
+@@ -1,5 +1,10 @@
+ """Wait for original fully verified BUSY without adding a fixture expiry."""
+ 
++import ast
++import copy
++import json
++from contextlib import contextmanager
++from pathlib import Path
+ from types import SimpleNamespace
+ from unittest.mock import Mock
+ 
+@@ -10,6 +15,67 @@ from git_harness.harnesses.claude import channel, managed, metadata
+ from tests.native.claude import controller as module
+ 
+ 
++@pytest.mark.parametrize("capsule", ["capsule.py", "import_capsule.py"])
++@pytest.mark.parametrize("fails", [False, True])
++def test_actual_capsule_finally_releases_before_provider_cleanup(tmp_path, capsule, fails):
++    source = Path(__file__).resolve().parents[1] / "native/claude" / capsule
++    tree = ast.parse(source.read_text())
++    scope = next(
++        node
++        for node in ast.walk(tree)
++        if isinstance(node, ast.With) and "offline_provider(" in ast.unparse(node.items[0])
++    )
++    wrapper = copy.deepcopy(next(node for node in scope.body if isinstance(node, ast.Try)))
++    wrapper.body = ast.parse("operation()").body
++    original = RuntimeError("controlled controller failure before response release")
++    observed = []
++
++    def operation():
++        assert not (tmp_path / "allow-response").exists()
++        if fails:
++            raise original
++
++    class Provider:
++        rejections = []
++
++        @property
++        def requests(self):
++            assert (tmp_path / "allow-response").exists()
++            observed.append("released before provider facts")
++            return []
++
++        def assert_clean(self):
++            assert (tmp_path / "allow-response").exists()
++            observed.append("released before provider assertions")
++
++    @contextmanager
++    def cleanup_context():
++        try:
++            yield Provider()
++        finally:
++            assert (tmp_path / "allow-response").exists()
++            observed.append("provider cleanup")
++
++    program = ast.parse("with cleanup_context() as provider:\n pass")
++    program.body[0].body = [wrapper]
++    code = compile(ast.fix_missing_locations(program), str(source), "exec")
++    namespace = dict(operation=operation, cleanup_context=cleanup_context, output=tmp_path)
++    namespace.update(json=json, report={}, classes={})
++    if fails:
++        with pytest.raises(RuntimeError) as caught:
++            exec(code, namespace)
++        assert caught.value is original
++    else:
++        exec(code, namespace)
++    assert observed == [
++        "released before provider facts",
++        "released before provider facts",
++        "released before provider assertions",
++        "provider cleanup",
++    ]
++    assert json.loads((tmp_path / "provider-requests.json").read_text()) == []
++
++
+ def fixture(tmp_path, monkeypatch, until=20, controller_end=100):
+     clock = [0.0]
+     monkeypatch.setattr(
+diff --git a/works/tests/unit/test_pi_native_suite.py b/works/tests/unit/test_pi_native_suite.py
+index d98708cb..3be8da9b 100644
+--- a/works/tests/unit/test_pi_native_suite.py
++++ b/works/tests/unit/test_pi_native_suite.py
+@@ -2,6 +2,7 @@
+ 
+ import ast
+ import contextlib
++import copy
+ import hashlib
+ import importlib
+ import importlib.util
+@@ -20,6 +21,57 @@ from git_harness.cli import build_parser
+ pytestmark = pytest.mark.unit
+ 
+ 
++@pytest.mark.parametrize("fails", [False, True])
++def test_actual_capsule_finally_releases_before_provider_cleanup(tmp_path, fails):
++    source = Path(__file__).resolve().parents[1] / "native/pi/capsule.py"
++    tree = ast.parse(source.read_text())
++    scope = next(
++        node
++        for node in ast.walk(tree)
++        if isinstance(node, ast.With) and "offline_provider(" in ast.unparse(node.items[0])
++    )
++    wrapper = copy.deepcopy(next(node for node in scope.body if isinstance(node, ast.Try)))
++    wrapper.body = ast.parse("operation()").body
++    original = RuntimeError("controlled controller failure before response release")
++    observed = []
++
++    def operation():
++        assert not (tmp_path / "release-main-1").exists()
++        if fails:
++            raise original
++
++    class Provider:
++        rejections = []
++
++        @property
++        def requests(self):
++            assert (tmp_path / "release-main-1").exists()
++            observed.append("released before provider facts")
++            return []
++
++    @contextlib.contextmanager
++    def cleanup_context():
++        try:
++            yield Provider()
++        finally:
++            assert (tmp_path / "release-main-1").exists()
++            observed.append("provider cleanup")
++
++    program = ast.parse("with cleanup_context() as provider:\n pass")
++    program.body[0].body = [wrapper]
++    code = compile(ast.fix_missing_locations(program), str(source), "exec")
++    namespace = dict(operation=operation, cleanup_context=cleanup_context, out=tmp_path, json=json)
++    if fails:
++        with pytest.raises(RuntimeError) as caught:
++            exec(code, namespace)
++        assert caught.value is original
++    else:
++        exec(code, namespace)
++    assert observed == ["released before provider facts", "provider cleanup"]
++    assert json.loads((tmp_path / "provider-requests.json").read_text()) == []
++    assert json.loads((tmp_path / "provider-rejections.json").read_text()) == []
++
++
+ @pytest.fixture(autouse=True)
+ def current_test_imports(monkeypatch):
+     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2]))

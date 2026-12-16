@@ -1,0 +1,77 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "BOUNDED CLEANUP CORRECTION READINESS PASS",
+  "canonical440": "6928a1d00b2f24cdb73499c2ed6f37e77b214fab620f9a6eb981c9ed004fa5ca",
+  "previous_candidate": "454b6b655c74e06e0942532ffb82f1dabce468777a8655cb1a56a5703fb85ce7",
+  "exact_delta": [
+    "works/tests/native/claude/capsule.py",
+    "works/tests/native/claude/import_capsule.py",
+    "works/tests/native/pi/capsule.py",
+    "works/tests/unit/test_claude_busy_fixture.py",
+    "works/tests/unit/test_pi_native_suite.py"
+  ],
+  "other435_source_files_unchanged": true,
+  "capsule_changes": [
+    {
+      "path": "works/tests/native/claude/capsule.py",
+      "gate": "allow-response",
+      "first_finally_release": true,
+      "removing_only_release_restores_prior_hash": true
+    },
+    {
+      "path": "works/tests/native/claude/import_capsule.py",
+      "gate": "allow-response",
+      "first_finally_release": true,
+      "removing_only_release_restores_prior_hash": true
+    },
+    {
+      "path": "works/tests/native/pi/capsule.py",
+      "gate": "release-main-1",
+      "first_finally_release": true,
+      "removing_only_release_restores_prior_hash": true
+    }
+  ],
+  "all_product_runtime_controllers_provider_timeouts_workflows_deps_unchanged": true,
+  "evidence_inventory_hashes_verified": {
+    "barrier-cleanup-correction": 10,
+    "ordinary-barrier-control": 6,
+    ".": 14,
+    "reviewer-1": 15
+  },
+  "JUnit_counts": {
+    "barrier-cleanup-correction/verified.xml": {
+      "tests": 153,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "barrier-cleanup-correction/focused.xml": {
+      "tests": 153,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reviewer-1/barrier-cleanup-focused.xml": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "independent_command": "uv run --locked --offline --no-sync pytest tests/unit/test_claude_busy_fixture.py tests/unit/test_pi_native_suite.py -k actual_capsule_finally_releases_before_provider_cleanup --no-cov -q --junitxml=../probes/TASK-052-simple-compatible-hooks/reviewer-1/barrier-cleanup-focused.xml",
+  "independent_exit": 0,
+  "independent_deselected": 118,
+  "candidate_archives_and_prior_artifacts_verified": 74,
+  "LICENSE": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "limits": [
+    "Original real-handler proof inspected and hash-verified, not rerun because it writes its own historical evidence",
+    "Six independently executed corrected-finally controls use actual AST plus ordinary provider/context test doubles, not Native end-to-end",
+    "Original exception identity checked for injected operation failure with otherwise healthy provider diagnostics; no new general exception-priority contract",
+    "Current hosted454b excludes this correction; current case/cause remains UNKNOWN",
+    "Fixture readiness only: task WORK, no final hosted/task/release acceptance"
+  ],
+  "additional_Native_build_full_suite_CI_mutation_source_edits_by_reviewer": 0,
+  "five_file_style_and_diff_receipts_verified": true,
+  "initial_failure_assessment": "Four Claude success/error control expectations omitted the existing second provider.requests read; release checks passed. Fixed expectation retains both reads; original149P4F log/XML preserved."
+}

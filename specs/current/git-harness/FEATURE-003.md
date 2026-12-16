@@ -361,8 +361,10 @@ native payload as essential merely because an older schema listed them.
 Removing release pins does not authorize new protocol modes or transports.
 
 Internal protocol/schema/codec format versions, history-prefix integrity,
-source/cursor proofs, deterministic identifiers/socket names and installed Git
-Harness resource checks remain in force. Do not reinterpret these as application
-release pins. Preserve existing readable internal formats; do not add a history
+source/cursor proofs and deterministic identifiers/socket names remain in force.
+Generated hook/plugin callback invocations follow FEATURE-006 R1: no installed
+Git Harness release, package origin/digest or resource-byte binding may gate a
+hook call. Existing non-hook owned-launch helper validation is outside this
+change. Do not reintroduce native application release pins. Preserve existing readable internal formats; do not add a history
 migration for this correction. Record native release provenance when available
 without inventing an old release value.

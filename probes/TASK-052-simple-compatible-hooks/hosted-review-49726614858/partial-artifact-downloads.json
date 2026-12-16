@@ -1,0 +1,82 @@
+[
+  {
+    "id": 16967265802,
+    "name": "portable-macos-15-intel-3.13-1",
+    "sha256": "a40a704f21e84843695529008f4f25249461af317ec6baecbaa2a569ca9bf1b4",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16967250681,
+    "name": "portable-ubuntu-latest-3.12-1",
+    "sha256": "408b289053e8abd81a938f3afde38f4e4ce76e7e2939d10b482173d304548d3f",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16967000824,
+    "name": "portable-ubuntu-latest-3.11-1",
+    "sha256": "c62c95ecde0b47fdf49998df18e631a9a4fd6c2e6a63f1402552c412397ce7d2",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16966816829,
+    "name": "portable-ubuntu-latest-3.13-1",
+    "sha256": "7345566adcbe9547b553dd2dee41b278a810ea2e39f57214a6b0fb47fbe5e834",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16966717814,
+    "name": "native-claude-1",
+    "sha256": "96fd3ee054f948eaf23fff0d7fc6426d6dce17e62205b86660c554cb2419592d",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16966358427,
+    "name": "native-pi-1",
+    "sha256": "66edf419a83d150ec4bbbed707ce5733823031d0fcee01fc45527311f8f2c94c",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16966282913,
+    "name": "portable-macos-15-intel-3.11-1",
+    "sha256": "3adcb9853eb5e192f1dadca3adfda6fa7c0f829482b9358796c78cab1466b388",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16965948993,
+    "name": "portable-macos-15-intel-3.12-1",
+    "sha256": "f68bf15fef3cd0d99f456c37c8b0751cbbaa9c92fe672fcdbd9b87ff6ff46096",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16965902617,
+    "name": "native-codex-1",
+    "sha256": "7e97e68b7cc58ae7607f8ef014344ff5956a3906f1c7fd7e3e3c18c53b7a0a8e",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16964974647,
+    "name": "native-opencode-1",
+    "sha256": "d1d5d0f6ffb2dbe1423ca2871e508cab205b8dadf6c24779be64c83ad4e070c5",
+    "files": [
+      "native-foundation.json"
+    ]
+  }
+]

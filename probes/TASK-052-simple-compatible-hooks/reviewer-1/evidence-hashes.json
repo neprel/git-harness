@@ -1,10 +1,21 @@
 {
+  "ANTIGRAVITY-COMMAND-READINESS.md": "08f43a9e0d3db94bc3ac548c5feb09cdb7ad5e4310792aeea1e53b7a7e8be55f",
+  "BARRIER-CLEANUP-READINESS.md": "a436a1572c363190806f957e6e0086883680b7977e8b1262723037440ac211ed",
   "CANDIDATE-READINESS.md": "5ef1f7156c0709f72addc10a6c3ab9b00bcf7be9c0312cb5c7c33d705007c61a",
+  "FINAL-FORMAL-ACCEPTANCE.md": "ed8310470d33a0155c3eef5a2f122ca33bb8b73cd1c7f045ef8450a33c0079f7",
   "ORDINARY-READINESS.md": "2763ea03f0ede0b8de52aaa3089c4aaa0beb8eec8c818497384fc5f6b3f60b62",
   "ORDINARY-SELECTIVE-MERGE-ADDENDUM.md": "4d00b6a8755fcf83824dc8559281f8e8b31e4a9b0d716ac5fe8703766ca376b1",
   "R1-R2-RECHECK.md": "6d1a722e3f4f42c9c6f16f84df6b749b28880d91a622c8191ec251f4cf61e508",
   "REQUIREMENTS-REVIEW.md": "17e97d6109d0aee5b085f87560550a4a91d1ab4b6915645cdad92b71d6478de7",
+  "antigravity-command-focused.xml": "daae7a281203dcc3eb49fe36411c75f0faefe89c803c6c832d0eca210612aa36",
+  "antigravity-command-verification.json": "504bba08b2b8872bde4a194b527d64a7d3bedaff6de9fd7f12806ae94f095c87",
+  "antigravity-diagnostic-reconciliation.json": "41a99e628b0db7806e72826d4f0a69193ca0279513213032310c8fd4f1f41e7c",
+  "barrier-cleanup-focused.xml": "bf84880d93f79286d63f0d8f9ebbb991f0b13638531987d4b41e995ac1c7212d",
+  "barrier-cleanup-verification.json": "7d0518638fd879bfbc63c63c6d2755cd45dd33290bc04430fbcdf71ec429072b",
   "candidate-readiness-verification.json": "fefda9a370d5f3f1b9db399f5756731922b990365cd9bec7d3ccdcfad0cfa4c8",
+  "formal-final-preservation.json": "571689177b3f1e921e71fd196ecd691887efd8f41b22c62ce3228ef93d122dd3",
+  "formal-final-transition.json": "c32b055f528607a36fb5af50e87befd10a6060ca2ae892dc6a4887380cd0f493",
+  "formal-final-verification.json": "b1b44b6a03a67d1205616ba90076abf6a599038210973b394ad6169214feb4d4",
   "ordinary-independent-proof.json": "1b04e5704d0f1fe656f43eba10c838519fbf1fe356826c343d5d58e85396901d",
   "ordinary-local-verification.json": "7725a09b7fa453cbb2e84ba764547487e3f4123757683f7a9949e8311386d434",
   "ordinary-negative-counterexamples.json": "f4e495f3b2bcf9b3de93a509eb964f964f66add07a495e4ed4a19a3279570abf",
@@ -13,5 +24,6 @@
   "ordinary-selective-merge-counterexamples.json": "3c2ab12398c1da60913f9aaccbf8a52ddbf230c7bf0059c5160ddc89e0a89e05",
   "r1r2-independent-replays.json": "97bd903dccc4fe55cc838b0a4b1e9910ff45219134b11b6a1e20e39891af1168",
   "r1r2-recheck-verification.json": "b091e21d5671cb632ec64fa9c31bfa1057d80023fd2b2089ca66b7a532026766",
-  "requirements-verification.json": "08a548376ba4fcb5dad3cc3072055c6fa5cc65d5c66fe087d18499c6345cb407"
+  "requirements-verification.json": "08a548376ba4fcb5dad3cc3072055c6fa5cc65d5c66fe087d18499c6345cb407",
+  "terminated-run-reconciliation.json": "aa17dba8aa1257dde39452aea446b8f4766136917e0937b00d5a76772233905b"
 }

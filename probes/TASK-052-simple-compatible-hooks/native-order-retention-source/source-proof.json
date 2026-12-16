@@ -1,0 +1,84 @@
+{
+  "candidate": "454b6b655c74e06e0942532ffb82f1dabce468777a8655cb1a56a5703fb85ce7",
+  "source_hashes": {
+    ".github/workflows/ci.yml": "360e17258217010c179685735067b842e10de7725d58f543a4509ec97f89e979",
+    "works/scripts/run_native.py": "bf263b691b4a8637987c6ada5f299cc8483daac44b7440004d92e4a4e0bad7fa",
+    "works/tests/support/acceptance.py": "763c141711a8e541b25f0e468dfa18b25b7fe772e5f77483b668f74f5d9f9fd9",
+    "works/tests/native/acceptance.json": "1cba96231bd83ad6dd1a96e96481817d211b00589911c3f87cbfbee893cd854b",
+    "works/tests/support/offline_provider.py": "feec3bd2d16ac79c23b2076e1585d1b6c5d9cc5cb0a3b0e55b344bf7022062a4",
+    "works/tests/support/workspace.py": "bbbefd89dc0954a302aca5daa12587cd3e14acf66f766b805d69df5d21b946dc",
+    "works/tests/native/claude/capsule.py": "1df308ea41259e594c7e30cd96b75130bb7a0404ac142ce6858b455a867e75c9",
+    "works/tests/native/claude/import_capsule.py": "1c85c39642b109b6815a6db3fdd7dbf5e15022fc4c516101689959db3a48fda1",
+    "works/tests/native/claude/controller.py": "7a30c0f58ce95a0fe56f35b2e14017c31fee6ad40d14c9f3b030d7bed2468888",
+    "works/tests/native/claude/import_controller.py": "b5e03981d2a9e5dc9c6fb2cec64f1d1b59b18560e64f6b12d8c4d532ef417068",
+    "works/tests/native/claude/channel_controller.py": "8c8357dd7f431befb9e60baa5d7e321533a11a38ee525ace37698a713ae6cc27",
+    "works/tests/native/pi/capsule.py": "ba2ecd1a7f346ad8853087a371b2a95e49a2e1fb490eafd6d6b05455336fc94f",
+    "works/tests/native/pi/controller.py": "08fd2b8dfa951b5d57eec3b1e3a5c81b61aa827f8f39f18fbe520ff9cb46db65",
+    "works/tests/native/opencode/cases_controller.py": "63138dc1afe2fc4b96231633119f35e5e747888f233ce9d022c9f877bbce1035",
+    "works/tests/native/cycle_controller.py": "8ad58358c5589f51fb1c35e5dcdb015d9f0e5b0cfc1029b2598963ead4f09165"
+  },
+  "outer_order": [
+    "codex",
+    "claude",
+    "opencode",
+    "pi",
+    "antigravity",
+    "cycle"
+  ],
+  "inner_order": {
+    "opencode": [
+      "tests/native/test_opencode.py::test_root_family",
+      "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+      "tests/native/test_opencode.py::test_send_queue_and_retirement",
+      "tests/native/test_opencode.py::test_cold_history_and_core_resume"
+    ],
+    "codex": [
+      "tests/native/test_codex.py::test_owned_core_composition"
+    ],
+    "claude": [
+      "tests/native/test_claude.py::test_owned_core_ordinary",
+      "tests/native/test_claude.py::test_channels_existing_tui",
+      "tests/native/test_claude.py::test_imported_core_context"
+    ],
+    "pi": [
+      "tests/native/test_pi.py::test_owned_core_composition"
+    ],
+    "antigravity": [
+      "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+      "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+    ]
+  },
+  "exception_barrier_source_findings": [
+    {
+      "capsule": "claude/capsule.py",
+      "gate": "allow-response",
+      "unbounded_provider_while_line": 277,
+      "capsule_finally_releases": [],
+      "controller_finally_releases": []
+    },
+    {
+      "capsule": "claude/import_capsule.py",
+      "gate": "allow-response",
+      "unbounded_provider_while_line": 294,
+      "capsule_finally_releases": [],
+      "controller_finally_releases": []
+    },
+    {
+      "capsule": "pi/capsule.py",
+      "gate": "release-main-1",
+      "unbounded_provider_while_line": 182,
+      "capsule_finally_releases": [],
+      "controller_finally_releases": []
+    }
+  ],
+  "existing_partial_safe_report_clients": [
+    "opencode",
+    "antigravity",
+    "shared-cycle"
+  ],
+  "artifact_upload_after_entire_outer_loop": true,
+  "Mac_outer_capture_spools_until_case_completion": true,
+  "terminal_JUnit_and_summarization_after_pytest_return": true,
+  "current_blocked_case_or_cause": "UNKNOWN",
+  "no_execution_or_instrumentation": true
+}

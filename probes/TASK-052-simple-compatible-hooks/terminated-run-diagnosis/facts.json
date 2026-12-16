@@ -1,0 +1,338 @@
+{
+  "run": 49726614858,
+  "head": "b7b31f80ffaca52b5c183db4b2f0c859700f6f65",
+  "canonical": "454b6b655c74e06e0942532ffb82f1dabce468777a8655cb1a56a5703fb85ce7",
+  "terminal": "cancelled",
+  "source_inputs": {
+    "probes/TASK-052-simple-compatible-hooks/hosted-review-49726614858/official-logs/9_Native Linux all five and one shared cycle.txt": "a7c7fafc32121463500efa63ec378436179e12d17760253ffe40b361ff7407c8",
+    "probes/TASK-052-simple-compatible-hooks/hosted-review-49726614858/artifacts/native-acceptance-all-1/native-acceptance-codex.json": "bab9e0915c31855621e8bd70e16bc8b8c3d742d4b042facc980a014fd1d7b1c2",
+    "probes/TASK-052-simple-compatible-hooks/hosted-review-49726614858/artifacts/native-acceptance-all-1/native-acceptance-claude.json": "515a10df58c4efcd0c728556da301906a3e2bbb9744ce7a3b89f401b8a5aecbc",
+    "probes/TASK-052-simple-compatible-hooks/hosted-review-49726614858/artifacts/native-acceptance-all-1/native-acceptance-opencode.json": "43696cd95f35718b3c2a82244ff6e6ff8fce347cd2d2a242b002246e69b6da7f",
+    "probes/TASK-052-simple-compatible-hooks/hosted-review-49726614858/artifacts/native-acceptance-all-1/native-acceptance-pi.json": "472a73b180d3a0044cfd54dee3ee59dcb47f608e091ae5b2f45bb1a15d1cd4c3",
+    "probes/TASK-052-simple-compatible-hooks/hosted-review-49726614858/artifacts/native-acceptance-all-1/native-acceptance-antigravity.json": "cd80a52e2cef84dc4228c11ff36664f870f51abfa413addfcd2d9809fd38f341",
+    "probes/TASK-052-simple-compatible-hooks/hosted-review-49726614858/official-logs/1_Native macOS all five and one shared cycle.txt": "44c312200fd715b0a240f029f7e8ad67a8608ab928beed74d42f41abcbfc0a5a",
+    "probes/TASK-052-simple-compatible-hooks/hosted-review-49726614858/artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json": "4a35e3103c0fff648062cb3576645cd70f671af757a1edf731d08300f0f20f8e",
+    "probes/TASK-052-simple-compatible-hooks/hosted-review-49726614858/artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json": "76db32c10fc84d80013baa086359eadddede3bc1751b682a828785835490212a",
+    "probes/TASK-052-simple-compatible-hooks/hosted-review-49726614858/artifacts/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json": "b1e03db95dccc61ab03cb9273520520de3115ef94b3224ef54ba3e1bb2dfd9ea",
+    "probes/TASK-052-simple-compatible-hooks/hosted-review-49726614858/artifacts/macos-native-acceptance-all-1/macos-native-acceptance-pi.json": "c4f2b0b8664b799eead525d4d110bf917acfce3292b435e7222df93d4b37a86b",
+    "probes/TASK-052-simple-compatible-hooks/hosted-review-49726614858/artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json": "cd80a52e2cef84dc4228c11ff36664f870f51abfa413addfcd2d9809fd38f341"
+  },
+  "timeline": {
+    "linux": [
+      {
+        "line": 603,
+        "timestamp": "2026-12-16T05:28:52.7253957Z",
+        "event": "native_case_start",
+        "client": "codex",
+        "suite": "acceptance",
+        "clients": {
+          "codex": {
+            "version": "0.178.0",
+            "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+            "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        }
+      },
+      {
+        "line": 605,
+        "timestamp": "2026-12-16T05:29:27.2751243Z",
+        "event": "pytest_pass",
+        "summary": "1 passed in 34.41s"
+      },
+      {
+        "line": 608,
+        "timestamp": "2026-12-16T05:29:28.2346973Z",
+        "event": "native_case_start",
+        "client": "claude",
+        "suite": "acceptance",
+        "clients": {
+          "claude": {
+            "version": "2.1.348",
+            "sha256": "e39ac5dcb574a0bb2055c2e1b192f9ec81e4a2b9d42fd07e7fa119d04f06f8ee",
+            "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        }
+      },
+      {
+        "line": 610,
+        "timestamp": "2026-12-16T05:30:53.8577602Z",
+        "event": "pytest_pass",
+        "summary": "3 passed in 85.49s (0:01:25)"
+      },
+      {
+        "line": 613,
+        "timestamp": "2026-12-16T05:30:54.7945714Z",
+        "event": "native_case_start",
+        "client": "opencode",
+        "suite": "acceptance",
+        "clients": {
+          "opencode": {
+            "version": "2.5.1",
+            "sha256": "4b96d3cd2390ee0479eb9214510a3885b144f7d61f25cbfe913afa12bb58efd3",
+            "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        }
+      },
+      {
+        "line": 615,
+        "timestamp": "2026-12-16T05:31:54.3933455Z",
+        "event": "pytest_pass",
+        "summary": "4 passed in 59.47s"
+      },
+      {
+        "line": 618,
+        "timestamp": "2026-12-16T05:31:55.3104142Z",
+        "event": "native_case_start",
+        "client": "pi",
+        "suite": "acceptance",
+        "clients": {
+          "pi": {
+            "version": "1.10.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "d5d9fbc5996dd290198b5e9fdf4e7878ba783860f388a7f85593059d0f521604",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        }
+      },
+      {
+        "line": 620,
+        "timestamp": "2026-12-16T05:32:07.5788621Z",
+        "event": "pytest_pass",
+        "summary": "1 passed in 12.14s"
+      },
+      {
+        "line": 623,
+        "timestamp": "2026-12-16T05:32:08.5382581Z",
+        "event": "native_case_start",
+        "client": "antigravity",
+        "suite": "acceptance",
+        "clients": {
+          "antigravity": {
+            "version": "1.5.31",
+            "sha256": "28e4cc78a83ae7bbdcf225524408e552697edd96e4f73c2aa79d3295670fcd58",
+            "archive_sha256": "821aa8ed33fc494b53f178b1a77b6fb9e9bbb4fd3f9e41ea32fb6ded19be4d08",
+            "release_tag": "1.5.31",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        }
+      },
+      {
+        "line": 624,
+        "timestamp": "2026-12-16T09:05:08.4069109Z",
+        "event": "operational_cancel"
+      }
+    ],
+    "darwin": [
+      {
+        "line": 503,
+        "timestamp": "2026-12-16T06:02:09.5311060Z",
+        "event": "native_case_start",
+        "client": "codex",
+        "suite": "acceptance",
+        "clients": {
+          "codex": {
+            "version": "0.178.0",
+            "sha256": "d5bad4527864a89b5052b9e688d3ef58c0e06ac0e5f67059446a3836cd5fba7b",
+            "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        }
+      },
+      {
+        "line": 505,
+        "timestamp": "2026-12-16T06:02:09.5315660Z",
+        "event": "pytest_pass",
+        "summary": "1 passed in 72.00s (0:01:11)"
+      },
+      {
+        "line": 507,
+        "timestamp": "2026-12-16T06:07:04.9508630Z",
+        "event": "native_case_start",
+        "client": "claude",
+        "suite": "acceptance",
+        "clients": {
+          "claude": {
+            "version": "2.1.348",
+            "sha256": "45ed6967930db0554af970dd7685b489b8e3462bc819a1191a60efa050c495d9",
+            "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        }
+      },
+      {
+        "line": 509,
+        "timestamp": "2026-12-16T06:07:04.9519340Z",
+        "event": "pytest_pass",
+        "summary": "3 passed in 294.42s (0:04:54)"
+      },
+      {
+        "line": 511,
+        "timestamp": "2026-12-16T06:08:39.1558390Z",
+        "event": "native_case_start",
+        "client": "opencode",
+        "suite": "acceptance",
+        "clients": {
+          "opencode": {
+            "version": "2.5.1",
+            "sha256": "2597d42cb7b5397ffa2616a1ddc169574b187d5bdc4aa8319d8f257ff3afb4d8",
+            "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        }
+      },
+      {
+        "line": 513,
+        "timestamp": "2026-12-16T06:08:39.1562950Z",
+        "event": "pytest_pass",
+        "summary": "4 passed in 93.31s (0:01:33)"
+      },
+      {
+        "line": 515,
+        "timestamp": "2026-12-16T06:09:26.5425380Z",
+        "event": "native_case_start",
+        "client": "pi",
+        "suite": "acceptance",
+        "clients": {
+          "pi": {
+            "version": "1.10.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "d5d9fbc5996dd290198b5e9fdf4e7878ba783860f388a7f85593059d0f521604",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        }
+      },
+      {
+        "line": 517,
+        "timestamp": "2026-12-16T06:09:26.5432380Z",
+        "event": "pytest_pass",
+        "summary": "1 passed in 46.53s"
+      },
+      {
+        "line": 518,
+        "timestamp": "2026-12-16T09:05:08.6257060Z",
+        "event": "operational_cancel"
+      }
+    ]
+  },
+  "integrated_reports": {
+    "linux": {
+      "codex": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0
+      },
+      "claude": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0
+      },
+      "opencode": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0
+      },
+      "pi": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0
+      },
+      "antigravity": {
+        "result": "incomplete",
+        "case": "antigravity-checkpoint",
+        "phase": "seed-primary"
+      },
+      "cycle": {
+        "report_present": false
+      }
+    },
+    "darwin": {
+      "codex": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0
+      },
+      "claude": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0
+      },
+      "opencode": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0
+      },
+      "pi": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0
+      },
+      "antigravity": {
+        "result": "incomplete",
+        "case": "antigravity-checkpoint",
+        "phase": "seed-primary"
+      },
+      "cycle": {
+        "report_present": false
+      }
+    }
+  },
+  "both_platforms_last_persisted_case": "antigravity-checkpoint",
+  "both_platforms_last_persisted_phase": "seed-primary",
+  "phase_scope": "after Actor construction, before persisted nested-checkpoint; exact loop predicate unknown",
+  "first_retained_test_exception": null,
+  "cancel_is_operational_not_test_exception": true,
+  "cycle_reports_absent": true,
+  "unrelated_cleanup_fix_explains_old_wait": false,
+  "Antigravity_source_unchanged_across_cleanup_fix": {
+    "works/tests/native/antigravity/controller.py": {
+      "old454b_sha256": "d0417f9ddd7fcdf917b10b0431d37b6f519f4325a8673fde0ba2ebe6e273b76d",
+      "current6928_sha256": "d0417f9ddd7fcdf917b10b0431d37b6f519f4325a8673fde0ba2ebe6e273b76d",
+      "unchanged": true
+    },
+    "works/tests/native/antigravity/capsule.py": {
+      "old454b_sha256": "3a197116300ad52336e6315b77acf399f47d2da1b74ae5d187c8b48616cdb9ec",
+      "current6928_sha256": "3a197116300ad52336e6315b77acf399f47d2da1b74ae5d187c8b48616cdb9ec",
+      "unchanged": true
+    },
+    "works/tests/native/antigravity/protocol.py": {
+      "old454b_sha256": "4c9e70458b7d9a644f19db35cbe42e575832e6fedd508070a4dfa7acf0660895",
+      "current6928_sha256": "4c9e70458b7d9a644f19db35cbe42e575832e6fedd508070a4dfa7acf0660895",
+      "unchanged": true
+    },
+    "works/tests/native/test_antigravity.py": {
+      "old454b_sha256": "d767f8f2f8c32b77a427f66c9e63de262abfeafbe40adf6d4ced19bdf72f27ff",
+      "current6928_sha256": "d767f8f2f8c32b77a427f66c9e63de262abfeafbe40adf6d4ced19bdf72f27ff",
+      "unchanged": true
+    }
+  },
+  "replacement_49760103073_case_or_cause_established": false,
+  "new_downloads_or_execution": false
+}

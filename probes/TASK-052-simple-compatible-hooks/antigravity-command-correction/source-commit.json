@@ -1,0 +1,31 @@
+{
+  "actor": "developer/1",
+  "argv": [
+    "git",
+    "commit",
+    "-m",
+    "Preserve generated Antigravity status command in native fixture"
+  ],
+  "exit": 0,
+  "parent": "3ec83a308a342a4d6f8fe89abc1205874212fb9e",
+  "commit": "85c5afde1d33f1cf63f89958dbff2a5c46c70861",
+  "canonical_manifest": "58290b4e2fd612ad618bb545e67c6d7db8da5ff93bdc5eade06f6a98369263d2",
+  "all440_commit_and_worktree_verified": true,
+  "staged_and_committed_exact2": [
+    "works/tests/native/antigravity/controller.py",
+    "works/tests/unit/test_antigravity_integration.py"
+  ],
+  "packages_unchanged": {
+    "dist/git_harness-1.0.4-py3-none-any.whl": {
+      "bytes": 326792,
+      "sha256": "894bd8e80231499b9c330dbad151d3f12d61f469675e6eca5877cf0ae7c832ab"
+    },
+    "dist/git_harness-1.0.4.tar.gz": {
+      "bytes": 337782,
+      "sha256": "024544fb5344e3918abe123df64eeb0017ffac746cff0158b7dd214cc2e0f585"
+    }
+  },
+  "LICENSE_preserved": true,
+  "index_empty_after": true,
+  "no_metadata_staging_push_Native_build_version_publication": true
+}

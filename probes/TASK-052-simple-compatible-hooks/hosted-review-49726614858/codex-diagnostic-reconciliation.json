@@ -1,0 +1,87 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "Diagnostic safe evidence internally consistent; no finding",
+  "ten_safe_evidence_hashes_verified": true,
+  "five_fixture_copy_bytes_source_exact": true,
+  "source440_still454b": true,
+  "worker_receipt_112_image_runtime_exact": true,
+  "junit_summary": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "1",
+    "time": "35.377",
+    "timestamp": "2026-12-16T07:19:57.450974+00:00",
+    "hostname": "2a18418d53d1"
+  },
+  "container_exit": 0,
+  "single_attempt_and_cleanup_receipts_consistent": true,
+  "chronology": "Pre-start payload-proof attempts_started0; diagnostic-command/results attempts_started1. Initial reviewer script wrongly required prestart count1 and was corrected; no product/evidence failure.",
+  "diagnostic_client": {
+    "version": "0.178.0",
+    "package": "@openai/codex",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+    "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+    "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+    "lock_file": "/opt/native/codex/package-lock.json"
+  },
+  "hosted_foundation_only_client": {
+    "version": "0.178.0",
+    "sha256": "fd1a66f8a2b9da897fab5da8918ed8fa34c821e16ab15c1ecf3dc82dce89d3f4",
+    "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "package": "@openai/codex",
+    "platform": "linux",
+    "architecture": "x86_64"
+  },
+  "hosted_integrated_client": "NOT AVAILABLE; Native job still in progress",
+  "diagnostic_safe_facts": {
+    "views_exit": [
+      0,
+      0,
+      5,
+      0,
+      0
+    ],
+    "uncertainty": {
+      "queue_attempts": 1,
+      "status": "uncertain",
+      "transport": "native",
+      "fault": "fixture read-half shutdown after actual queue frame, separate real peer pending receipt"
+    },
+    "independent_pending_rows": 2,
+    "busy_barrier_released": true,
+    "isolation": {
+      "loopback": "connected",
+      "child_denials": {
+        "ipv4": 101,
+        "ipv6": 101,
+        "dns": 101
+      }
+    },
+    "audit_control": {
+      "child_loopback_connect": "captured"
+    },
+    "provider_counts": {
+      "main": 6,
+      "title": 2,
+      "unknown": 0
+    },
+    "http_attempts": 8,
+    "provider_rejections": 0,
+    "forced_cleanup": 0,
+    "remaining_known_native": 0
+  },
+  "limits": [
+    "Safe packet reviewed; raw private fixture/log/payload evidence not exported or independently replayed",
+    "Same version/lock as hosted x86_64 foundation does not establish integrated ARM64/macOS identity, phase or equivalence",
+    "PASS does not prove pending loop generally bounded or identify current hosted delay cause",
+    "Native hook command completed does not attest individual exit0",
+    "Hosted13-job/22-report gate remains incomplete"
+  ],
+  "no_extra_reviewer_Native_test_or_live_observation": true
+}

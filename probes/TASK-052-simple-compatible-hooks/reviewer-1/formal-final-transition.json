@@ -1,0 +1,20 @@
+{
+  "actor": "reviewer/1",
+  "verdict": "ACCEPT",
+  "from": "tasks/review/reviewer/1/TASK-052-simple-compatible-hooks.md",
+  "to": "tasks/done/developer/TASK-052-simple-compatible-hooks.md",
+  "method": "Darwin renamex_np RENAME_EXCL=0x4; previously verified local SDK sys/stdio.h",
+  "same_filesystem": true,
+  "inode_preserved": true,
+  "destination_previously_absent": true,
+  "unique_task": true,
+  "all_AC_checked": 5,
+  "points_preserved": 5,
+  "worker": "developer/1",
+  "reviewer": "reviewer/1",
+  "rebased_and_verified_links": 61,
+  "original_history_bytes_preserved_except_new_review_AC5_and_link_rebase": true,
+  "before_sha256": "c6d071eeb5d39c4e236da33b7355014dc44887841b47f86bcb2913ac2af2a956",
+  "after_sha256": "85c12b6e66d018ad9f3b19c3d23a1b9426500e5eef1208d5e813fdcc1fa80968",
+  "manager_alone_closes": true
+}

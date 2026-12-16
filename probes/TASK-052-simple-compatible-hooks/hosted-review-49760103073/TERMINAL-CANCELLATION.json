@@ -1,0 +1,326 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "OPERATIONALLY CANCELLED; NO HOSTED ACCEPTANCE",
+  "run": 49760103073,
+  "attempt": 1,
+  "head": "3ec83a308a342a4d6f8fe89abc1205874212fb9e",
+  "canonical440": "6928a1d00b2f24cdb73499c2ed6f37e77b214fab620f9a6eb981c9ed004fa5ca",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "jobs": [
+    {
+      "id": 153292618193,
+      "name": "Workflow lint",
+      "conclusion": "success"
+    },
+    {
+      "id": 153292618363,
+      "name": "Native versions claude",
+      "conclusion": "success"
+    },
+    {
+      "id": 153292618423,
+      "name": "Native versions codex",
+      "conclusion": "success"
+    },
+    {
+      "id": 153292618426,
+      "name": "Native versions opencode",
+      "conclusion": "success"
+    },
+    {
+      "id": 153292618447,
+      "name": "Portable ubuntu-latest Python 3.12",
+      "conclusion": "success"
+    },
+    {
+      "id": 153292618448,
+      "name": "Native Linux all five and one shared cycle",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 153292618531,
+      "name": "Portable ubuntu-latest Python 3.13",
+      "conclusion": "success"
+    },
+    {
+      "id": 153292618532,
+      "name": "Native versions pi",
+      "conclusion": "success"
+    },
+    {
+      "id": 153292618544,
+      "name": "Portable macos-15-intel Python 3.13",
+      "conclusion": "success"
+    },
+    {
+      "id": 153292618639,
+      "name": "Portable macos-15-intel Python 3.11",
+      "conclusion": "success"
+    },
+    {
+      "id": 153292618654,
+      "name": "Native macOS all five and one shared cycle",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 153292618684,
+      "name": "Portable macos-15-intel Python 3.12",
+      "conclusion": "success"
+    },
+    {
+      "id": 153292618707,
+      "name": "Portable ubuntu-latest Python 3.11",
+      "conclusion": "success"
+    }
+  ],
+  "original_artifact_ZIPs": 12,
+  "available_reports": 20,
+  "required_reports": 22,
+  "integrated_terminal_facts": {
+    "linux": {
+      "preceding_cases": {
+        "codex": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "exit": 0,
+          "pin": {
+            "version": "0.178.0",
+            "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+            "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+            "source": "https://registry.npmjs.org/@openai/codex",
+            "package": "@openai/codex",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        },
+        "claude": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "exit": 0,
+          "pin": {
+            "version": "2.1.348",
+            "sha256": "e39ac5dcb574a0bb2055c2e1b192f9ec81e4a2b9d42fd07e7fa119d04f06f8ee",
+            "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+            "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+            "package": "@anthropic-ai/claude-code",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        },
+        "opencode": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "exit": 0,
+          "pin": {
+            "version": "2.5.1",
+            "sha256": "4b96d3cd2390ee0479eb9214510a3885b144f7d61f25cbfe913afa12bb58efd3",
+            "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+            "source": "https://registry.npmjs.org/@opencode/cli",
+            "package": "@opencode/cli",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        },
+        "pi": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "exit": 0,
+          "pin": {
+            "version": "1.10.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "d5d9fbc5996dd290198b5e9fdf4e7878ba783860f388a7f85593059d0f521604",
+            "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+            "package": "@earendil-works/pi-coding-agent",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        }
+      },
+      "preceding_passed_tests": 9,
+      "Antigravity": {
+        "result": "incomplete",
+        "case": "antigravity-checkpoint",
+        "phase": "seed-primary"
+      },
+      "cycle_report_absent": true
+    },
+    "darwin": {
+      "preceding_cases": {
+        "codex": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "exit": 0,
+          "pin": {
+            "version": "0.178.0",
+            "sha256": "d5bad4527864a89b5052b9e688d3ef58c0e06ac0e5f67059446a3836cd5fba7b",
+            "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+            "source": "https://registry.npmjs.org/@openai/codex",
+            "package": "@openai/codex",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        },
+        "claude": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "exit": 0,
+          "pin": {
+            "version": "2.1.348",
+            "sha256": "45ed6967930db0554af970dd7685b489b8e3462bc819a1191a60efa050c495d9",
+            "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+            "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+            "package": "@anthropic-ai/claude-code",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        },
+        "opencode": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "exit": 0,
+          "pin": {
+            "version": "2.5.1",
+            "sha256": "2597d42cb7b5397ffa2616a1ddc169574b187d5bdc4aa8319d8f257ff3afb4d8",
+            "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+            "source": "https://registry.npmjs.org/@opencode/cli",
+            "package": "@opencode/cli",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        },
+        "pi": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "exit": 0,
+          "pin": {
+            "version": "1.10.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "d5d9fbc5996dd290198b5e9fdf4e7878ba783860f388a7f85593059d0f521604",
+            "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+            "package": "@earendil-works/pi-coding-agent",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        }
+      },
+      "preceding_passed_tests": 9,
+      "Antigravity": {
+        "result": "incomplete",
+        "case": "antigravity-checkpoint",
+        "phase": "seed-primary"
+      },
+      "cycle_report_absent": true
+    }
+  },
+  "original_log_last_start_clues": [
+    {
+      "path": "official-logs/0_Native macOS all five and one shared cycle.txt",
+      "sha256": "323627aa4dd048ee068ea045cb84d3418f3159ac31cd1b17806ed04175975038",
+      "last_captured_start_event": {
+        "line": 510,
+        "timestamp_prefix": "2026-12-16T10:01:22.8555880Z",
+        "client": "pi",
+        "suite": "acceptance",
+        "platform": "darwin",
+        "architecture": "x86_64",
+        "clients": {
+          "pi": {
+            "version": "1.10.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "d5d9fbc5996dd290198b5e9fdf4e7878ba783860f388a7f85593059d0f521604",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+          "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+        }
+      },
+      "Mac_time_limit": "Outer capture timestamps do not attest per-case start or active case"
+    },
+    {
+      "path": "official-logs/11_Native Linux all five and one shared cycle.txt",
+      "sha256": "81f9f5080911ea21ef186d7fef6c6db62fdaaf5d16af494cf98dc19a7f125618",
+      "last_captured_start_event": {
+        "line": 616,
+        "timestamp_prefix": "2026-12-16T09:10:53.4732177Z",
+        "client": "antigravity",
+        "suite": "acceptance",
+        "platform": "linux",
+        "architecture": "aarch64",
+        "clients": {
+          "antigravity": {
+            "version": "1.5.32",
+            "sha256": "b84d0e9ee83d50bb920e4d8358f5027c765229cdf35b52374bb53b736af114fe",
+            "archive_sha256": "81645d3773b58e47a172b714110cc86ac98ff3533d60bd6169b736234817fa32",
+            "release_tag": "1.5.32",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      },
+      "Mac_time_limit": null
+    }
+  ],
+  "initial_prior_evidence_package_hashes_preserved": 119,
+  "original93994_transport_exit": {
+    "exit": 1,
+    "endedUTC": "2026-12-16T09:32:19.385358+00:00"
+  },
+  "reattached58148_terminal_exit": {
+    "exit": 1,
+    "endedUTC": "2026-12-16T10:30:21.859117+00:00"
+  },
+  "both_watchers_retired_and_collected": true,
+  "limits": [
+    "Cancellation requested by manager, not performed by reviewer; cancellation alone is no failure/cause/fix proof",
+    "Both last persisted seed-primary phases corroborate region recurrence, not a blocked stack/predicate or absence of an intervening exception/cleanup wait",
+    "No full Antigravity or shared-cycle acceptance; no individual hook exit0 inferred",
+    "Local diagnostic1.5.32 fixture-signature finding is separate; no hosted private settings/read-only rejection was observed here",
+    "This source6928 excludes58290 fixture command preservation; no receipt is relabeled as newest85c5afde/58290 evidence"
+  ],
+  "cancelled_Linux_client_Node_comparison_to_local_diagnostic": {
+    "matching_client_fields": [
+      "version",
+      "sha256",
+      "archive_sha256",
+      "release_tag",
+      "platform",
+      "architecture"
+    ],
+    "client": {
+      "version": "1.5.32",
+      "sha256": "b84d0e9ee83d50bb920e4d8358f5027c765229cdf35b52374bb53b736af114fe",
+      "archive_sha256": "81645d3773b58e47a172b714110cc86ac98ff3533d60bd6169b736234817fa32",
+      "release_tag": "1.5.32",
+      "platform": "linux",
+      "architecture": "aarch64"
+    },
+    "node_version_sha_archive_equal": true,
+    "meaning": "Exact reported Linux client/Node identities match local diagnostic; no actual hosted private settings, rejection predicate, or root cause is observed by this match."
+  }
+}

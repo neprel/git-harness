@@ -1,0 +1,61 @@
+{
+  "observedUTC": "2026-12-16T10:06:10.246170+00:00",
+  "run": 49760103073,
+  "head": "3ec83a308a342a4d6f8fe89abc1205874212fb9e",
+  "attempt": 1,
+  "status": "in_progress",
+  "conclusion": null,
+  "successful_jobs": 11,
+  "Native_jobs": [
+    {
+      "id": 153292618448,
+      "name": "Native Linux all five and one shared cycle",
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        {
+          "name": "Run each adapter once and the shared cycle once inside offline Docker",
+          "number": 5,
+          "started_at": "2026-12-16T09:07:35Z",
+          "elapsed_seconds": 3515.24617
+        }
+      ],
+      "last_completed_step": {
+        "name": "Prepare verified prerequisites and latest clients",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-16T09:06:26Z",
+        "completed_at": "2026-12-16T09:07:35Z"
+      }
+    },
+    {
+      "id": 153292618654,
+      "name": "Native macOS all five and one shared cycle",
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        {
+          "name": "Run each adapter once and the shared cycle once under private macOS confinement",
+          "number": 5,
+          "started_at": "2026-12-16T09:50:00Z",
+          "elapsed_seconds": 970.24617
+        }
+      ],
+      "last_completed_step": {
+        "name": "Prepare existing renderer and all five latest clients",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-16T09:06:51Z",
+        "completed_at": "2026-12-16T09:50:00Z"
+      }
+    }
+  ],
+  "verified_available_reports": 10,
+  "required_integrated_reports_still_unavailable": 12,
+  "scope": "One prolonged-operation observation, not inner-progress evidence or diagnosis. No new live-log/browser attempt; prior live observability limitations remain.",
+  "cause": "UNKNOWN",
+  "sole_watch_session": 58148,
+  "no_cancel_retry_source_change_extra_Native": true
+}

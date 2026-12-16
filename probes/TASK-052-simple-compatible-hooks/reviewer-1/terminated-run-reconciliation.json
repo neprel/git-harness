@@ -1,0 +1,73 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "OLD TERMINAL EVIDENCE RECONCILED; ROOT CAUSE NOT ESTABLISHED",
+  "old_run": 49726614858,
+  "head": "b7b31f80ffaca52b5c183db4b2f0c859700f6f65",
+  "canonical": "454b6b655c74e06e0942532ffb82f1dabce468777a8655cb1a56a5703fb85ce7",
+  "diagnosis_safe_hashes_verified": 2,
+  "original_input_hashes_verified": 12,
+  "platforms": {
+    "linux": {
+      "preceding_complete_tests": {
+        "codex": 1,
+        "claude": 3,
+        "opencode": 4,
+        "pi": 1
+      },
+      "total_preceding_passes": 9,
+      "last_persisted_case_phase": {
+        "result": "incomplete",
+        "case": "antigravity-checkpoint",
+        "phase": "seed-primary"
+      },
+      "cycle_report_absent": true,
+      "cited_original_log_lines_verified": [
+        603,
+        605,
+        608,
+        610,
+        613,
+        615,
+        618,
+        620,
+        623,
+        624
+      ]
+    },
+    "darwin": {
+      "preceding_complete_tests": {
+        "codex": 1,
+        "claude": 3,
+        "opencode": 4,
+        "pi": 1
+      },
+      "total_preceding_passes": 9,
+      "last_persisted_case_phase": {
+        "result": "incomplete",
+        "case": "antigravity-checkpoint",
+        "phase": "seed-primary"
+      },
+      "cycle_report_absent": true,
+      "cited_original_log_lines_verified": [
+        503,
+        505,
+        507,
+        509,
+        511,
+        513,
+        515,
+        517,
+        518
+      ]
+    }
+  },
+  "four_Antigravity_source_paths_454b_6928_equal": true,
+  "scope_limits": [
+    "Incomplete seed-primary proves last persisted controller phase after configure/prime/Actor construction; not a specific current stack, unsatisfied predicate, or absence of an intervening exception/cleanup wait",
+    "Mac log timestamps are outer capture/return times, not individual case start times",
+    "Claude/Pi suites completed before the retained Antigravity phase; their independent exception-barrier defect does not explain this observed old waiting region",
+    "No shared-cycle completion, no complete Antigravity acceptance and no current49760103073 phase/cause/equivalence are established",
+    "Linux Antigravity1.5.31 comes from original start event; no Mac client identity is invented from incomplete report",
+    "No additional downloads, Native/ordinary runs, live probes, source changes or CI mutation by reviewer"
+  ]
+}

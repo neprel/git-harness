@@ -1,0 +1,34 @@
+{
+  "actor": "developer/1",
+  "argv": [
+    "git",
+    "commit",
+    "-m",
+    "Release held Claude and Pi mock responses before fixture cleanup"
+  ],
+  "exit": 0,
+  "parent": "b7b31f80ffaca52b5c183db4b2f0c859700f6f65",
+  "commit": "3ec83a308a342a4d6f8fe89abc1205874212fb9e",
+  "canonical_manifest": "6928a1d00b2f24cdb73499c2ed6f37e77b214fab620f9a6eb981c9ed004fa5ca",
+  "all440_commit_and_worktree_verified": true,
+  "staged_and_committed_exact5": [
+    "works/tests/native/claude/capsule.py",
+    "works/tests/native/claude/import_capsule.py",
+    "works/tests/native/pi/capsule.py",
+    "works/tests/unit/test_claude_busy_fixture.py",
+    "works/tests/unit/test_pi_native_suite.py"
+  ],
+  "packages_unchanged": {
+    "dist/git_harness-1.0.4-py3-none-any.whl": {
+      "bytes": 326792,
+      "sha256": "894bd8e80231499b9c330dbad151d3f12d61f469675e6eca5877cf0ae7c832ab"
+    },
+    "dist/git_harness-1.0.4.tar.gz": {
+      "bytes": 337782,
+      "sha256": "024544fb5344e3918abe123df64eeb0017ffac746cff0158b7dd214cc2e0f585"
+    }
+  },
+  "LICENSE_preserved": true,
+  "index_empty_after": true,
+  "no_metadata_staging_push_Native_build_version_publication": true
+}

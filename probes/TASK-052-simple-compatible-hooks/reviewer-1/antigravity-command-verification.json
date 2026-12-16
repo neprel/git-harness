@@ -1,0 +1,48 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "ANTIGRAVITY FIXTURE COMMAND READINESS PASS",
+  "canonical440": "58290b4e2fd612ad618bb545e67c6d7db8da5ff93bdc5eade06f6a98369263d2",
+  "previous6928": "6928a1d00b2f24cdb73499c2ed6f37e77b214fab620f9a6eb981c9ed004fa5ca",
+  "exact_delta": [
+    "works/tests/native/antigravity/controller.py",
+    "works/tests/unit/test_antigravity_integration.py"
+  ],
+  "other438_files_unchanged": true,
+  "controller_six_line_removal_only": true,
+  "all_product_runtime_guards_dependencies_workflow_unchanged": true,
+  "evidence_hashes_verified": {
+    "antigravity-command-correction": 7,
+    "antigravity-diagnostic": 19,
+    "barrier-cleanup-correction": 10,
+    "reviewer-1": 20
+  },
+  "JUnit": {
+    "antigravity-command-correction/focused.xml": {
+      "tests": 289,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reviewer-1/antigravity-command-focused.xml": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "independent_command": "uv run --locked --offline --no-sync pytest tests/unit/test_antigravity_integration.py -k native_fixture_keeps_configured_status_for_actual_runtime_probe --no-cov -q --junitxml=../probes/TASK-052-simple-compatible-hooks/reviewer-1/antigravity-command-focused.xml",
+  "independent_exit": 0,
+  "independent_deselected": 108,
+  "independent_behavior": "Actual controller.configure with real configuration adapter API; generated local settings byte-exact, original home bytes/user status delegate/managed Stop preserved; existing observer hooks remain; actual runtime/current/probe with established fake owner returns IDLE/available. Former suffix in isolated file still causes HistoryConflict/UNKNOWN.",
+  "style_receipts_verified": true,
+  "all74_current_and_prior_archives_preserved": true,
+  "index_empty_no_untracked_product_paths": true,
+  "LICENSE": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "limits": [
+    "Ordinary established Native-owner doubles; no Native executable or after-fix full acceptance run",
+    "Diagnostic19 packet remains incomplete/owned diagnostic-stop at localARM1.5.32; old hosted1.5.31 and replacement environment equivalence/cause remain unproved",
+    "Remaining optional status.stderr readers check glob/exists; missing evidence is not inferred individual callback exit0 or absence of error",
+    "Current CI49760103073 at6928 excludes this correction; final hosted/task/release acceptance pending",
+    "No reviewer source edit, Native, broad suite/build, CI mutation or publication"
+  ]
+}

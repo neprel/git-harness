@@ -1,0 +1,293 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "OPERATIONALLY CANCELLED; NO HOSTED ACCEPTANCE",
+  "run": 49726614858,
+  "attempt": 1,
+  "head": "b7b31f80ffaca52b5c183db4b2f0c859700f6f65",
+  "canonical": "454b6b655c74e06e0942532ffb82f1dabce468777a8655cb1a56a5703fb85ce7",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "jobs": [
+    {
+      "id": 153182556575,
+      "name": "Portable macos-15-intel Python 3.11",
+      "conclusion": "success"
+    },
+    {
+      "id": 153182556675,
+      "name": "Native versions opencode",
+      "conclusion": "success"
+    },
+    {
+      "id": 153182556702,
+      "name": "Native versions pi",
+      "conclusion": "success"
+    },
+    {
+      "id": 153182556781,
+      "name": "Native versions codex",
+      "conclusion": "success"
+    },
+    {
+      "id": 153182556786,
+      "name": "Portable ubuntu-latest Python 3.13",
+      "conclusion": "success"
+    },
+    {
+      "id": 153182556818,
+      "name": "Portable ubuntu-latest Python 3.12",
+      "conclusion": "success"
+    },
+    {
+      "id": 153182556820,
+      "name": "Workflow lint",
+      "conclusion": "success"
+    },
+    {
+      "id": 153182556823,
+      "name": "Portable macos-15-intel Python 3.12",
+      "conclusion": "success"
+    },
+    {
+      "id": 153182556839,
+      "name": "Native Linux all five and one shared cycle",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 153182556932,
+      "name": "Native versions claude",
+      "conclusion": "success"
+    },
+    {
+      "id": 153182556976,
+      "name": "Native macOS all five and one shared cycle",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 153182557137,
+      "name": "Portable macos-15-intel Python 3.13",
+      "conclusion": "success"
+    },
+    {
+      "id": 153182557527,
+      "name": "Portable ubuntu-latest Python 3.11",
+      "conclusion": "success"
+    }
+  ],
+  "original_artifact_ZIPs": 12,
+  "reports": [
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json",
+      "tests": null,
+      "failures": null,
+      "errors": null,
+      "skipped": null,
+      "exit": null,
+      "client": null,
+      "suite": null
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "claude",
+      "suite": "acceptance"
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "acceptance"
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "opencode",
+      "suite": "acceptance"
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-pi.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "pi",
+      "suite": "acceptance"
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+      "tests": null,
+      "failures": null,
+      "errors": null,
+      "skipped": null,
+      "exit": null,
+      "client": null,
+      "suite": null
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-claude.json",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "claude",
+      "suite": "acceptance"
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-codex.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "acceptance"
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-opencode.json",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "opencode",
+      "suite": "acceptance"
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-pi.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "pi",
+      "suite": "acceptance"
+    },
+    {
+      "path": "artifacts/native-claude-1/native-foundation.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "claude",
+      "suite": "foundation"
+    },
+    {
+      "path": "artifacts/native-codex-1/native-foundation.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "suite": "foundation"
+    },
+    {
+      "path": "artifacts/native-opencode-1/native-foundation.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "opencode",
+      "suite": "foundation"
+    },
+    {
+      "path": "artifacts/native-pi-1/native-foundation.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "pi",
+      "suite": "foundation"
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+      "tests": 5779,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "suite": null
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+      "tests": 5779,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "suite": null
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+      "tests": 5779,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "suite": null
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+      "tests": 5767,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "suite": null
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+      "tests": 5767,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "suite": null
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+      "tests": 5767,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "suite": null
+    }
+  ],
+  "required_report_count": 22,
+  "old_blocker_47_hashes_preserved": 47,
+  "original_watch_transport_exit": {
+    "exit": 1,
+    "endedUTC": "2026-12-16T08:31:39.056695+00:00"
+  },
+  "same_run_watch_exit": {
+    "exit": 1,
+    "endedUTC": "2026-12-16T09:05:36.784746+00:00"
+  },
+  "both_watchers_retired_and_collected": true,
+  "old_source_does_not_include_6928_correction": true,
+  "limit": "Manager-requested operational cancellation; not an established product failure, hang cause, proof of no defect or proof the later fix resolves this run. No further old-run diagnostics performed."
+}

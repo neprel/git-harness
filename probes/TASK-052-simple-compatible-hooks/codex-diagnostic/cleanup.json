@@ -1,0 +1,9 @@
+{
+  "container": "2a18418d53d10d04db084722260c88317c1eeed6d1c6b7cb0199afe9d496356c",
+  "normal_test_cleanup_reported": true,
+  "terminal_exit": 0,
+  "docker_rm_exit": 0,
+  "container_absent": true,
+  "no_other_container_touched": true,
+  "private_raw_retained": true
+}

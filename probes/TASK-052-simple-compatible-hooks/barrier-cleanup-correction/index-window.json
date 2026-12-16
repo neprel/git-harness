@@ -1,0 +1,19 @@
+{
+  "actor": "developer/1",
+  "authority": "TASK052 Manager correction commit and replacement hosted sequencing",
+  "opened_utc": "2026-12-16T09:05:53.961416+00:00",
+  "parent": "b7b31f80ffaca52b5c183db4b2f0c859700f6f65",
+  "allowed_paths": [
+    "works/tests/native/claude/capsule.py",
+    "works/tests/native/claude/import_capsule.py",
+    "works/tests/native/pi/capsule.py",
+    "works/tests/unit/test_claude_busy_fixture.py",
+    "works/tests/unit/test_pi_native_suite.py"
+  ],
+  "canonical": "6928a1d00b2f24cdb73499c2ed6f37e77b214fab620f9a6eb981c9ed004fa5ca",
+  "before_index_empty": true,
+  "state": "closed",
+  "closed_utc": "2026-12-16T09:05:56.181164+00:00",
+  "commit": "3ec83a308a342a4d6f8fe89abc1205874212fb9e",
+  "after_index_empty": true
+}

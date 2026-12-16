@@ -1,0 +1,14 @@
+{
+  "task": "tasks/close/developer/TASK-052-simple-compatible-hooks.md",
+  "change": "specs/archive/CHANGE-013-simple-compatible-hooks",
+  "approved_revision": "27436c12bf8f553770f0f3ed2b4f319d150f643a",
+  "verified_ci": 49775640083,
+  "source": "85c5afde1d33f1cf63f89958dbff2a5c46c70861",
+  "applied": {
+    "specs/current/git-harness/FEATURE-003.md": "2d3019315e94f63e3a5d8c419bb9d6d64d16c6bdd53ce424ca475ea3ddaad9a9",
+    "specs/current/git-harness/FEATURE-006.md": "8937098b751e637501839bd7f1d65a133d3f6722471fdebf73508bcc1bb4055b",
+    "specs/current/git-harness/FEATURE-011.md": "4164c2e1ecf4521dbd3e2440033577c7227c327b5510d0a983f55afc87dc3ff7",
+    "specs/current/git-harness/scenarios/FEATURE-006-compatible-hooks.feature": "99a798066d53a15b035938afe03e96cd144ebf37e51dfa333fc49e952c23b04e"
+  },
+  "norms_existing": 0
+}

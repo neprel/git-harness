@@ -1,0 +1,118 @@
+{
+  "head": "3ec83a308a342a4d6f8fe89abc1205874212fb9e",
+  "canonical440": "6928a1d00b2f24cdb73499c2ed6f37e77b214fab620f9a6eb981c9ed004fa5ca",
+  "original_ZIPs_byte_verified": 10,
+  "reports": [
+    {
+      "path": "artifacts/native-codex-1/native-foundation.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "codex",
+      "branch_coverage": null,
+      "commit": null
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+      "tests": 5773,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "branch_coverage": 85.7736240913811,
+      "commit": "3ec83a308a342a4d6f8fe89abc1205874212fb9e"
+    },
+    {
+      "path": "artifacts/native-claude-1/native-foundation.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "claude",
+      "branch_coverage": null,
+      "commit": null
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+      "tests": 5785,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "branch_coverage": 85.72170301142263,
+      "commit": "3ec83a308a342a4d6f8fe89abc1205874212fb9e"
+    },
+    {
+      "path": "artifacts/native-opencode-1/native-foundation.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "opencode",
+      "branch_coverage": null,
+      "commit": null
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+      "tests": 5773,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "branch_coverage": 85.75631706472828,
+      "commit": "3ec83a308a342a4d6f8fe89abc1205874212fb9e"
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+      "tests": 5785,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "branch_coverage": 85.73901003807546,
+      "commit": "3ec83a308a342a4d6f8fe89abc1205874212fb9e"
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+      "tests": 5785,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "branch_coverage": 85.72170301142263,
+      "commit": "3ec83a308a342a4d6f8fe89abc1205874212fb9e"
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+      "tests": 5773,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": null,
+      "client": null,
+      "branch_coverage": 85.75631706472828,
+      "commit": "3ec83a308a342a4d6f8fe89abc1205874212fb9e"
+    },
+    {
+      "path": "artifacts/native-pi-1/native-foundation.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "client": "pi",
+      "branch_coverage": null,
+      "commit": null
+    }
+  ],
+  "required_Native_integrated_gate": "Still incomplete; no Native result or delay diagnosis inferred"
+}

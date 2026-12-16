@@ -1,0 +1,118 @@
+{
+  "original_zip_byte_checks": 10,
+  "reports": [
+    {
+      "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+      "tests": 5779,
+      "client": null,
+      "exit": null,
+      "branch_coverage": 85.73901003807546,
+      "pin": null
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+      "tests": 5767,
+      "client": null,
+      "exit": null,
+      "branch_coverage": 85.75631706472828,
+      "pin": null
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+      "tests": 5767,
+      "client": null,
+      "exit": null,
+      "branch_coverage": 85.75631706472828,
+      "pin": null
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+      "tests": 5767,
+      "client": null,
+      "exit": null,
+      "branch_coverage": 85.7736240913811,
+      "pin": null
+    },
+    {
+      "path": "artifacts/native-claude-1/native-foundation.json",
+      "tests": 1,
+      "client": "claude",
+      "exit": 0,
+      "branch_coverage": null,
+      "pin": {
+        "version": "2.1.348",
+        "sha256": "4b9d91c439fe61367d06c797a894a59838b82b8b381425660361cf04cfcc5257",
+        "lock_sha256": "efedc901581732b26890d026dcd307895d9e6cf93801300af9488dc6204edaf6",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "linux",
+        "architecture": "x86_64"
+      }
+    },
+    {
+      "path": "artifacts/native-pi-1/native-foundation.json",
+      "tests": 1,
+      "client": "pi",
+      "exit": 0,
+      "branch_coverage": null,
+      "pin": {
+        "version": "1.10.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "d5d9fbc5996dd290198b5e9fdf4e7878ba783860f388a7f85593059d0f521604",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "linux",
+        "architecture": "x86_64"
+      }
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+      "tests": 5779,
+      "client": null,
+      "exit": null,
+      "branch_coverage": 85.72170301142263,
+      "pin": null
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+      "tests": 5779,
+      "client": null,
+      "exit": null,
+      "branch_coverage": 85.72170301142263,
+      "pin": null
+    },
+    {
+      "path": "artifacts/native-codex-1/native-foundation.json",
+      "tests": 1,
+      "client": "codex",
+      "exit": 0,
+      "branch_coverage": null,
+      "pin": {
+        "version": "0.178.0",
+        "sha256": "fd1a66f8a2b9da897fab5da8918ed8fa34c821e16ab15c1ecf3dc82dce89d3f4",
+        "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "x86_64"
+      }
+    },
+    {
+      "path": "artifacts/native-opencode-1/native-foundation.json",
+      "tests": 1,
+      "client": "opencode",
+      "exit": 0,
+      "branch_coverage": null,
+      "pin": {
+        "version": "2.5.1",
+        "sha256": "68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b",
+        "lock_sha256": "aa0e6cd5679d6724e9184b20e4c2ae5e759d8edca9492fbf7e2c9c624a1f6e25",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "package": "@opencode/cli",
+        "platform": "linux",
+        "architecture": "x86_64"
+      }
+    }
+  ],
+  "no_native_integrated_verdict_yet": true
+}

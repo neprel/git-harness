@@ -1,0 +1,9 @@
+{
+  "container": "66a96fea30aeea4507f76a2fb95ee1a68bebcd4aaa9c60c71dba89c32523d37d",
+  "signal": "SIGINT",
+  "terminal_exit": 2,
+  "container_removed": true,
+  "container_absent": true,
+  "no_other_container_touched": true,
+  "raw_retained_private": true
+}

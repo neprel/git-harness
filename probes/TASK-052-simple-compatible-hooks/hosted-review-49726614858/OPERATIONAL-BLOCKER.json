@@ -1,0 +1,64 @@
+{
+  "observedUTC": "2026-12-16T08:52:10.668494+00:00",
+  "run": 49726614858,
+  "head_sha": "b7b31f80ffaca52b5c183db4b2f0c859700f6f65",
+  "run_attempt": 1,
+  "run_status": "in_progress",
+  "run_conclusion": null,
+  "successful_jobs": 11,
+  "jobs": [
+    {
+      "id": 153182556839,
+      "name": "Native Linux all five and one shared cycle",
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        {
+          "number": 5,
+          "name": "Run each adapter once and the shared cycle once inside offline Docker",
+          "started_at": "2026-12-16T05:28:51Z",
+          "elapsed_seconds_at_snapshot": 12199.668494
+        }
+      ],
+      "last_completed_step": {
+        "name": "Prepare verified prerequisites and latest clients",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-16T05:27:50Z",
+        "completed_at": "2026-12-16T05:28:51Z"
+      }
+    },
+    {
+      "id": 153182556976,
+      "name": "Native macOS all five and one shared cycle",
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        {
+          "number": 5,
+          "name": "Run each adapter once and the shared cycle once under private macOS confinement",
+          "started_at": "2026-12-16T06:00:54Z",
+          "elapsed_seconds_at_snapshot": 10276.668494
+        }
+      ],
+      "last_completed_step": {
+        "name": "Prepare existing renderer and all five latest clients",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-16T05:28:15Z",
+        "completed_at": "2026-12-16T06:00:54Z"
+      }
+    }
+  ],
+  "operational_blocker": "Required Native integrated verification cannot be completed: prolonged running steps provide no actual completed-case/progress evidence; 12 integrated reports still unavailable. Duration alone supplies no product or platform cause.",
+  "live_log_limitations": [
+    "One Linux job log API attempt returned HTTP404 while running; not repeated as diagnosis",
+    "Applicable installed browser-act core returned no configured browsers/sessions and no API key; setup/login/import was outside authorization",
+    "Step name/start time attest current Actions phase only, not last Native case, handler exit or inner progress"
+  ],
+  "no_cancel_retry_source_change_or_additional_Native": true,
+  "sole_watch_session": 81716,
+  "correction_to_prior_duration_note": "The earlier prolonged-observation.json Mac preparation label was stale, based on last previously inspected phase. Fresh exact-job API proves preparation completed at06:00:54UTC and the Native execution step started then. This addendum supersedes the old phase label; the earlier evidence is preserved."
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "capsule": "tests/native/claude/capsule.py",
+    "actual_callback_line": 268,
+    "held_gate": "allow-response",
+    "before_owner_release": {
+      "generic_event_set": true,
+      "actual_handler_join_entered": true,
+      "file_gate_absent": true,
+      "context_returned": false,
+      "handler_alive": true
+    },
+    "original_exception_propagated_by_identity_after_release": true,
+    "all_owned_threads_and_connections_clean": true,
+    "Native_executed": false
+  },
+  {
+    "capsule": "tests/native/claude/import_capsule.py",
+    "actual_callback_line": 244,
+    "held_gate": "allow-response",
+    "before_owner_release": {
+      "generic_event_set": true,
+      "actual_handler_join_entered": true,
+      "file_gate_absent": true,
+      "context_returned": false,
+      "handler_alive": true
+    },
+    "original_exception_propagated_by_identity_after_release": true,
+    "all_owned_threads_and_connections_clean": true,
+    "Native_executed": false
+  },
+  {
+    "capsule": "tests/native/pi/capsule.py",
+    "actual_callback_line": 170,
+    "held_gate": "release-main-1",
+    "before_owner_release": {
+      "generic_event_set": true,
+      "actual_handler_join_entered": true,
+      "file_gate_absent": true,
+      "context_returned": false,
+      "handler_alive": true
+    },
+    "original_exception_propagated_by_identity_after_release": true,
+    "all_owned_threads_and_connections_clean": true,
+    "Native_executed": false
+  }
+]

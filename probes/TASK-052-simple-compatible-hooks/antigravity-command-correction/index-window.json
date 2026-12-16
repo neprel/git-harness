@@ -1,0 +1,16 @@
+{
+  "actor": "developer/1",
+  "authority": "Manager Antigravity accepted correction commit sequencing",
+  "opened_utc": "2026-12-16T10:30:27.349965+00:00",
+  "parent": "3ec83a308a342a4d6f8fe89abc1205874212fb9e",
+  "allowed_paths": [
+    "works/tests/native/antigravity/controller.py",
+    "works/tests/unit/test_antigravity_integration.py"
+  ],
+  "canonical": "58290b4e2fd612ad618bb545e67c6d7db8da5ff93bdc5eade06f6a98369263d2",
+  "before_index_empty": true,
+  "state": "closed",
+  "closed_utc": "2026-12-16T10:30:29.545964+00:00",
+  "commit": "85c5afde1d33f1cf63f89958dbff2a5c46c70861",
+  "after_index_empty": true
+}

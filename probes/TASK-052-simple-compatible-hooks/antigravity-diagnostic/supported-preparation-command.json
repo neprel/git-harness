@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "docker",
+    "build",
+    "--build-arg",
+    "NATIVE_CLIENT=all",
+    "--file",
+    "tests/native/Dockerfile.foundation",
+    "--tag",
+    "git-harness-task052-antigravity-diagnostic:1.0.4",
+    "."
+  ],
+  "previous_preparation_failed_before_Native": true,
+  "diagnostic_attempts_started": 0,
+  "authority": "Manager prep correction: supported all recipe, one Agy test only"
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "docker",
+    "build",
+    "--build-arg",
+    "NATIVE_CLIENT=antigravity",
+    "--file",
+    "tests/native/Dockerfile.foundation",
+    "--tag",
+    "git-harness-task052-antigravity-diagnostic:1.0.4",
+    "."
+  ],
+  "canonical": "6928a1d00b2f24cdb73499c2ed6f37e77b214fab620f9a6eb981c9ed004fa5ca",
+  "source_verified": true,
+  "unchanged_base_tool_layers_may_reuse_cache": "source COPY differs from prior454b Codex image; package install and latest Antigravity provisioning must execute newly",
+  "no_Native_during_preparation": true
+}
