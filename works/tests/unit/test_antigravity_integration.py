@@ -632,6 +632,58 @@ def test_current_runtime_uses_actual_local_override_and_refuses_disabled_source(
         runtime.current(session, 1)
 
 
+def test_native_fixture_keeps_configured_status_for_actual_runtime_probe(source, monkeypatch):
+    from tests.native.antigravity import controller
+
+    root = source.home.parent
+    (root / "evidence").mkdir()
+    user_command = "printf GH_NATIVE_USER_STATUS"
+    source.config.write_text(
+        json.dumps(
+            {
+                "modelProvider": "gemini",
+                "statusLine": {"command": user_command, "stack_with_default": True},
+            }
+        )
+    )
+    original_native_settings = source.config.read_bytes()
+    environment = {"HOME": str(source.home)}
+    generated = {}
+
+    def configure(cwd, env, arguments):
+        assert cwd == source.work and env == environment
+        assert arguments == ["config", "--harness", "antigravity", "--config-dir", str(cwd)]
+        configuration.configure(
+            ConfigureRequest(cwd, cwd, env, installed_invocation(module="git_harness"))
+        )
+        generated["settings"] = (cwd / configuration.LOCAL_SETTINGS).read_bytes()
+        generated["hooks"] = json.loads((cwd / ".agents/hooks.json").read_text())
+
+    monkeypatch.setattr(controller, "call", configure)
+    assert controller.DIAGNOSTIC_MANAGED_WRAPPER is False
+    controller.configure(root, source.work, environment)
+    settings = source.work / configuration.LOCAL_SETTINGS
+    assert settings.read_bytes() == generated["settings"]
+    assert source.config.read_bytes() == original_native_settings
+    command = json.loads(settings.read_text())["statusLine"]["command"]
+    assert configuration.managed_arguments(command) == ["--delegate", user_command]
+    hooks = json.loads((source.work / ".agents/hooks.json").read_text())
+    assert hooks["git-harness"] == generated["hooks"]["git-harness"]
+    assert set(hooks["current-native-test"]) == {"SessionStart", "Stop"}
+    source.parent.cmdline = lambda: [str(source.executable), "--settings", str(settings)]
+    session = runtime.observe(source.payload).session
+    assert runtime.current(session, 1).status is Activity.IDLE
+    assert Adapter().probe(ProbeRequest(session, 1)).available is True
+
+    # The former fixture mutation must still fail the unchanged product guard.
+    value = json.loads(settings.read_text())
+    value["statusLine"]["command"] += " 2>> /private-fixture/status.stderr"
+    settings.write_text(json.dumps(value))
+    with pytest.raises(HistoryConflict, match="disabled or changed"):
+        runtime.current(session, 1)
+    assert Adapter().probe(ProbeRequest(session, 1)).available is None
+
+
 @pytest.mark.parametrize(
     "arguments",
     [

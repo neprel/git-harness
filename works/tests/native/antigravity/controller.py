@@ -547,12 +547,6 @@ def configure(root, cwd, environment):
     before = original.read_bytes()
     call(cwd, environment, ["config", "--harness", "antigravity", "--config-dir", str(cwd)])
     assert original.read_bytes() == before
-    settings = cwd / ".agents/git-harness-antigravity-settings.json"
-    configured = json.loads(settings.read_text())
-    # Redirect only the original command's stderr. Exec/PID/ancestry/stdin/stdout
-    # and the generated Stop hook remain unchanged; raw stderr stays private.
-    configured["statusLine"]["command"] += " 2>> " + shlex.quote(str(root / "status.stderr"))
-    settings.write_text(json.dumps(configured))
     hooks = cwd / ".agents/hooks.json"
     value = json.loads(hooks.read_text())
     assert len(value["git-harness"]["Stop"]) == 1
