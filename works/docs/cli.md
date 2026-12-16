@@ -102,10 +102,14 @@ git-harness config --harness codex --harness claude --dry-run
 git-harness config --harness codex
 ```
 
-Stdout lists actions/paths unless quiet; stderr reports the pinned installed
+Stdout lists actions/paths unless quiet; stderr reports the installed
 invocation and native trust reminder. It preserves unrelated user settings and
-managed blocks; an identical repeat is a byte/mtime no-op. Hooks pin the installed
-package: rerun config after moving/upgrading it. Configuration is atomic per file,
+managed blocks; an identical repeat is a byte/mtime no-op. Callbacks use direct
+module commands without version/origin/digest binding. Same-location upgrades keep
+supported callback contracts; a moved executable needs config for its new location.
+For the transition from old inline hooks, the owner manually removes old generated
+integrations and reruns config; no automatic migration is performed.
+Configuration is atomic per file,
 not across all files; a later failure can leave earlier changes installed.
 Invalid JSON/markers/path layouts cause exit 2; user-owned resource/plan conflicts
 cause refusal (6); invocation or I/O failure must be fixed before rerunning.

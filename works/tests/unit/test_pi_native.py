@@ -41,7 +41,7 @@ def parent(request, workspace, monkeypatch):
     executable.write_bytes(b"synthetic Node, not executed")
     extension = workspace.work / ".pi/extensions/git-harness.ts"
     extension.parent.mkdir(parents=True)
-    extension.write_bytes(configuration.render(installed_invocation()))
+    extension.write_bytes(configuration.render(installed_invocation(module="git_harness")))
     profile = Path(workspace.environment["HOME"]) / ".pi/agent"
     context = {
         "client_version": "0.80.6",
@@ -119,6 +119,18 @@ def test_missing_package_release_warns_without_rejecting_actual_entry(parent, ca
     assert native.verify(context, str(extension))[0].pid == context["pid"]
     captured = capsys.readouterr()
     assert not captured.out and "Pi discover" in captured.err and "package.version" in captured.err
+
+
+def test_callback_keeps_old_direct_resource_when_the_installed_template_changes(
+    parent, monkeypatch
+):
+    context, extension, _, _, _ = parent
+    before = extension.read_bytes()
+    monkeypatch.setattr(
+        configuration, "render", lambda executable: configuration.SIGNATURE + b"new template\n"
+    )
+    identity, _ = native.verify(context, str(extension))
+    assert identity.pid == context["pid"] and extension.read_bytes() == before
 
 
 @pytest.mark.parametrize("change", ["extension", "package"])

@@ -100,7 +100,6 @@ def test_managed_exact_input_permission_depends_on_entire_owned_context(owned):
         "parent",
         "helper-birth",
         "entry",
-        "version",
         "profile",
         "selection",
         "current-label",
@@ -114,8 +113,6 @@ def test_changed_owner_profile_or_helper_never_grants_submission(owned, monkeypa
         owned.helper.create_time = lambda: 101
     elif change == "entry":
         owned.args[4] = "unverified program"
-    elif change == "version":
-        owned.args[5] = "other-version"
     elif change == "profile":
         owned.env["CLAUDE_CONFIG_DIR"] = "/other-profile"
     elif change == "selection":
@@ -129,6 +126,11 @@ def test_changed_owner_profile_or_helper_never_grants_submission(owned, monkeypa
     else:
         monkeypatch.setattr(managed.observation, "capture_visible", lambda *args: None)
     assert not managed.probe(owned.request).safe_terminal
+
+
+def test_callback_owner_association_does_not_require_the_current_package_version(owned):
+    owned.args[5] = "previous-compatible-version"
+    assert managed.probe(owned.request).safe_terminal
 
 
 def test_busy_and_unknown_metadata_do_not_capture_or_enter(owned, monkeypatch):

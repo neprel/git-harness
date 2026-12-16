@@ -73,7 +73,17 @@ def source(monkeypatch, tmp_path):
     config = home / ".gemini/antigravity-cli/settings.json"
     config.parent.mkdir(parents=True)
     config.write_text(
-        json.dumps({"statusLine": {"command": runtime.MARKER + "test", "enabled": True}})
+        json.dumps(
+            {
+                "statusLine": {
+                    "command": (
+                        "exec /synthetic/python -I -B -m "
+                        "git_harness.harnesses.antigravity.registration --delegate ''"
+                    ),
+                    "enabled": True,
+                }
+            }
+        )
     )
     payload = {
         "version": "1.5.20",
@@ -120,7 +130,17 @@ def test_delayed_callback_does_not_replace_newer_view_and_disabled_integration_i
     )
     assert runtime.current(session, 1).status == Activity.IDLE
     source.config.write_text(
-        json.dumps({"statusLine": {"enabled": False, "command": runtime.MARKER}})
+        json.dumps(
+            {
+                "statusLine": {
+                    "enabled": False,
+                    "command": (
+                        "exec /synthetic/python -I -B -m "
+                        "git_harness.harnesses.antigravity.registration --delegate ''"
+                    ),
+                }
+            }
+        )
     )
     with pytest.raises(HistoryConflict, match="disabled"):
         runtime.current(session, 1)
@@ -415,7 +435,9 @@ def test_selective_status_configuration_preserves_user_fields_command_and_noop(t
         "statusLine": {"command": command, "padding": 2, "enabled": False},
     }
     path.write_text(json.dumps(original))
-    request = ConfigureRequest(work, work, {"HOME": str(home)}, installed_invocation())
+    request = ConfigureRequest(
+        work, work, {"HOME": str(home)}, installed_invocation(module="git_harness")
+    )
     preview = configuration.configure(replace(request, dry_run=True))
     assert json.loads(path.read_text()) == original and preview.changes[0].action == "create"
     from git_harness.commands.config import _result
@@ -568,7 +590,10 @@ def test_run_finds_configured_project_settings_from_nested_native_directory(sour
     source.config.write_text('{"statusLine":{"command":"user status"}}')
     configuration.configure(
         ConfigureRequest(
-            source.work, source.work, {"HOME": str(source.home)}, installed_invocation()
+            source.work,
+            source.work,
+            {"HOME": str(source.home)},
+            installed_invocation(module="git_harness"),
         )
     )
     nested = source.work / "agents/developer/1"
@@ -590,7 +615,10 @@ def test_current_runtime_uses_actual_local_override_and_refuses_disabled_source(
     source.config.write_text('{"statusLine":{"command":"user status"}}')
     configuration.configure(
         ConfigureRequest(
-            source.work, source.work, {"HOME": str(source.home)}, installed_invocation()
+            source.work,
+            source.work,
+            {"HOME": str(source.home)},
+            installed_invocation(module="git_harness"),
         )
     )
     local = source.work / configuration.LOCAL_SETTINGS
@@ -623,7 +651,17 @@ def test_bad_local_override_never_uses_other_managed_home_as_active_source(sourc
 def test_inline_and_relative_settings_resolve_only_original_native_cwd(source):
     source.parent.cmdline = lambda: [
         str(source.executable),
-        '--settings={"statusLine":{"command":"' + runtime.MARKER.replace("\n", "\\n") + 'test"}}',
+        "--settings="
+        + json.dumps(
+            {
+                "statusLine": {
+                    "command": (
+                        "exec /synthetic/python -I -B -m "
+                        "git_harness.harnesses.antigravity.registration --delegate ''"
+                    )
+                }
+            }
+        ),
     ]
     session = runtime.observe(source.payload).session
     assert runtime.current(session, 1).available is True

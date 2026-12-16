@@ -4,58 +4,50 @@ import shlex
 from pathlib import Path
 
 from ...configuration import invalid, json_edit
-from ...invocation import GUARD
+from ...invocation import module_invocation, same_executable
 from ..base import ConfigurationChange, ConfigureResult
-from .runtime import MARKER, _json
+from .runtime import _json
 
 LOCAL_SETTINGS = Path(".agents/git-harness-antigravity-settings.json")
 LOCAL_HOOKS = Path(".agents/hooks.json")
 
-DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
+ENTRY = "git_harness.harnesses.antigravity.registration"
 
 
 def invocation(executable):
-    if len(executable) != 8 or executable[1:4] != ("-I", "-B", "-c") or executable[4] != GUARD:
-        raise invalid("Antigravity requires the verified installed Python invocation")
-    script = MARKER + GUARD.replace(
-        DISPATCH,
-        "from git_harness.harnesses.antigravity.registration import main\n"
-        "raise SystemExit(main(sys.argv[4:]))",
-    )
-    return (*executable[:4], script, *executable[5:])
+    return module_invocation(executable, ENTRY)
 
 
-def original_command(command):
-    if MARKER not in command:
-        return command
+def managed_arguments(command, executable=None):
+    """Parse the direct form; only config supplies executable edit ownership."""
+    if not isinstance(command, str):
+        return None
     try:
         args = shlex.split(command)
-        if args[0] == "exec":
-            args.pop(0)
-        if args[1:4] != ["-I", "-B", "-c"] or not args[4].startswith(MARKER):
-            raise ValueError
-        if len(args) != 10 or args[8] != "--delegate":
-            raise ValueError
-        return args[9]
-    except (ValueError, IndexError):
-        raise invalid("Antigravity managed status command is malformed") from None
-
-
-def checkpoint_hook(command):
-    if not isinstance(command, str) or MARKER not in command:
-        return False
-    try:
-        args = shlex.split(command)
-        if args and args[0] == "exec":
-            args.pop(0)
-        return (
-            len(args) == 9
-            and args[1:4] == ["-I", "-B", "-c"]
-            and args[4].startswith(MARKER)
-            and args[8] == "--completed-turn"
-        )
     except ValueError:
-        return False
+        return None
+    if args and args[0] == "exec":
+        args.pop(0)
+    if len(args) < 5 or args[1:5] != ["-I", "-B", "-m", ENTRY]:
+        return None
+    # Runtime callers check the structural integration form and native owner;
+    # only config has an interpreter selection that can establish edit ownership.
+    if executable is not None and not same_executable(args[0], executable):
+        return None
+    return args[5:]
+
+
+def original_command(command, executable=None):
+    args = managed_arguments(command, executable)
+    if args is None:
+        return command
+    if len(args) != 2 or args[0] != "--delegate":
+        raise invalid("Antigravity managed status command is malformed")
+    return args[1]
+
+
+def checkpoint_hook(command, executable=None):
+    return managed_arguments(command, executable) == ["--completed-turn"]
 
 
 def merge_hooks(value, executable):
@@ -66,7 +58,7 @@ def merge_hooks(value, executable):
     stop = namespace.get("Stop", [])
     if not isinstance(stop, list) or not all(isinstance(item, dict) for item in stop):
         raise invalid("Antigravity Stop hooks must be a list of objects")
-    retained = [item for item in stop if not checkpoint_hook(item.get("command"))]
+    retained = [item for item in stop if not checkpoint_hook(item.get("command"), executable[0])]
     retained.append(
         {
             "type": "command",
@@ -96,7 +88,7 @@ def configure(request):
         command = status.get("command", "")
         if not isinstance(command, str) or "\0" in command:
             raise invalid("Antigravity user status command is invalid")
-        original = original_command(command)
+        original = original_command(command, request.executable[0])
         updated = dict(status)
         updated["type"] = "command"
         updated["command"] = "exec " + shlex.join(
@@ -158,7 +150,7 @@ def find_local_settings(cwd):
             continue
         value = _json(path.resolve(strict=True))
         status = value.get("statusLine")
-        if not isinstance(status, dict) or MARKER not in status.get("command", ""):
+        if not isinstance(status, dict) or managed_arguments(status.get("command")) is None:
             raise HistoryConflict("Antigravity local integration settings are unverified")
         original_command(status["command"])
         return path.resolve(strict=True)

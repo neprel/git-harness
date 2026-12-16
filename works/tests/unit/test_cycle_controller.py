@@ -1,6 +1,7 @@
 """Control startup/consent/fixture boundaries without invoking Native programs."""
 
 import os
+import shlex
 import subprocess
 from types import SimpleNamespace
 
@@ -302,14 +303,19 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
     assert workspace.work.relative_to(workspace.root).as_posix() == "work/agents/developer/1"
     import json
 
-    from git_harness.harnesses.claude.configuration import MARKER
+    from git_harness.harnesses.claude.configuration import ENTRY
 
     assert configured == [name for name in HARNESSES if name != "claude"]
     assert not (workspace.work / ".mcp.json").exists()
     assert not (workspace.work / ".mcp.json").is_symlink()
     hooks = json.loads((workspace.work / ".claude/settings.json").read_text())["hooks"]
     for event in ("SessionStart", "SessionEnd"):
-        assert MARKER in hooks[event][-1]["hooks"][0]["command"]
+        assert shlex.split(hooks[event][-1]["hooks"][0]["command"])[-4:] == [
+            "-I",
+            "-B",
+            "-m",
+            ENTRY,
+        ]
     native_config = json.loads((workspace.work / "opencode.json").read_text())
     assert native_config["warming"] is False
     assert native_config["providers"]["fixture"]["settings"] == {
@@ -811,7 +817,7 @@ def test_startup_observation_retains_only_bounded_public_menu_region():
 def test_startup_observation_launches_only_claude_without_cycle_user_input(tmp_path, monkeypatch):
     import json
 
-    from git_harness.harnesses.claude.configuration import CHANNEL_MARKER, MARKER
+    from git_harness.harnesses.claude.configuration import CHANNEL_ENTRY, ENTRY
     from tests.native import cycle_controller as controller
 
     monkeypatch.setattr(subprocess, "Popen", lambda *a, **k: pytest.fail("Native process"))
@@ -827,10 +833,15 @@ def test_startup_observation_launches_only_claude_without_cycle_user_input(tmp_p
     def launch(argv, environment, cwd):
         # Full real configuration must be present before the diagnostic's TUI.
         mcp = json.loads((cwd / ".mcp.json").read_text())["mcpServers"]["git-harness"]
-        assert CHANNEL_MARKER in mcp["args"][3]
+        assert mcp["args"] == ["-I", "-B", "-m", CHANNEL_ENTRY]
         hooks = json.loads((cwd / ".claude/settings.json").read_text())["hooks"]
         for event in ("SessionStart", "SessionEnd"):
-            assert MARKER in hooks[event][-1]["hooks"][0]["command"]
+            assert shlex.split(hooks[event][-1]["hooks"][0]["command"])[-4:] == [
+                "-I",
+                "-B",
+                "-m",
+                ENTRY,
+            ]
         observed.append(argv)
         raise BeforeNative
 

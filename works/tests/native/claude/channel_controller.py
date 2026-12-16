@@ -863,7 +863,12 @@ class Scenario:
         for child in children:
             try:
                 args = child.cmdline()
-                if any("# git-harness:managed-claude-hook:v1" in arg for arg in args):
+                if len(args) == 5 and args[1:] == [
+                    "-I",
+                    "-B",
+                    "-m",
+                    "git_harness.harnesses.claude.hooks",
+                ]:
                     known[str(child.pid)] = {
                         "pid": child.pid,
                         "birth": child.create_time(),

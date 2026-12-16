@@ -145,7 +145,9 @@ def prepare(root, manifest, provider_url):
         )
     )
     for adapter in HARNESSES.values():
-        request = ConfigureRequest(workspace.work, workspace.work, env, installed_invocation())
+        request = ConfigureRequest(
+            workspace.work, workspace.work, env, installed_invocation(module="git_harness")
+        )
         if adapter.name == "claude":
             # This cycle uses the owned history mode, not Channels delivery.
             configure_owned_hooks(request)

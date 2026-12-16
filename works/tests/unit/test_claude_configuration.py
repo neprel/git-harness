@@ -19,7 +19,10 @@ SID = "10000000-0000-4000-8000-000000000000"
 
 def request(workspace):
     return ConfigureRequest(
-        workspace.work, workspace.work, workspace.environment, installed_invocation()
+        workspace.work,
+        workspace.work,
+        workspace.environment,
+        installed_invocation(module="git_harness"),
     )
 
 
@@ -44,7 +47,9 @@ def test_private_owned_hooks_preserve_user_settings_without_mcp(workspace):
     assert data["disabledMcpjsonServers"] == ["git-harness"]
     assert data["hooks"]["SessionStart"][0]["hooks"] == [user]
     for event in ("SessionStart", "SessionEnd"):
-        assert configuration.MARKER in data["hooks"][event][-1]["hooks"][0]["command"]
+        assert shlex.split(data["hooks"][event][-1]["hooks"][0]["command"])[-1] == (
+            configuration.ENTRY
+        )
     assert not (workspace.work / ".mcp.json").exists()
 
 
@@ -71,7 +76,12 @@ def test_selective_merge_idempotence_and_managed_upgrade(workspace):
     path = workspace.work / ".claude/settings.json"
     path.parent.mkdir()
     user = {"type": "command", "command": "user-owned-command"}
-    old = {"type": "command", "command": configuration.MARKER + "old-installed-path"}
+    previous = workspace.root / "previous Python"
+    previous.symlink_to(req.executable[0])
+    old = {
+        "type": "command",
+        "command": shlex.join((str(previous), "-I", "-B", "-m", configuration.ENTRY)),
+    }
     original = {
         "model": "user-choice",
         "hooks": {"Other": [1], "SessionStart": [{"matcher": "startup", "hooks": [old, user]}]},
@@ -164,13 +174,14 @@ def test_channel_configuration_preserves_users_and_upgrades_owned_install(worksp
     data = json.loads(path.read_text())
     assert data["other"] == 1 and data["mcpServers"]["keep"] == keep
     owned = data["mcpServers"]["git-harness"]
-    owned["command"] = "/old/installed/python"
-    owned["args"][4:] = ["old-version", "/old/package/__init__.py", "0" * 64]
+    previous = workspace.root / "previous Python"
+    previous.symlink_to(req.executable[0])
+    owned["command"] = str(previous)
     path.write_text(json.dumps(data))
     Adapter().configure(req)
     upgraded = json.loads(path.read_text())["mcpServers"]["git-harness"]
     assert upgraded["command"] == req.executable[0]
-    assert upgraded["args"][4:] == list(req.executable[5:])
+    assert upgraded["args"] == ["-I", "-B", "-m", configuration.CHANNEL_ENTRY]
     before = path.read_bytes(), path.stat().st_mtime_ns
     Adapter().configure(req)
     assert (path.read_bytes(), path.stat().st_mtime_ns) == before

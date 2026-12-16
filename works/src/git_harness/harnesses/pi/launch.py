@@ -5,7 +5,6 @@ from pathlib import Path
 
 from ...defaults import Environment
 from ...history import HistoryConflict, HistoryStore, SourceIdentity
-from ...invocation import installed_invocation
 from ...session import NativeSession, Target, retained_native_sessions
 from ..base import LaunchPlan
 from . import configuration, history, native, read_context
@@ -16,12 +15,11 @@ IDENTITY_ENVIRONMENT = (native.REGISTRATION,)
 
 
 def extension_for(cwd):
-    expected = configuration.render(installed_invocation())
     for directory in (cwd, *cwd.parents):
         path = directory / ".pi/extensions/git-harness.ts"
         if path.exists() or path.is_symlink():
             selected = path.resolve(strict=True)
-            if native.raw_file(selected, 262144) != expected:
+            if not native.raw_file(selected, 262144).startswith(configuration.SIGNATURE):
                 raise HistoryConflict("Pi configured extension is missing or changed; rerun config")
             return selected
     raise HistoryConflict("Pi explicit installed extension is missing; run config")

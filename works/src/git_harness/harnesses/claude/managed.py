@@ -8,7 +8,6 @@ from pathlib import Path
 
 import psutil
 
-from ... import __version__
 from ...activation import Budget
 from ...defaults import DEFAULTS
 from ...errors import GitHarnessError
@@ -112,7 +111,6 @@ def _owned(native, value):
         or len(arguments) != 13
         or arguments[1:4] != ["-I", "-B", "-c"]
         or arguments[4] != launch.ENTRY
-        or arguments[5] != __version__
         or re.fullmatch(r"[0-9a-f]{64}", arguments[7]) is None
         or launch.selected_file(arguments[8]) != value["target"]
         or read_context._path(arguments[9]) != value["launch_directory"]

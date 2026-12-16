@@ -140,7 +140,9 @@ def exercise(request, monkeypatch, out, workspace_root):
                 }
             )
         )
-        configure = ConfigureRequest(workspace.work, workspace.work, env, installed_invocation())
+        configure = ConfigureRequest(
+            workspace.work, workspace.work, env, installed_invocation(module="git_harness")
+        )
         from dataclasses import replace
 
         HARNESSES["pi"].configure(replace(configure, dry_run=True))
@@ -152,7 +154,7 @@ def exercise(request, monkeypatch, out, workspace_root):
         assert before == (extension.read_bytes(), extension.stat().st_mtime_ns)
         assert json.loads(settings.read_text())["unrelatedFixtureSetting"] == "preserved"
         report["extension_sha256"] = digest(extension)
-        report["invocation"] = installed_invocation()
+        report["invocation"] = installed_invocation(module="git_harness")
 
         runtime = current_runtime()
         runtime_file = out / "runtime.json"

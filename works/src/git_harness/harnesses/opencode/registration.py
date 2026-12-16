@@ -258,7 +258,13 @@ def run(pipe):
         raise uncertain("unsupported OpenCode bridge operation")
 
 
-def main():
+def main(arguments=None):
+    arguments = sys.argv[1:] if arguments is None else arguments
+    if arguments == ["prepare"]:
+        return prepare()
+    if arguments:
+        print("git-harness: OpenCode helper arguments are invalid", file=sys.stderr)
+        return 4
     pipe = Pipe()
     try:
         run(pipe)

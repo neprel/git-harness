@@ -120,6 +120,10 @@ def main():
                             "from git_harness.invocation import ("
                             "installed_invocation, verify_invocation)",
                             "verify_invocation(installed_invocation(), Path.cwd())",
+                            (
+                                "verify_invocation("
+                                'installed_invocation(module="git_harness"), Path.cwd())'
+                            ),
                         ]
                     ),
                 ]

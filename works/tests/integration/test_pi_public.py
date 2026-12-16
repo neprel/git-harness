@@ -41,7 +41,10 @@ def test_public_configuration_and_launch_plan_are_concrete(candidate, workspace)
     adapter = HARNESSES["pi"]
     result = adapter.configure(
         ConfigureRequest(
-            workspace.work, workspace.work, workspace.environment, installed_invocation()
+            workspace.work,
+            workspace.work,
+            workspace.environment,
+            installed_invocation(module="git_harness"),
         )
     )
     assert result.changes

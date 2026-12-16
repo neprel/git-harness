@@ -24,7 +24,11 @@ def snapshot(directory):
 def test_project_resources_dry_run_repeat_preserve_and_conflict(workspace):
     adapter = Adapter()
     request = ConfigureRequest(
-        workspace.work, workspace.work, workspace.environment, installed_invocation(), True
+        workspace.work,
+        workspace.work,
+        workspace.environment,
+        installed_invocation(module="git_harness"),
+        True,
     )
     result = adapter.configure(request)
     assert len(result.changes) == 2 and all(change.action == "create" for change in result.changes)
@@ -50,7 +54,7 @@ def test_project_resources_dry_run_repeat_preserve_and_conflict(workspace):
 
 
 def test_native_startup_resolver_uses_own_environment_and_creates_nothing(workspace):
-    invocation = installed_invocation()
+    invocation = installed_invocation(module="git_harness")
     command = helper_invocation(invocation, "prepare")
     environment = {
         **workspace.environment,

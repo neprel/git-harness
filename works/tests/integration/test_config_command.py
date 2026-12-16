@@ -103,8 +103,8 @@ def test_selective_upgrade_preserves_unrelated_actions_matchers_plugins_and_orde
 ):
     root = workspace.work / ".fixture"
     root.mkdir()
-    invocation = list(installed_invocation())
-    invocation[5] = "0.0.0"  # Same reserved command signature, old pinned version.
+    invocation = list(installed_invocation(module="git_harness"))
+    invocation[0] = "/old/installed/python"  # Same stable command at a moved install.
     old = {"type": "command", "command": shlex.join((*invocation, "prime"))}
     first = {"matcher": "first", "hooks": [{"type": "http", "url": "http://fixture.invalid"}]}
     one = {"type": "command", "command": "echo user-one"}
@@ -345,14 +345,14 @@ def test_git_ignore_rules_are_literal_and_leave_persistent_history_visible(
         assert result.returncode == (0 if relative in ignored else 1), relative
 
 
-def test_failed_runtime_pin_preflight_installs_nothing(adapter, workspace, monkeypatch):
-    invocation = list(installed_invocation())
-    invocation[5] = "0.0.0"
+def test_missing_configured_executable_preflight_installs_nothing(adapter, workspace, monkeypatch):
+    invocation = list(installed_invocation(module="git_harness"))
+    invocation[0] = "/old/installed/python"
     monkeypatch.setattr(
-        "git_harness.commands.config.installed_invocation", lambda: tuple(invocation)
+        "git_harness.commands.config.installed_invocation", lambda **kwargs: tuple(invocation)
     )
     before = tree(workspace.root)
-    assert config() == 4
+    assert config() == 3
     assert [request.dry_run for request in adapter.requests] == [True]
     assert tree(workspace.root) == before
 

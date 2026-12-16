@@ -4,34 +4,38 @@ import shlex
 
 from ...configuration import invalid, json_edit, owned_entries
 from ...defaults import DEFAULTS
-from ...invocation import GUARD
+from ...invocation import module_invocation, same_executable
 from ...validation import duration
 from ..base import ConfigurationChange, ConfigureResult
-from .launch import _DISPATCH
 
-MARKER = "# git-harness:managed-claude-hook:v1\n"
-CHANNEL_MARKER = "# git-harness:managed-claude-channel:v1\n"
+ENTRY = "git_harness.harnesses.claude.hooks"
+CHANNEL_ENTRY = "git_harness.harnesses.claude.channel_server"
 
 
 def helper_invocation(executable):
-    if len(executable) != 8 or executable[1:4] != ("-I", "-B", "-c") or executable[4] != GUARD:
-        raise invalid("Claude hooks require the verified installed Python invocation")
-    script = MARKER + GUARD.replace(
-        _DISPATCH,
-        "from git_harness.harnesses.claude.hooks import main\nraise SystemExit(main())",
-    )
-    return (*executable[:4], script, *executable[5:])
+    return module_invocation(executable, ENTRY)
 
 
 def hook_edit(request):
     command = "exec " + shlex.join(helper_invocation(request.executable))
 
     def managed(hook):
+        if (
+            not isinstance(hook, dict)
+            or hook.get("type") != "command"
+            or not isinstance(hook.get("command"), str)
+        ):
+            return False
+        try:
+            args = shlex.split(hook.get("command", ""))
+        except (ValueError, TypeError):
+            return False
+        if args and args[0] == "exec":
+            args.pop(0)
         return (
-            isinstance(hook, dict)
-            and hook.get("type") == "command"
-            and isinstance(hook.get("command"), str)
-            and MARKER in hook["command"]
+            len(args) == 5
+            and args[1:] == ["-I", "-B", "-m", ENTRY]
+            and same_executable(args[0], request.executable[0])
         )
 
     def merge(data):
@@ -71,13 +75,7 @@ def hook_edit(request):
 def channel_edit(request):
     from .channel_wire import NAME
 
-    # Use the same installed-version/origin/digest guard as owned hooks.
-    helper_invocation(request.executable)
-    script = CHANNEL_MARKER + GUARD.replace(
-        _DISPATCH,
-        "from git_harness.harnesses.claude.channel_server import main\nraise SystemExit(main())",
-    )
-    invocation = (*request.executable[:4], script, *request.executable[5:])
+    invocation = module_invocation(request.executable, CHANNEL_ENTRY)
     owned = {"type": "stdio", "command": invocation[0], "args": list(invocation[1:])}
 
     def managed(value):
@@ -86,11 +84,9 @@ def channel_edit(request):
             and set(value) == {"type", "command", "args"}
             and value["type"] == "stdio"
             and isinstance(value["command"], str)
+            and same_executable(value["command"], request.executable[0])
             and isinstance(value["args"], list)
-            and len(value["args"]) == 7
-            and value["args"][:3] == ["-I", "-B", "-c"]
-            and isinstance(value["args"][3], str)
-            and value["args"][3].startswith(CHANNEL_MARKER)
+            and value["args"] == ["-I", "-B", "-m", CHANNEL_ENTRY]
         )
 
     def merge(data):

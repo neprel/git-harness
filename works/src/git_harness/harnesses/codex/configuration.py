@@ -4,19 +4,15 @@ import shlex
 
 from ...configuration import invalid, json_edit, owned_entries
 from ...defaults import DEFAULTS
-from ...invocation import GUARD
+from ...invocation import module_invocation, same_executable
 from ...validation import duration
 
 DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
-ENTRY = "from git_harness.harnesses.codex.registration import main"
-MARKER = "# git-harness:managed-codex-hook:v1\n"
+ENTRY = "git_harness.harnesses.codex.registration"
 
 
 def helper_invocation(executable):
-    if len(executable) != 8 or executable[1:4] != ("-I", "-B", "-c") or executable[4] != GUARD:
-        raise invalid("Codex integration requires the verified installed Python invocation")
-    script = MARKER + GUARD.replace(DISPATCH, ENTRY + "\nraise SystemExit(main())")
-    return (*executable[:4], script, *executable[5:])
+    return module_invocation(executable, ENTRY)
 
 
 def hook_edit(request):
@@ -24,12 +20,21 @@ def hook_edit(request):
     command = "exec " + shlex.join(helper_invocation(request.executable))
 
     def managed(hook):
-        return (
-            isinstance(hook, dict)
-            and hook.get("type") == "command"
-            and isinstance(hook.get("command"), str)
-            and MARKER in hook["command"]
-        )
+        if (
+            not isinstance(hook, dict)
+            or hook.get("type") != "command"
+            or not isinstance(hook.get("command"), str)
+        ):
+            return False
+        try:
+            args = shlex.split(hook.get("command", ""))
+        except (ValueError, TypeError):
+            return False
+        if args and args[0] == "exec":
+            args.pop(0)
+        if len(args) != 5 or args[1:] != ["-I", "-B", "-m", ENTRY]:
+            return False
+        return same_executable(args[0], request.executable[0])
 
     def merge(data):
         hooks = data.setdefault("hooks", {})

@@ -697,7 +697,9 @@ class Cycle:
 
         # The existing explicit MCP diagnostic still exercises full real config.
         configured = HARNESSES["claude"].configure(
-            ConfigureRequest(self.cwd, self.cwd, self.env, installed_invocation())
+            ConfigureRequest(
+                self.cwd, self.cwd, self.env, installed_invocation(module="git_harness")
+            )
         )
         assert isinstance(configured, ConfigureResult)
         self.startup_observation = True

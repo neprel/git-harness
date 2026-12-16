@@ -6,7 +6,6 @@ from importlib import resources
 
 from git_harness.configuration import invalid, json_edit, owned_entries, resource_edit
 from git_harness.harnesses.base import ConfigurationChange, ConfigureResult
-from git_harness.invocation import COMMAND_MARKER
 from tests.support.fake_harness import FakeHarness
 
 SIGNATURE = b"// git-harness:fixture-resource:v1\n"
@@ -24,7 +23,7 @@ def owns(action):
         argv = shlex.split(command)
     except ValueError as error:
         raise invalid("synthetic command quoting is invalid") from error
-    return len(argv) >= 5 and argv[1:4] == ["-I", "-B", "-c"] and argv[4].startswith(COMMAND_MARKER)
+    return len(argv) == 6 and argv[1:] == ["-I", "-B", "-m", "git_harness", "prime"]
 
 
 class ConfigHarness(FakeHarness):

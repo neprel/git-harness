@@ -223,7 +223,7 @@ def test_helper_parent_context_and_malformed_operation_fail_before_commit(bridge
     )
     channel.operation = "unsupported"
     monkeypatch.setattr(service, "Pipe", lambda: channel)
-    assert service.main() == 1 and channel.output[-1]["operation"] == "error"
+    assert service.main([]) == 1 and channel.output[-1]["operation"] == "error"
     assert not service.Path(channel.context["target"]).exists()
 
 

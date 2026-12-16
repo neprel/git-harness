@@ -16,7 +16,10 @@ pytestmark = pytest.mark.unit
 
 def request(workspace):
     return ConfigureRequest(
-        workspace.work, workspace.work, workspace.environment, installed_invocation()
+        workspace.work,
+        workspace.work,
+        workspace.environment,
+        installed_invocation(module="git_harness"),
     )
 
 
@@ -115,18 +118,44 @@ def test_real_cold_installed_hook_quoting_and_direct_refusal(workspace, event):
     assert not (workspace.work / ".harness").exists()
 
 
-def test_changed_installed_origin_is_refused_before_hook_dispatch(workspace):
-    req = request(workspace)
-    executable = (*req.executable[:7], "0" * 64)
-    data = json.loads(hook_edit(replace(req, executable=executable)).after)
-    command = data["hooks"]["SessionEnd"][0]["hooks"][0]["command"]
+@pytest.mark.parametrize("event", [[], {}, None, 0, True, "UnknownEvent"])
+def test_actual_direct_entry_refuses_malformed_event_types_without_traceback_or_state(
+    workspace, event
+):
+    data = json.loads(hook_edit(request(workspace)).after)
+    command = data["hooks"]["SessionStart"][0]["hooks"][0]["command"]
+    before = {
+        p.relative_to(workspace.root): p.read_bytes()
+        for p in workspace.root.rglob("*")
+        if p.is_file()
+    }
     result = subprocess.run(
         ["/bin/sh", "-c", command],
-        input=b'{"hook_event_name":"SessionEnd"}',
+        input=json.dumps({"hook_event_name": event, "secret": "PRIVATE_SYNTHETIC_VALUE"}).encode(),
         cwd=workspace.work,
         capture_output=True,
         env=workspace.environment,
     )
-    assert result.returncode == 4
-    assert b"installation_changed" in result.stderr
-    assert b"trigger stop refused" not in result.stderr
+    assert result.returncode == 5 and not result.stdout
+    assert b"hook_event_name" in result.stderr and b"registration refused" in result.stderr
+    assert b"Traceback" not in result.stderr and b"PRIVATE_SYNTHETIC_VALUE" not in result.stderr
+    assert {
+        p.relative_to(workspace.root): p.read_bytes()
+        for p in workspace.root.rglob("*")
+        if p.is_file()
+    } == before
+
+
+def test_hook_configuration_is_independent_of_package_version_origin_and_digest(
+    workspace, monkeypatch
+):
+    from git_harness import invocation
+
+    req = request(workspace)
+    before = hook_edit(req).after
+    monkeypatch.setattr(invocation, "__version__", "future-compatible-release")
+    monkeypatch.setattr(invocation, "__file__", "/different/installation/invocation.py")
+    monkeypatch.setattr(
+        invocation.hashlib, "sha256", lambda *args: pytest.fail("callback package fingerprint")
+    )
+    assert hook_edit(request(workspace)).after == before

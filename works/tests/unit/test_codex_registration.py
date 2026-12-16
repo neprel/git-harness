@@ -665,6 +665,55 @@ def test_owned_callbacks_acknowledge_without_reading_or_changing_current_state(
 
 
 @pytest.mark.parametrize(
+    "form",
+    [
+        "start",
+        "end-minimal",
+        "start-extra",
+        "end-extra",
+        "missing-session",
+        "missing-cwd",
+        "missing-event",
+    ],
+)
+def test_supported_hook_forms_survive_optional_evolution_without_borrowing_authority(
+    owned_hook, workspace, monkeypatch, capsys, form
+):
+    import io
+
+    payload = {
+        "hook_event_name": "SessionStart",
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "cwd": str(workspace.work),
+    }
+    if form.startswith("end"):
+        payload = {"hook_event_name": "SessionEnd"}
+    if form.endswith("extra"):
+        payload["futureField"] = "PRIVATE_NATIVE_VALUE"
+    missing = {
+        "missing-session": "session_id",
+        "missing-cwd": "cwd",
+        "missing-event": "hook_event_name",
+    }.get(form)
+    if missing:
+        del payload[missing]
+    owned_hook.target.write_bytes(b"original owner state")
+    monkeypatch.setattr(
+        bridge.sys, "stdin", io.TextIOWrapper(io.BytesIO(json.dumps(payload).encode()))
+    )
+    assert bridge.main() == (5 if missing else 0)
+    assert owned_hook.target.read_bytes() == b"original owner state"
+    captured = capsys.readouterr()
+    assert not captured.out and "PRIVATE_NATIVE_VALUE" not in captured.err
+    if missing:
+        assert missing in captured.err
+    elif form.endswith("extra"):
+        assert "futureField" in captured.err and "lifecycle hook" in captured.err
+    else:
+        assert not captured.err
+
+
+@pytest.mark.parametrize(
     "change", ["native-argv", "helper-dispatch", "helper-target", "home", "birth", "payload-cwd"]
 )
 def test_owned_callback_unrecognized_context_still_refuses(

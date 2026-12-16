@@ -322,7 +322,17 @@ def test_native_enrollment_keeps_import_read_context_and_core_sync_mapping(
 
     monkeypatch.setattr(sessions, "process_alive", lambda identity: True)
     (profile / "settings.json").write_text(
-        json.dumps({"statusLine": {"enabled": True, "command": runtime.MARKER + "fixture"}})
+        json.dumps(
+            {
+                "statusLine": {
+                    "enabled": True,
+                    "command": (
+                        "exec /synthetic/python -I -B -m "
+                        "git_harness.harnesses.antigravity.registration --delegate ''"
+                    ),
+                }
+            }
+        )
     )
     observed = runtime.observe(
         {

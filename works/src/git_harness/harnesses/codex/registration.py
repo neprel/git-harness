@@ -22,7 +22,7 @@ from ...validation import duration
 from ..base import DiscoverRequest, DiscoverResult
 from . import read_context
 from .adapter import Adapter
-from .history import _json, session_id
+from .history import _json, _warn_fields, session_id
 from .storage import _regular_file, _rollout_path, native_home
 
 REGISTRATION = "_GIT_HARNESS_CODEX_REGISTRATION"
@@ -373,6 +373,37 @@ def main():
         payload = _json(raw)
         if not isinstance(payload, dict):
             raise uncertain()
+        event = payload.get("hook_event_name")
+        if not isinstance(event, str) or event not in {"SessionStart", "SessionEnd"}:
+            print(
+                "git-harness: Codex hook registration refused: "
+                "supported hook_event_name is required",
+                file=sys.stderr,
+            )
+            return int(ExitCode.UNCERTAIN)
+        if event == "SessionStart":
+            for field in ("session_id", "cwd"):
+                if field not in payload:
+                    print(
+                        "git-harness: Codex hook registration refused: "
+                        f"SessionStart requires {field}",
+                        file=sys.stderr,
+                    )
+                    return int(ExitCode.UNCERTAIN)
+        _warn_fields(
+            payload,
+            {
+                "hook_event_name",
+                "session_id",
+                "cwd",
+                "transcript_path",
+                "source",
+                "reason",
+                "model",
+                "permission_mode",
+            },
+            operation="lifecycle hook",
+        )
         if _owned_callback(payload):
             return 0
         if payload.get("hook_event_name") == "SessionEnd":
@@ -383,3 +414,7 @@ def main():
         print("git-harness: Codex hook registration refused", file=sys.stderr)
         return int(error.exit_code) if isinstance(error, GitHarnessError) else 5
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

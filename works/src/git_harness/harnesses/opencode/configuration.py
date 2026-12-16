@@ -5,27 +5,17 @@ from importlib import resources
 
 from ...configuration import invalid, resource_edit
 from ...harnesses.base import ConfigurationChange, ConfigureResult
-from ...invocation import GUARD
+from ...invocation import module_invocation
 
 SIGNATURE = b"// git-harness:managed-opencode:v1\n"
-DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
 
 
 def helper_invocation(executable, entry):
-    """Reuse the installed version/origin/source guard for this owned helper."""
-    if (
-        len(executable) != 8
-        or executable[1:4] != ("-I", "-B", "-c")
-        or executable[4] != GUARD
-        or entry not in {"main", "prepare"}
-    ):
-        raise invalid("OpenCode integration requires the verified installed Python invocation")
-    script = GUARD.replace(
-        DISPATCH,
-        f"from git_harness.harnesses.opencode.registration import {entry}\n"
-        f"raise SystemExit({entry}())",
-    )
-    return (*executable[:4], script, *executable[5:])
+    """Direct bridge entry; preparation uses its one existing private operation."""
+    if entry not in {"main", "prepare"}:
+        raise invalid("OpenCode helper entry is unsupported")
+    invocation = module_invocation(executable, "git_harness.harnesses.opencode.registration")
+    return (*invocation, "prepare") if entry == "prepare" else invocation
 
 
 def configure(request):

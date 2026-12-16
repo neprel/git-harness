@@ -40,8 +40,9 @@ definitions. Config does not grant that trust. In an owned run, managed hooks
 acknowledge the verified foreground context without registering or cleaning up;
 Core retains its original startup/finalization receipt. Direct hook registration is verified
 for the explicit embedded TUI; a manual shell's CODEX_THREAD_ID alone
-is insufficient discovery. After upgrading, rerun config to refresh the installed
-version/origin/resource binding, then launch normally; do not edit live registration
+is insufficient discovery. Same-location package upgrades keep configured callback
+commands valid. If the executable moves, rerun config for its new location;
+do not edit live registration
 or history to repair hooks. Direct native sessions require `git-harness stop`
 for trigger cleanup because SessionEnd does not carry an original Core receipt.
 
@@ -155,27 +156,26 @@ Unrelated instructions, ignore lines, hook entries, matchers, order, plugins and
 other settings remain intact. Updates replace only adapter-identified owned entries,
 not entire native lifecycle arrays. There is no recursive merge of arbitrary arrays.
 
-Adapters recognize generated commands by the reserved stable signature
-`# git-harness:managed-command:v1` in the isolated Python guard argument, after
-validating the command form. Native adapters must document their exact ownership
-rule. Helper resource updates require the adapter's stable leading ownership
+Adapters recognize generated callbacks by the isolated `-I -B -m` form, exact
+adapter module and supported callback arguments. Native stdio entries use the
+same command/argument form. Helper resource updates require the adapter's stable leading ownership
 signature. A conflicting user-owned TypeScript file is never overwritten.
 Codex/Claude fragments must be Python dictionaries, not packaged settings.json or
 hooks.json templates. OpenCode/Pi resources stay in their own harness packages.
 
 ## Installed invocation and trust
 
-Hooks receive the current absolute installed Python path and an isolated `-I -B`
-bootstrap. It pins the expected Git Harness distribution version, package origin
-and Python/TypeScript package bytes. It ignores project/PYTHONPATH shadow modules
-and checks the pin before importing/dispatching product code. A missing, moved,
-upgraded or modified installation fails clearly without performing the operation.
-There is no hook-time download or global installation. Config verifies this
-invocation with a bounded 15-second version smoke check and reports its path/version.
-Keep the installed/cached environment available. Reinstall the expected version
-and rerun config after moving/upgrading/changing the installation; rerun config to
-adopt an intentional upgrade. This is operational pinning, not protection against
-a hostile account that can replace the Python executable itself.
+Hooks use the absolute installed Python path with `-I -B -m` and an adapter module.
+Each callback is one direct command; there is no inline program, package-version,
+origin or digest binding. Project/PYTHONPATH shadow modules remain excluded.
+Supported callback entry points, arguments and input/output contracts stay compatible
+across package updates at the same installed location. Runtime handlers still verify
+the actual native process, session, target and original owner.
+Config checks that the installed invocation runs with a bounded command smoke test.
+It grants no native trust and performs no hook-time download or global install.
+Keep the installed environment available. A moved or missing executable requires
+normal configuration of its actual location; an upgrade alone does not require
+regenerating callbacks.
 
 Review and grant native hook/plugin trust yourself. Config grants no trust and
 changes no approval policy or existing file modes. Native adapters must budget
@@ -320,8 +320,11 @@ uv tool install --reinstall "$harness_patch_wheel"
 git-harness --version
 ```
 
-The installed helper binds Git Harness's own version, origin and resources.
-After the intentional upgrade, the owner runs configuration from each actual
+For the transition from old inline version-bound integrations, the owner manually
+deletes the old generated integrations before running config. There is no automatic
+old-command migration or compatibility wrapper; preserve unrelated user settings.
+After this one-time reset, same-location upgrades preserve the direct callbacks.
+The owner runs configuration from each actual
 launch directory, first with `--dry-run`, then applies it and grants normal native
 project trust. For the supervisor's Codex directory:
 

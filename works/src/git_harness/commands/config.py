@@ -201,7 +201,7 @@ class ConfigCommand:
         reserved = {edit.destination for edit in edits}
         if len(reserved) != len(edits):
             raise conflict("managed instruction and ignore paths overlap")
-        executable = installed_invocation()
+        executable = installed_invocation(module="git_harness")
         environment, planned, claimed = dict(os.environ), [], set()
         for name in selected:
             adapter = HARNESSES[name]
@@ -251,7 +251,8 @@ class ConfigCommand:
                     print(f"{change.action}: {change.path}; {change.description}")
         print(
             f"warning: Hooks use installed git-harness {__version__} via {executable[0]}; "
-            "rerun config after an upgrade. Native trust/approval is still required; "
+            "same-location upgrades preserve callback commands. "
+            "Native trust/approval is still required; "
             "no trust was granted.",
             file=sys.stderr,
         )

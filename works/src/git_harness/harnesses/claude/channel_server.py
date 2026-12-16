@@ -323,3 +323,7 @@ def main():
         if wire.failed:
             code = 1
     return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

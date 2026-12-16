@@ -84,7 +84,10 @@ def test_other_platform_does_not_touch_native_executable_or_user_configuration(
             workspace.work, workspace.environment, (), ProjectionBoundary(0, 0, None), 1
         ),
         "configure": ConfigureRequest(
-            workspace.work, workspace.work, workspace.environment, installed_invocation()
+            workspace.work,
+            workspace.work,
+            workspace.environment,
+            installed_invocation(module="git_harness"),
         ),
     }
     for operation, request in requests.items():
@@ -188,7 +191,10 @@ def test_ordinary_config_command_merges_user_hooks_and_preserves_trust(candidate
     assert (
         configuration.configure(
             ConfigureRequest(
-                workspace.work, workspace.work, workspace.environment, installed_invocation()
+                workspace.work,
+                workspace.work,
+                workspace.environment,
+                installed_invocation(module="git_harness"),
             )
         )
         .changes[0]

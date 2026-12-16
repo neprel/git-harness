@@ -191,7 +191,9 @@ def test_hook_configuration_preserves_other_events_and_is_idempotent(tmp_path):
         },
     }
     path.write_text(json.dumps(user))
-    request = ConfigureRequest(work, work, {"HOME": str(home)}, installed_invocation())
+    request = ConfigureRequest(
+        work, work, {"HOME": str(home)}, installed_invocation(module="git_harness")
+    )
     preview = configuration.configure(replace(request, dry_run=True))
     assert json.loads(path.read_text()) == user
     assert {change.path for change in preview.changes} == {

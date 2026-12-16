@@ -10,7 +10,6 @@ from pathlib import Path
 
 import psutil
 
-from ...invocation import installed_invocation
 from ...processes import ProcessIdentity
 from ...session import process_alive
 from . import configuration, read_context
@@ -265,7 +264,7 @@ def verify(value, extension):
         arg in {"--print", "-p", "--mode", "--export", "--no-session"} for arg in arguments[2:]
     ):
         raise ValueError("Pi native interactive extension route is unverified")
-    if raw_file(selected, 262144) != configuration.render(installed_invocation()):
+    if not raw_file(selected, 262144).startswith(configuration.SIGNATURE):
         raise ValueError("Pi installed extension differs")
     if snapshot(parent) != captured or process_alive(identity) is not True:
         raise ValueError("Pi native parent changed")

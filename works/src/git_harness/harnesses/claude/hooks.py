@@ -60,3 +60,7 @@ def main():
     except (ValueError, TypeError, OSError, GitHarnessError):
         print("git-harness: Claude lifecycle hook input is unverified", file=sys.stderr)
         return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -256,7 +256,7 @@ def configured(tmp_path):
         "LANG": "C.UTF-8",
         "TASK028_MARKER": "private-counter",
     }
-    request = ConfigureRequest(work, work, env, installed_invocation())
+    request = ConfigureRequest(work, work, env, installed_invocation(module="git_harness"))
     HARNESSES["claude"].configure(request)
     path = work / ".mcp.json"
     data = json.loads(path.read_text())
@@ -298,7 +298,9 @@ def test_redirect_refuses_changed_installation_or_preexisting_capture_without_ov
     assert capture.read_text() == "PRIVATE_KEEP"
     assert (request.config_directory / ".mcp.json").read_bytes() == before
     capture.unlink()
-    data["mcpServers"]["git-harness"]["args"][-1] = "0" * 64
+    alias = output / "different installed Python"
+    alias.symlink_to(data["mcpServers"]["git-harness"]["command"])
+    data["mcpServers"]["git-harness"]["command"] = str(alias)
     (request.config_directory / ".mcp.json").write_text(json.dumps(data))
     with pytest.raises(AssertionError, match="verify installed MCP"):
         channel_capsule._redirect_mcp(request, output)

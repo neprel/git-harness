@@ -326,7 +326,10 @@ def exercise(request, monkeypatch, output, root):
             )
             HARNESSES["claude"].configure(
                 ConfigureRequest(
-                    workspace.work, workspace.work, environment, installed_invocation()
+                    workspace.work,
+                    workspace.work,
+                    environment,
+                    installed_invocation(module="git_harness"),
                 )
             )
             configured = json.loads(project.joinpath("settings.json").read_text())

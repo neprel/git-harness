@@ -990,6 +990,87 @@ def test_installed_helper_signal_and_failure_status_restores_handler(
 
 
 @pytest.mark.parametrize(
+    "failure,reason",
+    [
+        ("budget", ": uncertain_owner: activation operation exceeded its total time budget"),
+        ("server", ": Codex owned server exited during startup"),
+        ("rpc-budget", ": Codex RPC operation exceeded its time budget"),
+        ("rpc-error", ": Codex RPC request was not verified"),
+        ("os", " (OSError)"),
+        ("timeout", " (TimeoutError)"),
+        ("value", " (ValueError)"),
+        ("runtime", " (RuntimeError)"),
+        ("process", " (AccessDenied)"),
+        ("child-return", None),
+    ],
+)
+def test_installed_helper_explains_safe_failure_after_diagnostics_close(
+    workspace, monkeypatch, capsys, failure, reason
+):
+    selected = workspace.work / "selected.json"
+    target = Target(selected, workspace.work)
+    monkeypatch.setenv(registration.REGISTRATION, str(selected))
+    previous_handler, previous_stderr = signal.getsignal(signal.SIGTERM), sys.stderr
+    streams = []
+    secret = "synthetic-private-payload-credential"
+
+    def operation(*args):
+        streams.append(sys.stderr)
+        assert sys.stderr is not previous_stderr
+        print("prior controlled diagnostic", file=sys.stderr)
+        try:
+            if failure == "child-return":
+                return 37
+            if failure == "budget":
+                Budget(0).remaining()
+            elif failure == "server":
+                launch._wait_ready(SimpleNamespace(poll=lambda: 9), None, None, None, Budget(1))
+            elif failure == "rpc-budget":
+                api.Client._remaining(SimpleNamespace(deadline=0))
+            elif failure == "rpc-error":
+                client = object.__new__(api.Client)
+                client.sequence = 0
+                client._send = lambda request: None
+                client._receive = lambda: {"id": 1, "error": {"message": secret}}
+                client._request("initialize", {})
+            else:
+                errors = {
+                    "os": OSError(secret),
+                    "timeout": TimeoutError(secret),
+                    "value": ValueError(secret),
+                    "runtime": RuntimeError(secret),
+                    "process": psutil.AccessDenied(pid=1, name=secret),
+                }
+                raise errors[failure]
+        except (
+            GitHarnessError,
+            api.APIError,
+            OSError,
+            ValueError,
+            RuntimeError,
+            psutil.Error,
+        ) as error:
+            raise error from RuntimeError(secret)
+
+    monkeypatch.setattr(launch, "run", operation)
+    assert launch.main([str(selected), str(workspace.work), ""]) == (37 if reason is None else 5)
+    assert signal.getsignal(signal.SIGTERM) == previous_handler
+    assert sys.stderr is previous_stderr
+    assert streams[0].file.closed
+    terminal = capsys.readouterr()
+    assert terminal.out == ""
+    expected = (
+        "" if reason is None else f"git-harness: Codex owned launch refused or failed{reason}\n"
+    )
+    assert terminal.err == expected
+    diagnostics = (target.runtime_directory / "diagnostics.log").read_text()
+    assert diagnostics == "prior controlled diagnostic\n"
+    assert secret not in terminal.err + diagnostics
+    assert "Traceback" not in terminal.err + diagnostics
+    assert not selected.exists()
+
+
+@pytest.mark.parametrize(
     "arguments",
     [
         [],

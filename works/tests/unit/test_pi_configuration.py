@@ -15,7 +15,10 @@ pytestmark = pytest.mark.unit
 @pytest.fixture
 def configuration_request(workspace):
     return ConfigureRequest(
-        workspace.work, workspace.work, workspace.environment, installed_invocation()
+        workspace.work,
+        workspace.work,
+        workspace.environment,
+        installed_invocation(module="git_harness"),
     )
 
 

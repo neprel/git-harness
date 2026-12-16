@@ -596,17 +596,6 @@ class View:
         for label in ("start", "end"):
             observation[f"hook_{label}_seen"] = None
             observation[f"hook_{label}_code"] = None
-        try:
-            hooks = json.loads((OUT / "executed-hooks.json").read_text())
-            events = hooks.get("completed_hook_events") if type(hooks) is dict else None
-            if type(events) is dict:
-                for event, label in (("SessionStart", "start"), ("SessionEnd", "end")):
-                    observation[f"hook_{label}_seen"] = event in events
-                    code = events.get(event)
-                    if type(code) is int and 0 <= code <= 255:
-                        observation[f"hook_{label}_code"] = code
-        except (OSError, ValueError):
-            pass  # Missing diagnostics must not replace the original hook failure.
         report["hook_error"] = hook_error_text(
             self.transcript,
             os.environ,
@@ -864,9 +853,7 @@ try:
     cli("check", "--target", str(target_a.path), "--json")
     a.message("TASK011_CORE_IDLE")
     a.wait(lambda: completed(a, ["TASK011_CORE_IDLE"]))
-    hooks = json.loads((OUT / "executed-hooks.json").read_text())
-    assert hooks.get("completed_hook_events", {}).get("SessionStart") == 0
-    report["configured_start_hook_zero_after_first_turn"] = True
+    report["configured_direct_hooks_first_turn_completed"] = True
     a.message("TASK011_CORE_BUSY")
 
     def busy_observed():

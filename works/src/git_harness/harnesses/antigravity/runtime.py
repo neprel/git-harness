@@ -36,7 +36,6 @@ from . import native, read_context
 from .history import _warn_fields, session_id
 
 REGISTRATION = "_GIT_HARNESS_ANTIGRAVITY_REGISTRATION"
-MARKER = "# git-harness:managed-antigravity:v1\n"
 LIMIT = 1024 * 1024
 _process = psutil.Process
 
@@ -428,10 +427,15 @@ def current(session, timeout):
     if "executable" in value and view.get("executable") != value["executable"]:
         raise HistoryConflict("Antigravity captured executable view changed")
     status = effective_status(process, session.launch_directory, Path(value["home"]))
+    from .configuration import managed_arguments
+
+    args = managed_arguments(status.get("command")) if isinstance(status, dict) else None
     if (
         not isinstance(status, dict)
         or status.get("enabled", True) is not True
-        or MARKER not in status.get("command", "")
+        or args is None
+        or len(args) != 2
+        or args[0] != "--delegate"
     ):
         raise HistoryConflict("Antigravity current-ID integration is disabled or changed")
     budget.remaining()

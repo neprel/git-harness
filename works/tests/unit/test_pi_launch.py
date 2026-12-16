@@ -23,7 +23,7 @@ def candidate(workspace, monkeypatch):
             workspace.work,
             workspace.work,
             workspace.environment,
-            installed_invocation(),
+            installed_invocation(module="git_harness"),
         )
     )
     node = workspace.executable("node", "raise RuntimeError('must not execute')")
@@ -55,6 +55,19 @@ def test_direct_launch_preserves_exact_custom_file_and_caller_environment(candid
         replace(request, registration_path=request.registration_path.with_name("other.json"))
     )
     assert other.environment[native.REGISTRATION] != plan.environment[native.REGISTRATION]
+
+
+def test_launch_keeps_old_direct_resource_after_an_installed_template_update(
+    candidate, monkeypatch
+):
+    request, _, _, _ = candidate
+    extension = request.launch_directory / ".pi/extensions/git-harness.ts"
+    before = extension.read_bytes()
+    monkeypatch.setattr(
+        configuration, "render", lambda executable: configuration.SIGNATURE + b"new template\n"
+    )
+    assert launch.extension_for(request.launch_directory) == extension
+    assert extension.read_bytes() == before
 
 
 @pytest.mark.parametrize("relative", ["agents/developer/1", "agents/reviewer/2"])

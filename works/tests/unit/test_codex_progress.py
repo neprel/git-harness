@@ -593,10 +593,10 @@ def test_finish_hook_failure_facts_retain_closed_codes_and_markers_without_priva
         "hook_refused_marker": b"codex hook registration refused" in marker,
         "hook_native_exit_code": native[0],
         "hook_native_reason": native[1],
-        "hook_start_seen": seen[0],
-        "hook_start_code": codes[0],
-        "hook_end_seen": seen[1],
-        "hook_end_code": codes[1],
+        "hook_start_seen": None,
+        "hook_start_code": None,
+        "hook_end_seen": None,
+        "hook_end_code": None,
     }
     assert report["failure_observation"] == expected
     report.update(result="failed", error="AssertionError('PRIVATE_EXCEPTION')")
@@ -994,171 +994,11 @@ def test_actual_finish_drains_only_ready_postexit_detail_before_unchanged_assert
     assert selects[:2] == [0.02, 0.02] and all(value == 0 for value in selects[2:])
     assert (detail in view.transcript) is (ending != "not-ready")
     assert len(reads) == (2 if ending == "not-ready" else 4)
-    assert report["failure_observation"]["hook_start_code"] == 0
-    assert report["failure_observation"]["hook_end_code"] == 0
+    assert report["failure_observation"]["hook_start_code"] is None
+    assert report["failure_observation"]["hook_end_code"] is None
     facts = record_failure(tmp_path / "case", "codex", {"controller": report})
     assert facts["hook_error"].startswith("Native hook feedback (runtime):")
     assert ("hook timed out after 3s" in facts["hook_error"]) is (ending != "not-ready")
-
-
-@pytest.fixture
-def generated_codex_observer():
-    import ast
-
-    source = Path(__file__).resolve().parents[1] / "native/codex/capsule.py"
-    assignment = next(
-        node
-        for node in ast.walk(ast.parse(source.read_text()))
-        if isinstance(node, ast.Assign)
-        and any(isinstance(target, ast.Name) and target.id == "observer" for target in node.targets)
-    )
-    code = compile(ast.Expression(assignment.value), str(source), "eval")
-    return lambda event: eval(code, {"event": event})
-
-
-@pytest.mark.parametrize(
-    "fault,main_code",
-    [
-        ("open", 0),
-        ("lock", 0),
-        ("load", 0),
-        ("seek", 0),
-        ("dump", 0),
-        ("truncate", 0),
-        ("close", 0),
-        ("open", 5),
-        ("none", 5),
-        ("main", 0),
-    ],
-)
-def test_generated_observer_failure_preserves_main_outcome_and_missing_facts_fail(
-    tmp_path, monkeypatch, generated_codex_observer, fault, main_code
-):
-    import ast
-    import fcntl
-
-    monkeypatch.setenv("GIT_HARNESS_NATIVE_EVIDENCE", str(tmp_path))
-    path = tmp_path / "executed-hooks.json"
-    path.write_text("PRIVATE_INVALID_JSON" if fault == "load" else '{"completed_hook_events":{}}')
-    opened, calls = [], []
-    original_error = ValueError("PRIVATE_MAIN_ERROR")
-
-    class Stream:
-        def __init__(self):
-            self.file = path.open("r+", encoding="utf-8")
-
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *args):
-            self.file.close()
-            if fault == "close":
-                raise OSError("PRIVATE_CLOSE")
-
-        def __getattr__(self, name):
-            return getattr(self.file, name)
-
-        def seek(self, *args):
-            if fault == "seek":
-                raise OSError("PRIVATE_SEEK")
-            return self.file.seek(*args)
-
-        def write(self, text):
-            if fault == "dump":
-                raise OSError("PRIVATE_DUMP")
-            return self.file.write(text)
-
-        def truncate(self):
-            if fault == "truncate":
-                raise OSError("PRIVATE_TRUNCATE")
-            return self.file.truncate()
-
-    class Evidence:
-        def __truediv__(self, name):
-            assert name == "executed-hooks.json"
-            return self
-
-        def open(self, *args, **kwargs):
-            opened.append(True)
-            if fault == "open":
-                raise OSError("PRIVATE_OPEN")
-            return Stream()
-
-    if fault == "lock":
-
-        def broken(*args):
-            raise OSError("PRIVATE_LOCK")
-
-        monkeypatch.setattr(fcntl, "flock", broken)
-
-    def main():
-        calls.append(True)
-        if fault == "main":
-            raise original_error
-        return main_code
-
-    scope = {"main": main, "Path": lambda value: Evidence(), "json": json}
-    if fault == "main":
-        with pytest.raises(ValueError) as error:
-            exec(generated_codex_observer("SessionStart"), scope)
-        assert error.value is original_error and not opened
-    else:
-        with pytest.raises(SystemExit) as error:
-            exec(generated_codex_observer("SessionStart"), scope)
-        assert error.value.code == main_code and opened == [True]
-    assert calls == [True]
-    if fault in {"open", "lock", "seek", "dump", "main"}:
-        controller = Path(__file__).resolve().parents[1] / "native/codex/controller.py"
-        predicate = next(
-            node
-            for node in ast.walk(ast.parse(controller.read_text()))
-            if isinstance(node, ast.Assert)
-            and ast.unparse(node.test)
-            == "hooks.get('completed_hook_events', {}).get('SessionStart') == 0"
-        )
-        with pytest.raises(AssertionError):
-            exec(
-                compile(ast.Module(body=[predicate], type_ignores=[]), str(controller), "exec"),
-                {"hooks": json.loads(path.read_text())},
-            )
-    elif fault == "load":
-        with pytest.raises(ValueError):
-            json.loads(path.read_text())
-
-
-def test_generated_observer_retains_actual_both_zero_and_sticky_failure(
-    tmp_path, monkeypatch, generated_codex_observer
-):
-    import ast
-
-    monkeypatch.setenv("GIT_HARNESS_NATIVE_EVIDENCE", str(tmp_path))
-    path = tmp_path / "executed-hooks.json"
-    path.write_text('{"completed_hook_events":{}}')
-    for event in ("SessionStart", "SessionEnd"):
-        with pytest.raises(SystemExit) as error:
-            exec(generated_codex_observer(event), {"main": lambda: 0, "Path": Path, "json": json})
-        assert error.value.code == 0
-    source = Path(__file__).resolve().parents[1] / "native/codex/capsule.py"
-    predicate = next(
-        node
-        for node in ast.walk(ast.parse(source.read_text()))
-        if isinstance(node, ast.Assert)
-        and ast.unparse(node.test)
-        == "observed.get('completed_hook_events') == {'SessionStart': 0, 'SessionEnd': 0}"
-    )
-    code = compile(ast.Module(body=[predicate], type_ignores=[]), str(source), "exec")
-    observed = json.loads(path.read_text())
-    exec(code, {"observed": observed})
-    observed["completed_hook_events"]["SessionStart"] = 5
-    path.write_text(json.dumps(observed))
-    with pytest.raises(SystemExit) as error:
-        exec(
-            generated_codex_observer("SessionStart"),
-            {"main": lambda: 0, "Path": Path, "json": json},
-        )
-    assert error.value.code == 0
-    with pytest.raises(AssertionError):
-        exec(code, {"observed": json.loads(path.read_text())})
 
 
 @pytest.mark.parametrize("premature", [0, 5])

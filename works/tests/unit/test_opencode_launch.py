@@ -29,7 +29,7 @@ def test_exact_file_handoff_without_completion_or_parent_mutation(workspace, nam
     assert prepared.argv == ("opencode",) and prepared.cwd == workspace.work
     assert prepared.environment[REGISTRATION] == str(selected)
     completed = subprocess.run(
-        helper_invocation(installed_invocation(), "prepare"),
+        helper_invocation(installed_invocation(module="git_harness"), "prepare"),
         cwd=workspace.work,
         env=prepared.environment,
         capture_output=True,
@@ -48,7 +48,7 @@ def test_exact_file_handoff_without_completion_or_parent_mutation(workspace, nam
 def test_invalid_selection_does_not_fall_back_to_native_defaults(workspace, value):
     environment = {**workspace.environment, REGISTRATION: value}
     completed = subprocess.run(
-        helper_invocation(installed_invocation(), "prepare"),
+        helper_invocation(installed_invocation(module="git_harness"), "prepare"),
         cwd=workspace.work,
         env=environment,
         capture_output=True,

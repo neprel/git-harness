@@ -386,8 +386,20 @@ def main(arguments=None):
         return 130
     except _Termination:
         return 143
-    except (GitHarnessError, api.APIError, OSError, ValueError, RuntimeError, psutil.Error):
-        print("git-harness: Codex owned launch refused or failed", file=sys.stderr)
+    except GitHarnessError as error:
+        print(
+            f"git-harness: Codex owned launch refused or failed: {error.code}: {error}",
+            file=sys.stderr,
+        )
+        return int(ExitCode.UNCERTAIN)
+    except api.APIError as error:
+        print(f"git-harness: Codex owned launch refused or failed: {error}", file=sys.stderr)
+        return int(ExitCode.UNCERTAIN)
+    except (OSError, ValueError, RuntimeError, psutil.Error) as error:
+        print(
+            f"git-harness: Codex owned launch refused or failed ({type(error).__name__})",
+            file=sys.stderr,
+        )
         return int(ExitCode.UNCERTAIN)
     finally:
         signal.signal(signal.SIGTERM, previous)

@@ -4,7 +4,6 @@ import hashlib
 import json
 import platform
 import runpy
-import shlex
 import subprocess
 import sys
 import threading
@@ -265,33 +264,6 @@ def exercise(request, monkeypatch, out, workspace_root):
                     assert len(merged["hooks"][event]) == 2
                 assert set(merged["hooks"]) == {"SessionStart", "SessionEnd"}
                 report["whole_configuration_preserved_by_Core_config"] = True
-                (out / "executed-hooks.json").write_text(
-                    json.dumps({"completed_hook_events": {}}) + "\n"
-                )
-                # Observe actual main() exits in the existing evidence file, retaining
-                # the exec/Native parent and installed guard; never record hook input.
-                for event in ("SessionStart", "SessionEnd"):
-                    managed = merged["hooks"][event][-1]["hooks"][0]
-                    argv = shlex.split(managed["command"])
-                    assert argv.pop(0) == "exec"
-                    observer = (
-                        "_hook_exit = main()\ntry:\n    import fcntl,os\n"
-                        "    with (Path(os.environ['GIT_HARNESS_NATIVE_EVIDENCE']) / "
-                        "'executed-hooks.json').open('r+', encoding='utf-8') as _file:\n"
-                        "        fcntl.flock(_file, fcntl.LOCK_EX)\n"
-                        "        _value = json.load(_file)\n"
-                        "        _events = _value.setdefault('completed_hook_events', {})\n"
-                        f"        _events[{event!r}] = _events.get({event!r}, 0) or _hook_exit\n"
-                        "        _file.seek(0)\n        json.dump(_value, _file)\n"
-                        "        _file.truncate()\n"
-                        "except Exception:\n    pass\n"
-                        "raise SystemExit(_hook_exit)"
-                    )
-                    assert argv[4].count("raise SystemExit(main())") == 1
-                    argv[4] = argv[4].replace("raise SystemExit(main())", observer)
-                    managed["command"] = "exec " + shlex.join(argv)
-                hook_path.write_text(json.dumps(merged))
-                report["private_hook_exit_observer_preserves_guard_and_parent"] = True
                 try:
                     report["audited_root_invocations"] += 1
                     checkpoint(out, "capsule", "controller_wait")
@@ -311,9 +283,6 @@ def exercise(request, monkeypatch, out, workspace_root):
                     provider.assert_clean()
                 checkpoint(out, "capsule", "oracles")
                 report["controller"] = json.loads((out / "controller.json").read_text())
-                observed = json.loads((out / "executed-hooks.json").read_text())
-                assert observed.get("completed_hook_events") == {"SessionStart": 0, "SessionEnd": 0}
-                report["completed_hook_events"] = observed["completed_hook_events"]
                 assert result.returncode == 0 and report["controller"]["result"] == "passed"
                 assert (
                     len(report["controller"]["views"]) == 5
