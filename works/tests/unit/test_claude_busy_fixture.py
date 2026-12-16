@@ -1,5 +1,10 @@
 """Wait for original fully verified BUSY without adding a fixture expiry."""
 
+import ast
+import copy
+import json
+from contextlib import contextmanager
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -8,6 +13,67 @@ import pytest
 from git_harness.harnesses.base import Activity, ProbeRequest, ProbeResult
 from git_harness.harnesses.claude import channel, managed, metadata
 from tests.native.claude import controller as module
+
+
+@pytest.mark.parametrize("capsule", ["capsule.py", "import_capsule.py"])
+@pytest.mark.parametrize("fails", [False, True])
+def test_actual_capsule_finally_releases_before_provider_cleanup(tmp_path, capsule, fails):
+    source = Path(__file__).resolve().parents[1] / "native/claude" / capsule
+    tree = ast.parse(source.read_text())
+    scope = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.With) and "offline_provider(" in ast.unparse(node.items[0])
+    )
+    wrapper = copy.deepcopy(next(node for node in scope.body if isinstance(node, ast.Try)))
+    wrapper.body = ast.parse("operation()").body
+    original = RuntimeError("controlled controller failure before response release")
+    observed = []
+
+    def operation():
+        assert not (tmp_path / "allow-response").exists()
+        if fails:
+            raise original
+
+    class Provider:
+        rejections = []
+
+        @property
+        def requests(self):
+            assert (tmp_path / "allow-response").exists()
+            observed.append("released before provider facts")
+            return []
+
+        def assert_clean(self):
+            assert (tmp_path / "allow-response").exists()
+            observed.append("released before provider assertions")
+
+    @contextmanager
+    def cleanup_context():
+        try:
+            yield Provider()
+        finally:
+            assert (tmp_path / "allow-response").exists()
+            observed.append("provider cleanup")
+
+    program = ast.parse("with cleanup_context() as provider:\n pass")
+    program.body[0].body = [wrapper]
+    code = compile(ast.fix_missing_locations(program), str(source), "exec")
+    namespace = dict(operation=operation, cleanup_context=cleanup_context, output=tmp_path)
+    namespace.update(json=json, report={}, classes={})
+    if fails:
+        with pytest.raises(RuntimeError) as caught:
+            exec(code, namespace)
+        assert caught.value is original
+    else:
+        exec(code, namespace)
+    assert observed == [
+        "released before provider facts",
+        "released before provider facts",
+        "released before provider assertions",
+        "provider cleanup",
+    ]
+    assert json.loads((tmp_path / "provider-requests.json").read_text()) == []
 
 
 def fixture(tmp_path, monkeypatch, until=20, controller_end=100):

@@ -344,6 +344,7 @@ def exercise(request, monkeypatch, output, root):
                 (output / "owned.stderr").write_bytes(result.stderr)
                 report["audited_exit"] = result.returncode
             finally:
+                (output / "allow-response").touch()
                 (output / "provider-requests.json").write_text(
                     json.dumps(provider.requests, indent=2) + "\n"
                 )

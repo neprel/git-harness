@@ -247,6 +247,7 @@ def exercise(request, monkeypatch, out, workspace_root):
                     auxiliary_requests=0,
                 )
             finally:
+                (out / "release-main-1").touch()
                 (out / "provider-requests.json").write_text(
                     json.dumps(provider.requests, ensure_ascii=False, indent=2)
                 )

@@ -2,6 +2,7 @@
 
 import ast
 import contextlib
+import copy
 import hashlib
 import importlib
 import importlib.util
@@ -18,6 +19,57 @@ import pytest
 from git_harness.cli import build_parser
 
 pytestmark = pytest.mark.unit
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_actual_capsule_finally_releases_before_provider_cleanup(tmp_path, fails):
+    source = Path(__file__).resolve().parents[1] / "native/pi/capsule.py"
+    tree = ast.parse(source.read_text())
+    scope = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.With) and "offline_provider(" in ast.unparse(node.items[0])
+    )
+    wrapper = copy.deepcopy(next(node for node in scope.body if isinstance(node, ast.Try)))
+    wrapper.body = ast.parse("operation()").body
+    original = RuntimeError("controlled controller failure before response release")
+    observed = []
+
+    def operation():
+        assert not (tmp_path / "release-main-1").exists()
+        if fails:
+            raise original
+
+    class Provider:
+        rejections = []
+
+        @property
+        def requests(self):
+            assert (tmp_path / "release-main-1").exists()
+            observed.append("released before provider facts")
+            return []
+
+    @contextlib.contextmanager
+    def cleanup_context():
+        try:
+            yield Provider()
+        finally:
+            assert (tmp_path / "release-main-1").exists()
+            observed.append("provider cleanup")
+
+    program = ast.parse("with cleanup_context() as provider:\n pass")
+    program.body[0].body = [wrapper]
+    code = compile(ast.fix_missing_locations(program), str(source), "exec")
+    namespace = dict(operation=operation, cleanup_context=cleanup_context, out=tmp_path, json=json)
+    if fails:
+        with pytest.raises(RuntimeError) as caught:
+            exec(code, namespace)
+        assert caught.value is original
+    else:
+        exec(code, namespace)
+    assert observed == ["released before provider facts", "provider cleanup"]
+    assert json.loads((tmp_path / "provider-requests.json").read_text()) == []
+    assert json.loads((tmp_path / "provider-rejections.json").read_text()) == []
 
 
 @pytest.fixture(autouse=True)
