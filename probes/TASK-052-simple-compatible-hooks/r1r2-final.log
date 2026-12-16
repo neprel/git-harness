@@ -1,0 +1,61 @@
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 22%]
+........................................................................ [ 29%]
+........................................................................ [ 37%]
+........................................................................ [ 44%]
+..............................................F......................... [ 52%]
+........................................................................ [ 59%]
+........................................................................ [ 66%]
+........................................................................ [ 74%]
+........................................................................ [ 81%]
+........................................................................ [ 89%]
+........................................................................ [ 96%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+_ test_redirect_refuses_changed_installation_or_preexisting_capture_without_overwrite _
+
+configured = (ConfigureRequest(launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-nepre...', 'git_harness.harnesses.claude.channel_server']}, 'unrelated': {'command': 'PRIVATE_USER', 'args': ['$(PRIVATE)']}}})
+
+    def test_redirect_refuses_changed_installation_or_preexisting_capture_without_overwrite(configured):
+        request, output, data = configured
+        capture = output / "mcp-helper.stderr"
+        capture.write_text("PRIVATE_KEEP")
+        before = (request.config_directory / ".mcp.json").read_bytes()
+        with pytest.raises(FileExistsError):
+            channel_capsule._redirect_mcp(request, output)
+        assert capture.read_text() == "PRIVATE_KEEP"
+        assert (request.config_directory / ".mcp.json").read_bytes() == before
+        capture.unlink()
+        data["mcpServers"]["git-harness"]["command"] = "/changed/installed/python"
+        (request.config_directory / ".mcp.json").write_text(json.dumps(data))
+        with pytest.raises(AssertionError, match="verify installed MCP"):
+>           channel_capsule._redirect_mcp(request, output)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_failure_capture.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/native/claude/channel_capsule.py:26: in _redirect_mcp
+    edit = channel_edit(request)
+           ^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/configuration.py:101: in channel_edit
+    return json_edit(request.config_directory / ".mcp.json", merge)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/configuration.py:204: in json_edit
+    after = update(copy.deepcopy(before))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'mcpServers': {'git-harness': {'type': 'stdio', 'command': '/changed/installed/python', 'args': ['-I', '-B', '-m', 'git_harness.harnesses.claude.channel_server']}, 'unrelated': {'command': 'PRIVATE_USER', 'args': ['$(PRIVATE)']}}}
+
+    def merge(data):
+        servers = data.setdefault("mcpServers", {})
+        if not isinstance(servers, dict):
+            raise invalid("Claude MCP servers must contain an object")
+        if NAME in servers and not managed(servers[NAME]):
+>           raise invalid("Claude MCP name git-harness contains user-owned configuration")
+E           git_harness.errors.GitHarnessError: Claude MCP name git-harness contains user-owned configuration
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/configuration.py:97: GitHarnessError
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_channel_failure_capture.py::test_redirect_refuses_changed_installation_or_preexisting_capture_without_overwrite
+1 failed, 967 passed in 22.05s

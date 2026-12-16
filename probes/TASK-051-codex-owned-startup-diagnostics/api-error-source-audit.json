@@ -1,0 +1,659 @@
+{
+  "constructor_count": 106,
+  "nonconstant": [
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 344,
+      "argument_kind": "JoinedStr",
+      "argument": "f'Codex thread/read requires native field {field}'"
+    }
+  ],
+  "finite_field_names": [
+    "id",
+    "cwd",
+    "status",
+    "canAcceptDirectInput",
+    "ephemeral",
+    "parentThreadId"
+  ],
+  "constructors": [
+    {
+      "path": "works/src/git_harness/harnesses/codex/import_config.py",
+      "line": 33,
+      "argument_kind": "Constant",
+      "argument": "'Codex import configuration executable is unavailable'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "line": 22,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned-server platform is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "line": 25,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned-server executable is unavailable'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "line": 36,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned server is not current'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "line": 51,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned-server process context differs'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "line": 56,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned-server process changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "line": 75,
+      "argument_kind": "Constant",
+      "argument": "'Codex advertised endpoint path is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "line": 104,
+      "argument_kind": "Constant",
+      "argument": "'Codex native rendezvous identity is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "line": 112,
+      "argument_kind": "Constant",
+      "argument": "'Codex private endpoint changed; cleanup refused'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "line": 131,
+      "argument_kind": "Constant",
+      "argument": "'Codex private endpoint changed; cleanup refused'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "line": 144,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned endpoint has an unexpected loaded root'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "line": 147,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned endpoint has no available direct root'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "line": 154,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned endpoint has no available direct root'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 42,
+      "argument_kind": "Constant",
+      "argument": "'Codex predecessor has no exact ended-instance proof'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 65,
+      "argument_kind": "Constant",
+      "argument": "'Codex predecessor has no exact ended-owner run handoff'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 52,
+      "argument_kind": "Constant",
+      "argument": "'Codex historical predecessor boot is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 58,
+      "argument_kind": "Constant",
+      "argument": "'Codex predecessor process is not positively ended'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 87,
+      "argument_kind": "Constant",
+      "argument": "'Codex successor differs from the captured predecessor'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 90,
+      "argument_kind": "Constant",
+      "argument": "'Codex successor native home differs'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 94,
+      "argument_kind": "Constant",
+      "argument": "'Codex successor has no exact Core launch intent'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 130,
+      "argument_kind": "Constant",
+      "argument": "'Codex predecessor or Core handoff changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 108,
+      "argument_kind": "Constant",
+      "argument": "'Codex successor local root is unavailable'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 111,
+      "argument_kind": "Constant",
+      "argument": "'Codex successor local rollout differs'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 113,
+      "argument_kind": "Constant",
+      "argument": "'Codex successor does not own the current native SID flock'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 116,
+      "argument_kind": "Constant",
+      "argument": "'Codex successor root changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "line": 126,
+      "argument_kind": "Constant",
+      "argument": "'Codex successor endpoint changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 34,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned runtime binding is missing'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 38,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned endpoint is missing'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 59,
+      "argument_kind": "Constant",
+      "argument": "'Codex writer-lock platform is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 145,
+      "argument_kind": "Constant",
+      "argument": "'Codex candidate writer process is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 209,
+      "argument_kind": "Constant",
+      "argument": "'Codex candidate FD inventory exceeds the bounded check'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 235,
+      "argument_kind": "Constant",
+      "argument": "'Codex candidate writer process changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 242,
+      "argument_kind": "Constant",
+      "argument": "'Codex candidate writer process is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 48,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned endpoint changed during request'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 222,
+      "argument_kind": "Constant",
+      "argument": "'Codex candidate FD metadata is incomplete'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 248,
+      "argument_kind": "Constant",
+      "argument": "'Codex candidate FD inventory exceeds the bounded check'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 113,
+      "argument_kind": "Constant",
+      "argument": "'Codex native writer coordinator changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 118,
+      "argument_kind": "Constant",
+      "argument": "'Codex native writer namespace changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 122,
+      "argument_kind": "Constant",
+      "argument": "'Codex native writer namespace is incomplete'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 231,
+      "argument_kind": "Constant",
+      "argument": "'Codex candidate writer process changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 255,
+      "argument_kind": "Constant",
+      "argument": "'Codex candidate FD metadata is oversized'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 297,
+      "argument_kind": "Constant",
+      "argument": "'Codex native origin or legacy binding is missing'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 77,
+      "argument_kind": "Constant",
+      "argument": "'Codex writer coordination is busy'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 276,
+      "argument_kind": "Constant",
+      "argument": "'Codex candidate writer process changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 302,
+      "argument_kind": "Constant",
+      "argument": "'Codex native owner differs'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 305,
+      "argument_kind": "Constant",
+      "argument": "'Codex native owner lifetime is unknown'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 333,
+      "argument_kind": "Constant",
+      "argument": "'Codex native source version is unavailable'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 107,
+      "argument_kind": "Constant",
+      "argument": "'Codex native writer lock changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 110,
+      "argument_kind": "Constant",
+      "argument": "'Codex native writer lock disappeared'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 397,
+      "argument_kind": "Constant",
+      "argument": "'Codex native history root is unavailable'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 315,
+      "argument_kind": "Constant",
+      "argument": "'Codex native direct root is unavailable'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 317,
+      "argument_kind": "Constant",
+      "argument": "'Codex native activity is unknown'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "line": 95,
+      "argument_kind": "Constant",
+      "argument": "'Codex native writer namespace changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 75,
+      "argument_kind": "Constant",
+      "argument": "'Codex local RPC peer identity is unsupported'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 274,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC frame limit exceeded'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 289,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC notification limit exceeded'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 55,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC native path is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 98,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC requires a positive finite time budget'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 100,
+      "argument_kind": "Constant",
+      "argument": "'Codex local RPC identity is unsupported'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 151,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC operation exceeded its time budget'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 157,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC daemon process is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 220,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC message is oversized'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 301,
+      "argument_kind": "Constant",
+      "argument": "'Codex native configuration is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 306,
+      "argument_kind": "Constant",
+      "argument": "'Codex configured provider is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 316,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC thread metadata is absent'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 363,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC thread metadata is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 366,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC loaded-thread inventory is incomplete'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 387,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC loaded threads are unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 392,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC loaded-thread cursor is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 399,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC loaded-thread inventory is incomplete'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 415,
+      "argument_kind": "Constant",
+      "argument": "'Codex queue input is invalid'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 433,
+      "argument_kind": "Constant",
+      "argument": "'Codex queue message is oversized'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 442,
+      "argument_kind": "Constant",
+      "argument": "'Codex queue requires an available direct-input root'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 110,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC daemon identity changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 132,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC native home differs'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 165,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC connection closed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 186,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC handshake is oversized'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 209,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC handshake is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 244,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC frame is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 251,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC message is oversized'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 253,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC control frame is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 261,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC connection closed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 263,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC message framing is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 285,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC response identity differs'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 287,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC request was not verified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 344,
+      "argument_kind": "JoinedStr",
+      "argument": "f'Codex thread/read requires native field {field}'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 449,
+      "argument_kind": "Constant",
+      "argument": "'Codex queue receipt is absent'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 460,
+      "argument_kind": "Constant",
+      "argument": "'Codex queue receipt input differs'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 468,
+      "argument_kind": "Constant",
+      "argument": "'Codex queue receipt identity differs'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 457,
+      "argument_kind": "Constant",
+      "argument": "'Codex queue receipt is incomplete'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "line": 273,
+      "argument_kind": "Constant",
+      "argument": "'Codex RPC JSON is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 79,
+      "argument_kind": "Constant",
+      "argument": "'Codex saved launch origin is missing or disagrees'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 109,
+      "argument_kind": "Constant",
+      "argument": "'Codex previous native writer is not inactive'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 256,
+      "argument_kind": "Constant",
+      "argument": "'Codex native executable is unavailable'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 68,
+      "argument_kind": "Constant",
+      "argument": "'Codex saved launch origin is unverified'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 141,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned server exited during startup'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 152,
+      "argument_kind": "Constant",
+      "argument": "'Codex native child exited before registration'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 186,
+      "argument_kind": "Constant",
+      "argument": "'Codex unverified endpoint cleanup refused'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 365,
+      "argument_kind": "Constant",
+      "argument": "'Codex private launch arguments differ'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 370,
+      "argument_kind": "Constant",
+      "argument": "'Codex private launch directory differs'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 372,
+      "argument_kind": "Constant",
+      "argument": "'Codex selected-file context differs'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 253,
+      "argument_kind": "Constant",
+      "argument": "'Codex empty-session launch conditions changed'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 285,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned endpoint changed during bootstrap'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 287,
+      "argument_kind": "Constant",
+      "argument": "'Codex empty-session source changed during startup'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 301,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned mode has no optional activation contract'"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "line": 310,
+      "argument_kind": "Constant",
+      "argument": "'Codex owned backend exited before its TUI'"
+    }
+  ],
+  "rpc_error_response_not_echoed": "api.Client._request substitutes Codex RPC request was not verified; no error message/payload interpolation",
+  "scope": "Current source audit only; not a general sanitizer for arbitrary future APIError producers"
+}

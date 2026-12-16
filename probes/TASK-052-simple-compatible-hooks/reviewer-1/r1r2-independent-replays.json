@@ -1,0 +1,96 @@
+{
+  "freeze": "fc3dfab8290b4960e3894bb2644e3d4b0e1509d4bd23a78cdc31c3f94a5fa495",
+  "original_exact_R1_4_R2_5_replayed": [
+    {
+      "finding": "R2",
+      "case": "codex-SessionStart",
+      "outcome": "unrelated full entry preserved, repeat no-op",
+      "candidate_executed": false
+    },
+    {
+      "finding": "R2",
+      "case": "claude-SessionStart",
+      "outcome": "unrelated full entry preserved, repeat no-op",
+      "candidate_executed": false
+    },
+    {
+      "finding": "R2",
+      "case": "claude-MCP",
+      "outcome": "foreign MCP refused2 without writes (existing invalid-config branch)",
+      "candidate_executed": false
+    },
+    {
+      "finding": "R2",
+      "case": "antigravity-Stop",
+      "outcome": "unrelated full entry preserved, repeat no-op",
+      "candidate_executed": false
+    },
+    {
+      "finding": "R2",
+      "case": "antigravity-status",
+      "outcome": "unrelated full entry preserved, repeat no-op",
+      "candidate_executed": false
+    },
+    {
+      "finding": "R1",
+      "event": null,
+      "exit": 5,
+      "stdout_empty": true,
+      "fixed_stderr": "git-harness: Codex hook registration refused: supported hook_event_name is required\n",
+      "traceback": false,
+      "state_unchanged": true
+    },
+    {
+      "finding": "R1",
+      "event": "UnknownEvent",
+      "exit": 5,
+      "stdout_empty": true,
+      "fixed_stderr": "git-harness: Codex hook registration refused: supported hook_event_name is required\n",
+      "traceback": false,
+      "state_unchanged": true
+    },
+    {
+      "finding": "R1",
+      "event": [],
+      "exit": 5,
+      "stdout_empty": true,
+      "fixed_stderr": "git-harness: Codex hook registration refused: supported hook_event_name is required\n",
+      "traceback": false,
+      "state_unchanged": true
+    },
+    {
+      "finding": "R1",
+      "event": {},
+      "exit": 5,
+      "stdout_empty": true,
+      "fixed_stderr": "git-harness: Codex hook registration refused: supported hook_event_name is required\n",
+      "traceback": false,
+      "state_unchanged": true
+    }
+  ],
+  "three_actual_alias_controls": [
+    {
+      "harness": "codex",
+      "samefile_alias_recognized": true,
+      "reconfigured_to_selected_interpreter": true,
+      "repeat_noop": true,
+      "candidate_executed": false
+    },
+    {
+      "harness": "claude",
+      "samefile_alias_recognized": true,
+      "reconfigured_to_selected_interpreter": true,
+      "repeat_noop": true,
+      "candidate_executed": false
+    },
+    {
+      "harness": "antigravity",
+      "samefile_alias_recognized": true,
+      "reconfigured_to_selected_interpreter": true,
+      "repeat_noop": true,
+      "candidate_executed": false
+    }
+  ],
+  "runtime_parser_without_config_never_calls_samefile_filter": true,
+  "no_Native_build_CI_owner_or_product_mutation": true
+}

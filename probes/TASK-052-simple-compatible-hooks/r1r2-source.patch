@@ -1,0 +1,2084 @@
+diff --git a/works/docs/cli.md b/works/docs/cli.md
+index 2bb3a289..98bd0656 100644
+--- a/works/docs/cli.md
++++ b/works/docs/cli.md
+@@ -102,10 +102,14 @@ git-harness config --harness codex --harness claude --dry-run
+ git-harness config --harness codex
+ ```
+ 
+-Stdout lists actions/paths unless quiet; stderr reports the pinned installed
++Stdout lists actions/paths unless quiet; stderr reports the installed
+ invocation and native trust reminder. It preserves unrelated user settings and
+-managed blocks; an identical repeat is a byte/mtime no-op. Hooks pin the installed
+-package: rerun config after moving/upgrading it. Configuration is atomic per file,
++managed blocks; an identical repeat is a byte/mtime no-op. Callbacks use direct
++module commands without version/origin/digest binding. Same-location upgrades keep
++supported callback contracts; a moved executable needs config for its new location.
++For the transition from old inline hooks, the owner manually removes old generated
++integrations and reruns config; no automatic migration is performed.
++Configuration is atomic per file,
+ not across all files; a later failure can leave earlier changes installed.
+ Invalid JSON/markers/path layouts cause exit 2; user-owned resource/plan conflicts
+ cause refusal (6); invocation or I/O failure must be fixed before rerunning.
+diff --git a/works/docs/configuration.md b/works/docs/configuration.md
+index bf25ad46..571f73fd 100644
+--- a/works/docs/configuration.md
++++ b/works/docs/configuration.md
+@@ -40,8 +40,9 @@ definitions. Config does not grant that trust. In an owned run, managed hooks
+ acknowledge the verified foreground context without registering or cleaning up;
+ Core retains its original startup/finalization receipt. Direct hook registration is verified
+ for the explicit embedded TUI; a manual shell's CODEX_THREAD_ID alone
+-is insufficient discovery. After upgrading, rerun config to refresh the installed
+-version/origin/resource binding, then launch normally; do not edit live registration
++is insufficient discovery. Same-location package upgrades keep configured callback
++commands valid. If the executable moves, rerun config for its new location;
++do not edit live registration
+ or history to repair hooks. Direct native sessions require `git-harness stop`
+ for trigger cleanup because SessionEnd does not carry an original Core receipt.
+ 
+@@ -155,27 +156,26 @@ Unrelated instructions, ignore lines, hook entries, matchers, order, plugins and
+ other settings remain intact. Updates replace only adapter-identified owned entries,
+ not entire native lifecycle arrays. There is no recursive merge of arbitrary arrays.
+ 
+-Adapters recognize generated commands by the reserved stable signature
+-`# git-harness:managed-command:v1` in the isolated Python guard argument, after
+-validating the command form. Native adapters must document their exact ownership
+-rule. Helper resource updates require the adapter's stable leading ownership
++Adapters recognize generated callbacks by the isolated `-I -B -m` form, exact
++adapter module and supported callback arguments. Native stdio entries use the
++same command/argument form. Helper resource updates require the adapter's stable leading ownership
+ signature. A conflicting user-owned TypeScript file is never overwritten.
+ Codex/Claude fragments must be Python dictionaries, not packaged settings.json or
+ hooks.json templates. OpenCode/Pi resources stay in their own harness packages.
+ 
+ ## Installed invocation and trust
+ 
+-Hooks receive the current absolute installed Python path and an isolated `-I -B`
+-bootstrap. It pins the expected Git Harness distribution version, package origin
+-and Python/TypeScript package bytes. It ignores project/PYTHONPATH shadow modules
+-and checks the pin before importing/dispatching product code. A missing, moved,
+-upgraded or modified installation fails clearly without performing the operation.
+-There is no hook-time download or global installation. Config verifies this
+-invocation with a bounded 15-second version smoke check and reports its path/version.
+-Keep the installed/cached environment available. Reinstall the expected version
+-and rerun config after moving/upgrading/changing the installation; rerun config to
+-adopt an intentional upgrade. This is operational pinning, not protection against
+-a hostile account that can replace the Python executable itself.
++Hooks use the absolute installed Python path with `-I -B -m` and an adapter module.
++Each callback is one direct command; there is no inline program, package-version,
++origin or digest binding. Project/PYTHONPATH shadow modules remain excluded.
++Supported callback entry points, arguments and input/output contracts stay compatible
++across package updates at the same installed location. Runtime handlers still verify
++the actual native process, session, target and original owner.
++Config checks that the installed invocation runs with a bounded command smoke test.
++It grants no native trust and performs no hook-time download or global install.
++Keep the installed environment available. A moved or missing executable requires
++normal configuration of its actual location; an upgrade alone does not require
++regenerating callbacks.
+ 
+ Review and grant native hook/plugin trust yourself. Config grants no trust and
+ changes no approval policy or existing file modes. Native adapters must budget
+@@ -320,8 +320,11 @@ uv tool install --reinstall "$harness_patch_wheel"
+ git-harness --version
+ ```
+ 
+-The installed helper binds Git Harness's own version, origin and resources.
+-After the intentional upgrade, the owner runs configuration from each actual
++For the transition from old inline version-bound integrations, the owner manually
++deletes the old generated integrations before running config. There is no automatic
++old-command migration or compatibility wrapper; preserve unrelated user settings.
++After this one-time reset, same-location upgrades preserve the direct callbacks.
++The owner runs configuration from each actual
+ launch directory, first with `--dry-run`, then applies it and grants normal native
+ project trust. For the supervisor's Codex directory:
+ 
+diff --git a/works/scripts/verify_distribution.py b/works/scripts/verify_distribution.py
+index 7ec4d8f9..ca2967ff 100644
+--- a/works/scripts/verify_distribution.py
++++ b/works/scripts/verify_distribution.py
+@@ -120,6 +120,10 @@ def main():
+                             "from git_harness.invocation import ("
+                             "installed_invocation, verify_invocation)",
+                             "verify_invocation(installed_invocation(), Path.cwd())",
++                            (
++                                "verify_invocation("
++                                'installed_invocation(module="git_harness"), Path.cwd())'
++                            ),
+                         ]
+                     ),
+                 ]
+diff --git a/works/src/git_harness/commands/config.py b/works/src/git_harness/commands/config.py
+index 2fdd4acc..d46e3872 100644
+--- a/works/src/git_harness/commands/config.py
++++ b/works/src/git_harness/commands/config.py
+@@ -201,7 +201,7 @@ class ConfigCommand:
+         reserved = {edit.destination for edit in edits}
+         if len(reserved) != len(edits):
+             raise conflict("managed instruction and ignore paths overlap")
+-        executable = installed_invocation()
++        executable = installed_invocation(module="git_harness")
+         environment, planned, claimed = dict(os.environ), [], set()
+         for name in selected:
+             adapter = HARNESSES[name]
+@@ -251,7 +251,8 @@ class ConfigCommand:
+                     print(f"{change.action}: {change.path}; {change.description}")
+         print(
+             f"warning: Hooks use installed git-harness {__version__} via {executable[0]}; "
+-            "rerun config after an upgrade. Native trust/approval is still required; "
++            "same-location upgrades preserve callback commands. "
++            "Native trust/approval is still required; "
+             "no trust was granted.",
+             file=sys.stderr,
+         )
+diff --git a/works/src/git_harness/harnesses/antigravity/configuration.py b/works/src/git_harness/harnesses/antigravity/configuration.py
+index d25f17d1..24ade65d 100644
+--- a/works/src/git_harness/harnesses/antigravity/configuration.py
++++ b/works/src/git_harness/harnesses/antigravity/configuration.py
+@@ -4,58 +4,50 @@ import shlex
+ from pathlib import Path
+ 
+ from ...configuration import invalid, json_edit
+-from ...invocation import GUARD
++from ...invocation import module_invocation, same_executable
+ from ..base import ConfigurationChange, ConfigureResult
+-from .runtime import MARKER, _json
++from .runtime import _json
+ 
+ LOCAL_SETTINGS = Path(".agents/git-harness-antigravity-settings.json")
+ LOCAL_HOOKS = Path(".agents/hooks.json")
+ 
+-DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
++ENTRY = "git_harness.harnesses.antigravity.registration"
+ 
+ 
+ def invocation(executable):
+-    if len(executable) != 8 or executable[1:4] != ("-I", "-B", "-c") or executable[4] != GUARD:
+-        raise invalid("Antigravity requires the verified installed Python invocation")
+-    script = MARKER + GUARD.replace(
+-        DISPATCH,
+-        "from git_harness.harnesses.antigravity.registration import main\n"
+-        "raise SystemExit(main(sys.argv[4:]))",
+-    )
+-    return (*executable[:4], script, *executable[5:])
++    return module_invocation(executable, ENTRY)
+ 
+ 
+-def original_command(command):
+-    if MARKER not in command:
+-        return command
+-    try:
+-        args = shlex.split(command)
+-        if args[0] == "exec":
+-            args.pop(0)
+-        if args[1:4] != ["-I", "-B", "-c"] or not args[4].startswith(MARKER):
+-            raise ValueError
+-        if len(args) != 10 or args[8] != "--delegate":
+-            raise ValueError
+-        return args[9]
+-    except (ValueError, IndexError):
+-        raise invalid("Antigravity managed status command is malformed") from None
+-
+-
+-def checkpoint_hook(command):
+-    if not isinstance(command, str) or MARKER not in command:
+-        return False
++def managed_arguments(command, executable=None):
++    """Parse the direct form; only config supplies executable edit ownership."""
++    if not isinstance(command, str):
++        return None
+     try:
+         args = shlex.split(command)
+-        if args and args[0] == "exec":
+-            args.pop(0)
+-        return (
+-            len(args) == 9
+-            and args[1:4] == ["-I", "-B", "-c"]
+-            and args[4].startswith(MARKER)
+-            and args[8] == "--completed-turn"
+-        )
+     except ValueError:
+-        return False
++        return None
++    if args and args[0] == "exec":
++        args.pop(0)
++    if len(args) < 5 or args[1:5] != ["-I", "-B", "-m", ENTRY]:
++        return None
++    # Runtime callers check the structural integration form and native owner;
++    # only config has an interpreter selection that can establish edit ownership.
++    if executable is not None and not same_executable(args[0], executable):
++        return None
++    return args[5:]
++
++
++def original_command(command, executable=None):
++    args = managed_arguments(command, executable)
++    if args is None:
++        return command
++    if len(args) != 2 or args[0] != "--delegate":
++        raise invalid("Antigravity managed status command is malformed")
++    return args[1]
++
++
++def checkpoint_hook(command, executable=None):
++    return managed_arguments(command, executable) == ["--completed-turn"]
+ 
+ 
+ def merge_hooks(value, executable):
+@@ -66,7 +58,7 @@ def merge_hooks(value, executable):
+     stop = namespace.get("Stop", [])
+     if not isinstance(stop, list) or not all(isinstance(item, dict) for item in stop):
+         raise invalid("Antigravity Stop hooks must be a list of objects")
+-    retained = [item for item in stop if not checkpoint_hook(item.get("command"))]
++    retained = [item for item in stop if not checkpoint_hook(item.get("command"), executable[0])]
+     retained.append(
+         {
+             "type": "command",
+@@ -96,7 +88,7 @@ def configure(request):
+         command = status.get("command", "")
+         if not isinstance(command, str) or "\0" in command:
+             raise invalid("Antigravity user status command is invalid")
+-        original = original_command(command)
++        original = original_command(command, request.executable[0])
+         updated = dict(status)
+         updated["type"] = "command"
+         updated["command"] = "exec " + shlex.join(
+@@ -158,7 +150,7 @@ def find_local_settings(cwd):
+             continue
+         value = _json(path.resolve(strict=True))
+         status = value.get("statusLine")
+-        if not isinstance(status, dict) or MARKER not in status.get("command", ""):
++        if not isinstance(status, dict) or managed_arguments(status.get("command")) is None:
+             raise HistoryConflict("Antigravity local integration settings are unverified")
+         original_command(status["command"])
+         return path.resolve(strict=True)
+diff --git a/works/src/git_harness/harnesses/antigravity/runtime.py b/works/src/git_harness/harnesses/antigravity/runtime.py
+index 8be46c5b..9adda989 100644
+--- a/works/src/git_harness/harnesses/antigravity/runtime.py
++++ b/works/src/git_harness/harnesses/antigravity/runtime.py
+@@ -36,7 +36,6 @@ from . import native, read_context
+ from .history import _warn_fields, session_id
+ 
+ REGISTRATION = "_GIT_HARNESS_ANTIGRAVITY_REGISTRATION"
+-MARKER = "# git-harness:managed-antigravity:v1\n"
+ LIMIT = 1024 * 1024
+ _process = psutil.Process
+ 
+@@ -428,10 +427,15 @@ def current(session, timeout):
+     if "executable" in value and view.get("executable") != value["executable"]:
+         raise HistoryConflict("Antigravity captured executable view changed")
+     status = effective_status(process, session.launch_directory, Path(value["home"]))
++    from .configuration import managed_arguments
++
++    args = managed_arguments(status.get("command")) if isinstance(status, dict) else None
+     if (
+         not isinstance(status, dict)
+         or status.get("enabled", True) is not True
+-        or MARKER not in status.get("command", "")
++        or args is None
++        or len(args) != 2
++        or args[0] != "--delegate"
+     ):
+         raise HistoryConflict("Antigravity current-ID integration is disabled or changed")
+     budget.remaining()
+diff --git a/works/src/git_harness/harnesses/claude/channel_server.py b/works/src/git_harness/harnesses/claude/channel_server.py
+index 7772dcec..8f625eb4 100644
+--- a/works/src/git_harness/harnesses/claude/channel_server.py
++++ b/works/src/git_harness/harnesses/claude/channel_server.py
+@@ -323,3 +323,7 @@ def main():
+         if wire.failed:
+             code = 1
+     return code
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/works/src/git_harness/harnesses/claude/configuration.py b/works/src/git_harness/harnesses/claude/configuration.py
+index 74f64730..0cb57034 100644
+--- a/works/src/git_harness/harnesses/claude/configuration.py
++++ b/works/src/git_harness/harnesses/claude/configuration.py
+@@ -4,34 +4,38 @@ import shlex
+ 
+ from ...configuration import invalid, json_edit, owned_entries
+ from ...defaults import DEFAULTS
+-from ...invocation import GUARD
++from ...invocation import module_invocation, same_executable
+ from ...validation import duration
+ from ..base import ConfigurationChange, ConfigureResult
+-from .launch import _DISPATCH
+ 
+-MARKER = "# git-harness:managed-claude-hook:v1\n"
+-CHANNEL_MARKER = "# git-harness:managed-claude-channel:v1\n"
++ENTRY = "git_harness.harnesses.claude.hooks"
++CHANNEL_ENTRY = "git_harness.harnesses.claude.channel_server"
+ 
+ 
+ def helper_invocation(executable):
+-    if len(executable) != 8 or executable[1:4] != ("-I", "-B", "-c") or executable[4] != GUARD:
+-        raise invalid("Claude hooks require the verified installed Python invocation")
+-    script = MARKER + GUARD.replace(
+-        _DISPATCH,
+-        "from git_harness.harnesses.claude.hooks import main\nraise SystemExit(main())",
+-    )
+-    return (*executable[:4], script, *executable[5:])
++    return module_invocation(executable, ENTRY)
+ 
+ 
+ def hook_edit(request):
+     command = "exec " + shlex.join(helper_invocation(request.executable))
+ 
+     def managed(hook):
++        if (
++            not isinstance(hook, dict)
++            or hook.get("type") != "command"
++            or not isinstance(hook.get("command"), str)
++        ):
++            return False
++        try:
++            args = shlex.split(hook.get("command", ""))
++        except (ValueError, TypeError):
++            return False
++        if args and args[0] == "exec":
++            args.pop(0)
+         return (
+-            isinstance(hook, dict)
+-            and hook.get("type") == "command"
+-            and isinstance(hook.get("command"), str)
+-            and MARKER in hook["command"]
++            len(args) == 5
++            and args[1:] == ["-I", "-B", "-m", ENTRY]
++            and same_executable(args[0], request.executable[0])
+         )
+ 
+     def merge(data):
+@@ -71,13 +75,7 @@ def hook_edit(request):
+ def channel_edit(request):
+     from .channel_wire import NAME
+ 
+-    # Use the same installed-version/origin/digest guard as owned hooks.
+-    helper_invocation(request.executable)
+-    script = CHANNEL_MARKER + GUARD.replace(
+-        _DISPATCH,
+-        "from git_harness.harnesses.claude.channel_server import main\nraise SystemExit(main())",
+-    )
+-    invocation = (*request.executable[:4], script, *request.executable[5:])
++    invocation = module_invocation(request.executable, CHANNEL_ENTRY)
+     owned = {"type": "stdio", "command": invocation[0], "args": list(invocation[1:])}
+ 
+     def managed(value):
+@@ -86,11 +84,9 @@ def channel_edit(request):
+             and set(value) == {"type", "command", "args"}
+             and value["type"] == "stdio"
+             and isinstance(value["command"], str)
++            and same_executable(value["command"], request.executable[0])
+             and isinstance(value["args"], list)
+-            and len(value["args"]) == 7
+-            and value["args"][:3] == ["-I", "-B", "-c"]
+-            and isinstance(value["args"][3], str)
+-            and value["args"][3].startswith(CHANNEL_MARKER)
++            and value["args"] == ["-I", "-B", "-m", CHANNEL_ENTRY]
+         )
+ 
+     def merge(data):
+diff --git a/works/src/git_harness/harnesses/claude/hooks.py b/works/src/git_harness/harnesses/claude/hooks.py
+index 53815673..9ea1d2d0 100644
+--- a/works/src/git_harness/harnesses/claude/hooks.py
++++ b/works/src/git_harness/harnesses/claude/hooks.py
+@@ -60,3 +60,7 @@ def main():
+     except (ValueError, TypeError, OSError, GitHarnessError):
+         print("git-harness: Claude lifecycle hook input is unverified", file=sys.stderr)
+         return 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/works/src/git_harness/harnesses/claude/managed.py b/works/src/git_harness/harnesses/claude/managed.py
+index 5edb440b..19c247ed 100644
+--- a/works/src/git_harness/harnesses/claude/managed.py
++++ b/works/src/git_harness/harnesses/claude/managed.py
+@@ -8,7 +8,6 @@ from pathlib import Path
+ 
+ import psutil
+ 
+-from ... import __version__
+ from ...activation import Budget
+ from ...defaults import DEFAULTS
+ from ...errors import GitHarnessError
+@@ -112,7 +111,6 @@ def _owned(native, value):
+         or len(arguments) != 13
+         or arguments[1:4] != ["-I", "-B", "-c"]
+         or arguments[4] != launch.ENTRY
+-        or arguments[5] != __version__
+         or re.fullmatch(r"[0-9a-f]{64}", arguments[7]) is None
+         or launch.selected_file(arguments[8]) != value["target"]
+         or read_context._path(arguments[9]) != value["launch_directory"]
+diff --git a/works/src/git_harness/harnesses/codex/configuration.py b/works/src/git_harness/harnesses/codex/configuration.py
+index 8d75a03b..dcea148a 100644
+--- a/works/src/git_harness/harnesses/codex/configuration.py
++++ b/works/src/git_harness/harnesses/codex/configuration.py
+@@ -4,19 +4,15 @@ import shlex
+ 
+ from ...configuration import invalid, json_edit, owned_entries
+ from ...defaults import DEFAULTS
+-from ...invocation import GUARD
++from ...invocation import module_invocation, same_executable
+ from ...validation import duration
+ 
+ DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
+-ENTRY = "from git_harness.harnesses.codex.registration import main"
+-MARKER = "# git-harness:managed-codex-hook:v1\n"
++ENTRY = "git_harness.harnesses.codex.registration"
+ 
+ 
+ def helper_invocation(executable):
+-    if len(executable) != 8 or executable[1:4] != ("-I", "-B", "-c") or executable[4] != GUARD:
+-        raise invalid("Codex integration requires the verified installed Python invocation")
+-    script = MARKER + GUARD.replace(DISPATCH, ENTRY + "\nraise SystemExit(main())")
+-    return (*executable[:4], script, *executable[5:])
++    return module_invocation(executable, ENTRY)
+ 
+ 
+ def hook_edit(request):
+@@ -24,12 +20,21 @@ def hook_edit(request):
+     command = "exec " + shlex.join(helper_invocation(request.executable))
+ 
+     def managed(hook):
+-        return (
+-            isinstance(hook, dict)
+-            and hook.get("type") == "command"
+-            and isinstance(hook.get("command"), str)
+-            and MARKER in hook["command"]
+-        )
++        if (
++            not isinstance(hook, dict)
++            or hook.get("type") != "command"
++            or not isinstance(hook.get("command"), str)
++        ):
++            return False
++        try:
++            args = shlex.split(hook.get("command", ""))
++        except (ValueError, TypeError):
++            return False
++        if args and args[0] == "exec":
++            args.pop(0)
++        if len(args) != 5 or args[1:] != ["-I", "-B", "-m", ENTRY]:
++            return False
++        return same_executable(args[0], request.executable[0])
+ 
+     def merge(data):
+         hooks = data.setdefault("hooks", {})
+diff --git a/works/src/git_harness/harnesses/codex/registration.py b/works/src/git_harness/harnesses/codex/registration.py
+index faaf7afb..d70d4c36 100644
+--- a/works/src/git_harness/harnesses/codex/registration.py
++++ b/works/src/git_harness/harnesses/codex/registration.py
+@@ -22,7 +22,7 @@ from ...validation import duration
+ from ..base import DiscoverRequest, DiscoverResult
+ from . import read_context
+ from .adapter import Adapter
+-from .history import _json, session_id
++from .history import _json, _warn_fields, session_id
+ from .storage import _regular_file, _rollout_path, native_home
+ 
+ REGISTRATION = "_GIT_HARNESS_CODEX_REGISTRATION"
+@@ -373,6 +373,37 @@ def main():
+         payload = _json(raw)
+         if not isinstance(payload, dict):
+             raise uncertain()
++        event = payload.get("hook_event_name")
++        if not isinstance(event, str) or event not in {"SessionStart", "SessionEnd"}:
++            print(
++                "git-harness: Codex hook registration refused: "
++                "supported hook_event_name is required",
++                file=sys.stderr,
++            )
++            return int(ExitCode.UNCERTAIN)
++        if event == "SessionStart":
++            for field in ("session_id", "cwd"):
++                if field not in payload:
++                    print(
++                        "git-harness: Codex hook registration refused: "
++                        f"SessionStart requires {field}",
++                        file=sys.stderr,
++                    )
++                    return int(ExitCode.UNCERTAIN)
++        _warn_fields(
++            payload,
++            {
++                "hook_event_name",
++                "session_id",
++                "cwd",
++                "transcript_path",
++                "source",
++                "reason",
++                "model",
++                "permission_mode",
++            },
++            operation="lifecycle hook",
++        )
+         if _owned_callback(payload):
+             return 0
+         if payload.get("hook_event_name") == "SessionEnd":
+@@ -383,3 +414,7 @@ def main():
+         print("git-harness: Codex hook registration refused", file=sys.stderr)
+         return int(error.exit_code) if isinstance(error, GitHarnessError) else 5
+     return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/works/src/git_harness/harnesses/opencode/configuration.py b/works/src/git_harness/harnesses/opencode/configuration.py
+index 9e0cc3b9..0b803ff4 100644
+--- a/works/src/git_harness/harnesses/opencode/configuration.py
++++ b/works/src/git_harness/harnesses/opencode/configuration.py
+@@ -5,27 +5,17 @@ from importlib import resources
+ 
+ from ...configuration import invalid, resource_edit
+ from ...harnesses.base import ConfigurationChange, ConfigureResult
+-from ...invocation import GUARD
++from ...invocation import module_invocation
+ 
+ SIGNATURE = b"// git-harness:managed-opencode:v1\n"
+-DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
+ 
+ 
+ def helper_invocation(executable, entry):
+-    """Reuse the installed version/origin/source guard for this owned helper."""
+-    if (
+-        len(executable) != 8
+-        or executable[1:4] != ("-I", "-B", "-c")
+-        or executable[4] != GUARD
+-        or entry not in {"main", "prepare"}
+-    ):
+-        raise invalid("OpenCode integration requires the verified installed Python invocation")
+-    script = GUARD.replace(
+-        DISPATCH,
+-        f"from git_harness.harnesses.opencode.registration import {entry}\n"
+-        f"raise SystemExit({entry}())",
+-    )
+-    return (*executable[:4], script, *executable[5:])
++    """Direct bridge entry; preparation uses its one existing private operation."""
++    if entry not in {"main", "prepare"}:
++        raise invalid("OpenCode helper entry is unsupported")
++    invocation = module_invocation(executable, "git_harness.harnesses.opencode.registration")
++    return (*invocation, "prepare") if entry == "prepare" else invocation
+ 
+ 
+ def configure(request):
+diff --git a/works/src/git_harness/harnesses/opencode/registration.py b/works/src/git_harness/harnesses/opencode/registration.py
+index 2f614878..b219fc1a 100644
+--- a/works/src/git_harness/harnesses/opencode/registration.py
++++ b/works/src/git_harness/harnesses/opencode/registration.py
+@@ -258,7 +258,13 @@ def run(pipe):
+         raise uncertain("unsupported OpenCode bridge operation")
+ 
+ 
+-def main():
++def main(arguments=None):
++    arguments = sys.argv[1:] if arguments is None else arguments
++    if arguments == ["prepare"]:
++        return prepare()
++    if arguments:
++        print("git-harness: OpenCode helper arguments are invalid", file=sys.stderr)
++        return 4
+     pipe = Pipe()
+     try:
+         run(pipe)
+diff --git a/works/src/git_harness/harnesses/pi/configuration.py b/works/src/git_harness/harnesses/pi/configuration.py
+index 022f941d..955af89f 100644
+--- a/works/src/git_harness/harnesses/pi/configuration.py
++++ b/works/src/git_harness/harnesses/pi/configuration.py
+@@ -3,23 +3,15 @@
+ import json
+ from importlib import resources
+ 
+-from ...configuration import invalid, resource_edit
+-from ...invocation import GUARD
++from ...configuration import resource_edit
++from ...invocation import module_invocation
+ from ..base import ConfigurationChange, ConfigureResult
+ 
+ SIGNATURE = b"// git-harness:managed-pi:v1\n"
+-_DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
+ 
+ 
+ def helper_invocation(executable):
+-    if len(executable) != 8 or executable[1:4] != ("-I", "-B", "-c") or executable[4] != GUARD:
+-        raise invalid("Pi integration requires the verified installed Python invocation")
+-    script = GUARD.replace(
+-        _DISPATCH,
+-        "from git_harness.harnesses.pi.registration import main\n"
+-        "raise SystemExit(main(sys.argv[4:]))",
+-    )
+-    return (*executable[:4], script, *executable[5:])
++    return module_invocation(executable, "git_harness.harnesses.pi.registration")
+ 
+ 
+ def render(executable):
+diff --git a/works/src/git_harness/harnesses/pi/launch.py b/works/src/git_harness/harnesses/pi/launch.py
+index 2ded134c..4d1bc98e 100644
+--- a/works/src/git_harness/harnesses/pi/launch.py
++++ b/works/src/git_harness/harnesses/pi/launch.py
+@@ -5,7 +5,6 @@ from pathlib import Path
+ 
+ from ...defaults import Environment
+ from ...history import HistoryConflict, HistoryStore, SourceIdentity
+-from ...invocation import installed_invocation
+ from ...session import NativeSession, Target, retained_native_sessions
+ from ..base import LaunchPlan
+ from . import configuration, history, native, read_context
+@@ -16,12 +15,11 @@ IDENTITY_ENVIRONMENT = (native.REGISTRATION,)
+ 
+ 
+ def extension_for(cwd):
+-    expected = configuration.render(installed_invocation())
+     for directory in (cwd, *cwd.parents):
+         path = directory / ".pi/extensions/git-harness.ts"
+         if path.exists() or path.is_symlink():
+             selected = path.resolve(strict=True)
+-            if native.raw_file(selected, 262144) != expected:
++            if not native.raw_file(selected, 262144).startswith(configuration.SIGNATURE):
+                 raise HistoryConflict("Pi configured extension is missing or changed; rerun config")
+             return selected
+     raise HistoryConflict("Pi explicit installed extension is missing; run config")
+diff --git a/works/src/git_harness/harnesses/pi/native.py b/works/src/git_harness/harnesses/pi/native.py
+index dc66ce05..f2b0c82f 100644
+--- a/works/src/git_harness/harnesses/pi/native.py
++++ b/works/src/git_harness/harnesses/pi/native.py
+@@ -10,7 +10,6 @@ from pathlib import Path
+ 
+ import psutil
+ 
+-from ...invocation import installed_invocation
+ from ...processes import ProcessIdentity
+ from ...session import process_alive
+ from . import configuration, read_context
+@@ -265,7 +264,7 @@ def verify(value, extension):
+         arg in {"--print", "-p", "--mode", "--export", "--no-session"} for arg in arguments[2:]
+     ):
+         raise ValueError("Pi native interactive extension route is unverified")
+-    if raw_file(selected, 262144) != configuration.render(installed_invocation()):
++    if not raw_file(selected, 262144).startswith(configuration.SIGNATURE):
+         raise ValueError("Pi installed extension differs")
+     if snapshot(parent) != captured or process_alive(identity) is not True:
+         raise ValueError("Pi native parent changed")
+diff --git a/works/src/git_harness/harnesses/pi/registration.py b/works/src/git_harness/harnesses/pi/registration.py
+index 2b65b334..1f466677 100644
+--- a/works/src/git_harness/harnesses/pi/registration.py
++++ b/works/src/git_harness/harnesses/pi/registration.py
+@@ -362,3 +362,7 @@ def main(arguments=None):
+             )
+ 
+         return 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/works/src/git_harness/invocation.py b/works/src/git_harness/invocation.py
+index 353b9ff2..21ab6e26 100644
+--- a/works/src/git_harness/invocation.py
++++ b/works/src/git_harness/invocation.py
+@@ -1,4 +1,4 @@
+-"""Installed, isolated, version-bound invocation for adapter-owned hooks."""
++"""Installed isolated callbacks and guarded private owned-launch invocations."""
+ 
+ import hashlib
+ import json
+@@ -45,13 +45,15 @@ raise SystemExit(main(sys.argv[4:]))
+ )
+ 
+ 
+-def installed_invocation() -> tuple[str, ...]:
++def installed_invocation(*, module: str | None = None) -> tuple[str, ...]:
+     # Do not resolve the executable symlink: doing so can escape a virtualenv.
+     executable = Path(sys.executable).absolute()
+     if not executable.is_file() or not os.access(executable, os.X_OK):
+         raise GitHarnessError(
+             "executable_unavailable", "installed Python is unavailable", ExitCode.UNAVAILABLE
+         )
++    if module is not None:
++        return (str(executable), "-I", "-B", "-m", module)
+     origin = Path(__file__).resolve().parent / "__init__.py"
+     files = sorted(
+         p for p in origin.parent.rglob("*") if p.is_file() and p.suffix in {".py", ".ts"}
+@@ -64,10 +66,30 @@ def installed_invocation() -> tuple[str, ...]:
+     return (str(executable), "-I", "-B", "-c", GUARD, __version__, str(origin), digest)
+ 
+ 
++def module_invocation(executable: tuple[str, ...], module: str) -> tuple[str, ...]:
++    """Select an adapter's existing module on the configured isolated Python."""
++    if len(executable) != 5 or executable[1:] != ("-I", "-B", "-m", "git_harness"):
++        raise GitHarnessError(
++            "invalid_configuration",
++            "hooks require an installed module invocation",
++            ExitCode.INVALID,
++        )
++    return (*executable[:4], module)
++
++
++def same_executable(value: str, configured: str) -> bool:
++    """Configuration ownership: actual file identity, including verified aliases."""
++    try:
++        return Path(value).is_absolute() and Path(value).samefile(configured)
++    except (OSError, TypeError, ValueError):
++        return False
++
++
+ def verify_invocation(executable: tuple[str, ...], directory: Path) -> None:
++    direct = len(executable) == 5 and executable[1:] == ("-I", "-B", "-m", "git_harness")
+     try:
+         result = subprocess.run(
+-            (*executable, "--version"),
++            (*executable, "prime" if direct else "--version"),
+             cwd=directory,
+             capture_output=True,
+             text=True,
+@@ -78,9 +100,16 @@ def verify_invocation(executable: tuple[str, ...], directory: Path) -> None:
+         raise GitHarnessError(
+             "executable_unavailable", "installed hook invocation cannot run", ExitCode.UNAVAILABLE
+         ) from error
+-    if result.returncode or result.stdout.strip() != f"git-harness {__version__}" or result.stderr:
++    if (
++        result.returncode
++        or result.stderr
++        or not direct
++        and result.stdout.strip() != f"git-harness {__version__}"
++    ):
+         raise GitHarnessError(
+             "installation_changed",
+-            "installed hook invocation failed verification; reinstall and rerun config",
++            "installed invocation failed verification; check the installation and rerun config"
++            if direct
++            else "installed hook invocation failed verification; reinstall and rerun config",
+             ExitCode.UNSUPPORTED,
+         )
+diff --git a/works/tests/integration/test_config_command.py b/works/tests/integration/test_config_command.py
+index b967fd13..0aff81da 100644
+--- a/works/tests/integration/test_config_command.py
++++ b/works/tests/integration/test_config_command.py
+@@ -103,8 +103,8 @@ def test_selective_upgrade_preserves_unrelated_actions_matchers_plugins_and_orde
+ ):
+     root = workspace.work / ".fixture"
+     root.mkdir()
+-    invocation = list(installed_invocation())
+-    invocation[5] = "0.0.0"  # Same reserved command signature, old pinned version.
++    invocation = list(installed_invocation(module="git_harness"))
++    invocation[0] = "/old/installed/python"  # Same stable command at a moved install.
+     old = {"type": "command", "command": shlex.join((*invocation, "prime"))}
+     first = {"matcher": "first", "hooks": [{"type": "http", "url": "http://fixture.invalid"}]}
+     one = {"type": "command", "command": "echo user-one"}
+@@ -345,14 +345,14 @@ def test_git_ignore_rules_are_literal_and_leave_persistent_history_visible(
+         assert result.returncode == (0 if relative in ignored else 1), relative
+ 
+ 
+-def test_failed_runtime_pin_preflight_installs_nothing(adapter, workspace, monkeypatch):
+-    invocation = list(installed_invocation())
+-    invocation[5] = "0.0.0"
++def test_missing_configured_executable_preflight_installs_nothing(adapter, workspace, monkeypatch):
++    invocation = list(installed_invocation(module="git_harness"))
++    invocation[0] = "/old/installed/python"
+     monkeypatch.setattr(
+-        "git_harness.commands.config.installed_invocation", lambda: tuple(invocation)
++        "git_harness.commands.config.installed_invocation", lambda **kwargs: tuple(invocation)
+     )
+     before = tree(workspace.root)
+-    assert config() == 4
++    assert config() == 3
+     assert [request.dry_run for request in adapter.requests] == [True]
+     assert tree(workspace.root) == before
+ 
+diff --git a/works/tests/integration/test_pi_public.py b/works/tests/integration/test_pi_public.py
+index 8a8ae8cc..ea77fc94 100644
+--- a/works/tests/integration/test_pi_public.py
++++ b/works/tests/integration/test_pi_public.py
+@@ -41,7 +41,10 @@ def test_public_configuration_and_launch_plan_are_concrete(candidate, workspace)
+     adapter = HARNESSES["pi"]
+     result = adapter.configure(
+         ConfigureRequest(
+-            workspace.work, workspace.work, workspace.environment, installed_invocation()
++            workspace.work,
++            workspace.work,
++            workspace.environment,
++            installed_invocation(module="git_harness"),
+         )
+     )
+     assert result.changes
+diff --git a/works/tests/native/claude/capsule.py b/works/tests/native/claude/capsule.py
+index d2e97051..8d9c7b53 100644
+--- a/works/tests/native/claude/capsule.py
++++ b/works/tests/native/claude/capsule.py
+@@ -312,7 +312,10 @@ def exercise(request, monkeypatch, output, root):
+             )
+             configure_owned_hooks(
+                 ConfigureRequest(
+-                    workspace.work, workspace.work, environment, installed_invocation()
++                    workspace.work,
++                    workspace.work,
++                    environment,
++                    installed_invocation(module="git_harness"),
+                 )
+             )
+             configured = json.loads(project.joinpath("settings.json").read_text())
+diff --git a/works/tests/native/claude/channel_capsule.py b/works/tests/native/claude/channel_capsule.py
+index 068a7dce..a1219563 100644
+--- a/works/tests/native/claude/channel_capsule.py
++++ b/works/tests/native/claude/channel_capsule.py
+@@ -164,7 +164,7 @@ def exercise(request, monkeypatch, output, root):
+             )
+         )
+         configuration = ConfigureRequest(
+-            workspace.work, workspace.work, environment, installed_invocation()
++            workspace.work, workspace.work, environment, installed_invocation(module="git_harness")
+         )
+         HARNESSES["claude"].configure(configuration)
+         configured = json.loads(settings.read_text())
+diff --git a/works/tests/native/claude/channel_controller.py b/works/tests/native/claude/channel_controller.py
+index e6fd761a..6c5d7f53 100644
+--- a/works/tests/native/claude/channel_controller.py
++++ b/works/tests/native/claude/channel_controller.py
+@@ -863,7 +863,12 @@ class Scenario:
+         for child in children:
+             try:
+                 args = child.cmdline()
+-                if any("# git-harness:managed-claude-hook:v1" in arg for arg in args):
++                if len(args) == 5 and args[1:] == [
++                    "-I",
++                    "-B",
++                    "-m",
++                    "git_harness.harnesses.claude.hooks",
++                ]:
+                     known[str(child.pid)] = {
+                         "pid": child.pid,
+                         "birth": child.create_time(),
+diff --git a/works/tests/native/claude/import_capsule.py b/works/tests/native/claude/import_capsule.py
+index c4a6afe5..6c4ec052 100644
+--- a/works/tests/native/claude/import_capsule.py
++++ b/works/tests/native/claude/import_capsule.py
+@@ -326,7 +326,10 @@ def exercise(request, monkeypatch, output, root):
+             )
+             HARNESSES["claude"].configure(
+                 ConfigureRequest(
+-                    workspace.work, workspace.work, environment, installed_invocation()
++                    workspace.work,
++                    workspace.work,
++                    environment,
++                    installed_invocation(module="git_harness"),
+                 )
+             )
+             configured = json.loads(project.joinpath("settings.json").read_text())
+diff --git a/works/tests/native/codex/capsule.py b/works/tests/native/codex/capsule.py
+index 64b66643..f92e0f70 100644
+--- a/works/tests/native/codex/capsule.py
++++ b/works/tests/native/codex/capsule.py
+@@ -4,7 +4,6 @@ import hashlib
+ import json
+ import platform
+ import runpy
+-import shlex
+ import subprocess
+ import sys
+ import threading
+@@ -265,33 +264,6 @@ def exercise(request, monkeypatch, out, workspace_root):
+                     assert len(merged["hooks"][event]) == 2
+                 assert set(merged["hooks"]) == {"SessionStart", "SessionEnd"}
+                 report["whole_configuration_preserved_by_Core_config"] = True
+-                (out / "executed-hooks.json").write_text(
+-                    json.dumps({"completed_hook_events": {}}) + "\n"
+-                )
+-                # Observe actual main() exits in the existing evidence file, retaining
+-                # the exec/Native parent and installed guard; never record hook input.
+-                for event in ("SessionStart", "SessionEnd"):
+-                    managed = merged["hooks"][event][-1]["hooks"][0]
+-                    argv = shlex.split(managed["command"])
+-                    assert argv.pop(0) == "exec"
+-                    observer = (
+-                        "_hook_exit = main()\ntry:\n    import fcntl,os\n"
+-                        "    with (Path(os.environ['GIT_HARNESS_NATIVE_EVIDENCE']) / "
+-                        "'executed-hooks.json').open('r+', encoding='utf-8') as _file:\n"
+-                        "        fcntl.flock(_file, fcntl.LOCK_EX)\n"
+-                        "        _value = json.load(_file)\n"
+-                        "        _events = _value.setdefault('completed_hook_events', {})\n"
+-                        f"        _events[{event!r}] = _events.get({event!r}, 0) or _hook_exit\n"
+-                        "        _file.seek(0)\n        json.dump(_value, _file)\n"
+-                        "        _file.truncate()\n"
+-                        "except Exception:\n    pass\n"
+-                        "raise SystemExit(_hook_exit)"
+-                    )
+-                    assert argv[4].count("raise SystemExit(main())") == 1
+-                    argv[4] = argv[4].replace("raise SystemExit(main())", observer)
+-                    managed["command"] = "exec " + shlex.join(argv)
+-                hook_path.write_text(json.dumps(merged))
+-                report["private_hook_exit_observer_preserves_guard_and_parent"] = True
+                 try:
+                     report["audited_root_invocations"] += 1
+                     checkpoint(out, "capsule", "controller_wait")
+@@ -311,9 +283,6 @@ def exercise(request, monkeypatch, out, workspace_root):
+                     provider.assert_clean()
+                 checkpoint(out, "capsule", "oracles")
+                 report["controller"] = json.loads((out / "controller.json").read_text())
+-                observed = json.loads((out / "executed-hooks.json").read_text())
+-                assert observed.get("completed_hook_events") == {"SessionStart": 0, "SessionEnd": 0}
+-                report["completed_hook_events"] = observed["completed_hook_events"]
+                 assert result.returncode == 0 and report["controller"]["result"] == "passed"
+                 assert (
+                     len(report["controller"]["views"]) == 5
+diff --git a/works/tests/native/codex/controller.py b/works/tests/native/codex/controller.py
+index 1fa933e3..755ff8e2 100644
+--- a/works/tests/native/codex/controller.py
++++ b/works/tests/native/codex/controller.py
+@@ -596,17 +596,6 @@ class View:
+         for label in ("start", "end"):
+             observation[f"hook_{label}_seen"] = None
+             observation[f"hook_{label}_code"] = None
+-        try:
+-            hooks = json.loads((OUT / "executed-hooks.json").read_text())
+-            events = hooks.get("completed_hook_events") if type(hooks) is dict else None
+-            if type(events) is dict:
+-                for event, label in (("SessionStart", "start"), ("SessionEnd", "end")):
+-                    observation[f"hook_{label}_seen"] = event in events
+-                    code = events.get(event)
+-                    if type(code) is int and 0 <= code <= 255:
+-                        observation[f"hook_{label}_code"] = code
+-        except (OSError, ValueError):
+-            pass  # Missing diagnostics must not replace the original hook failure.
+         report["hook_error"] = hook_error_text(
+             self.transcript,
+             os.environ,
+@@ -864,9 +853,7 @@ try:
+     cli("check", "--target", str(target_a.path), "--json")
+     a.message("TASK011_CORE_IDLE")
+     a.wait(lambda: completed(a, ["TASK011_CORE_IDLE"]))
+-    hooks = json.loads((OUT / "executed-hooks.json").read_text())
+-    assert hooks.get("completed_hook_events", {}).get("SessionStart") == 0
+-    report["configured_start_hook_zero_after_first_turn"] = True
++    report["configured_direct_hooks_first_turn_completed"] = True
+     a.message("TASK011_CORE_BUSY")
+ 
+     def busy_observed():
+diff --git a/works/tests/native/cycle_controller.py b/works/tests/native/cycle_controller.py
+index 03ce4d26..88908390 100644
+--- a/works/tests/native/cycle_controller.py
++++ b/works/tests/native/cycle_controller.py
+@@ -697,7 +697,9 @@ class Cycle:
+ 
+         # The existing explicit MCP diagnostic still exercises full real config.
+         configured = HARNESSES["claude"].configure(
+-            ConfigureRequest(self.cwd, self.cwd, self.env, installed_invocation())
++            ConfigureRequest(
++                self.cwd, self.cwd, self.env, installed_invocation(module="git_harness")
++            )
+         )
+         assert isinstance(configured, ConfigureResult)
+         self.startup_observation = True
+diff --git a/works/tests/native/cycle_profiles.py b/works/tests/native/cycle_profiles.py
+index f5267431..56e78f53 100644
+--- a/works/tests/native/cycle_profiles.py
++++ b/works/tests/native/cycle_profiles.py
+@@ -145,7 +145,9 @@ def prepare(root, manifest, provider_url):
+         )
+     )
+     for adapter in HARNESSES.values():
+-        request = ConfigureRequest(workspace.work, workspace.work, env, installed_invocation())
++        request = ConfigureRequest(
++            workspace.work, workspace.work, env, installed_invocation(module="git_harness")
++        )
+         if adapter.name == "claude":
+             # This cycle uses the owned history mode, not Channels delivery.
+             configure_owned_hooks(request)
+diff --git a/works/tests/native/pi/capsule.py b/works/tests/native/pi/capsule.py
+index 33e12314..cb660b49 100644
+--- a/works/tests/native/pi/capsule.py
++++ b/works/tests/native/pi/capsule.py
+@@ -140,7 +140,9 @@ def exercise(request, monkeypatch, out, workspace_root):
+                 }
+             )
+         )
+-        configure = ConfigureRequest(workspace.work, workspace.work, env, installed_invocation())
++        configure = ConfigureRequest(
++            workspace.work, workspace.work, env, installed_invocation(module="git_harness")
++        )
+         from dataclasses import replace
+ 
+         HARNESSES["pi"].configure(replace(configure, dry_run=True))
+@@ -152,7 +154,7 @@ def exercise(request, monkeypatch, out, workspace_root):
+         assert before == (extension.read_bytes(), extension.stat().st_mtime_ns)
+         assert json.loads(settings.read_text())["unrelatedFixtureSetting"] == "preserved"
+         report["extension_sha256"] = digest(extension)
+-        report["invocation"] = installed_invocation()
++        report["invocation"] = installed_invocation(module="git_harness")
+ 
+         runtime = current_runtime()
+         runtime_file = out / "runtime.json"
+diff --git a/works/tests/support/config_harness.py b/works/tests/support/config_harness.py
+index 26a6a41c..06c56861 100644
+--- a/works/tests/support/config_harness.py
++++ b/works/tests/support/config_harness.py
+@@ -6,7 +6,6 @@ from importlib import resources
+ 
+ from git_harness.configuration import invalid, json_edit, owned_entries, resource_edit
+ from git_harness.harnesses.base import ConfigurationChange, ConfigureResult
+-from git_harness.invocation import COMMAND_MARKER
+ from tests.support.fake_harness import FakeHarness
+ 
+ SIGNATURE = b"// git-harness:fixture-resource:v1\n"
+@@ -24,7 +23,7 @@ def owns(action):
+         argv = shlex.split(command)
+     except ValueError as error:
+         raise invalid("synthetic command quoting is invalid") from error
+-    return len(argv) >= 5 and argv[1:4] == ["-I", "-B", "-c"] and argv[4].startswith(COMMAND_MARKER)
++    return len(argv) == 6 and argv[1:] == ["-I", "-B", "-m", "git_harness", "prime"]
+ 
+ 
+ class ConfigHarness(FakeHarness):
+diff --git a/works/tests/unit/test_antigravity_checkpoint.py b/works/tests/unit/test_antigravity_checkpoint.py
+index 4f2941aa..a72ee373 100644
+--- a/works/tests/unit/test_antigravity_checkpoint.py
++++ b/works/tests/unit/test_antigravity_checkpoint.py
+@@ -191,7 +191,9 @@ def test_hook_configuration_preserves_other_events_and_is_idempotent(tmp_path):
+         },
+     }
+     path.write_text(json.dumps(user))
+-    request = ConfigureRequest(work, work, {"HOME": str(home)}, installed_invocation())
++    request = ConfigureRequest(
++        work, work, {"HOME": str(home)}, installed_invocation(module="git_harness")
++    )
+     preview = configuration.configure(replace(request, dry_run=True))
+     assert json.loads(path.read_text()) == user
+     assert {change.path for change in preview.changes} == {
+diff --git a/works/tests/unit/test_antigravity_integration.py b/works/tests/unit/test_antigravity_integration.py
+index 4703588e..a6f3793f 100644
+--- a/works/tests/unit/test_antigravity_integration.py
++++ b/works/tests/unit/test_antigravity_integration.py
+@@ -73,7 +73,17 @@ def source(monkeypatch, tmp_path):
+     config = home / ".gemini/antigravity-cli/settings.json"
+     config.parent.mkdir(parents=True)
+     config.write_text(
+-        json.dumps({"statusLine": {"command": runtime.MARKER + "test", "enabled": True}})
++        json.dumps(
++            {
++                "statusLine": {
++                    "command": (
++                        "exec /synthetic/python -I -B -m "
++                        "git_harness.harnesses.antigravity.registration --delegate ''"
++                    ),
++                    "enabled": True,
++                }
++            }
++        )
+     )
+     payload = {
+         "version": "1.5.20",
+@@ -120,7 +130,17 @@ def test_delayed_callback_does_not_replace_newer_view_and_disabled_integration_i
+     )
+     assert runtime.current(session, 1).status == Activity.IDLE
+     source.config.write_text(
+-        json.dumps({"statusLine": {"enabled": False, "command": runtime.MARKER}})
++        json.dumps(
++            {
++                "statusLine": {
++                    "enabled": False,
++                    "command": (
++                        "exec /synthetic/python -I -B -m "
++                        "git_harness.harnesses.antigravity.registration --delegate ''"
++                    ),
++                }
++            }
++        )
+     )
+     with pytest.raises(HistoryConflict, match="disabled"):
+         runtime.current(session, 1)
+@@ -415,7 +435,9 @@ def test_selective_status_configuration_preserves_user_fields_command_and_noop(t
+         "statusLine": {"command": command, "padding": 2, "enabled": False},
+     }
+     path.write_text(json.dumps(original))
+-    request = ConfigureRequest(work, work, {"HOME": str(home)}, installed_invocation())
++    request = ConfigureRequest(
++        work, work, {"HOME": str(home)}, installed_invocation(module="git_harness")
++    )
+     preview = configuration.configure(replace(request, dry_run=True))
+     assert json.loads(path.read_text()) == original and preview.changes[0].action == "create"
+     from git_harness.commands.config import _result
+@@ -568,7 +590,10 @@ def test_run_finds_configured_project_settings_from_nested_native_directory(sour
+     source.config.write_text('{"statusLine":{"command":"user status"}}')
+     configuration.configure(
+         ConfigureRequest(
+-            source.work, source.work, {"HOME": str(source.home)}, installed_invocation()
++            source.work,
++            source.work,
++            {"HOME": str(source.home)},
++            installed_invocation(module="git_harness"),
+         )
+     )
+     nested = source.work / "agents/developer/1"
+@@ -590,7 +615,10 @@ def test_current_runtime_uses_actual_local_override_and_refuses_disabled_source(
+     source.config.write_text('{"statusLine":{"command":"user status"}}')
+     configuration.configure(
+         ConfigureRequest(
+-            source.work, source.work, {"HOME": str(source.home)}, installed_invocation()
++            source.work,
++            source.work,
++            {"HOME": str(source.home)},
++            installed_invocation(module="git_harness"),
+         )
+     )
+     local = source.work / configuration.LOCAL_SETTINGS
+@@ -623,7 +651,17 @@ def test_bad_local_override_never_uses_other_managed_home_as_active_source(sourc
+ def test_inline_and_relative_settings_resolve_only_original_native_cwd(source):
+     source.parent.cmdline = lambda: [
+         str(source.executable),
+-        '--settings={"statusLine":{"command":"' + runtime.MARKER.replace("\n", "\\n") + 'test"}}',
++        "--settings="
++        + json.dumps(
++            {
++                "statusLine": {
++                    "command": (
++                        "exec /synthetic/python -I -B -m "
++                        "git_harness.harnesses.antigravity.registration --delegate ''"
++                    )
++                }
++            }
++        ),
+     ]
+     session = runtime.observe(source.payload).session
+     assert runtime.current(session, 1).available is True
+diff --git a/works/tests/unit/test_antigravity_write.py b/works/tests/unit/test_antigravity_write.py
+index 8ab29ed7..d8423bfd 100644
+--- a/works/tests/unit/test_antigravity_write.py
++++ b/works/tests/unit/test_antigravity_write.py
+@@ -322,7 +322,17 @@ def test_native_enrollment_keeps_import_read_context_and_core_sync_mapping(
+ 
+     monkeypatch.setattr(sessions, "process_alive", lambda identity: True)
+     (profile / "settings.json").write_text(
+-        json.dumps({"statusLine": {"enabled": True, "command": runtime.MARKER + "fixture"}})
++        json.dumps(
++            {
++                "statusLine": {
++                    "enabled": True,
++                    "command": (
++                        "exec /synthetic/python -I -B -m "
++                        "git_harness.harnesses.antigravity.registration --delegate ''"
++                    ),
++                }
++            }
++        )
+     )
+     observed = runtime.observe(
+         {
+diff --git a/works/tests/unit/test_claude_channel_failure_capture.py b/works/tests/unit/test_claude_channel_failure_capture.py
+index fd5a5788..9777d383 100644
+--- a/works/tests/unit/test_claude_channel_failure_capture.py
++++ b/works/tests/unit/test_claude_channel_failure_capture.py
+@@ -256,7 +256,7 @@ def configured(tmp_path):
+         "LANG": "C.UTF-8",
+         "TASK028_MARKER": "private-counter",
+     }
+-    request = ConfigureRequest(work, work, env, installed_invocation())
++    request = ConfigureRequest(work, work, env, installed_invocation(module="git_harness"))
+     HARNESSES["claude"].configure(request)
+     path = work / ".mcp.json"
+     data = json.loads(path.read_text())
+@@ -298,7 +298,9 @@ def test_redirect_refuses_changed_installation_or_preexisting_capture_without_ov
+     assert capture.read_text() == "PRIVATE_KEEP"
+     assert (request.config_directory / ".mcp.json").read_bytes() == before
+     capture.unlink()
+-    data["mcpServers"]["git-harness"]["args"][-1] = "0" * 64
++    alias = output / "different installed Python"
++    alias.symlink_to(data["mcpServers"]["git-harness"]["command"])
++    data["mcpServers"]["git-harness"]["command"] = str(alias)
+     (request.config_directory / ".mcp.json").write_text(json.dumps(data))
+     with pytest.raises(AssertionError, match="verify installed MCP"):
+         channel_capsule._redirect_mcp(request, output)
+diff --git a/works/tests/unit/test_claude_configuration.py b/works/tests/unit/test_claude_configuration.py
+index ff3e9b31..925d7338 100644
+--- a/works/tests/unit/test_claude_configuration.py
++++ b/works/tests/unit/test_claude_configuration.py
+@@ -19,7 +19,10 @@ SID = "10000000-0000-4000-8000-000000000000"
+ 
+ def request(workspace):
+     return ConfigureRequest(
+-        workspace.work, workspace.work, workspace.environment, installed_invocation()
++        workspace.work,
++        workspace.work,
++        workspace.environment,
++        installed_invocation(module="git_harness"),
+     )
+ 
+ 
+@@ -44,7 +47,9 @@ def test_private_owned_hooks_preserve_user_settings_without_mcp(workspace):
+     assert data["disabledMcpjsonServers"] == ["git-harness"]
+     assert data["hooks"]["SessionStart"][0]["hooks"] == [user]
+     for event in ("SessionStart", "SessionEnd"):
+-        assert configuration.MARKER in data["hooks"][event][-1]["hooks"][0]["command"]
++        assert shlex.split(data["hooks"][event][-1]["hooks"][0]["command"])[-1] == (
++            configuration.ENTRY
++        )
+     assert not (workspace.work / ".mcp.json").exists()
+ 
+ 
+@@ -71,7 +76,12 @@ def test_selective_merge_idempotence_and_managed_upgrade(workspace):
+     path = workspace.work / ".claude/settings.json"
+     path.parent.mkdir()
+     user = {"type": "command", "command": "user-owned-command"}
+-    old = {"type": "command", "command": configuration.MARKER + "old-installed-path"}
++    previous = workspace.root / "previous Python"
++    previous.symlink_to(req.executable[0])
++    old = {
++        "type": "command",
++        "command": shlex.join((str(previous), "-I", "-B", "-m", configuration.ENTRY)),
++    }
+     original = {
+         "model": "user-choice",
+         "hooks": {"Other": [1], "SessionStart": [{"matcher": "startup", "hooks": [old, user]}]},
+@@ -164,13 +174,14 @@ def test_channel_configuration_preserves_users_and_upgrades_owned_install(worksp
+     data = json.loads(path.read_text())
+     assert data["other"] == 1 and data["mcpServers"]["keep"] == keep
+     owned = data["mcpServers"]["git-harness"]
+-    owned["command"] = "/old/installed/python"
+-    owned["args"][4:] = ["old-version", "/old/package/__init__.py", "0" * 64]
++    previous = workspace.root / "previous Python"
++    previous.symlink_to(req.executable[0])
++    owned["command"] = str(previous)
+     path.write_text(json.dumps(data))
+     Adapter().configure(req)
+     upgraded = json.loads(path.read_text())["mcpServers"]["git-harness"]
+     assert upgraded["command"] == req.executable[0]
+-    assert upgraded["args"][4:] == list(req.executable[5:])
++    assert upgraded["args"] == ["-I", "-B", "-m", configuration.CHANNEL_ENTRY]
+     before = path.read_bytes(), path.stat().st_mtime_ns
+     Adapter().configure(req)
+     assert (path.read_bytes(), path.stat().st_mtime_ns) == before
+diff --git a/works/tests/unit/test_claude_managed.py b/works/tests/unit/test_claude_managed.py
+index 6d3c8a4e..4651f8b5 100644
+--- a/works/tests/unit/test_claude_managed.py
++++ b/works/tests/unit/test_claude_managed.py
+@@ -100,7 +100,6 @@ def test_managed_exact_input_permission_depends_on_entire_owned_context(owned):
+         "parent",
+         "helper-birth",
+         "entry",
+-        "version",
+         "profile",
+         "selection",
+         "current-label",
+@@ -114,8 +113,6 @@ def test_changed_owner_profile_or_helper_never_grants_submission(owned, monkeypa
+         owned.helper.create_time = lambda: 101
+     elif change == "entry":
+         owned.args[4] = "unverified program"
+-    elif change == "version":
+-        owned.args[5] = "other-version"
+     elif change == "profile":
+         owned.env["CLAUDE_CONFIG_DIR"] = "/other-profile"
+     elif change == "selection":
+@@ -131,6 +128,11 @@ def test_changed_owner_profile_or_helper_never_grants_submission(owned, monkeypa
+     assert not managed.probe(owned.request).safe_terminal
+ 
+ 
++def test_callback_owner_association_does_not_require_the_current_package_version(owned):
++    owned.args[5] = "previous-compatible-version"
++    assert managed.probe(owned.request).safe_terminal
++
++
+ def test_busy_and_unknown_metadata_do_not_capture_or_enter(owned, monkeypatch):
+     monkeypatch.setattr(
+         managed.metadata, "observe", lambda *args: replace(owned.state, status="busy")
+diff --git a/works/tests/unit/test_codex_adapter.py b/works/tests/unit/test_codex_adapter.py
+index de6a8959..295964d8 100644
+--- a/works/tests/unit/test_codex_adapter.py
++++ b/works/tests/unit/test_codex_adapter.py
+@@ -84,7 +84,10 @@ def test_other_platform_does_not_touch_native_executable_or_user_configuration(
+             workspace.work, workspace.environment, (), ProjectionBoundary(0, 0, None), 1
+         ),
+         "configure": ConfigureRequest(
+-            workspace.work, workspace.work, workspace.environment, installed_invocation()
++            workspace.work,
++            workspace.work,
++            workspace.environment,
++            installed_invocation(module="git_harness"),
+         ),
+     }
+     for operation, request in requests.items():
+@@ -188,7 +191,10 @@ def test_ordinary_config_command_merges_user_hooks_and_preserves_trust(candidate
+     assert (
+         configuration.configure(
+             ConfigureRequest(
+-                workspace.work, workspace.work, workspace.environment, installed_invocation()
++                workspace.work,
++                workspace.work,
++                workspace.environment,
++                installed_invocation(module="git_harness"),
+             )
+         )
+         .changes[0]
+diff --git a/works/tests/unit/test_codex_configuration.py b/works/tests/unit/test_codex_configuration.py
+index 6d480125..b7f8920b 100644
+--- a/works/tests/unit/test_codex_configuration.py
++++ b/works/tests/unit/test_codex_configuration.py
+@@ -16,7 +16,10 @@ pytestmark = pytest.mark.unit
+ 
+ def request(workspace):
+     return ConfigureRequest(
+-        workspace.work, workspace.work, workspace.environment, installed_invocation()
++        workspace.work,
++        workspace.work,
++        workspace.environment,
++        installed_invocation(module="git_harness"),
+     )
+ 
+ 
+@@ -115,18 +118,44 @@ def test_real_cold_installed_hook_quoting_and_direct_refusal(workspace, event):
+     assert not (workspace.work / ".harness").exists()
+ 
+ 
+-def test_changed_installed_origin_is_refused_before_hook_dispatch(workspace):
+-    req = request(workspace)
+-    executable = (*req.executable[:7], "0" * 64)
+-    data = json.loads(hook_edit(replace(req, executable=executable)).after)
+-    command = data["hooks"]["SessionEnd"][0]["hooks"][0]["command"]
++@pytest.mark.parametrize("event", [[], {}, None, 0, True, "UnknownEvent"])
++def test_actual_direct_entry_refuses_malformed_event_types_without_traceback_or_state(
++    workspace, event
++):
++    data = json.loads(hook_edit(request(workspace)).after)
++    command = data["hooks"]["SessionStart"][0]["hooks"][0]["command"]
++    before = {
++        p.relative_to(workspace.root): p.read_bytes()
++        for p in workspace.root.rglob("*")
++        if p.is_file()
++    }
+     result = subprocess.run(
+         ["/bin/sh", "-c", command],
+-        input=b'{"hook_event_name":"SessionEnd"}',
++        input=json.dumps({"hook_event_name": event, "secret": "PRIVATE_SYNTHETIC_VALUE"}).encode(),
+         cwd=workspace.work,
+         capture_output=True,
+         env=workspace.environment,
+     )
+-    assert result.returncode == 4
+-    assert b"installation_changed" in result.stderr
+-    assert b"trigger stop refused" not in result.stderr
++    assert result.returncode == 5 and not result.stdout
++    assert b"hook_event_name" in result.stderr and b"registration refused" in result.stderr
++    assert b"Traceback" not in result.stderr and b"PRIVATE_SYNTHETIC_VALUE" not in result.stderr
++    assert {
++        p.relative_to(workspace.root): p.read_bytes()
++        for p in workspace.root.rglob("*")
++        if p.is_file()
++    } == before
++
++
++def test_hook_configuration_is_independent_of_package_version_origin_and_digest(
++    workspace, monkeypatch
++):
++    from git_harness import invocation
++
++    req = request(workspace)
++    before = hook_edit(req).after
++    monkeypatch.setattr(invocation, "__version__", "future-compatible-release")
++    monkeypatch.setattr(invocation, "__file__", "/different/installation/invocation.py")
++    monkeypatch.setattr(
++        invocation.hashlib, "sha256", lambda *args: pytest.fail("callback package fingerprint")
++    )
++    assert hook_edit(request(workspace)).after == before
+diff --git a/works/tests/unit/test_codex_progress.py b/works/tests/unit/test_codex_progress.py
+index b908a4d0..949c05dd 100644
+--- a/works/tests/unit/test_codex_progress.py
++++ b/works/tests/unit/test_codex_progress.py
+@@ -593,10 +593,10 @@ def test_finish_hook_failure_facts_retain_closed_codes_and_markers_without_priva
+         "hook_refused_marker": b"codex hook registration refused" in marker,
+         "hook_native_exit_code": native[0],
+         "hook_native_reason": native[1],
+-        "hook_start_seen": seen[0],
+-        "hook_start_code": codes[0],
+-        "hook_end_seen": seen[1],
+-        "hook_end_code": codes[1],
++        "hook_start_seen": None,
++        "hook_start_code": None,
++        "hook_end_seen": None,
++        "hook_end_code": None,
+     }
+     assert report["failure_observation"] == expected
+     report.update(result="failed", error="AssertionError('PRIVATE_EXCEPTION')")
+@@ -994,173 +994,13 @@ def test_actual_finish_drains_only_ready_postexit_detail_before_unchanged_assert
+     assert selects[:2] == [0.02, 0.02] and all(value == 0 for value in selects[2:])
+     assert (detail in view.transcript) is (ending != "not-ready")
+     assert len(reads) == (2 if ending == "not-ready" else 4)
+-    assert report["failure_observation"]["hook_start_code"] == 0
+-    assert report["failure_observation"]["hook_end_code"] == 0
++    assert report["failure_observation"]["hook_start_code"] is None
++    assert report["failure_observation"]["hook_end_code"] is None
+     facts = record_failure(tmp_path / "case", "codex", {"controller": report})
+     assert facts["hook_error"].startswith("Native hook feedback (runtime):")
+     assert ("hook timed out after 3s" in facts["hook_error"]) is (ending != "not-ready")
+ 
+ 
+-@pytest.fixture
+-def generated_codex_observer():
+-    import ast
+-
+-    source = Path(__file__).resolve().parents[1] / "native/codex/capsule.py"
+-    assignment = next(
+-        node
+-        for node in ast.walk(ast.parse(source.read_text()))
+-        if isinstance(node, ast.Assign)
+-        and any(isinstance(target, ast.Name) and target.id == "observer" for target in node.targets)
+-    )
+-    code = compile(ast.Expression(assignment.value), str(source), "eval")
+-    return lambda event: eval(code, {"event": event})
+-
+-
+-@pytest.mark.parametrize(
+-    "fault,main_code",
+-    [
+-        ("open", 0),
+-        ("lock", 0),
+-        ("load", 0),
+-        ("seek", 0),
+-        ("dump", 0),
+-        ("truncate", 0),
+-        ("close", 0),
+-        ("open", 5),
+-        ("none", 5),
+-        ("main", 0),
+-    ],
+-)
+-def test_generated_observer_failure_preserves_main_outcome_and_missing_facts_fail(
+-    tmp_path, monkeypatch, generated_codex_observer, fault, main_code
+-):
+-    import ast
+-    import fcntl
+-
+-    monkeypatch.setenv("GIT_HARNESS_NATIVE_EVIDENCE", str(tmp_path))
+-    path = tmp_path / "executed-hooks.json"
+-    path.write_text("PRIVATE_INVALID_JSON" if fault == "load" else '{"completed_hook_events":{}}')
+-    opened, calls = [], []
+-    original_error = ValueError("PRIVATE_MAIN_ERROR")
+-
+-    class Stream:
+-        def __init__(self):
+-            self.file = path.open("r+", encoding="utf-8")
+-
+-        def __enter__(self):
+-            return self
+-
+-        def __exit__(self, *args):
+-            self.file.close()
+-            if fault == "close":
+-                raise OSError("PRIVATE_CLOSE")
+-
+-        def __getattr__(self, name):
+-            return getattr(self.file, name)
+-
+-        def seek(self, *args):
+-            if fault == "seek":
+-                raise OSError("PRIVATE_SEEK")
+-            return self.file.seek(*args)
+-
+-        def write(self, text):
+-            if fault == "dump":
+-                raise OSError("PRIVATE_DUMP")
+-            return self.file.write(text)
+-
+-        def truncate(self):
+-            if fault == "truncate":
+-                raise OSError("PRIVATE_TRUNCATE")
+-            return self.file.truncate()
+-
+-    class Evidence:
+-        def __truediv__(self, name):
+-            assert name == "executed-hooks.json"
+-            return self
+-
+-        def open(self, *args, **kwargs):
+-            opened.append(True)
+-            if fault == "open":
+-                raise OSError("PRIVATE_OPEN")
+-            return Stream()
+-
+-    if fault == "lock":
+-
+-        def broken(*args):
+-            raise OSError("PRIVATE_LOCK")
+-
+-        monkeypatch.setattr(fcntl, "flock", broken)
+-
+-    def main():
+-        calls.append(True)
+-        if fault == "main":
+-            raise original_error
+-        return main_code
+-
+-    scope = {"main": main, "Path": lambda value: Evidence(), "json": json}
+-    if fault == "main":
+-        with pytest.raises(ValueError) as error:
+-            exec(generated_codex_observer("SessionStart"), scope)
+-        assert error.value is original_error and not opened
+-    else:
+-        with pytest.raises(SystemExit) as error:
+-            exec(generated_codex_observer("SessionStart"), scope)
+-        assert error.value.code == main_code and opened == [True]
+-    assert calls == [True]
+-    if fault in {"open", "lock", "seek", "dump", "main"}:
+-        controller = Path(__file__).resolve().parents[1] / "native/codex/controller.py"
+-        predicate = next(
+-            node
+-            for node in ast.walk(ast.parse(controller.read_text()))
+-            if isinstance(node, ast.Assert)
+-            and ast.unparse(node.test)
+-            == "hooks.get('completed_hook_events', {}).get('SessionStart') == 0"
+-        )
+-        with pytest.raises(AssertionError):
+-            exec(
+-                compile(ast.Module(body=[predicate], type_ignores=[]), str(controller), "exec"),
+-                {"hooks": json.loads(path.read_text())},
+-            )
+-    elif fault == "load":
+-        with pytest.raises(ValueError):
+-            json.loads(path.read_text())
+-
+-
+-def test_generated_observer_retains_actual_both_zero_and_sticky_failure(
+-    tmp_path, monkeypatch, generated_codex_observer
+-):
+-    import ast
+-
+-    monkeypatch.setenv("GIT_HARNESS_NATIVE_EVIDENCE", str(tmp_path))
+-    path = tmp_path / "executed-hooks.json"
+-    path.write_text('{"completed_hook_events":{}}')
+-    for event in ("SessionStart", "SessionEnd"):
+-        with pytest.raises(SystemExit) as error:
+-            exec(generated_codex_observer(event), {"main": lambda: 0, "Path": Path, "json": json})
+-        assert error.value.code == 0
+-    source = Path(__file__).resolve().parents[1] / "native/codex/capsule.py"
+-    predicate = next(
+-        node
+-        for node in ast.walk(ast.parse(source.read_text()))
+-        if isinstance(node, ast.Assert)
+-        and ast.unparse(node.test)
+-        == "observed.get('completed_hook_events') == {'SessionStart': 0, 'SessionEnd': 0}"
+-    )
+-    code = compile(ast.Module(body=[predicate], type_ignores=[]), str(source), "exec")
+-    observed = json.loads(path.read_text())
+-    exec(code, {"observed": observed})
+-    observed["completed_hook_events"]["SessionStart"] = 5
+-    path.write_text(json.dumps(observed))
+-    with pytest.raises(SystemExit) as error:
+-        exec(
+-            generated_codex_observer("SessionStart"),
+-            {"main": lambda: 0, "Path": Path, "json": json},
+-        )
+-    assert error.value.code == 0
+-    with pytest.raises(AssertionError):
+-        exec(code, {"observed": json.loads(path.read_text())})
+-
+-
+ @pytest.mark.parametrize("premature", [0, 5])
+ def test_old_quit_text_or_premature_exit_cannot_trigger_enter_without_fresh_echo(
+     tmp_path, premature
+diff --git a/works/tests/unit/test_codex_registration.py b/works/tests/unit/test_codex_registration.py
+index 61efce20..f59f9551 100644
+--- a/works/tests/unit/test_codex_registration.py
++++ b/works/tests/unit/test_codex_registration.py
+@@ -664,6 +664,55 @@ def test_owned_callbacks_acknowledge_without_reading_or_changing_current_state(
+     assert capsys.readouterr() == ("", "")
+ 
+ 
++@pytest.mark.parametrize(
++    "form",
++    [
++        "start",
++        "end-minimal",
++        "start-extra",
++        "end-extra",
++        "missing-session",
++        "missing-cwd",
++        "missing-event",
++    ],
++)
++def test_supported_hook_forms_survive_optional_evolution_without_borrowing_authority(
++    owned_hook, workspace, monkeypatch, capsys, form
++):
++    import io
++
++    payload = {
++        "hook_event_name": "SessionStart",
++        "session_id": "10000000-0000-4000-8000-000000000001",
++        "cwd": str(workspace.work),
++    }
++    if form.startswith("end"):
++        payload = {"hook_event_name": "SessionEnd"}
++    if form.endswith("extra"):
++        payload["futureField"] = "PRIVATE_NATIVE_VALUE"
++    missing = {
++        "missing-session": "session_id",
++        "missing-cwd": "cwd",
++        "missing-event": "hook_event_name",
++    }.get(form)
++    if missing:
++        del payload[missing]
++    owned_hook.target.write_bytes(b"original owner state")
++    monkeypatch.setattr(
++        bridge.sys, "stdin", io.TextIOWrapper(io.BytesIO(json.dumps(payload).encode()))
++    )
++    assert bridge.main() == (5 if missing else 0)
++    assert owned_hook.target.read_bytes() == b"original owner state"
++    captured = capsys.readouterr()
++    assert not captured.out and "PRIVATE_NATIVE_VALUE" not in captured.err
++    if missing:
++        assert missing in captured.err
++    elif form.endswith("extra"):
++        assert "futureField" in captured.err and "lifecycle hook" in captured.err
++    else:
++        assert not captured.err
++
++
+ @pytest.mark.parametrize(
+     "change", ["native-argv", "helper-dispatch", "helper-target", "home", "birth", "payload-cwd"]
+ )
+diff --git a/works/tests/unit/test_cycle_controller.py b/works/tests/unit/test_cycle_controller.py
+index de4e7bd0..57482a12 100644
+--- a/works/tests/unit/test_cycle_controller.py
++++ b/works/tests/unit/test_cycle_controller.py
+@@ -1,6 +1,7 @@
+ """Control startup/consent/fixture boundaries without invoking Native programs."""
+ 
+ import os
++import shlex
+ import subprocess
+ from types import SimpleNamespace
+ 
+@@ -302,14 +303,19 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
+     assert workspace.work.relative_to(workspace.root).as_posix() == "work/agents/developer/1"
+     import json
+ 
+-    from git_harness.harnesses.claude.configuration import MARKER
++    from git_harness.harnesses.claude.configuration import ENTRY
+ 
+     assert configured == [name for name in HARNESSES if name != "claude"]
+     assert not (workspace.work / ".mcp.json").exists()
+     assert not (workspace.work / ".mcp.json").is_symlink()
+     hooks = json.loads((workspace.work / ".claude/settings.json").read_text())["hooks"]
+     for event in ("SessionStart", "SessionEnd"):
+-        assert MARKER in hooks[event][-1]["hooks"][0]["command"]
++        assert shlex.split(hooks[event][-1]["hooks"][0]["command"])[-4:] == [
++            "-I",
++            "-B",
++            "-m",
++            ENTRY,
++        ]
+     native_config = json.loads((workspace.work / "opencode.json").read_text())
+     assert native_config["warming"] is False
+     assert native_config["providers"]["fixture"]["settings"] == {
+@@ -811,7 +817,7 @@ def test_startup_observation_retains_only_bounded_public_menu_region():
+ def test_startup_observation_launches_only_claude_without_cycle_user_input(tmp_path, monkeypatch):
+     import json
+ 
+-    from git_harness.harnesses.claude.configuration import CHANNEL_MARKER, MARKER
++    from git_harness.harnesses.claude.configuration import CHANNEL_ENTRY, ENTRY
+     from tests.native import cycle_controller as controller
+ 
+     monkeypatch.setattr(subprocess, "Popen", lambda *a, **k: pytest.fail("Native process"))
+@@ -827,10 +833,15 @@ def test_startup_observation_launches_only_claude_without_cycle_user_input(tmp_p
+     def launch(argv, environment, cwd):
+         # Full real configuration must be present before the diagnostic's TUI.
+         mcp = json.loads((cwd / ".mcp.json").read_text())["mcpServers"]["git-harness"]
+-        assert CHANNEL_MARKER in mcp["args"][3]
++        assert mcp["args"] == ["-I", "-B", "-m", CHANNEL_ENTRY]
+         hooks = json.loads((cwd / ".claude/settings.json").read_text())["hooks"]
+         for event in ("SessionStart", "SessionEnd"):
+-            assert MARKER in hooks[event][-1]["hooks"][0]["command"]
++            assert shlex.split(hooks[event][-1]["hooks"][0]["command"])[-4:] == [
++                "-I",
++                "-B",
++                "-m",
++                ENTRY,
++            ]
+         observed.append(argv)
+         raise BeforeNative
+ 
+diff --git a/works/tests/unit/test_invocation.py b/works/tests/unit/test_invocation.py
+index 54521580..dd8f90bf 100644
+--- a/works/tests/unit/test_invocation.py
++++ b/works/tests/unit/test_invocation.py
+@@ -1,6 +1,10 @@
+-"""Guarded hooks bind installed code/version without loading cwd/PYTHONPATH code."""
++"""Stable direct callbacks and separately guarded private owned invocations."""
+ 
++import json
+ import os
++import re
++import shlex
++import shutil
+ import subprocess
+ import sys
+ import venv
+@@ -12,6 +16,231 @@ from git_harness import __version__
+ from git_harness.errors import GitHarnessError
+ from git_harness.invocation import installed_invocation, verify_invocation
+ 
++
++@pytest.mark.parametrize("harness", ["codex", "claude", "opencode", "pi", "antigravity"])
++def test_generated_callback_runs_after_same_location_package_upgrade(workspace, harness):
++    """Real direct entry, copied installation, unchanged command across an upgrade."""
++    import psutil
++
++    import git_harness
++    from git_harness.harnesses import HARNESSES
++    from git_harness.harnesses.base import ConfigureRequest
++
++    install = workspace.root / "installed callback with spaces"
++    venv.EnvBuilder(with_pip=False, symlinks=os.name != "nt").create(install)
++    python = install / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
++    site = next(install.glob("lib/python*/site-packages"))
++    package = site / "git_harness"
++    shutil.copytree(
++        Path(git_harness.__file__).parent, package, ignore=shutil.ignore_patterns("__pycache__")
++    )
++    # Reuse the already installed dependency; no package download or owner install.
++    (site / "dependencies.pth").write_text(str(Path(psutil.__file__).parent.parent) + "\n")
++    metadata = site / "git_harness-compat.dist-info"
++    metadata.mkdir()
++    (metadata / "METADATA").write_text("Name: git-harness\nVersion: 1.0.3\n")
++    executable = (str(python), "-I", "-B", "-m", "git_harness")
++    request = ConfigureRequest(workspace.work, workspace.work, workspace.environment, executable)
++    HARNESSES[harness].configure(request)
++    payload = b"{}"
++    expected = {"codex": 5, "claude": 0, "opencode": 0, "pi": 1, "antigravity": 0}[harness]
++    if harness in {"codex", "claude"}:
++        path = workspace.work / (
++            ".codex/hooks.json" if harness == "codex" else ".claude/settings.json"
++        )
++        command = json.loads(path.read_text())["hooks"]["SessionStart"][-1]["hooks"][0]["command"]
++        argv = shlex.split(command)[1:]  # Native shell's exec preserves this same argv.
++        if harness == "claude":
++            payload = json.dumps(
++                {
++                    "hook_event_name": "SessionStart",
++                    "session_id": "10000000-0000-4000-8000-000000000000",
++                    "cwd": str(workspace.work),
++                }
++            ).encode()
++    elif harness == "antigravity":
++        path = workspace.work / ".agents/git-harness-antigravity-settings.json"
++        argv = shlex.split(json.loads(path.read_text())["statusLine"]["command"])[1:]
++    else:
++        path = workspace.work / (
++            ".pi/extensions/git-harness.ts"
++            if harness == "pi"
++            else ".opencode/plugins/git-harness/tui.ts"
++        )
++        name = "helper" if harness == "pi" else "prepare"
++        match = re.search(r"const " + name + r": [^=]+ = (\[[^\n]+\])", path.read_text())
++        assert match
++        argv = json.loads(match[1]) + (["prepare"] if harness == "pi" else [])
++    assert argv[:4] == [str(python), "-I", "-B", "-m"]
++    assert "-c" not in argv and all("\n" not in arg for arg in argv)
++    frozen = path.read_bytes()
++    before = []
++    for upgraded in (False, True):
++        if upgraded:
++            version = package / "__init__.py"
++            value = re.sub(
++                r'__version__\s*=\s*"[^"]+"',
++                '__version__ = "future-compatible-release"',
++                version.read_text(),
++            )
++            version.write_text(value)
++            (package / "invocation.py").write_text(
++                (package / "invocation.py").read_text() + "\n# compatible installation update\n"
++            )
++            (metadata / "METADATA").write_text(
++                "Name: git-harness\nVersion: future-compatible-release\n"
++            )
++        audit = subprocess.run(
++            [
++                str(python),
++                "-I",
++                "-B",
++                "-c",
++                "import git_harness; print(git_harness.__file__); print(git_harness.__version__)",
++            ],
++            capture_output=True,
++            text=True,
++            env=workspace.environment,
++            cwd=workspace.work,
++        )
++        assert audit.returncode == 0 and not audit.stderr
++        assert Path(audit.stdout.splitlines()[0]).resolve() == package / "__init__.py"
++        assert ("future-compatible-release" in audit.stdout) is upgraded
++        result = subprocess.run(
++            argv, input=payload, cwd=workspace.work, env=workspace.environment, capture_output=True
++        )
++        assert result.returncode == expected, result.stderr
++        assert b"installation_changed" not in result.stderr and b"Traceback" not in result.stderr
++        before.append((result.returncode, result.stdout))
++        assert path.read_bytes() == frozen
++    assert before[0] == before[1]
++    # Codex/Pi exercise real essential-data refusal; their positive Native context
++    # remains independently required. The other entries perform their supported
++    # no-registration/start/prepare/delegation operation without Native execution.
++    assert not (workspace.work / ".harness/agent.json").exists()
++
++
++@pytest.mark.parametrize(
++    "case", ["codex", "claude", "claude-mcp", "antigravity-stop", "antigravity-status"]
++)
++@pytest.mark.parametrize("program", ["echo", "custom"])
++def test_selective_config_does_not_adopt_unrelated_executable_with_module_arguments(
++    workspace, monkeypatch, case, program
++):
++    from git_harness.harnesses import HARNESSES
++    from git_harness.harnesses.base import ConfigureRequest
++
++    executable = (
++        "/bin/echo"
++        if program == "echo"
++        else str(workspace.executable("python", "raise AssertionError('must not execute')"))
++    )
++    harness = case.split("-")[0]
++    module = {
++        "codex": "git_harness.harnesses.codex.registration",
++        "claude": "git_harness.harnesses.claude.hooks",
++        "claude-mcp": "git_harness.harnesses.claude.channel_server",
++        "antigravity-stop": "git_harness.harnesses.antigravity.registration",
++        "antigravity-status": "git_harness.harnesses.antigravity.registration",
++    }[case]
++    args = ["-I", "-B", "-m", module]
++    if case == "antigravity-stop":
++        args += ["--completed-turn"]
++    elif case == "antigravity-status":
++        args += ["--delegate", "fixture-original"]
++    command = shlex.join([executable, *args])
++    entry = {"type": "command", "command": command, "timeout": 3}
++    if case == "claude-mcp":
++        file = workspace.work / ".mcp.json"
++        original = {
++            "mcpServers": {"git-harness": {"type": "stdio", "command": executable, "args": args}},
++            "unrelated": "keep",
++        }
++    elif case == "antigravity-stop":
++        file = workspace.work / ".agents/hooks.json"
++        original = {"git-harness": {"Stop": [entry]}, "unrelated": "keep"}
++    elif case == "antigravity-status":
++        file = workspace.work / ".agents/git-harness-antigravity-settings.json"
++        original = {
++            "statusLine": {
++                "type": "command",
++                "command": command,
++                "enabled": True,
++                "keep": "literal",
++            },
++            "unrelated": "keep",
++        }
++    else:
++        file = workspace.work / (
++            ".codex/hooks.json" if harness == "codex" else ".claude/settings.json"
++        )
++        original = {
++            "hooks": {"SessionStart": [{"matcher": "keep", "hooks": [entry]}]},
++            "unrelated": "keep",
++        }
++    file.parent.mkdir(parents=True, exist_ok=True)
++    file.write_text(json.dumps(original))
++    before = tree(workspace.work)
++    monkeypatch.setattr(
++        subprocess, "Popen", lambda *args, **kwargs: pytest.fail("candidate execution")
++    )
++    request = ConfigureRequest(
++        workspace.work,
++        workspace.work,
++        workspace.environment,
++        installed_invocation(module="git_harness"),
++    )
++    if case == "claude-mcp":
++        with pytest.raises(GitHarnessError, match="user-owned"):
++            HARNESSES[harness].configure(request)
++        assert tree(workspace.work) == before
++        return
++    HARNESSES[harness].configure(request)
++    result = json.loads(file.read_text())
++    assert result["unrelated"] == "keep"
++    if case == "antigravity-status":
++        status = result["statusLine"]
++        assert shlex.split(status["command"])[-2:] == ["--delegate", command]
++        assert status["keep"] == "literal" and status["enabled"] is True
++    elif case == "antigravity-stop":
++        assert result["git-harness"]["Stop"][0] == entry
++        assert len(result["git-harness"]["Stop"]) == 2
++    else:
++        assert result["hooks"]["SessionStart"][0] == original["hooks"]["SessionStart"][0]
++        assert len(result["hooks"]["SessionStart"]) == 2
++    after = tree(workspace.work)
++    HARNESSES[harness].configure(request)
++    assert tree(workspace.work) == after
++
++
++@pytest.mark.parametrize("harness", ["codex", "claude", "antigravity"])
++def test_legitimate_interpreter_alias_can_be_reconfigured_without_duplicate_callbacks(
++    workspace, harness
++):
++    from dataclasses import replace
++
++    from git_harness.harnesses import HARNESSES
++    from git_harness.harnesses.base import ConfigureRequest
++
++    alias = workspace.root / "old installed location" / "python"
++    alias.parent.mkdir()
++    alias.symlink_to(sys.executable)
++    current = installed_invocation(module="git_harness")
++    request = ConfigureRequest(
++        workspace.work, workspace.work, workspace.environment, (str(alias), *current[1:])
++    )
++    HARNESSES[harness].configure(request)
++    assert any(
++        str(alias).encode() in value[2] for value in tree(workspace.work).values() if not value[0]
++    )
++    request = replace(request, executable=current)
++    HARNESSES[harness].configure(request)
++    after = tree(workspace.work)
++    assert all(str(alias).encode() not in value[2] for value in after.values() if not value[0])
++    HARNESSES[harness].configure(request)
++    assert tree(workspace.work) == after
++
++
+ pytestmark = pytest.mark.unit
+ 
+ 
+diff --git a/works/tests/unit/test_opencode_configuration.py b/works/tests/unit/test_opencode_configuration.py
+index 63ecc925..5a1e0407 100644
+--- a/works/tests/unit/test_opencode_configuration.py
++++ b/works/tests/unit/test_opencode_configuration.py
+@@ -24,7 +24,11 @@ def snapshot(directory):
+ def test_project_resources_dry_run_repeat_preserve_and_conflict(workspace):
+     adapter = Adapter()
+     request = ConfigureRequest(
+-        workspace.work, workspace.work, workspace.environment, installed_invocation(), True
++        workspace.work,
++        workspace.work,
++        workspace.environment,
++        installed_invocation(module="git_harness"),
++        True,
+     )
+     result = adapter.configure(request)
+     assert len(result.changes) == 2 and all(change.action == "create" for change in result.changes)
+@@ -50,7 +54,7 @@ def test_project_resources_dry_run_repeat_preserve_and_conflict(workspace):
+ 
+ 
+ def test_native_startup_resolver_uses_own_environment_and_creates_nothing(workspace):
+-    invocation = installed_invocation()
++    invocation = installed_invocation(module="git_harness")
+     command = helper_invocation(invocation, "prepare")
+     environment = {
+         **workspace.environment,
+diff --git a/works/tests/unit/test_opencode_launch.py b/works/tests/unit/test_opencode_launch.py
+index dd014163..2c73b417 100644
+--- a/works/tests/unit/test_opencode_launch.py
++++ b/works/tests/unit/test_opencode_launch.py
+@@ -29,7 +29,7 @@ def test_exact_file_handoff_without_completion_or_parent_mutation(workspace, nam
+     assert prepared.argv == ("opencode",) and prepared.cwd == workspace.work
+     assert prepared.environment[REGISTRATION] == str(selected)
+     completed = subprocess.run(
+-        helper_invocation(installed_invocation(), "prepare"),
++        helper_invocation(installed_invocation(module="git_harness"), "prepare"),
+         cwd=workspace.work,
+         env=prepared.environment,
+         capture_output=True,
+@@ -48,7 +48,7 @@ def test_exact_file_handoff_without_completion_or_parent_mutation(workspace, nam
+ def test_invalid_selection_does_not_fall_back_to_native_defaults(workspace, value):
+     environment = {**workspace.environment, REGISTRATION: value}
+     completed = subprocess.run(
+-        helper_invocation(installed_invocation(), "prepare"),
++        helper_invocation(installed_invocation(module="git_harness"), "prepare"),
+         cwd=workspace.work,
+         env=environment,
+         capture_output=True,
+diff --git a/works/tests/unit/test_opencode_registration.py b/works/tests/unit/test_opencode_registration.py
+index f390886f..8eaeef0c 100644
+--- a/works/tests/unit/test_opencode_registration.py
++++ b/works/tests/unit/test_opencode_registration.py
+@@ -223,7 +223,7 @@ def test_helper_parent_context_and_malformed_operation_fail_before_commit(bridge
+     )
+     channel.operation = "unsupported"
+     monkeypatch.setattr(service, "Pipe", lambda: channel)
+-    assert service.main() == 1 and channel.output[-1]["operation"] == "error"
++    assert service.main([]) == 1 and channel.output[-1]["operation"] == "error"
+     assert not service.Path(channel.context["target"]).exists()
+ 
+ 
+diff --git a/works/tests/unit/test_pi_configuration.py b/works/tests/unit/test_pi_configuration.py
+index 36f59a1d..b3b37f33 100644
+--- a/works/tests/unit/test_pi_configuration.py
++++ b/works/tests/unit/test_pi_configuration.py
+@@ -15,7 +15,10 @@ pytestmark = pytest.mark.unit
+ @pytest.fixture
+ def configuration_request(workspace):
+     return ConfigureRequest(
+-        workspace.work, workspace.work, workspace.environment, installed_invocation()
++        workspace.work,
++        workspace.work,
++        workspace.environment,
++        installed_invocation(module="git_harness"),
+     )
+ 
+ 
+diff --git a/works/tests/unit/test_pi_launch.py b/works/tests/unit/test_pi_launch.py
+index b0ecd9d0..116fb361 100644
+--- a/works/tests/unit/test_pi_launch.py
++++ b/works/tests/unit/test_pi_launch.py
+@@ -23,7 +23,7 @@ def candidate(workspace, monkeypatch):
+             workspace.work,
+             workspace.work,
+             workspace.environment,
+-            installed_invocation(),
++            installed_invocation(module="git_harness"),
+         )
+     )
+     node = workspace.executable("node", "raise RuntimeError('must not execute')")
+@@ -57,6 +57,19 @@ def test_direct_launch_preserves_exact_custom_file_and_caller_environment(candid
+     assert other.environment[native.REGISTRATION] != plan.environment[native.REGISTRATION]
+ 
+ 
++def test_launch_keeps_old_direct_resource_after_an_installed_template_update(
++    candidate, monkeypatch
++):
++    request, _, _, _ = candidate
++    extension = request.launch_directory / ".pi/extensions/git-harness.ts"
++    before = extension.read_bytes()
++    monkeypatch.setattr(
++        configuration, "render", lambda executable: configuration.SIGNATURE + b"new template\n"
++    )
++    assert launch.extension_for(request.launch_directory) == extension
++    assert extension.read_bytes() == before
++
++
+ @pytest.mark.parametrize("relative", ["agents/developer/1", "agents/reviewer/2"])
+ def test_nested_launch_uses_actual_cwd_and_explicit_root_extension(candidate, relative):
+     request, _, _, _ = candidate
+diff --git a/works/tests/unit/test_pi_native.py b/works/tests/unit/test_pi_native.py
+index 6869a5de..9a91f6f9 100644
+--- a/works/tests/unit/test_pi_native.py
++++ b/works/tests/unit/test_pi_native.py
+@@ -41,7 +41,7 @@ def parent(request, workspace, monkeypatch):
+     executable.write_bytes(b"synthetic Node, not executed")
+     extension = workspace.work / ".pi/extensions/git-harness.ts"
+     extension.parent.mkdir(parents=True)
+-    extension.write_bytes(configuration.render(installed_invocation()))
++    extension.write_bytes(configuration.render(installed_invocation(module="git_harness")))
+     profile = Path(workspace.environment["HOME"]) / ".pi/agent"
+     context = {
+         "client_version": "0.80.6",
+@@ -121,6 +121,18 @@ def test_missing_package_release_warns_without_rejecting_actual_entry(parent, ca
+     assert not captured.out and "Pi discover" in captured.err and "package.version" in captured.err
+ 
+ 
++def test_callback_keeps_old_direct_resource_when_the_installed_template_changes(
++    parent, monkeypatch
++):
++    context, extension, _, _, _ = parent
++    before = extension.read_bytes()
++    monkeypatch.setattr(
++        configuration, "render", lambda executable: configuration.SIGNATURE + b"new template\n"
++    )
++    identity, _ = native.verify(context, str(extension))
++    assert identity.pid == context["pid"] and extension.read_bytes() == before
++
++
+ @pytest.mark.parametrize("change", ["extension", "package"])
+ def test_wrong_package_or_installed_resource_is_refused(parent, change):
+     _, extension, _, _, entry = parent

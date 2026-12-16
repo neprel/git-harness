@@ -1,0 +1,73 @@
+[
+  {
+    "argv": [
+      "uv",
+      "build"
+    ],
+    "exit": 0,
+    "log": "candidate-build.log"
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src/git_harness/__init__.py"
+    ],
+    "exit": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "format",
+      "--check",
+      "src/git_harness/__init__.py"
+    ],
+    "exit": 0,
+    "stdout": "1 file already formatted\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/verify_distribution.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "pytest",
+      "tests/unit/test_invocation.py",
+      "tests/unit/test_foundation.py",
+      "tests/integration/test_config_command.py",
+      "tests/integration/test_interfaces.py",
+      "--no-cov",
+      "-q",
+      "--junitxml=../probes/TASK-052-simple-compatible-hooks/candidate-focused.xml"
+    ],
+    "exit": 0
+  }
+]

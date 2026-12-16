@@ -1,0 +1,91 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/Users/neprel/.local/bin/uv",
+        "--no-config",
+        "venv",
+        "--python",
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-task052-installed-0n_h4ys1/wheel"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using CPython 3.13.0 interpreter at: /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python\nCreating virtual environment at: /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-task052-installed-0n_h4ys1/wheel\n"
+    },
+    {
+      "argv": [
+        "/Users/neprel/.local/bin/uv",
+        "--no-config",
+        "pip",
+        "install",
+        "--python",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-task052-installed-0n_h4ys1/wheel/bin/python",
+        "--no-deps",
+        "/Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-1.0.4-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using Python 3.13.0 environment at: /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-task052-installed-0n_h4ys1/wheel\nResolved 1 package in 0.54ms\nInstalled 1 package in 3ms\n + git-harness==1.0.4 (from file:///Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-1.0.4-py3-none-any.whl)\n"
+    },
+    {
+      "argv": [
+        "/Users/neprel/.local/bin/uv",
+        "--no-config",
+        "venv",
+        "--python",
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-task052-installed-0n_h4ys1/sdist"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using CPython 3.13.0 interpreter at: /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python\nCreating virtual environment at: /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-task052-installed-0n_h4ys1/sdist\n"
+    },
+    {
+      "argv": [
+        "/Users/neprel/.local/bin/uv",
+        "--no-config",
+        "pip",
+        "install",
+        "--python",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-task052-installed-0n_h4ys1/sdist/bin/python",
+        "--no-deps",
+        "/Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-1.0.4.tar.gz"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using Python 3.13.0 environment at: /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-task052-installed-0n_h4ys1/sdist\nResolved 1 package in 0.50ms\nInstalled 1 package in 3ms\n + git-harness==1.0.4 (from file:///Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-1.0.4.tar.gz)\n"
+    }
+  ],
+  "installed_probe_program": "import hashlib,json,sys\nfrom pathlib import Path\nfrom importlib import metadata\nimport git_harness\nroot=Path(git_harness.__file__).parent\nactual={\"git_harness/\"+str(f.relative_to(root)):hashlib.sha256(f.read_bytes()).hexdigest() for f in root.rglob(\"*\") if f.is_file() and \"__pycache__\" not in f.parts and f.suffix!=\".pyc\"}\nexpected=json.load(sys.stdin)\nassert actual==expected\nassert \"site-packages\" in str(root)\nassert git_harness.__version__==metadata.version(\"git-harness\")==\"1.0.4\"\nentries=[(e.name,e.value) for e in metadata.distribution(\"git-harness\").entry_points if e.group==\"console_scripts\"]\nassert entries==[(\"git-harness\",\"git_harness.cli:main\")]\nprint(json.dumps({\"installed_runtime_files\":len(actual),\"runtime_exact\":True,\"version\":\"1.0.4\",\"entrypoints\":entries,\"origin_site_packages\":True}))\n",
+  "rows": [
+    {
+      "artifact": "dist/git_harness-1.0.4-py3-none-any.whl",
+      "installed_runtime_files": 112,
+      "runtime_exact": true,
+      "version": "1.0.4",
+      "entrypoints": [
+        [
+          "git-harness",
+          "git_harness.cli:main"
+        ]
+      ],
+      "origin_site_packages": true
+    },
+    {
+      "artifact": "dist/git_harness-1.0.4.tar.gz",
+      "installed_runtime_files": 112,
+      "runtime_exact": true,
+      "version": "1.0.4",
+      "entrypoints": [
+        [
+          "git-harness",
+          "git_harness.cli:main"
+        ]
+      ],
+      "origin_site_packages": true
+    }
+  ],
+  "temporary_roots_removed": true,
+  "no_owner_install": true
+}

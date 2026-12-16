@@ -1,0 +1,23 @@
+{
+  "prior_rejected_manifest": "3bb33d0e3bb6c5dc5980b4db9cff3bf8b94f25f2b93884e60c28f9fcfa5bc40c",
+  "correction_manifest": "fc3dfab8290b4960e3894bb2644e3d4b0e1509d4bd23a78cdc31c3f94a5fa495",
+  "correction_paths": [
+    "works/src/git_harness/harnesses/antigravity/configuration.py",
+    "works/src/git_harness/harnesses/claude/configuration.py",
+    "works/src/git_harness/harnesses/codex/configuration.py",
+    "works/src/git_harness/harnesses/codex/registration.py",
+    "works/src/git_harness/invocation.py",
+    "works/tests/unit/test_claude_channel_failure_capture.py",
+    "works/tests/unit/test_claude_configuration.py",
+    "works/tests/unit/test_codex_configuration.py",
+    "works/tests/unit/test_invocation.py"
+  ],
+  "runtime_structural_parser_without_config_context_does_not_call_executable_filter": true,
+  "antigravity_runtime_bytes_unchanged_from_rejected_freeze": true,
+  "all9_Native_fixture_files_unchanged_from_rejected_freeze": true,
+  "all10_callback_builder_arrays_match_preserved_full_emission": true,
+  "samefile_only_for_explicit_config_interpreter_context": true,
+  "no_candidate_execution_package_origin_version_hash_or_registry": true,
+  "private_launch_and_CodeX_authority_proofs_preserved": true,
+  "new_individual_Native_exit_receipts": false
+}

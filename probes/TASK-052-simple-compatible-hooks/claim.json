@@ -1,0 +1,12 @@
+{
+  "task": "TASK-052",
+  "worker": "developer/1",
+  "head": "27436c12bf8f553770f0f3ed2b4f319d150f643a",
+  "approved_revision": "27436c12bf8f553770f0f3ed2b4f319d150f643a",
+  "new_path": "tasks/work/developer/1/TASK-052-simple-compatible-hooks.md",
+  "atomic_no_overwrite": "renamex_np RENAME_EXCL",
+  "old_absent": true,
+  "single_id": true,
+  "links_verified": 2,
+  "task_sha256": "3ee2703b8ffdb3044d54b7cbb9cc64eec5d7dc5404356e816e2fae9c65fc0b5d"
+}

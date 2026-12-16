@@ -1,0 +1,18 @@
+{
+  "actor": "reviewer/1",
+  "verdict": "ACCEPT",
+  "from": "tasks/review/reviewer/1/TASK-051-codex-owned-startup-diagnostics.md",
+  "to": "tasks/done/developer/TASK-051-codex-owned-startup-diagnostics.md",
+  "method": "Darwin renamex_np RENAME_EXCL=0x4; local SDK sys/stdio.h verified",
+  "same_filesystem": true,
+  "inode_preserved": true,
+  "unique_task": true,
+  "all_AC_checked": 4,
+  "points_preserved": 3,
+  "worker": "developer/1",
+  "reviewer": "reviewer/1",
+  "links_verified": 10,
+  "before_sha256": "8bdc92053f6215faaeba1339d2d6ce3959cda310bfc5e86ec7210432a1c927d6",
+  "after_sha256": "219df6c570a96e4baeef11a6dc0e928801bdaa0753f24c2024b4f227c4d3f6d7",
+  "manager_alone_closes": true
+}

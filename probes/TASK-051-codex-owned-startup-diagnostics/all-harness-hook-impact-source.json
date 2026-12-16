@@ -1,0 +1,33 @@
+{
+  "scope": "Source-impact inventory only; no implementation grant; TASK052 not claimed/edited",
+  "head": "7f34bbe3a577287cc72425e1553ad3b749108b4a",
+  "implementation_candidates": {
+    "works/src/git_harness/invocation.py": "52a1a9a422f7e48fefa4b55a176298aa42712a538fd220acda3fa2210cddeb54",
+    "works/src/git_harness/commands/config.py": "f6181fb13e7e45de1cb93442c74acfd84b331c57b58bfb3e3e9639609ce9177d",
+    "works/src/git_harness/harnesses/codex/configuration.py": "06493dfcad600eef393c5dca0ae054dc651a5f0b2fed97e89c2fde0660b3f377",
+    "works/src/git_harness/harnesses/codex/registration.py": "082a5b00930ddbeea6ad0bb3372ded65eb839c4ee6e27f0d809d29abf728b1d7",
+    "works/src/git_harness/harnesses/claude/configuration.py": "f3fdba9dc89abaffe035e520bb4c248c2c2480b6b4e449b51abffe72bca51de3",
+    "works/src/git_harness/harnesses/claude/hooks.py": "4fcdf943629d9e237e71eaa00d0456acdab0074dc1cdf8649f1d4b3186c21d9e",
+    "works/src/git_harness/harnesses/claude/channel_server.py": "9ff7e08b5ef0e45a958ba1516cfdad029a8761d1d27a7fc83d7a57ecdda0f81f",
+    "works/src/git_harness/harnesses/claude/managed.py": "02587fd27869f04a0f1628488b97043f7243492652afe8de99a5e44bb9357086",
+    "works/src/git_harness/harnesses/opencode/configuration.py": "f5c2c7ce96b59bcc9d0d08d87989efebc1b46402eee1525e4f3e62f38893cbcd",
+    "works/src/git_harness/harnesses/opencode/registration.py": "1abee47f2e7833cf8219bc1ee6de03f0c1e0b7b4264f03295d144b099aa4a16c",
+    "works/src/git_harness/harnesses/pi/configuration.py": "3b6a146425eaf1eb2cdb9241a76f6fa47685a8aa251e93d203e27deac1ca2dbd",
+    "works/src/git_harness/harnesses/pi/registration.py": "74a7a44afebd15fac3e60aec030e327a2809358b4d4ef97f701a8d62b1b78f95",
+    "works/src/git_harness/harnesses/pi/launch.py": "48367dd62f91b88de077452062a78950d0f80cc5fce1649e70236a2289da5c75",
+    "works/src/git_harness/harnesses/pi/native.py": "a06ebff937efd925930b9daf86aba1d5bc9fd4a35f9c1fcfa4fbc5a9ac2ecb1b",
+    "works/src/git_harness/harnesses/antigravity/configuration.py": "7bfe6fe5b64e1861af4651525e410e6a07d5e87511abddc45b84e6e1a8cf647d"
+  },
+  "coupled_observed_paths_not_automatic_edit_grant": {
+    "works/src/git_harness/harnesses/codex/launch.py": "8e076cd945f51ad0593e2bc154449c50b343f5ba0bf3441cdecd2fdae564b7d6",
+    "works/src/git_harness/harnesses/claude/launch.py": "18ace7f1ce3bc144f8335bee9334b788670edfd72b16c94213a3d50958327415",
+    "works/src/git_harness/harnesses/antigravity/foreground.py": "3ba20971b3423dfd0903e04338f1ac0638ad9ebbda740e88ff22ee8b22b383bd",
+    "works/src/git_harness/harnesses/opencode/plugin.ts": "e6c8cb69f8028460c568a5c51191af0ba25fb2df809b85e04b72f92c2b3fce5b",
+    "works/src/git_harness/harnesses/opencode/registration.ts": "3779b212226ed6259a697a5b0262785eaba8226652ef40825163cfbc40384a5f",
+    "works/src/git_harness/harnesses/pi/extension.ts": "a99cfc7404545444fb120f504d0fde06be3b27600ba6c5e57b7c8cf6a0a70e5c",
+    "works/tests/native/codex/capsule.py": "714875f708fdb604543bc1ac97b527e79f277a11e751c7e2aa18f2b6430f6ccd"
+  },
+  "no_works_workflow_diff": true,
+  "index_empty": true,
+  "LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

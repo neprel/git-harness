@@ -1,0 +1,46 @@
+[
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0,
+    "stdout": "345 files already formatted\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/report_ci.py",
+      "--requirements"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

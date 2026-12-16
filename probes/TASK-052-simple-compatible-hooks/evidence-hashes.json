@@ -1,0 +1,22 @@
+{
+  "claim.json": "4f7e51d08f52d861433fb1373b848e08764a2c72b96a776403e3f15cb3e7997a",
+  "ANTIGRAVITY-SIGNATURE-IMPACT.md": "2b4c1b8a878315169ffa083fa97a01ad52b76ca1c9dca01536e5a247c3224aa5",
+  "CLAUDE-NATIVE-SAMPLE-IMPACT.md": "7102bff07792937f32059de7871e2ac777775dd83c9dffaaff5fe5bf6bb893bc",
+  "source.json": "c42faacb29a75db69b7b83d155e9532d923f6970dad25897af7ab4bc3815c8cd",
+  "source.patch": "185601c386ead9241935457d708f8b0e709429d09f56693fd4bac10094d4469d",
+  "scope-proof.json": "9ee8a19589a1935f865192e3f677c21b3721bd5190a8e4ba4a3ebc95a1900408",
+  "checks.json": "57fcc7517a03e7e72cdcb2b8028e6cec70d3081e59b62c28094c05de24f3d510",
+  "style-checks.json": "d080c4c8f93a9d7af39b4840fcec22f664b3e574912bfeed07f713e2eb2e3bbc",
+  "emitted-callbacks.json": "8e7bc01d510f09cb430551cf718fa6f022766f158d741efeee0c78d71d657bf9",
+  "ORDINARY-RESULTS.md": "f53c23840b857e709fe2d6a0612c39068e1f388618a889de862997248a7d9546",
+  "ordinary-final.xml": "6153e3d5b0e656a515ceb6b55be0816da3b5b9c58d45975c1cb628d03cc6dace",
+  "ordinary-final.log": "4a4add2e6bf7510590d92d46425b2b80c0c85a3043beaac40ce6afa635acd4f5",
+  "configuration-initial.xml": "759bb4691ae215b6bb629265f997b53f71710d1aa1f41db576700aac82c5146e",
+  "configuration-initial.log": "9ff39ae27c95671da8bcddb301542f8304fe4fc3ea0706eb064cf822a1822092",
+  "contracts-initial.xml": "3ae39cbbf0fbf30d02192d5806ce41e45609033ffd27d9da2ec3d99e7076f039",
+  "contracts-initial.log": "76b3078df13121aacfccfff3803a82ef49fe8da69a54ff0ad03bada096a980a7",
+  "corrections-and-upgrade.xml": "15d718cab85f2811028ffa7358353164683336b1f505165b5d9ba59eee04dc2a",
+  "corrections-and-upgrade.log": "034afc8ba2a9dd09ca8270b36ce4f8326b8651527358510cd0112adbd381f04f",
+  "ordinary-unit.xml": "358e93db664f088152ebbf83c3a4090eff1fbc53fb502f608c1c82d821c4d818",
+  "ordinary-unit.log": "482a4d20c1338781ed53e2a0d9018a2faaabe7332bb86ed2af479dd59b36e830"
+}

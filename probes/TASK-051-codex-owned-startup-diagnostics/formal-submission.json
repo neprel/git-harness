@@ -1,0 +1,17 @@
+{
+  "worker": "developer/1",
+  "time_utc": "2026-12-15T19:18:12.837033+00:00",
+  "from": "tasks/work/developer/1/TASK-051-codex-owned-startup-diagnostics.md",
+  "to": "tasks/review/.unassigned/TASK-051-codex-owned-startup-diagnostics.md",
+  "atomic_rename": "Darwin renamex_np RENAME_EXCL",
+  "task_sha256": "5695910bdd4e28d54c05f9b471e93c4c1637d9fc3d00abe171cf02d2bc492816",
+  "combined_manifest": "c9391b2fd83e65841a3962993233c995fc6c0da66cad87b913940ebcfc38d439",
+  "source_verified_unchanged": true,
+  "AC_checked": [
+    1,
+    2,
+    4
+  ],
+  "AC3_independent_acceptance_pending": true,
+  "formal_review_not_acceptance": true
+}

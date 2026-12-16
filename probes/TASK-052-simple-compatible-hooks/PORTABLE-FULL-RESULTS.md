@@ -1,0 +1,7 @@
+# TASK-052 combined full portable result
+
+One standard CI-equivalent portable run completed successfully at combined canonical440 `c9391b2fd83e65841a3962993233c995fc6c0da66cad87b913940ebcfc38d439` (TASK-052 reviewed49 paths plus formally accepted/closed TASK-051 two-path correction). [Exact command](portable-full-command.json), [full log](portable-full.log), [JUnit](portable-full.xml), [coverage](portable-coverage.json), [report](portable-report.json), [checks](portable-full-checks.json).
+
+5779 tests PASS; no failures/errors/skips. XML suite 131.918s. Configured branch coverage enabled, unchanged85% default gate passed: total measured coverage 90.94%, branch coverage 85.74%. Pytest reports132.15s,18 deselected by the unchanged marker selection and79 warnings; the complete warning details remain in the log. Normal non-Native marker selection unchanged. All-tree ruff check and format PASS (345 formatted files); existing report_ci.py --requirements PASS. Report generation from the same receipts PASS. [Style and requirement-map commands/results](portable-full-style.json).
+
+All440 source hashes verified before and after; root LICENSE preserved and index empty. No source correction/repeat, timeout/coverage relaxation, Native/model, hosted CI, distribution/build/version, source commit/push/publication or owner-state action. No first failure exists in this run. TASK-052 remains WORK; manager sequences candidate metadata, Native/hosted/package gates and independent final acceptance. This local host result does not substitute for those remaining gates.

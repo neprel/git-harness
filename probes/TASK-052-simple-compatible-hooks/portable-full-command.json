@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--locked",
+    "pytest",
+    "--junitxml=../probes/TASK-052-simple-compatible-hooks/portable-full.xml",
+    "--cov-report=json:../probes/TASK-052-simple-compatible-hooks/portable-coverage.json"
+  ],
+  "cwd": "/Users/neprel/W/Dev/N/git-harness/works",
+  "combined_manifest": "c9391b2fd83e65841a3962993233c995fc6c0da66cad87b913940ebcfc38d439",
+  "source_verified_before": true
+}

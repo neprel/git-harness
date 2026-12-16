@@ -1,0 +1,1 @@
+{"argv": ["uv", "run", "--locked", "pytest", "tests/unit/test_invocation.py", "tests/unit/test_foundation.py", "tests/integration/test_config_command.py", "tests/integration/test_interfaces.py", "--no-cov", "-q", "--junitxml=../probes/TASK-052-simple-compatible-hooks/candidate-focused.xml"], "exit": 0}

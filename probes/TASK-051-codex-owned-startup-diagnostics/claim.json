@@ -1,0 +1,15 @@
+{
+  "task": "TASK-051",
+  "worker": "developer/1",
+  "thread": "01a21d03-3f19-7911-80e5-44e8b2cc77cd",
+  "head": "7f34bbe3a577287cc72425e1553ad3b749108b4a",
+  "from": "tasks/work/developer/.unassigned/TASK-051-codex-owned-startup-diagnostics.md",
+  "to": "tasks/work/developer/1/TASK-051-codex-owned-startup-diagnostics.md",
+  "atomic_no_overwrite": "renamex_np RENAME_EXCL",
+  "old_absent": true,
+  "single_id": true,
+  "relative_links_valid": 1,
+  "task_sha256": "622ba25cb2d4fd4ffaf30cb709acf9e1d322c214076d14780413925361fc646c",
+  "dependency_050_closed": true,
+  "scope": "diagnosis/proposal only"
+}

@@ -1,0 +1,1 @@
+{"argv": ["uv", "run", "--locked", "python", "scripts/verify_distribution.py"], "exit": 0}

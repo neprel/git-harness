@@ -1,0 +1,13 @@
+{
+  "source_only": true,
+  "ordinary_control_command": "uv run --offline --no-sync python -c runpy.run_path(controlled-diagnosis.py)",
+  "ordinary_control_exit": 0,
+  "selected_existing_tests": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "native_or_owner_action": false,
+  "implementation": false,
+  "proposal_pending_manager_grant": true,
+  "owner_new_hook_policy": "Manager requested source impact inventory only; no implementation until approved specs/review sequencing"
+}

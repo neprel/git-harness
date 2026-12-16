@@ -1,4 +1,17 @@
 {
+  "CANDIDATE-READINESS.md": "5ef1f7156c0709f72addc10a6c3ab9b00bcf7be9c0312cb5c7c33d705007c61a",
+  "ORDINARY-READINESS.md": "2763ea03f0ede0b8de52aaa3089c4aaa0beb8eec8c818497384fc5f6b3f60b62",
+  "ORDINARY-SELECTIVE-MERGE-ADDENDUM.md": "4d00b6a8755fcf83824dc8559281f8e8b31e4a9b0d716ac5fe8703766ca376b1",
+  "R1-R2-RECHECK.md": "6d1a722e3f4f42c9c6f16f84df6b749b28880d91a622c8191ec251f4cf61e508",
   "REQUIREMENTS-REVIEW.md": "17e97d6109d0aee5b085f87560550a4a91d1ab4b6915645cdad92b71d6478de7",
+  "candidate-readiness-verification.json": "fefda9a370d5f3f1b9db399f5756731922b990365cd9bec7d3ccdcfad0cfa4c8",
+  "ordinary-independent-proof.json": "1b04e5704d0f1fe656f43eba10c838519fbf1fe356826c343d5d58e85396901d",
+  "ordinary-local-verification.json": "7725a09b7fa453cbb2e84ba764547487e3f4123757683f7a9949e8311386d434",
+  "ordinary-negative-counterexamples.json": "f4e495f3b2bcf9b3de93a509eb964f964f66add07a495e4ed4a19a3279570abf",
+  "ordinary-review-summary.json": "bc0b55e609e796348f8aaafae0225697529e1e787485d57d76fa9ff794bd4572",
+  "ordinary-scope-and-test-verification.json": "e7ff51cc434d6181bac024ae0c6872f98bc447a3262c4154448fcf7e0e3b269a",
+  "ordinary-selective-merge-counterexamples.json": "3c2ab12398c1da60913f9aaccbf8a52ddbf230c7bf0059c5160ddc89e0a89e05",
+  "r1r2-independent-replays.json": "97bd903dccc4fe55cc838b0a4b1e9910ff45219134b11b6a1e20e39891af1168",
+  "r1r2-recheck-verification.json": "b091e21d5671cb632ec64fa9c31bfa1057d80023fd2b2089ca66b7a532026766",
   "requirements-verification.json": "08a548376ba4fcb5dad3cc3072055c6fa5cc65d5c66fe087d18499c6345cb407"
 }

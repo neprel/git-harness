@@ -1,7 +1,8 @@
 ---
 id: CHANGE-013
 title: Simple backward-compatible hook invocations for every harness
-status: draft
+status: approved
+approved_revision: 27436c12bf8f553770f0f3ed2b4f319d150f643a
 base_revision: 7f34bbe3a577287cc72425e1553ad3b749108b4a
 ---
 
@@ -77,3 +78,10 @@ Preserve all archived changes and released evidence. TASK-051 separately diagnos
 the failed supervisor startup and swallowed error reason; it does not grant a
 startup timeout change or live recovery. TASK-052 will implement this change
 only after its requirement review/manager grant.
+
+
+Manager disposition: direct owner decisions approve these semantics. Independent
+reviewer verified the five-file draft without material findings; accepted content
+is at approved_revision. No additional product requirement or repeated owner
+confirmation is needed. TASK-052 implementation follows the bounded grant;
+current contracts remain unchanged until application preconditions are met.

@@ -1,0 +1,8 @@
+{
+  "actor": "manager/1",
+  "from": "tasks/review/.unassigned/TASK-051-codex-owned-startup-diagnostics.md",
+  "to": "tasks/review/reviewer/1/TASK-051-codex-owned-startup-diagnostics.md",
+  "method": "renamex_np RENAME_EXCL",
+  "rebased_links": 7,
+  "task_sha256": "8bdc92053f6215faaeba1339d2d6ce3959cda310bfc5e86ec7210432a1c927d6"
+}

@@ -1,0 +1,9 @@
+{
+  "actor": "manager/1",
+  "verdict": "CLOSED",
+  "from": "tasks/done/developer/TASK-051-codex-owned-startup-diagnostics.md",
+  "to": "tasks/close/developer/TASK-051-codex-owned-startup-diagnostics.md",
+  "method": "renamex_np RENAME_EXCL",
+  "source_manifest": "c9391b2fd83e65841a3962993233c995fc6c0da66cad87b913940ebcfc38d439",
+  "task_sha256": "33e5e9b6a3596bccb61353495ebf4f5547aa072a1bec95e2618964593efee7df"
+}

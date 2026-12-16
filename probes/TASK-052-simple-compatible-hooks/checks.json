@@ -1,0 +1,13 @@
+{
+  "tests": 949,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "ruff_changed_python_files": 47,
+  "no_actual_native_or_build": true,
+  "source_manifest": "3bb33d0e3bb6c5dc5980b4db9cff3bf8b94f25f2b93884e60c28f9fcfa5bc40c",
+  "xml_suite_seconds": 19.211,
+  "pytest_reported_seconds": 21.42,
+  "focused_no_coverage": true,
+  "approved_runtime_scope_exact_match": true
+}

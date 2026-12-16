@@ -1,0 +1,64 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "CANDIDATE LOCAL READINESS PASS",
+  "canonical440": "454b6b655c74e06e0942532ffb82f1dabce468777a8655cb1a56a5703fb85ce7",
+  "prior_portable_source": "c9391b2fd83e65841a3962993233c995fc6c0da66cad87b913940ebcfc38d439",
+  "exact_version_only_delta": [
+    "works/pyproject.toml",
+    "works/src/git_harness/__init__.py",
+    "works/uv.lock"
+  ],
+  "all_other_437_source_files_unchanged": true,
+  "all_dependencies_unchanged": true,
+  "all_440_disk_hashes_verified": true,
+  "exact_base_patch_verified": true,
+  "evidence_inventories_verified": {
+    "candidate-evidence-hashes.json": 14,
+    "portable-full-evidence-hashes.json": 9
+  },
+  "prior_reviewer_files_preserved": 13,
+  "artifacts": [
+    {
+      "path": "dist/git_harness-1.0.4-py3-none-any.whl",
+      "bytes": 326792,
+      "sha256": "894bd8e80231499b9c330dbad151d3f12d61f469675e6eca5877cf0ae7c832ab",
+      "runtime112_exact": true
+    },
+    {
+      "path": "dist/git_harness-1.0.4.tar.gz",
+      "bytes": 337782,
+      "sha256": "024544fb5344e3918abe123df64eeb0017ffac746cff0158b7dd214cc2e0f585",
+      "runtime112_exact": true
+    }
+  ],
+  "sdist_docs": 12,
+  "sdist_other_source_notices": 5,
+  "prior_artifacts_preserved": 72,
+  "clean_install_evidence_rows_verified": 2,
+  "temporary_roots_absent": true,
+  "junit": {
+    "candidate-focused.xml": {
+      "tests": 98,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "portable-full.xml": {
+      "tests": 5779,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "distribution_checks": 29,
+  "portable_total_coverage": 90.93748498390275,
+  "portable_branch_coverage": 85.73901003807546,
+  "index_empty": true,
+  "LICENSE": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "additional_tests_builds_installs_native_CI_publication_by_reviewer": 0,
+  "limitations": [
+    "Portable suite ran at c939; candidate is independently qualified three-version-record-only delta, not a second full candidate suite",
+    "Clean installs assessed from retained commands/program/results, not repeated",
+    "Native/hosted/final acceptance/release gates remain; task stays WORK"
+  ]
+}

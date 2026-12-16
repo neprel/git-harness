@@ -1,0 +1,69 @@
+{
+  "original_review_manifest": "3bb33d0e3bb6c5dc5980b4db9cff3bf8b94f25f2b93884e60c28f9fcfa5bc40c",
+  "original_counterexamples_sha256": {
+    "ordinary-negative-counterexamples.json": "f4e495f3b2bcf9b3de93a509eb964f964f66add07a495e4ed4a19a3279570abf",
+    "ordinary-selective-merge-counterexamples.json": "3c2ab12398c1da60913f9aaccbf8a52ddbf230c7bf0059c5160ddc89e0a89e05"
+  },
+  "actual_original_R2_cases_pass": 5,
+  "actual_original_R1_cases_refuse_5_without_traceback": 4,
+  "rows": [
+    {
+      "case": "codex-SessionStart",
+      "outcome": "unrelated full user entry preserved",
+      "candidate_executed": false
+    },
+    {
+      "case": "claude-SessionStart",
+      "outcome": "unrelated full user entry preserved",
+      "candidate_executed": false
+    },
+    {
+      "case": "claude-MCP",
+      "outcome": "foreign MCP refused without writes",
+      "candidate_executed": false
+    },
+    {
+      "case": "antigravity-Stop",
+      "outcome": "unrelated full user entry preserved",
+      "candidate_executed": false
+    },
+    {
+      "case": "antigravity-status",
+      "outcome": "unrelated full user entry preserved",
+      "candidate_executed": false
+    },
+    {
+      "case": "R1",
+      "event": null,
+      "exit": 5,
+      "stdout_empty": true,
+      "traceback": false,
+      "state_unchanged": true
+    },
+    {
+      "case": "R1",
+      "event": "UnknownEvent",
+      "exit": 5,
+      "stdout_empty": true,
+      "traceback": false,
+      "state_unchanged": true
+    },
+    {
+      "case": "R1",
+      "event": [],
+      "exit": 5,
+      "stdout_empty": true,
+      "traceback": false,
+      "state_unchanged": true
+    },
+    {
+      "case": "R1",
+      "event": {},
+      "exit": 5,
+      "stdout_empty": true,
+      "traceback": false,
+      "state_unchanged": true
+    }
+  ],
+  "no_Native_or_owner_action": true
+}

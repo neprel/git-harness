@@ -1,0 +1,3 @@
+# Existing read-only hook process sampler
+
+Additional source-only coupling: tests/native/claude/channel_controller.py sample_hooks:866 identifies native-owned hook children by searching argv for the old managed-claude-hook inline comment. The new exact module argv contains no such comment. Request this existing path only for replacing the read-only signature test with the direct Claude hooks module argv. Preserve PID/birth/PPID/time capture, no wrappers or process/timeout/functional changes. Existing related cycle-controller/native-proof ordinary controls must match the actual new command shape. No code edit to this Native path before manager adds it.

@@ -1,0 +1,140 @@
+{
+  "source_manifest": "3bb33d0e3bb6c5dc5980b4db9cff3bf8b94f25f2b93884e60c28f9fcfa5bc40c",
+  "private_three_launch_files_byte_identical": true,
+  "GUARD_COMMAND_MARKER_and_default_private_body_AST_unchanged": true,
+  "eight_Codex_authority_functions_AST_unchanged": [
+    "_owned_callback",
+    "_discover",
+    "discover_start",
+    "register_start",
+    "_unpaired_end_guard",
+    "end",
+    "_mode",
+    "_snapshot"
+  ],
+  "Claude_owned_only_current_version_comparison_removed_AST_proven": true,
+  "independently_generated_all10_rows_equal_worker": true,
+  "direct_rows": [
+    {
+      "harness": "codex",
+      "event": "SessionStart",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.codex.registration"
+      ],
+      "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.codex.registration"
+    },
+    {
+      "harness": "codex",
+      "event": "SessionEnd",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.codex.registration"
+      ],
+      "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.codex.registration"
+    },
+    {
+      "harness": "claude",
+      "event": "SessionStart",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.claude.hooks"
+      ],
+      "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.claude.hooks"
+    },
+    {
+      "harness": "claude",
+      "event": "SessionEnd",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.claude.hooks"
+      ],
+      "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.claude.hooks"
+    },
+    {
+      "harness": "claude",
+      "entry": "channel",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.claude.channel_server"
+      ]
+    },
+    {
+      "harness": "opencode",
+      "entry": "helper",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.opencode.registration"
+      ]
+    },
+    {
+      "harness": "opencode",
+      "entry": "prepare",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.opencode.registration",
+        "prepare"
+      ]
+    },
+    {
+      "harness": "pi",
+      "entry": "helper",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.pi.registration"
+      ]
+    },
+    {
+      "harness": "antigravity",
+      "entry": "status",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.antigravity.registration",
+        "--delegate",
+        ""
+      ],
+      "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.antigravity.registration --delegate ''"
+    },
+    {
+      "harness": "antigravity",
+      "entry": "Stop",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.antigravity.registration",
+        "--completed-turn"
+      ],
+      "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.antigravity.registration --completed-turn"
+    }
+  ],
+  "ordinary_configuration_only_no_Native_build_CI_or_owner_actions": true
+}

@@ -1,0 +1,9 @@
+{
+  "actor": "manager/1",
+  "candidate": "1.0.4",
+  "source": "https://pypi.org/pypi/git-harness/json",
+  "observed_latest": "1.0.3",
+  "candidate_unused": true,
+  "owner_authorization": "release when ready and verified",
+  "portable_source": "c9391b2fd83e65841a3962993233c995fc6c0da66cad87b913940ebcfc38d439"
+}

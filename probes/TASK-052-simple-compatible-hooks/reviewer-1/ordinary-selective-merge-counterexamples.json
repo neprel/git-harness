@@ -1,0 +1,190 @@
+{
+  "freeze": "3bb33d0e3bb6c5dc5980b4db9cff3bf8b94f25f2b93884e60c28f9fcfa5bc40c",
+  "ordinary_actual_configuration_only": true,
+  "no_echo_or_callback_Native_owner_execution": true,
+  "rows": [
+    {
+      "case": "codex-SessionStart",
+      "input_unrelated_command": "/bin/echo -I -B -m git_harness.harnesses.codex.registration",
+      "before": {
+        "unrelatedFixture": "keep",
+        "hooks": {
+          "SessionStart": [
+            {
+              "matcher": "fixture",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/bin/echo -I -B -m git_harness.harnesses.codex.registration",
+                  "timeout": 3
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "unrelatedFixture": "keep",
+        "hooks": {
+          "SessionStart": [
+            {
+              "matcher": "fixture",
+              "hooks": []
+            },
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.codex.registration",
+                  "timeout": 15
+                }
+              ]
+            }
+          ],
+          "SessionEnd": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.codex.registration",
+                  "timeout": 3
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "unrelated_entry_preserved": false
+    },
+    {
+      "case": "claude-SessionStart",
+      "input_unrelated_command": "/bin/echo -I -B -m git_harness.harnesses.claude.hooks",
+      "before": {
+        "unrelatedFixture": "keep",
+        "hooks": {
+          "SessionStart": [
+            {
+              "matcher": "fixture",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/bin/echo -I -B -m git_harness.harnesses.claude.hooks",
+                  "timeout": 3
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "unrelatedFixture": "keep",
+        "hooks": {
+          "SessionStart": [
+            {
+              "matcher": "fixture",
+              "hooks": []
+            },
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.claude.hooks",
+                  "timeout": 15
+                }
+              ]
+            }
+          ],
+          "SessionEnd": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.claude.hooks",
+                  "timeout": 3
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "unrelated_entry_preserved": false
+    },
+    {
+      "case": "claude-MCP",
+      "before": {
+        "mcpServers": {
+          "git-harness": {
+            "type": "stdio",
+            "command": "/bin/echo",
+            "args": [
+              "-I",
+              "-B",
+              "-m",
+              "git_harness.harnesses.claude.channel_server"
+            ]
+          }
+        }
+      },
+      "after": {
+        "mcpServers": {
+          "git-harness": {
+            "type": "stdio",
+            "command": "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+            "args": [
+              "-I",
+              "-B",
+              "-m",
+              "git_harness.harnesses.claude.channel_server"
+            ]
+          }
+        }
+      },
+      "unrelated_entry_preserved": false
+    },
+    {
+      "case": "antigravity-Stop",
+      "before": {
+        "git-harness": {
+          "Stop": [
+            {
+              "type": "command",
+              "command": "/bin/echo -I -B -m git_harness.harnesses.antigravity.registration --completed-turn",
+              "timeout": 3
+            }
+          ]
+        }
+      },
+      "after": {
+        "git-harness": {
+          "Stop": [
+            {
+              "type": "command",
+              "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.antigravity.registration --completed-turn",
+              "timeout": 3
+            }
+          ]
+        }
+      },
+      "unrelated_entry_preserved": false
+    },
+    {
+      "case": "antigravity-status",
+      "before": {
+        "statusLine": {
+          "command": "/bin/echo -I -B -m git_harness.harnesses.antigravity.registration --delegate 'fixture-original'",
+          "enabled": true
+        }
+      },
+      "after": {
+        "statusLine": {
+          "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.antigravity.registration --delegate fixture-original",
+          "enabled": true,
+          "type": "command"
+        }
+      },
+      "delegated_original_expected": "/bin/echo -I -B -m git_harness.harnesses.antigravity.registration --delegate 'fixture-original'",
+      "delegated_original_actual": "fixture-original",
+      "unrelated_entry_preserved": false
+    }
+  ]
+}

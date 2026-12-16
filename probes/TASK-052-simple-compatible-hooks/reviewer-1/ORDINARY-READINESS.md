@@ -1,0 +1,29 @@
+# TASK-052 ordinary readiness: CHANGES REQUESTED
+
+Reviewer/1,2026-12-15. Exact canonical440 **3bb33d0e3bb6c5dc5980b4db9cff3bf8b94f25f2b93884e60c28f9fcfa5bc40c**, base/approved CHANGE013 revision27436c12bf8f553770f0f3ed2b4f319d150f643a. One concrete finding, R1 below. Task stays WORK; this is local implementation readiness only, not formal acceptance or permission for Native/build/CI/source/index/publication.
+
+## R1 — malformed event containers crash before the refusal path
+
+**P2**, codex/registration.py377. New `event not in {"SessionStart", "SessionEnd"}` hashes unvalidated JSON data. Inputs `{"hook_event_name":[]}` and `{"hook_event_name":{}}` raise uncaught TypeError because main does not catch that class. Independently executed the ACTUAL emitted `/.../python -I -B -m git_harness.harnesses.codex.registration` command with each payload in a disposable private HOME/cwd: return1, traceback, no established registration-refused marker, no files created. Hashable missing/unknown event controls return5 with the fixed refusal instead. Imported module source hash equals this freeze. No Native binary/context or owner state was used.
+
+This violates approved F006R1's clear command-scoped essential-data error and preservation of existing negative/direct callback error behavior;949 passing cases do not cover these typed malformed event values. [Actual command counterexamples](ordinary-negative-counterexamples.json).
+
+Minimal correction: validate the event type or otherwise avoid unhandled hash membership, keeping fixed refusal/code5/no output or state mutation for invalid essential data. Add list/dict values to the existing Codex registration negative controls, retain valid Start/minimal End/optional-field behavior and rerun the affected existing home plus normal lint/format/diff. Freeze a separate correction without rewriting this949/20-hash packet. No broad suite, Native, package build or new error framework is required solely for R1.
+
+## Independently verified remaining scope
+
+All440 disk/canonical hashes, exact49 existing-path delta/16 runtime paths, byte-exact frozen patch and20 worker evidence hashes verified. Approved replacement feature/scenario bytes match approved revision; current contracts remain unedited. Scope includes the separately granted Antigravity status-recognition consumer and ninth Claude read-only sampler callsite. No dependency/version/workflow/timeout/GC/TASK051 launch-error change, new transport/public dispatcher/framework/process or automatic old-inline migration found.
+
+Independently generated all10 actual commands from the current five real adapters in a disposable workspace; every row equals emitted-callbacks.json. All use isolated direct module entry, with unchanged existing private operations/delegation arguments, no inline program/version/origin/digest arguments. Source inspection covers new module-main glue/OpenCode prepare argument, stable selective recognition, removal of Pi current-render equality and Claude current-version comparison. Existing signature/resource/native process identity and lifecycle authority remain. No additional concrete hook gate or scope finding.
+
+Independent byte/AST proof confirms the3 unrelated private owned-launch files unchanged; GUARD/COMMAND_MARKER and default guarded installed_invocation body unchanged after excluding only the explicit new direct-module branch;8 Codex authority/discovery/end/snapshot functions unchanged. Claude `_owned` differs only by removing the current-version predicate; actual helper/child association remains. [Independent proof and emitted rows](ordinary-independent-proof.json).
+
+949 focused existing-home cases in22 homes are confirmed by XML with0 failures/errors/skips; reported21.42s/XML19.211s and47-file lint/format/whitespace receipts verified. Five real installed-copy upgrade cases preserve configured commands across version/content changes. Codex/Pi intentionally prove real essential-input refusal, NOT full positive Native startup/upgrade; positive parent/handler logic is separately controlled. MCP framing/other ordinary entry operations retain their stated scopes. No full Native or distribution qualification is inferred.
+
+## Intentional Native mechanics change accepted
+
+Nine granted Native fixture sources inspected. Counter comparison of every AST Assert shows exactly4 removals: the two old main0 assertions and two inline-observer injection/guard-form checks. All other Native assertions are unchanged, including mock turn completion, three error/refusal markers,5 view exits, queue, receipts, timers, history/import/resume and cleanup. Removed progress components are the11 cases of the retired observer, not unrelated functional coverage. New direct config commands are not rewritten by the Codex fixture. Unknown Start/End exit facts remain None; completed never implies exit0. The existing Claude child sampler changes only exact command recognition while keeping read-only PID/birth/PPID/time data and thresholds. No new observer/proxy/schema/exporter/subscriber/transport resource/timing machinery. [Scope/test proof](ordinary-scope-and-test-verification.json).
+
+This approved retirement is **not** a finding. Do not restore old inline main counters or demand a replacement observer framework. Future actual isolated Native qualification still belongs to manager sequencing after local correction/review.
+
+Released1.0.3 artifact bytes and previous hosted/release packets remain unchanged, but cannot qualify these changed runtime bytes. Root LICENSE/index preserved; source untouched by reviewer. Ordinary controls were limited to private configuration emission and malformed-input commands, with no Native/build/CI/owner action. [Exact formal scope/verdict](ordinary-local-verification.json). Native outbound unavailable; persisted task Review and actionable final use the existing developer relay.

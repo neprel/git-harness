@@ -1,0 +1,103 @@
+{
+  "freeze": "3bb33d0e3bb6c5dc5980b4db9cff3bf8b94f25f2b93884e60c28f9fcfa5bc40c",
+  "approved_change_feature_and_scenario_bytes_match_approved_revision": true,
+  "native9_assertion_comparison": [
+    {
+      "path": "works/tests/native/claude/capsule.py",
+      "removed_assertions": {},
+      "added_assertions": {}
+    },
+    {
+      "path": "works/tests/native/claude/channel_capsule.py",
+      "removed_assertions": {},
+      "added_assertions": {}
+    },
+    {
+      "path": "works/tests/native/claude/channel_controller.py",
+      "removed_assertions": {},
+      "added_assertions": {}
+    },
+    {
+      "path": "works/tests/native/claude/import_capsule.py",
+      "removed_assertions": {},
+      "added_assertions": {}
+    },
+    {
+      "path": "works/tests/native/codex/capsule.py",
+      "removed_assertions": {
+        "assert observed.get('completed_hook_events') == {'SessionStart': 0, 'SessionEnd': 0}": 1,
+        "assert argv.pop(0) == 'exec'": 1,
+        "assert argv[4].count('raise SystemExit(main())') == 1": 1
+      },
+      "added_assertions": {}
+    },
+    {
+      "path": "works/tests/native/codex/controller.py",
+      "removed_assertions": {
+        "assert hooks.get('completed_hook_events', {}).get('SessionStart') == 0": 1
+      },
+      "added_assertions": {}
+    },
+    {
+      "path": "works/tests/native/cycle_controller.py",
+      "removed_assertions": {},
+      "added_assertions": {}
+    },
+    {
+      "path": "works/tests/native/cycle_profiles.py",
+      "removed_assertions": {},
+      "added_assertions": {}
+    },
+    {
+      "path": "works/tests/native/pi/capsule.py",
+      "removed_assertions": {},
+      "added_assertions": {}
+    }
+  ],
+  "only4_authorized_inline_observer_assertions_removed": true,
+  "remaining_original_Native_assertion_multisets_unchanged": true,
+  "TS_transport_exporter_public_schema_deps_versions_workflows_unchanged": true,
+  "JUnit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "949",
+    "time": "19.211",
+    "timestamp": "2026-12-15T21:15:28.771058+03:00",
+    "hostname": "NLaptop15.local"
+  },
+  "home_counts": {
+    "tests.unit.test_invocation": 16,
+    "tests.unit.test_codex_configuration": 11,
+    "tests.unit.test_codex_adapter": 8,
+    "tests.unit.test_codex_registration": 93,
+    "tests.unit.test_codex_owned_launch": 85,
+    "tests.unit.test_codex_progress": 174,
+    "tests.unit.test_claude_configuration": 18,
+    "tests.unit.test_claude_managed": 16,
+    "tests.unit.test_claude_channel_failure_capture": 40,
+    "tests.unit.test_opencode_configuration": 4,
+    "tests.unit.test_opencode_registration": 18,
+    "tests.unit.test_opencode_launch": 9,
+    "tests.unit.test_pi_configuration": 3,
+    "tests.unit.test_pi_launch": 8,
+    "tests.unit.test_pi_native": 147,
+    "tests.unit.test_antigravity_integration": 108,
+    "tests.unit.test_antigravity_checkpoint": 55,
+    "tests.unit.test_antigravity_write": 24,
+    "tests.unit.test_cycle_controller": 52,
+    "tests.integration.test_config_command": 51,
+    "tests.integration.test_pi_public": 4,
+    "tests.integration.test_interactive_diagnostics": 5
+  },
+  "five_real_copy_upgrade_testcase_names": [
+    "test_generated_callback_runs_after_same_location_package_upgrade[codex]",
+    "test_generated_callback_runs_after_same_location_package_upgrade[claude]",
+    "test_generated_callback_runs_after_same_location_package_upgrade[opencode]",
+    "test_generated_callback_runs_after_same_location_package_upgrade[pi]",
+    "test_generated_callback_runs_after_same_location_package_upgrade[antigravity]"
+  ],
+  "upgrade_limit": "Codex/Pi real emitted installed-entry refusal only; positive controlled logic separate; no Native execution or overall upgrade success inferred",
+  "R1_actual_direct_command_counterexample": "ordinary-negative-counterexamples.json"
+}

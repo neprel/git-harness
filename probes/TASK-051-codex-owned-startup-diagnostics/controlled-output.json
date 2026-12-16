@@ -1,0 +1,25 @@
+{
+  "main_cases": 10,
+  "guard_cases": 5,
+  "budget": {
+    "default_seconds": 15.0,
+    "ready_attempt_remaining_seconds": [
+      15.0,
+      12.98
+    ],
+    "remaining_after_ready": 9.98,
+    "bootstrap_same_budget_exhaustion": {
+      "code": "uncertain_owner",
+      "reason": "activation operation exceeded its total time budget",
+      "exit": 5
+    },
+    "clock_elapsed": 15.001,
+    "no_real_sleep": true
+  },
+  "old_forms": {
+    "app-server": false,
+    "remote": false,
+    "embedded": true
+  },
+  "no_Native_owner_action": true
+}

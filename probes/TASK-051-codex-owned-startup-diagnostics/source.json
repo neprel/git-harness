@@ -1,0 +1,17 @@
+{
+  "head": "7f34bbe3a577287cc72425e1553ad3b749108b4a",
+  "baseline_canonical_manifest_sha256": "b571d312cd40cdbd804e790b303a333054c2e841d5ccddb35c9683893fc84a78",
+  "all440_match_prior_accepted_source": true,
+  "proposed_paths": [
+    "works/src/git_harness/harnesses/codex/launch.py",
+    "works/tests/unit/test_codex_owned_launch.py"
+  ],
+  "proposed_path_sha256": {
+    "works/src/git_harness/harnesses/codex/launch.py": "8e076cd945f51ad0593e2bc154449c50b343f5ba0bf3441cdecd2fdae564b7d6",
+    "works/tests/unit/test_codex_owned_launch.py": "40b4ec402319c10fdb50329243881df013b1e8654566d4d35c684dce935dc01c"
+  },
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "works_workflow_diff": [],
+  "index_diff": [],
+  "no_implementation": true
+}

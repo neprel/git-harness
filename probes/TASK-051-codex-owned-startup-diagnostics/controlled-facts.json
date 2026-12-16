@@ -1,0 +1,177 @@
+{
+  "scope": "synthetic source and ordinary Python/stubs only",
+  "main": [
+    {
+      "case": "backend-exited",
+      "raised_type": "APIError",
+      "exit": 5,
+      "terminal_stderr": "git-harness: Codex owned launch refused or failed\n",
+      "reason_retained_in_diagnostics": false,
+      "signal_restored": true,
+      "registration_absent": true
+    },
+    {
+      "case": "root-unavailable",
+      "raised_type": "APIError",
+      "exit": 5,
+      "terminal_stderr": "git-harness: Codex owned launch refused or failed\n",
+      "reason_retained_in_diagnostics": false,
+      "signal_restored": true,
+      "registration_absent": true
+    },
+    {
+      "case": "shared-budget",
+      "raised_type": "GitHarnessError",
+      "exit": 5,
+      "terminal_stderr": "git-harness: Codex owned launch refused or failed\n",
+      "reason_retained_in_diagnostics": false,
+      "signal_restored": true,
+      "registration_absent": true
+    },
+    {
+      "case": "rpc-budget",
+      "raised_type": "APIError",
+      "exit": 5,
+      "terminal_stderr": "git-harness: Codex owned launch refused or failed\n",
+      "reason_retained_in_diagnostics": false,
+      "signal_restored": true,
+      "registration_absent": true
+    },
+    {
+      "case": "socket-timeout",
+      "raised_type": "TimeoutError",
+      "exit": 5,
+      "terminal_stderr": "git-harness: Codex owned launch refused or failed\n",
+      "reason_retained_in_diagnostics": false,
+      "signal_restored": true,
+      "registration_absent": true
+    },
+    {
+      "case": "os-error",
+      "raised_type": "OSError",
+      "exit": 5,
+      "terminal_stderr": "git-harness: Codex owned launch refused or failed\n",
+      "reason_retained_in_diagnostics": false,
+      "signal_restored": true,
+      "registration_absent": true
+    },
+    {
+      "case": "value-error",
+      "raised_type": "ValueError",
+      "exit": 5,
+      "terminal_stderr": "git-harness: Codex owned launch refused or failed\n",
+      "reason_retained_in_diagnostics": false,
+      "signal_restored": true,
+      "registration_absent": true
+    },
+    {
+      "case": "runtime-error",
+      "raised_type": "RuntimeError",
+      "exit": 5,
+      "terminal_stderr": "git-harness: Codex owned launch refused or failed\n",
+      "reason_retained_in_diagnostics": false,
+      "signal_restored": true,
+      "registration_absent": true
+    },
+    {
+      "case": "interrupt",
+      "raised_type": "KeyboardInterrupt",
+      "exit": 130,
+      "terminal_stderr": "",
+      "reason_retained_in_diagnostics": false,
+      "signal_restored": true,
+      "registration_absent": true
+    },
+    {
+      "case": "terminate",
+      "raised_type": "_Termination",
+      "exit": 143,
+      "terminal_stderr": "",
+      "reason_retained_in_diagnostics": false,
+      "signal_restored": true,
+      "registration_absent": true
+    }
+  ],
+  "nonzero_child_status_preserved": 37,
+  "guard": [
+    {
+      "case": "old-binding-new-install",
+      "configured": "1.0.2",
+      "synthetic_installed": "1.0.3",
+      "exit": 4,
+      "dispatch_sentinel_reached": false,
+      "stderr": "installation_changed: configured git-harness is missing or changed; reinstall the pinned version and rerun config\n"
+    },
+    {
+      "case": "old-binding-old-install-still-present",
+      "configured": "1.0.2",
+      "synthetic_installed": "1.0.2",
+      "exit": 91,
+      "dispatch_sentinel_reached": true,
+      "stderr": ""
+    },
+    {
+      "case": "current-binding-current-install",
+      "configured": "1.0.3",
+      "synthetic_installed": "1.0.3",
+      "exit": 91,
+      "dispatch_sentinel_reached": true,
+      "stderr": ""
+    },
+    {
+      "case": "origin-changed",
+      "configured": "1.0.2",
+      "synthetic_installed": "1.0.2",
+      "exit": 4,
+      "dispatch_sentinel_reached": false,
+      "stderr": "installation_changed: configured git-harness is missing or changed; reinstall the pinned version and rerun config\n"
+    },
+    {
+      "case": "resource-changed",
+      "configured": "1.0.2",
+      "synthetic_installed": "1.0.2",
+      "exit": 4,
+      "dispatch_sentinel_reached": false,
+      "stderr": "installation_changed: configured git-harness is missing or changed; reinstall the pinned version and rerun config\n"
+    }
+  ],
+  "budget": {
+    "default_seconds": 15.0,
+    "ready_attempt_remaining_seconds": [
+      15.0,
+      12.98
+    ],
+    "remaining_after_ready": 9.98,
+    "bootstrap_same_budget_exhaustion": {
+      "code": "uncertain_owner",
+      "reason": "activation operation exceeded its total time budget",
+      "exit": 5
+    },
+    "clock_elapsed": 15.001,
+    "no_real_sleep": true
+  },
+  "socket_timeout_attempt_count": 1,
+  "rpc_error_conversion": {
+    "message": "Codex RPC request was not verified",
+    "synthetic_payload_not_echoed": true,
+    "no_connection": true
+  },
+  "retained_1.0.2": {
+    "wheel_sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868",
+    "registration_sha256": "ab4c1a777558453436a501ff7aaaaea444eb403febe8e835392c02ce3900d214",
+    "owned_callback_present": false,
+    "mode_control": {
+      "app-server": false,
+      "remote": false,
+      "embedded": true
+    },
+    "not_owner_invocation_attestation": true
+  },
+  "retained_timestamp_deltas_seconds": [
+    5.037234,
+    6.80865,
+    5.032036
+  ],
+  "retained_timestamp_span_seconds": 16.87792,
+  "timestamp_limit": "No helper start, phase, exception or exit timestamp; cannot prove budget causality or map each timestamp to a specific native message."
+}

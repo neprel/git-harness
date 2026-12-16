@@ -1,0 +1,11 @@
+{
+  "implementation-source.json": "aebcfc00cd46288cdc774b97d42b4d2de49f26d8d35500a3bdd99780d9445a90",
+  "implementation-source.patch": "115c235ff72e40dffbceb23a7a4ce99f8c0d69dd9e6b49d48d50f8c48379aebc",
+  "implementation-checks.json": "9cb11463e94dab43f6d783b50d137583307b979a0ce2dd293e2122fa99a59a9c",
+  "implementation-focused.xml": "302ba8e60339e1e4e7bf1daa7f881e010d5d1118c518f6478a713c0e07b9ac6d",
+  "implementation-focused.log": "3a450b6f46096c7a6c14faa80e49534eaeb089889e255191ac5bc486418cfdb0",
+  "implementation-verified.xml": "99ef1903d1713204ffb62eec4df89ef1ba1cd89f442e9c215d9870c37598d1ff",
+  "implementation-verified.log": "185f751a22a80bfe2e0e526da127c06a70ba95579806a03ab11961af42c3933c",
+  "IMPLEMENTATION-RESULTS.md": "73ffaad1630480c4abf7c35f68f65e6a467e962eda2611dbb5e17537e1e7ee4f",
+  "PROPOSAL.md": "c9858cc2f550ffc73b2debc52f38f34efed901636a63e4d2f52be784837873f1"
+}

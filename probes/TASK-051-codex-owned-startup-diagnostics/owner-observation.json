@@ -1,0 +1,35 @@
+{
+  "observation": "read-only owner-reported failed supervisor launch",
+  "pane": "GIT-HARNESS:0.1",
+  "pane_id": "%37",
+  "launch_directory": "/Users/neprel/W/Dev/N/git-harness/agents/supervisor/1",
+  "installed_git_harness": "1.0.3",
+  "configured_hook_version": "1.0.2",
+  "hook_config_unchanged_since": "2026-12-13",
+  "installed_check_exit": 3,
+  "available": false,
+  "status": "offline",
+  "target_socket_exists": false,
+  "recorded_old_owner_processes_present": false,
+  "watchers": [],
+  "timers": [],
+  "diagnostics_bytes": 16782,
+  "diagnostics_sha256": "dc36577e70be198a1e1ec3b7e3d3778d617d24d9ae2cd88c5a057ff18680cfd1",
+  "hooks_sha256": "93c5c89333157b699c02717b04d169ca5038a36944d4cf0aebcaa6a083687ded",
+  "native_messages": [
+    "Codex is ignoring 1 unrecognized configuration setting",
+    "failed to refresh available models: request timed out (3 occurrences)",
+    "native integration did not confirm init"
+  ],
+  "native_error_utc": [
+    "2026-12-15T17:26:54.407340Z",
+    "2026-12-15T17:26:59.444574Z",
+    "2026-12-15T17:27:06.253224Z",
+    "2026-12-15T17:27:11.285260Z"
+  ],
+  "visible_error": "git-harness: Codex owned launch refused or failed",
+  "source_default_startup_budget": "15s",
+  "source_catch_discards_original_exception": true,
+  "exact_underlying_launch_cause": "unknown",
+  "no_native_launch_or_user_configuration_mutation": true
+}

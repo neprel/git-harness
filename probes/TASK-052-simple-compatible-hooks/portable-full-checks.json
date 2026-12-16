@@ -1,0 +1,57 @@
+{
+  "combined_manifest": "c9391b2fd83e65841a3962993233c995fc6c0da66cad87b913940ebcfc38d439",
+  "report_command": [
+    "uv",
+    "run",
+    "--locked",
+    "python",
+    "scripts/report_ci.py",
+    "--junit",
+    "../probes/TASK-052-simple-compatible-hooks/portable-full.xml",
+    "--coverage",
+    "../probes/TASK-052-simple-compatible-hooks/portable-coverage.json",
+    "--output",
+    "../probes/TASK-052-simple-compatible-hooks/portable-report.json"
+  ],
+  "report_exit": 0,
+  "report": {
+    "tests": 5779,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.73901003807546,
+    "commit": "local"
+  },
+  "coverage_totals": {
+    "covered_lines": 13971,
+    "num_statements": 15033,
+    "percent_covered": 90.93748498390275,
+    "percent_covered_display": "91",
+    "missing_lines": 1062,
+    "excluded_lines": 47,
+    "percent_statements_covered": 92.93554180802235,
+    "percent_statements_covered_display": "93",
+    "num_branches": 5778,
+    "num_partial_branches": 752,
+    "covered_branches": 4954,
+    "missing_branches": 824,
+    "percent_branches_covered": 85.73901003807546,
+    "percent_branches_covered_display": "86"
+  },
+  "junit_suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "5779",
+    "time": "131.918",
+    "timestamp": "2026-12-16T08:11:19.995274+03:00",
+    "hostname": "NLaptop15.local"
+  },
+  "source440_verified_after": true,
+  "LICENSE_preserved": true,
+  "index_empty": true,
+  "full_run_count": 1,
+  "default_coverage_gate_and_markers_unchanged": true,
+  "no_Native_CI_build_version_commit_publication_owner_action": true
+}

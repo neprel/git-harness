@@ -1,0 +1,5 @@
+# Additional existing callback signature coupling
+
+Source inventory correction, developer/1. Antigravity runtime.current around runtime.py:434 validates runtime.MARKER in the effective status command. That marker contains a multiline inline-script comment and will be absent from the approved direct-module command. Updating only configuration.py would therefore make the existing actual-native runtime probe refuse. The original fifteen-path inventory missed this consumer.
+
+Request add ONLY works/src/git_harness/harnesses/antigravity/runtime.py for the bounded managed direct-command signature recognition change, reusing the same adapter command parser; preserve enabled state, effective native settings, captured SID/process/executable/home/target/generation/view rechecks and existing ownership/history/delivery behavior. No marker wrapper/comment trick, old inline migration, package/version check or new registry. Update affected existing Antigravity controls rather than weakening them. No source edit to runtime.py before manager adds this path.

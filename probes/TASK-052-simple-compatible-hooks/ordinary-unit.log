@@ -1,0 +1,134 @@
+........................F............................................... [  7%]
+.............F..F....................................................... [ 15%]
+........................................................................ [ 22%]
+........................................................................ [ 30%]
+........................................................................ [ 37%]
+........................................................................ [ 45%]
+........................................................................ [ 53%]
+........................................................................ [ 60%]
+........................................................................ [ 68%]
+........................................................................ [ 75%]
+........................................................................ [ 83%]
+...................................................................F.... [ 91%]
+........................................................................ [ 98%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+____ test_real_cold_installed_hook_quoting_and_direct_refusal[SessionStart] ____
+
+workspace = <tests.support.workspace.Workspace object at 0x10409a6d0>
+event = 'SessionStart'
+
+    @pytest.mark.parametrize("event", ["SessionStart", "SessionEnd"])
+    def test_real_cold_installed_hook_quoting_and_direct_refusal(workspace, event):
+        req = request(workspace)
+        data = json.loads(hook_edit(req).after)
+        for hook_event, expected in (("SessionStart", 15), ("SessionEnd", 3)):
+            timeout = data["hooks"][hook_event][0]["hooks"][0]["timeout"]
+            assert type(timeout) is int and timeout == expected
+        command = data["hooks"][event][0]["hooks"][0]["command"]
+        result = subprocess.run(
+            ["/bin/sh", "-c", command],
+            input=json.dumps({"hook_event_name": event}).encode(),
+            cwd=workspace.work,
+            capture_output=True,
+            env=workspace.environment,
+        )
+        assert result.returncode == 5, result.stderr
+        assert result.stdout == b""
+        if event == "SessionEnd":
+            assert b"history sync refused" in result.stderr
+            assert b"trigger stop refused" in result.stderr
+        else:
+>           assert b"hook registration refused" in result.stderr
+E           AssertionError: assert b'hook registration refused' in b'git-harness: Codex SessionStart requires native field session_id\n'
+E            +  where b'git-harness: Codex SessionStart requires native field session_id\n' = CompletedProcess(args=['/bin/sh', '-c', 'exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_ha...registration'], returncode=5, stdout=b'', stderr=b'git-harness: Codex SessionStart requires native field session_id\n').stderr
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_configuration.py:117: AssertionError
+_____ test_private_entry_refuses_malformed_payload_without_echoing_it[{}] ______
+
+raw = b'{}'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10409bf50>
+capsys = <_pytest.capture.CaptureFixture object at 0x106403d90>
+
+    @pytest.mark.parametrize(
+        "raw", [b"{}", b"[]", b"null", b'{"secret":"never print me"}', b"x" * (bridge.LIMIT + 1)]
+    )
+    def test_private_entry_refuses_malformed_payload_without_echoing_it(raw, monkeypatch, capsys):
+        import io
+    
+        monkeypatch.setattr(bridge.sys, "stdin", io.TextIOWrapper(io.BytesIO(raw)))
+        assert bridge.main() != 0
+        output = capsys.readouterr()
+        assert output.out == ""
+        assert "never print me" not in output.err
+>       assert "refused" in output.err
+E       AssertionError: assert 'refused' in 'git-harness: Codex hook requires a supported hook_event_name\n'
+E        +  where 'git-harness: Codex hook requires a supported hook_event_name\n' = CaptureResult(out='', err='git-harness: Codex hook requires a supported hook_event_name\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_registration.py:349: AssertionError
+_ test_private_entry_refuses_malformed_payload_without_echoing_it[{"secret":"never print me"}] _
+
+raw = b'{"secret":"never print me"}'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104099470>
+capsys = <_pytest.capture.CaptureFixture object at 0x1063f20f0>
+
+    @pytest.mark.parametrize(
+        "raw", [b"{}", b"[]", b"null", b'{"secret":"never print me"}', b"x" * (bridge.LIMIT + 1)]
+    )
+    def test_private_entry_refuses_malformed_payload_without_echoing_it(raw, monkeypatch, capsys):
+        import io
+    
+        monkeypatch.setattr(bridge.sys, "stdin", io.TextIOWrapper(io.BytesIO(raw)))
+        assert bridge.main() != 0
+        output = capsys.readouterr()
+        assert output.out == ""
+        assert "never print me" not in output.err
+>       assert "refused" in output.err
+E       AssertionError: assert 'refused' in 'git-harness: Codex hook requires a supported hook_event_name\n'
+E        +  where 'git-harness: Codex hook requires a supported hook_event_name\n' = CaptureResult(out='', err='git-harness: Codex hook requires a supported hook_event_name\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_registration.py:349: AssertionError
+________ test_profile_fixture_is_private_and_does_not_copy_host_secrets ________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4139/test_profile_fixture_is_privat0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1040cce50>
+
+    def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, monkeypatch):
+        secret = "FORBIDDEN_HOST_CREDENTIAL"
+        monkeypatch.setenv("ANTHROPIC_API_KEY", secret)
+        monkeypatch.setenv("OPENAI_API_KEY", secret)
+        monkeypatch.setattr(
+            subprocess, "Popen", lambda *a, **k: pytest.fail("unexpected Native process")
+        )
+        configured = []
+        for adapter in HARNESSES.values():
+    
+            def configure(request, name=adapter.name):
+                assert name != "claude", "ordinary cycle must not install unused MCP"
+                configured.append(name)
+                return ConfigureResult(())
+    
+            monkeypatch.setattr(adapter, "configure", configure)
+        clients = {}
+        for name in HARNESSES:
+            path = tmp_path / ("never-execute-" + name)
+            path.write_text("data only")
+            clients[name] = {"executable": str(path)}
+        workspace = prepare(
+            tmp_path / "private",
+            {"clients": clients, "node": {"directory": str(tmp_path / "node")}},
+            "http://127.0.0.1:12345",
+        )
+        assert workspace.work.relative_to(workspace.root).as_posix() == "work/agents/developer/1"
+        import json
+    
+>       from git_harness.harnesses.claude.configuration import MARKER
+E       ImportError: cannot import name 'MARKER' from 'git_harness.harnesses.claude.configuration' (/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/configuration.py)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_cycle_controller.py:306: ImportError
+=========================== short test summary info ============================
+FAILED tests/unit/test_codex_configuration.py::test_real_cold_installed_hook_quoting_and_direct_refusal[SessionStart]
+FAILED tests/unit/test_codex_registration.py::test_private_entry_refuses_malformed_payload_without_echoing_it[{}]
+FAILED tests/unit/test_codex_registration.py::test_private_entry_refuses_malformed_payload_without_echoing_it[{"secret":"never print me"}]
+FAILED tests/unit/test_cycle_controller.py::test_profile_fixture_is_private_and_does_not_copy_host_secrets
+4 failed, 945 passed in 20.28s

@@ -1,0 +1,42 @@
+{
+  "freeze": "3bb33d0e3bb6c5dc5980b4db9cff3bf8b94f25f2b93884e60c28f9fcfa5bc40c",
+  "actual_emitted_command": [
+    "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+    "-I",
+    "-B",
+    "-m",
+    "git_harness.harnesses.codex.registration"
+  ],
+  "actual_imported_source_hash_verified": true,
+  "ordinary_only_no_Native_or_owner_state": true,
+  "rows": [
+    {
+      "event_value": null,
+      "returncode": 5,
+      "stdout": "",
+      "stderr": "git-harness: Codex hook registration refused: supported hook_event_name is required\n",
+      "files_created": []
+    },
+    {
+      "event_value": "UnknownEvent",
+      "returncode": 5,
+      "stdout": "",
+      "stderr": "git-harness: Codex hook registration refused: supported hook_event_name is required\n",
+      "files_created": []
+    },
+    {
+      "event_value": [],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/codex/registration.py\", line 420, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/codex/registration.py\", line 377, in main\n    if event not in {\"SessionStart\", \"SessionEnd\"}:\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: unhashable type: 'list'\n",
+      "files_created": []
+    },
+    {
+      "event_value": {},
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/codex/registration.py\", line 420, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/codex/registration.py\", line 377, in main\n    if event not in {\"SessionStart\", \"SessionEnd\"}:\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: unhashable type: 'dict'\n",
+      "files_created": []
+    }
+  ]
+}

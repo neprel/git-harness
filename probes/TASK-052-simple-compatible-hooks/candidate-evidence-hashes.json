@@ -1,0 +1,16 @@
+{
+  "candidate-version-decision.json": "43151962fb1fa87fd309429d380d6cf96a58f7703bb3c89aff063bae4622e812",
+  "candidate-prior-artifacts.json": "ba4e9b6a54527858881dbc64768f2513e261f38b556c4c20cdabf8f2b0d0f016",
+  "candidate-source.json": "443b11d005cc3c993a319feb6ad1782e6c62cff8daad2656435316f388644270",
+  "candidate-source.patch": "ab2051f0f3fde75f833378d38583f9f48a7707ff117ccf698b31adab959b4250",
+  "candidate-build.log": "d58ebe840d33a342fbb02884be857a0c8cfe4c566189bc014adcb0cdc8c570b9",
+  "candidate-distribution.log": "d84fcdf76fe8ab859fadae38e3b508779dc8a30b620c881d892f002bdb645365",
+  "candidate-distribution-command.json": "c8eb98d774e8a2e86758e0b25f83f153d89c58f3f57bdf8bb95c794afeb4e096",
+  "candidate-focused.log": "f3bfa6d11f47f455d8dba83db339f86ad18ad6b1fa54c9e172a85c55b8e4d971",
+  "candidate-focused.xml": "faf14ce6b8b02abc30bd7532f9f020af5625b98e598ee305021a8acca6d9612f",
+  "candidate-focused-command.json": "3a84c7b9f365be56c920e962dfd54ce7230f6db008b70dcb993cf11bc847b581",
+  "candidate-artifact-proof.json": "66126b71b82565b989f0290cd50298600d2b66c080f9fadc623be53fbb898a2b",
+  "candidate-installed-proof.json": "6ea4c1a1c5459c2527a5bf06d308b272089ca28f42bdb31aa5d73c3ac37fc0e5",
+  "candidate-checks.json": "ad0daf5dbd8cd00aa23615de4c5e03e567f7fb4aa41ebab4a8dc69e0108e4c56",
+  "CANDIDATE-RESULTS.md": "f41c43db2d3a63600fb61c3aab10d11bbd78a662bbaaa556d161e92fb39bd50e"
+}

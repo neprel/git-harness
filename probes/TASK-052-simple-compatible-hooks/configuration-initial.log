@@ -1,0 +1,102 @@
+...............................................F........................ [ 73%]
+....F.....................                                               [100%]
+=================================== FAILURES ===================================
+_______ test_first_install_repeated_noop_and_default_supported_selection _______
+
+adapter = <tests.support.config_harness.ConfigHarness object at 0x1053f1010>
+workspace = <tests.support.workspace.Workspace object at 0x1052bd010>
+capsys = <_pytest.capture.CaptureFixture object at 0x105487750>
+
+    def test_first_install_repeated_noop_and_default_supported_selection(adapter, workspace, capsys):
+        assert main(["config"]) == 0
+        assert [request.dry_run for request in adapter.requests] == [True, False]
+        assert all(request.launch_directory == workspace.work for request in adapter.requests)
+        assert all(request.config_directory == workspace.work for request in adapter.requests)
+        assert (workspace.work / "AGENTS.md").read_text() == MANAGED
+        settings = workspace.work / ".fixture/settings.json"
+        resource = workspace.work / ".fixture/integration.ts"
+        data = json.loads(settings.read_text())
+        assert all(len(data["hooks"][event]) == 1 for event in ("start", "stop"))
+        assert resource.read_bytes().startswith(SIGNATURE)
+>       assert "trust/approval is still required" in capsys.readouterr().err
+E       assert 'trust/approval is still required' in 'warning: Hooks use installed git-harness 1.0.3 via /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python; same-loc...provider is installed.\nwarning: Nested fixture projects require explicit local configuration; no recursive install.\n'
+E        +  where 'warning: Hooks use installed git-harness 1.0.3 via /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python; same-loc...provider is installed.\nwarning: Nested fixture projects require explicit local configuration; no recursive install.\n' = CaptureResult(out='create: /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4136/test_...rovider is installed.\nwarning: Nested fixture projects require explicit local configuration; no recursive install.\n").err
+E        +    where CaptureResult(out='create: /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4136/test_...rovider is installed.\nwarning: Nested fixture projects require explicit local configuration; no recursive install.\n") = readouterr()
+E        +      where readouterr = <_pytest.capture.CaptureFixture object at 0x105487750>.readouterr
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_config_command.py:55: AssertionError
+______________ test_failed_runtime_pin_preflight_installs_nothing ______________
+
+adapter = <tests.support.config_harness.ConfigHarness object at 0x1052927b0>
+workspace = <tests.support.workspace.Workspace object at 0x1052e2eb0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1052e10f0>
+
+    def test_failed_runtime_pin_preflight_installs_nothing(adapter, workspace, monkeypatch):
+        invocation = list(installed_invocation(module="git_harness"))
+        invocation[0] = "/old/installed/python"
+        monkeypatch.setattr(
+            "git_harness.commands.config.installed_invocation", lambda: tuple(invocation)
+        )
+        before = tree(workspace.root)
+>       assert config() == 4
+               ^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_config_command.py:355: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_config_command.py:41: in config
+    return main(["config", "--harness", "fixture", *args])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/cli.py:95: in main
+    return args._implementation.execute(args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <git_harness.commands.config.ConfigCommand object at 0x1050ab620>
+args = Namespace(command='config', verbose=False, quiet=False, config_dir='.', harness=('fixture',), dry_run=False, _harness_...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4136/test_failed_runtime_pin_prefli0/work'))
+
+    def execute(self, args: Namespace) -> int:
+        selected = tuple(dict.fromkeys(args.harness))
+        if not args._harness_selected:
+            selected = tuple(
+                name
+                for name in selected
+                if Capability.CONFIGURE in HARNESSES[name].capabilities.supported
+            )
+        if not selected:
+            raise GitHarnessError(
+                "unsupported", "no harness has verified configuration support", ExitCode.UNSUPPORTED
+            )
+        directory = Path(args.config_dir)
+        if not directory.is_absolute():
+            directory = args.launch_directory / directory
+        directory = directory.absolute()
+        # Validate the directory without creating it, including dangling aliases.
+        for parent in (directory, *directory.parents):
+            if parent.is_symlink() and not parent.exists():
+                raise invalid("configuration directory has a dangling symlink")
+            if parent.exists() and not parent.is_dir():
+                raise invalid("configuration directory must be a directory")
+        edits = (
+            FileEdit.text(
+                args.launch_directory / "AGENTS.md",
+                lambda text: managed_block(text, MANAGED, BEGIN, END),
+            ),
+            FileEdit.text(
+                args.launch_directory / ".gitignore",
+                lambda text: managed_block(
+                    text, artifact_ignores(args.environment), IGNORE_BEGIN, IGNORE_END
+                ),
+            ),
+        )
+        reserved = {edit.destination for edit in edits}
+        if len(reserved) != len(edits):
+            raise conflict("managed instruction and ignore paths overlap")
+>       executable = installed_invocation(module="git_harness")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: test_failed_runtime_pin_preflight_installs_nothing.<locals>.<lambda>() got an unexpected keyword argument 'module'
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/commands/config.py:204: TypeError
+=========================== short test summary info ============================
+FAILED tests/integration/test_config_command.py::test_first_install_repeated_noop_and_default_supported_selection
+FAILED tests/integration/test_config_command.py::test_failed_runtime_pin_preflight_installs_nothing
+2 failed, 96 passed in 10.13s

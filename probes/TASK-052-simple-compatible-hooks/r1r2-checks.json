@@ -1,0 +1,11 @@
+{
+  "tests": 968,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "xml_suite_seconds": 19.488,
+  "pytest_reported_seconds": 19.96,
+  "focused_no_coverage": true,
+  "prior_rejected_packet_preserved": true,
+  "manifest": "fc3dfab8290b4960e3894bb2644e3d4b0e1509d4bd23a78cdc31c3f94a5fa495"
+}

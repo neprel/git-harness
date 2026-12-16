@@ -1,0 +1,62 @@
+[
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "--offline",
+      "--no-sync",
+      "pytest",
+      "tests/unit/test_codex_owned_launch.py",
+      "--no-cov",
+      "-q",
+      "--junitxml=../probes/TASK-051-codex-owned-startup-diagnostics/implementation-verified.xml"
+    ],
+    "exit": 0,
+    "stdout": "........................................................................ [ 75%]\n.......................                                                  [100%]\n95 passed in 0.86s\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "--offline",
+      "--no-sync",
+      "ruff",
+      "check",
+      "src/git_harness/harnesses/codex/launch.py",
+      "tests/unit/test_codex_owned_launch.py"
+    ],
+    "exit": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "--offline",
+      "--no-sync",
+      "ruff",
+      "format",
+      "--check",
+      "src/git_harness/harnesses/codex/launch.py",
+      "tests/unit/test_codex_owned_launch.py"
+    ],
+    "exit": 0,
+    "stdout": "2 files already formatted\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

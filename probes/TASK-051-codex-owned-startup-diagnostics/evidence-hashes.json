@@ -1,0 +1,13 @@
+{
+  "owner-observation.json": "458a05f42e268ae808bdf09f7b52ed87e3fdaf175d77cda95ef102765ea44868",
+  "claim.json": "2e5889c3acb6b0a52256d202de0d3ecc4f1e579b05cd72df0e750c572f27d434",
+  "controlled-diagnosis.py": "afaf90d6d2056e5a1e9180b540e8aca1e51d5fec40285bc46e92d6a53a60edc8",
+  "controlled-facts.json": "3761e06cdc6270f2d9541e97678d29e480185b3025a2707a7089fd15ba3ac12b",
+  "controlled-output.json": "37c8a99625e87fc5ddbce8c520ffd10a1f5d0858cb07539fbd040681980c7db5",
+  "source.json": "2a46e1404ddad6963f12bca960bd3a428f544feb3b408645a75c40b8e3ce008c",
+  "api-error-source-audit.json": "ca363e49f2e3e6ad2b201fef421ec6c7a8b96250989cadb3615d658eb6c120ef",
+  "diagnosis-unit.xml": "8e920d5338c3935bf051f0e9cc7b3cda180f5ddddd57195c73e5e3d42a9ff5bf",
+  "diagnosis-unit.log": "007322cb9dd285b8cca3a80c6c04c29ac831e66a57792ef3dddff3be641538af",
+  "checks.json": "c3742cc907e91ad9aee0b50588b643362222a786ec9aca5d658e5abf9cf3626c",
+  "PROPOSAL.md": "c9858cc2f550ffc73b2debc52f38f34efed901636a63e4d2f52be784837873f1"
+}

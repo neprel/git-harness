@@ -1,0 +1,434 @@
+{
+  "version": "1.0.4",
+  "artifacts": {
+    "dist/git_harness-1.0.4-py3-none-any.whl": {
+      "bytes": 326792,
+      "sha256": "894bd8e80231499b9c330dbad151d3f12d61f469675e6eca5877cf0ae7c832ab"
+    },
+    "dist/git_harness-1.0.4.tar.gz": {
+      "bytes": 337782,
+      "sha256": "024544fb5344e3918abe123df64eeb0017ffac746cff0158b7dd214cc2e0f585"
+    }
+  },
+  "runtime112": {
+    "git_harness/options.py": "a702fbe7b5dcb3b3b505f7852199b8cbeaae4882e76a032a01bd3a661f9f51e1",
+    "git_harness/delivery.py": "fced87395eeb3c29cdb03e335516f3f1d021b4f958c06740bf10e6f5bf0ce8c2",
+    "git_harness/configuration.py": "9e0a052b9e3b59ef7970f495a94ca85b098ad17b244ecff2d24276c479fc58b9",
+    "git_harness/diagnostics.py": "ce737d25634b8548b95679585ad7b6edd4ada6f18f59c98defda33aefbc2948a",
+    "git_harness/tmux.py": "086ce98e5e9f1f98ab20cf947b864ad4c5756ae27d6c5c78c54e3e30eca02675",
+    "git_harness/session.py": "5e11122b2d360e790c57412bb79e389545cec6dd3012017ac579c7406eb179ee",
+    "git_harness/__init__.py": "b906be4cb4a19cf9c4c4a97f1981e504129dacbcf0db5593ec5c695269ed1a64",
+    "git_harness/worker_gc.py": "5579c2d7b31a5989306ab541875c83bf0c972793d6a1028529e158acc65e89db",
+    "git_harness/processes.py": "bc9afd23bdcfe57c98691ecdcf28833676c641076cd188ff3c5a2bfa3b46f741",
+    "git_harness/activation.py": "261a605c226c36d9f9e88d1fdb202cbaef33f5e665d5eea090fc6a653be71aab",
+    "git_harness/launch.py": "1c7c85c30ed23afa8e49883bd02befee339d6cfec5d0e25dd65c513eef4dcf43",
+    "git_harness/cli.py": "0fc8f8866920d332e52c5c6fa42126ab981be565cc96f9988590c16fb3c389cf",
+    "git_harness/defaults.py": "3b393070dab5fa9a1cc45b4ac8f5f53fe7d4e7f7fb456e4f28c8aaa73d31c863",
+    "git_harness/invocation.py": "88d281cd36ccba73e390c4316ba66bb3db09990300b3509699cbbd57d5425bc7",
+    "git_harness/errors.py": "903c03976e73d811c81b4111a21c79690f0a30f0e98d7008fa29bd530c2a9a4f",
+    "git_harness/timers.py": "0bd61609f4aca8d77848215f28850fd5bb32661e538f754f8492a42e06622294",
+    "git_harness/__main__.py": "a84cdccaacb09c2310916d6b3fbc4c79228f30fd232d65ee181b8168c243276a",
+    "git_harness/history.py": "45958b5c935b5274e4b5a19fd02d9cd5bac9523e2bbaaea0ae84dc5235ebc331",
+    "git_harness/validation.py": "8f1a378686927937224af81b510d7729b3e687f1b3277a52839f84380168b2b7",
+    "git_harness/harnesses/__init__.py": "bf405ed6f7836bfe510af99f4a34dcdf56c22b3082573ba2be6081d54d0b456b",
+    "git_harness/harnesses/base.py": "59bbb952a739583c8bddd049da8eb012e5c9b89f53b74ebf9ff69a13ffff1d0c",
+    "git_harness/commands/sync.py": "255596463e11985f8c5c706574366b30429d06175f89cdafa83932ed2af57211",
+    "git_harness/commands/run.py": "62e9539271907cfc654699d92af0491f89d7e2d0b5194a2e2ed4b64cece163e1",
+    "git_harness/commands/prime.py": "a8ea3cd8c6e1ff275477c88b27509dc862c5cc65d1894774c25221919bcdcde7",
+    "git_harness/commands/config.py": "0e4043ce20710c89d618f6e0b13895ab2ffe22c7f16c51dd4fcef59715e82ce8",
+    "git_harness/commands/check.py": "596100dac6b39747bf062c5f0f0a428dded813f06fa11cb5a27b91a0f5e29a82",
+    "git_harness/commands/timer.py": "062606b2e6ec78300fc7070fcf3caf780374d935dfaddaa2aeca8cd6d544ccf4",
+    "git_harness/commands/stop.py": "66bcc57e722da5871357291a0afc57627054a9365ce577cc3252ece9aecb7369",
+    "git_harness/commands/__init__.py": "e79728e133afb4a642bfd303e48e0caa444cc27e54ba728ae951478e631e6683",
+    "git_harness/commands/message.py": "d3485b6000a681004665fb9b067e4d3d018012abfe1bd6bdf724a29aa3bb4a11",
+    "git_harness/commands/watcher.py": "dc7bd67c164bb1fbf0a2551a734b1c87e2e73f2ebb200041098a2b06d0733704",
+    "git_harness/commands/init.py": "504460e383bdd80291b980565d63660551fce0c65f77d928f609d5386f98af32",
+    "git_harness/commands/base.py": "3daad0cc5d6de90f091c3a0524b5dfb44b571fcc35f7ff7e1d7e2267d2434bb8",
+    "git_harness/harnesses/claude/read_context.py": "5adafbc0d619a6462a63c50e38bd64f218567769e1df80dc6cabe35126d618cf",
+    "git_harness/harnesses/claude/configuration.py": "c3a003b2d12dd91bf31cc01bd3439ade60e0a944a0608314bdd8e1989eb1d9e8",
+    "git_harness/harnesses/claude/observation.py": "bcd13e79cb7d9d1e07d6daf92fb5290e2ae75be1a58f39170e3efa4527912f89",
+    "git_harness/harnesses/claude/hooks.py": "32c0e4f245951db1248db11bc605c8c4a6387e2cd3c929a7a6980243644a0aef",
+    "git_harness/harnesses/claude/metadata.py": "e713011011bfe108479fd49eadee4444501137a5982d21494c715938ca8d761c",
+    "git_harness/harnesses/claude/composer.py": "3a6f91af01de77545a960ad8e742c8ba21cf7cdf7ebd0adffe163d446158358b",
+    "git_harness/harnesses/claude/supervisor.py": "20dc7cfe6049ac97d38a6cbc89a6da6b739791482200cceee7ff491ba0c7a4d5",
+    "git_harness/harnesses/claude/adapter.py": "de8749d9cd406bb797d52fb3d5cedec52ca85fb69d13c14d79c36ad17369e24d",
+    "git_harness/harnesses/claude/channel.py": "3da6fdf8a0bcf7b2ac09f1ba934bc4fd480a0635aab4d3f3613b091934da52e0",
+    "git_harness/harnesses/claude/__init__.py": "e9c1a9d1ef8a0486c87c6ac5a2d40be18110b8fc57b59b022c4958fc6d7673aa",
+    "git_harness/harnesses/claude/channel_server.py": "d4de2b91c1141f4679ec2800652623655f2d5d7d13491dd0b9c7855440b1ac84",
+    "git_harness/harnesses/claude/launch.py": "18ace7f1ce3bc144f8335bee9334b788670edfd72b16c94213a3d50958327415",
+    "git_harness/harnesses/claude/storage.py": "d587dc4ab930d6a6a38b7322682b17b0c571a160b6312b1adaf9ce1543acb855",
+    "git_harness/harnesses/claude/managed.py": "a525dd34599f177c74bdd72fbeaa6aa7ef96a2dd78f0ef1526c075e3dae221b7",
+    "git_harness/harnesses/claude/channel_wire.py": "2324ddc4386dbaac682465fe8eb20445e6d04a26555e21583acdb4c4452d92b5",
+    "git_harness/harnesses/claude/import_activity.py": "d76d4666f168665a3c905b6ef14ab1a1438a9b8dcdf8f9b5b0977a92f26cd829",
+    "git_harness/harnesses/claude/channel_binding.py": "ce4ff5be9430948436f92c1b737e7b66f2778f9ae9d01c916a2023e6c1566a46",
+    "git_harness/harnesses/claude/history.py": "44df5284389840ce98a58c50ea2fc9faec51d1243d6cbfe84e88e20f71fea2d6",
+    "git_harness/harnesses/codex/registration.py": "8e8215ba0501943386db219a00cf20af8c226b71e8a0cb56a9bfcca210d216a9",
+    "git_harness/harnesses/codex/read_context.py": "8b230a55f09d0590ba8e66ab52fcd66618fd9e0d113e3451d391876e5637d15d",
+    "git_harness/harnesses/codex/import_config.py": "a48749b5c331cec9184ffd0f52889b51c50126f000e6cc6669a31ddf57c9d698",
+    "git_harness/harnesses/codex/configuration.py": "2773f45c777a3f9eb1455c6644df2596351b53703acddc66d1eebbdd11f285c0",
+    "git_harness/harnesses/codex/owned.py": "248399b8e9be0da0876088d976f4bd42bc8a1f448d5eb392e02dceea8519a769",
+    "git_harness/harnesses/codex/terminal.py": "437f7e0315097ae647f2fdd4ff0c9595c3e128d3ea25c437832c239f47e5f8b6",
+    "git_harness/harnesses/codex/handoff.py": "40b1a88c0f13f8d1439db7a7a973090e17e5ef76e14fe24eabb5ca4e50a6a23e",
+    "git_harness/harnesses/codex/adapter.py": "e62105d23779e883ddc8d169bf3678cc586f0f8e64bbad4be8aea0077b2d118f",
+    "git_harness/harnesses/codex/__init__.py": "9566d143cd73f4abbfe926698d92af5d4076ab99a6ddaccc22fe457d2c8b70b3",
+    "git_harness/harnesses/codex/runtime.py": "2acc68536ff9c46c044d60606296e55ed872faae08465fc092764a3fd9bb2626",
+    "git_harness/harnesses/codex/api.py": "23b6d778b4f88c5a8df49745970acae0dbc336153b51a9fc5890abb589e0395c",
+    "git_harness/harnesses/codex/launch.py": "c76aa7823f33961e2a898ae53cc5798cd0259f8a2775e34e234aa7a5d4279241",
+    "git_harness/harnesses/codex/probe.py": "f40f2e0f34b44fb05ac16c6fdbece53897b7ebf78eb89e9f047ea005c8cb6b7f",
+    "git_harness/harnesses/codex/storage.py": "f035539ad5cfa19aaaa701d7524aeca8900a673e69be9d66e415cc46522fe50d",
+    "git_harness/harnesses/codex/history.py": "bb419d6840f1c656d49e56d25d5cde59eb226eedd941c7ad3d88cc6abdacb0cc",
+    "git_harness/harnesses/pi/registration.py": "3a48f4790a265392f2011148ddc8d5ae3ba39f47a52fe100334f67d7e5ddb6de",
+    "git_harness/harnesses/pi/read_context.py": "342fa3174e6061b598c1a564a2097791ade503a07b0ba3efa01f1a19735a4390",
+    "git_harness/harnesses/pi/configuration.py": "85da6d51d3d641bd846d5f9ab96d97cb7ba521225637de2d9c0ada2412c50d2f",
+    "git_harness/harnesses/pi/adapter.py": "d2b47ecb673cc12380b35467e28b5bfb082cfab8da7a4903a40575fdf415fbe2",
+    "git_harness/harnesses/pi/protocol.py": "1991b0bdfdda9319b58413b669e7ca132a9b34f98e2ed0d3673d996aa7c8eadb",
+    "git_harness/harnesses/pi/extension.ts": "a99cfc7404545444fb120f504d0fde06be3b27600ba6c5e57b7c8cf6a0a70e5c",
+    "git_harness/harnesses/pi/activity.py": "e5ce4c2ee1758f1c40b51cf0fddb1229a94f3f06d655ec0dc21a2911d5ce7cab",
+    "git_harness/harnesses/pi/__init__.py": "4bc00258912ba89d1cfcbfb60f82f0eecbc7a0cf0b8f39fb69d1c32415558241",
+    "git_harness/harnesses/pi/native.py": "f22f32b8b978ee70149eb69048a8b1cf017fee30d1f42dee3e88c62a5a9eb9b7",
+    "git_harness/harnesses/pi/launch.py": "f2769349a5a6fa4734ae47b29e51d3f4bfe0f09f173cc895e124af398e7d5a3a",
+    "git_harness/harnesses/pi/storage.py": "7386aba0d1ea36836ce2e9988fecf2720adcd2a400b4ab1a13891113e1eb49b2",
+    "git_harness/harnesses/pi/managed.py": "fac1390de24a3c69fe6727d13349b15d28b9f8973970765253c5284db3d057b2",
+    "git_harness/harnesses/pi/history.py": "8eaa028a5c15b51b6b4e6885efc0732fad34bcfb9c19f8ca60f1831b5b583ad9",
+    "git_harness/harnesses/antigravity/registration.py": "a6e3f5ff7a1c0afd546c8aba81310a4489e8da0e066c8ebbaa9fdd82d9373b4b",
+    "git_harness/harnesses/antigravity/read_context.py": "0f83dbe8748ccb5b48094126ecebd1a3525367fb70f2ededaf43e53c6fe90929",
+    "git_harness/harnesses/antigravity/delivery.py": "1c8f8bad8429625d318a7ec25d3b4650591eaf0898742288cc443e3d6b27d54d",
+    "git_harness/harnesses/antigravity/configuration.py": "75feb435cc9fc52682e2e111a03d09166bf02991594dec168abe128e49976a6c",
+    "git_harness/harnesses/antigravity/checkpoint.py": "b5c42933c18574ad81e2448ecf3578ce15f93a12bfb11c5c775c76f035d9b159",
+    "git_harness/harnesses/antigravity/write.py": "04c313f0d06441daa8c7978c10dfac40a51d0c97f8cd9effea75e34edf6d4cce",
+    "git_harness/harnesses/antigravity/terminal.py": "48c0e3154cf96c403aaef2c459f9d253fdc19c60349f535108bed0fba7b49ec6",
+    "git_harness/harnesses/antigravity/adapter.py": "e1110c761ef0c19513c3813e43dd0969d71fc70b9966a8f2f721fa84f0bff989",
+    "git_harness/harnesses/antigravity/__init__.py": "f51a3b149aeb9809b937a6247fa3c9b12ba928dae58f1586c98d60ace8fdab86",
+    "git_harness/harnesses/antigravity/native.py": "364f87370492769d53ebb5104cd85aa70f24804a7e5930baa44d3fc4a93e03b6",
+    "git_harness/harnesses/antigravity/foreground.py": "3ba20971b3423dfd0903e04338f1ac0638ad9ebbda740e88ff22ee8b22b383bd",
+    "git_harness/harnesses/antigravity/runtime.py": "8cb51cc5898c71e6f03ed23c49c41ec3448138d77fe2524c2a286ac412ed097c",
+    "git_harness/harnesses/antigravity/wire.py": "831986a72a91b6abf650e41f83994b47f45277a3656148dc7b61ef1a6ff7fe2c",
+    "git_harness/harnesses/antigravity/storage.py": "bbeefc3204f48ef41422c249fcfa60026f4c929f5444e10e849ccd30ecd0e7d6",
+    "git_harness/harnesses/antigravity/selection.py": "ad320fb614f6768cc4a5d42d6ff53c9437486bb5c95dc0ecc57e0d3e1e4f2f4c",
+    "git_harness/harnesses/antigravity/history.py": "48afb33d6ae73eff0b0bc4922c5402ae3c8b7f0940feca8cbaa4ca0ad728d4a5",
+    "git_harness/harnesses/opencode/registration.py": "84a27092f17ab8ba0d85d037cec78f81f855a67d08b4f7d132e58f2e82e42058",
+    "git_harness/harnesses/opencode/read_context.py": "0d8c7a19c9e4ebc6e4f5d7773f2400483751bd4f35a3e6d9d929775d05dccf30",
+    "git_harness/harnesses/opencode/configuration.py": "e676fe52d28047e433cebf784c8301e926528ae804eb50301c178b671bf50ce0",
+    "git_harness/harnesses/opencode/write.py": "4f551c03411dd53667cec3e679409db86347c9d9cbbda02e73bfc7a3efec0819",
+    "git_harness/harnesses/opencode/adapter.py": "b8c33b67f574f1d551ec95bd00355adc2ae9e6d4b1c35db5425f511cf5b72213",
+    "git_harness/harnesses/opencode/plugin.ts": "e6c8cb69f8028460c568a5c51191af0ba25fb2df809b85e04b72f92c2b3fce5b",
+    "git_harness/harnesses/opencode/send.py": "8238602a0a07abb337c8ba68ef12a52aadd1a75f574379f21d90852234737fc4",
+    "git_harness/harnesses/opencode/profile.py": "79846b29eca5c4003c68293f84f96bdce95d21ad1c2853d139280a94f09698db",
+    "git_harness/harnesses/opencode/witness.py": "50b6739a9cb136cba9d99589f7d49031ed9522bce109425014ececde6c4b6527",
+    "git_harness/harnesses/opencode/__init__.py": "d6bc62e0e5e9ae440cadc5b1aa42648e9df00658672a5fd73c0af63f8915f256",
+    "git_harness/harnesses/opencode/api.py": "75ff5e6e8a20d5b070cc52ee51b88022b45ceb3769ad0c039981c66be3b6d8c8",
+    "git_harness/harnesses/opencode/launch.py": "4f409825bba6a4a9a2b31469be1c4670ac4d00549ab602a668d7e1c010cd2119",
+    "git_harness/harnesses/opencode/cold.py": "e2e1fd7c439d9114ceedb7362a47fbbc6d8025f65154d1351c2f7fce8d870d4b",
+    "git_harness/harnesses/opencode/origin.py": "a98703fea62fb849107d9f109e486943862cd4931de2a73d4e8eca1c8e185b0d",
+    "git_harness/harnesses/opencode/registration.ts": "3779b212226ed6259a697a5b0262785eaba8226652ef40825163cfbc40384a5f",
+    "git_harness/harnesses/opencode/read.py": "e460ccf3a067aa00fdc18495715cafbf27a99c9189fe4886ec76c9f541a2de89",
+    "git_harness/harnesses/opencode/history.py": "e817fb6717f8ae0635bd6f85c8b48a4df00e04c6c2e84a8b5c495d2b8ef5dd37"
+  },
+  "wheel_runtime_exact": true,
+  "sdist_runtime_exact": true,
+  "sdist_docs_exact": {
+    "docs/cli.md": "52e467434b26da09866c08346576c26c88f2315342997233058a05c5045b7a97",
+    "docs/activation-ownership.md": "73236aaac70084836b20ff9a88c9d1a033a15bc583e008c0cd4f765f40c37ff7",
+    "docs/history.md": "9f7750fc13d2045c73eba98657be6413d3de363686fe1e3dc28421e3ce6ca3c0",
+    "docs/antigravity.md": "040e403a9bb739b7f190987a89576954a75a2e48e5f9bd33c39bec07743753d2",
+    "docs/workers.md": "a850f990cc55d70834149fac6e91d6c3a0ecda1891a6d85dce8c7724ffb707f6",
+    "docs/testing.md": "89443bf772a4e3f231dc6716c85ceb8fed72ad97b346df2dc44cd724b34af13a",
+    "docs/timers.md": "5aa7464700885d57d5b81715390db4facfdc5a8cb762875c6be6b27341d79118",
+    "docs/configuration.md": "a1abae3509d9e9957fa59b63f1bb067b8357f7eba25211ba1fefb33b2f4e7eb6",
+    "docs/delivery.md": "0fbd2e8451aa49a3722a15d354974d19da4b65cc4b93720a31c89c0d554df10d",
+    "docs/interfaces.md": "30b27bd3ea7d093d7743cf681120a7ed67ca76a8e620ee60ec21ccf9d0d4f5f8",
+    "docs/registration.md": "63c148650c19c44448f7d98c388a976b125c40b3477ca491955f696064861f0c",
+    "docs/watchers.md": "2de3dd3c310e5145c1b02d6848446f026810213a10f40bd8e07bc067b3bf36cf"
+  },
+  "sdist_metadata_notices_license_exact": true,
+  "all_prior_artifacts_preserved": {
+    "dist/task052-prior-accepted-1.0.3/git_harness-1.0.3.tar.gz": {
+      "bytes": 337392,
+      "sha256": "f271ac5cb470f758dcf3fc5d2abfd606ad27ecdabf9d9f5c732fa803da64e108"
+    },
+    "dist/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task052-prior-accepted-1.0.3/git_harness-1.0.3-py3-none-any.whl": {
+      "bytes": 326436,
+      "sha256": "ca2ff479714f453b8c97a075626ca73c134a46f10fc02b9ca060e1826868342a"
+    },
+    "dist/task014-source/git_harness-0.1.0.tar.gz": {
+      "bytes": 245449,
+      "sha256": "151abe1236b0b74df9f078ec852315b4907c17de5632e105af3e79b8a283f1a4"
+    },
+    "dist/task014-source/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task014-source/git_harness-0.1.0-py3-none-any.whl": {
+      "bytes": 242453,
+      "sha256": "d52af80a558c2e1f50e29be35cbd9bf96a4a73de2c48a3158332393afee8002a"
+    },
+    "dist/task027-source-final/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 260407,
+      "sha256": "a5dfdb7bbc462248fa23481e2631057963ce19dcccef4ac789c1996f0e93c3b2"
+    },
+    "dist/task027-source-final/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task027-source-final/git_harness-1.0.0.tar.gz": {
+      "bytes": 261481,
+      "sha256": "1d57978548ab91931280d8888a9fe2a0154c6d83bbd14cc1bdd58979364f227d"
+    },
+    "dist/task027-final/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 262394,
+      "sha256": "ab9ca5203f1f8a359783b4a5d33d20b5c81ecb8c5ea2f2266ab05713fc717aff"
+    },
+    "dist/task027-final/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task027-final/git_harness-1.0.0.tar.gz": {
+      "bytes": 265320,
+      "sha256": "cf9feadf9fcd647d84ed77f88e59b7388d2276482d1b298acbb39ed00061b3e2"
+    },
+    "dist/task027-correction/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 260978,
+      "sha256": "80d3c51c4860b78c6789f314f29aa5c7ecf00a59e4d6417d8301bf85df381415"
+    },
+    "dist/task027-correction/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task027-correction/git_harness-1.0.0.tar.gz": {
+      "bytes": 262081,
+      "sha256": "24096d7f9f69c29649ae84e3f74e02c1e60d5e793cdc57a402512ac8cfd8ffd5"
+    },
+    "dist/task027-optin/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 260685,
+      "sha256": "727975273e75853d8361614898bedb266516f052ddb9066b00ea15747f76977d"
+    },
+    "dist/task027-optin/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task027-optin/git_harness-1.0.0.tar.gz": {
+      "bytes": 261680,
+      "sha256": "d56f85ee1c193db42d98ae14504a89f8ccc54f80a2aba5e21817839957a098e8"
+    },
+    "dist/task027-v2-prefix/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 262666,
+      "sha256": "9807c1da1daf77f43ac5262957ed8c228dee490198220746d6694c977c2ce1d3"
+    },
+    "dist/task027-v2-prefix/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task027-v2-prefix/git_harness-1.0.0.tar.gz": {
+      "bytes": 265732,
+      "sha256": "6eb6440661665e9d24de9d3e196729c2162244e521bea4009568395c662b4744"
+    },
+    "dist/task044-r7/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 319843,
+      "sha256": "be236afb09ce2f91551db072716758ab7544f43cc257335392b7229d19e6da48"
+    },
+    "dist/task027-repair/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 262352,
+      "sha256": "6d642156620ac6b44119b7c54d39ae6c7d432b494da52f4da5a8d1ea4f9ea008"
+    },
+    "dist/task027-repair/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task027-repair/git_harness-1.0.0.tar.gz": {
+      "bytes": 263901,
+      "sha256": "d8ba41a277a59698403380ed5e0abc5a0b45b5d4e9bfa49b651ed942a669716e"
+    },
+    "dist/task025-correction/git_harness-0.1.0.tar.gz": {
+      "bytes": 245489,
+      "sha256": "7de2a93d6d0ca90e498f42c200abdadfd43f59afe7004319b76aa46350c1e7e8"
+    },
+    "dist/task025-correction/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task025-correction/git_harness-0.1.0-py3-none-any.whl": {
+      "bytes": 242475,
+      "sha256": "66cdf592189a7a9db706d6a3e390526cd6250620c73e331412c41f11dbc8bf12"
+    },
+    "dist/task014-reconcile-b-fixture/source-B.tar": {
+      "bytes": 92160,
+      "sha256": "393f11571e4c4c5e78d67796f0090d78e3251756df74ce9523007f2466fe4906"
+    },
+    "dist/task027-v2-repair/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 262588,
+      "sha256": "042e0730e12b05a2a85d54a6a5a92308d8a3cc887602b3f09abcea20d4681bea"
+    },
+    "dist/task027-v2-repair/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task027-v2-repair/git_harness-1.0.0.tar.gz": {
+      "bytes": 265657,
+      "sha256": "5b31cf8257f4709bd3623a7063c2b1f52f4db6d172697f9a389ce5f3b4be025b"
+    },
+    "dist/task014-remaining-b-fixture/source-A.tar": {
+      "bytes": 81920,
+      "sha256": "1cd5f2714386b8a20720fcc509c103a894ecd2258ccb467684ef3d0cd8a7a93d"
+    },
+    "dist/task014-restore/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 249206,
+      "sha256": "0e18abdc81a96493eed26de84f3e4dbed6dd9c8eeee4529a3dadf0dd9eda1876"
+    },
+    "dist/task014-restore/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task014-restore/git_harness-1.0.0.tar.gz": {
+      "bytes": 250911,
+      "sha256": "15570296a27618ed00ec0eff870a236d1924eb62c9a59480d8c851a75ddfe41f"
+    },
+    "dist/task050-prior-artifacts/git_harness-1.0.2.tar.gz": {
+      "bytes": 336300,
+      "sha256": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e"
+    },
+    "dist/task050-prior-artifacts/git_harness-1.0.2-py3-none-any.whl": {
+      "bytes": 325657,
+      "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868"
+    },
+    "dist/task014-final-source/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 249307,
+      "sha256": "65385c81132fb67d915e7cde93e268808eebf4702cf520767b3301a5335e3c82"
+    },
+    "dist/task014-final-source/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task014-final-source/git_harness-1.0.0.tar.gz": {
+      "bytes": 251017,
+      "sha256": "4d0dda20ed95406181de0a9355ca44e0c845f42e6a7e3a2a1c19a6f1d693a7e2"
+    },
+    "dist/task046-prior-artifacts/git_harness-0.1.0.tar.gz": {
+      "bytes": 232580,
+      "sha256": "b85cb1ead33e98ea658d069fc24e7ec61c0ab2040d0ab3ef7bb42c71114a101d"
+    },
+    "dist/task046-prior-artifacts/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 317842,
+      "sha256": "bfe596373e3b96d099c833a688c4fcd4ba1e3c244fc188abbc5e7960f82e7e28"
+    },
+    "dist/task046-prior-artifacts/git_harness-1.0.0.tar.gz": {
+      "bytes": 317063,
+      "sha256": "89b2452361f10714465b7350e6a142b64a82548cb756eb8ea515f3541c6291a8"
+    },
+    "dist/task046-prior-artifacts/git_harness-0.1.0-py3-none-any.whl": {
+      "bytes": 224917,
+      "sha256": "e979dc694c205c6a075ca90ed2ce28dc57d9da79a28619e7aa9ca4deb9820810"
+    },
+    "dist/task014-public/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 249087,
+      "sha256": "c04f65063f22fd1951b54c05870c0baf2d24be4ca3b01a347cb3178ef67ae440"
+    },
+    "dist/task014-public/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task014-public/git_harness-1.0.0.tar.gz": {
+      "bytes": 250829,
+      "sha256": "040d0cba7e17ccf4e0dc4ec1e003400866148cdcce7c1be3bad3189c84b6e666"
+    },
+    "dist/task014-version1/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 247927,
+      "sha256": "6502d1b00ce5fe8211a2ff6ee824622bea504f639f7a1dde734c39544c879cda"
+    },
+    "dist/task014-version1/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task014-version1/git_harness-1.0.0.tar.gz": {
+      "bytes": 249846,
+      "sha256": "7affb005996b1349eb73119daf7051c77cd829053710059ee5251c2a8190943d"
+    },
+    "dist/task048-prior-artifacts/git_harness-1.0.1.tar.gz": {
+      "bytes": 335208,
+      "sha256": "925200c9edc8cb91ba3f190b7c9351216266ec2a45079cdc6c8dfbc30123ae4f"
+    },
+    "dist/task048-prior-artifacts/git_harness-1.0.1-py3-none-any.whl": {
+      "bytes": 324798,
+      "sha256": "059158f9f48f7db821379dfd42e7f515eecb95fad343c2a4df19b23130fa0231"
+    },
+    "dist/task014-former-origin/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 250364,
+      "sha256": "3b31fbbde763eb378d7bf66ed03ff158abb32ecf1ab8255c18422cdf2c996ca7"
+    },
+    "dist/task014-former-origin/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task014-former-origin/git_harness-1.0.0.tar.gz": {
+      "bytes": 251989,
+      "sha256": "42cddfb2de57ee2d81d98267298f91273765c7f0b54f2d970ea874eed85ad422"
+    },
+    "dist/task014-final-promotion/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 250449,
+      "sha256": "9ad80cf3a826d98a5b4704d91ff710bb4af545f47efb9bb8d79726eadb40ff9f"
+    },
+    "dist/task014-final-promotion/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task014-final-promotion/git_harness-1.0.0.tar.gz": {
+      "bytes": 254014,
+      "sha256": "f00a17eb9a3bf5dedcdc9e040f938158babc8deb98d4ca75b6c4f6e0ef26e89f"
+    },
+    "dist/task014-startup-parent/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 250175,
+      "sha256": "9f282fef5d6a2136de0fbdaab72d87f0d87ef07a1e65af7e34182f192d46aa69"
+    },
+    "dist/task014-startup-parent/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task014-startup-parent/git_harness-1.0.0.tar.gz": {
+      "bytes": 251819,
+      "sha256": "5a256fbeeb63cf9888229c25d67979df7a7d6e46f013c52d4956a3a560514f09"
+    },
+    "dist/task050-prior-1.0.3-backend-sink/git_harness-1.0.3.tar.gz": {
+      "bytes": 337250,
+      "sha256": "52da75d516779be743fee58a08d5a4c9a31edb660fee16c536fc775711d9d415"
+    },
+    "dist/task050-prior-1.0.3-backend-sink/git_harness-1.0.3-py3-none-any.whl": {
+      "bytes": 326436,
+      "sha256": "d2d38caaec166ae1a5537096ad3d3c4011ddce83881a3201801b0ced0b60e9f2"
+    },
+    "dist/task048-pre-docs-artifacts/git_harness-1.0.2.tar.gz": {
+      "bytes": 336106,
+      "sha256": "fe9ff9df429e82abf89ffb4bc71efe9c59766e12983187bb9d0b00ef4d0d4191"
+    },
+    "dist/task048-pre-docs-artifacts/git_harness-1.0.2-py3-none-any.whl": {
+      "bytes": 325657,
+      "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868"
+    },
+    "dist/task027-source/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 260407,
+      "sha256": "a5dfdb7bbc462248fa23481e2631057963ce19dcccef4ac789c1996f0e93c3b2"
+    },
+    "dist/task027-source/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task027-source/git_harness-1.0.0.tar.gz": {
+      "bytes": 261335,
+      "sha256": "bcd2a6edc15fe1b0555d37414d355ccb27bd8fc9c8298634a50cace5be2ee63e"
+    },
+    "dist/task014-module-order/git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 249326,
+      "sha256": "1863b120313e6f98503ad9abdeeaafd5642243a4e97b3a88ebfa641da931bec3"
+    },
+    "dist/task014-module-order/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dist/task014-module-order/git_harness-1.0.0.tar.gz": {
+      "bytes": 251055,
+      "sha256": "fd3ac0fafdd836f0fd39e9505a0d733f06bb02315f998aa736951ae3c6d1d5e4"
+    }
+  }
+}

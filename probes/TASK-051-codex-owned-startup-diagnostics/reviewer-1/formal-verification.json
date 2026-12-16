@@ -1,0 +1,58 @@
+{
+  "reviewer": "reviewer/1",
+  "thread": "01a220e2-cf30-7a21-bd3d-cc2b16bdf087",
+  "combined_manifest": "c9391b2fd83e65841a3962993233c995fc6c0da66cad87b913940ebcfc38d439",
+  "all_440_disk_hashes_verified": true,
+  "exact_two_file_delta": [
+    "works/src/git_harness/harnesses/codex/launch.py",
+    "works/tests/unit/test_codex_owned_launch.py"
+  ],
+  "task052_49_unchanged": true,
+  "patch_exact": true,
+  "launch_prefix_and_finally_byte_identical": true,
+  "evidence_inventories_verified": {
+    "implementation-evidence-hashes.json": 9,
+    "evidence-hashes.json": 11
+  },
+  "junit": {
+    "implementation-verified.xml": {
+      "tests": 95,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "diagnosis-unit.xml": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "current_APIError_constructors": 106,
+  "nonliteral_APIError": [
+    [
+      "works/src/git_harness/harnesses/codex/api.py",
+      344,
+      "JoinedStr",
+      "f'Codex thread/read requires native field {field}'"
+    ]
+  ],
+  "index_empty": true,
+  "LICENSE": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "historical_owner_cause": "UNKNOWN",
+  "live_recovery": "NOT OBSERVED",
+  "broad_native_build_publication_runs": 0,
+  "canonical_sha256_independently_recomputed": "c9391b2fd83e65841a3962993233c995fc6c0da66cad87b913940ebcfc38d439",
+  "no_untracked_product_paths": true,
+  "independent_focused_run": {
+    "command": "uv run --locked --offline --no-sync pytest tests/unit/test_codex_owned_launch.py -k explains_safe_failure_after_diagnostics_close --no-cov -q --junitxml=../probes/TASK-051-codex-owned-startup-diagnostics/reviewer-1/focused.xml",
+    "exit": 0,
+    "result": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "deselected": 85
+  }
+}

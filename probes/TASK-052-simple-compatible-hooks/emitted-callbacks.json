@@ -1,0 +1,128 @@
+{
+  "scope": "ordinary private emission only; no Native invocation",
+  "callback_count": 10,
+  "rows": [
+    {
+      "harness": "codex",
+      "event": "SessionStart",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.codex.registration"
+      ],
+      "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.codex.registration"
+    },
+    {
+      "harness": "codex",
+      "event": "SessionEnd",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.codex.registration"
+      ],
+      "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.codex.registration"
+    },
+    {
+      "harness": "claude",
+      "event": "SessionStart",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.claude.hooks"
+      ],
+      "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.claude.hooks"
+    },
+    {
+      "harness": "claude",
+      "event": "SessionEnd",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.claude.hooks"
+      ],
+      "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.claude.hooks"
+    },
+    {
+      "harness": "claude",
+      "entry": "channel",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.claude.channel_server"
+      ]
+    },
+    {
+      "harness": "opencode",
+      "entry": "helper",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.opencode.registration"
+      ]
+    },
+    {
+      "harness": "opencode",
+      "entry": "prepare",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.opencode.registration",
+        "prepare"
+      ]
+    },
+    {
+      "harness": "pi",
+      "entry": "helper",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.pi.registration"
+      ]
+    },
+    {
+      "harness": "antigravity",
+      "entry": "status",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.antigravity.registration",
+        "--delegate",
+        ""
+      ],
+      "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.antigravity.registration --delegate ''"
+    },
+    {
+      "harness": "antigravity",
+      "entry": "Stop",
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.antigravity.registration",
+        "--completed-turn"
+      ],
+      "command": "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness.harnesses.antigravity.registration --completed-turn"
+    }
+  ],
+  "no_inline_or_version_origin_digest_arguments": true,
+  "temporary_configuration_removed_on_exit": true
+}

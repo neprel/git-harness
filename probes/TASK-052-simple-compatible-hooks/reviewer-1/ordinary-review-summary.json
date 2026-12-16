@@ -1,0 +1,35 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "ORDINARY LOCAL READINESS CHANGES REQUESTED",
+  "manifest": "3bb33d0e3bb6c5dc5980b4db9cff3bf8b94f25f2b93884e60c28f9fcfa5bc40c",
+  "base": "27436c12bf8f553770f0f3ed2b4f319d150f643a",
+  "outstanding_findings": [
+    {
+      "id": "R1",
+      "priority": "P2",
+      "title": "Unhashable essential hook_event_name raises uncaught TypeError",
+      "assessment": "ORDINARY-READINESS.md",
+      "counterexamples": "ordinary-negative-counterexamples.json"
+    },
+    {
+      "id": "R2",
+      "priority": "P2",
+      "title": "Ignoring executable in direct-command ownership matcher removes/rewrites unrelated user entries",
+      "affected_files": [
+        "works/src/git_harness/harnesses/codex/configuration.py",
+        "works/src/git_harness/harnesses/claude/configuration.py",
+        "works/src/git_harness/harnesses/antigravity/configuration.py"
+      ],
+      "actual_configuration_counterexamples": 5,
+      "assessment": "ORDINARY-SELECTIVE-MERGE-ADDENDUM.md",
+      "counterexamples": "ordinary-selective-merge-counterexamples.json"
+    }
+  ],
+  "initial_seven_reviewer_files_preserved": true,
+  "ordinary949_PASS_does_not_cover_findings": true,
+  "all10_direct_emission_private_helper_authority_Native_oracle_proofs_retained": true,
+  "approved_counter_retirement_not_a_finding": true,
+  "no_security_fingerprint_registry_or_migration_requirement_added": true,
+  "no_Native_build_CI_source_index_publication": true,
+  "task_state": "WORK; local readiness only"
+}
