@@ -29,6 +29,103 @@ A = SourceIdentity("fake", "native-A")
 B = SourceIdentity("other", "native-B")
 
 
+def copy_shared(source, target):
+    target.root.mkdir(parents=True, exist_ok=True)
+    incoming = {segment.name for segment in source.snapshot().segments}
+    if target.index_path.exists():
+        for segment in json.loads(target.index_path.read_bytes())["segments"]:
+            if segment["name"] not in incoming:
+                (target.root / segment["name"]).unlink()
+    for path in (
+        source.index_path,
+        *(source.root / segment.name for segment in source.snapshot().segments),
+    ):
+        (target.root / path.name).write_bytes(path.read_bytes())
+
+
+def test_shared_copy_keeps_content_and_provenance_without_native_bindings(store, tmp_path):
+    store.enable()
+    text = "keep literal /Users/synthetic/project/path in conversation"
+    with store.writer() as writer:
+        original = writer.checkpoint(
+            A, (event(text=text),), cursor(), history_context="/private/native-origin"
+        )
+    shared = json.loads(store.index_path.read_bytes())
+    assert shared["version"] == 2
+    assert (
+        not {"cursor", "imported_cursor", "history_context", "import_id"}
+        & shared["sessions"][A.key].keys()
+    )
+    assert b"/private/native-origin" not in store.index_path.read_bytes()
+    assert store.snapshot().sessions[A.key].history_context == "/private/native-origin"
+    receiving = HistoryStore(Target(tmp_path / "other" / "agent.json", tmp_path / "other"))
+    copy_shared(store, receiving)
+    copied = receiving.snapshot()
+    assert copied.events == original.events and copied.source == A
+    assert copied.portable_sessions == original.portable_sessions
+    assert copied.sessions == {} and not receiving.runtime.exists()
+    assert copied.events[0].content.text == text
+
+
+def test_legacy_preview_preserves_bytes_and_normal_writer_converts_only_metadata(store):
+    store.enable()
+    with store.writer() as writer:
+        writer.checkpoint(A, (event(),), cursor(), history_context="opaque-legacy")
+    legacy = json.loads(store.index_path.read_bytes())
+    legacy["version"] = 1
+    legacy["sessions"] = json.loads(store.local_path.read_bytes())["sessions"]
+    store.index_path.write_text(json.dumps(legacy))
+    store.local_path.unlink()
+    before = {p: p.read_bytes() for p in store.root.rglob("*") if p.is_file()}
+    original = store.snapshot()
+    with store.preview() as writer:
+        assert writer.snapshot.sessions[A.key].history_context == "opaque-legacy"
+    assert before == {p: p.read_bytes() for p in store.root.rglob("*") if p.is_file()}
+    with store.writer():
+        pass
+    converted = store.snapshot()
+    assert converted.version == 2 and converted.events == original.events
+    assert converted.sessions == original.sessions
+    assert converted.revision == original.revision
+    assert converted.generation == original.generation + 1
+    for segment in original.segments:
+        assert (store.root / segment.name).read_bytes() == before[store.root / segment.name]
+    assert (
+        json.loads(store.local_path.read_bytes())["sessions"][A.key]["history_context"]
+        == "opaque-legacy"
+    )
+
+
+def test_pull_extension_retains_older_local_binding_and_rejects_divergent_copy(store, tmp_path):
+    store.enable()
+    with store.writer() as writer:
+        writer.checkpoint(A, (event(),), cursor(), history_context="local-A")
+    receiving = HistoryStore(Target(tmp_path / "receiving" / "agent.json", tmp_path / "receiving"))
+    copy_shared(store, receiving)
+    with receiving.writer() as writer:
+        original = writer.snapshot
+        intent = writer.begin_import(B.harness)
+        writer.complete_import(
+            intent["id"], B, cursor(B), original.boundary, verified=True, history_context="local-B"
+        )
+        writer.checkpoint(B, (event(1, source=B),), cursor(B, 2), validated_from=cursor(B))
+    local_before = store.local_path.read_bytes()
+    copy_shared(receiving, store)
+    pulled = store.snapshot()
+    assert pulled.source == B and set(pulled.sessions) == {A.key}
+    assert pulled.sessions[A.key].history_context == "local-A"
+    assert store.local_path.read_bytes() == local_before
+    assert B.key in pulled.portable_sessions
+    divergent = HistoryStore(Target(tmp_path / "divergent" / "agent.json", tmp_path / "divergent"))
+    divergent.enable()
+    with divergent.writer() as writer:
+        writer.checkpoint(A, (event(text="different branch"),), cursor())
+    copy_shared(divergent, store)
+    with pytest.raises(HistoryConflict, match="different canonical prefix"):
+        store.snapshot()
+    assert store.local_path.read_bytes() == local_before
+
+
 def cursor(source=A, count=1, *, digest=None):
     return NativeCursor(
         source.harness,
@@ -55,6 +152,74 @@ def store(workspace, fake_clock):
     target = Target(workspace.work / "agent.json", workspace.work)
     target.path.write_text('{"agent_id":"test","harness":"fake","fake":{"session_id":"native-A"}}')
     return HistoryStore(target, clock=fake_clock.now)
+
+
+def test_compatible_pull_pairs_independent_local_generations_without_losing_refs(store, tmp_path):
+    store.enable()
+    with store.writer() as writer:
+        writer.checkpoint(A, (event(),), cursor(), history_context="local-A")
+    remote = HistoryStore(Target(tmp_path / "remote/agent.json", tmp_path / "remote"))
+    copy_shared(store, remote)
+    for number in range(6):
+        source = SourceIdentity("other", f"local-only-{number}")
+        with store.writer() as writer:
+            intent = writer.begin_import(source.harness)
+            writer.complete_import(
+                intent["id"],
+                source,
+                cursor(source),
+                writer.snapshot.boundary,
+                verified=True,
+                history_context="retained-local-origin",
+            )
+    with remote.writer() as writer:
+        intent = writer.begin_import(B.harness)
+        writer.complete_import(intent["id"], B, cursor(B), writer.snapshot.boundary, verified=True)
+        writer.checkpoint(B, (event(1, source=B),), cursor(B, 2), validated_from=cursor(B))
+    saved = store.snapshot().sessions
+    assert store.snapshot().generation == 8 and remote.snapshot().generation == 4
+    copy_shared(remote, store)
+    before = store.local_path.read_bytes()
+    observed = store.snapshot()
+    assert observed.sessions == saved and len(observed.events) == 2
+    assert store.local_path.read_bytes() == before
+    with store.writer():
+        pass
+    paired = store.snapshot()
+    assert paired.sessions == saved and paired.events == observed.events
+    assert paired.generation == observed.generation + 1
+    shared = json.loads(store.index_path.read_bytes())
+    assert all(value["generation"] <= shared["generation"] for value in shared["sessions"].values())
+    assert (
+        json.loads(store.local_path.read_bytes())["shared_sha256"]
+        == hashlib.sha256(store.index_path.read_bytes()).hexdigest()
+    )
+
+
+def test_physical_pin_detects_local_only_context_change(store):
+    store.enable()
+    with store.writer() as writer:
+        writer.checkpoint(A, (event(),), cursor(), history_context="captured-origin")
+    pin = store.pin()
+    shared = store.index_path.read_bytes()
+    local = json.loads(store.local_path.read_bytes())
+    local["sessions"][A.key]["history_context"] = "different-origin"
+    store.local_path.write_text(json.dumps(local))
+    assert store.index_path.read_bytes() == shared
+    with pytest.raises(HistoryConflict, match="prepared history changed"):
+        store.check_pin(pin)
+
+
+def test_orphaned_local_checkpoint_is_not_disabled_or_empty_history(store):
+    store.enable()
+    with store.writer() as writer:
+        writer.checkpoint(A, (), cursor(A, 0), history_context="known-local-origin")
+    store.index_path.unlink()
+    before = {path: path.read_bytes() for path in store.root.rglob("*") if path.is_file()}
+    assert store.status() == {"status": "conflict"}
+    with pytest.raises(HistoryConflict):
+        store.enable()
+    assert before == {path: path.read_bytes() for path in store.root.rglob("*") if path.is_file()}
 
 
 def test_optional_context_preserves_old_shape_and_round_trips_checkpoint(store):
@@ -420,6 +585,15 @@ def test_corrupt_index_never_changes_canonical_or_external_bytes(store, mutation
     index = json.loads(store.index_path.read_bytes())
     segment = index["segments"][0]
     checkpoint = index["sessions"][A.key]
+    local = json.loads(store.local_path.read_bytes())
+    local_mutation = mutation in {
+        "checkpoint_source",
+        "checkpoint_rewind",
+        "cursor_digest",
+        "cursor_branch",
+    }
+    if local_mutation:
+        checkpoint = local["sessions"][A.key]
     match mutation:
         case "version":
             index["version"] = True
@@ -473,7 +647,10 @@ def test_corrupt_index_never_changes_canonical_or_external_bytes(store, mutation
             index["losses"] = [{"reason": "lost", "count": 1}] * 2
         case "losses_content":
             index["losses"] = [{"reason": "private output text", "count": 1}]
-    store.index_path.write_text(json.dumps(index))
+    if local_mutation:
+        store.local_path.write_text(json.dumps(local))
+    else:
+        store.index_path.write_text(json.dumps(index))
     before = {p: p.read_bytes() for p in store.root.rglob("*") if p.is_file()}
     assert store.status()["status"] == "conflict"
     with pytest.raises(HistoryConflict), store.writer():
@@ -552,9 +729,11 @@ def test_past_source_checkpoint_must_still_cover_its_canonical_records(store, mi
     index = json.loads(store.index_path.read_bytes())
     if missing:
         del index["sessions"][A.key]
+        store.index_path.write_text(json.dumps(index))
     else:
-        index["sessions"][A.key]["cursor"]["record_count"] = 0
-    store.index_path.write_text(json.dumps(index))
+        local = json.loads(store.local_path.read_bytes())
+        local["sessions"][A.key]["cursor"]["record_count"] = 0
+        store.local_path.write_text(json.dumps(local))
     before = store.index_path.read_bytes()
     assert store.status()["status"] == "conflict"
     with pytest.raises(HistoryConflict), store.writer():

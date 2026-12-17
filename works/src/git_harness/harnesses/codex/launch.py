@@ -21,13 +21,14 @@ from ...activation import Budget
 from ...defaults import DEFAULTS
 from ...diagnostics import DiagnosticFileError, run_with_diagnostics
 from ...errors import ExitCode, GitHarnessError
-from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
+from ...history import HistoryConflict, HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...invocation import GUARD, installed_invocation
 from ...processes import ProcessIdentity, stop_workers
 from ...session import (
     NativeSession,
     RuntimeOwner,
     Target,
+    mutation_lock,
     native_session,
     read_registration,
     register,
@@ -81,7 +82,7 @@ def _route(request):
     return cwd, {**environment, "CODEX_HOME": str(home)}
 
 
-def _fresh_session(request):
+def _fresh_session(request, *, budget=None):
     target = Target(request.registration_path, request.launch_directory)
     if request.session_id is None or not target.path.exists():
         return False
@@ -108,7 +109,7 @@ def _fresh_session(request):
         or owner.runtime_id != "codex:" + session_id(native.session_id)
     ):
         return False
-    budget = Budget(duration(DEFAULTS.timeout))
+    budget = Budget(duration(DEFAULTS.timeout)) if budget is None else budget
     if not storage.absent_source(native, budget.remaining()):
         return False
     from .runtime import writer_active
@@ -198,22 +199,83 @@ def _cleanup_endpoint(directory, endpoint, identity):
     directory.rmdir()
 
 
+def _empty_final_sync(receipt, adapters, environment, budget):
+    """Prove no history work under the original receipt, never infer a cursor."""
+    from ...launch import guard
+    from ..base import LaunchRequest
+
+    store = HistoryStore(receipt.target)
+    if not store.index_path.exists():
+        return False  # Preserve ordinary disabled/non-enabling synchronization.
+    pin = store.pin()
+    with (
+        store.unchanged(pin, budget.remaining()),
+        mutation_lock(receipt.target, budget.remaining()),
+    ):
+        snapshot = store.snapshot()
+        if snapshot is None or (
+            snapshot.source is not None
+            or snapshot.events
+            or snapshot.sessions
+            or snapshot.portable_sessions
+            or snapshot.losses
+            or snapshot.revision
+            or snapshot.pending_import
+        ):
+            return False
+        data = read_registration(receipt.target)
+        if (
+            data["harness"] != "codex"
+            or data["codex"]["session_id"] != receipt.session_id
+            or registered_owner(receipt.target, data)[0] != receipt.owner
+        ):
+            return False
+        guard(
+            receipt.target,
+            data,
+            adapters,
+            budget.remaining(),
+            ("codex", receipt.session_id),
+            store=store,
+            expected_history=pin,
+        )
+        if not _fresh_session(
+            LaunchRequest(
+                receipt.target.launch_directory,
+                receipt.target.path,
+                environment,
+                receipt.session_id,
+            ),
+            budget=budget,
+        ):
+            return False
+        store.check_pin(pin)
+        if (
+            read_registration(receipt.target) != data
+            or registered_owner(receipt.target, data)[0] != receipt.owner
+        ):
+            raise HistoryConflict("Codex final sync owner changed during empty-source proof")
+        return True
+
+
 def finalize(receipt, adapters, environment):
     """Only startup-captured authority; stop still runs after failed final sync."""
     succeeded = True
     try:
-        synchronize(
-            HistoryStore(receipt.target),
-            adapters,
-            environment,
-            SyncRequest(
-                duration(DEFAULTS.timeout),
-                enable=False,
-                expected_owner=receipt.owner,
-                expected_source=SourceIdentity("codex", receipt.session_id),
-                require_owner=True,
-            ),
-        )
+        budget = Budget(duration(DEFAULTS.timeout))
+        if not _empty_final_sync(receipt, adapters, environment, budget):
+            synchronize(
+                HistoryStore(receipt.target),
+                adapters,
+                environment,
+                SyncRequest(
+                    budget.remaining(),
+                    enable=False,
+                    expected_owner=receipt.owner,
+                    expected_source=SourceIdentity("codex", receipt.session_id),
+                    require_owner=True,
+                ),
+            )
     except (GitHarnessError, OSError, ValueError, RuntimeError):
         succeeded = False
         print("git-harness: Codex final history sync failed", file=sys.stderr)
@@ -267,6 +329,7 @@ def run(target, cwd, environment, requested, adapters):
     directory = Path(tempfile.mkdtemp(prefix="gh-codex-", dir="/tmp")).resolve()
     endpoint = directory / "control.sock"
     backend = tui = receipt = endpoint_identity = None
+    tui_stop = backend_stop = final_sync = None
     code, clean = int(ExitCode.UNCERTAIN), True
     try:
         backend = subprocess.Popen(
@@ -330,16 +393,19 @@ def run(target, cwd, environment, requested, adapters):
             # Native graceful shutdown flushes threads before the final history read.
             # A forced/failed shutdown is explicitly uncertain, even if sync can read.
             try:
-                clean = _stop(tui, duration(DEFAULTS.stop_timeout)) and clean
+                tui_stop = _stop(tui, duration(DEFAULTS.stop_timeout))
+                clean = tui_stop and clean
             finally:
                 try:
-                    clean = _stop(backend, duration(DEFAULTS.stop_timeout)) and clean
+                    backend_stop = _stop(backend, duration(DEFAULTS.stop_timeout))
+                    clean = backend_stop and clean
                     if backend is not None and backend.returncode != 0:
                         clean = False
                 finally:
                     try:
                         if receipt is not None:
-                            clean = finalize(receipt, adapters, environment) and clean
+                            final_sync = finalize(receipt, adapters, environment)
+                            clean = final_sync and clean
                     finally:
                         if all(
                             child is None or child.poll() is not None for child in (tui, backend)
@@ -351,7 +417,14 @@ def run(target, cwd, environment, requested, adapters):
                         else:
                             clean = False
             if not clean:
-                print("git-harness: Codex shutdown is uncertain", file=sys.stderr)
+                returncode = backend.returncode if backend is not None else None
+                print(
+                    "git-harness: Codex shutdown is uncertain"
+                    f" (tui_stop={tui_stop}, backend_stop={backend_stop}, "
+                    f"final_sync={final_sync}, backend_reaped={returncode is not None}, "
+                    f"backend_returncode={returncode if returncode is not None else 'unknown'})",
+                    file=sys.stderr,
+                )
     return code if clean else int(ExitCode.UNCERTAIN)
 
 

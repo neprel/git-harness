@@ -187,6 +187,58 @@ def test_enabled_switch_uses_shared_sync_and_verified_returned_id(context, capsy
     assert "prior contents to its provider" not in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("selected", ["alpha", "beta"])
+def test_normal_run_receives_independent_snapshot_and_reuses_registered_local_session(
+    context, tmp_path, monkeypatch, selected
+):
+    from git_harness.session import registered_owner
+
+    source_target, source_a, source_b = context
+    source = saved(context)
+    synchronize(source, {"alpha": source_a, "beta": source_b}, {}, SyncRequest(1))
+    original = source.snapshot()
+    receiving_cwd = tmp_path / "independent-receiving"
+    receiving_cwd.mkdir()
+    target = Target(receiving_cwd / "record.json", receiving_cwd)
+    target.path.write_bytes(source_target.path.read_bytes())
+    store = HistoryStore(target)
+    store.root.mkdir()
+    for path in (source.index_path, *(source.root / item.name for item in original.segments)):
+        (store.root / path.name).write_bytes(path.read_bytes())
+    adapters = {
+        name: RunHarness(name, tmp_path / "receiving-native", target) for name in ("alpha", "beta")
+    }
+    for adapter in adapters.values():
+        monkeypatch.setitem(HARNESSES, adapter.name, adapter)
+        original_read = adapter.read_history
+
+        def read_local(request, read=original_read):
+            assert request.session.session_id != "A", "source-machine history must not be read"
+            return read(request)
+
+        adapter.read_history = read_local
+    monkeypatch.setenv("USER_SETTING", "receiving-setting")
+    monkeypatch.setenv("AUTH_TOKEN", "receiving-dummy")
+    assert not target.runtime_directory.exists() and not store.runtime.exists()
+    assert invoke(target, "--harness", selected) == 0
+    data = read_registration(target)
+    local_id = data[selected]["session_id"]
+    assert data["harness"] == selected and local_id != "A"
+    owner, alive = registered_owner(target, data)
+    assert owner is not None and alive is False
+    adapter = adapters[selected]
+    assert len(adapter.writes) == 1 and adapter.requests[-1].session_id == local_id
+    capture = json.loads(adapter.capture.read_text())
+    assert capture["cwd"] == str(receiving_cwd)
+    assert capture["environment"]["USER_SETTING"] == "receiving-setting"
+    assert store.snapshot().events == original.events
+    assert adapter.data(local_id)["records"][0]["content"]["text"] == "synthetic portable context"
+    before = store.index_path.read_bytes()
+    assert invoke(target) == 0
+    assert adapter.requests[-1].session_id == local_id and len(adapter.writes) == 1
+    assert store.index_path.read_bytes() == before and store.snapshot().events == original.events
+
+
 def test_print_migration_and_failed_migration_do_not_launch_fresh(context, workspace, capsys):
     target, a, b = context
     store = saved(context)

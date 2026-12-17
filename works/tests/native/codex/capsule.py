@@ -224,6 +224,8 @@ def exercise(request, monkeypatch, out, workspace_root):
                     '[model_providers.fixture]\nname = "TASK011 loopback"\n'
                     + f'base_url = "{provider.url}/v1"\nenv_key = "FIXTURE_API_KEY"\n'
                     'wire_api = "responses"\nrequires_openai_auth = false\n'
+                    + f"\n[projects.{json.dumps(str(workspace.work.resolve()))}]\n"
+                    'trust_level = "trusted"\n'
                 )
                 hooks = {
                     "description": "controlled fixture user hooks",
@@ -232,7 +234,8 @@ def exercise(request, monkeypatch, out, workspace_root):
                         for event in ["SessionStart", "SessionEnd"]
                     },
                 }
-                hook_path = Path(env["CODEX_HOME"]) / "hooks.json"
+                hook_path = workspace.work / ".codex/hooks.json"
+                hook_path.parent.mkdir(exist_ok=True)
                 hook_path.write_text(json.dumps(hooks))
                 before = config.read_bytes()
                 config_args = [
@@ -244,7 +247,7 @@ def exercise(request, monkeypatch, out, workspace_root):
                     "--harness",
                     "codex",
                     "--config-dir",
-                    env["HOME"],
+                    str(workspace.work),
                 ]
                 setup = subprocess.run(
                     config_args,

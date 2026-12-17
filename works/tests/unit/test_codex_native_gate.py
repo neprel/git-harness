@@ -2,9 +2,11 @@
 
 import ast
 import json
+import signal
 import subprocess
 import sys
 import threading
+import tomllib
 import urllib.request
 from dataclasses import asdict
 from pathlib import Path
@@ -87,6 +89,110 @@ def test_mac_intel_confinement_failure_precedes_native_lookup(monkeypatch, tmp_p
     report = json.loads((tmp_path / "out/report.json").read_text())
     assert report["audited_root_invocations"] == 0
     assert "synthetic confinement failure" in report["error"]
+
+
+@pytest.mark.parametrize("linked_work", [False, True])
+def test_custom_profile_capsule_configures_and_checks_same_project_hooks(workspace, linked_work):
+    from git_harness.harnesses.base import ConfigureRequest
+    from git_harness.harnesses.codex.configuration import hook_edit
+    from git_harness.invocation import installed_invocation
+
+    if linked_work:
+        canonical = workspace.root / 'private "project" Пример'
+        workspace.work.rename(canonical)
+        workspace.work.symlink_to(canonical, target_is_directory=True)
+    custom = workspace.root / "custom-native-codex"
+    custom.mkdir()
+    env = {**workspace.environment, "CODEX_HOME": str(custom)}
+    config = custom / "config.toml"
+    requests = []
+    original = []
+
+    def configure(arguments, **options):
+        directory = Path(arguments[arguments.index("--config-dir") + 1])
+        request = ConfigureRequest(
+            options["cwd"], directory, options["env"], installed_invocation(module="git_harness")
+        )
+        requests.append(request)
+        assert request.config_directory == workspace.work
+        assert request.environment["CODEX_HOME"] == str(custom)
+        original.append(config.read_bytes())
+        seeded = tomllib.loads(original[-1].decode())
+        assert seeded == {
+            "model": "fixture-model",
+            "model_provider": "fixture",
+            "check_for_update_on_startup": False,
+            "analytics": {"enabled": False},
+            "feedback": {"enabled": False},
+            "otel": {"exporter": "none", "trace_exporter": "none", "metrics_exporter": "none"},
+            "features": {
+                "hooks": True,
+                "remote_models": False,
+                "plugins": False,
+                "remote_plugin": False,
+                "recommended_plugins": False,
+            },
+            "model_providers": {
+                "fixture": {
+                    "name": "TASK011 loopback",
+                    "base_url": "http://127.0.0.1:12345/v1",
+                    "env_key": "FIXTURE_API_KEY",
+                    "wire_api": "responses",
+                    "requires_openai_auth": False,
+                }
+            },
+            "projects": {str(workspace.work.resolve()): {"trust_level": "trusted"}},
+        }
+        hook_edit(request).apply()
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    source = ast.parse(Path(capsule.__file__).read_text())
+    function = next(
+        node
+        for node in source.body
+        if isinstance(node, ast.FunctionDef) and node.name == "exercise"
+    )
+    block = next(
+        node.body
+        for node in ast.walk(function)
+        if isinstance(node, ast.Try)
+        and any(
+            isinstance(item, ast.Assign)
+            and any(
+                isinstance(target, ast.Name) and target.id == "hooks" for target in item.targets
+            )
+            for item in node.body
+        )
+    )
+    start = next(
+        index
+        for index, node in enumerate(block)
+        if isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == "config" for target in node.targets)
+    )
+    end = next(index for index in range(start, len(block)) if isinstance(block[index], ast.Try))
+    report = {}
+    scope = dict(
+        workspace=workspace,
+        env=env,
+        config=config,
+        json=json,
+        Path=Path,
+        sys=sys,
+        subprocess=SimpleNamespace(run=configure),
+        report=report,
+        provider=SimpleNamespace(url="http://127.0.0.1:12345"),
+    )
+    exec(
+        compile(ast.Module(body=block[start:end], type_ignores=[]), str(capsule.__file__), "exec"),
+        scope,
+    )
+    assert len(requests) == 1
+    assert report["whole_configuration_preserved_by_Core_config"] is True
+    assert config.read_bytes() == original[0] == scope["before"]
+    assert not custom.is_relative_to(workspace.work.resolve())
+    assert not (custom / "hooks.json").exists()
+    assert not (Path(env["HOME"]) / ".codex/hooks.json").exists()
 
 
 @pytest.mark.parametrize("mode", ["normal", "timeout", "wrong-birth"])
@@ -243,6 +349,7 @@ def test_real_get_prevents_metadata_zero_http_claim(monkeypatch, tmp_path):
             "OUT": tmp_path,
             "json": json,
             "Path": Path,
+            "signal": signal,
         }
         exec(
             compile(
@@ -259,3 +366,84 @@ def test_real_get_prevents_metadata_zero_http_claim(monkeypatch, tmp_path):
         assert len(provider.requests) == 0
         assert "native_import_config_no_provider_HTTP" not in report
         provider.assert_clean()
+
+
+@pytest.mark.parametrize(
+    "code,gone,mode",
+    [
+        (0, True, "success"),
+        (-signal.SIGTERM, True, "success"),
+        (7, True, "success"),
+        (-signal.SIGINT, True, "success"),
+        (None, False, "success"),
+        (-signal.SIGTERM, False, "success"),
+        (-signal.SIGTERM, True, "write-failure"),
+        (-signal.SIGTERM, True, "extra-child"),
+        (-signal.SIGTERM, True, "wrong-argv"),
+    ],
+)
+def test_successful_import_helper_exit_oracle_is_scoped_to_completed_write(
+    tmp_path, code, gone, mode
+):
+    source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    functions = [
+        node
+        for node in source.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name in {"provider_http_count", "write_import"}
+    ]
+    child = SimpleNamespace(pid=55, poll=lambda: code)
+
+    def original(*args, **kwargs):
+        return child
+
+    processes = SimpleNamespace(Popen=original)
+    report = {"known_native": []}
+
+    def write(request):
+        arguments = [
+            "/opt/native/codex",
+            "app-server",
+            "--listen",
+            "unix://" + str(Path("/tmp").resolve() / "gh-codex-import-fake/control.sock"),
+        ]
+        if mode == "wrong-argv":
+            arguments[1] = "other-command"
+        processes.Popen(arguments, cwd=tmp_path)
+        if mode == "extra-child":
+            processes.Popen(arguments, cwd=tmp_path)
+        if mode == "write-failure":
+            raise RuntimeError("controlled failed history write")
+        return request
+
+    scope = {
+        "checkpoint": capsule.checkpoint,
+        "import_config": SimpleNamespace(subprocess=processes),
+        "report": report,
+        "identity": lambda pid: ProcessIdentity(pid, 25.0),
+        "asdict": asdict,
+        "psutil": psutil,
+        "ADAPTER": SimpleNamespace(write_history=write),
+        "ProcessIdentity": ProcessIdentity,
+        "process_alive": lambda incoming: not gone,
+        "CLIENT": Path("/opt/native/codex"),
+        "OUT": tmp_path,
+        "json": json,
+        "Path": Path,
+        "signal": signal,
+    }
+    exec(
+        compile(ast.Module(body=functions, type_ignores=[]), "<existing import oracle>", "exec"),
+        scope,
+    )
+    request = object()
+    accepted = mode == "success" and gone and code in {0, -signal.SIGTERM}
+    if accepted:
+        assert scope["write_import"](request) is request
+        assert report["native_import_config_no_provider_HTTP"] is True
+    else:
+        with pytest.raises(RuntimeError if mode == "write-failure" else AssertionError):
+            scope["write_import"](request)
+        assert "native_import_config_no_provider_HTTP" not in report
+    assert processes.Popen is original
+    assert len(report["native_import_config_children"]) == (2 if mode == "extra-child" else 1)

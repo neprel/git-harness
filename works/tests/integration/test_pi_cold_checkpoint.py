@@ -24,6 +24,22 @@ from tests.unit.test_pi_managed import scope as scope
 pytestmark = pytest.mark.integration
 
 
+@pytest.fixture
+def cold_scope(scope, monkeypatch):
+    from git_harness.harnesses.pi import protocol
+
+    exchange = protocol.exchange
+
+    def owned_exchange(selected, operation, timeout, **options):
+        # Retain the real transport's preflight before the synthetic SDK reply.
+        # An ended exact owner cannot keep answering through this fixture.
+        protocol._owner(selected)
+        return exchange(selected, operation, timeout, **options)
+
+    monkeypatch.setattr(protocol, "exchange", owned_exchange)
+    return scope
+
+
 @pytest.mark.parametrize("inactive_branch", [False, True])
 def test_ended_writer_checkpoint_preserves_known_branch_and_gates_cold_resume(
     scope,
@@ -176,13 +192,13 @@ def test_former_backend_survives_b_registration_and_reload(
 
 
 def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
-    scope, processes, workspace
+    cold_scope, processes, workspace
 ):
     from git_harness.harnesses.base import MissingHistory, ProbeRequest
     from git_harness.harnesses.pi import read_context
     from git_harness.session import local_boot
 
-    session, value, file, calls = scope
+    session, value, file, calls = cold_scope
     adapter = HARNESSES["pi"]
     child = processes.spawn(
         [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
@@ -238,7 +254,7 @@ def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
 
 @pytest.mark.parametrize("registered_turn", [False, True])
 def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
-    scope, workspace, processes, monkeypatch, registered_turn
+    cold_scope, workspace, processes, monkeypatch, registered_turn
 ):
     from dataclasses import replace
     from pathlib import Path
@@ -258,7 +274,7 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
     from git_harness.processes import ProcessIdentity
     from git_harness.session import NativeSession, Target, local_boot, register
 
-    session, value, file, calls = scope
+    session, value, file, calls = cold_scope
     monkeypatch.chdir(workspace.work)
     for key, value_env in workspace.environment.items():
         monkeypatch.setenv(key, value_env)
@@ -310,8 +326,8 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
     # and sync. The original A backend and checkpoint stay unchanged.
     receiving = replace(
         receiving,
-        endpoints=scope[0].endpoints,
-        owner=replace(scope[0].owner, runtime_id="pi:" + sid),
+        endpoints=cold_scope[0].endpoints,
+        owner=replace(cold_scope[0].owner, runtime_id="pi:" + sid),
     )
     leaf = checkpoint.cursor.branch_head
     with prefix.open("ab") as stream:

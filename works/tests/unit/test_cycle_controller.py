@@ -14,6 +14,152 @@ from tests.native.cycle_controller import Cycle, claude_consent
 from tests.native.cycle_profiles import prepare
 
 
+@pytest.fixture
+def git_cycle(tmp_path, monkeypatch):
+    import hashlib
+    import json
+    import shutil
+
+    from git_harness.history import (
+        EventKind,
+        MessageContent,
+        NativeCursor,
+        PortableEvent,
+        Provenance,
+        Role,
+        SourceIdentity,
+    )
+    from tests.native.cycle_protocol import REPLIES, USERS
+    from tests.support.workspace import Workspace
+
+    git = shutil.which("git", path=os.defpath)
+    assert git is not None, "Git is required for the existing handoff fixture"
+    source, receiving = (Workspace(tmp_path.resolve() / name) for name in ("source", "receiving"))
+    for workspace in (source, receiving):
+        workspace.work = workspace.work / "agents/developer/1"
+        workspace.work.mkdir(parents=True)
+        workspace.environment["PATH"] += ":" + str(Path(git).parent) + os.pathsep + os.defpath
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(os, "environ", dict(os.environ))
+    case = object.__new__(Cycle)
+    case.view = None
+    case.report = {
+        "phases": [{"stage": "closed", "known_original_owner_gone": True, "foreground_exit": 0}]
+    }
+    case.select_workspace(source)
+    case.target.path.parent.mkdir()
+    case.target.path.write_text(
+        json.dumps(
+            {
+                "agent_id": "source",
+                "harness": "codex",
+                "codex": {"session_id": "source-SID"},
+            }
+        )
+    )
+    native = Path(source.environment["HOME"]) / ".codex/native.jsonl"
+    native.write_bytes(b"source native bytes must remain private and preserved\n")
+    case.target.runtime_directory.mkdir()
+    (case.target.runtime_directory / "owner-private.json").write_text("private source owner")
+    (source.work / "AGENTS.md").write_text("source instructions, not shared")
+    local_config = Path(receiving.environment["HOME"]) / ".codex/config.toml"
+    local_config.write_text('model = "receiving-only"\n')
+    case.store.enable()
+    events = tuple(
+        PortableEvent(
+            str(index),
+            Provenance("codex", "source-SID", index),
+            EventKind.MESSAGE,
+            MessageContent(text),
+            role,
+        )
+        for index, (text, role) in enumerate(((USERS[0], Role.USER), (REPLIES[0], Role.ASSISTANT)))
+    )
+    with case.store.writer() as writer:
+        writer.checkpoint(
+            SourceIdentity("codex", "source-SID"),
+            events,
+            NativeCursor(
+                "codex",
+                "source-SID",
+                "fixture",
+                2,
+                hashlib.sha256(b"native-prefix").hexdigest(),
+                last_record_id=str(native),
+            ),
+            history_context=str(native),
+        )
+    return case, source, receiving, native, local_config
+
+
+def test_actual_git_handoff_whitelists_shared_files_and_archives_closed_source(
+    git_cycle, monkeypatch
+):
+    from git_harness.history import SourceIdentity
+
+    case, source, receiving, native, local_config = git_cycle
+    old_native = native.read_bytes()
+    inode = native.stat().st_ino
+    configured = local_config.read_bytes()
+    events = case.store.snapshot().events
+    original = subprocess.Popen
+    calls = []
+
+    def git_only(argv, *args, **kwargs):
+        assert Path(argv[0]).name == "git", "no Native process is allowed in this ordinary control"
+        calls.append(argv)
+        return original(argv, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "Popen", git_only)
+    case.git_handoff(receiving)
+    handoff = case.report["git_handoff"]
+    assert calls and handoff["source_commit"] == handoff["receiving_commit"]
+    assert set(handoff["tracked_files"]) == {
+        ".sessions/cycle.json",
+        ".sessions/history/index.json",
+        *{f".sessions/history/{segment.name}" for segment in case.store.snapshot().segments},
+    }
+    assert case.workspace is receiving and Path.cwd() == receiving.work
+    assert os.environ["HOME"] == receiving.environment["HOME"]
+    assert case.store.snapshot().events == events and not case.store.snapshot().sessions
+    assert SourceIdentity("codex", "source-SID").key in case.store.snapshot().portable_sessions
+    assert not case.target.runtime_directory.exists() and not case.store.runtime.exists()
+    assert local_config.read_bytes() == configured and not (case.cwd / "AGENTS.md").exists()
+    assert not (Path(case.env["HOME"]) / ".codex/native.jsonl").exists()
+    archived = source.root.with_name(source.root.name + "-source-archive")
+    saved = archived / native.relative_to(source.root)
+    assert not source.root.exists() and saved.read_bytes() == old_native
+    assert saved.stat().st_ino == inode
+    assert (archived / "work/agents/developer/1/.git").is_dir()
+    assert handoff["origin_free_index"] and handoff["receiving_runtime_absent"]
+
+
+@pytest.mark.parametrize("defect", ["owner-not-ended", "nonzero-exit", "receiving-history"])
+def test_git_handoff_refuses_unclosed_source_or_dirty_receiving_state(
+    git_cycle, monkeypatch, defect
+):
+    from git_harness.history import HistoryStore
+    from git_harness.session import Target
+
+    case, source, receiving, native, _ = git_cycle
+    if defect == "owner-not-ended":
+        case.report["phases"][0]["known_original_owner_gone"] = False
+    elif defect == "nonzero-exit":
+        case.report["phases"][0]["foreground_exit"] = 1
+    else:
+        store = HistoryStore(Target(receiving.work / ".sessions/cycle.json", receiving.work))
+        store.root.mkdir(parents=True)
+        (store.root / "keep-private-state").write_text("do not overwrite")
+    before = native.read_bytes()
+    monkeypatch.setattr(
+        subprocess, "Popen", lambda *args, **kwargs: pytest.fail("unexpected Git/Native")
+    )
+    with pytest.raises(AssertionError):
+        case.git_handoff(receiving)
+    assert source.root.exists() and native.read_bytes() == before
+    assert not (source.work / ".git").exists()
+
+
 @pytest.mark.parametrize("large_prefix", [False, True])
 def test_registration_wait_observes_permanent_claude_failure_with_live_tui(tmp_path, large_prefix):
     from git_harness.session import Target
@@ -594,8 +740,13 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
     case.cwd, case.env = cwd, {"GIT_HARNESS_DIR": ".sessions", "GIT_HARNESS_FILE": "cycle.json"}
     case.target = Target(cwd / ".sessions/cycle.json", cwd)
     case.store = SimpleNamespace(snapshot=lambda: None)
+    case.workspace = SimpleNamespace(root=tmp_path / "source")
+    case.manifest = {}
     case.report, case.deadline = {"phases": []}, float("inf")
-    case.server = SimpleNamespace(requests=[], rejections=[])
+    case.server = SimpleNamespace(requests=[], rejections=[], url="http://127.0.0.1:1")
+    receiving, selections = object(), []
+    monkeypatch.setattr(controller, "prepare", lambda *args: receiving)
+    monkeypatch.setattr(case, "select_workspace", selections.append)
     monkeypatch.setattr(controller, "seed_source", lambda *args, **kwargs: pytest.fail("preseed"))
     monkeypatch.setattr(case, "initialize_antigravity", lambda: None)
     observed = []
@@ -633,6 +784,7 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
     monkeypatch.setattr(case, "enter", lambda *a: pytest.fail("unexpected input"))
     with pytest.raises(BeforeNative):
         case.run()
+    assert selections == [receiving, case.workspace]
     assert current == [controller.ORDER[0]] * 2 and len(pumped) == 2
     argv, environment, actual_cwd = observed[0]
     option = argv[argv.index("--target") + 1]
@@ -857,6 +1009,211 @@ def test_failed_frame_facts_do_not_export_terminal_contents(tmp_path):
     assert case.frame("claude", [], {}) == secret
     assert secret not in json.dumps(case.report)
     assert case.report["last_frame"]["known_labels"] == []
+
+
+@pytest.mark.parametrize("empty", [False, True])
+def test_codex_frame_rows_reuse_existing_stable_read_without_terminal_actions(tmp_path, empty):
+    import hashlib
+    import json
+    from unittest.mock import Mock
+
+    from tests.native.cycle_protocol import USERS
+
+    home, cwd = tmp_path / "home", tmp_path / "work"
+    token = "CONTROLLED_CODEX_API_CREDENTIAL"
+    sid = "11111111-1111-4111-8111-111111111111"
+    frame = (
+        ""
+        if empty
+        else f"{cwd} {home} {sid} pid=123 {token}\n{USERS[0]}\n" + "\n".join(["x" * 200] * 45)
+    )
+    screen, pump = Mock(return_value=frame), Mock()
+    case = object.__new__(Cycle)
+    case.cwd, case.env = cwd, {"HOME": str(home), "CODEX_API_KEY": token}
+    case.responses, case.report = set(), {"phases": [{"stage": "registered"}]}
+    case.view = SimpleNamespace(
+        pump=pump,
+        output=b"",
+        screen=screen,
+        write=Mock(side_effect=AssertionError("evidence capture must not send a key")),
+        renderer=SimpleNamespace(
+            capture=Mock(side_effect=AssertionError("no additional renderer capture"))
+        ),
+    )
+    actions, seen = [], {}
+    assert case.frame("codex", actions, seen) == frame
+    screen.assert_called_once_with()
+    pump.assert_called_once_with()
+    case.view.write.assert_not_called()
+    case.view.renderer.capture.assert_not_called()
+    assert not actions and not seen
+    last = case.report["last_frame"]
+    assert last["sha256"] == hashlib.sha256(frame.encode()).hexdigest()
+    if empty:
+        assert last["rows"] == []
+    else:
+        assert len(last["rows"]) == 40 and all(len(row) <= 120 for row in last["rows"])
+        assert last["rows"][0] == (
+            "[fixture project] [fixture home] [fixture session] PID [fixture] [fixture credential]"
+        )
+        assert last["rows"][1:3] == USERS[0].splitlines()
+        encoded = json.dumps(last["rows"])
+        assert all(value not in encoded for value in (str(cwd), str(home), sid, token, "pid=123"))
+
+
+@pytest.fixture
+def codex_multiline_composer():
+    from unittest.mock import Mock
+
+    from tests.native.cycle_protocol import USERS
+
+    first, second = USERS[0].split("\n")
+    rows = [""] * 40
+    rows[35:37] = ["› " + first, "  " + second]
+    rows[38:40] = ["  fixture model", "  fixture status"]
+    case = object.__new__(Cycle)
+    case.report = {}
+    case.view = SimpleNamespace(
+        # Synthetic end coordinate from the fixed text's display columns,
+        # not an assertion that the interrupted Native run recorded a cursor.
+        renderer=SimpleNamespace(cursor=Mock(return_value=(14, 36))),
+        screen=Mock(side_effect=AssertionError("no extra screen read")),
+        write=Mock(),
+    )
+    return case, rows, USERS[0]
+
+
+def test_codex_multiline_observed_padding_needs_exact_active_composer(codex_multiline_composer):
+    case, rows, value = codex_multiline_composer
+    frame = "\n".join(rows)
+    assert value not in frame
+    assert case.codex_multiline_input(frame, value)
+    case.view.renderer.cursor.assert_called_once_with()
+    case.view.screen.assert_not_called()
+    case.view.write.assert_not_called()
+    assert case.report["codex_multiline_input"] == {
+        "cursor_known": True,
+        "cursor_x": 14,
+        "cursor_y": 36,
+        "rows_match": True,
+        "boundaries_match": True,
+        "cursor_at_end": True,
+        "exact_match": True,
+    }
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "cursor-row",
+        "cursor-end",
+        "cursor-unknown",
+        "cursor-unavailable",
+        "cursor-malformed",
+        "history-only",
+        "reversed",
+        "missing",
+        "duplicated",
+        "unicode",
+        "prompt",
+        "continuation",
+        "upper-boundary",
+        "lower-boundary",
+        "empty",
+        "geometry",
+        "foreign-value",
+    ],
+)
+def test_codex_multiline_refuses_noncurrent_or_changed_input(codex_multiline_composer, change):
+    case, rows, value = codex_multiline_composer
+    if change == "cursor-row":
+        case.view.renderer.cursor.return_value = (14, 35)
+    elif change == "cursor-end":
+        case.view.renderer.cursor.return_value = (13, 36)
+    elif change == "cursor-unknown":
+        case.view.renderer.cursor.side_effect = ValueError("unknown cursor")
+    elif change == "cursor-unavailable":
+        case.view.renderer = SimpleNamespace()
+    elif change == "cursor-malformed":
+        case.view.renderer.cursor.return_value = (True, 36)
+    elif change == "history-only":
+        rows[5:7], rows[35:37] = rows[35:37], ["› ", ""]
+        case.view.renderer.cursor.return_value = (2, 35)
+    elif change == "reversed":
+        first, second = value.split("\n")
+        rows[35:37] = ["› " + second, "  " + first]
+    elif change == "missing":
+        rows[36] = "  "
+    elif change == "duplicated":
+        rows[35] += value.split("\n")[0]
+    elif change == "unicode":
+        rows[36] = rows[36].replace("λ", "l")
+    elif change == "prompt":
+        rows[35] = "> " + value.split("\n")[0]
+    elif change == "continuation":
+        rows[36] = rows[36][1:]
+    elif change == "upper-boundary":
+        rows[34] = "earlier conversation"
+    elif change == "lower-boundary":
+        rows[37] = "not a composer boundary"
+    elif change == "empty":
+        rows = []
+    elif change == "geometry":
+        rows = rows[:-1]
+    elif change == "foreign-value":
+        value += "changed"
+    assert not case.codex_multiline_input("\n".join(rows), value)
+    case.view.screen.assert_not_called()
+    case.view.write.assert_not_called()
+    assert not case.report["codex_multiline_input"]["exact_match"]
+
+
+@pytest.mark.parametrize("ready", [False, True])
+def test_actual_enter_preserves_original_multiline_paste_and_gates_one_enter(
+    codex_multiline_composer, ready
+):
+    case, rows, value = codex_multiline_composer
+    pasted = b"\x1b[200~" + value.encode() + b"\x1b[201~"
+
+    class NotReady(Exception):
+        pass
+
+    def wait(name, actions, seen, predicate):
+        assert name == "codex" and actions == [] and seen == {}
+        assert case.view.write.call_args_list == [((pasted,),)]
+        assert not predicate("")
+        assert case.view.write.call_args_list == [((pasted,),)]
+        if not ready:
+            raise NotReady
+        assert predicate("\n".join(rows))
+
+    case.wait = wait
+    if ready:
+        case.enter("codex", [], {}, value)
+        assert case.view.write.call_args_list == [((pasted,),), ((b"\r",),)]
+    else:
+        with pytest.raises(NotReady):
+            case.enter("codex", [], {}, value)
+        case.view.write.assert_called_once_with(pasted)
+    case.view.screen.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("name", "value", "paste"),
+    [("codex", "one line", True), ("codex", "/quit", False), ("pi", "two\nlines", True)],
+)
+def test_other_enter_echo_predicates_remain_literal(name, value, paste):
+    from unittest.mock import Mock
+
+    case = object.__new__(Cycle)
+    case.report, case.env = {}, {}
+    case.view = SimpleNamespace(screen=Mock(return_value=value), write=Mock())
+    case.codex_multiline_input = Mock(side_effect=AssertionError("wrong predicate"))
+    case.wait = lambda name, actions, seen, predicate: predicate(value)
+    case.enter(name, [], {}, value, paste=paste)
+    raw = b"\x1b[200~" + value.encode() + b"\x1b[201~" if paste else value.encode()
+    assert case.view.write.call_args_list == [((raw,),), ((b"\r",),)]
+    case.codex_multiline_input.assert_not_called()
 
 
 def test_startup_observation_retains_only_bounded_public_menu_region():

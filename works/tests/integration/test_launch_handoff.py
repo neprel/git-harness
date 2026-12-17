@@ -46,6 +46,42 @@ def register(context):
     return session.register(target, native, b, 1, adapters={a.name: a, b.name: b})
 
 
+@pytest.mark.parametrize("handoff", ["valid", "direct", "stale-child"])
+def test_portable_descriptor_replacement_requires_exact_managed_handoff(context, tmp_path, handoff):
+    from git_harness.history import HistoryStore, NativeCursor, SourceIdentity
+
+    target, a, b, native, intent = context
+    source = HistoryStore(session.Target(tmp_path / "source" / "agent.json", tmp_path / "source"))
+    source.enable()
+    with source.writer() as writer:
+        writer.checkpoint(
+            SourceIdentity("alpha", "A"), (), NativeCursor("alpha", "A", "synthetic", 0, "a" * 64)
+        )
+    receiving = HistoryStore(target)
+    receiving.root.mkdir()
+    receiving.index_path.write_bytes(source.index_path.read_bytes())
+    assert session.portable_predecessor(target, session.read_registration(target))
+    if handoff == "direct":
+        (target.runtime_directory / "launch.json").unlink()
+    elif handoff == "stale-child":
+        intent["child"]["created_at"] += 1
+        session.atomic_json(target.runtime_directory / "launch.json", intent)
+
+    def forbidden(request):
+        pytest.fail("remote provenance must not invoke a source adapter")
+
+    a.probe = forbidden
+    if handoff == "valid":
+        result = register(context)
+        assert result["harness"] == "beta"
+        assert session.registered_owner(target, result)[0].process == native.owner.process
+    else:
+        before = target.path.read_bytes()
+        with pytest.raises(GitHarnessError):
+            register(context)
+        assert target.path.read_bytes() == before
+
+
 def test_valid_handoff_routes_fresh_probe_to_old_adapter_and_preserves_saved_ids(context):
     target, a, b, native, _ = context
     calls = []

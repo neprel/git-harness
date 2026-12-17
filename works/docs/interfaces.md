@@ -71,8 +71,10 @@ creation time and a runtime identifier distinguish same-ID resumes. These typed
 values carry evidence; a dataclass constructor does not verify OS ownership.
 Adapters must validate liveness/identity before admitting operations.
 
-`history.py` owns the version-1 portable model, cursor, projection and loss
-contracts. Kinds admit user/assistant text, linked tools/results, supported images
+`history.py` owns the version1 event model, version2 shared index, version1 local
+checkpoint record, native cursor, projection and loss contracts. Valid legacy
+version1 indexes remain readable under their existing local guards. Kinds admit
+user/assistant text, linked tools/results, supported images
 and compaction summaries. The types intentionally omit arbitrary reasoning,
 system/developer context and raw native payloads. `HistoryStore` implements strict
 versioned JSONL, index validation, source checkpoints, verified projection mapping,
@@ -84,6 +86,16 @@ the same checkpoint/rotation/publication validation in memory, with no temporary
 files, lock creation, recovery or native writes. Concurrent snapshot changes fail
 with conflict. `launch.py` owns generic interactive process/lease orchestration. The accepted TASK-001 mapping is
 in the [probe report](../../probes/TASK-001/report.md).
+
+HistorySnapshot.portable_sessions contains provenance/projection metadata;
+HistorySnapshot.sessions contains complete operational local SessionCheckpoint
+values. A portable source-at-tip can have no local cursor or Native binding.
+Never construct a receiving NativeSession or inspect source-machine paths from
+that provenance alone. Retain all older local references and exact opaque context
+in the existing ignored HistoryStore runtime, with paired shared/local journal
+recovery under its existing lease. Normal durable version1 conversion changes
+metadata only; preview performs no conversion. See the versioned
+[serialization mapping](history.md#portable-metadata-and-local-checkpoints).
 
 `session.py` implements target resolution, registration, local runtime proof and
 read-only inspection; see [registration](registration.md). `processes.py` owns
@@ -128,14 +140,17 @@ candidate; it never repeats a potentially completed native write. An unknown
 candidate requires an explicit exact session and verified full projection proof.
 
 Run supplies a neutral pre-materialization guard to the shared synchronization
-operation. It rechecks the exact recorded authoritative source/destination activity
-at that boundary, including canonical source identity when agent.json is absent.
-Explicit sync retains its independent checkpoint behavior. Native probes remain
+operation; direct sync uses that same activity guard at the common boundary.
+Both check every exact retained local source/destination/writer, including older
+projections when agent.json is absent, before creating another import intent or
+Native write. Portable-only source IDs require no source-machine query. Explicit
+sync retains its independent checkpoint behavior. Native probes remain
 inside their adapters; the guard introduces no native format or name logic.
 
 SyncResult.history_pin is private launch metadata and excluded from public JSON.
-HistoryPin binds physical index/import digests, with a missing index representing
-disabled history. Normal run enables storage under the existing writer lease;
+HistoryPin binds physical shared-index, local-checkpoint and import digests,
+including absence. A missing index is disabled only when no conflicting local
+checkpoint/import/recovery evidence survives. Normal run enables storage under the existing writer lease;
 the positively verified empty-session plan also binds its empty store under that
 lease. The pin is captured before the lease ends; preview pins
 its physical initial state while computing planned changes in memory.

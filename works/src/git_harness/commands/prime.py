@@ -28,6 +28,11 @@ needed; reply with the received `from` value as `--target`. Transport acceptance
 does not prove the agent processed a message. Normal run and explicit sync enable history;
 review privacy before transferring context. Native capabilities require verified
 adapters and trusted lifecycle integration.
+For another computer: exit the source harness normally, commit/push shared
+history, pull it on the receiver, then run the chosen harness. Context continues
+with the receiver's local profile/model; no separate export/import is needed.
+Keep ignored runtime and native account files local; unresolved local imports
+remain guarded.
 """
 
 

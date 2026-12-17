@@ -62,6 +62,47 @@ def prepare(context):
     )
 
 
+@pytest.mark.parametrize("mode", ["unbound", "local-binding"])
+def test_portable_snapshot_guard_preserves_local_bindings_and_imports(context, tmp_path, mode):
+    from git_harness.history import NativeCursor, SourceIdentity
+    from git_harness.session import portable_predecessor, read_registration
+
+    source_target, adapters = context
+    source = HistoryStore(source_target)
+    source.enable()
+    identity = SourceIdentity("alpha", "A")
+    with source.writer() as writer:
+        writer.checkpoint(identity, (), NativeCursor("alpha", "A", "synthetic", 0, "a" * 64))
+    receiving = Target(tmp_path / "receiving" / "agent.json", tmp_path / "receiving")
+    receiving.path.parent.mkdir()
+    receiving.path.write_bytes(source_target.path.read_bytes())
+    copied = HistoryStore(receiving)
+    copied.root.mkdir()
+    copied.index_path.write_bytes(source.index_path.read_bytes())
+    data = read_registration(receiving)
+    assert portable_predecessor(receiving, data)
+    if mode != "unbound":
+        copied.runtime.mkdir(mode=0o700)
+        copied.local_path.write_bytes(source.local_path.read_bytes())
+        assert not portable_predecessor(receiving, data)
+        before = {p: p.read_bytes() for p in copied.root.rglob("*") if p.is_file()}
+        adapters["alpha"].probe = lambda request: ProbeResult(
+            None, Activity.UNKNOWN, "local unknown"
+        )
+        with pytest.raises(GitHarnessError):
+            launch.guard(receiving, data, adapters, 1, ("alpha", "A"), store=copied)
+        assert before == {p: p.read_bytes() for p in copied.root.rglob("*") if p.is_file()}
+        return
+
+    def forbidden(request):
+        pytest.fail("portable provenance must not query a source-machine native endpoint")
+
+    adapters["alpha"].probe = forbidden
+    launch.guard(receiving, data, adapters, 1, ("alpha", "A"), store=copied)
+    assert not receiving.runtime_directory.exists()
+    assert not copied.runtime.exists()
+
+
 def test_shared_planning_passes_selected_file_separately_from_cwd(workspace):
     adapter = HistoryHarness("alpha", workspace.root / "native")
     requests = []

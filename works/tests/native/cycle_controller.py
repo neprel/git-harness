@@ -5,11 +5,13 @@ import json
 import os
 import platform
 import re
+import shutil
 import signal
 import stat
 import subprocess
 import sys
 import time
+import unicodedata
 from contextlib import suppress
 from pathlib import Path
 
@@ -230,16 +232,99 @@ def claude_consent(frame, actions, cwd, *, observe=False):
 class Cycle:
     def __init__(self, root, out, manifest, server):
         self.out, self.server = out, server
-        self.workspace = prepare(root, manifest, server.url)
+        self.manifest = manifest
+        self.select_workspace(prepare(root, manifest, server.url))
+        self.view = None
+        self.report = {"scope": "one five-switch Core cycle with a Git handoff", "phases": []}
+        self.responses = set()
+
+    def select_workspace(self, workspace):
+        self.workspace = workspace
         self.env, self.cwd = self.workspace.environment, self.workspace.work
         os.environ.clear()
         os.environ.update(self.env)
         os.chdir(self.cwd)
         self.target = Target(self.cwd / ".sessions/cycle.json", self.cwd)
         self.store = HistoryStore(self.target, Environment.from_environ(self.env))
-        self.view = None
-        self.report = {"scope": "one five-switch Core cycle; no native pair matrix", "phases": []}
-        self.responses = set()
+
+    def git(self, cwd, *args):
+        executable = shutil.which("git", path=self.env["PATH"])
+        assert executable is not None, "private Git prerequisite unavailable"
+        result = subprocess.run([executable, *args], cwd=cwd, env=self.env, capture_output=True)
+        assert result.returncode == 0, "private Git operation failed"
+        return result.stdout.decode()
+
+    def git_handoff(self, receiving):
+        assert self.view is None and len(self.report["phases"]) == 1
+        phase = self.report["phases"][0]
+        assert phase["stage"] == "closed" and phase["known_original_owner_gone"]
+        assert phase["foreground_exit"] == 0
+        source = self.workspace
+        snapshot = self.store.snapshot()
+        assert neutral(snapshot.events) == pairs(0) and not snapshot.pending_import
+        assert json.loads(self.store.index_path.read_bytes())["version"] == 2
+        assert receiving.work != self.cwd and receiving.environment["HOME"] != self.env["HOME"]
+        target = Target(receiving.work / ".sessions/cycle.json", receiving.work)
+        store = HistoryStore(target, Environment.from_environ(receiving.environment))
+        assert not target.path.exists() and not target.runtime_directory.exists()
+        assert not store.root.exists()
+        assert not (self.cwd / ".git").exists() and not (receiving.work / ".git").exists()
+        names = [
+            self.target.path.relative_to(self.cwd).as_posix(),
+            self.store.index_path.relative_to(self.cwd).as_posix(),
+        ]
+        names.extend(
+            (self.store.root / segment.name).relative_to(self.cwd).as_posix()
+            for segment in snapshot.segments
+        )
+        remote = source.root.with_name(source.root.name + "-git-remote")
+        archive = source.root.with_name(source.root.name + "-source-archive")
+        assert not remote.exists() and not archive.exists()
+        self.git(self.cwd, "init", "--bare", "--initial-branch=main", str(remote))
+        self.git(self.cwd, "init", "--initial-branch=main")
+        self.git(self.cwd, "add", "--", *names)
+        assert set(filter(None, self.git(self.cwd, "ls-files", "-z").split("\0"))) == set(names)
+        self.git(
+            self.cwd,
+            "-c",
+            "user.name=TASK057 fixture",
+            "-c",
+            "user.email=task057@example.invalid",
+            "commit",
+            "--no-gpg-sign",
+            "-m",
+            "controlled portable checkpoint",
+        )
+        commit = self.git(self.cwd, "rev-parse", "HEAD").strip()
+        self.git(self.cwd, "remote", "add", "origin", str(remote))
+        self.git(self.cwd, "push", "origin", "main")
+        shared = self.store.index_path.read_bytes()
+        self.select_workspace(receiving)
+        source.root.rename(archive)
+        assert not source.root.exists() and archive.is_dir()
+        self.git(self.cwd, "init", "--initial-branch=main")
+        self.git(self.cwd, "remote", "add", "origin", str(remote))
+        self.git(self.cwd, "pull", "--ff-only", "origin", "main")
+        pulled_commit = self.git(self.cwd, "rev-parse", "HEAD").strip()
+        assert pulled_commit == commit
+        assert set(filter(None, self.git(self.cwd, "ls-files", "-z").split("\0"))) == set(names)
+        assert not self.target.runtime_directory.exists() and not self.store.runtime.exists()
+        assert self.store.index_path.read_bytes() == shared
+        observed = self.store.snapshot()
+        assert observed.events == snapshot.events and observed.boundary == snapshot.boundary
+        assert not observed.sessions and observed.source == snapshot.source
+        assert source.environment["HOME"].encode() not in shared
+        assert str(source.work).encode() not in shared
+        self.report["git_handoff"] = {
+            "source_commit": commit,
+            "receiving_commit": pulled_commit,
+            "tracked_files": names,
+            "independent_roots": True,
+            "source_archived_paths_absent": True,
+            "shared_bytes_preserved": True,
+            "receiving_runtime_absent": True,
+            "origin_free_index": True,
+        }
 
     def positive_timeout(self):
         return duration(DEFAULTS.timeout)
@@ -304,7 +389,9 @@ class Cycle:
             ],
         }
         with suppress(Exception):
-            if name in {"claude", "antigravity"} and isinstance(getattr(self, "env", None), dict):
+            if name in {"codex", "claude", "antigravity"} and isinstance(
+                getattr(self, "env", None), dict
+            ):
                 safe = frame.replace(str(self.cwd), "[fixture project]")
                 home = self.env.get("HOME")
                 if home and home != "/":
@@ -499,6 +586,40 @@ class Cycle:
             and rows[y + 1] == "─" * 120
         )
 
+    def codex_multiline_input(self, frame, value):
+        self.report["codex_multiline_input"] = {"cursor_known": False, "exact_match": False}
+        if not frame or value != USERS[0]:
+            return False
+        rows = frame.splitlines()
+        try:
+            x, y = self.view.renderer.cursor()
+        except (AttributeError, OSError, RuntimeError, TypeError, ValueError):
+            return False
+        if type(x) is not int or type(y) is not int or not (0 <= x < 120 and 2 <= y < 39):
+            return False
+        self.report["codex_multiline_input"].update(cursor_known=True, cursor_x=x, cursor_y=y)
+        if len(rows) != 40:
+            return False
+        first, second = value.split("\n")
+        expected = ["› " + first, "  " + second]
+        # Only the finite fixture text is accepted; this is not a terminal parser.
+        end = sum(
+            0
+            if unicodedata.combining(character)
+            else 2
+            if unicodedata.east_asian_width(character) in {"W", "F"}
+            else 1
+            for character in expected[-1]
+        )
+        flags = {
+            "rows_match": rows[y - 1 : y + 1] == expected,
+            "boundaries_match": rows[y - 2] == rows[y + 1] == "",
+            "cursor_at_end": x == end,
+        }
+        matched = all(flags.values())
+        self.report["codex_multiline_input"].update(flags, exact_match=matched)
+        return matched
+
     def enter(self, name, actions, seen, value, *, paste=True):
         if name == "claude":
             self.wait(name, actions, seen, self.claude_empty_input)
@@ -526,7 +647,11 @@ class Cycle:
             name,
             actions,
             seen,
-            lambda frame: value in frame,
+            lambda frame: (
+                self.codex_multiline_input(frame, value)
+                if name == "codex" and paste and "\n" in value
+                else value in frame
+            ),
         )
         if closing is not None:
             closing["actions"].append("echo observed")
@@ -836,7 +961,13 @@ class Cycle:
         write_incomplete_report(path, "shared-cycle", phase, counts=counts)
 
     def run(self):
+        source = self.workspace
+        receiving = prepare(
+            source.root.with_name(source.root.name + "-receiving"), self.manifest, self.server.url
+        )
+        self.select_workspace(receiving)
         self.initialize_antigravity()
+        self.select_workspace(source)
         self.progress("fresh-source")
         assert self.store.snapshot() is None, "cycle must start without common history"
         assert not self.server.requests, "setup made a model request"
@@ -909,6 +1040,26 @@ class Cycle:
                 assert mapping.boundary.last_event_id == prior[-1].event_id
             row["native_origin_captured"] = native.history_context is not None
             self.server.state.begin(phase, native.session_id)
+            receiving_path = receiving_prefix = None
+            if phase == 1:
+                assert native.session_id != first_sid
+                imported = self.wait(
+                    name,
+                    actions,
+                    seen,
+                    lambda frame, native=native, phase=phase: self.completed(native, phase - 1),
+                )
+                receiving_path = imported.session.history_path
+                assert receiving_path is not None
+                assert receiving_path.is_relative_to(Path(self.env["HOME"]) / ".claude")
+                with receiving_path.open("rb") as stream:
+                    receiving_prefix = stream.read(1024**2 + 1)
+                assert 0 < len(receiving_prefix) <= 1024**2
+                self.report["git_handoff"].update(
+                    receiving_new_sid=True,
+                    receiving_prior_context_verified=True,
+                    receiving_native_prefix_sha256=hashlib.sha256(receiving_prefix).hexdigest(),
+                )
             self.progress("input")
             self.enter(name, actions, seen, USERS[phase])
             self.progress("completion-wait")
@@ -919,6 +1070,11 @@ class Cycle:
                 lambda frame, native=native, phase=phase: self.completed(native, phase),
             )
             captured = readback.session
+            if phase == 1:
+                assert captured.history_path == receiving_path
+                with receiving_path.open("rb") as stream:
+                    assert stream.read(len(receiving_prefix)) == receiving_prefix
+                self.report["git_handoff"]["receiving_native_prefix_preserved"] = True
             home = Path(self.env["HOME"])
             if name == "codex":
                 root = codex_context.home(captured)
@@ -948,6 +1104,18 @@ class Cycle:
             after = self.store.snapshot()
             assert after.events[: len(prior)] == prior
             row["lifecycle_history_before_explicit_sync"] = True
+            if phase == 1:
+                assert len(after.events) == len(prior) + 2
+                assert all(
+                    event.provenance.harness == name
+                    and event.provenance.session_id == native.session_id
+                    for event in after.events[len(prior) :]
+                )
+                self.report["git_handoff"].update(
+                    receiving_new_turn_reexported=True,
+                    receiving_provenance_verified=True,
+                    canonical_prefix_preserved=True,
+                )
             assert neutral(after.events) == pairs(phase) and len(
                 {v.event_id for v in after.events}
             ) == len(after.events)
@@ -975,6 +1143,8 @@ class Cycle:
             self.progress("checkpointed")
             row["stage"] = "closed"
             self.progress("closed")
+            if phase == 0:
+                self.git_handoff(receiving)
         assert self.server.state.main == [1] * 6
         assert len(self.store.snapshot().events) == 12
         assert self.report["phases"][-1]["sid"] != first_sid

@@ -2,6 +2,250 @@
 
 For command parameters, JSON fields and errors, see [sync and run](cli.md#sync).
 
+## Portable metadata and local checkpoints
+
+The CHANGE-015 serialization mapping received independent review before source
+implementation. TASK-057's implementation is under review. Portable receiving
+has ordinary synthetic evidence; actual Native Git-handoff qualification remains
+pending. Earlier Native evidence described below retains its recorded scope.
+
+The supported handoff is normal checkpoint/exit on A, commit/push the shared
+history, pull it on B, then run the chosen harness. Run imports the saved context
+into a new local session using B's current target, launch directory and selected
+default/custom profile and model. No separate sync/export/import or migration
+command is needed. No source-machine Native files, credentials, model settings or
+remote inactivity proof are used. This is an independent snapshot, not live shared
+storage or an automatic merge of divergent histories.
+
+### Shared index version2 and unchanged events
+
+Keep the existing history directory beside the resolved registration file and
+the existing deterministic version1 event JSONL, event IDs, provenance, order,
+segments, rotation and loss semantics. Do not rewrite segments for conversion,
+redact path text in conversation, or rewrite Git history. No project-location hint
+is needed: the receiving command already supplies its target and launch directory.
+
+The version2 shared index has the same top-level fields as version1, with
+`version: 2`. Their meanings remain canonical publication data:
+
+| Field | Version2 shared representation |
+| --- | --- |
+| generation, revision, event_count | Existing validated publication generation, canonical revision and count. |
+| segments, identities, last_date | Existing relative segment names, sizes/hashes/counts/closure, event payload digests and UTC publication date. No absolute file paths. |
+| source | Existing harness/session ID pair or null; provenance at the canonical tip, never local process or resume authority. |
+| sessions | Existing SourceIdentity.key map. Each entry contains exactly source, boundary, projection, source_losses, projection_losses, generation. |
+| losses | Existing content-free aggregate omission/transformation counters. |
+
+Each shared session boundary and optional imported projection remains the exact
+canonical revision/event_count/last_event_id tuple. Keep every retained shared
+entry; do not collapse to one session per harness. Validate key/source agreement,
+generation, canonical prefixes, event identity/content digests, provenance identity
+and source-at-tip as before. A projection may exist without a local Native cursor:
+on another machine it describes a past transformation, not an accessible session.
+Native cursor record-count/prefix validation belongs to the local binding, not a
+new portable authority inferred from source IDs. Public provenance remains stable;
+do not synthesize a Native cursor from it.
+
+Version2 shared session entries omit cursor, imported_cursor, history_context and
+import_id. These Native lookup/receipt fields are private. In particular, do not
+serialize opaque cursor format/branch/last-record values into shared metadata
+merely because a particular adapter currently uses path-free strings. Shared
+metadata contains no native home/cwd/file/database, socket, PID, boot identity,
+profile configuration or model selection. Core does not parse adapter contexts.
+
+### Local checkpoint record in the existing history runtime
+
+Extend the existing HistoryStore persistence with one private
+`history/.index.json.runtime/checkpoints.json`, under the same history lease,
+permissions and self-ignore as transaction.json and import.json. This is the local
+part of that store, not another registry or per-harness service. Derive the path
+through HistoryStore.runtime; configured directory/file names and explicit targets
+continue to resolve through the existing Target rules. Descriptor owners, process
+proofs and adapter-native import receipts stay in their existing locations.
+
+The local record has exactly these top-level fields:
+
+| Field | Local version1 representation |
+| --- | --- |
+| version | Integer1, independently versioned from shared index2 and event1. |
+| shared_sha256 | SHA256 of the exact shared index bytes at the last paired publication. A consistency fence, not owner authority. |
+| boundary | Canonical boundary at that paired publication. |
+| canonical_sha256 | SHA256 of the concatenated canonical encoded event lines through that boundary; binds an exact prefix, including content and provenance. |
+| sessions | SourceIdentity.key map of the complete existing version1 SessionCheckpoint records. |
+
+Retain every complete local checkpoint: source, cursor, boundary, imported_cursor,
+projection, source_losses, projection_losses, import_id, generation and optional
+opaque history_context. This deliberately preserves the existing record codec
+locally rather than inventing five new origin schemas. Keep older sessions,
+ownerless verified imports and refs not present in the latest owner slot. A later
+checkpoint with no context preserves its known context; a different known context
+conflicts. Adapters keep their exact prefix/branch/cursor/origin validation.
+
+The shared projection view is derived from these local entries when writing.
+Incoming shared entries without local records remain portable metadata; they do
+not become NativeSession values through default paths or copied descriptors.
+Keep full local SessionCheckpoint values in the operational sessions view and
+retain the portable projection map separately in the same HistorySnapshot. A
+portable source-at-tip may therefore have no operational local checkpoint; Core
+must not checkpoint or resume that remote source merely because source is set.
+Local records do not confer owner authority: live resume, cleanup and callbacks
+still require the exact existing target/owner/boot/process/native proofs. Losing
+or copying proof cannot revive a registration. Known local references and pending
+imports cannot be discarded to manufacture the unbound-snapshot path.
+
+A missing local checkpoint file is valid for a complete version2 snapshot only
+after checking existing receiving-local import/journal/runtime/owner state.
+Any unresolved local import, malformed local file, unsafe alias or ambiguous local
+activity remains conflict/uncertainty. Do not treat a malformed or disappeared
+required receipt as an empty checkpoint map. Independent adapters retain their
+current absent-versus-unknown rules; no missing-file heuristic replaces them.
+
+### Pulling a new snapshot over an existing local checkpoint
+
+Exact shared_sha256 equality permits the normal coherent paired read. A mismatch
+can also be an ordinary Git pull, so it does not by itself erase local state or
+impose a permanent digest-equality requirement. With no transaction pending,
+validate the local record's saved boundary and canonical_sha256 against an exact
+prefix of the incoming shared events. Its known shared session projections must
+agree with retained incoming entries; changed known mappings conflict. Validate
+all retained local checkpoints, including locally known refs without a matching
+incoming entry. Their activity/changed-prefix/import guards remain applicable.
+
+If the incoming stream is an exact extension of that prefix, keep all local refs
+and treat newly encountered remote session IDs only as portable provenance.
+Select a new destination when the old local session is behind; do not append an
+independent old Native extension over the new canonical tip. An incoming rewind,
+changed prefix, disagreeing known projection or unresolved local transaction
+conflicts with its bytes retained. This is prefix validation, not branch merging
+or rebasing Native paths. The next successful write pairs the retained local map
+with the new exact shared bytes. Previews may validate this relation in memory.
+
+Publication generations on independent copies can differ even when their events
+form an exact prefix. Keep each complete local checkpoint's original generation;
+do not reject local-only references against B's lower shared generation. Shared
+session generations remain bounded by the shared publication: when pairing a
+retained local entry, bound its portable generation to that publication without
+changing the local binding. Compare known source/projection/loss data across the
+two parts, not equality of their generation counters. No conversation branch is
+merged by this metadata reconciliation.
+
+### One recoverable publication for shared and local metadata
+
+Use the existing logical-history writer lease, private staging, fsync and
+transaction.json. Extend its private journal to version2 with the existing
+version/id/base_sha256/index/files fields plus base_local_sha256 and local. The
+local field is the full proposed local record; its shared_sha256 must hash the
+journal's exact serialized index bytes. base_local_sha256 is null only when no
+local file existed. Validate both old digests and the prospective shared/local
+cross-check before any publication. Version1 journals retain their existing
+recovery decoder and must finish before conversion.
+
+1. Stage any appended event files and fsync them. Compute the shared index, local
+   map and exact canonical prefix digest without changing event content.
+2. Persist/fsync the existing private transaction journal containing both future
+   metadata records and the original shared/local digests.
+3. Publish/fsync event data, then atomically publish/fsync checkpoints.json, then
+   publish/fsync shared index.json last. A metadata-only conversion has no event
+   publications. The journal remains the fence across the two metadata renames.
+4. Validate the finished pair and segment boundaries, then remove staging and
+   the journal with the existing durable cleanup ordering.
+
+Readers do not use a half-published pair: a pending journal conflicts in read-only
+operations; only a mutation under the existing lease may recover. Recovery accepts
+each metadata file only at its exact recorded base or future digest, validates
+staged data and completes the same publication idempotently. Wrong/missing staged
+bytes, unknown tails, unrelated metadata and incomplete records preserve evidence
+and refuse. Do not delete local state to force a retry. A local record already at
+its future digest with the shared index still at base is recoverable via the
+journal, not a portable-snapshot absence case.
+
+The existing import.json stays private with its version1 intent/candidate format.
+Durably record intent before a Native write and its known exact candidate before
+readback. Complete import by publishing the shared projection and complete local
+checkpoint as the paired transaction, then remove the intent. If interrupted
+after pair publication but before intent removal, resolve the identical local
+import_id/cursor/context/projection without another Native write. Unknown outcomes
+remain pending; a new Git snapshot cannot overwrite or abort them. No new import
+service, separate lock or Native receipt format is introduced.
+
+A surviving checkpoints.json without its shared index is a conflict, just like
+an orphaned private import. Do not overwrite that known local state by enabling
+an empty store. Normal operation leaves a pending transaction as its recovery
+fence; it does not attempt another pairing after interrupted publication.
+
+Read-only snapshot/pin checks bind shared bytes, local checkpoint bytes and import
+bytes, including file absence, and reject pending transactions. Re-read those
+physical states after validation as existing coherent-read rules require. Final
+guarded spawn holds the existing history lease and target mutation lock, rechecks
+the expanded pin and relevant exact local activity/cursors, then publishes the
+existing spawn proof. No lease descriptor is inherited by the child. No preview
+creates locks/logs/runtime directories, converts metadata or initializes Native
+storage; uncertain cold reads keep their current refusal.
+
+### Version1 reading and normal-write conversion
+
+Keep strict valid version1 index/checkpoint/event reading and existing guarded
+local operations. Preserve every exact legacy binding, including older and
+ownerless checkpoints, without stripping context or guessing a new origin.
+Malformed/incomplete version1 still fails clearly; it is not an empty history.
+Read-only status, dry-run and run --print perform no conversion.
+
+On the first successful normal writing operation, including the approved source
+checkpoint/normal exit on A, separate the validated complete legacy checkpoints
+into the local record and derive the version2 shared view. Publish them using the
+paired transaction above. Keep all canonical event bytes/IDs/order/provenance,
+losses, boundaries and usable local bindings; no version1 segment is rewritten.
+Metadata conversion advances publication generation but does not fabricate a
+conversation revision/event. Existing pending imports recover under their exact
+legacy rules before conversion; uncertainty cannot be erased by upgrading.
+
+This normal source operation makes the owner's next commit portable. An arbitrary
+version1-only remote copy without that successful source checkpoint does not gain
+a new recovery promise: retain legacy guards rather than declassify missing refs
+as foreign. No extra owner migration step/command is introduced. Older strict
+binaries may reject shared version2; no downgrade or compatibility wrapper exists.
+
+### Receiving run, reuse and adapter boundary
+
+For a validated version2 snapshot, enumerate local checkpoint/proof/import refs
+separately from portable session metadata. Check every applicable local writer
+before materialization, including older refs. Do not query the source computer or
+require B to reconstruct remote Native bindings. Current local descriptor state
+is still validated; a copied foreign descriptor is not a receiving activation.
+Explicit receiving harness and the existing saved-harness selection rules remain;
+automatic configuration belongs to TASK-056, not this change.
+
+With no usable receiving local binding and no local conflict, materialize all
+canonical events through the selected adapter's existing write/readback interface
+using B's current target/cwd/default or custom profile. Native system/model fields
+required by that format come from B's current configuration; source model/auth
+configuration is never restored. Record the new exact SID/cursor/context and
+projection losses locally, and only portable provenance/projection metadata in
+the shared index. Register the receiving descriptor only through verified init.
+
+An unchanged verified local projection at the canonical tip is reused after
+exact local checks, for same-harness and cross-harness receiving alike. The
+imported prefix is consumed via its retained imported_cursor/projection, not
+re-appended as new events. New local turns get their actual B provenance. If a
+local session is behind or absent, retain existing verified absence/activity
+rules before creating a new SID; uncertain import or changed native prefix still
+refuses. Never silently start empty when canonical conversation exists.
+
+All five adapters retain opaque origin codecs and existing native import-prefix
+receipts. They receive exact local context only for local reads/resume; portable
+provenance alone must not trigger fallback construction from source paths or
+ambient home. Common event conversion and loss accounting stay unchanged. No
+runtime registry, dependency, public option, remote activity census, background
+sync or all-pairs Native matrix is added.
+
+Mapping verification will cover exact version1 conversion/read-only bytes, every
+retained local ref, paired crash/recovery phases, Git-copy missing-runtime receive,
+pull over older compatible local state and divergence/refusal, same/different
+harness, profiles/names/explicit targets, unchanged reuse, literal path text and
+origin-free metadata, local uncertainty and pin races. Reuse owning adapters'
+common-format controls. One later authorized composed isolated mock-backed Git
+handoff supplies actual Native evidence; no such run is claimed or granted here.
+
 `history.py` provides shared storage for adapter orchestration. It does not parse
 native transcripts. `sync` and `run` share its synchronization operations. All
 native compatibility requires adapter-specific verification; synthetic tests
@@ -103,8 +347,8 @@ Linux; Windows filesystem durability is not a native integration claim.
 
 ## Synchronization and launch
 
-`sync` checkpoints the current/last native session. `sync --harness H` first reads
-the authoritative source and relevant saved sessions, rejects independent native
+`sync` checkpoints the current/last locally bound native session. `sync --harness H` first reads
+the locally bound authoritative source and relevant local sessions, rejects independent native
 extensions, then reuses a verified current projection or creates a new H session.
 Older or missing native sessions remain untouched. Only exact native identity,
 validated cursor and canonical projection establish continuity. Event timestamps
@@ -148,8 +392,9 @@ never becomes a fresh-session fallback. Repeated unchanged sync adds no duplicat
 `run --print` performs read-only sync/launch planning. A migration plan lists steps
 rather than inventing an ID or pretending destination losses are known.
 
-Run checks the recorded canonical source and relevant mapped destination even if
-agent.json is absent, before native writing or launch. An activity check runs again
+Run checks the locally bound canonical source and relevant local destination even if
+agent.json is absent, before native writing or launch. Portable-only source IDs
+do not trigger source-machine lookups. An activity check runs again
 at the shared operation's materialization boundary. Unknown/unsupported/failed
 source proof refuses the switch without a destination write.
 
@@ -182,12 +427,18 @@ No file descriptor for these leases is inherited by the child. Both leases end
 immediately after guarded spawn/proof publication, before child init and waiting;
 the separate launch lease remains responsible for duplicate attempts.
 
-Activity proof covers the descriptor and every exact native identity recorded in
-the canonical map, including older projections that may still have a writer.
+Activity proof covers the local descriptor binding and every exact retained local
+native identity, including older projections that may still have a writer.
 Checks share the operation's activity-proof budget and fail closed when it runs
 out. These checks do not scan unrelated histories or invent endpoints; they rely
 on each named adapter's verified inactivity attestation for the recorded session.
 Unsupported, unknown and failed proof never count as inactivity.
+
+A copied descriptor with only portable provenance and no local checkpoint/owner
+binding does not authorize resume or a source endpoint query. Replacing it during
+init still requires the exact current managed launch handoff and verified new
+local process/enrollment. Direct init, stale spawn proof, retained activation
+state loss and actual local bindings keep their existing refusal rules.
 
 A surviving private native-import intent without its canonical index is a conflict,
 not disabled history. Read-only status reports that conflict. Final spawn refuses

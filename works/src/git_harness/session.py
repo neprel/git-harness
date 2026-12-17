@@ -466,6 +466,24 @@ def registered_owner(target: Target, data: dict) -> tuple[RuntimeOwner | None, b
     return owner_from_entry(data, _proofs(target).get(_digest(data)))
 
 
+def portable_predecessor(target: Target, data: dict | None, *, snapshot=None) -> bool:
+    """A copied provenance-only descriptor is not a local native binding."""
+    if data is None or _proofs(target).get(_digest(data)) is not None:
+        return False
+    from .history import HistoryStore, SourceIdentity
+
+    if snapshot is None:
+        snapshot = HistoryStore(target).snapshot()
+    source = SourceIdentity(data["harness"], data[data["harness"]]["session_id"])
+    return bool(
+        snapshot is not None
+        and snapshot.version == 2
+        and source.key in snapshot.portable_sessions
+        and source.key not in snapshot.sessions
+        and not retained_native_sessions(target, source.harness, source.session_id)
+    )
+
+
 def owner_from_entry(data, proof):
     if proof is None:
         return None, None
@@ -741,6 +759,7 @@ def register(
                     previous,
                     _proofs(target).get(_digest(previous)),
                     require_verified_legacy=True,
+                    session=session,
                 )
         launch_intent = _capture_launch_intent(target, previous, session)
         if (
@@ -857,7 +876,8 @@ def _prepare_registration(
                     raise GitHarnessError(
                         "uncertain_owner", "launch handoff is unverified", ExitCode.UNCERTAIN
                     )
-            if alive is None or handoff:
+            portable = handoff and portable_predecessor(target, previous)
+            if (alive is None or handoff) and not portable:
                 # A dead local process does not exclude a native server.
                 # Every valid run handoff needs a fresh native probe too.
                 # A restored cross-harness descriptor requires an exact live

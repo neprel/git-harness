@@ -5,6 +5,7 @@ and uses the same pinned process, peer and rendezvous checks as owned run.
 """
 
 import shutil
+import signal
 import subprocess
 import tempfile
 import threading
@@ -27,6 +28,7 @@ def provider(cwd, environment, deadline):
     budget = Budget(max(0, deadline - time.monotonic()) * 0.8)
     child = endpoint_identity = identity = None
     directory = endpoint = None
+    configuration_verified = False
     try:
         candidate = shutil.which("codex", path=environment.get("PATH", ""))
         if candidate is None:
@@ -52,6 +54,7 @@ def provider(cwd, environment, deadline):
             selected = client.configured_provider(cwd)
             observed_version = client.client_version
             owned.server(identity, endpoint, cwd, home, budget)
+        configuration_verified = True
     except (api.APIError, GitHarnessError, OSError, ValueError, psutil.Error) as error:
         raise HistoryConflict("Codex destination configuration could not be verified") from error
     finally:
@@ -87,8 +90,17 @@ def provider(cwd, environment, deadline):
                     finally:
                         if child.poll() is not None:
                             launch._cleanup_endpoint(directory, endpoint, endpoint_identity)
-                    if not clean or child.returncode != 0:
-                        raise HistoryConflict("Codex import configuration shutdown is uncertain")
+                    if not clean or (
+                        child.returncode != 0
+                        and not (configuration_verified and child.returncode == -signal.SIGTERM)
+                    ):
+                        returncode = child.returncode
+                        raise HistoryConflict(
+                            "Codex import configuration shutdown is uncertain"
+                            f" (stop_result={clean}, reaped={returncode is not None}, "
+                            f"returncode={returncode if returncode is not None else 'unknown'}, "
+                            f"configuration_verified={configuration_verified})"
+                        )
                 except (api.APIError, OSError, psutil.Error) as error:
                     raise HistoryConflict(
                         "Codex import configuration cleanup is unverified"

@@ -21,6 +21,7 @@ def latest_asset(platform, architecture):
     }.get((platform, architecture))
     if name is None:
         raise ValueError("Antigravity platform artifact is unavailable")
+    print("native provision: client=antigravity phase=metadata", file=sys.stderr, flush=True)
     headers = {
         "User-Agent": "git-harness-native-tests",
         "Accept": "application/vnd.github+json",
@@ -62,8 +63,10 @@ def provision(destination, *, platform="linux", architecture="aarch64"):
     tag, url, checksum = latest_asset(platform, architecture)
     destination.mkdir(mode=0o700)
     archive = destination / "latest.tar.gz"
+    print("native provision: client=antigravity phase=download", file=sys.stderr, flush=True)
     download(url, archive, checksum)
     binary = destination / "antigravity"
+    print("native provision: client=antigravity phase=extract", file=sys.stderr, flush=True)
     with tarfile.open(archive) as source:
         members = source.getmembers()
         if (

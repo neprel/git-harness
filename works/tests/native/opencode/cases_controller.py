@@ -114,13 +114,14 @@ def launch_case(label, cwd, argument, selected, names):
     from git_harness.activation import binding
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.harnesses.opencode.launch import REGISTRATION
-    from git_harness.history import EventKind, Role
+    from git_harness.history import EventKind, HistoryStore, Role
     from git_harness.session import Target, read_registration
 
     cwd.mkdir(parents=True, exist_ok=True)
     env = {**base, **names, "TASK013_LAUNCH_CASE": label, REGISTRATION: "/inherited/wrong.json"}
     before = dict(env)
     target = Target(selected, cwd)
+    assert HistoryStore(target).snapshot() is None
     record = {"label": label, "target": str(selected), "cwd": str(cwd)}
     report["cases"].append(record)
     preview = cli(["run", "--target", str(argument), "--harness", "opencode", "--print"], env, cwd)
@@ -269,9 +270,23 @@ try:
     fixture = root / ".opencode/plugins/aaa-launch-cases/tui.ts"
     fixture.parent.mkdir(parents=True)
     fixture.write_bytes(Path(__file__).with_name("cases_fixture.ts").read_bytes())
-    first, first_env = launch_case("first-explicit", root, root / "one.json", root / "one.json", {})
+    first_directory = root / "explicit-first"
+    first, first_env = launch_case(
+        "first-explicit",
+        first_directory,
+        first_directory / "one.json",
+        first_directory / "one.json",
+        {},
+    )
     first_bytes = (first.path.read_bytes(), (first.runtime_directory / "owners.json").read_bytes())
-    launch_case("second-explicit", root, root / "two.json", root / "two.json", {})
+    second_directory = root / "explicit-second"
+    launch_case(
+        "second-explicit",
+        second_directory,
+        second_directory / "two.json",
+        second_directory / "two.json",
+        {},
+    )
     assert first_bytes == (
         first.path.read_bytes(),
         (first.runtime_directory / "owners.json").read_bytes(),
@@ -289,6 +304,7 @@ try:
         {"GIT_HARNESS_DIR": "state", "GIT_HARNESS_FILE": "record"},
     )
     assert len({row["session_id"] for row in report["cases"]}) == 4
+    assert len({Path(row["target"]).parent for row in report["cases"]}) == 4
     assert len({row["backend_pid"] for row in report["cases"]}) == 1
     assert not (root / DEFAULTS.session_dir / DEFAULTS.session_file).exists()
     resumed = cli(["run", "--target", str(first.path), "--print"], first_env, root)

@@ -10,6 +10,87 @@ from tests.native.opencode.readiness import wait_initial
 pytestmark = pytest.mark.unit
 
 
+def test_actual_four_case_layout_keeps_independent_history_and_exact_file_selection(tmp_path):
+    import ast
+    from pathlib import Path
+
+    from git_harness.defaults import DEFAULTS
+    from git_harness.history import HistoryStore
+    from git_harness.session import Target
+
+    source = Path(__file__).parents[1] / "native/opencode/cases_controller.py"
+    setup = next(node for node in ast.parse(source.read_text()).body if isinstance(node, ast.Try))
+    start = next(
+        i
+        for i, node in enumerate(setup.body)
+        if isinstance(node, ast.Assign) and ast.unparse(node.targets[0]) == "first_directory"
+    )
+    end = next(
+        i
+        for i, node in enumerate(setup.body)
+        if isinstance(node, ast.Assign) and ast.unparse(node.targets[0]) == "resumed"
+    )
+    calls, stores = [], []
+    report = {"cases": []}
+
+    def launch_case(label, cwd, argument, selected, names):
+        cwd.mkdir(parents=True)
+        target = Target(selected, cwd)
+        store = HistoryStore(target)
+        assert store.snapshot() is None
+        assert not selected.exists() and not target.runtime_directory.exists()
+        # Publish a real empty first store. A later case sharing its root would
+        # see it, even though its descriptor and owner runtime have other names.
+        store.enable()
+        selected.write_text(label)
+        target.runtime_directory.mkdir()
+        (target.runtime_directory / "owners.json").write_text(label + " owner")
+        calls.append((label, cwd, argument, selected, names))
+        stores.append(store)
+        report["cases"].append({"target": str(selected), "session_id": label, "backend_pid": 123})
+        return target, {}
+
+    namespace = dict(
+        root=tmp_path, launch_case=launch_case, DEFAULTS=DEFAULTS, report=report, Path=Path
+    )
+    exec(
+        compile(ast.Module(body=setup.body[start:end], type_ignores=[]), str(source), "exec"),
+        namespace,
+    )
+    assert calls == [
+        (
+            "first-explicit",
+            tmp_path / "explicit-first",
+            tmp_path / "explicit-first/one.json",
+            tmp_path / "explicit-first/one.json",
+            {},
+        ),
+        (
+            "second-explicit",
+            tmp_path / "explicit-second",
+            tmp_path / "explicit-second/two.json",
+            tmp_path / "explicit-second/two.json",
+            {},
+        ),
+        (
+            "default-directory",
+            tmp_path / "agents/default/1",
+            ".",
+            tmp_path / "agents/default/1" / DEFAULTS.session_dir / DEFAULTS.session_file,
+            {},
+        ),
+        (
+            "custom-directory",
+            tmp_path / "agents/custom/1",
+            ".",
+            tmp_path / "agents/custom/1/state/record",
+            {"GIT_HARNESS_DIR": "state", "GIT_HARNESS_FILE": "record"},
+        ),
+    ]
+    assert len({store.root for store in stores}) == 4
+    assert all(store.snapshot().events == () for store in stores)
+
+
 @pytest.fixture
 def case(tmp_path, monkeypatch):
     target = SimpleNamespace(path=tmp_path / "record", runtime_directory=tmp_path / "runtime")

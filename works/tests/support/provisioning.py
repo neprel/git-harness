@@ -10,6 +10,7 @@ native client during installation.
 import hashlib
 import json
 import subprocess
+import sys
 import tarfile
 import urllib.request
 from pathlib import Path
@@ -156,6 +157,7 @@ def install_client(
     home = destination / "home"
     home.mkdir()
     environment = {"HOME": str(home), "PATH": str(node / "bin") + ":/usr/bin:/bin"}
+    print(f"native provision: client={client} phase=resolve", file=sys.stderr, flush=True)
     version = json.loads(
         subprocess.run(
             npm_command(
@@ -190,6 +192,7 @@ def install_client(
             }
         )
     )
+    print(f"native provision: client={client} phase=lock", file=sys.stderr, flush=True)
     subprocess.run(
         npm_command(
             node,
@@ -222,6 +225,7 @@ def install_client(
             or not record.get("resolved", "").startswith("https://registry.npmjs.org/")
         ):
             raise ValueError("resolved native dependency lock lacks public-registry integrity")
+    print(f"native provision: client={client} phase=ci", file=sys.stderr, flush=True)
     subprocess.run(
         npm_command(
             node,
@@ -239,6 +243,7 @@ def install_client(
         check=True,
         capture_output=True,
     )
+    print(f"native provision: client={client} phase=verify", file=sys.stderr, flush=True)
     executable = client_executable(
         destination, client, platform, architecture=architecture
     ).resolve()

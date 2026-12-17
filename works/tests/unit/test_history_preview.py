@@ -1,6 +1,7 @@
 """Read-only storage simulation shares validation and retains no target artifacts."""
 
 import hashlib
+from dataclasses import replace
 
 import pytest
 
@@ -66,7 +67,8 @@ def test_disabled_preview_creates_nothing_and_matches_subsequent_real_checkpoint
     with store.writer(create=True) as writer:
         writer.checkpoint(A, (event(0),), cursor())
         actual = writer.checkpoint(A, (event(1),), cursor(count=2), validated_from=cursor())
-    assert actual == expected
+    assert expected.version == 1 and actual.version == 2
+    assert actual == replace(expected, version=2)
 
 
 def test_existing_preview_rotates_and_rejects_rollback_without_mutating_files(

@@ -345,6 +345,66 @@ def register(target, adapter, native):
     )
 
 
+@pytest.mark.parametrize("handoff", ["valid", "direct", "stale-child"])
+def test_portable_descriptor_enrollment_requires_current_owned_spawn(activation, tmp_path, handoff):
+    from git_harness.history import HistoryStore, NativeCursor, SourceIdentity
+
+    target, adapter, native = activation
+    incoming = native(sid="receiving")
+    previous = {
+        "agent_id": "remote-owner",
+        "harness": adapter.name,
+        adapter.name: {"session_id": "remote-source"},
+    }
+    session.atomic_json(target.path, previous)
+    source = HistoryStore(Target(tmp_path / "source/agent.json", tmp_path / "source"))
+    source.enable()
+    with source.writer() as writer:
+        writer.checkpoint(
+            SourceIdentity(adapter.name, "remote-source"),
+            (),
+            NativeCursor(adapter.name, "remote-source", "synthetic", 0, "a" * 64),
+        )
+    receiving = HistoryStore(target)
+    receiving.root.mkdir()
+    receiving.index_path.write_bytes(source.index_path.read_bytes())
+    target.runtime_directory.mkdir(mode=0o700)
+    service.private_runtime(target)
+    if handoff != "direct":
+        parent = psutil.Process()
+        child = asdict(incoming.owner.process)
+        if handoff == "stale-child":
+            child["created_at"] += 1
+        session.atomic_json(
+            target.runtime_directory / "launch.json",
+            {
+                "version": 1,
+                "boot": session.local_boot(),
+                "previous": session._digest(previous),
+                "harness": adapter.name,
+                "session_id": incoming.session_id,
+                "child": child,
+                "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
+            },
+        )
+
+    def forbidden(request):
+        pytest.fail("remote provenance must not trigger an old native probe")
+
+    adapter.probe = forbidden
+    if handoff == "valid":
+        data = register(target, adapter, incoming)
+        assert data[adapter.name]["session_id"] == incoming.session_id
+        assert (
+            service.verify(adapter, service.binding(target, data), service.Budget(1))
+            == ActivationState.CURRENT
+        )
+    else:
+        with pytest.raises(GitHarnessError):
+            register(target, adapter, incoming)
+        assert session.read_registration(target) == previous
+
+
 def spawn_intent(target, current):
     target.runtime_directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     parent = psutil.Process()

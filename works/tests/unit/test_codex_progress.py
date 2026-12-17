@@ -187,7 +187,7 @@ def test_hook_reader_accepts_exported_diagnostics_above_old_reader_ceiling(tmp_p
     ]
 
 
-def test_capsule_trace_configuration_uses_appserver_json_without_tui_log_dir(tmp_path):
+def test_capsule_trace_configuration_uses_appserver_json_without_tui_log_dir(tmp_path, workspace):
     import ast
     import tomllib
 
@@ -202,7 +202,14 @@ def test_capsule_trace_configuration_uses_appserver_json_without_tui_log_dir(tmp
     ]
     assert len(writes) == 1
     provider = type("Provider", (), {"url": "http://127.0.0.1:1234"})()
-    scope = {"config": config, "env": env, "Path": Path, "json": json, "provider": provider}
+    scope = {
+        "config": config,
+        "env": env,
+        "Path": Path,
+        "json": json,
+        "provider": provider,
+        "workspace": workspace,
+    }
     exec(
         compile(
             ast.fix_missing_locations(
@@ -214,6 +221,7 @@ def test_capsule_trace_configuration_uses_appserver_json_without_tui_log_dir(tmp
         scope,
     )
     configured = tomllib.loads(config.read_text())
+    assert configured["projects"] == {str(workspace.work.resolve()): {"trust_level": "trusted"}}
     assert "log_dir" not in configured
     assert configured["otel"] == {
         "exporter": "none",

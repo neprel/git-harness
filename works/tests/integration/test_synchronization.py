@@ -66,6 +66,195 @@ def sync(context, **options):
     return synchronize(store, adapters, environment, SyncRequest(1, **options))
 
 
+@pytest.mark.parametrize("selected", ["alpha", "beta"])
+@pytest.mark.parametrize("descriptor", [False, True])
+@pytest.mark.parametrize("failure", ["none", "known-candidate", "unknown"])
+def test_receiving_run_plan_imports_shared_copy_then_reuses_local_context(
+    context, tmp_path, selected, descriptor, failure
+):
+    from git_harness.harnesses.base import LaunchPlan
+    from git_harness.launch import prepare
+
+    original_store, _, _ = context
+    sync(context)
+    original = original_store.snapshot()
+    receiving_cwd = tmp_path / "receiving-work"
+    receiving_cwd.mkdir()
+    target = Target(receiving_cwd / "custom-state/record.json", receiving_cwd)
+    target.path.parent.mkdir()
+    if descriptor:
+        target.path.write_bytes(original_store.target.path.read_bytes())
+    store = HistoryStore(target)
+    store.root.mkdir()
+    for path in (
+        original_store.index_path,
+        *(original_store.root / s.name for s in original.segments),
+    ):
+        (store.root / path.name).write_bytes(path.read_bytes())
+    adapters = {
+        name: HistoryHarness(name, tmp_path / "receiving-native") for name in ("alpha", "beta")
+    }
+    environments = []
+    for adapter in adapters.values():
+        read = adapter.read_history
+
+        def local_read(request, read=read):
+            assert request.session.session_id != "A", "remote source must not be read"
+            return read(request)
+
+        adapter.read_history = local_read
+        adapter.launch = lambda request: LaunchPlan(
+            ("synthetic-native", "--resume", request.session_id),
+            request.launch_directory,
+            request.environment,
+        )
+    destination = adapters[selected]
+    write = destination.write_history
+
+    def capture(request):
+        environments.append(dict(request.environment))
+        return write(request)
+
+    destination.write_history = capture
+    environment = {"HOME": str(tmp_path / "receiving-home"), "FIXTURE_MODEL": "receiving-model"}
+    before = tree(tmp_path)
+    _, preview = prepare(
+        target,
+        store,
+        adapters,
+        environment,
+        selected,
+        1,
+        preview=True,
+        warning=lambda message: None,
+    )
+    assert preview.migration and preview.session_id is None
+    assert tree(tmp_path) == before and not environments
+    if failure != "none":
+        if failure == "known-candidate":
+            destination.fail_readback = True
+        else:
+            destination.write_error = OSError("synthetic unknown native outcome")
+        with pytest.raises(GitHarnessError):
+            prepare(
+                target,
+                store,
+                adapters,
+                environment,
+                selected,
+                1,
+                preview=False,
+                warning=lambda message: None,
+            )
+        receipt = store.import_path.read_bytes()
+        assert store.snapshot().events == original.events
+        if failure == "unknown":
+            with pytest.raises(HistoryConflict, match="outcome is unknown"):
+                prepare(
+                    target,
+                    store,
+                    adapters,
+                    environment,
+                    selected,
+                    1,
+                    preview=False,
+                    warning=lambda message: None,
+                )
+            assert store.import_path.read_bytes() == receipt
+            assert not destination.writes and len(environments) == 1
+            return
+        assert len(destination.writes) == 1
+        destination.fail_readback = False
+        destination.fail_reads.clear()
+    _, prepared = prepare(
+        target,
+        store,
+        adapters,
+        environment,
+        selected,
+        1,
+        preview=False,
+        warning=lambda message: None,
+    )
+    receiving_id = prepared.session_id
+    assert receiving_id and receiving_id != "A"
+    assert prepared.plan.cwd == receiving_cwd
+    assert prepared.plan.environment["FIXTURE_MODEL"] == "receiving-model"
+    assert environments == [environment]
+    assert store.snapshot().events == original.events
+    assert set(store.snapshot().sessions) == {SourceIdentity(selected, receiving_id).key}
+    _, repeated = prepare(
+        target,
+        store,
+        adapters,
+        environment,
+        selected,
+        1,
+        preview=False,
+        warning=lambda message: None,
+    )
+    assert repeated.session_id == receiving_id and len(destination.writes) == 1
+    assert store.snapshot().events == original.events
+    destination.active.add(receiving_id)
+    with pytest.raises(GitHarnessError) as active:
+        prepare(
+            target,
+            store,
+            adapters,
+            environment,
+            selected,
+            1,
+            preview=False,
+            warning=lambda message: None,
+        )
+    assert active.value.exit_code == 6 and len(destination.writes) == 1
+    destination.active.remove(receiving_id)
+    destination.append(receiving_id, message("receiving continuation"))
+    continued = synchronize(store, adapters, environment, SyncRequest(1, harness=selected))
+    assert continued.added_count == 1 and continued.target_session_id == receiving_id
+    assert store.snapshot().events[: len(original.events)] == original.events
+    assert store.snapshot().events[-1].provenance.session_id == receiving_id
+
+
+@pytest.mark.parametrize("operation", ["sync", "run-plan"])
+@pytest.mark.parametrize("activity", ["active", "unknown"])
+def test_common_materialization_refuses_older_retained_local_writer(context, operation, activity):
+    from git_harness.harnesses.base import Activity, ProbeResult
+    from git_harness.launch import prepare
+
+    store, adapters, environment = context
+    gamma = HistoryHarness("gamma", adapters["alpha"].root.parent)
+    adapters[gamma.name] = gamma
+    older = sync(context, harness=gamma.name)
+    adapters["alpha"].append("A", message("new source suffix", 2))
+    sync(context, harness="alpha")
+    reference = SourceIdentity(gamma.name, older.target_session_id)
+    assert store.snapshot().sessions[reference.key].boundary.event_count == 2
+    assert len(store.snapshot().events) == 3
+    if activity == "active":
+        gamma.active.add(older.target_session_id)
+    else:
+        gamma.probe = lambda request: ProbeResult(None, Activity.UNKNOWN, "local writer unknown")
+    before = store.index_path.read_bytes(), store.local_path.read_bytes()
+    with pytest.raises(GitHarnessError) as refused:
+        if operation == "sync":
+            sync(context, harness="beta")
+        else:
+            prepare(
+                store.target,
+                store,
+                adapters,
+                environment,
+                "beta",
+                1,
+                preview=False,
+                warning=lambda message: None,
+            )
+    assert refused.value.exit_code == (6 if activity == "active" else 5)
+    assert not adapters["beta"].writes and not store.import_path.exists()
+    assert before == (store.index_path.read_bytes(), store.local_path.read_bytes())
+
+
 @pytest.mark.parametrize("wrong", [None, "context", "relative-cwd", "projection", "active"])
 def test_saved_import_context_recovers_from_alias_without_repeating_write(
     context, monkeypatch, wrong

@@ -53,7 +53,9 @@ def store(workspace, fake_clock):
     return result
 
 
-@pytest.mark.parametrize("phase", ["after_journal", "before_data", "after_data", "after_index"])
+@pytest.mark.parametrize(
+    "phase", ["after_journal", "before_data", "after_data", "after_local", "after_index"]
+)
 def test_interrupted_publication_recovers_exactly_once(store, monkeypatch, phase):
     from git_harness import history
 
@@ -76,6 +78,7 @@ def test_interrupted_publication_recovers_exactly_once(store, monkeypatch, phase
         original_write(path, raw, **kwargs)
         if not crashed and (
             (phase == "after_index" and path == store.index_path)
+            or (phase == "after_local" and path == store.local_path)
             or (phase == "after_journal" and path == store.journal)
         ):
             crashed = True
@@ -99,6 +102,69 @@ def test_interrupted_publication_recovers_exactly_once(store, monkeypatch, phase
         assert store.index_path.read_bytes() == before
     assert not store.journal.exists()
     assert [value.content.text for value in store.snapshot().events] == ["record 0", "record 1"]
+
+
+@pytest.mark.parametrize("defect", ["version", "prefix", "boundary", "cursor"])
+def test_malformed_future_local_pair_never_publishes_canonical_data(store, monkeypatch, defect):
+    from git_harness import history
+
+    original = history._private_write
+
+    def crash(path, raw, **options):
+        original(path, raw, **options)
+        if path == store.journal:
+            raise OSError("synthetic crash after durable journal")
+
+    monkeypatch.setattr(history, "_private_write", crash)
+    with pytest.raises(OSError), store.writer() as writer:
+        writer.checkpoint(SOURCE, (event(1),), cursor(2), validated_from=cursor(1))
+    monkeypatch.setattr(history, "_private_write", original)
+    journal = json.loads(store.journal.read_bytes())
+    if defect == "version":
+        journal["local"]["version"] = True
+    elif defect == "prefix":
+        journal["local"]["canonical_sha256"] = "0" * 64
+    elif defect == "boundary":
+        journal["local"]["boundary"]["event_count"] = 999
+    else:
+        journal["local"]["sessions"][SOURCE.key]["cursor"]["record_count"] = 0
+    store.journal.write_text(json.dumps(journal))
+    before = {path: path.read_bytes() for path in store.root.rglob("*") if path.is_file()}
+    with pytest.raises(HistoryConflict), store.writer():
+        pytest.fail("malformed future local state became writable")
+    assert before == {path: path.read_bytes() for path in store.root.rglob("*") if path.is_file()}
+
+
+def test_legacy_journal_recovers_before_normal_metadata_conversion(store, monkeypatch):
+    from git_harness import history
+
+    legacy = json.loads(store.index_path.read_bytes())
+    legacy["version"] = 1
+    legacy["sessions"] = json.loads(store.local_path.read_bytes())["sessions"]
+    store.index_path.write_text(json.dumps(legacy))
+    store.local_path.unlink()
+    original = history._private_write
+
+    def crash(path, raw, **options):
+        original(path, raw, **options)
+        if path == store.journal:
+            raise OSError("synthetic crash after journal")
+
+    monkeypatch.setattr(history, "_private_write", crash)
+    with pytest.raises(OSError), store.writer() as writer:
+        writer.checkpoint(SOURCE, (event(1),), cursor(2), validated_from=cursor(1))
+    monkeypatch.setattr(history, "_private_write", original)
+    journal = json.loads(store.journal.read_bytes())
+    journal["version"] = journal["index"]["version"] = 1
+    journal["index"]["sessions"] = journal.pop("local")["sessions"]
+    journal.pop("base_local_sha256")
+    store.journal.write_text(json.dumps(journal))
+    with store.writer() as writer:
+        assert writer.snapshot.version == 1
+        assert [item.content.text for item in writer.snapshot.events] == ["record 0", "record 1"]
+        assert writer.snapshot.sessions[SOURCE.key].cursor == cursor(2)
+    assert store.snapshot().version == 2 and not store.journal.exists()
+    assert store.snapshot().sessions[SOURCE.key].cursor == cursor(2)
 
 
 def test_unknown_uncommitted_tail_is_preserved_as_conflict(store):

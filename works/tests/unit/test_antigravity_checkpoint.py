@@ -318,7 +318,7 @@ def test_fresh_idle_status_completes_original_pending_stop_and_incremental_prefi
     assert len(store.snapshot().events) == 4
 
 
-@pytest.mark.parametrize("change", ["disabled", "worker", "owner", "generation"])
+@pytest.mark.parametrize("change", ["disabled", "orphan", "worker", "owner", "generation"])
 def test_pending_stop_never_bypasses_original_guards(paired, monkeypatch, change):
     source, target, saved, payload, store = paired
     native_turns(source, 2)
@@ -338,14 +338,36 @@ def test_pending_stop_never_bypasses_original_guards(paired, monkeypatch, change
         sessions.atomic_json(target.path, value)
         with pytest.raises(HistoryConflict):
             checkpoint.after_status(publish(source), 1)
+    elif change == "orphan":
+        local_before = store.local_path.read_bytes()
+        pending_before = json.loads(path.read_bytes())["pending_stop"]
+        store.index_path.unlink()
+        monkeypatch.setattr(checkpoint, "synchronize", lambda *a: pytest.fail("guard bypass"))
+        with pytest.raises(HistoryConflict, match="local history state has no canonical history"):
+            checkpoint.after_status(publish(source), 1)
+        assert store.local_path.read_bytes() == local_before
+        assert json.loads(path.read_bytes())["pending_stop"] == pending_before
     else:
         if change == "disabled":
+            snapshot = store.snapshot()
+            assert snapshot.events == () and snapshot.sessions == snapshot.portable_sessions == {}
+            local = json.loads(store.local_path.read_bytes())
+            assert (
+                local["boundary"]
+                == {
+                    "canonical_revision": 0,
+                    "event_count": 0,
+                    "last_event_id": None,
+                }
+                and local["sessions"] == {}
+            )
             store.index_path.unlink()
+            store.local_path.unlink()
         else:
             monkeypatch.setattr(checkpoint, "read_workers", lambda *a: [{"status": "running"}])
         monkeypatch.setattr(checkpoint, "synchronize", lambda *a: pytest.fail("guard bypass"))
         assert checkpoint.after_status(publish(source), 1) is None
-    if change == "disabled":
+    if change in {"disabled", "orphan"}:
         assert not store.index_path.exists()
     else:
         assert store.index_path.read_bytes() == before

@@ -194,6 +194,25 @@ def exercise(
             else:
                 assert state["result"] == "passed" and len(state["phases"]) == 6
                 assert state["main"] == [1] * 6
+                handoff = state["git_handoff"]
+                assert handoff["source_commit"] == handoff["receiving_commit"]
+                assert all(
+                    handoff[key] is True
+                    for key in (
+                        "independent_roots",
+                        "source_archived_paths_absent",
+                        "shared_bytes_preserved",
+                        "receiving_runtime_absent",
+                        "origin_free_index",
+                        "receiving_new_sid",
+                        "receiving_prior_context_verified",
+                        "receiving_native_prefix_preserved",
+                        "receiving_new_turn_reexported",
+                        "receiving_provenance_verified",
+                        "canonical_prefix_preserved",
+                    )
+                )
+                report["git_handoff"] = handoff
                 assert state["initial_history_disabled"]
                 assert state["default_profile_selectors_unset"]
                 assert all(row["lifecycle_history_before_explicit_sync"] for row in state["phases"])

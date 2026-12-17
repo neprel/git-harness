@@ -33,6 +33,7 @@ from .session import (
     local_boot,
     mutation_lock,
     native_session,
+    portable_predecessor,
     process_alive,
     read_registration,
     registered_owner,
@@ -114,7 +115,8 @@ def guard(
         if native.enrollment is not None:
             referenced_sources.add((native.harness, native.session_id))
 
-    if data is not None:
+    snapshot = store.snapshot() if store is not None else None
+    if data is not None and not portable_predecessor(target, data, snapshot=snapshot):
         from .activation import predecessor_enrollment, supported
         from .session import _proofs
 
@@ -131,12 +133,11 @@ def guard(
     # Each retained activation can name a separate logical writer, even for one SID.
     for native in retained_native_sessions(target):
         verify(native)
-    snapshot = store.snapshot() if store is not None else None
     candidates = list(sources)
     from .history import SourceIdentity
 
     if snapshot is not None:
-        if snapshot.source is not None:
+        if snapshot.source is not None and snapshot.source.key in snapshot.sessions:
             candidates.append(snapshot.source)
         # Retained projections can still have active writers, even when they
         # are older than the authoritative source and not the selected harness.
@@ -146,6 +147,13 @@ def guard(
 
         candidates.append(SourceIdentity(*destination))
     for source in candidates:
+        if (
+            snapshot is not None
+            and snapshot.version == 2
+            and source.key in snapshot.portable_sessions
+            and source.key not in snapshot.sessions
+        ):
+            continue
         key = (source.harness, source.session_id)
         entry = snapshot.sessions.get(source.key) if snapshot is not None else None
         context = entry.history_context if entry else None

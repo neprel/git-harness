@@ -20,6 +20,15 @@ from tests.support.provisioning import (
 pytestmark = pytest.mark.unit
 
 
+class PhaseStream(io.StringIO):
+    def __init__(self):
+        super().__init__()
+        self.flushed = ""
+
+    def flush(self):
+        self.flushed = self.getvalue()
+
+
 def release_metadata(version, platform="linux"):
     name = "agy_cli_linux_arm64.tar.gz" if platform == "linux" else "agy_cli_mac_x64.tar.gz"
     return {
@@ -325,7 +334,7 @@ def test_native_install_resolves_latest_each_time_and_uses_fresh_integrity_lock(
         "escape",
     ],
 )
-def test_latest_install_failure_has_no_fallback(tmp_path, monkeypatch, defect):
+def test_latest_install_failure_has_no_fallback(tmp_path, monkeypatch, defect, capsys):
     import subprocess
 
     node, destination = tmp_path / "node", tmp_path / "native"
@@ -334,6 +343,16 @@ def test_latest_install_failure_has_no_fallback(tmp_path, monkeypatch, defect):
         install_client(node, destination, "codex")
     assert calls.count("view") == 1
     assert ("ci" in calls) == (defect in {"installed", "missing", "escape"})
+    phases = ["resolve"]
+    if defect not in {"offline", "resolution"}:
+        phases.append("lock")
+    if "ci" in calls:
+        phases += ["ci", "verify"]
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.splitlines() == [
+        f"native provision: client=codex phase={phase}" for phase in phases
+    ]
 
 
 @pytest.mark.parametrize("artifact", ["executable", "lock_file", "archive_file"])
@@ -406,7 +425,7 @@ def test_arm64_keeps_exact_locked_candidates_and_refuses_unknown_clients(tmp_pat
     + [("darwin", "x86_64", "all", "valid"), ("linux", "aarch64", "all", "valid")],
 )
 def test_pi_provision_records_only_verified_platform_addon(
-    monkeypatch, tmp_path, os_name, architecture, client, change
+    monkeypatch, tmp_path, os_name, architecture, client, change, capsys
 ):
     import sys
 
@@ -469,7 +488,9 @@ def test_pi_provision_records_only_verified_platform_addon(
         return real_sha(path)
 
     monkeypatch.chdir(provision.ROOT)
-    monkeypatch.setattr(provision, "sys", type("System", (), {"platform": os_name}))
+    monkeypatch.setattr(
+        provision, "sys", type("System", (), {"platform": os_name, "stderr": sys.stderr})
+    )
     monkeypatch.setattr(provision.platform, "machine", lambda: architecture)
     monkeypatch.setattr(provision, "download", download)
     monkeypatch.setattr(provision, "extract_node", extract)
@@ -491,6 +512,25 @@ def test_pi_provision_records_only_verified_platform_addon(
         assert not (destination / "manifest.json").exists()
     else:
         provision.main()
+        captured = capsys.readouterr()
+        assert json.loads(captured.out) == {
+            "manifest": str(destination / "manifest.json"),
+            "clients": [*provision.CLIENTS, "antigravity"] if client == "all" else [client],
+        }
+        expected_phases = [
+            "native provision: client=node phase=download",
+            "native provision: client=node phase=extract",
+            "native provision: client=node phase=complete",
+        ]
+        for name, _ in installs:
+            expected_phases += [
+                f"native provision: client={name} phase=platform",
+                f"native provision: client={name} phase=complete",
+            ]
+        if client == "all":
+            expected_phases.append("native provision: client=antigravity phase=complete")
+        expected_phases.append(f"native provision: client={client} phase=manifest")
+        assert captured.err.splitlines() == expected_phases
         manifest = json.loads((destination / "manifest.json").read_text())
         pin = manifest["clients"]["pi"]
         assert pin["architecture"] == architecture
@@ -522,6 +562,61 @@ def test_pi_provision_records_only_verified_platform_addon(
     assert checked == []
 
 
+@pytest.mark.parametrize("change", ["valid", "magic", "cpu"])
+def test_single_arm_claude_provision_requires_verified_elf(monkeypatch, tmp_path, change):
+    import sys
+
+    from scripts import provision_native as provision
+
+    destination = tmp_path / "new"
+    installs = []
+
+    def download(url, path, digest):
+        path.write_bytes(b"synthetic archive, never extracted or executed")
+
+    def extract(archive, target):
+        node = target / "fake-node"
+        (node / "bin").mkdir(parents=True)
+        (node / "bin/node").write_bytes(b"synthetic node, never executed")
+        return node
+
+    def install(node, target, name, **options):
+        installs.append((name, options))
+        entry = target / "bin" / name
+        entry.parent.mkdir(parents=True)
+        header = bytearray(64)
+        header[:6] = b"\x7fELF\x02\x01"
+        header[18:20] = (62 if change == "cpu" else 183).to_bytes(2, "little")
+        if change == "magic":
+            header[0] = 0
+        entry.write_bytes(header)
+        return {"version": "9.0.0", "executable": str(entry), "architecture": "aarch64"}
+
+    monkeypatch.chdir(provision.ROOT)
+    monkeypatch.setattr(
+        provision, "sys", type("System", (), {"platform": "linux", "stderr": sys.stderr})
+    )
+    monkeypatch.setattr(provision.platform, "machine", lambda: "aarch64")
+    monkeypatch.setattr(provision, "download", download)
+    monkeypatch.setattr(provision, "extract_node", extract)
+    monkeypatch.setattr(provision, "install_client", install)
+    monkeypatch.setattr(
+        sys, "argv", ["provision_native", "--destination", str(destination), "--client", "claude"]
+    )
+    if change == "valid":
+        provision.main()
+        manifest = json.loads((destination / "manifest.json").read_text())
+        assert set(manifest["clients"]) == {"claude"}
+        pin = manifest["clients"]["claude"]
+        assert pin["architecture"] == "aarch64"
+        assert pin["elf_machine"] == 183
+    else:
+        with pytest.raises(AssertionError):
+            provision.main()
+        assert not (destination / "manifest.json").exists()
+    assert installs == [("claude", {"architecture": "aarch64", "platform": "linux"})]
+
+
 @pytest.mark.parametrize("mode", ["job-environment", "build-secret"])
 def test_latest_metadata_uses_job_auth_only_for_official_api(monkeypatch, tmp_path, mode):
     import urllib.request
@@ -551,3 +646,183 @@ def test_latest_metadata_uses_job_auth_only_for_official_api(monkeypatch, tmp_pa
     monkeypatch.setattr(urllib.request, "urlopen", response)
     result = provision.latest_asset("linux", "aarch64")
     assert result[0] == "v99.0.0" and token not in json.dumps(result)
+
+
+@pytest.mark.parametrize("fail_at", [None, "view", "install", "ci"])
+def test_npm_phases_are_flushed_before_io_and_keep_original_failure(
+    tmp_path, monkeypatch, capsys, fail_at
+):
+    from types import SimpleNamespace
+
+    from tests.support import provisioning
+
+    node, destination = tmp_path / "private-node", tmp_path / "private-payload"
+    mock_npm(monkeypatch, node, destination, "codex", "9.0.0")
+    original = provisioning.subprocess.run
+    stream = PhaseStream()
+    monkeypatch.setattr(provisioning, "sys", SimpleNamespace(stderr=stream))
+    failure = provisioning.subprocess.CalledProcessError(
+        17, ["RAW_ARGUMENT_MUST_NOT_BE_LOGGED"], stderr="SECRET_NPM_STDERR"
+    )
+    commands = []
+    phases = {"view": "resolve", "install": "lock", "ci": "ci"}
+
+    def observed(argv, **kwargs):
+        command = argv[2]
+        commands.append(command)
+        assert stream.flushed.splitlines()[-1] == (
+            f"native provision: client=codex phase={phases[command]}"
+        )
+        if command == fail_at:
+            raise failure
+        return original(argv, **kwargs)
+
+    monkeypatch.setattr(provisioning.subprocess, "run", observed)
+    if fail_at is None:
+        assert install_client(node, destination, "codex")["version"] == "9.0.0"
+    else:
+        with pytest.raises(provisioning.subprocess.CalledProcessError) as caught:
+            install_client(node, destination, "codex")
+        assert caught.value is failure and caught.value.returncode == 17
+    expected = [phases[command] for command in commands]
+    if fail_at is None:
+        expected.append("verify")
+    assert stream.flushed.splitlines() == [
+        f"native provision: client=codex phase={phase}" for phase in expected
+    ]
+    assert stream.flushed == stream.getvalue()
+    assert str(tmp_path) not in stream.getvalue()
+    assert "SECRET" not in stream.getvalue() and "RAW_ARGUMENT" not in stream.getvalue()
+    assert capsys.readouterr().out == ""
+
+
+@pytest.mark.parametrize("fail_at", [None, "metadata", "download", "integrity"])
+def test_antigravity_phases_precede_io_without_authorization_or_payload(
+    tmp_path, monkeypatch, capsys, fail_at
+):
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import provision
+
+    archive = tmp_path / "private-archive.tgz"
+    with tarfile.open(archive, "w:gz") as output:
+        member = tarfile.TarInfo("antigravity")
+        member.size = 4
+        output.addfile(member, io.BytesIO(b"data"))
+    metadata = release_metadata("v9.0.0")
+    metadata["assets"][0]["digest"] = "sha256:" + sha256(archive)
+    stream = PhaseStream()
+    monkeypatch.setattr(provision, "sys", SimpleNamespace(stderr=stream))
+    monkeypatch.setenv("GITHUB_TOKEN", "DUMMY_AUTH_MUST_NOT_BE_LOGGED")
+    failure = OSError("PRIVATE_IO_PAYLOAD")
+    seen = []
+
+    @contextmanager
+    def response(request):
+        phase = "download" if isinstance(request, str) else "metadata"
+        seen.append(phase)
+        assert stream.flushed.splitlines()[-1] == (
+            f"native provision: client=antigravity phase={phase}"
+        )
+        if phase == "metadata":
+            assert request.get_header("Authorization") == "Bearer DUMMY_AUTH_MUST_NOT_BE_LOGGED"
+        if phase == fail_at:
+            raise failure
+        yield io.BytesIO(
+            b"checksum mismatch"
+            if phase == "download" and fail_at == "integrity"
+            else archive.read_bytes()
+            if phase == "download"
+            else json.dumps(metadata).encode()
+        )
+
+    real_open = provision.tarfile.open
+
+    def open_archive(*args, **kwargs):
+        seen.append("extract")
+        assert (
+            stream.flushed.splitlines()[-1] == "native provision: client=antigravity phase=extract"
+        )
+        return real_open(*args, **kwargs)
+
+    monkeypatch.setattr(provision.urllib.request, "urlopen", response)
+    monkeypatch.setattr(provision.tarfile, "open", open_archive)
+    if fail_at is None:
+        assert provision.provision(tmp_path / "native")["version"] == "9.0.0"
+    elif fail_at == "integrity":
+        with pytest.raises(ValueError, match="checksum mismatch"):
+            provision.provision(tmp_path / "native")
+        assert not (tmp_path / "native/antigravity").exists()
+    else:
+        with pytest.raises(OSError) as caught:
+            provision.provision(tmp_path / "native")
+        assert caught.value is failure
+    assert stream.flushed.splitlines() == [
+        f"native provision: client=antigravity phase={phase}" for phase in seen
+    ]
+    assert "DUMMY_AUTH" not in stream.getvalue() and "PRIVATE" not in stream.getvalue()
+    assert "https://" not in stream.getvalue() and str(tmp_path) not in stream.getvalue()
+    assert capsys.readouterr().out == ""
+
+
+@pytest.mark.parametrize("fail_at", [None, "download", "extract"])
+def test_node_only_cli_phases_preserve_json_and_abort_before_later_operations(
+    tmp_path, monkeypatch, capsys, fail_at
+):
+    import sys
+    from types import SimpleNamespace
+
+    from scripts import provision_native as provision
+
+    stream = PhaseStream()
+    destination = tmp_path / "private-node-only"
+    failure = OSError("PRIVATE_NODE_PAYLOAD")
+    seen = []
+
+    def download_node(url, path, digest):
+        seen.append("download")
+        assert stream.flushed.splitlines()[-1] == "native provision: client=node phase=download"
+        if fail_at == "download":
+            raise failure
+        path.write_bytes(b"synthetic archive; never executed")
+
+    def extract_node_archive(archive, target):
+        seen.append("extract")
+        assert stream.flushed.splitlines()[-1] == "native provision: client=node phase=extract"
+        if fail_at == "extract":
+            raise failure
+        node = target / "synthetic-node"
+        (node / "bin").mkdir(parents=True)
+        (node / "bin/node").write_bytes(b"synthetic Node; never executed")
+        return node
+
+    monkeypatch.chdir(provision.ROOT)
+    monkeypatch.setattr(provision, "sys", SimpleNamespace(platform="linux", stderr=stream))
+    monkeypatch.setattr(provision.platform, "machine", lambda: "aarch64")
+    monkeypatch.setattr(provision, "download", download_node)
+    monkeypatch.setattr(provision, "extract_node", extract_node_archive)
+    monkeypatch.setattr(
+        provision, "install_client", lambda *args, **kwargs: pytest.fail("node only")
+    )
+    monkeypatch.setattr(
+        sys, "argv", ["provision_native", "--destination", str(destination), "--node-only"]
+    )
+    if fail_at is None:
+        provision.main()
+        assert json.loads(capsys.readouterr().out) == {
+            "manifest": str(destination / "manifest.json"),
+            "clients": [],
+        }
+        assert json.loads((destination / "manifest.json").read_text())["clients"] == {}
+        expected = ["download", "extract", "complete", "manifest"]
+    else:
+        with pytest.raises(OSError) as caught:
+            provision.main()
+        assert caught.value is failure
+        assert not (destination / "manifest.json").exists()
+        assert capsys.readouterr().out == ""
+        expected = seen
+    assert stream.flushed.splitlines() == [
+        f"native provision: client=node phase={phase}" for phase in expected
+    ]
+    assert str(tmp_path) not in stream.getvalue() and "PRIVATE" not in stream.getvalue()

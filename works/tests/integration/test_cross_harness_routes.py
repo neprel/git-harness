@@ -182,6 +182,8 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
     register(
         target, NativeSession("fixture", "original", request.launch_directory, owner=owner), seed, 5
     )
+    child.terminate()
+    child.wait()
     store = HistoryStore(target)
     adapters = {**adapters, "fixture": seed}
     # Seed materialization is setup, not the tested cross-harness route.
@@ -199,8 +201,6 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
     observed = adapters[source].read_history(ReadHistoryRequest(native, 5))
     assert meaningful(observed.events) == meaningful(values, source)
     native = observed.session
-    child.terminate()
-    child.wait()
     register(target, replace(native, history_context=None), adapters[source], 5, adapters=adapters)
     before = store.snapshot()
     source_bytes = native.history_path.read_bytes() if native.history_path else dict(payloads)
@@ -358,7 +358,7 @@ def test_nested_histories_and_foreground_background_cleanup_are_independent(rout
         )
         seed.create(str(index), (value,))
         owner = RuntimeOwner("", identity, f"nested-instance-{index}")
-        register(target, NativeSession("fixture", str(index), cwd, owner=owner), seed, 5)
+        register(target, NativeSession("fixture", str(index), cwd), seed, 5)
         store = HistoryStore(target)
         result = synchronize(
             store, {**adapters, "fixture": seed}, environment, SyncRequest(5, harness=name)
@@ -368,6 +368,8 @@ def test_nested_histories_and_foreground_background_cleanup_are_independent(rout
         assert native.launch_directory == cwd and [event.content for event in readback.events] == [
             value.content
         ]
+        # Worker ownership starts after offline materialization, not during it.
+        register(target, NativeSession("fixture", str(index), cwd, owner=owner), seed, 5)
         states.append((target, store, environment, seed, result.target_session_id))
     first, second = states
     foreground, report = spawn_worker(processes, first[0], "--name", "nested-foreground")

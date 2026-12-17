@@ -710,7 +710,7 @@ def write_import(request):
     imported_endpoint = Path(row["argv"][3].removeprefix("unix://"))
     assert imported_endpoint.parent.parent == Path("/tmp").resolve()
     assert imported_endpoint.parent.name.startswith("gh-codex-import-")
-    assert row["exit"] == 0 and row["known_gone"]
+    assert row["exit"] in {0, -signal.SIGTERM} and row["known_gone"]
     assert provider_http_count() == before
     report["native_import_config_no_provider_HTTP"] = True
     return result

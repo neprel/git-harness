@@ -395,7 +395,7 @@ def read_pair(target):
     return data, entry
 
 
-def predecessor_enrollment(target, data, entry, *, require_verified_legacy=False):
+def predecessor_enrollment(target, data, entry, *, require_verified_legacy=False, session=None):
     """Retained identity can flag lost proof, never reconstruct current authority."""
     from .session import owner_from_entry
 
@@ -409,6 +409,14 @@ def predecessor_enrollment(target, data, entry, *, require_verified_legacy=False
     if require_verified_legacy:
         owner, alive = owner_from_entry(data, entry)
         if owner is None or alive is None:
+            from .session import _launch_handoff, portable_predecessor
+
+            if (
+                session is not None
+                and portable_predecessor(target, data)
+                and _launch_handoff(target, data, session)
+            ):
+                return None
             raise uncertain("predecessor ownership cannot be verified for activation enrollment")
     return None
 
@@ -694,7 +702,9 @@ def _abort(target, intent):
 def _old_guard(target, session, adapter, adapters, budget, previous, entry, agent_id=None):
     from .session import _prepare_registration, process_alive, registered_owner
 
-    old = predecessor_enrollment(target, previous, entry, require_verified_legacy=True)
+    old = predecessor_enrollment(
+        target, previous, entry, require_verified_legacy=True, session=session
+    )
     revoked = False
     if old is not None:
         if session.invocation.key == old.owner.key:
@@ -839,7 +849,9 @@ def register_locked(target, session, adapter, budget, *, adapters=None):
         if committed is None:
             raise conflict("activation enrollment was retired; new activation required")
         return committed, enrollment
-    existing = predecessor_enrollment(target, previous, entry, require_verified_legacy=True)
+    existing = predecessor_enrollment(
+        target, previous, entry, require_verified_legacy=True, session=session
+    )
     if existing is not None and existing.owner.key == invocation.key:
         if (
             existing.responder != invocation.responder

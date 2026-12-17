@@ -54,9 +54,11 @@ def main():
     destination.mkdir(mode=0o700)  # Refuse existing directories; preserve configuration.
     suffix, digest = NODE_ARCHIVES[native_platform]
     archive = destination / ("node-" + suffix)
+    print("native provision: client=node phase=download", file=sys.stderr, flush=True)
     download(
         f"https://nodejs.org/dist/v{NODE_VERSION}/node-v{NODE_VERSION}-{suffix}", archive, digest
     )
+    print("native provision: client=node phase=extract", file=sys.stderr, flush=True)
     node = extract_node(archive, destination)
     manifest = {
         "schema_version": 1,
@@ -70,6 +72,7 @@ def main():
         },
         "clients": {},
     }
+    print("native provision: client=node phase=complete", file=sys.stderr, flush=True)
     selected = tuple(CLIENTS) if args.client == "all" else ((args.client,) if args.client else ())
     for client in selected:
         record = install_client(
@@ -80,6 +83,7 @@ def main():
             platform=sys.platform,
         )
         manifest["clients"][client] = record
+        print(f"native provision: client={client} phase=platform", file=sys.stderr, flush=True)
         if sys.platform == "darwin" and (args.client == "all" or client == "pi"):
             record["architecture"] = "x86_64"
             if client != "pi":
@@ -104,7 +108,9 @@ def main():
                         "sha256": digest,
                         "mach_o_cpu": 0x01000007,
                     }
-        elif args.client == "all":
+        elif args.client == "all" or (
+            native_platform == ("linux", "aarch64") and client == "claude"
+        ):
             record["architecture"] = "aarch64"
             if client == "claude":
                 with Path(record["executable"]).open("rb") as stream:
@@ -129,13 +135,20 @@ def main():
                         "sha256": digest,
                         "elf_machine": 183,
                     }
+        print(f"native provision: client={client} phase=complete", file=sys.stderr, flush=True)
     if args.client == "all":
         from tests.native.antigravity.provision import provision
 
         manifest["clients"]["antigravity"] = provision(
             destination / "antigravity", platform=sys.platform, architecture=platform.machine()
         )
+        print("native provision: client=antigravity phase=complete", file=sys.stderr, flush=True)
     path = destination / "manifest.json"
+    print(
+        f"native provision: client={args.client or 'node'} phase=manifest",
+        file=sys.stderr,
+        flush=True,
+    )
     path.write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps({"manifest": str(path), "clients": list(manifest["clients"])}))
 
