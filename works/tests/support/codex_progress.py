@@ -46,6 +46,143 @@ STAGES = {
 FILES = {"capsule": "report.json", "controller": "controller.json"}
 
 
+def exported_close_details(path):
+    """Informative retained target diagnostics, never attributed to one launch."""
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(LIMIT + 1)
+    except OSError:
+        return {"status": "unavailable"}
+    if len(raw) > LIMIT:
+        return {"status": "oversize"}
+    result = {"status": "present"}
+    for key, marker in {
+        "owner_stop_warning": b"git-harness: Codex original-owner worker stop failed",
+        "final_sync_warning": b"git-harness: Codex final history sync failed",
+        "shutdown_uncertain_warning": b"git-harness: Codex shutdown is uncertain",
+    }.items():
+        result[key] = any(line.startswith(marker) for line in raw.splitlines())
+    shutdown = re.findall(
+        rb"^git-harness: Codex shutdown is uncertain "
+        rb"\(tui_stop=(True|False|None), backend_stop=(True|False|None), "
+        rb"final_sync=(True|False|None), backend_reaped=(True|False), "
+        rb"backend_returncode=(unknown|-?[0-9]{1,3})\)$",
+        raw,
+        re.M,
+    )
+    if shutdown:
+        tui, backend, final, reaped, code = shutdown[-1]
+        result["last_retained_shutdown"] = {
+            "tui_stop": {b"True": True, b"False": False, b"None": None}[tui],
+            "backend_stop": {b"True": True, b"False": False, b"None": None}[backend],
+            "final_sync": {b"True": True, b"False": False, b"None": None}[final],
+            "backend_reaped": reaped == b"True",
+            "backend_returncode": None if code == b"unknown" else int(code),
+        }
+    failures = re.findall(
+        rb"^git-harness: Codex final history sync failed "
+        rb"\(exception_class=(GitHarnessError|HistoryConflict|OSError|ValueError|RuntimeError|"
+        rb"FileNotFoundError|PermissionError|TimeoutError|FileExistsError|NotADirectoryError|"
+        rb"IsADirectoryError|unknown), exception_code=(unknown|[0-6]), "
+        rb"exception_file=(unknown|[A-Za-z_][A-Za-z_0-9]{0,76}\.py), "
+        rb"exception_function=([A-Za-z_][A-Za-z_0-9]{0,79}), "
+        rb"exception_line=(unknown|[1-9][0-9]{0,5}|1000000)\)$",
+        raw,
+        re.M,
+    )
+    if failures:
+        kind, code, filename, function, line = failures[-1]
+        result["last_retained_final_sync_failure"] = {
+            "class": kind.decode(),
+            "code": None if code == b"unknown" else int(code),
+            "file": filename.decode(),
+            "function": function.decode(),
+            "line": None if line == b"unknown" else int(line),
+        }
+    return closed_retained_diagnostics({"target_a": result})["target_a"]
+
+
+def closed_retained_diagnostics(value):
+    if type(value) is not dict:
+        return {}
+    result = {}
+    for label in ("target_a", "target_b", "target_c"):
+        record = value.get(label)
+        if (
+            type(record) is not dict
+            or type(record.get("status")) is not str
+            or record["status"] not in {"present", "unavailable", "oversize"}
+        ):
+            continue
+        clean = {"status": record["status"]}
+        if record["status"] == "present":
+            for key in ("owner_stop_warning", "final_sync_warning", "shutdown_uncertain_warning"):
+                if type(record.get(key)) is bool:
+                    clean[key] = record[key]
+            shutdown = record.get("last_retained_shutdown")
+            if (
+                type(shutdown) is dict
+                and set(shutdown)
+                == {
+                    "tui_stop",
+                    "backend_stop",
+                    "final_sync",
+                    "backend_reaped",
+                    "backend_returncode",
+                }
+                and all(
+                    v is None or type(v) is bool
+                    for k, v in shutdown.items()
+                    if k in {"tui_stop", "backend_stop", "final_sync"}
+                )
+                and type(shutdown["backend_reaped"]) is bool
+                and (
+                    shutdown["backend_returncode"] is None
+                    or type(shutdown["backend_returncode"]) is int
+                    and -255 <= shutdown["backend_returncode"] <= 255
+                )
+            ):
+                clean["last_retained_shutdown"] = dict(shutdown)
+            failure = record.get("last_retained_final_sync_failure")
+            if (
+                type(failure) is dict
+                and set(failure) == {"class", "code", "file", "function", "line"}
+                and type(failure["class"]) is str
+                and failure["class"]
+                in {
+                    "GitHarnessError",
+                    "HistoryConflict",
+                    "OSError",
+                    "ValueError",
+                    "RuntimeError",
+                    "FileNotFoundError",
+                    "PermissionError",
+                    "TimeoutError",
+                    "FileExistsError",
+                    "NotADirectoryError",
+                    "IsADirectoryError",
+                    "unknown",
+                }
+                and (
+                    failure["code"] is None
+                    or type(failure["code"]) is int
+                    and 0 <= failure["code"] <= 6
+                )
+                and type(failure["file"]) is str
+                and re.fullmatch(r"unknown|[A-Za-z_][A-Za-z_0-9]{0,76}\.py", failure["file"])
+                and type(failure["function"]) is str
+                and re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,79}", failure["function"])
+                and (
+                    failure["line"] is None
+                    or type(failure["line"]) is int
+                    and 0 < failure["line"] <= 1000000
+                )
+            ):
+                clean["last_retained_final_sync_failure"] = dict(failure)
+        result[label] = clean
+    return result
+
+
 def closed_controller_details(value):
     """Closed pre-cleanup facts, never controller completion or raw error text."""
     if type(value) is not dict:

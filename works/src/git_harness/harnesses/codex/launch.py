@@ -258,6 +258,59 @@ def _empty_final_sync(receipt, adapters, environment, budget):
         return True
 
 
+def _final_sync_failure(error):
+    """Closed facts from an already caught exception; never its message or locals."""
+    kind = type(error)
+    name = (
+        kind.__name__
+        if kind
+        in {
+            GitHarnessError,
+            HistoryConflict,
+            OSError,
+            ValueError,
+            RuntimeError,
+            FileNotFoundError,
+            PermissionError,
+            TimeoutError,
+            FileExistsError,
+            NotADirectoryError,
+            IsADirectoryError,
+        }
+        else "unknown"
+    )
+    code = error.exit_code if kind in {GitHarnessError, HistoryConflict} else None
+    code = int(code) if type(code) is ExitCode else "unknown"
+    location = ("unknown", "unknown", "unknown")
+    package = Path(__file__).parents[2]
+    trace = error.__traceback__
+    while trace is not None:
+        frame = trace.tb_frame.f_code
+        try:
+            relative = Path(frame.co_filename).relative_to(package)
+        except ValueError:
+            pass
+        else:
+            filename, function = relative.name, frame.co_name
+            if (
+                len(filename) <= 80
+                and filename.endswith(".py")
+                and filename[:-3].isascii()
+                and filename[:-3].isidentifier()
+                and len(function) <= 80
+                and function.isascii()
+                and function.isidentifier()
+                and 0 < trace.tb_lineno <= 1000000
+            ):
+                location = (filename, function, trace.tb_lineno)
+        trace = trace.tb_next
+    filename, function, line = location
+    return (
+        f"exception_class={name}, exception_code={code}, exception_file={filename}, "
+        f"exception_function={function}, exception_line={line}"
+    )
+
+
 def finalize(receipt, adapters, environment):
     """Only startup-captured authority; stop still runs after failed final sync."""
     succeeded = True
@@ -276,9 +329,12 @@ def finalize(receipt, adapters, environment):
                     require_owner=True,
                 ),
             )
-    except (GitHarnessError, OSError, ValueError, RuntimeError):
+    except (GitHarnessError, OSError, ValueError, RuntimeError) as error:
         succeeded = False
-        print("git-harness: Codex final history sync failed", file=sys.stderr)
+        print(
+            f"git-harness: Codex final history sync failed ({_final_sync_failure(error)})",
+            file=sys.stderr,
+        )
     finally:
         try:
             stop_workers(

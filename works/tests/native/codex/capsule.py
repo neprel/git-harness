@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import git_harness
-from tests.support.codex_progress import checkpoint
+from tests.support.codex_progress import checkpoint, exported_close_details
 from tests.support.native_isolation import (
     closed_codex_hook_commands,
     enable_loopback,
@@ -364,16 +364,26 @@ def exercise(request, monkeypatch, out, workspace_root):
             report["result"] = "failed"
         for exported in ("capsule-final", "after-cleanup"):
             rows, observed_file = [], False
+            retained_diagnostics = {}
             for relative in (
                 ".core-a.json.runtime/diagnostics.log",
                 "failed-sync/.core-b.json.runtime/diagnostics.log",
                 ".core-c.json.runtime/diagnostics.log",
             ):
+                label = {
+                    ".core-a.json.runtime/diagnostics.log": "target_a",
+                    "failed-sync/.core-b.json.runtime/diagnostics.log": "target_b",
+                    ".core-c.json.runtime/diagnostics.log": "target_c",
+                }[relative]
+                retained_diagnostics[label] = exported_close_details(
+                    out / exported / "core" / relative
+                )
                 outcomes = exporter["hook_command_outcomes"](out / exported / "core" / relative)
                 if outcomes is not None:
                     observed_file = True
                     rows.extend(outcomes)
             if observed_file:
+                report["retained_target_diagnostics_unattributed"] = retained_diagnostics
                 hook_commands = closed_codex_hook_commands(rows)
                 if hook_commands is not None:
                     report["hook_commands"] = hook_commands

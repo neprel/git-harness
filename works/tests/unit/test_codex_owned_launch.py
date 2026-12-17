@@ -446,6 +446,76 @@ def test_receipted_stop_runs_after_sync_failure_without_current_owner_lookup(
     assert calls[0][1].expected_owner == receipt.owner
 
 
+@pytest.mark.parametrize("kind", [ValueError, launch.HistoryConflict, GitHarnessError])
+def test_final_sync_failure_keeps_closed_origin_and_same_receipted_stop(
+    workspace, monkeypatch, capsys, kind
+):
+    target = Target(workspace.work / "selected.json", workspace.work)
+    receipt = launch.Receipt(target, SID, RuntimeOwner("original", identity(), "codex:" + SID))
+    calls = []
+    error = (
+        kind("SECRET_CODE", "SECRET_MESSAGE") if kind is GitHarnessError else kind("SECRET_MESSAGE")
+    )
+
+    def sync(*args):
+        calls.append("sync")
+        raise error
+
+    def stop(*args, **kwargs):
+        calls.append("stop")
+        assert kwargs["expected_owner"] == receipt.owner
+
+    monkeypatch.setattr(launch, "_empty_final_sync", lambda *args: False)
+    monkeypatch.setattr(launch, "synchronize", sync)
+    monkeypatch.setattr(launch, "stop_workers", stop)
+    assert launch.finalize(receipt, {}, workspace.environment) is False
+    warning = capsys.readouterr().err
+    assert calls == ["sync", "stop"]
+    assert warning.startswith(
+        "git-harness: Codex final history sync failed (exception_class=" + kind.__name__
+    )
+    assert "exception_file=launch.py, exception_function=finalize, exception_line=" in warning
+    assert "SECRET" not in warning and str(workspace.work) not in warning
+    assert "Traceback" not in warning and "sync(" not in warning
+    assert (
+        f"exception_code={int(error.exit_code) if kind is not ValueError else 'unknown'}" in warning
+    )
+
+
+def test_final_sync_diagnostic_rejects_unknown_exception_properties_and_external_frame():
+    class PrivateError(RuntimeError):
+        @property
+        def exit_code(self):
+            raise AssertionError("must not inspect arbitrary properties")
+
+    try:
+        raise PrivateError("SECRET /private/body")
+    except PrivateError as error:
+        assert launch._final_sync_failure(error) == (
+            "exception_class=unknown, exception_code=unknown, exception_file=unknown, "
+            "exception_function=unknown, exception_line=unknown"
+        )
+
+
+def test_final_sync_diagnostic_uses_deepest_package_frame_without_message_or_locals():
+    scope = {}
+    exec(
+        compile(
+            "def failure():\n private = 'SECRET'\n raise ValueError(private)\n",
+            str(Path(launch.__file__).parents[2] / "history.py"),
+            "exec",
+        ),
+        scope,
+    )
+    try:
+        scope["failure"]()
+    except ValueError as error:
+        assert launch._final_sync_failure(error) == (
+            "exception_class=ValueError, exception_code=unknown, exception_file=history.py, "
+            "exception_function=failure, exception_line=3"
+        )
+
+
 def test_changed_owner_finalizer_refuses_and_preserves_new_descriptor(workspace, monkeypatch):
     adapter = FakeHarness()
     adapter.name = "codex"

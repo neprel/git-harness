@@ -20,6 +20,54 @@ from tests.native.codex import capsule, protocol
 from tests.support.offline_provider import Handler, offline_provider
 
 
+def test_actual_capsule_projects_only_already_exported_target_diagnostics(tmp_path):
+    import runpy
+
+    from tests.support.codex_progress import exported_close_details
+    from tests.support.native_isolation import closed_codex_hook_commands
+
+    root = Path(__file__).parents[2]
+    tree = ast.parse((root / "tests/native/codex/capsule.py").read_text())
+    loop = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.For)
+        and isinstance(node.target, ast.Name)
+        and node.target.id == "exported"
+    )
+    path = tmp_path / "capsule-final/core/.core-a.json.runtime/diagnostics.log"
+    path.parent.mkdir(parents=True)
+    path.write_text("git-harness: Codex final history sync failed\nSECRET\n")
+    reads = []
+
+    def capture(path):
+        assert path.is_relative_to(tmp_path)
+        reads.append(path)
+        return exported_close_details(path)
+
+    report = {}
+    scope = {
+        "out": tmp_path,
+        "report": report,
+        "exported_close_details": capture,
+        "closed_codex_hook_commands": closed_codex_hook_commands,
+        "exporter": runpy.run_path(str(root / "tests/native/codex/exporter.py")),
+    }
+    exec(
+        compile(ast.Module(body=[loop], type_ignores=[]), "<actual existing final export>", "exec"),
+        scope,
+    )
+    assert len(reads) == 3 and all("capsule-final" in str(p) for p in reads)
+    assert (
+        report["retained_target_diagnostics_unattributed"]["target_a"]["final_sync_warning"] is True
+    )
+    assert report["retained_target_diagnostics_unattributed"]["target_b"] == {
+        "status": "unavailable"
+    }
+    assert report["hook_commands"] == []
+    assert "SECRET" not in json.dumps(report)
+
+
 def test_isolated_controller_imports_test_helper_without_changing_product_origin(tmp_path):
     import git_harness
 

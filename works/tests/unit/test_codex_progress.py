@@ -11,6 +11,93 @@ import pytest
 from tests.support import codex_progress as progress
 
 
+def test_exported_target_diagnostics_retains_only_closed_unattributed_facts(tmp_path):
+    path = tmp_path / "diagnostics.log"
+    path.write_bytes(
+        b"SECRET transcript /private/auth\n"
+        b"git-harness: Codex final history sync failed (exception_class=HistoryConflict, "
+        b"exception_code=6, exception_file=history.py, exception_function=check_pin, "
+        b"exception_line=77)\n"
+        b"git-harness: Codex shutdown is uncertain (tui_stop=True, backend_stop=False, "
+        b"final_sync=False, backend_reaped=True, backend_returncode=-9)\n"
+    )
+    result = progress.exported_close_details(path)
+    assert result == {
+        "status": "present",
+        "owner_stop_warning": False,
+        "final_sync_warning": True,
+        "shutdown_uncertain_warning": True,
+        "last_retained_shutdown": {
+            "tui_stop": True,
+            "backend_stop": False,
+            "final_sync": False,
+            "backend_reaped": True,
+            "backend_returncode": -9,
+        },
+        "last_retained_final_sync_failure": {
+            "class": "HistoryConflict",
+            "code": 6,
+            "file": "history.py",
+            "function": "check_pin",
+            "line": 77,
+        },
+    }
+    assert "SECRET" not in json.dumps(result) and "/private" not in json.dumps(result)
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        b"",
+        b"SECRET",
+        b"git-harness: Codex shutdown is uncertain (backend_returncode=SECRET)\n",
+        b"git-harness: Codex shutdown is uncertain (tui_stop=True, backend_stop=True, "
+        b"final_sync=True, backend_reaped=True, backend_returncode=-999)\n",
+    ],
+)
+def test_exported_diagnostics_never_invents_incomplete_or_out_of_range_shutdown(tmp_path, raw):
+    path = tmp_path / "diagnostics.log"
+    path.write_bytes(raw)
+    result = progress.exported_close_details(path)
+    assert result["status"] == "present"
+    assert "last_retained_shutdown" not in result
+    assert "SECRET" not in json.dumps(result)
+
+
+def test_exported_diagnostic_bounds_missing_and_oversize_are_unknown(tmp_path):
+    path = tmp_path / "diagnostics.log"
+    assert progress.exported_close_details(path) == {"status": "unavailable"}
+    path.write_bytes(b"x" * (progress.LIMIT + 1))
+    assert progress.exported_close_details(path) == {"status": "oversize"}
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        None,
+        [],
+        "SECRET",
+        {"target_a": {"status": []}},
+        {
+            "target_a": {
+                "status": "present",
+                "last_retained_final_sync_failure": {
+                    "class": [],
+                    "code": None,
+                    "file": "SECRET",
+                    "function": "SECRET",
+                    "line": None,
+                },
+            }
+        },
+    ],
+)
+def test_retained_diagnostic_projection_rejects_malformed_or_private_fields(value):
+    result = progress.closed_retained_diagnostics(value)
+    assert "SECRET" not in json.dumps(result)
+    assert all(set(v) == {"status"} for v in result.values())
+
+
 def hook_trace_line(event="SessionStart", outcome="completed", order=0, *, prefix=""):
     span = {
         "name": "codex.hooks.command",
@@ -269,6 +356,7 @@ def test_capsule_projects_existing_export_to_same_persisted_failure(tmp_path, ex
             "report": report,
             "out": tmp_path,
             "exporter": hook_exporter(),
+            "exported_close_details": progress.exported_close_details,
             "closed_codex_hook_commands": closed_codex_hook_commands,
         },
     )
@@ -317,6 +405,7 @@ def test_capsule_never_merges_snapshots_or_exceeds_total_row_bound(tmp_path, ove
             "report": report,
             "out": tmp_path,
             "exporter": hook_exporter(),
+            "exported_close_details": progress.exported_close_details,
             "closed_codex_hook_commands": closed_codex_hook_commands,
         },
     )

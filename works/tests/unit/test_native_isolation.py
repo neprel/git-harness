@@ -118,6 +118,52 @@ def test_failure_export_uses_only_actual_fixed_command_names(tmp_path, name):
     assert facts["observation"] == expected
 
 
+def test_codex_failure_persists_closed_actual_view_and_unattributed_target_facts(tmp_path):
+    output = tmp_path / "case" / "private"
+    output.mkdir(parents=True)
+    report = {
+        "result": "failed",
+        "controller": {
+            "result": "failed",
+            "views": [
+                {
+                    "name": "SECRET",
+                    "transcript": "SECRET",
+                    "exit": 5,
+                    "expected_close_exit": 0,
+                    "quit_echo_observed": True,
+                    "quit_enter_sent": True,
+                    "close_warnings": {"final_sync_warning": False, "private": "SECRET"},
+                }
+            ],
+        },
+        "retained_target_diagnostics_unattributed": {
+            "target_a": {"status": "present", "final_sync_warning": True, "raw": "SECRET"},
+            "SECRET": {"status": "present"},
+        },
+    }
+    facts = native_isolation.record_failure(output, "codex", report)
+    assert facts["controller_details"]["last_view"] == {
+        "exit": 5,
+        "exit_known": True,
+        "expected_exit": 0,
+        "quit_echo_observed": True,
+        "quit_enter_sent": True,
+        "warnings": {"final_sync_warning": False},
+    }
+    assert facts["retained_target_diagnostics_unattributed"] == {
+        "target_a": {"status": "present", "final_sync_warning": True}
+    }
+    persisted = (output.parent / "native-failure.json").read_text()
+    assert "SECRET" not in persisted and json.loads(persisted) == facts
+    other = native_isolation.record_failure(output, "other", report)
+    assert (
+        "controller_details" not in other
+        and "retained_target_diagnostics_unattributed" not in other
+    )
+    assert native_isolation.record_failure(output, "codex", {**report, "result": "passed"}) == {}
+
+
 def test_failure_export_keeps_only_source_locations_and_scalar_process_facts(tmp_path):
     output = tmp_path / "case" / "private"
     output.mkdir(parents=True)

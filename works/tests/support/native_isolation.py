@@ -194,6 +194,16 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
     }:
         facts["observation"]["failed_command"] = observation["failed_command"]
     if case == "codex":
+        from tests.support.codex_progress import closed_retained_diagnostics, controller_details
+
+        details = controller_details(state)
+        if details:
+            facts["controller_details"] = details
+        retained = closed_retained_diagnostics(
+            report.get("retained_target_diagnostics_unattributed")
+        )
+        if retained:
+            facts["retained_target_diagnostics_unattributed"] = retained
         hook_error = closed_codex_hook_error(state.get("hook_error"))
         if hook_error is not None:
             facts["hook_error"] = hook_error
