@@ -9,10 +9,12 @@ native client during installation.
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tarfile
 import urllib.request
+from contextlib import suppress
 from pathlib import Path
 
 NODE_VERSION = "22.19.0"
@@ -143,6 +145,58 @@ def client_executable(
     return root / "node_modules" / relative
 
 
+def _npm_error_code(stderr):
+    """Closed npm codes only; captured output never becomes diagnostic text."""
+    if type(stderr) not in {bytes, str} or len(stderr) > 65536:
+        return "unknown"
+    raw = stderr.encode("utf-8", errors="replace") if type(stderr) is str else stderr
+    if len(raw) > 65536:
+        return "unknown"
+    raw = re.sub(rb"\x1b\[[0-9;]*m", b"", raw)
+    codes = re.findall(rb"^npm (?:error|ERR!) code ([A-Z][A-Z0-9_]{1,31})\r?$", raw, re.M)
+    if len(codes) != 1 or codes[0] not in {
+        b"E401",
+        b"E403",
+        b"E404",
+        b"ETARGET",
+        b"ERESOLVE",
+        b"EINTEGRITY",
+        b"EBADENGINE",
+        b"EBADPLATFORM",
+        b"ENOTFOUND",
+        b"ECONNRESET",
+        b"ETIMEDOUT",
+        b"EAI_AGAIN",
+        b"ENOSPC",
+        b"EACCES",
+        b"ENOENT",
+        b"ENOVERSIONS",
+        b"EUNSUPPORTEDPROTOCOL",
+        b"EJSONPARSE",
+    }:
+        return "unknown"
+    return codes[0].decode("ascii")
+
+
+def _npm_run(client, phase, *args, **kwargs):
+    try:
+        return subprocess.run(*args, **kwargs)
+    except subprocess.CalledProcessError as error:
+        code = _npm_error_code(error.stderr)
+        status = error.returncode
+        if type(status) is not int or not -255 <= status <= 255:
+            status = "unknown"
+        # Diagnostic output cannot replace the original acquisition failure.
+        with suppress(Exception):
+            print(
+                f"native provision: client={client} phase={phase} failed "
+                f"returncode={status} npm_code={code}",
+                file=sys.stderr,
+                flush=True,
+            )
+        raise
+
+
 def install_client(
     node: Path,
     destination: Path,
@@ -159,7 +213,9 @@ def install_client(
     environment = {"HOME": str(home), "PATH": str(node / "bin") + ":/usr/bin:/bin"}
     print(f"native provision: client={client} phase=resolve", file=sys.stderr, flush=True)
     version = json.loads(
-        subprocess.run(
+        _npm_run(
+            client,
+            "resolve",
             npm_command(
                 node,
                 [
@@ -193,7 +249,9 @@ def install_client(
         )
     )
     print(f"native provision: client={client} phase=lock", file=sys.stderr, flush=True)
-    subprocess.run(
+    _npm_run(
+        client,
+        "lock",
         npm_command(
             node,
             [
@@ -226,7 +284,9 @@ def install_client(
         ):
             raise ValueError("resolved native dependency lock lacks public-registry integrity")
     print(f"native provision: client={client} phase=ci", file=sys.stderr, flush=True)
-    subprocess.run(
+    _npm_run(
+        client,
+        "ci",
         npm_command(
             node,
             [

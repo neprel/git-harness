@@ -495,11 +495,9 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
 
 
 @pytest.mark.parametrize(
-    "condition", ["success", "missing-tap", "lookup-fails", "lookup-output-fails", "install-fails"]
+    "condition", ["success", "install-fails", "install-output-fails", "closed-stderr"]
 )
-def test_mac_preparation_reuses_existing_brew_tap_with_only_command_scoped_settings(
-    tmp_path, condition
-):
+def test_mac_preparation_preserves_ordinary_brew_and_actual_failure(tmp_path, condition):
     workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
     script = next(
         step["run"]
@@ -508,10 +506,6 @@ def test_mac_preparation_reuses_existing_brew_tap_with_only_command_scoped_setti
     )
     binary = tmp_path / "tools"
     binary.mkdir()
-    tap = tmp_path / "existing core with spaces"
-    tap.mkdir()
-    if condition != "missing-tap":
-        (tap / ".git").mkdir()
     log = tmp_path / "calls.jsonl"
     fake = (
         f"#!{sys.executable}\n"
@@ -521,26 +515,22 @@ def test_mac_preparation_reuses_existing_brew_tap_with_only_command_scoped_setti
         "with open(os.environ['COMMAND_LOG'],'a') as f:\n"
         " f.write(json.dumps([name,sys.argv[1:],settings])+'\\n')\n"
         "if name=='brew':\n"
-        " if sys.argv[1:]==['--repository','homebrew/core']:\n"
-        "  if os.environ['CONDITION']=='lookup-output-fails':\n"
-        "   print(os.environ['EXISTING_TAP']); sys.exit(23)\n"
-        "  if os.environ['CONDITION']=='lookup-fails': sys.exit(23)\n"
-        "  print(os.environ['EXISTING_TAP'])\n"
-        " elif sys.argv[1:]==['install','tmux']:\n"
-        "  if os.environ['CONDITION']=='install-fails': sys.exit(17)\n"
-        " else: sys.exit(99)\n"
+        " if sys.argv[1:]!=['install','tmux']: sys.exit(99)\n"
+        " if os.environ['CONDITION']=='install-output-fails': print('controlled build progress')\n"
+        " if os.environ['CONDITION']!='success': sys.exit(17)\n"
     )
     for name in ("brew", "uv", "sudo"):
         path = binary / name
         path.write_text(fake)
         path.chmod(0o755)
+    if condition == "closed-stderr":
+        script = "exec 2>&-\n" + script
     result = subprocess.run(
         ["/bin/bash", "-e", "-o", "pipefail", "-c", script],
         cwd=tmp_path,
         env={
             "PATH": str(binary),
             "COMMAND_LOG": str(log),
-            "EXISTING_TAP": str(tap),
             "CONDITION": condition,
             "GITHUB_ACTIONS": "true",
             "RUNNER_OS": "macOS",
@@ -550,26 +540,23 @@ def test_mac_preparation_reuses_existing_brew_tap_with_only_command_scoped_setti
         text=True,
     )
     calls = [json.loads(line) for line in log.read_text().splitlines()]
-    assert calls[0] == ["brew", ["--repository", "homebrew/core"], {}]
-    if condition in {"missing-tap", "lookup-fails", "lookup-output-fails"}:
-        assert result.returncode != 0 and len(calls) == 1
-        if condition != "missing-tap":
-            assert result.returncode == 23
+    assert calls[0] == ["brew", ["install", "tmux"], {}]
+    diagnostic = result.stdout + result.stderr
+    assert str(tmp_path) not in diagnostic
+    if condition != "closed-stderr":
+        assert "native renderer: phase=install" in diagnostic
+    if condition == "success":
+        assert result.returncode == 0, result.stderr
+        assert "native renderer: phase=complete" in diagnostic
+        assert [row[0] for row in calls[1:]] == ["uv"] * 5 + ["sudo"]
+        assert all(row[2] == {} for row in calls)
+        provision = next(row[1] for row in calls if "scripts/provision_native.py" in row[1])
+        assert provision[-2:] == ["--client", "all"]
     else:
-        assert calls[1] == [
-            "brew",
-            ["install", "tmux"],
-            {"HOMEBREW_NO_INSTALL_FROM_API": "1", "HOMEBREW_NO_AUTO_UPDATE": "1"},
-        ]
-        if condition == "install-fails":
-            assert result.returncode == 17 and len(calls) == 2
-        else:
-            assert result.returncode == 0, result.stderr
-            assert [row[0] for row in calls[2:]] == ["uv"] * 5 + ["sudo"]
-            assert all(row[2] == {} for row in calls[2:])
-            provision = next(row[1] for row in calls if "scripts/provision_native.py" in row[1])
-            assert provision[-2:] == ["--client", "all"]
-    assert not (tmp_path / "homebrew").exists()  # No checkout/bootstrap fallback.
+        assert result.returncode == 17 and len(calls) == 1
+        assert "phase=complete" not in diagnostic
+        if condition != "closed-stderr":
+            assert "phase=install failed returncode=17" in diagnostic
 
 
 @pytest.mark.parametrize("failed_client", [None, "claude"])

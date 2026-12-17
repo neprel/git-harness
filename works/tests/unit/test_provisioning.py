@@ -350,9 +350,12 @@ def test_latest_install_failure_has_no_fallback(tmp_path, monkeypatch, defect, c
         phases += ["ci", "verify"]
     captured = capsys.readouterr()
     assert captured.out == ""
-    assert captured.err.splitlines() == [
-        f"native provision: client=codex phase={phase}" for phase in phases
-    ]
+    lines = [f"native provision: client=codex phase={phase}" for phase in phases]
+    if defect == "offline":
+        lines.append(
+            "native provision: client=codex phase=resolve failed returncode=1 npm_code=unknown"
+        )
+    assert captured.err.splitlines() == lines
 
 
 @pytest.mark.parametrize("artifact", ["executable", "lock_file", "archive_file"])
@@ -687,13 +690,82 @@ def test_npm_phases_are_flushed_before_io_and_keep_original_failure(
     expected = [phases[command] for command in commands]
     if fail_at is None:
         expected.append("verify")
-    assert stream.flushed.splitlines() == [
-        f"native provision: client=codex phase={phase}" for phase in expected
-    ]
+    expected_lines = [f"native provision: client=codex phase={phase}" for phase in expected]
+    if fail_at is not None:
+        expected_lines.append(
+            f"native provision: client=codex phase={phases[fail_at]} failed "
+            "returncode=17 npm_code=unknown"
+        )
+    assert stream.flushed.splitlines() == expected_lines
     assert stream.flushed == stream.getvalue()
     assert str(tmp_path) not in stream.getvalue()
     assert "SECRET" not in stream.getvalue() and "RAW_ARGUMENT" not in stream.getvalue()
     assert capsys.readouterr().out == ""
+
+
+@pytest.mark.parametrize(
+    "stderr,code",
+    [
+        (b"npm error code ETARGET\nSECRET_RAW_URL\n", "ETARGET"),
+        ("npm ERR! code E404\nSECRET_AUTH_ARG\n", "E404"),
+        (b"\x1b[31mnpm error code ERESOLVE\x1b[0m\n", "ERESOLVE"),
+        (b"npm error code SECRET_TOKEN\n", "unknown"),
+        (b"npm error code ETARGET\nnpm error code E404\n", "unknown"),
+        (b"npm error code ETARGET\n" + b"SECRET" * 11000, "unknown"),
+        (b"SECRET npm error code E404\n", "unknown"),
+        (None, "unknown"),
+        ({"SECRET": "ETARGET"}, "unknown"),
+    ],
+)
+def test_npm_failure_retains_only_closed_code_and_original_exception(
+    monkeypatch, capsys, stderr, code
+):
+    from types import SimpleNamespace
+
+    from tests.support import provisioning
+
+    argv = ["PRIVATE_NODE_PATH", "RAW_SECRET_ARGUMENT"]
+    failure = provisioning.subprocess.CalledProcessError(17, argv, stderr=stderr)
+    calls = []
+
+    def run(*args, **kwargs):
+        calls.append((args, kwargs))
+        raise failure
+
+    stream = PhaseStream()
+    monkeypatch.setattr(provisioning, "sys", SimpleNamespace(stderr=stream))
+    monkeypatch.setattr(provisioning.subprocess, "run", run)
+    with pytest.raises(provisioning.subprocess.CalledProcessError) as caught:
+        provisioning._npm_run("pi", "lock", argv, check=True, capture_output=True)
+    assert caught.value is failure and caught.value.stderr is stderr
+    assert calls == [((argv,), {"check": True, "capture_output": True})]
+    assert (
+        stream.flushed
+        == stream.getvalue()
+        == (f"native provision: client=pi phase=lock failed returncode=17 npm_code={code}\n")
+    )
+    assert "SECRET" not in stream.getvalue() and "PRIVATE" not in stream.getvalue()
+    assert capsys.readouterr().out == ""
+
+
+def test_npm_failure_diagnostic_io_never_replaces_primary(monkeypatch):
+    from types import SimpleNamespace
+
+    from tests.support import provisioning
+
+    failure = provisioning.subprocess.CalledProcessError(1, [], stderr=b"npm error code E404\n")
+
+    def run(*args, **kwargs):
+        raise failure
+
+    def write(*args):
+        raise OSError("closed diagnostic stream")
+
+    monkeypatch.setattr(provisioning, "sys", SimpleNamespace(stderr=SimpleNamespace(write=write)))
+    monkeypatch.setattr(provisioning.subprocess, "run", run)
+    with pytest.raises(provisioning.subprocess.CalledProcessError) as caught:
+        provisioning._npm_run("pi", "lock", [])
+    assert caught.value is failure
 
 
 @pytest.mark.parametrize("fail_at", [None, "metadata", "download", "integrity"])
