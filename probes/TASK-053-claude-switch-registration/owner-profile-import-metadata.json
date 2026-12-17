@@ -1,0 +1,50 @@
+{
+  "profile": {
+    "captured_home": "/Users/neprel/.claude",
+    "default_home_same": true,
+    "client_version": null,
+    "default_global_config_exists": true,
+    "redirected_global_config_exists": true
+  },
+  "transcript_metadata": {
+    "relative_path_hash": "2237e0a7d36a369673d59250a198883efc355166ec2520898a25349955c220a0",
+    "exists": true,
+    "bytes": 11767,
+    "sidecar_exists": true,
+    "sealed_offset": 10432,
+    "extended": true,
+    "sealed_prefix_matches": true,
+    "suffix_record_types_closed": [
+      "other",
+      "other",
+      "other",
+      "other",
+      "other",
+      "other",
+      "other",
+      "other"
+    ]
+  },
+  "matching_published_records": [],
+  "sidecar_fields": [
+    "byte_offset",
+    "prefix_sha256",
+    "projection",
+    "record_count",
+    "relative_path",
+    "session_id",
+    "version"
+  ],
+  "sidecar_scalar_types": {
+    "byte_offset": "int",
+    "prefix_sha256": "str",
+    "projection": "dict",
+    "record_count": "int",
+    "relative_path": "str",
+    "session_id": "str",
+    "version": "int"
+  },
+  "sidecar_byte_offset": 10432,
+  "sidecar_has_sealed_prefix": true,
+  "published_file_count": 0
+}

@@ -1,0 +1,23 @@
+{
+  "initial_target_hashes_after": [
+    {
+      "path": "agents/supervisor/1/.harness/agent.json",
+      "unchanged": true
+    },
+    {
+      "path": "agents/supervisor/1/.harness/.agent.json.runtime/owners.json",
+      "unchanged": true
+    },
+    {
+      "path": "agents/supervisor/1/.harness/history/index.json",
+      "unchanged": true
+    },
+    {
+      "path": "agents/supervisor/1/.harness/.agent.json.runtime/diagnostics.log",
+      "unchanged": true
+    }
+  ],
+  "all_initial_target_files_unchanged": true,
+  "no_Native_account_contents_read": true,
+  "no_Native_execution": true
+}

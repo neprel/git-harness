@@ -1,0 +1,24 @@
+{
+  "ordinary_xml": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "923",
+    "time": "22.297",
+    "timestamp": "2026-12-17T10:23:43.048632+03:00",
+    "hostname": "NLaptop15.local"
+  },
+  "new_lifecycle_cases": {
+    "cases": 2,
+    "exit": 0,
+    "log": "../lifecycle.log",
+    "deselected": 42
+  },
+  "style": "../style.json",
+  "preserved_original16_profile7_startup7_and_audit_packets": true,
+  "accepted_four_path_hashes_preserved": true,
+  "root_LICENSE_preserved": true,
+  "Git_index_empty": true,
+  "scope": "ordinary source readiness only; no installed wheel/Native/CI/release"
+}

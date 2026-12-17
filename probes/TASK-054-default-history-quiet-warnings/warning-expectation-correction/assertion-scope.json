@@ -1,0 +1,62 @@
+[
+  {
+    "path": "works/tests/unit/test_antigravity_compaction.py",
+    "function": "test_native_summary_projects_in_order_without_flattening_other_checkpoint_context",
+    "only_assertions_changed": true
+  },
+  {
+    "path": "works/tests/unit/test_antigravity_images.py",
+    "function": "test_existing_image_structural_metadata_warns_without_value_output",
+    "only_assertions_changed": true
+  },
+  {
+    "path": "works/tests/unit/test_antigravity_terminal.py",
+    "function": "test_optional_native_status_metadata_warns_but_cannot_supply_missing_send_model",
+    "only_assertions_changed": true
+  },
+  {
+    "path": "works/tests/unit/test_antigravity_tools.py",
+    "function": "test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata",
+    "only_assertions_changed": true
+  },
+  {
+    "path": "works/tests/unit/test_antigravity_tools.py",
+    "function": "test_existing_tool_structural_metadata_warns_without_traversing_arguments",
+    "only_assertions_changed": true
+  },
+  {
+    "path": "works/tests/unit/test_antigravity_tools.py",
+    "function": "test_existing_tool_metadata_envelope_warns_without_changing_call_identity",
+    "only_assertions_changed": true
+  },
+  {
+    "path": "works/tests/unit/test_claude_configuration.py",
+    "function": "test_native_hook_additional_fields_warn_without_acquiring_callback_authority",
+    "only_assertions_changed": true
+  },
+  {
+    "path": "works/tests/unit/test_codex_api.py",
+    "function": "test_native_duplicate_id_and_release_observations_can_be_absent",
+    "only_assertions_changed": true
+  },
+  {
+    "path": "works/tests/unit/test_codex_api.py",
+    "function": "test_extra_native_queue_receipt_field_warns_without_changing_admission",
+    "only_assertions_changed": true
+  },
+  {
+    "path": "works/tests/unit/test_codex_registration.py",
+    "function": "test_supported_hook_forms_survive_optional_evolution_without_borrowing_authority",
+    "only_assertions_changed": true
+  },
+  {
+    "path": "works/tests/unit/test_opencode_api.py",
+    "function": "test_native_extra_envelope_fields_warn_but_missing_data_is_an_error",
+    "only_assertions_changed": true
+  },
+  {
+    "path": "works/tests/unit/test_opencode_api.py",
+    "function": "test_queue_receipt_timestamp_is_optional_but_admission_identity_is_not",
+    "only_assertions_changed": true
+  }
+]

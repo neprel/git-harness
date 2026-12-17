@@ -1,0 +1,181 @@
+diff --git a/works/src/git_harness/harnesses/claude/supervisor.py b/works/src/git_harness/harnesses/claude/supervisor.py
+index 2c628edc..5784419d 100644
+--- a/works/src/git_harness/harnesses/claude/supervisor.py
++++ b/works/src/git_harness/harnesses/claude/supervisor.py
+@@ -131,13 +131,15 @@ def supervise(
+     child = subprocess.Popen(arguments, cwd=cwd, env=environment, close_fds=True)
+     receipt = None
+     warned = failed = False
++    failure = ""
+     try:
+         identity = owner = None
+         try:
+             process = _process(child.pid)
+             identity = ProcessIdentity(process.pid, process.create_time())
+             owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
+-        except psutil.Error:
++        except psutil.Error as error:
++            failure = f": {type(error).__name__}"
+             failed = True
+         while True:
+             code = child.poll()
+@@ -194,16 +196,25 @@ def supervise(
+                         receipt = Receipt(
+                             target, sid, replace(owner, agent_id=committed.descriptor["agent_id"])
+                         )
+-                    except metadata.MetadataUnknown:
+-                        pass
+-                    except (OSError, ValueError, GitHarnessError, OwnedUnknown):
++                    except metadata.MetadataUnknown as error:
++                        failure = f": {error}"
++                    except (OSError, ValueError, GitHarnessError, OwnedUnknown) as error:
++                        if isinstance(error, GitHarnessError):
++                            failure = f": {error.code}: {error}"
++                        elif isinstance(error, OwnedUnknown):
++                            failure = f": {error}"
++                        else:
++                            failure = f": {type(error).__name__}"
+                         failed = True
+                 if (
+                     receipt is None
+                     and not warned
+                     and (failed or time.monotonic() >= budget.deadline)
+                 ):
+-                    print("git-harness: Claude owned startup did not confirm init", file=sys.stderr)
++                    print(
++                        f"git-harness: Claude owned startup did not confirm init{failure}",
++                        file=sys.stderr,
++                    )
+                     warned = True
+                 child.wait(timeout=0.05)
+             except subprocess.TimeoutExpired:
+@@ -219,7 +230,9 @@ def supervise(
+             except KeyboardInterrupt:
+                 continue
+         if receipt is None and not warned:
+-            print("git-harness: Claude owned startup did not confirm init", file=sys.stderr)
++            print(
++                f"git-harness: Claude owned startup did not confirm init{failure}", file=sys.stderr
++            )
+         clean = finalize(receipt, adapters, environment) if receipt is not None else False
+     code = child.returncode
+     code = code if code >= 0 else 128 - code
+diff --git a/works/tests/unit/test_claude_supervisor.py b/works/tests/unit/test_claude_supervisor.py
+index b06ab972..e610ef6d 100644
+--- a/works/tests/unit/test_claude_supervisor.py
++++ b/works/tests/unit/test_claude_supervisor.py
+@@ -208,7 +208,7 @@ def test_native_failure_status_is_preserved(owned, code, expected):
+     assert run(owned) == expected
+ 
+ 
+-def test_registration_failure_never_adopts_newest_label(owned, monkeypatch):
++def test_registration_failure_never_adopts_newest_label(owned, monkeypatch, capsys):
+     def fail(*args, **kwargs):
+         owned.calls.append(("register-failed",))
+         raise GitHarnessError("fixture", "registration conflict")
+@@ -216,6 +216,40 @@ def test_registration_failure_never_adopts_newest_label(owned, monkeypatch):
+     monkeypatch.setattr(supervisor, "register", fail)
+     assert run(owned) == 1
+     assert [call[0] for call in owned.calls] == ["spawn", "register-failed"]
++    assert capsys.readouterr().err == (
++        "git-harness: Claude owned startup did not confirm init: fixture: registration conflict\n"
++    )
++
++
++@pytest.mark.parametrize("error_type", [OSError, ValueError])
++def test_unexpected_startup_error_reports_only_class(owned, monkeypatch, capsys, error_type):
++    def fail(*args):
++        raise error_type("private native payload") from RuntimeError("private cause")
++
++    monkeypatch.setattr(supervisor.metadata, "observe", fail)
++    owned.child.native_code = 7
++    assert run(owned) == 7
++    assert [call[0] for call in owned.calls] == ["spawn"]
++    assert capsys.readouterr().err == (
++        f"git-harness: Claude owned startup did not confirm init: {error_type.__name__}\n"
++    )
++
++
++def test_retryable_metadata_can_recover_without_warning(owned, monkeypatch, capsys):
++    observe = supervisor.metadata.observe
++    attempts = []
++
++    def retry(*args):
++        attempts.append(True)
++        if len(attempts) == 1:
++            raise MetadataUnknown("not ready")
++        return observe(*args)
++
++    monkeypatch.setattr(supervisor.metadata, "observe", retry)
++    assert run(owned) == 0
++    assert len(attempts) == 2
++    assert [call[0] for call in owned.calls] == ["spawn", "register", "sync", "stop"]
++    assert capsys.readouterr().err == ""
+ 
+ 
+ def test_missing_metadata_never_registers_or_finalizes(owned, monkeypatch, capsys):
+@@ -228,24 +262,31 @@ def test_missing_metadata_never_registers_or_finalizes(owned, monkeypatch, capsy
+     assert "did not confirm init" in capsys.readouterr().err
+ 
+ 
+-def test_short_lived_child_keeps_its_native_exit(owned, monkeypatch):
++def test_short_lived_child_keeps_its_native_exit(owned, monkeypatch, capsys):
+     owned.child.steps = 0
+     owned.child.native_code = 7
+ 
+     def process(pid=None):
+         if pid is not None:
+-            raise psutil.NoSuchProcess(pid)
++            raise psutil.NoSuchProcess(pid, msg="private process detail")
+         return SimpleNamespace(pid=41, create_time=lambda: 100)
+ 
+     monkeypatch.setattr(supervisor, "_process", process)
+     assert run(owned) == 7
+     assert [call[0] for call in owned.calls] == ["spawn"]
++    assert capsys.readouterr().err == (
++        "git-harness: Claude owned startup did not confirm init: NoSuchProcess\n"
++    )
+ 
+ 
+-def test_wrong_child_parent_cannot_register(owned):
++def test_wrong_child_parent_cannot_register(owned, capsys):
+     owned.process.ppid = lambda: 999
+     assert run(owned) == 1
+     assert [call[0] for call in owned.calls] == ["spawn"]
++    assert capsys.readouterr().err == (
++        "git-harness: Claude owned startup did not confirm init: "
++        "Claude child association is unverified\n"
++    )
+ 
+ 
+ def test_unavailable_executable_and_platform_refuse_before_spawn(owned, monkeypatch):
+@@ -310,19 +351,25 @@ def test_foreign_child_uid_cannot_register(owned):
+ 
+ def test_init_budget_expiry_does_not_end_the_native_child_early(owned, monkeypatch, capsys):
+     clock = [0]
++    attempts = []
+     original_wait = owned.child.wait
+     monkeypatch.setattr(supervisor.time, "monotonic", lambda: clock[0])
+ 
+     def missing(*args):
+-        raise MetadataUnknown("not ready")
++        attempts.append(True)
++        raise MetadataUnknown(f"not ready {len(attempts)}")
+ 
+     def wait(timeout=None):
+-        clock[0] += 20
++        clock[0] += 6
+         return original_wait(timeout)
+ 
+     monkeypatch.setattr(supervisor.metadata, "observe", missing)
+     monkeypatch.setattr(owned.child, "wait", wait)
++    owned.child.steps = 4
+     assert run(owned) == 1
+-    assert clock[0] == 40 and owned.child.returncode == 0
++    assert clock[0] == 24 and owned.child.returncode == 0
++    assert len(attempts) == 3
+     assert [call[0] for call in owned.calls] == ["spawn"]
+-    assert capsys.readouterr().err.count("did not confirm init") == 1
++    assert capsys.readouterr().err == (
++        "git-harness: Claude owned startup did not confirm init: not ready 3\n"
++    )

@@ -1,0 +1,5 @@
+   Building git-harness @ file:///Users/neprel/W/Dev/N/git-harness/works
+      Built git-harness @ file:///Users/neprel/W/Dev/N/git-harness/works
+Uninstalled 1 package in 1ms
+Installed 1 package in 1ms
+{"artifacts": ["git_harness-1.0.5-py3-none-any.whl", "git_harness-1.0.5.tar.gz"], "checks": 29, "result": "passed"}

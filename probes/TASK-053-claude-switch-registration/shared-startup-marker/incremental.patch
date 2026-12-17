@@ -1,0 +1,156 @@
+--- a/works/tests/native/claude/controller.py
++++ b/works/tests/native/claude/controller.py
+@@ -56,6 +56,7 @@
+ )
+ 
+ DEFAULT_TIMEOUT = duration(DEFAULTS.timeout)
++DIAGNOSTIC_LIMIT = 2 * 1024 * 1024
+ 
+ _spec = importlib.util.spec_from_file_location(
+     "task012_probe_observer", Path(__file__).with_name("owned_probe_observer.py")
+@@ -298,6 +299,21 @@
+     assert int(status) <= 255 and fields[1] == "1", "malformed final pane status"
+     assert status == "0", "native/helper/Core did not exit cleanly"
+     return True
++
++
++def owned_startup_failed(target):
++    """Observe only the existing permanent helper marker, never expose its reason."""
++    path = target.runtime_directory / "diagnostics.log"
++    with suppress(OSError):
++        flags = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
++        with os.fdopen(os.open(path, flags), "rb") as stream:
++            status = os.fstat(stream.fileno())
++            if stat.S_ISREG(status.st_mode):
++                stream.seek(max(0, status.st_size - DIAGNOSTIC_LIMIT))
++                return b"git-harness: Claude owned startup did not confirm init" in stream.read(
++                    DIAGNOSTIC_LIMIT
++                )
++    return False
+ 
+ 
+ class Scenario:
+@@ -856,6 +872,9 @@
+                 time.sleep(0.15)
+                 continue
+             if startup and self.startup_pending():
++                if owned_startup_failed(self.target):
++                    self.state["owned_startup_failure"] = "claude"
++                    raise RuntimeError("Claude owning helper permanently refused init")
+                 time.sleep(0.15)
+                 continue
+             native, state = self.view()
+--- a/works/tests/native/cycle_controller.py
++++ b/works/tests/native/cycle_controller.py
+@@ -49,13 +49,11 @@
+ from tests.native.antigravity.oracle import input_equals
+ from tests.native.antigravity.protocol import SELECTOR as GEMINI_SELECTOR
+ from tests.native.claude.channel_controller import View as ClaudeView
+-from tests.native.claude.controller import _with_pty_pump
++from tests.native.claude.controller import DIAGNOSTIC_LIMIT, _with_pty_pump, owned_startup_failed
+ from tests.native.cycle_observation import empty_input_facts
+ from tests.native.cycle_profiles import prepare, seed_source
+ from tests.native.cycle_protocol import ORDER, REPLIES, USERS
+ from tests.native.cycle_provider import provider
+-
+-DIAGNOSTIC_LIMIT = 2 * 1024 * 1024
+ 
+ 
+ def export_diagnostics(case, out, *, cleanup_complete=True):
+@@ -395,22 +393,14 @@
+             if value:
+                 return value
+             phases = self.report.get("phases", [])
+-            if name == "claude" and phases and phases[-1]["stage"] == "starting":
+-                startup_failed = False
+-                path = self.target.runtime_directory / "diagnostics.log"
+-                with suppress(OSError):
+-                    flags = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
+-                    with os.fdopen(os.open(path, flags), "rb") as stream:
+-                        status = os.fstat(stream.fileno())
+-                        if stat.S_ISREG(status.st_mode):
+-                            stream.seek(max(0, status.st_size - DIAGNOSTIC_LIMIT))
+-                            startup_failed = (
+-                                b"git-harness: Claude owned startup did not confirm init"
+-                                in stream.read(DIAGNOSTIC_LIMIT)
+-                            )
+-                if startup_failed:
+-                    self.report["owned_startup_failure"] = "claude"
+-                    raise AssertionError("Claude owning helper permanently refused init")
++            if (
++                name == "claude"
++                and phases
++                and phases[-1]["stage"] == "starting"
++                and owned_startup_failed(self.target)
++            ):
++                self.report["owned_startup_failure"] = "claude"
++                raise AssertionError("Claude owning helper permanently refused init")
+             if self.view.status is not None:
+                 self.report["premature_foreground_exit"] = self.view.status
+                 self.report["premature_output_sha256"] = hashlib.sha256(
+--- a/works/tests/unit/test_claude_channel_native_proof.py
++++ b/works/tests/unit/test_claude_channel_native_proof.py
+@@ -90,7 +90,9 @@
+ 
+ 
+ @pytest.mark.parametrize("before_handoff", [False, True])
+-def test_optional_mcp_decline_survives_late_or_repeated_startup_frames(monkeypatch, before_handoff):
++def test_optional_mcp_decline_survives_late_or_repeated_startup_frames(
++    monkeypatch, before_handoff, tmp_path
++):
+     from types import MethodType, SimpleNamespace
+ 
+     from tests.native.claude import controller as ordinary
+@@ -123,7 +125,9 @@
+     case = SimpleNamespace(
+         deadline=60,
+         launch_started=0,
+-        target=SimpleNamespace(launch_directory=Path("/generated")),
++        target=SimpleNamespace(
++            launch_directory=Path("/generated"), runtime_directory=tmp_path / "runtime"
++        ),
+         state={},
+         screen=screen,
+         keys=lambda *a: actions.append(a),
+--- a/works/tests/unit/test_claude_native_gate.py
++++ b/works/tests/unit/test_claude_native_gate.py
+@@ -185,3 +185,39 @@
+     assert ("CLAUDE_CONFIG_DIR" in __import__("os").environ) is custom
+     assert scenario.client is None and scenario.socket is None
+     assert not (workspace.root / "output").exists()
++
++
++@pytest.mark.parametrize("kind", ["owned", "imported"])
++@pytest.mark.parametrize("startup,pending", [(True, True), (True, False), (False, True)])
++def test_existing_startup_wait_reuses_permanent_failure_only_before_registration(
++    tmp_path, monkeypatch, kind, startup, pending
++):
++    from git_harness.session import Target
++    from tests.native.claude import controller, import_controller
++
++    target = Target(tmp_path / "owned.json", tmp_path)
++    target.runtime_directory.mkdir()
++    (target.runtime_directory / "diagnostics.log").write_bytes(
++        b"git-harness: Claude owned startup did not confirm init: private reason\n"
++    )
++    cls = controller.Scenario if kind == "owned" else import_controller.ImportedScenario
++    case = cls.__new__(cls)
++    case.target, case.state, case.phase = target, {}, kind
++    case.remaining = lambda _: None
++    case.screen = lambda: {"text": "live TUI", "fields": ["1", "0", "", "2", "9", "120", "40"]}
++    case.startup_pending = lambda: pending
++    native = SimpleNamespace(
++        owner=SimpleNamespace(process=SimpleNamespace(pid=1)),
++        session_id="controlled",
++        launch_directory=tmp_path,
++    )
++    case.view = lambda: (native, SimpleNamespace(available=True, safe_terminal=True))
++    monkeypatch.setattr(controller.time, "sleep", lambda _: pytest.fail("unnecessary startup wait"))
++    if startup and pending:
++        with pytest.raises(RuntimeError, match="owning helper permanently refused init") as error:
++            case.wait_empty(startup=startup)
++        assert "private reason" not in str(error.value)
++        assert case.state["owned_startup_failure"] == "claude"
++    else:
++        assert case.wait_empty(startup=startup) is native
++        assert "owned_startup_failure" not in case.state

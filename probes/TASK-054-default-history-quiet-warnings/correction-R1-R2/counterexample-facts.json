@@ -1,0 +1,15 @@
+[
+  {
+    "case": "no-index cross-harness preview",
+    "preview_migration": true,
+    "actual_migration": false,
+    "preview_readonly": true,
+    "actual_revision": 1,
+    "materialized_sessions": 1
+  },
+  {
+    "case": "second fresh decision",
+    "refused": true,
+    "code": "invalid_launch"
+  }
+]

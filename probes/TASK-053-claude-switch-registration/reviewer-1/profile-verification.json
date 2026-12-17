@@ -1,0 +1,28 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "BOUNDED PROFILE CORRECTION READY; NO OPEN FINDINGS",
+  "canonical440": "d06532b9a992a2b3328666c255ffa4f15dac28ce0f5770a5ef231e3510577c31",
+  "metadata_HEAD": "3399d8310ea1a730562bfcc90062ef6676fc72c6",
+  "correction_paths": [
+    "works/src/git_harness/harnesses/claude/launch.py",
+    "works/tests/unit/test_claude_launch.py"
+  ],
+  "other438_unchanged": true,
+  "worker_ordinary_passed": 73,
+  "reviewer_focused_passed": 12,
+  "reviewer_deselected": 3,
+  "reviewer_command": "uv run --locked --offline --no-sync pytest tests/unit/test_claude_launch.py --no-cov -q -k [six explicit profile/new/different/missing-origin functions] --junitxml=../probes/TASK-053-claude-switch-registration/reviewer-1/profile-focused.xml",
+  "original16_and_correction7_hashes_preserved": true,
+  "prior_dist_files_preserved": 74,
+  "LICENSE_preserved": true,
+  "index_empty": true,
+  "Native_executions": 0,
+  "owner_reads_or_mutations": false,
+  "limits": [
+    "Profile preservation for future eligible calls only; original first-init cause remains unknown",
+    "Already-extended unregistered import still UNKNOWN and not repaired; no guard weakening",
+    "No all-five genuine-default/custom Native cycle/registration/message/exit/resume proof yet",
+    "Existing1.0.4 packages preserved historical bytes, not packages for modified runtime",
+    "TASK053 remains WORK; not whole-task acceptance"
+  ]
+}

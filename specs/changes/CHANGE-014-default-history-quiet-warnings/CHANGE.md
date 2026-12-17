@@ -1,7 +1,8 @@
 ---
 id: CHANGE-014
 title: Enable managed-run history by default and keep warning output quiet
-status: draft
+status: approved
+approved_revision: 3399d8310ea1a730562bfcc90062ef6676fc72c6
 base_revision: 576514f63160d3f0350cc4003dfa31dc41764a08
 ---
 
@@ -80,3 +81,8 @@ Scope and contract reconciliation:
 Feasibility inspection: existing HistoryStore.writer(create=True), preview, synchronized guarded operations, first-source checkpoint and lifecycle finalization provide reusable boundaries; existing command warning callbacks and interactive diagnostic capture allow quiet ordinary output without creating read-only logs or a logger. Current launch.prepare passes enable=False and rejects missing-source/no-revision and fresh_session with enabled history; Codex _fresh_session currently rejects any existing snapshot. Implementation must reconcile these affected existing guards together with the newly enabled empty-store rule, preserving exact source/owner/provenance checks; merely flipping enable=True is insufficient. This is an identified implementation touchpoint, not an unresolved product decision or permission to loosen guards. No technical infeasibility was established by inspection; executable verification belongs to subsequent approved work. Existing FEATURE-011 R5/R7-R8 and FEATURE-005 R6 retain affected ordinary/installed/native acceptance requirements without a new framework or gratuitous matrix.
 
 Base/current check: all six recorded base hashes match both Git576514f63160d3f0350cc4003dfa31dc41764a08 and current approved files; added scenario absent at base/current. No concurrent active change affecting these files was found. No diagram is needed for these default/output rules; Gherkin supplies observable examples. Root LICENSE unchanged. No tests, Native, installation, owner configuration, source edits or new artifacts were performed. Reviewer changed only this Review section; seven draft files and current contracts remain unchanged.
+
+
+## Owner final approval
+
+Owner approved the exact independently reviewed draft on2026-12-17 after the manager linked CHANGE014 and explicitly requested implementation approval. Approved content is recorded at3399d8310ea1a730562bfcc90062ef6676fc72c6. This authorizes the stated default/output implementation and related existing-home verification; it does not authorize new scope, owner-state repair, native consent bypass or publication. Current specification application still waits for required task closure and integrated acceptance.

@@ -1,0 +1,87 @@
+--- a/works/tests/native/cycle_controller.py
++++ b/works/tests/native/cycle_controller.py
+@@ -394,6 +394,23 @@
+             value = predicate(frame)
+             if value:
+                 return value
++            phases = self.report.get("phases", [])
++            if name == "claude" and phases and phases[-1]["stage"] == "starting":
++                startup_failed = False
++                path = self.target.runtime_directory / "diagnostics.log"
++                with suppress(OSError):
++                    flags = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
++                    with os.fdopen(os.open(path, flags), "rb") as stream:
++                        status = os.fstat(stream.fileno())
++                        if stat.S_ISREG(status.st_mode):
++                            stream.seek(max(0, status.st_size - DIAGNOSTIC_LIMIT))
++                            startup_failed = (
++                                b"git-harness: Claude owned startup did not confirm init"
++                                in stream.read(DIAGNOSTIC_LIMIT)
++                            )
++                if startup_failed:
++                    self.report["owned_startup_failure"] = "claude"
++                    raise AssertionError("Claude owning helper permanently refused init")
+             if self.view.status is not None:
+                 self.report["premature_foreground_exit"] = self.view.status
+                 self.report["premature_output_sha256"] = hashlib.sha256(
+--- a/works/tests/unit/test_cycle_controller.py
++++ b/works/tests/unit/test_cycle_controller.py
+@@ -12,6 +12,58 @@
+ from git_harness.harnesses.base import ConfigureResult
+ from tests.native.cycle_controller import Cycle, claude_consent
+ from tests.native.cycle_profiles import prepare
++
++
++@pytest.mark.parametrize("large_prefix", [False, True])
++def test_registration_wait_observes_permanent_claude_failure_with_live_tui(tmp_path, large_prefix):
++    from git_harness.session import Target
++    from tests.native.cycle_controller import DIAGNOSTIC_LIMIT
++
++    target = Target(tmp_path / "cycle.json", tmp_path)
++    target.runtime_directory.mkdir()
++    prefix = b"earlier controlled diagnostics\n"
++    if large_prefix:
++        prefix += b"x\n" * (DIAGNOSTIC_LIMIT // 2)
++    (target.runtime_directory / "diagnostics.log").write_bytes(
++        prefix + b"git-harness: Claude owned startup did not confirm init: private reason\n"
++    )
++    case = object.__new__(Cycle)
++    case.target, case.report = target, {"phases": [{"stage": "starting"}]}
++    case.server = SimpleNamespace(rejections=[])
++    case.view = SimpleNamespace(status=None, output=b"live TUI")
++    case.frame = lambda *args: "live TUI"
++    with pytest.raises(AssertionError, match="owning helper permanently refused init") as error:
++        case.wait("claude", [], {}, lambda frame: None)
++    assert case.view.status is None and "private reason" not in str(error.value)
++    assert case.report["owned_startup_failure"] == "claude"
++
++
++@pytest.mark.parametrize(
++    "name,stage,content",
++    [
++        ("claude", "starting", None),
++        ("claude", "starting", b"warning: optional field\n"),
++        ("claude", "registered", b"git-harness: Claude owned startup did not confirm init\n"),
++        ("pi", "starting", b"git-harness: Claude owned startup did not confirm init\n"),
++    ],
++)
++def test_registration_wait_does_not_promote_other_diagnostics_to_failure(
++    tmp_path, name, stage, content
++):
++    from git_harness.session import Target
++
++    target = Target(tmp_path / "cycle.json", tmp_path)
++    if content is not None:
++        target.runtime_directory.mkdir()
++        (target.runtime_directory / "diagnostics.log").write_bytes(content)
++    case = object.__new__(Cycle)
++    case.target, case.report = target, {"phases": [{"stage": stage}]}
++    case.server = SimpleNamespace(rejections=[])
++    case.view = SimpleNamespace(status=None, output=b"live TUI")
++    case.frame = lambda *args: "live TUI"
++    observations = iter((None, "verified registration"))
++    assert case.wait(name, [], {}, lambda frame: next(observations)) == "verified registration"
++    assert "owned_startup_failure" not in case.report
+ 
+ 
+ @pytest.mark.parametrize("result", ["passed", "failed"])

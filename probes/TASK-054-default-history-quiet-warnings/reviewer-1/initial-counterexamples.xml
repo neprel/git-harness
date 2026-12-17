@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.120" timestamp="2026-12-17T10:32:42.150958+03:00" hostname="NLaptop15.local"><testcase classname="probes.TASK-054-default-history-quiet-warnings.reviewer-1.counterexamples" name="test_preview_describes_automatic_transfer_without_enabling" time="0.021" /><testcase classname="probes.TASK-054-default-history-quiet-warnings.reviewer-1.counterexamples" name="test_final_fresh_plan_cannot_discard_newly_checkpointed_source" time="0.012"><failure message="Failed: Core accepted fresh launch after synchronization established known conversation">workspace = &lt;tests.support.workspace.Workspace object at 0x10508ce10&gt;
+
+    def test_final_fresh_plan_cannot_discard_newly_checkpointed_source(workspace):
+     target,a,b=setup(workspace);store=HistoryStore(target);calls=[]
+     def changing(req):
+      calls.append(True)
+      return LaunchPlan(('controlled-native-plan',),req.launch_directory,req.environment,fresh_session=len(calls)&gt;1)
+     a.launch=changing
+     try:
+      _,prepared=launch.prepare(target,store,{'alpha':a}, {},None,2,preview=False,warning=lambda _:None)
+     except GitHarnessError as error:
+      FACTS.append({'case':'second fresh decision','refused':True,'code':error.code});return
+     snapshot=store.snapshot()
+     FACTS.append({'case':'second fresh decision','refused':False,'launch_calls':len(calls),'fresh_plan':prepared.plan.fresh_session,'returned_session':prepared.session_id,'canonical_events':len(snapshot.events),'known_source':snapshot.source is not None})
+&gt;    pytest.fail('Core accepted fresh launch after synchronization established known conversation')
+E    Failed: Core accepted fresh launch after synchronization established known conversation
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-054-default-history-quiet-warnings/reviewer-1/counterexamples.py:41: Failed</failure></testcase></testsuite></testsuites>

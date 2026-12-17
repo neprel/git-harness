@@ -1,0 +1,86 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "EXACT FINAL SOURCE READINESS PASS; NO OPEN FINDINGS IN FOCUSED DELTA",
+  "canonical440": "a8b1803affcdbd28b784d27bd9d213304bc6fb9a0a8dbefdbf152acfe57ee31a",
+  "exact_four_fixture_paths": [
+    "works/tests/native/claude/controller.py",
+    "works/tests/native/cycle_controller.py",
+    "works/tests/unit/test_claude_channel_native_proof.py",
+    "works/tests/unit/test_claude_native_gate.py"
+  ],
+  "other436_unchanged_from94e": true,
+  "runtime_all_source_unchanged_from_actual_build687": true,
+  "fixture_paths_from_actual_build": [
+    "works/tests/native/claude/controller.py",
+    "works/tests/native/claude/import_capsule.py",
+    "works/tests/native/claude/import_controller.py",
+    "works/tests/native/cycle_controller.py",
+    "works/tests/unit/test_claude_channel_native_proof.py",
+    "works/tests/unit/test_claude_native_gate.py"
+  ],
+  "candidate_archive_hashes_preserved": {
+    "dist/git_harness-1.0.5-py3-none-any.whl": {
+      "bytes": 327320,
+      "sha256": "9e6852e3b89a28bcc87443805804f92469cf5f5d09b806c388ba60ce27cbc94b"
+    },
+    "dist/git_harness-1.0.5.tar.gz": {
+      "bytes": 339026,
+      "sha256": "db3cdd6dbe8347d2edd33d36d3b69d85bbd4e01dac1a081d4b3d0f1c8a4a348c"
+    }
+  },
+  "all440_disk_match": true,
+  "worker171": {
+    "tests": 171,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reviewer14": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reviewer_deselected": 138,
+  "preserved_indices": [
+    {
+      "path": "probes/TASK-053-claude-switch-registration/shared-startup-marker/evidence-hashes.json",
+      "entries": 7,
+      "sha256": "96b4bb9f7e4d7b2a4883e88d6624d64e6c1bf4188a895cec391648b99af1b6e7"
+    },
+    {
+      "path": "probes/TASK-053-claude-switch-registration/imported-default-delivery/evidence-hashes.json",
+      "entries": 7,
+      "sha256": "719f917b60efea14a16575d9e6825f90e5693660c399f6c72d25207e32a47fef"
+    },
+    {
+      "path": "probes/TASK-054-default-history-quiet-warnings/candidate-1.0.5/evidence-hashes.json",
+      "entries": 15,
+      "sha256": "12e4d70462c5ac0fecfe45e41bbf46bd490363e8d74ca60cf1a340e3c19e0785"
+    },
+    {
+      "path": "probes/TASK-054-default-history-quiet-warnings/reviewer-1/candidate-1.0.5/evidence-hashes.json",
+      "entries": 3,
+      "sha256": "8454d97dfbbbac56d06a8ddd2314e8f24c31512e96a00fc5fffc16883e8121d4"
+    },
+    {
+      "path": "probes/TASK-053-claude-switch-registration/startup-marker-fixture/evidence-hashes.json",
+      "entries": 8,
+      "sha256": "e9c0eea57b43e7a5f97d0b65537b7dc737a8ccfda35bc61ded187c7921795c7a"
+    },
+    {
+      "path": "probes/TASK-054-default-history-quiet-warnings/portable-final/evidence-hashes.json",
+      "entries": 8,
+      "sha256": "c9754763bb2e8203a7bc4c7a53916995a9b1f824ca1f7154728a9bf466679654"
+    }
+  ],
+  "LICENSE_preserved": true,
+  "index_empty": true,
+  "Native_owner_reads_source_edits_rebuild_full_repeat": 0,
+  "limits": [
+    "Focused fixture readiness, not actual Native or whole-task acceptance; both tasks WORK",
+    "Candidate actual build at687, finala8 test-only delta excluded from archives; package review reused",
+    "Old first-init cause/extended unregistered owner recovery unresolved",
+    "History-path portability is separate read-only discovery, not part of this source freeze"
+  ]
+}

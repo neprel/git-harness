@@ -1,0 +1,18 @@
+{
+  "source.json": "87a8b37a6ab819be8fa760cfcc464e70d63230652eaf8ef076c83a999aee3ec5",
+  "target-structure.json": "cd6e992a57a16bec4ec85c642ff0b4cc9aea3eee39a03082310bc7dd2cafde5d",
+  "owner-profile-import-metadata.json": "c9ef7c6d25e7b9ed97d4596992e38483db08fbb55321c7aa59b333301f83b678",
+  "actual-readonly-import-activity.json": "ab661ee38a9e842469cad8502cc03fb078d27c128dd2f15d41a4ec2d2e07cd8e",
+  "configured-managed-entry-shapes.json": "98494a7f0af28e1afe9f4596449a52c5c97b2cdb15e1506017037d5983c9cb6b",
+  "profile-documentation.json": "55065c18809485485afe939e6d651c52abf889f88d76e32f5f1226bb74c4de81",
+  "checks.json": "8c19fa472873f54e48fe3be21a7671db46ce07eb089f19baa1880eb2ecd2c822",
+  "ordinary-controls/control.py": "adb4b94907a756baf5ac060bb3f330a9df7afdf39661b4583634a0284577ad97",
+  "ordinary-controls/control.xml": "7792f51557b6e03bd8fc5d4d57240f3d314a1ccef32d6db247525832356cb354",
+  "ordinary-controls/control.log": "b7faa1b1f94d007399d85d3de296c54f4a6770db15558c29f24c792e04a7a76a",
+  "ordinary-controls/actual-results.json": "b207e8e637d4b24c0c3e8daca49ed6a042d9bdcb138baa78d1f300671b87840b",
+  "existing-focused.xml": "37c4ca755f0e7799e84fb7786baa5e32153c046328ac8ad436c5ad868d7f03ca",
+  "existing-focused.log": "7104d3d10c117e55e2e0288dcc2fc17c9d8bb20a2d1ff66ac059a17d94dedf21",
+  "existing-focused-command.json": "f27423211e9fedaa383d982f0c9628fa2549ced0ca1921941e513155a1bc60e0",
+  "PROPOSAL.md": "8c06f143466b898ec1872d23541f291b603914f666e96c35409fedd895b1c098",
+  "owner-preservation.json": "9654adbdd5e9839e4781053d2f2a52687793282a95965eeb4dd16ac917293af8"
+}

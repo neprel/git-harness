@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.121" timestamp="2026-12-17T10:33:04.656680+03:00" hostname="NLaptop15.local"><testcase classname="probes.TASK-054-default-history-quiet-warnings.reviewer-1.counterexamples" name="test_preview_describes_automatic_transfer_without_enabling" time="0.022"><failure message="AssertionError: preview omits the default automatic transfer&#10;assert (True and (not ['beta-import-1'] or False))&#10; +  where ['beta-import-1'] = &lt;tests.support.history_harness.HistoryHarness object at 0x1018a79d0&gt;.writes&#10; +  and   False = PreparedLaunch(harness='beta', session_id=None, plan=LaunchPlan(argv=('controlled-native-plan',), cwd=PosixPath('/priv...t={}, fresh_session=False), migration=False, revision=0, history_pin=HistoryPin(index_sha256=None, import_sha256=None)).migration">workspace = &lt;tests.support.workspace.Workspace object at 0x1019e5e80&gt;
+
+    def test_preview_describes_automatic_transfer_without_enabling(workspace):
+     target,a,b=setup(workspace);store=HistoryStore(target);adapters={'alpha':a,'beta':b}
+     _,preview=launch.prepare(target,store,adapters,{},'beta',2,preview=True,warning=lambda _:None)
+     no_files=not store.index_path.exists() and not a.writes and not b.writes
+     _,actual=launch.prepare(target,store,adapters,{},'beta',2,preview=False,warning=lambda _:None)
+     FACTS.append({'case':'no-index cross-harness preview','preview_migration':preview.migration,'actual_migration':actual.migration,'preview_readonly':no_files,'actual_revision':actual.revision,'materialized_sessions':len(b.writes)})
+&gt;    assert no_files and (not b.writes or preview.migration),'preview omits the default automatic transfer'
+E    AssertionError: preview omits the default automatic transfer
+E    assert (True and (not ['beta-import-1'] or False))
+E     +  where ['beta-import-1'] = &lt;tests.support.history_harness.HistoryHarness object at 0x1018a79d0&gt;.writes
+E     +  and   False = PreparedLaunch(harness='beta', session_id=None, plan=LaunchPlan(argv=('controlled-native-plan',), cwd=PosixPath('/priv...t={}, fresh_session=False), migration=False, revision=0, history_pin=HistoryPin(index_sha256=None, import_sha256=None)).migration
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-054-default-history-quiet-warnings/reviewer-1/counterexamples.py:27: AssertionError</failure></testcase><testcase classname="probes.TASK-054-default-history-quiet-warnings.reviewer-1.counterexamples" name="test_final_fresh_plan_cannot_discard_newly_checkpointed_source" time="0.012"><failure message="Failed: Core accepted fresh launch after synchronization established known conversation">workspace = &lt;tests.support.workspace.Workspace object at 0x101d99090&gt;
+
+    def test_final_fresh_plan_cannot_discard_newly_checkpointed_source(workspace):
+     target,a,b=setup(workspace);store=HistoryStore(target);calls=[]
+     def changing(req):
+      calls.append(True)
+      return LaunchPlan(('controlled-native-plan',),req.launch_directory,req.environment,fresh_session=len(calls)&gt;1)
+     a.launch=changing
+     try:
+      _,prepared=launch.prepare(target,store,{'alpha':a}, {},None,2,preview=False,warning=lambda _:None)
+     except GitHarnessError as error:
+      FACTS.append({'case':'second fresh decision','refused':True,'code':error.code});return
+     snapshot=store.snapshot()
+     FACTS.append({'case':'second fresh decision','refused':False,'launch_calls':len(calls),'fresh_plan':prepared.plan.fresh_session,'returned_session':prepared.session_id,'canonical_events':len(snapshot.events),'known_source':snapshot.source is not None})
+&gt;    pytest.fail('Core accepted fresh launch after synchronization established known conversation')
+E    Failed: Core accepted fresh launch after synchronization established known conversation
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-054-default-history-quiet-warnings/reviewer-1/counterexamples.py:41: Failed</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,47 @@
+[
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "tests/native/claude/controller.py",
+      "tests/native/cycle_controller.py",
+      "tests/unit/test_claude_channel_native_proof.py",
+      "tests/unit/test_claude_native_gate.py"
+    ],
+    "exit": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "format",
+      "--check",
+      "tests/native/claude/controller.py",
+      "tests/native/cycle_controller.py",
+      "tests/unit/test_claude_channel_native_proof.py",
+      "tests/unit/test_claude_native_gate.py"
+    ],
+    "exit": 0,
+    "stdout": "4 files already formatted\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "."
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

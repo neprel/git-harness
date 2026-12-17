@@ -1,0 +1,99 @@
+--- a/works/src/git_harness/launch.py
++++ b/works/src/git_harness/launch.py
+@@ -242,7 +242,8 @@
+             sources=(source,) if source is not None else (),
+         )
+ 
+-    if plan is not None:
++    verified_empty_launch = plan is not None
++    if verified_empty_launch:
+         context = (
+             store.preview()
+             if preview
+@@ -272,7 +273,7 @@
+             store,
+             adapters,
+             environment,
+-            SyncRequest(timeout, harness=selected, dry_run=preview, enable=not preview),
++            SyncRequest(timeout, harness=selected, dry_run=preview, enable=True),
+             warning=warning,
+             before_materialize=before_materialize,
+         )
+@@ -331,7 +332,7 @@
+             "invalid_launch", "adapter returned an invalid launch plan", ExitCode.CONFLICT
+         )
+     if plan.fresh_session:
+-        if not empty or migration or saved is None or data["harness"] != selected:
++        if not verified_empty_launch or migration or saved is None or data["harness"] != selected:
+             raise failure("invalid_launch", "fresh launch cannot replace shared history")
+         session_id = None
+     try:
+--- a/works/tests/integration/test_run_command.py
++++ b/works/tests/integration/test_run_command.py
+@@ -739,3 +739,25 @@
+     assert invoke(target) == 0
+     assert adapter.requests[-1].session_id == sid
+     assert store.index_path.read_bytes() == before
++
++
++def test_no_index_print_describes_default_transfer_without_creating_history_or_native(
++    context, workspace, monkeypatch, capsys
++):
++    target, source, destination = context
++    store = saved(context)
++    assert not store.index_path.exists()
++    monkeypatch.setattr(
++        destination,
++        "launch",
++        lambda _: pytest.fail("preview must not invent a destination session/plan"),
++    )
++    before = files(workspace.root)
++    assert invoke(target, "--harness", "beta", "--print") == 0
++    output = capsys.readouterr()
++    assert "materialize revision 1 into a new beta session" in output.out
++    assert "verified returned native ID" in output.out and not output.err
++    assert files(workspace.root) == before
++    assert not source.writes and not destination.writes and not destination.requests
++    assert not store.index_path.exists()
++    assert not (target.runtime_directory / "diagnostics.log").exists()
+--- a/works/tests/unit/test_launch.py
++++ b/works/tests/unit/test_launch.py
+@@ -279,3 +279,38 @@
+     with pytest.raises(GitHarnessError) as error:
+         launch.guard(target, launch.registration(target), adapters, 1, ("beta", "B"))
+     assert error.value.exit_code == 5 and budgets == [1.0, 0.4]
++
++
++def test_late_fresh_plan_cannot_replace_source_established_by_sync(context):
++    target, adapters = context
++    adapter = adapters["alpha"]
++    calls = []
++
++    def changing(request):
++        calls.append(request.session_id)
++        return LaunchPlan(
++            ("native",),
++            request.launch_directory,
++            request.environment,
++            fresh_session=len(calls) > 1,
++        )
++
++    adapter.launch = changing
++    descriptor = target.path.read_bytes()
++    with pytest.raises(
++        GitHarnessError, match="fresh launch cannot replace shared history"
++    ) as error:
++        launch.prepare(
++            target,
++            HistoryStore(target),
++            adapters,
++            {},
++            None,
++            1,
++            preview=False,
++            warning=lambda _: None,
++        )
++    assert error.value.exit_code == 5 and calls == ["A", "A"]
++    snapshot = HistoryStore(target).snapshot()
++    assert snapshot.source is not None and snapshot.sessions
++    assert target.path.read_bytes() == descriptor

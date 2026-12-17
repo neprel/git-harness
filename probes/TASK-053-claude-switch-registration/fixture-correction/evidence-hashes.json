@@ -1,0 +1,8 @@
+{
+  "RESULTS.md": "0592bb087fcc73dd1acaedfaddcd199489e50b847df900b03f833d068e143e83",
+  "source.patch": "51d6abac7a5d7919c54a47e273afce6a61ee29630cfe9f50f34ba4279889d063",
+  "../all-five-audit/fixture.xml": "9c0e23772cb5ebe4d0261abc3e827c2628479a74b83981a898c2f262b7b8be57",
+  "../all-five-audit/fixture.log": "e3ba65574a0bde3f7c6e379129e55e9ff75b423fd861cbd3198ad265662b20ca",
+  "../../TASK-054-default-history-quiet-warnings/ordinary-readiness/source.json": "ffb4d9d9c45780abe53a75840808b6a85c6a1063fc77d322d56b8f4a619cadfd",
+  "../../TASK-054-default-history-quiet-warnings/style.json": "d284bb9ed33ba5e9b2a40eed31086382505c1a741946522982afa50846504326"
+}

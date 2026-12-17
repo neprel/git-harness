@@ -1,0 +1,110 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict_TASK054": "NOT READY; R1 R2 REQUIRE CORRECTION",
+  "verdict_TASK053_fixture_source": "BOUNDED SOURCE READY; NATIVE PENDING",
+  "canonical440": "4fbe81b5c0485548d7e7aa38d58f0829ddef596a22b86ead0c3ab5983a665d3e",
+  "changed054_paths": 31,
+  "changed053_fixture_paths": 9,
+  "prior053_four_paths_preserved": true,
+  "all440_disk_verified": true,
+  "unchanged_outside_authorized40_path_union": true,
+  "preserved_packets": [
+    {
+      "path": "probes/TASK-053-claude-switch-registration/evidence-hashes.json",
+      "entries": 16,
+      "sha256": "d8fedeccc0e7a25a2a44a61d81d25d3189ee675f3304772398d7ab5cb5e68921"
+    },
+    {
+      "path": "probes/TASK-053-claude-switch-registration/profile-correction/evidence-hashes.json",
+      "entries": 7,
+      "sha256": "492c5bdcbd45d616530c1e012c5e275501af3293eda32e8b14a61eebab9f2c47"
+    },
+    {
+      "path": "probes/TASK-053-claude-switch-registration/startup-correction/evidence-hashes.json",
+      "entries": 7,
+      "sha256": "28ef938bf64621ee69904236a5b08826abf3db2654cff9db4beeecefc305f9d1"
+    },
+    {
+      "path": "probes/TASK-053-claude-switch-registration/all-five-audit/evidence-hashes.json",
+      "entries": 3,
+      "sha256": "e810ff1b95fb24ebd76e7af9904ef47b30e42fb19505a60de90c571d63d2e3fb"
+    },
+    {
+      "path": "probes/TASK-053-claude-switch-registration/fixture-correction/evidence-hashes.json",
+      "entries": 6,
+      "sha256": "deccab3a600cb177526dbce533a7ac490d521fa7337aadf6d73887db2257ba5d"
+    },
+    {
+      "path": "probes/TASK-054-default-history-quiet-warnings/evidence-hashes.json",
+      "entries": 1,
+      "sha256": "530599302921450adaf2785bcfa22725b3bcf299ce36c97128e8abc46785d7c4"
+    },
+    {
+      "path": "probes/TASK-054-default-history-quiet-warnings/ordinary-readiness/evidence-hashes.json",
+      "entries": 9,
+      "sha256": "08e93ea4ff11201db95c30b558b620b929742147d68e61684646e15546eb9b3b"
+    }
+  ],
+  "worker_ordinary": {
+    "tests": 923,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "worker_additional_lifecycle_passes": 2,
+  "worker_fixture": {
+    "tests": 419,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reviewer_positive": {
+    "warnings-focused.xml": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "history-focused.xml": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "fixture-focused.xml": {
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "reviewer_counterexamples": {
+    "tests": 2,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "facts": [
+    {
+      "case": "no-index cross-harness preview",
+      "preview_migration": false,
+      "actual_migration": false,
+      "preview_readonly": true,
+      "actual_revision": 1,
+      "materialized_sessions": 1
+    },
+    {
+      "case": "second fresh decision",
+      "refused": false,
+      "launch_calls": 2,
+      "fresh_plan": true,
+      "returned_session": null,
+      "canonical_events": 1,
+      "known_source": true
+    }
+  ],
+  "LICENSE_preserved": true,
+  "index_empty": true,
+  "Native_builds_live_owner_reads_edits": 0,
+  "task_state": "both WORK; readiness review only, no transition"
+}

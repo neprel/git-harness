@@ -1,0 +1,133 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "CANDIDATE AND IMPORTED-DEFAULT FIXTURE SOURCE READY; NO OPEN FINDINGS",
+  "final_canonical440": "94e18e4cd9b30a317a4aad5e720e2a89677177e8a69775e61139c540d7eca4dc",
+  "actual_build_canonical440": "687401af220e7b650b31811d13f2ced58ff7c28dedd8c89fbe8007ec7fa8068d",
+  "portable_qualified_canonical440": "df872776a0cd6dcbe2bd7f54d26ba9c789586690c9e1bd9deaa029399c7fcadc",
+  "exact_three_version_delta": [
+    "works/pyproject.toml",
+    "works/src/git_harness/__init__.py",
+    "works/uv.lock"
+  ],
+  "exact_subsequent_four_fixture_delta": [
+    "works/tests/native/claude/controller.py",
+    "works/tests/native/claude/import_capsule.py",
+    "works/tests/native/claude/import_controller.py",
+    "works/tests/unit/test_claude_native_gate.py"
+  ],
+  "runtime_docs_metadata_archive_exact": true,
+  "runtime112_both_archives_and_both_installed_receipts_equal": true,
+  "sdist17_auxiliary_exact": true,
+  "artifacts": [
+    {
+      "path": "dist/git_harness-1.0.5-py3-none-any.whl",
+      "bytes": 327320,
+      "sha256": "9e6852e3b89a28bcc87443805804f92469cf5f5d09b806c388ba60ce27cbc94b"
+    },
+    {
+      "path": "dist/git_harness-1.0.5.tar.gz",
+      "bytes": 339026,
+      "sha256": "db3cdd6dbe8347d2edd33d36d3b69d85bbd4e01dac1a081d4b3d0f1c8a4a348c"
+    }
+  ],
+  "prior53_archives_and74_legacy_files_preserved_via_relocation": true,
+  "installed_temporary_root_absent": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-task054-candidate-u45mxdzr",
+  "checks": {
+    "full_portable_df872": {
+      "tests": 5812,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "candidate_metadata": {
+      "tests": 228,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "fixture_worker": {
+      "tests": 229,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reviewer_focused": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "preserved_packets": [
+    {
+      "path": "probes/TASK-054-default-history-quiet-warnings/candidate-1.0.5/evidence-hashes.json",
+      "entries": 15,
+      "sha256": "12e4d70462c5ac0fecfe45e41bbf46bd490363e8d74ca60cf1a340e3c19e0785"
+    },
+    {
+      "path": "probes/TASK-053-claude-switch-registration/imported-default-delivery/evidence-hashes.json",
+      "entries": 7,
+      "sha256": "719f917b60efea14a16575d9e6825f90e5693660c399f6c72d25207e32a47fef"
+    },
+    {
+      "path": "probes/TASK-054-default-history-quiet-warnings/portable-final/evidence-hashes.json",
+      "entries": 8,
+      "sha256": "c9754763bb2e8203a7bc4c7a53916995a9b1f824ca1f7154728a9bf466679654"
+    },
+    {
+      "path": "probes/TASK-054-default-history-quiet-warnings/portable-qualification/evidence-hashes.json",
+      "entries": 13,
+      "sha256": "a8304748dfc032111d7f8bd1e25e6de754e46790aed99222f8b02f080ce4f136"
+    },
+    {
+      "path": "probes/TASK-054-default-history-quiet-warnings/ordinary-readiness/evidence-hashes.json",
+      "entries": 9,
+      "sha256": "08e93ea4ff11201db95c30b558b620b929742147d68e61684646e15546eb9b3b"
+    },
+    {
+      "path": "probes/TASK-054-default-history-quiet-warnings/correction-R1-R2/evidence-hashes.json",
+      "entries": 18,
+      "sha256": "948d910ab903f7cfeb5329d499e3f5a7ccf87312096fa118c0abc06491ef027f"
+    },
+    {
+      "path": "probes/TASK-054-default-history-quiet-warnings/warning-expectation-correction/evidence-hashes.json",
+      "entries": 9,
+      "sha256": "1438237ac11b043d51f74db4568d674a15e3fb0657158cd1e2fe07745901af00"
+    },
+    {
+      "path": "probes/TASK-053-claude-switch-registration/evidence-hashes.json",
+      "entries": 16,
+      "sha256": "d8fedeccc0e7a25a2a44a61d81d25d3189ee675f3304772398d7ab5cb5e68921"
+    },
+    {
+      "path": "probes/TASK-053-claude-switch-registration/profile-correction/evidence-hashes.json",
+      "entries": 7,
+      "sha256": "492c5bdcbd45d616530c1e012c5e275501af3293eda32e8b14a61eebab9f2c47"
+    },
+    {
+      "path": "probes/TASK-053-claude-switch-registration/startup-correction/evidence-hashes.json",
+      "entries": 7,
+      "sha256": "28ef938bf64621ee69904236a5b08826abf3db2654cff9db4beeecefc305f9d1"
+    },
+    {
+      "path": "probes/TASK-053-claude-switch-registration/fixture-correction/evidence-hashes.json",
+      "entries": 6,
+      "sha256": "deccab3a600cb177526dbce533a7ac490d521fa7337aadf6d73887db2257ba5d"
+    },
+    {
+      "path": "probes/TASK-053-claude-switch-registration/startup-marker-fixture/evidence-hashes.json",
+      "entries": 8,
+      "sha256": "e9c0eea57b43e7a5f97d0b65537b7dc737a8ccfda35bc61ded187c7921795c7a"
+    }
+  ],
+  "LICENSE_preserved": true,
+  "index_empty": true,
+  "reviewer_build_install_full_repeat_Native_live_reads_edits": 0,
+  "limits": [
+    "Actual build was at687401af, final94e18e includes four test-only paths excluded from both archives; no redundant rebuild claim",
+    "Full5812 portable proof atdf872 plus exact version/four-fixture deltas; no full repeat on94e18e yet",
+    "Default imported Core message via verified tmux remains actual Native acceptance pending",
+    "No automatic Claude Channels opt-in, universal non-tmux managed delivery or Core messaging at every cycle switch claim",
+    "Owner first-init cause and already-extended unregistered-import recovery unchanged; both tasks WORK"
+  ]
+}

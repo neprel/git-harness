@@ -1,0 +1,13 @@
+{
+  "consulted": "2026-12-17",
+  "primary_sources": [
+    "https://code.claude.com/docs/en/claude-directory",
+    "https://code.claude.com/docs/en/settings"
+  ],
+  "primary_documented_facts": [
+    "Default global app-state file is ~/.claude.json; default user settings/history live under ~/.claude",
+    "CLAUDE_CONFIG_DIR relocates personal settings/history/plugins AND .claude.json"
+  ],
+  "observation_limit": "Current public documentation, not an execution/attestation of the owner Native version or first failing startup branch",
+  "owner_global_account_files_read": false
+}

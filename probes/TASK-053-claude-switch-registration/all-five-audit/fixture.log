@@ -1,0 +1,13 @@
+........................................................................ [ 17%]
+........................................................................ [ 34%]
+........................................................................ [ 51%]
+........................................................................ [ 68%]
+........................................................................ [ 85%]
+...........................................................              [100%]
+=============================== warnings summary ===============================
+tests/unit/test_pi_native_suite.py: 13 warnings
+  /Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/pty.py:95: DeprecationWarning: This process (pid=42236) is multi-threaded, use of forkpty() may lead to deadlocks in the child.
+    pid, fd = os.forkpty()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+419 passed, 13 warnings in 3.41s

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--locked",
+    "pytest",
+    "tests/unit/test_claude_launch.py",
+    "tests/unit/test_claude_supervisor.py",
+    "tests/unit/test_claude_import_activity.py",
+    "--no-cov",
+    "-q",
+    "--junitxml=../probes/TASK-053-claude-switch-registration/existing-focused.xml"
+  ],
+  "exit": 0
+}

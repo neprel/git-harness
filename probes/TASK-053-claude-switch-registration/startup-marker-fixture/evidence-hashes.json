@@ -1,0 +1,10 @@
+{
+  "source.json": "77ba0c08701b4fe658cf49b505da26013a95118946413fa8c100dbe5009ffb9c",
+  "incremental.patch": "dea1e1a576e72d78a2cbcd239a11c252be528e24e776ba35fbf02cc90839f986",
+  "style.json": "0c3064b32a8f80d52a3f85d8db017f9a0f2c31ea1bc6ad651cd3896ebeb39fb1",
+  "RESULTS.md": "0b17b2e2070b82977e93bad7fb8352d621fa650649a16a9049953112e84090dc",
+  "verification.json": "40198d2234f1205c5e421055a197bf278d263a7dce103c693a51c3c47a1746cd",
+  "../startup-marker-fixture.xml": "1dc17eeee9f6bc46172d46e3fe4b216fa460c88365f58c35d40fe9a639cfc340",
+  "../startup-marker-fixture.log": "f80b448cd2cdf59c334aa63189b270a4b5831acb5a52798bcfc79ed2d046c1c5",
+  "../../TASK-054-default-history-quiet-warnings/warning-expectation-correction/source.json": "a2a4a37d6533fb9fe9350a65cded85da9d7e7d5f5e34b94e90fd6f1daf2fae1f"
+}

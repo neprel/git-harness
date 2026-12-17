@@ -1,0 +1,142 @@
+--- a/works/tests/unit/test_antigravity_compaction.py
++++ b/works/tests/unit/test_antigravity_compaction.py
+@@ -39,7 +39,7 @@
+     assert "PRIVATE" not in repr(result) and "OTHER INTENT" not in repr(result)
+     assert history.decode(fixture([(23, 3, payload, None)]), SID, result.cursor).events == ()
+     captured = capsys.readouterr()
+-    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
++    assert not captured.out and not captured.err
+     assert "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
+--- a/works/tests/unit/test_antigravity_images.py
++++ b/works/tests/unit/test_antigravity_images.py
+@@ -53,7 +53,7 @@
+     with pytest.raises(HistoryConflict, match="prefix"):
+         history.decode(changed, SID, before.cursor)
+     captured = capsys.readouterr()
+-    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
++    assert not captured.out and not captured.err
+     assert "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
+--- a/works/tests/unit/test_antigravity_terminal.py
++++ b/works/tests/unit/test_antigravity_terminal.py
+@@ -40,8 +40,7 @@
+     with pytest.raises(HistoryConflict, match="selected model"):
+         runtime.selected_model(observed, 1)
+     captured = capsys.readouterr()
+-    assert not captured.out and "Antigravity status observation" in captured.err
+-    assert "futureField" in captured.err and "version" in captured.err and "model" in captured.err
++    assert not captured.out and not captured.err
+     assert "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
+--- a/works/tests/unit/test_antigravity_tools.py
++++ b/works/tests/unit/test_antigravity_tools.py
+@@ -174,7 +174,7 @@
+     with pytest.raises(HistoryConflict, match="prefix"):
+         history.decode(changed, SID, value.cursor)
+     captured = capsys.readouterr()
+-    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
++    assert not captured.out and not captured.err
+     assert "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
+@@ -214,7 +214,7 @@
+     assert after.events == before.events
+     assert history.decode(changed, SID, after.cursor).events == ()
+     captured = capsys.readouterr()
+-    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
++    assert not captured.out and not captured.err
+     assert "PRIVATE_NATIVE_VALUE" not in captured.err and "futureArgumentField" not in captured.err
+     assert "PRIVATE_ARGUMENT_VALUE" not in captured.err
+ 
+@@ -251,11 +251,7 @@
+     with pytest.raises(HistoryConflict, match="prefix"):
+         history.decode(changed, SID, before.cursor)
+     captured = capsys.readouterr()
+-    assert (
+-        not captured.out
+-        and "255" in captured.err
+-        and "Antigravity read_history tool metadata" in captured.err
+-    )
++    assert not captured.out and not captured.err
+     assert "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
+--- a/works/tests/unit/test_claude_configuration.py
++++ b/works/tests/unit/test_claude_configuration.py
+@@ -161,8 +161,8 @@
+     with pytest.raises((ValueError, GitHarnessError)):
+         hooks.handle(json.dumps(payload).encode())
+     captured = capsys.readouterr()
+-    assert not captured.out and "Claude lifecycle hook" in captured.err
+-    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
++    assert not captured.out and not captured.err
++    assert "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
+ def test_channel_configuration_preserves_users_and_upgrades_owned_install(workspace):
+--- a/works/tests/unit/test_codex_api.py
++++ b/works/tests/unit/test_codex_api.py
+@@ -364,9 +364,9 @@
+     with pytest.raises(api.APIError, match="requires native field cwd"):
+         native.thread(SID, workspace.work)
+     captured = capsys.readouterr()
+-    assert not captured.out and "Codex thread/read" in captured.err
+-    assert "sessionId" in captured.err and "cliVersion" in captured.err
+-    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
++    assert not captured.out and "warning:" not in captured.err
++    assert captured.err == "error: Codex thread/read requires native field cwd\n"
++    assert "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
+ def test_extra_native_queue_receipt_field_warns_without_changing_admission(capsys):
+@@ -395,8 +395,8 @@
+     )
+     assert calls == ["thread/queue/add"]
+     captured = capsys.readouterr()
+-    assert not captured.out and "Codex queue" in captured.err
+-    assert "futureReceiptField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
++    assert not captured.out and not captured.err
++    assert "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
+ def test_peer_identity_mismatch_refuses_before_native_rpc(server, workspace, monkeypatch):
+--- a/works/tests/unit/test_codex_registration.py
++++ b/works/tests/unit/test_codex_registration.py
+@@ -708,7 +708,7 @@
+     if missing:
+         assert missing in captured.err
+     elif form.endswith("extra"):
+-        assert "futureField" in captured.err and "lifecycle hook" in captured.err
++        assert not captured.err
+     else:
+         assert not captured.err
+ 
+--- a/works/tests/unit/test_opencode_api.py
++++ b/works/tests/unit/test_opencode_api.py
+@@ -30,8 +30,8 @@
+     with pytest.raises(APIError, match="requires native field data"):
+         api._data({"futureField": "PRIVATE_NATIVE_VALUE"})
+     captured = capsys.readouterr()
+-    assert not captured.out and "OpenCode API response" in captured.err
+-    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
++    assert not captured.out and "warning:" not in captured.err
++    assert "PRIVATE_NATIVE_VALUE" not in captured.err
+     assert "requires native field data" in captured.err
+ 
+ 
+@@ -448,8 +448,9 @@
+         assert client.queue(SID, CWD, "hello", 1).status == DeliveryStatus.UNCERTAIN
+         assert sum(row[0] == "POST" for row in state["requests"]) == 2
+     captured = capsys.readouterr()
+-    assert not captured.out and "OpenCode queue" in captured.err and "time" in captured.err
+-    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
++    assert not captured.out and "warning:" not in captured.err
++    assert captured.err == "error: OpenCode queue requires native field sessionID\n"
++    assert "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
+ @pytest.mark.parametrize(

@@ -1,0 +1,44 @@
+[
+  {
+    "case": "unset-default",
+    "input_selector_present": false,
+    "planned_selector_present": true,
+    "transcript_home_preserved": true,
+    "default_profile_selector_changed": true,
+    "Native_executed": false
+  },
+  {
+    "case": "explicit-default",
+    "input_selector_present": true,
+    "planned_selector_present": true,
+    "transcript_home_preserved": true,
+    "default_profile_selector_changed": false,
+    "Native_executed": false
+  },
+  {
+    "case": "explicit-custom",
+    "input_selector_present": true,
+    "planned_selector_present": true,
+    "transcript_home_preserved": true,
+    "default_profile_selector_changed": false,
+    "Native_executed": false
+  },
+  {
+    "case": "unconfirmed startup",
+    "prior_descriptor_preserved": true,
+    "registration_calls": 0,
+    "final_sync_or_stop_calls": 0,
+    "helper_exit": 1,
+    "Native_executed": false
+  },
+  {
+    "case": "metadata-only native extension",
+    "initially_inactive": true,
+    "no_published_writer_directory": true,
+    "original_prefix_preserved": true,
+    "new_user_or_assistant_messages": 0,
+    "probe_available": null,
+    "Core_guard_code": "uncertain_owner",
+    "Native_executed": false
+  }
+]

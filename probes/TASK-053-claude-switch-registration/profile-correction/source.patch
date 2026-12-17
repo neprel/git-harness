@@ -1,0 +1,117 @@
+diff --git a/works/src/git_harness/harnesses/claude/launch.py b/works/src/git_harness/harnesses/claude/launch.py
+index f8a49487..73c2e718 100644
+--- a/works/src/git_harness/harnesses/claude/launch.py
++++ b/works/src/git_harness/harnesses/claude/launch.py
+@@ -67,6 +67,12 @@ def route(request):
+     if len(origins) != 1:
+         raise HistoryConflict("Claude saved origin is missing or disagrees")
+     cwd, home = origins.pop()
++    try:
++        current_home = supervisor.native_home(environment)
++    except (HistoryConflict, OSError, ValueError, RuntimeError):
++        current_home = None
++    if current_home == home:
++        return cwd, environment
+     return cwd, {**environment, "CLAUDE_CONFIG_DIR": str(home)}
+ 
+ 
+diff --git a/works/tests/unit/test_claude_launch.py b/works/tests/unit/test_claude_launch.py
+index f5ff488a..13c1ccab 100644
+--- a/works/tests/unit/test_claude_launch.py
++++ b/works/tests/unit/test_claude_launch.py
+@@ -1,15 +1,17 @@
+ """Installed helper planning is exercised without a native client."""
+ 
++import json
+ import os
+ import subprocess
+ from dataclasses import replace
+ from pathlib import Path
++from types import SimpleNamespace
+ 
+ import pytest
+ 
+ from git_harness.harnesses.base import LaunchRequest
+ from git_harness.harnesses.claude import launch, read_context, supervisor
+-from git_harness.history import HistoryConflict
++from git_harness.history import HistoryConflict, SourceIdentity
+ from git_harness.session import NativeSession
+ 
+ pytestmark = pytest.mark.unit
+@@ -56,6 +58,76 @@ def test_resume_routes_exact_captured_home_and_cwd(launch_request, monkeypatch):
+     assert plan.environment["CLAUDE_CONFIG_DIR"] == str(home)
+ 
+ 
++@pytest.mark.parametrize(
++    "selector", ["unset-default", "explicit-default", "explicit-custom", "explicit-spelling"]
++)
++def test_imported_resume_preserves_current_profile_selector(launch_request, monkeypatch, selector):
++    environment = dict(launch_request.environment)
++    environment.pop("CLAUDE_CONFIG_DIR", None)  # Workspace normally sets this, unlike user default.
++    if selector != "unset-default":
++        environment["CLAUDE_CONFIG_DIR"] = (
++            str(launch_request.launch_directory / "custom-profile")
++            if selector == "explicit-custom"
++            else str(Path(environment["HOME"]) / ".claude")
++        ) + ("/" if selector == "explicit-spelling" else "")
++    before = dict(environment)
++    cwd = launch_request.launch_directory / "captured"
++    cwd.mkdir()
++    native = NativeSession("claude", SID, cwd)
++    context = read_context.encode(native, supervisor.native_home(environment))
++    snapshot = SimpleNamespace(
++        sessions={SourceIdentity("claude", SID).key: SimpleNamespace(history_context=context)}
++    )
++    monkeypatch.setattr(launch, "retained_native_sessions", lambda *args: [])
++    monkeypatch.setattr(launch.HistoryStore, "snapshot", lambda self: snapshot)
++    plan = launch.plan(replace(launch_request, environment=environment, session_id=SID))
++    assert ("CLAUDE_CONFIG_DIR" in plan.environment) == ("CLAUDE_CONFIG_DIR" in before)
++    if "CLAUDE_CONFIG_DIR" in before:
++        assert plan.environment["CLAUDE_CONFIG_DIR"] == before["CLAUDE_CONFIG_DIR"]
++    assert supervisor.native_home(plan.environment) == supervisor.native_home(before)
++    assert plan.argv[4] == launch.ENTRY and plan.argv[-4] == str(cwd)
++    assert plan.argv[-2:] == (SID, "resume")
++    assert plan.cwd == launch_request.launch_directory
++    assert plan.environment[launch.REGISTRATION] == str(launch_request.registration_path)
++    assert "CLAUDE_CODE_SESSION_ID" not in plan.environment
++    assert environment == before and plan.environment is not environment
++
++
++@pytest.mark.parametrize("selector", ["relative", "", None])
++def test_resume_keeps_verified_origin_when_caller_profile_is_invalid(
++    launch_request, monkeypatch, selector
++):
++    home = launch_request.launch_directory / "captured-home"
++    native = NativeSession("claude", SID, launch_request.launch_directory)
++    native = replace(native, history_context=read_context.encode(native, home))
++    monkeypatch.setattr(launch, "retained_native_sessions", lambda *args: [native])
++    monkeypatch.setattr(launch.HistoryStore, "snapshot", lambda self: None)
++    environment = {**launch_request.environment, "CLAUDE_CONFIG_DIR": selector}
++    plan = launch.plan(replace(launch_request, environment=environment, session_id=SID))
++    assert plan.environment["CLAUDE_CONFIG_DIR"] == str(home)
++    assert environment["CLAUDE_CONFIG_DIR"] == selector
++
++
++@pytest.mark.parametrize("change", ["invalid-home", "disagreeing-home"])
++def test_bad_captured_origin_cannot_adopt_current_profile(launch_request, monkeypatch, change):
++    native = NativeSession("claude", SID, launch_request.launch_directory)
++    home = supervisor.native_home(launch_request.environment)
++    context = read_context.encode(native, home)
++    retained = [replace(native, history_context=context)]
++    if change == "invalid-home":
++        value = json.loads(context)
++        value["home"] = "relative"
++        retained = [replace(native, history_context=json.dumps(value))]
++    else:
++        retained.append(
++            replace(native, history_context=read_context.encode(native, home.parent / "other"))
++        )
++    monkeypatch.setattr(launch, "retained_native_sessions", lambda *args: retained)
++    monkeypatch.setattr(launch.HistoryStore, "snapshot", lambda self: None)
++    with pytest.raises(HistoryConflict):
++        launch.plan(replace(launch_request, session_id=SID))
++
++
+ def test_missing_or_conflicting_origin_never_uses_caller_home(launch_request, monkeypatch):
+     monkeypatch.setattr(launch, "retained_native_sessions", lambda *args: [])
+     monkeypatch.setattr(launch.HistoryStore, "snapshot", lambda self: None)

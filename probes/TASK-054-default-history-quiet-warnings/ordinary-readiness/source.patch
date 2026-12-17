@@ -1,0 +1,1445 @@
+diff --git a/works/README.md b/works/README.md
+index 5359b865..381f0ec0 100644
+--- a/works/README.md
++++ b/works/README.md
+@@ -44,8 +44,8 @@ git-harness message \
+ 
+ The message addresses the developer's registered conversation. The `from` value
+ gives it a reply target; delivery does not launch a replacement agent. To change
+-harnesses later, use explicit `sync` and `run` with the documented history and
+-ownership checks. See the [context guide](https://github.com/neprel/git-harness/blob/main/works/docs/history.md).
++harnesses later, use `run` with the documented ownership checks. Normal managed
++run enables shared history automatically; explicit `sync` is also available. See the [context guide](https://github.com/neprel/git-harness/blob/main/works/docs/history.md).
+ 
+ ## Five harnesses, explicit boundaries
+ 
+diff --git a/works/docs/cli.md b/works/docs/cli.md
+index 98bd0656..5d66b609 100644
+--- a/works/docs/cli.md
++++ b/works/docs/cli.md
+@@ -65,7 +65,9 @@ package settings. Running workers keep their startup environment.
+ 
+ ## Results and safe decisions
+ 
+-Normal text/results go to stdout; warnings and errors to stderr. `--json` exists
++Normal text/results go to stdout; actual errors go to stderr. Nonfatal warnings
++remain in existing structured fields and available diagnostic logging, without
++ordinary warning lines or creating a log for read-only commands. `--json` exists
+ only on check/sync, prints one metadata object even with quiet, and contains no
+ transcript. Errors can instead produce no JSON and a `code: explanation` on stderr;
+ parser errors print usage there. Inspect the exit status as well as the output.
+@@ -233,13 +235,16 @@ git-harness run --harness codex
+ ```
+ 
+ Starts/resumes interactively in the resolved native cwd with inherited terminal
+-I/O. Timeout bounds operations, not the interactive lifetime. Without history,
+-each harness resumes its own saved SID. Codex starts a new empty SID at the same
++I/O. Timeout bounds operations, not the interactive lifetime. Normal managed run
++enables common history automatically for fresh and existing configured targets;
++a separate manual sync is not required. Codex starts a new empty SID at the same
+ configured registration only when native history is positively absent and the
+ captured owner and writer are verified inactive. Its warning uses the diagnostic
+ file below. Saved history resumes normally; a missing previously known source,
+-unreadable/corrupt source or unknown activity blocks this exception. With history
+-enabled, final sync prepares the context before switching. Actual launch uses
++unreadable/corrupt source or unknown activity blocks this exception. Newly enabled
++empty common storage permits the same exception; canonical conversation or a
++previously verified native source does not. Synchronization prepares the context
++before launch or switching. Actual launch uses
+ argument arrays and preserves user configuration/trust.
+ Owned integrations attempt enabled-history final sync and original-worker cleanup.
+ 
+@@ -254,7 +259,9 @@ stderr to that already-open file; its stdin/stdout and the TUI terminal I/O stay
+ unchanged. Native stderr is private, unsanitized diagnostic content and can contain
+ sensitive data. Direct child-FD writes retain native I/O behavior; they do not use
+ the Python deferred-write-loss detection described below.
+-`run --print` and other ordinary CLI commands still warn on stderr.
++Nonfatal warnings from `run --print` and other ordinary commands stay quiet.
++Read-only commands do not create a diagnostic file for a warning. Actual errors
++and exit statuses remain visible; Native TUI output is not filtered.
+ 
+ If the file cannot open, run returns 1 before starting Native. Python write or
+ flush failure after opening does not interrupt preparation, Native or original cleanup.
+@@ -290,13 +297,15 @@ git-harness sync --harness claude --dry-run --json
+ git-harness run --harness claude
+ ```
+ 
+-Explicit non-preview sync enables history/index.json beside the registration.
++Normal managed run and explicit non-preview sync enable history/index.json beside
++the registration. Configuration and direct-native callbacks do not enable it.
+ It appends new portable events, reuses verified up-to-date projections, or creates
+ a fresh destination session; it never rewrites old native history. Destination
+ mapping changes only after verified import; current harness changes at confirmed
+ init. Repeated unchanged sync is a no-op/reuse. No portable content yields
+-`no_history`, not invented context. Cross-provider transfer warns: receiving
+-clients may submit earlier content to their provider. Review privacy first.
++`no_history`, not invented context. Receiving cloud clients can submit earlier
++historical content to their provider. Review privacy before transferring context;
++existing structured transfer warnings and available diagnostics retain the notice.
+ 
+ JSON: `direction` (checkpoint/reuse/materialize/restore/recover/no_history;
+ disabled for a disabled non-opting-in integration), `source_harness`,
+diff --git a/works/docs/history.md b/works/docs/history.md
+index 79a61dd7..f060ec18 100644
+--- a/works/docs/history.md
++++ b/works/docs/history.md
+@@ -42,10 +42,13 @@ is separate from the cross-harness verification above. Current native support
+ also includes the separately accepted configured macOS Intel modes; see the
+ [configured modes](../README.md#five-harnesses-explicit-boundaries).
+ 
+-History is opt-in. Explicit `sync` (without `--dry-run`) or
+-`HistoryStore.enable()` / `writer(create=True)` creates
+-`history/index.json` beside the resolved registration file. Inspection never
+-enables storage. `check --json` reports status and validated counts without
++Normal managed `run` enables common history automatically, including an existing
++configured target without an index. Explicit `sync` (without `--dry-run`) also
++creates `history/index.json` beside the resolved registration file. A fresh run
++prepares empty storage; verified registration and lifecycle checkpoints establish
++the actual source and completed conversation. Direct-native callbacks retain their
++enabled-target rule. Configuration, check, `run --print` and `sync --dry-run`
++do not enable storage or create diagnostic logs. `check --json` reports status and validated counts without
+ transcript content. Recovery runs only inside a mutation lease.
+ 
+ Version-1 events contain source-qualified identities and provenance, user or
+@@ -133,13 +136,15 @@ intent for investigation. A repeated sync resolves a known candidate using reads
+ only. An unknown outcome requires explicit exact-session/projection evidence;
+ deleting intent files or repeating the writer can duplicate native histories.
+ 
+-`run` resumes the selected saved harness independently when history is disabled.
++Normal `run` enables shared history and synchronizes before launch or switching.
+ Codex can start a new empty SID at the same configured registration after positive
+ native-history absence and verified captured-owner/writer inactivity, with a
+ [diagnostic warning](cli.md#run). Saved history resumes normally; missing previously
+ known, unreadable/corrupt sources and unknown activity still block that exception.
+-A new target requires `--harness H`. With history enabled, it calls the same final
+-sync and uses the returned native ID; failure never becomes a fresh-session fallback.
++This exception also works with newly enabled empty common storage, but never
++replaces canonical conversation or previously verified native history.
++A new target requires `--harness H`. Run uses the synchronized native ID; failure
++never becomes a fresh-session fallback. Repeated unchanged sync adds no duplicates.
+ `run --print` performs read-only sync/launch planning. A migration plan lists steps
+ rather than inventing an ID or pretending destination losses are known.
+ 
+diff --git a/works/docs/interfaces.md b/works/docs/interfaces.md
+index d4f7fb43..8b10630b 100644
+--- a/works/docs/interfaces.md
++++ b/works/docs/interfaces.md
+@@ -135,7 +135,9 @@ inside their adapters; the guard introduces no native format or name logic.
+ 
+ SyncResult.history_pin is private launch metadata and excluded from public JSON.
+ HistoryPin binds physical index/import digests, with a missing index representing
+-disabled history. It is captured before the sync writer lease ends; preview pins
++disabled history. Normal run enables storage under the existing writer lease;
++the positively verified empty-session plan also binds its empty store under that
++lease. The pin is captured before the lease ends; preview pins
+ its physical initial state while computing planned changes in memory.
+ HistoryStore.unchanged(pin) acquires the same OS lease as all history writers and
+ validates the pinned state without enable/recovery. Launch nests the target lock
+diff --git a/works/docs/testing.md b/works/docs/testing.md
+index 5d815cc7..c855aa58 100644
+--- a/works/docs/testing.md
++++ b/works/docs/testing.md
+@@ -534,3 +534,14 @@ success receipts. Broader event/loss coverage retains separate synthetic and
+ per-adapter proof. Earlier failed cycles remain failures with their recorded
+ unknown causes; later success does not explain them. No accepted case was replayed
+ solely for this documentation reconciliation.
++
++
++The TASK053/TASK054 source correction changes the existing shared-cycle fixture to
++start without an index and with native profile/XDG selectors unset. It uses one
++actual initial turn and five switches (six fixed Main responses), then checks
++lifecycle-captured canonical context after normal exit before explicit sync.
++Existing Codex/Claude/Pi per-adapter capsules use distinct private custom roots;
++OpenCode retains distinct XDG roots and Antigravity its separate HOME. Ordinary
++controls verify the fixture protocol and command defaults; actual combined Native
++qualification remains required at the exact revised source. Historical accepted
++five-Main evidence above does not qualify these revised paths.
+diff --git a/works/src/git_harness/commands/config.py b/works/src/git_harness/commands/config.py
+index d46e3872..0c886cdd 100644
+--- a/works/src/git_harness/commands/config.py
++++ b/works/src/git_harness/commands/config.py
+@@ -2,7 +2,6 @@
+ 
+ import os
+ import subprocess
+-import sys
+ from argparse import ArgumentParser, Namespace
+ from pathlib import Path
+ 
+@@ -16,6 +15,7 @@ from ..configuration import (
+     managed_block,
+ )
+ from ..defaults import DEFAULTS
++from ..diagnostics import warn
+ from ..errors import ExitCode, GitHarnessError
+ from ..harnesses import HARNESSES, harness_names
+ from ..harnesses.base import (
+@@ -249,14 +249,13 @@ class ConfigCommand:
+             for _, result in planned:
+                 for change in result.changes:
+                     print(f"{change.action}: {change.path}; {change.description}")
+-        print(
++        warn(
+             f"warning: Hooks use installed git-harness {__version__} via {executable[0]}; "
+             "same-location upgrades preserve callback commands. "
+             "Native trust/approval is still required; "
+-            "no trust was granted.",
+-            file=sys.stderr,
++            "no trust was granted."
+         )
+         for _, result in planned:
+             for warning in result.warnings:
+-                print(f"warning: {warning}", file=sys.stderr)
++                warn(f"warning: {warning}")
+         return ExitCode.SUCCESS
+diff --git a/works/src/git_harness/commands/prime.py b/works/src/git_harness/commands/prime.py
+index 4434d06e..2ed374e1 100644
+--- a/works/src/git_harness/commands/prime.py
++++ b/works/src/git_harness/commands/prime.py
+@@ -25,7 +25,7 @@ uvx git-harness --help
+ Workers run in the foreground unless `--background` (`-b`) is set. Stop ends
+ workers, not the harness. Run is interactive. Use `--from .` when a reply is
+ needed; reply with the received `from` value as `--target`. Transport acceptance
+-does not prove the agent processed a message. Explicit sync enables history;
++does not prove the agent processed a message. Normal run and explicit sync enable history;
+ review privacy before transferring context. Native capabilities require verified
+ adapters and trusted lifecycle integration.
+ """
+diff --git a/works/src/git_harness/commands/run.py b/works/src/git_harness/commands/run.py
+index ae831eb6..0543e372 100644
+--- a/works/src/git_harness/commands/run.py
++++ b/works/src/git_harness/commands/run.py
+@@ -2,11 +2,10 @@
+ 
+ import os
+ import shlex
+-import sys
+ from argparse import ArgumentParser, Namespace
+ 
+ from ..defaults import DEFAULTS
+-from ..diagnostics import run_with_diagnostics
++from ..diagnostics import run_with_diagnostics, warn
+ from ..errors import ExitCode
+ from ..harnesses import HARNESSES, harness_names
+ from ..history import HistoryStore
+@@ -39,7 +38,7 @@ class RunCommand:
+         environment = dict(os.environ)
+ 
+         def warning(message):
+-            print(f"warning: {message}", file=sys.stderr)
++            warn(f"warning: {message}")
+ 
+         if args.print_only:
+             _, prepared = prepare(
+diff --git a/works/src/git_harness/commands/sync.py b/works/src/git_harness/commands/sync.py
+index 3c9d9f5e..0a608e4a 100644
+--- a/works/src/git_harness/commands/sync.py
++++ b/works/src/git_harness/commands/sync.py
+@@ -6,6 +6,7 @@ import sys
+ from argparse import SUPPRESS, ArgumentParser, Namespace
+ 
+ from ..defaults import DEFAULTS
++from ..diagnostics import warn
+ from ..errors import ExitCode, GitHarnessError
+ from ..harnesses import HARNESSES, harness_names
+ from ..history import HistoryStore, SourceIdentity, SyncRequest, synchronize
+@@ -89,7 +90,7 @@ class SyncCommand:
+                 require_owner=bool(args.hook),
+                 expected_enrollment=expected_enrollment,
+             ),
+-            warning=lambda message: print(f"warning: {message}", file=sys.stderr),
++            warning=lambda message: warn(f"warning: {message}"),
+         )
+         if args.json:
+             print(json.dumps(result.public(), ensure_ascii=False, sort_keys=True))
+diff --git a/works/src/git_harness/diagnostics.py b/works/src/git_harness/diagnostics.py
+index 95458d23..b3b91cf8 100644
+--- a/works/src/git_harness/diagnostics.py
++++ b/works/src/git_harness/diagnostics.py
+@@ -42,6 +42,12 @@ class _Stream:
+             self.failed = True
+ 
+ 
++def warn(message):
++    """Retain nonfatal warnings only in an already active diagnostic stream."""
++    if isinstance(sys.stderr, _Stream):
++        print(message, file=sys.stderr)
++
++
+ def run_with_diagnostics(target, operation):
+     """Keep diagnostic I/O failures outside the original operation and cleanup."""
+     path = target.runtime_directory / "diagnostics.log"
+diff --git a/works/src/git_harness/harnesses/antigravity/history.py b/works/src/git_harness/harnesses/antigravity/history.py
+index 8c1121c7..ddb494ed 100644
+--- a/works/src/git_harness/harnesses/antigravity/history.py
++++ b/works/src/git_harness/harnesses/antigravity/history.py
+@@ -13,7 +13,6 @@ import binascii
+ import hashlib
+ import json
+ import sqlite3
+-import sys
+ from collections import Counter
+ from contextlib import closing
+ from dataclasses import dataclass
+@@ -21,6 +20,7 @@ from datetime import datetime
+ from pathlib import Path
+ from uuid import UUID
+ 
++from ...diagnostics import warn
+ from ...errors import GitHarnessError
+ from ...history import (
+     CompactionContent,
+@@ -92,16 +92,10 @@ def _create(db):
+ 
+ def _warn_fields(value, known, optional=(), *, operation="read_history"):
+     for field in sorted(set(value) - set(known)):
+-        print(
+-            f"warning: Antigravity {operation}: additional native field {field!a:.80}",
+-            file=sys.stderr,
+-        )
++        warn(f"warning: Antigravity {operation}: additional native field {field!a:.80}")
+     for field in optional:
+         if field not in value:
+-            print(
+-                f"warning: Antigravity {operation}: missing optional native field {field}",
+-                file=sys.stderr,
+-            )
++            warn(f"warning: Antigravity {operation}: missing optional native field {field}")
+ 
+ 
+ def _schema(db):
+@@ -124,19 +118,13 @@ def _schema(db):
+             },
+         }
+         for name in sorted(tables - set(SCHEMA)):
+-            print(
+-                f"warning: Antigravity read_history: additional native table {name!a:.80}",
+-                file=sys.stderr,
+-            )
++            warn(f"warning: Antigravity read_history: additional native table {name!a:.80}")
+         projection = {}
+         for table in SCHEMA:
+             if table not in tables:
+                 if table in required:
+                     raise HistoryConflict(f"Antigravity read_history requires native table {table}")
+-                print(
+-                    f"warning: Antigravity read_history: missing optional native table {table}",
+-                    file=sys.stderr,
+-                )
++                warn(f"warning: Antigravity read_history: missing optional native table {table}")
+                 continue
+             columns = {row[1] for row in db.execute(f'PRAGMA table_info("{table}")')}
+             known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
+@@ -146,16 +134,14 @@ def _schema(db):
+                     f"Antigravity read_history requires native field {table}.{sorted(missing)[0]}"
+                 )
+             for name in sorted(columns - set(known)):
+-                print(
++                warn(
+                     "warning: Antigravity read_history: additional native field "
+-                    f"{table}.{name!a:.80}",
+-                    file=sys.stderr,
++                    f"{table}.{name!a:.80}"
+                 )
+             for name in sorted(set(known) - columns):
+-                print(
++                warn(
+                     "warning: Antigravity read_history: missing optional native field "
+-                    f"{table}.{name}",
+-                    file=sys.stderr,
++                    f"{table}.{name}"
+                 )
+             # Fixed known names only, never interpolate an untrusted SQL identifier.
+             projection[table] = ",".join(
+diff --git a/works/src/git_harness/harnesses/claude/history.py b/works/src/git_harness/harnesses/claude/history.py
+index 269e65a8..5c1ca1bd 100644
+--- a/works/src/git_harness/harnesses/claude/history.py
++++ b/works/src/git_harness/harnesses/claude/history.py
+@@ -13,13 +13,13 @@ import hashlib
+ import json
+ import math
+ import re
+-import sys
+ import uuid
+ from collections import Counter
+ from dataclasses import dataclass
+ from datetime import UTC, datetime
+ from pathlib import Path
+ 
++from ...diagnostics import warn
+ from ...errors import GitHarnessError
+ from ...history import (
+     CompactionContent,
+@@ -78,15 +78,10 @@ def release(value):
+ 
+ def _warn_fields(value, known, optional=(), *, operation="read_history"):
+     for field in sorted(set(value) - set(known)):
+-        print(
+-            f"warning: Claude {operation}: additional native field {field!a:.80}", file=sys.stderr
+-        )
++        warn(f"warning: Claude {operation}: additional native field {field!a:.80}")
+     for field in optional:
+         if field not in value:
+-            print(
+-                f"warning: Claude {operation}: missing optional native field {field}",
+-                file=sys.stderr,
+-            )
++            warn(f"warning: Claude {operation}: missing optional native field {field}")
+ 
+ 
+ def _channel_user(record):
+diff --git a/works/src/git_harness/harnesses/codex/history.py b/works/src/git_harness/harnesses/codex/history.py
+index 39d87131..2831d2ed 100644
+--- a/works/src/git_harness/harnesses/codex/history.py
++++ b/works/src/git_harness/harnesses/codex/history.py
+@@ -11,13 +11,13 @@ from __future__ import annotations
+ 
+ import hashlib
+ import json
+-import sys
+ from collections import Counter
+ from dataclasses import dataclass
+ from datetime import datetime
+ from pathlib import Path
+ from uuid import UUID
+ 
++from ...diagnostics import warn
+ from ...errors import GitHarnessError
+ from ...history import (
+     CompactionContent,
+@@ -48,13 +48,10 @@ def release(value):
+ 
+ def _warn_fields(value, known, optional=(), *, operation="read_history"):
+     for field in sorted(set(value) - set(known)):
+-        print(f"warning: Codex {operation}: additional native field {field!a:.80}", file=sys.stderr)
++        warn(f"warning: Codex {operation}: additional native field {field!a:.80}")
+     for field in optional:
+         if field not in value:
+-            print(
+-                f"warning: Codex {operation}: missing optional native field {field}",
+-                file=sys.stderr,
+-            )
++            warn(f"warning: Codex {operation}: missing optional native field {field}")
+ 
+ 
+ def _pairs(pairs):
+diff --git a/works/src/git_harness/harnesses/codex/launch.py b/works/src/git_harness/harnesses/codex/launch.py
+index d84b5aab..85357a72 100644
+--- a/works/src/git_harness/harnesses/codex/launch.py
++++ b/works/src/git_harness/harnesses/codex/launch.py
+@@ -85,7 +85,15 @@ def _fresh_session(request):
+     target = Target(request.registration_path, request.launch_directory)
+     if request.session_id is None or not target.path.exists():
+         return False
+-    if HistoryStore(target).snapshot() is not None:
++    snapshot = HistoryStore(target).snapshot()
++    if snapshot is not None and (
++        snapshot.source is not None
++        or snapshot.events
++        or snapshot.sessions
++        or snapshot.losses
++        or snapshot.revision
++        or snapshot.pending_import
++    ):
+         return False
+     data = read_registration(target)
+     if data["harness"] != "codex" or data["codex"]["session_id"] != request.session_id:
+diff --git a/works/src/git_harness/harnesses/opencode/history.py b/works/src/git_harness/harnesses/opencode/history.py
+index bf7fada6..3568be7d 100644
+--- a/works/src/git_harness/harnesses/opencode/history.py
++++ b/works/src/git_harness/harnesses/opencode/history.py
+@@ -13,13 +13,13 @@ import hashlib
+ import json
+ import math
+ import re
+-import sys
+ import uuid
+ from collections import Counter
+ from dataclasses import dataclass
+ from datetime import UTC, datetime
+ from pathlib import Path
+ 
++from ...diagnostics import warn
+ from ...errors import GitHarnessError
+ from ...history import (
+     CompactionContent,
+@@ -96,15 +96,10 @@ def native_id(value, prefix="ses"):
+ 
+ def _warn_fields(value, known, optional=(), *, operation="read_history"):
+     for field in sorted(set(value) - set(known)):
+-        print(
+-            f"warning: OpenCode {operation}: additional native field {field!a:.80}", file=sys.stderr
+-        )
++        warn(f"warning: OpenCode {operation}: additional native field {field!a:.80}")
+     for field in optional:
+         if field not in value:
+-            print(
+-                f"warning: OpenCode {operation}: missing optional native field {field}",
+-                file=sys.stderr,
+-            )
++            warn(f"warning: OpenCode {operation}: missing optional native field {field}")
+ 
+ 
+ def _clock(value):
+@@ -123,7 +118,7 @@ def _clock(value):
+ def _times(record):
+     value = record.get("time")
+     if value is None and "time" not in record:
+-        print("warning: OpenCode read_history: missing optional native field time", file=sys.stderr)
++        warn("warning: OpenCode read_history: missing optional native field time")
+         return {}
+     if not isinstance(value, dict):
+         raise HistoryConflict("OpenCode record has invalid time")
+@@ -274,10 +269,7 @@ def decode(
+             raise ValueError
+         times = _times(info)
+         if "updated" not in times:
+-            print(
+-                "warning: OpenCode read_history: missing optional native field time.updated",
+-                file=sys.stderr,
+-            )
++            warn("warning: OpenCode read_history: missing optional native field time.updated")
+         if "updated" in times and "created" in times and times["updated"] < times["created"]:
+             raise ValueError
+         if any(info.get(k) is not None for k in ("parentID", "fork", "revert")):
+diff --git a/works/src/git_harness/harnesses/pi/history.py b/works/src/git_harness/harnesses/pi/history.py
+index 8eedfe0a..152c9482 100644
+--- a/works/src/git_harness/harnesses/pi/history.py
++++ b/works/src/git_harness/harnesses/pi/history.py
+@@ -13,13 +13,13 @@ import hashlib
+ import json
+ import math
+ import re
+-import sys
+ import uuid
+ from collections import Counter
+ from dataclasses import dataclass
+ from datetime import UTC, datetime, timedelta
+ from pathlib import Path
+ 
++from ...diagnostics import warn
+ from ...errors import GitHarnessError
+ from ...history import (
+     CompactionContent,
+@@ -65,12 +65,10 @@ def session_id(value):
+ 
+ def _warn_fields(value, known, optional=()):
+     for field in sorted(set(value) - set(known)):
+-        print(f"warning: Pi read_history: additional native field {field!a:.80}", file=sys.stderr)
++        warn(f"warning: Pi read_history: additional native field {field!a:.80}")
+     for field in optional:
+         if field not in value:
+-            print(
+-                f"warning: Pi read_history: missing optional native field {field}", file=sys.stderr
+-            )
++            warn(f"warning: Pi read_history: missing optional native field {field}")
+ 
+ 
+ def _entry_id(value):
+@@ -327,10 +325,7 @@ def decode(
+             if parent is not None and (not isinstance(parent, str) or parent not in indexed):
+                 raise ValueError
+             if "timestamp" not in entry:
+-                print(
+-                    "warning: Pi read_history: missing optional native field timestamp",
+-                    file=sys.stderr,
+-                )
++                warn("warning: Pi read_history: missing optional native field timestamp")
+             elif entry["timestamp"] is not None:
+                 _time(entry["timestamp"])
+             indexed[key], positions[key] = entry, position
+diff --git a/works/src/git_harness/harnesses/pi/native.py b/works/src/git_harness/harnesses/pi/native.py
+index f2b0c82f..81297237 100644
+--- a/works/src/git_harness/harnesses/pi/native.py
++++ b/works/src/git_harness/harnesses/pi/native.py
+@@ -10,6 +10,7 @@ from pathlib import Path
+ 
+ import psutil
+ 
++from ...diagnostics import warn
+ from ...processes import ProcessIdentity
+ from ...session import process_alive
+ from . import configuration, read_context
+@@ -61,9 +62,7 @@ def package(entry):
+         raise ValueError("Pi native entry differs from the installed package")
+     version = metadata.get("version")
+     if "version" not in metadata:
+-        print(
+-            "warning: Pi discover: missing optional native field package.version", file=sys.stderr
+-        )
++        warn("warning: Pi discover: missing optional native field package.version")
+     return version if isinstance(version, str) and version and "\0" not in version else None
+ 
+ 
+diff --git a/works/src/git_harness/launch.py b/works/src/git_harness/launch.py
+index 6958dce5..34501652 100644
+--- a/works/src/git_harness/launch.py
++++ b/works/src/git_harness/launch.py
+@@ -4,7 +4,7 @@ import math
+ import subprocess
+ import time
+ from collections.abc import Callable, Mapping
+-from contextlib import ExitStack, contextmanager
++from contextlib import ExitStack, contextmanager, nullcontext
+ from dataclasses import asdict, dataclass, replace
+ from pathlib import Path
+ 
+@@ -199,8 +199,38 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview,
+     guard(target, data, adapters, timeout, (selected, saved), store=store)
+     session_id, migration, revision = saved, False, 0
+ 
+-    # Disabled history remains disabled. Enabled targets share sync's full source,
+-    # divergence, candidate recovery and projection verification operations.
++    # Resolve the adapter's positively verified empty-session exception before
++    # sync attempts to read an ID that never acquired native history.
++    plan = None
++    snapshot = store.snapshot()
++    empty = snapshot is None or not (
++        snapshot.source is not None
++        or snapshot.events
++        or snapshot.sessions
++        or snapshot.losses
++        or snapshot.revision
++        or snapshot.pending_import
++    )
++    if empty and saved is not None and data["harness"] == selected:
++        pin = store.pin()
++        try:
++            with nullcontext() if preview else store.unchanged(pin, timeout):
++                candidate = adapter.launch(
++                    LaunchRequest(
++                        target.launch_directory,
++                        target.path,
++                        clean_environment(adapters, environment),
++                        saved,
++                    )
++                )
++                store.check_pin(pin)
++        except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
++            raise failure(
++                "launch_unavailable", "native launch plan could not be prepared"
++            ) from error
++        if isinstance(candidate, LaunchPlan) and candidate.fresh_session is True:
++            plan = candidate
++
+     def before_materialize(source, destination):
+         guard(
+             target,
+@@ -212,33 +242,60 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview,
+             sources=(source,) if source is not None else (),
+         )
+ 
+-    result = synchronize(
+-        store,
+-        adapters,
+-        environment,
+-        SyncRequest(timeout, harness=selected, dry_run=preview, enable=False),
+-        warning=warning,
+-        before_materialize=before_materialize,
+-    )
+-    if result.history_status != "disabled":
+-        session_id, migration, revision = (
+-            result.target_session_id,
+-            result.would_materialize,
+-            result.revision,
+-        )
+-        if result.source_missing and not revision:
+-            raise failure(
+-                "no_history",
+-                "saved native context is missing and no canonical history exists",
+-                ExitCode.UNAVAILABLE,
++    if plan is not None:
++        context = (
++            store.preview()
++            if preview
++            else store.writer(
++                create=True,
++                timeout=timeout,
++                guard=lambda: guard(
++                    target, data, adapters, timeout, (selected, saved), store=store
++                ),
+             )
+-        if result.native_missing and not revision:
+-            raise failure(
+-                "no_history",
+-                "requested native context is missing and cannot be restored",
+-                ExitCode.UNAVAILABLE,
++        )
++        with context as writer:
++            current = writer.snapshot
++            if (
++                current.source is not None
++                or current.events
++                or current.sessions
++                or current.losses
++                or current.revision
++                or current.pending_import
++            ):
++                raise failure("history_changed", "empty-session history changed during planning")
++            history_pin = store.pin()
++        session_id = None
++    else:
++        result = synchronize(
++            store,
++            adapters,
++            environment,
++            SyncRequest(timeout, harness=selected, dry_run=preview, enable=not preview),
++            warning=warning,
++            before_materialize=before_materialize,
++        )
++        history_pin = result.history_pin
++        if result.history_status != "disabled":
++            session_id, migration, revision = (
++                result.target_session_id,
++                result.would_materialize,
++                result.revision,
+             )
+-    store.check_pin(result.history_pin)
++            if result.source_missing and not revision:
++                raise failure(
++                    "no_history",
++                    "saved native context is missing and no canonical history exists",
++                    ExitCode.UNAVAILABLE,
++                )
++            if result.native_missing and not revision:
++                raise failure(
++                    "no_history",
++                    "requested native context is missing and cannot be restored",
++                    ExitCode.UNAVAILABLE,
++                )
++    store.check_pin(history_pin)
+     guard(
+         target,
+         data,
+@@ -246,15 +303,16 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview,
+         timeout,
+         (selected, session_id),
+         store=store,
+-        expected_history=result.history_pin,
++        expected_history=history_pin,
+     )
+     if migration and preview:
+-        return data, PreparedLaunch(selected, None, None, True, revision, result.history_pin)
++        return data, PreparedLaunch(selected, None, None, True, revision, history_pin)
+     try:
+-        cleaned = clean_environment(adapters, environment)
+-        plan = adapter.launch(
+-            LaunchRequest(target.launch_directory, target.path, cleaned, session_id)
+-        )
++        if plan is None:
++            cleaned = clean_environment(adapters, environment)
++            plan = adapter.launch(
++                LaunchRequest(target.launch_directory, target.path, cleaned, session_id)
++            )
+     except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
+         raise failure("launch_unavailable", "native launch plan could not be prepared") from error
+     if isinstance(plan, Unsupported):
+@@ -273,12 +331,7 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview,
+             "invalid_launch", "adapter returned an invalid launch plan", ExitCode.CONFLICT
+         )
+     if plan.fresh_session:
+-        if (
+-            result.history_status != "disabled"
+-            or migration
+-            or saved is None
+-            or data["harness"] != selected
+-        ):
++        if not empty or migration or saved is None or data["harness"] != selected:
+             raise failure("invalid_launch", "fresh launch cannot replace shared history")
+         session_id = None
+     try:
+@@ -290,10 +343,10 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview,
+         ) from error
+     if registration(target) != data:
+         raise failure("owner_changed", "target changed during launch planning", ExitCode.CONFLICT)
+-    store.check_pin(result.history_pin)
++    store.check_pin(history_pin)
+     if plan.fresh_session:
+         warning(f"{selected} has no saved native history; starting a new empty session")
+-    return data, PreparedLaunch(selected, session_id, plan, migration, revision, result.history_pin)
++    return data, PreparedLaunch(selected, session_id, plan, migration, revision, history_pin)
+ 
+ 
+ def publish_intent(target, intent):
+@@ -415,7 +468,7 @@ def interactive(
+                 store=store,
+                 expected_history=prepared.history_pin,
+             )
+-            if prepared.history_pin.index_sha256 is not None:
++            if prepared.history_pin.index_sha256 is not None and not prepared.plan.fresh_session:
+                 verification = synchronize(
+                     store,
+                     adapters,
+diff --git a/works/tests/integration/test_config_command.py b/works/tests/integration/test_config_command.py
+index 0aff81da..5601b751 100644
+--- a/works/tests/integration/test_config_command.py
++++ b/works/tests/integration/test_config_command.py
+@@ -52,7 +52,8 @@ def test_first_install_repeated_noop_and_default_supported_selection(adapter, wo
+     data = json.loads(settings.read_text())
+     assert all(len(data["hooks"][event]) == 1 for event in ("start", "stop"))
+     assert resource.read_bytes().startswith(SIGNATURE)
+-    assert "trust/approval is still required" in capsys.readouterr().err
++    assert not capsys.readouterr().err
++    assert not list(workspace.work.rglob("diagnostics.log"))
+     before = tree(workspace.root)
+     assert config("--harness", "fixture", "--quiet") == 0
+     assert tree(workspace.root) == before
+diff --git a/works/tests/integration/test_interactive_diagnostics.py b/works/tests/integration/test_interactive_diagnostics.py
+index 73fb6a65..79dfe3e0 100644
+--- a/works/tests/integration/test_interactive_diagnostics.py
++++ b/works/tests/integration/test_interactive_diagnostics.py
+@@ -114,7 +114,7 @@ raise SystemExit(main(["run","--target",project,"--harness","claude"]))
+         os.close(master)
+ 
+ 
+-def test_print_only_keeps_warning_on_stderr_and_creates_no_diagnostic_file(
++def test_print_only_suppresses_warning_and_creates_no_diagnostic_file(
+     tmp_path, monkeypatch, capsys
+ ):
+     def prepare(*args, **kwargs):
+@@ -126,7 +126,7 @@ def test_print_only_keeps_warning_on_stderr_and_creates_no_diagnostic_file(
+     monkeypatch.setattr(run, "prepare", prepare)
+     monkeypatch.setattr(run, "run_with_diagnostics", lambda *args: pytest.fail("preview capture"))
+     assert main(["run", "--target", str(tmp_path), "--harness", "claude", "--print"]) == 0
+-    assert "warning: ordinary preview" in capsys.readouterr().err
++    assert not capsys.readouterr().err
+     assert not list(tmp_path.rglob("diagnostics.log"))
+ 
+ 
+diff --git a/works/tests/integration/test_run_command.py b/works/tests/integration/test_run_command.py
+index 00f53263..6c12dd99 100644
+--- a/works/tests/integration/test_run_command.py
++++ b/works/tests/integration/test_run_command.py
+@@ -1,10 +1,12 @@
+ """Interactive lifecycle with real owned children and file-backed fake native history."""
+ 
++import io
+ import json
+ import os
+ import sys
+ import time
+ from concurrent.futures import ThreadPoolExecutor
++from dataclasses import replace
+ from pathlib import Path
+ 
+ import psutil
+@@ -12,7 +14,7 @@ import pytest
+ 
+ from git_harness.cli import main
+ from git_harness.harnesses import HARNESSES
+-from git_harness.harnesses.base import LaunchPlan
++from git_harness.harnesses.base import DiscoverResult, LaunchPlan
+ from git_harness.history import (
+     EventKind,
+     HistoryStore,
+@@ -112,7 +114,8 @@ def test_new_target_requires_explicit_harness_and_launches_in_target_cwd(context
+     assert not target.path.exists()
+     assert invoke(target, "--harness", "alpha") == 0
+     assert read_registration(target)["alpha"]["session_id"] == "alpha-new"
+-    assert not HistoryStore(target).index_path.exists()
++    snapshot = HistoryStore(target).snapshot()
++    assert snapshot is not None and not snapshot.events  # No invented conversation.
+     assert json.loads(a.capture.read_text())["cwd"] == str(target.launch_directory)
+     assert "integration" not in capsys.readouterr().err
+ 
+@@ -138,7 +141,10 @@ def test_saved_session_resumes_with_clean_identity_and_preserved_user_config(con
+     }
+     assert os.environ["ALPHA_SESSION"] == "unrelated-a"
+     assert read_registration(target)["agent_id"] != before
+-    assert not store.index_path.exists()
++    assert store.index_path.exists() and len(store.snapshot().events) == 1
++    before_history = store.index_path.read_bytes()
++    synchronize(store, HARNESSES, {}, SyncRequest(1))
++    assert store.index_path.read_bytes() == before_history
+ 
+ 
+ def test_print_preserves_new_and_saved_target(context, workspace, monkeypatch, capsys):
+@@ -196,7 +202,7 @@ def test_print_migration_and_failed_migration_do_not_launch_fresh(context, works
+     assert "synthetic private error" not in capsys.readouterr().err
+ 
+ 
+-def test_without_continuity_harnesses_resume_independently(context):
++def test_existing_configured_target_automatically_shares_saved_history(context):
+     target, a, b = context
+     saved(context)
+     b.create("B")
+@@ -208,7 +214,8 @@ def test_without_continuity_harnesses_resume_independently(context):
+     child.wait()
+     assert invoke(target, "--harness", "alpha") == 0
+     assert a.requests[-1].session_id == "A" and not a.writes and not b.writes
+-    assert not HistoryStore(target).index_path.exists()
++    assert HistoryStore(target).index_path.exists()
++    assert len(HistoryStore(target).snapshot().events) == 1
+ 
+ 
+ def test_missing_enabled_history_restores_context_but_empty_missing_refuses_launch(context):
+@@ -486,7 +493,7 @@ def test_history_change_between_prepare_and_spawn_refuses_and_preserves_it(
+ 
+ 
+ @pytest.mark.parametrize("phase", ["planning", "after-prepare"])
+-def test_disabled_history_enabled_after_plan_refuses_spawn(context, monkeypatch, phase):
++def test_history_mutation_during_or_after_planning_refuses_spawn(context, monkeypatch, phase):
+     import git_harness.launch as launch
+ 
+     target, a, _ = context
+@@ -496,7 +503,7 @@ def test_disabled_history_enabled_after_plan_refuses_spawn(context, monkeypatch,
+         original = a.launch
+ 
+         def enable(request):
+-            store.enable()
++            store.enable(timeout=0.01)
+             return original(request)
+ 
+         a.launch = enable
+@@ -505,15 +512,19 @@ def test_disabled_history_enabled_after_plan_refuses_spawn(context, monkeypatch,
+ 
+         def enable(*args, **kwargs):
+             result = original(*args, **kwargs)
+-            store.enable()
++            a.append("A", new_turn("history changed after prepared launch"))
++            synchronize(store, HARNESSES, {}, SyncRequest(1))
+             return result
+ 
+         monkeypatch.setattr(launch, "prepare", enable)
+     monkeypatch.setattr(
+         launch.subprocess, "Popen", lambda *a, **k: pytest.fail("disabled plan spawned")
+     )
+-    assert invoke(target) == 6
+-    assert store.index_path.exists() and store.snapshot().revision == 0
++    assert invoke(target) == (5 if phase == "planning" else 6)
++    if phase == "planning":
++        assert not store.index_path.exists()  # Existing history lease prevents mutation.
++    else:
++        assert store.snapshot().revision == 2
+     assert target.path.read_bytes() == before and not a.writes
+ 
+ 
+@@ -685,3 +696,46 @@ def test_actual_final_verification_allows_cold_read_but_public_print_does_not(
+     assert invoke(target) == 0
+     assert len(intents) >= 2 and not any(intents)
+     assert store.index_path.read_bytes() == before and not a.writes
++
++
++@pytest.mark.parametrize("existing", [False, True])
++def test_normal_run_enables_lifecycle_checkpoint_and_unchanged_resume_has_no_duplicates(
++    context, monkeypatch, existing
++):
++    from git_harness.session import registered_owner
++
++    target, adapter, _ = context
++    if existing:
++        saved(context)
++    store = HistoryStore(target)
++    assert not store.index_path.exists()
++    adapter.settings["duration"] = 1
++    with ThreadPoolExecutor(1) as executor:
++        running = executor.submit(invoke, target, "--harness", "alpha")
++        wait_for(adapter.capture)
++        data = read_registration(target)
++        sid = data["alpha"]["session_id"]
++        owner, alive = registered_owner(target, data)
++        assert alive is True and owner is not None
++        assert store.index_path.exists()
++        adapter.append(sid, new_turn("completed lifecycle user turn"))
++        adapter.append(sid, replace(new_turn("completed lifecycle reply"), role=Role.ASSISTANT))
++        adapter.discover = lambda request: DiscoverResult(
++            NativeSession("alpha", sid, target.launch_directory, owner=owner),
++            ("synthetic lifecycle owner proof",),
++        )
++        monkeypatch.setattr("sys.stdin", io.StringIO("{}"))
++        # Exercise the existing verified lifecycle callback, never manual opt-in.
++        assert main(["sync", "--target", str(target.path), "--hook", "alpha", "--quiet"]) == 0
++        assert running.result() == 0
++    snapshot = store.snapshot()
++    assert [event.content.text for event in snapshot.events][-2:] == [
++        "completed lifecycle user turn",
++        "completed lifecycle reply",
++    ]
++    assert len(snapshot.events) == (3 if existing else 2)
++    before = store.index_path.read_bytes()
++    adapter.settings["duration"] = 0.01
++    assert invoke(target) == 0
++    assert adapter.requests[-1].session_id == sid
++    assert store.index_path.read_bytes() == before
+diff --git a/works/tests/integration/test_sync_command.py b/works/tests/integration/test_sync_command.py
+index 75086f2f..e4b08724 100644
+--- a/works/tests/integration/test_sync_command.py
++++ b/works/tests/integration/test_sync_command.py
+@@ -142,14 +142,15 @@ def test_native_required_data_error_ends_only_sync_command(
+     assert psutil.Process().is_running()
+ 
+ 
+-def test_json_reports_metadata_without_contents_and_warns_before_transfer(context, capsys):
++def test_json_reports_metadata_and_structured_transfer_warning_without_stderr(context, capsys):
+     target, _, b = context
+     assert main(["sync", "--target", str(target.path), "--harness", "beta", "--json"]) == 0
+     captured = capsys.readouterr()
+     report = json.loads(captured.out)
+     assert report["direction"] == "materialize" and report["source_session_id"] == "A"
+     assert report["target_harness"] == "beta" and report["target_session_id"] == b.writes[0]
+-    assert report["added_count"] == 1 and "warning:" in captured.err
++    assert report["added_count"] == 1 and not captured.err
++    assert any("prior contents to its provider" in warning for warning in report["warnings"])
+     assert "private synthetic contents" not in captured.out + captured.err
+     assert read_registration(target)["harness"] == "alpha"
+ 
+diff --git a/works/tests/unit/test_antigravity_history.py b/works/tests/unit/test_antigravity_history.py
+index b28af6e1..0ccd4677 100644
+--- a/works/tests/unit/test_antigravity_history.py
++++ b/works/tests/unit/test_antigravity_history.py
+@@ -8,6 +8,7 @@ from pathlib import Path
+ 
+ import pytest
+ 
++from git_harness.diagnostics import run_with_diagnostics
+ from git_harness.harnesses.antigravity import history, wire
+ from git_harness.history import (
+     EventKind,
+@@ -18,6 +19,7 @@ from git_harness.history import (
+     Role,
+     canonical_event_id,
+ )
++from git_harness.session import Target
+ 
+ SID = "11111111-1111-4111-8111-111111111111"
+ TRAJECTORY = "22222222-2222-4222-8222-222222222222"
+@@ -182,7 +184,7 @@ def test_unverified_storage_identity_schema_or_envelope_is_conflict(sql, args):
+         history.decode(edited(candidate(), sql, args), SID)
+ 
+ 
+-def test_native_schema_metadata_is_optional_but_content_and_prefix_are_not(capsys):
++def test_native_schema_metadata_is_optional_but_content_and_prefix_are_not(capsys, tmp_path):
+     source = candidate()
+     before = history.decode(source, SID)
+     extra = edited(source, "ALTER TABLE steps ADD COLUMN futureField TEXT")
+@@ -212,11 +214,15 @@ def test_native_schema_metadata_is_optional_but_content_and_prefix_are_not(capsy
+     removed = edited(populated, "ALTER TABLE steps DROP COLUMN render_info")
+     with pytest.raises(HistoryConflict, match="prefix"):
+         history.decode(removed, SID, sealed)
++    target = Target(tmp_path / "selected.json", tmp_path)
++    run_with_diagnostics(target, lambda: history.decode(extra, SID))
++    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+     warning = capsys.readouterr()
+-    assert not warning.out and "Antigravity read_history" in warning.err
+-    assert "futureField" in warning.err and "render_info" in warning.err
+-    assert "gen_metadata" in warning.err and "PRIVATE_NATIVE_VALUE" not in warning.err
+-    assert "255" in warning.err
++    assert not warning.out and not warning.err
++    assert "Antigravity read_history" in diagnostic
++    assert "futureField" in diagnostic and "render_info" in diagnostic
++    assert "gen_metadata" in diagnostic and "PRIVATE_NATIVE_VALUE" not in diagnostic
++    assert "255" in diagnostic
+ 
+ 
+ def test_missing_native_step_payload_is_a_read_command_error():
+@@ -227,7 +233,7 @@ def test_missing_native_step_payload_is_a_read_command_error():
+ 
+ @pytest.mark.parametrize("index,number,role", [(0, 19, "user"), (1, 20, "assistant")])
+ def test_nested_native_message_payload_addition_warns_without_content_loss(
+-    capsys, index, number, role
++    capsys, index, number, role, tmp_path
+ ):
+     source = candidate()
+     before = history.decode(source, SID)
+@@ -250,9 +256,13 @@ def test_nested_native_message_payload_addition_warns_without_content_loss(
+     assert history.decode(changed, SID, after.cursor).events == ()
+     with pytest.raises(HistoryConflict, match="prefix"):
+         history.decode(changed, SID, before.cursor)
++    target = Target(tmp_path / "selected.json", tmp_path)
++    run_with_diagnostics(target, lambda: history.decode(changed, SID))
++    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+     captured = capsys.readouterr()
+-    assert not captured.out and f"Antigravity read_history {role}-step payload" in captured.err
+-    assert "255" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
++    assert not captured.out and not captured.err
++    assert f"Antigravity read_history {role}-step payload" in diagnostic
++    assert "255" in diagnostic and "PRIVATE_NATIVE_VALUE" not in diagnostic
+ 
+ 
+ def test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening():
+@@ -289,7 +299,9 @@ def external_input(system, index=0, raw=None):
+ 
+ 
+ @pytest.mark.parametrize("position", ["system", "agent"])
+-def test_existing_external_input_structural_metadata_warns_without_changing_text(position, capsys):
++def test_existing_external_input_structural_metadata_warns_without_changing_text(
++    position, capsys, tmp_path
++):
+     agent = wire.text_field(4, "controlled external input")
+     source = external_input(wire.bytes_field(4, agent))
+     before = history.decode(source, SID)
+@@ -305,9 +317,13 @@ def test_existing_external_input_structural_metadata_warns_without_changing_text
+     assert after.events == before.events and history.decode(changed, SID, after.cursor).events == ()
+     with pytest.raises(HistoryConflict, match="prefix"):
+         history.decode(changed, SID, before.cursor)
++    target = Target(tmp_path / "selected.json", tmp_path)
++    run_with_diagnostics(target, lambda: history.decode(changed, SID))
++    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+     captured = capsys.readouterr()
+-    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+-    assert "PRIVATE_NATIVE_VALUE" not in captured.err
++    assert not captured.out and not captured.err
++    assert "255" in diagnostic and "Antigravity read_history" in diagnostic
++    assert "PRIVATE_NATIVE_VALUE" not in diagnostic
+ 
+ 
+ def test_external_input_text_preserves_unicode_envelope_and_native_provenance():
+diff --git a/works/tests/unit/test_claude_history.py b/works/tests/unit/test_claude_history.py
+index 2f628b27..0b308723 100644
+--- a/works/tests/unit/test_claude_history.py
++++ b/works/tests/unit/test_claude_history.py
+@@ -6,8 +6,10 @@ from pathlib import Path
+ 
+ import pytest
+ 
++from git_harness.diagnostics import run_with_diagnostics
+ from git_harness.harnesses.claude.history import decode, project_directory_name
+ from git_harness.history import EventKind, HistoryConflict, Role, encode_event
++from git_harness.session import Target
+ 
+ pytestmark = pytest.mark.unit
+ ROOT = Path(__file__).parents[1] / "fixtures/v1/claude-2.1.209.jsonl"
+@@ -23,7 +25,7 @@ def raw(items):
+     return b"".join((json.dumps(item, ensure_ascii=False) + "\n").encode() for item in items)
+ 
+ 
+-def test_native_optional_fields_warn_and_keep_the_selected_graph(capsys):
++def test_native_optional_fields_warn_and_keep_the_selected_graph(capsys, tmp_path):
+     items = records()
+     before = decode(raw(items), SID, CWD)
+     for item in items:
+@@ -40,11 +42,15 @@ def test_native_optional_fields_warn_and_keep_the_selected_graph(capsys):
+     assert decode(data, SID, CWD, after.cursor).events == ()
+     with pytest.raises(HistoryConflict, match="prefix"):
+         decode(ROOT.read_bytes(), SID, CWD, after.cursor)
++    target = Target(tmp_path / "selected.json", tmp_path)
++    run_with_diagnostics(target, lambda: decode(data, SID, CWD))
++    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+     warning = capsys.readouterr()
+-    assert not warning.out and "Claude read_history" in warning.err
+-    assert "futureField" in warning.err and "timestamp" in warning.err
+-    assert "futureBlockField" in warning.err
+-    assert "PRIVATE_NATIVE_VALUE" not in warning.err
++    assert not warning.out and not warning.err
++    assert "Claude read_history" in diagnostic
++    assert "futureField" in diagnostic and "timestamp" in diagnostic
++    assert "futureBlockField" in diagnostic
++    assert "PRIVATE_NATIVE_VALUE" not in diagnostic
+ 
+ 
+ def test_missing_native_session_is_a_read_command_error():
+diff --git a/works/tests/unit/test_codex_history.py b/works/tests/unit/test_codex_history.py
+index 7c2f84aa..de1abcb1 100644
+--- a/works/tests/unit/test_codex_history.py
++++ b/works/tests/unit/test_codex_history.py
+@@ -7,6 +7,7 @@ from uuid import uuid4
+ 
+ import pytest
+ 
++from git_harness.diagnostics import run_with_diagnostics
+ from git_harness.harnesses.codex.history import decode, serialize
+ from git_harness.history import (
+     CompactionContent,
+@@ -20,6 +21,7 @@ from git_harness.history import (
+     ToolCallContent,
+     ToolResultContent,
+ )
++from git_harness.session import Target
+ 
+ pytestmark = pytest.mark.unit
+ FIXTURES = Path(__file__).parents[1] / "fixtures/codex-0.165.0"
+@@ -37,7 +39,7 @@ def pack(records):
+ 
+ 
+ @pytest.mark.parametrize("name", ["legacy.jsonl", "paginated.jsonl"])
+-def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys, name):
++def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys, name, tmp_path):
+     raw, sid, cwd = load(name)
+     before = decode(raw, sid, cwd)
+     records = [json.loads(line) for line in raw.splitlines()]
+@@ -58,12 +60,16 @@ def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys,
+     assert decode(changed, sid, cwd, after.cursor).events == ()
+     with pytest.raises(HistoryConflict, match="prefix"):
+         decode(raw, sid, cwd, after.cursor)
++    target = Target(tmp_path / "selected.json", tmp_path)
++    run_with_diagnostics(target, lambda: decode(changed, sid, cwd))
++    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+     warning = capsys.readouterr()
+-    assert not warning.out and "Codex read_history" in warning.err
+-    assert "futureField" in warning.err and "timestamp" in warning.err
+-    assert "futurePayloadField" in warning.err
+-    assert "futureBlockField" in warning.err
+-    assert "PRIVATE_NATIVE_VALUE" not in warning.err
++    assert not warning.out and not warning.err
++    assert "Codex read_history" in diagnostic
++    assert "futureField" in diagnostic and "timestamp" in diagnostic
++    assert "futurePayloadField" in diagnostic
++    assert "futureBlockField" in diagnostic
++    assert "PRIVATE_NATIVE_VALUE" not in diagnostic
+ 
+ 
+ def test_missing_native_recipient_id_is_a_read_command_error():
+diff --git a/works/tests/unit/test_codex_owned_launch.py b/works/tests/unit/test_codex_owned_launch.py
+index 85d85273..1de18028 100644
+--- a/works/tests/unit/test_codex_owned_launch.py
++++ b/works/tests/unit/test_codex_owned_launch.py
+@@ -724,14 +724,16 @@ def test_source_appearing_during_bootstrap_refuses_registration_and_cleans_owned
+     assert all(child.poll() is not None for child in supervisor.children)
+ 
+ 
+-def test_empty_exception_excludes_enabled_history_and_explicit_other_sid(ended_empty, workspace):
++def test_empty_exception_allows_newly_enabled_empty_store_but_not_explicit_other_sid(
++    ended_empty, workspace
++):
+     target, native, _ = ended_empty
+     with pytest.raises(api.APIError, match="origin"):
+         launch.plan(LaunchRequest(workspace.work, target.path, workspace.environment, OTHER))
+     with HistoryStore(target).writer(create=True):
+         pass
+     plan = launch.plan(LaunchRequest(workspace.work, target.path, workspace.environment, SID))
+-    assert not plan.fresh_session and plan.argv[-1] == native.session_id
++    assert plan.fresh_session and plan.argv[-1] == ""
+ 
+ 
+ def test_known_missing_path_is_not_absent_unpersisted_source(ended_empty):
+@@ -1284,3 +1286,62 @@ def test_existing_native_fixture_consent_handles_ansi_without_trusting_unknown_i
+             namespace["pump"](state)
+         assert writes == [b"2", b"\r"]
+         assert state.state["normal_fixture_startup_hook_consent"] is True
++
++
++@pytest.mark.parametrize("already_enabled", [False, True])
++def test_normal_empty_handoff_enables_storage_without_inventing_source(
++    ended_empty, workspace, already_enabled
++):
++    target, native, home = ended_empty
++    store = HistoryStore(target)
++    if already_enabled:
++        store.enable()
++    descriptor = target.path.read_bytes()
++    warnings = []
++    _, prepared = core_launch.prepare(
++        target,
++        store,
++        {"codex": runtime.OwnedAdapter()},
++        workspace.environment,
++        None,
++        2,
++        preview=False,
++        warning=warnings.append,
++    )
++    assert prepared.plan.fresh_session and prepared.session_id is None
++    assert prepared.history_pin == store.pin()
++    snapshot = store.snapshot()
++    assert not snapshot.events and not snapshot.sessions and snapshot.source is None
++    assert target.path.read_bytes() == descriptor and not list(home.iterdir())
++    assert warnings == ["codex has no saved native history; starting a new empty session"]
++
++
++def test_empty_handoff_cannot_replace_a_previously_verified_empty_source(ended_empty, workspace):
++    import hashlib
++
++    from git_harness.history import NativeCursor, SourceIdentity
++
++    target, _, _ = ended_empty
++    store = HistoryStore(target)
++    with store.writer(create=True) as writer:
++        writer.checkpoint(
++            SourceIdentity("codex", SID),
++            (),
++            NativeCursor("codex", SID, "fixture", 0, hashlib.sha256(b"").hexdigest()),
++            initialize_source=True,
++        )
++    before = store.index_path.read_bytes()
++    plan = launch.plan(LaunchRequest(workspace.work, target.path, workspace.environment, SID))
++    assert not plan.fresh_session
++    with pytest.raises(GitHarnessError):
++        core_launch.prepare(
++            target,
++            store,
++            {"codex": runtime.OwnedAdapter()},
++            workspace.environment,
++            None,
++            2,
++            preview=False,
++            warning=lambda _: None,
++        )
++    assert store.index_path.read_bytes() == before
+diff --git a/works/tests/unit/test_diagnostics.py b/works/tests/unit/test_diagnostics.py
+index d08746d7..2ff0e9ee 100644
+--- a/works/tests/unit/test_diagnostics.py
++++ b/works/tests/unit/test_diagnostics.py
+@@ -32,15 +32,13 @@ def test_target_derived_file_is_private_readable_and_append_only(
+     path = target.runtime_directory / "diagnostics.log"
+ 
+     def operation():
+-        print("warning: first 世界", file=sys.stderr)
++        diagnostics.warn("warning: first 世界")
+         assert "warning: first 世界" in path.read_text()
+         return 0
+ 
+     assert diagnostics.run_with_diagnostics(target, operation) == 0
+     assert (
+-        diagnostics.run_with_diagnostics(
+-            target, lambda: print("warning: second", file=sys.stderr) or 0
+-        )
++        diagnostics.run_with_diagnostics(target, lambda: diagnostics.warn("warning: second") or 0)
+         == 0
+     )
+     assert path.read_text() == "warning: first 世界\nwarning: second\n"
+@@ -159,3 +157,12 @@ def test_short_diagnostic_write_is_deferred_failure_not_success(tmp_path, monkey
+         == 1
+     )
+     assert "diagnostic file write or flush failed" in capsys.readouterr().err
++
++
++def test_nonfatal_warning_without_active_diagnostics_is_quiet_and_has_no_files(tmp_path, capsys):
++    before = {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in tmp_path.rglob("*")}
++    diagnostics.warn("warning: compatible optional field")
++    assert not capsys.readouterr().err
++    assert {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in tmp_path.rglob("*")} == before
++    print("operation_failed: actual command error", file=sys.stderr)
++    assert capsys.readouterr().err == "operation_failed: actual command error\n"
+diff --git a/works/tests/unit/test_launch.py b/works/tests/unit/test_launch.py
+index ae372e11..4676c5b4 100644
+--- a/works/tests/unit/test_launch.py
++++ b/works/tests/unit/test_launch.py
+@@ -153,8 +153,9 @@ def test_invalid_native_plan_is_rejected_without_launch(context, mode):
+ 
+ def test_adapter_cannot_replace_enabled_history_with_a_fresh_launch(context):
+     target, adapters = context
+-    with HistoryStore(target).writer(create=True):
+-        pass
++    from git_harness.history import SyncRequest, synchronize
++
++    synchronize(HistoryStore(target), adapters, {}, SyncRequest(1))
+     adapters["alpha"].launch = lambda _: LaunchPlan(
+         ("native",), target.launch_directory, {}, fresh_session=True
+     )
+diff --git a/works/tests/unit/test_opencode_history.py b/works/tests/unit/test_opencode_history.py
+index 35e0dfc7..5867ac32 100644
+--- a/works/tests/unit/test_opencode_history.py
++++ b/works/tests/unit/test_opencode_history.py
+@@ -7,6 +7,7 @@ from pathlib import Path
+ 
+ import pytest
+ 
++from git_harness.diagnostics import run_with_diagnostics
+ from git_harness.harnesses.opencode.history import FORMAT, VERSION, decode, serialize
+ from git_harness.history import (
+     EventKind,
+@@ -18,6 +19,7 @@ from git_harness.history import (
+     canonical_event_id,
+     encode_event,
+ )
++from git_harness.session import Target
+ 
+ SID = "ses_22222222222242228222222222222222"
+ TARGET = "ses_33333333333343338333333333333333"
+@@ -33,7 +35,7 @@ def read(value, cursor=None):
+     return decode(raw(value), SID, CWD, native_version=VERSION, cursor=cursor)
+ 
+ 
+-def test_native_optional_fields_warn_and_keep_required_messages(capsys):
++def test_native_optional_fields_warn_and_keep_required_messages(capsys, tmp_path):
+     value = json.loads(FIXTURE.read_text())
+     before = read(value)
+     value["futureBundleField"] = "PRIVATE_NATIVE_VALUE"
+@@ -51,12 +53,16 @@ def test_native_optional_fields_warn_and_keep_required_messages(capsys):
+     value["messages"][0]["futureField"] = "CHANGED"
+     with pytest.raises(HistoryConflict, match="prefix"):
+         read(value, after.cursor)
++    target = Target(tmp_path / "selected.json", tmp_path)
++    run_with_diagnostics(target, lambda: read(value))
++    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+     warning = capsys.readouterr()
+-    assert not warning.out and "OpenCode read_history" in warning.err
+-    assert "futureField" in warning.err and "projectID" in warning.err
+-    assert "futureBundleField" in warning.err
+-    assert "futureBlockField" in warning.err
+-    assert "created" in warning.err and "PRIVATE_NATIVE_VALUE" not in warning.err
++    assert not warning.out and not warning.err
++    assert "OpenCode read_history" in diagnostic
++    assert "futureField" in diagnostic and "projectID" in diagnostic
++    assert "futureBundleField" in diagnostic
++    assert "futureBlockField" in diagnostic
++    assert "created" in diagnostic and "PRIVATE_NATIVE_VALUE" not in diagnostic
+ 
+ 
+ def test_missing_native_location_is_a_read_command_error():
+diff --git a/works/tests/unit/test_pi_history.py b/works/tests/unit/test_pi_history.py
+index d098fa0e..e035e2c0 100644
+--- a/works/tests/unit/test_pi_history.py
++++ b/works/tests/unit/test_pi_history.py
+@@ -8,8 +8,10 @@ from pathlib import Path
+ 
+ import pytest
+ 
++from git_harness.diagnostics import run_with_diagnostics
+ from git_harness.harnesses.pi.history import FORMAT, VERSION, decode, serialize
+ from git_harness.history import EventKind, HistoryConflict, MessageContent, encode_event
++from git_harness.session import Target
+ 
+ FIXTURES = Path(__file__).parents[1] / "fixtures/v1"
+ SID = "11111111-1111-4111-8111-111111111111"
+@@ -36,7 +38,7 @@ def read(records, leaf="00000005", cursor=None):
+     )
+ 
+ 
+-def test_native_optional_fields_warn_and_preserve_lineage(records, capsys):
++def test_native_optional_fields_warn_and_preserve_lineage(records, capsys, tmp_path):
+     before = read(records)
+     records[0]["futureField"] = "PRIVATE_NATIVE_VALUE"
+     for record in records:
+@@ -56,12 +58,16 @@ def test_native_optional_fields_warn_and_preserve_lineage(records, capsys):
+     records[0]["futureField"] = "CHANGED"
+     with pytest.raises(HistoryConflict, match="prefix"):
+         read(records, cursor=after.cursor)
++    target = Target(tmp_path / "selected.json", tmp_path)
++    run_with_diagnostics(target, lambda: read(records))
++    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+     warning = capsys.readouterr()
+-    assert not warning.out and "Pi read_history" in warning.err
+-    assert "futureField" in warning.err and "timestamp" in warning.err
+-    assert "futureEntryField" in warning.err
+-    assert "futureBlockField" in warning.err
+-    assert "PRIVATE_NATIVE_VALUE" not in warning.err
++    assert not warning.out and not warning.err
++    assert "Pi read_history" in diagnostic
++    assert "futureField" in diagnostic and "timestamp" in diagnostic
++    assert "futureEntryField" in diagnostic
++    assert "futureBlockField" in diagnostic
++    assert "PRIVATE_NATIVE_VALUE" not in diagnostic
+ 
+ 
+ def test_missing_native_content_is_a_read_command_error(records):
+diff --git a/works/tests/unit/test_pi_native.py b/works/tests/unit/test_pi_native.py
+index 9a91f6f9..929d4b03 100644
+--- a/works/tests/unit/test_pi_native.py
++++ b/works/tests/unit/test_pi_native.py
+@@ -109,7 +109,7 @@ def test_changed_sdk_context_is_refused(parent, change):
+         native.verify(context, str(extension))
+ 
+ 
+-def test_missing_package_release_warns_without_rejecting_actual_entry(parent, capsys):
++def test_missing_package_release_warns_without_rejecting_actual_entry(parent, capsys, tmp_path):
+     context, extension, _, _, entry = parent
+     metadata = entry.parent.parent / "package.json"
+     value = json.loads(metadata.read_text())
+@@ -117,8 +117,15 @@ def test_missing_package_release_warns_without_rejecting_actual_entry(parent, ca
+     metadata.write_text(json.dumps(value))
+     assert native.package(entry) is None
+     assert native.verify(context, str(extension))[0].pid == context["pid"]
++    from git_harness.diagnostics import run_with_diagnostics
++    from git_harness.session import Target
++
++    target = Target(tmp_path / "selected.json", tmp_path)
++    run_with_diagnostics(target, lambda: native.verify(context, str(extension)))
+     captured = capsys.readouterr()
+-    assert not captured.out and "Pi discover" in captured.err and "package.version" in captured.err
++    assert not captured.out and not captured.err
++    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
++    assert "Pi discover" in diagnostic and "package.version" in diagnostic
+ 
+ 
+ def test_callback_keeps_old_direct_resource_when_the_installed_template_changes(

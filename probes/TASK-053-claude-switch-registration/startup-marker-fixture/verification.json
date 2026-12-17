@@ -1,0 +1,24 @@
+{
+  "unit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "58",
+    "time": "0.352",
+    "timestamp": "2026-12-17T10:51:00.028812+03:00",
+    "hostname": "NLaptop15.local"
+  },
+  "exact_marker_only": "git-harness: Claude owned startup did not confirm init",
+  "scope": "Claude cycle registration phase only, predicate not yet satisfied",
+  "tests": [
+    "permanent failure while TUI alive",
+    "marker after existing diagnostic bound",
+    "missing log remains nonfatal",
+    "generic warning remains nonfatal",
+    "old marker during registered/completion phase ignored",
+    "other harness ignored"
+  ],
+  "no_elapsed_time_rule_counter_observer_or_product_budget_change": true,
+  "all_runtime_from8e69_unchanged": true
+}

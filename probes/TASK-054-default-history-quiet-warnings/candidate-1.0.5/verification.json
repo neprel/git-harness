@@ -1,0 +1,28 @@
+{
+  "source_all440_exact_at_build": true,
+  "canonical_manifest_sha256": "687401af220e7b650b31811d13f2ced58ff7c28dedd8c89fbe8007ec7fa8068d",
+  "portable_qualified_canonical": "df872776a0cd6dcbe2bd7f54d26ba9c789586690c9e1bd9deaa029399c7fcadc",
+  "exact_version_only_delta": [
+    "works/pyproject.toml",
+    "works/src/git_harness/__init__.py",
+    "works/uv.lock"
+  ],
+  "dependency_resolutions_unchanged": true,
+  "build_exit": 0,
+  "existing_verify_distribution_exit": 0,
+  "existing_verify_distribution_checks": 29,
+  "metadata_focused": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "228",
+    "time": "11.764",
+    "timestamp": "2026-12-17T11:05:04.660885+03:00",
+    "hostname": "NLaptop15.local"
+  },
+  "runtime112_exact_in_wheel_sdist_both_clean_installs": true,
+  "sdist17_auxiliary_exact": true,
+  "legacy74_files_preserved": true,
+  "no_native_CI_commit_push_publish": true
+}

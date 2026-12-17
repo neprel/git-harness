@@ -1,0 +1,5 @@
+Enable managed history by default and preserve Claude profiles
+
+Enable common history through existing guarded run leases and retain nonfatal warnings in active diagnostics. Preserve the caller default profile on same-origin Claude resume and report existing startup failures.
+
+Prepare default/custom Native fixture checks and candidate version 1.0.5. Native acceptance and publication remain separate gates.

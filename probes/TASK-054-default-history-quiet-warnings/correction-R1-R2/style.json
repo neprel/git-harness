@@ -1,0 +1,45 @@
+[
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src/git_harness/launch.py",
+      "tests/unit/test_launch.py",
+      "tests/integration/test_run_command.py"
+    ],
+    "exit": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "format",
+      "--check",
+      "src/git_harness/launch.py",
+      "tests/unit/test_launch.py",
+      "tests/integration/test_run_command.py"
+    ],
+    "exit": 0,
+    "stdout": "3 files already formatted\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "."
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

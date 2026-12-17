@@ -1,0 +1,18 @@
+{
+  "focused": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "229",
+    "time": "0.946",
+    "timestamp": "2026-12-17T11:09:21.252679+03:00",
+    "hostname": "NLaptop15.local"
+  },
+  "same_existing_Native_scenario_and_provider_budget": true,
+  "original_functional_message_SID_context_exit_prefix_reuse_assertions_preserved": true,
+  "custom_owned_unused_resume_home_negative_retained": true,
+  "actual_Native_genuine_UNSET_claim": "pending actual gate; controller now asserts caller and actual child selector absence",
+  "package_artifacts_not_rebuilt": true,
+  "all112_candidate_runtime_hashes_and_pair_bytes_preserved": true
+}

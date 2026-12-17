@@ -1,0 +1,67 @@
+[
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/report_ci.py",
+      "--requirements"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "pytest",
+      "--junitxml=../probes/TASK-054-default-history-quiet-warnings/portable-qualification/portable.xml",
+      "--cov-report=json:../probes/TASK-054-default-history-quiet-warnings/portable-qualification/coverage.json"
+    ],
+    "exit": 1
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/report_ci.py",
+      "--junit",
+      "../probes/TASK-054-default-history-quiet-warnings/portable-qualification/portable.xml",
+      "--coverage",
+      "../probes/TASK-054-default-history-quiet-warnings/portable-qualification/coverage.json",
+      "--output",
+      "../probes/TASK-054-default-history-quiet-warnings/portable-qualification/portable.json"
+    ],
+    "exit": 1
+  }
+]

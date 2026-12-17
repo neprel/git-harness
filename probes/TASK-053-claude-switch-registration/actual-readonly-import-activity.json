@@ -1,0 +1,7 @@
+{
+  "operation": "existing import_activity.active/ReadHistoryRequest timeout2; read-only no Native executable",
+  "result": {
+    "exception_type": "HistoryConflict",
+    "fixed_reason": "Claude fresh projection is extended or changed"
+  }
+}

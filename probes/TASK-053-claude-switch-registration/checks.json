@@ -1,0 +1,35 @@
+{
+  "diagnostic_controls": {
+    "tests": 5,
+    "xml_seconds": "0.144",
+    "pytest_seconds": 0.15,
+    "warnings": 3,
+    "warning_scope": "External probe file did not load project marker declarations; imported unit marks warn, no test skip/failure",
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "tests.conftest",
+      "-o",
+      "addopts=",
+      "-q",
+      "../probes/TASK-053-claude-switch-registration/ordinary-controls/control.py",
+      "--junitxml=../probes/TASK-053-claude-switch-registration/ordinary-controls/control.xml"
+    ]
+  },
+  "existing_controls": {
+    "tests": 64,
+    "xml_seconds": "0.423",
+    "pytest_seconds": 0.92
+  },
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "Native_executions": 0,
+  "owner_mutation": false,
+  "no_live_recovery_claim": true
+}

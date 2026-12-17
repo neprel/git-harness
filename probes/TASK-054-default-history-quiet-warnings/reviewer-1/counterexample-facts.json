@@ -1,0 +1,19 @@
+[
+  {
+    "case": "no-index cross-harness preview",
+    "preview_migration": false,
+    "actual_migration": false,
+    "preview_readonly": true,
+    "actual_revision": 1,
+    "materialized_sessions": 1
+  },
+  {
+    "case": "second fresh decision",
+    "refused": false,
+    "launch_calls": 2,
+    "fresh_plan": true,
+    "returned_session": null,
+    "canonical_events": 1,
+    "known_source": true
+  }
+]

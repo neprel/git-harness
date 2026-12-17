@@ -1,0 +1,96 @@
+{
+  "source_only": true,
+  "supervisor_sha256": "20dc7cfe6049ac97d38a6cbc89a6da6b739791482200cceee7ff491ba0c7a4d5",
+  "fixed_local_producers": [
+    {
+      "path": "works/src/git_harness/harnesses/claude/supervisor.py",
+      "line": 45,
+      "class": "OwnedUnknown",
+      "message": "Claude foreground candidate requires Linux or macOS interfaces",
+      "literal": true
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/supervisor.py",
+      "line": 119,
+      "class": "OwnedUnknown",
+      "message": "Claude launch mode or adapter is unverified",
+      "literal": true
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/supervisor.py",
+      "line": 122,
+      "class": "OwnedUnknown",
+      "message": "Claude selected target or cwd is unverified",
+      "literal": true
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/supervisor.py",
+      "line": 125,
+      "class": "OwnedUnknown",
+      "message": "custom Claude project layouts are not verified",
+      "literal": true
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/supervisor.py",
+      "line": 50,
+      "class": "OwnedUnknown",
+      "message": "Claude selected executable is unavailable",
+      "literal": true
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/supervisor.py",
+      "line": 153,
+      "class": "OwnedUnknown",
+      "message": "Claude child association is unverified",
+      "literal": true
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/supervisor.py",
+      "line": 193,
+      "class": "OwnedUnknown",
+      "message": "Claude registration reply is unverified",
+      "literal": true
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/supervisor.py",
+      "line": 173,
+      "class": "OwnedUnknown",
+      "message": "Claude checkpoint origin differs",
+      "literal": true
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/metadata.py",
+      "line": 39,
+      "class": "MetadataUnknown",
+      "message": "Claude native metadata cannot be verified",
+      "literal": true
+    }
+  ],
+  "startup_discard_sites": [
+    {
+      "path": "works/src/git_harness/harnesses/claude/supervisor.py",
+      "line": 140,
+      "caught": "psutil.Error",
+      "body": "failed = True"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/supervisor.py",
+      "line": 197,
+      "caught": "metadata.MetadataUnknown",
+      "body": "pass"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/supervisor.py",
+      "line": 199,
+      "caught": "(OSError, ValueError, GitHarnessError, OwnedUnknown)",
+      "body": "failed = True"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/launch.py",
+      "line": 133,
+      "caught": "(OSError, ValueError, supervisor.OwnedUnknown, GitHarnessError)",
+      "body": "print('git-harness: Claude owned launch is unverified', file=sys.stderr)\nreturn 1"
+    }
+  ],
+  "diagnostic_code_edited": false
+}

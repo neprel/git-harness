@@ -1,0 +1,96 @@
+[
+  {
+    "path": "agents/supervisor/1/.harness/agent.json",
+    "bytes": 196,
+    "sha256": "59547bc66bff449654c2a076b9e35b5b22cac1ba04706c5c2c60ed500bb65ef3",
+    "keys": [
+      "agent_id",
+      "codex",
+      "harness"
+    ],
+    "structure": {
+      "agent_id": "str",
+      "codex": "dict",
+      "harness": "str"
+    },
+    "harness": "codex",
+    "provider_fields": {
+      "codex": [
+        "session_id",
+        "socket"
+      ]
+    }
+  },
+  {
+    "path": "agents/supervisor/1/.harness/.agent.json.runtime/owners.json",
+    "bytes": 3031,
+    "sha256": "e7f693043945694a2a59574c7abf435ec706455930f9280a524033a6440674a4",
+    "keys": [
+      "59547bc66bff449654c2a076b9e35b5b22cac1ba04706c5c2c60ed500bb65ef3",
+      "5a4015c50c83e6e2547f4314f1ca578d4f22efa8253e16ef80f7de34342591f5"
+    ],
+    "structure": {
+      "59547bc66bff449654c2a076b9e35b5b22cac1ba04706c5c2c60ed500bb65ef3": "dict",
+      "5a4015c50c83e6e2547f4314f1ca578d4f22efa8253e16ef80f7de34342591f5": "dict"
+    },
+    "record_shapes": {
+      "59547bc66bff449654c2a076b9e35b5b22cac1ba04706c5c2c60ed500bb65ef3": [
+        "boot",
+        "native_contexts",
+        "owner"
+      ],
+      "5a4015c50c83e6e2547f4314f1ca578d4f22efa8253e16ef80f7de34342591f5": [
+        "boot",
+        "native_contexts",
+        "owner"
+      ]
+    }
+  },
+  {
+    "path": "agents/supervisor/1/.harness/history/index.json",
+    "bytes": 5118,
+    "sha256": "432044a8da317205c6de46f3aee0295945be77fac095eb4d488c8d4bb8e70868",
+    "keys": [
+      "event_count",
+      "generation",
+      "identities",
+      "last_date",
+      "losses",
+      "revision",
+      "segments",
+      "sessions",
+      "source",
+      "version"
+    ],
+    "structure": {
+      "event_count": "int",
+      "generation": "int",
+      "identities": "dict",
+      "last_date": "str",
+      "losses": "list",
+      "revision": "int",
+      "segments": "list",
+      "sessions": "dict",
+      "source": "dict",
+      "version": "int"
+    },
+    "session_shapes": {
+      "41ebee79ffbe6ada9d836ac090fa174f9ef3a443e0f584a793cf30a52aacf211": "dict",
+      "47991147e4307d856f25c00266a4c9ad8d4b4b118d09a34171a5cbc33c471760": "dict"
+    }
+  },
+  {
+    "diagnostics_path": "agents/supervisor/1/.harness/.agent.json.runtime/diagnostics.log",
+    "bytes": 490181,
+    "sha256": "4bf507af91a0071ef8a95ac031766d326c689e7da2d2fe9d71b9a7f37e873df3",
+    "fixed_prefix_counts": {
+      "git-harness: Claude owned startup did not confirm init": 1,
+      "git-harness: Claude owned launch is unverified": 0,
+      "uncertain_owner:": 0,
+      "history_conflict:": 0,
+      "git-harness: Claude original-owner final sync failed": 0,
+      "git-harness: Claude original-owner worker stop failed": 0
+    },
+    "traceback_count": 0
+  }
+]

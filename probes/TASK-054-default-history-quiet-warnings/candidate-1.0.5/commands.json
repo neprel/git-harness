@@ -1,0 +1,46 @@
+[
+  {
+    "argv": [
+      "uv",
+      "build"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/verify_distribution.py"
+    ],
+    "exit": 0,
+    "checks": 29
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "pytest",
+      "tests/unit/test_cli.py",
+      "tests/unit/test_invocation.py",
+      "tests/integration/test_config_command.py",
+      "--no-cov",
+      "-q",
+      "--junitxml=../probes/TASK-054-default-history-quiet-warnings/candidate-1.0.5/metadata-focused.xml"
+    ],
+    "exit": 0,
+    "tests": 228
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "../probes/TASK-054-default-history-quiet-warnings/candidate-1.0.5/verify-bytes-installs.py"
+    ],
+    "exit": 0
+  }
+]

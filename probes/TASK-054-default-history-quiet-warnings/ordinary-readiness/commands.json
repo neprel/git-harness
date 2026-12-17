@@ -1,0 +1,47 @@
+[
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "pytest",
+      "tests/unit/test_launch.py",
+      "tests/unit/test_codex_owned_launch.py",
+      "tests/unit/test_diagnostics.py",
+      "tests/unit/test_codex_history.py",
+      "tests/unit/test_claude_history.py",
+      "tests/unit/test_opencode_history.py",
+      "tests/unit/test_pi_history.py",
+      "tests/unit/test_antigravity_history.py",
+      "tests/unit/test_pi_native.py",
+      "tests/unit/test_cli.py",
+      "tests/integration/test_run_command.py",
+      "tests/integration/test_sync_command.py",
+      "tests/integration/test_synchronization.py",
+      "tests/integration/test_interactive_diagnostics.py",
+      "tests/integration/test_config_command.py",
+      "tests/integration/test_interfaces.py",
+      "--no-cov",
+      "-q",
+      "--junitxml=../probes/TASK-054-default-history-quiet-warnings/ordinary.xml"
+    ],
+    "exit": 0,
+    "tests": 923
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "pytest",
+      "tests/integration/test_run_command.py",
+      "-k",
+      "lifecycle_checkpoint",
+      "--no-cov",
+      "-q"
+    ],
+    "exit": 0,
+    "tests": 2,
+    "deselected": 42
+  }
+]

@@ -1,0 +1,94 @@
+--- a/works/tests/native/claude/controller.py
++++ b/works/tests/native/claude/controller.py
+@@ -26,7 +26,7 @@
+ from git_harness.errors import GitHarnessError
+ from git_harness.harnesses import HARNESSES
+ from git_harness.harnesses.base import ProbeRequest
+-from git_harness.harnesses.claude.storage import _regular_file
++from git_harness.harnesses.claude.storage import _regular_file, native_home
+ from git_harness.history import HistoryStore
+ from git_harness.processes import ProcessIdentity, read_workers
+ from git_harness.session import (
+@@ -308,7 +308,7 @@
+         self.output = Path(sys.argv[1]).resolve()
+         self.target = Target(Path.cwd() / "owned-recipient.json", Path.cwd())
+         self.adapter = HARNESSES["claude"]
+-        self.home = Path(os.environ["CLAUDE_CONFIG_DIR"])
++        self.home = native_home(os.environ)
+         self.socket = None
+         self.known = {}
+         self.previous = None
+--- a/works/tests/native/claude/import_capsule.py
++++ b/works/tests/native/claude/import_capsule.py
+@@ -97,6 +97,7 @@
+     import git_harness
+     from git_harness.harnesses import HARNESSES
+     from git_harness.harnesses.base import ConfigureRequest
++    from git_harness.harnesses.claude.storage import native_home
+     from git_harness.invocation import installed_invocation
+     from tests.support.native_isolation import (
+         enable_loopback,
+@@ -166,6 +167,7 @@
+         workspace = Workspace(root)
+         (workspace.bin / "claude").symlink_to(client)
+         environment = workspace.environment
++        environment.pop("CLAUDE_CONFIG_DIR")
+         environment.update(
+             PATH=str(workspace.bin)
+             + ":"
+@@ -305,7 +307,7 @@
+         monkeypatch.setattr(Handler, "_messages", messages)
+         with offline_provider(steps=(Step(), Step()), max_requests=2) as provider:
+             environment["ANTHROPIC_BASE_URL"] = provider.url
+-            home = Path(environment["CLAUDE_CONFIG_DIR"])
++            home = native_home(environment)
+             home.joinpath("settings.json").write_text(
+                 json.dumps({"forceLoginMethod": "gateway", "forceLoginGatewayUrl": provider.url})
+             )
+--- a/works/tests/native/claude/import_controller.py
++++ b/works/tests/native/claude/import_controller.py
+@@ -137,10 +137,14 @@
+         assert native.history_path.read_bytes() == original
+         self.state["import_admitted_and_reused"] = True
+         self.import_sid = native.session_id
+-        # Actual run must resolve saved captured origin, not this ambient home.
+-        os.environ["CLAUDE_CONFIG_DIR"] = str(self.output / "unused-import-home")
++        # This existing import case verifies genuine default-profile delivery.
++        # Wrong ambient routing remains in the owned custom-profile resume case.
++        assert "CLAUDE_CONFIG_DIR" not in os.environ
+         owned = self.launch("import")
+         assert owned.session_id == native.session_id and owned.owner is not None
++        assert read_context.home(owned) == self.home == storage.native_home(os.environ)
++        assert "CLAUDE_CONFIG_DIR" not in base.psutil.Process(owned.owner.process.pid).environ()
++        self.state["imported_default_selector_unset"] = True
+         activity = self.adapter.probe(ProbeRequest(native, self.remaining(base.DEFAULT_TIMEOUT)))
+         self.state["candidate_during_native"] = {
+             "available": activity.available,
+--- a/works/tests/unit/test_claude_native_gate.py
++++ b/works/tests/unit/test_claude_native_gate.py
+@@ -163,3 +163,25 @@
+             (("set-option", "-g", "status", "off"), {}),
+             (("set-window-option", "-t", "only", "remain-on-exit", "on"), {}),
+         ]
++
++
++@pytest.mark.parametrize("kind", ["owned", "imported"])
++@pytest.mark.parametrize("custom", [False, True])
++def test_existing_controller_home_uses_genuine_default_or_selected_custom_profile(
++    workspace, monkeypatch, kind, custom
++):
++    from tests.native.claude import controller, import_controller
++
++    if custom:
++        expected = workspace.root / "distinct-custom-home"
++        expected.mkdir()
++        monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(expected))
++    else:
++        expected = Path(workspace.environment["HOME"]) / ".claude"
++        monkeypatch.delenv("CLAUDE_CONFIG_DIR", raising=False)
++    monkeypatch.setattr(sys, "argv", ["never-execute-native", str(workspace.root / "output")])
++    scenario = controller.Scenario() if kind == "owned" else import_controller.ImportedScenario()
++    assert scenario.home == expected.resolve()
++    assert ("CLAUDE_CONFIG_DIR" in __import__("os").environ) is custom
++    assert scenario.client is None and scenario.socket is None
++    assert not (workspace.root / "output").exists()

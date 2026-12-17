@@ -1,0 +1,18 @@
+{
+  "focused": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "171",
+    "time": "1.142",
+    "timestamp": "2026-12-17T11:18:30.843647+03:00",
+    "hostname": "NLaptop15.local"
+  },
+  "exact_reader_logic_moved_to_existing_Claude_controller_boolean_helper": true,
+  "cycle_existing_dependency_direction_preserved": true,
+  "imported_and_owned_pending_startup_fail_before_extra_wait": true,
+  "registered_and_completion_marker_ignored": true,
+  "original_consent_ownership_input_cleanup_order_preserved": true,
+  "no_product_budget_runtime_package_rebuild": true
+}

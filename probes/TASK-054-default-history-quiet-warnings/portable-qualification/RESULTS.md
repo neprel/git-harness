@@ -1,0 +1,9 @@
+# Combined053/054 ONE full portable qualification: FAILED
+
+Exact canonical440 `8e69dfbda4e224ff927838f774cdf0d5a54daa9d01333f3af2ef01ade8258ee7` before and after; all440 hashes unchanged. Existing ordinary host Darwin arm64/Python3.13.0, standard uv locked CI command/default Native exclusion/unchanged85 coverage gate. No source edits, retries, Native/model/owner clients, builds, commits or owner repair. Root LICENSE and empty Git index unchanged. This is one local ordinary run, not the hosted OS/Python matrix.
+
+Full Ruff check and format src/tests/scripts PASS; report_ci.py --requirements PASS. Actual full pytest:5785PASS,21FAIL,18Native deselected,28warnings,136.17s; JUnit5806cases,zeroerrors/skips. Pytest combined coverage90.93% passes unchanged85 gate. Existing report_ci returns1 for failed tests; actual branch coverage `85.73153899%` also recorded in portable.json.
+
+First actual failure: tests/unit/test_antigravity_compaction.py::test_native_summary_projects_in_order_without_flattening_other_checkpoint_context expects optional-field warning text255 on captured stderr, but current quiet-warning policy yields empty stderr. Other21 failure identities/messages are preserved in failures.json and raw JUnit/log; no blanket product-cause claim or source fix is inferred. Affected visible homes also include Antigravity images/terminal/tools, Claude configuration, Codex API/registration and OpenCode API with prior warning expectations. Concrete correction sequencing required before edits or test repeat.
+
+[Commands](commands.json), [JUnit](portable.xml), [coverage](coverage.json), [existing sanitized report](portable.json), [full log](portable.log), [first/all failure messages](failures.json), [before](before.json), [after preservation](after.json). Prior accepted/rejected/correction/fixture packets remain unchanged. Both tasks stay WORK; package/Native gates remain blocked by this failed portable run.

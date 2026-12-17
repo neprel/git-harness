@@ -1,0 +1,28 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "BOUNDED STARTUP EXPLANATION READY; NO OPEN FINDINGS",
+  "canonical440": "2158983bb3cc8d56611852f5ff2612348bf234891d3280e235e0a1720ee1ad32",
+  "incremental_paths": [
+    "works/src/git_harness/harnesses/claude/supervisor.py",
+    "works/tests/unit/test_claude_supervisor.py"
+  ],
+  "prior_profile_two_paths_unchanged": true,
+  "other438_unchanged_from_d065": true,
+  "all440_disk_match": true,
+  "worker_focused_passed": 76,
+  "reviewer_focused_passed": 11,
+  "reviewer_deselected": 14,
+  "original16_profile7_startup7_hashes_preserved": true,
+  "prior_reviewer_evidence_preserved": 3,
+  "dist_files_preserved": 74,
+  "LICENSE_preserved": true,
+  "index_empty": true,
+  "Native_executions": 0,
+  "owner_reads_mutations": false,
+  "limits": [
+    "Future safe diagnostic only; discarded initial failure cannot be reconstructed",
+    "Existing extended unregistered owner import not repaired; activity guards unchanged",
+    "All-five default/custom Native integrated evidence pending; task remains WORK",
+    "Known-message producers are public/fixed at this revision, not a generic guarantee for arbitrary future exception strings"
+  ]
+}

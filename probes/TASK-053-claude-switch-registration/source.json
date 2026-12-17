@@ -1,0 +1,21 @@
+{
+  "HEAD": "576514f63160d3f0350cc4003dfa31dc41764a08",
+  "canonical_product440": "58290b4e2fd612ad618bb545e67c6d7db8da5ff93bdc5eade06f6a98369263d2",
+  "all440_unchanged_from_released1_0_4": true,
+  "source_paths": {
+    "works/src/git_harness/harnesses/claude/launch.py": "18ace7f1ce3bc144f8335bee9334b788670edfd72b16c94213a3d50958327415",
+    "works/src/git_harness/harnesses/claude/supervisor.py": "20dc7cfe6049ac97d38a6cbc89a6da6b739791482200cceee7ff491ba0c7a4d5",
+    "works/src/git_harness/harnesses/claude/storage.py": "d587dc4ab930d6a6a38b7322682b17b0c571a160b6312b1adaf9ce1543acb855",
+    "works/src/git_harness/harnesses/claude/read_context.py": "5adafbc0d619a6462a63c50e38bd64f218567769e1df80dc6cabe35126d618cf",
+    "works/src/git_harness/harnesses/claude/import_activity.py": "d76d4666f168665a3c905b6ef14ab1a1438a9b8dcdf8f9b5b0977a92f26cd829",
+    "works/src/git_harness/harnesses/claude/managed.py": "a525dd34599f177c74bdd72fbeaa6aa7ef96a2dd78f0ef1526c075e3dae221b7",
+    "works/src/git_harness/launch.py": "1c7c85c30ed23afa8e49883bd02befee339d6cfec5d0e25dd65c513eef4dcf43",
+    "works/tests/support/workspace.py": "bbbefd89dc0954a302aca5daa12587cd3e14acf66f766b805d69df5d21b946dc",
+    "works/tests/unit/test_claude_launch.py": "7bb0e6b747ee98ad8044e81e13490b19444a92e2ebb873736e56b5d76e1de587",
+    "works/tests/unit/test_claude_supervisor.py": "cfb1bd819819732235427cda28677941a1fbba85854273c6bfc72d81868cf384",
+    "works/tests/unit/test_claude_import_activity.py": "e4b539ee3e5d83c138c0a618ac1db8360c8fb7b0863667fa71af98fa87768071"
+  },
+  "no_source_or_test_edits": true,
+  "index_empty": true,
+  "LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

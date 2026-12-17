@@ -1,0 +1,16 @@
+{
+  "focused": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "369",
+    "time": "2.686",
+    "timestamp": "2026-12-17T10:47:35.469905+03:00",
+    "hostname": "NLaptop15.local"
+  },
+  "all21_original_failures_classified": true,
+  "only_assertions_in12_confirmed_functions_changed": true,
+  "runtime_changed": false,
+  "full_portable_repeated": false
+}

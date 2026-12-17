@@ -1,0 +1,46 @@
+................................F....................................... [ 39%]
+........................................................................ [ 79%]
+.....................................                                    [100%]
+=================================== FAILURES ===================================
+________ test_late_fresh_plan_cannot_replace_source_established_by_sync ________
+
+context = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4180/test_lat...st_late_fresh_plan_cannot_re0/work')), {'alpha': <tests.support.history_harness.HistoryHarness object at 0x103960130>})
+
+    def test_late_fresh_plan_cannot_replace_source_established_by_sync(context):
+        target, adapters = context
+        adapter = adapters["alpha"]
+        calls = []
+    
+        def changing(request):
+            calls.append(request.session_id)
+            return LaunchPlan(
+                ("native",),
+                request.launch_directory,
+                request.environment,
+                fresh_session=len(calls) > 1,
+            )
+    
+        adapter.launch = changing
+        descriptor = target.path.read_bytes()
+        with pytest.raises(
+            GitHarnessError, match="fresh launch cannot replace shared history"
+        ) as error:
+            launch.prepare(
+                target,
+                HistoryStore(target),
+                adapters,
+                {},
+                None,
+                1,
+                preview=False,
+                warning=lambda _: None,
+            )
+>       assert error.value.exit_code == 6 and calls == ["A", "A"]
+E       AssertionError: assert (<ExitCode.UNCERTAIN: 5> == 6)
+E        +  where <ExitCode.UNCERTAIN: 5> = GitHarnessError('fresh launch cannot replace shared history').exit_code
+E        +    where GitHarnessError('fresh launch cannot replace shared history') = <ExceptionInfo GitHarnessError('fresh launch cannot replace shared history') tblen=2>.value
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_launch.py:313: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_launch.py::test_late_fresh_plan_cannot_replace_source_established_by_sync
+1 failed, 180 passed in 13.13s

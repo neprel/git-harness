@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--locked",
+    "--offline",
+    "--no-sync",
+    "pytest",
+    "tests/unit/test_antigravity_compaction.py",
+    "tests/unit/test_antigravity_images.py",
+    "tests/unit/test_antigravity_terminal.py",
+    "tests/unit/test_antigravity_tools.py",
+    "tests/unit/test_claude_configuration.py",
+    "tests/unit/test_codex_api.py",
+    "tests/unit/test_codex_registration.py",
+    "tests/unit/test_opencode_api.py",
+    "-k",
+    "test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata or test_existing_image_structural_metadata_warns_without_value_output or test_existing_tool_metadata_envelope_warns_without_changing_call_identity or test_existing_tool_structural_metadata_warns_without_traversing_arguments or test_extra_native_queue_receipt_field_warns_without_changing_admission or test_native_duplicate_id_and_release_observations_can_be_absent or test_native_extra_envelope_fields_warn_but_missing_data_is_an_error or test_native_hook_additional_fields_warn_without_acquiring_callback_authority or test_native_summary_projects_in_order_without_flattening_other_checkpoint_context or test_optional_native_status_metadata_warns_but_cannot_supply_missing_send_model or test_queue_receipt_timestamp_is_optional_but_admission_identity_is_not or test_supported_hook_forms_survive_optional_evolution_without_borrowing_authority",
+    "--no-cov",
+    "-q",
+    "--junitxml=../probes/TASK-054-default-history-quiet-warnings/reviewer-1/test-alignment/warning-focused.xml"
+  ]
+}

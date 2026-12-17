@@ -1,0 +1,57 @@
+{
+  "scope": "10 source-level fresh-route/profile cases; no resume/native acceptance",
+  "results": [
+    {
+      "harness": "codex",
+      "mode": "unset-default",
+      "fresh_route_and_selection": "PASS"
+    },
+    {
+      "harness": "claude",
+      "mode": "unset-default",
+      "fresh_route_and_selection": "PASS"
+    },
+    {
+      "harness": "pi",
+      "mode": "unset-default",
+      "fresh_route_and_selection": "PASS"
+    },
+    {
+      "harness": "opencode",
+      "mode": "unset-default",
+      "fresh_route_and_selection": "PASS"
+    },
+    {
+      "harness": "antigravity",
+      "mode": "unset-default",
+      "fresh_route_and_selection": "PASS",
+      "custom_meaning": "native HOME default tree"
+    },
+    {
+      "harness": "codex",
+      "mode": "distinct-custom",
+      "fresh_route_and_selection": "PASS"
+    },
+    {
+      "harness": "claude",
+      "mode": "distinct-custom",
+      "fresh_route_and_selection": "PASS"
+    },
+    {
+      "harness": "pi",
+      "mode": "distinct-custom",
+      "fresh_route_and_selection": "PASS"
+    },
+    {
+      "harness": "opencode",
+      "mode": "distinct-custom",
+      "fresh_route_and_selection": "PASS"
+    },
+    {
+      "harness": "antigravity",
+      "mode": "distinct-custom",
+      "fresh_route_and_selection": "PASS",
+      "custom_meaning": "separate native HOME"
+    }
+  ]
+}

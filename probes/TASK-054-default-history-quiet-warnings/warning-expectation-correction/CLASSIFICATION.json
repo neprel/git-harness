@@ -1,0 +1,231 @@
+{
+  "source_canonical": "8e69dfbda4e224ff927838f774cdf0d5a54daa9d01333f3af2ef01ade8258ee7",
+  "cases": [
+    {
+      "class": "tests.unit.test_antigravity_compaction",
+      "test": "test_native_summary_projects_in_order_without_flattening_other_checkpoint_context",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_compaction.py",
+      "function_line": 28,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Compaction kind/text/role/provenance/count/loss4, private-field omission and cursor no-op all passed before stderr assertion.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_images",
+      "test": "test_existing_image_structural_metadata_warns_without_value_output[False]",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_images.py",
+      "function_line": 35,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Image content equality/cursor no-op and changed-prefix refusal all passed before stderr assertion.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_images",
+      "test": "test_existing_image_structural_metadata_warns_without_value_output[True]",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_images.py",
+      "function_line": 35,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Image content equality/cursor no-op and changed-prefix refusal all passed before stderr assertion.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_terminal",
+      "test": "test_optional_native_status_metadata_warns_but_cannot_supply_missing_send_model",
+      "message": "AssertionError: assert (not '' and 'Antigravity status observation' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_terminal.py",
+      "function_line": 33,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Observed SID and private-context omission passed; missing selected model still raises HistoryConflict.",
+      "actual_current_error_text": "AssertionError: assert (not '' and 'Antigravity status observation' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_tools",
+      "test": "test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata[8-\"\\rfile contents]",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_tools.py",
+      "function_line": 160,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Linked tool-result call identity/content/events/cursor and applicable prefix/private-argument checks remain.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_tools",
+      "test": "test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata[21-\\xaa\\x01\\x10\\n\\x0ecommand output]",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_tools.py",
+      "function_line": 160,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Linked tool-result call identity/content/events/cursor and applicable prefix/private-argument checks remain.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_tools",
+      "test": "test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata[112-\\x1a\\x0cshell output]",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_tools.py",
+      "function_line": 160,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Linked tool-result call identity/content/events/cursor and applicable prefix/private-argument checks remain.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_tools",
+      "test": "test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata[38-\\x126\\n\\x01A\\x12\\x04read\\x1a+{\"path\": \"\\xce\\xbb/\\xe4\\xb8\\x96\\xe7\\x95\\x8c\", \"options\": [true, 3]}\\x1a\\nmcp output]",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_tools.py",
+      "function_line": 160,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Linked tool-result call identity/content/events/cursor and applicable prefix/private-argument checks remain.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_tools",
+      "test": "test_existing_tool_structural_metadata_warns_without_traversing_arguments[call]",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_tools.py",
+      "function_line": 182,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Linked tool-result call identity/content/events/cursor and applicable prefix/private-argument checks remain.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_tools",
+      "test": "test_existing_tool_structural_metadata_warns_without_traversing_arguments[payload]",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_tools.py",
+      "function_line": 182,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Linked tool-result call identity/content/events/cursor and applicable prefix/private-argument checks remain.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_tools",
+      "test": "test_existing_tool_structural_metadata_warns_without_traversing_arguments[result]",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_tools.py",
+      "function_line": 182,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Linked tool-result call identity/content/events/cursor and applicable prefix/private-argument checks remain.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_tools",
+      "test": "test_existing_tool_structural_metadata_warns_without_traversing_arguments[run_result]",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_tools.py",
+      "function_line": 182,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Linked tool-result call identity/content/events/cursor and applicable prefix/private-argument checks remain.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_tools",
+      "test": "test_existing_tool_metadata_envelope_warns_without_changing_call_identity[False]",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_tools.py",
+      "function_line": 223,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Linked tool-result call identity/content/events/cursor and applicable prefix/private-argument checks remain.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_antigravity_tools",
+      "test": "test_existing_tool_metadata_envelope_warns_without_changing_call_identity[True]",
+      "message": "AssertionError: assert (not '' and '255' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_antigravity_tools.py",
+      "function_line": 223,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Linked tool-result call identity/content/events/cursor and applicable prefix/private-argument checks remain.",
+      "actual_current_error_text": "AssertionError: assert (not '' and '255' in '')"
+    },
+    {
+      "class": "tests.unit.test_claude_configuration",
+      "test": "test_native_hook_additional_fields_warn_without_acquiring_callback_authority",
+      "message": "AssertionError: assert (not '' and 'Claude lifecycle hook' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_claude_configuration.py",
+      "function_line": 152,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "SessionStart returns no registration authority; missing cwd still raises ValueError/GitHarnessError.",
+      "actual_current_error_text": "AssertionError: assert (not '' and 'Claude lifecycle hook' in '')"
+    },
+    {
+      "class": "tests.unit.test_codex_api",
+      "test": "test_native_duplicate_id_and_release_observations_can_be_absent",
+      "message": "AssertionError: assert ('sessionId' in 'error: Codex thread/read requires native field cwd\\n')\n +  where 'error: Codex thread/read requires native field cwd\\n' = CaptureResult(out='', err='error: Codex thread/read requires native field cwd\\n').err",
+      "path": "works/tests/unit/test_codex_api.py",
+      "function_line": 344,
+      "classification": "superseded optional-warning assertion; essential error output still present",
+      "preserve": "Optional version/path/duplicate-ID behavior and exact queue receipt/single admission remain; missing essential cwd exception and stderr remain.",
+      "actual_current_error_text": "AssertionError: assert ('sessionId' in 'error: Codex thread/read requires native field cwd\\n')"
+    },
+    {
+      "class": "tests.unit.test_codex_api",
+      "test": "test_extra_native_queue_receipt_field_warns_without_changing_admission",
+      "message": "AssertionError: assert (not '' and 'Codex queue' in '')\n +  where '' = CaptureResult(out='', err='').out\n +  and   '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_codex_api.py",
+      "function_line": 372,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Optional version/path/duplicate-ID behavior and exact queue receipt/single admission remain; missing essential cwd exception and stderr remain.",
+      "actual_current_error_text": "AssertionError: assert (not '' and 'Codex queue' in '')"
+    },
+    {
+      "class": "tests.unit.test_codex_registration",
+      "test": "test_supported_hook_forms_survive_optional_evolution_without_borrowing_authority[start-extra]",
+      "message": "AssertionError: assert ('futureField' in '')\n +  where '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_codex_registration.py",
+      "function_line": 679,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Supported/missing hook exit codes and unchanged original owner bytes remain; missing-field stderr remains.",
+      "actual_current_error_text": "AssertionError: assert ('futureField' in '')"
+    },
+    {
+      "class": "tests.unit.test_codex_registration",
+      "test": "test_supported_hook_forms_survive_optional_evolution_without_borrowing_authority[end-extra]",
+      "message": "AssertionError: assert ('futureField' in '')\n +  where '' = CaptureResult(out='', err='').err",
+      "path": "works/tests/unit/test_codex_registration.py",
+      "function_line": 679,
+      "classification": "superseded nonfatal-stderr warning expectation",
+      "preserve": "Supported/missing hook exit codes and unchanged original owner bytes remain; missing-field stderr remains.",
+      "actual_current_error_text": "AssertionError: assert ('futureField' in '')"
+    },
+    {
+      "class": "tests.unit.test_opencode_api",
+      "test": "test_native_extra_envelope_fields_warn_but_missing_data_is_an_error",
+      "message": "AssertionError: assert ('futureField' in 'error: OpenCode API response requires native field data\\n')\n +  where 'error: OpenCode API response requires native field data\\n' = CaptureResult(out='', err='error: OpenCode API response requires native field data\\n').err",
+      "path": "works/tests/unit/test_opencode_api.py",
+      "function_line": 27,
+      "classification": "superseded optional-warning assertion; essential error output still present",
+      "preserve": "API data identity and missing-data exception/stderr remain; queue accepted then uncertain for missing SID and exactly2 POST requests remain.",
+      "actual_current_error_text": "AssertionError: assert ('futureField' in 'error: OpenCode API response requires native field data\\n')"
+    },
+    {
+      "class": "tests.unit.test_opencode_api",
+      "test": "test_queue_receipt_timestamp_is_optional_but_admission_identity_is_not",
+      "message": "AssertionError: assert (not '' and 'OpenCode queue' in 'error: OpenCode queue requires native field sessionID\\n' and 'time' in 'error: OpenCode queue requires native field sessionID\\n')\n +  where '' = CaptureResult(out='', err='error: OpenCode queue requires native field sessionID\\n').out\n +  and   'error: OpenCode queue requires native field sessionID\\n' = CaptureResult(out='', err='error: OpenCode queue requires native field sessionID\\n').err\n[+1 more line; full report in element text]",
+      "path": "works/tests/unit/test_opencode_api.py",
+      "function_line": 434,
+      "classification": "superseded optional-warning assertion; essential error output still present",
+      "preserve": "API data identity and missing-data exception/stderr remain; queue accepted then uncertain for missing SID and exactly2 POST requests remain.",
+      "actual_current_error_text": "AssertionError: assert (not '' and 'OpenCode queue' in 'error: OpenCode queue requires native field sessionID\\n' and 'time' in 'error: OpenCode queue requires native field sessionID\\n')"
+    }
+  ],
+  "total_cases": 21,
+  "pure_nonfatal_stderr_cases": 18,
+  "mixed_optional_warning_essential_error_cases": 3,
+  "real_regression_demonstrated": [],
+  "unresolved_failure_classification": [],
+  "minimal_scope": [
+    "works/tests/unit/test_antigravity_compaction.py",
+    "works/tests/unit/test_antigravity_images.py",
+    "works/tests/unit/test_antigravity_terminal.py",
+    "works/tests/unit/test_antigravity_tools.py",
+    "works/tests/unit/test_claude_configuration.py",
+    "works/tests/unit/test_codex_api.py",
+    "works/tests/unit/test_codex_registration.py",
+    "works/tests/unit/test_opencode_api.py"
+  ],
+  "proposal": "Update only superseded optional-warning stderr assertions to quiet normal output; retain all functional/negative/privacy assertions and essential errors. Reuse centralized active-stream/reader logging controls; no runtime edits/framework."
+}

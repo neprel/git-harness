@@ -1,0 +1,33 @@
+[
+  {
+    "path": "agents/supervisor/1/.claude/settings.json",
+    "sha256": "bb463564cba26639fcb26de720a48a589cbe108b620071feb8d250d6e6d48d28",
+    "managed_events": {
+      "SessionStart": [
+        {
+          "direct_module": true,
+          "module": "git_harness.harnesses.claude.hooks",
+          "argv_count": 5,
+          "interpreter_exists": true,
+          "command_sha256": "7fea8f341496eb2c53c9b5be35dd5ef9135b453a340e504d8722589e69c03e90"
+        }
+      ],
+      "SessionEnd": [
+        {
+          "direct_module": true,
+          "module": "git_harness.harnesses.claude.hooks",
+          "argv_count": 5,
+          "interpreter_exists": true,
+          "command_sha256": "7fea8f341496eb2c53c9b5be35dd5ef9135b453a340e504d8722589e69c03e90"
+        }
+      ]
+    }
+  },
+  {
+    "path": "agents/supervisor/1/.mcp.json",
+    "managed_server_present": true,
+    "entry_module": "git_harness.harnesses.claude.channel_server",
+    "interpreter_exists": true,
+    "sha256": "3f1cb7e95e1eacbfb009abe5ef83629aff5bdace97365ed251d9cf19008e741b"
+  }
+]

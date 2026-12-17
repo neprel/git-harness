@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.080" timestamp="2026-12-17T10:38:03.314996+03:00" hostname="NLaptop15.local"><testcase classname="tests.unit.test_launch" name="test_late_fresh_plan_cannot_replace_source_established_by_sync" time="0.011" /></testsuite></testsuites>
