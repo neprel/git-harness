@@ -193,7 +193,10 @@ def exercise(
                 report["result"] = "observed"
             else:
                 assert state["result"] == "passed" and len(state["phases"]) == 6
-                assert state["main"] == [0, 1, 1, 1, 1, 1]
+                assert state["main"] == [1] * 6
+                assert state["initial_history_disabled"]
+                assert state["default_profile_selectors_unset"]
+                assert all(row["lifecycle_history_before_explicit_sync"] for row in state["phases"])
                 assert all(
                     row["foreground_exit"] == 0 and row["known_original_owner_gone"]
                     for row in state["phases"]

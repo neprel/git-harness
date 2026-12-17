@@ -52,7 +52,8 @@ def test_first_install_repeated_noop_and_default_supported_selection(adapter, wo
     data = json.loads(settings.read_text())
     assert all(len(data["hooks"][event]) == 1 for event in ("start", "stop"))
     assert resource.read_bytes().startswith(SIGNATURE)
-    assert "trust/approval is still required" in capsys.readouterr().err
+    assert not capsys.readouterr().err
+    assert not list(workspace.work.rglob("diagnostics.log"))
     before = tree(workspace.root)
     assert config("--harness", "fixture", "--quiet") == 0
     assert tree(workspace.root) == before

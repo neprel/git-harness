@@ -30,8 +30,8 @@ def test_native_extra_envelope_fields_warn_but_missing_data_is_an_error(capsys):
     with pytest.raises(APIError, match="requires native field data"):
         api._data({"futureField": "PRIVATE_NATIVE_VALUE"})
     captured = capsys.readouterr()
-    assert not captured.out and "OpenCode API response" in captured.err
-    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+    assert not captured.out and "warning:" not in captured.err
+    assert "PRIVATE_NATIVE_VALUE" not in captured.err
     assert "requires native field data" in captured.err
 
 
@@ -448,8 +448,9 @@ def test_queue_receipt_timestamp_is_optional_but_admission_identity_is_not(capsy
         assert client.queue(SID, CWD, "hello", 1).status == DeliveryStatus.UNCERTAIN
         assert sum(row[0] == "POST" for row in state["requests"]) == 2
     captured = capsys.readouterr()
-    assert not captured.out and "OpenCode queue" in captured.err and "time" in captured.err
-    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+    assert not captured.out and "warning:" not in captured.err
+    assert captured.err == "error: OpenCode queue requires native field sessionID\n"
+    assert "PRIVATE_NATIVE_VALUE" not in captured.err
 
 
 @pytest.mark.parametrize(

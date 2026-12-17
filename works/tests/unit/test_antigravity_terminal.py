@@ -40,8 +40,7 @@ def test_optional_native_status_metadata_warns_but_cannot_supply_missing_send_mo
     with pytest.raises(HistoryConflict, match="selected model"):
         runtime.selected_model(observed, 1)
     captured = capsys.readouterr()
-    assert not captured.out and "Antigravity status observation" in captured.err
-    assert "futureField" in captured.err and "version" in captured.err and "model" in captured.err
+    assert not captured.out and not captured.err
     assert "PRIVATE_NATIVE_VALUE" not in captured.err
 
 

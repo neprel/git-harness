@@ -208,7 +208,7 @@ def test_native_failure_status_is_preserved(owned, code, expected):
     assert run(owned) == expected
 
 
-def test_registration_failure_never_adopts_newest_label(owned, monkeypatch):
+def test_registration_failure_never_adopts_newest_label(owned, monkeypatch, capsys):
     def fail(*args, **kwargs):
         owned.calls.append(("register-failed",))
         raise GitHarnessError("fixture", "registration conflict")
@@ -216,6 +216,40 @@ def test_registration_failure_never_adopts_newest_label(owned, monkeypatch):
     monkeypatch.setattr(supervisor, "register", fail)
     assert run(owned) == 1
     assert [call[0] for call in owned.calls] == ["spawn", "register-failed"]
+    assert capsys.readouterr().err == (
+        "git-harness: Claude owned startup did not confirm init: fixture: registration conflict\n"
+    )
+
+
+@pytest.mark.parametrize("error_type", [OSError, ValueError])
+def test_unexpected_startup_error_reports_only_class(owned, monkeypatch, capsys, error_type):
+    def fail(*args):
+        raise error_type("private native payload") from RuntimeError("private cause")
+
+    monkeypatch.setattr(supervisor.metadata, "observe", fail)
+    owned.child.native_code = 7
+    assert run(owned) == 7
+    assert [call[0] for call in owned.calls] == ["spawn"]
+    assert capsys.readouterr().err == (
+        f"git-harness: Claude owned startup did not confirm init: {error_type.__name__}\n"
+    )
+
+
+def test_retryable_metadata_can_recover_without_warning(owned, monkeypatch, capsys):
+    observe = supervisor.metadata.observe
+    attempts = []
+
+    def retry(*args):
+        attempts.append(True)
+        if len(attempts) == 1:
+            raise MetadataUnknown("not ready")
+        return observe(*args)
+
+    monkeypatch.setattr(supervisor.metadata, "observe", retry)
+    assert run(owned) == 0
+    assert len(attempts) == 2
+    assert [call[0] for call in owned.calls] == ["spawn", "register", "sync", "stop"]
+    assert capsys.readouterr().err == ""
 
 
 def test_missing_metadata_never_registers_or_finalizes(owned, monkeypatch, capsys):
@@ -228,24 +262,31 @@ def test_missing_metadata_never_registers_or_finalizes(owned, monkeypatch, capsy
     assert "did not confirm init" in capsys.readouterr().err
 
 
-def test_short_lived_child_keeps_its_native_exit(owned, monkeypatch):
+def test_short_lived_child_keeps_its_native_exit(owned, monkeypatch, capsys):
     owned.child.steps = 0
     owned.child.native_code = 7
 
     def process(pid=None):
         if pid is not None:
-            raise psutil.NoSuchProcess(pid)
+            raise psutil.NoSuchProcess(pid, msg="private process detail")
         return SimpleNamespace(pid=41, create_time=lambda: 100)
 
     monkeypatch.setattr(supervisor, "_process", process)
     assert run(owned) == 7
     assert [call[0] for call in owned.calls] == ["spawn"]
+    assert capsys.readouterr().err == (
+        "git-harness: Claude owned startup did not confirm init: NoSuchProcess\n"
+    )
 
 
-def test_wrong_child_parent_cannot_register(owned):
+def test_wrong_child_parent_cannot_register(owned, capsys):
     owned.process.ppid = lambda: 999
     assert run(owned) == 1
     assert [call[0] for call in owned.calls] == ["spawn"]
+    assert capsys.readouterr().err == (
+        "git-harness: Claude owned startup did not confirm init: "
+        "Claude child association is unverified\n"
+    )
 
 
 def test_unavailable_executable_and_platform_refuse_before_spawn(owned, monkeypatch):
@@ -310,19 +351,25 @@ def test_foreign_child_uid_cannot_register(owned):
 
 def test_init_budget_expiry_does_not_end_the_native_child_early(owned, monkeypatch, capsys):
     clock = [0]
+    attempts = []
     original_wait = owned.child.wait
     monkeypatch.setattr(supervisor.time, "monotonic", lambda: clock[0])
 
     def missing(*args):
-        raise MetadataUnknown("not ready")
+        attempts.append(True)
+        raise MetadataUnknown(f"not ready {len(attempts)}")
 
     def wait(timeout=None):
-        clock[0] += 20
+        clock[0] += 6
         return original_wait(timeout)
 
     monkeypatch.setattr(supervisor.metadata, "observe", missing)
     monkeypatch.setattr(owned.child, "wait", wait)
+    owned.child.steps = 4
     assert run(owned) == 1
-    assert clock[0] == 40 and owned.child.returncode == 0
+    assert clock[0] == 24 and owned.child.returncode == 0
+    assert len(attempts) == 3
     assert [call[0] for call in owned.calls] == ["spawn"]
-    assert capsys.readouterr().err.count("did not confirm init") == 1
+    assert capsys.readouterr().err == (
+        "git-harness: Claude owned startup did not confirm init: not ready 3\n"
+    )

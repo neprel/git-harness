@@ -163,3 +163,61 @@ def test_deep_evidence_root_preserves_private_socket_commands_and_original_owner
             (("set-option", "-g", "status", "off"), {}),
             (("set-window-option", "-t", "only", "remain-on-exit", "on"), {}),
         ]
+
+
+@pytest.mark.parametrize("kind", ["owned", "imported"])
+@pytest.mark.parametrize("custom", [False, True])
+def test_existing_controller_home_uses_genuine_default_or_selected_custom_profile(
+    workspace, monkeypatch, kind, custom
+):
+    from tests.native.claude import controller, import_controller
+
+    if custom:
+        expected = workspace.root / "distinct-custom-home"
+        expected.mkdir()
+        monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(expected))
+    else:
+        expected = Path(workspace.environment["HOME"]) / ".claude"
+        monkeypatch.delenv("CLAUDE_CONFIG_DIR", raising=False)
+    monkeypatch.setattr(sys, "argv", ["never-execute-native", str(workspace.root / "output")])
+    scenario = controller.Scenario() if kind == "owned" else import_controller.ImportedScenario()
+    assert scenario.home == expected.resolve()
+    assert ("CLAUDE_CONFIG_DIR" in __import__("os").environ) is custom
+    assert scenario.client is None and scenario.socket is None
+    assert not (workspace.root / "output").exists()
+
+
+@pytest.mark.parametrize("kind", ["owned", "imported"])
+@pytest.mark.parametrize("startup,pending", [(True, True), (True, False), (False, True)])
+def test_existing_startup_wait_reuses_permanent_failure_only_before_registration(
+    tmp_path, monkeypatch, kind, startup, pending
+):
+    from git_harness.session import Target
+    from tests.native.claude import controller, import_controller
+
+    target = Target(tmp_path / "owned.json", tmp_path)
+    target.runtime_directory.mkdir()
+    (target.runtime_directory / "diagnostics.log").write_bytes(
+        b"git-harness: Claude owned startup did not confirm init: private reason\n"
+    )
+    cls = controller.Scenario if kind == "owned" else import_controller.ImportedScenario
+    case = cls.__new__(cls)
+    case.target, case.state, case.phase = target, {}, kind
+    case.remaining = lambda _: None
+    case.screen = lambda: {"text": "live TUI", "fields": ["1", "0", "", "2", "9", "120", "40"]}
+    case.startup_pending = lambda: pending
+    native = SimpleNamespace(
+        owner=SimpleNamespace(process=SimpleNamespace(pid=1)),
+        session_id="controlled",
+        launch_directory=tmp_path,
+    )
+    case.view = lambda: (native, SimpleNamespace(available=True, safe_terminal=True))
+    monkeypatch.setattr(controller.time, "sleep", lambda _: pytest.fail("unnecessary startup wait"))
+    if startup and pending:
+        with pytest.raises(RuntimeError, match="owning helper permanently refused init") as error:
+            case.wait_empty(startup=startup)
+        assert "private reason" not in str(error.value)
+        assert case.state["owned_startup_failure"] == "claude"
+    else:
+        assert case.wait_empty(startup=startup) is native
+        assert "owned_startup_failure" not in case.state

@@ -8,8 +8,10 @@ from pathlib import Path
 
 import pytest
 
+from git_harness.diagnostics import run_with_diagnostics
 from git_harness.harnesses.pi.history import FORMAT, VERSION, decode, serialize
 from git_harness.history import EventKind, HistoryConflict, MessageContent, encode_event
+from git_harness.session import Target
 
 FIXTURES = Path(__file__).parents[1] / "fixtures/v1"
 SID = "11111111-1111-4111-8111-111111111111"
@@ -36,7 +38,7 @@ def read(records, leaf="00000005", cursor=None):
     )
 
 
-def test_native_optional_fields_warn_and_preserve_lineage(records, capsys):
+def test_native_optional_fields_warn_and_preserve_lineage(records, capsys, tmp_path):
     before = read(records)
     records[0]["futureField"] = "PRIVATE_NATIVE_VALUE"
     for record in records:
@@ -56,12 +58,16 @@ def test_native_optional_fields_warn_and_preserve_lineage(records, capsys):
     records[0]["futureField"] = "CHANGED"
     with pytest.raises(HistoryConflict, match="prefix"):
         read(records, cursor=after.cursor)
+    target = Target(tmp_path / "selected.json", tmp_path)
+    run_with_diagnostics(target, lambda: read(records))
+    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
     warning = capsys.readouterr()
-    assert not warning.out and "Pi read_history" in warning.err
-    assert "futureField" in warning.err and "timestamp" in warning.err
-    assert "futureEntryField" in warning.err
-    assert "futureBlockField" in warning.err
-    assert "PRIVATE_NATIVE_VALUE" not in warning.err
+    assert not warning.out and not warning.err
+    assert "Pi read_history" in diagnostic
+    assert "futureField" in diagnostic and "timestamp" in diagnostic
+    assert "futureEntryField" in diagnostic
+    assert "futureBlockField" in diagnostic
+    assert "PRIVATE_NATIVE_VALUE" not in diagnostic
 
 
 def test_missing_native_content_is_a_read_command_error(records):

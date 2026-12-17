@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from git_harness.diagnostics import run_with_diagnostics
 from git_harness.harnesses.antigravity import history, wire
 from git_harness.history import (
     EventKind,
@@ -18,6 +19,7 @@ from git_harness.history import (
     Role,
     canonical_event_id,
 )
+from git_harness.session import Target
 
 SID = "11111111-1111-4111-8111-111111111111"
 TRAJECTORY = "22222222-2222-4222-8222-222222222222"
@@ -182,7 +184,7 @@ def test_unverified_storage_identity_schema_or_envelope_is_conflict(sql, args):
         history.decode(edited(candidate(), sql, args), SID)
 
 
-def test_native_schema_metadata_is_optional_but_content_and_prefix_are_not(capsys):
+def test_native_schema_metadata_is_optional_but_content_and_prefix_are_not(capsys, tmp_path):
     source = candidate()
     before = history.decode(source, SID)
     extra = edited(source, "ALTER TABLE steps ADD COLUMN futureField TEXT")
@@ -212,11 +214,15 @@ def test_native_schema_metadata_is_optional_but_content_and_prefix_are_not(capsy
     removed = edited(populated, "ALTER TABLE steps DROP COLUMN render_info")
     with pytest.raises(HistoryConflict, match="prefix"):
         history.decode(removed, SID, sealed)
+    target = Target(tmp_path / "selected.json", tmp_path)
+    run_with_diagnostics(target, lambda: history.decode(extra, SID))
+    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
     warning = capsys.readouterr()
-    assert not warning.out and "Antigravity read_history" in warning.err
-    assert "futureField" in warning.err and "render_info" in warning.err
-    assert "gen_metadata" in warning.err and "PRIVATE_NATIVE_VALUE" not in warning.err
-    assert "255" in warning.err
+    assert not warning.out and not warning.err
+    assert "Antigravity read_history" in diagnostic
+    assert "futureField" in diagnostic and "render_info" in diagnostic
+    assert "gen_metadata" in diagnostic and "PRIVATE_NATIVE_VALUE" not in diagnostic
+    assert "255" in diagnostic
 
 
 def test_missing_native_step_payload_is_a_read_command_error():
@@ -227,7 +233,7 @@ def test_missing_native_step_payload_is_a_read_command_error():
 
 @pytest.mark.parametrize("index,number,role", [(0, 19, "user"), (1, 20, "assistant")])
 def test_nested_native_message_payload_addition_warns_without_content_loss(
-    capsys, index, number, role
+    capsys, index, number, role, tmp_path
 ):
     source = candidate()
     before = history.decode(source, SID)
@@ -250,9 +256,13 @@ def test_nested_native_message_payload_addition_warns_without_content_loss(
     assert history.decode(changed, SID, after.cursor).events == ()
     with pytest.raises(HistoryConflict, match="prefix"):
         history.decode(changed, SID, before.cursor)
+    target = Target(tmp_path / "selected.json", tmp_path)
+    run_with_diagnostics(target, lambda: history.decode(changed, SID))
+    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
     captured = capsys.readouterr()
-    assert not captured.out and f"Antigravity read_history {role}-step payload" in captured.err
-    assert "255" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+    assert not captured.out and not captured.err
+    assert f"Antigravity read_history {role}-step payload" in diagnostic
+    assert "255" in diagnostic and "PRIVATE_NATIVE_VALUE" not in diagnostic
 
 
 def test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening():
@@ -289,7 +299,9 @@ def external_input(system, index=0, raw=None):
 
 
 @pytest.mark.parametrize("position", ["system", "agent"])
-def test_existing_external_input_structural_metadata_warns_without_changing_text(position, capsys):
+def test_existing_external_input_structural_metadata_warns_without_changing_text(
+    position, capsys, tmp_path
+):
     agent = wire.text_field(4, "controlled external input")
     source = external_input(wire.bytes_field(4, agent))
     before = history.decode(source, SID)
@@ -305,9 +317,13 @@ def test_existing_external_input_structural_metadata_warns_without_changing_text
     assert after.events == before.events and history.decode(changed, SID, after.cursor).events == ()
     with pytest.raises(HistoryConflict, match="prefix"):
         history.decode(changed, SID, before.cursor)
+    target = Target(tmp_path / "selected.json", tmp_path)
+    run_with_diagnostics(target, lambda: history.decode(changed, SID))
+    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
     captured = capsys.readouterr()
-    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
-    assert "PRIVATE_NATIVE_VALUE" not in captured.err
+    assert not captured.out and not captured.err
+    assert "255" in diagnostic and "Antigravity read_history" in diagnostic
+    assert "PRIVATE_NATIVE_VALUE" not in diagnostic
 
 
 def test_external_input_text_preserves_unicode_envelope_and_native_provenance():

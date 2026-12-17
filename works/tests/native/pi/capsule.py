@@ -120,6 +120,9 @@ def exercise(request, monkeypatch, out, workspace_root):
             assert addon["mach_o_cpu" if mac else "elf_machine"] == (0x01000007 if mac else 183)
         workspace = Workspace(workspace_root.resolve())
         env = workspace.environment
+        custom_profile = workspace.root / "custom-native-pi"
+        custom_profile.mkdir()
+        env["PI_CODING_AGENT_DIR"] = str(custom_profile)
         (workspace.bin / "pi").symlink_to(entry)
         env.update(
             PATH=f"{workspace.bin}:{node.parent}:/usr/local/bin:/usr/bin:/bin",

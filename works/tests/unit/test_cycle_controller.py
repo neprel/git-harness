@@ -3,6 +3,7 @@
 import os
 import shlex
 import subprocess
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -11,6 +12,58 @@ from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ConfigureResult
 from tests.native.cycle_controller import Cycle, claude_consent
 from tests.native.cycle_profiles import prepare
+
+
+@pytest.mark.parametrize("large_prefix", [False, True])
+def test_registration_wait_observes_permanent_claude_failure_with_live_tui(tmp_path, large_prefix):
+    from git_harness.session import Target
+    from tests.native.cycle_controller import DIAGNOSTIC_LIMIT
+
+    target = Target(tmp_path / "cycle.json", tmp_path)
+    target.runtime_directory.mkdir()
+    prefix = b"earlier controlled diagnostics\n"
+    if large_prefix:
+        prefix += b"x\n" * (DIAGNOSTIC_LIMIT // 2)
+    (target.runtime_directory / "diagnostics.log").write_bytes(
+        prefix + b"git-harness: Claude owned startup did not confirm init: private reason\n"
+    )
+    case = object.__new__(Cycle)
+    case.target, case.report = target, {"phases": [{"stage": "starting"}]}
+    case.server = SimpleNamespace(rejections=[])
+    case.view = SimpleNamespace(status=None, output=b"live TUI")
+    case.frame = lambda *args: "live TUI"
+    with pytest.raises(AssertionError, match="owning helper permanently refused init") as error:
+        case.wait("claude", [], {}, lambda frame: None)
+    assert case.view.status is None and "private reason" not in str(error.value)
+    assert case.report["owned_startup_failure"] == "claude"
+
+
+@pytest.mark.parametrize(
+    "name,stage,content",
+    [
+        ("claude", "starting", None),
+        ("claude", "starting", b"warning: optional field\n"),
+        ("claude", "registered", b"git-harness: Claude owned startup did not confirm init\n"),
+        ("pi", "starting", b"git-harness: Claude owned startup did not confirm init\n"),
+    ],
+)
+def test_registration_wait_does_not_promote_other_diagnostics_to_failure(
+    tmp_path, name, stage, content
+):
+    from git_harness.session import Target
+
+    target = Target(tmp_path / "cycle.json", tmp_path)
+    if content is not None:
+        target.runtime_directory.mkdir()
+        (target.runtime_directory / "diagnostics.log").write_bytes(content)
+    case = object.__new__(Cycle)
+    case.target, case.report = target, {"phases": [{"stage": stage}]}
+    case.server = SimpleNamespace(rejections=[])
+    case.view = SimpleNamespace(status=None, output=b"live TUI")
+    case.frame = lambda *args: "live TUI"
+    observations = iter((None, "verified registration"))
+    assert case.wait(name, [], {}, lambda frame: next(observations)) == "verified registration"
+    assert "owned_startup_failure" not in case.report
 
 
 @pytest.mark.parametrize("result", ["passed", "failed"])
@@ -324,6 +377,22 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
     }
     assert "options" not in native_config["providers"]["fixture"]
     assert secret not in str(workspace.environment)
+    assert all(
+        key not in workspace.environment
+        for key in (
+            "CODEX_HOME",
+            "CLAUDE_CONFIG_DIR",
+            "PI_CODING_AGENT_DIR",
+            "XDG_CONFIG_HOME",
+            "XDG_DATA_HOME",
+            "XDG_STATE_HOME",
+            "XDG_CACHE_HOME",
+        )
+    )
+    home = Path(workspace.environment["HOME"])
+    assert (home / ".codex/config.toml").is_file()
+    assert (home / ".claude/settings.json").is_file()
+    assert (home / ".pi/agent/models.json").is_file()
     assert workspace.environment["ANTHROPIC_API_KEY"] == "local-dummy"
     assert "OPENAI_API_KEY" not in workspace.environment
     assert os.environ["OPENAI_API_KEY"] == secret
@@ -515,7 +584,6 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
     tmp_path, monkeypatch, frame
 ):
     from git_harness.defaults import Environment
-    from git_harness.history import EventKind, MessageContent, Role
     from git_harness.session import Target, resolve_target
     from tests.native import cycle_controller as controller
 
@@ -525,14 +593,10 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
     case = object.__new__(Cycle)
     case.cwd, case.env = cwd, {"GIT_HARNESS_DIR": ".sessions", "GIT_HARNESS_FILE": "cycle.json"}
     case.target = Target(cwd / ".sessions/cycle.json", cwd)
-    events = tuple(
-        SimpleNamespace(kind=EventKind.MESSAGE, role=Role(role), content=MessageContent(text))
-        for role, text in controller.pairs(0)
-    )
-    case.store = SimpleNamespace(snapshot=lambda: SimpleNamespace(events=events))
+    case.store = SimpleNamespace(snapshot=lambda: None)
     case.report, case.deadline = {"phases": []}, float("inf")
     case.server = SimpleNamespace(requests=[], rejections=[])
-    monkeypatch.setattr(controller, "seed_source", lambda *args, **kwargs: "fixture")
+    monkeypatch.setattr(controller, "seed_source", lambda *args, **kwargs: pytest.fail("preseed"))
     monkeypatch.setattr(case, "initialize_antigravity", lambda: None)
     observed = []
 

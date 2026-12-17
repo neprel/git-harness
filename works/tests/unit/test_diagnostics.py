@@ -32,15 +32,13 @@ def test_target_derived_file_is_private_readable_and_append_only(
     path = target.runtime_directory / "diagnostics.log"
 
     def operation():
-        print("warning: first 世界", file=sys.stderr)
+        diagnostics.warn("warning: first 世界")
         assert "warning: first 世界" in path.read_text()
         return 0
 
     assert diagnostics.run_with_diagnostics(target, operation) == 0
     assert (
-        diagnostics.run_with_diagnostics(
-            target, lambda: print("warning: second", file=sys.stderr) or 0
-        )
+        diagnostics.run_with_diagnostics(target, lambda: diagnostics.warn("warning: second") or 0)
         == 0
     )
     assert path.read_text() == "warning: first 世界\nwarning: second\n"
@@ -159,3 +157,12 @@ def test_short_diagnostic_write_is_deferred_failure_not_success(tmp_path, monkey
         == 1
     )
     assert "diagnostic file write or flush failed" in capsys.readouterr().err
+
+
+def test_nonfatal_warning_without_active_diagnostics_is_quiet_and_has_no_files(tmp_path, capsys):
+    before = {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in tmp_path.rglob("*")}
+    diagnostics.warn("warning: compatible optional field")
+    assert not capsys.readouterr().err
+    assert {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in tmp_path.rglob("*")} == before
+    print("operation_failed: actual command error", file=sys.stderr)
+    assert capsys.readouterr().err == "operation_failed: actual command error\n"

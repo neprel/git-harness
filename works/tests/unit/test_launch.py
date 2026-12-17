@@ -153,8 +153,9 @@ def test_invalid_native_plan_is_rejected_without_launch(context, mode):
 
 def test_adapter_cannot_replace_enabled_history_with_a_fresh_launch(context):
     target, adapters = context
-    with HistoryStore(target).writer(create=True):
-        pass
+    from git_harness.history import SyncRequest, synchronize
+
+    synchronize(HistoryStore(target), adapters, {}, SyncRequest(1))
     adapters["alpha"].launch = lambda _: LaunchPlan(
         ("native",), target.launch_directory, {}, fresh_session=True
     )
@@ -278,3 +279,38 @@ def test_activity_guard_shares_budget_across_recorded_native_checks(context, mon
     with pytest.raises(GitHarnessError) as error:
         launch.guard(target, launch.registration(target), adapters, 1, ("beta", "B"))
     assert error.value.exit_code == 5 and budgets == [1.0, 0.4]
+
+
+def test_late_fresh_plan_cannot_replace_source_established_by_sync(context):
+    target, adapters = context
+    adapter = adapters["alpha"]
+    calls = []
+
+    def changing(request):
+        calls.append(request.session_id)
+        return LaunchPlan(
+            ("native",),
+            request.launch_directory,
+            request.environment,
+            fresh_session=len(calls) > 1,
+        )
+
+    adapter.launch = changing
+    descriptor = target.path.read_bytes()
+    with pytest.raises(
+        GitHarnessError, match="fresh launch cannot replace shared history"
+    ) as error:
+        launch.prepare(
+            target,
+            HistoryStore(target),
+            adapters,
+            {},
+            None,
+            1,
+            preview=False,
+            warning=lambda _: None,
+        )
+    assert error.value.exit_code == 5 and calls == ["A", "A"]
+    snapshot = HistoryStore(target).snapshot()
+    assert snapshot.source is not None and snapshot.sessions
+    assert target.path.read_bytes() == descriptor

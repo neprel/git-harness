@@ -114,7 +114,7 @@ raise SystemExit(main(["run","--target",project,"--harness","claude"]))
         os.close(master)
 
 
-def test_print_only_keeps_warning_on_stderr_and_creates_no_diagnostic_file(
+def test_print_only_suppresses_warning_and_creates_no_diagnostic_file(
     tmp_path, monkeypatch, capsys
 ):
     def prepare(*args, **kwargs):
@@ -126,7 +126,7 @@ def test_print_only_keeps_warning_on_stderr_and_creates_no_diagnostic_file(
     monkeypatch.setattr(run, "prepare", prepare)
     monkeypatch.setattr(run, "run_with_diagnostics", lambda *args: pytest.fail("preview capture"))
     assert main(["run", "--target", str(tmp_path), "--harness", "claude", "--print"]) == 0
-    assert "warning: ordinary preview" in capsys.readouterr().err
+    assert not capsys.readouterr().err
     assert not list(tmp_path.rglob("diagnostics.log"))
 
 

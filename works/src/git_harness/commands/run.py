@@ -2,11 +2,10 @@
 
 import os
 import shlex
-import sys
 from argparse import ArgumentParser, Namespace
 
 from ..defaults import DEFAULTS
-from ..diagnostics import run_with_diagnostics
+from ..diagnostics import run_with_diagnostics, warn
 from ..errors import ExitCode
 from ..harnesses import HARNESSES, harness_names
 from ..history import HistoryStore
@@ -39,7 +38,7 @@ class RunCommand:
         environment = dict(os.environ)
 
         def warning(message):
-            print(f"warning: {message}", file=sys.stderr)
+            warn(f"warning: {message}")
 
         if args.print_only:
             _, prepared = prepare(

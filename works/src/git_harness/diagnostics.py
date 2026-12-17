@@ -42,6 +42,12 @@ class _Stream:
             self.failed = True
 
 
+def warn(message):
+    """Retain nonfatal warnings only in an already active diagnostic stream."""
+    if isinstance(sys.stderr, _Stream):
+        print(message, file=sys.stderr)
+
+
 def run_with_diagnostics(target, operation):
     """Keep diagnostic I/O failures outside the original operation and cleanup."""
     path = target.runtime_directory / "diagnostics.log"

@@ -65,7 +65,9 @@ package settings. Running workers keep their startup environment.
 
 ## Results and safe decisions
 
-Normal text/results go to stdout; warnings and errors to stderr. `--json` exists
+Normal text/results go to stdout; actual errors go to stderr. Nonfatal warnings
+remain in existing structured fields and available diagnostic logging, without
+ordinary warning lines or creating a log for read-only commands. `--json` exists
 only on check/sync, prints one metadata object even with quiet, and contains no
 transcript. Errors can instead produce no JSON and a `code: explanation` on stderr;
 parser errors print usage there. Inspect the exit status as well as the output.
@@ -233,13 +235,16 @@ git-harness run --harness codex
 ```
 
 Starts/resumes interactively in the resolved native cwd with inherited terminal
-I/O. Timeout bounds operations, not the interactive lifetime. Without history,
-each harness resumes its own saved SID. Codex starts a new empty SID at the same
+I/O. Timeout bounds operations, not the interactive lifetime. Normal managed run
+enables common history automatically for fresh and existing configured targets;
+a separate manual sync is not required. Codex starts a new empty SID at the same
 configured registration only when native history is positively absent and the
 captured owner and writer are verified inactive. Its warning uses the diagnostic
 file below. Saved history resumes normally; a missing previously known source,
-unreadable/corrupt source or unknown activity blocks this exception. With history
-enabled, final sync prepares the context before switching. Actual launch uses
+unreadable/corrupt source or unknown activity blocks this exception. Newly enabled
+empty common storage permits the same exception; canonical conversation or a
+previously verified native source does not. Synchronization prepares the context
+before launch or switching. Actual launch uses
 argument arrays and preserves user configuration/trust.
 Owned integrations attempt enabled-history final sync and original-worker cleanup.
 
@@ -254,7 +259,9 @@ stderr to that already-open file; its stdin/stdout and the TUI terminal I/O stay
 unchanged. Native stderr is private, unsanitized diagnostic content and can contain
 sensitive data. Direct child-FD writes retain native I/O behavior; they do not use
 the Python deferred-write-loss detection described below.
-`run --print` and other ordinary CLI commands still warn on stderr.
+Nonfatal warnings from `run --print` and other ordinary commands stay quiet.
+Read-only commands do not create a diagnostic file for a warning. Actual errors
+and exit statuses remain visible; Native TUI output is not filtered.
 
 If the file cannot open, run returns 1 before starting Native. Python write or
 flush failure after opening does not interrupt preparation, Native or original cleanup.
@@ -290,13 +297,15 @@ git-harness sync --harness claude --dry-run --json
 git-harness run --harness claude
 ```
 
-Explicit non-preview sync enables history/index.json beside the registration.
+Normal managed run and explicit non-preview sync enable history/index.json beside
+the registration. Configuration and direct-native callbacks do not enable it.
 It appends new portable events, reuses verified up-to-date projections, or creates
 a fresh destination session; it never rewrites old native history. Destination
 mapping changes only after verified import; current harness changes at confirmed
 init. Repeated unchanged sync is a no-op/reuse. No portable content yields
-`no_history`, not invented context. Cross-provider transfer warns: receiving
-clients may submit earlier content to their provider. Review privacy first.
+`no_history`, not invented context. Receiving cloud clients can submit earlier
+historical content to their provider. Review privacy before transferring context;
+existing structured transfer warnings and available diagnostics retain the notice.
 
 JSON: `direction` (checkpoint/reuse/materialize/restore/recover/no_history;
 disabled for a disabled non-opting-in integration), `source_harness`,

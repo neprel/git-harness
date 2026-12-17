@@ -2,7 +2,6 @@
 
 import os
 import subprocess
-import sys
 from argparse import ArgumentParser, Namespace
 from pathlib import Path
 
@@ -16,6 +15,7 @@ from ..configuration import (
     managed_block,
 )
 from ..defaults import DEFAULTS
+from ..diagnostics import warn
 from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES, harness_names
 from ..harnesses.base import (
@@ -249,14 +249,13 @@ class ConfigCommand:
             for _, result in planned:
                 for change in result.changes:
                     print(f"{change.action}: {change.path}; {change.description}")
-        print(
+        warn(
             f"warning: Hooks use installed git-harness {__version__} via {executable[0]}; "
             "same-location upgrades preserve callback commands. "
             "Native trust/approval is still required; "
-            "no trust was granted.",
-            file=sys.stderr,
+            "no trust was granted."
         )
         for _, result in planned:
             for warning in result.warnings:
-                print(f"warning: {warning}", file=sys.stderr)
+                warn(f"warning: {warning}")
         return ExitCode.SUCCESS

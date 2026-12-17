@@ -85,9 +85,7 @@ class State:
         with self.lock:
             if not 0 <= phase < len(ORDER) or not isinstance(sid, str) or not sid:
                 raise ValueError("unknown current cycle identity")
-            if phase != self.phase and (
-                phase != self.phase + 1 or self.main[self.phase] != int(self.phase > 0)
-            ):
+            if phase != self.phase and (phase != self.phase + 1 or self.main[self.phase] != 1):
                 raise ValueError("cycle phase not complete")
             self.phase, self.sid = phase, sid
 
@@ -114,8 +112,8 @@ class State:
     def admit(self, body, protocol):
         with self.lock:
             phase, name = self.phase, ORDER[self.phase]
-            if phase == 0 or self.sid is None:
-                raise ValueError("initial source requires zero model requests")
+            if self.sid is None:
+                raise ValueError("cycle requires a registered current source")
             if name != "antigravity" and body.get("model") != MODELS[name]:
                 raise ValueError("unknown fixture model")
             if name == "antigravity":

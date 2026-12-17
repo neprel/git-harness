@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from git_harness.diagnostics import run_with_diagnostics
 from git_harness.harnesses.opencode.history import FORMAT, VERSION, decode, serialize
 from git_harness.history import (
     EventKind,
@@ -18,6 +19,7 @@ from git_harness.history import (
     canonical_event_id,
     encode_event,
 )
+from git_harness.session import Target
 
 SID = "ses_22222222222242228222222222222222"
 TARGET = "ses_33333333333343338333333333333333"
@@ -33,7 +35,7 @@ def read(value, cursor=None):
     return decode(raw(value), SID, CWD, native_version=VERSION, cursor=cursor)
 
 
-def test_native_optional_fields_warn_and_keep_required_messages(capsys):
+def test_native_optional_fields_warn_and_keep_required_messages(capsys, tmp_path):
     value = json.loads(FIXTURE.read_text())
     before = read(value)
     value["futureBundleField"] = "PRIVATE_NATIVE_VALUE"
@@ -51,12 +53,16 @@ def test_native_optional_fields_warn_and_keep_required_messages(capsys):
     value["messages"][0]["futureField"] = "CHANGED"
     with pytest.raises(HistoryConflict, match="prefix"):
         read(value, after.cursor)
+    target = Target(tmp_path / "selected.json", tmp_path)
+    run_with_diagnostics(target, lambda: read(value))
+    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
     warning = capsys.readouterr()
-    assert not warning.out and "OpenCode read_history" in warning.err
-    assert "futureField" in warning.err and "projectID" in warning.err
-    assert "futureBundleField" in warning.err
-    assert "futureBlockField" in warning.err
-    assert "created" in warning.err and "PRIVATE_NATIVE_VALUE" not in warning.err
+    assert not warning.out and not warning.err
+    assert "OpenCode read_history" in diagnostic
+    assert "futureField" in diagnostic and "projectID" in diagnostic
+    assert "futureBundleField" in diagnostic
+    assert "futureBlockField" in diagnostic
+    assert "created" in diagnostic and "PRIVATE_NATIVE_VALUE" not in diagnostic
 
 
 def test_missing_native_location_is_a_read_command_error():

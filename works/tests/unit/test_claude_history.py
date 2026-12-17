@@ -6,8 +6,10 @@ from pathlib import Path
 
 import pytest
 
+from git_harness.diagnostics import run_with_diagnostics
 from git_harness.harnesses.claude.history import decode, project_directory_name
 from git_harness.history import EventKind, HistoryConflict, Role, encode_event
+from git_harness.session import Target
 
 pytestmark = pytest.mark.unit
 ROOT = Path(__file__).parents[1] / "fixtures/v1/claude-2.1.209.jsonl"
@@ -23,7 +25,7 @@ def raw(items):
     return b"".join((json.dumps(item, ensure_ascii=False) + "\n").encode() for item in items)
 
 
-def test_native_optional_fields_warn_and_keep_the_selected_graph(capsys):
+def test_native_optional_fields_warn_and_keep_the_selected_graph(capsys, tmp_path):
     items = records()
     before = decode(raw(items), SID, CWD)
     for item in items:
@@ -40,11 +42,15 @@ def test_native_optional_fields_warn_and_keep_the_selected_graph(capsys):
     assert decode(data, SID, CWD, after.cursor).events == ()
     with pytest.raises(HistoryConflict, match="prefix"):
         decode(ROOT.read_bytes(), SID, CWD, after.cursor)
+    target = Target(tmp_path / "selected.json", tmp_path)
+    run_with_diagnostics(target, lambda: decode(data, SID, CWD))
+    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
     warning = capsys.readouterr()
-    assert not warning.out and "Claude read_history" in warning.err
-    assert "futureField" in warning.err and "timestamp" in warning.err
-    assert "futureBlockField" in warning.err
-    assert "PRIVATE_NATIVE_VALUE" not in warning.err
+    assert not warning.out and not warning.err
+    assert "Claude read_history" in diagnostic
+    assert "futureField" in diagnostic and "timestamp" in diagnostic
+    assert "futureBlockField" in diagnostic
+    assert "PRIVATE_NATIVE_VALUE" not in diagnostic
 
 
 def test_missing_native_session_is_a_read_command_error():

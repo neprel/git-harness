@@ -534,3 +534,14 @@ success receipts. Broader event/loss coverage retains separate synthetic and
 per-adapter proof. Earlier failed cycles remain failures with their recorded
 unknown causes; later success does not explain them. No accepted case was replayed
 solely for this documentation reconciliation.
+
+
+The TASK053/TASK054 source correction changes the existing shared-cycle fixture to
+start without an index and with native profile/XDG selectors unset. It uses one
+actual initial turn and five switches (six fixed Main responses), then checks
+lifecycle-captured canonical context after normal exit before explicit sync.
+Existing Codex/Claude/Pi per-adapter capsules use distinct private custom roots;
+OpenCode retains distinct XDG roots and Antigravity its separate HOME. Ordinary
+controls verify the fixture protocol and command defaults; actual combined Native
+qualification remains required at the exact revised source. Historical accepted
+five-Main evidence above does not qualify these revised paths.

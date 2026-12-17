@@ -135,7 +135,9 @@ inside their adapters; the guard introduces no native format or name logic.
 
 SyncResult.history_pin is private launch metadata and excluded from public JSON.
 HistoryPin binds physical index/import digests, with a missing index representing
-disabled history. It is captured before the sync writer lease ends; preview pins
+disabled history. Normal run enables storage under the existing writer lease;
+the positively verified empty-session plan also binds its empty store under that
+lease. The pin is captured before the lease ends; preview pins
 its physical initial state while computing planned changes in memory.
 HistoryStore.unchanged(pin) acquires the same OS lease as all history writers and
 validates the pinned state without enable/recovery. Launch nests the target lock

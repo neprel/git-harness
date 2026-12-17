@@ -25,7 +25,7 @@ uvx git-harness --help
 Workers run in the foreground unless `--background` (`-b`) is set. Stop ends
 workers, not the harness. Run is interactive. Use `--from .` when a reply is
 needed; reply with the received `from` value as `--target`. Transport acceptance
-does not prove the agent processed a message. Explicit sync enables history;
+does not prove the agent processed a message. Normal run and explicit sync enable history;
 review privacy before transferring context. Native capabilities require verified
 adapters and trusted lifecycle integration.
 """

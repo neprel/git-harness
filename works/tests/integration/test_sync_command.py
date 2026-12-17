@@ -142,14 +142,15 @@ def test_native_required_data_error_ends_only_sync_command(
     assert psutil.Process().is_running()
 
 
-def test_json_reports_metadata_without_contents_and_warns_before_transfer(context, capsys):
+def test_json_reports_metadata_and_structured_transfer_warning_without_stderr(context, capsys):
     target, _, b = context
     assert main(["sync", "--target", str(target.path), "--harness", "beta", "--json"]) == 0
     captured = capsys.readouterr()
     report = json.loads(captured.out)
     assert report["direction"] == "materialize" and report["source_session_id"] == "A"
     assert report["target_harness"] == "beta" and report["target_session_id"] == b.writes[0]
-    assert report["added_count"] == 1 and "warning:" in captured.err
+    assert report["added_count"] == 1 and not captured.err
+    assert any("prior contents to its provider" in warning for warning in report["warnings"])
     assert "private synthetic contents" not in captured.out + captured.err
     assert read_registration(target)["harness"] == "alpha"
 

@@ -93,6 +93,9 @@ def exercise(request, monkeypatch, out, workspace_root):
         )
         workspace = Workspace(workspace_root)
         env = workspace.environment
+        custom_profile = workspace.root / "custom-native-codex"
+        custom_profile.mkdir()
+        env["CODEX_HOME"] = str(custom_profile)
         (workspace.bin / "codex").symlink_to(client)
         env.update(
             PATH=str(workspace.bin)

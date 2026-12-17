@@ -109,7 +109,7 @@ def test_changed_sdk_context_is_refused(parent, change):
         native.verify(context, str(extension))
 
 
-def test_missing_package_release_warns_without_rejecting_actual_entry(parent, capsys):
+def test_missing_package_release_warns_without_rejecting_actual_entry(parent, capsys, tmp_path):
     context, extension, _, _, entry = parent
     metadata = entry.parent.parent / "package.json"
     value = json.loads(metadata.read_text())
@@ -117,8 +117,15 @@ def test_missing_package_release_warns_without_rejecting_actual_entry(parent, ca
     metadata.write_text(json.dumps(value))
     assert native.package(entry) is None
     assert native.verify(context, str(extension))[0].pid == context["pid"]
+    from git_harness.diagnostics import run_with_diagnostics
+    from git_harness.session import Target
+
+    target = Target(tmp_path / "selected.json", tmp_path)
+    run_with_diagnostics(target, lambda: native.verify(context, str(extension)))
     captured = capsys.readouterr()
-    assert not captured.out and "Pi discover" in captured.err and "package.version" in captured.err
+    assert not captured.out and not captured.err
+    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+    assert "Pi discover" in diagnostic and "package.version" in diagnostic
 
 
 def test_callback_keeps_old_direct_resource_when_the_installed_template_changes(

@@ -6,6 +6,7 @@ import sys
 from argparse import SUPPRESS, ArgumentParser, Namespace
 
 from ..defaults import DEFAULTS
+from ..diagnostics import warn
 from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES, harness_names
 from ..history import HistoryStore, SourceIdentity, SyncRequest, synchronize
@@ -89,7 +90,7 @@ class SyncCommand:
                 require_owner=bool(args.hook),
                 expected_enrollment=expected_enrollment,
             ),
-            warning=lambda message: print(f"warning: {message}", file=sys.stderr),
+            warning=lambda message: warn(f"warning: {message}"),
         )
         if args.json:
             print(json.dumps(result.public(), ensure_ascii=False, sort_keys=True))

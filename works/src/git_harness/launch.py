@@ -4,7 +4,7 @@ import math
 import subprocess
 import time
 from collections.abc import Callable, Mapping
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
@@ -199,8 +199,38 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
     guard(target, data, adapters, timeout, (selected, saved), store=store)
     session_id, migration, revision = saved, False, 0
 
-    # Disabled history remains disabled. Enabled targets share sync's full source,
-    # divergence, candidate recovery and projection verification operations.
+    # Resolve the adapter's positively verified empty-session exception before
+    # sync attempts to read an ID that never acquired native history.
+    plan = None
+    snapshot = store.snapshot()
+    empty = snapshot is None or not (
+        snapshot.source is not None
+        or snapshot.events
+        or snapshot.sessions
+        or snapshot.losses
+        or snapshot.revision
+        or snapshot.pending_import
+    )
+    if empty and saved is not None and data["harness"] == selected:
+        pin = store.pin()
+        try:
+            with nullcontext() if preview else store.unchanged(pin, timeout):
+                candidate = adapter.launch(
+                    LaunchRequest(
+                        target.launch_directory,
+                        target.path,
+                        clean_environment(adapters, environment),
+                        saved,
+                    )
+                )
+                store.check_pin(pin)
+        except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
+            raise failure(
+                "launch_unavailable", "native launch plan could not be prepared"
+            ) from error
+        if isinstance(candidate, LaunchPlan) and candidate.fresh_session is True:
+            plan = candidate
+
     def before_materialize(source, destination):
         guard(
             target,
@@ -212,33 +242,61 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
             sources=(source,) if source is not None else (),
         )
 
-    result = synchronize(
-        store,
-        adapters,
-        environment,
-        SyncRequest(timeout, harness=selected, dry_run=preview, enable=False),
-        warning=warning,
-        before_materialize=before_materialize,
-    )
-    if result.history_status != "disabled":
-        session_id, migration, revision = (
-            result.target_session_id,
-            result.would_materialize,
-            result.revision,
+    verified_empty_launch = plan is not None
+    if verified_empty_launch:
+        context = (
+            store.preview()
+            if preview
+            else store.writer(
+                create=True,
+                timeout=timeout,
+                guard=lambda: guard(
+                    target, data, adapters, timeout, (selected, saved), store=store
+                ),
+            )
         )
-        if result.source_missing and not revision:
-            raise failure(
-                "no_history",
-                "saved native context is missing and no canonical history exists",
-                ExitCode.UNAVAILABLE,
+        with context as writer:
+            current = writer.snapshot
+            if (
+                current.source is not None
+                or current.events
+                or current.sessions
+                or current.losses
+                or current.revision
+                or current.pending_import
+            ):
+                raise failure("history_changed", "empty-session history changed during planning")
+            history_pin = store.pin()
+        session_id = None
+    else:
+        result = synchronize(
+            store,
+            adapters,
+            environment,
+            SyncRequest(timeout, harness=selected, dry_run=preview, enable=True),
+            warning=warning,
+            before_materialize=before_materialize,
+        )
+        history_pin = result.history_pin
+        if result.history_status != "disabled":
+            session_id, migration, revision = (
+                result.target_session_id,
+                result.would_materialize,
+                result.revision,
             )
-        if result.native_missing and not revision:
-            raise failure(
-                "no_history",
-                "requested native context is missing and cannot be restored",
-                ExitCode.UNAVAILABLE,
-            )
-    store.check_pin(result.history_pin)
+            if result.source_missing and not revision:
+                raise failure(
+                    "no_history",
+                    "saved native context is missing and no canonical history exists",
+                    ExitCode.UNAVAILABLE,
+                )
+            if result.native_missing and not revision:
+                raise failure(
+                    "no_history",
+                    "requested native context is missing and cannot be restored",
+                    ExitCode.UNAVAILABLE,
+                )
+    store.check_pin(history_pin)
     guard(
         target,
         data,
@@ -246,15 +304,16 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         timeout,
         (selected, session_id),
         store=store,
-        expected_history=result.history_pin,
+        expected_history=history_pin,
     )
     if migration and preview:
-        return data, PreparedLaunch(selected, None, None, True, revision, result.history_pin)
+        return data, PreparedLaunch(selected, None, None, True, revision, history_pin)
     try:
-        cleaned = clean_environment(adapters, environment)
-        plan = adapter.launch(
-            LaunchRequest(target.launch_directory, target.path, cleaned, session_id)
-        )
+        if plan is None:
+            cleaned = clean_environment(adapters, environment)
+            plan = adapter.launch(
+                LaunchRequest(target.launch_directory, target.path, cleaned, session_id)
+            )
     except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
         raise failure("launch_unavailable", "native launch plan could not be prepared") from error
     if isinstance(plan, Unsupported):
@@ -273,12 +332,7 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
             "invalid_launch", "adapter returned an invalid launch plan", ExitCode.CONFLICT
         )
     if plan.fresh_session:
-        if (
-            result.history_status != "disabled"
-            or migration
-            or saved is None
-            or data["harness"] != selected
-        ):
+        if not verified_empty_launch or migration or saved is None or data["harness"] != selected:
             raise failure("invalid_launch", "fresh launch cannot replace shared history")
         session_id = None
     try:
@@ -290,10 +344,10 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         ) from error
     if registration(target) != data:
         raise failure("owner_changed", "target changed during launch planning", ExitCode.CONFLICT)
-    store.check_pin(result.history_pin)
+    store.check_pin(history_pin)
     if plan.fresh_session:
         warning(f"{selected} has no saved native history; starting a new empty session")
-    return data, PreparedLaunch(selected, session_id, plan, migration, revision, result.history_pin)
+    return data, PreparedLaunch(selected, session_id, plan, migration, revision, history_pin)
 
 
 def publish_intent(target, intent):
@@ -415,7 +469,7 @@ def interactive(
                 store=store,
                 expected_history=prepared.history_pin,
             )
-            if prepared.history_pin.index_sha256 is not None:
+            if prepared.history_pin.index_sha256 is not None and not prepared.plan.fresh_session:
                 verification = synchronize(
                     store,
                     adapters,

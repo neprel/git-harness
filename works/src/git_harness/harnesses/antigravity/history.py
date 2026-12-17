@@ -13,7 +13,6 @@ import binascii
 import hashlib
 import json
 import sqlite3
-import sys
 from collections import Counter
 from contextlib import closing
 from dataclasses import dataclass
@@ -21,6 +20,7 @@ from datetime import datetime
 from pathlib import Path
 from uuid import UUID
 
+from ...diagnostics import warn
 from ...errors import GitHarnessError
 from ...history import (
     CompactionContent,
@@ -92,16 +92,10 @@ def _create(db):
 
 def _warn_fields(value, known, optional=(), *, operation="read_history"):
     for field in sorted(set(value) - set(known)):
-        print(
-            f"warning: Antigravity {operation}: additional native field {field!a:.80}",
-            file=sys.stderr,
-        )
+        warn(f"warning: Antigravity {operation}: additional native field {field!a:.80}")
     for field in optional:
         if field not in value:
-            print(
-                f"warning: Antigravity {operation}: missing optional native field {field}",
-                file=sys.stderr,
-            )
+            warn(f"warning: Antigravity {operation}: missing optional native field {field}")
 
 
 def _schema(db):
@@ -124,19 +118,13 @@ def _schema(db):
             },
         }
         for name in sorted(tables - set(SCHEMA)):
-            print(
-                f"warning: Antigravity read_history: additional native table {name!a:.80}",
-                file=sys.stderr,
-            )
+            warn(f"warning: Antigravity read_history: additional native table {name!a:.80}")
         projection = {}
         for table in SCHEMA:
             if table not in tables:
                 if table in required:
                     raise HistoryConflict(f"Antigravity read_history requires native table {table}")
-                print(
-                    f"warning: Antigravity read_history: missing optional native table {table}",
-                    file=sys.stderr,
-                )
+                warn(f"warning: Antigravity read_history: missing optional native table {table}")
                 continue
             columns = {row[1] for row in db.execute(f'PRAGMA table_info("{table}")')}
             known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
@@ -146,16 +134,14 @@ def _schema(db):
                     f"Antigravity read_history requires native field {table}.{sorted(missing)[0]}"
                 )
             for name in sorted(columns - set(known)):
-                print(
+                warn(
                     "warning: Antigravity read_history: additional native field "
-                    f"{table}.{name!a:.80}",
-                    file=sys.stderr,
+                    f"{table}.{name!a:.80}"
                 )
             for name in sorted(set(known) - columns):
-                print(
+                warn(
                     "warning: Antigravity read_history: missing optional native field "
-                    f"{table}.{name}",
-                    file=sys.stderr,
+                    f"{table}.{name}"
                 )
             # Fixed known names only, never interpolate an untrusted SQL identifier.
             projection[table] = ",".join(

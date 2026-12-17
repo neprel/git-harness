@@ -53,7 +53,7 @@ def test_existing_image_structural_metadata_warns_without_value_output(legacy_fo
     with pytest.raises(HistoryConflict, match="prefix"):
         history.decode(changed, SID, before.cursor)
     captured = capsys.readouterr()
-    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+    assert not captured.out and not captured.err
     assert "PRIVATE_NATIVE_VALUE" not in captured.err
 
 

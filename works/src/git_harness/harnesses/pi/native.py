@@ -10,6 +10,7 @@ from pathlib import Path
 
 import psutil
 
+from ...diagnostics import warn
 from ...processes import ProcessIdentity
 from ...session import process_alive
 from . import configuration, read_context
@@ -61,9 +62,7 @@ def package(entry):
         raise ValueError("Pi native entry differs from the installed package")
     version = metadata.get("version")
     if "version" not in metadata:
-        print(
-            "warning: Pi discover: missing optional native field package.version", file=sys.stderr
-        )
+        warn("warning: Pi discover: missing optional native field package.version")
     return version if isinstance(version, str) and version and "\0" not in version else None
 
 

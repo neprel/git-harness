@@ -161,8 +161,8 @@ def test_native_hook_additional_fields_warn_without_acquiring_callback_authority
     with pytest.raises((ValueError, GitHarnessError)):
         hooks.handle(json.dumps(payload).encode())
     captured = capsys.readouterr()
-    assert not captured.out and "Claude lifecycle hook" in captured.err
-    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+    assert not captured.out and not captured.err
+    assert "PRIVATE_NATIVE_VALUE" not in captured.err
 
 
 def test_channel_configuration_preserves_users_and_upgrades_owned_install(workspace):

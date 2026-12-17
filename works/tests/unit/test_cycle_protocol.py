@@ -56,7 +56,9 @@ def body(phase):
 
 def state_for(phase):
     state = p.State()
-    state.begin(0, "initial")
+    state.begin(0, "current")
+    if phase:
+        state.admit(*body(0))
     for index in range(1, phase + 1):
         state.begin(index, "current")
         if index < phase:
@@ -65,18 +67,17 @@ def state_for(phase):
     return state
 
 
-def test_exact_five_switch_context_and_single_fixed_reply_each():
+def test_exact_fresh_turn_and_five_switch_context_single_fixed_reply_each():
     state = p.State()
-    state.begin(0, "initial")
-    with pytest.raises(ValueError, match="zero model"):
-        state.admit(*body(1))
-    for phase in range(1, 6):
+    with pytest.raises(ValueError, match="registered"):
+        state.admit(*body(0))
+    for phase in range(6):
         state.begin(phase, "current")
         value, protocol = body(phase)
         assert state.admit(value, protocol) == p.REPLIES[phase]
         with pytest.raises(ValueError, match="ceiling"):
             state.admit(value, protocol)
-    assert state.main == [0, 1, 1, 1, 1, 1]
+    assert state.main == [1] * 6
     assert not any(state.aux)
 
 

@@ -67,6 +67,12 @@ def route(request):
     if len(origins) != 1:
         raise HistoryConflict("Claude saved origin is missing or disagrees")
     cwd, home = origins.pop()
+    try:
+        current_home = supervisor.native_home(environment)
+    except (HistoryConflict, OSError, ValueError, RuntimeError):
+        current_home = None
+    if current_home == home:
+        return cwd, environment
     return cwd, {**environment, "CLAUDE_CONFIG_DIR": str(home)}
 
 

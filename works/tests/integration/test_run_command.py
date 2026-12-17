@@ -1,10 +1,12 @@
 """Interactive lifecycle with real owned children and file-backed fake native history."""
 
+import io
 import json
 import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 
 import psutil
@@ -12,7 +14,7 @@ import pytest
 
 from git_harness.cli import main
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.base import LaunchPlan
+from git_harness.harnesses.base import DiscoverResult, LaunchPlan
 from git_harness.history import (
     EventKind,
     HistoryStore,
@@ -112,7 +114,8 @@ def test_new_target_requires_explicit_harness_and_launches_in_target_cwd(context
     assert not target.path.exists()
     assert invoke(target, "--harness", "alpha") == 0
     assert read_registration(target)["alpha"]["session_id"] == "alpha-new"
-    assert not HistoryStore(target).index_path.exists()
+    snapshot = HistoryStore(target).snapshot()
+    assert snapshot is not None and not snapshot.events  # No invented conversation.
     assert json.loads(a.capture.read_text())["cwd"] == str(target.launch_directory)
     assert "integration" not in capsys.readouterr().err
 
@@ -138,7 +141,10 @@ def test_saved_session_resumes_with_clean_identity_and_preserved_user_config(con
     }
     assert os.environ["ALPHA_SESSION"] == "unrelated-a"
     assert read_registration(target)["agent_id"] != before
-    assert not store.index_path.exists()
+    assert store.index_path.exists() and len(store.snapshot().events) == 1
+    before_history = store.index_path.read_bytes()
+    synchronize(store, HARNESSES, {}, SyncRequest(1))
+    assert store.index_path.read_bytes() == before_history
 
 
 def test_print_preserves_new_and_saved_target(context, workspace, monkeypatch, capsys):
@@ -196,7 +202,7 @@ def test_print_migration_and_failed_migration_do_not_launch_fresh(context, works
     assert "synthetic private error" not in capsys.readouterr().err
 
 
-def test_without_continuity_harnesses_resume_independently(context):
+def test_existing_configured_target_automatically_shares_saved_history(context):
     target, a, b = context
     saved(context)
     b.create("B")
@@ -208,7 +214,8 @@ def test_without_continuity_harnesses_resume_independently(context):
     child.wait()
     assert invoke(target, "--harness", "alpha") == 0
     assert a.requests[-1].session_id == "A" and not a.writes and not b.writes
-    assert not HistoryStore(target).index_path.exists()
+    assert HistoryStore(target).index_path.exists()
+    assert len(HistoryStore(target).snapshot().events) == 1
 
 
 def test_missing_enabled_history_restores_context_but_empty_missing_refuses_launch(context):
@@ -486,7 +493,7 @@ def test_history_change_between_prepare_and_spawn_refuses_and_preserves_it(
 
 
 @pytest.mark.parametrize("phase", ["planning", "after-prepare"])
-def test_disabled_history_enabled_after_plan_refuses_spawn(context, monkeypatch, phase):
+def test_history_mutation_during_or_after_planning_refuses_spawn(context, monkeypatch, phase):
     import git_harness.launch as launch
 
     target, a, _ = context
@@ -496,7 +503,7 @@ def test_disabled_history_enabled_after_plan_refuses_spawn(context, monkeypatch,
         original = a.launch
 
         def enable(request):
-            store.enable()
+            store.enable(timeout=0.01)
             return original(request)
 
         a.launch = enable
@@ -505,15 +512,19 @@ def test_disabled_history_enabled_after_plan_refuses_spawn(context, monkeypatch,
 
         def enable(*args, **kwargs):
             result = original(*args, **kwargs)
-            store.enable()
+            a.append("A", new_turn("history changed after prepared launch"))
+            synchronize(store, HARNESSES, {}, SyncRequest(1))
             return result
 
         monkeypatch.setattr(launch, "prepare", enable)
     monkeypatch.setattr(
         launch.subprocess, "Popen", lambda *a, **k: pytest.fail("disabled plan spawned")
     )
-    assert invoke(target) == 6
-    assert store.index_path.exists() and store.snapshot().revision == 0
+    assert invoke(target) == (5 if phase == "planning" else 6)
+    if phase == "planning":
+        assert not store.index_path.exists()  # Existing history lease prevents mutation.
+    else:
+        assert store.snapshot().revision == 2
     assert target.path.read_bytes() == before and not a.writes
 
 
@@ -685,3 +696,68 @@ def test_actual_final_verification_allows_cold_read_but_public_print_does_not(
     assert invoke(target) == 0
     assert len(intents) >= 2 and not any(intents)
     assert store.index_path.read_bytes() == before and not a.writes
+
+
+@pytest.mark.parametrize("existing", [False, True])
+def test_normal_run_enables_lifecycle_checkpoint_and_unchanged_resume_has_no_duplicates(
+    context, monkeypatch, existing
+):
+    from git_harness.session import registered_owner
+
+    target, adapter, _ = context
+    if existing:
+        saved(context)
+    store = HistoryStore(target)
+    assert not store.index_path.exists()
+    adapter.settings["duration"] = 1
+    with ThreadPoolExecutor(1) as executor:
+        running = executor.submit(invoke, target, "--harness", "alpha")
+        wait_for(adapter.capture)
+        data = read_registration(target)
+        sid = data["alpha"]["session_id"]
+        owner, alive = registered_owner(target, data)
+        assert alive is True and owner is not None
+        assert store.index_path.exists()
+        adapter.append(sid, new_turn("completed lifecycle user turn"))
+        adapter.append(sid, replace(new_turn("completed lifecycle reply"), role=Role.ASSISTANT))
+        adapter.discover = lambda request: DiscoverResult(
+            NativeSession("alpha", sid, target.launch_directory, owner=owner),
+            ("synthetic lifecycle owner proof",),
+        )
+        monkeypatch.setattr("sys.stdin", io.StringIO("{}"))
+        # Exercise the existing verified lifecycle callback, never manual opt-in.
+        assert main(["sync", "--target", str(target.path), "--hook", "alpha", "--quiet"]) == 0
+        assert running.result() == 0
+    snapshot = store.snapshot()
+    assert [event.content.text for event in snapshot.events][-2:] == [
+        "completed lifecycle user turn",
+        "completed lifecycle reply",
+    ]
+    assert len(snapshot.events) == (3 if existing else 2)
+    before = store.index_path.read_bytes()
+    adapter.settings["duration"] = 0.01
+    assert invoke(target) == 0
+    assert adapter.requests[-1].session_id == sid
+    assert store.index_path.read_bytes() == before
+
+
+def test_no_index_print_describes_default_transfer_without_creating_history_or_native(
+    context, workspace, monkeypatch, capsys
+):
+    target, source, destination = context
+    store = saved(context)
+    assert not store.index_path.exists()
+    monkeypatch.setattr(
+        destination,
+        "launch",
+        lambda _: pytest.fail("preview must not invent a destination session/plan"),
+    )
+    before = files(workspace.root)
+    assert invoke(target, "--harness", "beta", "--print") == 0
+    output = capsys.readouterr()
+    assert "materialize revision 1 into a new beta session" in output.out
+    assert "verified returned native ID" in output.out and not output.err
+    assert files(workspace.root) == before
+    assert not source.writes and not destination.writes and not destination.requests
+    assert not store.index_path.exists()
+    assert not (target.runtime_directory / "diagnostics.log").exists()

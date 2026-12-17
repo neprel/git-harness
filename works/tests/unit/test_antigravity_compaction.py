@@ -39,7 +39,7 @@ def test_native_summary_projects_in_order_without_flattening_other_checkpoint_co
     assert "PRIVATE" not in repr(result) and "OTHER INTENT" not in repr(result)
     assert history.decode(fixture([(23, 3, payload, None)]), SID, result.cursor).events == ()
     captured = capsys.readouterr()
-    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+    assert not captured.out and not captured.err
     assert "PRIVATE_NATIVE_VALUE" not in captured.err
 
 

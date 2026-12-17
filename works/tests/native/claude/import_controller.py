@@ -137,10 +137,14 @@ class ImportedScenario(base.Scenario):
         assert native.history_path.read_bytes() == original
         self.state["import_admitted_and_reused"] = True
         self.import_sid = native.session_id
-        # Actual run must resolve saved captured origin, not this ambient home.
-        os.environ["CLAUDE_CONFIG_DIR"] = str(self.output / "unused-import-home")
+        # This existing import case verifies genuine default-profile delivery.
+        # Wrong ambient routing remains in the owned custom-profile resume case.
+        assert "CLAUDE_CONFIG_DIR" not in os.environ
         owned = self.launch("import")
         assert owned.session_id == native.session_id and owned.owner is not None
+        assert read_context.home(owned) == self.home == storage.native_home(os.environ)
+        assert "CLAUDE_CONFIG_DIR" not in base.psutil.Process(owned.owner.process.pid).environ()
+        self.state["imported_default_selector_unset"] = True
         activity = self.adapter.probe(ProbeRequest(native, self.remaining(base.DEFAULT_TIMEOUT)))
         self.state["candidate_during_native"] = {
             "available": activity.available,

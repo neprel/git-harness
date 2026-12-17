@@ -364,9 +364,9 @@ def test_native_duplicate_id_and_release_observations_can_be_absent(workspace, c
     with pytest.raises(api.APIError, match="requires native field cwd"):
         native.thread(SID, workspace.work)
     captured = capsys.readouterr()
-    assert not captured.out and "Codex thread/read" in captured.err
-    assert "sessionId" in captured.err and "cliVersion" in captured.err
-    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+    assert not captured.out and "warning:" not in captured.err
+    assert captured.err == "error: Codex thread/read requires native field cwd\n"
+    assert "PRIVATE_NATIVE_VALUE" not in captured.err
 
 
 def test_extra_native_queue_receipt_field_warns_without_changing_admission(capsys):
@@ -395,8 +395,8 @@ def test_extra_native_queue_receipt_field_warns_without_changing_admission(capsy
     )
     assert calls == ["thread/queue/add"]
     captured = capsys.readouterr()
-    assert not captured.out and "Codex queue" in captured.err
-    assert "futureReceiptField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+    assert not captured.out and not captured.err
+    assert "PRIVATE_NATIVE_VALUE" not in captured.err
 
 
 def test_peer_identity_mismatch_refuses_before_native_rpc(server, workspace, monkeypatch):

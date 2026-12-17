@@ -7,6 +7,7 @@ from uuid import uuid4
 
 import pytest
 
+from git_harness.diagnostics import run_with_diagnostics
 from git_harness.harnesses.codex.history import decode, serialize
 from git_harness.history import (
     CompactionContent,
@@ -20,6 +21,7 @@ from git_harness.history import (
     ToolCallContent,
     ToolResultContent,
 )
+from git_harness.session import Target
 
 pytestmark = pytest.mark.unit
 FIXTURES = Path(__file__).parents[1] / "fixtures/codex-0.165.0"
@@ -37,7 +39,7 @@ def pack(records):
 
 
 @pytest.mark.parametrize("name", ["legacy.jsonl", "paginated.jsonl"])
-def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys, name):
+def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys, name, tmp_path):
     raw, sid, cwd = load(name)
     before = decode(raw, sid, cwd)
     records = [json.loads(line) for line in raw.splitlines()]
@@ -58,12 +60,16 @@ def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys, 
     assert decode(changed, sid, cwd, after.cursor).events == ()
     with pytest.raises(HistoryConflict, match="prefix"):
         decode(raw, sid, cwd, after.cursor)
+    target = Target(tmp_path / "selected.json", tmp_path)
+    run_with_diagnostics(target, lambda: decode(changed, sid, cwd))
+    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
     warning = capsys.readouterr()
-    assert not warning.out and "Codex read_history" in warning.err
-    assert "futureField" in warning.err and "timestamp" in warning.err
-    assert "futurePayloadField" in warning.err
-    assert "futureBlockField" in warning.err
-    assert "PRIVATE_NATIVE_VALUE" not in warning.err
+    assert not warning.out and not warning.err
+    assert "Codex read_history" in diagnostic
+    assert "futureField" in diagnostic and "timestamp" in diagnostic
+    assert "futurePayloadField" in diagnostic
+    assert "futureBlockField" in diagnostic
+    assert "PRIVATE_NATIVE_VALUE" not in diagnostic
 
 
 def test_missing_native_recipient_id_is_a_read_command_error():

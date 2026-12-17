@@ -90,7 +90,9 @@ def test_owned_mode_only_declines_the_fresh_known_optional_mcp_default(bad):
 
 
 @pytest.mark.parametrize("before_handoff", [False, True])
-def test_optional_mcp_decline_survives_late_or_repeated_startup_frames(monkeypatch, before_handoff):
+def test_optional_mcp_decline_survives_late_or_repeated_startup_frames(
+    monkeypatch, before_handoff, tmp_path
+):
     from types import MethodType, SimpleNamespace
 
     from tests.native.claude import controller as ordinary
@@ -123,7 +125,9 @@ def test_optional_mcp_decline_survives_late_or_repeated_startup_frames(monkeypat
     case = SimpleNamespace(
         deadline=60,
         launch_started=0,
-        target=SimpleNamespace(launch_directory=Path("/generated")),
+        target=SimpleNamespace(
+            launch_directory=Path("/generated"), runtime_directory=tmp_path / "runtime"
+        ),
         state={},
         screen=screen,
         keys=lambda *a: actions.append(a),

@@ -11,13 +11,13 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sys
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from uuid import UUID
 
+from ...diagnostics import warn
 from ...errors import GitHarnessError
 from ...history import (
     CompactionContent,
@@ -48,13 +48,10 @@ def release(value):
 
 def _warn_fields(value, known, optional=(), *, operation="read_history"):
     for field in sorted(set(value) - set(known)):
-        print(f"warning: Codex {operation}: additional native field {field!a:.80}", file=sys.stderr)
+        warn(f"warning: Codex {operation}: additional native field {field!a:.80}")
     for field in optional:
         if field not in value:
-            print(
-                f"warning: Codex {operation}: missing optional native field {field}",
-                file=sys.stderr,
-            )
+            warn(f"warning: Codex {operation}: missing optional native field {field}")
 
 
 def _pairs(pairs):

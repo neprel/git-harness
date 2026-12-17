@@ -131,13 +131,15 @@ def supervise(
     child = subprocess.Popen(arguments, cwd=cwd, env=environment, close_fds=True)
     receipt = None
     warned = failed = False
+    failure = ""
     try:
         identity = owner = None
         try:
             process = _process(child.pid)
             identity = ProcessIdentity(process.pid, process.create_time())
             owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
-        except psutil.Error:
+        except psutil.Error as error:
+            failure = f": {type(error).__name__}"
             failed = True
         while True:
             code = child.poll()
@@ -194,16 +196,25 @@ def supervise(
                         receipt = Receipt(
                             target, sid, replace(owner, agent_id=committed.descriptor["agent_id"])
                         )
-                    except metadata.MetadataUnknown:
-                        pass
-                    except (OSError, ValueError, GitHarnessError, OwnedUnknown):
+                    except metadata.MetadataUnknown as error:
+                        failure = f": {error}"
+                    except (OSError, ValueError, GitHarnessError, OwnedUnknown) as error:
+                        if isinstance(error, GitHarnessError):
+                            failure = f": {error.code}: {error}"
+                        elif isinstance(error, OwnedUnknown):
+                            failure = f": {error}"
+                        else:
+                            failure = f": {type(error).__name__}"
                         failed = True
                 if (
                     receipt is None
                     and not warned
                     and (failed or time.monotonic() >= budget.deadline)
                 ):
-                    print("git-harness: Claude owned startup did not confirm init", file=sys.stderr)
+                    print(
+                        f"git-harness: Claude owned startup did not confirm init{failure}",
+                        file=sys.stderr,
+                    )
                     warned = True
                 child.wait(timeout=0.05)
             except subprocess.TimeoutExpired:
@@ -219,7 +230,9 @@ def supervise(
             except KeyboardInterrupt:
                 continue
         if receipt is None and not warned:
-            print("git-harness: Claude owned startup did not confirm init", file=sys.stderr)
+            print(
+                f"git-harness: Claude owned startup did not confirm init{failure}", file=sys.stderr
+            )
         clean = finalize(receipt, adapters, environment) if receipt is not None else False
     code = child.returncode
     code = code if code >= 0 else 128 - code

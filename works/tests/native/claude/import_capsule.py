@@ -97,6 +97,7 @@ def exercise(request, monkeypatch, output, root):
     import git_harness
     from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.base import ConfigureRequest
+    from git_harness.harnesses.claude.storage import native_home
     from git_harness.invocation import installed_invocation
     from tests.support.native_isolation import (
         enable_loopback,
@@ -166,6 +167,7 @@ def exercise(request, monkeypatch, output, root):
         workspace = Workspace(root)
         (workspace.bin / "claude").symlink_to(client)
         environment = workspace.environment
+        environment.pop("CLAUDE_CONFIG_DIR")
         environment.update(
             PATH=str(workspace.bin)
             + ":"
@@ -305,7 +307,7 @@ def exercise(request, monkeypatch, output, root):
         monkeypatch.setattr(Handler, "_messages", messages)
         with offline_provider(steps=(Step(), Step()), max_requests=2) as provider:
             environment["ANTHROPIC_BASE_URL"] = provider.url
-            home = Path(environment["CLAUDE_CONFIG_DIR"])
+            home = native_home(environment)
             home.joinpath("settings.json").write_text(
                 json.dumps({"forceLoginMethod": "gateway", "forceLoginGatewayUrl": provider.url})
             )

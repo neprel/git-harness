@@ -12,6 +12,9 @@ from git_harness.harnesses.base import (
     ReadHistoryRequest,
     WriteHistoryRequest,
 )
+from git_harness.harnesses.claude.storage import native_home as claude_home
+from git_harness.harnesses.codex.storage import native_home as codex_home
+from git_harness.harnesses.pi.read_context import agent_directory
 from git_harness.history import (
     EventKind,
     HistoryStore,
@@ -33,6 +36,16 @@ def prepare(root, manifest, provider_url):
     workspace.work = workspace.work / "agents/developer/1"
     workspace.work.mkdir(parents=True)
     env = workspace.environment
+    for key in (
+        "CODEX_HOME",
+        "CLAUDE_CONFIG_DIR",
+        "PI_CODING_AGENT_DIR",
+        "XDG_CONFIG_HOME",
+        "XDG_DATA_HOME",
+        "XDG_STATE_HOME",
+        "XDG_CACHE_HOME",
+    ):
+        env.pop(key, None)
     for name, record in manifest["clients"].items():
         (workspace.bin / ("agy" if name == "antigravity" else name)).symlink_to(
             record["executable"]
@@ -68,7 +81,7 @@ def prepare(root, manifest, provider_url):
     )
     token = secrets.token_urlsafe(32)
     env.update(ANTIGRAVITY_SERVER_CSRF_TOKEN=token, ANTIGRAVITY_CSRF_TOKEN=token)
-    Path(env["CODEX_HOME"], "config.toml").write_text(
+    (codex_home(env) / "config.toml").write_text(
         'model = "fixture-model"\nmodel_provider = "fixture"\n'
         "check_for_update_on_startup = false\n"
         "[analytics]\nenabled = false\n[feedback]\nenabled = false\n"
@@ -79,7 +92,7 @@ def prepare(root, manifest, provider_url):
         f'base_url = "{provider_url}/v1"\nenv_key = "FIXTURE_API_KEY"\n'
         'wire_api = "responses"\nrequires_openai_auth = false\n'
     )
-    Path(env["CLAUDE_CONFIG_DIR"], "settings.json").write_text(
+    (claude_home(env) / "settings.json").write_text(
         json.dumps({"forceLoginMethod": "gateway", "forceLoginGatewayUrl": provider_url})
     )
     config = workspace.work / "opencode.json"
@@ -100,7 +113,7 @@ def prepare(root, manifest, provider_url):
         )
     )
     env["OPENCODE_CONFIG"] = str(config)
-    agent = Path(env["PI_CODING_AGENT_DIR"])
+    agent = agent_directory(env, workspace.work)
     (agent / "settings.json").write_text(
         json.dumps({"defaultProvider": "fixture", "defaultModel": "test"})
     )

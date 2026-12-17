@@ -724,14 +724,16 @@ def test_source_appearing_during_bootstrap_refuses_registration_and_cleans_owned
     assert all(child.poll() is not None for child in supervisor.children)
 
 
-def test_empty_exception_excludes_enabled_history_and_explicit_other_sid(ended_empty, workspace):
+def test_empty_exception_allows_newly_enabled_empty_store_but_not_explicit_other_sid(
+    ended_empty, workspace
+):
     target, native, _ = ended_empty
     with pytest.raises(api.APIError, match="origin"):
         launch.plan(LaunchRequest(workspace.work, target.path, workspace.environment, OTHER))
     with HistoryStore(target).writer(create=True):
         pass
     plan = launch.plan(LaunchRequest(workspace.work, target.path, workspace.environment, SID))
-    assert not plan.fresh_session and plan.argv[-1] == native.session_id
+    assert plan.fresh_session and plan.argv[-1] == ""
 
 
 def test_known_missing_path_is_not_absent_unpersisted_source(ended_empty):
@@ -1284,3 +1286,62 @@ def test_existing_native_fixture_consent_handles_ansi_without_trusting_unknown_i
             namespace["pump"](state)
         assert writes == [b"2", b"\r"]
         assert state.state["normal_fixture_startup_hook_consent"] is True
+
+
+@pytest.mark.parametrize("already_enabled", [False, True])
+def test_normal_empty_handoff_enables_storage_without_inventing_source(
+    ended_empty, workspace, already_enabled
+):
+    target, native, home = ended_empty
+    store = HistoryStore(target)
+    if already_enabled:
+        store.enable()
+    descriptor = target.path.read_bytes()
+    warnings = []
+    _, prepared = core_launch.prepare(
+        target,
+        store,
+        {"codex": runtime.OwnedAdapter()},
+        workspace.environment,
+        None,
+        2,
+        preview=False,
+        warning=warnings.append,
+    )
+    assert prepared.plan.fresh_session and prepared.session_id is None
+    assert prepared.history_pin == store.pin()
+    snapshot = store.snapshot()
+    assert not snapshot.events and not snapshot.sessions and snapshot.source is None
+    assert target.path.read_bytes() == descriptor and not list(home.iterdir())
+    assert warnings == ["codex has no saved native history; starting a new empty session"]
+
+
+def test_empty_handoff_cannot_replace_a_previously_verified_empty_source(ended_empty, workspace):
+    import hashlib
+
+    from git_harness.history import NativeCursor, SourceIdentity
+
+    target, _, _ = ended_empty
+    store = HistoryStore(target)
+    with store.writer(create=True) as writer:
+        writer.checkpoint(
+            SourceIdentity("codex", SID),
+            (),
+            NativeCursor("codex", SID, "fixture", 0, hashlib.sha256(b"").hexdigest()),
+            initialize_source=True,
+        )
+    before = store.index_path.read_bytes()
+    plan = launch.plan(LaunchRequest(workspace.work, target.path, workspace.environment, SID))
+    assert not plan.fresh_session
+    with pytest.raises(GitHarnessError):
+        core_launch.prepare(
+            target,
+            store,
+            {"codex": runtime.OwnedAdapter()},
+            workspace.environment,
+            None,
+            2,
+            preview=False,
+            warning=lambda _: None,
+        )
+    assert store.index_path.read_bytes() == before

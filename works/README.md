@@ -44,8 +44,8 @@ git-harness message \
 
 The message addresses the developer's registered conversation. The `from` value
 gives it a reply target; delivery does not launch a replacement agent. To change
-harnesses later, use explicit `sync` and `run` with the documented history and
-ownership checks. See the [context guide](https://github.com/neprel/git-harness/blob/main/works/docs/history.md).
+harnesses later, use `run` with the documented ownership checks. Normal managed
+run enables shared history automatically; explicit `sync` is also available. See the [context guide](https://github.com/neprel/git-harness/blob/main/works/docs/history.md).
 
 ## Five harnesses, explicit boundaries
 

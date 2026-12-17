@@ -191,6 +191,9 @@ def exercise(request, monkeypatch, output, root):
         workspace = Workspace(root)
         (workspace.bin / "claude").symlink_to(client)
         environment = workspace.environment
+        custom_profile = workspace.root / "custom-native-claude"
+        custom_profile.mkdir()
+        environment["CLAUDE_CONFIG_DIR"] = str(custom_profile)
         environment.update(
             PATH=str(workspace.bin)
             + ":"

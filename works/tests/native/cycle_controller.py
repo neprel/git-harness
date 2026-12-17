@@ -19,10 +19,16 @@ import git_harness
 from git_harness.defaults import DEFAULTS, Environment
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
+from git_harness.harnesses.antigravity import read_context as agy_context
 from git_harness.harnesses.base import Activity, ProbeRequest, ProbeResult, ReadHistoryRequest
 from git_harness.harnesses.claude import managed as claude_managed
 from git_harness.harnesses.claude import metadata as claude_metadata
+from git_harness.harnesses.claude import read_context as claude_context
 from git_harness.harnesses.claude.supervisor import OwnedUnknown
+from git_harness.harnesses.codex import read_context as codex_context
+from git_harness.harnesses.opencode import profile as opencode_profile
+from git_harness.harnesses.opencode import read_context as opencode_context
+from git_harness.harnesses.pi import read_context as pi_context
 from git_harness.history import (
     EventKind,
     HistoryStore,
@@ -43,13 +49,11 @@ from tests.native.antigravity.oracle import consent as gemini_consent
 from tests.native.antigravity.oracle import input_equals
 from tests.native.antigravity.protocol import SELECTOR as GEMINI_SELECTOR
 from tests.native.claude.channel_controller import View as ClaudeView
-from tests.native.claude.controller import _with_pty_pump
+from tests.native.claude.controller import DIAGNOSTIC_LIMIT, _with_pty_pump, owned_startup_failed
 from tests.native.cycle_observation import empty_input_facts
 from tests.native.cycle_profiles import prepare, seed_source
 from tests.native.cycle_protocol import ORDER, REPLIES, USERS
 from tests.native.cycle_provider import provider
-
-DIAGNOSTIC_LIMIT = 2 * 1024 * 1024
 
 
 def export_diagnostics(case, out, *, cleanup_complete=True):
@@ -123,7 +127,7 @@ class View(ClaudeView):
             b"\x1b[?2027;0$y",
             b"\x1b[?0u",
         }
-        allowed.update(b"\x1b[200~" + text.encode() + b"\x1b[201~" for text in USERS[1:])
+        allowed.update(b"\x1b[200~" + text.encode() + b"\x1b[201~" for text in USERS)
         if raw not in allowed or self.status is not None:
             raise ValueError("unexpected or ended cycle terminal input")
         os.write(self.master, raw)
@@ -388,6 +392,15 @@ class Cycle:
             value = predicate(frame)
             if value:
                 return value
+            phases = self.report.get("phases", [])
+            if (
+                name == "claude"
+                and phases
+                and phases[-1]["stage"] == "starting"
+                and owned_startup_failed(self.target)
+            ):
+                self.report["owned_startup_failure"] = "claude"
+                raise AssertionError("Claude owning helper permanently refused init")
             if self.view.status is not None:
                 self.report["premature_foreground_exit"] = self.view.status
                 self.report["premature_output_sha256"] = hashlib.sha256(
@@ -824,17 +837,31 @@ class Cycle:
 
     def run(self):
         self.initialize_antigravity()
-        self.progress("source-seed")
-        first_sid = seed_source(self.target, self.env, timeout=self.positive_timeout())
-        assert not self.server.requests, "source fixture setup made a model request"
+        self.progress("fresh-source")
+        assert self.store.snapshot() is None, "cycle must start without common history"
+        assert not self.server.requests, "setup made a model request"
+        selectors = (
+            "CODEX_HOME",
+            "CLAUDE_CONFIG_DIR",
+            "PI_CODING_AGENT_DIR",
+            "XDG_CONFIG_HOME",
+            "XDG_DATA_HOME",
+            "XDG_STATE_HOME",
+            "XDG_CACHE_HOME",
+        )
+        assert all(key not in self.env for key in selectors)
+        self.report["default_profile_selectors_unset"] = list(selectors)
+        self.report["initial_history_disabled"] = True
+        first_sid = None
         for phase, name in enumerate(ORDER):
             before = self.store.snapshot()
-            assert neutral(before.events) == pairs(max(0, phase - 1))
+            prior = before.events if before is not None else ()
+            assert neutral(prior) == pairs(phase - 1)
             row = {
                 "phase": phase,
                 "harness": name,
                 "stage": "starting",
-                "before_events": len(before.events),
+                "before_events": len(prior),
             }
             self.report["phases"].append(row)
             self.progress("phase-start")
@@ -870,18 +897,20 @@ class Cycle:
                 stage="registered",
             )
             self.progress("registered")
+            current = self.store.snapshot()
+            assert current is not None, "normal run did not enable history"
             if phase == 0:
-                assert native.session_id == first_sid
-            mapping = self.store.snapshot().sessions[SourceIdentity(name, native.session_id).key]
-            assert mapping.boundary == self.store.snapshot().boundary, (
-                "Core candidate is not current"
-            )
-            assert mapping.boundary.event_count == len(before.events)
-            assert mapping.boundary.last_event_id == before.events[-1].event_id
+                first_sid = native.session_id
+                assert not current.events, "fresh registration invented context"
+            else:
+                mapping = current.sessions[SourceIdentity(name, native.session_id).key]
+                assert mapping.boundary == current.boundary, "Core candidate is not current"
+                assert mapping.boundary.event_count == len(prior)
+                assert mapping.boundary.last_event_id == prior[-1].event_id
+            row["native_origin_captured"] = native.history_context is not None
             self.server.state.begin(phase, native.session_id)
-            if phase:
-                self.progress("input")
-                self.enter(name, actions, seen, USERS[phase])
+            self.progress("input")
+            self.enter(name, actions, seen, USERS[phase])
             self.progress("completion-wait")
             readback = self.wait(
                 name,
@@ -889,13 +918,42 @@ class Cycle:
                 seen,
                 lambda frame, native=native, phase=phase: self.completed(native, phase),
             )
-            self.cli("sync", "--target", str(self.cwd), "--json")
+            captured = readback.session
+            home = Path(self.env["HOME"])
+            if name == "codex":
+                root = codex_context.home(captured)
+                assert root == home / ".codex"
+            elif name == "claude":
+                root = claude_context.home(captured)
+                assert root == home / ".claude"
+            elif name == "pi":
+                root = pi_context.decode(captured)["agent_directory"]
+                assert root == home / ".pi/agent"
+            elif name == "opencode":
+                origin = opencode_context.parse(
+                    captured.history_context, captured.session_id
+                ).origin
+                assert origin == opencode_profile.selected(self.env, origin)[0]
+                root = Path(origin["database"]).parent
+                assert root == home / ".local/share/opencode"
+            else:
+                root = agy_context.home(captured)
+                assert root == home
+            row["verified_default_profile_root"] = str(root)
+            self.progress("normal-close")
+            self.close_normally(name, actions, seen)
+            row["foreground_exit"] = 0
+            row["known_original_owner_gone"] = process_alive(native.owner.process) is False
+            assert row["known_original_owner_gone"], "original Native owner did not end"
             after = self.store.snapshot()
-            assert after.events[: len(before.events)] == before.events
+            assert after.events[: len(prior)] == prior
+            row["lifecycle_history_before_explicit_sync"] = True
             assert neutral(after.events) == pairs(phase) and len(
                 {v.event_id for v in after.events}
             ) == len(after.events)
             index = self.store.index_path.read_bytes()
+            self.cli("sync", "--target", str(self.cwd), "--json")
+            assert self.store.index_path.read_bytes() == index
             self.cli("sync", "--target", str(self.cwd), "--json")
             assert self.store.index_path.read_bytes() == index
             # Export only verified controlled neutral content, never profiles,
@@ -915,14 +973,9 @@ class Cycle:
                 stage="checkpointed",
             )
             self.progress("checkpointed")
-            self.progress("normal-close")
-            self.close_normally(name, actions, seen)
-            row["foreground_exit"] = 0
-            row["known_original_owner_gone"] = process_alive(native.owner.process) is False
-            assert row["known_original_owner_gone"], "original Native owner did not end"
             row["stage"] = "closed"
             self.progress("closed")
-        assert self.server.state.main == [0, 1, 1, 1, 1, 1]
+        assert self.server.state.main == [1] * 6
         assert len(self.store.snapshot().events) == 12
         assert self.report["phases"][-1]["sid"] != first_sid
         self.server.assert_clean()

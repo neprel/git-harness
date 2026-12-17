@@ -13,13 +13,13 @@ import hashlib
 import json
 import math
 import re
-import sys
 import uuid
 from collections import Counter
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
+from ...diagnostics import warn
 from ...errors import GitHarnessError
 from ...history import (
     CompactionContent,
@@ -78,15 +78,10 @@ def release(value):
 
 def _warn_fields(value, known, optional=(), *, operation="read_history"):
     for field in sorted(set(value) - set(known)):
-        print(
-            f"warning: Claude {operation}: additional native field {field!a:.80}", file=sys.stderr
-        )
+        warn(f"warning: Claude {operation}: additional native field {field!a:.80}")
     for field in optional:
         if field not in value:
-            print(
-                f"warning: Claude {operation}: missing optional native field {field}",
-                file=sys.stderr,
-            )
+            warn(f"warning: Claude {operation}: missing optional native field {field}")
 
 
 def _channel_user(record):

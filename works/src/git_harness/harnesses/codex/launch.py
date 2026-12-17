@@ -85,7 +85,15 @@ def _fresh_session(request):
     target = Target(request.registration_path, request.launch_directory)
     if request.session_id is None or not target.path.exists():
         return False
-    if HistoryStore(target).snapshot() is not None:
+    snapshot = HistoryStore(target).snapshot()
+    if snapshot is not None and (
+        snapshot.source is not None
+        or snapshot.events
+        or snapshot.sessions
+        or snapshot.losses
+        or snapshot.revision
+        or snapshot.pending_import
+    ):
         return False
     data = read_registration(target)
     if data["harness"] != "codex" or data["codex"]["session_id"] != request.session_id:

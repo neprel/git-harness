@@ -42,10 +42,13 @@ is separate from the cross-harness verification above. Current native support
 also includes the separately accepted configured macOS Intel modes; see the
 [configured modes](../README.md#five-harnesses-explicit-boundaries).
 
-History is opt-in. Explicit `sync` (without `--dry-run`) or
-`HistoryStore.enable()` / `writer(create=True)` creates
-`history/index.json` beside the resolved registration file. Inspection never
-enables storage. `check --json` reports status and validated counts without
+Normal managed `run` enables common history automatically, including an existing
+configured target without an index. Explicit `sync` (without `--dry-run`) also
+creates `history/index.json` beside the resolved registration file. A fresh run
+prepares empty storage; verified registration and lifecycle checkpoints establish
+the actual source and completed conversation. Direct-native callbacks retain their
+enabled-target rule. Configuration, check, `run --print` and `sync --dry-run`
+do not enable storage or create diagnostic logs. `check --json` reports status and validated counts without
 transcript content. Recovery runs only inside a mutation lease.
 
 Version-1 events contain source-qualified identities and provenance, user or
@@ -133,13 +136,15 @@ intent for investigation. A repeated sync resolves a known candidate using reads
 only. An unknown outcome requires explicit exact-session/projection evidence;
 deleting intent files or repeating the writer can duplicate native histories.
 
-`run` resumes the selected saved harness independently when history is disabled.
+Normal `run` enables shared history and synchronizes before launch or switching.
 Codex can start a new empty SID at the same configured registration after positive
 native-history absence and verified captured-owner/writer inactivity, with a
 [diagnostic warning](cli.md#run). Saved history resumes normally; missing previously
 known, unreadable/corrupt sources and unknown activity still block that exception.
-A new target requires `--harness H`. With history enabled, it calls the same final
-sync and uses the returned native ID; failure never becomes a fresh-session fallback.
+This exception also works with newly enabled empty common storage, but never
+replaces canonical conversation or previously verified native history.
+A new target requires `--harness H`. Run uses the synchronized native ID; failure
+never becomes a fresh-session fallback. Repeated unchanged sync adds no duplicates.
 `run --print` performs read-only sync/launch planning. A migration plan lists steps
 rather than inventing an ID or pretending destination losses are known.
 

@@ -708,7 +708,7 @@ def test_supported_hook_forms_survive_optional_evolution_without_borrowing_autho
     if missing:
         assert missing in captured.err
     elif form.endswith("extra"):
-        assert "futureField" in captured.err and "lifecycle hook" in captured.err
+        assert not captured.err
     else:
         assert not captured.err
 
