@@ -239,7 +239,7 @@
         },
         {
           "name": "Prepare existing renderer and all five latest clients",
-          "run": "brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client all\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_OS\" = macOS\nprintf '%s\\n' '127.0.0.1 api.anthropic.com platform.claude.com' | sudo -n /usr/bin/tee -a /etc/hosts >/dev/null",
+          "run": "harness_brew_core=$(brew --repository homebrew/core)\ntest -d \"$harness_brew_core/.git\"\nHOMEBREW_NO_INSTALL_FROM_API=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client all\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_OS\" = macOS\nprintf '%s\\n' '127.0.0.1 api.anthropic.com platform.claude.com' | sudo -n /usr/bin/tee -a /etc/hosts >/dev/null",
           "env": {
             "GITHUB_TOKEN": "${{ github.token }}"
           }

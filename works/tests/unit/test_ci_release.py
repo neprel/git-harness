@@ -494,6 +494,84 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
     assert "docker build --no-cache" in linux_build
 
 
+@pytest.mark.parametrize(
+    "condition", ["success", "missing-tap", "lookup-fails", "lookup-output-fails", "install-fails"]
+)
+def test_mac_preparation_reuses_existing_brew_tap_with_only_command_scoped_settings(
+    tmp_path, condition
+):
+    workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
+    script = next(
+        step["run"]
+        for step in workflow["jobs"]["native-macos"]["steps"]
+        if "scripts/provision_native.py" in step.get("run", "")
+    )
+    binary = tmp_path / "tools"
+    binary.mkdir()
+    tap = tmp_path / "existing core with spaces"
+    tap.mkdir()
+    if condition != "missing-tap":
+        (tap / ".git").mkdir()
+    log = tmp_path / "calls.jsonl"
+    fake = (
+        f"#!{sys.executable}\n"
+        "import json,os,sys\nfrom pathlib import Path\n"
+        "name=Path(sys.argv[0]).name\n"
+        "settings={k:v for k,v in os.environ.items() if k.startswith('HOMEBREW_')}\n"
+        "with open(os.environ['COMMAND_LOG'],'a') as f:\n"
+        " f.write(json.dumps([name,sys.argv[1:],settings])+'\\n')\n"
+        "if name=='brew':\n"
+        " if sys.argv[1:]==['--repository','homebrew/core']:\n"
+        "  if os.environ['CONDITION']=='lookup-output-fails':\n"
+        "   print(os.environ['EXISTING_TAP']); sys.exit(23)\n"
+        "  if os.environ['CONDITION']=='lookup-fails': sys.exit(23)\n"
+        "  print(os.environ['EXISTING_TAP'])\n"
+        " elif sys.argv[1:]==['install','tmux']:\n"
+        "  if os.environ['CONDITION']=='install-fails': sys.exit(17)\n"
+        " else: sys.exit(99)\n"
+    )
+    for name in ("brew", "uv", "sudo"):
+        path = binary / name
+        path.write_text(fake)
+        path.chmod(0o755)
+    result = subprocess.run(
+        ["/bin/bash", "-e", "-o", "pipefail", "-c", script],
+        cwd=tmp_path,
+        env={
+            "PATH": str(binary),
+            "COMMAND_LOG": str(log),
+            "EXISTING_TAP": str(tap),
+            "CONDITION": condition,
+            "GITHUB_ACTIONS": "true",
+            "RUNNER_OS": "macOS",
+            "RUNNER_TEMP": str(tmp_path / "runner temp"),
+        },
+        capture_output=True,
+        text=True,
+    )
+    calls = [json.loads(line) for line in log.read_text().splitlines()]
+    assert calls[0] == ["brew", ["--repository", "homebrew/core"], {}]
+    if condition in {"missing-tap", "lookup-fails", "lookup-output-fails"}:
+        assert result.returncode != 0 and len(calls) == 1
+        if condition != "missing-tap":
+            assert result.returncode == 23
+    else:
+        assert calls[1] == [
+            "brew",
+            ["install", "tmux"],
+            {"HOMEBREW_NO_INSTALL_FROM_API": "1", "HOMEBREW_NO_AUTO_UPDATE": "1"},
+        ]
+        if condition == "install-fails":
+            assert result.returncode == 17 and len(calls) == 2
+        else:
+            assert result.returncode == 0, result.stderr
+            assert [row[0] for row in calls[2:]] == ["uv"] * 5 + ["sudo"]
+            assert all(row[2] == {} for row in calls[2:])
+            provision = next(row[1] for row in calls if "scripts/provision_native.py" in row[1])
+            assert provision[-2:] == ["--client", "all"]
+    assert not (tmp_path / "homebrew").exists()  # No checkout/bootstrap fallback.
+
+
 @pytest.mark.parametrize("failed_client", [None, "claude"])
 def test_mac_serial_dispatch_runs_exact_six_cases_and_keeps_failure(tmp_path, failed_client):
     workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
