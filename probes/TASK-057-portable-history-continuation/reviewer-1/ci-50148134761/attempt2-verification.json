@@ -1,0 +1,166 @@
+{
+  "verdict": "PASS integrated hosted CI/Native evidence exact7f/d626; formal task acceptance pending final docs/AC review",
+  "run": 50148134761,
+  "attempt": 2,
+  "commit": "7f04057b65bc7162ecaa55a976bcd476487cfcd8",
+  "source_receipt_sha256": "d6267a5ea1f529bf6aa0bf2e109bbf25c6ae49d1218251de1009a0e5dc920ece",
+  "source440_committed_verified": true,
+  "effective_success_jobs": 13,
+  "carried_success_jobs_verified_by_original_timestamps_steps": [
+    "Native versions claude",
+    "Portable macos-15-intel Python 3.11",
+    "Native versions opencode",
+    "Native Linux all five and one shared cycle",
+    "Portable macos-15-intel Python 3.13",
+    "Portable ubuntu-latest Python 3.13",
+    "Native versions pi",
+    "Portable ubuntu-latest Python 3.12",
+    "Portable macos-15-intel Python 3.12",
+    "Native versions codex",
+    "Workflow lint",
+    "Portable ubuntu-latest Python 3.11"
+  ],
+  "mac_native": [
+    {
+      "case": "claude",
+      "tests": 3,
+      "exit": 0,
+      "version": "2.1.352",
+      "report": "macos-native-acceptance-claude.json",
+      "report_sha256": "14772c1fe6b9c1efc4c812c2f2d74b9cda965e054f6c2b7c64b61b7ad82ad917"
+    },
+    {
+      "case": "codex",
+      "tests": 1,
+      "exit": 0,
+      "version": "0.179.0",
+      "report": "macos-native-acceptance-codex.json",
+      "report_sha256": "6b4902d8e45f21d37d05684b25c25e4a38b036f47e67159a3278bf0d1da09d06"
+    },
+    {
+      "case": "antigravity",
+      "tests": 2,
+      "exit": 0,
+      "version": "1.6.0",
+      "report": "macos-native-acceptance-antigravity.json",
+      "report_sha256": "cde5b4f0e4f827259be2aa3e4e01cf6b3bb909e1dcf2d089830d31b32751da37"
+    },
+    {
+      "case": "cycle",
+      "tests": 1,
+      "exit": 0,
+      "version": "0.179.0",
+      "report": "macos-native-acceptance-cycle.json",
+      "report_sha256": "49af313b26c381014461cee0f7843b58b5e305f15d037313a003cf21d8f1d686"
+    },
+    {
+      "case": "opencode",
+      "tests": 4,
+      "exit": 0,
+      "version": "2.6.3",
+      "report": "macos-native-acceptance-opencode.json",
+      "report_sha256": "8d78b3c37cc596a6d2d85511d60dd241750541d1e63ab9800df9f2da7c5c07b0"
+    },
+    {
+      "case": "pi",
+      "tests": 1,
+      "exit": 0,
+      "version": "1.10.0",
+      "report": "macos-native-acceptance-pi.json",
+      "report_sha256": "9b4ab612ce9079a42af2fbc635833adc747de6c6df3282e897940bbd065c17b0"
+    }
+  ],
+  "official_pytest_counts_seconds": [
+    [
+      "1",
+      "72.07"
+    ],
+    [
+      "3",
+      "346.96"
+    ],
+    [
+      "4",
+      "124.69"
+    ],
+    [
+      "1",
+      "51.01"
+    ],
+    [
+      "2",
+      "120.68"
+    ],
+    [
+      "1",
+      "115.33"
+    ]
+  ],
+  "original_artifacts": [
+    {
+      "artifact": "macos-native-acceptance-all-2",
+      "sha256": "276ece8f59a3d84c26435192b680a334efd3e29232eca80fa2567cef5c5dce98",
+      "bytes": 6076
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.12-1",
+      "sha256": "8b650865b9e22373efb5dfb0b88ba75d54fdfc81f87b92597b5b741442656519",
+      "bytes": 266
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.11-1",
+      "sha256": "639876c1a26274a74f17da2d4e0fa473fb82e8941c2ce2fc3b56518665f5965f",
+      "bytes": 265
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.11-1",
+      "sha256": "bf75cbf871e7a06e11f5dc1beb71a4495071972bcff08a35d33c3bd594fed871",
+      "bytes": 266
+    },
+    {
+      "artifact": "native-claude-1",
+      "sha256": "b3107430f3fd4ab03151a37a1af2170088a9b039d1065f0c6aa99b7a1d1e4ee6",
+      "bytes": 609
+    },
+    {
+      "artifact": "native-opencode-1",
+      "sha256": "83fd2397d06879b2a524b11ad1c57c1dc733f6b3359fb403a3ffd5acb5d40c96",
+      "bytes": 601
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.13-1",
+      "sha256": "53882dd5896c9eb74e27be133f34812de1632303d6f887be4cf133c303e06a42",
+      "bytes": 266
+    },
+    {
+      "artifact": "native-codex-1",
+      "sha256": "e57cb818a1ba33a8a054e6cc39647381029d0ea9ec2e000f46b90f3ce820a394",
+      "bytes": 601
+    },
+    {
+      "artifact": "native-pi-1",
+      "sha256": "95f4b2f61cb358c6d7198a04ae5d7065bc0153d1ae0eecaab7e714231de0175a",
+      "bytes": 615
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.12-1",
+      "sha256": "a37d8aa9f7076ecc0c3fa32877bc9914f7b01c7d4da1f944408d983163cf7a8b",
+      "bytes": 265
+    },
+    {
+      "artifact": "native-acceptance-all-1",
+      "sha256": "3325c57f96d96317145a3daac7fd34b94dffdd94a11b189e375716f81ce19300",
+      "bytes": 6174
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.13-1",
+      "sha256": "167e95471b53f5e0b73e2be789a03fc1cd083e4ab539c8c918a3b49bb02cb203",
+      "bytes": 266
+    }
+  ],
+  "original_JSON_reports": 22,
+  "watch_session": 23439,
+  "watch_exit": 0,
+  "attempt1": "12P1F preserved; hatchling network failure not retrospectively repaired",
+  "limits": "No repeat-full-CI or release acceptance; final docs/package/criteria review and formal routing required."
+}

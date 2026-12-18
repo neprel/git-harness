@@ -1,0 +1,25 @@
+{
+  "source_receipt_sha256": "626bdc8ce7268d80517e96657372d95b42b86600cce06c55b538504346af6621",
+  "source440_current_exact": true,
+  "full_suite_runs": 1,
+  "failures": 5,
+  "passed": 5864,
+  "deselected": 18,
+  "skipped": 0,
+  "warnings": 79,
+  "seconds": 144.47,
+  "total_coverage_percent": 90.9,
+  "report_ci_branch_coverage_percent": 85.68514110846651,
+  "ruff_check": 0,
+  "ruff_format": 0,
+  "requirements": 0,
+  "report_ci_summary_exit": 1,
+  "Native_Git_builds_or_runs": 0,
+  "source_edits": 0,
+  "conditional_Git_grant": "BLOCKED",
+  "proposed_correction_scope": [
+    "works/tests/integration/test_pi_cold_checkpoint.py",
+    "works/tests/unit/test_antigravity_checkpoint.py",
+    "works/tests/unit/test_history_preview.py"
+  ]
+}

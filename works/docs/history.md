@@ -5,9 +5,12 @@ For command parameters, JSON fields and errors, see [sync and run](cli.md#sync).
 ## Portable metadata and local checkpoints
 
 The CHANGE-015 serialization mapping received independent review before source
-implementation. TASK-057's implementation is under review. Portable receiving
-has ordinary synthetic evidence; actual Native Git-handoff qualification remains
-pending. Earlier Native evidence described below retains its recorded scope.
+implementation. Portable receiving has ordinary synthetic and isolated Native
+Git-handoff evidence at commit `7f04057b65bc7162ecaa55a976bcd476487cfcd8`.
+The [independent hosted qualification](../../probes/TASK-057-portable-history-continuation/reviewer-1/ci-50148134761/ATTEMPT2-ASSESSMENT.md)
+covers Linux ARM64 and hosted macOS Intel in the tested configured modes.
+Formal task acceptance and final release gates remain separate. Earlier Native
+evidence described below retains its recorded scope.
 
 The supported handoff is normal checkpoint/exit on A, commit/push the shared
 history, pull it on B, then run the chosen harness. Run imports the saved context

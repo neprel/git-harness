@@ -1,0 +1,91 @@
+{
+  "identity": "developer/1",
+  "source440_receipt_sha256": "646dc0e0e8a5eb63da282d75cfa18377b8d0204284390c09c0b0cde7b90ef004",
+  "all440_match": true,
+  "proposal_sha256": "658abe43f9941908bb291c3ca60606d91e624cdb3f57e2ec9c4ec0de5d9d9ad5",
+  "scope": "ONE existing test_launch_configuration_and_nested_targets; interrupted diagnosis",
+  "builds": 1,
+  "attempts": 1,
+  "retries": 0,
+  "source_edits": 0,
+  "CI_actions": 0,
+  "installed_runtime112_match": true,
+  "wheel_runtime112_match": true,
+  "fresh_wheel_sha256": "cdd34541ef0401c1e964edb196b0fdb411903c213cc6ff79d4f1359b5b0e7306",
+  "manifest_sha256": "a80ab3f2dba5422510a405f5e423d579a0dc6c4ba72bf33400e3ef6e9136398e",
+  "client": {
+    "version": "2.6.1",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "sha256": "d932ecf9d2d27313abcadc0a97219091389ddde79dcfd66bdb446c29e549a2c9",
+    "lock_sha256": "6c6b5708962ea1edf974ba6cf265f5ff02be7c1128ade232df6ebf7377223863"
+  },
+  "node_version": "22.19.0",
+  "image": "sha256:e67986b36aa3f18d1adbfcbc726f78b9809ca8a0d6965dcd34ed6d42d1050421",
+  "started_at": "2026-12-17T13:02:37.34376306Z",
+  "finished_at": "2026-12-17T13:03:25.758980309Z",
+  "result": "INTERRUPTED: exact awaited state identified; not Native acceptance",
+  "pytest": "1FAIL47.56s after authorized controller SIGINT",
+  "first_case": {
+    "label": "first-explicit",
+    "result": "passed",
+    "run_exit": 0
+  },
+  "second_case": {
+    "label": "second-explicit",
+    "progress": "startup",
+    "native_pid_directory_checks_passed": true,
+    "selected_registration_existed_before_interrupt": true,
+    "route_resumed_first_case_sid": true,
+    "wait_file": "cases_controller.py",
+    "wait_line": 175,
+    "traceback_frames": [
+      {
+        "file": "cases_controller.py",
+        "line": 274,
+        "function": "<module>"
+      },
+      {
+        "file": "cases_controller.py",
+        "line": 175,
+        "function": "launch_case"
+      },
+      {
+        "file": "cases_controller.py",
+        "line": 90,
+        "function": "wait_for"
+      }
+    ],
+    "literal_Build_present": true,
+    "literal_Ask_anything_present": false,
+    "fixed_second_input_present": false,
+    "transcript_bytes": 16721,
+    "transcript_sha256": "9ee2fab414766cef7ad49754f5ab02168d97bf1801e7be61737b5fad0189a702"
+  },
+  "provider_requests": 3,
+  "provider_payloads_exported": false,
+  "network_audit_preserved_trace": "PASS; loopback present",
+  "signals": {
+    "verified_python_controller_SIGINT": 1,
+    "Native_or_host_signals": 0
+  },
+  "cleanup": {
+    "forced_tui": false,
+    "native_service_stop_exit": 0,
+    "container_exit": 1,
+    "OOMKilled": false,
+    "TERM_KILL_needed": false,
+    "owned_container_removed_absence_verified": true
+  },
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "old_archives_preserved": {
+    "git_harness-1.0.5-py3-none-any.whl": "9e6852e3b89a28bcc87443805804f92469cf5f5d09b806c388ba60ce27cbc94b",
+    "git_harness-1.0.5.tar.gz": "db3cdd6dbe8347d2edd33d36d3b69d85bbd4e01dac1a081d4b3d0f1c8a4a348c"
+  },
+  "private_raw_directory": "/tmp/gh-task057-opencode-startup-V0TMCaJW",
+  "private_directory_mode": "0o700",
+  "private_raw_file_count": 236,
+  "private_raw_hash_manifest_sha256": "85bdc82b8ef61c409ace910ba467c46a545366d8d2083297dc26dd4e7caab22e",
+  "limits": "Interrupted test, remaining cases not run; no full cycle. Original hosted wait/cause not proved. Unsatisfied literal prompt predicate observed; no product defect or compatibility fix inferred."
+}

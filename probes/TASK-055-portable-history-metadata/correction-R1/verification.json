@@ -1,0 +1,22 @@
+{
+  "scope": "R1 discovery clarification only; no synthetic rerun or Native invocation",
+  "HEAD": "bb25f110fb047c02ea9687bfb56afdcdfe5458b2",
+  "canonical440": "a8b1803affcdbd28b784d27bd9d213304bc6fb9a0a8dbefdbf152acfe57ee31a",
+  "original_manifest_sha256": "0c810a6db77aef5bc89416c879b672fe026777fcb53f0684fcd9f6c6417e062f",
+  "original_six_files_preserved": {
+    "FINDINGS.md": "0f321d1af451070b7889f8d3e452f99c45dac3c33032486a2da64c6c1e7ac8b2",
+    "INITIAL-FINDINGS.md": "f484a5872d0f775d8cb582cf40e88f2b8eacbdf1fd4e1b326f5ffdb76182d727",
+    "commands.json": "fd1e51df17fddd14f546e70a3e418bfa6fe52c6618880d719f29b45e5ba8afaa",
+    "controls.json": "d07915135c78ea73d71656016a782f98df5a1c1538045716386980a2451f796b",
+    "controls.py": "0f8d2e6d19b9c565ec359278ac3e903b56cce7afb1bbaee2fd73cc843fe6ff4c",
+    "source-preservation.json": "68369fde967bdbedd7bed51b852558a67ffdbf18f85ee3068a2109f6f52e0c55"
+  },
+  "all440_disk_hashes_match": true,
+  "product_and_workflows_match_HEAD": true,
+  "index_empty": true,
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "Native_commands": 0,
+  "source_spec_changes": 0,
+  "CI_watchers_added": 0,
+  "reused_evidence": "Original controls and independent reviewer repeat; no new behavior claim"
+}

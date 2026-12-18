@@ -1,6 +1,6 @@
 # CLI reference
 
-Git Harness 1.0.0 manages local, configured interactive sessions. Install with
+Git Harness manages local, configured interactive sessions. Install with
 `uv tool install git-harness`. Use `git-harness`, `git harness`,
 `uvx git-harness`, or `python -m git_harness` in an installed environment.
 The CLI itself makes no model calls; a receiving native client can use inference.
@@ -15,7 +15,7 @@ git-harness COMMAND --help
 ```
 
 Invoking without COMMAND prints root help and exits 0. Root accepts only `--help`/`-h` and
-`--version` (prints `git-harness 1.0.0`). Put command options **after COMMAND**.
+`--version` (prints the installed package version). Put command options **after COMMAND**.
 Long option abbreviations are rejected. `H` below is one of `codex`, `claude`,
 `opencode`, `pi`, `antigravity`; IDs/names/path arguments are nonempty strings
 without NUL. Flags default to false, optional values to absent unless stated.

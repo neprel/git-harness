@@ -1,0 +1,30 @@
+{
+  "scope": "read-only proposal, no fixture/product changes or executions",
+  "current_source_receipt_sha256": "fd411f577157f047f314ee7a23fe0e6e492bd3d28801a42b7c5ee88df94bc747",
+  "all440_match_current_corrected_receiving_snapshot": true,
+  "proposed_fixture_scope": [
+    "works/tests/native/cycle_controller.py",
+    "works/tests/native/test_cross_harness_cycle.py",
+    "works/tests/unit/test_cycle_controller.py"
+  ],
+  "inspected_source_sha256": {
+    "works/tests/native/cycle_controller.py": "9983e2403aa39cf8176e38a496e99fb5629f4c3a006ec1c0098da661dc815658",
+    "works/tests/native/test_cross_harness_cycle.py": "e4f3f6b0849a9071b1907f5a6b8b7870e1831134ae7884e32bd86e715cf13739",
+    "works/tests/unit/test_cycle_controller.py": "ccfc51b2dfb2552481ed7e9755697b9c453f3f43fb80602183f9b52ce9f6339f",
+    "works/tests/native/cycle_profiles.py": "bfa2f9a7d59ee87caa07fe3857e26716ec09902b002463f64dd27a68ab3c4370",
+    "works/tests/native/cycle_protocol.py": "8feacee24c7b02cce822e35ce1cb76f0996bc38d0b544072fe9b8edb8c690e90",
+    "works/tests/native/Dockerfile.foundation": "a8aebbe9659735323d76d07204c05a4f80cc58963086c0d34b59fcbc404d0fe4",
+    "works/scripts/run_native.py": "bf263b691b4a8637987c6ada5f299cc8483daac44b7440004d92e4a4e0bad7fa",
+    "works/tests/support/acceptance.py": "763c141711a8e541b25f0e468dfa18b25b7fe772e5f77483b668f74f5d9f9fd9"
+  },
+  "old_candidate_wheel_sha256": "9e6852e3b89a28bcc87443805804f92469cf5f5d09b806c388ba60ce27cbc94b",
+  "old_candidate_sdist_sha256": "db3cdd6dbe8347d2edd33d36d3b69d85bbd4e01dac1a081d4b3d0f1c8a4a348c",
+  "old_package_does_not_contain_or_qualify_TASK057_runtime": true,
+  "fixture_edits": 0,
+  "Native_executions": 0,
+  "container_builds": 0,
+  "Git_fixture_operations": 0,
+  "CI_actions": 0,
+  "index_empty": true,
+  "LICENSE_preserved": true
+}

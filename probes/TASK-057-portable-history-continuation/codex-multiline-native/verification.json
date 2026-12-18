@@ -1,0 +1,193 @@
+{
+  "source_receipt_sha256": "fa21f583a9d0d2a5cc2252b9477cddd5738121fb278dc625a01d11bcf856e4f9",
+  "source440_exact_after_cleanup": true,
+  "scope": "ONE existing full six-turn Git cycle at reviewedfa21",
+  "builds": 1,
+  "Native_attempts": 1,
+  "suite_runner_attempts": 0,
+  "automatic_retries": 0,
+  "source_edits": 0,
+  "CI": 0,
+  "result": "FAIL final Codex startup after five completed phases; bounded Git handoff oracles PASS",
+  "pytest": "1FAIL42.41s; actual controller error, no interruption",
+  "image": "sha256:f77a2696735818c338465108b9e5fa5d69614532f0c9334c38cbec668ad423a8",
+  "wheel_sha256": "cdd34541ef0401c1e964edb196b0fdb411903c213cc6ff79d4f1359b5b0e7306",
+  "wheel112_match": true,
+  "installed112_match": true,
+  "image_cycle_fixtures_match": true,
+  "manifest_sha256": "ee3430a4f8965324a94faef7b74682c8e1707cec0730f9098c1581f779a8e6d7",
+  "clients": {
+    "codex": {
+      "version": "0.178.0",
+      "architecture": "aarch64",
+      "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+      "integrity_match": true
+    },
+    "claude": {
+      "version": "2.1.351",
+      "architecture": "aarch64",
+      "sha256": "32892dd1415644a5d5ddf9ff3ff0a362ae8f33d93f35a6bbd01abbe520e3b8d9",
+      "integrity_match": true
+    },
+    "opencode": {
+      "version": "2.6.1",
+      "architecture": "aarch64",
+      "sha256": "d932ecf9d2d27313abcadc0a97219091389ddde79dcfd66bdb446c29e549a2c9",
+      "integrity_match": true
+    },
+    "pi": {
+      "version": "1.10.0",
+      "architecture": "aarch64",
+      "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+      "integrity_match": true
+    },
+    "antigravity": {
+      "version": "1.5.32",
+      "architecture": "aarch64",
+      "sha256": "b84d0e9ee83d50bb920e4d8358f5027c765229cdf35b52374bb53b736af114fe",
+      "integrity_match": true
+    }
+  },
+  "node_version": "22.19.0",
+  "started_at": "2026-12-17T14:51:07.002982579Z",
+  "finished_at": "2026-12-17T14:51:50.039498369Z",
+  "actual_Codex_multiline": {
+    "cursor_known": true,
+    "exact_match": true,
+    "cursor_x": 14,
+    "cursor_y": 36,
+    "rows_match": true,
+    "boundaries_match": true,
+    "cursor_at_end": true
+  },
+  "main_requests": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+  ],
+  "aux_requests": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "provider_rejections": 0,
+  "protocol_refusals": 0,
+  "git_handoff": {
+    "source_commit": "88ac1b5e660417cc4ec956674c4bf3cba1fe93be",
+    "receiving_commit": "88ac1b5e660417cc4ec956674c4bf3cba1fe93be",
+    "tracked_files": [
+      ".sessions/cycle.json",
+      ".sessions/history/index.json",
+      ".sessions/history/2026-12-17.001.jsonl"
+    ],
+    "independent_roots": true,
+    "source_archived_paths_absent": true,
+    "shared_bytes_preserved": true,
+    "receiving_runtime_absent": true,
+    "origin_free_index": true,
+    "receiving_new_sid": true,
+    "receiving_prior_context_verified": true,
+    "receiving_native_prefix_sha256": "bef8d3f6691e216136197351d3cb51dc6ae8cd071a74814d59e8fd4e08a2d486",
+    "receiving_native_prefix_preserved": true,
+    "receiving_new_turn_reexported": true,
+    "receiving_provenance_verified": true,
+    "canonical_prefix_preserved": true
+  },
+  "completed_phase_summaries": [
+    {
+      "phase": 0,
+      "harness": "codex",
+      "foreground_exit": 0,
+      "known_original_owner_gone": true,
+      "canonical_events": 2,
+      "native_events": 2,
+      "lifecycle_history_before_explicit_sync": true,
+      "prefix_preserved": true,
+      "repeat_noop": true
+    },
+    {
+      "phase": 1,
+      "harness": "claude",
+      "foreground_exit": 0,
+      "known_original_owner_gone": true,
+      "canonical_events": 4,
+      "native_events": 4,
+      "lifecycle_history_before_explicit_sync": true,
+      "prefix_preserved": true,
+      "repeat_noop": true
+    },
+    {
+      "phase": 2,
+      "harness": "opencode",
+      "foreground_exit": 0,
+      "known_original_owner_gone": true,
+      "canonical_events": 6,
+      "native_events": 6,
+      "lifecycle_history_before_explicit_sync": true,
+      "prefix_preserved": true,
+      "repeat_noop": true
+    },
+    {
+      "phase": 3,
+      "harness": "pi",
+      "foreground_exit": 0,
+      "known_original_owner_gone": true,
+      "canonical_events": 8,
+      "native_events": 8,
+      "lifecycle_history_before_explicit_sync": true,
+      "prefix_preserved": true,
+      "repeat_noop": true
+    },
+    {
+      "phase": 4,
+      "harness": "antigravity",
+      "foreground_exit": 0,
+      "known_original_owner_gone": true,
+      "canonical_events": 10,
+      "native_events": 10,
+      "lifecycle_history_before_explicit_sync": true,
+      "prefix_preserved": true,
+      "repeat_noop": true
+    }
+  ],
+  "first_failure": {
+    "phase": 5,
+    "harness": "codex",
+    "stage": "starting",
+    "Core_displayed_code": "history_conflict",
+    "Core_displayed_reason": "Codex import configuration shutdown is uncertain",
+    "premature_foreground_exit": 6,
+    "controller_error_type": "AssertionError",
+    "controller_error_file": "cycle_controller.py",
+    "controller_error_line": 496,
+    "wait_call_line": 1018,
+    "root_shutdown_cause": "not yet determined; preserve guard"
+  },
+  "controller_exit": 1,
+  "controller_SIGINT": 0,
+  "fixture_view_cleanup_forced": false,
+  "runtime_unchanged": true,
+  "container_exit": 1,
+  "OOMKilled": false,
+  "extra_container_TERM_KILL_needed": false,
+  "owned_container_removed_absence_verified": true,
+  "trace_audit": "PASS",
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "old_release_archives_preserved": {
+    "git_harness-1.0.5-py3-none-any.whl": "9e6852e3b89a28bcc87443805804f92469cf5f5d09b806c388ba60ce27cbc94b",
+    "git_harness-1.0.5.tar.gz": "db3cdd6dbe8347d2edd33d36d3b69d85bbd4e01dac1a081d4b3d0f1c8a4a348c"
+  },
+  "private_raw_directory": "/tmp/gh-task057-codex-multiline-liaxwkeh",
+  "private_mode": "0700",
+  "private_file_count": 158,
+  "private_raw_hash_manifest_sha256": "496ab79bf644921d7862d7db3c5bd7c18b43552b1e5b98ccbf8d8de16ecc32ee",
+  "rows_or_provider_payload_exported": false,
+  "limits": "Actual Git CodexA\u2192ClaudeB continuation and first five Native phases bounded proof; not six-turn/complete task acceptance. Final Codex materialization shutdown refused, no sixth MAIN. No permissive shutdown/timeout/ownership change, retry, CI or publication authorized."
+}

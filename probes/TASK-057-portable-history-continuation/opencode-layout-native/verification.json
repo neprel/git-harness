@@ -1,0 +1,76 @@
+{
+  "identity": "developer/1",
+  "scope": "ONE corrected existing test_launch_configuration_and_nested_targets",
+  "source_receipt_sha256": "626bdc8ce7268d80517e96657372d95b42b86600cce06c55b538504346af6621",
+  "all440_current_exact": true,
+  "result": "PASS bounded focused Native proof",
+  "pytest": "1PASS19.47s",
+  "builds": 1,
+  "attempts": 1,
+  "automatic_retries": 0,
+  "source_edits": 0,
+  "CI_actions": 0,
+  "platform": "Linux/aarch64",
+  "image": "sha256:b33a572199a561c1e38ebe89167dc30ee829f35999ea1c0cb9dd5b25465c4590",
+  "fresh_wheel_sha256": "cdd34541ef0401c1e964edb196b0fdb411903c213cc6ff79d4f1359b5b0e7306",
+  "wheel_runtime112_match": true,
+  "installed_runtime112_match": true,
+  "image_controller_and_unit_bytes_match_frozen_source": true,
+  "manifest_sha256": "a80ab3f2dba5422510a405f5e423d579a0dc6c4ba72bf33400e3ef6e9136398e",
+  "client": {
+    "version": "2.6.1",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "sha256": "d932ecf9d2d27313abcadc0a97219091389ddde79dcfd66bdb446c29e549a2c9",
+    "lock_sha256": "6c6b5708962ea1edf974ba6cf265f5ff02be7c1128ade232df6ebf7377223863"
+  },
+  "node_version": "22.19.0",
+  "started_at": "2026-12-17T13:19:06.748145109Z",
+  "finished_at": "2026-12-17T13:19:26.799135718Z",
+  "four_cases": [
+    {
+      "label": "first-explicit",
+      "result": "passed",
+      "run_exit": 0
+    },
+    {
+      "label": "second-explicit",
+      "result": "passed",
+      "run_exit": 0
+    },
+    {
+      "label": "default-directory",
+      "result": "passed",
+      "run_exit": 0
+    },
+    {
+      "label": "custom-directory",
+      "result": "passed",
+      "run_exit": 0
+    }
+  ],
+  "distinct_native_SIDs": 4,
+  "shared_backends": 1,
+  "independent_target_parents": 4,
+  "provider_requests": 12,
+  "existing_provider_bounds": "8..16 PASS",
+  "network_audit": "PASS; existing audit_network on preserved trace and loopback IO",
+  "forced_tui": false,
+  "native_service_stop_exit": 0,
+  "signals": 0,
+  "container_exit": 0,
+  "OOMKilled": false,
+  "owned_container_removed_absence_verified": true,
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "old_archives_preserved": {
+    "git_harness-1.0.5-py3-none-any.whl": "9e6852e3b89a28bcc87443805804f92469cf5f5d09b806c388ba60ce27cbc94b",
+    "git_harness-1.0.5.tar.gz": "db3cdd6dbe8347d2edd33d36d3b69d85bbd4e01dac1a081d4b3d0f1c8a4a348c"
+  },
+  "private_raw_directory": "/tmp/gh-task057-opencode-layout-7jzfbqvf",
+  "private_directory_mode": "0o700",
+  "private_raw_file_count": 140,
+  "private_raw_hash_manifest_sha256": "d21a4a14c01276aed7c4eab69e22d076d153223685295f62b36ccec85abdb4e1",
+  "prior_interrupted_diagnostic_preserved": true,
+  "limits": "Focused 4-case OpenCode node only. Original hosted cancellation cause unproved. Actual cross-harness Git boundary, final complete/installed/distribution qualification and CI remain pending manager sequencing."
+}

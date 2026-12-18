@@ -1,0 +1,68 @@
+{
+  "HEAD": "bb25f110fb047c02ea9687bfb56afdcdfe5458b2",
+  "canonical440": "a8b1803affcdbd28b784d27bd9d213304bc6fb9a0a8dbefdbf152acfe57ee31a",
+  "all440_frozen_source_preserved": true,
+  "product_workflows_match_HEAD": true,
+  "index_empty": true,
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "wheel_sha256": "9e6852e3b89a28bcc87443805804f92469cf5f5d09b806c388ba60ce27cbc94b",
+  "sdist_sha256": "db3cdd6dbe8347d2edd33d36d3b69d85bbd4e01dac1a081d4b3d0f1c8a4a348c",
+  "installed_runtime112_match": true,
+  "result": "FAIL before audited controller or Native",
+  "pytest_tests": 1,
+  "pytest_seconds": 0.5,
+  "audited_root_invocations": 0,
+  "first_error": {
+    "type": "KeyError",
+    "file": "import_capsule.py",
+    "line": 158,
+    "missing_key": "elf_machine"
+  },
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "client": {
+    "version": "2.1.351",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+    "package": "@anthropic-ai/claude-code",
+    "sha256": "32892dd1415644a5d5ddf9ff3ff0a362ae8f33d93f35a6bbd01abbe520e3b8d9",
+    "lock_sha256": "76ad2adff4b40add18a326f23762235d9b7b90c0d0e906377c9a59258d573090"
+  },
+  "client_header": {
+    "ELF64_LE": true,
+    "e_machine": 183
+  },
+  "image": "sha256:652869c69d2f5d9d4901467e5935e04f25ea7790f6e209256e02a11a6e822184",
+  "container_exit": 1,
+  "owned_container_removed_and_absence_verified": true,
+  "raw_private_directory_mode": "0o700",
+  "private_raw_evidence_sha256": {
+    "build.log": "14fd3beb94b4a7125691295801e685636d298c4267f98b765767368642899f96",
+    "built-wheel/.gitignore": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    "built-wheel/git_harness-1.0.5-py3-none-any.whl": "9e6852e3b89a28bcc87443805804f92469cf5f5d09b806c388ba60ce27cbc94b",
+    "client-claude": "32892dd1415644a5d5ddf9ff3ff0a362ae8f33d93f35a6bbd01abbe520e3b8d9",
+    "container-absence.stderr": "6b96829796bb9d37c51c4343b3e089e6b9fbf1cb43ee4ee93b87f955cf9f1b1d",
+    "container-absence.stdout": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "container-after.json": "4f64ed6452c1cbf6a59dd5e1a1393f0d6d8f6b3c81ae0201b68097819b10044e",
+    "container-before.json": "7539e6610ad395be837a19889af56ca093bbe5fbfd8b88abfc73bef1b294f94e",
+    "container-id.txt": "4952e0bd93cdac9605cb3ba168d422849d5829ee638ee941c08fa241f7d05d71",
+    "container-removal.txt": "5a01ed96a3a2fec9f6b9682a390c955802d3fdc29b604a763a2c3720c60a5c9d",
+    "execution.log": "9b911a837439f93cca896f6c25a808a654c26d18ee658fe7d58564eb452d6fef",
+    "identity.json": "e6d945ba97030902a397e43e6c406a76cb0a7a6e81334d8f433da23afa2d2877",
+    "junit.xml": "2bca1b8553ba92e98928dadb71194ae1f21e9bcf8cac6cd37ee06031588dc47b",
+    "manifest.json": "ff1ef81ce0e79b4da0482650f55123c7a58c5ef894d48277e13e25b486a82343",
+    "pytest/test_imported_core_context0/claude-import-evidence/report.json": "ab9c84b20397fd3ae0e5239bf1bf418f0c2c32e69c136ce33f83bee003c568dd",
+    "pytest/test_imported_core_context0/native-failure.json": "23a6326c0eae83486ec4f9673c6e64c096f94526c9a3eea8309e455d280e7d1b"
+  },
+  "Native_retries": 0,
+  "source_edits": 0,
+  "CI_actions": 0,
+  "limits": "No controller/provider/native start; no hosted inner-phase/cause proof. Separate saved foundation artifact is not functional client attestation."
+}

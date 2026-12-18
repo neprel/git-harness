@@ -1,0 +1,47 @@
+[
+  {
+    "artifact": "portable-macos-15-intel-3.12-1",
+    "id": 17161970137,
+    "size": 266,
+    "sha256": "8b650865b9e22373efb5dfb0b88ba75d54fdfc81f87b92597b5b741442656519",
+    "report_sha256": "4d8913f53b03da50927095fe0878089b3952946dbed03c19146c0988b21fceb7",
+    "report": {
+      "tests": 5996,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.77483892845032,
+      "commit": "7f04057b65bc7162ecaa55a976bcd476487cfcd8"
+    }
+  },
+  {
+    "artifact": "portable-macos-15-intel-3.11-1",
+    "id": 17161383413,
+    "size": 266,
+    "sha256": "bf75cbf871e7a06e11f5dc1beb71a4495071972bcff08a35d33c3bd594fed871",
+    "report_sha256": "4d8913f53b03da50927095fe0878089b3952946dbed03c19146c0988b21fceb7",
+    "report": {
+      "tests": 5996,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.77483892845032,
+      "commit": "7f04057b65bc7162ecaa55a976bcd476487cfcd8"
+    }
+  },
+  {
+    "artifact": "portable-macos-15-intel-3.13-1",
+    "id": 17160901385,
+    "size": 266,
+    "sha256": "53882dd5896c9eb74e27be133f34812de1632303d6f887be4cf133c303e06a42",
+    "report_sha256": "9b8c69ceedc120681a87fb05a2e782b01829db9fb0ae1393558aac482074e40a",
+    "report": {
+      "tests": 5996,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.79179382841642,
+      "commit": "7f04057b65bc7162ecaa55a976bcd476487cfcd8"
+    }
+  }
+]

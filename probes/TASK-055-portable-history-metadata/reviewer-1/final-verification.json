@@ -1,0 +1,19 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "ACCEPT DISCOVERY; R1 CLOSED",
+  "source": "bb25f110fb047c02ea9687bfb56afdcdfe5458b2",
+  "canonical440": "a8b1803affcdbd28b784d27bd9d213304bc6fb9a0a8dbefdbf152acfe57ee31a",
+  "correction_manifest_sha256": "06acff0e9f07ad655cb4810af90890c1784bb40ad58d912e8f2e4c3f8f6cc587",
+  "clarification_sha256": "70fc06e5eb9ee885411bc1fae49ec48924c40b8f53ce704e22d4729ddfea51a6",
+  "original6_corrected2_prior_review_hashes_preserved": true,
+  "prior_independent63_git_and5_schema_controls_reused": true,
+  "all440_disk_match": true,
+  "owner_workflow_confirmed_in_task": true,
+  "remote_stop_proof_distributed_workflow_not_required": true,
+  "local_legacy_writer_prefix_import_guards_preserved": true,
+  "LICENSE_preserved": true,
+  "index_empty": true,
+  "Native_owner_access_product_edits_new_CI_watchers": 0,
+  "sole_CI_watch": 27623,
+  "scope": "discovery acceptance, no schema/format/migration implementation approval"
+}

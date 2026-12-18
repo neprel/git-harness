@@ -1,0 +1,11 @@
+# TASK-053 bounded single-client Claude provisioning correction
+
+Developer/1, 2026-12-17. Ready for independent bounded review; TASK053 remains WORK. Exactly two granted paths change from HEADbb25/canonical a8b: `works/scripts/provision_native.py` and `works/tests/unit/test_provisioning.py`. [Exact delta](source.patch), [before/after hashes and complete440-file source receipt](source.json).
+
+Single-client Linux/aarch64 Claude now enters the existing all-client ELF-validation branch. It verifies ELF64 little-endian magic and e_machine183 before recording `elf_machine=183` and publishing the manifest. The condition preserves all-client behavior and does not select the ARM branch for single macOS/x86 clients or other adapters. No default field, extra client acquisition, new helper/dependency or weakened capsule validation was introduced. Product runtime, installed payload, controller waits, provider, consent, source/ownership/import guards and timeouts are unchanged.
+
+Three new mocked controls verify valid single-client manifest publication, refusal on bad ELF magic, and refusal on wrong CPU with no manifest. Fake download/extraction/installation writes only synthetic files; no client, Node, network or Native call occurs. All affected provisioning tests pass: **62 PASS in0.25s**, no failures/errors/skips. [Actual log](focused.log), [JUnit](focused.xml), [command](command.json). Ruff check/format for both files and Git diff check pass; [style receipt](style.json).
+
+Only the granted two files differ; other438 frozen files, index, root LICENSE, runtime and candidate1.0.5 wheel/sdist remain unchanged. Candidate wheel SHA9e6852e3/sdistdb3cdd6d are still the prior accepted bytes; no build/replacement/commit/push/CI action. Current whole source is the440 map in source.json, not relabelled a8b. Prior diagnostic and source-proposal packets are unchanged.
+
+The original one diagnostic remains FAIL before controller/Native at missing elf_machine and is not relabelled as passing. This correction has ordinary mocked verification only. No new Native attempt/retry is granted or performed. The cancelled hosted delay remains phase/cause UNKNOWN; this fix does not establish its cause, recover owner state or qualify integrated Native behavior. Reviewer/manager sequences any further acceptance.

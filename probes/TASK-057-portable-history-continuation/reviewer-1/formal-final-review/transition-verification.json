@@ -1,0 +1,46 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "cea650f5e4ba07bc5e76c5d85e23b84af33b71410e075e2cce1b11b0df52b4c5",
+  "tasks": [
+    {
+      "task": "TASK-053",
+      "verdict": "ACCEPT",
+      "criteria_pass": 4,
+      "from": "tasks/review/reviewer/1/TASK-053-claude-switch-registration.md",
+      "to": "tasks/done/developer/TASK-053-claude-switch-registration.md",
+      "original_sha256": "124540f3f7371786802d9a39b31b2e07ed090e49353837f31bcbe0a5a3bbe6f8",
+      "accepted_sha256": "833280839948069081621278cf8bc253792713b9bcec41ca8d4a5cfb80a48f6d",
+      "metadata_unchanged": true,
+      "relative_links_rebased_verified": 78,
+      "atomic_nooverwrite": "renamex_np RENAME_EXCL",
+      "unique_task_path": true
+    },
+    {
+      "task": "TASK-054",
+      "verdict": "ACCEPT",
+      "criteria_pass": 5,
+      "from": "tasks/review/reviewer/1/TASK-054-default-history-quiet-warnings.md",
+      "to": "tasks/done/developer/TASK-054-default-history-quiet-warnings.md",
+      "original_sha256": "bb4905c04d8afd3edef838bc82dff33645753cd8100c8fbf26fef790cc1a0031",
+      "accepted_sha256": "6ae58e32b03a18aecdc4c6d1a7272a6ace35474e237295db5c0190f937febf46",
+      "metadata_unchanged": true,
+      "relative_links_rebased_verified": 43,
+      "atomic_nooverwrite": "renamex_np RENAME_EXCL",
+      "unique_task_path": true
+    },
+    {
+      "task": "TASK-057",
+      "verdict": "ACCEPT",
+      "criteria_pass": 6,
+      "from": "tasks/review/reviewer/1/TASK-057-portable-history-continuation.md",
+      "to": "tasks/done/developer/TASK-057-portable-history-continuation.md",
+      "original_sha256": "7e9497f2b2ea2ef778da9f3bc8821c024e98e7087dd2d9e8218546641aeb1990",
+      "accepted_sha256": "878e9a1dbb4e2d0f8eb43d6bc270943fef13879743987aed8c373e55f850987e",
+      "metadata_unchanged": true,
+      "relative_links_rebased_verified": 113,
+      "atomic_nooverwrite": "renamex_np RENAME_EXCL",
+      "unique_task_path": true
+    }
+  ],
+  "LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

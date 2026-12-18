@@ -1,0 +1,407 @@
+diff --git a/works/tests/native/cycle_controller.py b/works/tests/native/cycle_controller.py
+index 55dba11d..1cb8b83e 100644
+--- a/works/tests/native/cycle_controller.py
++++ b/works/tests/native/cycle_controller.py
+@@ -5,6 +5,7 @@ import json
+ import os
+ import platform
+ import re
++import shutil
+ import signal
+ import stat
+ import subprocess
+@@ -230,16 +231,99 @@ def claude_consent(frame, actions, cwd, *, observe=False):
+ class Cycle:
+     def __init__(self, root, out, manifest, server):
+         self.out, self.server = out, server
+-        self.workspace = prepare(root, manifest, server.url)
++        self.manifest = manifest
++        self.select_workspace(prepare(root, manifest, server.url))
++        self.view = None
++        self.report = {"scope": "one five-switch Core cycle with a Git handoff", "phases": []}
++        self.responses = set()
++
++    def select_workspace(self, workspace):
++        self.workspace = workspace
+         self.env, self.cwd = self.workspace.environment, self.workspace.work
+         os.environ.clear()
+         os.environ.update(self.env)
+         os.chdir(self.cwd)
+         self.target = Target(self.cwd / ".sessions/cycle.json", self.cwd)
+         self.store = HistoryStore(self.target, Environment.from_environ(self.env))
+-        self.view = None
+-        self.report = {"scope": "one five-switch Core cycle; no native pair matrix", "phases": []}
+-        self.responses = set()
++
++    def git(self, cwd, *args):
++        executable = shutil.which("git", path=self.env["PATH"])
++        assert executable is not None, "private Git prerequisite unavailable"
++        result = subprocess.run([executable, *args], cwd=cwd, env=self.env, capture_output=True)
++        assert result.returncode == 0, "private Git operation failed"
++        return result.stdout.decode()
++
++    def git_handoff(self, receiving):
++        assert self.view is None and len(self.report["phases"]) == 1
++        phase = self.report["phases"][0]
++        assert phase["stage"] == "closed" and phase["known_original_owner_gone"]
++        assert phase["foreground_exit"] == 0
++        source = self.workspace
++        snapshot = self.store.snapshot()
++        assert neutral(snapshot.events) == pairs(0) and not snapshot.pending_import
++        assert json.loads(self.store.index_path.read_bytes())["version"] == 2
++        assert receiving.work != self.cwd and receiving.environment["HOME"] != self.env["HOME"]
++        target = Target(receiving.work / ".sessions/cycle.json", receiving.work)
++        store = HistoryStore(target, Environment.from_environ(receiving.environment))
++        assert not target.path.exists() and not target.runtime_directory.exists()
++        assert not store.root.exists()
++        assert not (self.cwd / ".git").exists() and not (receiving.work / ".git").exists()
++        names = [
++            self.target.path.relative_to(self.cwd).as_posix(),
++            self.store.index_path.relative_to(self.cwd).as_posix(),
++        ]
++        names.extend(
++            (self.store.root / segment.name).relative_to(self.cwd).as_posix()
++            for segment in snapshot.segments
++        )
++        remote = source.root.with_name(source.root.name + "-git-remote")
++        archive = source.root.with_name(source.root.name + "-source-archive")
++        assert not remote.exists() and not archive.exists()
++        self.git(self.cwd, "init", "--bare", "--initial-branch=main", str(remote))
++        self.git(self.cwd, "init", "--initial-branch=main")
++        self.git(self.cwd, "add", "--", *names)
++        assert set(filter(None, self.git(self.cwd, "ls-files", "-z").split("\0"))) == set(names)
++        self.git(
++            self.cwd,
++            "-c",
++            "user.name=TASK057 fixture",
++            "-c",
++            "user.email=task057@example.invalid",
++            "commit",
++            "--no-gpg-sign",
++            "-m",
++            "controlled portable checkpoint",
++        )
++        commit = self.git(self.cwd, "rev-parse", "HEAD").strip()
++        self.git(self.cwd, "remote", "add", "origin", str(remote))
++        self.git(self.cwd, "push", "origin", "main")
++        shared = self.store.index_path.read_bytes()
++        self.select_workspace(receiving)
++        source.root.rename(archive)
++        assert not source.root.exists() and archive.is_dir()
++        self.git(self.cwd, "init", "--initial-branch=main")
++        self.git(self.cwd, "remote", "add", "origin", str(remote))
++        self.git(self.cwd, "pull", "--ff-only", "origin", "main")
++        pulled_commit = self.git(self.cwd, "rev-parse", "HEAD").strip()
++        assert pulled_commit == commit
++        assert set(filter(None, self.git(self.cwd, "ls-files", "-z").split("\0"))) == set(names)
++        assert not self.target.runtime_directory.exists() and not self.store.runtime.exists()
++        assert self.store.index_path.read_bytes() == shared
++        observed = self.store.snapshot()
++        assert observed.events == snapshot.events and observed.boundary == snapshot.boundary
++        assert not observed.sessions and observed.source == snapshot.source
++        assert source.environment["HOME"].encode() not in shared
++        assert str(source.work).encode() not in shared
++        self.report["git_handoff"] = {
++            "source_commit": commit,
++            "receiving_commit": pulled_commit,
++            "tracked_files": names,
++            "independent_roots": True,
++            "source_archived_paths_absent": True,
++            "shared_bytes_preserved": True,
++            "receiving_runtime_absent": True,
++            "origin_free_index": True,
++        }
+ 
+     def positive_timeout(self):
+         return duration(DEFAULTS.timeout)
+@@ -836,7 +920,13 @@ class Cycle:
+         write_incomplete_report(path, "shared-cycle", phase, counts=counts)
+ 
+     def run(self):
++        source = self.workspace
++        receiving = prepare(
++            source.root.with_name(source.root.name + "-receiving"), self.manifest, self.server.url
++        )
++        self.select_workspace(receiving)
+         self.initialize_antigravity()
++        self.select_workspace(source)
+         self.progress("fresh-source")
+         assert self.store.snapshot() is None, "cycle must start without common history"
+         assert not self.server.requests, "setup made a model request"
+@@ -909,6 +999,26 @@ class Cycle:
+                 assert mapping.boundary.last_event_id == prior[-1].event_id
+             row["native_origin_captured"] = native.history_context is not None
+             self.server.state.begin(phase, native.session_id)
++            receiving_path = receiving_prefix = None
++            if phase == 1:
++                assert native.session_id != first_sid
++                imported = self.wait(
++                    name,
++                    actions,
++                    seen,
++                    lambda frame, native=native, phase=phase: self.completed(native, phase - 1),
++                )
++                receiving_path = imported.session.history_path
++                assert receiving_path is not None
++                assert receiving_path.is_relative_to(Path(self.env["HOME"]) / ".claude")
++                with receiving_path.open("rb") as stream:
++                    receiving_prefix = stream.read(1024**2 + 1)
++                assert 0 < len(receiving_prefix) <= 1024**2
++                self.report["git_handoff"].update(
++                    receiving_new_sid=True,
++                    receiving_prior_context_verified=True,
++                    receiving_native_prefix_sha256=hashlib.sha256(receiving_prefix).hexdigest(),
++                )
+             self.progress("input")
+             self.enter(name, actions, seen, USERS[phase])
+             self.progress("completion-wait")
+@@ -919,6 +1029,11 @@ class Cycle:
+                 lambda frame, native=native, phase=phase: self.completed(native, phase),
+             )
+             captured = readback.session
++            if phase == 1:
++                assert captured.history_path == receiving_path
++                with receiving_path.open("rb") as stream:
++                    assert stream.read(len(receiving_prefix)) == receiving_prefix
++                self.report["git_handoff"]["receiving_native_prefix_preserved"] = True
+             home = Path(self.env["HOME"])
+             if name == "codex":
+                 root = codex_context.home(captured)
+@@ -948,6 +1063,18 @@ class Cycle:
+             after = self.store.snapshot()
+             assert after.events[: len(prior)] == prior
+             row["lifecycle_history_before_explicit_sync"] = True
++            if phase == 1:
++                assert len(after.events) == len(prior) + 2
++                assert all(
++                    event.provenance.harness == name
++                    and event.provenance.session_id == native.session_id
++                    for event in after.events[len(prior) :]
++                )
++                self.report["git_handoff"].update(
++                    receiving_new_turn_reexported=True,
++                    receiving_provenance_verified=True,
++                    canonical_prefix_preserved=True,
++                )
+             assert neutral(after.events) == pairs(phase) and len(
+                 {v.event_id for v in after.events}
+             ) == len(after.events)
+@@ -975,6 +1102,8 @@ class Cycle:
+             self.progress("checkpointed")
+             row["stage"] = "closed"
+             self.progress("closed")
++            if phase == 0:
++                self.git_handoff(receiving)
+         assert self.server.state.main == [1] * 6
+         assert len(self.store.snapshot().events) == 12
+         assert self.report["phases"][-1]["sid"] != first_sid
+diff --git a/works/tests/native/test_cross_harness_cycle.py b/works/tests/native/test_cross_harness_cycle.py
+index eac3406b..6772bbbd 100644
+--- a/works/tests/native/test_cross_harness_cycle.py
++++ b/works/tests/native/test_cross_harness_cycle.py
+@@ -194,6 +194,25 @@ def exercise(
+             else:
+                 assert state["result"] == "passed" and len(state["phases"]) == 6
+                 assert state["main"] == [1] * 6
++                handoff = state["git_handoff"]
++                assert handoff["source_commit"] == handoff["receiving_commit"]
++                assert all(
++                    handoff[key] is True
++                    for key in (
++                        "independent_roots",
++                        "source_archived_paths_absent",
++                        "shared_bytes_preserved",
++                        "receiving_runtime_absent",
++                        "origin_free_index",
++                        "receiving_new_sid",
++                        "receiving_prior_context_verified",
++                        "receiving_native_prefix_preserved",
++                        "receiving_new_turn_reexported",
++                        "receiving_provenance_verified",
++                        "canonical_prefix_preserved",
++                    )
++                )
++                report["git_handoff"] = handoff
+                 assert state["initial_history_disabled"]
+                 assert state["default_profile_selectors_unset"]
+                 assert all(row["lifecycle_history_before_explicit_sync"] for row in state["phases"])
+diff --git a/works/tests/unit/test_cycle_controller.py b/works/tests/unit/test_cycle_controller.py
+index 9d49030f..a8d0f849 100644
+--- a/works/tests/unit/test_cycle_controller.py
++++ b/works/tests/unit/test_cycle_controller.py
+@@ -14,6 +14,152 @@ from tests.native.cycle_controller import Cycle, claude_consent
+ from tests.native.cycle_profiles import prepare
+ 
+ 
++@pytest.fixture
++def git_cycle(tmp_path, monkeypatch):
++    import hashlib
++    import json
++    import shutil
++
++    from git_harness.history import (
++        EventKind,
++        MessageContent,
++        NativeCursor,
++        PortableEvent,
++        Provenance,
++        Role,
++        SourceIdentity,
++    )
++    from tests.native.cycle_protocol import REPLIES, USERS
++    from tests.support.workspace import Workspace
++
++    git = shutil.which("git", path=os.defpath)
++    assert git is not None, "Git is required for the existing handoff fixture"
++    source, receiving = (Workspace(tmp_path.resolve() / name) for name in ("source", "receiving"))
++    for workspace in (source, receiving):
++        workspace.work = workspace.work / "agents/developer/1"
++        workspace.work.mkdir(parents=True)
++        workspace.environment["PATH"] += ":" + str(Path(git).parent) + os.pathsep + os.defpath
++    monkeypatch.chdir(tmp_path)
++    monkeypatch.setattr(os, "environ", dict(os.environ))
++    case = object.__new__(Cycle)
++    case.view = None
++    case.report = {
++        "phases": [{"stage": "closed", "known_original_owner_gone": True, "foreground_exit": 0}]
++    }
++    case.select_workspace(source)
++    case.target.path.parent.mkdir()
++    case.target.path.write_text(
++        json.dumps(
++            {
++                "agent_id": "source",
++                "harness": "codex",
++                "codex": {"session_id": "source-SID"},
++            }
++        )
++    )
++    native = Path(source.environment["HOME"]) / ".codex/native.jsonl"
++    native.write_bytes(b"source native bytes must remain private and preserved\n")
++    case.target.runtime_directory.mkdir()
++    (case.target.runtime_directory / "owner-private.json").write_text("private source owner")
++    (source.work / "AGENTS.md").write_text("source instructions, not shared")
++    local_config = Path(receiving.environment["HOME"]) / ".codex/config.toml"
++    local_config.write_text('model = "receiving-only"\n')
++    case.store.enable()
++    events = tuple(
++        PortableEvent(
++            str(index),
++            Provenance("codex", "source-SID", index),
++            EventKind.MESSAGE,
++            MessageContent(text),
++            role,
++        )
++        for index, (text, role) in enumerate(((USERS[0], Role.USER), (REPLIES[0], Role.ASSISTANT)))
++    )
++    with case.store.writer() as writer:
++        writer.checkpoint(
++            SourceIdentity("codex", "source-SID"),
++            events,
++            NativeCursor(
++                "codex",
++                "source-SID",
++                "fixture",
++                2,
++                hashlib.sha256(b"native-prefix").hexdigest(),
++                last_record_id=str(native),
++            ),
++            history_context=str(native),
++        )
++    return case, source, receiving, native, local_config
++
++
++def test_actual_git_handoff_whitelists_shared_files_and_archives_closed_source(
++    git_cycle, monkeypatch
++):
++    from git_harness.history import SourceIdentity
++
++    case, source, receiving, native, local_config = git_cycle
++    old_native = native.read_bytes()
++    inode = native.stat().st_ino
++    configured = local_config.read_bytes()
++    events = case.store.snapshot().events
++    original = subprocess.Popen
++    calls = []
++
++    def git_only(argv, *args, **kwargs):
++        assert Path(argv[0]).name == "git", "no Native process is allowed in this ordinary control"
++        calls.append(argv)
++        return original(argv, *args, **kwargs)
++
++    monkeypatch.setattr(subprocess, "Popen", git_only)
++    case.git_handoff(receiving)
++    handoff = case.report["git_handoff"]
++    assert calls and handoff["source_commit"] == handoff["receiving_commit"]
++    assert set(handoff["tracked_files"]) == {
++        ".sessions/cycle.json",
++        ".sessions/history/index.json",
++        *{f".sessions/history/{segment.name}" for segment in case.store.snapshot().segments},
++    }
++    assert case.workspace is receiving and Path.cwd() == receiving.work
++    assert os.environ["HOME"] == receiving.environment["HOME"]
++    assert case.store.snapshot().events == events and not case.store.snapshot().sessions
++    assert SourceIdentity("codex", "source-SID").key in case.store.snapshot().portable_sessions
++    assert not case.target.runtime_directory.exists() and not case.store.runtime.exists()
++    assert local_config.read_bytes() == configured and not (case.cwd / "AGENTS.md").exists()
++    assert not (Path(case.env["HOME"]) / ".codex/native.jsonl").exists()
++    archived = source.root.with_name(source.root.name + "-source-archive")
++    saved = archived / native.relative_to(source.root)
++    assert not source.root.exists() and saved.read_bytes() == old_native
++    assert saved.stat().st_ino == inode
++    assert (archived / "work/agents/developer/1/.git").is_dir()
++    assert handoff["origin_free_index"] and handoff["receiving_runtime_absent"]
++
++
++@pytest.mark.parametrize("defect", ["owner-not-ended", "nonzero-exit", "receiving-history"])
++def test_git_handoff_refuses_unclosed_source_or_dirty_receiving_state(
++    git_cycle, monkeypatch, defect
++):
++    from git_harness.history import HistoryStore
++    from git_harness.session import Target
++
++    case, source, receiving, native, _ = git_cycle
++    if defect == "owner-not-ended":
++        case.report["phases"][0]["known_original_owner_gone"] = False
++    elif defect == "nonzero-exit":
++        case.report["phases"][0]["foreground_exit"] = 1
++    else:
++        store = HistoryStore(Target(receiving.work / ".sessions/cycle.json", receiving.work))
++        store.root.mkdir(parents=True)
++        (store.root / "keep-private-state").write_text("do not overwrite")
++    before = native.read_bytes()
++    monkeypatch.setattr(
++        subprocess, "Popen", lambda *args, **kwargs: pytest.fail("unexpected Git/Native")
++    )
++    with pytest.raises(AssertionError):
++        case.git_handoff(receiving)
++    assert source.root.exists() and native.read_bytes() == before
++    assert not (source.work / ".git").exists()
++
++
+ @pytest.mark.parametrize("large_prefix", [False, True])
+ def test_registration_wait_observes_permanent_claude_failure_with_live_tui(tmp_path, large_prefix):
+     from git_harness.session import Target
+@@ -594,8 +740,13 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
+     case.cwd, case.env = cwd, {"GIT_HARNESS_DIR": ".sessions", "GIT_HARNESS_FILE": "cycle.json"}
+     case.target = Target(cwd / ".sessions/cycle.json", cwd)
+     case.store = SimpleNamespace(snapshot=lambda: None)
++    case.workspace = SimpleNamespace(root=tmp_path / "source")
++    case.manifest = {}
+     case.report, case.deadline = {"phases": []}, float("inf")
+-    case.server = SimpleNamespace(requests=[], rejections=[])
++    case.server = SimpleNamespace(requests=[], rejections=[], url="http://127.0.0.1:1")
++    receiving, selections = object(), []
++    monkeypatch.setattr(controller, "prepare", lambda *args: receiving)
++    monkeypatch.setattr(case, "select_workspace", selections.append)
+     monkeypatch.setattr(controller, "seed_source", lambda *args, **kwargs: pytest.fail("preseed"))
+     monkeypatch.setattr(case, "initialize_antigravity", lambda: None)
+     observed = []
+@@ -633,6 +784,7 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
+     monkeypatch.setattr(case, "enter", lambda *a: pytest.fail("unexpected input"))
+     with pytest.raises(BeforeNative):
+         case.run()
++    assert selections == [receiving, case.workspace]
+     assert current == [controller.ORDER[0]] * 2 and len(pumped) == 2
+     argv, environment, actual_cwd = observed[0]
+     option = argv[argv.index("--target") + 1]

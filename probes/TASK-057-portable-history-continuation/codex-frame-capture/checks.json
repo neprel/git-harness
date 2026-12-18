@@ -1,0 +1,7 @@
+{
+  "affected_six_homes": "220PASS2.07s",
+  "ruff_check": "PASS after removingunusedtestimport",
+  "format_check": "PASS",
+  "diff_check": "PASS",
+  "Native": "NOT RUN"
+}

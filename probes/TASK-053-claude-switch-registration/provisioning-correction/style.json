@@ -1,0 +1,49 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "ruff",
+        "check",
+        "scripts/provision_native.py",
+        "tests/unit/test_provisioning.py"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "ruff",
+        "format",
+        "--check",
+        "scripts/provision_native.py",
+        "tests/unit/test_provisioning.py"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "scripts/provision_native.py",
+        "tests/unit/test_provisioning.py"
+      ],
+      "exit": 0
+    }
+  ],
+  "outputs": [
+    "All checks passed!",
+    "2 files already formatted",
+    ""
+  ]
+}

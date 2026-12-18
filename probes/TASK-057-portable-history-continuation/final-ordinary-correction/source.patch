@@ -1,0 +1,145 @@
+diff --git a/works/tests/integration/test_pi_cold_checkpoint.py b/works/tests/integration/test_pi_cold_checkpoint.py
+index 119eb5d5..42bd1a7c 100644
+--- a/works/tests/integration/test_pi_cold_checkpoint.py
++++ b/works/tests/integration/test_pi_cold_checkpoint.py
+@@ -24,6 +24,22 @@ from tests.unit.test_pi_managed import scope as scope
+ pytestmark = pytest.mark.integration
+ 
+ 
++@pytest.fixture
++def cold_scope(scope, monkeypatch):
++    from git_harness.harnesses.pi import protocol
++
++    exchange = protocol.exchange
++
++    def owned_exchange(selected, operation, timeout, **options):
++        # Retain the real transport's preflight before the synthetic SDK reply.
++        # An ended exact owner cannot keep answering through this fixture.
++        protocol._owner(selected)
++        return exchange(selected, operation, timeout, **options)
++
++    monkeypatch.setattr(protocol, "exchange", owned_exchange)
++    return scope
++
++
+ @pytest.mark.parametrize("inactive_branch", [False, True])
+ def test_ended_writer_checkpoint_preserves_known_branch_and_gates_cold_resume(
+     scope,
+@@ -176,13 +192,13 @@ def test_former_backend_survives_b_registration_and_reload(
+ 
+ 
+ def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
+-    scope, processes, workspace
++    cold_scope, processes, workspace
+ ):
+     from git_harness.harnesses.base import MissingHistory, ProbeRequest
+     from git_harness.harnesses.pi import read_context
+     from git_harness.session import local_boot
+ 
+-    session, value, file, calls = scope
++    session, value, file, calls = cold_scope
+     adapter = HARNESSES["pi"]
+     child = processes.spawn(
+         [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+@@ -238,7 +254,7 @@ def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
+ 
+ @pytest.mark.parametrize("registered_turn", [False, True])
+ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
+-    scope, workspace, processes, monkeypatch, registered_turn
++    cold_scope, workspace, processes, monkeypatch, registered_turn
+ ):
+     from dataclasses import replace
+     from pathlib import Path
+@@ -258,7 +274,7 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
+     from git_harness.processes import ProcessIdentity
+     from git_harness.session import NativeSession, Target, local_boot, register
+ 
+-    session, value, file, calls = scope
++    session, value, file, calls = cold_scope
+     monkeypatch.chdir(workspace.work)
+     for key, value_env in workspace.environment.items():
+         monkeypatch.setenv(key, value_env)
+@@ -310,8 +326,8 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
+     # and sync. The original A backend and checkpoint stay unchanged.
+     receiving = replace(
+         receiving,
+-        endpoints=scope[0].endpoints,
+-        owner=replace(scope[0].owner, runtime_id="pi:" + sid),
++        endpoints=cold_scope[0].endpoints,
++        owner=replace(cold_scope[0].owner, runtime_id="pi:" + sid),
+     )
+     leaf = checkpoint.cursor.branch_head
+     with prefix.open("ab") as stream:
+diff --git a/works/tests/unit/test_antigravity_checkpoint.py b/works/tests/unit/test_antigravity_checkpoint.py
+index a72ee373..a076ecff 100644
+--- a/works/tests/unit/test_antigravity_checkpoint.py
++++ b/works/tests/unit/test_antigravity_checkpoint.py
+@@ -318,7 +318,7 @@ def test_fresh_idle_status_completes_original_pending_stop_and_incremental_prefi
+     assert len(store.snapshot().events) == 4
+ 
+ 
+-@pytest.mark.parametrize("change", ["disabled", "worker", "owner", "generation"])
++@pytest.mark.parametrize("change", ["disabled", "orphan", "worker", "owner", "generation"])
+ def test_pending_stop_never_bypasses_original_guards(paired, monkeypatch, change):
+     source, target, saved, payload, store = paired
+     native_turns(source, 2)
+@@ -338,14 +338,36 @@ def test_pending_stop_never_bypasses_original_guards(paired, monkeypatch, change
+         sessions.atomic_json(target.path, value)
+         with pytest.raises(HistoryConflict):
+             checkpoint.after_status(publish(source), 1)
++    elif change == "orphan":
++        local_before = store.local_path.read_bytes()
++        pending_before = json.loads(path.read_bytes())["pending_stop"]
++        store.index_path.unlink()
++        monkeypatch.setattr(checkpoint, "synchronize", lambda *a: pytest.fail("guard bypass"))
++        with pytest.raises(HistoryConflict, match="local history state has no canonical history"):
++            checkpoint.after_status(publish(source), 1)
++        assert store.local_path.read_bytes() == local_before
++        assert json.loads(path.read_bytes())["pending_stop"] == pending_before
+     else:
+         if change == "disabled":
++            snapshot = store.snapshot()
++            assert snapshot.events == () and snapshot.sessions == snapshot.portable_sessions == {}
++            local = json.loads(store.local_path.read_bytes())
++            assert (
++                local["boundary"]
++                == {
++                    "canonical_revision": 0,
++                    "event_count": 0,
++                    "last_event_id": None,
++                }
++                and local["sessions"] == {}
++            )
+             store.index_path.unlink()
++            store.local_path.unlink()
+         else:
+             monkeypatch.setattr(checkpoint, "read_workers", lambda *a: [{"status": "running"}])
+         monkeypatch.setattr(checkpoint, "synchronize", lambda *a: pytest.fail("guard bypass"))
+         assert checkpoint.after_status(publish(source), 1) is None
+-    if change == "disabled":
++    if change in {"disabled", "orphan"}:
+         assert not store.index_path.exists()
+     else:
+         assert store.index_path.read_bytes() == before
+diff --git a/works/tests/unit/test_history_preview.py b/works/tests/unit/test_history_preview.py
+index c218b08a..ed56ba95 100644
+--- a/works/tests/unit/test_history_preview.py
++++ b/works/tests/unit/test_history_preview.py
+@@ -1,6 +1,7 @@
+ """Read-only storage simulation shares validation and retains no target artifacts."""
+ 
+ import hashlib
++from dataclasses import replace
+ 
+ import pytest
+ 
+@@ -66,7 +67,8 @@ def test_disabled_preview_creates_nothing_and_matches_subsequent_real_checkpoint
+     with store.writer(create=True) as writer:
+         writer.checkpoint(A, (event(0),), cursor())
+         actual = writer.checkpoint(A, (event(1),), cursor(count=2), validated_from=cursor())
+-    assert actual == expected
++    assert expected.version == 1 and actual.version == 2
++    assert actual == replace(expected, version=2)
+ 
+ 
+ def test_existing_preview_rotates_and_rejects_rollback_without_mutating_files(

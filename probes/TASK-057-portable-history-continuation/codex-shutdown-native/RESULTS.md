@@ -1,0 +1,13 @@
+# TASK057 Codex-only diagnosis stopped at hook inventory
+
+Developer/1,2026-12-17. ONE authorized existing test_owned_core_composition, source229. **1FAIL2.41s at the FIRST hook-browser assertion; import_config child/facts not reached.** This is an actual fixture failure, not a diagnostic interruption, shutdown fix or non-reproduction of the original helper failure. [Bounded verification](verification.json).
+
+Fresh unchanged supported NATIVE_CLIENT=codex build succeeded. New wheel SHA256 dac62e4b40856456d1421e46fa8e66201216a90ff470b6395584d4a588e535e3, full440 source/new wheel112/installed112/image controller+capsule+test hashes verified, latestCodex0.178.0/lock/ELFARM64 and pinnedNode22.19.0 checked. Oldcdd/5870/Git five-phase receipts remain historical; new runtime final full qualification pending.
+
+One actual Native view registered/loaded its root before inference. controller.py851 called review_fixture_hooks; line488 required all four fixture hooks active. Retained private browser text shows SessionStart0/0 and SessionEnd0/0, not the expected2/2 each. No trustall/need-review path or parse-error message was present. This is not a cosmetic slash/count formatting difference. Core configuration successfully preserved the seeded project hooks, exactly two handlers per event (user true + managed helper), and its custom-profile config bytes. Existing before/after exports preserve those files.
+
+The private Native config enables hooks but contains no project trust entry; the hook file is WORK/.codex/hooks.json, with no CODEX_HOME/hooks.json. Source seeds no project trust and the view records no normal fixture project-trust action. The official/pinned contract analysis and minimal fixture-only proposal are separate; do not reduce four-hook expectations or change product configuration.
+
+Provider requests0/native provider HTTP attempts0, existing proxy rejected one unrelated raw-GitHub tunnel attempt. Scoped import child receipt absent: stop_result/reap/code remain UNKNOWN. No automatic alternate scenario or retry. Existing controller finally force-cleaned three exact known owned processes; remaining_known_native0. No manual controller SIGINT/extra container TERM/KILL. Container exited1/noOOM, removed and absence verified; saved trace passes existing audit.
+
+Raw432-file evidence remains private0700 at /tmp/gh-task057-codex-shutdown-v7a4vf6c; checksum manifest7c25dc6c6fbf2fe1627fce8c99dab2af593a5e3cd6a68faa1bab9b70fc2102d8. Shared artifacts contain only bounded facts/hashes, no terminal/config/provider/auth payload. Full440229/rootLICENSE/index/old pair and all earlier packets preserved. TASK057WORK; no new source edit, Native attempt, CI or final acceptance inferred.

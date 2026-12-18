@@ -1,0 +1,29 @@
+{
+  "verdict": "PASS final local package scope",
+  "source": "cea650f5e4ba07bc5e76c5d85e23b84af33b71410e075e2cce1b11b0df52b4c5",
+  "packet": "5dc310f79c9afbcb5575e78329739dfbd8838c2e8184ad99b1ce6a0ebbb8ae61",
+  "source440_verified": true,
+  "packet_files_verified": 10,
+  "prior_dist_files_preserved": 83,
+  "wheel": {
+    "path": "works/dist/git_harness-1.0.5-py3-none-any.whl",
+    "sha256": "3a1c71d32a803d47eab399a24c6ab22baeb219abdbaee030ac48cd9e90f04ea2",
+    "bytes": 331273
+  },
+  "sdist": {
+    "from": "works/dist/task057-final-docs-pv73mvrs/git_harness-1.0.5.tar.gz",
+    "to": "works/dist/git_harness-1.0.5.tar.gz",
+    "sha256": "b8984ffdd6021abfe48ba8b33c6dd099766e2d8f4b4507ab07c37fea35e3e063",
+    "bytes": 350059
+  },
+  "sdist_selected_inputs": 129,
+  "sdist_extra_files": [
+    ".gitignore",
+    "PKG-INFO"
+  ],
+  "runtime_files": 112,
+  "clean_install_verifier_checks": 29,
+  "resource_only_sdist_commands": 3,
+  "installed_parity_receipt_verified": true,
+  "limitations": "Removed temporary installs were not independently reread; reconciled saved complete hash map to actual archives/current source. No duplicate builds or installs. Formal task/full repeat CI/release gates separate."
+}

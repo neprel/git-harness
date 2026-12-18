@@ -507,10 +507,17 @@ including the current attempt and all thirteen required successful jobs. Missing
 incomplete, failed or skipped gates block; an older green run cannot bypass a
 newer failure. Release records that run identity, then builds and tests the exact
 artifacts without executing the CI jobs again. Manual Release never publishes.
-The first1.0.0 automatic publication guard is preserved. The restored standard two-OS aggregate selection has source/portable
-verification; the separately accepted component/cycle runs below do not pretend
-to be one combined standard run. Final release gates must pass at their exact
-commit; TASK-016 remains responsible for that final release verification.
+The first1.0.0 automatic publication guard is preserved. The standard two-OS
+aggregate qualification passed at commit
+`7f04057b65bc7162ecaa55a976bcd476487cfcd8` in CI run `50148134761`, attempt2.
+Only the failed macOS Native job reran; the other twelve successful jobs retain
+their original attempt1 execution. The [independent qualification report](../../probes/TASK-057-portable-history-continuation/reviewer-1/ci-50148134761/ATTEMPT2-ASSESSMENT.md)
+records all thirteen effective successes, Linux ARM64/macOS Intel configured
+modes, actual client artifacts and both full Git cycles. The original attempt1
+preparation timeout remains a failure; its deeper network cause is unknown.
+Historical component/cycle records below retain their separate scopes.
+Final release gates must pass at their exact commit; TASK-016 remains responsible
+for that final release verification.
 
 ### Hosted macOS native verification
 

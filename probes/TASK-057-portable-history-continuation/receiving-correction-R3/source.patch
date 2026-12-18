@@ -1,0 +1,873 @@
+diff --git a/works/src/git_harness/history.py b/works/src/git_harness/history.py
+index 000c9a78..68dbe120 100644
+--- a/works/src/git_harness/history.py
++++ b/works/src/git_harness/history.py
+@@ -402,6 +402,16 @@ class SessionCheckpoint:
+     history_context: str | None = field(default=None, repr=False)
+ 
+ 
++@dataclass(frozen=True)
++class PortableCheckpoint:
++    source: SourceIdentity
++    boundary: ProjectionBoundary
++    projection: ProjectionBoundary | None
++    source_losses: tuple[LossCounter, ...]
++    projection_losses: tuple[LossCounter, ...]
++    generation: int
++
++
+ @dataclass(frozen=True)
+ class HistorySnapshot:
+     revision: int
+@@ -412,6 +422,8 @@ class HistorySnapshot:
+     sessions: Mapping[str, SessionCheckpoint]
+     losses: tuple[LossCounter, ...]
+     pending_import: bool = False
++    portable_sessions: Mapping[str, PortableCheckpoint] = field(default_factory=dict)
++    version: int = 1
+ 
+     @property
+     def boundary(self) -> ProjectionBoundary:
+@@ -426,6 +438,7 @@ class HistoryPin:
+ 
+     index_sha256: str | None
+     import_sha256: str | None
++    local_sha256: str | None = None
+ 
+ 
+ def _hash(value: bytes) -> str:
+@@ -646,6 +659,56 @@ def _checkpoint(value: dict) -> SessionCheckpoint:
+     )
+ 
+ 
++_PORTABLE_FIELDS = {
++    "source",
++    "boundary",
++    "projection",
++    "source_losses",
++    "projection_losses",
++    "generation",
++}
++_UNSET = object()
++
++
++def _portable_record(value: dict) -> dict:
++    return {key: copy.deepcopy(value[key]) for key in _PORTABLE_FIELDS}
++
++
++def _portable_checkpoint(value: dict) -> PortableCheckpoint:
++    _shape(value, _PORTABLE_FIELDS)
++    source = _source(value["source"])
++    boundary = _boundary(value["boundary"])
++    projection = _boundary(value["projection"]) if value["projection"] is not None else None
++    if projection is not None and (
++        projection.event_count > boundary.event_count
++        or projection.canonical_revision > boundary.canonical_revision
++    ):
++        raise _invalid("portable projection exceeds its checkpoint")
++    if projection is None and value["projection_losses"]:
++        raise _invalid("projection losses have no materialization")
++    return PortableCheckpoint(
++        source,
++        boundary,
++        projection,
++        _losses(value["source_losses"]),
++        _losses(value["projection_losses"]),
++        _number(value["generation"], minimum=1),
++    )
++
++
++def _checkpoint_record(entry: SessionCheckpoint) -> dict:
++    result = asdict(entry)
++    result["cursor"] = _cursor_record(entry.cursor)
++    result["imported_cursor"] = (
++        _cursor_record(entry.imported_cursor) if entry.imported_cursor is not None else None
++    )
++    result["source_losses"] = [asdict(loss) for loss in entry.source_losses]
++    result["projection_losses"] = [asdict(loss) for loss in entry.projection_losses]
++    if result["history_context"] is None:
++        result.pop("history_context")
++    return result
++
++
+ def _index_header(value: dict) -> None:
+     _shape(
+         value,
+@@ -662,7 +725,7 @@ def _index_header(value: dict) -> None:
+             "last_date",
+         },
+     )
+-    if type(value["version"]) is not int or value["version"] != 1:
++    if type(value["version"]) is not int or value["version"] not in (1, 2):
+         raise _invalid("unsupported history index version")
+     _number(value["generation"], minimum=1)
+     _number(value["revision"])
+@@ -683,7 +746,9 @@ def _index_header(value: dict) -> None:
+             raise _invalid("invalid history segment closure")
+     for key, entry in value["sessions"].items():
+         _digest(key)
+-        _checkpoint(entry)
++        checkpoint = (_checkpoint if value["version"] == 1 else _portable_checkpoint)(entry)
++        if checkpoint.generation > value["generation"]:
++            raise _invalid("shared checkpoint generation exceeds its publication")
+     for key, digest in value["identities"].items():
+         _text(key)
+         _digest(digest)
+@@ -742,6 +807,7 @@ class HistoryStore:
+         self.runtime = self.lock_target.runtime_directory
+         self.journal = self.runtime / "transaction.json"
+         self.import_path = self.runtime / "import.json"
++        self.local_path = self.runtime / "checkpoints.json"
+         self.index_path = self.root / "index.json"
+ 
+     def _layout(self) -> None:
+@@ -751,6 +817,7 @@ class HistoryStore:
+             or self.runtime.is_symlink()
+             or self.journal.is_symlink()
+             or self.import_path.is_symlink()
++            or self.local_path.is_symlink()
+         ):
+             raise HistoryConflict("ambiguous history storage layout")
+ 
+@@ -778,7 +845,12 @@ class HistoryStore:
+         return value
+ 
+     def _read(
+-        self, index: dict | None = None, files: Mapping[str, bytes] | None = None
++        self,
++        index: dict | None = None,
++        files: Mapping[str, bytes] | None = None,
++        *,
++        operational=False,
++        local=_UNSET,
+     ) -> HistorySnapshot | None:
+         self._layout()
+         if index is None:
+@@ -802,8 +874,10 @@ class HistoryStore:
+                 "last_date",
+             },
+         )
+-        if type(index["version"]) is not int or index["version"] != 1:
++        if type(index["version"]) is not int or index["version"] not in (1, 2):
+             raise _invalid("unsupported history index version")
++        if not operational:
++            _index_header(index)
+         generation = _number(index["generation"], minimum=1)
+         revision = _number(index["revision"])
+         total = _number(index["event_count"])
+@@ -857,11 +931,30 @@ class HistoryStore:
+         if index["last_date"] != (last_order[0] if last_order else None):
+             raise _invalid("history publication date is inconsistent")
+         _links(tuple(events))
++        if index["version"] == 2 and not operational:
++            if any(
++                SourceIdentity(event.provenance.harness, event.provenance.session_id).key
++                not in index["sessions"]
++                for event in events
++            ):
++                raise HistoryConflict("portable provenance has no shared checkpoint")
++            if (
++                index["source"] is not None
++                and _source(index["source"]).key not in index["sessions"]
++            ):
++                raise HistoryConflict("portable source has no shared checkpoint")
++            if local is _UNSET:
++                local = _decode(self.local_path.read_bytes()) if self.local_path.exists() else None
++            if local is not None:
++                index = self._join_local(index, tuple(events), local)
+         source = _source(index["source"]) if index["source"] is not None else None
+-        sessions = {}
++        sessions, portable = {}, {}
+         for key, value in index["sessions"].items():
+-            entry = _checkpoint(value)
+-            if key != entry.source.key or entry.generation > generation:
++            entry = _checkpoint(value) if "cursor" in value else _portable_checkpoint(value)
++            if key != entry.source.key or (
++                entry.generation > generation
++                and (index["version"] == 1 or not isinstance(entry, SessionCheckpoint))
++            ):
+                 raise _invalid("history checkpoint key or generation is inconsistent")
+             for boundary in (entry.boundary, entry.projection):
+                 if boundary is None:
+@@ -874,16 +967,22 @@ class HistoryStore:
+                     != (events[boundary.event_count - 1].event_id if boundary.event_count else None)
+                 ):
+                     raise _invalid("history projection does not match a canonical prefix")
+-            sessions[key] = entry
++            projection = _portable_record(value)
++            projection["generation"] = min(projection["generation"], generation)
++            portable[key] = _portable_checkpoint(projection)
++            if isinstance(entry, SessionCheckpoint):
++                sessions[key] = entry
+         for event in events:
+             provenance = event.provenance
+             key = SourceIdentity(provenance.harness, provenance.session_id).key
+             checkpoint = sessions.get(key)
+-            if checkpoint is None or provenance.record_index >= checkpoint.cursor.record_count:
++            if key not in portable or (
++                checkpoint is not None and provenance.record_index >= checkpoint.cursor.record_count
++            ):
+                 raise _invalid("canonical provenance exceeds its saved native checkpoint")
+         tip = ProjectionBoundary(revision, total, events[-1].event_id if events else None)
+         if source is not None and (
+-            source.key not in sessions or sessions[source.key].boundary != tip
++            source.key not in portable or portable[source.key].boundary != tip
+         ):
+             raise _invalid("authoritative source is not at the canonical tip")
+         if total and source is None:
+@@ -897,8 +996,61 @@ class HistoryStore:
+             sessions,
+             _losses(index["losses"]),
+             self._pending() is not None,
++            portable,
++            index["version"],
+         )
+ 
++    def _join_local(self, index, events, local):
++        _shape(local, {"version", "shared_sha256", "boundary", "canonical_sha256", "sessions"})
++        if type(local["version"]) is not int or local["version"] != 1:
++            raise _invalid("unsupported local history checkpoint version")
++        _digest(local["shared_sha256"])
++        _digest(local["canonical_sha256"])
++        boundary = _boundary(local["boundary"])
++        count = boundary.event_count
++        if (
++            count > len(events)
++            or boundary.canonical_revision > index["revision"]
++            or boundary.last_event_id != (events[count - 1].event_id if count else None)
++            or _hash(b"".join(encode_event(event) for event in events[:count]))
++            != local["canonical_sha256"]
++        ):
++            raise HistoryConflict("local history checkpoint has a different canonical prefix")
++        if not isinstance(local["sessions"], dict):
++            raise _invalid("invalid local history checkpoint map")
++        result = copy.deepcopy(index)
++        for key, value in local["sessions"].items():
++            _digest(key)
++            entry = _checkpoint(value)
++            if key != entry.source.key or entry.boundary.event_count > count:
++                raise HistoryConflict("local native checkpoint exceeds its saved canonical prefix")
++            if key in index["sessions"] and any(
++                value[field] != index["sessions"][key][field]
++                for field in _PORTABLE_FIELDS - {"generation"}
++            ):
++                raise HistoryConflict("shared history changed a known local projection")
++            result["sessions"][key] = copy.deepcopy(value)
++        return result
++
++    def _pair(self, index, snapshot):
++        shared = copy.deepcopy(index)
++        shared["version"] = 2
++        shared["sessions"] = {
++            key: _portable_record(value) for key, value in index["sessions"].items()
++        }
++        for value in shared["sessions"].values():
++            value["generation"] = min(value["generation"], shared["generation"])
++        local = {
++            "version": 1,
++            "shared_sha256": _hash(_encode(shared) + b"\n"),
++            "boundary": asdict(snapshot.boundary),
++            "canonical_sha256": _hash(b"".join(encode_event(event) for event in snapshot.events)),
++            "sessions": {
++                key: _checkpoint_record(entry) for key, entry in snapshot.sessions.items()
++            },
++        }
++        return shared, local
++
+     def snapshot(self) -> HistorySnapshot | None:
+         try:
+             if self.journal.exists():
+@@ -908,11 +1060,22 @@ class HistoryStore:
+             ):
+                 raise HistoryConflict("unresolved history staging requires inspection")
+             before = self.index_path.read_bytes() if self.index_path.exists() else None
+-            if before is None and self.import_path.exists():
+-                raise HistoryConflict("native import intent has no canonical history")
+-            result = self._read(_decode(before)) if before is not None else self._read()
++            local = self.local_path.read_bytes() if self.local_path.exists() else None
++            pending = self.import_path.read_bytes() if self.import_path.exists() else None
++            if before is None and (self.import_path.exists() or local is not None):
++                raise HistoryConflict("local history state has no canonical history")
++            result = (
++                self._read(_decode(before), local=_decode(local) if local is not None else None)
++                if before is not None
++                else self._read()
++            )
+             after = self.index_path.read_bytes() if self.index_path.exists() else None
+-            if before != after or self.journal.exists():
++            if (
++                before != after
++                or self.journal.exists()
++                or local != (self.local_path.read_bytes() if self.local_path.exists() else None)
++                or pending != (self.import_path.read_bytes() if self.import_path.exists() else None)
++            ):
+                 raise HistoryConflict("history changed during read-only inspection")
+             return result
+         except (OSError, GitHarnessError) as exc:
+@@ -924,14 +1087,20 @@ class HistoryStore:
+         self._layout()
+         before = self.index_path.read_bytes() if self.index_path.exists() else None
+         pending = self.import_path.read_bytes() if self.import_path.exists() else None
++        local = self.local_path.read_bytes() if self.local_path.exists() else None
+         self.snapshot()
+         after = self.index_path.read_bytes() if self.index_path.exists() else None
+         current = self.import_path.read_bytes() if self.import_path.exists() else None
+-        if before != after or pending != current:
++        if (
++            before != after
++            or pending != current
++            or local != (self.local_path.read_bytes() if self.local_path.exists() else None)
++        ):
+             raise HistoryConflict("history changed while binding launch state")
+         return HistoryPin(
+             _hash(before) if before is not None else None,
+             _hash(pending) if pending is not None else None,
++            _hash(local) if local is not None else None,
+         )
+ 
+     def check_pin(self, expected: HistoryPin) -> None:
+@@ -992,6 +1161,7 @@ class HistoryStore:
+             writer = HistoryWriter(self)
+             try:
+                 yield writer
++                writer.pair()
+             finally:
+                 writer.closed = True
+ 
+@@ -1020,8 +1190,10 @@ class HistoryStore:
+             if self.index_path.read_bytes() != base:
+                 raise HistoryConflict("history index changed during publication")
+             old = self._read(_decode(base))
+-        future = self._read(index, files)
++        future = self._read(index, files, operational=True)
+         previous_segments = _validate_publication(old, future, files)
++        index, local = self._pair(index, future)
++        base_local = self.local_path.read_bytes() if self.local_path.exists() else None
+         identifier = uuid.uuid4().hex
+         directory = self.runtime / f"stage-{identifier}"
+         directory.mkdir(mode=0o700)
+@@ -1045,11 +1217,13 @@ class HistoryStore:
+                 )
+             _fsync_directory(directory)
+             journal = {
+-                "version": 1,
++                "version": 2,
+                 "id": identifier,
+                 "base_sha256": _hash(base) if base is not None else None,
+                 "index": index,
+                 "files": publications,
++                "base_local_sha256": _hash(base_local) if base_local is not None else None,
++                "local": local,
+             }
+             _private_write(self.journal, _encode(journal) + b"\n", exclusive=True)
+             journal_written = True
+@@ -1064,9 +1238,22 @@ class HistoryStore:
+ 
+     def _journal(self) -> dict:
+         value = _decode(self.journal.read_bytes())
+-        _shape(value, {"version", "id", "base_sha256", "index", "files"})
+-        if type(value["version"]) is not int or value["version"] != 1:
++        _shape(
++            value,
++            {"version", "id", "base_sha256", "index", "files"},
++            {"base_local_sha256", "local"},
++        )
++        if type(value["version"]) is not int or value["version"] not in (1, 2):
+             raise _invalid("unsupported history journal")
++        if value["version"] == 2:
++            if not {"base_local_sha256", "local"} <= value.keys():
++                raise _invalid("history journal has no paired local checkpoint")
++            if value["base_local_sha256"] is not None:
++                _digest(value["base_local_sha256"])
++            if not isinstance(value["index"], dict) or value["index"].get("version") != 2:
++                raise _invalid("paired history journal has an incompatible index")
++        elif "local" in value or "base_local_sha256" in value:
++            raise _invalid("legacy history journal has unexpected local state")
+         _uuid(value["id"])
+         if value["base_sha256"] is not None:
+             _digest(value["base_sha256"])
+@@ -1097,7 +1284,7 @@ class HistoryStore:
+                 raise _invalid("new history file has an old boundary")
+         return value
+ 
+-    def _publish(self, directory: Path, item: dict) -> None:
++    def _publication_bytes(self, directory: Path, item: dict) -> bytes:
+         target = self.root / item["name"]
+         staged = directory / item["stage"]
+         if target.is_symlink() or staged.is_symlink():
+@@ -1110,7 +1297,7 @@ class HistoryStore:
+                     and _hash(raw[: item["old_size"]]) != item["old_sha256"]
+                 ):
+                     raise HistoryConflict("published history append lost its original prefix")
+-                return
++                return raw
+             if (
+                 item["old_sha256"] is None
+                 or len(raw) != item["old_size"]
+@@ -1122,9 +1309,17 @@ class HistoryStore:
+         raw = staged.read_bytes()
+         if len(raw) != item["new_size"] or _hash(raw) != item["new_sha256"]:
+             raise HistoryConflict("staged history data is incomplete")
++        if item["old_sha256"] is not None and _hash(raw[: item["old_size"]]) != item["old_sha256"]:
++            raise HistoryConflict("staged history does not preserve its source")
++        return raw
++
++    def _publish(self, directory: Path, item: dict) -> None:
++        raw = self._publication_bytes(directory, item)
++        target = self.root / item["name"]
++        staged = directory / item["stage"]
++        if target.exists() and target.read_bytes() == raw:
++            return
+         if item["old_sha256"] is not None:
+-            if _hash(raw[: item["old_size"]]) != item["old_sha256"]:
+-                raise HistoryConflict("staged history does not preserve its source")
+             os.replace(staged, target)
+         else:
+             os.link(staged, target)
+@@ -1139,9 +1334,25 @@ class HistoryStore:
+         ):
+             raise HistoryConflict("history staging contains unknown data")
+         new_bytes = _encode(journal["index"]) + b"\n"
++        paired = journal["version"] == 2
++        local = journal["local"] if paired else None
++        if paired:
++            if not isinstance(local, dict) or local.get("shared_sha256") != _hash(new_bytes):
++                raise HistoryConflict("history transaction local/shared binding is invalid")
++            actual_local = self.local_path.read_bytes() if self.local_path.exists() else None
++            new_local = _encode(local) + b"\n"
++            if actual_local != new_local and (
++                (_hash(actual_local) if actual_local is not None else None)
++                != journal["base_local_sha256"]
++            ):
++                raise HistoryConflict("history recovery found an unrelated local checkpoint")
+         current = self.index_path.read_bytes() if self.index_path.exists() else None
++        prospective = {
++            item["name"]: self._publication_bytes(directory, item) for item in journal["files"]
++        }
++        self._read(journal["index"], prospective, local=local)
+         if current == new_bytes:
+-            self._read(journal["index"])
++            self._read(journal["index"], local=local)
+         elif (current is None and journal["base_sha256"] is None) or (
+             current is not None and _hash(current) == journal["base_sha256"]
+         ):
+@@ -1171,13 +1382,19 @@ class HistoryStore:
+                             raise HistoryConflict("recovery append boundary is unrelated")
+             for item in journal["files"]:
+                 self._publish(directory, item)
+-            self._read(journal["index"])
++            self._read(journal["index"], local=local)
++            if paired:
++                _private_write(self.local_path, new_local, exclusive=actual_local is None)
+             _private_write(self.index_path, new_bytes, exclusive=current is None)
+         else:
+             raise HistoryConflict("history recovery found an unrelated index")
+         # An index rename may have succeeded just before a prior fsync failure.
+         # Make that directory entry durable before discarding recovery evidence.
+         _fsync_directory(self.root)
++        if paired:
++            if self.local_path.read_bytes() != new_local:
++                _private_write(self.local_path, new_local, exclusive=actual_local is None)
++            _fsync_directory(self.runtime)
+         if directory.exists():
+             for path in directory.iterdir():
+                 if path.is_symlink() or not path.is_file():
+@@ -1246,6 +1463,10 @@ class HistoryWriter:
+         self._disk_pending = (
+             self.store.import_path.read_bytes() if self.store.import_path.exists() else None
+         )
++        self._disk_local = (
++            self.store.local_path.read_bytes() if self.store.local_path.exists() else None
++        )
++        self._local_raw = self._disk_local
+         self._virtual_pending = copy.deepcopy(self.store._pending())
+         if preview:
+             self._raw = self._disk_raw or (_encode(_empty_index()) + b"\n")
+@@ -1254,8 +1475,18 @@ class HistoryWriter:
+     def _refresh(self) -> None:
+         if not self.preview:
+             self._raw = self.store.index_path.read_bytes()
++            self._local_raw = (
++                self.store.local_path.read_bytes() if self.store.local_path.exists() else None
++            )
+         self._index = _decode(self._raw)
+-        self._snapshot = self.store._read(self._index, self._virtual_files)
++        self._snapshot = self.store._read(
++            self._index,
++            self._virtual_files,
++            local=_decode(self._local_raw) if self._local_raw is not None else None,
++        )
++        self._index["sessions"].update(
++            {key: _checkpoint_record(entry) for key, entry in self._snapshot.sessions.items()}
++        )
+ 
+     def _open(self) -> None:
+         if self.closed:
+@@ -1267,6 +1498,11 @@ class HistoryWriter:
+         expected = self._disk_raw if self.preview else self._raw
+         if actual != expected:
+             raise HistoryConflict("history index changed outside its writer lease")
++        actual_local = (
++            self.store.local_path.read_bytes() if self.store.local_path.exists() else None
++        )
++        if actual_local != (self._disk_local if self.preview else self._local_raw):
++            raise HistoryConflict("local history checkpoint changed outside its writer lease")
+         if self.preview:
+             pending = (
+                 self.store.import_path.read_bytes() if self.store.import_path.exists() else None
+@@ -1301,13 +1537,31 @@ class HistoryWriter:
+         if self.pending_import is not None:
+             raise HistoryConflict("native import needs verified recovery before another mutation")
+ 
++    def pair(self) -> None:
++        """Finish a normal write's legacy conversion or compatible-pull pairing."""
++        if self.preview or self.store.journal.exists():
++            return
++        unpaired = self._local_raw is None or (
++            _decode(self._local_raw)["shared_sha256"] != _hash(self._raw)
++        )
++        if self._index["version"] == 1 or unpaired:
++            self._open()
++            if self.pending_import is not None:
++                return
++            index = copy.deepcopy(self._index)
++            index["generation"] += 1
++            self._save(index, {})
++
+     def _save(self, index: dict, files: Mapping[str, bytes]) -> HistorySnapshot:
+         self._open()
+         if self.preview:
+             future_files = {**self._virtual_files, **files}
+-            future = self.store._read(index, future_files)
++            future = self.store._read(index, future_files, operational=True)
+             _validate_publication(self._snapshot, future, files)
+             self._virtual_files = future_files
++            if index["version"] == 2:
++                index, local = self.store._pair(index, future)
++                self._local_raw = _encode(local) + b"\n"
+             self._raw = _encode(index) + b"\n"
+         else:
+             self.store._commit(self._raw, index, files)
+@@ -1778,7 +2032,11 @@ class _Synchronization:
+         self.current = (
+             SourceIdentity(data["harness"], data[data["harness"]]["session_id"]) if data else None
+         )
+-        self.target_harness = request.harness or (self.current.harness if self.current else None)
++        from .session import portable_predecessor
++
++        if portable_predecessor(store.target, data, snapshot=self.initial):
++            self.current = None
++        self.target_harness = request.harness or (data["harness"] if data else None)
+         if self.target_harness is None:
+             raise _invalid("a synchronization target harness is required")
+         _text(self.target_harness)
+@@ -2141,7 +2399,11 @@ class _Synchronization:
+ 
+     def target(self) -> SourceIdentity | None:
+         if self.request.session_id is not None:
+-            return SourceIdentity(self.target_harness, self.request.session_id)
++            source = SourceIdentity(self.target_harness, self.request.session_id)
++            snapshot = self.writer.snapshot
++            if source.key in snapshot.portable_sessions and source.key not in snapshot.sessions:
++                raise HistoryConflict("requested native session has no receiving local binding")
++            return source
+         snapshot = self.writer.snapshot
+         current = snapshot.sessions.get(self.current.key) if self.current else None
+         if (
+@@ -2166,10 +2428,16 @@ class _Synchronization:
+         if entries:
+             return entries[0].source
+         if self.data and self.target_harness in self.data:
+-            return SourceIdentity(self.target_harness, self.data[self.target_harness]["session_id"])
++            source = SourceIdentity(
++                self.target_harness, self.data[self.target_harness]["session_id"]
++            )
++            if source.key not in snapshot.portable_sessions or source.key in snapshot.sessions:
++                return source
+         return None
+ 
+     def finish(self, direction, target, *, projection_losses=(), would_materialize=False):
++        if not self.request.dry_run:
++            self.publish(self.writer.pair)
+         snapshot = self.writer.snapshot
+         self.guard()
+         pin = self.store.pin()
+@@ -2220,7 +2488,19 @@ class _Synchronization:
+         direction = "restore" if previous and previous.key in self.missing else "materialize"
+         if self.before_materialize is not None:
+             self.before_materialize(snapshot.source, previous)
+-            self.guard()
++        else:
++            from .launch import guard
++
++            guard(
++                self.store.target,
++                self.data,
++                self.adapters,
++                self.request.timeout,
++                (self.target_harness, previous.session_id if previous else None),
++                store=self.store,
++                sources=(snapshot.source,) if snapshot.source is not None else (),
++            )
++        self.guard()
+         if self.request.dry_run:
+             self.warn("Destination losses are assessed after verified materialization.")
+             return self.finish(direction, None, projection_losses=None, would_materialize=True)
+@@ -2268,7 +2548,7 @@ class _Synchronization:
+         self.identity(written.session, source)
+         if source.harness != self.target_harness or written.projection != snapshot.boundary:
+             raise HistoryConflict("native import result disagrees with its requested projection")
+-        forbidden = set(snapshot.sessions) | set(self.reads)
++        forbidden = set(snapshot.portable_sessions) | set(snapshot.sessions) | set(self.reads)
+         if self.data and self.target_harness in self.data:
+             forbidden.add(
+                 SourceIdentity(
+@@ -2310,7 +2590,7 @@ class _Synchronization:
+     def execute(self) -> SyncResult:
+         self.recover()
+         source = self.writer.snapshot.source
+-        if source is not None:
++        if source is not None and source.key in self.writer.snapshot.sessions:
+             self.checkpoint(source)
+         if self.current is not None:
+             self.checkpoint(self.current, deliberate=True)
+diff --git a/works/tests/integration/test_cross_harness_routes.py b/works/tests/integration/test_cross_harness_routes.py
+index ac7c8d92..7b6a7c46 100644
+--- a/works/tests/integration/test_cross_harness_routes.py
++++ b/works/tests/integration/test_cross_harness_routes.py
+@@ -182,6 +182,8 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
+     register(
+         target, NativeSession("fixture", "original", request.launch_directory, owner=owner), seed, 5
+     )
++    child.terminate()
++    child.wait()
+     store = HistoryStore(target)
+     adapters = {**adapters, "fixture": seed}
+     # Seed materialization is setup, not the tested cross-harness route.
+@@ -199,8 +201,6 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
+     observed = adapters[source].read_history(ReadHistoryRequest(native, 5))
+     assert meaningful(observed.events) == meaningful(values, source)
+     native = observed.session
+-    child.terminate()
+-    child.wait()
+     register(target, replace(native, history_context=None), adapters[source], 5, adapters=adapters)
+     before = store.snapshot()
+     source_bytes = native.history_path.read_bytes() if native.history_path else dict(payloads)
+@@ -358,7 +358,7 @@ def test_nested_histories_and_foreground_background_cleanup_are_independent(rout
+         )
+         seed.create(str(index), (value,))
+         owner = RuntimeOwner("", identity, f"nested-instance-{index}")
+-        register(target, NativeSession("fixture", str(index), cwd, owner=owner), seed, 5)
++        register(target, NativeSession("fixture", str(index), cwd), seed, 5)
+         store = HistoryStore(target)
+         result = synchronize(
+             store, {**adapters, "fixture": seed}, environment, SyncRequest(5, harness=name)
+@@ -368,6 +368,8 @@ def test_nested_histories_and_foreground_background_cleanup_are_independent(rout
+         assert native.launch_directory == cwd and [event.content for event in readback.events] == [
+             value.content
+         ]
++        # Worker ownership starts after offline materialization, not during it.
++        register(target, NativeSession("fixture", str(index), cwd, owner=owner), seed, 5)
+         states.append((target, store, environment, seed, result.target_session_id))
+     first, second = states
+     foreground, report = spawn_worker(processes, first[0], "--name", "nested-foreground")
+diff --git a/works/tests/integration/test_synchronization.py b/works/tests/integration/test_synchronization.py
+index a0aa8c53..ab6d578b 100644
+--- a/works/tests/integration/test_synchronization.py
++++ b/works/tests/integration/test_synchronization.py
+@@ -66,6 +66,195 @@ def sync(context, **options):
+     return synchronize(store, adapters, environment, SyncRequest(1, **options))
+ 
+ 
++@pytest.mark.parametrize("selected", ["alpha", "beta"])
++@pytest.mark.parametrize("descriptor", [False, True])
++@pytest.mark.parametrize("failure", ["none", "known-candidate", "unknown"])
++def test_receiving_run_plan_imports_shared_copy_then_reuses_local_context(
++    context, tmp_path, selected, descriptor, failure
++):
++    from git_harness.harnesses.base import LaunchPlan
++    from git_harness.launch import prepare
++
++    original_store, _, _ = context
++    sync(context)
++    original = original_store.snapshot()
++    receiving_cwd = tmp_path / "receiving-work"
++    receiving_cwd.mkdir()
++    target = Target(receiving_cwd / "custom-state/record.json", receiving_cwd)
++    target.path.parent.mkdir()
++    if descriptor:
++        target.path.write_bytes(original_store.target.path.read_bytes())
++    store = HistoryStore(target)
++    store.root.mkdir()
++    for path in (
++        original_store.index_path,
++        *(original_store.root / s.name for s in original.segments),
++    ):
++        (store.root / path.name).write_bytes(path.read_bytes())
++    adapters = {
++        name: HistoryHarness(name, tmp_path / "receiving-native") for name in ("alpha", "beta")
++    }
++    environments = []
++    for adapter in adapters.values():
++        read = adapter.read_history
++
++        def local_read(request, read=read):
++            assert request.session.session_id != "A", "remote source must not be read"
++            return read(request)
++
++        adapter.read_history = local_read
++        adapter.launch = lambda request: LaunchPlan(
++            ("synthetic-native", "--resume", request.session_id),
++            request.launch_directory,
++            request.environment,
++        )
++    destination = adapters[selected]
++    write = destination.write_history
++
++    def capture(request):
++        environments.append(dict(request.environment))
++        return write(request)
++
++    destination.write_history = capture
++    environment = {"HOME": str(tmp_path / "receiving-home"), "FIXTURE_MODEL": "receiving-model"}
++    before = tree(tmp_path)
++    _, preview = prepare(
++        target,
++        store,
++        adapters,
++        environment,
++        selected,
++        1,
++        preview=True,
++        warning=lambda message: None,
++    )
++    assert preview.migration and preview.session_id is None
++    assert tree(tmp_path) == before and not environments
++    if failure != "none":
++        if failure == "known-candidate":
++            destination.fail_readback = True
++        else:
++            destination.write_error = OSError("synthetic unknown native outcome")
++        with pytest.raises(GitHarnessError):
++            prepare(
++                target,
++                store,
++                adapters,
++                environment,
++                selected,
++                1,
++                preview=False,
++                warning=lambda message: None,
++            )
++        receipt = store.import_path.read_bytes()
++        assert store.snapshot().events == original.events
++        if failure == "unknown":
++            with pytest.raises(HistoryConflict, match="outcome is unknown"):
++                prepare(
++                    target,
++                    store,
++                    adapters,
++                    environment,
++                    selected,
++                    1,
++                    preview=False,
++                    warning=lambda message: None,
++                )
++            assert store.import_path.read_bytes() == receipt
++            assert not destination.writes and len(environments) == 1
++            return
++        assert len(destination.writes) == 1
++        destination.fail_readback = False
++        destination.fail_reads.clear()
++    _, prepared = prepare(
++        target,
++        store,
++        adapters,
++        environment,
++        selected,
++        1,
++        preview=False,
++        warning=lambda message: None,
++    )
++    receiving_id = prepared.session_id
++    assert receiving_id and receiving_id != "A"
++    assert prepared.plan.cwd == receiving_cwd
++    assert prepared.plan.environment["FIXTURE_MODEL"] == "receiving-model"
++    assert environments == [environment]
++    assert store.snapshot().events == original.events
++    assert set(store.snapshot().sessions) == {SourceIdentity(selected, receiving_id).key}
++    _, repeated = prepare(
++        target,
++        store,
++        adapters,
++        environment,
++        selected,
++        1,
++        preview=False,
++        warning=lambda message: None,
++    )
++    assert repeated.session_id == receiving_id and len(destination.writes) == 1
++    assert store.snapshot().events == original.events
++    destination.active.add(receiving_id)
++    with pytest.raises(GitHarnessError) as active:
++        prepare(
++            target,
++            store,
++            adapters,
++            environment,
++            selected,
++            1,
++            preview=False,
++            warning=lambda message: None,
++        )
++    assert active.value.exit_code == 6 and len(destination.writes) == 1
++    destination.active.remove(receiving_id)
++    destination.append(receiving_id, message("receiving continuation"))
++    continued = synchronize(store, adapters, environment, SyncRequest(1, harness=selected))
++    assert continued.added_count == 1 and continued.target_session_id == receiving_id
++    assert store.snapshot().events[: len(original.events)] == original.events
++    assert store.snapshot().events[-1].provenance.session_id == receiving_id
++
++
++@pytest.mark.parametrize("operation", ["sync", "run-plan"])
++@pytest.mark.parametrize("activity", ["active", "unknown"])
++def test_common_materialization_refuses_older_retained_local_writer(context, operation, activity):
++    from git_harness.harnesses.base import Activity, ProbeResult
++    from git_harness.launch import prepare
++
++    store, adapters, environment = context
++    gamma = HistoryHarness("gamma", adapters["alpha"].root.parent)
++    adapters[gamma.name] = gamma
++    older = sync(context, harness=gamma.name)
++    adapters["alpha"].append("A", message("new source suffix", 2))
++    sync(context, harness="alpha")
++    reference = SourceIdentity(gamma.name, older.target_session_id)
++    assert store.snapshot().sessions[reference.key].boundary.event_count == 2
++    assert len(store.snapshot().events) == 3
++    if activity == "active":
++        gamma.active.add(older.target_session_id)
++    else:
++        gamma.probe = lambda request: ProbeResult(None, Activity.UNKNOWN, "local writer unknown")
++    before = store.index_path.read_bytes(), store.local_path.read_bytes()
++    with pytest.raises(GitHarnessError) as refused:
++        if operation == "sync":
++            sync(context, harness="beta")
++        else:
++            prepare(
++                store.target,
++                store,
++                adapters,
++                environment,
++                "beta",
++                1,
++                preview=False,
++                warning=lambda message: None,
++            )
++    assert refused.value.exit_code == (6 if activity == "active" else 5)
++    assert not adapters["beta"].writes and not store.import_path.exists()
++    assert before == (store.index_path.read_bytes(), store.local_path.read_bytes())
++
++
+ @pytest.mark.parametrize("wrong", [None, "context", "relative-cwd", "projection", "active"])
+ def test_saved_import_context_recovers_from_alias_without_repeating_write(
+     context, monkeypatch, wrong

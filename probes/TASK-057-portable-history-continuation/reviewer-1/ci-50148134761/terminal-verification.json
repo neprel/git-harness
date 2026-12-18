@@ -1,0 +1,87 @@
+{
+  "run": 50148134761,
+  "attempt": 1,
+  "commit": "7f04057b65bc7162ecaa55a976bcd476487cfcd8",
+  "source_sha256": "d6267a5ea1f529bf6aa0bf2e109bbf25c6ae49d1218251de1009a0e5dc920ece",
+  "committed_source_files_verified": 440,
+  "terminal": "failure",
+  "job_conclusions": {
+    "failure": 1,
+    "success": 12
+  },
+  "originalZIPs_verified": [
+    {
+      "id": 17161970137,
+      "name": "portable-macos-15-intel-3.12-1",
+      "sha256": "8b650865b9e22373efb5dfb0b88ba75d54fdfc81f87b92597b5b741442656519",
+      "bytes": 266
+    },
+    {
+      "id": 17161390199,
+      "name": "portable-ubuntu-latest-3.11-1",
+      "sha256": "639876c1a26274a74f17da2d4e0fa473fb82e8941c2ce2fc3b56518665f5965f",
+      "bytes": 265
+    },
+    {
+      "id": 17161383413,
+      "name": "portable-macos-15-intel-3.11-1",
+      "sha256": "bf75cbf871e7a06e11f5dc1beb71a4495071972bcff08a35d33c3bd594fed871",
+      "bytes": 266
+    },
+    {
+      "id": 17161105049,
+      "name": "native-claude-1",
+      "sha256": "b3107430f3fd4ab03151a37a1af2170088a9b039d1065f0c6aa99b7a1d1e4ee6",
+      "bytes": 609
+    },
+    {
+      "id": 17161015475,
+      "name": "native-opencode-1",
+      "sha256": "83fd2397d06879b2a524b11ad1c57c1dc733f6b3359fb403a3ffd5acb5d40c96",
+      "bytes": 601
+    },
+    {
+      "id": 17160901385,
+      "name": "portable-macos-15-intel-3.13-1",
+      "sha256": "53882dd5896c9eb74e27be133f34812de1632303d6f887be4cf133c303e06a42",
+      "bytes": 266
+    },
+    {
+      "id": 17160370656,
+      "name": "native-codex-1",
+      "sha256": "e57cb818a1ba33a8a054e6cc39647381029d0ea9ec2e000f46b90f3ce820a394",
+      "bytes": 601
+    },
+    {
+      "id": 17160237526,
+      "name": "native-pi-1",
+      "sha256": "95f4b2f61cb358c6d7198a04ae5d7065bc0153d1ae0eecaab7e714231de0175a",
+      "bytes": 615
+    },
+    {
+      "id": 17159683709,
+      "name": "portable-ubuntu-latest-3.12-1",
+      "sha256": "a37d8aa9f7076ecc0c3fa32877bc9914f7b01c7d4da1f944408d983163cf7a8b",
+      "bytes": 265
+    },
+    {
+      "id": 17159597399,
+      "name": "native-acceptance-all-1",
+      "sha256": "3325c57f96d96317145a3daac7fd34b94dffdd94a11b189e375716f81ce19300",
+      "bytes": 6174
+    },
+    {
+      "id": 17159491584,
+      "name": "portable-ubuntu-latest-3.13-1",
+      "sha256": "167e95471b53f5e0b73e2be789a03fc1cd083e4ab539c8c918a3b49bb02cb203",
+      "bytes": 266
+    }
+  ],
+  "originalJSONreports_verified": 16,
+  "missing_mac_native_reports": true,
+  "first_failure": "uv sync --locked --dev: build-system.requires hatchling fetch Connect timeout, exit2",
+  "deeper_cause": "UNKNOWN",
+  "watch": "92946 unavailable; no terminal watch exit inferred; no replacement started",
+  "official_macos_log_sha256": "189903460a211c3660ce83cb01d04b9f52889ebab277b7b1fac6b98fbb1f853c",
+  "scope": "Only missing Macjoblog and finalmetadata downloaded; no fullrunlog archive/newartifact download needed."
+}

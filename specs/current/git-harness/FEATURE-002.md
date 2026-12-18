@@ -75,7 +75,7 @@ Discover only verified current session information from hook payload, extension,
 
 ## R4 - run
 
-Use saved harness if --harness is absent. If no saved session exists, require a harness and start new. For a saved session, resume it. If switching with history continuity enabled, call sync before launch; use the returned native ID. Do not silently fall back to a new session on failure. Refuse a confirmed duplicate or uncertain live owner. Serialize launch attempts until registration or launch failure. Run interactively in target directory with inherited terminal I/O. --print prints the planned launch or migration steps without mutation. Do not manage tmux layout. First-start native hooks, extensions or the verified owning run helper call init; report missing integration. Strip unrelated inherited harness identity variables before launching another harness.
+Use saved harness if --harness is absent. If no saved session exists, require a harness and start new. For a saved session, resume it. A normal managed run enables common history automatically under the existing history lease, including an existing configured target without an index. Synchronize the applicable saved source before launch or switching and use the returned native ID. For a fresh target, prepare empty common storage without inventing a source or conversation, then let verified registration and existing lifecycle checkpoints capture the launched source. A repeated unchanged run must not duplicate portable events. Read-only --print does not enable or write history. Do not silently fall back to a new session on failure. Refuse a confirmed duplicate or uncertain live owner. Serialize launch attempts until registration or launch failure. Run interactively in target directory with inherited terminal I/O. --print prints the planned launch or migration steps without mutation. Do not manage tmux layout. First-start native hooks, extensions or the verified owning run helper call init; report missing integration. Strip unrelated inherited harness identity variables before launching another harness.
 
 The selected canonical registration file is passed to the adapter through LaunchRequest.registration_path, separately from launch_directory. A managed startup integration must register that exact file for a Core run, including an explicit file target or configured names, rather than rediscovering the default target from cwd alone. Keep existing launch evidence/owner validation and public environment settings unchanged.
 
@@ -86,5 +86,16 @@ Check does not modify files. Report agent_id, harness, session_id, available (tr
 Manual `stop --gc` collects orphan watchers/timers across current-user processes. Without explicit --target it scans recognized Git Harness workers; explicit --target restricts cleanup, including when that registration was removed. Recover targets from actual worker invocation/cwd and existing worker records; do not recursively scan the filesystem or use a central registry. A normal uv/uvx launcher is not itself a worker. Collect workers with obsolete owner labels, ended/restarted owner processes or removed registrations; preserve current workers. Apply FEATURE-004 R4 worker identity and confirmed-exit checks before signaling/removing records. Native availability is not a prerequisite for manual cleanup; missing worker evidence is reported as unknown and skipped. Preserve native harnesses, unrelated processes, agent IDs and history. Use one bounded termination budget. Print cleaned/skipped/failed counts and relevant worker IDs. Current-worker skips are successful; uncertain skips return5 and verified stop failures return1. --gc rejects hook mode and worker/owner selectors; use ordinary targeted stop for selected cleanup.
 
 ## R6 - Git
+
+Normal continuation across computers follows FEATURE-005 R4/R5: exit the first
+harness normally, commit/push the shared history, pull on another computer, then
+run the chosen harness there. A restored registration selects the saved harness
+when requested by the existing CLI rules; its old SID, endpoints and agent label
+are not evidence of a receiving-machine runtime. Do not probe or resume the remote
+source solely because that descriptor was copied. With valid portable history
+and no conflicting local runtime, create and register a new local session with
+the receiving target and selected native profile. Same-checkout local resume
+retains its exact local ownership rules. Keep runtime proofs, native origins and
+transactions outside tracked shared history. Never auto-commit or push.
 
 Track history and the registration file if the user opts in; do not auto-commit or push. Ignore watchers, timers, locks, sockets and temporary files. Keep local-only runtime proof out of Git. Restored descriptors from another machine are not live registrations. Use owner-only permissions for new runtime and history files where supported. Warn that transcript data can contain private code or credentials and Git history persists deleted data.

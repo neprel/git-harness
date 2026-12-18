@@ -1,0 +1,13 @@
+{
+  "run": 50148134761,
+  "attempt": 2,
+  "commit": "7f04057b65bc7162ecaa55a976bcd476487cfcd8",
+  "source": "d626",
+  "sole_active_watch": null,
+  "state": "completed_success",
+  "authorization": "manager one standard failed-job rerun after documented PyPI hatchling Connect timeout; no source change",
+  "attempt1": "terminal12SUCCESS1FAIL preserved in run-final/jobs-final/artifacts-final/terminal-verification; no overwrite",
+  "limits": "No automatic retry loop; recurrence requires actual failure facts before further action. Docs92 push hold, final fullrepeat-successCI gate unchanged.",
+  "watch_exit": 0,
+  "effective_success_jobs": 13
+}

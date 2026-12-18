@@ -1,0 +1,18 @@
+{
+  "developer": "developer/1",
+  "scope": "read-only diagnostic proposal; no execution",
+  "fixture_source_receipt_sha256": "646dc0e0e8a5eb63da282d75cfa18377b8d0204284390c09c0b0cde7b90ef004",
+  "inspected_source": {
+    "works/tests/native/test_opencode.py": "98e8dcfa8dbb02b4b031db9e26ea46dddd6dcb33684db396cd99d1ae920614bf",
+    "works/tests/native/opencode/cases_controller.py": "63138dc1afe2fc4b96231633119f35e5e747888f233ce9d022c9f877bbce1035",
+    "works/tests/native/opencode/cases_fixture.ts": "0f2cca1f3e29009f3ee8408159a89c41cd85c3f6d4aae5b93650c7d87549d956",
+    "works/tests/native/Dockerfile.foundation": "a8aebbe9659735323d76d07204c05a4f80cc58963086c0d34b59fcbc404d0fe4",
+    "works/tests/support/native_isolation.py": "1ceb0c1cc518ff1c0fa70529ea64aa3aae67d94dcb03ad520928a8baec795989",
+    "works/tests/conftest.py": "057e08626eb9d41e2c2eb1bdc8ca91582f0766289c7658a5ba2e7763e15507a6",
+    "works/scripts/provision_native.py": "49807877f6e30ed4d8a290e1e0be91bbd8b2dc29caa8e888264f827a594f1d5a"
+  },
+  "Native_executions": 0,
+  "builds": 0,
+  "signals": 0,
+  "CI": 0
+}

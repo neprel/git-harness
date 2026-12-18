@@ -1,0 +1,9 @@
+{
+  "initial": "2FAIL240PASS12.19s",
+  "final": "243PASS1.81s",
+  "ruff_check": "PASS",
+  "ruff_format_check": "PASS",
+  "diff_check": "PASS",
+  "Native": "NOT RUN",
+  "fullsuite_repeat": "NOT RUN per manager fixture-only scope"
+}

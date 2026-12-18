@@ -1,0 +1,40 @@
+{
+  "scope": "read-only harvested safe OpenCode artifacts/source analysis; no execution",
+  "submitted_source_receipt_sha256": "858d68f5a6015df7a08f94fae0ca6ca76a5af439f433e4940ecad96622167034",
+  "all440_match_submitted_provisioning_correction": true,
+  "source_read_sha256": {
+    "works/tests/native/codex/capsule.py": "86d16bb189059a5e1ce5f6b5fa0bc01ae4caf6b6902bb3a105505d1b74d9a3f2",
+    "works/src/git_harness/commands/config.py": "3a33c8cadc795cb32c5fef0e06062353d9fc38e1d303d6ff20be6ad6e179f080",
+    "works/src/git_harness/harnesses/codex/configuration.py": "2773f45c777a3f9eb1455c6644df2596351b53703acddc66d1eebbdd11f285c0",
+    "works/tests/unit/test_codex_configuration.py": "c3ce5222c8be8ea3cefe08a91804d3d9ec18710d92912b1a1a0db6948affa2a1",
+    "works/tests/native/opencode/cases_controller.py": "63138dc1afe2fc4b96231633119f35e5e747888f233ce9d022c9f877bbce1035",
+    "works/tests/native/opencode/cases_fixture.ts": "0f2cca1f3e29009f3ee8408159a89c41cd85c3f6d4aae5b93650c7d87549d956",
+    "works/docs/configuration.md": "a1abae3509d9e9957fa59b63f1bb067b8357f7eba25211ba1fefb33b2f4e7eb6",
+    "specs/current/git-harness/FEATURE-006.md": "8937098b751e637501839bd7f1d65a133d3f6722471fdebf73508bcc1bb4055b"
+  },
+  "harvested_safe_artifacts": {
+    "probes/TASK-054-default-history-quiet-warnings/hosted-review-50010360696/artifacts/native-acceptance-all-1/native-acceptance-opencode.json": {
+      "sha256": "059bc44b42e9f721a6aa3cc700d95bdfc7cf0ce97d6db5291c47ea9616cfedd2",
+      "facts": {
+        "result": "incomplete",
+        "case": "opencode-cases",
+        "phase": "startup"
+      }
+    },
+    "probes/TASK-054-default-history-quiet-warnings/hosted-review-50010360696/artifacts/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json": {
+      "sha256": "059bc44b42e9f721a6aa3cc700d95bdfc7cf0ce97d6db5291c47ea9616cfedd2",
+      "facts": {
+        "result": "incomplete",
+        "case": "opencode-cases",
+        "phase": "startup"
+      }
+    }
+  },
+  "Codex_actual_hook_lengths": "not in safe report; static path mismatch only",
+  "OpenCode_exact_blocked_call": "unknown",
+  "Native_runs": 0,
+  "tests_run": 0,
+  "CI_queries_or_mutations": 0,
+  "index_empty": true,
+  "root_LICENSE_preserved": true
+}

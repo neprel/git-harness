@@ -1,0 +1,83 @@
+{
+  "source_receipt_sha256": "2292013132bd3b1e5ad6930468ddb7fee9947f95e38518a1c732718e08e6fafd",
+  "source440_exact_after_cleanup": true,
+  "scope": "ONE existing test_owned_core_composition diagnostic",
+  "builds": 1,
+  "Native_attempts": 1,
+  "automatic_retries": 0,
+  "source_edits": 0,
+  "CI": 0,
+  "result": "FAIL first hook inventory; scopedimport shutdown facts NOT reached",
+  "pytest": "1FAIL2.41s",
+  "image": "sha256:1161a1b35828d0019e26e6929d363cfe8471ff31279162847b36954888227517",
+  "NEW_wheel_sha256": "dac62e4b40856456d1421e46fa8e66201216a90ff470b6395584d4a588e535e3",
+  "wheel112_match": true,
+  "installed112_match": true,
+  "image3_native_fixtures_match": true,
+  "manifest_sha256": "8b4c67ba8e34fb6c525fd25c917b062c5c88fc114c760ee0b8f8e11dbe74d50f",
+  "client": {
+    "version": "0.178.0",
+    "architecture": "aarch64",
+    "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+    "lock_sha256": "6c2eb9dfa9b254d62515b02a3131f34cde232d8cbaf902136c3bfc1c00c7d632"
+  },
+  "node_version": "22.19.0",
+  "first_failure": {
+    "file": "controller.py",
+    "line": 488,
+    "caller_line": 851,
+    "function": "review_fixture_hooks",
+    "message": "fixture hooks are not all active",
+    "Native_browser_counts": {
+      "SessionStart": [
+        0,
+        0
+      ],
+      "SessionEnd": [
+        0,
+        0
+      ]
+    },
+    "expected_counts_per_event": [
+      2,
+      2
+    ],
+    "trust_all_visible": false,
+    "parse_error_visible": false,
+    "fixture_project_hooks_counts": {
+      "SessionStart": 2,
+      "SessionEnd": 2
+    },
+    "native_hooks_feature_enabled": true,
+    "native_config_has_project_trust_entry": false,
+    "native_user_hooks_file_present": false,
+    "fixture_normal_native_trust_recorded": false
+  },
+  "Native_views": 1,
+  "root_loaded_before_inference": true,
+  "provider_requests": 0,
+  "native_provider_HTTP_attempts": 0,
+  "proxy_rejections_without_tunnel": 1,
+  "import_config_children": null,
+  "actual_stop_reap_exit_facts": "NOT OBSERVED",
+  "controller_SIGINT": 0,
+  "fixture_forced_cleanup_known_processes": 3,
+  "remaining_known_native": 0,
+  "container_exit": 1,
+  "OOMKilled": false,
+  "owned_container_removed_absence_verified": true,
+  "extra_container_TERM_KILL_needed": false,
+  "trace_audit": "PASS",
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "old_release_archives_preserved": {
+    "git_harness-1.0.5-py3-none-any.whl": "9e6852e3b89a28bcc87443805804f92469cf5f5d09b806c388ba60ce27cbc94b",
+    "git_harness-1.0.5.tar.gz": "db3cdd6dbe8347d2edd33d36d3b69d85bbd4e01dac1a081d4b3d0f1c8a4a348c"
+  },
+  "private_raw_directory": "/tmp/gh-task057-codex-shutdown-v7a4vf6c",
+  "private_mode": "0700",
+  "private_file_count": 432,
+  "private_raw_hash_manifest_sha256": "7c25dc6c6fbf2fe1627fce8c99dab2af593a5e3cd6a68faa1bab9b70fc2102d8",
+  "transcript_or_config_payload_in_shared_probes": false,
+  "limits": "Observed0/0 with seeded2+2 project hooks and missingprojecttrust; native projectlayer setup gap for review, not permission to weakenfourhooks. No helperfacts/fix/nonreproduction/fullcycle/newruntimefullqualification."
+}

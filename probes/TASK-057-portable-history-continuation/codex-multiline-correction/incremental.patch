@@ -1,0 +1,228 @@
+--- a/works/tests/native/cycle_controller.py
++++ b/works/tests/native/cycle_controller.py
+@@ -11,6 +11,7 @@
+ import subprocess
+ import sys
+ import time
++import unicodedata
+ from contextlib import suppress
+ from pathlib import Path
+ 
+@@ -585,6 +586,40 @@
+             and rows[y + 1] == "─" * 120
+         )
+ 
++    def codex_multiline_input(self, frame, value):
++        self.report["codex_multiline_input"] = {"cursor_known": False, "exact_match": False}
++        if not frame or value != USERS[0]:
++            return False
++        rows = frame.splitlines()
++        try:
++            x, y = self.view.renderer.cursor()
++        except (AttributeError, OSError, RuntimeError, TypeError, ValueError):
++            return False
++        if type(x) is not int or type(y) is not int or not (0 <= x < 120 and 2 <= y < 39):
++            return False
++        self.report["codex_multiline_input"].update(cursor_known=True, cursor_x=x, cursor_y=y)
++        if len(rows) != 40:
++            return False
++        first, second = value.split("\n")
++        expected = ["› " + first, "  " + second]
++        # Only the finite fixture text is accepted; this is not a terminal parser.
++        end = sum(
++            0
++            if unicodedata.combining(character)
++            else 2
++            if unicodedata.east_asian_width(character) in {"W", "F"}
++            else 1
++            for character in expected[-1]
++        )
++        flags = {
++            "rows_match": rows[y - 1 : y + 1] == expected,
++            "boundaries_match": rows[y - 2] == rows[y + 1] == "",
++            "cursor_at_end": x == end,
++        }
++        matched = all(flags.values())
++        self.report["codex_multiline_input"].update(flags, exact_match=matched)
++        return matched
++
+     def enter(self, name, actions, seen, value, *, paste=True):
+         if name == "claude":
+             self.wait(name, actions, seen, self.claude_empty_input)
+@@ -612,7 +647,11 @@
+             name,
+             actions,
+             seen,
+-            lambda frame: value in frame,
++            lambda frame: (
++                self.codex_multiline_input(frame, value)
++                if name == "codex" and paste and "\n" in value
++                else value in frame
++            ),
+         )
+         if closing is not None:
+             closing["actions"].append("echo observed")
+--- a/works/tests/unit/test_cycle_controller.py
++++ b/works/tests/unit/test_cycle_controller.py
+@@ -1061,6 +1061,161 @@
+         assert all(value not in encoded for value in (str(cwd), str(home), sid, token, "pid=123"))
+ 
+ 
++@pytest.fixture
++def codex_multiline_composer():
++    from unittest.mock import Mock
++
++    from tests.native.cycle_protocol import USERS
++
++    first, second = USERS[0].split("\n")
++    rows = [""] * 40
++    rows[35:37] = ["› " + first, "  " + second]
++    rows[38:40] = ["  fixture model", "  fixture status"]
++    case = object.__new__(Cycle)
++    case.report = {}
++    case.view = SimpleNamespace(
++        # Synthetic end coordinate from the fixed text's display columns,
++        # not an assertion that the interrupted Native run recorded a cursor.
++        renderer=SimpleNamespace(cursor=Mock(return_value=(14, 36))),
++        screen=Mock(side_effect=AssertionError("no extra screen read")),
++        write=Mock(),
++    )
++    return case, rows, USERS[0]
++
++
++def test_codex_multiline_observed_padding_needs_exact_active_composer(codex_multiline_composer):
++    case, rows, value = codex_multiline_composer
++    frame = "\n".join(rows)
++    assert value not in frame
++    assert case.codex_multiline_input(frame, value)
++    case.view.renderer.cursor.assert_called_once_with()
++    case.view.screen.assert_not_called()
++    case.view.write.assert_not_called()
++    assert case.report["codex_multiline_input"] == {
++        "cursor_known": True,
++        "cursor_x": 14,
++        "cursor_y": 36,
++        "rows_match": True,
++        "boundaries_match": True,
++        "cursor_at_end": True,
++        "exact_match": True,
++    }
++
++
++@pytest.mark.parametrize(
++    "change",
++    [
++        "cursor-row",
++        "cursor-end",
++        "cursor-unknown",
++        "cursor-unavailable",
++        "cursor-malformed",
++        "history-only",
++        "reversed",
++        "missing",
++        "duplicated",
++        "unicode",
++        "prompt",
++        "continuation",
++        "upper-boundary",
++        "lower-boundary",
++        "empty",
++        "geometry",
++        "foreign-value",
++    ],
++)
++def test_codex_multiline_refuses_noncurrent_or_changed_input(codex_multiline_composer, change):
++    case, rows, value = codex_multiline_composer
++    if change == "cursor-row":
++        case.view.renderer.cursor.return_value = (14, 35)
++    elif change == "cursor-end":
++        case.view.renderer.cursor.return_value = (13, 36)
++    elif change == "cursor-unknown":
++        case.view.renderer.cursor.side_effect = ValueError("unknown cursor")
++    elif change == "cursor-unavailable":
++        case.view.renderer = SimpleNamespace()
++    elif change == "cursor-malformed":
++        case.view.renderer.cursor.return_value = (True, 36)
++    elif change == "history-only":
++        rows[5:7], rows[35:37] = rows[35:37], ["› ", ""]
++        case.view.renderer.cursor.return_value = (2, 35)
++    elif change == "reversed":
++        first, second = value.split("\n")
++        rows[35:37] = ["› " + second, "  " + first]
++    elif change == "missing":
++        rows[36] = "  "
++    elif change == "duplicated":
++        rows[35] += value.split("\n")[0]
++    elif change == "unicode":
++        rows[36] = rows[36].replace("λ", "l")
++    elif change == "prompt":
++        rows[35] = "> " + value.split("\n")[0]
++    elif change == "continuation":
++        rows[36] = rows[36][1:]
++    elif change == "upper-boundary":
++        rows[34] = "earlier conversation"
++    elif change == "lower-boundary":
++        rows[37] = "not a composer boundary"
++    elif change == "empty":
++        rows = []
++    elif change == "geometry":
++        rows = rows[:-1]
++    elif change == "foreign-value":
++        value += "changed"
++    assert not case.codex_multiline_input("\n".join(rows), value)
++    case.view.screen.assert_not_called()
++    case.view.write.assert_not_called()
++    assert not case.report["codex_multiline_input"]["exact_match"]
++
++
++@pytest.mark.parametrize("ready", [False, True])
++def test_actual_enter_preserves_original_multiline_paste_and_gates_one_enter(
++    codex_multiline_composer, ready
++):
++    case, rows, value = codex_multiline_composer
++    pasted = b"\x1b[200~" + value.encode() + b"\x1b[201~"
++
++    class NotReady(Exception):
++        pass
++
++    def wait(name, actions, seen, predicate):
++        assert name == "codex" and actions == [] and seen == {}
++        assert case.view.write.call_args_list == [((pasted,),)]
++        assert not predicate("")
++        assert case.view.write.call_args_list == [((pasted,),)]
++        if not ready:
++            raise NotReady
++        assert predicate("\n".join(rows))
++
++    case.wait = wait
++    if ready:
++        case.enter("codex", [], {}, value)
++        assert case.view.write.call_args_list == [((pasted,),), ((b"\r",),)]
++    else:
++        with pytest.raises(NotReady):
++            case.enter("codex", [], {}, value)
++        case.view.write.assert_called_once_with(pasted)
++    case.view.screen.assert_not_called()
++
++
++@pytest.mark.parametrize(
++    ("name", "value", "paste"),
++    [("codex", "one line", True), ("codex", "/quit", False), ("pi", "two\nlines", True)],
++)
++def test_other_enter_echo_predicates_remain_literal(name, value, paste):
++    from unittest.mock import Mock
++
++    case = object.__new__(Cycle)
++    case.report, case.env = {}, {}
++    case.view = SimpleNamespace(screen=Mock(return_value=value), write=Mock())
++    case.codex_multiline_input = Mock(side_effect=AssertionError("wrong predicate"))
++    case.wait = lambda name, actions, seen, predicate: predicate(value)
++    case.enter(name, [], {}, value, paste=paste)
++    raw = b"\x1b[200~" + value.encode() + b"\x1b[201~" if paste else value.encode()
++    assert case.view.write.call_args_list == [((raw,),), ((b"\r",),)]
++    case.codex_multiline_input.assert_not_called()
++
++
+ def test_startup_observation_retains_only_bounded_public_menu_region():
+     from tests.native.cycle_controller import mcp_region
+ 

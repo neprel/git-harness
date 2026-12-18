@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 62 items
+
+tests/unit/test_provisioning.py ........................................ [ 64%]
+......................                                                   [100%]
+
+- generated xml file: /Users/neprel/W/Dev/N/git-harness/probes/TASK-053-claude-switch-registration/provisioning-correction/focused.xml -
+============================== 62 passed in 0.25s ==============================

@@ -1,0 +1,28 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "LOCAL DIAGNOSTIC PRE-NATIVE SETUP FAILURE RECONCILED",
+  "packet_sha256": "533c9085e4f0a9f39e4bee3ee25435298117900bcde101d3ec589ea1fcdb2477",
+  "two_safe_hashes_preserved": {
+    "RESULTS.md": "e3a0796903187a3836ab58ee2109acce9df9fca62d3d7fb9ac1122d024f4c6ab",
+    "verification.json": "7244020f499d4ea0aca4e01cabd6076b1aef357f6fe44d49113225fe5a7d5f0e"
+  },
+  "first_error": {
+    "type": "KeyError",
+    "file": "import_capsule.py",
+    "line": 158,
+    "missing_key": "elf_machine"
+  },
+  "audited_invocations": 0,
+  "single_client_vs_hosted_all_provisioning_difference_verified": true,
+  "foundation_version_lock_equal_but_x86_binary_not_functional_ARM_attestation": true,
+  "all440_source_and_pair_LICENSE_index_preserved": true,
+  "container_cleanup": "developer safe receipt; no reviewer container invocation",
+  "reviewer_Native_replay_private_raw_owner_reads_source_edits": 0,
+  "limits": [
+    "Safe receipt/source inspection, not private log or installed-file rehash",
+    "No controller/provider/managed Native init reached; no native acceptance",
+    "No hosted inner-phase/cause or old owner-init cause established",
+    "One granted attempt exhausted; no setup correction/retry authorized or performed",
+    "Sole CIwatch27623 continues; both Native gates still required"
+  ]
+}

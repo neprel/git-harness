@@ -1,0 +1,29 @@
+{
+  "scope": "source-only waiting/setup proposal; no execution or implementation",
+  "HEAD": "bb25f110fb047c02ea9687bfb56afdcdfe5458b2",
+  "canonical440": "a8b1803affcdbd28b784d27bd9d213304bc6fb9a0a8dbefdbf152acfe57ee31a",
+  "source_read_sha256": {
+    "works/scripts/provision_native.py": "4c1c5559243f8135542ceb86e0b7926407a1a689e4786a5c0ecc62d0c8548b74",
+    "works/scripts/run_native.py": "bf263b691b4a8637987c6ada5f299cc8483daac44b7440004d92e4a4e0bad7fa",
+    "works/tests/unit/test_provisioning.py": "0a388d3de283d8e22af6b2bc0437ba78d026bb8ee9f83e499029d4288150c6ae",
+    "works/tests/native/claude/import_capsule.py": "052b0d90b419043938380d68deadb7b05444857edc4cc5d6ebd72294ccf60083",
+    "works/tests/native/claude/import_controller.py": "fe29477fab724a451040697143781c1b2e8adf23429bafbfc2d71b2bddab9d51",
+    "works/tests/native/claude/controller.py": "042641765d29bb219fa47a5c2af797858f47214f7791d6a2f07297dfe12a5326",
+    "works/tests/native/cycle_controller.py": "9983e2403aa39cf8176e38a496e99fb5629f4c3a006ec1c0098da661dc815658",
+    "works/tests/support/native_isolation.py": "1ceb0c1cc518ff1c0fa70529ea64aa3aae67d94dcb03ad520928a8baec795989",
+    "works/tests/support/offline_provider.py": "feec3bd2d16ac79c23b2076e1585d1b6c5d9cc5cb0a3b0e55b344bf7022062a4",
+    "works/docs/testing.md": "8eab1afa20ac9cb10e27c87825893cc65488b1666621ef86870c9a5033b3ecf1"
+  },
+  "all440_preserved": true,
+  "product_workflows_clean": true,
+  "index_empty": true,
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "diagnostic_packet_preserved": {
+    "RESULTS.md": "e3a0796903187a3836ab58ee2109acce9df9fca62d3d7fb9ac1122d024f4c6ab",
+    "verification.json": "7244020f499d4ea0aca4e01cabd6076b1aef357f6fe44d49113225fe5a7d5f0e"
+  },
+  "Native_runs": 0,
+  "tests_run": 0,
+  "CI_actions": 0,
+  "limitation": "hosted phase and cause UNKNOWN pending sole reviewer harvested facts; manifest defect independently established by existing diagnostic"
+}

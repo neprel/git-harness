@@ -1,0 +1,47 @@
+{
+  "affected_first": {
+    "result": "856PASS/11FAIL",
+    "seconds": 26.48,
+    "reason": "writer.pair attempted _open after already fenced publication crash",
+    "log": "receiving-affected.log"
+  },
+  "affected_repeat": {
+    "result": "867PASS",
+    "seconds": 26.31,
+    "homes": 21,
+    "log": "receiving-affected-second.log"
+  },
+  "final_storage_after_pin_legacy_orphan_tests": {
+    "result": "92PASS",
+    "seconds": 2.53,
+    "log": "storage-receiving-final.log"
+  },
+  "original_reviewer_controls": {
+    "result": "2PASS/1probe-root-markwarning",
+    "seconds": 1.41,
+    "log": "reviewer-controls-receiving.log"
+  },
+  "owned_fake_foreground_receiving": {
+    "result": "2PASS",
+    "seconds": 1.16,
+    "log": "owned-receiving-second.log"
+  },
+  "receiving_preview_reuse_conflicts": {
+    "result": "12PASS",
+    "seconds": 1.13,
+    "log": "receiving-conflicts.log"
+  },
+  "style": {
+    "ruff_check": 0,
+    "ruff_format_check": 0,
+    "git_diff_check": 0,
+    "Python_files": 12
+  },
+  "Native_execution": "none; existing ordinary Python fake foreground only",
+  "prime_documentation": {
+    "initial_selection": "0 selected/7 deselected; no pass claimed",
+    "corrected_selection": "tests/integration/test_prime.py",
+    "result": "1PASS",
+    "log": "prime-doc-actual.log"
+  }
+}

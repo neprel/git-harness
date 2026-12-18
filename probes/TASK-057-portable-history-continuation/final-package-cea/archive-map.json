@@ -1,0 +1,21 @@
+{
+  "grant": "final SDIST-only approved refresh, nonoverwriting archive/promote; unchanged wheel retained",
+  "old_sdist": {
+    "from": "works/dist/git_harness-1.0.5.tar.gz",
+    "to": "works/dist/task057-prior-final-sdist-moibblxm/git_harness-1.0.5.tar.gz",
+    "sha256": "9059e679ad9ce2bf343bfe0f6ae6772a78a8cc3f30b5c7384ca0f6308c0be4bd",
+    "bytes": 349651
+  },
+  "new_sdist": {
+    "from": "works/dist/task057-final-docs-pv73mvrs/git_harness-1.0.5.tar.gz",
+    "to": "works/dist/git_harness-1.0.5.tar.gz",
+    "sha256": "b8984ffdd6021abfe48ba8b33c6dd099766e2d8f4b4507ab07c37fea35e3e063",
+    "bytes": 350059
+  },
+  "unchanged_wheel": {
+    "path": "works/dist/git_harness-1.0.5-py3-none-any.whl",
+    "sha256": "3a1c71d32a803d47eab399a24c6ab22baeb219abdbaee030ac48cd9e90f04ea2",
+    "bytes": 331273
+  },
+  "move_method": "exclusive hardlink then unlink source"
+}

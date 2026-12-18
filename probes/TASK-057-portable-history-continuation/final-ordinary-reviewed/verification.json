@@ -1,0 +1,31 @@
+{
+  "source_receipt_sha256": "b20995378b78108b8777f673243cd7a118a69549264db9732257b1979eda162d",
+  "source440_exact": true,
+  "reviewed_correction": "reviewer-1/final-ordinary-correction/ASSESSMENT.md PASS",
+  "full_suite_attempt": "ONE justified rerun after exactreviewed3testcorrection",
+  "passed": 5870,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "deselected": 18,
+  "warnings": 79,
+  "seconds": 143.56,
+  "total_coverage_percent": 90.91,
+  "report_ci": {
+    "tests": 5870,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.70214212852771,
+    "commit": "local"
+  },
+  "ruff_check": 0,
+  "ruff_format": 0,
+  "requirements": 0,
+  "report_ci_exit": 0,
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "previous_failed_packet_preserved": true,
+  "conditional_Native_Git_grant": "fullordinary/style/maps prerequisites satisfied at unchangedb209; ONE actual attempt now eligible",
+  "Native_Git_execution_started": false
+}

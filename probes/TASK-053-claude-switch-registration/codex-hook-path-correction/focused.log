@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 32 items
+
+tests/unit/test_codex_native_gate.py ...............                     [ 46%]
+tests/unit/test_codex_configuration.py .................                 [100%]
+
+- generated xml file: /Users/neprel/W/Dev/N/git-harness/probes/TASK-053-claude-switch-registration/codex-hook-path-correction/focused.xml -
+============================== 32 passed in 1.15s ==============================

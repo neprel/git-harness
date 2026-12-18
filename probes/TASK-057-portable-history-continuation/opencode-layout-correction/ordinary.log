@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 153 items
+
+tests/unit/test_opencode_readiness_fixture.py ....................       [ 13%]
+tests/unit/test_opencode_launch.py .........                             [ 18%]
+tests/unit/test_native_isolation.py .................................... [ 42%]
+....................................                                     [ 66%]
+tests/unit/test_native_incomplete_report.py ............................ [ 84%]
+........................                                                 [100%]
+
+============================= 153 passed in 3.36s ==============================

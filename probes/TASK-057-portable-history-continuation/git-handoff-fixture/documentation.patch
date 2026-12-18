@@ -1,0 +1,86 @@
+diff --git a/works/docs/interfaces.md b/works/docs/interfaces.md
+index 8b10630b..7b482832 100644
+--- a/works/docs/interfaces.md
++++ b/works/docs/interfaces.md
+@@ -71,8 +71,10 @@ creation time and a runtime identifier distinguish same-ID resumes. These typed
+ values carry evidence; a dataclass constructor does not verify OS ownership.
+ Adapters must validate liveness/identity before admitting operations.
+ 
+-`history.py` owns the version-1 portable model, cursor, projection and loss
+-contracts. Kinds admit user/assistant text, linked tools/results, supported images
++`history.py` owns the version1 event model, version2 shared index, version1 local
++checkpoint record, native cursor, projection and loss contracts. Valid legacy
++version1 indexes remain readable under their existing local guards. Kinds admit
++user/assistant text, linked tools/results, supported images
+ and compaction summaries. The types intentionally omit arbitrary reasoning,
+ system/developer context and raw native payloads. `HistoryStore` implements strict
+ versioned JSONL, index validation, source checkpoints, verified projection mapping,
+@@ -85,6 +87,16 @@ files, lock creation, recovery or native writes. Concurrent snapshot changes fai
+ with conflict. `launch.py` owns generic interactive process/lease orchestration. The accepted TASK-001 mapping is
+ in the [probe report](../../probes/TASK-001/report.md).
+ 
++HistorySnapshot.portable_sessions contains provenance/projection metadata;
++HistorySnapshot.sessions contains complete operational local SessionCheckpoint
++values. A portable source-at-tip can have no local cursor or Native binding.
++Never construct a receiving NativeSession or inspect source-machine paths from
++that provenance alone. Retain all older local references and exact opaque context
++in the existing ignored HistoryStore runtime, with paired shared/local journal
++recovery under its existing lease. Normal durable version1 conversion changes
++metadata only; preview performs no conversion. See the versioned
++[serialization mapping](history.md#portable-metadata-and-local-checkpoints).
++
+ `session.py` implements target resolution, registration, local runtime proof and
+ read-only inspection; see [registration](registration.md). `processes.py` owns
+ worker leases/startup/records/stop; see [workers](workers.md). `delivery.py`
+@@ -128,14 +140,17 @@ candidate; it never repeats a potentially completed native write. An unknown
+ candidate requires an explicit exact session and verified full projection proof.
+ 
+ Run supplies a neutral pre-materialization guard to the shared synchronization
+-operation. It rechecks the exact recorded authoritative source/destination activity
+-at that boundary, including canonical source identity when agent.json is absent.
+-Explicit sync retains its independent checkpoint behavior. Native probes remain
++operation; direct sync uses that same activity guard at the common boundary.
++Both check every exact retained local source/destination/writer, including older
++projections when agent.json is absent, before creating another import intent or
++Native write. Portable-only source IDs require no source-machine query. Explicit
++sync retains its independent checkpoint behavior. Native probes remain
+ inside their adapters; the guard introduces no native format or name logic.
+ 
+ SyncResult.history_pin is private launch metadata and excluded from public JSON.
+-HistoryPin binds physical index/import digests, with a missing index representing
+-disabled history. Normal run enables storage under the existing writer lease;
++HistoryPin binds physical shared-index, local-checkpoint and import digests,
++including absence. A missing index is disabled only when no conflicting local
++checkpoint/import/recovery evidence survives. Normal run enables storage under the existing writer lease;
+ the positively verified empty-session plan also binds its empty store under that
+ lease. The pin is captured before the lease ends; preview pins
+ its physical initial state while computing planned changes in memory.
+diff --git a/works/docs/testing.md b/works/docs/testing.md
+index c855aa58..0a75a426 100644
+--- a/works/docs/testing.md
++++ b/works/docs/testing.md
+@@ -46,6 +46,7 @@ that subprocess coverage is not merged into the parent coverage report.
+ | FEATURE-003 R1 adapter extension | `integration/test_interfaces.py` | Complete typed fake harness flow, native unsupported results and parser options from an adapter. No concrete native imports in core. |
+ | FEATURE-003 R6; FEATURE-011 R7 interactive diagnostics | `unit/test_diagnostics.py`, `integration/test_interactive_diagnostics.py`, `integration/test_run_command.py`, `unit/test_claude_launch.py` | Resolved default/custom/explicit target file, append/private/readable diagnostics, Core plus exec-helper Python boundaries with original direct/child PTY fd2, ordinary CLI stderr, open-before-spawn failure and deferred preparation/lifetime/final-flush errors preserving status/cleanup/guarded invocation. No native client or inference. |
+ | FEATURE-005 R1–R4/R7 storage | `unit/test_history_codec.py`, `unit/test_history_store.py`, `unit/test_history_rotation.py`, `integration/test_history_recovery.py`; `integration/test_interfaces.py` | Strict versioned codecs, repeated identities, complete source-qualified tools/images/compaction, private-content allowlists, disabled/read-only status, exact native cursors/import projections and loss accounting; default/override/invalid size, UTC/numeric/oversized/rollback rotation; journal/data/index/import interruption, unknown tails and malformed indexes, shared cross-process lease. Owning native formats, twenty synthetic routes and the composed native cycle are traced below. |
++| FEATURE-002 R6; FEATURE-005 R2/R4/R5/R6/R7 portable Git continuation (CHANGE-015) | `unit/test_history_store.py`, `integration/test_history_recovery.py`, `integration/test_synchronization.py`, `integration/test_run_command.py`, `unit/test_launch.py`, `unit/test_activation.py`, `integration/test_launch_handoff.py`, `integration/test_cross_harness_routes.py` | Shared index2/local checkpoint1 with retained older refs; legacy reading and metadata-only normal conversion; paired crash/recovery before publication; exact-prefix pull with independent metadata generations; local-only pin races/orphan state; same/different receiving selection with/without copied descriptor, unchanged reuse/new provenance, preview immutability, active/unknown local writer and known/unknown import refusal/recovery. Python fake foreground run/enrollment is ordinary evidence, not actual Native handoff. |
+ | FEATURE-005 R4/R5/R7 sync | `integration/test_synchronization.py`, `integration/test_sync_command.py`, `unit/test_history_preview.py`, `unit/test_import_candidate.py` | Shared checkpoint/materialization, repeated-text and prefix identity, source/target loss accounting, missing histories, divergence, corrupt/failed readback, known/unknown import recovery, hook ownership and memory-only dry-run. |
+ | FEATURE-002 R4 launch | `integration/test_run_command.py`, `integration/test_launch_handoff.py`, `unit/test_launch.py`, `unit/test_identity_environment.py` | Real owned Python foreground children, new/same/cross-harness resume through synthetic adapters, read-only print, separate duplicate lease, init registration without deadlock, fresh restored-owner handoff probe, stale/PID-reuse rejection, inherited cwd/config and stripped identity, native exit/signal status and missing-init warning without child lifetime bound. No real harness or inference. |
+ | FEATURE-006 R1/R2/R4-R6 config/prime | `unit/test_configuration.py`, `unit/test_invocation.py`, `integration/test_config_command.py`, `integration/test_prime.py` | Managed text/ignore blocks, literal custom names and persistent history visibility, selective owned-hook/resource upgrade with unrelated matcher/order preservation, invalid JSON/structures/paths and collision refusal, symlinks/modes and file races, dry-run/repeated installs, supported/default/explicit selection, custom shared config plus independent nested launch instructions, isolated runtime version/origin/code guard, <=200-word parser-checked prime, clean-wheel installed fixture/resources/guard checks. Native trust/timeouts/inheritance remain per-adapter verification. |
+@@ -59,6 +60,16 @@ that subprocess coverage is not merged into the parent coverage report.
+ | FEATURE-011 R7 latest provisioning | `unit/test_provisioning.py`, `native/test_pinned_version.py`, `scripts/provision_native.py` | Exact Node hashes and npm integrity locks, no install scripts or inherited credentials, fail-closed native version gate. Provisioned client execution is opt-in and not a resume/delivery acceptance pass. |
+ 
+ Do not weaken coverage or skip a required test to hide a missing native client.
++
++TASK-057's actual Git-handoff qualification is pending. The proposed extension
++uses the ONE existing `native/test_cross_harness_cycle.py` cycle, with independent
++roots and a Git boundary before receiving context/new turn/re-export; it adds no
++all-pairs Native matrix or separate runner. Its current mapped node is not evidence
++that this extension has executed. Keep the existing tests/native/acceptance.json
++selection and its source-reference checks; completed evidence must identify the
++exact reviewed fixture/runtime and newly built installed payload. Older1.0.5
++archives and the cancelled qualification do not qualify the new runtime.
++
+ Both wheel and source distribution exclude repository-only `tests/` and
+ `scripts/`, including provider, fixtures, native locks and provisioning code.
+ The sdist retains product source/docs/build metadata, uv.lock and licenses.

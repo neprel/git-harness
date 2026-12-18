@@ -1,0 +1,119 @@
+{
+  "source_receipt_sha256": "096876ae33b7e738dc3a321b87a638e8cda0bb63e7ec96f9a10c45d14a72de81",
+  "all440_current_exact": true,
+  "scope": "ONE existing cycle evidence-bearing diagnosis with unchangedinputgate",
+  "builds": 1,
+  "Native_attempts": 1,
+  "automatic_retries": 0,
+  "source_edits": 0,
+  "CI": 0,
+  "result": "INTERRUPTED/INCOMPLETE; exact rendered multiline presentation identified",
+  "pytest": "1FAIL108.12s after authorized controller SIGINT",
+  "image": "sha256:995d74c2ab64f52fbbda3af5eef3d97e65cd24317c41c57181a4f5118c9d8db4",
+  "wheel_sha256": "cdd34541ef0401c1e964edb196b0fdb411903c213cc6ff79d4f1359b5b0e7306",
+  "wheel112_match": true,
+  "installed112_match": true,
+  "image_cycle_fixtures_match": true,
+  "manifest_sha256": "ee3430a4f8965324a94faef7b74682c8e1707cec0730f9098c1581f779a8e6d7",
+  "clients": {
+    "codex": {
+      "version": "0.178.0",
+      "architecture": "aarch64",
+      "sha256": "fc56ff3620a5b77ec2514f989311e9fcfd5ecef297d2bd8586fa88fa39ee3511",
+      "integrity_match": true
+    },
+    "claude": {
+      "version": "2.1.351",
+      "architecture": "aarch64",
+      "sha256": "32892dd1415644a5d5ddf9ff3ff0a362ae8f33d93f35a6bbd01abbe520e3b8d9",
+      "integrity_match": true
+    },
+    "opencode": {
+      "version": "2.6.1",
+      "architecture": "aarch64",
+      "sha256": "d932ecf9d2d27313abcadc0a97219091389ddde79dcfd66bdb446c29e549a2c9",
+      "integrity_match": true
+    },
+    "pi": {
+      "version": "1.10.0",
+      "architecture": "aarch64",
+      "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+      "integrity_match": true
+    },
+    "antigravity": {
+      "version": "1.5.32",
+      "architecture": "aarch64",
+      "sha256": "b84d0e9ee83d50bb920e4d8358f5027c765229cdf35b52374bb53b736af114fe",
+      "integrity_match": true
+    }
+  },
+  "node_version": "22.19.0",
+  "started_at": "2026-12-17T14:22:10.526904013Z",
+  "finished_at": "2026-12-17T14:23:59.345660701Z",
+  "phase": 0,
+  "harness": "codex",
+  "stage": "registered",
+  "native_origin_captured": true,
+  "wait_file": "cycle_controller.py",
+  "wait_call_line": 611,
+  "main": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "provider_rejections": 0,
+  "protocol_refusals": 0,
+  "last_probe": {
+    "harness": "codex",
+    "available": true,
+    "activity": "idle"
+  },
+  "presentation": {
+    "stable_frame_sha256": "754ec68037312cace557ea8ca5c2458306f44db5301c100ebcb7b19417e8f560",
+    "rows_retained": true,
+    "bounded_row_count": 40,
+    "literal_whole_payload_in_rendered_frame": false,
+    "first_exact_unicode_line_row": 35,
+    "first_line_prefix": "\u203a ",
+    "second_exact_unicode_line_row": 36,
+    "second_line_prefix": "  ",
+    "both_exact_lines_in_order": true,
+    "paste_folded": false,
+    "continuation_indent_prevents_literal_newline_match": true,
+    "cursor_metadata_retained": false,
+    "rows_exported_in_shared_probes": false
+  },
+  "controller_exit": -2,
+  "controller_SIGINT": 1,
+  "fixture_view_cleanup_forced": true,
+  "runtime_unchanged": true,
+  "container_exit": 1,
+  "OOMKilled": false,
+  "extra_container_TERM_KILL_needed": false,
+  "owned_container_removed_absence_verified": true,
+  "trace_audit": "PASS",
+  "completed_phases": 0,
+  "Git_boundary_reached": false,
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "old_release_pair_preserved": {
+    "git_harness-1.0.5-py3-none-any.whl": "9e6852e3b89a28bcc87443805804f92469cf5f5d09b806c388ba60ce27cbc94b",
+    "git_harness-1.0.5.tar.gz": "db3cdd6dbe8347d2edd33d36d3b69d85bbd4e01dac1a081d4b3d0f1c8a4a348c"
+  },
+  "private_raw_directory": "/tmp/gh-task057-codex-frame-rknc2kki",
+  "private_mode": "0700",
+  "private_file_count": 338,
+  "private_raw_hash_manifest_sha256": "bfcbec16b7ca94ea75f04dc5c70980f5cfd759cd34d0d245d6b1001eaaf80371",
+  "limits": "Current source predicate mismatch explained by observed expanded multiline composer, not paste loss/product defect. No Enter/model request/Git or receiving proof. Earlier hash-only attempt remains historic causeUnknown. No automatic fix/retry/CI."
+}

@@ -1,0 +1,16 @@
+{
+  "run": 50148134761,
+  "commit": "7f04057b65bc7162ecaa55a976bcd476487cfcd8",
+  "source": "d6267a5e",
+  "committed440_verified": true,
+  "sole_active_watch": null,
+  "current_success_jobs": 12,
+  "pending_Mac_jobs": 0,
+  "current_failures_observed": 1,
+  "originalZIPs_verified": 11,
+  "JSONreports_retained": 16,
+  "linux_all_native_current": "PASS independent6reports+officiallog",
+  "next": "manager/developer diagnosis of uv hatchling fetch Connect timeout; docs92hold remains",
+  "reviewer_mutations": "no Git/CIcancel/retry/Native/build/install",
+  "terminal": "failure"
+}

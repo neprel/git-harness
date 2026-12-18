@@ -1,0 +1,19 @@
+{
+  "ordinary": "329PASS5.68s scoped --no-cov",
+  "homes": {
+    "tests.unit.test_codex_owned_launch": 132,
+    "tests.unit.test_codex_import_config": 9,
+    "tests.unit.test_codex_api": 94,
+    "tests.unit.test_codex_storage": 57,
+    "tests.integration.test_launch_handoff": 37
+  },
+  "ruff_check": "PASS",
+  "ruff_format_check": "PASS",
+  "diff_check": "PASS",
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "old_archives": {
+    "git_harness-1.0.5-py3-none-any.whl": "9e6852e3b89a28bcc87443805804f92469cf5f5d09b806c388ba60ce27cbc94b",
+    "git_harness-1.0.5.tar.gz": "db3cdd6dbe8347d2edd33d36d3b69d85bbd4e01dac1a081d4b3d0f1c8a4a348c"
+  },
+  "new_runtime_full_distribution_native_qualification": "pending exact review then manager-authorized existing scenario sequence"
+}

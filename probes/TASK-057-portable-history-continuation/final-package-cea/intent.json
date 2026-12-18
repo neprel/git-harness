@@ -1,0 +1,5 @@
+{
+  "grant": "final accepted docs: refresh only stale sdist, preserve current unchanged wheel and all earlier artifacts via approved nonoverwrite procedure",
+  "output_directory": "/Users/neprel/W/Dev/N/git-harness/works/dist/task057-final-docs-pv73mvrs",
+  "source_receipt_sha256": "cea650f5e4ba07bc5e76c5d85e23b84af33b71410e075e2cce1b11b0df52b4c5"
+}

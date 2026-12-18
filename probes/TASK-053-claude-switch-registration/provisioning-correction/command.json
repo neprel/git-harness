@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--locked",
+    "--offline",
+    "--no-sync",
+    "pytest",
+    "-o",
+    "addopts=",
+    "tests/unit/test_provisioning.py",
+    "--junitxml=../probes/TASK-053-claude-switch-registration/provisioning-correction/focused.xml"
+  ],
+  "exit": 0,
+  "result": "62 passed in 0.25s",
+  "scope": "mocked provisioning controls; no Native or network"
+}

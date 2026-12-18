@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 170 items
+
+tests/integration/test_pi_cold_checkpoint.py ..........                  [  5%]
+tests/unit/test_antigravity_checkpoint.py .............................. [ 23%]
+..........................                                               [ 38%]
+tests/unit/test_history_preview.py ......                                [ 42%]
+tests/unit/test_history_store.py ....................................... [ 65%]
+...............................                                          [ 83%]
+tests/integration/test_history_recovery.py ......................        [ 96%]
+. ......                                                                 [100%]
+
+============================= 170 passed in 3.26s ==============================

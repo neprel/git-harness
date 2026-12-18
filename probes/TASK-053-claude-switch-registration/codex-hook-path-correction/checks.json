@@ -1,0 +1,27 @@
+{
+  "test_command": [
+    "uv",
+    "run",
+    "--locked",
+    "--offline",
+    "--no-sync",
+    "pytest",
+    "-o",
+    "addopts=",
+    "tests/unit/test_codex_native_gate.py",
+    "tests/unit/test_codex_configuration.py",
+    "--junitxml=../probes/TASK-053-claude-switch-registration/codex-hook-path-correction/focused.xml"
+  ],
+  "exit": 0,
+  "result": "32 passed in 1.15s",
+  "style": {
+    "ruff_check": 0,
+    "ruff_format_check": 0,
+    "git_diff_check": 0
+  },
+  "style_paths": [
+    "works/tests/native/codex/capsule.py",
+    "works/tests/unit/test_codex_native_gate.py"
+  ],
+  "scope": "ordinary isolated mock/configuration checks; no Native or network"
+}

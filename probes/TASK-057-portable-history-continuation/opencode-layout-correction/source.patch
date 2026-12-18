@@ -1,0 +1,146 @@
+diff --git a/works/tests/native/opencode/cases_controller.py b/works/tests/native/opencode/cases_controller.py
+index 280adf11..2763eca3 100644
+--- a/works/tests/native/opencode/cases_controller.py
++++ b/works/tests/native/opencode/cases_controller.py
+@@ -114,13 +114,14 @@ def launch_case(label, cwd, argument, selected, names):
+     from git_harness.activation import binding
+     from git_harness.harnesses.opencode.api import Client, Endpoint
+     from git_harness.harnesses.opencode.launch import REGISTRATION
+-    from git_harness.history import EventKind, Role
++    from git_harness.history import EventKind, HistoryStore, Role
+     from git_harness.session import Target, read_registration
+ 
+     cwd.mkdir(parents=True, exist_ok=True)
+     env = {**base, **names, "TASK013_LAUNCH_CASE": label, REGISTRATION: "/inherited/wrong.json"}
+     before = dict(env)
+     target = Target(selected, cwd)
++    assert HistoryStore(target).snapshot() is None
+     record = {"label": label, "target": str(selected), "cwd": str(cwd)}
+     report["cases"].append(record)
+     preview = cli(["run", "--target", str(argument), "--harness", "opencode", "--print"], env, cwd)
+@@ -269,9 +270,23 @@ try:
+     fixture = root / ".opencode/plugins/aaa-launch-cases/tui.ts"
+     fixture.parent.mkdir(parents=True)
+     fixture.write_bytes(Path(__file__).with_name("cases_fixture.ts").read_bytes())
+-    first, first_env = launch_case("first-explicit", root, root / "one.json", root / "one.json", {})
++    first_directory = root / "explicit-first"
++    first, first_env = launch_case(
++        "first-explicit",
++        first_directory,
++        first_directory / "one.json",
++        first_directory / "one.json",
++        {},
++    )
+     first_bytes = (first.path.read_bytes(), (first.runtime_directory / "owners.json").read_bytes())
+-    launch_case("second-explicit", root, root / "two.json", root / "two.json", {})
++    second_directory = root / "explicit-second"
++    launch_case(
++        "second-explicit",
++        second_directory,
++        second_directory / "two.json",
++        second_directory / "two.json",
++        {},
++    )
+     assert first_bytes == (
+         first.path.read_bytes(),
+         (first.runtime_directory / "owners.json").read_bytes(),
+@@ -289,6 +304,7 @@ try:
+         {"GIT_HARNESS_DIR": "state", "GIT_HARNESS_FILE": "record"},
+     )
+     assert len({row["session_id"] for row in report["cases"]}) == 4
++    assert len({Path(row["target"]).parent for row in report["cases"]}) == 4
+     assert len({row["backend_pid"] for row in report["cases"]}) == 1
+     assert not (root / DEFAULTS.session_dir / DEFAULTS.session_file).exists()
+     resumed = cli(["run", "--target", str(first.path), "--print"], first_env, root)
+diff --git a/works/tests/unit/test_opencode_readiness_fixture.py b/works/tests/unit/test_opencode_readiness_fixture.py
+index f707a09a..1611df3a 100644
+--- a/works/tests/unit/test_opencode_readiness_fixture.py
++++ b/works/tests/unit/test_opencode_readiness_fixture.py
+@@ -10,6 +10,87 @@ from tests.native.opencode.readiness import wait_initial
+ pytestmark = pytest.mark.unit
+ 
+ 
++def test_actual_four_case_layout_keeps_independent_history_and_exact_file_selection(tmp_path):
++    import ast
++    from pathlib import Path
++
++    from git_harness.defaults import DEFAULTS
++    from git_harness.history import HistoryStore
++    from git_harness.session import Target
++
++    source = Path(__file__).parents[1] / "native/opencode/cases_controller.py"
++    setup = next(node for node in ast.parse(source.read_text()).body if isinstance(node, ast.Try))
++    start = next(
++        i
++        for i, node in enumerate(setup.body)
++        if isinstance(node, ast.Assign) and ast.unparse(node.targets[0]) == "first_directory"
++    )
++    end = next(
++        i
++        for i, node in enumerate(setup.body)
++        if isinstance(node, ast.Assign) and ast.unparse(node.targets[0]) == "resumed"
++    )
++    calls, stores = [], []
++    report = {"cases": []}
++
++    def launch_case(label, cwd, argument, selected, names):
++        cwd.mkdir(parents=True)
++        target = Target(selected, cwd)
++        store = HistoryStore(target)
++        assert store.snapshot() is None
++        assert not selected.exists() and not target.runtime_directory.exists()
++        # Publish a real empty first store. A later case sharing its root would
++        # see it, even though its descriptor and owner runtime have other names.
++        store.enable()
++        selected.write_text(label)
++        target.runtime_directory.mkdir()
++        (target.runtime_directory / "owners.json").write_text(label + " owner")
++        calls.append((label, cwd, argument, selected, names))
++        stores.append(store)
++        report["cases"].append({"target": str(selected), "session_id": label, "backend_pid": 123})
++        return target, {}
++
++    namespace = dict(
++        root=tmp_path, launch_case=launch_case, DEFAULTS=DEFAULTS, report=report, Path=Path
++    )
++    exec(
++        compile(ast.Module(body=setup.body[start:end], type_ignores=[]), str(source), "exec"),
++        namespace,
++    )
++    assert calls == [
++        (
++            "first-explicit",
++            tmp_path / "explicit-first",
++            tmp_path / "explicit-first/one.json",
++            tmp_path / "explicit-first/one.json",
++            {},
++        ),
++        (
++            "second-explicit",
++            tmp_path / "explicit-second",
++            tmp_path / "explicit-second/two.json",
++            tmp_path / "explicit-second/two.json",
++            {},
++        ),
++        (
++            "default-directory",
++            tmp_path / "agents/default/1",
++            ".",
++            tmp_path / "agents/default/1" / DEFAULTS.session_dir / DEFAULTS.session_file,
++            {},
++        ),
++        (
++            "custom-directory",
++            tmp_path / "agents/custom/1",
++            ".",
++            tmp_path / "agents/custom/1/state/record",
++            {"GIT_HARNESS_DIR": "state", "GIT_HARNESS_FILE": "record"},
++        ),
++    ]
++    assert len({store.root for store in stores}) == 4
++    assert all(store.snapshot().events == () for store in stores)
++
++
+ @pytest.fixture
+ def case(tmp_path, monkeypatch):
+     target = SimpleNamespace(path=tmp_path / "record", runtime_directory=tmp_path / "runtime")

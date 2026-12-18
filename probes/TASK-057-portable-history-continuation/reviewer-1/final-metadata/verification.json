@@ -1,0 +1,112 @@
+{
+  "verdict": "PASS final closure/spec application metadata",
+  "source_sha256": "cea650f5e4ba07bc5e76c5d85e23b84af33b71410e075e2cce1b11b0df52b4c5",
+  "changes": [
+    {
+      "change": "CHANGE-014-default-history-quiet-warnings",
+      "approved_revision": "3399d8310ea1a730562bfcc90062ef6676fc72c6",
+      "base_revision": "576514f63160d3f0350cc4003dfa31dc41764a08",
+      "approved_artifacts": [
+        {
+          "relative": "git-harness/FEATURE-001.md",
+          "sha256": "f93c5fead92e85918280d681caa0483b0cafa1198ac864ec15dafd87772171ec"
+        },
+        {
+          "relative": "git-harness/FEATURE-002.md",
+          "sha256": "e9fc150d858c08cd87333864a85954f36f6e51397df750d37ba7fa4e193f2cb9"
+        },
+        {
+          "relative": "git-harness/FEATURE-003.md",
+          "sha256": "96e4564b16999385b795ac5d9b141a7010a1339ea78577cd95ee3fb8696b6a91"
+        },
+        {
+          "relative": "git-harness/FEATURE-005.md",
+          "sha256": "421d2e24913bd207ae401246614bdfb03fc9d806ad6e784f1c03a7bbe96d37f9"
+        },
+        {
+          "relative": "git-harness/FEATURE-007.md",
+          "sha256": "ff7365c44733848884072e6072a7cd75298ee252baed2dc16a375e898f8c1cb0"
+        },
+        {
+          "relative": "git-harness/FEATURE-011.md",
+          "sha256": "87ed15453f3bd51c09a73fc135fc8eab33ec004a8a4a7c562e7a648b1c434f00"
+        },
+        {
+          "relative": "git-harness/scenarios/FEATURE-005-default-history-quiet-warnings.feature",
+          "sha256": "8cc4b56abadf0bd32e3176f6641de42fed517af61e2ec8b8764641590d708210"
+        }
+      ]
+    },
+    {
+      "change": "CHANGE-015-portable-history",
+      "approved_revision": "efdf4c158e5e9ecd24a52f6dc2a957d27b72cc98",
+      "base_revision": "bb25f110fb047c02ea9687bfb56afdcdfe5458b2",
+      "approved_artifacts": [
+        {
+          "relative": "git-harness/FEATURE-002.md",
+          "sha256": "8d342fd42827633404352cf10813cabf33f70525709e84e5dcecd1d1694be009"
+        },
+        {
+          "relative": "git-harness/FEATURE-003.md",
+          "sha256": "830810d9a99de9aed853bef8a929a0b316390fc7a1c8c0d2321d919f027f1550"
+        },
+        {
+          "relative": "git-harness/FEATURE-005.md",
+          "sha256": "17181912058ea84ea179dc14854418b311cf46d4f70f9429c767139b90388707"
+        },
+        {
+          "relative": "git-harness/scenarios/FEATURE-005-portable-history.feature",
+          "sha256": "5ffdb4105b84da519bd5132de65b2555b6c20ac1503da00904ef2dfac3ab1383"
+        }
+      ]
+    }
+  ],
+  "current_exact_combined_artifacts": {
+    "specs/current/git-harness/FEATURE-001.md": "f93c5fead92e85918280d681caa0483b0cafa1198ac864ec15dafd87772171ec",
+    "specs/current/git-harness/FEATURE-002.md": "8d342fd42827633404352cf10813cabf33f70525709e84e5dcecd1d1694be009",
+    "specs/current/git-harness/FEATURE-003.md": "830810d9a99de9aed853bef8a929a0b316390fc7a1c8c0d2321d919f027f1550",
+    "specs/current/git-harness/FEATURE-005.md": "17181912058ea84ea179dc14854418b311cf46d4f70f9429c767139b90388707",
+    "specs/current/git-harness/FEATURE-007.md": "ff7365c44733848884072e6072a7cd75298ee252baed2dc16a375e898f8c1cb0",
+    "specs/current/git-harness/FEATURE-011.md": "87ed15453f3bd51c09a73fc135fc8eab33ec004a8a4a7c562e7a648b1c434f00",
+    "specs/current/git-harness/scenarios/FEATURE-005-default-history-quiet-warnings.feature": "8cc4b56abadf0bd32e3176f6641de42fed517af61e2ec8b8764641590d708210",
+    "specs/current/git-harness/scenarios/FEATURE-005-portable-history.feature": "5ffdb4105b84da519bd5132de65b2555b6c20ac1503da00904ef2dfac3ab1383"
+  },
+  "unaffected_current_artifacts_verified": 11,
+  "untracked_empty_placeholder_excluded": "specs/current/.gitkeep",
+  "closed_tasks": [
+    {
+      "task": "TASK-053",
+      "path": "tasks/close/developer/TASK-053-claude-switch-registration.md",
+      "sha256": "de618d29aff313e964ad60b27a2cfebb60db9809c6215bf6f9218094d8352cc2",
+      "dependency_list": [],
+      "references_resolved": 3
+    },
+    {
+      "task": "TASK-054",
+      "path": "tasks/close/developer/TASK-054-default-history-quiet-warnings.md",
+      "sha256": "a946a2b4f0a6a4338d3a4b3be41e637c10858da6cd5e436994a707dad4595788",
+      "dependency_list": [],
+      "references_resolved": 8
+    },
+    {
+      "task": "TASK-055",
+      "path": "tasks/close/developer/TASK-055-portable-history-metadata.md",
+      "sha256": "0211d07fd8b59e8b06eda8eea994d29f3c9dcab282feff34dd57f643e7abc75b",
+      "dependency_list": [],
+      "references_resolved": 4
+    },
+    {
+      "task": "TASK-057",
+      "path": "tasks/close/developer/TASK-057-portable-history-continuation.md",
+      "sha256": "21efd58a690f3d14385a94255ad7bad4425352d876643f83e80523d03ee6bd91",
+      "dependency_list": [],
+      "references_resolved": 7
+    }
+  ],
+  "task_markdown_links_verified": 245,
+  "active014_015_absent": true,
+  "norms_no_tracked_changes": true,
+  "runtime_package_receipts_unchanged": true,
+  "LICENSE_preserved": true,
+  "limits": "No approval of pending016 or release; final exact metadata/docs commit and full repeat CI/release checks remain manager-owned."
+}

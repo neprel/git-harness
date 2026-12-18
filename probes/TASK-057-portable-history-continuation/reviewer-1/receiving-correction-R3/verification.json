@@ -1,0 +1,49 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "PASS bounded coherent source/ordinary readiness; R3 CLOSED",
+  "source_receipt_sha256": "fd411f577157f047f314ee7a23fe0e6e492bd3d28801a42b7c5ee88df94bc747",
+  "packet_index_sha256": "76ad6bf2fd5355bece7397f35be5c2cfa7938c3f921c503a006a07167f0bea19",
+  "all440_current_source_exact": true,
+  "incremental_paths": [
+    "works/src/git_harness/history.py",
+    "works/tests/integration/test_cross_harness_routes.py",
+    "works/tests/integration/test_synchronization.py"
+  ],
+  "other437_exact": true,
+  "full_patch_exact": true,
+  "unchanged_original_R3_control_sha256": "6a892467fd70bead63632f45dff25c0c1a22afde24cca838fdd4e2742f19947a",
+  "all_original_R3_evidence_preserved": true,
+  "independent_counts": {
+    "tests": 148,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "--offline",
+    "--no-sync",
+    "python",
+    "-m",
+    "pytest",
+    "-c",
+    "pyproject.toml",
+    "-o",
+    "addopts=",
+    "tests/integration/test_synchronization.py",
+    "tests/integration/test_run_command.py",
+    "tests/integration/test_sync_command.py",
+    "tests/integration/test_cross_harness_routes.py",
+    "tests/integration/test_claude_materialization.py",
+    "tests/integration/test_opencode_materialization.py",
+    "../probes/TASK-057-portable-history-continuation/reviewer-1/receiving-increment/retained_writer_control.py",
+    "--junitxml=../probes/TASK-057-portable-history-continuation/reviewer-1/receiving-correction-R3/recheck.xml"
+  ],
+  "exit": 0,
+  "pair_LICENSE_preserved": true,
+  "Native_network_CI_product_edits": 0,
+  "task_stays_WORK": true,
+  "actual_Native_Git_handoff_pending": true
+}

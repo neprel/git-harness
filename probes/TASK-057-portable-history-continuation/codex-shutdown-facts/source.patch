@@ -1,0 +1,111 @@
+diff --git a/works/src/git_harness/harnesses/codex/import_config.py b/works/src/git_harness/harnesses/codex/import_config.py
+index 633a4855..d90b7785 100644
+--- a/works/src/git_harness/harnesses/codex/import_config.py
++++ b/works/src/git_harness/harnesses/codex/import_config.py
+@@ -88,7 +88,12 @@ def provider(cwd, environment, deadline):
+                         if child.poll() is not None:
+                             launch._cleanup_endpoint(directory, endpoint, endpoint_identity)
+                     if not clean or child.returncode != 0:
+-                        raise HistoryConflict("Codex import configuration shutdown is uncertain")
++                        returncode = child.returncode
++                        raise HistoryConflict(
++                            "Codex import configuration shutdown is uncertain"
++                            f" (stop_result={clean}, reaped={returncode is not None}, "
++                            f"returncode={returncode if returncode is not None else 'unknown'})"
++                        )
+                 except (api.APIError, OSError, psutil.Error) as error:
+                     raise HistoryConflict(
+                         "Codex import configuration cleanup is unverified"
+diff --git a/works/tests/unit/test_codex_import_config.py b/works/tests/unit/test_codex_import_config.py
+index a799ef17..08d0a513 100644
+--- a/works/tests/unit/test_codex_import_config.py
++++ b/works/tests/unit/test_codex_import_config.py
+@@ -1,6 +1,7 @@
+ """Bounded scoped config lookup with real private Python children, never Codex."""
+ 
+ import contextlib
++import signal
+ import subprocess
+ import sys
+ import time
+@@ -18,7 +19,17 @@ pytestmark = pytest.mark.unit
+ 
+ 
+ @pytest.mark.parametrize(
+-    "mode", ["success", "thread_success", "rpc_failure", "stalled_query", "forced_stop"]
++    "mode",
++    [
++        "success",
++        "thread_success",
++        "rpc_failure",
++        "stalled_query",
++        "forced_stop",
++        "nonzero_exit",
++        "signal_exit",
++        "unreaped",
++    ],
+ )
+ def test_lookup_reaps_own_child_and_removes_private_directory(
+     workspace, monkeypatch, mode, fake_clock
+@@ -35,6 +46,10 @@ def test_lookup_reaps_own_child_and_removes_private_directory(
+         + (
+             "signal.signal(signal.SIGTERM,signal.SIG_IGN)\n"
+             if mode == "forced_stop"
++            else "signal.signal(signal.SIGTERM,signal.SIG_DFL)\n"
++            if mode == "signal_exit"
++            else "signal.signal(signal.SIGTERM,lambda *args:sys.exit(7))\n"
++            if mode == "nonzero_exit"
+             else "signal.signal(signal.SIGTERM,lambda *args:sys.exit(0))\n"
+         )
+         + "Path(sys.argv[1]).touch()\nwhile True:time.sleep(.01)\n"
+@@ -88,6 +103,8 @@ def test_lookup_reaps_own_child_and_removes_private_directory(
+         yield SimpleNamespace(configured_provider=query, client_version="observed-release")
+ 
+     monkeypatch.setattr(import_config.launch, "_wait_ready", wait)
++    if mode == "unreaped":
++        monkeypatch.setattr(import_config.launch, "_stop", lambda child, timeout: False)
+     deadline = fake_clock.monotonic() + 1.5
+     try:
+         if mode == "thread_success":
+@@ -101,10 +118,29 @@ def test_lookup_reaps_own_child_and_removes_private_directory(
+                 "observed-release",
+             )
+         else:
+-            with pytest.raises(HistoryConflict):
++            with pytest.raises(HistoryConflict) as failure:
+                 import_config.provider(workspace.work, workspace.environment, deadline)
+-        assert len(spawned) == 1 and spawned[0].poll() is not None
+-        assert not directories[0].exists()
++            assert failure.value.code == "history_conflict" and failure.value.exit_code == 6
++            exits = {
++                "forced_stop": (False, True, -signal.SIGKILL),
++                "nonzero_exit": (True, True, 7),
++                "signal_exit": (True, True, -signal.SIGTERM),
++                "unreaped": (False, False, "unknown"),
++            }
++            if mode in exits:
++                stopped, reaped, code = exits[mode]
++                assert str(failure.value) == (
++                    "Codex import configuration shutdown is uncertain"
++                    f" (stop_result={stopped}, reaped={reaped}, returncode={code})"
++                )
++            else:
++                assert "configuration could not be verified" in str(failure.value)
++                assert "stop_result=" not in str(failure.value)
++        assert len(spawned) == 1
++        if mode == "unreaped":
++            assert spawned[0].poll() is None and directories[0].is_dir()
++        else:
++            assert spawned[0].poll() is not None and not directories[0].exists()
+         assert calls == [workspace.work] and checks
+         assert not (Path(workspace.environment["CODEX_HOME"]) / "sessions").exists()
+     finally:
+@@ -112,6 +148,8 @@ def test_lookup_reaps_own_child_and_removes_private_directory(
+             if child.poll() is None:
+                 child.kill()
+             child.wait()
++        if mode == "unreaped":
++            directories[0].rmdir()
+ 
+ 
+ def test_missing_executable_never_starts_backend(workspace, monkeypatch):

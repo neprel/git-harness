@@ -1,0 +1,10 @@
+{
+  "RESULTS.md": "3f296c61141417943c0e86794de6417de9b3f8771d655cf3b12dfc566563ca42",
+  "checks.json": "9fe3aab823785e475bf7ecdbb41893513db2352e7cc8eda5d6afbff61a90dacd",
+  "documentation.patch": "93365899f60754234b0981b875d4d9d997e7afbe24d15691fa151b2b43e73d9d",
+  "git-fixture-affected.log": "37a0c99e0564c8762f1e1620e4e83f663d8a12a0bd20c2a3d1f369f2f176d4e6",
+  "git-fixture-initial.log": "66d253a42a57d21ff30e422bc95228badfa623301e12d954142fca8d91e53810",
+  "git-fixture-second.log": "868afcb04935913eba6d77fb32f21158d7ffa844b9ff0cb8b0ab3da3e1f28de0",
+  "source.json": "646dc0e0e8a5eb63da282d75cfa18377b8d0204284390c09c0b0cde7b90ef004",
+  "source.patch": "6809b0f2c9aa1b4d6075e76be0844b28855244c0932e2614dfed2408973e876b"
+}

@@ -1,0 +1,105 @@
+diff --git a/works/tests/native/codex/capsule.py b/works/tests/native/codex/capsule.py
+index f6523764..9c728013 100644
+--- a/works/tests/native/codex/capsule.py
++++ b/works/tests/native/codex/capsule.py
+@@ -232,7 +232,8 @@ def exercise(request, monkeypatch, out, workspace_root):
+                         for event in ["SessionStart", "SessionEnd"]
+                     },
+                 }
+-                hook_path = Path(env["CODEX_HOME"]) / "hooks.json"
++                hook_path = workspace.work / ".codex/hooks.json"
++                hook_path.parent.mkdir(exist_ok=True)
+                 hook_path.write_text(json.dumps(hooks))
+                 before = config.read_bytes()
+                 config_args = [
+@@ -244,7 +245,7 @@ def exercise(request, monkeypatch, out, workspace_root):
+                     "--harness",
+                     "codex",
+                     "--config-dir",
+-                    env["HOME"],
++                    str(workspace.work),
+                 ]
+                 setup = subprocess.run(
+                     config_args,
+diff --git a/works/tests/unit/test_codex_native_gate.py b/works/tests/unit/test_codex_native_gate.py
+index 4dd468f0..bf8d6a3c 100644
+--- a/works/tests/unit/test_codex_native_gate.py
++++ b/works/tests/unit/test_codex_native_gate.py
+@@ -89,6 +89,77 @@ def test_mac_intel_confinement_failure_precedes_native_lookup(monkeypatch, tmp_p
+     assert "synthetic confinement failure" in report["error"]
+ 
+ 
++def test_custom_profile_capsule_configures_and_checks_same_project_hooks(workspace):
++    from git_harness.harnesses.base import ConfigureRequest
++    from git_harness.harnesses.codex.configuration import hook_edit
++    from git_harness.invocation import installed_invocation
++
++    custom = workspace.root / "custom-native-codex"
++    custom.mkdir()
++    env = {**workspace.environment, "CODEX_HOME": str(custom)}
++    config = custom / "config.toml"
++    config.write_text('model = "fixture-model"\n')
++    original = config.read_bytes()
++    requests = []
++
++    def configure(arguments, **options):
++        directory = Path(arguments[arguments.index("--config-dir") + 1])
++        request = ConfigureRequest(
++            options["cwd"], directory, options["env"], installed_invocation(module="git_harness")
++        )
++        requests.append(request)
++        assert request.config_directory == workspace.work
++        assert request.environment["CODEX_HOME"] == str(custom)
++        hook_edit(request).apply()
++        return SimpleNamespace(returncode=0, stdout="", stderr="")
++
++    source = ast.parse(Path(capsule.__file__).read_text())
++    function = next(
++        node
++        for node in source.body
++        if isinstance(node, ast.FunctionDef) and node.name == "exercise"
++    )
++    block = next(
++        node.body
++        for node in ast.walk(function)
++        if isinstance(node, ast.Try)
++        and any(
++            isinstance(item, ast.Assign)
++            and any(
++                isinstance(target, ast.Name) and target.id == "hooks" for target in item.targets
++            )
++            for item in node.body
++        )
++    )
++    start = next(
++        index
++        for index, node in enumerate(block)
++        if isinstance(node, ast.Assign)
++        and any(isinstance(target, ast.Name) and target.id == "hooks" for target in node.targets)
++    )
++    end = next(index for index in range(start, len(block)) if isinstance(block[index], ast.Try))
++    report = {}
++    scope = dict(
++        workspace=workspace,
++        env=env,
++        config=config,
++        json=json,
++        Path=Path,
++        sys=sys,
++        subprocess=SimpleNamespace(run=configure),
++        report=report,
++    )
++    exec(
++        compile(ast.Module(body=block[start:end], type_ignores=[]), str(capsule.__file__), "exec"),
++        scope,
++    )
++    assert len(requests) == 1
++    assert report["whole_configuration_preserved_by_Core_config"] is True
++    assert config.read_bytes() == original
++    assert not (custom / "hooks.json").exists()
++    assert not (Path(env["HOME"]) / ".codex/hooks.json").exists()
++
++
+ @pytest.mark.parametrize("mode", ["normal", "timeout", "wrong-birth"])
+ def test_darwin_failure_cleanup_signals_only_known_current_identity(tmp_path, mode):
+     source = ast.parse((capsule.SUPPORT / "controller.py").read_text())

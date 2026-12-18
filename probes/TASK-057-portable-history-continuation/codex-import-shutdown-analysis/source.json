@@ -1,0 +1,23 @@
+{
+  "scope": "READ ONLY; no code/Native/replay",
+  "source_receipt_sha256": "fa21f583a9d0d2a5cc2252b9477cddd5738121fb278dc625a01d11bcf856e4f9",
+  "all440_current_exact": true,
+  "inspected_sources": {
+    "works/src/git_harness/harnesses/codex/import_config.py": "a48749b5c331cec9184ffd0f52889b51c50126f000e6cc6669a31ddf57c9d698",
+    "works/src/git_harness/harnesses/codex/launch.py": "a64315a9181bd2be59d2a3f86c4d3fa2c1c967f5a1f5ad62205970b325c86fae",
+    "works/src/git_harness/harnesses/codex/storage.py": "f035539ad5cfa19aaaa701d7524aeca8900a673e69be9d66e415cc46522fe50d",
+    "works/src/git_harness/harnesses/codex/api.py": "23b6d778b4f88c5a8df49745970acae0dbc336153b51a9fc5890abb589e0395c",
+    "works/src/git_harness/diagnostics.py": "0ed56101ec0fa4ff39d8e2f8cd018fc8e776932976ac905a2033c6e0abdd1de9",
+    "works/tests/unit/test_codex_import_config.py": "173cd406d7b5a13cc7c4fac78844330c04644a7c5ea47258ec5092fc37ac4d3b"
+  },
+  "observed_shutdown_postcondition": "not clean OR child.returncode !=0",
+  "actual_clean_returncode_unknown": true,
+  "child_stderr_existing": "DEVNULL",
+  "Native_root_cause": "UNKNOWN",
+  "upstream_tag": "rust-v0.178.0",
+  "upstream_commit_ref_api": "inaccessible; no commit SHA claimed",
+  "proposed_scope": [
+    "works/src/git_harness/harnesses/codex/import_config.py",
+    "works/tests/unit/test_codex_import_config.py"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "inventory_sha256": "474d707815df9bc1cff7df9ac741aa8bae60c42ec466bdeaade26ffdc6930f23",
+  "candidate_paths": 269,
+  "present_hashes_verified": 252,
+  "absent_paths": 17,
+  "prohibited_paths": [],
+  "nonUTF8_binaryNUL": [],
+  "high_confidence_credential_pattern_hits": [],
+  "markdown_links_checked": 334,
+  "unresolved_links": [],
+  "uncommitted_referenced_paths_omitted": [],
+  "inventory_missing_historical_links": [
+    {
+      "from": "probes/TASK-026/checkpoint-uniform-handoff.md",
+      "target": "../../specs/changes/CHANGE-010-antigravity-cli/FEATURE-012.md"
+    },
+    {
+      "from": "tasks/close/developer/TASK-011.md",
+      "target": "../../../../specs/archive/CHANGE-008-codex-owned-native-server/CHANGE.md"
+    }
+  ],
+  "candidate_paths_modified_by_reviewer": false
+}

@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 220 items
+
+tests/unit/test_cycle_controller.py .................................... [ 16%]
+............................                                             [ 29%]
+tests/unit/test_cycle_protocol.py ...................................... [ 46%]
+......................                                                   [ 56%]
+tests/unit/test_cycle_pi_probe_pump.py ...........                       [ 61%]
+tests/unit/test_cycle_macos.py ..............                            [ 67%]
+tests/unit/test_cycle_claude_observation.py ...................          [ 76%]
+tests/unit/test_native_incomplete_report.py ............................ [ 89%]
+........................                                                 [100%]
+
+============================= 220 passed in 2.07s ==============================

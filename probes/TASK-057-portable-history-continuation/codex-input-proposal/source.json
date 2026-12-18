@@ -1,0 +1,14 @@
+{
+  "source440_receipt_sha256": "b20995378b78108b8777f673243cd7a118a69549264db9732257b1979eda162d",
+  "source440_current_exact": true,
+  "read_only_inspected_files": {
+    "works/tests/native/cycle_controller.py": "0a9c79448b3c81a453f88c37d9711efd62f089a10ee88763e85e0fffd111c4e1",
+    "works/tests/native/cycle_protocol.py": "8feacee24c7b02cce822e35ce1cb76f0996bc38d0b544072fe9b8edb8c690e90",
+    "works/tests/native/claude/channel_controller.py": "8c8357dd7f431befb9e60baa5d7e321533a11a38ee525ace37698a713ae6cc27",
+    "works/tests/unit/test_cycle_controller.py": "cadf2f310af3d99b74d0398adfba2624c0cf4041dc0f9acf373245dc916568fd",
+    "works/tests/native/test_cross_harness_cycle.py": "dcdeac0e1d1c7f915c3d4e1889960ec027a40a530c1221d837e63fa1128663c8"
+  },
+  "Native_attempts_or_builds": 0,
+  "source_edits": 0,
+  "proposal_limit": "actualCodexframeunavailable; existingcapturefirst, no guessedcomposerpredicate"
+}

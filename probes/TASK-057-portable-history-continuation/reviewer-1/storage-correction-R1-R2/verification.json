@@ -1,0 +1,24 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "PASS bounded storage increment; R1/R2 CLOSED",
+  "source_receipt_sha256": "717afe768bf612465c9f5578c1b534a2768207dedde55307b0a55eff70be1f0e",
+  "packet_index_sha256": "4a957d119738cd8577a43c415abbb59bfdc6e2851754f4ead6becb74de76f4b1",
+  "scoped_source_hashes": {
+    "works/src/git_harness/history.py": "4d29da716fe4079a3cde5b6fed97ac0d1bc06d87437635ae675a0a8c85ba1cda",
+    "works/tests/unit/test_history_store.py": "426cb908bbe67c55ad08e02779455b8561cf9798aaaf814c70313c28086d2290",
+    "works/tests/integration/test_history_recovery.py": "d6a4e16773d33fa159aca96e5e172395834c61dc100920a04186c1d75dfd4683"
+  },
+  "exact_patch_verified": true,
+  "unchanged_original_control_sha256": "c60f833b0f2e04082f9b1cc7f93c100e8272002e330241976a90cbcaf0a30fcb",
+  "all_previous_reviewer_files_preserved": true,
+  "independent_affected_plus_original_control_counts": {
+    "tests": 91,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "mapping_pair_LICENSE_preserved": true,
+  "unreviewed_receiving_orchestration_excluded": true,
+  "Native_network_CI_product_edits": 0,
+  "task_stays_WORK": true
+}

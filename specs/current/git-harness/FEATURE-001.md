@@ -38,7 +38,7 @@ Watcher and timer also accept `--name NAME` (optional), `--background/-b` (off),
 
 ## R3 - Results
 
-Exit 0: operation succeeded, no change necessary, or identical trigger already running. Exit 1: other failure. Exit 2: invalid arguments/configuration. Exit 3: confirmed unavailable. Exit 4: unsupported capability. Exit 5: timeout or uncertain delivery (do not retry blindly). Exit 6: conflict. A `check` returns 3 for confirmed offline, 5 for unknown availability, and 0 for confirmed reachable. JSON results use stable named fields; errors include a short code and message on stderr. `run` returns the harness exit status if launched. A successful background command means the worker acquired its lock and published its record. Acceptance by a transport is not proof of inference or task completion.
+Exit 0: operation succeeded, no change necessary, or identical trigger already running. Exit 1: other failure. Exit 2: invalid arguments/configuration. Exit 3: confirmed unavailable. Exit 4: unsupported capability. Exit 5: timeout or uncertain delivery (do not retry blindly). Exit 6: conflict. A `check` returns 3 for confirmed offline, 5 for unknown availability, and 0 for confirmed reachable. JSON results use stable named fields; errors include a short code and message on stderr. `run` returns the harness exit status if launched. A successful background command means the worker acquired its lock and published its record. Nonfatal Git Harness warnings MUST NOT be printed in normal human command output or diagnostic stderr. Retain existing diagnostic logging where available and existing structured JSON warning/result fields. Actual command errors and exit statuses remain visible. Read-only commands MUST NOT create or update files merely to log a warning. Existing verbose diagnostics may remain; add no new option or logging service. Native TUI output is not filtered. Acceptance by a transport is not proof of inference or task completion.
 
 ## R4 - Distribution checks
 
@@ -132,7 +132,7 @@ Reject empty or invalid values. Explicit file targets bypass the directory and f
 | History rotation timezone | UTC |
 | History retention | Unlimited; no automatic deletion |
 | History compression | None |
-| History synchronization | Disabled until explicit sync or explicit integration opt-in |
+| History synchronization | Enabled automatically by normal managed run; explicit sync also enables it |
 | Transport priority | Native, then verified safe tmux fallback |
 | Agent identifier | unique-namer animal category, four alphanumeric suffix characters |
 

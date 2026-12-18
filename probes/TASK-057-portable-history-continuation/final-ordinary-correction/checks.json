@@ -1,0 +1,9 @@
+{
+  "initial_affected": "2FAIL168PASS3.33s",
+  "final_affected": "170PASS3.26s",
+  "formatting_only_after_final_tests": true,
+  "ruff_check": "PASS",
+  "ruff_format_check": "PASS after formatting fix",
+  "git_diff_check": "PASS",
+  "full_suite_retry": "NOT RUN; awaiting independent review"
+}

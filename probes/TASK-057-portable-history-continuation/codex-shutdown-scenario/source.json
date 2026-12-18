@@ -1,0 +1,17 @@
+{
+  "source_receipt_sha256": "2292013132bd3b1e5ad6930468ddb7fee9947f95e38518a1c732718e08e6fafd",
+  "current440_exact": true,
+  "recommended_existing_node": "tests/native/test_codex.py::test_owned_core_composition",
+  "inspected_files": {
+    "works/tests/native/test_codex.py": "c306aead877f8fefe14047a7a6ab7321caf8765381d555e99536da45898e0f0c",
+    "works/tests/native/codex/capsule.py": "9d6ef0085cf4f1b1a573f58fca7c673d16148762322934ac15e2dda973dac4d4",
+    "works/tests/native/codex/controller.py": "34c7251e04227de1dc197dd94d2c059ad5738c300bbf3f31ca68249425ecc836",
+    "works/tests/native/test_cross_harness_cycle.py": "dcdeac0e1d1c7f915c3d4e1889960ec027a40a530c1221d837e63fa1128663c8",
+    "works/tests/native/cycle_profiles.py": "bfa2f9a7d59ee87caa07fe3857e26716ec09902b002463f64dd27a68ab3c4370",
+    "works/tests/native/cycle_controller.py": "ddb802424052149f5957d75d12dca0600e933f52d5271a5a8e1a116327cc1400",
+    "works/tests/native/Dockerfile.foundation": "a8aebbe9659735323d76d07204c05a4f80cc58963086c0d34b59fcbc404d0fe4"
+  },
+  "builds_or_Native_or_fullsuite": 0,
+  "old_runtime_cdd": "historical, not new qualification",
+  "limits": "initializedCodexprofile vsoriginalfreshreceivingprofile; no automaticfallback/retry"
+}

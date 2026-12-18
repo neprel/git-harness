@@ -1,0 +1,9 @@
+{
+  "fouraffectedhomes": "258PASS3.32s",
+  "scopedimporthome": "9PASS including normal/thread/RPC/stall/forced/nonzero/signal/unreaped/missing",
+  "ruff_check": "PASS",
+  "ruff_format_check": "PASS",
+  "diff_check": "PASS",
+  "Native_build_or_test": "NOT RUN",
+  "new_runtime_full_or_installed_qualification": "PENDING managersequencing"
+}

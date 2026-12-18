@@ -33,6 +33,13 @@ Declare supported capabilities; tested-version observations are informative evid
 NativeSession may carry optional opaque history_context. The owning adapter
 validates its native origin and captured read context; common code preserves it
 without parsing native data. It is a history locator, not current-owner authority.
+The persistence boundary follows FEATURE-005 R4: preserve this opaque native
+context in machine-local bindings, not in portable history metadata. A portable
+snapshot without a receiving local binding is input for a new local materialization;
+it is not a request to read or resume the remote native source. Core passes the
+current receiving target/profile to the owning writer and leaves native origin
+validation and native formats inside the adapter. Exact known local bindings and
+uncertain import receipts retain their existing validation and recovery rules.
 ReadHistoryRequest.dry_run defaults to false and conveys strict preview intent.
 Propagate public sync/run preview intent through reads and recovery. Actual run's
 internal canonical verification may explicitly permit scoped native reading while
@@ -302,9 +309,13 @@ complete remembered native schema. An additional unknown field or a missing
 nonessential field MUST NOT fail the operation. Ignore an unused extra field;
 use an existing suitable default or an already verified equivalent value for
 missing optional data when available, otherwise omit that optional observation.
-Do not invent a value. Continue the available behavior and emit a warning through
-existing console/log output identifying the harness, operation and affected field
-without dumping field values, message content or credentials. Diagnostic native
+Do not invent a value. Continue the available behavior and retain a warning through
+existing diagnostic logging where available, identifying the harness, operation and
+affected field without dumping field values, message content or credentials.
+Do not print nonfatal warnings in normal command output. Preserve existing structured
+JSON warning fields and optional verbose diagnostics. For read-only commands and
+previews, suppress normal warning output without creating or modifying a log.
+Do not add a logging service, global log, new CLI option or environment variable. Diagnostic native
 release metadata is one example of nonessential data.
 
 For an interactive `run` (including resume), Git Harness MUST append its Python
@@ -326,8 +337,10 @@ stdin/stdout, TUI I/O, process ownership and lifecycle unchanged. This retains
 native diagnostic output under the native logging settings; Git Harness does
 not sanitize that stream or publish it. Direct native file-descriptor writes
 follow native I/O behavior and are not covered by the Python deferred-write-loss
-detection below. `run --print` and other ordinary CLI commands keep their
-existing stderr behavior. The file does not become canonical conversation history.
+detection below. Nonfatal Git Harness warnings from `run --print` and other
+ordinary CLI commands follow the quiet-warning policy above; actual command
+errors remain visible on stderr. Read-only behavior is unchanged. Native TUI
+output is not filtered. The file does not become canonical conversation history.
 
 Open the diagnostic file before preparation and before the helper starts its
 native child. If it cannot be opened, report a clear command-scoped error naming

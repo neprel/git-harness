@@ -7,8 +7,10 @@ is not an application-release or CPU allowlist. Native test environments and
 actual verification evidence are described in [testing](testing.md).
 
 Native formats may add fields or omit optional observations. Git Harness keeps
-usable results and writes warnings to stderr identifying the harness, operation
-and field, without printing its value. JSON output remains on stdout. Missing
+usable results and retains nonfatal warnings in existing structured fields and
+available diagnostics, without ordinary warning lines or creating logs for
+read-only commands. Warning details identify the harness, operation and field
+without printing its value. JSON output remains on stdout. Missing
 timestamps or diagnostic release information do not invent replacement values.
 If required recipient, owner or conversation data cannot be verified, only the
 requested command fails with an error. The native session and unrelated workers

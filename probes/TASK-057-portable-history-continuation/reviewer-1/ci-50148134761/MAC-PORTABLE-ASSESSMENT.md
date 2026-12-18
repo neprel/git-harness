@@ -1,0 +1,5 @@
+# Current macOS Portable report review
+
+Reviewer/1: bounded PASS for all three completed macOS Portable jobs at commit 7f04057b65bc7162ecaa55a976bcd476487cfcd8 / source d626. Independently downloaded the three original GitHub artifact ZIPs, matched recorded SHA256 and sizes, checked CRC, and retained exact portable.json bytes. Each Python 3.11/3.12/3.13 report records 5996 tests and zero failures/errors/skips. Branch coverage is respectively 85.77483892845032%, 85.77483892845032%, and 85.79179382841642%, exceeding the unchanged 85% gate. See mac-portable-verification.json, artifacts-resume.json and jobs-resume.json.
+
+Together with the previously reviewed Linux reports, 11 original ZIPs / 16 JSON reports are preserved. Twelve jobs have succeeded. The sole remaining macOS Native job is in prerequisite preparation; these Portable reports do not establish Native acceptance, a full-green run or repeat-success CI. Sole existing watch session92946 remains active. No duplicate watch, cancellation, retry, build, installation, Native invocation or product/Git mutation.

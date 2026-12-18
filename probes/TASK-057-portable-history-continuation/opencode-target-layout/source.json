@@ -1,0 +1,29 @@
+{
+  "scope": "read-only topology assessment/proposal; no source edit or new execution",
+  "source440_receipt_sha256": "646dc0e0e8a5eb63da282d75cfa18377b8d0204284390c09c0b0cde7b90ef004",
+  "all440_current_exact": true,
+  "inspected_files": {
+    "works/src/git_harness/history.py": "c298015c2804c901aa27c0cd0e7e1aa8c42bc73a76da326e7e406b20996e304c",
+    "works/src/git_harness/launch.py": "1a39df96143a4ffbca3d64a795da012dcc18c14f0f79ba610069f3a33c33a4cd",
+    "works/src/git_harness/harnesses/opencode/launch.py": "4f409825bba6a4a9a2b31469be1c4670ac4d00549ab602a668d7e1c010cd2119",
+    "works/tests/native/opencode/cases_controller.py": "63138dc1afe2fc4b96231633119f35e5e747888f233ce9d022c9f877bbce1035",
+    "works/tests/unit/test_opencode_readiness_fixture.py": "743be714896731d8153bea887274b2192caee42024a94b3f279df090fb7f4e6a",
+    "specs/current/git-harness/FEATURE-002.md": "0c218c25642e34d71d1e27dfcc991e337f4c71eb82ec593a23488326a53957da",
+    "specs/current/git-harness/FEATURE-003.md": "2d3019315e94f63e3a5d8c419bb9d6d64d16c6bdd53ce424ca475ea3ddaad9a9",
+    "specs/changes/CHANGE-015-portable-history/git-harness/FEATURE-005.md": "17181912058ea84ea179dc14854418b311cf46d4f70f9429c767139b90388707"
+  },
+  "retained_private_fact_checks": {
+    "different_descriptor_runtime_roots": true,
+    "same_HistoryStore_root_for_one_two_same_parent": true,
+    "only_one_history_index_in_retained_workroot": true,
+    "same_saved_OpenCode_SID": true,
+    "second_native_argv_explicit_session": true
+  },
+  "Native_attempts_since_original_diagnostic": 0,
+  "official_sources": [
+    "https://opencode.ai/docs/cli/",
+    "https://opencode.ai/docs/cli/commands/",
+    "https://opencode.ai/docs/cli/tui/"
+  ],
+  "supersedes_design_only": "opencode-startup-diagnostic/CORRECTION-PROPOSAL.md; original observed evidence immutable"
+}

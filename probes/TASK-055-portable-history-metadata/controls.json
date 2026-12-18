@@ -1,0 +1,520 @@
+{
+  "scope": "synthetic temporary repos/contexts; no owner or Native data read",
+  "ignore_cases": [
+    {
+      "case": "default",
+      "patterns": [
+        "# git-harness:begin",
+        "**/.git-harness-config-*",
+        "/watchers/*.pid",
+        "/timers/*.pid",
+        "/.agent.json.*",
+        "/.harness/watchers/*.pid",
+        "/.harness/timers/*.pid",
+        "/.harness/.agent.json.*",
+        "# git-harness:end"
+      ],
+      "checks": [
+        {
+          "path": ".harness/agent.json",
+          "purpose": "persistent descriptor",
+          "ignored": false
+        },
+        {
+          "path": ".harness/history/index.json",
+          "purpose": "persistent index",
+          "ignored": false
+        },
+        {
+          "path": ".harness/history/2026-12-17.001.jsonl",
+          "purpose": "persistent JSONL",
+          "ignored": false
+        },
+        {
+          "path": ".harness/.agent.json.runtime/owners.json",
+          "purpose": "local owner proof",
+          "ignored": true
+        },
+        {
+          "path": ".harness/.agent.json.runtime/mutation.lock",
+          "purpose": "local lock",
+          "ignored": true
+        },
+        {
+          "path": ".harness/history/.index.json.runtime/import.json",
+          "purpose": "local pending import",
+          "ignored": true
+        },
+        {
+          "path": ".harness/watchers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "worker PID",
+          "ignored": true
+        },
+        {
+          "path": ".harness/timers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "timer PID",
+          "ignored": true
+        },
+        {
+          "path": "nested/.git-harness-config-TEMP",
+          "purpose": "atomic config temporary",
+          "ignored": true
+        }
+      ]
+    },
+    {
+      "case": "custom",
+      "patterns": [
+        "# git-harness:begin",
+        "**/.git-harness-config-*",
+        "/watchers/*.pid",
+        "/timers/*.pid",
+        "/.cycle.json.*",
+        "/.sessions/watchers/*.pid",
+        "/.sessions/timers/*.pid",
+        "/.sessions/.cycle.json.*",
+        "# git-harness:end"
+      ],
+      "checks": [
+        {
+          "path": ".sessions/cycle.json",
+          "purpose": "persistent descriptor",
+          "ignored": false
+        },
+        {
+          "path": ".sessions/history/index.json",
+          "purpose": "persistent index",
+          "ignored": false
+        },
+        {
+          "path": ".sessions/history/2026-12-17.001.jsonl",
+          "purpose": "persistent JSONL",
+          "ignored": false
+        },
+        {
+          "path": ".sessions/.cycle.json.runtime/owners.json",
+          "purpose": "local owner proof",
+          "ignored": true
+        },
+        {
+          "path": ".sessions/.cycle.json.runtime/mutation.lock",
+          "purpose": "local lock",
+          "ignored": true
+        },
+        {
+          "path": ".sessions/history/.index.json.runtime/import.json",
+          "purpose": "local pending import",
+          "ignored": true
+        },
+        {
+          "path": ".sessions/watchers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "worker PID",
+          "ignored": true
+        },
+        {
+          "path": ".sessions/timers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "timer PID",
+          "ignored": true
+        },
+        {
+          "path": "nested/.git-harness-config-TEMP",
+          "purpose": "atomic config temporary",
+          "ignored": true
+        }
+      ]
+    },
+    {
+      "case": "literal-names",
+      "patterns": [
+        "# git-harness:begin",
+        "**/.git-harness-config-*",
+        "/watchers/*.pid",
+        "/timers/*.pid",
+        "/.worker\\ \\[1\\].json.*",
+        "/sessions\\ box/watchers/*.pid",
+        "/sessions\\ box/timers/*.pid",
+        "/sessions\\ box/.worker\\ \\[1\\].json.*",
+        "# git-harness:end"
+      ],
+      "checks": [
+        {
+          "path": "sessions box/worker [1].json",
+          "purpose": "persistent descriptor",
+          "ignored": false
+        },
+        {
+          "path": "sessions box/history/index.json",
+          "purpose": "persistent index",
+          "ignored": false
+        },
+        {
+          "path": "sessions box/history/2026-12-17.001.jsonl",
+          "purpose": "persistent JSONL",
+          "ignored": false
+        },
+        {
+          "path": "sessions box/.worker [1].json.runtime/owners.json",
+          "purpose": "local owner proof",
+          "ignored": true
+        },
+        {
+          "path": "sessions box/.worker [1].json.runtime/mutation.lock",
+          "purpose": "local lock",
+          "ignored": true
+        },
+        {
+          "path": "sessions box/history/.index.json.runtime/import.json",
+          "purpose": "local pending import",
+          "ignored": true
+        },
+        {
+          "path": "sessions box/watchers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "worker PID",
+          "ignored": true
+        },
+        {
+          "path": "sessions box/timers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "timer PID",
+          "ignored": true
+        },
+        {
+          "path": "nested/.git-harness-config-TEMP",
+          "purpose": "atomic config temporary",
+          "ignored": true
+        }
+      ]
+    },
+    {
+      "case": "temporary-collision",
+      "patterns": [
+        "# git-harness:begin",
+        "**/.git-harness-config-_*",
+        "/watchers/*.pid",
+        "/timers/*.pid",
+        "/..git-harness-config-public.json.*",
+        "/.git-harness-config-records/watchers/*.pid",
+        "/.git-harness-config-records/timers/*.pid",
+        "/.git-harness-config-records/..git-harness-config-public.json.*",
+        "# git-harness:end"
+      ],
+      "checks": [
+        {
+          "path": ".git-harness-config-records/.git-harness-config-public.json",
+          "purpose": "persistent descriptor",
+          "ignored": false
+        },
+        {
+          "path": ".git-harness-config-records/history/index.json",
+          "purpose": "persistent index",
+          "ignored": false
+        },
+        {
+          "path": ".git-harness-config-records/history/2026-12-17.001.jsonl",
+          "purpose": "persistent JSONL",
+          "ignored": false
+        },
+        {
+          "path": ".git-harness-config-records/..git-harness-config-public.json.runtime/owners.json",
+          "purpose": "local owner proof",
+          "ignored": true
+        },
+        {
+          "path": ".git-harness-config-records/..git-harness-config-public.json.runtime/mutation.lock",
+          "purpose": "local lock",
+          "ignored": true
+        },
+        {
+          "path": ".git-harness-config-records/history/.index.json.runtime/import.json",
+          "purpose": "local pending import",
+          "ignored": true
+        },
+        {
+          "path": ".git-harness-config-records/watchers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "worker PID",
+          "ignored": true
+        },
+        {
+          "path": ".git-harness-config-records/timers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "timer PID",
+          "ignored": true
+        },
+        {
+          "path": "nested/.git-harness-config-_TEMP",
+          "purpose": "atomic config temporary",
+          "ignored": true
+        }
+      ]
+    },
+    {
+      "case": "public-pid-collision",
+      "patterns": [
+        "# git-harness:begin",
+        "**/.git-harness-config-*",
+        "/watchers/[123456789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0[023456789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/01[013456789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/012[012456789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123[012356789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/01234[012346789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/012345[012345789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456[012345689abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/01234567[012345679abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/012345678[012345678abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789[0123456789bcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789a[0123456789acdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789ab[0123456789abdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abc[0123456789abcef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcd[0123456789abcdf][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcde[0123456789abcde][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef[123456789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef0[023456789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef01[013456789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef012[012456789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef0123[012356789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef01234[012346789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef012345[012345789abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef0123456[012345689abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef01234567[012345679abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef012345678[012345678abcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef0123456789[0123456789bcdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef0123456789a[0123456789acdef][0-9a-f][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef0123456789ab[0123456789abdef][0-9a-f][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef0123456789abc[0123456789abcef][0-9a-f][0-9a-f].pid",
+        "/watchers/0123456789abcdef0123456789abcd[0123456789abcdf][0-9a-f].pid",
+        "/watchers/0123456789abcdef0123456789abcde[0123456789abcde].pid",
+        "/timers/*.pid",
+        "/.0123456789abcdef0123456789abcdef.pid.*",
+        "/watchers/watchers/*.pid",
+        "/watchers/timers/*.pid",
+        "/watchers/.0123456789abcdef0123456789abcdef.pid.*",
+        "# git-harness:end"
+      ],
+      "checks": [
+        {
+          "path": "watchers/0123456789abcdef0123456789abcdef.pid",
+          "purpose": "persistent descriptor",
+          "ignored": false
+        },
+        {
+          "path": "watchers/history/index.json",
+          "purpose": "persistent index",
+          "ignored": false
+        },
+        {
+          "path": "watchers/history/2026-12-17.001.jsonl",
+          "purpose": "persistent JSONL",
+          "ignored": false
+        },
+        {
+          "path": "watchers/.0123456789abcdef0123456789abcdef.pid.runtime/owners.json",
+          "purpose": "local owner proof",
+          "ignored": true
+        },
+        {
+          "path": "watchers/.0123456789abcdef0123456789abcdef.pid.runtime/mutation.lock",
+          "purpose": "local lock",
+          "ignored": true
+        },
+        {
+          "path": "watchers/history/.index.json.runtime/import.json",
+          "purpose": "local pending import",
+          "ignored": true
+        },
+        {
+          "path": "watchers/watchers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "worker PID",
+          "ignored": true
+        },
+        {
+          "path": "watchers/timers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "timer PID",
+          "ignored": true
+        },
+        {
+          "path": "nested/.git-harness-config-TEMP",
+          "purpose": "atomic config temporary",
+          "ignored": true
+        }
+      ]
+    },
+    {
+      "case": "runtime-name-collision",
+      "patterns": [
+        "# git-harness:begin",
+        "**/.git-harness-config-*",
+        "/watchers/*.pid",
+        "/timers/*.pid",
+        "/.agent.json.runtime/watchers/*.pid",
+        "/.agent.json.runtime/timers/*.pid",
+        "/.agent.json.runtime/.agent.json.*",
+        "# git-harness:end"
+      ],
+      "checks": [
+        {
+          "path": ".agent.json.runtime/agent.json",
+          "purpose": "persistent descriptor",
+          "ignored": false
+        },
+        {
+          "path": ".agent.json.runtime/history/index.json",
+          "purpose": "persistent index",
+          "ignored": false
+        },
+        {
+          "path": ".agent.json.runtime/history/2026-12-17.001.jsonl",
+          "purpose": "persistent JSONL",
+          "ignored": false
+        },
+        {
+          "path": ".agent.json.runtime/.agent.json.runtime/owners.json",
+          "purpose": "local owner proof",
+          "ignored": true
+        },
+        {
+          "path": ".agent.json.runtime/.agent.json.runtime/mutation.lock",
+          "purpose": "local lock",
+          "ignored": true
+        },
+        {
+          "path": ".agent.json.runtime/history/.index.json.runtime/import.json",
+          "purpose": "local pending import",
+          "ignored": true
+        },
+        {
+          "path": ".agent.json.runtime/watchers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "worker PID",
+          "ignored": true
+        },
+        {
+          "path": ".agent.json.runtime/timers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "timer PID",
+          "ignored": true
+        },
+        {
+          "path": "nested/.git-harness-config-TEMP",
+          "purpose": "atomic config temporary",
+          "ignored": true
+        }
+      ]
+    },
+    {
+      "case": "explicit-file",
+      "patterns": [
+        "# git-harness:begin",
+        "**/.git-harness-config-*",
+        "/watchers/*.pid",
+        "/timers/*.pid",
+        "/.cycle.json.*",
+        "/.sessions/watchers/*.pid",
+        "/.sessions/timers/*.pid",
+        "/.sessions/.cycle.json.*",
+        "# git-harness:end"
+      ],
+      "checks": [
+        {
+          "path": "explicit/chosen.json",
+          "purpose": "persistent descriptor",
+          "ignored": false
+        },
+        {
+          "path": "explicit/history/index.json",
+          "purpose": "persistent index",
+          "ignored": false
+        },
+        {
+          "path": "explicit/history/2026-12-17.001.jsonl",
+          "purpose": "persistent JSONL",
+          "ignored": false
+        },
+        {
+          "path": "explicit/.chosen.json.runtime/owners.json",
+          "purpose": "local owner proof",
+          "ignored": true
+        },
+        {
+          "path": "explicit/.chosen.json.runtime/mutation.lock",
+          "purpose": "local lock",
+          "ignored": true
+        },
+        {
+          "path": "explicit/history/.index.json.runtime/import.json",
+          "purpose": "local pending import",
+          "ignored": true
+        },
+        {
+          "path": "explicit/watchers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "worker PID",
+          "ignored": true
+        },
+        {
+          "path": "explicit/timers/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pid",
+          "purpose": "timer PID",
+          "ignored": true
+        },
+        {
+          "path": "nested/.git-harness-config-TEMP",
+          "purpose": "atomic config temporary",
+          "ignored": true
+        }
+      ]
+    }
+  ],
+  "five_adapter_contexts": [
+    {
+      "harness": "codex",
+      "absolute_context_fields": [
+        "home",
+        "launch_directory"
+      ],
+      "valid_current_format_readable": true,
+      "relative_substitution_rejected": true,
+      "changed_current_cwd": "rejects mismatched current cwd"
+    },
+    {
+      "harness": "claude",
+      "absolute_context_fields": [
+        "home",
+        "launch_directory"
+      ],
+      "valid_current_format_readable": true,
+      "relative_substitution_rejected": true,
+      "changed_current_cwd": "rejects mismatched current cwd"
+    },
+    {
+      "harness": "pi",
+      "absolute_context_fields": [
+        "agent_directory",
+        "launch_directory",
+        "session_directory",
+        "session_file"
+      ],
+      "valid_current_format_readable": true,
+      "relative_substitution_rejected": true,
+      "changed_current_cwd": "rejects mismatched current cwd"
+    },
+    {
+      "harness": "opencode",
+      "absolute_context_fields": [
+        "launch_directory",
+        "origin.database",
+        "origin.service_file"
+      ],
+      "valid_current_format_readable": true,
+      "relative_substitution_rejected": true,
+      "changed_current_cwd": "retains old captured origin; does not rebase"
+    },
+    {
+      "harness": "antigravity",
+      "absolute_context_fields": [
+        "home",
+        "launch_directory"
+      ],
+      "valid_current_format_readable": true,
+      "relative_substitution_rejected": true,
+      "changed_current_cwd": "retains old captured origin; does not rebase"
+    }
+  ],
+  "existing_context_not_erased_by_none": true,
+  "different_known_context_refused": true,
+  "temporary_repositories_removed": true
+}

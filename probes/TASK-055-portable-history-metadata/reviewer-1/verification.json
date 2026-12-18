@@ -1,0 +1,30 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "RETURN R1 DISCOVERY SCOPE CLARIFICATION",
+  "source": "bb25f110fb047c02ea9687bfb56afdcdfe5458b2",
+  "canonical440": "a8b1803affcdbd28b784d27bd9d213304bc6fb9a0a8dbefdbf152acfe57ee31a",
+  "original_six_hashes_preserved": {
+    "FINDINGS.md": "0f321d1af451070b7889f8d3e452f99c45dac3c33032486a2da64c6c1e7ac8b2",
+    "INITIAL-FINDINGS.md": "f484a5872d0f775d8cb582cf40e88f2b8eacbdf1fd4e1b326f5ffdb76182d727",
+    "commands.json": "fd1e51df17fddd14f546e70a3e418bfa6fe52c6618880d719f29b45e5ba8afaa",
+    "controls.json": "d07915135c78ea73d71656016a782f98df5a1c1538045716386980a2451f796b",
+    "controls.py": "0f8d2e6d19b9c565ec359278ac3e903b56cce7afb1bbaee2fd73cc843fe6ff4c",
+    "source-preservation.json": "68369fde967bdbedd7bed51b852558a67ffdbf18f85ee3068a2109f6f52e0c55"
+  },
+  "independent_controls_equal_original": true,
+  "git_ignore_layouts": 7,
+  "actual_git_ignore_checks": 63,
+  "valid_adapter_contexts": 5,
+  "relative_substitution_refusals": 5,
+  "absolute_field_positions": 13,
+  "known_context_preservation_and_conflict": true,
+  "all440_disk_unchanged": true,
+  "LICENSE_preserved": true,
+  "index_empty": true,
+  "Native_owner_reads_product_edits": 0,
+  "sole_CI_watch_retained": 27623,
+  "limits": [
+    "Discovery only; no approved format/migration/remote-stop requirement",
+    "Independent immutable snapshot versus live shared multi-host storage must be distinguished; local legacy guards unchanged"
+  ]
+}
