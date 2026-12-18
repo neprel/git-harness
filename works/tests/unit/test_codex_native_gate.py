@@ -584,3 +584,93 @@ def test_ordinary_public_observation_cannot_turn_unknown_or_failed_order_into_pa
         value = function(controller)
         assert value["gate"] and value["timing_threshold"] is None
         assert len(value["progress"]) == 3 and len(json.dumps(value).encode()) <= 2048
+
+
+@pytest.mark.parametrize("state", ["current", "absent", "stale-parent", "child-exited"])
+def test_native_view_reads_current_core_launch_record_and_refuses_actual_child_exit(
+    workspace, processes, state
+):
+    from git_harness import local_state
+    from git_harness.session import Target, local_boot, mutation_lock, process_alive
+
+    source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    function = next(
+        node
+        for node in source.body
+        if isinstance(node, ast.FunctionDef) and node.name == "captured_launch"
+    )
+    scope = dict(
+        launch_record=local_state.launch_record,
+        asdict=asdict,
+        ProcessIdentity=ProcessIdentity,
+        process_alive=process_alive,
+        psutil=psutil,
+    )
+    exec(
+        compile(ast.Module(body=[function], type_ignores=[]), "<actual captured_launch>", "exec"),
+        scope,
+    )
+    target = Target(workspace.work / "selected.json", workspace.work)
+    parent = psutil.Process()
+    core = ProcessIdentity(parent.pid, parent.create_time())
+    child = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+    actual = psutil.Process(child.pid)
+    identity = ProcessIdentity(actual.pid, actual.create_time())
+    proof = dict(
+        version=1,
+        boot=local_boot(),
+        parent=asdict(core),
+        child=asdict(identity),
+        harness="codex",
+        session_id=None,
+        receipt=None,
+    )
+    if state == "stale-parent":
+        proof["parent"] = asdict(identity)
+    if state != "absent":
+        with mutation_lock(target, 1):
+            local_state.write_launch(target, proof)
+    assert not (target.runtime_directory / "launch.json").exists()
+    if state == "child-exited":
+        child.terminate()
+        child.wait(timeout=2)
+        with pytest.raises(AssertionError, match="actual owned helper exited"):
+            scope["captured_launch"](target, core)
+    else:
+        value = scope["captured_launch"](target, core)
+        assert value == (proof if state == "current" else None)
+
+
+def test_native_worker_diagnostic_reads_current_single_pid_record(workspace):
+    from uuid import uuid4
+
+    from git_harness.processes import WorkerRecord, _worker_state
+    from git_harness.session import Target
+
+    source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    function = next(
+        node
+        for node in source.body
+        if isinstance(node, ast.FunctionDef) and node.name == "captured_worker_state"
+    )
+    scope = dict(WorkerRecord=WorkerRecord, _worker_state=_worker_state)
+    exec(
+        compile(ast.Module(body=[function], type_ignores=[]), "<actual worker diagnostic>", "exec"),
+        scope,
+    )
+    target = Target(workspace.work / "selected.json", workspace.work)
+    process = psutil.Process()
+    value = dict(
+        id=uuid4().hex,
+        pid=process.pid,
+        created_at=process.create_time(),
+        agent_id="captured-original",
+        cwd=str(workspace.work),
+        command=[sys.executable],
+    )
+    directory = target.path.parent / "timers"
+    directory.mkdir()
+    expected = dict(state="closed", owner=dict(agent_id="captured-original"))
+    (directory / (value["id"] + ".pid")).write_text(json.dumps({**value, "runtime": expected}))
+    assert scope["captured_worker_state"](target, value) == expected
+    assert not (target.runtime_directory / "workers").exists()

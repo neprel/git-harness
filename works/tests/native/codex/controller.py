@@ -50,7 +50,8 @@ from git_harness.history import (
     SourceIdentity,
     event_record,
 )
-from git_harness.processes import ProcessIdentity, read_workers
+from git_harness.local_state import launch_record
+from git_harness.processes import ProcessIdentity, WorkerRecord, _worker_state, read_workers
 from git_harness.runtime import Budget
 from git_harness.session import (
     Target,
@@ -224,6 +225,40 @@ def hook_error_text(transcript, environment, paths, browser=(0, 0)):
     return None
 
 
+def captured_launch(target, core):
+    """Observe the existing Core record bound to this actually spawned parent."""
+    proof = launch_record(target)
+    if proof is None or proof["parent"] != asdict(core) or proof.get("child") is None:
+        return None
+    helper = ProcessIdentity(**proof["child"])
+    live = process_alive(helper)
+    assert live is not False, "actual owned helper exited before registration"
+    if live is not True:
+        return None
+    try:
+        assert psutil.Process(helper.pid).ppid() == core.pid, "actual helper parent differs"
+    except psutil.NoSuchProcess as error:
+        raise AssertionError("actual owned helper disappeared before registration") from error
+    after = process_alive(helper)
+    assert after is not False, "actual owned helper exited during observation"
+    return proof if after is True else None
+
+
+def captured_worker_state(target, value):
+    """Read the existing worker API, including the current single PID record."""
+    record = WorkerRecord(
+        value["id"],
+        "timers",
+        value["pid"],
+        value["created_at"],
+        value["agent_id"],
+        value["cwd"],
+        tuple(value["command"]),
+        value.get("name"),
+    )
+    return _worker_state(target, record)
+
+
 class View:
     def __init__(self, target, name, *, expected_sid=None, environment=None, comparison=None):
         global active
@@ -248,34 +283,9 @@ class View:
             comparison(self)
         while True:
             self.pump()
-            intent = target.runtime_directory / "launch.json"
-            if intent.exists():
-                try:
-                    proof = json.loads(intent.read_text())
-                    if proof.get("child") is not None:
-                        assert proof["parent"] == asdict(self.core)
-                        helper = ProcessIdentity(**proof["child"])
-                        live = process_alive(helper)
-                        if live is True:
-                            try:
-                                assert psutil.Process(helper.pid).ppid() == self.pid
-                                after = process_alive(helper)
-                                if after is True:
-                                    self.proof = proof
-                                else:
-                                    self.state["helper_liveness_unverified"] = {
-                                        "intent": proof,
-                                        "alive": after,
-                                    }
-                            except psutil.NoSuchProcess:
-                                self.state["helper_disappeared_during_observation"] = proof
-                        else:
-                            self.state["helper_liveness_unverified"] = {
-                                "intent": proof,
-                                "alive": live,
-                            }
-                except (FileNotFoundError, json.JSONDecodeError):
-                    pass
+            proof = captured_launch(target, self.core)
+            if proof is not None:
+                self.proof = proof
             if target.path.exists():
                 data = read_registration(target)
                 owner, alive = registered_owner(target, data)
@@ -655,8 +665,6 @@ class View:
             except psutil.Error:
                 pass
             report["closing_worker"] = worker
-            from git_harness.processes import _load, _proof_path
-
             observed = {
                 "core_exit": self.state["exit"],
                 "helper_pid": self.proof["child"]["pid"],
@@ -673,7 +681,7 @@ class View:
                 row.get("status") == "running" for row in selected
             )
             try:
-                proof = _load(_proof_path(self.target, self.state["timer"]["id"]))
+                proof = captured_worker_state(self.target, self.state["timer"])
                 observed.update(
                     worker_proof_present=True,
                     worker_proof_closed=proof.get("state") == "closed",
@@ -688,7 +696,7 @@ class View:
             try:
                 process = psutil.Process(self.timer.pid)
                 if process.create_time() == self.timer.created_at:
-                    process.wait()
+                    process.wait(timeout=remaining())
             except psutil.Error:
                 pass
             observed["worker_ended_after_root_exit"] = process_alive(self.timer) is False
