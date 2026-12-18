@@ -1,0 +1,11 @@
+# Required repeated full standard CI: independent PASS
+
+Reviewer/1 accepts CI50239318238 attempt1, push event at exactd6840533a5cffcb925ac611bceb5b05f8c6a6b59/sourceCEA. All13 jobs actually executed in this attempt and succeeded; no carried old successes. Original12 artifact ZIPs independently matched GitHub SHA256/size, CRC and22 exact extracted JSON reports; all failures/errors/skips zero. Full official log ZIP59members CRC verified;13 aggregate logs retained unchanged.
+
+Each required OS Native job passes Codex1, Claude3, OpenCode4, Pi1, Antigravity2 and full shared Git cycle1, all exits0. Linuxaarch64 official pytest durations28.90/77.76/46.86/9.26/28.23/45.08s; macOSIntel70.72/363.98/109.41/52.06/123.31/122.84s, same respective counts. Existing diagnostic text length/hash reconciled without reprinting private/raw content. Four version-only foundation reports separately1PASS/exit0. Observed latest client versions remain scoped to report identities, no compatibility guarantee.
+
+All six Portable reports match d684: Ubuntu Python3.11/3.12/3.13 each5984PASS, macOS each5996PASS, zero failures/errors/skips. Branch coverage85.77483892845032–85.82570362834859%, unchanged85gate. Official logs independently show all six unchanged distribution verifier29checks PASS after clean builds/installs, plus lint/map/foundation/workflow completion. Independently rechecked all440 committed source hashes against reviewedCEA receipt. Current final docs/spec/task metadata and historical evidence are the separately accepted d684 commit.
+
+Sole existing watch60407 terminalexit0/retired, no newwatch/retry/cancel/Native/localtest/build/install by reviewer. Original first qualification50148134761 effectiveattempt2 remains preserved, including its original12P1Fnetworktimeout and historical unknown causes. The requested two successful qualifications are now independently established; this review does not rewrite failed attempts or claim deeper-cause fixes, owner recovery, universal delivery or CHANGE016.
+
+Manual release build-only and exact final publication checks remain required, with no publication accepted here. See verification.json, original-artifact-verification.json, official-log-summary.json and original unchanged ZIPs/reports/logs.

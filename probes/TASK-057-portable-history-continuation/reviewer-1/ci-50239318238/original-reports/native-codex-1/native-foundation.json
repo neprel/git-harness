@@ -1,0 +1,28 @@
+{
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [],
+  "observations": [],
+  "client": "codex",
+  "suite": "foundation",
+  "exit": 0,
+  "platform": "linux",
+  "architecture": "x86_64",
+  "os_release": "7.0.0-1024-azure",
+  "pin": {
+    "version": "0.179.0",
+    "sha256": "edfc602904a8b44824d8741ee1c38574ba880734157e17181de72aa56deac316",
+    "lock_sha256": "8cea4d1f176c47b8c856ec00d72a47efb49f14cc543af55ffaadaac1658ad337",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "package": "@openai/codex",
+    "platform": "linux",
+    "architecture": "x86_64"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+    "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+  }
+}

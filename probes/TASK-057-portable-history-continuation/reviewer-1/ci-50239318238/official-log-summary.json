@@ -1,0 +1,168 @@
+[
+  {
+    "member": "0_Portable ubuntu-latest Python 3.13.txt",
+    "pytest_pass_counts_seconds": [],
+    "pair_verifier29_records": 1,
+    "coverage_lines": [
+      "TOTAL                                                    15296   1074   5898    766    91%",
+      "Required test coverage of 85% reached. Total coverage: 90.99%"
+    ]
+  },
+  {
+    "member": "1_Portable macos-15-intel Python 3.12.txt",
+    "pytest_pass_counts_seconds": [],
+    "pair_verifier29_records": 1,
+    "coverage_lines": [
+      "TOTAL                                                    15296   1072   5898    767    91%",
+      "Required test coverage of 85% reached. Total coverage: 90.98%"
+    ]
+  },
+  {
+    "member": "2_Portable macos-15-intel Python 3.13.txt",
+    "pytest_pass_counts_seconds": [],
+    "pair_verifier29_records": 1,
+    "coverage_lines": [
+      "TOTAL                                                    15296   1071   5898    766    91%",
+      "Required test coverage of 85% reached. Total coverage: 90.99%"
+    ]
+  },
+  {
+    "member": "3_Portable ubuntu-latest Python 3.11.txt",
+    "pytest_pass_counts_seconds": [],
+    "pair_verifier29_records": 1,
+    "coverage_lines": [
+      "TOTAL                                                    15296   1074   5898    767    91%",
+      "Required test coverage of 85% reached. Total coverage: 90.98%"
+    ]
+  },
+  {
+    "member": "4_Workflow lint.txt",
+    "pytest_pass_counts_seconds": [],
+    "pair_verifier29_records": 0,
+    "coverage_lines": []
+  },
+  {
+    "member": "5_Native macOS all five and one shared cycle.txt",
+    "pytest_pass_counts_seconds": [
+      [
+        "1",
+        "70.72"
+      ],
+      [
+        "3",
+        "363.98"
+      ],
+      [
+        "4",
+        "109.41"
+      ],
+      [
+        "1",
+        "52.06"
+      ],
+      [
+        "2",
+        "123.31"
+      ],
+      [
+        "1",
+        "122.84"
+      ]
+    ],
+    "pair_verifier29_records": 0,
+    "coverage_lines": []
+  },
+  {
+    "member": "6_Native versions pi.txt",
+    "pytest_pass_counts_seconds": [
+      [
+        "1",
+        "0.92"
+      ]
+    ],
+    "pair_verifier29_records": 0,
+    "coverage_lines": []
+  },
+  {
+    "member": "7_Native versions codex.txt",
+    "pytest_pass_counts_seconds": [
+      [
+        "1",
+        "0.81"
+      ]
+    ],
+    "pair_verifier29_records": 0,
+    "coverage_lines": []
+  },
+  {
+    "member": "8_Native versions opencode.txt",
+    "pytest_pass_counts_seconds": [
+      [
+        "1",
+        "0.82"
+      ]
+    ],
+    "pair_verifier29_records": 0,
+    "coverage_lines": []
+  },
+  {
+    "member": "9_Native versions claude.txt",
+    "pytest_pass_counts_seconds": [
+      [
+        "1",
+        "0.94"
+      ]
+    ],
+    "pair_verifier29_records": 0,
+    "coverage_lines": []
+  },
+  {
+    "member": "10_Portable ubuntu-latest Python 3.12.txt",
+    "pytest_pass_counts_seconds": [],
+    "pair_verifier29_records": 1,
+    "coverage_lines": [
+      "TOTAL                                                    15296   1075   5898    767    91%",
+      "Required test coverage of 85% reached. Total coverage: 90.98%"
+    ]
+  },
+  {
+    "member": "11_Portable macos-15-intel Python 3.11.txt",
+    "pytest_pass_counts_seconds": [],
+    "pair_verifier29_records": 1,
+    "coverage_lines": [
+      "TOTAL                                                    15296   1071   5898    767    91%",
+      "Required test coverage of 85% reached. Total coverage: 90.99%"
+    ]
+  },
+  {
+    "member": "12_Native Linux all five and one shared cycle.txt",
+    "pytest_pass_counts_seconds": [
+      [
+        "1",
+        "28.90"
+      ],
+      [
+        "3",
+        "77.76"
+      ],
+      [
+        "4",
+        "46.86"
+      ],
+      [
+        "1",
+        "9.26"
+      ],
+      [
+        "2",
+        "28.23"
+      ],
+      [
+        "1",
+        "45.08"
+      ]
+    ],
+    "pair_verifier29_records": 0,
+    "coverage_lines": []
+  }
+]

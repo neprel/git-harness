@@ -1,0 +1,15 @@
+{
+  "source440_CEA_unchanged": true,
+  "LICENSE_unchanged": true,
+  "explicit_public_PyPI_exact_version": true,
+  "fresh_private_HOME_cache_tools_and_venv": true,
+  "five_commands_all_exit0": true,
+  "installed_cli_identity": "git-harness 1.0.5",
+  "help_all10": true,
+  "prime_words": 180,
+  "read_only_consumer_created_no_files": true,
+  "temporary_consumer_removed": true,
+  "raw_capture_hashes_verified": true,
+  "Native_inference_config_run_default_owner_install_Git_CI": 0,
+  "registry_artifact_gate_reference": "reviewer-1/release-tag-50250218446/ASSESSMENT.md"
+}

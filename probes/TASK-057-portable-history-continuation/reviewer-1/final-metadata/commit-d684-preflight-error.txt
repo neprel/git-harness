@@ -1,0 +1,6 @@
+Exact tool output from initial preflight:
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+
+Failing count assertion expected259 from diff-tree without rename collapsing; observed273. Native PASS sent prematurely then explicitly retracted before reconciliation. No committed file/index changes. Corrected independent full byte verification is stored separately.

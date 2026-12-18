@@ -1,0 +1,10 @@
+{
+  "run": 50249378412,
+  "kind": "workflow_dispatch BUILD-ONLY",
+  "commit": "d6840533a5cffcb925ac611bceb5b05f8c6a6b59",
+  "sole_active_watch": null,
+  "manual_publish": "SKIPPED verified",
+  "next": "terminalidentity/build29checks/artifactdigest/CEA129+112/licenses verification; no extraNative",
+  "state": "completed_success",
+  "watch_exit": 0
+}

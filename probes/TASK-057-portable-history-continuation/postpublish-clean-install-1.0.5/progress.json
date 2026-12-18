@@ -1,0 +1,83 @@
+{
+  "authorization": "manager ONE postpublication isolated PyPI1.0.5 install after independent registry-byte/tagartifact confirmation",
+  "registry_gate": "reviewer-1/release-tag-50250218446/ASSESSMENT.md",
+  "package": "git-harness==1.0.5",
+  "registry": "https://pypi.org/simple/",
+  "raw_evidence": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-postpublish-1.0.5-evidence-bqj_90er",
+  "commands": [
+    {
+      "label": "venv",
+      "argv": [
+        "/Users/neprel/.local/bin/uv",
+        "--no-config",
+        "venv",
+        "--python",
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-postpublish-1.0.5-consumer-byo91bbd/venv"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "f6c302a62381dd1fca853febe4e691297ea1bdc1f7d6633fefa4be432f888a50"
+    },
+    {
+      "label": "install",
+      "argv": [
+        "/Users/neprel/.local/bin/uv",
+        "--no-config",
+        "pip",
+        "install",
+        "--python",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-postpublish-1.0.5-consumer-byo91bbd/venv/bin/python",
+        "--index-url",
+        "https://pypi.org/simple/",
+        "git-harness==1.0.5"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e70257b65fcc19fe37e2ec21e87b11cd63cddf974601d9746a1f26259192816f"
+    },
+    {
+      "label": "version",
+      "argv": [
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-postpublish-1.0.5-consumer-byo91bbd/venv/bin/git-harness",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3cfaaab69490e76f81a4d736e12d8acdd6ddd1765e091a48ce558479486d592a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "help",
+      "argv": [
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-postpublish-1.0.5-consumer-byo91bbd/venv/bin/git-harness",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout_sha256": "335ee4a359c11cc5b47a57e4bc3ebf4522c73374d0e42253c2631ba9a3c30d44",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "prime",
+      "argv": [
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-postpublish-1.0.5-consumer-byo91bbd/venv/bin/git-harness",
+        "prime"
+      ],
+      "exit": 0,
+      "stdout_sha256": "2d208b53eaa1ae3b77dca13c89a70b2285d313adf301a0fd9e478fb9aef2fe6c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "Native_inference_config_run_owner_mutations": 0,
+  "private_environment_keys": [
+    "GIT_CONFIG_GLOBAL",
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "PATH",
+    "TERM",
+    "UV_CACHE_DIR",
+    "UV_TOOL_BIN_DIR",
+    "UV_TOOL_DIR"
+  ],
+  "fresh_cache_before": true,
+  "consumer_outside_Git": true
+}

@@ -1,0 +1,72 @@
+{
+  "verdict": "PASS actual PyPI files and provenance metadata",
+  "version": "1.0.5",
+  "run": 50250218446,
+  "commit": "d6840533a5cffcb925ac611bceb5b05f8c6a6b59",
+  "files": [
+    {
+      "filename": "git_harness-1.0.5-py3-none-any.whl",
+      "sha256": "3a1c71d32a803d47eab399a24c6ab22baeb219abdbaee030ac48cd9e90f04ea2",
+      "bytes": 331273,
+      "actual_tag_build_byte_exact": true,
+      "publisher": {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "neprel/git-harness",
+        "workflow": "release.yml"
+      },
+      "statement": {
+        "_type": "https://in-toto.io/Statement/v1",
+        "subject": [
+          {
+            "name": "git_harness-1.0.5-py3-none-any.whl",
+            "digest": {
+              "sha256": "3a1c71d32a803d47eab399a24c6ab22baeb219abdbaee030ac48cd9e90f04ea2"
+            }
+          }
+        ],
+        "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+        "predicate": null
+      },
+      "certificate_SAN_tag_commit_run_metadata_match": true,
+      "certificate_sha256": "1c2c2600cb70144191e055ee7df7d369ce3adfea7f83d5e7332234b5549f2748",
+      "transparency_entries_present": 1,
+      "signature_chain_transparency_proofs_independently_validated": false,
+      "upload_time": "2026-12-18T07:43:29.647533Z"
+    },
+    {
+      "filename": "git_harness-1.0.5.tar.gz",
+      "sha256": "b8984ffdd6021abfe48ba8b33c6dd099766e2d8f4b4507ab07c37fea35e3e063",
+      "bytes": 350059,
+      "actual_tag_build_byte_exact": true,
+      "publisher": {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "neprel/git-harness",
+        "workflow": "release.yml"
+      },
+      "statement": {
+        "_type": "https://in-toto.io/Statement/v1",
+        "subject": [
+          {
+            "name": "git_harness-1.0.5.tar.gz",
+            "digest": {
+              "sha256": "b8984ffdd6021abfe48ba8b33c6dd099766e2d8f4b4507ab07c37fea35e3e063"
+            }
+          }
+        ],
+        "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+        "predicate": null
+      },
+      "certificate_SAN_tag_commit_run_metadata_match": true,
+      "certificate_sha256": "1c2c2600cb70144191e055ee7df7d369ce3adfea7f83d5e7332234b5549f2748",
+      "transparency_entries_present": 1,
+      "signature_chain_transparency_proofs_independently_validated": false,
+      "upload_time": "2026-12-18T07:43:31.191842Z"
+    }
+  ],
+  "limits": [
+    "No independent cryptographic signature/certificate-chain/Merkle/transparency-proof validation; same bounded inspection method as accepted1.0.4 release",
+    "No install or owner state change; developer isolated install is separately manager-sequenced"
+  ]
+}

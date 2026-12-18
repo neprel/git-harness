@@ -1,0 +1,35 @@
+{
+  "verdict": "PASS final bounded postpublication isolated install receipt",
+  "packet_sha256": "7cca2bed964430f007567a566ca6af41d944f866f303ec1cdad4a0812bce6c81",
+  "packet_files_verified": 5,
+  "raw_index_sha256": "cc5bce1fbe758e6b151e6ffabce5dd7893739d2f1348bcfba41c11e72368f548",
+  "raw_capture_files_verified": 10,
+  "raw_permissions": "directory0700/files0600",
+  "commands_verified": 5,
+  "all_exit0": true,
+  "exact_public_PyPI_version": "git-harness==1.0.5",
+  "installed_version": "git-harness 1.0.5",
+  "help_commands": [
+    "config",
+    "prime",
+    "init",
+    "check",
+    "run",
+    "stop",
+    "sync",
+    "message",
+    "watcher",
+    "timer"
+  ],
+  "prime_words": 180,
+  "temporary_consumer_venv_absent_independently_verified": true,
+  "source440_CEA_unchanged": true,
+  "LICENSE_preserved": true,
+  "published_tag_registry_byte_proof_reconciled": true,
+  "limits": [
+    "No later live installed112 map was captured or claimed; removed installation and approved five-command scope",
+    "Fresh HOME/cache/tool environment and no consumer-file writes rely on saved worker execution/cleanup receipt; independent review confirms removed consumer path and actual raw outputs/hashes",
+    "No duplicate install/localtests/Native/Git/CI/owner action or additional cryptographic validation"
+  ],
+  "review_preflight": "Initial exact two-space help-label regex failed against deeper indentation; corrected whitespace recognition without changing any original receipt or output. All10 commands verified."
+}

@@ -1,0 +1,9 @@
+{
+  "authorization": "manager ONE postpublication isolated PyPI1.0.5 install after independent registry-byte/tagartifact confirmation",
+  "registry_gate": "reviewer-1/release-tag-50250218446/ASSESSMENT.md",
+  "package": "git-harness==1.0.5",
+  "registry": "https://pypi.org/simple/",
+  "raw_evidence": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-postpublish-1.0.5-evidence-bqj_90er",
+  "commands": [],
+  "Native_inference_config_run_owner_mutations": 0
+}

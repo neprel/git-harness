@@ -1,0 +1,50 @@
+{
+  "verdict": "PASS tag release publication and exact PyPI file/provenance metadata",
+  "run": 50250218446,
+  "attempt": 1,
+  "commit": "d6840533a5cffcb925ac611bceb5b05f8c6a6b59",
+  "tag": "v1.0.5",
+  "annotated_tag_object": "10a0ee65ecbb01e51c01ee0c8915ca0349340032",
+  "jobs": {
+    "identity": "success",
+    "build": "success",
+    "publish": "success"
+  },
+  "identity_record": {
+    "ci_run_id": 50239318238,
+    "ci_run_attempt": 1,
+    "commit": "d6840533a5cffcb925ac611bceb5b05f8c6a6b59",
+    "version": "1.0.5",
+    "mode": "tag-release"
+  },
+  "actual_tag_artifact": {
+    "artifact_id": 17206355429,
+    "artifact_digest": "sha256:dbbc6e8a3774b7b27a0d858223021109a241fa4f253731115559f2d0197fd1af",
+    "artifact_bytes": 670849,
+    "files": {
+      "git_harness-1.0.5-py3-none-any.whl": {
+        "sha256": "3a1c71d32a803d47eab399a24c6ab22baeb219abdbaee030ac48cd9e90f04ea2",
+        "bytes": 331273
+      },
+      "git_harness-1.0.5.tar.gz": {
+        "sha256": "b8984ffdd6021abfe48ba8b33c6dd099766e2d8f4b4507ab07c37fea35e3e063",
+        "bytes": 350059
+      }
+    },
+    "not_publication_proof": true
+  },
+  "runtime112_exact_committed": true,
+  "sdist129_exact_committed": true,
+  "source440_exact_committed": true,
+  "license_notices_version_exact": true,
+  "distribution_checks": 29,
+  "PyPI_tag_build_files_byte_exact": true,
+  "owner_safeguards_existing_verifier": "PASS unchanged snapshots, no settings changes",
+  "official_log_members": 26,
+  "watch": 97785,
+  "watch_exit": 0,
+  "limitations": [
+    "No independent cryptographic signature/certificate-chain/Merkle/transparency-proof validation; same bounded inspection method as accepted1.0.4 release",
+    "No install or owner state change; developer isolated install is separately manager-sequenced"
+  ]
+}

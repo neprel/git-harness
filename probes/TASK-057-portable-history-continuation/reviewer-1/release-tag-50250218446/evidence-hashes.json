@@ -1,0 +1,17 @@
+{
+  "run-final.json": "10d737480a65f81ab407f156bbba968618bdf79014010583dddb1d61aa8b02a4",
+  "jobs-final.json": "586442f6df216393cdaac7582a63a5c30a8a6293d7873539b72267163c1d6f92",
+  "artifacts-build-complete.json": "432ab53d528c35ab721ae7c82b20c700aeaf1bad3e98b41b08a71408d4b72de4",
+  "actual-tag-artifact-receipt.json": "bd9f0d112fa78b3326ca032df5e05992fc11e8a9411869284333438db15a2170",
+  "tag-ref.json": "695c0a3bb2ea4c1053e4f053b439120a27324254b289ba121aa4689c240a3de4",
+  "tag-object.json": "0e523ab0353603c3a104936851a6e70b94c0f7a27adadfba66305cf568c651a8",
+  "branch-guards.json": "516c1f50875e2e40ef0c3fba63af2ab1d86970612054702fed320224941c63fc",
+  "pypi-environment.json": "10373f264a4d8addfcee6f0deb5dedf75b777a113e271fd396f4063729ac8b89",
+  "deployment-tag-policies.json": "b3a490bf8d9b03e4dd3d4b7c72cd79e1262ca4ddaca4ea59a0c41d8fae113edf",
+  "owner-guard-verification.json": "1950ab7eb4d41908fcd8894dec9531550351e17fa46bb35a6ceb4254c15f2c71",
+  "pypi-version.json": "be75b11005f93642679bbd328973eb0c170572bab7397c697481ffbdb6462c56",
+  "pypi-file-provenance-verification.json": "31fa225a7affe91c7aafd2ca521d27a8e72fb0e8176f73012a43e0e329b5b0e3",
+  "verification.json": "2dfcd1f9b3b2156adc1ac14698e269afcbf2d0a2b86617904bbb80e6b1abebc3",
+  "ASSESSMENT.md": "479d55a2bb22e7003cf3b4d26a93a16e80d3db4d1d8559c704943bbf0ddd3b69",
+  "WATCH-STATE.json": "92027f5531daea084fdee9639a3591aa1a0e1999a4d7561760952f095a365dcd"
+}

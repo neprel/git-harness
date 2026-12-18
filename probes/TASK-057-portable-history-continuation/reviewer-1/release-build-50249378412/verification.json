@@ -1,0 +1,42 @@
+{
+  "verdict": "PASS manual build-only release artifacts",
+  "run": 50249378412,
+  "attempt": 1,
+  "event": "workflow_dispatch",
+  "commit": "d6840533a5cffcb925ac611bceb5b05f8c6a6b59",
+  "identity_record": {
+    "ci_run_id": 50239318238,
+    "ci_run_attempt": 1,
+    "commit": "d6840533a5cffcb925ac611bceb5b05f8c6a6b59",
+    "version": "1.0.5",
+    "mode": "build-only"
+  },
+  "jobs": {
+    "identity": "success",
+    "build": "success",
+    "publish": "skipped"
+  },
+  "original_artifact": {
+    "id": 17205760569,
+    "digest": "sha256:6c88cdf7cfc8aecc148e9855db39209695624f9098d85e8cdcdc2891a255f750",
+    "bytes": 670849
+  },
+  "distribution_files": {
+    "git_harness-1.0.5-py3-none-any.whl": {
+      "sha256": "3a1c71d32a803d47eab399a24c6ab22baeb219abdbaee030ac48cd9e90f04ea2",
+      "bytes": 331273
+    },
+    "git_harness-1.0.5.tar.gz": {
+      "sha256": "b8984ffdd6021abfe48ba8b33c6dd099766e2d8f4b4507ab07c37fea35e3e063",
+      "bytes": 350059
+    }
+  },
+  "runtime112_exact_committed": true,
+  "selected_sdist129_exact_committed": true,
+  "LICENSE_notices_exact": true,
+  "version": "1.0.5",
+  "distribution_verifier_checks": 29,
+  "sole_watch": 36224,
+  "watch_exit": 0,
+  "limits": "Manual workflow published nothing. Tag-triggered standard release/public artifact/registry checks remain manager-owned under existing conditional owner authorization."
+}

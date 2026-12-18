@@ -1,0 +1,5 @@
+{
+  "verdict": "PASS",
+  "method": "unchanged existing verify_release.verify_owner_guards over saved read-only API snapshots",
+  "settings_mutations": 0
+}

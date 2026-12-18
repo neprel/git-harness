@@ -1,0 +1,16 @@
+{
+  "artifact_id": 17206355429,
+  "artifact_digest": "sha256:dbbc6e8a3774b7b27a0d858223021109a241fa4f253731115559f2d0197fd1af",
+  "artifact_bytes": 670849,
+  "files": {
+    "git_harness-1.0.5-py3-none-any.whl": {
+      "sha256": "3a1c71d32a803d47eab399a24c6ab22baeb219abdbaee030ac48cd9e90f04ea2",
+      "bytes": 331273
+    },
+    "git_harness-1.0.5.tar.gz": {
+      "sha256": "b8984ffdd6021abfe48ba8b33c6dd099766e2d8f4b4507ab07c37fea35e3e063",
+      "bytes": 350059
+    }
+  },
+  "not_publication_proof": true
+}

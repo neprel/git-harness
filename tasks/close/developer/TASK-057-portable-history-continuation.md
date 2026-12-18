@@ -980,3 +980,33 @@ ACCEPT complete assignment after manager formal routing. Reviewer reviewer/1 is 
 ### Manager final task closure — 2026-12-18
 
 Manager accepts reviewer/1 formal final verdict: all task acceptance criteria complete, no open findings, exact product source cea650f5 with qualified7f/d626 native/portable scope and reviewed four-document delta. Final package independently accepted at5dc310f7; original failures and historical unknown/owner recovery/delivery limitations remain explicit. Close execution task; release publication is separately gated by the final reviewed commit, repeated successful CI and exact distribution/release checks. No unapproved CHANGE016 implementation or owner-state repair is implied.
+
+
+### Manager final reviewed commit and repeat CI — 2026-12-18
+
+Finalcommit d6840533a5cffcb925ac611bceb5b05f8c6a6b59 includes only independently verified release documentation, task/spec lifecycle records and selected reviewed text/public report evidence. All440 committed product blobs match cea650f5 and252 selected present metadata blobs match the approved inventory; owner overlays, profiles, raw native data/binaries and unapproved016 are excluded. Source/spec/task whitespace checks pass; original immutable patch/XML whitespace is retained byte-for-byte. Index released. Normal push accepted with existing maintainer bypass of13 expected pending statuses, no settings changed or success inferred. Standard full CI50239318238 eventpush/exactSHA is the requested repeat-success check after qualified50148134761 attempt2. Reviewer owns sole watch; no tag/publication until all13 current gates and release checks succeed.
+
+
+### Manager repeat CI success and build-only release dispatch — 2026-12-18
+
+GitHub reports fullrepeatCI50239318238 overallSUCCESS/all13fresh successful jobs at finald6840533; reviewer requested independent original harvest before tag acceptance. Existing first qualified50148134761 attempt2 remains preserved. Manager read-only verified public neprel/git-harness/main, PyPI latest1.0.4/candidate1.0.5 absent, project/runtimeversion1.0.5, existing pypi environment adminbypassfalse/no required reviewers/custom tagonlyv*; no settings changed. Dispatched standard Release workflow_dispatch build-only run50249378412 exactd684/main. Manual event cannot publish; require identity/build/distribution checks plus independent original acceptance before normal authorized v1.0.5 tag. No publication yet.
+
+
+### Manager authorized v1.0.5 publication intent — 2026-12-18
+
+Owner conditional release authorization is satisfied by two independently accepted CI qualifications (50148134761 attempt2 and fullrepeat50239318238), final task/spec/documentation acceptance and manualRelease50249378412 identity/build/distribution29 checks. Reviewer independently verified actual manual artifact wheel3a1c71d32a803d47eab399a24c6ab22baeb219abdbaee030ac48cd9e90f04ea2/331273B and sdistb8984ffdd6021abfe48ba8b33c6dd099766e2d8f4b4507ab07c37fea35e3e063/350059B matching final candidate and committed source. Manual publish skipped as designed. Manager rechecked exactd684 commit, local/remote tag absence and unused PyPI1.0.5 before creating normal annotatedv1.0.5 and pushing only that tag. Standardtag workflow must independently build/test/publish its own exact pair; no artifact substitution, skip-existing, settings/account change or source modification. Actual publication/registry bytes/provenance/clean-install verification remains pending.
+
+
+### Manager tag-triggered release run — 2026-12-18
+
+Annotated v1.0.5 pushed normally to exactd6840533a5cffcb925ac611bceb5b05f8c6a6b59; standard Release run50250218446 eventpush/headBranchv1.0.5 is in progress. Initial exact-SHA query returned no run before event propagation; subsequent event discovery identified this run, with no tag resend/rewrite. Reviewer owns sole watcher, must verify identity/build exact artifacts/publish/environment/provenance and PyPI bytes. Developer postpublication clean install is conditional on confirmed matching registry bytes, isolated fresh temporary paths only, no owner installation/profile or native clients. Publication not yet claimed.
+
+
+### Manager confirmed publication and isolated install sequencing — 2026-12-18
+
+Reviewer independently accepts actual tagRelease50250218446 identity/build/publish allSUCCESS, tagv1.0.5 annotated10a0ee65 peels exactd684. Actual tag artifact/source/licenses/distribution29 checks and PyPI published1.0.5 two nonyanked files verified: wheel3a1c71d32a803d47eab399a24c6ab22baeb219abdbaee030ac48cd9e90f04ea2/331273B; sdistb8984ffdd6021abfe48ba8b33c6dd099766e2d8f4b4507ab07c37fea35e3e063/350059B. Registry bytes equal this tag workflow tested pair; manual candidate not substituted. Existing publisher statements/certificate bindings match repo/workflow/environment/tag/commit/run; separate cryptographic chain/signature/transparency validation was not performed under the existing accepted verification method. No account/settings changes. Developer now authorized to perform the already-approved ONE isolated public PyPI exact1.0.5 clean install and version/help/prime checks in fresh private paths, with no owner/default install/profile/native or paid inference; independent receipt acceptance remains final postpublication check.
+
+
+### Manager final release completion — 2026-12-18
+
+Released git-harness1.0.5 through standard tagRelease50250218446 at v1.0.5/d6840533a5cffcb925ac611bceb5b05f8c6a6b59 after two independent successful CI qualifications and accepted build-only release. PyPI exact wheel/sdist match the tested tag artifact and published version is nonyanked. Developer performed ONE isolated exact public-PyPI clean installation; version/help/prime allPASS with no owner/default installation/configuration/native/model change. Reviewer independently accepts final receipt7cca2bed and declared evidence limits; no open assigned release findings. Installed112 map was not captured in that postpublication smoke check and is not claimed; published wheel112/source129 and prior installed package qualification remain separately verified. All temporary consumer/environment/cache/tools removed; private raw receipts retained outside Git. No root owner overlay, old archive, source/tag or account setting rewritten. Existing historical uncertainty/recovery/delivery/attestation-method limits and unapproved016 exclusion remain. Final postrelease commit records only reviewed text/public reports and this task history, not a new product release.

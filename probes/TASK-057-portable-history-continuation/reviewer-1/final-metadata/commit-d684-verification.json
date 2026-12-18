@@ -1,0 +1,25 @@
+{
+  "verdict": "PASS final commit exact reviewed publication boundary",
+  "commit": "d6840533a5cffcb925ac611bceb5b05f8c6a6b59",
+  "parent": "7f04057b65bc7162ecaa55a976bcd476487cfcd8",
+  "changed_path_sides_no_rename_detection": 273,
+  "changed_entries_with_rename_detection": 259,
+  "original_inventory_paths": 269,
+  "reviewed_present_blobs_verified": 252,
+  "separate_verdict_records_committed_exact": [
+    "probes/TASK-057-portable-history-continuation/reviewer-1/final-metadata/ASSESSMENT.md",
+    "probes/TASK-057-portable-history-continuation/reviewer-1/final-metadata/verification.json",
+    "probes/TASK-057-portable-history-continuation/reviewer-1/final-metadata/publication-boundary.json",
+    "probes/TASK-057-portable-history-continuation/reviewer-1/final-metadata/evidence-hashes.json"
+  ],
+  "intended_absences_verified": 17,
+  "committed_source_files_verified": 440,
+  "source": "cea650f5e4ba07bc5e76c5d85e23b84af33b71410e075e2cce1b11b0df52b4c5",
+  "index_empty": true,
+  "source_spec_task_diffcheck_exit": 0,
+  "historical_evidence_whitespace": "Original patch/XML bytes verified exact, not rewritten to normalize historical evidence.",
+  "preflight_erratum": "Initial verifier compared 259 rename-aware change entries to 273 uncollapsed path sides and stopped before byte verification. Premature native PASS retracted, then all byte checks completed successfully. No candidate changes or product defect.",
+  "limits": "No second-green CI or publication proof yet. Sole repeat CI50239318238 watch60407 active.",
+  "explicit_no_renames_pathset_exact": true,
+  "preflight_error_receipt_sha256": "5101e7f42719b8aa6da50fa8f8d744fb8b3cd3748756debfb2b14022d9125b6d"
+}

@@ -1,0 +1,9 @@
+# Manual build-only release verification: PASS
+
+Reviewer/1 accepts Release50249378412 attempt1 workflow_dispatch at exactd6840533a5cffcb925ac611bceb5b05f8c6a6b59. Identity and build jobs succeeded; publish SKIPPED as required. Original official logs19members/CRC and artifact17205760569 ZIP SHA2566c88cdf7cfc8aecc148e9855db39209695624f9098d85e8cdcdc2891a255f750/670849B independently verified; exact wheel and sdist extracted unchanged.
+
+Identity verifier explicitly selected current CI50239318238 attempt1/d684/version1.0.5/modebuild-only. Build log records unchanged distribution verifier29checks PASS. Wheel3a1c71d32a803d47eab399a24c6ab22baeb219abdbaee030ac48cd9e90f04ea2/331273B and sdistb8984ffdd6021abfe48ba8b33c6dd099766e2d8f4b4507ab07c37fea35e3e063/350059B exactly match independently accepted final localCEA candidate bytes.
+
+Actual downloaded wheel all112 runtime/resource hashes match committedd684/sourceCEA; both license/notice bytes and version metadata exact. Actual sdist129 selected runtime/docs/README/lock/project/license inputs match committedd684; only extra.gitignore/generatedPKG-INFO. No stale pre-doc distribution substituted. Details in verification.json, original-distributions and original metadata/logZIP.
+
+Sole existing watch36224 terminalexit0/retired. No reviewer build/install/Native/tests/source/Git/CI rerun/cancel or publication action. Required first qualification50148134761effectiveattempt2 and second allfresh50239318238 were independently accepted separately; all historical failures/unknown causes remain. This accepts concrete build-only artifact scope before manager's owner-authorized standardv1.0.5tag; tag release identity/actual publication/registry-byte/attestation checks remain required. No new owner approval or scope change is inferred by reviewer.

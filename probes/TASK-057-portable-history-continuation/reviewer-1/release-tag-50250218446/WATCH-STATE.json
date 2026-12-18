@@ -1,0 +1,11 @@
+{
+  "run": 50250218446,
+  "event": "push",
+  "tag": "v1.0.5",
+  "commit": "d6840533a5cffcb925ac611bceb5b05f8c6a6b59",
+  "sole_active_watch": null,
+  "next": "actualtagrun identity/build29/publish/env+originalartifact, registryexactbytes/attestation; no stale manualartifact substitution",
+  "state": "completed_success",
+  "watch_exit": 0,
+  "publication": "actualPyPI exactfiles/provenancemetadata PASS; isolatedinstallpending"
+}

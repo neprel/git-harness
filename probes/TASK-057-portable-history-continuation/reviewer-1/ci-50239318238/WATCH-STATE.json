@@ -1,0 +1,12 @@
+{
+  "run": 50239318238,
+  "attempt": 1,
+  "commit": "d6840533a5cffcb925ac611bceb5b05f8c6a6b59",
+  "source": "cea650f5",
+  "sole_active_watch": null,
+  "state": "completed_success",
+  "purpose": "Required second full standard CI after qualified50148134761attempt2; no policy/slowness cancellation/retry loop",
+  "next": "harvest original13jobs/allreports/branch/packages at actualcompletion; concretefailures immediately",
+  "watch_exit": 0,
+  "fresh_successful_jobs": 13
+}
