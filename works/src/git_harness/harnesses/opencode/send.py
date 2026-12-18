@@ -1,20 +1,15 @@
-"""One native queue attempt between fresh checks of the exact immutable view.
+"""One native queue attempt bracketed by actual selected-root observations."""
 
-The common delivery service holds the target lock. Monotonic view retirement
-makes matching current observations bracket the native call. A lost/changed
-post-observation or ambiguous native receipt never reports accepted or retries.
-"""
-
-import uuid
+from pathlib import Path
 
 import psutil
 
-from ...activation import ActivationState, Budget, EnrollmentRequest, runtime_owner
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
+from ...runtime import Budget
 from ...session import process_alive
 from .api import APIError
-from .witness import native_client, reference, verify
+from .witness import current, native_client, reference
 
 
 def send(request):
@@ -24,30 +19,19 @@ def send(request):
     try:
         budget = Budget(request.timeout)
         native = request.session
-        enrolled = native.enrollment
-        reference(enrolled)  # Validate complete typed enrollment and captured native metadata.
-        key = enrolled.owner.key
-        if (
-            native.owner != request.expected_owner
-            or request.expected_owner != runtime_owner(enrolled)
-            or (native.harness, native.session_id, str(native.launch_directory))
-            != (key.harness, key.session_id, key.launch_directory)
-        ):
+        if native.owner is None or native.owner != request.expected_owner:
             return uncertain
-        client, backend = native_client(enrolled)
-
-        def current():
-            return (
-                verify(EnrollmentRequest(enrolled, uuid.uuid4().hex, budget.remaining())).state
-                == ActivationState.CURRENT
-            )
-
-        if not current():
+        value, _ = reference(native)
+        target = Path(value["target"])
+        before = current(native, budget.remaining(), target=target)
+        if before["state"] != "root" or before["session_id"] != native.session_id:
             return uncertain
+        client, backend = native_client(native)
         result = client.queue(
-            key.session_id, native.launch_directory, request.message, budget.remaining()
+            native.session_id, native.launch_directory, request.message, budget.remaining()
         )
-        if process_alive(backend) is not True or not current():
+        after = current(native, budget.remaining(), target=target)
+        if process_alive(backend) is not True or after != before:
             return uncertain
         budget.remaining()
         return result

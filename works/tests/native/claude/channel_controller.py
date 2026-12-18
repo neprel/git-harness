@@ -210,6 +210,8 @@ class View:
         fcntl.ioctl(self.master, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
 
     def pump(self):
+        if os.environ.get("GIT_HARNESS_TASK059_COMPARISON") == "1":
+            self._observe_task059_publication()
         if select.select([self.master], [], [], 0.02)[0]:
             try:
                 raw = os.read(self.master, 65536)
@@ -233,6 +235,35 @@ class View:
             waited, status = os.waitpid(self.pid, os.WNOHANG)
             if waited:
                 self.status = os.waitstatus_to_exitcode(status)
+
+    def _observe_task059_publication(self):
+        """Passive fixture-only first observation; no native validation/registration calls."""
+        output = os.environ.get("GIT_HARNESS_TASK059_CURRENT_EVIDENCE")
+        if output is None or getattr(self, "_task059_publication_seen", False):
+            return
+        path = Path(os.environ["CLAUDE_CONFIG_DIR"]) / "sessions" / (str(self.pid) + ".json")
+        try:
+            raw = path.read_bytes()
+            record = json.loads(raw)
+        except (OSError, ValueError):
+            return
+        destination = Path(output) / "first-native-publication.json"
+        descriptor = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(raw)
+        (Path(output) / "publication-observation.json").write_text(
+            json.dumps(
+                {
+                    "observed_monotonic_ns": time.monotonic_ns(),
+                    "observed_wall_ns": time.time_ns(),
+                    "pid_matches": record.get("pid") == self.pid,
+                    "sha256": hashlib.sha256(raw).hexdigest(),
+                    "keys": sorted(record),
+                    "scope": "first polling observation, not exact native publication timestamp",
+                }
+            )
+        )
+        self._task059_publication_seen = True
 
     def write(self, raw):
         # No message payload, tmux paste, arbitrary native slash command or
@@ -676,7 +707,7 @@ class Scenario:
                 lambda after=after: selected(self.view.screen(), after),
             )
 
-    def onboard(self):
+    def onboard(self, *, ordinary=False):
         done = set()
         self.onboard_steps = done
         while True:
@@ -779,8 +810,11 @@ class Scenario:
 
                     self.wait(transitioned)
                     done.add("dev")
-            elif "?forshortcuts" in compact and "dev" in done and self.selected() is not None:
-                return self.selected()
+            elif "?forshortcuts" in compact:
+                if ordinary:
+                    return True
+                if "dev" in done and self.selected() is not None:
+                    return self.selected()
             if choice is not None:
                 time.sleep(0.25)
                 if choice[0] == "mcp":

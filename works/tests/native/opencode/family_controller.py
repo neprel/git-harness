@@ -117,10 +117,10 @@ def check(target, sid, environment):
 
 
 def exercise(url, ids, target, environment):
-    from git_harness.activation import binding
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.history import EventKind, Role
     from git_harness.processes import read_workers
+    from git_harness.runtime import binding
     from git_harness.session import read_registration
 
     a, b, c, d = ids

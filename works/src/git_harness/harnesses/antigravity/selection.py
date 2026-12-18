@@ -226,7 +226,7 @@ def publish_inactive(profile, data, native_id, trajectory_id, cwd, timestamp, ti
     """
     import stat
 
-    from ...activation import Budget
+    from ...runtime import Budget
     from .wire import fields, one
 
     budget = Budget(timeout)

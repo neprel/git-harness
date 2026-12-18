@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from ...diagnostics import warn
+from ...diagnostics import native_fields, warn_native
 from ...errors import GitHarnessError
 from ...history import (
     CompactionContent,
@@ -63,12 +63,8 @@ def session_id(value):
     return value
 
 
-def _warn_fields(value, known, optional=()):
-    for field in sorted(set(value) - set(known)):
-        warn(f"warning: Pi read_history: additional native field {field!a:.80}")
-    for field in optional:
-        if field not in value:
-            warn(f"warning: Pi read_history: missing optional native field {field}")
+def _warn_fields(value, known, optional=(), *, operation="read_history"):
+    native_fields("Pi", value, known, optional, operation=operation)
 
 
 def _entry_id(value):
@@ -325,7 +321,12 @@ def decode(
             if parent is not None and (not isinstance(parent, str) or parent not in indexed):
                 raise ValueError
             if "timestamp" not in entry:
-                warn("warning: Pi read_history: missing optional native field timestamp")
+                warn_native(
+                    "Pi",
+                    "read_history",
+                    "timestamp",
+                    "warning: Pi read_history: missing optional native field timestamp",
+                )
             elif entry["timestamp"] is not None:
                 _time(entry["timestamp"])
             indexed[key], positions[key] = entry, position

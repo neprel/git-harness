@@ -25,7 +25,6 @@ pytestmark = pytest.mark.unit
 def imported(workspace, monkeypatch):
     # Existing records model Linux token/domain independently of the test host.
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="linux"))
-    monkeypatch.setattr(import_activity, "sys", SimpleNamespace(platform="linux"))
     event = PortableEvent(
         "import-1",
         Provenance("fixture", "source", 0),
@@ -80,6 +79,19 @@ def test_sealed_fresh_candidate_with_no_published_replacement_is_inactive(import
     assert not (imported.home / "sessions").exists()
 
 
+def test_appended_import_is_inactive_without_a_published_writer(imported):
+    path = imported.native.history_path
+    records = [json.loads(line) for line in path.read_bytes().splitlines()]
+    record = dict(records[-1])
+    record["uuid"] = "22222222-2222-4222-8222-222222222222"
+    record["parentUuid"] = records[-1]["uuid"]
+    record["message"] = {"role": "user", "content": "appended native turn"}
+    with path.open("ab") as stream:
+        stream.write((json.dumps(record) + "\n").encode())
+    result = managed.probe(imported.request)
+    assert result.available is False and result.status == "offline"
+
+
 def test_empty_existing_native_registry_and_dead_known_record(imported, monkeypatch):
     domain(monkeypatch)
     publish(imported)
@@ -92,7 +104,7 @@ def test_live_matching_native_writer_refuses_import(imported, monkeypatch):
     monkeypatch.setattr(
         metadata,
         "_process",
-        lambda pid, deadline: ("123", "linux::fixture", "pin", imported.native.launch_directory),
+        lambda pid, deadline: (123.0, "linux::fixture", "pin", imported.native.launch_directory),
     )
     result = managed.probe(imported.request)
     assert result.available is True and result.status == "busy" and not result.safe_terminal
@@ -104,18 +116,18 @@ def test_darwin_published_writer_uses_its_native_domain_and_birth_token(
 ):
     start = "Thu Dec  3 11:00:00 2026"
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
-    monkeypatch.setattr(import_activity, "sys", SimpleNamespace(platform="darwin"))
     pid = 987654321 if case == "dead" else os.getpid()
     publish(
         imported,
         pid,
-        procStart="123" if case == "wrong-start" else start,
+        procStart=start,
+        startedAt=1 if case == "wrong-start" else 124000,
         pidDomain="linux::fixture" if case == "wrong-domain" else "darwin",
     )
     monkeypatch.setattr(
         metadata,
         "_process",
-        lambda incoming, deadline: (start, "darwin", "pin", imported.native.launch_directory),
+        lambda incoming, deadline: (123.0, "darwin", "pin", imported.native.launch_directory),
     )
     result = managed.probe(imported.request)
     assert result.available is (True if case == "live" else False if case == "dead" else None)
@@ -196,9 +208,7 @@ def test_empty_registry_is_positive_known_absence_without_creating_records(impor
     assert list(directory.iterdir()) == []
 
 
-@pytest.mark.parametrize(
-    "changes", [{"pidDomain": "wrong"}, {"procStart": "unknown"}, {"cwd": "/other"}, {"pid": 1}]
-)
+@pytest.mark.parametrize("changes", [{"pidDomain": "wrong"}, {"cwd": "/other"}, {"pid": 1}])
 def test_malformed_matching_native_identity_is_unknown(imported, monkeypatch, changes):
     domain(monkeypatch)
     publish(imported, **changes)
@@ -213,7 +223,7 @@ def test_writer_lifetime_change_between_snapshots_is_unknown(imported, monkeypat
     monkeypatch.setattr(
         metadata,
         "_process",
-        lambda *a: ("123", "linux::fixture", "pin", imported.native.launch_directory),
+        lambda *a: (123.0, "linux::fixture", "pin", imported.native.launch_directory),
     )
     assert managed.probe(imported.request).available is None
 
@@ -253,7 +263,6 @@ def test_owner_approved_Darwin_optional_writer_rule_retains_sealed_activity(
     imported, monkeypatch, case
 ):
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
-    monkeypatch.setattr(import_activity, "sys", SimpleNamespace(platform="darwin"))
     path = publish(imported, 42, pidDomain="darwin", startedAt=100001)
     record = json.loads(path.read_bytes())
     del record["procStart"]
@@ -273,30 +282,27 @@ def test_owner_approved_Darwin_optional_writer_rule_retains_sealed_activity(
         metadata,
         "_process",
         lambda pid, deadline: (
-            "Thu Jan  1 00:01:40 1970",
+            birth,
             "darwin",
             "pin",
             imported.native.launch_directory,
-            birth,
         ),
     )
     before = imported.native.history_path.read_bytes(), path.read_bytes()
     result = managed.probe(imported.request)
-    assert result.available is (True if case in {"fresh", "clock-limit"} else None)
+    assert result.available is (False if case == "dead" else None if case == "stale" else True)
     assert not result.safe_terminal
     assert before == (imported.native.history_path.read_bytes(), path.read_bytes())
 
 
 def test_Darwin_optional_writer_cannot_bypass_missing_sealed_projection(imported, monkeypatch):
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
-    monkeypatch.setattr(import_activity, "sys", SimpleNamespace(platform="darwin"))
     storage._sidecar_path(imported.home, imported.native.session_id).unlink()
     assert managed.probe(imported.request).available is None
 
 
 def test_Darwin_full_fractional_writer_birth_change_is_unknown(imported, monkeypatch):
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
-    monkeypatch.setattr(import_activity, "sys", SimpleNamespace(platform="darwin"))
     path = publish(imported, 42, pidDomain="darwin", startedAt=100001)
     record = json.loads(path.read_bytes())
     del record["procStart"]
@@ -308,11 +314,10 @@ def test_Darwin_full_fractional_writer_birth_change_is_unknown(imported, monkeyp
         metadata,
         "_process",
         lambda pid, deadline: (
-            "Thu Jan  1 00:01:40 1970",
+            next(births),
             "darwin",
             "pin",
             imported.native.launch_directory,
-            next(births),
         ),
     )
     assert managed.probe(imported.request).available is None

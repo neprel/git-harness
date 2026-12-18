@@ -6,11 +6,11 @@ from dataclasses import replace
 
 import psutil
 
-from ...activation import Budget
 from ...defaults import DEFAULTS, Environment
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
 from ...history import HistoryConflict, _boundary
+from ...runtime import Budget
 from ...session import (
     Target,
     native_session,
@@ -214,20 +214,10 @@ class ManagedAdapter(Adapter):
         request = replace(request, session=read_context.read_locator(request.session))
         try:
             ended = storage.ended(request.session)
-            if ended and request.cursor is not None:
+            if ended:
                 return storage.read_checkpoint(request)
             if request.session.owner is None:
                 return storage.read_import(request)
-            if ended:
-                if "import" not in read_context.decode(request.session):
-                    raise HistoryConflict("Pi ended view has no explicit known branch checkpoint")
-                result = storage.read_import(
-                    replace(request, session=replace(request.session, owner=None))
-                )
-                return replace(
-                    result,
-                    session=replace(request.session, history_path=result.session.history_path),
-                )
             return live_read(request)
         except FileNotFoundError as error:
             # A socket can disappear while its owner exits. That does not say
@@ -237,7 +227,10 @@ class ManagedAdapter(Adapter):
                 path.lstat()
             except FileNotFoundError:
                 if storage.ended(request.session):
-                    return MissingHistory(request.session)
+                    return MissingHistory(
+                        request.session,
+                        "empty" if request.allow_empty and request.cursor is None else "not_found",
+                    )
             raise HistoryConflict("Pi captured transcript absence is unverified") from error
         except protocol.ProtocolError as error:
             raise HistoryConflict("Pi native branch/endpoint cannot be verified") from error

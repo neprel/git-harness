@@ -130,10 +130,10 @@ def test_ended_owner_and_restarted_pid_birth_are_orphans(live_workers):
     native.wait()
     assert gc.collect(2, first).cleaned == [record.identifier]
     second, native2, child2, record2 = live_workers("restarted")
-    proof_path = workers._proof_path(second, record2.identifier)
-    proof = json.loads(proof_path.read_text())
-    proof["owner"]["process"]["created_at"] -= 10
-    atomic_json(proof_path, proof)
+    record_path = workers._record_path(second, record2)
+    value = json.loads(record_path.read_text())
+    value["runtime"]["owner"]["process"]["created_at"] -= 10
+    atomic_json(record_path, value)
     assert gc.collect(2, second).cleaned == [record2.identifier]
     assert native2.poll() is None
 
@@ -146,7 +146,8 @@ def test_reused_worker_pid_is_stale_metadata_not_signal(live_workers, processes)
     bad = replace(
         record, pid=unrelated.pid, created_at=psutil.Process(unrelated.pid).create_time() - 10
     )
-    atomic_json(workers._record_path(target, bad), bad.public())
+    original = json.loads(workers._record_path(target, record).read_text())
+    atomic_json(workers._record_path(target, bad), {**bad.public(), "runtime": original["runtime"]})
     result = gc.collect(1, target)
     assert result.cleaned == [record.identifier] and not result.failed
     assert unrelated.poll() is None and child.poll() is None and native.poll() is None
@@ -157,7 +158,10 @@ def test_uncertain_and_missing_worker_proof_skipped(live_workers, monkeypatch):
     monkeypatch.setattr(gc, "registered_owner", lambda *args: (None, None))
     result = gc.collect(1, target)
     assert result.skipped == [(record.identifier, "owner is unknown")] and child.poll() is None
-    workers._proof_path(target, record.identifier).unlink()
+    path = workers._record_path(target, record)
+    value = json.loads(path.read_text())
+    del value["runtime"]
+    atomic_json(path, value)
     result = gc.collect(1, target)
     assert result.skipped == [(record.identifier, "worker proof is unknown")]
     assert workers._record_path(target, record).exists() and child.poll() is None
@@ -244,7 +248,6 @@ def test_gc_rejects_selectors(option, capsys):
 def test_missing_whole_record_reported_and_worker_kept(live_workers):
     target, native, child, record = live_workers("no-record")
     workers._record_path(target, record).unlink()
-    workers._proof_path(target, record.identifier).unlink()
     result = gc.collect(1)
     assert result.skipped == [(f"pid:{child.pid}", "worker record is missing or unreadable")]
     assert not result.cleaned and child.poll() is None and native.poll() is None

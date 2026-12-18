@@ -130,3 +130,53 @@ def test_extended_ownerless_file_does_not_guess_a_native_active_leaf(incoming):
     path.write_bytes(path.read_bytes() + b"\n")
     with pytest.raises(HistoryConflict, match="verified SDK branch"):
         storage.read_import(ReadHistoryRequest(result.session, 2))
+
+
+def test_ended_import_checkpoints_linear_suffix_without_duplicates(incoming, monkeypatch):
+    written = storage.materialize(incoming)
+    before = storage.read_import(ReadHistoryRequest(written.session, 2))
+    path = written.session.history_path
+    origin = read_context.decode(written.session)
+    record = {
+        "type": "message",
+        "id": "1234abcd",
+        "parentId": origin["import"]["leaf_id"],
+        "timestamp": "2026-12-18T00:00:00Z",
+        "message": {"role": "user", "content": [{"type": "text", "text": "new native turn"}]},
+    }
+    with path.open("ab") as stream:
+        stream.write((json.dumps(record) + "\n").encode())
+    monkeypatch.setattr(storage, "ended", lambda native: True)
+    delta = storage.read_checkpoint(ReadHistoryRequest(written.session, 2, before.cursor))
+    assert [event.content.text for event in delta.events] == ["new native turn"]
+    assert delta.projection == incoming.projection
+    repeated = storage.read_checkpoint(ReadHistoryRequest(written.session, 2, delta.cursor))
+    assert repeated.events == () and repeated.cursor == delta.cursor
+
+
+@pytest.mark.parametrize("change", ["divergent", "partial", "unknown-owner"])
+def test_cold_suffix_never_bypasses_branch_completeness_or_actual_owner(
+    incoming, monkeypatch, change
+):
+    written = storage.materialize(incoming)
+    before = storage.read_import(ReadHistoryRequest(written.session, 2))
+    path = written.session.history_path
+    parent = before.cursor.branch_head
+    record = {
+        "type": "message",
+        "id": "1234abcd",
+        "parentId": parent,
+        "timestamp": "2026-12-18T00:00:00Z",
+        "message": {"role": "user", "content": [{"type": "text", "text": "new"}]},
+    }
+    suffix = (json.dumps(record) + "\n").encode()
+    if change == "divergent":
+        suffix += (json.dumps({**record, "id": "abcd1234"}) + "\n").encode()
+    elif change == "partial":
+        suffix = suffix[:-1]
+    path.write_bytes(path.read_bytes() + suffix)
+    retained = path.read_bytes()
+    monkeypatch.setattr(storage, "ended", lambda native: change != "unknown-owner")
+    with pytest.raises(HistoryConflict):
+        storage.read_checkpoint(ReadHistoryRequest(written.session, 2, before.cursor))
+    assert path.read_bytes() == retained

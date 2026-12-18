@@ -1,6 +1,7 @@
 """Approved CHANGE-009 selection forwarding through real generic Core paths."""
 
 import os
+import sys
 from dataclasses import asdict, fields
 
 import psutil
@@ -25,6 +26,7 @@ from git_harness.session import (
     NativeSession,
     RuntimeOwner,
     Target,
+    atomic_json,
     check_registration,
     read_registration,
     register,
@@ -68,7 +70,9 @@ def test_default_and_third_positional_input_remain_compatible(workspace):
     ]
 
 
-def test_session_replacement_check_launch_and_import_receive_exact_custom_file(workspace):
+def test_session_replacement_check_launch_and_import_receive_exact_custom_file(
+    workspace, processes
+):
     target = Target(workspace.work / "custom.json", workspace.work)
     alpha = SelectedHarness("alpha", workspace.root / "native", target.path)
     beta = SelectedHarness("beta", workspace.root / "native", target.path)
@@ -85,13 +89,20 @@ def test_session_replacement_check_launch_and_import_receive_exact_custom_file(w
         ),
     )
     adapters = {"alpha": alpha, "beta": beta}
-    native = NativeSession("alpha", "A", workspace.work)
-    register(target, native, alpha, 2)
-    # No owner proof: replacement must actually probe its predecessor.
+    # A saved offline source has no live owner; adoption must probe it.
+    atomic_json(
+        target.path,
+        {"agent_id": "saved-source", "harness": "alpha", "alpha": {"session_id": "A"}},
+    )
+    child = processes.spawn([sys.executable, "-c", "import time; time.sleep(60)"])
+    owner = RuntimeOwner("", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()))
+    native = NativeSession("alpha", "A", workspace.work, owner=owner)
     register(target, native, alpha, 2)
     assert len(alpha.probes) == 1
     check_registration(target, adapters, 2)
     assert len(alpha.probes) == 2
+    child.terminate()
+    child.wait(timeout=2)
     guard(target, read_registration(target), adapters, 2)
     assert len(alpha.probes) == 3
     result = synchronize(
@@ -142,7 +153,8 @@ def test_resolved_alias_forwarding_uses_canonical_selected_file(workspace):
     original = workspace.work / "selected.json"
     target = Target(original, workspace.work)
     adapter = SelectedHarness("alpha", workspace.root / "native", original)
-    register(target, NativeSession("alpha", "A", workspace.work), adapter, 2)
+    owner = RuntimeOwner("", ProcessIdentity(os.getpid(), psutil.Process().create_time()))
+    register(target, NativeSession("alpha", "A", workspace.work, owner=owner), adapter, 2)
     alias = workspace.work / "alias.json"
     alias.symlink_to(original)
     selected = resolve_target(

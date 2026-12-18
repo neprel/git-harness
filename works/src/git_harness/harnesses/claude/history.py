@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from ...diagnostics import warn
+from ...diagnostics import native_fields
 from ...errors import GitHarnessError
 from ...history import (
     CompactionContent,
@@ -77,11 +77,7 @@ def release(value):
 
 
 def _warn_fields(value, known, optional=(), *, operation="read_history"):
-    for field in sorted(set(value) - set(known)):
-        warn(f"warning: Claude {operation}: additional native field {field!a:.80}")
-    for field in optional:
-        if field not in value:
-            warn(f"warning: Claude {operation}: missing optional native field {field}")
+    native_fields("Claude", value, known, optional, operation=operation)
 
 
 def _channel_user(record):

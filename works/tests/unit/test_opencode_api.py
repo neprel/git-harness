@@ -7,7 +7,6 @@ import json
 import socket
 import threading
 import time
-import uuid
 from contextlib import contextmanager, suppress
 from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -36,47 +35,28 @@ def test_native_extra_envelope_fields_warn_but_missing_data_is_an_error(capsys):
 
 
 def history_request():
-    from git_harness.activation import (
-        ActivationKey,
-        BoundOwner,
-        Enrollment,
-        ResponderIdentity,
-        namespace,
-    )
     from git_harness.harnesses.base import ReadHistoryRequest
     from git_harness.processes import ProcessIdentity
-    from git_harness.session import NativeSession, local_boot
+    from git_harness.session import NativeSession, RuntimeOwner
 
-    process = ProcessIdentity(1111, 1.0)
-    key = ActivationKey(
-        "/fixture/agent.json",
-        str(CWD),
+    native = NativeSession(
         "opencode",
         SID,
-        local_boot(),
-        namespace(),
-        process,
-        "fixture-native-token",
-    )
-    enrolled = Enrollment(
-        str(uuid.uuid4()),
-        BoundOwner(key, "fixture-owner", "fixture-runtime"),
-        ResponderIdentity(
-            process,
-            key.boot,
-            key.namespace,
-            json.dumps(
-                {
-                    "version": 1,
-                    "setup": "fixture-setup",
-                    "endpoint": "/fixture/view.sock",
-                    "backend": {"pid": process.pid, "created_at": process.created_at},
-                    "url": "http://127.0.0.1:12345",
-                }
-            ),
+        CWD,
+        owner=RuntimeOwner("fixture-owner", ProcessIdentity(1111, 1.0)),
+        runtime_context=json.dumps(
+            {
+                "version": 1,
+                "target": "/fixture/agent.json",
+                "session_id": SID,
+                "launch_directory": str(CWD),
+                "view": "/fixture/view.sock",
+                "backend": {"pid": 1111, "created_at": 1.0},
+                "url": "http://127.0.0.1:12345",
+            }
         ),
     )
-    return ReadHistoryRequest(NativeSession("opencode", SID, CWD, enrollment=enrolled), 2)
+    return ReadHistoryRequest(native, 2)
 
 
 @pytest.mark.parametrize("tested_platform", ["linux", "darwin"])
@@ -164,7 +144,7 @@ def test_saved_context_checks_original_import_prefix_after_later_turns(monkeypat
         assert all(method == "GET" for method, *_ in state["requests"])
 
 
-def test_v2_bound_read_returns_noncredential_context_without_changing_enrollment(monkeypatch):
+def test_v2_bound_read_returns_noncredential_context_without_changing_runtime_locator(monkeypatch):
     from git_harness.harnesses.opencode import read as operation
     from git_harness.harnesses.opencode import read_context
 
@@ -175,11 +155,10 @@ def test_v2_bound_read_returns_noncredential_context_without_changing_enrollment
         "service_file": "/fixture/service.json",
         "database": "/fixture/opencode.db",
     }
-    old = request.session.enrollment
-    metadata = json.loads(old.responder.identity)
+    metadata = json.loads(request.session.runtime_context)
     metadata.update(version=2, origin=selected)
-    enrolled = replace(old, responder=replace(old.responder, identity=json.dumps(metadata)))
-    request = replace(request, session=replace(request.session, enrollment=enrolled))
+    captured = json.dumps(metadata)
+    request = replace(request, session=replace(request.session, runtime_context=captured))
     with server() as (_, client):
         monkeypatch.setattr(
             operation, "native_client", lambda enrolled: (client, "verified-backend")
@@ -191,7 +170,7 @@ def test_v2_bound_read_returns_noncredential_context_without_changing_enrollment
         result = operation.read(request)
         parsed = read_context.parse(result.session.history_context, SID)
         assert parsed.origin == selected and parsed.launch_directory == CWD
-        assert result.session.enrollment == enrolled and result.projection is None
+        assert result.session.runtime_context == captured and result.projection is None
         assert "password" not in result.session.history_context
 
 
@@ -205,7 +184,7 @@ def test_history_read_unknown_context_never_borrows_endpoint_or_calls_api(monkey
     native = replace(
         native,
         **{
-            "missing": {"enrollment": None},
+            "missing": {"runtime_context": None},
             "sid": {"session_id": "ses_other"},
             "cwd": {"launch_directory": Path("/elsewhere")},
             "harness": {"harness": "other"},

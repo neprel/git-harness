@@ -2,17 +2,16 @@
 
 import math
 import os
-import re
 from dataclasses import replace
 from pathlib import Path
 
 import psutil
 
-from ...activation import Budget
 from ...defaults import DEFAULTS
 from ...errors import GitHarnessError
 from ...history import HistoryConflict
 from ...processes import ProcessIdentity
+from ...runtime import Budget
 from ...session import (
     Target,
     local_boot,
@@ -100,7 +99,6 @@ def scope(native):
 def _owned(native, value):
     child = _process(value["child"].pid)
     helper = _process(value["helper"].pid)
-    arguments = helper.cmdline()
     if (
         child.create_time() != value["child"].created_at
         or child.ppid() != value["helper"].pid
@@ -108,19 +106,8 @@ def _owned(native, value):
         or helper.create_time() != value["helper"].created_at
         or helper.uids().real != os.geteuid()
         or Path(child.cwd()).resolve() != value["launch_directory"]
-        or len(arguments) != 13
-        or arguments[1:4] != ["-I", "-B", "-c"]
-        or arguments[4] != launch.ENTRY
-        or re.fullmatch(r"[0-9a-f]{64}", arguments[7]) is None
-        or launch.selected_file(arguments[8]) != value["target"]
-        or read_context._path(arguments[9]) != value["launch_directory"]
-        or read_context._path(arguments[10]) != Path(child.exe()).resolve()
-        or arguments[11] != value["session_id"]
-        or arguments[12] not in {"new", "resume"}
-        or Path(helper.exe()).resolve() != Path(arguments[0]).resolve()
     ):
         raise supervisor.OwnedUnknown("Claude owned child association changed")
-    read_context._path(arguments[6])
     environment = child.environ()
     if (
         environment.get(launch.REGISTRATION) != str(value["target"])
@@ -140,6 +127,44 @@ def _owned(native, value):
         raise supervisor.OwnedUnknown("Claude current owner differs from owned scope")
 
 
+def _direct_probe(request, transport, budget):
+    from . import channel_binding
+
+    native = request.session
+    target = channel_binding.direct_scope(native)
+    if request.registration_path is not None and request.registration_path != target.path:
+        raise supervisor.OwnedUnknown("Claude direct target differs")
+    if process_alive(native.owner.process) is False:
+        return ProbeResult(False, Activity.OFFLINE, "Claude direct native process ended")
+    home = read_context.home(native)
+    state = metadata.observe(
+        home,
+        native.owner.process.pid,
+        native.session_id,
+        native.launch_directory,
+        budget.remaining(),
+    )
+    if state.created_at != native.owner.process.created_at:
+        raise supervisor.OwnedUnknown("Claude direct native process changed")
+    if state.status == "busy":
+        return ProbeResult(True, Activity.BUSY, "Claude direct native session is busy")
+    view = observation.capture_visible(replace(request, timeout=budget.remaining()), transport)
+    if view is None:
+        return ProbeResult(True, Activity.UNKNOWN, "Claude direct input cannot be compared exactly")
+    after = metadata.observe(
+        home,
+        native.owner.process.pid,
+        native.session_id,
+        native.launch_directory,
+        budget.remaining(),
+    )
+    if after != state:
+        raise supervisor.OwnedUnknown("Claude direct native state changed")
+    return ProbeResult(
+        True, Activity.IDLE, "Claude direct requested-SID input matches", safe_terminal=True
+    )
+
+
 def probe(request, transport=None):
     unknown = ProbeResult(None, Activity.UNKNOWN, "Claude owned context is unverified")
     if not supervisor.supported_platform():
@@ -153,9 +178,7 @@ def probe(request, transport=None):
         if primary is not None:
             return primary
         if native.owner is not None and native.owner.runtime_id.startswith(channel_binding.PREFIX):
-            if process_alive(native.owner.process) is False:
-                return ProbeResult(False, Activity.OFFLINE, "Claude direct native process ended")
-            return unknown
+            return _direct_probe(request, transport, budget)
         if native.owner is None:
             active = import_activity.active(replace(request, timeout=budget.remaining()))
             return ProbeResult(
@@ -179,6 +202,8 @@ def probe(request, transport=None):
             native.launch_directory,
             budget.remaining(),
         )
+        if state.created_at != native.owner.process.created_at:
+            raise supervisor.OwnedUnknown("Claude native process changed")
         if state.status == "busy":
             return ProbeResult(True, Activity.BUSY, "Claude owned native session is busy")
         view = observation.capture_visible(replace(request, timeout=budget.remaining()), transport)

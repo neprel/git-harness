@@ -1,6 +1,7 @@
 """Selective native hook edits and real isolated installed helper guard."""
 
 import json
+import shlex
 import subprocess
 from dataclasses import replace
 
@@ -8,7 +9,7 @@ import pytest
 
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import ConfigureRequest
-from git_harness.harnesses.codex.configuration import hook_edit
+from git_harness.harnesses.codex.configuration import configure, hook_edit
 from git_harness.invocation import installed_invocation
 
 pytestmark = pytest.mark.unit
@@ -65,6 +66,75 @@ def test_owned_command_removal_preserves_other_group_settings(workspace):
     result = json.loads(edit.path.read_text())
     assert result["hooks"]["SessionStart"][0] == {"matcher": "startup", "hooks": []}
     assert hook_edit(req).action == "unchanged"
+
+
+def test_reconfigure_after_interpreter_relocation_preserves_users_and_noop(workspace):
+    req = request(workspace)
+    previous = workspace.root / "previous installation" / "python"
+    previous.parent.mkdir()
+    previous.symlink_to(req.executable[0])
+    older = replace(req, executable=(str(previous), *req.executable[1:]))
+    configure(older)
+    path = workspace.work / ".codex/hooks.json"
+    value = json.loads(path.read_text())
+    user = {"type": "command", "command": "echo user-owned"}
+    value["user_setting"] = "keep"
+    value["hooks"]["SessionStart"][0].update(matcher="startup", extra="keep")
+    value["hooks"]["SessionStart"][0]["hooks"].append(user)
+    path.write_text(json.dumps(value))
+    path.chmod(0o640)
+    previous.unlink()
+
+    before = path.read_bytes(), path.stat().st_mtime_ns
+    configure(replace(req, dry_run=True))
+    assert (path.read_bytes(), path.stat().st_mtime_ns) == before
+
+    configure(req)
+    current = json.loads(path.read_text())
+    assert current["user_setting"] == "keep"
+    assert current["hooks"]["SessionStart"][0] == {
+        "matcher": "startup",
+        "extra": "keep",
+        "hooks": [user],
+    }
+    for event in ("SessionStart", "SessionEnd"):
+        managed = current["hooks"][event][-1]["hooks"]
+        assert len(managed) == 1
+        assert shlex.split(managed[0]["command"]) == [
+            "exec",
+            *req.executable[:4],
+            "git_harness.harnesses.codex.registration",
+        ]
+        assert len(current["hooks"][event]) == (2 if event == "SessionStart" else 1)
+    assert path.stat().st_mode & 0o777 == 0o640
+    before = path.read_bytes(), path.stat().st_mtime_ns
+    assert configure(req).changes[0].action == "unchanged"
+    assert (path.read_bytes(), path.stat().st_mtime_ns) == before
+
+
+@pytest.mark.parametrize("variant", ["wrapped", "extra", "other-module", "inline"])
+def test_relocated_lookalike_user_commands_are_preserved(workspace, variant):
+    argv = [
+        "/previous installation/python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.codex.registration",
+    ]
+    if variant == "wrapped":
+        argv.insert(0, "echo")
+    elif variant == "extra":
+        argv.append("--user-option")
+    elif variant == "other-module":
+        argv[-1] += ".user"
+    else:
+        argv[-2:] = ["-c", "print('git_harness.harnesses.codex.registration')"]
+    user = {"matcher": "keep", "hooks": [{"type": "command", "command": shlex.join(argv)}]}
+    path = workspace.work / ".codex/hooks.json"
+    path.parent.mkdir()
+    path.write_text(json.dumps({"hooks": {"SessionStart": [user]}}))
+    configure(request(workspace))
+    assert json.loads(path.read_text())["hooks"]["SessionStart"][0] == user
 
 
 @pytest.mark.parametrize(
@@ -153,9 +223,6 @@ def test_hook_configuration_is_independent_of_package_version_origin_and_digest(
 
     req = request(workspace)
     before = hook_edit(req).after
-    monkeypatch.setattr(invocation, "__version__", "future-compatible-release")
+    monkeypatch.setattr("git_harness.__version__", "future-compatible-release")
     monkeypatch.setattr(invocation, "__file__", "/different/installation/invocation.py")
-    monkeypatch.setattr(
-        invocation.hashlib, "sha256", lambda *args: pytest.fail("callback package fingerprint")
-    )
     assert hook_edit(request(workspace)).after == before

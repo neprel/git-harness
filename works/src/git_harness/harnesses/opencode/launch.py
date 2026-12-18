@@ -45,8 +45,8 @@ def plan(request):
                 and data["opencode"]["session_id"] == request.session_id
             ):
                 native = native_session(target, data)
-                if native.enrollment is not None:
-                    selected = reference(native.enrollment)[0].get("origin")
+                if native.runtime_context is not None:
+                    selected = reference(native)[0].get("origin")
                     captured_cwd = native.launch_directory
         snapshot = HistoryStore(target).snapshot()
         entry = (

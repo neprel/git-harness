@@ -2,6 +2,23 @@
 
 For command parameters, JSON fields and errors, see [sync and run](cli.md#sync).
 
+Normal managed runs checkpoint completed conversation before resume/switch and
+after foreground exit through the same operation as explicit `sync`. Native
+startup/shutdown callbacks register or stop original workers without bulk history
+work. Existing supported completed-turn checkpoints apply only to enabled targets;
+there is no background history observer. After an ordinary direct launch, use
+explicit `sync` or the next managed run. Abrupt death cannot guarantee that every
+displayed turn reached native storage.
+
+A validated imported prefix may grow by normal appended native turns. Once the
+captured writer is positively ended, checkpoint the suffix once while retaining
+the imported projection, cursor, provenance and losses. Unknown/live writers,
+modified prefixes and divergent branches remain errors. A verified fresh
+zero-turn managed session may have no transcript; its normal exit succeeds without
+inventing a turn. Missing previously known nonempty history remains an error at
+managed exit. An uncertain import retains its identified recovery record and is
+never repeated blindly.
+
 ## Portable metadata and local checkpoints
 
 The CHANGE-015 serialization mapping received independent review before source

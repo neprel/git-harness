@@ -298,7 +298,8 @@ def test_redirect_refuses_changed_installation_or_preexisting_capture_without_ov
     assert capture.read_text() == "PRIVATE_KEEP"
     assert (request.config_directory / ".mcp.json").read_bytes() == before
     capture.unlink()
-    alias = output / "different installed Python"
+    alias = output / "different installation" / "python"
+    alias.parent.mkdir()
     alias.symlink_to(data["mcpServers"]["git-harness"]["command"])
     data["mcpServers"]["git-harness"]["command"] = str(alias)
     (request.config_directory / ".mcp.json").write_text(json.dumps(data))
@@ -307,7 +308,7 @@ def test_redirect_refuses_changed_installation_or_preexisting_capture_without_ov
     assert not capture.exists()
 
 
-def test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture(configured):
+def test_actual_guarded_exec_same_identity_stdio_and_inert_eof(configured):
     request, output, original = configured
     channel_capsule._redirect_mcp(request, output)
     entry = json.loads((request.config_directory / ".mcp.json").read_text())["mcpServers"][
@@ -344,6 +345,7 @@ def test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture(c
             assert selector.select(3)
         response = child.stdout.readline()
         assert json.loads(response)["id"] == 1
+        assert json.loads(response)["result"]["capabilities"] == {}
         assert (
             process.pid == child.pid
             and process.create_time() == birth
@@ -359,15 +361,10 @@ def test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture(c
             channel_wire.frame(dict(jsonrpc="2.0", method="notifications/initialized"))
         )
         child.stdin.flush()
-        child.wait()
         child.stdin.close()
-        assert child.returncode == 1 and child.stdout.read() == b"" and child.stderr.read() == b""
-        raw = (output / "mcp-helper.stderr").read_bytes()
-        assert raw.startswith(b"git-harness: Claude channel parent/publication is unverified\n")
-        value = failure_projection.channel_failure_facts(output / "mcp-helper.stderr")
-        assert value["channel_failure_phase"] == 3 and value["channel_failure_site"] == 5
-        assert value["channel_failure_type"] in {2, 3}  # Unsupported host or invalid Native SID.
-        assert value["channel_failure_last_callback"] is None
+        child.wait(timeout=3)
+        assert child.returncode == 0 and child.stdout.read() == b"" and child.stderr.read() == b""
+        assert (output / "mcp-helper.stderr").read_bytes() == b""
     finally:
         if child.poll() is None:
             child.kill()

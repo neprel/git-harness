@@ -20,7 +20,11 @@ pytestmark = pytest.mark.integration
 def context(workspace, processes):
     target = session.Target(workspace.work / "agent.json", workspace.work)
     a, b = [HistoryHarness(name, workspace.root / "native") for name in ("alpha", "beta")]
-    session.register(target, session.NativeSession("alpha", "A", workspace.work), a, 1)
+    # Existing offline portable registration, not a current native init.
+    session.atomic_json(
+        target.path,
+        {"agent_id": "fixture-source", "harness": "alpha", "alpha": {"session_id": "A"}},
+    )
     child = processes.spawn(
         [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
     )
@@ -37,6 +41,7 @@ def context(workspace, processes):
         "child": asdict(identity),
         "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
     }
+    target.runtime_directory.mkdir(parents=True, exist_ok=True)
     session.atomic_json(target.runtime_directory / "launch.json", intent)
     return target, a, b, native, intent
 

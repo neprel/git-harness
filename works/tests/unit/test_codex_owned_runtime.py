@@ -11,8 +11,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import activation
-from git_harness.activation import Budget
+from git_harness import runtime as activation
 from git_harness.delivery import DeliveryStatus
 from git_harness.harnesses.base import (
     Activity,
@@ -25,6 +24,7 @@ from git_harness.harnesses.codex import api, owned, read_context, runtime, stora
 from git_harness.harnesses.codex.api import Client as ProtocolClient
 from git_harness.history import HistoryConflict, ProjectionBoundary
 from git_harness.processes import ProcessIdentity
+from git_harness.runtime import Budget
 from git_harness.session import RuntimeOwner
 
 pytestmark = pytest.mark.usefixtures("codex_import_provider")
@@ -467,4 +467,3 @@ def test_private_runtime_does_not_replace_public_adapter():
 
     assert runtime.OwnedAdapter().capabilities == runtime.Adapter.capabilities
     assert type(HARNESSES["codex"]) is runtime.Adapter
-    assert not HARNESSES["codex"].capabilities.activation_ownership

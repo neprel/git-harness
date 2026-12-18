@@ -9,6 +9,7 @@ from pathlib import Path
 from . import __version__
 from .commands import COMMANDS
 from .defaults import DEFAULTS, Environment
+from .diagnostics import warning_scope
 from .errors import ExitCode, GitHarnessError
 from .harnesses import HARNESSES
 from .validation import duration, endpoint_url, nonempty
@@ -81,10 +82,12 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+@warning_scope(new=True)
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     try:
         args = parser.parse_args(argv)
+        args.application_arguments = tuple(sys.argv[1:] if argv is None else argv)
         # Snapshot package configuration once. Native discovery receives its own
         # explicitly scoped environment through the adapter request contract.
         args.environment = Environment.from_environ(os.environ)

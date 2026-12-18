@@ -1,0 +1,210 @@
+"""Actual owned Python process and PID publication stand in for Native, without a client."""
+
+import io
+import json
+import sys
+from dataclasses import replace
+from types import SimpleNamespace
+
+import psutil
+import pytest
+
+from git_harness.harnesses import HARNESSES
+from git_harness.harnesses.claude import channel_binding, hooks, metadata, read_context, storage
+from git_harness.processes import ProcessIdentity
+from git_harness.session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    native_session,
+    read_registration,
+    register,
+    registered_owner,
+)
+
+SID = "11111111-1111-4111-8111-111111111111"
+NEXT = "22222222-2222-4222-8222-222222222222"
+
+
+@pytest.fixture
+def native(workspace, processes, monkeypatch, fake_harness):
+    workspace.environment.update(GIT_HARNESS_DIR="selected", GIT_HARNESS_FILE="custom.json")
+    target = Target(workspace.work / "selected/custom.json", workspace.work)
+    old = processes.spawn([sys.executable, "-c", "import threading; threading.Event().wait()"])
+    prior = psutil.Process(old.pid)
+    fake_harness.name = "codex"
+    register(
+        target,
+        NativeSession(
+            "codex",
+            "previous",
+            workspace.work,
+            owner=RuntimeOwner("", ProcessIdentity(prior.pid, prior.create_time())),
+        ),
+        fake_harness,
+        1,
+    )
+    old.terminate()
+    old.wait(timeout=2)
+    child = processes.spawn([sys.executable, "-c", "import threading; threading.Event().wait()"])
+    process = psutil.Process(child.pid)
+    home = storage.native_home(workspace.environment)
+    directory = home / "sessions"
+    directory.mkdir()
+    path = directory / f"{child.pid}.json"
+
+    def publish(sid):
+        path.write_text(
+            json.dumps(
+                {
+                    "pid": child.pid,
+                    "sessionId": sid,
+                    "kind": "interactive",
+                    "entrypoint": "cli",
+                    "cwd": str(workspace.work),
+                    "pidDomain": metadata.pid_domain(),
+                    "status": "idle",
+                }
+            )
+        )
+        path.chmod(0o600)
+
+    publish(SID)
+    monkeypatch.setattr(channel_binding.os, "getppid", lambda: child.pid)
+    payload = {"hook_event_name": "SessionStart", "session_id": SID, "cwd": str(workspace.work)}
+    return SimpleNamespace(
+        target=target,
+        child=child,
+        process=process,
+        home=home,
+        path=path,
+        publish=publish,
+        payload=payload,
+        workspace=workspace,
+    )
+
+
+def test_no_channel_start_registers_actual_claude_without_ingress_and_reload_keeps_owner(
+    native, monkeypatch
+):
+    monkeypatch.setattr(
+        "git_harness.harnesses.claude.channel_server.Ingress",
+        lambda *a: pytest.fail("startup created ingress"),
+    )
+    assert hooks.handle(json.dumps(native.payload).encode()) is None
+    data = read_registration(native.target)
+    owner, alive = registered_owner(native.target, data)
+    assert data["harness"] == "claude" and data["claude"] == {"session_id": SID}
+    assert data["codex"] == {"session_id": "previous"}
+    assert alive is True and owner.process == ProcessIdentity(
+        native.child.pid, native.process.create_time()
+    )
+    assert read_context.home(native_session(native.target, data)) == native.home
+    # Only this same Native process/SID may retain its previously published endpoint.
+    current = native_session(native.target, data)
+    current = replace(current, endpoints={"url": "http://127.0.0.1:1234/existing"})
+    register(native.target, current, HARNESSES["claude"], 1)
+    assert hooks.handle(json.dumps(native.payload).encode()) is None
+    repeated = read_registration(native.target)
+    assert (
+        repeated["agent_id"] == owner.agent_id
+        and repeated["claude"]["url"] == current.endpoints["url"]
+    )
+
+
+def test_actual_metadata_sid_change_registers_new_label_and_old_end_cannot_borrow_it(native):
+    hooks.handle(json.dumps(native.payload).encode())
+    first = read_registration(native.target)
+    native.publish(NEXT)
+    hooks.handle(json.dumps({**native.payload, "session_id": NEXT}).encode())
+    second = read_registration(native.target)
+    assert second["claude"]["session_id"] == NEXT and second["agent_id"] != first["agent_id"]
+    assert (
+        hooks.handle(json.dumps({**native.payload, "hook_event_name": "SessionEnd"}).encode())
+        is None
+    )
+    assert read_registration(native.target) == second and native.child.poll() is None
+
+
+def test_missing_actual_pid_metadata_reports_helper_error_without_registration(
+    native, monkeypatch, capsys
+):
+    before = native.target.path.read_bytes()
+    native.path.unlink()
+    monkeypatch.setattr(
+        sys, "stdin", SimpleNamespace(buffer=io.BytesIO(json.dumps(native.payload).encode()))
+    )
+    assert hooks.main() == 1
+    assert native.target.path.read_bytes() == before and native.child.poll() is None
+    output = capsys.readouterr()
+    assert output.out == "" and "unverified" in output.err
+
+
+@pytest.mark.parametrize("reload", [False, True])
+def test_sid_only_end_after_same_process_aba_cannot_stop_successor(native, processes, reload):
+    import select
+    from pathlib import Path
+
+    from git_harness import processes as workers
+    from git_harness.harnesses.claude import supervisor
+
+    hooks.handle(json.dumps(native.payload).encode())
+    original, environment = channel_binding.ending(SID, native.workspace.work, 1)
+    for sid in (NEXT, SID):
+        native.publish(sid)
+        hooks.handle(json.dumps({**native.payload, "session_id": sid}).encode())
+    if reload:
+        hooks.handle(json.dumps(native.payload).encode())
+    current = registered_owner(native.target, read_registration(native.target))[0]
+    assert current.agent_id != original.owner.agent_id
+    program = Path(__file__).resolve().parents[1] / "support/worker_program.py"
+    child = processes.spawn([sys.executable, str(program), "--target", str(native.target.path)])
+    assert select.select([child.stdout], [], [], 2)[0]
+    assert json.loads(child.stdout.readline())["pid"] == child.pid
+    before = native.target.path.read_bytes()
+    assert channel_binding.ending(SID, native.workspace.work, 1) is None
+    assert supervisor.finalize(original, HARNESSES, environment, checkpoint=False) is False
+    assert (
+        hooks.handle(json.dumps({**native.payload, "hook_event_name": "SessionEnd"}).encode())
+        is None
+    )
+    assert native.target.path.read_bytes() == before
+    assert workers.read_workers(native.target, "watchers")[0]["status"] == "running"
+    workers.stop_workers(native.target, 2, expected_owner=current, adapters=HARNESSES)
+    child.wait(timeout=2)
+
+
+@pytest.mark.parametrize("mode", ["idle", "busy", "no-view", "changed", "wrong-target", "ended"])
+def test_direct_probe_needs_current_metadata_and_exact_visible_input(native, monkeypatch, mode):
+    from dataclasses import replace
+
+    from git_harness.harnesses.base import Activity, ProbeRequest
+    from git_harness.harnesses.claude import managed
+
+    hooks.handle(json.dumps(native.payload).encode())
+    current = native_session(native.target, read_registration(native.target))
+    request = ProbeRequest(
+        current, 1, expected_input="literal 世界", registration_path=native.target.path
+    )
+    calls = []
+
+    def view(request, transport):
+        calls.append(request.expected_input)
+        if mode == "changed":
+            native.publish(NEXT)
+        return None if mode == "no-view" else object()
+
+    monkeypatch.setattr(managed.observation, "capture_visible", view)
+    if mode == "busy":
+        data = json.loads(native.path.read_bytes())
+        native.path.write_text(json.dumps({**data, "status": "busy"}))
+    if mode == "wrong-target":
+        request = replace(request, registration_path=native.target.path.with_name("other.json"))
+    if mode == "ended":
+        native.child.terminate()
+        native.child.wait(timeout=2)
+    result = managed.probe(request)
+    expected = {"idle": Activity.IDLE, "busy": Activity.BUSY, "ended": Activity.OFFLINE}
+    assert result.status == expected.get(mode, Activity.UNKNOWN)
+    assert result.safe_terminal is (mode == "idle")
+    assert calls == (["literal 世界"] if mode in {"idle", "no-view", "changed"} else [])

@@ -46,7 +46,6 @@ class InitCommand:
         parser.add_argument(
             "--no-tmux", action="store_true", default=DEFAULTS.flag, help="disable tmux discovery"
         )
-        parser.add_argument("--enrollment-json", action="store_true", help=SUPPRESS)
         parser.add_argument(
             "--hook", choices=harness_names(), default=DEFAULTS.automatic, help=SUPPRESS
         )
@@ -90,14 +89,6 @@ class InitCommand:
         if not args.no_tmux and not args.tmux_pane and "tmux_pane_id" not in session.endpoints:
             discovered = TmuxTransport().discover_current(session, dict(os.environ), args.timeout)
             session = replace(session, endpoints={**session.endpoints, **discovered})
-        if args.enrollment_json and session.invocation is None:
-            from ..errors import GitHarnessError
-
-            raise GitHarnessError(
-                "unsupported",
-                "enrollment reply requires verified native invocation",
-                ExitCode.UNSUPPORTED,
-            )
         receipt = register(
             target,
             session,
@@ -105,22 +96,9 @@ class InitCommand:
             args.timeout,
             adapters=HARNESSES,
             return_receipt=True,
+            descriptor_only=bool(args.session and not args.hook),
         )
         data = receipt.descriptor
-        if session.invocation is not None:
-            from dataclasses import asdict
-
-            print(
-                json.dumps(
-                    {
-                        "committed": True,
-                        "invocation_id": session.invocation.invocation_id,
-                        "enrollment": asdict(receipt.enrollment),
-                        "descriptor": data,
-                    },
-                    sort_keys=True,
-                )
-            )
-        elif not args.quiet:
+        if not args.quiet:
             print(f"{target.path}: {data['agent_id']}")
         return ExitCode.SUCCESS

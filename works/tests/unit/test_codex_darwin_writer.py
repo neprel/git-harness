@@ -11,11 +11,11 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import activation
-from git_harness.activation import Budget
+from git_harness import runtime as activation
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.codex import api, runtime
 from git_harness.processes import ProcessIdentity
+from git_harness.runtime import Budget
 
 
 @pytest.fixture

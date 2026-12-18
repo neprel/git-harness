@@ -111,10 +111,11 @@ def test_actual_probe_unknown_then_fully_verified_busy_with_original_owner(tmp_p
         Mock(
             side_effect=[
                 metadata.MetadataUnknown("controlled transition, not hosted cause"),
-                SimpleNamespace(status="busy"),
+                SimpleNamespace(status="busy", created_at=100),
             ]
         ),
     )
+    native.owner.process = SimpleNamespace(created_at=100)
     native.launch_directory = tmp_path
     requests, results = [], []
 

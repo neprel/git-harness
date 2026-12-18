@@ -23,7 +23,7 @@ from git_harness.history import (
     SyncRequest,
     synchronize,
 )
-from git_harness.session import NativeSession, Target, read_registration, register
+from git_harness.session import Target, atomic_json, read_registration
 from tests.support.history_harness import HistoryHarness
 
 pytestmark = pytest.mark.integration
@@ -56,7 +56,10 @@ def context(workspace, fake_clock):
     a, b = HistoryHarness("alpha", root), HistoryHarness("beta", root)
     a.create("A", [message(), message(index=1)])
     target = Target(workspace.work / "agent.json", workspace.work)
-    register(target, NativeSession(a.name, "A", workspace.work), a, 1)
+    # Restored offline source descriptor; no process receipt is fabricated.
+    atomic_json(
+        target.path, {"agent_id": "fixture-source", "harness": a.name, a.name: {"session_id": "A"}}
+    )
     store = HistoryStore(target, clock=fake_clock.now)
     return store, {a.name: a, b.name: b}, workspace.environment
 

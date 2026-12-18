@@ -1,14 +1,16 @@
 """Foreground child/receipt simulations only; no Native executable or inference."""
 
+import os
 import subprocess
+import sys
 from dataclasses import replace
 from types import SimpleNamespace
 
 import pytest
 
+from git_harness import local_state
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.antigravity import foreground
-from git_harness.harnesses.base import Activity, ProbeResult
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner, Target
 
@@ -44,6 +46,8 @@ def owned(tmp_path, monkeypatch):
             if self.interrupts:
                 self.interrupts -= 1
                 raise KeyboardInterrupt
+            if timeout is None:
+                self.steps = 0
             self.steps -= 1
             if self.steps <= 0:
                 self.returncode = self.native_code
@@ -62,8 +66,13 @@ def owned(tmp_path, monkeypatch):
     monkeypatch.setattr(
         foreground, "_process", lambda pid: SimpleNamespace(create_time=lambda: 100.0)
     )
+    monkeypatch.setattr(local_state, "begin_helper", lambda *args: None)
+    monkeypatch.setattr(local_state, "helper_child", lambda *args: None)
+    monkeypatch.setattr(local_state, "finish_helper", lambda *args: None)
     monkeypatch.setattr(
-        foreground, "capture", lambda *args: calls.append(("capture", args)) or receipt
+        local_state,
+        "helper_receipt",
+        lambda *args: calls.append(("capture", args)) or receipt.session,
     )
     monkeypatch.setattr(foreground, "HistoryStore", lambda target, env: (target, env))
 
@@ -123,7 +132,7 @@ def test_native_nonzero_exit_survives_cleanup_failure(owned, monkeypatch):
 
 
 def test_no_verified_identity_never_adopts_a_cleanup_owner(owned, monkeypatch):
-    monkeypatch.setattr(foreground, "capture", lambda *args: None)
+    monkeypatch.setattr(local_state, "helper_receipt", lambda *args: None)
     assert execute(owned) == 1
     assert [call[0] for call in owned.calls] == ["spawn"]
 
@@ -131,9 +140,12 @@ def test_no_verified_identity_never_adopts_a_cleanup_owner(owned, monkeypatch):
 def test_natural_id_after_initial_budget_is_still_captured_without_an_input_prompt(
     owned, monkeypatch
 ):
-    monkeypatch.setattr(foreground, "time", SimpleNamespace(monotonic=iter([0, 100000]).__next__))
-    captures = iter([None, owned.receipt])
-    monkeypatch.setattr(foreground, "capture", lambda *args: next(captures))
+    def late_receipt(*args):
+        assert owned.child.returncode is not None
+        owned.calls.append(("capture", args))
+        return owned.receipt.session
+
+    monkeypatch.setattr(local_state, "helper_receipt", late_receipt)
     assert execute(owned, None) == 0
     assert owned.calls[0][1] == [str(owned.client)]
     assert owned.calls[-1][1]["expected_owner"] == owned.owner
@@ -147,13 +159,13 @@ def test_ctrl_c_does_not_finalize_live_child_or_change_receipt(owned):
 
 def test_actual_child_settings_and_environment_are_fixed(owned, monkeypatch):
     settings = owned.target.launch_directory / "local.json"
-    original_capture = foreground.capture
+    original_capture = local_state.helper_receipt
 
     def capture(*args):
         owned.environment["HOME"] = "/unrelated/later/caller"
         return original_capture(*args)
 
-    monkeypatch.setattr(foreground, "capture", capture)
+    monkeypatch.setattr(local_state, "helper_receipt", capture)
     assert (
         foreground.supervise(owned.target, owned.environment, owned.client, SID, settings, {}) == 0
     )
@@ -161,40 +173,17 @@ def test_actual_child_settings_and_environment_are_fixed(owned, monkeypatch):
     assert owned.calls[-2][2]["HOME"] == str(owned.target.launch_directory)
 
 
-def test_capture_requires_exact_child_source_current_view_and_unchanged_descriptor(
-    tmp_path, monkeypatch
-):
-    target = Target(tmp_path / "chosen.json", tmp_path)
-    identity = ProcessIdentity(42, 100.0)
-    owner = RuntimeOwner("original", identity, "scope")
-    session = NativeSession("antigravity", SID, tmp_path, owner=owner)
-    descriptor = {"harness": "antigravity"}
-    monkeypatch.setattr(foreground, "read_registration", lambda target: dict(descriptor))
-    monkeypatch.setattr(foreground, "registered_owner", lambda target, data: (owner, True))
-    monkeypatch.setattr(foreground, "native_session", lambda *args: session)
-    monkeypatch.setattr(foreground.runtime, "context", lambda native: {"target": str(target.path)})
-    monkeypatch.setattr(
-        foreground.runtime, "current", lambda *args: ProbeResult(True, Activity.IDLE, "fixture")
+@pytest.mark.parametrize("invalid", ["harness", "owner"])
+def test_malformed_original_receipt_never_adopts_cleanup_owner(owned, monkeypatch, invalid):
+    from git_harness.history import HistoryConflict
+
+    candidate = replace(
+        owned.session, **({"harness": "other"} if invalid == "harness" else {"owner": None})
     )
-    assert foreground.capture(target, identity, SID, 1).session == session
-    assert foreground.capture(target, identity, OTHER, 1) is None
-    assert foreground.capture(target, ProcessIdentity(43, 100), SID, 1) is None
-    monkeypatch.setattr(
-        foreground.runtime, "current", lambda *args: ProbeResult(None, Activity.UNKNOWN, "fixture")
-    )
-    assert foreground.capture(target, identity, SID, 1) is None
-    monkeypatch.setattr(
-        foreground.runtime,
-        "current",
-        lambda *args: (
-            descriptor.update(agent_id="newer") or ProbeResult(True, Activity.IDLE, "fixture")
-        ),
-    )
-    assert foreground.capture(target, identity, SID, 1) is None
-    assert (
-        foreground.capture(replace(target, launch_directory=tmp_path / "other"), identity, SID, 1)
-        is None
-    )
+    monkeypatch.setattr(local_state, "helper_receipt", lambda *args: candidate)
+    with pytest.raises(HistoryConflict):
+        execute(owned)
+    assert [call[0] for call in owned.calls] == ["spawn"]
 
 
 def test_final_stop_failure_is_reported_after_sync(owned, monkeypatch):
@@ -261,3 +250,126 @@ def test_resume_restores_one_saved_origin_and_rejects_missing_or_conflicting_con
         caller,
         dict(request.environment),
     )
+
+
+def helper(owned, monkeypatch):
+    monkeypatch.setattr(
+        foreground, "os", SimpleNamespace(environ=owned.environment, getpid=os.getpid)
+    )
+    return foreground.main(
+        [str(owned.target.path), str(owned.target.launch_directory), str(owned.client), SID, ""]
+    )
+
+
+@pytest.mark.parametrize("relative", [".harness/agent.json", "custom/worker.json", "chosen.json"])
+@pytest.mark.parametrize("status", [0, 7])
+def test_helper_diagnostics_append_at_exact_selected_target_without_redirecting_native_fd2(
+    owned, monkeypatch, capfd, relative, status
+):
+    target = Target(owned.target.launch_directory / relative, owned.target.launch_directory)
+    monkeypatch.setattr(
+        foreground,
+        "os",
+        SimpleNamespace(
+            environ={**owned.environment, foreground.runtime.REGISTRATION: str(target.path)}
+        ),
+    )
+    log = target.runtime_directory / "diagnostics.log"
+    log.parent.mkdir(parents=True, mode=0o700)
+    log.write_text("prior content\n")
+    log.chmod(0o600)
+    before = log.stat()
+
+    def operation(selected, environment, client, sid, settings, adapters):
+        assert selected == target and client == owned.client and sid == SID and settings is None
+        print("Python warning 世界", file=sys.stderr)
+        print("native stdout")
+        os.write(2, b"native fd2\n")
+        return status
+
+    monkeypatch.setattr(foreground, "supervise", operation)
+    assert (
+        foreground.main(
+            [str(target.path), str(target.launch_directory), str(owned.client), SID, ""]
+        )
+        == status
+    )
+    output = capfd.readouterr()
+    assert output.out == "native stdout\n" and output.err == "native fd2\n"
+    assert log.read_text() == "prior content\nPython warning 世界\n"
+    assert log.stat().st_ino == before.st_ino and log.stat().st_mode & 0o777 == 0o600
+
+
+def test_helper_initial_diagnostic_open_failure_prevents_native_spawn(owned, monkeypatch, capsys):
+    log = owned.target.runtime_directory / "diagnostics.log"
+    log.mkdir(parents=True)
+    assert helper(owned, monkeypatch) == 1
+    assert owned.calls == []
+    error = capsys.readouterr().err
+    assert "operation_failed: cannot open diagnostic file:" in error and str(log) in error
+
+
+def test_helper_changed_target_refuses_before_opening_diagnostics(owned, monkeypatch, capsys):
+    owned.environment[foreground.runtime.REGISTRATION] = "/unrelated/target.json"
+    assert helper(owned, monkeypatch) == 1
+    assert not owned.calls and not owned.target.runtime_directory.exists()
+    assert capsys.readouterr().err == "git-harness: Antigravity owned launch is unverified\n"
+
+
+@pytest.mark.parametrize("status", [0, 7])
+@pytest.mark.parametrize("failure", ["write", "flush"])
+def test_helper_diagnostic_failure_defers_until_original_cleanup_and_preserves_nonzero_exit(
+    owned, monkeypatch, capsys, status, failure
+):
+    from git_harness import diagnostics
+
+    original_stream = diagnostics._Stream
+
+    class FailedFile:
+        def __init__(self, file):
+            self.file = file
+
+        def write(self, text):
+            if failure == "write":
+                raise OSError("synthetic diagnostic write failure")
+            return self.file.write(text)
+
+        def flush(self):
+            if failure == "flush":
+                raise OSError("synthetic diagnostic flush failure")
+            self.file.flush()
+
+        def close(self):
+            self.file.close()
+
+    monkeypatch.setattr(diagnostics, "_Stream", lambda file: original_stream(FailedFile(file)))
+    owned.child.native_code = status
+    original = foreground.finalize
+
+    def finalize(*args):
+        print("Python cleanup diagnostic", file=sys.stderr)
+        return original(*args)
+
+    monkeypatch.setattr(foreground, "finalize", finalize)
+    assert helper(owned, monkeypatch) == (status or 1)
+    assert [call[0] for call in owned.calls] == ["spawn", "capture", "sync", "stop"]
+    assert owned.calls[-1][1]["expected_owner"] == owned.owner
+    error = capsys.readouterr().err
+    assert "diagnostic file write or flush failed:" in error
+    assert "Python cleanup diagnostic" not in error
+
+
+def test_helper_final_sync_failure_is_logged_and_still_stops_original_owner(
+    owned, monkeypatch, capsys
+):
+    def fail(*args):
+        owned.calls.append(("sync_failed",))
+        raise GitHarnessError("fixture_sync", "fixture failure")
+
+    monkeypatch.setattr(foreground, "synchronize", fail)
+    assert helper(owned, monkeypatch) == 1
+    assert [call[0] for call in owned.calls][-2:] == ["sync_failed", "stop"]
+    assert owned.calls[-1][1]["expected_owner"] == owned.owner
+    assert not capsys.readouterr().err
+    log = owned.target.runtime_directory / "diagnostics.log"
+    assert log.read_text() == "git-harness: Antigravity original-owner final sync failed\n"

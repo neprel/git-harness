@@ -444,7 +444,7 @@ def test_malformed_origin_refuses_without_fallback(tmp_path, context):
 
 def test_context_is_bound_to_original_source_and_cwd_not_runtime_authority(tmp_path):
     native = storage.materialize(request(tmp_path)).session
-    assert native.owner is None and native.enrollment is None
+    assert native.owner is None
     for changed in (
         replace(native, session_id=str(uuid4())),
         replace(native, launch_directory=tmp_path / "other"),

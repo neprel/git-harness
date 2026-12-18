@@ -1,6 +1,5 @@
 """Private native metadata must not bootstrap clients or infer dead sessions."""
 
-import hashlib
 import json
 import os
 import sys
@@ -12,7 +11,7 @@ import pytest
 from git_harness.harnesses.claude import metadata
 
 SID = "10000000-0000-4000-8000-000000000000"
-HASH = "a" * 64
+EXECUTABLE = (1, 2, 3, 4, 5)
 
 
 @pytest.fixture
@@ -39,7 +38,7 @@ def published(tmp_path, monkeypatch, fake_clock):
     path.write_text(json.dumps(record))
     monkeypatch.setattr(metadata.sys, "platform", "linux")
     monkeypatch.setattr(
-        metadata, "_process", lambda pid, deadline: ("12345", "linux::pid:[42]", HASH, cwd)
+        metadata, "_process", lambda pid, deadline: (123.45, "linux::pid:[42]", EXECUTABLE, cwd)
     )
     return home, cwd, path, record
 
@@ -61,7 +60,7 @@ def test_idle_and_busy_observations_are_read_only(published):
     key.write_text("NEVER READ THIS KEY")
     before = {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in [path, key]}
     value = observe(published)
-    assert (value.pid, value.proc_start, value.cwd, value.status) == (42, "12345", cwd, "idle")
+    assert (value.pid, value.created_at, value.cwd, value.status) == (42, 123.45, cwd, "idle")
     assert before == {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in [path, key]}
     record["status"] = "busy"
     path.write_text(json.dumps(record))
@@ -77,8 +76,7 @@ def test_idle_and_busy_observations_are_read_only(published):
         ("kind", "background"),
         ("entrypoint", "sdk"),
         ("sessionId", "20000000-0000-4000-8000-000000000000"),
-        ("procStart", "12344"),
-        ("procStart", 12345),
+        ("startedAt", 1),
         ("pidDomain", "linux::pid:[foreign]"),
         ("cwd", "/foreign"),
         ("status", "waiting"),
@@ -144,7 +142,7 @@ def test_file_changes_across_process_observation_are_unknown(published, monkeypa
     def mutate(pid, deadline):
         record["status"] = "busy"
         path.write_text(json.dumps(record))
-        return "12345", "linux::pid:[42]", HASH, cwd
+        return 123.45, "linux::pid:[42]", EXECUTABLE, cwd
 
     monkeypatch.setattr(metadata, "_process", mutate)
     unknown(published)
@@ -153,7 +151,10 @@ def test_file_changes_across_process_observation_are_unknown(published, monkeypa
 def test_process_birth_changes_are_unknown(published, monkeypatch):
     _, cwd, _, _ = published
     values = iter(
-        [("12345", "linux::pid:[42]", HASH, cwd), ("12346", "linux::pid:[42]", HASH, cwd)]
+        [
+            (123.45, "linux::pid:[42]", EXECUTABLE, cwd),
+            (123.46, "linux::pid:[42]", EXECUTABLE, cwd),
+        ]
     )
     monkeypatch.setattr(metadata, "_process", lambda *args: next(values))
     unknown(published)
@@ -173,14 +174,15 @@ def test_unknown_platform_does_not_invoke_client(published, monkeypatch):
 
 def test_linux_process_snapshot_refuses_foreign_executable(monkeypatch, fake_clock):
     monkeypatch.setattr(metadata, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
-    # Exercise OS birth/hash/cwd collection against this local Python, never a client.
+    # Exercise OS birth/file identity/cwd collection against this local Python, never a client.
     if not sys.platform.startswith("linux"):
         return
 
-    checksum = hashlib.sha256(Path("/proc/self/exe").read_bytes()).hexdigest()
+    info = Path("/proc/self/exe").stat()
+    executable = info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
     value = metadata._process(os.getpid(), fake_clock.monotonic() + 5)
-    assert value[0] == Path("/proc/self/stat").read_text().rsplit(")", 1)[1].split()[19]
-    assert value[2:] == (checksum, Path.cwd())
+    assert value[0] == metadata.psutil.Process(os.getpid()).create_time()
+    assert value[2:] == (executable, Path.cwd())
 
 
 def test_replaced_session_directory_cannot_replay_old_metadata(published, monkeypatch):
@@ -195,7 +197,7 @@ def test_replaced_session_directory_cannot_replay_old_metadata(published, monkey
             record["sessionId"] = "20000000-0000-4000-8000-000000000000"
             path.write_text(json.dumps(record))
             changed = True
-        return "12345", "linux::pid:[42]", HASH, cwd
+        return 123.45, "linux::pid:[42]", EXECUTABLE, cwd
 
     monkeypatch.setattr(metadata, "_process", replace_directory)
     unknown(published)
@@ -207,3 +209,21 @@ def test_published_release_is_actual_observation_not_build_allowlist(published, 
     record["version"] = release
     path.write_text(json.dumps(record))
     assert observe(published).client_version == release
+
+
+@pytest.mark.parametrize("token", [None, "12344", 12345, "obsolete-token"])
+def test_optional_native_birth_token_is_not_ownership_authority(published, token):
+    _, _, path, record = published
+    record["procStart"] = token
+    path.write_text(json.dumps(record))
+    assert observe(published).created_at == 123.45
+
+
+def test_pid_publication_older_than_current_process_is_unknown(published, monkeypatch):
+    _, cwd, path, _ = published
+    stamp = path.stat()
+    birth = max(stamp.st_mtime_ns, stamp.st_ctime_ns) / 1e9 + 1
+    monkeypatch.setattr(
+        metadata, "_process", lambda *args: (birth, "linux::pid:[42]", EXECUTABLE, cwd)
+    )
+    unknown(published)

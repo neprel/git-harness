@@ -1,11 +1,4 @@
-"""TUI-owned pipe bridge to Core registration and captured lifecycle cleanup.
-
-The native plugin owns the child's pipes and answers exact challenged requests
-from its captured route state. No endpoint, service launch or manual init path
-is added. External verification/probing uses the separate witness client.
-"""
-
-from __future__ import annotations
+"""Native plugin registration and captured cleanup through ordinary local identity."""
 
 import json
 import os
@@ -13,38 +6,37 @@ import selectors
 import stat
 import sys
 import time
-import uuid
+from contextlib import suppress
 from dataclasses import asdict, replace
 from pathlib import Path
 
 import psutil
 
-from ...activation import (
-    ActivationInvocation,
-    ActivationKey,
-    ActivationState,
-    InvocationResult,
-    ResponderIdentity,
-    VerifyResult,
-    enrollment_from_record,
-    namespace,
-    runtime_owner,
-    uncertain,
-)
+from ...defaults import Environment
+from ...diagnostics import run_with_diagnostics, warning_scope
 from ...errors import GitHarnessError
-from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
-from ...processes import ProcessIdentity, stop_workers
-from ...session import NativeSession, RuntimeOwner, Target, local_boot, register
-from .adapter import Adapter, supported_platform
+from ...local_state import owner as captured_owner
+from ...processes import ProcessIdentity, process_entry, stop_workers
+from ...session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    process_alive,
+    read_registration,
+    register,
+    registered_owner,
+)
+from . import origin, read_context
 from .api import Endpoint
-from .origin import capture
+from .history import native_id
+from .witness import current
 
 MAX_FRAME = 65536
 
 
 def prepare():
     """Resolve once in the native launch cwd with the native startup environment."""
-    from ...defaults import DEFAULTS, Environment
+    from ...defaults import DEFAULTS
     from ...session import resolve_target
     from .launch import REGISTRATION, selected_file
 
@@ -77,17 +69,17 @@ class Pipe:
         for fd in (incoming, outgoing):
             mode = os.fstat(fd).st_mode
             if not (stat.S_ISFIFO(mode) or stat.S_ISSOCK(mode)):
-                raise uncertain("OpenCode helper requires owned subprocess pipes")
+                raise ValueError("OpenCode helper requires owned subprocess pipes")
             os.set_blocking(fd, False)
 
     def _ready(self, fd, event, deadline):
         remaining = min(deadline, self.deadline) - time.monotonic()
         if remaining <= 0:
-            raise uncertain("OpenCode bridge deadline expired")
+            raise ValueError("OpenCode bridge deadline expired")
         with selectors.DefaultSelector() as selector:
             selector.register(fd, event)
             if not selector.select(remaining):
-                raise uncertain("OpenCode bridge deadline expired")
+                raise ValueError("OpenCode bridge deadline expired")
 
     def read(self, timeout=10):
         deadline = time.monotonic() + timeout
@@ -95,10 +87,10 @@ class Pipe:
             self._ready(self.incoming, selectors.EVENT_READ, deadline)
             chunk = os.read(self.incoming, min(4096, MAX_FRAME + 1 - len(self.pending)))
             if not chunk:
-                raise uncertain("OpenCode bridge closed before reply")
+                raise ValueError("OpenCode bridge closed before reply")
             self.pending.extend(chunk)
             if len(self.pending) > MAX_FRAME:
-                raise uncertain("OpenCode bridge frame exceeds limit")
+                raise ValueError("OpenCode bridge frame exceeds limit")
         raw, _, rest = self.pending.partition(b"\n")
         self.pending = bytearray(rest)
         try:
@@ -111,153 +103,145 @@ class Pipe:
                 raise ValueError
             return value
         except (ValueError, UnicodeError, RecursionError) as exc:
-            raise uncertain("invalid OpenCode bridge frame") from exc
+            raise ValueError("invalid OpenCode bridge frame") from exc
 
     def write(self, value, timeout=10):
         raw = json.dumps(value, separators=(",", ":"), allow_nan=False).encode() + b"\n"
         if len(raw) > MAX_FRAME:
-            raise uncertain("OpenCode bridge frame exceeds limit")
+            raise ValueError("OpenCode bridge frame exceeds limit")
         deadline = time.monotonic() + timeout
         while raw:
             self._ready(self.outgoing, selectors.EVENT_WRITE, deadline)
             raw = raw[os.write(self.outgoing, raw) :]
 
-    def exchange(self, operation, request):
-        deadline = time.monotonic() + request.timeout
-        self.write({"operation": operation, "request": asdict(request)}, request.timeout)
-        return self.read(deadline - time.monotonic())
+
+def _target(context):
+    target = Target(Path(context["target"]), Path(context["launch_directory"]))
+    if any(
+        not value.is_absolute() or value.resolve() != value
+        for value in (target.path, target.launch_directory)
+    ):
+        raise ValueError("OpenCode target or launch directory is invalid")
+    return target
 
 
-class RegistrationAdapter(Adapter):
-    """Only instantiated by the native-owned helper, never the public registry."""
-
-    capabilities = replace(Adapter.capabilities, activation_ownership=True)
-
-    def __init__(self, pipe, invocation):
-        self.pipe, self.invocation = pipe, invocation
-
-    def authorize_activation(self, request):
-        if request.invocation != self.invocation:
-            return InvocationResult()
-        reply = self.pipe.exchange("authorize", request)
-        return InvocationResult(
-            request.invocation, reply.get("challenge", ""), reply.get("verified") is True
+def _native(context, target):
+    parent = psutil.Process(os.getppid())
+    process = ProcessIdentity(parent.pid, parent.create_time())
+    process_entry(parent)
+    if (
+        parent.pid != context["pid"]
+        or parent.uids().real != os.getuid()
+        or Path(parent.cwd()).resolve() != target.launch_directory
+    ):
+        raise ValueError("OpenCode native parent changed")
+    backend = psutil.Process(context["backend_pid"])
+    identity = ProcessIdentity(backend.pid, backend.create_time())
+    process_entry(backend)
+    if backend.uids().real != os.getuid() or process_alive(identity) is not True:
+        raise ValueError("OpenCode native backend changed")
+    Endpoint(context["url"])
+    # Capture the actual backend profile; credentials are never serialized.
+    selected = origin.capture(identity, context["url"])
+    runtime = {
+        "version": 1,
+        "target": str(target.path),
+        "session_id": native_id(context["session_id"]),
+        "launch_directory": str(target.launch_directory),
+        "view": context["endpoint"],
+        "backend": asdict(identity),
+        "url": context["url"],
+    }
+    if selected is not None:
+        runtime["origin"] = selected
+    native = NativeSession(
+        "opencode",
+        native_id(context["session_id"]),
+        target.launch_directory,
+        endpoints={"url": context["url"]},
+        owner=RuntimeOwner("", process),
+        runtime_context=json.dumps(runtime, separators=(",", ":")),
+    )
+    if selected is not None:
+        native = replace(
+            native,
+            history_context=read_context.encode(
+                selected, target.launch_directory, backend=identity
+            ),
         )
-
-    def _enrollment(self, operation, request):
-        reply = self.pipe.exchange(operation, request)
-        try:
-            return VerifyResult(
-                ActivationState(reply["state"]),
-                enrollment_from_record(reply["enrollment"]),
-                reply["challenge"],
-            )
-        except (KeyError, TypeError, ValueError):
-            return VerifyResult()
-
-    def enroll_activation(self, request):
-        return self._enrollment("enroll", request)
-
-    def verify_activation(self, request):
-        return self._enrollment("verify", request)
+    return native
 
 
 def run(pipe):
     start = pipe.read()
     context = start["context"]
-    # The running native process is the direct parent of this owned helper.
-    parent = psutil.Process().parent()
-    if (
-        parent is None
-        or parent.pid != context["pid"]
-        or Path(parent.exe()).name != "opencode"
-        or not supported_platform()
-    ):
-        raise uncertain("OpenCode helper has no matching native parent")
-    process = ProcessIdentity(parent.pid, parent.create_time())
-    target = Target(Path(context["target"]).resolve(), Path(context["launch_directory"]).resolve())
-    if (
-        str(target.path) != context["target"]
-        or str(target.launch_directory) != context["launch_directory"]
-    ):
-        raise uncertain("OpenCode bridge target must be canonical")
-    key = ActivationKey(
-        str(target.path),
-        str(target.launch_directory),
-        "opencode",
-        context["session_id"],
-        local_boot(),
-        namespace(),
-        process,
-        context["token"],
-    )
-    backend = psutil.Process(context["backend_pid"])
-    if Path(backend.exe()).name != "opencode" or backend.uids().real != os.getuid():
-        raise uncertain("OpenCode backend process is unverified")
-    Endpoint(context["url"])
-    backend_identity = ProcessIdentity(backend.pid, backend.create_time())
-    metadata = {
-        "version": 1,
-        "setup": context["setup"],
-        "endpoint": context["endpoint"],
-        "backend": asdict(backend_identity),
-        "url": context["url"],
-    }
-    selected_origin = capture(backend_identity, context["url"])
-    if selected_origin is not None:
-        metadata.update(version=2, origin=selected_origin)
-    identity = json.dumps(
-        metadata,
-        sort_keys=True,
-        separators=(",", ":"),
-    )
-    invocation = ActivationInvocation(
-        key, ResponderIdentity(process, key.boot, key.namespace, identity), uuid.uuid4().hex
-    )
+    target = _target(context)
     from .. import HARNESSES
 
-    adapter = RegistrationAdapter(pipe, invocation)
-    adapters = {**HARNESSES, adapter.name: adapter}
-    if start["operation"] == "init":
-        native = NativeSession(
-            "opencode",
-            key.session_id,
-            target.launch_directory,
-            endpoints={"url": context["url"]},
-            owner=RuntimeOwner("", process, "native-pending"),
-            invocation=invocation,
-        )
-        receipt = register(target, native, adapter, 5, adapters=adapters, return_receipt=True)
-        pipe.write({"operation": "result", "receipt": asdict(receipt)})
-    elif start["operation"] == "cleanup":
-        enrolled = enrollment_from_record(start["enrollment"])
-        if enrolled.owner.key != key or enrolled.responder != invocation.responder:
-            raise uncertain("OpenCode cleanup differs from captured activation")
-        try:
-            synchronize(
-                HistoryStore(target),
-                adapters,
-                dict(os.environ),
-                SyncRequest(
-                    2,
-                    enable=False,
-                    expected_owner=runtime_owner(enrolled),
-                    expected_source=SourceIdentity(key.harness, key.session_id),
-                    require_owner=True,
-                    expected_enrollment=enrolled,
-                ),
+    def operation():
+        if start["operation"] == "init":
+            native = _native(context, target)
+            row = current(native, 5, target=target.path)
+            if row["state"] != "root" or row["session_id"] != native.session_id:
+                raise ValueError("OpenCode selected root changed before registration")
+            data = register(
+                target,
+                native,
+                HARNESSES["opencode"],
+                5,
+                adapters=HARNESSES,
+                retired_owner=captured_owner(start["retired_owner"])
+                if start.get("retired_owner") is not None
+                else None,
             )
-        except (GitHarnessError, OSError):
-            print(
-                "git-harness: shutdown sync failed; trigger cleanup will still run", file=sys.stderr
+            owner, alive = registered_owner(target, data)
+            row = current(native, 5, target=target.path)
+            if (
+                alive is not True
+                or owner.process != native.owner.process
+                or row["state"] != "root"
+                or row["session_id"] != native.session_id
+            ):
+                raise ValueError("OpenCode selected root changed during registration")
+            pipe.write(
+                {"operation": "result", "receipt": {"descriptor": data, "owner": asdict(owner)}}
             )
-        finally:
-            removed = stop_workers(target, 5, expected_enrollment=enrolled, adapters=adapters)
-        pipe.write({"operation": "result", "removed": removed})
-    else:
-        raise uncertain("unsupported OpenCode bridge operation")
+        elif start["operation"] == "cleanup":
+            receipt = start["receipt"]
+            owner = captured_owner(receipt["owner"])
+            sid = native_id(context["session_id"])
+            data = read_registration(target)
+            if (
+                data["agent_id"] != owner.agent_id
+                or data["harness"] != "opencode"
+                or data["opencode"]["session_id"] != sid
+                or registered_owner(target, data)[0] != owner
+            ):
+                raise ValueError("OpenCode cleanup belongs to an older session label")
+            alive = process_alive(owner.process)
+            if alive is None:
+                raise ValueError("OpenCode original process is unknown")
+            if alive:
+                native = _native(context, target)
+                row = current(native, 5, target=target.path)
+                if row["state"] == "unknown":
+                    raise ValueError("OpenCode current root is unknown")
+                if row["state"] == "root" and row["session_id"] == sid:
+                    # Same-SID reload must retain the current workers.
+                    pipe.write({"operation": "result", "removed": []})
+                    return 0
+            removed = stop_workers(
+                target, 5, expected_owner=owner, session_id=sid, adapters=HARNESSES
+            )
+            pipe.write({"operation": "result", "removed": removed})
+        else:
+            raise ValueError("unsupported OpenCode bridge operation")
+        return 0
+
+    return run_with_diagnostics(target, operation)
 
 
+@warning_scope(new=True)
 def main(arguments=None):
     arguments = sys.argv[1:] if arguments is None else arguments
     if arguments == ["prepare"]:
@@ -267,11 +251,12 @@ def main(arguments=None):
         return 4
     pipe = Pipe()
     try:
-        run(pipe)
+        return run(pipe)
     except Exception as exc:
-        pipe.write({"operation": "error", "reason": str(exc)})
+        with suppress(OSError, GitHarnessError):
+            pipe.write({"operation": "error", "reason": str(exc)})
+        # A closed bridge cannot receive an error; never repeat its action.
         return 1
-    return 0
 
 
 if __name__ == "__main__":

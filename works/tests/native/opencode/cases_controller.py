@@ -111,10 +111,10 @@ def launch_case(label, cwd, argument, selected, names):
     global pid, master, status, drainer, transcript, closed, stop_io
     import psutil
 
-    from git_harness.activation import binding
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.harnesses.opencode.launch import REGISTRATION
     from git_harness.history import EventKind, HistoryStore, Role
+    from git_harness.runtime import binding
     from git_harness.session import Target, read_registration
 
     cwd.mkdir(parents=True, exist_ok=True)

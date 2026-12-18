@@ -92,7 +92,7 @@ def test_invalid_worker_owner_and_kind_rejected(worker_spec):
     for changed in (
         replace(worker_spec, kind="other"),
         replace(worker_spec, command=()),
-        replace(worker_spec, owner=replace(worker_spec.owner, runtime_id="stale")),
+        replace(worker_spec, owner=replace(worker_spec.owner, agent_id="stale")),
     ):
         with pytest.raises(GitHarnessError), service.worker(changed, lambda: None):
             pytest.fail("invalid worker entered run phase")

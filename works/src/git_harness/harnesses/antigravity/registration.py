@@ -9,9 +9,10 @@ from pathlib import Path
 
 import psutil
 
-from ...activation import Budget
 from ...defaults import DEFAULTS
+from ...diagnostics import warning_scope
 from ...errors import GitHarnessError
+from ...runtime import Budget
 from ...session import Target, register
 from ...validation import duration
 from . import runtime
@@ -51,6 +52,7 @@ def report_checkpoint(result):
         )
 
 
+@warning_scope(new=True)
 def main(arguments=None):
     arguments = sys.argv[1:] if arguments is None else arguments
     if arguments == ["--completed-turn"]:

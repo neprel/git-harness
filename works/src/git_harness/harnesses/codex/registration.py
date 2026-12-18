@@ -1,4 +1,4 @@
-"""Private SessionStart bridge for the verified explicit embedded Linux ARM TUI.
+"""SessionStart bridge for an actual embedded TUI or shared-daemon native hook.
 
 No public discovery/mode capability is advertised. A legacy process/SID owner is
 not a conversation generation or an immutable receipt for a later SessionEnd.
@@ -14,9 +14,10 @@ from pathlib import Path
 import psutil
 
 from ...defaults import DEFAULTS, Environment
+from ...diagnostics import warning_scope
 from ...errors import ExitCode, GitHarnessError
-from ...invocation import COMMAND_MARKER
 from ...processes import ProcessIdentity
+from ...runtime import Budget
 from ...session import NativeSession, RuntimeOwner, Target, process_alive, register, resolve_target
 from ...validation import duration
 from ..base import DiscoverRequest, DiscoverResult
@@ -71,7 +72,7 @@ SUBCOMMANDS = frozenset(
 
 def uncertain():
     return GitHarnessError(
-        "uncertain_owner", "Codex embedded SessionStart identity is unverified", ExitCode.UNCERTAIN
+        "uncertain_owner", "Codex native SessionStart identity is unverified", ExitCode.UNCERTAIN
     )
 
 
@@ -174,16 +175,22 @@ def _discover(request):
         raise uncertain()
     parent = _parent()
     snapshot = _snapshot(parent)
-    identity, uid, executable, arguments, cwd, environment = snapshot
+    identity, uid, executable, arguments, parent_cwd, environment = snapshot
+    shared = arguments[1:] == ("app-server", "--listen", "unix://")
+    cwd = request.launch_directory.resolve()
     if (
         uid != os.getuid()
         or process_alive(identity) is not True
-        or cwd != request.launch_directory.resolve()
+        or (not shared and parent_cwd != cwd)
         or not isinstance(payload.get("cwd"), str)
         or not Path(payload["cwd"]).is_absolute()
         or Path(payload["cwd"]).resolve() != cwd
-        or not _mode(arguments, sid, payload.get("source"))
-        or not entry_matches(executable, arguments, cwd, environment)
+        or (
+            payload.get("source") not in {"startup", "resume"}
+            if shared
+            else not _mode(arguments, sid, payload.get("source"))
+        )
+        or not entry_matches(executable, arguments, parent_cwd, environment)
     ):
         raise uncertain()
     with _regular_file(executable):
@@ -219,18 +226,30 @@ def _discover(request):
         raise uncertain()
     if REGISTRATION in environment:
         selected_file(environment[REGISTRATION])
+    endpoints = {}
+    if shared:
+        from . import owned
+
+        endpoint = home / "app-server-control/app-server-control.sock"
+        owned.server(identity, endpoint, cwd, home, Budget(duration(DEFAULTS.timeout)))
+        endpoints = {"socket": str(endpoint)}
     if (
         _snapshot(parent) != snapshot
         or process_alive(identity) is not True
-        or not entry_matches(executable, arguments, cwd, environment)
+        or not entry_matches(executable, arguments, parent_cwd, environment)
     ):
         raise uncertain()
     native = NativeSession(
-        "codex", sid, cwd, history_path=path, owner=RuntimeOwner("", identity, "codex:" + sid)
+        "codex",
+        sid,
+        cwd,
+        endpoints=endpoints,
+        history_path=path,
+        owner=RuntimeOwner("", identity, "codex:" + sid),
     )
     return DiscoverResult(
         replace(native, history_context=read_context.encode(native, home, meta.get("cli_version"))),
-        ("verified embedded TUI parent", "native rollout root", "fixed process/SID owner"),
+        ("verified native hook parent", "native rollout root", "fixed process/SID owner"),
     )
 
 
@@ -309,7 +328,7 @@ def _owned_callback(payload):
             raise uncertain()
     else:
         raise uncertain()
-    target = selected_file(selected)
+    selected_file(selected)
     if (
         not _supported_platform()
         or uid != os.getuid()
@@ -328,25 +347,10 @@ def _owned_callback(payload):
         ):
             raise uncertain()
     helper = psutil.Process(parent.ppid())
-    helper_facts = _snapshot(helper)
-    helper_identity, helper_uid, helper_binary, argv, helper_cwd, helper_environment = helper_facts
-    dispatch = (
-        "from git_harness.harnesses.codex.launch import main\n"
-        "raise SystemExit(main(sys.argv[4:]))\n"
-    )
-    if (
-        helper_uid != uid
-        or process_alive(helper_identity) is not True
-        or len(argv) != 11
-        or argv[1:4] != ("-I", "-B", "-c")
-        or not argv[4].startswith(COMMAND_MARKER + "\n")
-        or not argv[4].endswith(dispatch)
-        or argv[-3:-1] != (str(target), str(cwd))
-        or not entry_matches(helper_binary, argv, helper_cwd, helper_environment)
-    ):
+    helper_identity = ProcessIdentity(helper.pid, helper.create_time())
+    helper_environment = helper.environ()
+    if helper.uids().real != uid or process_alive(helper_identity) is not True:
         raise uncertain()
-    if argv[-1]:
-        session_id(argv[-1])
     home = native_home(environment)
     if any(
         values.get(REGISTRATION) != selected or native_home(values) != home
@@ -355,7 +359,9 @@ def _owned_callback(payload):
         raise uncertain()
     if (
         _snapshot(parent) != facts
-        or _snapshot(helper) != helper_facts
+        or helper.create_time() != helper_identity.created_at
+        or helper.uids().real != uid
+        or helper.environ() != helper_environment
         or parent.ppid() != helper_identity.pid
         or process_alive(identity) is not True
         or process_alive(helper_identity) is not True
@@ -364,6 +370,7 @@ def _owned_callback(payload):
     return True
 
 
+@warning_scope(new=True)
 def main():
     """Installed private hook entry. No stdout, user text or native client launches."""
     try:

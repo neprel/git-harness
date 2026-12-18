@@ -7,9 +7,9 @@ from pathlib import Path
 
 import psutil
 
-from ...activation import Budget
 from ...errors import GitHarnessError
 from ...processes import ProcessIdentity
+from ...runtime import Budget
 from ...session import RuntimeOwner, process_alive
 from ...tmux import TmuxTransport
 from .composer import VisibleInput, match_visible

@@ -15,7 +15,6 @@ from pathlib import Path
 
 from watchdog.events import EventsLostEvent, FileSystemEventHandler
 
-from ..activation import binding
 from ..defaults import DEFAULTS
 from ..delivery import DeliveryStatus
 from ..errors import ExitCode, GitHarnessError
@@ -24,6 +23,7 @@ from ..options import add_worker_options
 from ..processes import (
     WorkerSession,
     WorkerSpec,
+    foreground_arguments,
     public_invocation,
     run_foreground,
     start_background,
@@ -566,10 +566,9 @@ class WatcherCommand:
             settings.configuration(),
             public_invocation(invocation),
             args.name,
-            enrollment=binding(target, data),
         )
         if args.background:
-            child = tuple(value for value in invocation[1:] if value not in {"-b", "--background"})
+            child = foreground_arguments(invocation, args.application_arguments)
             report = start_background(
                 spec, child, args.timeout, log_file=log_file, cwd=args.launch_directory
             )

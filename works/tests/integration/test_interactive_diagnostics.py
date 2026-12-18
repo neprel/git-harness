@@ -95,12 +95,15 @@ raise SystemExit(main(["run","--target",project,"--harness","claude"]))
         assert result.returncode == 0, terminal.decode(errors="replace")
         assert result.stdout == b""
         path = tmp_path / "selected/.worker.json.runtime/diagnostics.log"
+        setup, separator, helper_log = path.read_text().partition("CORE_PY_WARNING\n")
+        assert separator and setup.startswith("Claude: grant normal project trust")
+        assert "warning: Hooks use installed git-harness" in setup
         if harness == "claude":
-            assert path.read_text() == "CORE_PY_WARNING\nHELPER_PY_WARNING\n"
+            assert helper_log == "HELPER_PY_WARNING\n"
         else:
             assert (
-                path.read_text() == "CORE_PY_WARNING\n"
-                "warning: Codex read_history: additional native field 'HELPER_PY_WARNING'\n"
+                helper_log
+                == "warning: Codex read_history: additional native field 'HELPER_PY_WARNING'\n"
             )
         assert (
             b"CORE_DIRECT_FD2" in terminal
@@ -108,6 +111,7 @@ raise SystemExit(main(["run","--target",project,"--harness","claude"]))
             and b"CHILD_FD2" in terminal
         )
         assert b"PY_WARNING" not in terminal
+        assert b"Claude: grant" not in terminal and b"Hooks use installed" not in terminal
     finally:
         if slave is not None:
             os.close(slave)

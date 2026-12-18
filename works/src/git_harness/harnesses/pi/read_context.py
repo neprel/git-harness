@@ -63,8 +63,6 @@ def read_locator(native):
     if (
         native.owner is not None
         or native.endpoints
-        or native.enrollment is not None
-        or native.invocation is not None
         or native.history_path is not None
         or native.history_context is None
     ):

@@ -56,13 +56,13 @@ def test_boot_proof_failure_is_uncertain(monkeypatch, platform_name):
 
 @pytest.mark.parametrize("boot", ["a" * 64, "os-boot-v1:malformed"])
 def test_old_random_node_proof_is_unknown_not_permission_to_replace(registered_target, boot):
-    from git_harness.session import _digest, atomic_json
+    from git_harness.session import atomic_json
 
     target = registered_target
     data = read_registration(target)
     path = target.runtime_directory / "owners.json"
     proof = json.loads(path.read_text())
-    proof[_digest(data)]["boot"] = boot
+    proof["current"]["entry"]["boot"] = boot
     atomic_json(path, proof)
     assert registered_owner(target, data) == (None, None)
 

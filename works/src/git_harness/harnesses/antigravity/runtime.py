@@ -18,10 +18,10 @@ from pathlib import Path
 
 import psutil
 
-from ...activation import Budget, private_runtime
 from ...defaults import DEFAULTS, Environment
 from ...history import HistoryConflict
 from ...processes import ProcessIdentity
+from ...runtime import Budget, private_runtime
 from ...session import (
     NativeSession,
     RuntimeOwner,

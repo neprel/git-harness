@@ -4,10 +4,10 @@ from dataclasses import dataclass
 
 import psutil
 
-from ...activation import _pair_equal, read_pair
 from ...defaults import Environment
 from ...errors import GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity
+from ...runtime import _pair_equal, read_pair
 from ...session import (
     Target,
     _native_contexts,
@@ -60,7 +60,7 @@ def select(request):
     for reference in references:
         origin(reference)  # Malformed required context never becomes absence.
     for reference in matching:
-        if origin(reference) != expected_origin or reference.enrollment is not None:
+        if origin(reference) != expected_origin:
             raise HistoryConflict("Pi known writer has a different or unverified origin")
     if session.owner is not None:
         # The selector cannot repair/reconstruct the requested owner. Require its
@@ -97,9 +97,6 @@ def known_activity(request, selected, budget, current):
     active, unresolved = False, False
     for reference in selected.references:
         budget.remaining()
-        if reference.enrollment is not None:
-            unresolved = True
-            continue
         if reference.owner is None:
             data, proof = selected.pair
             slot = _native_contexts(selected.target, data, proof).get("pi") if data else None

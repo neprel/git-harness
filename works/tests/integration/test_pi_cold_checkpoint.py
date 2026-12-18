@@ -98,11 +98,11 @@ def test_ended_writer_checkpoint_preserves_known_branch_and_gates_cold_resume(
 def test_former_backend_survives_b_registration_and_reload(
     scope, processes, workspace, monkeypatch, backend_state
 ):
-    from git_harness.activation import Budget
     from git_harness.errors import GitHarnessError
     from git_harness.harnesses.base import ProbeRequest
     from git_harness.harnesses.pi import activity, read_context, registration
     from git_harness.launch import inactive
+    from git_harness.runtime import Budget
     from git_harness.session import local_boot, retained_native_sessions
 
     session, value, file, _ = scope
@@ -160,7 +160,10 @@ def test_former_backend_survives_b_registration_and_reload(
     )
     register(target, base_b, adapter, 2)
     register(target, base_b, adapter, 2)
-    assert all(ref.session_id == sid_b for ref in retained_native_sessions(target, "pi"))
+    assert {ref.session_id for ref in retained_native_sessions(target, "pi")} == {
+        session.session_id,
+        sid_b,
+    }
     value.update(
         session_id=sid_b, pid=base_b.owner.process.pid, session_file=str(file.parent / "b.jsonl")
     )

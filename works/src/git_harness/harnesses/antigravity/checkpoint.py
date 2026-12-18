@@ -5,7 +5,6 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from ...activation import Budget
 from ...defaults import Environment
 from ...history import (
     HistoryConflict,
@@ -15,6 +14,7 @@ from ...history import (
     synchronize,
 )
 from ...processes import ProcessIdentity, read_workers
+from ...runtime import Budget
 from ...session import (
     NativeSession,
     RuntimeOwner,

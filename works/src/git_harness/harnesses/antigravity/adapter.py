@@ -7,9 +7,9 @@ from pathlib import Path
 
 import psutil
 
-from ...activation import Budget
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
+from ...runtime import Budget
 from ..base import Activity, Capabilities, Capability, ProbeResult, Unsupported
 from . import delivery, native, read_context, runtime
 from .history import VERSION, session_id

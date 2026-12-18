@@ -11,11 +11,12 @@ from dataclasses import asdict, replace
 
 import psutil
 
-from ...activation import Budget
 from ...defaults import DEFAULTS, Environment
+from ...diagnostics import warning_scope
 from ...errors import GitHarnessError
-from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
+from ...history import HistoryStore, SourceIdentity
 from ...processes import ProcessIdentity, stop_workers
+from ...runtime import Budget
 from ...session import NativeSession, RuntimeOwner, Target, local_boot, register, resolve_target
 from . import activity, native, protocol, read_context, storage
 from .history import _load
@@ -117,8 +118,6 @@ def registration(context, endpoint, target, identity, budget, adapters):
         adapters=adapters,
         return_receipt=True,
     )
-    if committed.enrollment is not None:
-        raise ValueError("Pi optional activation enrollment has not been verified")
     owner = replace(session.owner, agent_id=committed.descriptor["agent_id"])
     return {
         "version": 1,
@@ -172,34 +171,17 @@ def finalize(receipt, identity, environment, budget, adapters):
     target, sid, owner = original_receipt(receipt, identity, environment)
     clean = True
     try:
-        synchronize(
-            HistoryStore(target, Environment.from_environ(environment)),
-            adapters,
-            environment,
-            SyncRequest(
-                min(2, budget.remaining()),
-                enable=False,
-                require_owner=True,
-                expected_owner=owner,
-                expected_source=SourceIdentity("pi", sid),
-            ),
+        stop_workers(
+            target,
+            budget.remaining(),
+            agent_id=owner.agent_id,
+            session_id=sid,
+            expected_owner=owner,
+            adapters=adapters,
         )
     except (OSError, ValueError, GitHarnessError):
         clean = False
-        print("git-harness: Pi original-owner final sync failed", file=sys.stderr)
-    finally:
-        try:
-            stop_workers(
-                target,
-                budget.remaining(),
-                agent_id=owner.agent_id,
-                session_id=sid,
-                expected_owner=owner,
-                adapters=adapters,
-            )
-        except (OSError, ValueError, GitHarnessError):
-            clean = False
-            print("git-harness: Pi original-owner worker stop failed", file=sys.stderr)
+        print("git-harness: Pi original-owner worker stop failed", file=sys.stderr)
     return {"clean": clean}
 
 
@@ -281,7 +263,7 @@ def _error_diagnostic(error, arguments):
         "harnesses/pi/storage.py",
         "harnesses/pi/protocol.py",
         "harnesses/pi/history.py",
-        "activation.py",
+        "runtime.py",
         "session.py",
         "history.py",
         "processes.py",
@@ -310,6 +292,7 @@ def _error_diagnostic(error, arguments):
     return operation, kind, site, line, caller, caller_line
 
 
+@warning_scope(new=True)
 def main(arguments=None):
     from .. import HARNESSES
 

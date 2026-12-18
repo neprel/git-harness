@@ -13,7 +13,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import activation
+from git_harness import runtime as activation
 from git_harness.delivery import DeliveryResult, DeliveryStatus, deliver, message_payload
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import Activity, ProbeRequest, SendRequest
@@ -90,7 +90,7 @@ def wire_io(monkeypatch, fake_clock):
 
 def initialized(output=None):
     stream = io.BytesIO()
-    protocol = wire.Wire(output or (lambda raw, timeout: stream.write(raw)))
+    protocol = wire.Wire(output or (lambda raw, timeout: stream.write(raw)), channel_enabled=True)
     protocol.receive(
         wire.frame(
             {
@@ -324,7 +324,7 @@ def facts(workspace, monkeypatch):
     child = SimpleNamespace(pid=os.getpid(), create_time=lambda: 200.5, ppid=lambda: parent.pid)
     monkeypatch.setattr(binding, "_process", lambda pid: parent if pid == parent.pid else child)
     state = metadata.Observation(
-        parent.pid, "123", "linux::fake", "fake-pin", workspace.work, SID, "idle"
+        parent.pid, 100.5, "linux::fake", "fake-pin", workspace.work, SID, "idle"
     )
 
     def observe(home, pid, sid, cwd, timeout):
@@ -486,7 +486,7 @@ def registered(workspace, monkeypatch, fake_clock):
         Path(workspace.environment["CLAUDE_CONFIG_DIR"]),
         target,
         False,
-        "123",
+        parent.created_at,
         "linux::fake",
     )
     monkeypatch.setattr(binding, "capture", lambda timeout: captured)
@@ -513,7 +513,7 @@ def registered(workspace, monkeypatch, fake_clock):
     )
     server.binding, server.native = captured, native
     state = metadata.Observation(
-        parent.pid, "123", "linux::fake", "fake-pin", workspace.work, SID, "idle"
+        parent.pid, parent.created_at, "linux::fake", "fake-pin", workspace.work, SID, "idle"
     )
     monkeypatch.setattr(metadata, "observe", lambda *args: state)
     parent_process = SimpleNamespace(
@@ -698,7 +698,7 @@ def test_owned_child_cannot_publish_before_helper_registers(workspace, monkeypat
         Path(workspace.environment["CLAUDE_CONFIG_DIR"]),
         Target(workspace.work / "agent.json", workspace.work),
         True,
-        "123",
+        parent.created_at,
         "linux::fake",
     )
     monkeypatch.setattr(binding, "capture", lambda timeout: captured)
@@ -770,7 +770,7 @@ def test_owned_endpoint_publication_keeps_original_receipt_and_safe_fallback(
     target = Target(workspace.work / "agent.json", workspace.work)
     home = Path(workspace.environment["CLAUDE_CONFIG_DIR"])
     captured = binding.Binding(
-        parent, child, SID, workspace.work, home, target, True, "123", "linux::fake"
+        parent, child, SID, workspace.work, home, target, True, parent.created_at, "linux::fake"
     )
     owner = RuntimeOwner(
         "", parent, supervisor.runtime_id(target, workspace.work, home, SID, helper, parent)
@@ -786,7 +786,7 @@ def test_owned_endpoint_publication_keeps_original_receipt_and_safe_fallback(
     monkeypatch.setattr(managed, "_owned", lambda native, value: helper_checks.append(native.owner))
     monkeypatch.setattr(supervisor, "supported_platform", lambda: True)
     state = metadata.Observation(
-        parent.pid, "123", "linux::fake", "fake-pin", workspace.work, SID, "idle"
+        parent.pid, parent.created_at, "linux::fake", "fake-pin", workspace.work, SID, "idle"
     )
     monkeypatch.setattr(metadata, "observe", lambda *args: state)
     # Close an allocated loopback endpoint: connection refusal is before bytes.

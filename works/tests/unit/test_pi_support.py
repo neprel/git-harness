@@ -37,7 +37,6 @@ def test_exact_platform_support_includes_uncertain_native_submission(monkeypatch
     )
     assert capabilities.tested_versions == (("0.80.6",) if verified else ())
     assert (Capability.SEND in capabilities.supported) is verified
-    assert not capabilities.activation_ownership
 
 
 def test_native_acceptance_refuses_unverified_platform_before_any_client_lookup(

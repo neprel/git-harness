@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import activation
+from git_harness import runtime as activation
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import Unsupported, WriteHistoryRequest
 from git_harness.harnesses.opencode import adapter, origin, read_context
@@ -77,7 +77,7 @@ def test_public_writer_returns_fresh_native_id_exact_projection_and_read_context
     assert first.verified and first.projection == request.projection
     assert first.session.session_id != second.session.session_id
     assert first.session.launch_directory == request.launch_directory
-    assert first.session.owner is None and first.session.enrollment is None
+    assert first.session.owner is None
     context = read_context.parse(first.session.history_context, first.session.session_id)
     assert context.origin == selected and context.projection == request.projection
     assert context.imported_cursor.record_count == 1

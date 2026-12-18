@@ -4,14 +4,16 @@ import sys
 import threading
 import uuid
 from contextlib import suppress
+from contextvars import copy_context
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from socketserver import TCPServer
 
 import psutil
 
-from ...activation import Budget
 from ...defaults import DEFAULTS
+from ...diagnostics import warning_scope
+from ...runtime import Budget
 from ...validation import duration
 from . import channel, channel_binding, channel_wire
 from .history import _dump, _json
@@ -236,7 +238,7 @@ def _failure_details(error):
                 "invalid_registration": 4,
             }.get(code)
         files = {
-            ("git_harness", "activation.py"): 1,
+            ("git_harness", "runtime.py"): 1,
             ("git_harness", "history.py"): 2,
             ("git_harness", "harnesses", "claude", "history.py"): 3,
             ("git_harness", "harnesses", "claude", "read_context.py"): 4,
@@ -300,11 +302,17 @@ def _failure(error, phase, site, last_callback=None, last_error=None):
     )
 
 
+@warning_scope(new=True)
 def main():
     stopped = threading.Event()
-    wire = channel_wire.Wire(channel_wire.Output(sys.stdout.fileno()))
-    thread = threading.Thread(target=serve, args=(wire, stopped), name="claude-channel-ingress")
-    thread.start()
+    selected = channel_binding.parent_opted_in()
+    wire = channel_wire.Wire(channel_wire.Output(sys.stdout.fileno()), channel_enabled=selected)
+    thread = None
+    if selected:
+        thread = threading.Thread(
+            target=copy_context().run, args=(serve, wire, stopped), name="claude-channel-ingress"
+        )
+        thread.start()
     code = 0
     try:
         channel_wire.consume(sys.stdin.fileno(), wire, stopped, duration(DEFAULTS.timeout))
@@ -317,9 +325,10 @@ def main():
         stopped.set()
         # EOF only closes this child's ingress. Cleanup belongs to the original
         # owned helper or a separately verified direct Native SessionEnd pair.
-        thread.join(timeout=duration(DEFAULTS.timeout) + 1)
-        if thread.is_alive():
-            code = 1
+        if thread is not None:
+            thread.join(timeout=duration(DEFAULTS.timeout) + 1)
+            if thread.is_alive():
+                code = 1
         if wire.failed:
             code = 1
     return code

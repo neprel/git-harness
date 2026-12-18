@@ -97,7 +97,6 @@ def test_first_target_and_repeated_start_use_real_core_without_predecessor(start
         frozenset(Capability) if supported_platform() else frozenset()
     )
     assert Adapter.capabilities.tested_versions == (("0.165.0",) if supported_platform() else ())
-    assert not Adapter.capabilities.activation_ownership
 
 
 @pytest.mark.parametrize("custom", [False, True])
@@ -572,7 +571,6 @@ def test_start_callback_handoff_rechecks_previous_adapter(
 def owned_hook(workspace, monkeypatch):
     import sys
 
-    from git_harness.invocation import COMMAND_MARKER
     from git_harness.processes import ProcessIdentity
 
     target = workspace.work / "selected.json"
@@ -582,20 +580,18 @@ def owned_hook(workspace, monkeypatch):
     executable = workspace.work / "synthetic-native"
     executable.write_text("not an executable; no Native invocation")
     native = SimpleNamespace(ppid=lambda: 12346)
-    helper = object()
-    script = (
-        COMMAND_MARKER + "\nfrom git_harness.harnesses.codex.launch import main\n"
-        "raise SystemExit(main(sys.argv[4:]))\n"
+    helper = SimpleNamespace(
+        pid=12346,
+        create_time=lambda: helper_facts[0].created_at,
+        uids=lambda: SimpleNamespace(real=helper_facts[1]),
+        environ=lambda: helper_facts[5],
     )
     helper_args = (
         sys.executable,
         "-I",
         "-B",
-        "-c",
-        script,
-        "binding-already-checked",
-        "unused-origin",
-        "unused-digest",
+        "-m",
+        "git_harness.harnesses.codex.launch",
         str(target),
         str(workspace.work),
         "",
@@ -714,7 +710,7 @@ def test_supported_hook_forms_survive_optional_evolution_without_borrowing_autho
 
 
 @pytest.mark.parametrize(
-    "change", ["native-argv", "helper-dispatch", "helper-target", "home", "birth", "payload-cwd"]
+    "change", ["native-argv", "helper-uid", "helper-target", "home", "birth", "payload-cwd"]
 )
 def test_owned_callback_unrecognized_context_still_refuses(
     owned_hook, workspace, monkeypatch, capsys, change
@@ -729,14 +725,13 @@ def test_owned_callback_unrecognized_context_still_refuses(
     }
     if change == "native-argv":
         case.facts[3] += ("unknown",)
-    elif change == "helper-dispatch":
-        case.helper[3] = (*case.helper[3][:4], "unrelated Python", *case.helper[3][5:])
+    elif change == "helper-uid":
+        case.helper[1] += 1
     elif change == "helper-target":
-        case.helper[3] = (
-            *case.helper[3][:-3],
-            str(workspace.work / "other.json"),
-            *case.helper[3][-2:],
-        )
+        case.helper[5] = {
+            **case.environment,
+            bridge.REGISTRATION: str(workspace.work / "other.json"),
+        }
     elif change == "home":
         case.helper[5] = {**case.environment, "CODEX_HOME": str(workspace.work / "other-home")}
     elif change == "birth":
@@ -749,3 +744,83 @@ def test_owned_callback_unrecognized_context_still_refuses(
     assert bridge.main() == 5
     assert not case.target.exists()
     assert capsys.readouterr().out == ""
+
+
+@pytest.mark.parametrize("different_cwd", [False, True])
+def test_shared_daemon_hook_uses_verified_session_cwd_and_fixed_native_endpoint(
+    startup, monkeypatch, different_cwd
+):
+    from git_harness.harnesses.codex import owned
+
+    request = startup.request
+    startup.parent.cmdline = lambda: [str(startup.executable), "app-server", "--listen", "unix://"]
+    if different_cwd:
+        startup.parent.cwd = lambda: str(request.launch_directory.parent)
+    calls = []
+    monkeypatch.setattr(owned, "server", lambda *args: calls.append(args))
+    native = bridge.discover_start(request).session
+    expected = (
+        Path(startup.environment["CODEX_HOME"]) / "app-server-control/app-server-control.sock"
+    )
+    assert native.endpoints == {"socket": str(expected)}
+    assert (
+        native.history_path == startup.rollout
+        and native.launch_directory == request.launch_directory
+    )
+    assert calls[0][0] == native.owner.process and calls[0][1] == expected
+    assert calls[0][2] == request.launch_directory
+    target = Target(request.launch_directory / ".harness/agent.json", request.launch_directory)
+    bridge.register_start(request)
+    assert read_registration(target)["codex"]["socket"] == str(expected)
+
+
+def test_shared_daemon_hook_cannot_publish_without_actual_protected_endpoint(startup, monkeypatch):
+    from git_harness.harnesses.codex import api, owned
+
+    startup.parent.cmdline = lambda: [str(startup.executable), "app-server", "--listen", "unix://"]
+
+    def unavailable(*args):
+        raise api.APIError("native endpoint identity differs")
+
+    monkeypatch.setattr(owned, "server", unavailable)
+    with pytest.raises(GitHarnessError):
+        bridge.register_start(startup.request)
+    assert not (startup.request.launch_directory / ".harness").exists()
+
+
+def test_shared_hook_native_entry_alias_is_resolved_in_actual_daemon_cwd(startup, monkeypatch):
+    from git_harness.harnesses.codex import owned
+
+    parent_cwd = startup.request.launch_directory.parent
+    (parent_cwd / "native-alias").symlink_to(startup.executable)
+    startup.parent.cwd = lambda: str(parent_cwd)
+    startup.parent.cmdline = lambda: ["./native-alias", "app-server", "--listen", "unix://"]
+    monkeypatch.setattr(owned, "server", lambda *args: None)
+    actual = bridge.discover_start(startup.request).session
+    assert actual.session_id == startup.request.hook_payload["session_id"]
+    assert actual.launch_directory != parent_cwd and "socket" in actual.endpoints
+
+
+def test_shared_backend_pid_cannot_replace_another_live_sid_in_selected_target(
+    startup, monkeypatch
+):
+    from git_harness.harnesses.codex import owned
+
+    startup.parent.cmdline = lambda: [str(startup.executable), "app-server", "--listen", "unix://"]
+    monkeypatch.setattr(owned, "server", lambda *args: None)
+    original = bridge.register_start(startup.request)
+    selected = startup.request.launch_directory / ".harness/agent.json"
+    before = selected.read_bytes()
+    other = str(uuid4())
+    meta = {**startup.meta, "id": other, "session_id": other}
+    path = startup.rollout.with_name(
+        startup.rollout.name.replace(startup.request.hook_payload["session_id"], other)
+    )
+    path.write_text(json.dumps({"type": "session_meta", "payload": meta}) + "\n")
+    payload = {**startup.request.hook_payload, "session_id": other, "transcript_path": str(path)}
+    other_request = replace(startup.request, hook_payload=payload)
+    assert bridge.discover_start(other_request).session.session_id == other
+    with pytest.raises(GitHarnessError):
+        bridge.register_start(other_request)
+    assert selected.read_bytes() == before
+    assert json.loads(before)["agent_id"] == original["agent_id"]

@@ -4,7 +4,7 @@ import shlex
 from pathlib import Path
 
 from ...configuration import invalid, json_edit
-from ...invocation import module_invocation, same_executable
+from ...invocation import module_invocation, python_interpreter_path, same_executable
 from ..base import ConfigurationChange, ConfigureResult
 from .runtime import _json
 
@@ -19,7 +19,7 @@ def invocation(executable):
 
 
 def managed_arguments(command, executable=None):
-    """Parse the direct form; only config supplies executable edit ownership."""
+    """Parse the direct form, with an optional executable identity check."""
     if not isinstance(command, str):
         return None
     try:
@@ -30,8 +30,10 @@ def managed_arguments(command, executable=None):
         args.pop(0)
     if len(args) < 5 or args[1:5] != ["-I", "-B", "-m", ENTRY]:
         return None
-    # Runtime callers check the structural integration form and native owner;
-    # only config has an interpreter selection that can establish edit ownership.
+    if not python_interpreter_path(args[0]):
+        return None
+    # Explicit callers can require file identity. Config recognizes the stable
+    # callback signature so a relocated interpreter does not become a delegate.
     if executable is not None and not same_executable(args[0], executable):
         return None
     return args[5:]
@@ -58,7 +60,7 @@ def merge_hooks(value, executable):
     stop = namespace.get("Stop", [])
     if not isinstance(stop, list) or not all(isinstance(item, dict) for item in stop):
         raise invalid("Antigravity Stop hooks must be a list of objects")
-    retained = [item for item in stop if not checkpoint_hook(item.get("command"), executable[0])]
+    retained = [item for item in stop if not checkpoint_hook(item.get("command"))]
     retained.append(
         {
             "type": "command",
@@ -88,7 +90,7 @@ def configure(request):
         command = status.get("command", "")
         if not isinstance(command, str) or "\0" in command:
             raise invalid("Antigravity user status command is invalid")
-        original = original_command(command, request.executable[0])
+        original = original_command(command)
         updated = dict(status)
         updated["type"] = "command"
         updated["command"] = "exec " + shlex.join(
@@ -132,6 +134,14 @@ def configure(request):
             "it never stops live workers or enables history. No separate manual-exit "
             "checkpoint is guaranteed; an incomplete abruptly closed turn may be absent. "
             "Owned run and existing stop --gc cleanup remain available.",
+        ),
+        setup_actions=(
+            "Launch Antigravity with "
+            + shlex.join(("agy", "--settings", str(path)))
+            + "; use this absolute settings path for nested launches.",
+            "Enable a disabled native status command through the native CLI. "
+            "For each launch directory's local completed-turn hook, run "
+            "git-harness config --harness antigravity there.",
         ),
     )
     if not request.dry_run:

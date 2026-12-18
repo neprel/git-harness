@@ -6,10 +6,10 @@ import sys
 import uuid
 
 from ...defaults import Environment
-from ...diagnostics import DiagnosticFileError, run_with_diagnostics
+from ...diagnostics import DiagnosticFileError, run_with_diagnostics, warning_scope
 from ...errors import ExitCode, GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity
-from ...invocation import GUARD, installed_invocation
+from ...invocation import installed_invocation
 from ...session import NativeSession, Target, retained_native_sessions
 from ..base import LaunchPlan
 from . import read_context, supervisor
@@ -17,11 +17,7 @@ from .history import _json, session_id
 
 REGISTRATION = "_GIT_HARNESS_CLAUDE_REGISTRATION"
 IDENTITY_ENVIRONMENT = (REGISTRATION, "CLAUDE_CODE_SESSION_ID")
-_DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
-ENTRY = GUARD.replace(
-    _DISPATCH,
-    "from git_harness.harnesses.claude.launch import main\nraise SystemExit(main(sys.argv[4:]))",
-)
+ENTRY = "git_harness.harnesses.claude.launch"
 
 
 def selected_file(value):
@@ -32,8 +28,8 @@ def selected_file(value):
 
 
 def helper_argv(target, cwd, client, sid, mode):
-    invocation = installed_invocation()
-    return (*invocation[:4], ENTRY, *invocation[5:], str(target), str(cwd), str(client), sid, mode)
+    invocation = installed_invocation(module=ENTRY)
+    return (*invocation, str(target), str(cwd), str(client), sid, mode)
 
 
 def route(request):
@@ -93,9 +89,11 @@ def plan(request):
         helper_argv(request.registration_path, cwd, client, sid, mode),
         request.launch_directory,
         environment,
+        finalizes_history=True,
     )
 
 
+@warning_scope(new=True)
 def main(argv=None):
     """Only this owning helper finalizes its in-memory original receipt."""
     args = list(sys.argv[1:] if argv is None else argv)
@@ -133,3 +131,7 @@ def main(argv=None):
     except (OSError, ValueError, supervisor.OwnedUnknown, GitHarnessError):
         print("git-harness: Claude owned launch is unverified", file=sys.stderr)
         return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

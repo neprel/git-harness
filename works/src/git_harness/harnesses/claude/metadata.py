@@ -8,11 +8,8 @@ Executable identity and required native fields are verified; acceptance is separ
 
 from __future__ import annotations
 
-import datetime
-import hashlib
 import math
 import os
-import re
 import shutil
 import stat
 import sys
@@ -72,106 +69,54 @@ def pid_domain():
     return "darwin" if sys.platform == "darwin" else "linux::" + os.readlink("/proc/self/ns/pid")
 
 
-def valid_proc_start(value):
-    if not isinstance(value, str) or not value.isascii():
-        return False
-    if sys.platform != "darwin":
-        return value.isdecimal()
-    # Pinned Darwin ps lstart, C locale/UTC; preserve the native string token.
-    return (
-        re.fullmatch(
-            r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
-            r" (?: [1-9]|[12][0-9]|3[01]) [0-2][0-9]:[0-5][0-9]:[0-6][0-9] [0-9]{4}",
-            value,
-        )
-        is not None
-    )
-
-
 @dataclass(frozen=True)
 class Observation:
     pid: int
-    proc_start: str
+    created_at: float
     pid_domain: str
-    executable_sha256: str
+    executable_identity: tuple[int, int, int, int, int]
     cwd: Path
     session_id: str
     status: str
     client_version: str | None = None
 
 
+def _executable_identity(path):
+    """Observe ordinary file replacement/change, without reading binary contents."""
+    info = path.stat()
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
 def _process(pid, deadline):
-    if sys.platform == "darwin":
-        return _darwin_process(pid, deadline)
-    path = Path("/proc") / str(pid)
-    fields = (path / "stat").read_text().rsplit(")", 1)[1].split()
-    if fields[0] in {"Z", "X", "x"} or not re.fullmatch(r"[0-9]+", fields[19]):
-        raise _unknown()
-    namespace = os.readlink(path / "ns/pid")
-    if namespace != os.readlink("/proc/self/ns/pid"):
-        raise _unknown()
-    digest = hashlib.sha256()
-    with (path / "exe").open("rb") as stream:
-        while chunk := stream.read(1024**2):
-            _budget(deadline)
-            digest.update(chunk)
-    checksum = digest.hexdigest()
-    cwd = Path(os.readlink(path / "cwd"))
-    if not cwd.is_absolute() or not cwd.is_dir():
-        raise _unknown()
-    try:
-        _entry(psutil.Process(pid), path / "exe", cwd)
-    except psutil.Error as error:
-        raise _unknown() from error
-    return fields[19], "linux::" + namespace, checksum, cwd
-
-
-def _darwin_process(pid, deadline):
-    """One known PID; pinned native lstart token, not activation authority."""
+    """One consistent OS creation time; no native/kernel birth token parser."""
     _budget(deadline)
     try:
         process = psutil.Process(pid)
         identity = ProcessIdentity(pid, process.create_time())
+        if (
+            type(identity.created_at) not in {int, float}
+            or not math.isfinite(identity.created_at)
+            or identity.created_at <= 0
+        ):
+            raise _unknown()
         if process_alive(identity) is not True:
             raise _unknown()
+        domain = pid_domain()
         executable = Path(process.exe())
+        if sys.platform != "darwin":
+            namespace = os.readlink(Path("/proc") / str(pid) / "ns/pid")
+            if "linux::" + namespace != domain:
+                raise _unknown()
+            executable = Path("/proc") / str(pid) / "exe"
         cwd = Path(process.cwd())
-        digest = hashlib.sha256()
-        with executable.open("rb") as stream:
-            while chunk := stream.read(1024**2):
-                _budget(deadline)
-                digest.update(chunk)
-        checksum = digest.hexdigest()
         if not cwd.is_absolute() or not cwd.is_dir():
             raise _unknown()
-        _budget(deadline)
+        captured = _executable_identity(executable)
         _entry(process, executable, cwd)
-        # Native ps lstart is C/UTC strftime %c of kernel birth tv_sec.
-        # Keep the already captured full-precision identity for both live checks.
-        value = datetime.datetime.fromtimestamp(int(identity.created_at), datetime.UTC)
-        weekday = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[value.weekday()]
-        months = (
-            "Jan",
-            "Feb",
-            "Mar",
-            "Apr",
-            "May",
-            "Jun",
-            "Jul",
-            "Aug",
-            "Sep",
-            "Oct",
-            "Nov",
-            "Dec",
-        )
-        start = (
-            f"{weekday} {months[value.month - 1]} {value.day:2d} "
-            f"{value.hour:02d}:{value.minute:02d}:{value.second:02d} {value.year:04d}"
-        )
-        if not valid_proc_start(start) or process_alive(identity) is not True:
+        if process_alive(identity) is not True:
             raise _unknown()
         _budget(deadline)
-        return start, "darwin", checksum, cwd, identity.created_at
+        return identity.created_at, domain, captured, cwd
     except (OSError, ValueError, OverflowError, psutil.Error) as error:
         raise _unknown() from error
 
@@ -225,39 +170,30 @@ def _read_snapshot(directory, name):
 
 
 def _matches_start(record, process, stamp=None):
-    """Owner-approved Darwin missing-token generation check; not exact birth binding.
+    """Associate a native PID publication with the ordinary OS process birth.
 
-    Clock rollback plus PID reuse may make a stale record satisfy this ordering.
-    Present tokens never fall back, and Linux keeps its published-token equality.
+    Optional native procStart syntax is not an ownership protocol. A native
+    startedAt value, or the existing publication timestamps when omitted, keeps
+    stale PID files from establishing a new live process. Writable local files
+    are not an authentication boundary; clock rollback/PID reuse remains bounded.
     """
-    if sys.platform != "darwin" or "procStart" in record:
-        return record.get("procStart") == process[0]
-    generation = record.get("startedAt")
-    if (
-        type(generation) is not int
-        or generation <= 0
-        or len(process) != 5
-        or stamp is None
-        or type(process[4]) not in {int, float}
-        or not math.isfinite(process[4])
-        or process[4] <= 0
-    ):
+    birth = process[0]
+    if type(birth) not in {int, float} or not math.isfinite(birth) or birth <= 0 or stamp is None:
         return False
-    numerator, denominator = process[4].as_integer_ratio()
-    generated_ns = generation * 1_000_000
-    # Preserve every bit of OS birth; equal floating millisecond boundaries
-    # are ambiguous, not positive generation-after-birth evidence.
-    return (
-        numerator * 1_000_000_000 < generated_ns * denominator
-        and generated_ns <= min(stamp[-2:])
-        and process[4] != generation / 1000
-    )
+    numerator, denominator = birth.as_integer_ratio()
+    published = record.get("startedAt")
+    if "startedAt" in record:
+        if type(published) is not int or published <= 0 or birth * 1000 >= published:
+            return False
+        generated = published * 1_000_000
+        return numerator * 1_000_000_000 < generated * denominator and generated <= min(stamp[-2:])
+    return numerator * 1_000_000_000 < min(stamp[-2:]) * denominator
 
 
 def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5) -> Observation:
     """Read one native-published PID file; absent/stale/foreign means unknown.
 
-    Native procStart binds OS process birth only. Native clear/resume can retain
+    OS create_time binds the observed process. Native clear/resume can retain
     that process and return to the same UUID. Never use this as old-hook authority
     or infer safe terminal delivery from status=idle.
     """
@@ -281,10 +217,7 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
             sessions_fd = _directory("sessions", parent=home_fd)
             try:
                 name = f"{pid}.json"
-                if sys.platform == "darwin":
-                    raw, stamp = _read_snapshot(sessions_fd, name)
-                else:
-                    raw, stamp = _read(sessions_fd, name), None
+                raw, stamp = _read_snapshot(sessions_fd, name)
                 record = _json(raw)
                 process = _process(pid, deadline)
                 if (
@@ -302,11 +235,8 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
                     or record.get("status") not in {"idle", "busy"}
                 ):
                     raise _unknown()
-                if sys.platform == "darwin":
-                    current_raw, current_stamp = _read_snapshot(sessions_fd, name)
-                    if current_raw != raw or current_stamp != stamp:
-                        raise _unknown()
-                elif _read(sessions_fd, name) != raw:
+                current_raw, current_stamp = _read_snapshot(sessions_fd, name)
+                if current_raw != raw or current_stamp != stamp:
                     raise _unknown()
                 if _process(pid, deadline) != process:
                     raise _unknown()

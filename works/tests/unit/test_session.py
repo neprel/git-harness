@@ -213,12 +213,17 @@ def test_same_runtime_idempotence_and_private_proof(workspace, fake_harness):
     assert stat.S_IMODE(target.runtime_directory.stat().st_mode) == 0o700
 
 
-def test_different_runtime_even_same_native_id_cannot_replace_live_owner(workspace, fake_harness):
+def test_different_process_even_same_native_id_cannot_replace_live_owner(
+    workspace, fake_harness, processes
+):
     target = Target(workspace.work / "agent.json", workspace.work)
     current = native(workspace)
     first = service.register(target, current, fake_harness, 1)
+    child = processes.spawn(
+        [sys.executable, "-I", "-c", "import threading; threading.Event().wait()"]
+    )
     with pytest.raises(GitHarnessError) as error:
-        service.register(target, replace(current, owner=owner(token="another")), fake_harness, 1)
+        service.register(target, replace(current, owner=owner(pid=child.pid)), fake_harness, 1)
     assert error.value.exit_code == 6
     assert service.read_registration(target) == first
 
@@ -263,7 +268,7 @@ def test_stale_pid_reuse_and_foreign_boot(workspace, fake_harness, monkeypatch):
     first = service.register(target, native(workspace), fake_harness, 1)
     proof_path = target.runtime_directory / "owners.json"
     proofs = json.loads(proof_path.read_text())
-    proofs[service._digest(first)]["owner"]["process"]["created_at"] -= 1
+    proofs["current"]["entry"]["owner"]["process"]["created_at"] -= 1
     write(proof_path, proofs)
     assert service.registered_owner(target, first)[1] is False
     monkeypatch.setattr(service, "local_boot", lambda: "foreign")

@@ -142,7 +142,7 @@ def test_owner_change_and_dead_owner_refuse(recipient, fake_harness, monkeypatch
 
     owner = session.registered_owner(recipient, session.read_registration(recipient))[0]
     result = deliver(
-        recipient, "hello", HARNESSES, 1, expected_owner=replace(owner, runtime_id="old")
+        recipient, "hello", HARNESSES, 1, expected_owner=replace(owner, agent_id="old")
     )
     assert result.status == DeliveryStatus.UNAVAILABLE
     monkeypatch.setattr(session, "registered_owner", lambda t, d: (owner, False))

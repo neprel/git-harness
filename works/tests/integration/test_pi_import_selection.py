@@ -8,7 +8,6 @@ from dataclasses import replace
 import psutil
 import pytest
 
-from git_harness.activation import Budget
 from git_harness.defaults import Environment
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
@@ -33,6 +32,7 @@ from git_harness.history import (
     synchronize,
 )
 from git_harness.processes import ProcessIdentity
+from git_harness.runtime import Budget
 from git_harness.session import (
     NativeSession,
     RuntimeOwner,
@@ -174,7 +174,11 @@ def test_absent_or_distinct_folder_selector_is_unknown_without_creating_files(im
     other = resolve_target(
         ".", other_folder, Environment.from_environ(workspace.environment), create=True
     )
-    register(other, NativeSession("alpha", "A", other_folder), adapters["alpha"], 2)
+    other.path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_json(
+        other.path,
+        {"agent_id": "unrelated-offline", "harness": "alpha", "alpha": {"session_id": "A"}},
+    )
     assert (
         adapters["pi"].probe(ProbeRequest(session, 2, registration_path=other.path)).available
         is None

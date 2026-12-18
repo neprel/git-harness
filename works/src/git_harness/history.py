@@ -34,7 +34,6 @@ from .defaults import Environment
 from .errors import ExitCode, GitHarnessError
 
 if TYPE_CHECKING:
-    from .activation import Enrollment
     from .harnesses.base import Harness
     from .session import NativeSession, RuntimeOwner, Target
 
@@ -1913,7 +1912,7 @@ class SyncRequest:
     expected_owner: RuntimeOwner | None = None
     expected_source: SourceIdentity | None = None
     require_owner: bool = False
-    expected_enrollment: Enrollment | None = None
+    allow_empty: bool = False
 
 
 @dataclass(frozen=True)
@@ -1980,21 +1979,6 @@ def _sync_guard(
         current = SourceIdentity(actual["harness"], actual[actual["harness"]]["session_id"])
         if request.expected_source != current or not expected.agent_id:
             raise HistoryConflict("synchronization hook has no exact current owner")
-        from .activation import ActivationState, Budget, binding, runtime_owner, verify
-
-        enrolled = binding(store.target, actual)
-        if enrolled is not None:
-            if (
-                request.expected_enrollment != enrolled
-                or runtime_owner(enrolled) != expected
-                or verify(
-                    (adapters or {}).get(actual["harness"]), enrolled, Budget(request.timeout)
-                )
-                not in (ActivationState.CURRENT, ActivationState.REVOKED)
-            ):
-                raise HistoryConflict("synchronization callback has no exact enrolled binding")
-        elif request.expected_enrollment is not None:
-            raise HistoryConflict("synchronization callback binding is absent")
 
 
 class _Synchronization:
@@ -2085,48 +2069,23 @@ class _Synchronization:
             return captured(native_session(self.store.target, self.data, owner))
         retained = retained_native_sessions(self.store.target, source.harness, source.session_id)
         if retained:
-            contexts = set()
-            for native in retained:
-                enrolled = native.enrollment
-                if enrolled is None:
-                    contexts.add(
-                        (
-                            native.launch_directory,
-                            native.history_context,
-                            native.owner,
-                            tuple(sorted(native.endpoints.items())),
-                        )
-                    )
-                    continue
-                key = enrolled.owner.key
-                contexts.add(
-                    (
-                        key.target,
-                        key.harness,
-                        key.session_id,
-                        key.launch_directory,
-                        key.boot,
-                        key.namespace,
-                        key.process,
-                        enrolled.responder,
-                    )
+            contexts = {
+                (
+                    native.launch_directory,
+                    native.history_context,
+                    native.runtime_context,
+                    native.owner,
+                    tuple(sorted(native.endpoints.items())),
                 )
+                for native in retained
+            }
             if len(contexts) != 1:
                 raise GitHarnessError(
                     "uncertain_native_context",
                     "former native history context is ambiguous",
                     ExitCode.UNCERTAIN,
                 )
-            # Equivalent read locators only; transaction order grants no authority.
-            return captured(
-                min(
-                    retained,
-                    key=lambda native: (
-                        native.enrollment.transaction_id if native.enrollment else "",
-                        str(native.launch_directory),
-                    ),
-                )
-            )
+            return captured(retained[0])
         return captured(
             NativeSession(source.harness, source.session_id, self.store.target.launch_directory)
         )
@@ -2162,8 +2121,7 @@ class _Synchronization:
         expected = native or self.native(source)
         entry = self.writer.snapshot.sessions.get(source.key)
         captured_directory = (
-            expected.enrollment is None
-            and source != self.current
+            source != self.current
             and expected.history_context is not None
             and (
                 persisted_context
@@ -2172,7 +2130,17 @@ class _Synchronization:
         )
         try:
             result = self.adapter(source.harness).read_history(
-                ReadHistoryRequest(expected, self.request.timeout, cursor, self.read_dry_run)
+                ReadHistoryRequest(
+                    expected,
+                    self.request.timeout,
+                    cursor,
+                    self.read_dry_run,
+                    allow_empty=bool(
+                        self.request.allow_empty
+                        and self.request.expected_owner is not None
+                        and self.request.expected_source == source
+                    ),
+                )
             )
         except (OSError, subprocess.SubprocessError) as error:
             raise GitHarnessError(
@@ -2264,6 +2232,14 @@ class _Synchronization:
         result = self.read(source, previous.cursor if previous else None)
         self.processed.add(source.key)
         if isinstance(result, MissingHistory):
+            if self.request.expected_source is not None and (
+                previous is not None
+                or self.writer.snapshot.events
+                or self.writer.snapshot.losses
+                or result.reason != "empty"
+                or not self.request.allow_empty
+            ):
+                raise HistoryConflict("captured native history is missing; final checkpoint failed")
             return
         self.guard()
         self.publish(
@@ -2466,15 +2442,6 @@ class _Synchronization:
         )
 
     def materialize(self, previous: SourceIdentity | None):
-        from .activation import require_settled
-
-        require_settled(self.store.target)
-        if self.request.expected_enrollment is not None:
-            raise GitHarnessError(
-                "unsupported",
-                "activation cleanup does not authorize native history materialization",
-                ExitCode.UNSUPPORTED,
-            )
         import subprocess
 
         from .harnesses.base import Unsupported, WriteHistoryRequest, WriteHistoryResult
@@ -2588,6 +2555,11 @@ class _Synchronization:
         return self.finish(direction, source, projection_losses=written.losses)
 
     def execute(self) -> SyncResult:
+        if self.request.expected_source is not None:
+            # Captured lifecycle authority covers only this source, never a
+            # former writer, replacement import or another pending candidate.
+            self.checkpoint(self.request.expected_source, deliberate=True)
+            return self.finish("checkpoint", self.request.expected_source)
         self.recover()
         source = self.writer.snapshot.source
         if source is not None and source.key in self.writer.snapshot.sessions:
@@ -2652,6 +2624,7 @@ def synchronize(
         or type(request.dry_run) is not bool
         or type(request.enable) is not bool
         or type(request.require_owner) is not bool
+        or type(request.allow_empty) is not bool
         or (_read_dry_run is not None and type(_read_dry_run) is not bool)
     ):
         raise _invalid("synchronization requires valid explicit options")

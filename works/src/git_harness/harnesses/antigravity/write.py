@@ -7,9 +7,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
-from ...activation import Budget
 from ...errors import ExitCode, GitHarnessError
 from ...history import HistoryConflict, _boundary
+from ...runtime import Budget
 from ...session import NativeSession
 from ..base import Capability, ReadHistoryRequest, Unsupported, WriteHistoryResult
 from . import native, read_context, runtime, selection, storage

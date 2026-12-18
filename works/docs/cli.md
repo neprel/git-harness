@@ -104,11 +104,23 @@ git-harness config --harness codex --harness claude --dry-run
 git-harness config --harness codex
 ```
 
-Stdout lists actions/paths unless quiet; stderr reports the installed
-invocation and native trust reminder. It preserves unrelated user settings and
+Stdout lists actions/paths and concise required native trust/nested setup steps
+unless quiet. Stderr stays empty on success; ordinary warnings remain suppressed.
+Dry-run reports the same required setup without writes. Config preserves unrelated user settings and
 managed blocks; an identical repeat is a byte/mtime no-op. Callbacks use direct
 module commands without version/origin/digest binding. Same-location upgrades keep
 supported callback contracts; a moved executable needs config for its new location.
+Managed direct callbacks use the exact `-I -B -m` signature with
+`git_harness.harnesses.codex.registration`, `git_harness.harnesses.claude.hooks`,
+`git_harness.harnesses.claude.channel_server`, or
+`git_harness.harnesses.antigravity.registration`. Antigravity also matches its
+supported `--delegate <original>` or `--completed-turn` arguments. These signatures
+let config replace its own old Python path while preserving unrelated commands
+and the original Antigravity status delegate.
+The interpreter path must be absolute and use a Python or PyPy basename, optionally
+with a numeric version and `.exe` suffix (`pythonw` is also recognized). A missing
+old path can still match this form. Arbitrarily renamed interpreter commands are
+outside this ownership signature; configuration does not execute or inspect them.
 For the transition from old inline hooks, the owner manually removes old generated
 integrations and reruns config; no automatic migration is performed.
 Configuration is atomic per file,
@@ -234,6 +246,13 @@ git-harness run --harness codex --print
 git-harness run --harness codex
 ```
 
+Selects the explicit harness, otherwise the saved harness, and errors if neither
+exists. Before launch, the same selective configuration operation as `config`
+ensures only that harness at the resolved target launch directory. Invalid setup
+prevents launch; unrelated integrations and native consent remain unchanged.
+`--print` describes required setup and history/launch without configuration or log
+writes. Interactive setup diagnostics go to the existing target diagnostic file.
+
 Starts/resumes interactively in the resolved native cwd with inherited terminal
 I/O. Timeout bounds operations, not the interactive lifetime. Normal managed run
 enables common history automatically for fresh and existing configured targets;
@@ -260,7 +279,10 @@ unchanged. Native stderr is private, unsanitized diagnostic content and can cont
 sensitive data. Direct child-FD writes retain native I/O behavior; they do not use
 the Python deferred-write-loss detection described below.
 Nonfatal warnings from `run --print` and other ordinary commands stay quiet.
-Read-only commands do not create a diagnostic file for a warning. Actual errors
+Native-field observations deduplicate by harness, operation and field within
+one command or helper lifetime. Independent lifetimes remain observable; no field
+values or warning registry are persisted. Read-only commands do not create a
+diagnostic file for a warning. Actual errors
 and exit statuses remain visible; Native TUI output is not filtered.
 
 If the file cannot open, run returns 1 before starting Native. Python write or

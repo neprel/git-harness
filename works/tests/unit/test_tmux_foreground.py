@@ -37,7 +37,7 @@ def read_stat(monkeypatch, raw=None, error=None):
 
 def test_known_pid_proc_parser_handles_parentheses_and_required_kernel_fields(monkeypatch):
     read_stat(monkeypatch, proc_stat())
-    assert module._linux_tty(77) == (1000, 7, 7, 34816, 7)
+    assert module._linux_tty(77) == (7, 7, 34816, 7)
     assert module._linux_tty(88) is None
 
 
@@ -51,7 +51,6 @@ def test_known_pid_proc_parser_handles_parentheses_and_required_kernel_fields(mo
         {"4": 0},
         {"4": 2**40},
         {"5": -1},
-        {"19": 0},
         {"2": "bad"},
     ],
 )
@@ -89,7 +88,7 @@ def foreground(workspace, monkeypatch, request):
     )
     monkeypatch.setattr(module.psutil, "Process", lambda pid: process)
     monkeypatch.setattr(module, "process_alive", lambda identity: True)
-    state = (1000, 7, 7, 34816, 7)
+    state = (7, 7, 34816, 7)
     monkeypatch.setattr(module, reader, lambda pid: state)
     original_open, original_close = module.os.open, module.os.close
     original_fstat, original_stat = module.os.fstat, module.os.stat
@@ -157,7 +156,7 @@ def test_foreground_requires_stable_device_group_birth_terminal_and_ancestry(
     if change == "unknown":
         monkeypatch.setattr(module, context.reader, lambda pid: None)
     elif change == "background":
-        monkeypatch.setattr(module, context.reader, lambda pid: (1000, 7, 7, 34816, 8))
+        monkeypatch.setattr(module, context.reader, lambda pid: (7, 7, 34816, 8))
     elif change == "wrong-device":
         context.device.st_rdev = 34817
     elif change == "not-character":
@@ -174,7 +173,7 @@ def test_foreground_requires_stable_device_group_birth_terminal_and_ancestry(
             ),
         )
     elif change == "changed-stat":
-        values = iter([context.state, (1001, 7, 7, 34816, 7)])
+        values = iter([context.state, (8, 7, 34816, 7)])
         monkeypatch.setattr(module, context.reader, lambda pid: next(values))
     elif change == "changed-group":
         monkeypatch.setattr(module.os, "getpgid", lambda pid: 8)

@@ -6,7 +6,6 @@ import socket
 import sys
 import tempfile
 import threading
-import uuid
 from contextlib import contextmanager
 from dataclasses import asdict, replace
 from pathlib import Path
@@ -15,20 +14,11 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import activation
-from git_harness.activation import (
-    ActivationKey,
-    ActivationState,
-    BoundOwner,
-    Enrollment,
-    EnrollmentRequest,
-    ResponderIdentity,
-    namespace,
-)
+from git_harness import runtime as activation
 from git_harness.harnesses.base import Activity, ProbeRequest, SendRequest
 from git_harness.harnesses.opencode import witness as service
 from git_harness.processes import ProcessIdentity
-from git_harness.session import NativeSession, local_boot
+from git_harness.session import NativeSession, RuntimeOwner
 from tests.support.clock import FakeClock
 
 
@@ -51,20 +41,12 @@ def native_witness(workspace, monkeypatch):
         listener.listen(4)
         listener.settimeout(0.05)
         identity = ProcessIdentity(os.getpid(), psutil.Process().create_time())
-        key = ActivationKey(
-            str(workspace.work / "agent.json"),
-            str(workspace.work),
-            "opencode",
-            "ses_owned",
-            local_boot(),
-            namespace(),
-            identity,
-            uuid.uuid4().hex,
-        )
         metadata = json.dumps(
             {
                 "version": 1,
-                "setup": "unit-setup",
+                "target": str(workspace.work / "agent.json"),
+                "session_id": "ses_owned",
+                "launch_directory": str(workspace.work),
                 "endpoint": str(path),
                 "backend": asdict(identity),
                 "url": "http://127.0.0.1:12345",
@@ -72,12 +54,14 @@ def native_witness(workspace, monkeypatch):
             sort_keys=True,
             separators=(",", ":"),
         )
-        enrollment = Enrollment(
-            str(uuid.uuid4()),
-            BoundOwner(key, "owned-otter-a111", "runtime-A"),
-            ResponderIdentity(identity, key.boot, key.namespace, metadata),
+        native = NativeSession(
+            "opencode",
+            "ses_owned",
+            workspace.work,
+            owner=RuntimeOwner("owned-otter-a111", identity),
+            runtime_context=metadata,
         )
-        state = {"value": "current", "wrong_challenge": False}
+        state = {"value": "current", "wrong_pid": False}
         stop = threading.Event()
 
         def serve():
@@ -99,13 +83,19 @@ def native_witness(workspace, monkeypatch):
                         if not raw:
                             continue
                         request = json.loads(raw)
-                        known = request["enrollment"] == asdict(enrollment)
+                        assert request == {"operation": "current"}
                         response = {
-                            "challenge": "old"
-                            if state["wrong_challenge"]
-                            else request["challenge"],
-                            "enrollment": request["enrollment"],
-                            "state": state["value"] if known else "unknown",
+                            "state": "root"
+                            if state["value"] in {"current", "other-root"}
+                            else "ended"
+                            if state["value"] == "revoked"
+                            else "unknown",
+                            "session_id": "ses_other"
+                            if state["value"] == "other-root"
+                            else native.session_id,
+                            "pid": identity.pid + 1 if state["wrong_pid"] else identity.pid,
+                            "cwd": str(workspace.work),
+                            "target": str(workspace.work / "agent.json"),
                         }
                         connection.sendall(
                             json.dumps(response, separators=(",", ":")).encode() + b"\n"
@@ -116,25 +106,25 @@ def native_witness(workspace, monkeypatch):
         thread = threading.Thread(target=serve)
         thread.start()
         try:
-            yield enrollment, state
+            yield native, state
         finally:
             stop.set()
             listener.close()
             thread.join()
 
 
-def test_exact_external_verification_and_endpoint_loss(workspace, monkeypatch):
-    with native_witness(workspace, monkeypatch) as (enrolled, state):
-        request = EnrollmentRequest(enrolled, uuid.uuid4().hex, 1)
-        assert service.verify(request).state == ActivationState.CURRENT
+def test_direct_root_query_and_endpoint_loss(workspace, monkeypatch):
+    with native_witness(workspace, monkeypatch) as (native, state):
+        assert service.current(native, 1)["state"] == "root"
         state["value"] = "revoked"
-        assert service.verify(request).state == ActivationState.REVOKED
+        assert service.current(native, 1)["state"] == "ended"
         state["value"] = "unknown"
-        assert service.verify(request).state == ActivationState.UNKNOWN
-        state["value"] = "current"
-        state["wrong_challenge"] = True
-        assert service.verify(request).state == ActivationState.UNKNOWN
-    assert service.verify(request).state == ActivationState.UNKNOWN
+        assert service.current(native, 1)["state"] == "unknown"
+        state["wrong_pid"] = True
+        with pytest.raises(service.APIError):
+            service.current(native, 1)
+    with pytest.raises(OSError):
+        service.current(native, 1)
 
 
 def test_view_and_backend_activity_remain_separate(workspace, monkeypatch):
@@ -142,7 +132,7 @@ def test_view_and_backend_activity_remain_separate(workspace, monkeypatch):
         calls = []
         active = [False]
         process = SimpleNamespace(
-            create_time=lambda: enrolled.owner.key.process.created_at,
+            create_time=lambda: enrolled.owner.process.created_at,
             uids=lambda: SimpleNamespace(real=os.getuid()),
             environ=lambda: {"OPENCODE_PASSWORD": "backend-only"},
             cmdline=lambda: ["opencode", "serve", "--stdio"],
@@ -161,9 +151,7 @@ def test_view_and_backend_activity_remain_separate(workspace, monkeypatch):
 
         monkeypatch.setattr(service, "Client", Client)
         monkeypatch.setenv("OPENCODE_PASSWORD", "unrelated-caller")
-        native = NativeSession(
-            "opencode", enrolled.owner.key.session_id, workspace.work, enrollment=enrolled
-        )
+        native = enrolled
         request = ProbeRequest(native, 1)
         adapter = service.WitnessAdapter()
         assert adapter.probe(request).status == Activity.IDLE
@@ -178,31 +166,18 @@ def test_view_and_backend_activity_remain_separate(workspace, monkeypatch):
         state["value"] = "unknown"
         assert adapter.probe(request).available is None
         assert (
-            adapter.probe(replace(request, session=replace(native, enrollment=None))).available
+            adapter.probe(replace(request, session=replace(native, runtime_context=None))).available
             is None
         )
-        assert not adapter.authorize_activation(None).verified
-        assert adapter.enroll_activation(None).state == ActivationState.UNKNOWN
 
 
 def test_dead_or_unknown_backend_does_not_read_caller_auth(workspace, monkeypatch):
     with native_witness(workspace, monkeypatch) as (enrolled, state):
-        request = ProbeRequest(
-            NativeSession(
-                "opencode", enrolled.owner.key.session_id, workspace.work, enrollment=enrolled
-            ),
-            1,
-        )
+        request = ProbeRequest(enrolled, 1)
         monkeypatch.setattr(service, "process_alive", lambda identity: False)
         assert service.WitnessAdapter().probe(request).available is None
         monkeypatch.setattr(service, "process_alive", lambda identity: None)
         assert service.WitnessAdapter().probe(request).available is None
-        legacy = replace(
-            enrolled, responder=replace(enrolled.responder, identity="old-private-reference")
-        )
-        assert (
-            service.verify(EnrollmentRequest(legacy, "fresh", 1)).state == ActivationState.UNKNOWN
-        )
 
 
 @pytest.mark.parametrize("busy", [False, True])
@@ -220,18 +195,13 @@ def test_activity_checks_exact_view_death_only_after_backend_inactivity(
             child.wait()
         elif view == "reused":
             identity = replace(identity, created_at=identity.created_at - 1)
-        key = replace(enrolled.owner.key, process=identity)
-        enrolled = replace(
-            enrolled,
-            owner=replace(enrolled.owner, key=key),
-            responder=replace(enrolled.responder, process=identity),
-        )
+        enrolled = replace(enrolled, owner=replace(enrolled.owner, process=identity))
         backend = ProcessIdentity(os.getpid(), psutil.Process().create_time())
         calls = []
 
         class Client:
             def busy(self, sid, cwd, timeout):
-                assert sid == key.session_id and cwd == workspace.work and timeout > 0
+                assert sid == enrolled.session_id and cwd == workspace.work and timeout > 0
                 calls.append("activity")
                 return busy
 
@@ -244,32 +214,21 @@ def test_activity_checks_exact_view_death_only_after_backend_inactivity(
                 lambda process: None if process == identity else original_alive(process),
             )
 
-        # An unavailable live/unknown view cannot be inferred revoked.
-        def unavailable(request):
+        def unavailable(*args, **kwargs):
             calls.append("view")
-            return service.VerifyResult()
+            raise service.APIError("native root unavailable")
 
-        original_verify = service.verify
-        monkeypatch.setattr(service, "verify", unavailable)
-        request = ProbeRequest(
-            NativeSession("opencode", key.session_id, workspace.work, enrollment=enrolled), 1
-        )
-        result = service.WitnessAdapter().probe(request)
+        monkeypatch.setattr(service, "current", unavailable)
+        result = service.WitnessAdapter().probe(ProbeRequest(enrolled, 1))
         assert result.available is (True if busy else False if view in {"dead", "reused"} else None)
-        assert calls == (
-            ["activity", "view"] if not busy and view in {"unknown", "live"} else ["activity"]
-        )
-        assert (
-            original_verify(EnrollmentRequest(enrolled, "fresh", 1)).state
-            == ActivationState.UNKNOWN
-        )
+        assert calls[0] == "activity"
 
 
 @pytest.mark.parametrize("change", ["backend-exited", "deadline", "ready"])
 def test_dead_view_still_requires_live_backend_and_remaining_deadline(
     workspace, processes, monkeypatch, change
 ):
-    from git_harness import activation
+    from git_harness import runtime as activation
 
     clock = [0.0]
     with native_witness(workspace, monkeypatch) as (enrolled, _):
@@ -285,15 +244,12 @@ def test_dead_view_still_requires_live_backend_and_remaining_deadline(
         ]
         children[0].terminate()
         children[0].wait()
-        key = replace(enrolled.owner.key, process=identities[0])
-        metadata = json.loads(enrolled.responder.identity)
+        metadata = json.loads(enrolled.runtime_context)
         metadata["backend"] = asdict(identities[1])
         enrolled = replace(
             enrolled,
-            owner=replace(enrolled.owner, key=key),
-            responder=replace(
-                enrolled.responder, process=identities[0], identity=json.dumps(metadata)
-            ),
+            owner=replace(enrolled.owner, process=identities[0]),
+            runtime_context=json.dumps(metadata),
         )
 
         monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=lambda: clock[0]))
@@ -310,12 +266,9 @@ def test_dead_view_still_requires_live_backend_and_remaining_deadline(
                 return False
 
         monkeypatch.setattr(service, "native_client", lambda reference: (Client(), identities[1]))
-        request = ProbeRequest(
-            NativeSession("opencode", key.session_id, workspace.work, enrollment=enrolled),
-            0.01 if change == "deadline" else 1,
-        )
+        request = ProbeRequest(enrolled, 0.01 if change == "deadline" else 1)
         result = service.WitnessAdapter().probe(request)
-        assert len(calls) == 1 and calls[0][:2] == (key.session_id, workspace.work)
+        assert len(calls) == 1 and calls[0][:2] == (enrolled.session_id, workspace.work)
         assert 0 < calls[0][2] <= request.timeout
         assert children[0].poll() is not None
         assert (children[1].poll() is not None) is (change == "backend-exited")
@@ -339,12 +292,11 @@ def test_send_has_one_real_boundary_attempt_and_fresh_post_view(workspace, monke
     from git_harness.delivery import DeliveryResult, DeliveryStatus
     from git_harness.harnesses.opencode import send as operation
     from git_harness.harnesses.opencode.adapter import Adapter
-    from git_harness.session import RuntimeOwner
 
     with native_witness(workspace, monkeypatch) as (enrolled, state):
         attempts = []
         process = SimpleNamespace(
-            create_time=lambda: enrolled.owner.key.process.created_at,
+            create_time=lambda: enrolled.owner.process.created_at,
             uids=lambda: SimpleNamespace(real=os.getuid()),
             environ=lambda: {"OPENCODE_PASSWORD": "backend-only"},
             cmdline=lambda: ["opencode", "serve", "--stdio"],
@@ -366,7 +318,7 @@ def test_send_has_one_real_boundary_attempt_and_fresh_post_view(workspace, monke
                 if after in {"revoked", "unknown"}:
                     state["value"] = after
                 if after == "missing-endpoint":
-                    Path(json.loads(enrolled.responder.identity)["endpoint"]).unlink()
+                    Path(json.loads(enrolled.runtime_context)["endpoint"]).unlink()
                 return DeliveryResult(
                     DeliveryStatus.UNCERTAIN
                     if after == "ambiguous-receipt"
@@ -376,16 +328,8 @@ def test_send_has_one_real_boundary_attempt_and_fresh_post_view(workspace, monke
                 )
 
         monkeypatch.setattr(service, "Client", Client)
-        owner = RuntimeOwner(
-            enrolled.owner.agent_id, enrolled.owner.key.process, enrolled.owner.runtime_id
-        )
-        native = NativeSession(
-            "opencode",
-            enrolled.owner.key.session_id,
-            workspace.work,
-            owner=owner,
-            enrollment=enrolled,
-        )
+        owner = enrolled.owner
+        native = enrolled
         text = "Unicode 世界\nquotes ' and $(data)\n"
         result = Adapter().send(SendRequest(native, text, 1, owner))
         assert result.status == (
@@ -402,35 +346,28 @@ def test_send_refuses_unverified_context_before_api_attempt(workspace, monkeypat
     from git_harness.delivery import DeliveryStatus
     from git_harness.harnesses.opencode import send as operation
     from git_harness.harnesses.opencode.adapter import Adapter
-    from git_harness.session import RuntimeOwner
 
     with native_witness(workspace, monkeypatch) as (enrolled, state):
         attempts = []
         client = SimpleNamespace(queue=lambda *args: attempts.append(args))
         monkeypatch.setattr(
-            operation, "native_client", lambda captured: (client, captured.owner.key.process)
+            operation, "native_client", lambda captured: (client, captured.owner.process)
         )
-        owner = RuntimeOwner(
-            enrolled.owner.agent_id, enrolled.owner.key.process, enrolled.owner.runtime_id
-        )
-        native = NativeSession(
-            "opencode",
-            enrolled.owner.key.session_id,
-            workspace.work,
-            owner=owner,
-            enrollment=enrolled,
-        )
+        owner = enrolled.owner
+        native = enrolled
         if change == "owner":
-            native = replace(native, owner=replace(owner, runtime_id="another"))
+            native = replace(native, owner=replace(owner, agent_id="another"))
         elif change == "matching-foreign-owner":
-            owner = replace(owner, runtime_id="another")
+            owner = replace(
+                owner, process=replace(owner.process, created_at=owner.process.created_at + 1)
+            )
             native = replace(native, owner=owner)
         elif change == "session":
             native = replace(native, session_id="ses_another")
         elif change == "launch":
             native = replace(native, launch_directory=workspace.work.parent)
         elif change == "binding":
-            native = replace(native, enrollment=None)
+            native = replace(native, runtime_context=None)
         else:
             state["value"] = change
         assert (

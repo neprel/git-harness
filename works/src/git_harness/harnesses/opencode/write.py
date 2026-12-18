@@ -4,9 +4,9 @@ import uuid
 
 import psutil
 
-from ...activation import Budget
 from ...errors import ExitCode, GitHarnessError
 from ...history import HistoryConflict
+from ...runtime import Budget
 from ...session import NativeSession
 from ..base import Capability, Unsupported, WriteHistoryResult
 from . import cold, origin, profile, read_context

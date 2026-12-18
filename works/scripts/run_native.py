@@ -415,6 +415,7 @@ def emit_claude_failure_facts(facts):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--isolation-only", action="store_true")
+    parser.add_argument("--task059-comparison", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument(
         "--linux-sudo",
         action="store_true",
@@ -430,6 +431,12 @@ def main(argv=None):
         "--report", type=Path, help="write native counts and bounded fixture evidence"
     )
     args = parser.parse_args(argv)
+    if args.task059_comparison and (sys.platform != "linux" or not Path("/.dockerenv").is_file()):
+        parser.error("TASK059 native comparison requires existing isolated Linux Docker")
+    if args.task059_comparison and (
+        args.suite != "acceptance" or args.client not in {"codex", "claude"}
+    ):
+        parser.error("TASK059 comparison requires --suite acceptance and codex or claude")
     if Path.cwd() != ROOT:
         parser.error("run product commands from works/")
     if not args.isolation_only and (args.manifest is None or args.client is None):
@@ -471,6 +478,14 @@ def main(argv=None):
                 if args.suite == "cycle"
                 else [str(ROOT / "tests/native/test_pinned_version.py")]
             )
+            if args.task059_comparison:
+                os.environ["GIT_HARNESS_TASK059_COMPARISON"] = "1"
+                nodes = [
+                    str(ROOT / "tests/native/test_startup_comparison.py")
+                    + "::test_"
+                    + args.client
+                    + "_startup_comparison"
+                ]
 
             junit = Path(tempfile.gettempdir()) / "native-junit.xml"
             progress_report = (
@@ -605,6 +620,8 @@ def main(argv=None):
         }
         arguments = [sys.executable, str(Path(__file__).resolve()), "--inside"]
         arguments += ["--suite", args.suite]
+        if args.task059_comparison:
+            arguments.append("--task059-comparison")
         if args.report:
             arguments += ["--report", str(args.report.resolve())]
         arguments += (

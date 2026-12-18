@@ -38,4 +38,3 @@ def test_exact_platform_support_includes_uncertain_send_without_native_admission
     )
     assert capabilities.tested_versions == (("2.1.295",) if verified else ())
     assert (Capability.SEND in capabilities.supported) is verified
-    assert not capabilities.activation_ownership

@@ -15,9 +15,9 @@ from pathlib import Path
 
 import psutil
 
-from ...activation import Budget
 from ...errors import GitHarnessError
 from ...history import HistoryConflict
+from ...runtime import Budget
 from . import api, launch, owned, storage
 
 

@@ -1,6 +1,7 @@
 """Project-local generated Pi extension; no native trust or user file replacement."""
 
 import json
+import shlex
 from importlib import resources
 
 from ...configuration import resource_edit
@@ -34,6 +35,13 @@ def configure(request):
             "Pi requires the installed native package/entry and extension; sends remain uncertain.",
             "Native project trust remains manual; no native settings or trust flags are changed.",
             "Nested launches require explicit -e loading or an exact cwd-local extension link.",
+        ),
+        setup_actions=(
+            "Pi: grant normal native project trust; no trust was granted.",
+            "For a nested launch without extension discovery, run "
+            "git-harness config --harness pi in that launch directory, or load "
+            + shlex.join(("pi", "-e", str(edit.path)))
+            + ".",
         ),
     )
     if not request.dry_run:

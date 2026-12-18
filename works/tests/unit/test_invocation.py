@@ -14,7 +14,48 @@ import pytest
 
 from git_harness import __version__
 from git_harness.errors import GitHarnessError
-from git_harness.invocation import installed_invocation, verify_invocation
+from git_harness.invocation import (
+    installed_invocation,
+    python_interpreter_path,
+    same_executable,
+    verify_invocation,
+)
+
+
+@pytest.mark.parametrize(
+    "name", ["python", "python3", "python3.13", "python.exe", "pythonw.exe", "pypy3", "PYTHON3.EXE"]
+)
+def test_python_callback_path_recognizes_missing_installations_without_execution(tmp_path, name):
+    path = tmp_path / "old installation" / name
+    assert not path.exists()
+    assert python_interpreter_path(str(path))
+
+
+@pytest.mark.parametrize(
+    "value",
+    [None, 3, {}, "", "python", "bin/python", "/bin/echo", "/tmp/python-tool", "/x\0/python"],
+)
+def test_python_callback_path_refuses_non_python_or_invalid_locations(value):
+    assert not python_interpreter_path(value)
+
+
+def test_optional_executable_identity_remains_strict(workspace):
+    current = installed_invocation(module="git_harness")[0]
+    alias = workspace.root / "python"
+    alias.symlink_to(current)
+    other = workspace.executable("other-python", "raise AssertionError('must not execute')")
+    assert same_executable(str(alias), current)
+    assert not same_executable(str(other), current)
+    assert not same_executable("python", current)
+    assert not same_executable(str(workspace.root / "absent"), current)
+    assert not same_executable(None, current)
+    assert not same_executable("/x\0/python", current)
+
+    from git_harness.harnesses.antigravity import configuration
+
+    command = shlex.join((str(alias), "-I", "-B", "-m", configuration.ENTRY, "--completed-turn"))
+    assert configuration.managed_arguments(command, current) == ["--completed-turn"]
+    assert configuration.managed_arguments(command, str(other)) is None
 
 
 @pytest.mark.parametrize("harness", ["codex", "claude", "opencode", "pi", "antigravity"])
@@ -43,7 +84,9 @@ def test_generated_callback_runs_after_same_location_package_upgrade(workspace, 
     request = ConfigureRequest(workspace.work, workspace.work, workspace.environment, executable)
     HARNESSES[harness].configure(request)
     payload = b"{}"
-    expected = {"codex": 5, "claude": 0, "opencode": 0, "pi": 1, "antigravity": 0}[harness]
+    # No actual Claude Native parent/PID publication exists in this installation
+    # fixture. Both releases must reach the same identity error, not version admission.
+    expected = {"codex": 5, "claude": 1, "opencode": 0, "pi": 1, "antigravity": 0}[harness]
     if harness in {"codex", "claude"}:
         path = workspace.work / (
             ".codex/hooks.json" if harness == "codex" else ".claude/settings.json"
@@ -111,30 +154,43 @@ def test_generated_callback_runs_after_same_location_package_upgrade(workspace, 
         )
         assert result.returncode == expected, result.stderr
         assert b"installation_changed" not in result.stderr and b"Traceback" not in result.stderr
+        if harness == "claude":
+            assert result.stderr == (
+                b"git-harness: Claude lifecycle hook input or native identity is unverified\n"
+            )
         before.append((result.returncode, result.stdout))
         assert path.read_bytes() == frozen
     assert before[0] == before[1]
-    # Codex/Pi exercise real essential-data refusal; their positive Native context
-    # remains independently required. The other entries perform their supported
-    # no-registration/start/prepare/delegation operation without Native execution.
+    # Codex/Claude/Pi exercise real essential-data refusal; positive Native context
+    # remains independently required. OpenCode/Antigravity perform their supported
+    # prepare/delegation operation without Native execution.
     assert not (workspace.work / ".harness/agent.json").exists()
 
 
 @pytest.mark.parametrize(
     "case", ["codex", "claude", "claude-mcp", "antigravity-stop", "antigravity-status"]
 )
-@pytest.mark.parametrize("program", ["echo", "custom"])
-def test_selective_config_does_not_adopt_unrelated_executable_with_module_arguments(
+@pytest.mark.parametrize("program", ["echo", "non-python", "relative-python", "custom"])
+def test_selective_config_matches_only_absolute_python_callback_signature(
     workspace, monkeypatch, case, program
 ):
     from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.base import ConfigureRequest
 
-    executable = (
-        "/bin/echo"
-        if program == "echo"
-        else str(workspace.executable("python", "raise AssertionError('must not execute')"))
-    )
+    if program == "echo":
+        executable = "/bin/echo"
+    elif program == "relative-python":
+        executable = "bin/python"
+    else:
+        executable = str(
+            workspace.executable(
+                "python" if program == "custom" else "python-tool",
+                "raise AssertionError('must not execute')",
+            )
+        )
+    # TASK-060 supersedes TASK-052's same-file ownership expectation for this
+    # exact Python-shaped direct callback. No candidate execution is permitted.
+    relocated = program == "custom"
     harness = case.split("-")[0]
     module = {
         "codex": "git_harness.harnesses.codex.registration",
@@ -190,7 +246,7 @@ def test_selective_config_does_not_adopt_unrelated_executable_with_module_argume
         workspace.environment,
         installed_invocation(module="git_harness"),
     )
-    if case == "claude-mcp":
+    if case == "claude-mcp" and not relocated:
         with pytest.raises(GitHarnessError, match="user-owned"):
             HARNESSES[harness].configure(request)
         assert tree(workspace.work) == before
@@ -198,16 +254,33 @@ def test_selective_config_does_not_adopt_unrelated_executable_with_module_argume
     HARNESSES[harness].configure(request)
     result = json.loads(file.read_text())
     assert result["unrelated"] == "keep"
-    if case == "antigravity-status":
+    expected = ["exec", *request.executable[:4], module]
+    if case == "claude-mcp":
+        assert result["mcpServers"]["git-harness"] == {
+            "type": "stdio",
+            "command": request.executable[0],
+            "args": args,
+        }
+    elif case == "antigravity-status":
         status = result["statusLine"]
-        assert shlex.split(status["command"])[-2:] == ["--delegate", command]
+        delegate = "fixture-original" if relocated else command
+        assert shlex.split(status["command"]) == [*expected, "--delegate", delegate]
         assert status["keep"] == "literal" and status["enabled"] is True
     elif case == "antigravity-stop":
-        assert result["git-harness"]["Stop"][0] == entry
-        assert len(result["git-harness"]["Stop"]) == 2
+        stop = result["git-harness"]["Stop"]
+        if relocated:
+            assert len(stop) == 1
+            assert shlex.split(stop[0]["command"]) == [*expected, "--completed-turn"]
+        else:
+            assert stop[0] == entry and len(stop) == 2
     else:
-        assert result["hooks"]["SessionStart"][0] == original["hooks"]["SessionStart"][0]
-        assert len(result["hooks"]["SessionStart"]) == 2
+        groups = result["hooks"]["SessionStart"]
+        assert len(groups) == 2
+        if relocated:
+            assert groups[0] == {"matcher": "keep", "hooks": []}
+            assert shlex.split(groups[1]["hooks"][0]["command"]) == expected
+        else:
+            assert groups[0] == original["hooks"]["SessionStart"][0]
     after = tree(workspace.work)
     HARNESSES[harness].configure(request)
     assert tree(workspace.work) == after
@@ -255,10 +328,10 @@ def tree(root):
     }
 
 
-def test_current_installed_guard_dispatches_prime_without_writes(workspace):
+def test_current_direct_module_dispatches_prime_without_writes(workspace):
     invocation = installed_invocation()
     assert invocation[0] == str(Path(sys.executable).absolute())
-    assert invocation[1:4] == ("-I", "-B", "-c")
+    assert invocation[1:] == ("-I", "-B", "-m", "git_harness")
     before = tree(workspace.root)
     verify_invocation(invocation, workspace.work)
     result = subprocess.run(
@@ -268,37 +341,18 @@ def test_current_installed_guard_dispatches_prime_without_writes(workspace):
     assert len(result.stdout.split()) <= 200 and tree(workspace.root) == before
 
 
-@pytest.mark.parametrize("change", ["version", "origin", "code"])
-def test_guard_mismatch_refuses_before_initialization_side_effects(workspace, change):
-    invocation = list(installed_invocation())
-    index = {"version": 5, "origin": 6, "code": 7}[change]
-    invocation[index] = {
-        "version": "0.0.0",
-        "origin": str(workspace.root / "wrong.py"),
-        "code": "0" * 64,
-    }[change]
-    before = tree(workspace.root)
-    result = subprocess.run(
-        (
-            *invocation,
-            "init",
-            "--harness",
-            "codex",
-            "--session",
-            "guard-test",
-            "--target",
-            str(workspace.work / "would-write.json"),
-            "--no-tmux",
-        ),
-        cwd=workspace.work,
-        capture_output=True,
-        text=True,
+@pytest.mark.parametrize("arguments", [("-c", "not executed"), ("-m", "other"), ()])
+def test_configuration_rejects_other_module_shape_before_execution(
+    workspace, monkeypatch, arguments
+):
+    monkeypatch.setattr(
+        subprocess, "run", lambda *args, **kwargs: pytest.fail("invalid entry executed")
     )
-    assert result.returncode == 4 and result.stdout == ""
-    assert "installation_changed" in result.stderr and tree(workspace.root) == before
+    with pytest.raises(GitHarnessError, match="module invocation is required"):
+        verify_invocation((sys.executable, *arguments), workspace.work)
 
 
-def test_guard_ignores_shadow_module_in_cwd_and_pythonpath(workspace, monkeypatch):
+def test_isolated_entry_ignores_shadow_module_in_cwd_and_pythonpath(workspace, monkeypatch):
     shadow = workspace.work / "git_harness"
     shadow.mkdir()
     sentinel = workspace.work / "shadow-ran"
@@ -355,7 +409,7 @@ def test_missing_distribution_fails_before_dispatch_in_clean_environment(workspa
         capture_output=True,
         text=True,
     )
-    assert result.returncode == 4 and "installation_changed" in result.stderr
+    assert result.returncode != 0 and "No module named git_harness" in result.stderr
     assert not result.stdout and tree(workspace.work) == before
 
 
@@ -383,7 +437,7 @@ def test_configuration_smoke_failure_has_fixed_diagnostic(monkeypatch, workspace
         return subprocess.CompletedProcess(
             (),
             0,
-            "wrong" if mode == "wrong" else f"git-harness {__version__}",
+            "wrong" if mode == "wrong" else "# Git Harness\n",
             "sensitive stderr" if mode == "stderr" else "",
         )
 

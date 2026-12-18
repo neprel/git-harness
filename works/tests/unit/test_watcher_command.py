@@ -25,9 +25,9 @@ def registered(workspace, fake_harness):
 
 
 def arguments(workspace, target, *options):
-    args = build_parser().parse_args(
-        ["watcher", "--path", "tasks/**", "--target", str(target.path), *options]
-    )
+    application = ["watcher", "--path", "tasks/**", "--target", str(target.path), *options]
+    args = build_parser().parse_args(application)
+    args.application_arguments = tuple(application)
     args.environment = Environment.from_environ(workspace.environment)
     args.launch_directory = workspace.work
     return args
@@ -37,8 +37,6 @@ def arguments(workspace, target, *options):
 def test_detached_invocation_preserves_cwd_and_only_removes_background_flag(
     workspace, registered, monkeypatch, capsys, quiet
 ):
-    observed = ("python", "-m", "git_harness", "watcher", "-b", "--path", "tasks/**")
-    monkeypatch.setattr(watcher.sys, "orig_argv", observed)
     calls = []
 
     def start(spec, child, timeout, **options):
@@ -46,11 +44,23 @@ def test_detached_invocation_preserves_cwd_and_only_removes_background_flag(
         return {"id": "a" * 32, "record": {"pid": 42, "name": "observed"}}
 
     monkeypatch.setattr(watcher, "start_background", start)
-    options = ["--background"] + (["--quiet"] if quiet else [])
-    assert watcher.WatcherCommand().execute(arguments(workspace, registered, *options)) == 0
+    options = ["-b"] + (["--quiet"] if quiet else [])
+    parsed = arguments(workspace, registered, *options)
+    observed = ("python", "-m", "git_harness", *parsed.application_arguments)
+    monkeypatch.setattr(watcher.sys, "orig_argv", observed)
+    assert watcher.WatcherCommand().execute(parsed) == 0
     spec, child, timeout, options = calls[0]
     assert spec.target.path == registered.path and spec.configuration["cwd"] == str(workspace.work)
-    assert child == ("-m", "git_harness", "watcher", "--path", "tasks/**")
+    assert child == (
+        "-m",
+        "git_harness",
+        "watcher",
+        "--path",
+        "tasks/**",
+        "--target",
+        str(registered.path),
+        *(["--quiet"] if quiet else []),
+    )
     assert timeout == 15 and options["cwd"] == workspace.work
     output = capsys.readouterr().out
     assert (output == "") is quiet
@@ -86,15 +96,12 @@ def test_owner_and_bootstrap_guards(workspace, registered, monkeypatch):
     assert error.value.exit_code == 6
 
 
-def test_current_enrollment_and_adapter_registry_reach_worker_gate(
-    workspace, registered, monkeypatch
-):
-    expected = object()
+def test_captured_owner_and_adapter_registry_reach_worker_gate(workspace, registered, monkeypatch):
+    expected = watcher.registered_owner(registered, watcher.read_registration(registered))[0]
     observed = []
-    monkeypatch.setattr(watcher, "binding", lambda target, data: expected)
     monkeypatch.setattr(
         watcher, "run_foreground", lambda spec, *args, **kwargs: observed.append((spec, kwargs))
     )
     assert watcher.WatcherCommand().execute(arguments(workspace, registered)) == 0
-    assert observed[0][0].enrollment is expected
+    assert observed[0][0].owner == expected
     assert observed[0][1]["adapters"] is watcher.HARNESSES

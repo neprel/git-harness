@@ -1,8 +1,4 @@
-"""Private identities on an explicitly owned native server, never a daemon lookup.
-
-Separate from the embedded SessionStart guard: these exact standalone argv and
-RPC facts do not broaden that guard or establish optional activation ownership.
-"""
+"""Verified explicit or shared local Codex server and selected native root."""
 
 import hashlib
 import os
@@ -38,18 +34,26 @@ def server(identity, endpoint, cwd, home, budget, *, selected=None):
     facts = registration._snapshot(process)
     actual, uid, binary, arguments, native_cwd, environment = facts
     endpoint = Path(endpoint)
+    shared = (
+        arguments[1:] == ("app-server", "--listen", "unix://")
+        and registration.entry_matches(binary, arguments, native_cwd, environment)
+        and endpoint == home.resolve() / "app-server-control/app-server-control.sock"
+    )
     if (
         actual != identity
         or uid != os.getuid()
         or not endpoint.is_absolute()
         or endpoint.parent.resolve() != endpoint.parent
-        or arguments != (str(binary), "app-server", "--listen", "unix://" + str(endpoint))
-        or native_cwd != cwd.resolve()
+        or (
+            not shared
+            and arguments != (str(binary), "app-server", "--listen", "unix://" + str(endpoint))
+        )
+        or (not shared and native_cwd != cwd.resolve())
         or storage.native_home(environment) != home.resolve()
         or (selected is not None and environment.get(registration.REGISTRATION) != str(selected))
     ):
         raise api.APIError("Codex owned-server process context differs")
-    if endpoint.exists() or endpoint.is_symlink():
+    if shared or endpoint.exists() or endpoint.is_symlink():
         endpoint_identity(endpoint)
     executable(binary, budget)
     if registration._snapshot(process) != facts or process_alive(identity) is not True:
@@ -140,9 +144,15 @@ def root(client, cwd, requested=None):
     identities = client.loaded()
     if not identities:
         return None
-    if len(identities) != 1 or requested not in (None, identities[0]):
-        raise api.APIError("Codex owned endpoint has an unexpected loaded root")
-    row = client.thread(identities[0], cwd)
+    if requested is None:
+        if len(identities) != 1:
+            raise api.APIError("Codex selected native root is unassociated")
+        selected = identities[0]
+    else:
+        if identities.count(requested) != 1:
+            raise api.APIError("Codex requested native root is absent or ambiguous")
+        selected = requested
+    row = client.thread(selected, cwd)
     if not row.loaded or not row.direct_input or row.parent_id is not None or row.ephemeral:
         raise api.APIError("Codex owned endpoint has no available direct root")
     # The manager can list a new thread before the separate status watcher has

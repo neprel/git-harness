@@ -12,7 +12,7 @@ import uuid
 from dataclasses import asdict
 from pathlib import Path
 
-from ...activation import Budget
+from ...runtime import Budget
 from ...session import _object, process_alive
 from .history import session_id
 

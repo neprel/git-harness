@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from git_harness import activation
+from git_harness import runtime as activation
 from git_harness.harnesses.base import ProbeRequest
 from git_harness.harnesses.claude import observation
 from git_harness.harnesses.claude.metadata import MetadataUnknown, Observation

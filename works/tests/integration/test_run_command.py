@@ -3,11 +3,14 @@
 import io
 import json
 import os
+import shutil
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import psutil
 import pytest
@@ -26,7 +29,14 @@ from git_harness.history import (
     synchronize,
 )
 from git_harness.processes import ProcessIdentity
-from git_harness.session import NativeSession, RuntimeOwner, Target, read_registration, register
+from git_harness.session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    atomic_json,
+    read_registration,
+    register,
+)
 from tests.support.history_harness import HistoryHarness
 
 pytestmark = pytest.mark.integration
@@ -52,7 +62,9 @@ class RunHarness(HistoryHarness):
                     "target": str(self.target.path),
                     "native": str(self.root.parent),
                     "capture": str(self.capture),
-                    "keys": ["ALPHA_SESSION", "BETA_SESSION", "USER_SETTING", "AUTH_TOKEN"],
+                    "keys": self.settings.get(
+                        "keys", ["ALPHA_SESSION", "BETA_SESSION", "USER_SETTING", "AUTH_TOKEN"]
+                    ),
                 }
             )
         )
@@ -102,8 +114,18 @@ def invoke(target, *args):
     return main(["run", "--target", str(target.path), *args])
 
 
+def native_spawn(monkeypatch, launch, spawn):
+    # Keep installed Git Harness preflight subprocesses outside Native spawn guards.
+    monkeypatch.setattr(
+        launch,
+        "subprocess",
+        SimpleNamespace(Popen=spawn, SubprocessError=subprocess.SubprocessError),
+    )
+
+
 def wait_for(path):
-    while not path.exists():
+    deadline = time.monotonic() + 5
+    while not path.exists() and time.monotonic() < deadline:
         time.sleep(0.01)
     assert path.exists()
 
@@ -118,6 +140,131 @@ def test_new_target_requires_explicit_harness_and_launches_in_target_cwd(context
     assert snapshot is not None and not snapshot.events  # No invented conversation.
     assert json.loads(a.capture.read_text())["cwd"] == str(target.launch_directory)
     assert "integration" not in capsys.readouterr().err
+
+
+def test_normal_exit_checkpoints_completed_native_suffix_without_a_history_hook(context):
+    target, adapter, _ = context
+    adapter.settings["duration"] = 0.3
+    with ThreadPoolExecutor(1) as executor:
+        running = executor.submit(invoke, target, "--harness", "alpha")
+        wait_for(adapter.capture)
+        sid = read_registration(target)["alpha"]["session_id"]
+        adapter.append(sid, new_turn("user turn without callback"))
+        adapter.append(sid, replace(new_turn("reply without callback"), role=Role.ASSISTANT))
+        assert running.result() == 0
+    snapshot = HistoryStore(target).snapshot()
+    assert [event.content.text for event in snapshot.events] == [
+        "user turn without callback",
+        "reply without callback",
+    ]
+    before = HistoryStore(target).index_path.read_bytes()
+    assert main(["sync", "--target", str(target.path), "--quiet"]) == 0
+    assert HistoryStore(target).index_path.read_bytes() == before
+
+
+@pytest.mark.parametrize("selected,layout", [("alpha", ".harness"), ("beta", "custom-state")])
+def test_local_git_handoff_runs_in_new_home_model_and_appends_one_suffix(
+    context, workspace, monkeypatch, selected, layout
+):
+    _, a, b = context
+    filename = "agent.json" if layout == ".harness" else "record.json"
+    monkeypatch.setenv("GIT_HARNESS_DIR", layout)
+    monkeypatch.setenv("GIT_HARNESS_FILE", filename)
+    target = Target(workspace.work / layout / filename, workspace.work)
+    a.target = b.target = target
+    a.settings["duration"] = 0.3
+    content = "preserve literal user path " + str(workspace.work)
+    with ThreadPoolExecutor(1) as executor:
+        running = executor.submit(
+            main, ["run", "--target", str(workspace.work), "--harness", "alpha"]
+        )
+        wait_for(a.capture)
+        sid = read_registration(target)["alpha"]["session_id"]
+        a.append(sid, new_turn(content))
+        assert running.result() == 0
+    source_store = HistoryStore(target)
+    source_events = source_store.snapshot().events
+    git_executable = shutil.which("git", path=os.defpath)
+    assert git_executable is not None
+
+    def git(*arguments, cwd=workspace.work):
+        return subprocess.run(
+            [
+                git_executable,
+                "-c",
+                "user.name=Fixture",
+                "-c",
+                "user.email=fixture@example.invalid",
+                *arguments,
+            ],
+            cwd=cwd,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+
+    remote = workspace.root / "synthetic-remote.git"
+    receiving = workspace.root / "receiving-checkout"
+    git("init", "--bare", "--quiet", str(remote))
+    git("init", "--quiet")
+    git(
+        "add",
+        str(target.path.relative_to(workspace.work)),
+        str(source_store.root.relative_to(workspace.work)),
+    )
+    git("commit", "--quiet", "-m", "synthetic portable conversation")
+    git("push", "--quiet", str(remote), "HEAD:refs/heads/main")
+    git("clone", "--quiet", "--branch", "main", str(remote), str(receiving))
+    received = Target(receiving / layout / filename, receiving)
+    received_store = HistoryStore(received)
+    assert not received.runtime_directory.exists() and not received_store.runtime.exists()
+    assert received_store.snapshot().events == source_events
+    home = workspace.root / "receiving-native-home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("FIXTURE_MODEL", "receiving-selected-model")
+    native_root = workspace.root / "receiving-native-files"
+    receiving_adapters = {
+        name: RunHarness(name, native_root, received) for name in ("alpha", "beta")
+    }
+    for name, adapter in receiving_adapters.items():
+        monkeypatch.setitem(HARNESSES, name, adapter)
+    adapter = receiving_adapters[selected]
+    adapter.settings.update(duration=0.3, keys=["HOME", "FIXTURE_MODEL"])
+    with ThreadPoolExecutor(1) as executor:
+        running = executor.submit(main, ["run", "--target", str(receiving), "--harness", selected])
+        wait_for(adapter.capture)
+        capture = json.loads(adapter.capture.read_text())
+        imported = adapter.data(capture["session_id"])
+        assert capture["environment"] == {
+            "HOME": str(home),
+            "FIXTURE_MODEL": "receiving-selected-model",
+        }
+        assert len(imported["records"]) == len(source_events)
+        adapter.append(capture["session_id"], new_turn("receiving new turn"))
+        adapter.append(
+            capture["session_id"], replace(new_turn("receiving answer"), role=Role.ASSISTANT)
+        )
+        assert running.result() == 0
+    after = received_store.snapshot()
+    assert after.events[: len(source_events)] == source_events
+    assert [event.content.text for event in after.events[len(source_events) :]] == [
+        "receiving new turn",
+        "receiving answer",
+    ]
+    before = received_store.index_path.read_bytes()
+    assert main(["sync", "--target", str(received.path), "--quiet"]) == 0
+    assert received_store.index_path.read_bytes() == before
+    shared = received_store.index_path.read_text()
+    for local in (
+        str(workspace.work),
+        workspace.environment["HOME"],
+        str(receiving),
+        str(home),
+        "receiving-selected-model",
+    ):
+        assert local not in shared
+    assert source_store.snapshot().events == source_events
 
 
 def test_saved_session_resumes_with_clean_identity_and_preserved_user_config(context, monkeypatch):
@@ -337,7 +484,10 @@ def test_native_signal_exit_status_is_returned(context):
 def test_restored_descriptor_launch_uses_live_handoff_and_old_adapter_recheck(context):
     target, a, b = context
     a.create("A")
-    register(target, NativeSession("alpha", "A", target.launch_directory), a, 1)
+    atomic_json(
+        target.path,
+        {"agent_id": "fixture-source", "harness": "alpha", "alpha": {"session_id": "A"}},
+    )
     assert invoke(target, "--harness", "beta") == 0
     assert read_registration(target)["harness"] == "beta"
     assert read_registration(target)["alpha"]["session_id"] == "A"
@@ -476,9 +626,7 @@ def test_canonical_extension_during_launch_planning_refuses_stale_context(contex
         return original(request)
 
     b.launch = advancing
-    monkeypatch.setattr(
-        launch.subprocess, "Popen", lambda *a, **k: pytest.fail("stale plan spawned")
-    )
+    native_spawn(monkeypatch, launch, lambda *a, **k: pytest.fail("stale plan spawned"))
     assert invoke(target, "--harness", "beta") == 6
     assert target.path.read_bytes() == before and len(b.writes) == 1
     assert store.snapshot().revision == 2 and len(store.snapshot().events) == 2
@@ -533,9 +681,7 @@ def test_history_change_between_prepare_and_spawn_refuses_and_preserves_it(
         return data, prepared
 
     monkeypatch.setattr(launch, "prepare", interleaved)
-    monkeypatch.setattr(
-        launch.subprocess, "Popen", lambda *a, **k: pytest.fail("stale plan spawned")
-    )
+    native_spawn(monkeypatch, launch, lambda *a, **k: pytest.fail("stale plan spawned"))
     assert invoke(target, "--harness", "beta") == 6
     assert len(b.writes) == 1 and target.path.read_bytes() == before
     if change == "extension":
@@ -569,9 +715,7 @@ def test_history_mutation_during_or_after_planning_refuses_spawn(context, monkey
             return result
 
         monkeypatch.setattr(launch, "prepare", enable)
-    monkeypatch.setattr(
-        launch.subprocess, "Popen", lambda *a, **k: pytest.fail("disabled plan spawned")
-    )
+    native_spawn(monkeypatch, launch, lambda *a, **k: pytest.fail("disabled plan spawned"))
     assert invoke(target) == (5 if phase == "planning" else 6)
     if phase == "planning":
         assert not store.index_path.exists()  # Existing history lease prevents mutation.
@@ -616,7 +760,7 @@ def test_spawn_serializes_history_writers_then_releases_before_waiting(context, 
             assert executor.submit(attempt_writer).result() == "lock_timeout"
         return original(*args, **kwargs)
 
-    monkeypatch.setattr(launch.subprocess, "Popen", spawn)
+    native_spawn(monkeypatch, launch, spawn)
     a.settings["duration"] = 0.5
     with ThreadPoolExecutor(1) as executor:
         running = executor.submit(invoke, target, "--harness", "alpha")
@@ -641,9 +785,7 @@ def test_native_extension_after_prepare_is_verified_without_reimport(context, mo
         return result
 
     monkeypatch.setattr(launch, "prepare", interleaved)
-    monkeypatch.setattr(
-        launch.subprocess, "Popen", lambda *a, **k: pytest.fail("stale native context")
-    )
+    native_spawn(monkeypatch, launch, lambda *a, **k: pytest.fail("stale native context"))
     assert invoke(target, "--harness", "beta") == 6
     assert store.snapshot().revision == 1  # Final verification is memory-only.
     assert len(b.writes) == 1 and len(b.data(b.writes[0])["records"]) == 1
@@ -686,9 +828,7 @@ def test_orphaned_import_is_not_disabled_history_and_never_plans_launch(context,
     for path in store.root.glob("*.jsonl"):
         path.unlink()
     a.requests.clear()
-    monkeypatch.setattr(
-        launch.subprocess, "Popen", lambda *a, **k: pytest.fail("orphaned import spawn")
-    )
+    native_spawn(monkeypatch, launch, lambda *a, **k: pytest.fail("orphaned import spawn"))
     assert invoke(target) == 6
     assert not a.requests and store.import_path.read_bytes() == private
     assert not store.index_path.exists() and len(b.writes) == 1

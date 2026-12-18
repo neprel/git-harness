@@ -20,16 +20,13 @@ from .harnesses.base import (
     Unsupported,
     clean_environment,
 )
-from .history import HistoryPin, HistoryStore, SyncRequest, _fsync_directory, synchronize
+from .history import HistoryPin, HistoryStore, SourceIdentity, SyncRequest, synchronize
 from .processes import ProcessIdentity
 from .session import (
     NativeSession,
     Target,
-    _complete_launch_intent,
-    _digest,
     _read_json,
     _remove_launch_intent,
-    atomic_json,
     local_boot,
     mutation_lock,
     native_session,
@@ -86,9 +83,6 @@ def guard(
     sources=(),
     expected_history=None,
 ) -> None:
-    from .activation import require_settled
-
-    require_settled(target)
     if registration(target) != data:
         raise failure("owner_changed", "target registration changed", ExitCode.CONFLICT)
     if expected_history is not None:
@@ -99,9 +93,10 @@ def guard(
 
     def verify(native):
         reference = (
-            ("enrollment", native.enrollment)
-            if native.enrollment is not None
-            else ("legacy", native.harness, native.session_id, native.history_context)
+            native.harness,
+            native.session_id,
+            native.history_context,
+            native.runtime_context,
         )
         if reference in checked:
             return
@@ -112,18 +107,10 @@ def guard(
         if time.monotonic() > deadline:
             raise failure("uncertain_owner", "native activity proof exceeded its budget")
         checked.add(reference)
-        if native.enrollment is not None:
-            referenced_sources.add((native.harness, native.session_id))
+        referenced_sources.add((native.harness, native.session_id))
 
     snapshot = store.snapshot() if store is not None else None
     if data is not None and not portable_predecessor(target, data, snapshot=snapshot):
-        from .activation import predecessor_enrollment, supported
-        from .session import _proofs
-
-        if supported(adapters.get(data["harness"])):
-            predecessor_enrollment(
-                target, data, _proofs(target).get(_digest(data)), require_verified_legacy=True
-            )
         owner, alive = registered_owner(target, data)
         if alive is True:
             raise failure("live_owner", "target belongs to a live runtime", ExitCode.CONFLICT)
@@ -161,7 +148,7 @@ def guard(
             retained = tuple(
                 native
                 for native in retained_native_sessions(target, *key)
-                if native.enrollment is None and native.history_context is not None
+                if native.history_context is not None
             )
             if retained:
                 for native in retained:
@@ -329,6 +316,7 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
     if (
         not isinstance(plan, LaunchPlan)
         or type(plan.fresh_session) is not bool
+        or type(plan.finalizes_history) is not bool
         or not isinstance(plan.argv, tuple)
         or not plan.argv
         or any(not isinstance(v, str) or "\0" in v for v in plan.argv)
@@ -359,8 +347,16 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
 
 
 def publish_intent(target, intent):
-    atomic_json(intent_path(target), intent)
-    _fsync_directory(target.runtime_directory)
+    from . import local_state
+
+    prior = local_state.launch_record(target)
+    if (
+        prior is not None
+        and intent.get("child") is not None
+        and prior["parent"] == intent["parent"]
+    ):
+        intent = {**prior, **intent}
+    local_state.write_launch(target, intent)
 
 
 def intent_path(target):
@@ -369,20 +365,22 @@ def intent_path(target):
 
 def inspect_intent(target) -> None:
     """Never retry an unknown spawn outcome or a surviving owned child."""
-    path = intent_path(target)
-    if not path.exists():
+    from . import local_state
+
+    data = local_state.launch_record(target)
+    legacy = data is None
+    path = intent_path(target)  # Existing old launch files remain read-only compatibility input.
+    if data is None and not path.exists():
         return
     try:
-        data = _read_json(path)
+        data = data if data is not None else _read_json(path)
         if (
-            type(data.get("version")) is not int
-            or data["version"] != 1
-            or not valid_boot_proof(data["boot"])
-        ):
+            legacy and (type(data.get("version")) is not int or data["version"] != 1)
+        ) or not valid_boot_proof(data["boot"]):
             raise ValueError
         if data["boot"] != local_boot():
             return  # Proof from a different boot cannot represent a live child.
-        child = data.get("child")
+        child = data.get("native_child") or data.get("helper") or data.get("child")
         if child is None:
             raise failure("uncertain_launch", "a previous launch outcome is unverified")
         if set(child) != {"pid", "created_at"}:
@@ -453,6 +451,47 @@ def initialized(target, before, prepared, child) -> bool:
     return _associated(owner, child)
 
 
+def checkpoint_exit(
+    target, store, adapters, environment, native, timeout, *, warning, fresh, normal
+):
+    """Checkpoint only the captured original source after foreground child exit."""
+    from .processes import stop_workers
+
+    clean = True
+    try:
+        if normal:
+            synchronize(
+                store,
+                adapters,
+                environment,
+                SyncRequest(
+                    timeout,
+                    enable=False,
+                    require_owner=True,
+                    expected_owner=native.owner,
+                    expected_source=SourceIdentity(native.harness, native.session_id),
+                    allow_empty=fresh,
+                ),
+            )
+    except (OSError, ValueError, GitHarnessError):
+        clean = False
+        warning("original native history checkpoint failed")
+    finally:
+        try:
+            stop_workers(
+                target,
+                timeout,
+                expected_owner=native.owner,
+                agent_id=native.owner.agent_id,
+                session_id=native.session_id,
+                adapters=adapters,
+            )
+        except (OSError, ValueError, GitHarnessError):
+            clean = False
+            warning("original native worker cleanup failed")
+    return clean
+
+
 def interactive(
     target: Target,
     store: HistoryStore,
@@ -512,7 +551,7 @@ def interactive(
                 "boot": local_boot(),
                 "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
                 "child": None,
-                "previous": _digest(data) if data is not None else None,
+                "previous": data,
                 "harness": prepared.harness,
                 "session_id": prepared.session_id,
             }
@@ -525,7 +564,7 @@ def interactive(
                     close_fds=True,
                 )  # Inherited terminal I/O and process group, never shell=True.
             except OSError:
-                intent_path(target).unlink(missing_ok=True)
+                _remove_launch_intent(target, intent)
                 raise
             identity = None
             try:
@@ -537,48 +576,69 @@ def interactive(
                 # Spawn succeeded: preserve its native exit status even if proof
                 # publication failed. Unknown intent blocks an unsafe later retry.
                 warning("launched process ownership could not be recorded")
-        deadline, registered, warned = time.monotonic() + timeout, False, False
         while True:
             try:
-                if not registered:
-                    try:
-                        with mutation_lock(target, 0):
-                            registered = initialized(target, data, prepared, identity)
-                            if registered:
-                                published = registration(target)
-                                native = native_session(
-                                    target, published, registered_owner(target, published)[0]
-                                )
-                                _complete_launch_intent(
-                                    target, data, native, published, intent, native.enrollment
-                                )
-                    except (GitHarnessError, OSError):
-                        registered = False
-                code = child.poll()
+                code = child.wait()
+                break
+            except KeyboardInterrupt:
+                # The inherited terminal group receives Ctrl+C together. Wait
+                # for the real child exit, rather than treating input cancel as exit.
+                continue
+        clean = True
+        try:
+            if not prepared.plan.finalizes_history:
+                from . import local_state
+
+                captured = local_state.launch_record(target)
                 if (
-                    not registered
-                    and not warned
-                    and (time.monotonic() >= deadline or code is not None)
+                    captured is not None
+                    and captured["parent"] == intent["parent"]
+                    and captured.get("child") == intent.get("child")
+                    and captured["boot"] == local_boot()
+                    and captured.get("receipt") is not None
+                ):
+                    receipt = captured["receipt"]
+                    if receipt.get("owner", {}).get("agent_id") == local_state.pending_label(
+                        target, local_state.load(target)
+                    ):
+                        raise failure("uncertain_owner", "launch receipt is unpublished")
+                    native = local_state.native(target, receipt)
+                    if native.owner is None:
+                        raise failure("uncertain_owner", "launch receipt has no original owner")
+                    clean = checkpoint_exit(
+                        target,
+                        store,
+                        adapters,
+                        environment,
+                        native,
+                        timeout,
+                        warning=warning,
+                        fresh=prepared.session_id is None and not prepared.migration,
+                        normal=code == 0,
+                    )
+        except (OSError, ValueError, GitHarnessError):
+            clean = False
+            warning("original launch receipt could not be verified after exit")
+        try:
+            with mutation_lock(target, timeout):
+                from . import local_state
+
+                captured = local_state.launch_record(target)
+                if (
+                    captured is not None
+                    and captured["parent"] == intent["parent"]
+                    and captured.get("child") == intent.get("child")
+                    and captured.get("receipt") is None
                 ):
                     warning(
                         "native integration did not confirm init; "
                         "configure its first-start hook or extension"
                     )
-                    warned = True
-                if code is not None:
-                    # The foreground child's lifetime is independent of the init budget.
-                    if identity is not None:
-                        try:
-                            with mutation_lock(target, 0):
-                                removed = _remove_launch_intent(target, intent)
-                                path = intent_path(target)
-                                if not removed and (path.exists() or path.is_symlink()):
-                                    warning("completed launch proof could not be removed")
-                        except (OSError, ValueError, GitHarnessError):
-                            warning("completed launch proof could not be removed")
-                    return code if code >= 0 else 128 - code
-                time.sleep(0.01)
-            except KeyboardInterrupt:
-                # The inherited terminal group receives Ctrl+C together. Wait for
-                # the child's native status instead of returning the parent's.
-                continue
+                if (
+                    not _remove_launch_intent(target, intent)
+                    and local_state.launch_record(target) is not None
+                ):
+                    warning("completed launch state could not be removed")
+        except (OSError, ValueError, GitHarnessError):
+            warning("completed launch state could not be removed")
+        return (code if clean or code else 1) if code >= 0 else 128 - code

@@ -4,7 +4,7 @@ import shlex
 
 from ...configuration import invalid, json_edit, owned_entries
 from ...defaults import DEFAULTS
-from ...invocation import module_invocation, same_executable
+from ...invocation import module_invocation, python_interpreter_path
 from ...validation import duration
 from ..base import ConfigurationChange, ConfigureResult
 
@@ -32,10 +32,11 @@ def hook_edit(request):
             return False
         if args and args[0] == "exec":
             args.pop(0)
+        # The exact callback signature owns the entry; its interpreter can move.
         return (
             len(args) == 5
+            and python_interpreter_path(args[0])
             and args[1:] == ["-I", "-B", "-m", ENTRY]
-            and same_executable(args[0], request.executable[0])
         )
 
     def merge(data):
@@ -83,8 +84,7 @@ def channel_edit(request):
             isinstance(value, dict)
             and set(value) == {"type", "command", "args"}
             and value["type"] == "stdio"
-            and isinstance(value["command"], str)
-            and same_executable(value["command"], request.executable[0])
+            and python_interpreter_path(value["command"])
             and isinstance(value["args"], list)
             and value["args"] == ["-I", "-B", "-m", CHANNEL_ENTRY]
         )
@@ -120,7 +120,16 @@ def configure(request):
             "claude --dangerously-load-development-channels server:git-harness; "
             "put this selection before other native options.",
             "Channels writes have no admission receipt; busy input is deferred. "
-            "Direct End attempts guarded history sync and stops only the captured owner's workers.",
+            "Direct End stops only the captured owner's workers; "
+            "sync history explicitly or use run.",
+        ),
+        setup_actions=(
+            "Claude: grant normal project trust and native MCP consent; no trust was granted.",
+            "For direct Channels delivery, launch "
+            "claude --dangerously-load-development-channels server:git-harness "
+            "with this selection before other native options.",
+            "Nested settings discovery is unverified: run "
+            "git-harness config --harness claude in each actual launch directory.",
         ),
     )
     if not request.dry_run:

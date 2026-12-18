@@ -144,7 +144,7 @@ def test_delayed_expected_owner_refuses_new_runtime(target, processes):
     process, report = spawn(processes, target)
     current = spec(target)
     with pytest.raises(GitHarnessError) as error:
-        stop_workers(target, 1, expected_owner=replace(current.owner, runtime_id="old"))
+        stop_workers(target, 1, expected_owner=replace(current.owner, agent_id="old"))
     assert error.value.exit_code == 6 and process.poll() is None
     assert (target.path.parent / "watchers" / f"{report['id']}.pid").exists()
 

@@ -13,8 +13,8 @@ from pathlib import Path
 
 import psutil
 
-from ...activation import Budget
 from ...errors import GitHarnessError
+from ...runtime import Budget
 from ...session import RuntimeOwner, process_alive
 from ...tmux import TmuxTransport
 from ..base import Activity, ProbeResult
@@ -59,7 +59,6 @@ def _native(native, budget):
     if (
         not registration._supported_platform()
         or native.harness != "codex"
-        or native.enrollment is not None
         or owner is None
         or not owner.agent_id
         or owner.runtime_id != "codex:" + native.session_id

@@ -73,9 +73,7 @@ def test_unbound_former_read_uses_complete_unchanged_captured_origin(captured, w
     assert restored.history_context == fallback.history_context
 
 
-@pytest.mark.parametrize(
-    "binding", ["owner", "endpoints", "enrollment", "invocation", "history_path"]
-)
+@pytest.mark.parametrize("binding", ["owner", "endpoints", "history_path"])
 def test_bound_history_locator_is_never_reconstructed(captured, workspace, binding):
     value = {"socket": "/bound"} if binding == "endpoints" else object()
     fallback = replace(captured, launch_directory=workspace.root, **{binding: value})

@@ -102,6 +102,11 @@ def _result(result, reserved, claimed, directory):
         or not isinstance(result.changes, tuple)
         or not isinstance(result.warnings, tuple)
         or any(not isinstance(w, str) or "\0" in w for w in result.warnings)
+        or not isinstance(result.setup_actions, tuple)
+        or any(
+            not isinstance(action, str) or not action.strip() or "\0" in action
+            for action in result.setup_actions
+        )
     ):
         raise conflict("adapter returned invalid configuration metadata")
     for change in result.changes:
@@ -136,6 +141,94 @@ def _configure(adapter, request):
         raise GitHarnessError(
             "configuration_failed", "adapter configuration could not be installed"
         ) from error
+
+
+def configure_selected(
+    launch_directory, config_directory, environment, settings, selected, *, dry_run
+):
+    """One selective preflight/apply operation shared by standalone config and run."""
+    directory = Path(config_directory)
+    if not directory.is_absolute():
+        directory = launch_directory / directory
+    directory = directory.absolute()
+    # Validate the directory without creating it, including dangling aliases.
+    for parent in (directory, *directory.parents):
+        if parent.is_symlink() and not parent.exists():
+            raise invalid("configuration directory has a dangling symlink")
+        if parent.exists() and not parent.is_dir():
+            raise invalid("configuration directory must be a directory")
+    edits = (
+        FileEdit.text(
+            launch_directory / "AGENTS.md",
+            lambda text: managed_block(text, MANAGED, BEGIN, END),
+        ),
+        FileEdit.text(
+            launch_directory / ".gitignore",
+            lambda text: managed_block(text, artifact_ignores(settings), IGNORE_BEGIN, IGNORE_END),
+        ),
+    )
+    reserved = {edit.destination for edit in edits}
+    if len(reserved) != len(edits):
+        raise conflict("managed instruction and ignore paths overlap")
+    executable = installed_invocation(module="git_harness")
+    environment, planned, claimed = dict(environment), [], set()
+    for name in selected:
+        adapter = HARNESSES[name]
+        if adapter.name != name:
+            raise conflict("adapter registry identity disagrees")
+        if Capability.CONFIGURE not in adapter.capabilities.supported:
+            raise GitHarnessError(
+                "unsupported", f"{name} configuration is unsupported", ExitCode.UNSUPPORTED
+            )
+        request = ConfigureRequest(launch_directory, directory, dict(environment), executable, True)
+        result = _configure(adapter, request)
+        if isinstance(result, Unsupported):
+            raise GitHarnessError(
+                "unsupported", f"{name} configuration is unsupported", ExitCode.UNSUPPORTED
+            )
+        planned.append((adapter, _result(result, reserved, claimed, directory)))
+    for edit in edits:
+        edit.validate()
+    verify_invocation(executable, launch_directory)
+    if not dry_run:
+        with configuration_temporaries(settings):
+            for adapter, expected in planned:
+                for edit in edits:
+                    edit.validate()
+                result = _configure(
+                    adapter,
+                    ConfigureRequest(
+                        launch_directory, directory, dict(environment), executable, False
+                    ),
+                )
+                if isinstance(result, Unsupported):
+                    raise GitHarnessError(
+                        "unsupported", "configuration became unsupported", ExitCode.UNSUPPORTED
+                    )
+                actual = _result(result, reserved, set(), directory)
+                if actual != expected:
+                    raise conflict("adapter configuration changed after preflight")
+            for edit in edits:
+                edit.apply()
+    changes = tuple(ConfigurationChange(edit.path, edit.action, "") for edit in edits)
+    changes += tuple(change for _, result in planned for change in result.changes)
+    warnings = (
+        f"Hooks use installed git-harness {__version__} via {executable[0]}; "
+        "same-location upgrades preserve callback commands. Native trust/approval remains manual.",
+        *(warning for _, result in planned for warning in result.warnings),
+    )
+    actions = tuple(
+        dict.fromkeys(action for _, result in planned for action in result.setup_actions)
+    )
+    return ConfigureResult(changes, warnings, actions)
+
+
+def print_setup(result):
+    for change in result.changes:
+        suffix = f"; {change.description}" if change.description else ""
+        print(f"{change.action}: {change.path}{suffix}")
+    for action in result.setup_actions:
+        print(action)
 
 
 class ConfigCommand:
@@ -176,86 +269,16 @@ class ConfigCommand:
             raise GitHarnessError(
                 "unsupported", "no harness has verified configuration support", ExitCode.UNSUPPORTED
             )
-        directory = Path(args.config_dir)
-        if not directory.is_absolute():
-            directory = args.launch_directory / directory
-        directory = directory.absolute()
-        # Validate the directory without creating it, including dangling aliases.
-        for parent in (directory, *directory.parents):
-            if parent.is_symlink() and not parent.exists():
-                raise invalid("configuration directory has a dangling symlink")
-            if parent.exists() and not parent.is_dir():
-                raise invalid("configuration directory must be a directory")
-        edits = (
-            FileEdit.text(
-                args.launch_directory / "AGENTS.md",
-                lambda text: managed_block(text, MANAGED, BEGIN, END),
-            ),
-            FileEdit.text(
-                args.launch_directory / ".gitignore",
-                lambda text: managed_block(
-                    text, artifact_ignores(args.environment), IGNORE_BEGIN, IGNORE_END
-                ),
-            ),
+        result = configure_selected(
+            args.launch_directory,
+            args.config_dir,
+            dict(os.environ),
+            args.environment,
+            selected,
+            dry_run=args.dry_run,
         )
-        reserved = {edit.destination for edit in edits}
-        if len(reserved) != len(edits):
-            raise conflict("managed instruction and ignore paths overlap")
-        executable = installed_invocation(module="git_harness")
-        environment, planned, claimed = dict(os.environ), [], set()
-        for name in selected:
-            adapter = HARNESSES[name]
-            if adapter.name != name:
-                raise conflict("adapter registry identity disagrees")
-            if Capability.CONFIGURE not in adapter.capabilities.supported:
-                raise GitHarnessError(
-                    "unsupported", f"{name} configuration is unsupported", ExitCode.UNSUPPORTED
-                )
-            request = ConfigureRequest(
-                args.launch_directory, directory, dict(environment), executable, True
-            )
-            result = _configure(adapter, request)
-            if isinstance(result, Unsupported):
-                raise GitHarnessError(
-                    "unsupported", f"{name} configuration is unsupported", ExitCode.UNSUPPORTED
-                )
-            planned.append((adapter, _result(result, reserved, claimed, directory)))
-        for edit in edits:
-            edit.validate()
-        verify_invocation(executable, args.launch_directory)
-        if not args.dry_run:
-            with configuration_temporaries(args.environment):
-                for adapter, expected in planned:
-                    for edit in edits:
-                        edit.validate()
-                    result = _configure(
-                        adapter,
-                        ConfigureRequest(
-                            args.launch_directory, directory, dict(environment), executable, False
-                        ),
-                    )
-                    if isinstance(result, Unsupported):
-                        raise GitHarnessError(
-                            "unsupported", "configuration became unsupported", ExitCode.UNSUPPORTED
-                        )
-                    actual = _result(result, reserved, set(), directory)
-                    if actual != expected:
-                        raise conflict("adapter configuration changed after preflight")
-                for edit in edits:
-                    edit.apply()
         if not args.quiet:
-            for edit in edits:
-                print(f"{edit.action}: {edit.path}")
-            for _, result in planned:
-                for change in result.changes:
-                    print(f"{change.action}: {change.path}; {change.description}")
-        warn(
-            f"warning: Hooks use installed git-harness {__version__} via {executable[0]}; "
-            "same-location upgrades preserve callback commands. "
-            "Native trust/approval is still required; "
-            "no trust was granted."
-        )
-        for _, result in planned:
-            for warning in result.warnings:
-                warn(f"warning: {warning}")
+            print_setup(result)
+        for warning in result.warnings:
+            warn(f"warning: {warning}")
         return ExitCode.SUCCESS

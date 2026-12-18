@@ -13,7 +13,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import activation
+from git_harness import runtime as activation
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.pi import protocol
 from git_harness.processes import ProcessIdentity

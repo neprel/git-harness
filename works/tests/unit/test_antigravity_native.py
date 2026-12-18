@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import activation
+from git_harness import runtime as activation
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.antigravity import native
 from git_harness.processes import ProcessIdentity
@@ -132,7 +132,7 @@ def test_send_requires_expected_owner_and_passes_literal_unicode_multiline_once(
         "send-message",
         1,
         message=text,
-        expected_owner=replace(session.owner, runtime_id="other"),
+        expected_owner=replace(session.owner, agent_id="other"),
     ).started
     assert native.invoke(session, "send-message", 1, message=text, expected_owner=session.owner).ok
     assert calls == [[str(executable), "agentapi", "send-message", SID, text]]
@@ -307,7 +307,7 @@ def test_exited_leader_does_not_leave_pipe_holding_descendant_alive(
     import signal
     import time
 
-    from git_harness.activation import Budget
+    from git_harness.runtime import Budget
 
     child_file = tmp_path / "standin-child.pid"
     script = (

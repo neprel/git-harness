@@ -8,7 +8,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from git_harness import activation
+from git_harness import runtime as activation
 from git_harness.harnesses.claude import channel_binding, channel_server
 from tests.native.claude import failure_projection as projection
 from tests.unit.test_claude_failure_text import public

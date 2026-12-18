@@ -498,13 +498,14 @@ os._exit(7)
     assert view.record["exit"] == 7
 
 
-def test_current_runtime_is_the_current_package_and_all112_resources():
+def test_current_runtime_is_the_current_package_and_all_resources():
     import git_harness
     from tests.native.pi import capsule
 
     value = capsule.current_runtime()
     package = Path(git_harness.__file__).resolve()
-    assert value["package"] == str(package) and len(value["files"]) == 112
+    assert value["package"] == str(package) and value["files"]
+    assert {"local_state.py", "runtime.py", "cli.py"} <= value["files"].keys()
     assert all(
         hashlib.sha256((package.parent / name).read_bytes()).hexdigest() == digest
         for name, digest in value["files"].items()

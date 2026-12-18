@@ -2,15 +2,17 @@
 
 import os
 import shlex
+import sys
 from argparse import ArgumentParser, Namespace
 
 from ..defaults import DEFAULTS
 from ..diagnostics import run_with_diagnostics, warn
-from ..errors import ExitCode
+from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES, harness_names
 from ..history import HistoryStore
 from ..launch import interactive, prepare
-from ..session import resolve_target
+from ..session import read_registration, resolve_target
+from .config import configure_selected, print_setup
 
 
 class RunCommand:
@@ -36,17 +38,40 @@ class RunCommand:
         target = resolve_target(args.target, args.launch_directory, args.environment, create=True)
         store = HistoryStore(target, args.environment)
         environment = dict(os.environ)
+        data = read_registration(target) if target.path.exists() else None
+        selected = args.harness or (data["harness"] if data else None)
+        if selected is None:
+            raise GitHarnessError(
+                "harness_required", "a harness is required for a new target", ExitCode.INVALID
+            )
+        if selected not in HARNESSES:
+            raise GitHarnessError(
+                "unsupported", "selected harness is unsupported", ExitCode.UNSUPPORTED
+            )
+
+        def setup(dry_run):
+            return configure_selected(
+                target.launch_directory,
+                target.launch_directory,
+                environment,
+                args.environment,
+                (selected,),
+                dry_run=dry_run,
+            )
 
         def warning(message):
             warn(f"warning: {message}")
 
         if args.print_only:
+            result = setup(True)
+            if not args.quiet:
+                print_setup(result)
             _, prepared = prepare(
                 target,
                 store,
                 HARNESSES,
                 environment,
-                args.harness,
+                selected,
                 args.timeout,
                 preview=True,
                 warning=warning,
@@ -64,9 +89,15 @@ class RunCommand:
                 print(f"cwd: {prepared.plan.cwd}")
                 print(shlex.join(prepared.plan.argv))
             return ExitCode.SUCCESS
-        return run_with_diagnostics(
-            target,
-            lambda: interactive(
-                target, store, HARNESSES, environment, args.harness, args.timeout, warning=warning
-            ),
-        )
+
+        def launch():
+            result = setup(False)
+            for action in result.setup_actions:
+                print(action, file=sys.stderr)
+            for message in result.warnings:
+                warning(message)
+            return interactive(
+                target, store, HARNESSES, environment, selected, args.timeout, warning=warning
+            )
+
+        return run_with_diagnostics(target, launch)

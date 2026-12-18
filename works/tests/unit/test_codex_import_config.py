@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from git_harness import activation
+from git_harness import runtime as activation
 from git_harness.harnesses.codex import api, import_config, launch, storage
 from git_harness.history import HistoryConflict
 

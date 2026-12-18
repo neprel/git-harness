@@ -3,6 +3,7 @@
 import sys
 
 from ...delivery import DeliveryResult
+from ...errors import ExitCode, GitHarnessError
 from ..base import (
     Capabilities,
     Capability,
@@ -47,10 +48,15 @@ class Adapter:
         else frozenset(),
         ("2.0.23",) if supported_platform() else (),
         identity_environment=(REGISTRATION,),
-        activation_ownership=supported_platform(),
     )
 
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:
+        if request.session_id and self.capabilities.supported:
+            raise GitHarnessError(
+                "unsupported",
+                "OpenCode registration requires its native plugin",
+                ExitCode.UNSUPPORTED,
+            )
         return Unsupported(Capability.DISCOVER, "opencode discover is not implemented")
 
     def probe(self, request: ProbeRequest) -> ProbeResult | Unsupported:
@@ -90,21 +96,6 @@ class Adapter:
         from .configuration import configure
 
         return configure(request)
-
-    def authorize_activation(self, request):
-        from ...activation import InvocationResult
-
-        return InvocationResult()
-
-    def enroll_activation(self, request):
-        from ...activation import VerifyResult
-
-        return VerifyResult()
-
-    def verify_activation(self, request):
-        from .witness import verify
-
-        return verify(request)
 
     def configure_options(self) -> tuple[Option, ...]:
         return (

@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import activation
+from git_harness import runtime as activation
 from git_harness.delivery import DeliveryStatus
 from git_harness.harnesses.base import Activity, ProbeRequest, ReadHistoryRequest, SendRequest
 from git_harness.harnesses.pi import managed, native, protocol, read_context
@@ -231,13 +231,20 @@ def test_ended_view_reads_exact_explicit_checkpoint_without_sdk_query(ended_chec
     assert len(calls) == 3
 
 
-@pytest.mark.parametrize("change", ["missing-cursor", "appended", "leaf", "prefix"])
+def test_ended_linear_view_can_checkpoint_first_completed_turn_without_sdk_query(ended_checkpoint):
+    session, snapshot, file, calls = ended_checkpoint
+    before = file.read_bytes()
+    result = managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))
+    assert result.events == snapshot.events and result.cursor == snapshot.cursor
+    assert result.session.owner == session.owner and file.read_bytes() == before
+    assert len(calls) == 3
+
+
+@pytest.mark.parametrize("change", ["appended", "leaf", "prefix"])
 def test_cold_read_never_infers_a_changed_or_missing_checkpoint(ended_checkpoint, change):
     session, snapshot, file, calls = ended_checkpoint
     cursor = snapshot.cursor
-    if change == "missing-cursor":
-        cursor = None
-    elif change == "appended":
+    if change == "appended":
         file.write_bytes(file.read_bytes() + b"\n")
     elif change == "leaf":
         cursor = replace(cursor, branch_head="ffffffff")

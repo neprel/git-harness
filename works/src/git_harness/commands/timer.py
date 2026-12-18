@@ -4,7 +4,6 @@ import sys
 from argparse import ArgumentParser, Namespace
 from pathlib import Path
 
-from ..activation import binding
 from ..defaults import DEFAULTS
 from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES
@@ -12,6 +11,7 @@ from ..options import add_worker_options
 from ..processes import (
     WorkerSession,
     WorkerSpec,
+    foreground_arguments,
     public_invocation,
     run_foreground,
     start_background,
@@ -67,10 +67,9 @@ class TimerCommand:
             settings.configuration(),
             public_invocation(invocation),
             args.name,
-            enrollment=binding(target, data),
         )
         if args.background:
-            child = tuple(value for value in invocation[1:] if value not in {"-b", "--background"})
+            child = foreground_arguments(invocation, args.application_arguments)
             report = start_background(
                 spec, child, args.timeout, log_file=log_file, cwd=args.launch_directory
             )

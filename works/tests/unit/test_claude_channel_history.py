@@ -10,7 +10,7 @@ import pytest
 from git_harness.harnesses.claude import history as codec
 from git_harness.harnesses.claude import storage
 from git_harness.history import HistoryConflict, HistoryStore, SyncRequest, synchronize
-from git_harness.session import NativeSession, Target, register
+from git_harness.session import Target, atomic_json
 from tests.support.fake_harness import FakeHarness
 
 pytestmark = pytest.mark.unit
@@ -162,14 +162,17 @@ class CodecHarness(FakeHarness):
 def core_source(workspace):
     adapter = CodecHarness(workspace.environment)
     target = Target(workspace.work / "channel.json", workspace.work)
-    native = NativeSession("claude", SID, workspace.work)
     path = storage.native_home(workspace.environment) / storage._relative(
         workspace.environment, workspace.work, SID
     )
     path.parent.mkdir(parents=True)
     content = raw(records(workspace.work))
     path.write_bytes(content)
-    register(target, native, adapter, 2)
+    # Existing transcript/descriptor fixture has no live native writer.
+    atomic_json(
+        target.path,
+        {"agent_id": "fixture-source", "harness": "claude", "claude": {"session_id": SID}},
+    )
     return adapter, HistoryStore(target), path, content
 
 

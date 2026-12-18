@@ -9,7 +9,7 @@ import sys
 import psutil
 import pytest
 
-from git_harness import activation, session
+from git_harness import session
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner, Target
 
@@ -40,7 +40,7 @@ def test_real_fifo_returns_unknown_without_writer_or_repair(workspace, filename)
     os.mkfifo(path, 0o600)
     before = path.lstat()
     operation = (
-        "recover(t,{},0.05); result={'unexpected_success':True}"
+        "load(t); result={'unexpected_success':True}"
         if filename == "activation-intent.json"
         else (
             "r=check_registration(t,{},0.05); result={'available':r['available'],"
@@ -51,7 +51,7 @@ def test_real_fifo_returns_unknown_without_writer_or_repair(workspace, filename)
 import json,time
 from pathlib import Path
 from git_harness.session import Target,check_registration,mutation_lock
-from git_harness.activation import recover
+from git_harness.local_state import load
 from git_harness.errors import GitHarnessError
 t=Target(Path({str(target.path)!r}),Path({str(target.launch_directory)!r}))
 started=time.monotonic()
@@ -88,7 +88,7 @@ def test_regular_path_swapped_to_fifo_at_open_is_descriptor_checked(workspace):
     source = f"""
 import json,os,time
 from pathlib import Path
-from git_harness.activation import _private_read
+from git_harness.runtime import _private_read
 p=Path({str(path)!r})
 original=os.open
 swapped=False
@@ -117,10 +117,14 @@ def test_legacy_plain_owner_map_permissions_remain_supported(workspace, fake_har
     native = NativeSession("fake", "A", workspace.work, owner=owner)
     original = session.register(target, native, fake_harness, 1)
     path = target.runtime_directory / "owners.json"
+    entry = session._proofs(target)[session._digest(original)]
+    entry.pop("bindings", None)
+    path.write_text(json.dumps({session._digest(original): entry}))
     path.chmod(0o644)
     assert session.registered_owner(target, original)[1] is True
     assert session.register(target, native, fake_harness, 1) == original
-    assert not activation.known_enrollments(target)
+    assert json.loads(path.read_text())["version"] == 2
+    assert "enrollments" not in json.loads(path.read_text())
 
 
 def test_nonregular_registration_json_is_refused_before_read(workspace):

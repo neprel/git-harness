@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parents[3]
 SUPPORT = Path(__file__).resolve().parent
 
 
-def exercise(request, monkeypatch, out, workspace_root):
+def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ordinary=False):
+    assert not (comparison and ordinary)
     mac = sys.platform == "darwin" and platform.machine() == "x86_64"
     assert mac or (
         sys.platform == "linux"
@@ -93,6 +94,11 @@ def exercise(request, monkeypatch, out, workspace_root):
         )
         workspace = Workspace(workspace_root)
         env = workspace.environment
+        if comparison:
+            env["GIT_HARNESS_TASK059_COMPARISON"] = "1"
+        if ordinary:
+            env["GIT_HARNESS_NATIVE_CODEX_ORDINARY"] = "1"
+            report.update(native_views_limit=2, main_requests_limit=3)
         custom_profile = workspace.root / "custom-native-codex"
         custom_profile.mkdir()
         env["CODEX_HOME"] = str(custom_profile)
@@ -155,13 +161,82 @@ def exercise(request, monkeypatch, out, workspace_root):
         (out / "provider-http.json").write_text("[]\n")
         original_responses = Handler._responses
 
+        if comparison or ordinary:
+            hold_prefix = "ordinary" if ordinary else "comparison"
+
+            def comparison_response(self, request, step, sequence, recognized):
+                marker = recognized["marker"]
+                pending = out / f"{hold_prefix}-{marker}-pending.json"
+                release = out / f"{hold_prefix}-{marker}-release"
+                temporary = pending.with_suffix(".pending")
+                temporary.write_text(
+                    json.dumps(
+                        {
+                            **recognized,
+                            "pending_monotonic_ns": time.monotonic_ns(),
+                            "pending_wall_ns": time.time_ns(),
+                        }
+                    )
+                )
+                temporary.replace(pending)
+                # Same existing busy-provider event/file seam and polling cadence; no delay oracle.
+                while not release.exists() and not (out / "release-busy-provider").exists():
+                    time.sleep(0.02)
+                assert release.exists(), "comparison aborted before pending-frame acknowledgement"
+                original_write = self.wfile.write
+                first = True
+
+                def write(body):
+                    nonlocal first
+                    before = time.monotonic_ns()
+                    size = original_write(body)
+                    if first:
+                        first = False
+                        receipt = {
+                            "marker": marker,
+                            "sequence": sequence,
+                            "write_started_monotonic_ns": before,
+                            "write_returned_monotonic_ns": time.monotonic_ns(),
+                            "write_returned_wall_ns": time.time_ns(),
+                            "bytes": size,
+                            "scope": (
+                                "first successful server socket write; headers included; "
+                                "not client receive"
+                            ),
+                        }
+                        destination = out / f"{hold_prefix}-{marker}-first-write.json"
+                        temporary = destination.with_suffix(".pending")
+                        temporary.write_text(json.dumps(receipt))
+                        temporary.replace(destination)
+                    return size
+
+                self.wfile.write = write
+                try:
+                    return original_responses(
+                        self, request, replace(step, text=recognized["reply"]), sequence
+                    )
+                finally:
+                    self.wfile.write = original_write
+
         def response(self, request, step, sequence):
             destination = out / "provider-live"
             destination.mkdir(exist_ok=True)
             raw = json.dumps(request, ensure_ascii=False, indent=2) + "\n"
             (destination / f"{sequence:02d}.json").write_text(raw)
             try:
-                active_root = json.loads((out / "selected-root.json").read_text())
+                if comparison and not (out / "selected-root.json").exists():
+                    # Typed first turn only: provisional request identity is NOT authority.
+                    # The controller must bind it to the actual TUI/root before any PASS/queue.
+                    metadata = request["client_metadata"]
+                    source = json.loads(metadata["x-codex-turn-metadata"]).get("thread_source")
+                    if source == "thread_title":
+                        with state_lock:
+                            assert state["main"], "title before any typed main request"
+                            active_root = {"sid": state["main"][-1]["sid"]}
+                    else:
+                        active_root = {"sid": metadata["thread_id"]}
+                else:
+                    active_root = json.loads((out / "selected-root.json").read_text())
                 recognized = protocol["recognize"](request, active_root)
                 with state_lock:
                     kind = recognized["kind"]
@@ -176,10 +251,17 @@ def exercise(request, monkeypatch, out, workspace_root):
                         http_path=self.path,
                         raw_sha256=hashlib.sha256(raw.encode()).hexdigest(),
                     )
+                    if comparison:
+                        recognized.update(
+                            observed_monotonic_ns=time.monotonic_ns(),
+                            observed_wall_ns=time.time_ns(),
+                        )
                     state[kind].append(recognized)
                     temporary = out / "provider-state.pending"
                     temporary.write_text(json.dumps(state))
                     temporary.replace(out / "provider-state.json")
+                if (comparison or ordinary) and kind == "main":
+                    return comparison_response(self, request, step, sequence, recognized)
                 if kind == "main" and recognized["marker"] == "TASK011_CORE_BUSY":
                     busy_pending = out / "busy-provider-entered.pending"
                     busy_pending.write_text(json.dumps(recognized))
@@ -290,47 +372,69 @@ def exercise(request, monkeypatch, out, workspace_root):
                 checkpoint(out, "capsule", "oracles")
                 report["controller"] = json.loads((out / "controller.json").read_text())
                 assert result.returncode == 0 and report["controller"]["result"] == "passed"
-                assert (
-                    len(report["controller"]["views"]) == 5
-                    and not report["controller"]["forced_cleanup"]
-                    and not report["controller"]["remaining_known_native"]
-                )
-                assert [row["exit"] for row in report["controller"]["views"]] == [0, 0, 5, 0, 0]
-                assert len(state["main"]) == 6 and len(state["title"]) <= 6 and not state["unknown"]
-                assert report["provider_requests"] == len(state["main"]) + len(state["title"]) <= 12
-                assert len(http_attempts) <= 12
-                report["recognized_requests"] = state
-
-                def has_text(body, role, text):
-                    return any(
-                        item.get("role") == role
-                        and any(
-                            block.get("text") == text
-                            for block in item.get("content", [])
-                            if isinstance(block, dict)
-                        )
-                        for item in body["input"]
-                        if isinstance(item, dict)
+                if ordinary:
+                    assert report["controller"]["ordinary_shared_daemon_gate"] is True
+                    assert len(report["controller"]["views"]) == 2
+                    assert len(state["main"]) == 3 and not state["unknown"]
+                    assert not report["controller"]["forced_cleanup"]
+                    assert not report["controller"]["remaining_known_native"]
+                elif comparison:
+                    assert len(report["controller"]["views"]) == 2
+                    assert report["controller"]["research"] == "TASK059"
+                    assert len(state["main"]) == 5 and not state["unknown"]
+                    assert not report["controller"]["forced_cleanup"]
+                    assert not report["controller"]["remaining_known_native"]
+                    assert report["controller"]["fixture_daemon_cleanup"]["signal"] == "SIGTERM"
+                else:
+                    assert (
+                        len(report["controller"]["views"]) == 5
+                        and not report["controller"]["forced_cleanup"]
+                        and not report["controller"]["remaining_known_native"]
                     )
-
-                for marker in ["TASK011_CORE_RESUME", "TASK011_CORE_IMPORTED"]:
-                    entry = next(item for item in state["main"] if item["marker"] == marker)
-                    body = json.loads(
-                        (out / "provider-live" / f"{entry['sequence']:02d}.json").read_text()
+                    assert [row["exit"] for row in report["controller"]["views"]] == [0, 0, 5, 0, 0]
+                    assert (
+                        len(state["main"]) == 6
+                        and len(state["title"]) <= 6
+                        and not state["unknown"]
                     )
-                    for previous in [
-                        "TASK011_CORE_IDLE",
-                        "TASK011_CORE_BUSY",
-                        "TASK011_CORE_QUEUED",
-                        "TASK011_CORE_UNCERTAIN",
-                    ]:
-                        assert has_text(body, "user", previous) and has_text(
-                            body, "assistant", protocol["REPLIES"][previous]
-                        ), ("missing prior main context", marker, previous)
-                    if marker == "TASK011_CORE_IMPORTED":
-                        assert has_text(body, "user", "TASK011_CORE_RESUME") and has_text(
-                            body, "assistant", protocol["REPLIES"]["TASK011_CORE_RESUME"]
+                    assert (
+                        report["provider_requests"]
+                        == len(state["main"]) + len(state["title"])
+                        <= 12
+                    )
+                    assert len(http_attempts) <= 12
+                    report["recognized_requests"] = state
+
+                    def has_text(body, role, text):
+                        return any(
+                            item.get("role") == role
+                            and any(
+                                block.get("text") == text
+                                for block in item.get("content", [])
+                                if isinstance(block, dict)
+                            )
+                            for item in body["input"]
+                            if isinstance(item, dict)
                         )
+
+                    for marker in ["TASK011_CORE_RESUME", "TASK011_CORE_IMPORTED"]:
+                        entry = next(item for item in state["main"] if item["marker"] == marker)
+                        body = json.loads(
+                            (out / "provider-live" / f"{entry['sequence']:02d}.json").read_text()
+                        )
+                        for previous in [
+                            "TASK011_CORE_IDLE",
+                            "TASK011_CORE_BUSY",
+                            "TASK011_CORE_QUEUED",
+                            "TASK011_CORE_UNCERTAIN",
+                        ]:
+                            assert has_text(body, "user", previous) and has_text(
+                                body, "assistant", protocol["REPLIES"][previous]
+                            ), ("missing prior main context", marker, previous)
+                        if marker == "TASK011_CORE_IMPORTED":
+                            assert has_text(body, "user", "TASK011_CORE_RESUME") and has_text(
+                                body, "assistant", protocol["REPLIES"]["TASK011_CORE_RESUME"]
+                            )
                 if not mac:
                     assert "127.0.0.1" in (out / "owned-core.trace").read_text()
             finally:
@@ -397,7 +501,10 @@ def exercise(request, monkeypatch, out, workspace_root):
         (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     facts = record_failure(out, "codex", report)
     assert report["result"] == "passed", json.dumps(facts)
-    if report.get("result") == "passed":
+    if report.get("result") == "passed" and ordinary:
+        observation = exporter["ordinary_gate_observation"](report["controller"])
+        (out.parent / "native-observation.json").write_text(json.dumps(observation) + "\n")
+    if report.get("result") == "passed" and not ordinary:
         reopen = report["controller"]["zero_turn_same_target_reopen"]
         observation = {
             key: reopen[key]

@@ -20,7 +20,7 @@ from git_harness.history import (
     SourceIdentity,
 )
 from git_harness.processes import ProcessIdentity
-from git_harness.session import NativeSession, Target, read_registration, register
+from git_harness.session import Target, atomic_json, read_registration
 from tests.support.history_harness import HistoryHarness
 from tests.unit.test_opencode_api import server
 
@@ -43,7 +43,11 @@ def materialization(workspace, monkeypatch):
         ),
     )
     target = Target(workspace.work / "agent.json", workspace.work)
-    register(target, NativeSession("alpha", "A", workspace.work), source, 1)
+    # A restored offline source descriptor does not claim a live native process.
+    atomic_json(
+        target.path,
+        {"agent_id": "fixture-source", "harness": "alpha", "alpha": {"session_id": "A"}},
+    )
     backend = ProcessIdentity(os.getpid(), psutil.Process().create_time())
     selected = {
         "version": 1,

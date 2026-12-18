@@ -78,7 +78,7 @@ def current_runtime():
         for p in sorted(package.parent.rglob("*"))
         if p.suffix in {".py", ".ts"}
     }
-    assert len(files) == 112
+    assert {"__init__.py", "cli.py", "local_state.py", "runtime.py"} <= files.keys()
     return {"package": str(package), "files": files}
 
 

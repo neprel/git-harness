@@ -1,26 +1,22 @@
 """One-child foreground run; finalize only its captured original Core owner."""
 
-import contextlib
 import os
 import subprocess
 import sys
-import time
 from dataclasses import dataclass
 from pathlib import Path
 
 import psutil
 
 from ...defaults import DEFAULTS, Environment
+from ...diagnostics import DiagnosticFileError, run_with_diagnostics, warning_scope
 from ...errors import GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity, SyncRequest, synchronize
-from ...invocation import GUARD, installed_invocation
+from ...invocation import installed_invocation
 from ...processes import ProcessIdentity, stop_workers
 from ...session import (
     NativeSession,
     Target,
-    native_session,
-    read_registration,
-    registered_owner,
     retained_native_sessions,
 )
 from ...validation import duration
@@ -28,12 +24,7 @@ from ..base import LaunchPlan
 from . import native, read_context, runtime
 from .history import session_id
 
-_DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
-ENTRY = GUARD.replace(
-    _DISPATCH,
-    "from git_harness.harnesses.antigravity.foreground import main\n"
-    "raise SystemExit(main(sys.argv[4:]))",
-)
+ENTRY = "git_harness.harnesses.antigravity.foreground"
 _process = psutil.Process
 
 
@@ -41,6 +32,7 @@ _process = psutil.Process
 class Receipt:
     target: Target
     session: NativeSession
+    fresh: bool = False
 
 
 def route(request):
@@ -81,39 +73,16 @@ def route(request):
 
 
 def plan(target, cwd, environment, client, sid, settings):
-    invocation = installed_invocation()
+    invocation = installed_invocation(module=ENTRY)
     arguments = (
-        *invocation[:4],
-        ENTRY,
-        *invocation[5:],
+        *invocation,
         str(target),
         str(cwd),
         str(client),
         sid or "",
         str(settings) if settings else "",
     )
-    return LaunchPlan(arguments, cwd, environment)
-
-
-def capture(target, identity, sid, timeout):
-    data = read_registration(target)
-    owner, alive = registered_owner(target, data)
-    if (
-        data["harness"] != "antigravity"
-        or owner is None
-        or owner.process != identity
-        or alive is not True
-    ):
-        return None
-    session = native_session(target, data, owner)
-    if sid is not None and session.session_id != sid:
-        return None
-    value = runtime.context(session)
-    if value["target"] != str(target.path) or session.launch_directory != target.launch_directory:
-        return None
-    if runtime.current(session, timeout).available is not True or read_registration(target) != data:
-        return None
-    return Receipt(target, session)
+    return LaunchPlan(arguments, cwd, environment, finalizes_history=True)
 
 
 def finalize(receipt, adapters, environment):
@@ -129,6 +98,7 @@ def finalize(receipt, adapters, environment):
                 expected_owner=session.owner,
                 expected_source=SourceIdentity("antigravity", session.session_id),
                 enable=False,
+                allow_empty=receipt.fresh,
             ),
         )
     except (OSError, ValueError, GitHarnessError):
@@ -162,45 +132,55 @@ def supervise(target, environment, client, sid, settings, adapters):
         arguments.extend(("--conversation", session_id(sid)))
     if settings is not None:
         arguments.extend(("--settings", str(settings)))
-    child = subprocess.Popen(
-        arguments, cwd=target.launch_directory, env=environment, close_fds=True
-    )
-    receipt, identity, warned = None, None, False
-    deadline = time.monotonic() + duration(DEFAULTS.timeout)
+    from ... import local_state
+
+    helper = ProcessIdentity(os.getpid(), _process(os.getpid()).create_time())
+    local_state.begin_helper(target, helper, "antigravity", sid, duration(DEFAULTS.timeout))
+    child = None
+    receipt, clean = None, False
     try:
+        child = subprocess.Popen(
+            arguments, cwd=target.launch_directory, env=environment, close_fds=True
+        )
         try:
-            process = _process(child.pid)
-            identity = ProcessIdentity(child.pid, process.create_time())
-        except psutil.Error:
-            pass
-        while child.poll() is None:
-            try:
-                if receipt is None and identity is not None:
-                    with contextlib.suppress(OSError, ValueError, GitHarnessError, psutil.Error):
-                        receipt = capture(target, identity, sid, duration(DEFAULTS.timeout))
-                if receipt is None and not warned and time.monotonic() >= deadline:
-                    print(
-                        "git-harness: Antigravity run awaits its verified native ID",
-                        file=sys.stderr,
-                    )
-                    warned = True
-                child.wait(timeout=0.05)
-            except (subprocess.TimeoutExpired, KeyboardInterrupt):
-                # Ctrl-C can clear Native input; it does not establish process exit.
-                continue
-    finally:
-        while child.poll() is None:
+            identity = ProcessIdentity(child.pid, _process(child.pid).create_time())
+            local_state.helper_child(target, helper, identity, duration(DEFAULTS.timeout))
+        except psutil.NoSuchProcess:
+            pass  # A fast child may already have published its receipt and exited.
+        while True:
             try:
                 child.wait()
+                break
             except KeyboardInterrupt:
+                # Ctrl-C may clear Native input; it does not establish process exit.
                 continue
-        clean = finalize(receipt, adapters, environment) if receipt is not None else False
-        if receipt is None:
+        captured = local_state.helper_receipt(target, helper)
+        if captured is not None:
+            if captured.harness != "antigravity" or captured.owner is None:
+                raise HistoryConflict("Antigravity original launch receipt is invalid")
+            session_id(captured.session_id)
+            receipt = Receipt(target, captured, fresh=sid is None)
+        if receipt is not None:
+            clean = finalize(receipt, adapters, environment)
+        else:
             print("git-harness: Antigravity owned startup did not confirm init", file=sys.stderr)
+    finally:
+        if child is not None:
+            while child.poll() is None:
+                try:
+                    child.wait()
+                except KeyboardInterrupt:
+                    continue
+        try:
+            local_state.finish_helper(target, helper, duration(DEFAULTS.stop_timeout))
+        except (OSError, GitHarnessError):
+            clean = False
+            print("git-harness: Antigravity original launch cleanup failed", file=sys.stderr)
     code = child.returncode if child.returncode >= 0 else 128 - child.returncode
     return code if code else (0 if clean else 1)
 
 
+@warning_scope(new=True)
 def main(arguments=None):
     args = list(sys.argv[1:] if arguments is None else arguments)
     try:
@@ -213,9 +193,21 @@ def main(arguments=None):
         settings = Path(args[4]) if args[4] else None
         if settings is not None and (not settings.is_absolute() or settings.resolve() != settings):
             raise HistoryConflict("Antigravity foreground settings path is unverified")
+        if os.environ.get(runtime.REGISTRATION) != str(target):
+            raise HistoryConflict("Antigravity foreground selected target changed")
         from .. import HARNESSES
 
-        return supervise(Target(target, cwd), os.environ, client, sid, settings, HARNESSES)
+        selected = Target(target, cwd)
+        return run_with_diagnostics(
+            selected, lambda: supervise(selected, os.environ, client, sid, settings, HARNESSES)
+        )
+    except DiagnosticFileError as error:
+        print(f"{error.code}: {error}", file=sys.stderr)
+        return 1
     except (OSError, ValueError, GitHarnessError, psutil.Error):
         print("git-harness: Antigravity owned launch is unverified", file=sys.stderr)
         return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

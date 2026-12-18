@@ -2,6 +2,7 @@
 
 import json
 import os
+import shlex
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -303,8 +304,8 @@ def test_status_pipeline_failure_identifies_stage_without_exception_text(
 def test_status_reports_actual_expired_budget_and_preserves_delegate(source, monkeypatch, capsys):
     import io
 
-    from git_harness.activation import Budget
     from git_harness.harnesses.antigravity import registration
+    from git_harness.runtime import Budget
 
     raw = json.dumps(source.payload).encode()
     monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(raw)))
@@ -328,8 +329,8 @@ def test_status_reports_actual_expired_budget_and_preserves_delegate(source, mon
 def test_observe_failure_keeps_error_and_fixed_existing_phase_elapsed(source, monkeypatch, failure):
     from contextlib import contextmanager
 
-    from git_harness.activation import Budget
     from git_harness.errors import GitHarnessError
+    from git_harness.runtime import Budget
 
     clock = iter([10.0, 10.125, 10.375, 10.5])
     monkeypatch.setattr(runtime, "time", SimpleNamespace(monotonic=lambda: next(clock)))
@@ -406,8 +407,8 @@ def test_inner_observe_budget_caller_and_phases_preserve_status_delegation(
 ):
     import io
 
-    from git_harness.activation import Budget
     from git_harness.harnesses.antigravity import registration
+    from git_harness.runtime import Budget
 
     raw = json.dumps(source.payload).encode()
     monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(raw)))
@@ -454,6 +455,72 @@ def test_selective_status_configuration_preserves_user_fields_command_and_noop(t
     assert configuration.configure(request).changes[0].action == "unchanged"
     assert local.read_bytes() == before and path.read_bytes() == native_before
     assert any("--settings" in warning and str(local) in warning for warning in preview.warnings)
+
+
+def test_reconfigure_after_interpreter_relocation_keeps_one_original_delegate(workspace):
+    req = ConfigureRequest(
+        workspace.work,
+        workspace.work,
+        workspace.environment,
+        installed_invocation(module="git_harness"),
+    )
+    previous = workspace.root / "previous installation" / "python"
+    previous.parent.mkdir()
+    previous.symlink_to(req.executable[0])
+    older = replace(req, executable=(str(previous), *req.executable[1:]))
+    native = Path(req.environment["HOME"]) / ".gemini/antigravity-cli/settings.json"
+    native.parent.mkdir(parents=True)
+    delegate = "printf 'user output; $(literal)'"
+    native.write_text(
+        json.dumps(
+            {
+                "statusLine": {"command": delegate, "padding": 2, "enabled": False},
+                "modelProvider": "keep-provider",
+            }
+        )
+    )
+    native_before = native.read_bytes()
+    configuration.configure(older)
+    local = workspace.work / configuration.LOCAL_SETTINGS
+    hooks = workspace.work / configuration.LOCAL_HOOKS
+    value = json.loads(hooks.read_text())
+    foreign = {
+        "type": "command",
+        "command": value["git-harness"]["Stop"][0]["command"] + " --user-option",
+        "timeout": 4,
+    }
+    value["git-harness"]["Stop"].insert(0, foreign)
+    value["user"] = {"Stop": [{"command": "keep"}]}
+    hooks.write_text(json.dumps(value))
+    previous.unlink()
+
+    before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in (local, hooks)}
+    configuration.configure(replace(req, dry_run=True))
+    assert {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in before} == before
+    configuration.configure(req)
+    current = json.loads(local.read_text())["statusLine"]
+    assert current["padding"] == 2 and current["enabled"] is False
+    assert shlex.split(current["command"]) == [
+        "exec",
+        *req.executable[:4],
+        configuration.ENTRY,
+        "--delegate",
+        delegate,
+    ]
+    current_hooks = json.loads(hooks.read_text())
+    assert current_hooks["user"] == value["user"]
+    stop = current_hooks["git-harness"]["Stop"]
+    assert len(stop) == 2 and stop[0] == foreign
+    assert shlex.split(stop[1]["command"]) == [
+        "exec",
+        *req.executable[:4],
+        configuration.ENTRY,
+        "--completed-turn",
+    ]
+    assert native.read_bytes() == native_before
+    before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in (local, hooks)}
+    assert all(c.action == "unchanged" for c in configuration.configure(req).changes)
+    assert {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in before} == before
 
 
 def test_actual_delegate_exec_preserves_stdin_and_user_stdout(tmp_path):
@@ -864,7 +931,7 @@ def test_changed_expected_owner_refuses_before_observation_or_send(source, monke
     monkeypatch.setattr(runtime, "current", lambda *a: pytest.fail("changed owner observed"))
     result = Adapter().send(
         SendRequest(
-            session, "controlled text", 1, replace(session.owner, runtime_id="different runtime")
+            session, "controlled text", 1, replace(session.owner, agent_id="different-owner")
         )
     )
     assert result.status == DeliveryStatus.UNAVAILABLE
@@ -1054,7 +1121,7 @@ def test_status_shares_remaining_budget_after_mandatory_work_over_one_second(
 ):
     import io
 
-    from git_harness import activation
+    from git_harness import runtime as activation
     from git_harness.harnesses.antigravity import checkpoint, registration
 
     session = runtime.observe(source.payload).session
@@ -1105,7 +1172,7 @@ def test_status_shares_remaining_budget_after_mandatory_work_over_one_second(
 def test_status_expiry_after_parent_work_still_refuses_and_delegates(source, monkeypatch, capsys):
     import io
 
-    from git_harness import activation
+    from git_harness import runtime as activation
     from git_harness.harnesses.antigravity import registration
 
     session = runtime.observe(source.payload).session

@@ -213,7 +213,10 @@ def test_lifecycle_cases_and_shared_integration_are_independent_gates():
         "tests/native/test_opencode.py::test_send_queue_and_retirement",
         "tests/native/test_opencode.py::test_cold_history_and_core_resume",
     }
-    assert acceptance_nodes("codex") == ["tests/native/test_codex.py::test_owned_core_composition"]
+    assert acceptance_nodes("codex") == [
+        "tests/native/test_codex.py::test_owned_core_composition",
+        "tests/native/test_codex.py::test_ordinary_shared_daemon_gate",
+    ]
     assert acceptance_nodes("pi") == ["tests/native/test_pi.py::test_owned_core_composition"]
     assert CLIENTS == ("codex", "claude", "opencode", "pi", "antigravity")
     assert integration_nodes() == [

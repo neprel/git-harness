@@ -7,8 +7,8 @@ from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
 
-from ...activation import Budget
 from ...history import HistoryConflict
+from ...runtime import Budget
 from ..base import Capability, MissingHistory, ReadHistoryResult, Unsupported
 from . import read_context, runtime
 from .history import MAX_DATABASE, decode
@@ -43,7 +43,10 @@ def read(request):
         from ...session import process_alive
 
         if request.session.owner and process_alive(request.session.owner.process) is False:
-            return MissingHistory(request.session)
+            return MissingHistory(
+                request.session,
+                "empty" if request.allow_empty and request.cursor is None else "not_found",
+            )
         raise HistoryConflict("Antigravity current history is not yet available") from None
     try:
         info = os.fstat(fd)

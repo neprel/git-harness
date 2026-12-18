@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from ...activation import _private_read
+from ...runtime import _private_read
 from . import origin
 from .api import APIError
 

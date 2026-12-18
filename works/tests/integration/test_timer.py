@@ -195,3 +195,56 @@ def test_background_initialization_failure_preserves_typed_offline_exit_and_no_r
     out, err = process.communicate()
     assert process.returncode == 3 and not out and b"worker_start_failed" in err
     assert read_workers(target, "timers") == [] and admissions(workspace) == []
+
+
+@pytest.mark.parametrize("command,kind", [("timer", "timers"), ("watcher", "watchers")])
+@pytest.mark.parametrize("flag", ["-bv", "-vb"])
+def test_background_clusters_preserve_python_option_and_initialize_one_foreground_worker(
+    target, workspace, processes, command, kind, flag
+):
+    path = workspace.work / "watched"
+    path.mkdir()
+    options = ["--every", "1h"] if command == "timer" else ["--path", str(path)]
+    parent = processes.spawn(
+        [
+            sys.executable,
+            "-b",
+            str(PROGRAM),
+            command,
+            "--target",
+            str(target.path),
+            *options,
+            flag,
+            "--message=-b",
+            "--name=--background",
+        ]
+    )
+    output, error = parent.communicate()
+    assert parent.returncode == 0, (output, error)
+    try:
+        rows = read_workers(target, kind)
+        assert len(rows) == 1 and rows[0]["status"] == "running"
+        record = rows[0]
+        assert str(record["pid"]).encode() in output and record["id"].encode() in output
+        assert record["name"] == "--background"
+        child = psutil.Process(record["pid"])
+        argv = child.cmdline()
+        assert argv[1] == "-b" and "-v" in argv and flag not in argv
+        assert "--message=-b" in argv and "--name=--background" in argv
+        assert not child.children()
+    finally:
+        stop_workers(target, 2)
+    assert read_workers(target, kind) == []
+
+
+def test_shared_bootstrap_rejects_recursive_application_background_without_a_second_worker(target):
+    from git_harness.errors import GitHarnessError
+    from git_harness.processes import WorkerSpec, start_background
+    from git_harness.session import read_registration, registered_owner
+
+    owner = registered_owner(target, read_registration(target))[0]
+    spec = WorkerSpec(target, "timers", owner, {"every": 60}, ("git-harness", "timer"))
+    with pytest.raises(GitHarnessError, match="before initialization") as error:
+        start_background(spec, ("-b", str(PROGRAM), "timer", "--every", "1m", "-bv"), 3)
+    assert error.value.exit_code == 2
+    assert read_workers(target, "timers") == []

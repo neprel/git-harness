@@ -6,9 +6,9 @@ import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from ...activation import namespace
 from ...history import NativeCursor, ProjectionBoundary, _boundary, _cursor, _cursor_record, _shape
 from ...processes import ProcessIdentity
+from ...runtime import namespace
 from ...session import _object, local_boot, process_alive
 from . import origin
 from .api import APIError
@@ -73,16 +73,23 @@ def encode(selected, launch_directory, *, backend=None, imported_cursor=None, pr
     return _dump(record)
 
 
-def enrolled_client(enrolled):
+def bound_client(native):
     """Read/activity reconnect only. Native send keeps its instance-bound client."""
     from . import witness
 
-    value, backend = witness.reference(enrolled)
-    alive = process_alive(backend)
+    value, backend = witness.reference(native)
     selected = value.get("origin")
+    if native.owner is None:
+        # A binding from another boot has no current-boot native instance.
+        # Reconnect only a named persistent origin; never inspect/revive its
+        # historical PID or infer that a new in-memory server is the old one.
+        if selected is None or selected["database"] == ":memory:":
+            raise APIError("native backend instance is unverified")
+        return origin.connect(selected)
+    alive = process_alive(backend)
     if alive is False and selected is not None:
         return origin.connect(selected)
-    client, backend = witness.native_client(enrolled)
+    client, backend = witness.native_client(native)
     if selected is not None and origin.capture(backend, client.endpoint.url) != selected:
         raise APIError("captured native history origin changed")
     return client, backend

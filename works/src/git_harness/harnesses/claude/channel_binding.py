@@ -6,10 +6,11 @@ from pathlib import Path
 
 import psutil
 
-from ...activation import Budget
+from ... import local_state
 from ...defaults import Environment
 from ...errors import GitHarnessError
 from ...processes import ProcessIdentity
+from ...runtime import Budget
 from ...session import (
     NativeSession,
     RuntimeOwner,
@@ -23,7 +24,7 @@ from ...session import (
 )
 from . import launch, metadata, read_context, storage, supervisor
 from .channel_wire import NAME
-from .history import _dump, session_id
+from .history import _dump, _json, session_id
 
 PREFIX = "claude-channel-v1:"
 _process = psutil.Process
@@ -31,10 +32,10 @@ DEVELOPMENT_FLAG = "--dangerously-load-development-channels"
 
 
 def opted_in(arguments):
-    """Recognize an unambiguous option prefix, not prompt text or option values.
+    """Recognize bounded known option prefixes, not prompt text or option values.
 
     Unknown prefixes stay unverified rather than recreating the entire native
-    parser. Put native channel selection first, or after a UUID SID/resume flag.
+    parser. Selection may follow model selection or a UUID SID/resume flag.
     """
     index = 1
     while index < len(arguments):
@@ -48,6 +49,20 @@ def opted_in(arguments):
             return False
         if argument == DEVELOPMENT_FLAG + "=server:" + NAME:
             return True
+        if argument.startswith("--model="):
+            if not argument[len("--model=") :]:
+                return False
+            index += 1
+            continue
+        if argument == "--model":
+            if (
+                index + 1 == len(arguments)
+                or not arguments[index + 1]
+                or arguments[index + 1].startswith("-")
+            ):
+                return False
+            index += 2
+            continue
         if argument not in {"--session-id", "--resume", "-r"} or index + 1 == len(arguments):
             return False
         try:
@@ -56,6 +71,14 @@ def opted_in(arguments):
             return False
         index += 2
     return False
+
+
+def parent_opted_in():
+    """Mode selection alone conveys no native identity or registration authority."""
+    try:
+        return opted_in(_process(os.getppid()).cmdline())
+    except psutil.Error:
+        return False
 
 
 @dataclass(frozen=True)
@@ -67,7 +90,7 @@ class Binding:
     home: Path
     target: Target
     owned: bool
-    proc_start: str
+    created_at: float
     pid_domain: str
     # Release observations do not identify the captured native parent scope.
     client_version: str | None = field(default=None, compare=False)
@@ -77,7 +100,7 @@ def capture(timeout):
     """Read parent environment, never substitute configurable MCP child env."""
     budget = Budget(timeout)
     if not supervisor.supported_platform():
-        raise supervisor.OwnedUnknown("Claude Channels requires the verified Linux ARM build")
+        raise supervisor.OwnedUnknown("Claude native process observation is unavailable")
     sid = session_id(os.environ.get("CLAUDE_CODE_SESSION_ID"))
     parent = _process(os.getppid())
     child = _process(os.getpid())
@@ -93,6 +116,8 @@ def capture(timeout):
         raise supervisor.OwnedUnknown("custom Claude project layouts are unverified")
     home = storage.native_home(environment)
     observed = metadata.observe(home, identity.pid, sid, cwd, budget.remaining())
+    if observed.created_at != identity.created_at:
+        raise supervisor.OwnedUnknown("Claude MCP parent process changed")
     handoff = environment.get(launch.REGISTRATION)
     target = (
         Target(launch.selected_file(handoff), cwd)
@@ -114,7 +139,7 @@ def capture(timeout):
         home,
         target,
         handoff is not None,
-        observed.proc_start,
+        observed.created_at,
         observed.pid_domain,
         observed.client_version,
     )
@@ -138,6 +163,78 @@ def _runtime(target, cwd, home, sid, parent):
     )
 
 
+def direct_scope(native):
+    """Existing captured parent context is not an active channel capability."""
+    owner = native.owner
+    if native.harness != "claude" or owner is None or not owner.runtime_id.startswith(PREFIX):
+        raise supervisor.OwnedUnknown("Claude direct native scope is absent")
+    value = _json(owner.runtime_id[len(PREFIX) :])
+    home = read_context.home(native)
+    if (
+        not isinstance(value, dict)
+        or set(value) != {"target", "cwd", "home", "sid", "parent", "boot"}
+        or value["cwd"] != str(native.launch_directory)
+        or value["home"] != str(home)
+        or value["sid"] != native.session_id
+        or value["parent"] != asdict(owner.process)
+        or value["boot"] != local_boot()
+    ):
+        raise supervisor.OwnedUnknown("Claude direct native scope differs")
+    return Target(read_context._path(value["target"]), native.launch_directory)
+
+
+def starting(sid, cwd, timeout):
+    """One actual Native hook observation; no MCP/endpoint or model handshake."""
+    from .. import HARNESSES
+
+    budget = Budget(timeout)
+    sid = session_id(sid)
+    parent = _process(os.getppid())
+    identity = ProcessIdentity(parent.pid, parent.create_time())
+    environment = dict(parent.environ())
+    if launch.REGISTRATION in environment:
+        return None  # The foreground supervisor retains its original receipt.
+    if (
+        parent.uids().real != os.geteuid()
+        or Path(parent.cwd()).resolve(strict=True) != cwd
+        or "CLAUDE_CODE_PROJECT_DIR_NAME" in environment
+    ):
+        raise supervisor.OwnedUnknown("Claude startup parent differs")
+    home = storage.native_home(environment)
+    observed = metadata.observe(home, identity.pid, sid, cwd, budget.remaining())
+    if (
+        observed.created_at != identity.created_at
+        or os.getppid() != identity.pid
+        or parent.create_time() != identity.created_at
+        or parent.environ() != environment
+        or Path(parent.cwd()).resolve() != cwd
+    ):
+        raise supervisor.OwnedUnknown("Claude startup parent changed")
+    target = resolve_target(".", cwd, Environment.from_environ(environment))
+    native = NativeSession(
+        "claude",
+        sid,
+        cwd,
+        owner=RuntimeOwner("", identity, _runtime(target, cwd, home, sid, identity)),
+    )
+    native = replace(native, history_context=read_context.encode(native, home))
+    if target.path.exists():
+        data = read_registration(target)
+        owner, alive = registered_owner(target, data)
+        if (
+            data["harness"] == "claude"
+            and data["claude"]["session_id"] == sid
+            and alive is True
+            and owner is not None
+            and owner.process == identity
+        ):
+            current = native_session(target, data, owner)
+            if direct_scope(current) == target:
+                native = replace(native, owner=owner, endpoints=current.endpoints)
+    register(target, native, HARNESSES["claude"], budget.remaining(), adapters=HARNESSES)
+    return None
+
+
 def ending(sid, cwd, timeout):
     """Pair End with its independently verified Native parent and existing proof.
 
@@ -153,13 +250,11 @@ def ending(sid, cwd, timeout):
     parent = _process(os.getppid())
     identity = ProcessIdentity(parent.pid, parent.create_time())
     environment = dict(parent.environ())
-    arguments = parent.cmdline()
     if launch.REGISTRATION in environment:
         return None
     if (
         parent.uids().real != os.geteuid()
         or Path(parent.cwd()).resolve(strict=True) != cwd
-        or not opted_in(arguments)
         or "CLAUDE_CODE_PROJECT_DIR_NAME" in environment
     ):
         return None
@@ -178,15 +273,26 @@ def ending(sid, cwd, timeout):
         or alive is not True
         or owner is None
         or owner.process != identity
-        or owner.runtime_id != _runtime(target, cwd, home, sid, identity)
+    ):
+        return None
+    # Existing source locators may disprove unique event pairing after a root
+    # transition. They grant no cleanup authority. A SID-only End has no label
+    # with which to distinguish A1 from A2 after same-process A→B→A.
+    saved = local_state.bindings(target, local_state.load(target))
+    if any(
+        item.get("boot") == local_boot()
+        and item.get("owner") is not None
+        and item["owner"].get("process") == asdict(identity)
+        and item["owner"].get("agent_id") != owner.agent_id
+        for item in saved
     ):
         return None
     native = native_session(target, data, owner)
     if (
         native.session_id != sid
         or native.launch_directory != cwd
-        or native.enrollment is not None
         or read_context.home(native) != home
+        or direct_scope(native) != target
     ):
         return None
     if (
@@ -194,7 +300,6 @@ def ending(sid, cwd, timeout):
         or parent.create_time() != identity.created_at
         or parent.uids().real != os.geteuid()
         or parent.environ() != environment
-        or parent.cmdline() != arguments
         or Path(parent.cwd()).resolve() != cwd
         or read_registration(target) != data
         or registered_owner(target, data)[0] != owner

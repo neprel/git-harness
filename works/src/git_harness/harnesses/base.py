@@ -27,8 +27,6 @@ class Capabilities:
     tested_versions: tuple[str, ...] = ()
     # Verified session/runtime variables owned by this adapter, never auth/config.
     identity_environment: tuple[str, ...] = ()
-    # Optional neutral enrollment contract; native proof remains adapter-owned.
-    activation_ownership: bool = False
 
 
 @dataclass(frozen=True)
@@ -97,6 +95,8 @@ class LaunchPlan:
     environment: Mapping[str, str]
     # Adapter attestation; Core permits replacement only without shared history.
     fresh_session: bool = False
+    # An owning foreground helper checkpoints after its captured native child exits.
+    finalizes_history: bool = False
 
 
 @dataclass(frozen=True)
@@ -113,6 +113,7 @@ class ReadHistoryRequest:
     timeout: float
     cursor: NativeCursor | None = None
     dry_run: bool = False
+    allow_empty: bool = False
 
 
 @dataclass(frozen=True)
@@ -170,6 +171,7 @@ class ConfigurationChange:
 class ConfigureResult:
     changes: tuple[ConfigurationChange, ...]
     warnings: tuple[str, ...] = ()
+    setup_actions: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

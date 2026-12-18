@@ -38,7 +38,7 @@ _FORMAT = "\t".join(
 )
 
 
-def _linux_tty(pid: int) -> tuple[int, int, int, int, int] | None:
+def _linux_tty(pid: int) -> tuple[int, int, int, int] | None:
     """Known-PID kernel terminal state; never enumerate processes or infer idle."""
     try:
         with (Path("/proc") / str(pid) / "stat").open("rb") as stream:
@@ -49,23 +49,19 @@ def _linux_tty(pid: int) -> tuple[int, int, int, int, int] | None:
         fields = tail.split()
         if (
             not separator
-            or len(fields) < 20
+            or len(fields) < 6
             or fields[0] not in {b"R", b"S", b"D", b"T", b"t", b"W", b"K", b"P", b"I"}
         ):
             return None
-        group, session, device, foreground, birth = (int(fields[i]) for i in (2, 3, 4, 5, 19))
-        if (
-            min(group, session, foreground, birth) <= 0
-            or device == 0
-            or not -(2**31) <= device < 2**31
-        ):
+        group, session, device, foreground = (int(fields[i]) for i in (2, 3, 4, 5))
+        if min(group, session, foreground) <= 0 or device == 0 or not -(2**31) <= device < 2**31:
             return None
-        return birth, group, session, device & 0xFFFFFFFF, foreground
+        return group, session, device & 0xFFFFFFFF, foreground
     except (OSError, ValueError):
         return None
 
 
-def _darwin_tty(pid: int) -> tuple[int, int, int, int, int] | None:
+def _darwin_tty(pid: int) -> tuple[int, int, int, int] | None:
     """Public known-PID BSD terminal facts; no input or native idle authority."""
     import ctypes
 
@@ -95,8 +91,9 @@ def _darwin_tty(pid: int) -> tuple[int, int, int, int, int] | None:
             ("device", ctypes.c_uint32),
             ("foreground", ctypes.c_uint32),
             ("nice", ctypes.c_int32),
-            ("birth_seconds", ctypes.c_uint64),
-            ("birth_microseconds", ctypes.c_uint64),
+            # Preserve the public ABI's trailing bytes without interpreting
+            # process birth. Process identity uses psutil.create_time above.
+            ("unused_birth", ctypes.c_uint64 * 2),
         ]
 
     try:
@@ -117,11 +114,10 @@ def _darwin_tty(pid: int) -> tuple[int, int, int, int, int] | None:
             or value.status not in {1, 2, 3, 4}  # Known live BSD states; never SZOMB/unknown.
         ):
             return None
-        birth = value.birth_seconds * 1_000_000 + value.birth_microseconds
         session = os.getsid(pid)
-        if min(birth, value.pgid, session, value.foreground) <= 0 or value.device == 0:
+        if min(value.pgid, session, value.foreground) <= 0 or value.device == 0:
             return None
-        return birth, value.pgid, session, value.device, value.foreground
+        return value.pgid, session, value.device, value.foreground
     except (OSError, ValueError):
         return None
 
@@ -201,9 +197,9 @@ class TmuxTransport:
                     if (
                         before is None
                         or not stat.S_ISCHR(device.st_mode)
-                        or before[3] != device.st_rdev
-                        or before[1] != before[4]
-                        or os.getpgid(process.pid) != before[1]
+                        or before[2] != device.st_rdev
+                        or before[0] != before[3]
+                        or os.getpgid(process.pid) != before[0]
                     ):
                         return False
                     current = os.stat(tty)

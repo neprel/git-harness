@@ -232,6 +232,15 @@ def read(request, environment):
             after = os.fstat(stream.fileno())
         current = path.stat()
     except FileNotFoundError:
+        from ...session import process_alive
+
+        if (
+            request.allow_empty
+            and request.cursor is None
+            and native.owner is not None
+            and process_alive(native.owner.process) is False
+        ):
+            return MissingHistory(resolved, "empty")
         # An arbitrary UUID or supplied path does not attest native absence.
         # Only this implementation's validated fresh-import record does so.
         if evidence is None:

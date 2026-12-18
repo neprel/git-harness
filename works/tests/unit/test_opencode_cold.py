@@ -4,6 +4,7 @@ import json
 import os
 import sqlite3
 import subprocess
+import sys
 import time
 from dataclasses import replace
 from pathlib import Path
@@ -12,8 +13,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import activation
-from git_harness.activation import ActivationState, Budget, VerifyResult
+from git_harness import runtime as activation
 from git_harness.defaults import DEFAULTS
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest, WriteHistoryRequest
@@ -36,9 +36,10 @@ from git_harness.history import (
     Role,
 )
 from git_harness.processes import ProcessIdentity
-from git_harness.session import NativeSession, atomic_json, process_alive
+from git_harness.runtime import Budget
+from git_harness.session import NativeSession, RuntimeOwner, atomic_json, process_alive
 from git_harness.validation import duration
-from tests.unit.test_opencode_origin import dead_child, enrolled_origin
+from tests.unit.test_opencode_origin import bound_origin, dead_child
 
 
 @pytest.fixture(params=["linux", "darwin"])
@@ -247,19 +248,17 @@ def test_known_backend_end_and_named_absence_keep_view_rules(
     selected, request, _, log = native
     ended = dead_child(processes)
     live = ProcessIdentity(os.getpid(), psutil.Process().create_time())
-    enrolled = enrolled_origin(workspace, ended if view == "ended" else live, selected)
-    value = json.loads(enrolled.responder.identity)
+    session = bound_origin(workspace, ended if view == "ended" else live, selected)
+    value = json.loads(session.runtime_context)
     value["backend"] = {"pid": ended.pid, "created_at": ended.created_at}
-    enrolled = replace(enrolled, responder=replace(enrolled.responder, identity=json.dumps(value)))
-    session = NativeSession("opencode", "ses_origin", request.launch_directory, enrollment=enrolled)
+    session = replace(session, runtime_context=json.dumps(value))
     monkeypatch.setattr(
         witness,
-        "verify",
-        lambda request: VerifyResult(
-            {"revoked": ActivationState.REVOKED, "current": ActivationState.CURRENT}.get(
-                view, ActivationState.UNKNOWN
-            )
-        ),
+        "current",
+        lambda *args, **kwargs: {
+            "state": "root" if view == "current" else "ended" if view == "revoked" else "unknown",
+            "session_id": "ses_origin",
+        },
     )
     result = witness.WitnessAdapter().probe(ProbeRequest(session, 1))
     assert result.available is (False if view in ("ended", "revoked") else None)
@@ -336,7 +335,7 @@ def test_deadline_kills_owned_fake_command_group(native, workspace, monkeypatch)
 
 
 def test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once(
-    native, workspace, monkeypatch, capsys
+    native, workspace, monkeypatch, capsys, processes
 ):
     from git_harness.cli import main
     from git_harness.harnesses import HARNESSES
@@ -348,7 +347,24 @@ def test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once(
     source = HistoryHarness("alpha", workspace.root / "synthetic")
     source.create("A", request.events)
     target = Target(workspace.work / "agent.json", workspace.work)
-    register(target, NativeSession("alpha", "A", workspace.work), source, 1)
+    original = processes.spawn(
+        [sys.executable, "-I", "-c", "import threading; threading.Event().wait()"]
+    )
+    register(
+        target,
+        NativeSession(
+            "alpha",
+            "A",
+            workspace.work,
+            owner=RuntimeOwner(
+                "", ProcessIdentity(original.pid, psutil.Process(original.pid).create_time())
+            ),
+        ),
+        source,
+        1,
+    )
+    original.terminate()
+    original.wait()
     destination = adapter.Adapter()
     original = destination.read_history
     monkeypatch.setitem(HARNESSES, "alpha", source)
@@ -414,7 +430,7 @@ def test_metadata_reads_committed_wal_without_writing_database_or_wal(native):
 def test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock(native, monkeypatch):
     import time
 
-    from git_harness import activation
+    from git_harness import runtime as activation
     from git_harness.defaults import DEFAULTS
     from git_harness.validation import duration
 
@@ -496,7 +512,7 @@ def test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock(native, mo
 
 
 def test_internal_actual_read_override_keeps_canonical_preview_no_import(
-    native, workspace, monkeypatch, capsys
+    native, workspace, monkeypatch, capsys, processes
 ):
     from git_harness.cli import main
     from git_harness.harnesses import HARNESSES
@@ -508,7 +524,24 @@ def test_internal_actual_read_override_keeps_canonical_preview_no_import(
     source = HistoryHarness("alpha", workspace.root / "source")
     source.create("A", request.events)
     target = Target(workspace.work / "agent.json", workspace.work)
-    register(target, NativeSession("alpha", "A", workspace.work), source, 1)
+    original = processes.spawn(
+        [sys.executable, "-I", "-c", "import threading; threading.Event().wait()"]
+    )
+    register(
+        target,
+        NativeSession(
+            "alpha",
+            "A",
+            workspace.work,
+            owner=RuntimeOwner(
+                "", ProcessIdentity(original.pid, psutil.Process(original.pid).create_time())
+            ),
+        ),
+        source,
+        1,
+    )
+    original.terminate()
+    original.wait()
     monkeypatch.setitem(HARNESSES, "alpha", source)
     monkeypatch.setitem(HARNESSES, "opencode", adapter.Adapter())
     assert main(["sync", "--target", str(target.path), "--harness", "opencode", "--json"]) == 0

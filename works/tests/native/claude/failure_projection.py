@@ -876,10 +876,8 @@ def metadata_facts(home, pid, sid, cwd):
             facts["native_metadata_status"] = (
                 1 if status == "idle" else 2 if status == "busy" else None
             )
-            if "procStart" in record:
-                facts["native_metadata_start_grammar"] = metadata.valid_proc_start(
-                    record["procStart"]
-                )
+            # Retain the old closed diagnostic key as unknown. Native token
+            # grammar is no longer product identity; do not query another source.
         finally:
             os.close(descriptor)
     except FileNotFoundError:

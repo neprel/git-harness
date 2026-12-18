@@ -2,17 +2,16 @@
 
 import os
 from dataclasses import replace
-from pathlib import Path
 
 import psutil
 
-from ...activation import Budget, namespace
 from ...errors import ExitCode, GitHarnessError
-from ...session import local_boot, process_alive
+from ...runtime import Budget
+from ...session import process_alive
 from ..base import MissingHistory, ProbeRequest, ReadHistoryResult
 from . import cold, origin, profile, read_context
 from .api import APIError, SessionAbsent
-from .read_context import enrolled_client as native_client
+from .read_context import bound_client as native_client
 from .witness import reference
 
 
@@ -55,7 +54,6 @@ def read(request):
     native = request.session
     try:
         budget = Budget(request.timeout)
-        enrolled = native.enrollment
         context = (
             read_context.parse(native.history_context, native.session_id)
             if native.history_context is not None
@@ -64,27 +62,16 @@ def read(request):
         selected_origin = context.origin if context else None
         if native.harness != "opencode":
             raise ValueError("native history context differs")
-        if enrolled is not None:
-            key = enrolled.owner.key
+        if native.runtime_context is not None:
+            value, _ = reference(native)
             if (
-                key.harness != native.harness
-                or key.session_id != native.session_id
-                or Path(key.launch_directory) != native.launch_directory.resolve()
-                or key.boot != local_boot()
-                or key.namespace != namespace()
-                or (context is not None and context.launch_directory != native.launch_directory)
+                context is not None
+                and value.get("origin") is not None
+                and value["origin"] != context.origin
             ):
-                raise ValueError("native history context differs")
-            value, _ = reference(enrolled)
-            captured = value.get("origin")
-            if captured is not None:
-                if selected_origin is not None and selected_origin != captured:
-                    raise ValueError("native history origin differs")
-                selected_origin = captured
-            try:
-                client, backend = native_client(enrolled)
-            except (OSError, APIError, psutil.Error):
-                return _cold(request, native, selected_origin, context, budget)
+                raise ValueError("native history origin differs")
+            selected_origin = value.get("origin") or selected_origin
+            client, backend = native_client(native)
         elif context is not None:
             native = replace(native, launch_directory=context.launch_directory)
             try:
@@ -141,7 +128,15 @@ def read(request):
             ExitCode.UNCERTAIN,
         ) from error
     if missing:
-        return MissingHistory(native)
+        return MissingHistory(
+            native,
+            "empty"
+            if request.allow_empty
+            and request.cursor is None
+            and native.owner is not None
+            and process_alive(native.owner.process) is False
+            else "not_found",
+        )
     return ReadHistoryResult(
         native,
         snapshot.events,

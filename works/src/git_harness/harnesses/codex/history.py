@@ -17,7 +17,7 @@ from datetime import datetime
 from pathlib import Path
 from uuid import UUID
 
-from ...diagnostics import warn
+from ...diagnostics import native_fields
 from ...errors import GitHarnessError
 from ...history import (
     CompactionContent,
@@ -47,11 +47,7 @@ def release(value):
 
 
 def _warn_fields(value, known, optional=(), *, operation="read_history"):
-    for field in sorted(set(value) - set(known)):
-        warn(f"warning: Codex {operation}: additional native field {field!a:.80}")
-    for field in optional:
-        if field not in value:
-            warn(f"warning: Codex {operation}: missing optional native field {field}")
+    native_fields("Codex", value, known, optional, operation=operation)
 
 
 def _pairs(pairs):

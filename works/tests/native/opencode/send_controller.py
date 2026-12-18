@@ -131,13 +131,13 @@ def pump(delay=0.02):
 
 
 def exercise(url, sid, target, environment):
-    from git_harness.activation import ActivationState, EnrollmentRequest, binding
     from git_harness.cli import main
     from git_harness.harnesses.opencode import send as operation
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.harnesses.opencode.witness import verify
     from git_harness.history import EventKind, Role
     from git_harness.processes import read_workers
+    from git_harness.runtime import ActivationState, EnrollmentRequest, binding
     from git_harness.session import read_registration
 
     data = read_registration(target)

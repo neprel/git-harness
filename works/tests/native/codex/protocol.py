@@ -13,8 +13,20 @@ MARKERS = (
     "TASK011_CORE_UNCERTAIN",
     "TASK011_CORE_RESUME",
     "TASK011_CORE_IMPORTED",
+    "TASK068_ORDINARY",
 )
 REPLIES = {marker: marker + "_REPLY" for marker in MARKERS}
+ORDINARY_TEXT = "TASK068_ORDINARY 世界\nliteral second line"
+
+
+def user_text(marker, target):
+    if marker == "TASK068_ORDINARY":
+        if target is None:
+            return None
+        return json.dumps({"from": str(target), "message": ORDINARY_TEXT}, ensure_ascii=False)
+    return marker
+
+
 TITLE_PREFIX = (
     "Generate a concise, single-line task title of at most 36 characters "
     "and under five words where possible. "
@@ -89,6 +101,9 @@ def recognize(body, active_root):
         raise ValueError("unrecognized turn metadata") from error
     if not isinstance(active_root, dict) or not active_root.get("sid"):
         raise ValueError("no current fixture root captured")
+    marker = next(
+        (item for item in MARKERS if text == user_text(item, active_root.get("target"))), None
+    )
     if (
         (
             turn.get("thread_source") == "user"
@@ -99,16 +114,16 @@ def recognize(body, active_root):
             )
         )
         and sid == active_root["sid"]
-        and text in MARKERS
+        and marker is not None
         and body.get("text") is None
     ):
         return {
             "kind": "main",
-            "marker": text,
+            "marker": marker,
             "sid": sid,
             "turn_id": turn["turn_id"],
             "last_user_text": text,
-            "reply": REPLIES[text],
+            "reply": REPLIES[marker],
         }
     if (
         turn.get("thread_source") == "thread_title"
@@ -116,8 +131,15 @@ def recognize(body, active_root):
         and json.dumps(body.get("text"), sort_keys=True) == json.dumps(TITLE_FORMAT, sort_keys=True)
         and text.startswith(TITLE_PREFIX)
     ):
-        marker = text[len(TITLE_PREFIX) :]
-        if marker in MARKERS:
+        marker = next(
+            (
+                item
+                for item in MARKERS
+                if text[len(TITLE_PREFIX) :] == user_text(item, active_root.get("target"))
+            ),
+            None,
+        )
+        if marker is not None:
             return {
                 "kind": "title",
                 "marker": marker,

@@ -13,7 +13,7 @@ import psutil
 from .defaults import DEFAULTS, Environment
 from .errors import GitHarnessError
 from .invocation import COMMAND_MARKER
-from .processes import _load, _proof_path, _record, _remove, read_workers, worker_status
+from .processes import _record, _remove, _worker_state, read_workers, worker_status
 from .session import (
     Target,
     mutation_lock,
@@ -209,7 +209,7 @@ def collect(timeout, target=None):
                         if status != "running":
                             result.skipped.append((identifier, "worker identity is unknown"))
                             continue
-                        proof = _load(_proof_path(selected, identifier))
+                        proof = _worker_state(selected, record)
                         process = psutil.Process(record.pid)
                         if (
                             process.uids().real != os.getuid()
@@ -233,7 +233,7 @@ def collect(timeout, target=None):
                             worker_status(selected, record) != "running"
                             or process.create_time() != record.created_at
                             or process.cmdline() != proof["argv"]
-                            or _load(_proof_path(selected, identifier)) != proof
+                            or _worker_state(selected, record) != proof
                             or orphan(selected, record, proof) is not True
                         ):
                             result.skipped.append((identifier, "worker changed during cleanup"))

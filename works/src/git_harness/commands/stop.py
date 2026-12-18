@@ -58,7 +58,6 @@ class StopCommand:
             return self.collect(args)
         target = resolve_target(args.target, args.launch_directory, args.environment)
         expected_owner = None
-        expected_enrollment = None
         if args.hook:
             if args.agent_id is None or args.session is None:
                 raise invalid("stop hook requires expected agent and native session IDs")
@@ -76,19 +75,9 @@ class StopCommand:
                 session_id=args.session,
                 hook_payload=payload,
             )
-            if native.enrollment is not None:
-                from ..activation import runtime_owner
-
-                expected_enrollment = native.enrollment
-                expected_owner = runtime_owner(expected_enrollment)
-                if (
-                    native.owner != expected_owner
-                    or expected_owner.agent_id != args.agent_id
-                    or expected_enrollment.owner.key.session_id != args.session
-                ):
-                    raise invalid("stop hook captured binding does not match expected owner")
-            else:
-                expected_owner = replace(native.owner, agent_id=args.agent_id)
+            if native.owner is None:
+                raise invalid("stop hook requires its captured native process")
+            expected_owner = replace(native.owner, agent_id=args.agent_id)
         stopped = stop_workers(
             target,
             args.timeout,
@@ -97,7 +86,6 @@ class StopCommand:
             agent_id=args.agent_id,
             session_id=args.session,
             expected_owner=expected_owner,
-            expected_enrollment=expected_enrollment,
             adapters=HARNESSES,
         )
         if not args.quiet:

@@ -1,18 +1,19 @@
-"""Private owned-helper boundary checks; synthetic parent is not native proof."""
+"""Ordinary plugin helper publication/cleanup and bounded real pipe framing."""
 
 import json
 import os
 import socket
-import sys
-from dataclasses import asdict
+from dataclasses import replace
 from types import SimpleNamespace
 
-import psutil
 import pytest
 
 from git_harness.errors import GitHarnessError
+from git_harness.harnesses import HARNESSES
+from git_harness.harnesses.base import Activity, ProbeResult
 from git_harness.harnesses.opencode import registration as service
-from git_harness.session import read_registration
+from tests.support.fake_harness import FakeHarness
+from tests.unit.test_opencode_witness import native_witness
 
 
 @pytest.fixture
@@ -31,200 +32,149 @@ def pipe_io(monkeypatch, fake_clock):
     )
 
 
-@pytest.fixture(params=["linux", "darwin"])
-def bridge(request, workspace, processes, monkeypatch):
-    child = processes.spawn(
-        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
-    )
-    process = psutil.Process(child.pid)
-    parent = SimpleNamespace(
-        pid=child.pid,
-        create_time=process.create_time,
-        exe=lambda: "/opt/opencode",
-        uids=lambda: SimpleNamespace(real=os.getuid()),
-    )
+@pytest.fixture
+def bridge(workspace, monkeypatch):
+    with native_witness(workspace, monkeypatch) as (native, view):
+        adapter = FakeHarness()
+        adapter.name = "opencode"
+
+        def selected(context, target):
+            metadata = json.loads(native.runtime_context)
+            metadata["session_id"] = context["session_id"]
+            return replace(
+                native, session_id=context["session_id"], runtime_context=json.dumps(metadata)
+            )
+
+        def probe(request):
+            row = service.current(request.session, request.timeout)
+            known = row["state"] == "root" and row["session_id"] == request.session.session_id
+            return ProbeResult(
+                known if row["state"] != "unknown" else None,
+                Activity.IDLE if known else Activity.UNKNOWN,
+                "actual root query",
+            )
+
+        adapter.probe = probe
+        monkeypatch.setitem(HARNESSES, "opencode", adapter)
+        monkeypatch.setattr(service, "_native", selected)
+        context = {
+            "target": str(workspace.work / "agent.json"),
+            "launch_directory": str(workspace.work),
+            "session_id": native.session_id,
+        }
+
+        class Channel:
+            def __init__(self, operation="init", receipt=None, retired_owner=None):
+                self.start = {"operation": operation, "context": dict(context)}
+                if receipt is not None:
+                    self.start["receipt"] = receipt
+                if retired_owner is not None:
+                    self.start["retired_owner"] = retired_owner
+                self.output = []
+
+            def read(self):
+                return self.start
+
+            def write(self, value):
+                self.output.append(value)
+
+        def execute(operation="init", receipt=None, retired_owner=None):
+            channel = Channel(operation, receipt, retired_owner)
+            assert service.run(channel) == 0
+            return channel.output[-1]
+
+        yield SimpleNamespace(**locals())
+
+
+def test_repeat_root_switch_return_and_delayed_callback_keep_exact_original_labels(
+    bridge, monkeypatch
+):
+    state = bridge
+    first = state.execute()["receipt"]
+    repeated = state.execute()["receipt"]
+    assert first == repeated
+    state.view["value"] = "other-root"
+    state.context["session_id"] = "ses_other"
+    second = state.execute()["receipt"]
+    assert second["descriptor"]["agent_id"] != first["descriptor"]["agent_id"]
+    stopped = []
+    monkeypatch.setattr(service, "stop_workers", lambda *args, **kwargs: stopped.append(kwargs))
+    state.context["session_id"] = state.native.session_id
+    with pytest.raises(ValueError, match="older session label"):
+        state.execute("cleanup", first)
+    assert stopped == []
+    state.view["value"] = "current"
+    third = state.execute()["receipt"]
+    assert len({item["descriptor"]["agent_id"] for item in (first, second, third)}) == 3
+    with pytest.raises(ValueError, match="older session label"):
+        state.execute("cleanup", first)
+    assert state.execute("cleanup", third)["removed"] == []
+    assert stopped == []
+
+
+def test_missed_middle_init_can_retire_only_its_captured_old_label(bridge):
+    first = bridge.execute()["receipt"]
+    returned = bridge.execute(retired_owner=first["owner"])["receipt"]
+    assert returned["descriptor"]["agent_id"] != first["descriptor"]["agent_id"]
+    with pytest.raises(GitHarnessError, match="older owner label"):
+        bridge.execute(retired_owner=first["owner"])
+
+
+def test_cleanup_keeps_same_sid_reload_and_unknown_root_workers(bridge, monkeypatch):
+    first = bridge.execute()["receipt"]
     monkeypatch.setattr(
         service,
-        "psutil",
-        SimpleNamespace(
-            Process=lambda pid=None: parent if pid else SimpleNamespace(parent=lambda: parent)
-        ),
+        "stop_workers",
+        lambda *args, **kwargs: pytest.fail("reload stopped current workers"),
     )
-    from git_harness.harnesses.opencode import adapter
-
-    monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform=request.param))
-    monkeypatch.setattr(service, "capture", lambda backend, url: None)
-    context = {
-        "target": str(workspace.work / "agent.json"),
-        "launch_directory": str(workspace.work),
-        "pid": child.pid,
-        "session_id": "A",
-        "token": "token-A",
-        "setup": "setup-A",
-        "endpoint": "/tmp/synthetic-view.sock",
-        "backend_pid": child.pid,
-        "url": "http://127.0.0.1:12345",
-    }
-
-    class NativeState:
-        def __init__(self):
-            self.context = context.copy()
-            self.states = {"token-A": "current"}
-            self.enrolled = {}
-            self.operation = "init"
-            self.captured = None
-            self.output = []
-
-        def read(self):
-            return {
-                "operation": self.operation,
-                "context": self.context.copy(),
-                "enrollment": self.captured,
-            }
-
-        def write(self, value):
-            self.output.append(value)
-
-        def exchange(self, operation, request):
-            if operation == "authorize":
-                return {
-                    "challenge": request.challenge,
-                    "verified": self.states[request.invocation.key.token] == "current",
-                }
-            enrolled = asdict(request.enrollment)
-            token = request.enrollment.owner.key.token
-            if (
-                operation == "enroll"
-                and token not in self.enrolled
-                and self.states[token] == "current"
-            ):
-                self.enrolled[token] = enrolled
-            return {
-                "challenge": request.challenge,
-                "enrollment": enrolled,
-                "state": self.states[token] if self.enrolled.get(token) == enrolled else "unknown",
-            }
-
-    return NativeState(), parent
+    assert bridge.execute("cleanup", first)["removed"] == []
+    bridge.view["value"] = "unknown"
+    with pytest.raises(ValueError, match="current root is unknown"):
+        bridge.execute("cleanup", first)
 
 
-def test_real_core_receipt_repeat_switch_and_delayed_cleanup(bridge):
-    channel, parent = bridge
-    service.run(channel)
-    first = channel.output[-1]["receipt"]
-    assert first["descriptor"]["agent_id"] == first["enrollment"]["owner"]["agent_id"]
-    service.run(channel)
-    assert channel.output[-1]["receipt"] == first and len(channel.enrolled) == 1
-    channel.states["token-A"] = "revoked"
-    channel.states["token-B"] = "current"
-    channel.context.update(token="token-B", session_id="B")
-    service.run(channel)
-    second = channel.output[-1]["receipt"]
-    assert second["descriptor"]["agent_id"] != first["descriptor"]["agent_id"]
-    channel.operation = "cleanup"
-    channel.context.update(token="token-A", session_id="A")
-    channel.captured = first["enrollment"]
-    with pytest.raises(GitHarnessError, match="expected runtime"):
-        service.run(channel)
-    target = service.Target(
-        service.Path(channel.context["target"]), service.Path(channel.context["launch_directory"])
-    )
-    assert read_registration(target) == second["descriptor"]
+def test_original_cleanup_stops_once_without_bulk_history(bridge, monkeypatch):
+    first = bridge.execute()["receipt"]
+    bridge.view["value"] = "other-root"
+    seen = []
 
+    def sync(*args, **kwargs):
+        pytest.fail("native cleanup must not perform bulk history work")
 
-def test_v2_helper_captures_origin_in_opaque_responder_and_repeats_exactly(
-    bridge, monkeypatch, workspace
-):
-    from git_harness.activation import enrollment_from_record
-    from git_harness.harnesses.opencode.witness import reference
+    def stop(target, timeout, **kwargs):
+        seen.append(("stop", kwargs))
+        assert kwargs["expected_owner"] == service.captured_owner(first["owner"])
+        return ["original-worker"]
 
-    channel, parent = bridge
-    selected = {
-        "version": 1,
-        "mode": "managed",
-        "service_file": str(workspace.work / "service.json"),
-        "database": str(workspace.work / "opencode.db"),
-    }
-    calls = []
-    monkeypatch.setattr(
-        service, "capture", lambda backend, url: (calls.append((backend, url)), selected)[1]
-    )
-    service.run(channel)
-    first = channel.output[-1]["receipt"]
-    enrolled = enrollment_from_record(first["enrollment"])
-    value, backend = reference(enrolled)
-    assert value["version"] == 2 and value["origin"] == selected and backend.pid == parent.pid
-    assert "password" not in json.dumps(value)
-    service.run(channel)
-    assert channel.output[-1]["receipt"] == first and len(calls) == 2
-
-
-def test_captured_current_cleanup_and_unknown_refusal(bridge):
-    channel, _ = bridge
-    service.run(channel)
-    channel.operation = "cleanup"
-    channel.captured = channel.output[-1]["receipt"]["enrollment"]
-    service.run(channel)
-    assert channel.output[-1] == {"operation": "result", "removed": []}
-    channel.states["token-A"] = "unknown"
-    with pytest.raises(GitHarnessError):
-        service.run(channel)
-
-
-def test_cleanup_attempts_disabled_by_default_sync_then_stops_even_on_failure(bridge, monkeypatch):
-    channel, _ = bridge
-    service.run(channel)
-    channel.operation = "cleanup"
-    channel.captured = channel.output[-1]["receipt"]["enrollment"]
-    observed = []
-
-    def failed_sync(store, adapters, environment, request):
-        from git_harness.harnesses import HARNESSES
-
-        assert set(HARNESSES) <= set(adapters)
-        assert isinstance(adapters["opencode"], service.RegistrationAdapter)
-        assert all(
-            adapters[name] is value for name, value in HARNESSES.items() if name != "opencode"
-        )
-        observed.append("sync")
-        assert request.enable is False and request.require_owner
-        assert asdict(request.expected_enrollment) == channel.captured
-        assert request.expected_owner == service.runtime_owner(request.expected_enrollment)
-        assert request.expected_source.session_id == "A"
-        raise GitHarnessError("unsupported", "native history is unavailable")
-
-    def stop(target, timeout, **options):
-        from git_harness.harnesses import HARNESSES
-
-        assert set(HARNESSES) <= set(options["adapters"])
-        assert isinstance(options["adapters"]["opencode"], service.RegistrationAdapter)
-        observed.append("stop")
-        assert asdict(options["expected_enrollment"]) == channel.captured
-        return []
-
-    monkeypatch.setattr(service, "synchronize", failed_sync)
+    monkeypatch.setattr("git_harness.history.synchronize", sync)
     monkeypatch.setattr(service, "stop_workers", stop)
-    service.run(channel)
-    assert observed == ["sync", "stop"]
-    assert channel.output[-1] == {"operation": "result", "removed": []}
+    assert bridge.execute("cleanup", first)["removed"] == ["original-worker"]
+    assert [value[0] for value in seen] == ["stop"]
 
 
-def test_helper_parent_context_and_malformed_operation_fail_before_commit(bridge, monkeypatch):
-    channel, parent = bridge
-    channel.context["pid"] += 1
-    with pytest.raises(GitHarnessError, match="native parent"):
-        service.run(channel)
-    channel.context["pid"] = parent.pid
-    channel.context["target"] += "/../agent.json"
-    with pytest.raises(GitHarnessError, match="canonical"):
-        service.run(channel)
-    channel.context["target"] = str(
-        service.Path(channel.context["launch_directory"]) / "agent.json"
-    )
-    channel.operation = "unsupported"
-    monkeypatch.setattr(service, "Pipe", lambda: channel)
-    assert service.main([]) == 1 and channel.output[-1]["operation"] == "error"
-    assert not service.Path(channel.context["target"]).exists()
+def test_changed_root_before_init_never_creates_a_descriptor(bridge):
+    bridge.view["value"] = "unknown"
+    with pytest.raises(ValueError, match="selected root changed"):
+        bridge.execute()
+    assert not service.Path(bridge.context["target"]).exists()
+
+
+def test_error_reply_on_closed_pipe_returns_nonzero_without_retry_or_second_exception(monkeypatch):
+    calls = []
+
+    class Closed:
+        def write(self, value):
+            calls.append(value)
+            raise BrokenPipeError("controlled closed bridge")
+
+    def fail(channel):
+        calls.append("operation")
+        raise GitHarnessError("uncertain_owner", "original failure")
+
+    monkeypatch.setattr(service, "Pipe", Closed)
+    monkeypatch.setattr(service, "run", fail)
+    assert service.main([]) == 1
+    assert calls[0] == "operation" and len(calls) == 2 and calls[1]["operation"] == "error"
 
 
 def test_pipe_frames_deadline_eof_and_regular_file_refusal(tmp_path, monkeypatch, pipe_io):
@@ -238,15 +188,15 @@ def test_pipe_frames_deadline_eof_and_regular_file_refusal(tmp_path, monkeypatch
         assert os.read(reader, 100) == b'{"reply":true}\n'
         for raw in [b"{bad\n", b'{"a":1,"a":2}\n', b"[]\n", b'{"a":NaN}\n']:
             os.write(writer, raw)
-            with pytest.raises(GitHarnessError, match="invalid"):
+            with pytest.raises(ValueError, match="invalid"):
                 pipe.read()
         with monkeypatch.context() as expired:
             expired.setattr(service, "time", SimpleNamespace(monotonic=lambda: pipe.deadline))
-            with pytest.raises(GitHarnessError, match="deadline"):
+            with pytest.raises(ValueError, match="deadline"):
                 pipe.read(0.01)
         monkeypatch.setattr(service, "MAX_FRAME", 32)
         os.write(writer, b"x" * 33)
-        with pytest.raises(GitHarnessError, match="limit"):
+        with pytest.raises(ValueError, match="limit"):
             pipe.read()
     finally:
         for fd in (incoming, writer, reader, outgoing):
@@ -255,7 +205,7 @@ def test_pipe_frames_deadline_eof_and_regular_file_refusal(tmp_path, monkeypatch
     path.write_text("{}")
     fd = os.open(path, os.O_RDONLY)
     try:
-        with pytest.raises(GitHarnessError, match="pipes"):
+        with pytest.raises(ValueError, match="pipes"):
             service.Pipe(fd, fd)
     finally:
         os.close(fd)
@@ -263,7 +213,7 @@ def test_pipe_frames_deadline_eof_and_regular_file_refusal(tmp_path, monkeypatch
     reader, outgoing = os.pipe()
     os.close(writer)
     try:
-        with pytest.raises(GitHarnessError, match="closed"):
+        with pytest.raises(ValueError, match="closed"):
             service.Pipe(incoming, outgoing).read()
     finally:
         for fd in (incoming, reader, outgoing):
@@ -280,80 +230,73 @@ def test_owned_socketpair_uses_same_bounded_frames(pipe_io):
         assert parent.recv(100) == b'{"core":"reply"}\n'
 
 
-@pytest.mark.parametrize("previous_available", [False, None, True])
-def test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter(
-    bridge, workspace, processes, monkeypatch, previous_available
+@pytest.mark.parametrize("change", ["valid", "parent-pid", "cwd", "backend-pid"])
+def test_native_context_binds_actual_owned_python_parent_without_starting_a_client(
+    workspace, processes, change
 ):
-    import git_harness.session as core
-    from git_harness.harnesses import HARNESSES
-    from git_harness.harnesses.base import Activity, ProbeResult
-    from git_harness.processes import ProcessIdentity
-    from tests.support.history_harness import HistoryHarness
+    import sys
 
-    channel, native_parent = bridge
-    target = core.Target(service.Path(channel.context["target"]), workspace.work)
-    previous_adapter = HistoryHarness("previous", workspace.root / "native")
-    monkeypatch.setitem(HARNESSES, previous_adapter.name, previous_adapter)
-    old = processes.spawn(
-        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
-    )
-    identity = ProcessIdentity(old.pid, psutil.Process(old.pid).create_time())
-    core.register(
-        target,
-        core.NativeSession(
-            "previous",
-            "previous-session",
-            workspace.work,
-            owner=core.RuntimeOwner("", identity, "previous-runtime"),
-        ),
-        previous_adapter,
-        1,
-    )
-    old.terminate()
-    old.wait()
-    previous = read_registration(target)
-    before = target.path.read_bytes()
-    parent = psutil.Process()
-    core.atomic_json(
-        target.runtime_directory / "launch.json",
-        {
-            "version": 1,
-            "boot": core.local_boot(),
-            "previous": core._digest(previous),
-            "harness": "opencode",
-            "session_id": channel.context["session_id"],
-            "child": asdict(ProcessIdentity(native_parent.pid, native_parent.create_time())),
-            "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
-        },
-    )
-    calls = []
-
-    def old_probe(request):
-        calls.append(request)
-        assert request.session.harness == "previous"
-        assert request.session.session_id == "previous-session"
-        assert request.registration_path == target.path
-        return ProbeResult(
-            previous_available,
-            Activity.OFFLINE
-            if previous_available is False
-            else Activity.UNKNOWN
-            if previous_available is None
-            else Activity.BUSY,
-            "synthetic previous backend",
-        )
-
-    monkeypatch.setattr(previous_adapter, "probe", old_probe)
-    if previous_available is False:
-        service.run(channel)
-        descriptor = channel.output[-1]["receipt"]["descriptor"]
-        assert descriptor["harness"] == "opencode"
-        assert descriptor["previous"]["session_id"] == "previous-session"
-        assert descriptor["opencode"]["session_id"] == channel.context["session_id"]
+    code = """
+import json,sys
+import psutil
+from dataclasses import asdict
+from git_harness.harnesses.opencode import registration
+registration.origin.capture=lambda *args:None
+context=json.loads(sys.argv[1])
+try:
+    target=registration._target(context)
+    native=registration._native(context,target)
+    print(json.dumps({"owner":asdict(native.owner),"session_id":native.session_id,"cwd":str(native.launch_directory)}))
+except (ValueError,psutil.Error):
+    print(json.dumps({"refused":True}))
+"""
+    parent = f"""
+import json,os,subprocess,sys
+context={{"target":{str(workspace.work / "selected.json")!r},"launch_directory":{str(workspace.work)!r},"pid":os.getpid(),"backend_pid":os.getpid(),"url":"http://127.0.0.1:1","endpoint":"/tmp/unused-test-root.sock","session_id":"ses_parent"}}
+change={change!r}
+if change=="parent-pid":context["pid"]+=1
+if change=="cwd":context["launch_directory"]={str(workspace.root)!r}
+if change=="backend-pid":context["backend_pid"]=999999999
+result=subprocess.run([sys.executable,"-I","-c",{code!r},json.dumps(context)],capture_output=True,text=True,check=True)
+assert not result.stderr,result.stderr
+print(json.dumps({{"parent_pid":os.getpid(),"result":json.loads(result.stdout)}}))
+"""
+    completed = processes.capture([sys.executable, "-I", "-c", parent], timeout=5)
+    assert completed.returncode == 0, completed.stderr
+    response = json.loads(completed.stdout)
+    result = response["result"]
+    if change == "valid":
+        assert result["owner"]["process"]["pid"] == response["parent_pid"]
+        assert result["owner"]["process"]["created_at"] > 0
+        assert result["session_id"] == "ses_parent" and result["cwd"] == str(workspace.work)
     else:
-        with pytest.raises(GitHarnessError) as error:
-            service.run(channel)
-        assert error.value.exit_code == (5 if previous_available is None else 6)
-        assert target.path.read_bytes() == before
-        assert channel.enrolled == {}
-    assert len(calls) >= 1
+        assert result == {"refused": True}
+    assert not (workspace.work / "selected.json").exists()
+
+
+def test_closed_cleanup_reply_preserves_original_stop_once_without_bulk_sync(bridge, monkeypatch):
+    receipt = bridge.execute()["receipt"]
+    bridge.view["value"] = "other-root"
+    calls = []
+    channel = bridge.Channel("cleanup", receipt)
+
+    def write(value):
+        calls.append(value["operation"])
+        raise BrokenPipeError("closed original bridge")
+
+    def sync(*args, **kwargs):
+        pytest.fail("closed cleanup must not perform bulk history work")
+
+    def stop(target, timeout, **kwargs):
+        calls.append("stop")
+        assert kwargs["expected_owner"] == service.captured_owner(receipt["owner"])
+        return ["original-worker"]
+
+    channel.write = write
+    monkeypatch.setattr(service, "Pipe", lambda: channel)
+    monkeypatch.setattr("git_harness.history.synchronize", sync)
+    monkeypatch.setattr(service, "stop_workers", stop)
+    assert service.main([]) == 1
+    assert calls == ["stop", "result", "error"]
+    target = service._target(bridge.context)
+    assert service.read_registration(target) == receipt["descriptor"]

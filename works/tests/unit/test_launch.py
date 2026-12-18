@@ -26,7 +26,7 @@ pytestmark = pytest.mark.unit
 
 
 def test_new_launch_lease_creates_private_target_runtime_without_chmod(workspace):
-    from git_harness.activation import private_runtime
+    from git_harness.runtime import private_runtime
 
     target = Target(workspace.work / "fresh.json", workspace.work)
     previous = os.umask(0o022)
@@ -48,7 +48,12 @@ def context(workspace):
     target = Target(workspace.work / "agent.json", workspace.work)
     adapter = HistoryHarness("alpha", workspace.root / "native")
     adapter.create("A")
-    register(target, NativeSession("alpha", "A", target.launch_directory), adapter, 1)
+    # Restored offline source, not a live native init.
+    atomic_json(
+        target.path,
+        {"agent_id": "fixture-source", "harness": "alpha", "alpha": {"session_id": "A"}},
+    )
+    target.runtime_directory.mkdir(mode=0o700)
     adapter.launch = lambda req: LaunchPlan(
         ("native", "--resume", req.session_id), req.launch_directory, req.environment
     )
@@ -173,7 +178,7 @@ def test_confirmed_local_owner_blocks_even_when_native_probe_claims_offline(cont
 
 
 @pytest.mark.parametrize(
-    "mode", ["empty", "argv-list", "nul", "cwd", "env", "other", "fresh-field"]
+    "mode", ["empty", "argv-list", "nul", "cwd", "env", "other", "fresh-field", "final-field"]
 )
 def test_invalid_native_plan_is_rejected_without_launch(context, mode):
     target, adapters = context
@@ -185,6 +190,7 @@ def test_invalid_native_plan_is_rejected_without_launch(context, mode):
         "env": LaunchPlan(("native",), target.launch_directory, {"key": "\0"}),
         "other": object(),
         "fresh-field": LaunchPlan(("native",), target.launch_directory, {}, fresh_session=1),
+        "final-field": LaunchPlan(("native",), target.launch_directory, {}, finalizes_history=1),
     }
     adapters["alpha"].launch = lambda _: plans[mode]
     with pytest.raises(GitHarnessError) as error:

@@ -21,7 +21,7 @@
       "cases": {
         "discovery": "tests/native/test_codex.py::test_owned_core_composition",
         "configuration": "tests/native/test_codex.py::test_owned_core_composition",
-        "startup": "tests/native/test_codex.py::test_owned_core_composition",
+        "startup": "tests/native/test_codex.py::test_ordinary_shared_daemon_gate",
         "shutdown": "tests/native/test_codex.py::test_owned_core_composition",
         "registration": "tests/native/test_codex.py::test_owned_core_composition",
         "native_delivery": "tests/native/test_codex.py::test_owned_core_composition",

@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from ...diagnostics import warn
+from ...diagnostics import native_fields, warn_native
 from ...errors import GitHarnessError
 from ...history import (
     CompactionContent,
@@ -95,11 +95,7 @@ def native_id(value, prefix="ses"):
 
 
 def _warn_fields(value, known, optional=(), *, operation="read_history"):
-    for field in sorted(set(value) - set(known)):
-        warn(f"warning: OpenCode {operation}: additional native field {field!a:.80}")
-    for field in optional:
-        if field not in value:
-            warn(f"warning: OpenCode {operation}: missing optional native field {field}")
+    native_fields("OpenCode", value, known, optional, operation=operation)
 
 
 def _clock(value):
@@ -118,7 +114,12 @@ def _clock(value):
 def _times(record):
     value = record.get("time")
     if value is None and "time" not in record:
-        warn("warning: OpenCode read_history: missing optional native field time")
+        warn_native(
+            "OpenCode",
+            "read_history",
+            "time",
+            "warning: OpenCode read_history: missing optional native field time",
+        )
         return {}
     if not isinstance(value, dict):
         raise HistoryConflict("OpenCode record has invalid time")
@@ -269,7 +270,12 @@ def decode(
             raise ValueError
         times = _times(info)
         if "updated" not in times:
-            warn("warning: OpenCode read_history: missing optional native field time.updated")
+            warn_native(
+                "OpenCode",
+                "read_history",
+                "time.updated",
+                "warning: OpenCode read_history: missing optional native field time.updated",
+            )
         if "updated" in times and "created" in times and times["updated"] < times["created"]:
             raise ValueError
         if any(info.get(k) is not None for k in ("parentID", "fork", "revert")):

@@ -256,7 +256,9 @@ def test_other_outcome_never_retries_positive_message(positive_message, code, tr
     assert fixture.calls == [("message", "PAYLOAD")]
 
 
-@pytest.mark.parametrize("field", ["descriptor", "owner", "sid", "pid", "enrollment", "endpoint"])
+@pytest.mark.parametrize(
+    "field", ["descriptor", "owner", "sid", "pid", "runtime_context", "endpoint"]
+)
 @pytest.mark.parametrize("accepted", [False, True])
 def test_runtime_change_after_attempt_never_adopts_or_retries(positive_message, field, accepted):
     fixture = positive_message
@@ -266,7 +268,7 @@ def test_runtime_change_after_attempt_never_adopts_or_retries(positive_message, 
             fixture.identity["descriptor"]["changed"] = True
         elif field == "owner":
             fixture.identity["native"] = replace(
-                fixture.native, owner=replace(fixture.native.owner, runtime_id="changed")
+                fixture.native, owner=replace(fixture.native.owner, agent_id="changed")
             )
         elif field == "sid":
             fixture.identity["native"] = replace(fixture.native, session_id="changed")
@@ -274,8 +276,8 @@ def test_runtime_change_after_attempt_never_adopts_or_retries(positive_message, 
             fixture.identity["native"] = replace(
                 fixture.native, owner=replace(fixture.native.owner, process=ProcessIdentity(102, 2))
             )
-        elif field == "enrollment":
-            fixture.identity["native"] = replace(fixture.native, enrollment=object())
+        elif field == "runtime_context":
+            fixture.identity["native"] = replace(fixture.native, runtime_context="another source")
         else:
             fixture.identity["native"] = replace(fixture.native, endpoints={"tmux_pane_id": "%1"})
 
@@ -393,7 +395,7 @@ def test_first_safe_refusal_after_owner_change_never_retries(positive_message):
 
     def change():
         fixture.identity["native"] = replace(
-            fixture.native, owner=replace(fixture.native.owner, runtime_id="changed")
+            fixture.native, owner=replace(fixture.native.owner, agent_id="changed")
         )
 
     fixture.replies.append((3, "tmux", "safe foreground pane is unverified", change))

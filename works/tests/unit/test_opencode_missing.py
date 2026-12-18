@@ -7,7 +7,6 @@ from dataclasses import replace
 
 import pytest
 
-from git_harness.activation import ActivationState, VerifyResult
 from git_harness.defaults import DEFAULTS
 from git_harness.delivery import DeliveryStatus
 from git_harness.errors import GitHarnessError
@@ -131,7 +130,7 @@ def test_typed_absence_after_changed_health_stays_unverified(monkeypatch):
 def test_adapter_attests_only_after_backend_origin_and_deadline_recheck(monkeypatch, change):
     from types import SimpleNamespace
 
-    from git_harness import activation
+    from git_harness import runtime as activation
 
     with server() as (state, client):
         missing_export(state)
@@ -200,6 +199,7 @@ def test_import_context_probe_preserves_actual_activity_after_row_absence(monkey
         )
         monkeypatch.setattr(origin, "connect", lambda *args, **kw: (client, "actual-backend"))
         monkeypatch.setattr(origin, "recheck", lambda *args: None)
+        monkeypatch.setattr(witness, "process_alive", lambda process: process == "actual-backend")
         assert (
             witness.WitnessAdapter()
             .probe(ProbeRequest(native, duration(DEFAULTS.timeout)))
@@ -224,17 +224,13 @@ def test_absent_error_is_size_bounded(monkeypatch):
 def test_absent_row_never_bypasses_busy_or_existing_view_rules(monkeypatch, view, busy):
     with server() as (state, client):
         request = history_request()
-        enrolled = request.session.enrollment
-        value = json.loads(enrolled.responder.identity)
+        value = json.loads(request.session.runtime_context)
         backend = ProcessIdentity(2222, 2.0)
         value["backend"] = {"pid": backend.pid, "created_at": backend.created_at}
-        enrolled = replace(
-            enrolled, responder=replace(enrolled.responder, identity=json.dumps(value))
-        )
-        native = replace(request.session, enrollment=enrolled)
+        native = replace(request.session, runtime_context=json.dumps(value))
         state["overrides"]["GET", "/api/session/" + SID] = (404, absence())
         state["busy"] = busy
-        monkeypatch.setattr(read_context, "enrolled_client", lambda captured: (client, backend))
+        monkeypatch.setattr(read_context, "bound_client", lambda captured: (client, backend))
 
         def alive(process):
             if process == backend:
@@ -244,12 +240,15 @@ def test_absent_row_never_bypasses_busy_or_existing_view_rules(monkeypatch, view
         monkeypatch.setattr(witness, "process_alive", alive)
         monkeypatch.setattr(
             witness,
-            "verify",
-            lambda request: VerifyResult(
-                {"current": ActivationState.CURRENT, "revoked": ActivationState.REVOKED}.get(
-                    view, ActivationState.UNKNOWN
-                )
-            ),
+            "current",
+            lambda *args, **kwargs: {
+                "state": "root"
+                if view == "current"
+                else "ended"
+                if view == "revoked"
+                else "unknown",
+                "session_id": SID,
+            },
         )
         result = witness.WitnessAdapter().probe(ProbeRequest(native, duration(DEFAULTS.timeout)))
         expected = (

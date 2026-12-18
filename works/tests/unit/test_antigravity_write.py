@@ -43,7 +43,7 @@ from git_harness.history import (
     canonical_event_id,
     synchronize,
 )
-from git_harness.session import NativeSession, register
+from git_harness.session import NativeSession, atomic_json, register
 from tests.support.history_harness import HistoryHarness
 
 OLD = "11111111-1111-4111-8111-111111111111"
@@ -176,7 +176,12 @@ def test_core_recovers_recorded_import_and_reuses_without_another_write(destinat
     source = HistoryHarness("source", profile.parent / "synthetic-source")
     source.create("original", request.events)
     target = runtime.selected(request.launch_directory, request.environment)
-    register(target, NativeSession("source", "original", request.launch_directory), source, 2)
+    # Restored offline descriptor supplies history, not native ownership.
+    target.path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_json(
+        target.path,
+        {"agent_id": "fixture-source", "harness": "source", "source": {"session_id": "original"}},
+    )
     store = HistoryStore(target)
     adapters = {"source": source, "antigravity": Adapter()}
     complete, fail = HistoryWriter.complete_import, [True]
@@ -253,7 +258,12 @@ def test_core_unknown_import_result_remains_pending_without_duplicate_write(
     source = HistoryHarness("source", profile.parent / "synthetic-source")
     source.create("original", request.events)
     target = runtime.selected(request.launch_directory, request.environment)
-    register(target, NativeSession("source", "original", request.launch_directory), source, 2)
+    # Restored offline descriptor supplies history, not native ownership.
+    target.path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_json(
+        target.path,
+        {"agent_id": "fixture-source", "harness": "source", "source": {"session_id": "original"}},
+    )
     store = HistoryStore(target)
     adapters = {"source": source, "antigravity": Adapter()}
     original = HistoryWriter.record_import_result

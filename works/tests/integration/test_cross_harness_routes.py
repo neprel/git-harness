@@ -43,7 +43,15 @@ from git_harness.processes import (
     stop_workers,
     worker_is_current,
 )
-from git_harness.session import NativeSession, RuntimeOwner, Target, register
+from git_harness.session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    atomic_json,
+    native_session,
+    read_registration,
+    register,
+)
 from tests.integration.test_worker_lifecycle import arguments as worker_arguments
 from tests.integration.test_worker_lifecycle import spawn as spawn_worker
 from tests.integration.test_worker_lifecycle import spec as worker_spec
@@ -102,9 +110,6 @@ def routes(antigravity_destination, monkeypatch):  # noqa: F811
     for adapter in adapters.values():
         # Synthetic inactivity is explicit, not a claim of runtime enrollment.
         # Keep owning adapter read/write methods and all common history checks.
-        monkeypatch.setattr(
-            adapter, "capabilities", replace(adapter.capabilities, activation_ownership=False)
-        )
         monkeypatch.setattr(
             adapter, "probe", lambda request: ProbeResult(False, Activity.OFFLINE, "modeled ended")
         )
@@ -201,7 +206,7 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
     observed = adapters[source].read_history(ReadHistoryRequest(native, 5))
     assert meaningful(observed.events) == meaningful(values, source)
     native = observed.session
-    register(target, replace(native, history_context=None), adapters[source], 5, adapters=adapters)
+    register_ended_model(target, native, adapters, processes)
     before = store.snapshot()
     source_bytes = native.history_path.read_bytes() if native.history_path else dict(payloads)
     imported = synchronize(
@@ -335,6 +340,71 @@ def test_two_complete_core_codec_cycles_reuse_prefix_without_duplicates(routes, 
     assert len(candidates) == 5 and len(store.snapshot().events) == len(values)
 
 
+@pytest.mark.parametrize("name", ["claude", "pi"])
+def test_ended_import_with_appended_native_turn_checkpoints_once_and_switches(
+    routes, processes, name
+):
+    request, adapters, _, _ = routes
+    seed = HistoryHarness("fixture", request.launch_directory.parent / "seed-grown")
+    seed.create("source", request.events)
+    adapters = {**adapters, "fixture": seed}
+    target = Target(request.launch_directory / "grown.json", request.launch_directory)
+    register_ended_model(
+        target, NativeSession("fixture", "source", request.launch_directory), adapters, processes
+    )
+    store = HistoryStore(target)
+    imported = synchronize(store, adapters, request.environment, SyncRequest(5, harness=name))
+    native = mapped_session(store, name, imported.target_session_id)
+    register_ended_model(target, native, adapters, processes)
+    native = native_session(target, read_registration(target))
+    observed = adapters[name].read_history(ReadHistoryRequest(native, 5))
+    path = observed.session.history_path
+    if path is None:
+        from git_harness.harnesses.pi import read_context
+
+        path = read_context.decode(native)["session_file"]
+    records = [json.loads(line) for line in path.read_bytes().splitlines()]
+    if name == "claude":
+        record = dict(records[-1])
+        record.update(
+            uuid=str(uuid4()),
+            parentUuid=records[-1]["uuid"],
+            type="user",
+            message={"role": "user", "content": "one new native suffix"},
+        )
+    else:
+        record = {
+            "type": "message",
+            "id": "1234abcd",
+            "parentId": records[-1]["id"],
+            "timestamp": "2026-12-18T00:00:00Z",
+            "message": {
+                "role": "user",
+                "content": [{"type": "text", "text": "one new native suffix"}],
+            },
+        }
+    before = store.snapshot()
+    entry = before.sessions[SourceIdentity(name, native.session_id).key]
+    with path.open("ab") as stream:
+        stream.write((json.dumps(record) + "\n").encode())
+    first = synchronize(store, adapters, request.environment, SyncRequest(5))
+    after = store.snapshot()
+    assert first.added_count == 1 and after.events[:-1] == before.events
+    assert after.events[-1].content.text == "one new native suffix"
+    updated = after.sessions[entry.source.key]
+    assert updated.projection == entry.projection
+    assert updated.imported_cursor == entry.imported_cursor
+    assert updated.projection_losses == entry.projection_losses
+    assert updated.source_losses == entry.source_losses
+    repeated = synchronize(store, adapters, request.environment, SyncRequest(5))
+    assert repeated.added_count == 0 and store.snapshot() == after
+    switched = synchronize(store, adapters, request.environment, SyncRequest(5, harness="codex"))
+    assert switched.added_count == 0 and store.snapshot().events == after.events
+    receiving = mapped_session(store, "codex", switched.target_session_id)
+    exported = adapters["codex"].read_history(ReadHistoryRequest(receiving, 5))
+    assert [event.content for event in exported.events] == [event.content for event in after.events]
+
+
 def test_nested_histories_and_foreground_background_cleanup_are_independent(routes, processes):
     request, adapters, _, _ = routes
     states = []
@@ -358,7 +428,16 @@ def test_nested_histories_and_foreground_background_cleanup_are_independent(rout
         )
         seed.create(str(index), (value,))
         owner = RuntimeOwner("", identity, f"nested-instance-{index}")
-        register(target, NativeSession("fixture", str(index), cwd), seed, 5)
+        # Offline source fixture; worker ownership is registered after materialization.
+        target.path.parent.mkdir(parents=True, exist_ok=True)
+        atomic_json(
+            target.path,
+            {
+                "agent_id": f"fixture-{index}",
+                "harness": "fixture",
+                "fixture": {"session_id": str(index)},
+            },
+        )
         store = HistoryStore(target)
         result = synchronize(
             store, {**adapters, "fixture": seed}, environment, SyncRequest(5, harness=name)

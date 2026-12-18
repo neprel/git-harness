@@ -27,7 +27,7 @@ from git_harness.session import (
     register,
     registered_owner,
 )
-from tests.unit.test_claude_channel_history import SID, TEXT, CodecHarness, raw, records
+from tests.unit.test_claude_channel_history import SID, CodecHarness, raw, records
 
 pytestmark = pytest.mark.unit
 PROGRAM = Path(__file__).resolve().parents[1] / "support/worker_program.py"
@@ -121,11 +121,15 @@ def spawn_worker(direct, processes):
     return child
 
 
-def test_direct_end_after_mcp_death_syncs_original_context_and_stops_actual_worker(
+def test_direct_end_after_mcp_death_stops_worker_without_bulk_history(
     direct, processes, monkeypatch, capsys
 ):
     child = spawn_worker(direct, processes)
     before = direct.path.read_bytes()
+    history_before = direct.store.snapshot()
+    monkeypatch.setattr(
+        supervisor, "synchronize", lambda *a, **k: pytest.fail("End must not read bulk history")
+    )
     # Caller-side defaults/JSON fields are not target/profile/owner authority.
     monkeypatch.setenv("GIT_HARNESS_HISTORY", "wrong-caller-history")
     payload = {
@@ -137,10 +141,7 @@ def test_direct_end_after_mcp_death_syncs_original_context_and_stops_actual_work
     assert hooks.handle(json.dumps(payload).encode()) is True
     child.wait()
     assert workers.read_workers(direct.target, "watchers") == []
-    assert [(event.role.value, event.content.text) for event in direct.store.snapshot().events] == [
-        ("user", TEXT),
-        ("assistant", "TASK027_FIXED_CHANNEL_REPLY"),
-    ]
+    assert direct.store.snapshot() == history_before
     assert direct.path.read_bytes() == before and psutil.Process(direct.identity.pid).is_running()
     assert capsys.readouterr().out == ""
     previous = direct.store.snapshot()
@@ -148,7 +149,7 @@ def test_direct_end_after_mcp_death_syncs_original_context_and_stops_actual_work
     assert direct.store.snapshot() == previous
 
 
-def test_direct_end_failed_sync_still_stops_only_captured_worker(direct, processes, monkeypatch):
+def test_direct_end_never_calls_sync_and_stops_only_captured_worker(direct, processes, monkeypatch):
     child = spawn_worker(direct, processes)
     previous = direct.store.snapshot()
 
@@ -156,15 +157,13 @@ def test_direct_end_failed_sync_still_stops_only_captured_worker(direct, process
         raise GitHarnessError("fixture", "synthetic final sync failure")
 
     monkeypatch.setattr(supervisor, "synchronize", fail)
-    assert hooks.handle(json.dumps(direct.payload).encode()) is False
+    assert hooks.handle(json.dumps(direct.payload).encode()) is True
     child.wait()
     assert workers.read_workers(direct.target, "watchers") == []
     assert direct.store.snapshot() == previous
 
 
-@pytest.mark.parametrize(
-    "change", ["sid", "cwd", "birth", "uid", "profile", "optin", "owned", "executable"]
-)
+@pytest.mark.parametrize("change", ["sid", "cwd", "birth", "uid", "profile", "owned", "executable"])
 def test_unpaired_end_cannot_borrow_selected_descriptor_authority(direct, monkeypatch, change):
     payload = direct.payload.copy()
     if change == "sid":
@@ -177,8 +176,6 @@ def test_unpaired_end_cannot_borrow_selected_descriptor_authority(direct, monkey
         direct.parent.uids = lambda: SimpleNamespace(real=os.geteuid() + 1)
     elif change == "profile":
         direct.environment["CLAUDE_CONFIG_DIR"] += "-other"
-    elif change == "optin":
-        direct.parent.cmdline = lambda: ["claude"]
     elif change == "owned":
         direct.environment[launch.REGISTRATION] = str(direct.target.path)
     else:
@@ -199,7 +196,7 @@ def test_unpaired_end_cannot_borrow_selected_descriptor_authority(direct, monkey
     ) == before
 
 
-@pytest.mark.parametrize("change", ["birth", "uid", "environment", "cwd", "argv"])
+@pytest.mark.parametrize("change", ["birth", "uid", "environment", "cwd"])
 def test_parent_change_during_receipt_pairing_never_finalizes(direct, monkeypatch, change):
     read = binding.read_registration
 
@@ -222,6 +219,16 @@ def test_parent_change_during_receipt_pairing_never_finalizes(direct, monkeypatc
         supervisor, "finalize", lambda *args, **kwargs: pytest.fail("changed parent")
     )
     assert hooks.handle(json.dumps(direct.payload).encode()) is None
+
+
+def test_end_without_channels_still_stops_only_its_bound_original_worker(direct, processes):
+    child = spawn_worker(direct, processes)
+    before = direct.store.snapshot(), direct.path.read_bytes()
+    direct.parent.cmdline = lambda: ["claude", "--model", "receiving-model"]
+    assert hooks.handle(json.dumps(direct.payload).encode()) is True
+    child.wait(timeout=3)
+    assert workers.read_workers(direct.target, "watchers") == []
+    assert (direct.store.snapshot(), direct.path.read_bytes()) == before
 
 
 def test_matching_record_is_not_adopted_when_original_source_or_context_differs(
@@ -249,7 +256,8 @@ def test_direct_hook_reserves_stop_budget_without_changing_owned_defaults(direct
     options = calls[0][1]
     assert receipt == supervisor.Receipt(direct.target, SID, direct.owner)
     assert environment == direct.environment and environment is not direct.environment
-    assert 0 < options["timeout"] == options["stop_timeout"] < 1
+    assert "timeout" not in options and options["checkpoint"] is False
+    assert 0 < options["stop_timeout"] <= 2
 
 
 @pytest.mark.parametrize("sid", [SID, "27000000-0000-4000-8000-000000000002"])
@@ -334,3 +342,21 @@ def test_owned_finalizer_keeps_existing_default_budgets(direct, monkeypatch):
         direct.environment,
     )
     assert calls == [("sync", 15.0), ("stop", 5.0)]
+
+
+@pytest.mark.parametrize("change", ["missing", "empty", "malformed"])
+def test_missing_or_malformed_source_locator_never_grants_end_authority(direct, processes, change):
+    child = spawn_worker(direct, processes)
+    path = direct.target.runtime_directory / "owners.json"
+    data = json.loads(path.read_bytes())
+    if change == "missing":
+        data.pop("bindings")
+    elif change == "empty":
+        data["bindings"] = []
+    else:
+        data["bindings"] = [{"harness": "claude"}]
+    path.write_text(json.dumps(data))
+    before = direct.target.path.read_bytes(), path.read_bytes()
+    assert hooks.handle(json.dumps(direct.payload).encode()) is None
+    assert child.poll() is None
+    assert (direct.target.path.read_bytes(), path.read_bytes()) == before

@@ -495,3 +495,92 @@ def test_successful_import_helper_exit_oracle_is_scoped_to_completed_write(
         assert "native_import_config_no_provider_HTTP" not in report
     assert processes.Popen is original
     assert len(report["native_import_config_children"]) == (2 if mode == "extra-child" else 1)
+
+
+@pytest.mark.parametrize("change", [None, "sender", "text", "sid", "missing-target"])
+def test_ordinary_queue_classifier_requires_exact_unicode_from_and_selected_main(change):
+    body = main_body()
+    sid = body["client_metadata"]["thread_id"]
+    root = {"sid": sid, "target": "/tmp/private-fixture/selected/agent.json"}
+    text = protocol.user_text("TASK068_ORDINARY", root["target"])
+    if change == "sender":
+        text = text.replace("/tmp/private-fixture/selected/agent.json", "/tmp/other.json")
+    elif change == "text":
+        text += " changed"
+    elif change == "sid":
+        root["sid"] = "01900000-0000-7000-8000-000000000002"
+    elif change == "missing-target":
+        root.pop("target")
+    body["input"][0]["content"][0]["text"] = text
+    if change:
+        with pytest.raises(ValueError):
+            protocol.recognize(body, root)
+    else:
+        value = protocol.recognize(body, root)
+        assert value["kind"] == "main" and value["marker"] == "TASK068_ORDINARY"
+        assert value["last_user_text"] == text and "世界" in text and "\\n" in text
+
+
+@pytest.mark.parametrize(
+    "change",
+    [None, "missing-Working", "early-response", "unknown", "cleanup", "detached", "unknown-exit"],
+)
+def test_ordinary_public_observation_cannot_turn_unknown_or_failed_order_into_pass(change):
+    import runpy
+
+    source = Path(capsule.__file__).with_name("exporter.py")
+    function = runpy.run_path(str(source))["ordinary_gate_observation"]
+    events = []
+    for marker in ("TASK011_CORE_IDLE", "TASK011_CORE_BUSY", "TASK068_ORDINARY"):
+        events.extend(
+            [
+                dict(
+                    event="Working_while_response_pending",
+                    marker=marker,
+                    provider_pending_ns=1,
+                    monotonic_ns=2,
+                    screen_sha256="a" * 64,
+                ),
+                dict(event="mock_response_release", marker=marker, monotonic_ns=3),
+                dict(
+                    event="first_mock_response_write",
+                    marker=marker,
+                    monotonic_ns=5,
+                    write_returned_monotonic_ns=4,
+                ),
+                dict(event="receiving_turn_completed", marker=marker, monotonic_ns=6),
+            ]
+        )
+    controller = dict(
+        ordinary_shared_daemon_gate=True,
+        forced_cleanup=[],
+        remaining_known_native=[],
+        views=[
+            dict(
+                exit=0,
+                after_TUI_exit=dict(
+                    tui_exited=True, backend_alive=True, loaded=False, activity="notLoaded"
+                ),
+            )
+            for _ in range(2)
+        ],
+        fixture_daemon_cleanup=dict(signal="SIGTERM"),
+        ordering=events,
+    )
+    if change == "missing-Working":
+        events.pop(0)
+    elif change == "early-response":
+        events[2]["write_returned_monotonic_ns"] = 1
+    elif change == "unknown":
+        events[0]["monotonic_ns"] = None
+    elif change == "cleanup":
+        controller["forced_cleanup"] = [dict(pid=1)]
+    elif change in {"detached", "unknown-exit"}:
+        controller["views"][0]["after_TUI_exit"]["loaded"] = True if change == "detached" else None
+    if change:
+        with pytest.raises(AssertionError):
+            function(controller)
+    else:
+        value = function(controller)
+        assert value["gate"] and value["timing_threshold"] is None
+        assert len(value["progress"]) == 3 and len(json.dumps(value).encode()) <= 2048

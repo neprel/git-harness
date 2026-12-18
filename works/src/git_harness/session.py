@@ -34,7 +34,6 @@ from .processes import ProcessIdentity
 from .validation import endpoint_url, nonempty
 
 if TYPE_CHECKING:
-    from .activation import ActivationInvocation, Enrollment
     from .harnesses.base import Harness
 
 
@@ -42,7 +41,7 @@ if TYPE_CHECKING:
 class RuntimeOwner:
     agent_id: str
     process: ProcessIdentity
-    runtime_id: str
+    runtime_id: str = field(default="", compare=False, repr=False)
 
 
 @dataclass(frozen=True)
@@ -53,15 +52,13 @@ class NativeSession:
     endpoints: Mapping[str, str] = field(default_factory=dict)
     history_path: Path | None = None
     owner: RuntimeOwner | None = None
-    invocation: ActivationInvocation | None = None
-    enrollment: Enrollment | None = None
     history_context: str | None = field(default=None, repr=False)
+    runtime_context: str | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True)
 class RegistrationReceipt:
     descriptor: dict
-    enrollment: Enrollment | None
 
 
 @dataclass(frozen=True)
@@ -177,105 +174,71 @@ def validate_registration(data: dict) -> dict:
     return data
 
 
-_UNREAD = object()
+def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None) -> NativeSession:
+    from . import local_state
 
-
-def native_session(
-    target: Target, data: dict, owner: RuntimeOwner | None = None, *, enrollment=_UNREAD
-) -> NativeSession:
-    if enrollment is _UNREAD:
-        from .activation import binding
-
-        enrollment = binding(target, data)
     record = data[data["harness"]]
     endpoints = {key: value for key, value in record.items() if key != "session_id"}
     endpoints.update({f"tmux_{k}": v for k, v in data.get("tmux", {}).items()})
-    proof = _proofs(target).get(_digest(data))
-    context = _native_contexts(target, data, proof).get(data["harness"])
-    if context is not None:
-        if read_registration(target) != data:
-            raise invalid("captured native context is not the selected descriptor")
-        verified_owner = owner_from_entry(data, proof)[0]
-        if owner is not None and owner != verified_owner:
-            raise invalid("captured native context differs from selected owner")
-        owner = verified_owner
-        if (
-            enrollment is not None
-            and context["launch_directory"] != enrollment.owner.key.launch_directory
+    entry = _proofs(target).get(_digest(data))
+    captured = owner_from_entry(data, entry)[0]
+    if owner is not None and captured != owner:
+        raise invalid("selected local session differs from captured owner")
+    matches = [
+        value
+        for value in local_state.bindings(target, local_state.load(target))
+        if (value["harness"], value["session_id"]) == (data["harness"], record["session_id"])
+    ]
+    owned = [
+        value for value in matches if value.get("owner", {}).get("agent_id") == data["agent_id"]
+    ]
+    if owned:
+        matches = owned
+        if entry is not None and any(
+            local_state.owner(value["owner"]) != local_state.owner(entry["owner"])
+            or value["boot"] != entry["boot"]
+            for value in owned
         ):
-            raise invalid("captured native directory differs from selected enrollment")
+            raise invalid("selected native source differs from its local process record")
+    contexts = {
+        (value["launch_directory"], value.get("history_context"), value.get("runtime_context"))
+        for value in matches
+    }
+    if len(contexts) > 1:
+        raise invalid("saved native source has ambiguous local bindings")
+    context = next(iter(contexts)) if contexts else None
     return NativeSession(
         data["harness"],
         record["session_id"],
-        Path(enrollment.owner.key.launch_directory)
-        if enrollment is not None
-        else Path(context["launch_directory"])
+        Path(context[0])
         if context
+        else Path(entry["launch_directory"])
+        if entry and "launch_directory" in entry
         else target.launch_directory,
         endpoints,
-        owner=owner,
-        enrollment=enrollment,
-        history_context=context["history_context"] if context else None,
+        owner=captured,
+        history_context=context[1] if context else None,
+        runtime_context=context[2] if context else None,
     )
 
 
 def retained_native_sessions(
     target: Target, harness: str | None = None, session_id: str | None = None
 ) -> tuple[NativeSession, ...]:
-    """Former-source routing only; never recover selected/current authority."""
-    from .activation import known_enrollments
+    """Former-source locators never establish the current selected owner."""
+    from . import local_state
 
-    enrolled = tuple(
-        NativeSession(
-            value.owner.key.harness,
-            value.owner.key.session_id,
-            Path(value.owner.key.launch_directory),
-            enrollment=value,
-        )
-        for value in known_enrollments(target)
-        if (harness is None or value.owner.key.harness == harness)
-        and (session_id is None or value.owner.key.session_id == session_id)
-    )
-    data = read_registration(target) if target.path.exists() else None
-    if data is None:
-        return enrolled
-    contexts = _native_contexts(target, data, _proofs(target).get(_digest(data)))
-    result = list(enrolled)
-    for name, context in contexts.items():
-        saved = context["descriptor"]
-        sid = saved[name]["session_id"]
-        if (harness is not None and name != harness) or (
-            session_id is not None and sid != session_id
+    result = []
+    for value in local_state.bindings(target, local_state.load(target)):
+        if (harness is not None and value["harness"] != harness) or (
+            session_id is not None and value["session_id"] != session_id
         ):
             continue
-        matches = [n for n in enrolled if (n.harness, n.session_id) == (name, sid)]
-        if matches:
-            attached = False
-            for native in matches:
-                from .activation import runtime_owner
-
-                if runtime_owner(native.enrollment) == _context_owner(saved, context["owner"]):
-                    if context["boot"] != native.enrollment.owner.key.boot:
-                        raise invalid("captured native boot differs from retained enrollment")
-                    if str(native.launch_directory) != context["launch_directory"]:
-                        raise invalid("captured native directory differs from retained enrollment")
-                    result[result.index(native)] = dataclass_replace(
-                        native, history_context=context["history_context"]
-                    )
-                    attached = True
-            if not attached:
-                raise invalid("captured native context differs from retained enrollment")
-            continue
-        result.append(
-            NativeSession(
-                name,
-                sid,
-                Path(context["launch_directory"]),
-                {k: v for k, v in saved[name].items() if k != "session_id"},
-                owner=owner_from_entry(saved, context)[0],
-                history_context=context["history_context"],
-            )
-        )
+        native = local_state.native(target, value)
+        if value.get("boot") != local_boot():
+            native = dataclass_replace(native, owner=None)
+        if native not in result:
+            result.append(native)
     return tuple(result)
 
 
@@ -298,8 +261,60 @@ def _context_owner(data, record):
 
 def _native_contexts(target, data, proof):
     """Read locators anchored only in this exact selected descriptor proof."""
-    if proof is None or "native_contexts" not in proof:
+    if proof is None:
         return {}
+    if "native_contexts" not in proof:
+        from . import local_state
+
+        result = {}
+        saved_bindings = (
+            proof["bindings"]
+            if "bindings" in proof
+            else local_state.bindings(target, local_state.load(target))
+        )
+        for name, slot in data.items():
+            if not isinstance(slot, dict) or name == "tmux":
+                continue
+            matches = [
+                item
+                for item in saved_bindings
+                if item["harness"] == name
+                and item["session_id"] == slot["session_id"]
+                and item.get("history_context") is not None
+            ]
+            if name == data["harness"]:
+                matches = [
+                    item
+                    for item in matches
+                    if item.get("owner", {}).get("agent_id") == data["agent_id"]
+                ]
+                if any(
+                    local_state.owner(item["owner"]) != local_state.owner(proof["owner"])
+                    or item["boot"] != proof["boot"]
+                    for item in matches
+                ):
+                    raise invalid("selected native source differs from its local process record")
+            if not matches:
+                continue
+            locators = {(item["launch_directory"], item["history_context"]) for item in matches}
+            if len(locators) != 1:
+                raise invalid("native source has ambiguous local origins")
+            item = matches[-1]
+            owner = local_state.owner(item["owner"])
+            descriptor = (
+                data
+                if name == data["harness"]
+                else {"agent_id": owner.agent_id, "harness": name, name: slot}
+            )
+            result[name] = {
+                "target": str(target.path),
+                "descriptor": descriptor,
+                "boot": item["boot"],
+                "owner": item["owner"],
+                "launch_directory": item["launch_directory"],
+                "history_context": item["history_context"],
+            }
+        return result
     try:
         _context_owner(data, proof["owner"])
         if not valid_boot_proof(proof["boot"]):
@@ -341,36 +356,6 @@ def _native_contexts(target, data, proof):
         return contexts
     except (KeyError, TypeError, ValueError, OSError, RuntimeError, GitHarnessError) as error:
         raise invalid("captured native context binding is unverified") from error
-
-
-def _capture_native_contexts(target, previous, entry, data, session, proof):
-    """Carry committed saved sources and capture existing fields before publication."""
-    contexts = {
-        name: context
-        for name, context in (_native_contexts(target, previous, entry) if previous else {}).items()
-        if name in data and context["descriptor"][name]["session_id"] == data[name]["session_id"]
-    }
-    if not (previous == data and entry is not None and entry.get("owner") == proof.get("owner")):
-        contexts.pop(session.harness, None)
-    if session.history_context is not None:
-        contexts[session.harness] = {
-            "target": str(target.path.resolve()),
-            "descriptor": data,
-            "boot": proof["boot"],
-            "owner": proof["owner"],
-            "launch_directory": str(session.launch_directory.resolve()),
-            "history_context": session.history_context,
-        }
-    if contexts:
-        proof = {**proof, "native_contexts": contexts}
-        _native_contexts(target, data, proof)
-        if "activation" in proof and session.harness in contexts:
-            from .activation import entry_enrollment
-
-            enrolled = entry_enrollment(target, data, proof)
-            if contexts[session.harness]["launch_directory"] != enrolled.owner.key.launch_directory:
-                raise invalid("captured native directory differs from enrollment")
-    return proof
 
 
 def local_boot() -> str:
@@ -434,32 +419,27 @@ def _digest(data: dict) -> str:
 
 
 def _proofs(target: Target) -> dict:
-    path = target.runtime_directory / "owners.json"
-    if not path.exists():
-        return {}
-    from .activation import _private_read, known_enrollments, uncertain
+    from . import local_state
 
-    try:
-        raw = _private_read(path, private=None)
-        if "version" in raw or "entries" in raw:
-            if (
-                set(raw) != {"version", "entries", "enrollments"}
-                or type(raw["version"]) is not int
-                or raw["version"] != 1
-                or not isinstance(raw["entries"], dict)
-                or any(
-                    not isinstance(key, str)
-                    or re.fullmatch(r"[0-9a-f]{64}", key) is None
-                    or not isinstance(value, dict)
-                    for key, value in raw["entries"].items()
-                )
-            ):
-                raise ValueError
-            known_enrollments(target)
-            return raw["entries"]
-        return raw
-    except (OSError, ValueError, TypeError) as error:
-        raise uncertain("local ownership file schema is unverified") from error
+    value = local_state.load(target)
+    if value is None:
+        return {}
+    if value.get("version") == 2:
+        # Existing internal callers use descriptor keys; the stored pair itself
+        # contains ordinary descriptors, not a hash/enrollment admission ledger.
+        return {
+            _digest(record["descriptor"]): {
+                **record["entry"],
+                "bindings": local_state.bindings(target, value),
+            }
+            for record in reversed(local_state.pairs(value))
+        }
+    entries = value.get("entries", value)
+    if not isinstance(entries, dict) or any(
+        not isinstance(entry, dict) for entry in entries.values()
+    ):
+        raise local_state.unknown()
+    return entries
 
 
 def registered_owner(target: Target, data: dict) -> tuple[RuntimeOwner | None, bool | None]:
@@ -499,14 +479,14 @@ def owner_from_entry(data, proof):
         )
         if (
             owner.agent_id != data["agent_id"]
-            or not owner.runtime_id
+            or not isinstance(owner.runtime_id, str)
             or type(owner.process.pid) is not int
             or owner.process.pid <= 0
             or not math.isfinite(owner.process.created_at)
         ):
             raise ValueError
         return owner, process_alive(owner.process)
-    except (KeyError, TypeError, ValueError) as exc:
+    except (KeyError, TypeError, ValueError, OverflowError) as exc:
         raise invalid("invalid local runtime ownership proof") from exc
 
 
@@ -605,116 +585,94 @@ def process_descends(identity: ProcessIdentity, ancestor: ProcessIdentity) -> bo
         return False
 
 
-def _launch_handoff(
-    target: Target, previous: dict | None, session: NativeSession, *, expected=None
-) -> bool:
-    """Local launch evidence gates a fresh old-adapter probe, never replaces it."""
-    path = target.runtime_directory / "launch.json"
-    if session.owner is None or not path.is_file() or path.is_symlink():
+def _launch_handoff(target, previous, session, *, expected=None) -> bool:
+    """Associate actual native ancestry with the ordinary captured launch actor."""
+    from . import local_state
+
+    value = local_state.launch_record(target)
+    if value is None:
+        try:
+            value = _read_json(target.runtime_directory / "launch.json")
+        except (OSError, GitHarnessError):
+            return False
+    if session.owner is None:
         return False
     try:
-        value = _read_json(path)
         if (
             (expected is not None and value != expected)
-            or type(value["version"]) is not int
-            or value["version"] != 1
-            or not valid_boot_proof(value["boot"])
             or value["boot"] != local_boot()
-            or value["previous"] != (_digest(previous) if previous is not None else None)
+            or value.get("previous")
+            not in (previous, _digest(previous) if previous is not None else None)
             or value["harness"] != session.harness
-            or value["session_id"] not in (None, session.session_id)
+            or value.get("session_id") not in (None, session.session_id)
         ):
             return False
-        parent, child = (ProcessIdentity(**value[key]) for key in ("parent", "child"))
-        for identity in (parent, child):
-            if (
-                type(identity.pid) is not int
-                or identity.pid <= 0
-                or type(identity.created_at) not in {int, float}
-                or not math.isfinite(identity.created_at)
-                or identity.created_at <= 0
-                or process_alive(identity) is not True
-            ):
+        parent = local_state.identity(value["parent"])
+        actor = local_state.identity(value.get("helper") or value.get("child"))
+        if (
+            process_alive(parent) is not True
+            or process_alive(actor) is not True
+            or session.owner.process == parent
+        ):
+            return False
+        if actor != parent:
+            actual = psutil.Process(actor.pid).parent()
+            if actual is None or ProcessIdentity(actual.pid, actual.create_time()) != parent:
                 return False
-        if parent == child or session.owner.process == parent:
-            return False
-        # The recorded direct child must still belong to the recorded launcher.
-        process = psutil.Process(child.pid).parent()
-        if process is None or (process.pid, process.create_time()) != (
-            parent.pid,
-            parent.created_at,
-        ):
-            return False
-        return process_descends(session.owner.process, child)
+        return process_descends(session.owner.process, actor)
     except (KeyError, ValueError, TypeError, OSError, psutil.Error, GitHarnessError):
         return False
 
 
 def _capture_launch_intent(target, previous, native):
-    from .activation import _private_read
+    from . import local_state
 
+    value = local_state.launch_record(target)
+    if value is not None:
+        return value if _launch_handoff(target, previous, native, expected=value) else None
+    path = target.runtime_directory / "launch.json"
     try:
-        value = _private_read(target.runtime_directory / "launch.json")
-        if set(value) != {
-            "version",
-            "boot",
-            "parent",
-            "child",
-            "previous",
-            "harness",
-            "session_id",
-        }:
-            return None
+        value = _read_json(path)
         return value if _launch_handoff(target, previous, native, expected=value) else None
     except (OSError, ValueError, TypeError, GitHarnessError):
         return None
 
 
 def _remove_launch_intent(target, expected) -> bool:
-    """Caller holds target lock. Never unlink another or unverified spawn record."""
-    from .activation import _private_read
-    from .history import _fsync_directory
+    """Caller holds the target lock; never clear another helper/launch actor."""
+    from . import local_state
 
-    path = target.runtime_directory / "launch.json"
-    try:
-        if _private_read(path) != expected:
+    current = local_state.launch_record(target)
+    if current is not None:
+        if current["parent"] != expected["parent"] or current.get("child") != expected.get("child"):
             return False
-    except FileNotFoundError:
-        return False
-    path.unlink()
-    _fsync_directory(path.parent)
+        local_state.write_launch(target, None)
+        return True
     return True
 
 
-def _complete_launch_intent(target, previous, native, data, captured, enrollment=None) -> bool:
-    """Retire an exact successful spawn synchronously with its published proof."""
-    from .activation import binding, runtime_owner
+def _complete_launch_intent(target, previous, native, data, captured) -> bool:
+    # Publication itself captures the first original receipt. No challenge,
+    # acknowledgement or descriptor-hash admission is involved.
+    from . import local_state
 
-    if captured is None or data == previous or native.owner is None:
-        return False
-    try:
+    current = local_state.launch_record(target)
+    if current is None and captured is not None:
+        path = target.runtime_directory / "launch.json"
         if (
-            read_registration(target) != data
-            or data["harness"] != native.harness
-            or data[native.harness]["session_id"] != native.session_id
-            or not _launch_handoff(target, previous, native, expected=captured)
+            path.exists()
+            and _read_json(path) == captured
+            and read_registration(target) == data
+            and _launch_handoff(target, previous, native, expected=captured)
         ):
-            return False
-        owner, alive = registered_owner(target, data)
-        if alive is not True or owner is None or owner.process != native.owner.process:
-            return False
-        bound = binding(target, data)
-        if enrollment is not None and bound != enrollment:
-            return False
-        expected_owner = (
-            runtime_owner(bound)
-            if bound is not None
-            else RuntimeOwner(data["agent_id"], native.owner.process, native.owner.runtime_id)
-        )
-        return owner == expected_owner and _remove_launch_intent(target, captured)
-    except (OSError, ValueError, TypeError, KeyError, GitHarnessError):
-        # Registration is already published; failed acknowledgment remains unresolved.
-        return False
+            path.unlink()
+            return True
+    receipt = current.get("receipt") if current is not None else None
+    return bool(
+        receipt is not None
+        and receipt["harness"] == native.harness
+        and receipt["session_id"] == native.session_id
+    )
 
 
 def register(
@@ -725,116 +683,148 @@ def register(
     *,
     adapters: Mapping[str, Harness] | None = None,
     return_receipt: bool = False,
+    retired_owner: RuntimeOwner | None = None,
+    descriptor_only: bool = False,
 ) -> dict | RegistrationReceipt:
-    """Publish a descriptor only with verified current or explicit native identity."""
-    nonempty(session.session_id)
-    nonempty(session.harness)
-    from .activation import (
-        Budget,
-        binding,
-        intent_path,
-        predecessor_enrollment,
-        private_runtime,
-        register_locked,
-        supported,
-    )
+    """Publish one coherent process/session pair under the target mutation lock."""
+    from . import local_state
+    from .harnesses.base import ProbeRequest, ProbeResult
+    from .processes import stop_workers
+    from .runtime import Budget
 
     budget = Budget(timeout)
-    if (
-        supported(adapter)
-        or session.invocation is not None
-        or intent_path(target).exists()
-        or intent_path(target).is_symlink()
+
+    nonempty(session.session_id)
+    nonempty(session.harness)
+    if (session.owner is None and (not descriptor_only or retired_owner is not None)) or (
+        session.owner is not None and process_alive(session.owner.process) is not True
     ):
-        private_runtime(target)
-    with mutation_lock(target, timeout):
+        raise local_state.unknown("new native process cannot be verified")
+    with mutation_lock(target, budget.remaining()):
         previous = read_registration(target) if target.path.exists() else None
-        if previous is not None:
-            predecessor_adapter = (adapters or {}).get(previous["harness"])
-            if predecessor_adapter is None and previous["harness"] == adapter.name:
-                predecessor_adapter = adapter
-            if supported(predecessor_adapter):
-                predecessor_enrollment(
-                    target,
-                    previous,
-                    _proofs(target).get(_digest(previous)),
-                    require_verified_legacy=True,
-                    session=session,
+        pending_label = None
+        state = local_state.load(target)
+        if state is not None and state.get("version") == 2 and state.get("current") is not None:
+            candidate = state["current"]
+            if candidate["descriptor"] != previous:
+                proposed = local_state.owner(candidate["entry"]["owner"])
+                pending_alive = (
+                    process_alive(proposed.process)
+                    if candidate["entry"]["boot"] == local_boot()
+                    else False
                 )
-        launch_intent = _capture_launch_intent(target, previous, session)
+                if pending_alive is not False:
+                    selected = candidate["descriptor"]
+                    if (
+                        pending_alive is not True
+                        or session.owner is None
+                        or proposed.process != session.owner.process
+                        or selected["harness"] != session.harness
+                        or selected[session.harness]["session_id"] != session.session_id
+                    ):
+                        raise local_state.unknown(
+                            "unfinished publication may belong to a live session"
+                        )
+                    observed = adapter.probe(
+                        ProbeRequest(session, budget.remaining(), registration_path=target.path)
+                    )
+                    if not isinstance(observed, ProbeResult) or observed.available is not True:
+                        raise local_state.unknown("unfinished native selection is unknown")
+                    pending_label = proposed.agent_id
+        old_entry = _proofs(target).get(_digest(previous)) if previous else None
+        old_owner, alive = registered_owner(target, previous) if previous else (None, False)
         if (
-            supported(adapter)
-            or session.invocation is not None
-            or intent_path(target).exists()
-            or intent_path(target).is_symlink()
-            or (
-                previous is not None
-                and binding(target, previous) is not None
-                and registered_owner(target, previous)[1] is not False
+            retired_owner is not None
+            and previous is not None
+            and (
+                previous["harness"] != session.harness
+                or previous[session.harness]["session_id"] != session.session_id
             )
         ):
-            data, enrollment = register_locked(target, session, adapter, budget, adapters=adapters)
-            _complete_launch_intent(target, previous, session, data, launch_intent, enrollment)
-            return RegistrationReceipt(data, enrollment) if return_receipt else data
-        data, previous = _prepare_registration(target, session, adapter, timeout, adapters=adapters)
-        from .activation import known_enrollments
-
-        ledger = known_enrollments(target)
-        if ledger and (previous is None or data["agent_id"] != previous["agent_id"]):
-            used_labels = {value.owner.agent_id for value in ledger}
-            if previous is not None:
-                used_labels.add(previous["agent_id"])
-            for _ in range(100):
-                if data["agent_id"] not in used_labels:
-                    break
-                data["agent_id"] = _new_id(data["agent_id"])
-            else:
-                raise GitHarnessError("id_collision", "could not generate a fresh owner label")
-        # Commit proof first, retaining the previous digest until descriptor replace.
-        # A failed replace therefore leaves both previous descriptor and proof valid.
-        proofs = {}
-        if previous:
-            old_proof = _proofs(target).get(_digest(previous))
-            if old_proof:
-                proofs[_digest(previous)] = old_proof
-        if session.owner:
-            proof = asdict(session.owner)
-            proof["agent_id"] = data["agent_id"]
-            proofs[_digest(data)] = _capture_native_contexts(
-                target,
-                previous,
-                _proofs(target).get(_digest(previous)) if previous else None,
-                data,
-                session,
-                {"boot": local_boot(), "owner": proof},
+            # A fresh different SID follows the ordinary native transition path.
+            # Only a same-SID return needs the captured pre-transition label.
+            retired_owner = None
+        if retired_owner is not None and (
+            old_owner != retired_owner or retired_owner.process != session.owner.process
+        ):
+            raise local_state.unknown("observed transition belongs to an older owner label")
+        transition = False
+        if (
+            old_owner is not None
+            and session.owner is not None
+            and alive is True
+            and old_owner.process == session.owner.process
+            and previous["harness"] == session.harness
+            and (
+                previous[session.harness]["session_id"] != session.session_id
+                or retired_owner is not None
             )
-        elif session.history_context is not None:
-            raise invalid("captured native context requires a verified registration owner")
-        if ledger:
-            # This legacy path has no new activation authority, but must not forget old writers.
-            retained = _proofs(target)
-            retained.update(proofs)
-            proofs = {
-                "version": 1,
-                "entries": retained,
-                "enrollments": [asdict(value) for value in ledger],
-            }
-            from .activation import _write
-
-            _write(target.runtime_directory / "owners.json", proofs)
-        else:
-            from .activation import MAX_FILE
-
+        ):
+            # Native adapters must independently observe the selected root/SID;
+            # a manual alternate SID or a saved transcript is not a transition.
+            observed = adapter.probe(
+                ProbeRequest(session, budget.remaining(), registration_path=target.path)
+            )
+            transition = isinstance(observed, ProbeResult) and observed.available is True
             if (
-                any("native_contexts" in entry for entry in proofs.values())
-                and len(_bytes(proofs)) > MAX_FILE
+                read_registration(target) != previous
+                or process_alive(session.owner.process) is not True
             ):
-                raise invalid("captured native contexts exceed ownership capacity")
-            atomic_json(target.runtime_directory / "owners.json", proofs)
+                raise local_state.unknown("native session changed during registration")
+        captured_launch = _capture_launch_intent(target, previous, session)
+        if retired_owner is not None:
+            if not transition:
+                raise local_state.unknown("native root transition is not verified")
+            pending_label = pending_label or _new_id(retired_owner.agent_id)
+        data, _ = _prepare_registration(
+            target,
+            session,
+            adapter,
+            budget.remaining(),
+            adapters=adapters,
+            revoked_replacement=transition,
+            agent_id=pending_label,
+        )
+        if previous and data["agent_id"] != previous["agent_id"] and old_owner is not None:
+            stop_workers(
+                target,
+                budget.remaining(),
+                expected_owner=old_owner,
+                agent_id=old_owner.agent_id,
+                session_id=previous[previous["harness"]]["session_id"],
+                adapters=adapters,
+                _locked=True,
+            )
+        if transition or pending_label is not None:
+            observed = adapter.probe(
+                ProbeRequest(session, budget.remaining(), registration_path=target.path)
+            )
+            if (
+                not isinstance(observed, ProbeResult)
+                or observed.available is not True
+                or (read_registration(target) if target.path.exists() else None) != previous
+                or process_alive(session.owner.process) is not True
+            ):
+                raise local_state.unknown("native selection changed before publication")
+        entry = (
+            {
+                "boot": local_boot(),
+                "owner": asdict(dataclass_replace(session.owner, agent_id=data["agent_id"])),
+                "launch_directory": str(session.launch_directory.resolve()),
+            }
+            if session.owner is not None
+            else None
+        )
+        state = local_state.publication(target, data, entry, previous, old_entry, session)
+        # A failed descriptor replace leaves the prior pair readable. If it
+        # succeeds, the candidate pair is already durable and needs no receipt.
+        budget.remaining()
+        atomic_json(target.runtime_directory / "owners.json", state)
         target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         atomic_json(target.path, data)
-        _complete_launch_intent(target, previous, session, data, launch_intent)
-        return RegistrationReceipt(data, None) if return_receipt else data
+        if session.owner is not None:
+            _complete_launch_intent(target, previous, session, data, captured_launch)
+        return RegistrationReceipt(data) if return_receipt else data
 
 
 def _prepare_registration(
@@ -844,9 +834,7 @@ def _prepare_registration(
 
     # A hook can wait behind another mutation. Verify after lock acquisition,
     # rather than admitting evidence that became stale while waiting.
-    if session.owner is not None and (
-        not session.owner.runtime_id or process_alive(session.owner.process) is not True
-    ):
+    if session.owner is not None and (process_alive(session.owner.process) is not True):
         raise GitHarnessError(
             "uncertain_owner", "new runtime process cannot be verified", ExitCode.UNCERTAIN
         )
@@ -859,7 +847,6 @@ def _prepare_registration(
             and old_owner is not None
             and session.owner is not None
             and old_owner.process == session.owner.process
-            and old_owner.runtime_id == session.owner.runtime_id
             and previous["harness"] == session.harness
             and previous[session.harness]["session_id"] == session.session_id
         )
@@ -869,12 +856,21 @@ def _prepare_registration(
                     "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
                 )
             handoff = False
-            intent = target.runtime_directory / "launch.json"
-            if intent.exists() or intent.is_symlink():
+            from . import local_state
+
+            intent = local_state.launch_record(target)
+            if intent is None:
+                legacy = target.runtime_directory / "launch.json"
+                if legacy.exists() or legacy.is_symlink():
+                    try:
+                        intent = _read_json(legacy)
+                    except GitHarnessError as error:
+                        raise local_state.unknown("legacy launch association is invalid") from error
+            if intent is not None and intent.get("receipt") is None and not revoked_replacement:
                 handoff = _launch_handoff(target, previous, session)
                 if not handoff:
                     raise GitHarnessError(
-                        "uncertain_owner", "launch handoff is unverified", ExitCode.UNCERTAIN
+                        "uncertain_owner", "launch association is unverified", ExitCode.UNCERTAIN
                     )
             portable = handoff and portable_predecessor(target, previous)
             if (alive is None or handoff) and not portable:
@@ -1011,7 +1007,7 @@ def discover_session(
         if session_id and native.session_id != session_id:
             # Keep the explicit identity; discard every automatically discovered endpoint.
             continue
-        if not native.owner or not native.owner.runtime_id:
+        if not native.owner:
             raise GitHarnessError(
                 "uncertain_owner", "discovery has no runtime ownership evidence", ExitCode.UNCERTAIN
             )
@@ -1032,8 +1028,7 @@ def discover_session(
             merged,
             history_path=native.history_path,
             owner=native.owner,
-            invocation=native.invocation,
-            enrollment=native.enrollment,
+            runtime_context=native.runtime_context,
             history_context=native.history_context,
         )
     if selected and session_id and not hook:
@@ -1055,77 +1050,49 @@ def check_registration(
     environment: Environment | None = None,
 ) -> dict:
     """Read only. Neither a saved descriptor nor OS proof establishes reachability."""
-    from .activation import (
-        ActivationState,
-        Budget,
-        _pair_equal,
-        captured_enrollment,
-        read_pair,
-        supported,
-        verify,
-    )
     from .harnesses.base import Activity, ProbeRequest, ProbeResult
     from .history import HistoryStore
     from .processes import read_workers
+    from .runtime import Budget, _pair_equal, read_pair
 
     budget = Budget(timeout)
     last = None
     available, status = None, Activity.UNKNOWN
-    for _attempt in range(2):
-        descriptor_captured = False
-        try:
-            budget.remaining()
-            data = read_registration(target)
-            last = data
-            descriptor_captured = True
-            entry = _proofs(target).get(_digest(data))
-            enrollment = captured_enrollment(target, data, entry)
-            owner, _ = owner_from_entry(data, entry)
-            native = native_session(target, data, owner, enrollment=enrollment)
-            adapter = adapters.get(native.harness)
-            state = verify(adapter, enrollment, budget) if enrollment is not None else None
-            if enrollment is None and supported(adapter):
-                available, status = None, Activity.UNKNOWN
-            elif enrollment is not None and state != ActivationState.CURRENT:
-                available, status = (
-                    (False, Activity.OFFLINE)
-                    if state == ActivationState.REVOKED
-                    else (None, Activity.UNKNOWN)
-                )
-            else:
-                result = (
-                    adapter.probe(
-                        ProbeRequest(native, budget.remaining(), registration_path=target.path)
-                    )
-                    if adapter
-                    else None
-                )
-                available, status = None, Activity.UNKNOWN
-                if (
-                    isinstance(result, ProbeResult)
-                    and isinstance(result.status, Activity)
-                    and (result.available is None or type(result.available) is bool)
-                ):
-                    available, status = result.available, result.status
-            budget.remaining()
-            after = read_pair(target)
-            if after[0] is not None:
-                last = after[0]
-            budget.remaining()
-            if _pair_equal((data, entry), after):
-                break
+    descriptor_captured = False
+    try:
+        budget.remaining()
+        data = read_registration(target)
+        last = data
+        descriptor_captured = True
+        entry = _proofs(target).get(_digest(data))
+        owner, alive = owner_from_entry(data, entry)
+        native = native_session(target, data, owner)
+        adapter = adapters.get(native.harness)
+        if owner is not None and alive is False:
+            available, status = False, Activity.OFFLINE
+        elif owner is not None and alive is True and adapter is not None:
+            result = adapter.probe(
+                ProbeRequest(native, budget.remaining(), registration_path=target.path)
+            )
+            if (
+                isinstance(result, ProbeResult)
+                and isinstance(result.status, Activity)
+                and (result.available is None or type(result.available) is bool)
+            ):
+                available, status = result.available, result.status
+        budget.remaining()
+        after = read_pair(target)
+        if after[0] is not None:
+            last = after[0]
+        if not _pair_equal((data, entry), after):
             available, status = None, Activity.UNKNOWN
-        except FileNotFoundError:
-            available, status = None, Activity.UNKNOWN
-        except GitHarnessError as error:
-            if error.code == "invalid_registration" and not descriptor_captured:
-                raise
-            available, status = None, Activity.UNKNOWN
-            break
-        except (OSError, ValueError, TypeError, subprocess.SubprocessError):
-            available, status = None, Activity.UNKNOWN
-            break
-    else:
+    except FileNotFoundError:
+        available, status = None, Activity.UNKNOWN
+    except GitHarnessError as error:
+        if error.code == "invalid_registration" and not descriptor_captured:
+            raise
+        available, status = None, Activity.UNKNOWN
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError):
         available, status = None, Activity.UNKNOWN
     if last is None:
         raise GitHarnessError(

@@ -62,7 +62,7 @@ def owned(workspace, monkeypatch):
     monkeypatch.setattr(managed, "read_registration", lambda selected: data)
     monkeypatch.setattr(managed, "registered_owner", lambda selected, current: (owner, True))
     monkeypatch.setattr(managed, "native_session", lambda *args: native)
-    state = Observation(600, "native-start", "linux::fixture", "pinned-fixture", cwd, SID, "idle")
+    state = Observation(600, 200.0, "linux::fixture", "pinned-fixture", cwd, SID, "idle")
     monkeypatch.setattr(managed.metadata, "observe", lambda *args: state)
     captures = []
 
@@ -99,7 +99,6 @@ def test_managed_exact_input_permission_depends_on_entire_owned_context(owned):
     [
         "parent",
         "helper-birth",
-        "entry",
         "profile",
         "selection",
         "current-label",
@@ -111,8 +110,6 @@ def test_changed_owner_profile_or_helper_never_grants_submission(owned, monkeypa
         owned.child.ppid = lambda: 999
     elif change == "helper-birth":
         owned.helper.create_time = lambda: 101
-    elif change == "entry":
-        owned.args[4] = "unverified program"
     elif change == "profile":
         owned.env["CLAUDE_CONFIG_DIR"] = "/other-profile"
     elif change == "selection":

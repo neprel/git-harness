@@ -174,10 +174,10 @@ try:
     import psutil
 
     import git_harness
-    from git_harness.activation import ActivationState, EnrollmentRequest, binding
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.harnesses.opencode.witness import verify
     from git_harness.history import EventKind, HistoryStore, Role, SourceIdentity
+    from git_harness.runtime import ActivationState, EnrollmentRequest, binding
     from git_harness.session import (
         NativeSession,
         Target,

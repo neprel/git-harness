@@ -23,7 +23,6 @@ from pathlib import Path
 import psutil
 
 import git_harness
-from git_harness.activation import Budget
 from git_harness.delivery import DeliveryStatus
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
@@ -52,6 +51,7 @@ from git_harness.history import (
     event_record,
 )
 from git_harness.processes import ProcessIdentity, read_workers
+from git_harness.runtime import Budget
 from git_harness.session import (
     Target,
     native_session,
@@ -225,7 +225,7 @@ def hook_error_text(transcript, environment, paths, browser=(0, 0)):
 
 
 class View:
-    def __init__(self, target, name, *, expected_sid=None, environment=None):
+    def __init__(self, target, name, *, expected_sid=None, environment=None, comparison=None):
         global active
         assert active is None
         self.target, self.name = target, name
@@ -244,6 +244,8 @@ class View:
         active = self
         fcntl.ioctl(self.master, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
         self.state["core"] = asdict(self.core)
+        if comparison:
+            comparison(self)
         while True:
             self.pump()
             intent = target.runtime_directory / "launch.json"
@@ -285,6 +287,8 @@ class View:
                     self.data, self.owner = data, owner
                     self.native = native_session(target, data, owner)
                     if expected_sid is None or self.native.session_id == expected_sid:
+                        if comparison and not self.state.get("comparison_first_submitted"):
+                            continue
                         break
             observed_exit = (
                 os.waitstatus_to_exitcode(self.status) if self.status is not None else None
@@ -336,7 +340,10 @@ class View:
                 report["known_native"].append(asdict(process))
         self.endpoint = owned.endpoint_identity(Path(self.native.endpoints["socket"]))
         assert read_context.home(self.native) == HOME and self.native.launch_directory == self.cwd
-        assert http_count() == before, "initialization unexpectedly made a provider request"
+        if comparison:
+            assert self.state.get("comparison_first_submitted")
+        else:
+            assert http_count() == before, "initialization unexpectedly made a provider request"
         assert (
             runtime.writer_active(
                 self.native, Budget(remaining()), expected_process=self.owner.process
@@ -345,11 +352,34 @@ class View:
         )
         with runtime.connection(self.native, Budget(remaining())) as peer:
             root = peer.thread(self.native.session_id, self.cwd)
-            assert peer.loaded() == (self.native.session_id,)
+            if comparison:
+                loaded = peer.loaded()  # Reuse this existing query; no extra RPC.
+                binding_observation = {
+                    "requested_sid": self.native.session_id,
+                    "loaded": loaded,
+                    "thread": asdict(root),
+                    "tui": asdict(self.tui),
+                    "backend": asdict(self.owner.process),
+                    "view": self.name,
+                    "cwd": str(self.cwd),
+                    "monotonic_ns": time.monotonic_ns(),
+                    "wall_ns": time.time_ns(),
+                    "scope": "normalized existing API returns; not raw RPC or admission authority",
+                }
+                report["post_first_turn_binding_observation"] = binding_observation
+                (OUT / "post-first-turn-binding.json").write_text(
+                    json.dumps(binding_observation, default=str, indent=2)
+                )
+                assert self.native.session_id in loaded
+            else:
+                assert self.native.session_id in peer.loaded()
             assert (
                 root.loaded and root.direct_input and root.parent_id is None and not root.ephemeral
             )
-            assert root.status == "idle"
+            if comparison:
+                assert self.state.get("comparison_first_submitted")
+            else:
+                assert root.status == "idle"
             self.path = root.path
         assert self.path is not None
         self.state.update(
@@ -362,6 +392,8 @@ class View:
             loaded_root_before_inference=True,
             known_native_writer_fd=True,
         )
+        if comparison:
+            self.state["loaded_root_before_inference"] = False
         self.receipt = launch.Receipt(target, self.native.session_id, self.owner)
         self.timer = None
         roots = OUT / "selected-root.json"
@@ -728,7 +760,7 @@ def read_with_caller(native, environment, timeout=DEFAULT_TIMEOUT):
         os.environ.update(previous)
 
 
-def completed(view, markers):
+def completed(view, markers, *, users=None):
     result = ADAPTER.read_history(ReadHistoryRequest(view.native, remaining()))
     events = result.events
     counts = {}
@@ -736,7 +768,9 @@ def completed(view, markers):
         user = [
             e
             for e in events
-            if e.kind == EventKind.MESSAGE and e.role == Role.USER and e.content.text == marker
+            if e.kind == EventKind.MESSAGE
+            and e.role == Role.USER
+            and e.content.text == (users or {}).get(marker, marker)
         ]
         replies = [
             e
@@ -838,195 +872,450 @@ def uncertain_once(view):
     }
 
 
-try:
-    checkpoint(OUT, "controller", "setup")
-    target_a = Target(WORK / "core-a.json", WORK)
-    failed_cwd = WORK / "failed-sync"
-    failed_cwd.mkdir(mode=0o700)
-    target_b = Target(failed_cwd / "core-b.json", failed_cwd)
-    target_c = Target(WORK / "core-c.json", WORK)
-    assert not any(t.path.exists() for t in (target_a, target_b, target_c))
-    checkpoint(OUT, "controller", "view_new_a")
-    a = View(target_a, "new-a")
-    a.review_fixture_hooks()
-    a.timer_start()
-    cli("check", "--target", str(target_a.path), "--json")
-    a.message("TASK011_CORE_IDLE")
-    a.wait(lambda: completed(a, ["TASK011_CORE_IDLE"]))
-    report["configured_direct_hooks_first_turn_completed"] = True
-    a.message("TASK011_CORE_BUSY")
+def ordinary_gate():
+    """Two actual ordinary views; existing provider/PTY/renderer and private cleanup."""
+    from tests.native.claude.channel_controller import Renderer
 
-    def busy_observed():
-        path = OUT / "busy-provider-entered.json"
-        if not path.exists():
-            return False
-        held = json.loads(path.read_text())
-        assert held["sid"] == a.native.session_id and held["marker"] == "TASK011_CORE_BUSY"
-        probe = a.probe()
-        report.setdefault("busy_samples", []).append(asdict(probe))
-        return probe.status == Activity.BUSY
+    global active
+    target = Target(WORK / "unused-configured/unused-agent.json", WORK)
+    report.update(native_views_limit=2, native_turn_limit=3, ordering=[])
+    endpoint = HOME / "app-server-control/app-server-control.sock"
 
-    a.wait(busy_observed)
-    a.message("TASK011_CORE_QUEUED")
-    uncertain_once(a)
-    assert request_count() == 2
-    (OUT / "release-busy-provider").touch()
-    a.wait(
-        lambda: completed(
-            a,
-            [
-                "TASK011_CORE_IDLE",
-                "TASK011_CORE_BUSY",
-                "TASK011_CORE_QUEUED",
-                "TASK011_CORE_UNCERTAIN",
-            ],
-        ),
-    )
-    cli("sync", "--target", str(target_a.path), "--json")
-    a.finish()
-    prefix_a = a.path.read_bytes()
-    before_a = read_registration(target_a)
-    cold_a = native_session(target_a, before_a)
-    assert ADAPTER.probe(ProbeRequest(cold_a, remaining())).available is False
-    wrong = dict(os.environ)
-    for key in ("HOME", "CODEX_HOME"):
-        path = WORK / ("unrelated-" + key.lower())
-        path.mkdir(mode=0o700)
-        wrong[key] = str(path)
-    cold_read = read_with_caller(cold_a, wrong)
-    assert cold_read.events and read_context.home(cold_read.session) == HOME
-    report["cold_context_ignores_caller_home"] = True
+    def stamp(event, **facts):
+        report["ordering"].append(dict(event=event, monotonic_ns=time.monotonic_ns(), **facts))
+        (OUT / "ordinary-order.json").write_text(json.dumps(report["ordering"], indent=2))
 
-    checkpoint(OUT, "controller", "view_new_b")
-    b = View(target_b, "new-b-failed-sync")
-    assert b.native.session_id != a.native.session_id
-    first_b = b.native
-    first_b_owner = b.owner
-    zero_turn_requests = http_count()
-    b.finish()
-    cold_first_b = native_session(target_b, read_registration(target_b))
-    absent_b = storage.absent_source(cold_first_b, remaining())
-    if not absent_b:
-        assert not read_with_caller(cold_first_b, wrong).events
-    b = View(target_b, "reopen-zero-turn-b", expected_sid=None if absent_b else first_b.session_id)
-    assert (b.native.session_id != first_b.session_id) is absent_b
-    assert b.owner.agent_id != first_b_owner.agent_id and b.owner.process != first_b_owner.process
-    warning = "codex has no saved native history; starting a new empty session"
-    assert (warning in (target_b.runtime_directory / "diagnostics.log").read_text()) is absent_b
-    assert b.target.path == target_b.path and http_count() == zero_turn_requests
-    report["zero_turn_same_target_reopen"] = {
-        "source_absent": absent_b,
-        "fresh_sid": b.native.session_id != first_b.session_id,
-        "new_owner": True,
-        "same_registration": True,
-        "no_inference": True,
-        "warning_recorded": absent_b,
-    }
-    b.timer_start()
-    store_b = HistoryStore(target_b)
-    assert store_b.index_path != HistoryStore(target_a).index_path
-    shared_index_before = HistoryStore(target_a).index_path.read_bytes()
-    with store_b.writer(create=True):
-        pass
-    store_b.index_path.write_text("{fixture final-sync failure")
-    b.finish(expected=5)
-    assert read_registration(target_a) == before_a
-    assert HistoryStore(target_a).index_path.read_bytes() == shared_index_before
-    report["failed_sync_index_isolated_from_A"] = True
-    cold_b = native_session(target_b, read_registration(target_b))
-    assert read_context.home(cold_b) == HOME and cold_b.launch_directory == failed_cwd
-    assert cold_b.history_context == b.native.history_context
-    assert cold_b.history_path is None
-    if storage.absent_source(cold_b, remaining()):
-        try:
-            read_with_caller(cold_b, wrong, timeout=5)
-        except HistoryConflict as error:
-            assert str(error) == "Codex history has no verified path or exact-session index entry"
-            report["zero_turn_B_cold_history_absent_context_retained"] = True
-        else:
-            raise AssertionError("zero-turn B unexpectedly has persisted native history")
-    else:
-        assert not read_with_caller(cold_b, wrong, timeout=5).events
-        report["zero_turn_B_persisted_native_history_retained"] = True
+    def view(name, sid=None):
+        nonlocal renderer
+        global active
+        current = object.__new__(View)
+        current.target, current.cwd, current.name = target, WORK, name
+        current.transcript, current.status, current.proof = bytearray(), None, None
+        current.trust_seen = current.trust_selected = None
+        current.trust_confirmed = False
+        current.state = dict(name=name, mode="ordinary-shared-daemon")
+        report["views"].append(current.state)
+        argv = [str(CLIENT)] + (["resume", sid] if sid else [])
+        current.pid, current.master = pty.fork()
+        if current.pid == 0:
+            os.execve(str(CLIENT), argv, dict(os.environ))
+        current.core = current.tui = identity(current.pid)
+        active = current
+        report["known_native"].append(asdict(current.core))
+        renderer = Renderer(dict(os.environ))
+        offset = 0
+        original = current.pump
 
-    checkpoint(OUT, "controller", "view_resume_a")
-    resumed = View(target_a, "resume-a", expected_sid=a.native.session_id, environment=wrong)
-    assert resumed.owner.agent_id != a.owner.agent_id and resumed.owner.process != a.owner.process
-    resumed.timer_start()
-    canonical_before_stale = HistoryStore(target_a).snapshot()
-    assert launch.finalize(a.receipt, HARNESSES, dict(os.environ)) is False
-    assert process_alive(resumed.timer) is True and read_registration(target_a) == resumed.data
-    assert HistoryStore(target_a).snapshot() == canonical_before_stale
-    report["late_original_receipt_refused_without_stopping_successor"] = True
-    resumed.message("TASK011_CORE_RESUME")
-    resumed.wait(lambda: completed(resumed, ["TASK011_CORE_RESUME"]))
-    resumed.finish()
-    assert a.path.read_bytes().startswith(prefix_a)
+        def pump():
+            nonlocal offset
+            original()
+            data = bytes(current.transcript[offset:])
+            offset = len(current.transcript)
+            if data:
+                renderer.feed(data)
 
-    cold_a = native_session(target_a, read_registration(target_a))
-    source = read_with_caller(cold_a, wrong)
-    store_c = HistoryStore(target_c)
-    assert store_c.index_path == HistoryStore(target_a).index_path
-    full_A_after_resume = a.path.read_bytes()
-    with store_c.writer() as writer:
-        snapshot = writer.snapshot
-        assert snapshot.events and snapshot.source == SourceIdentity(
-            "codex", source.session.session_id
-        )
-        intent = writer.begin_import("codex")
-        imported = write_import(
-            WriteHistoryRequest(
-                WORK, dict(os.environ), snapshot.events, snapshot.boundary, remaining()
+        current.pump = pump
+        original_wait = current.wait
+
+        def wait(predicate):
+            budget = Budget(remaining())
+
+            def bounded():
+                budget.remaining()
+                return predicate()
+
+            return original_wait(bounded)
+
+        current.wait = wait
+        fcntl.ioctl(current.master, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
+
+        # Observe only the fixture's private endpoint, also before a failed hook
+        # can publish a descriptor. This is cleanup inventory, not product authority.
+        def private_backend():
+            try:
+                with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as peer:
+                    peer.connect(str(endpoint))
+                    pid, uid, _ = api._peer(peer)
+                assert uid == os.getuid()
+                backend = identity(pid)
+                owned.server(backend, endpoint, WORK, HOME, Budget(remaining()))
+                current.backend = backend
+                if asdict(backend) not in report["known_native"]:
+                    report["known_native"].append(asdict(backend))
+                return True
+            except (FileNotFoundError, ConnectionRefusedError):
+                return False
+
+        current.wait(private_backend)
+
+        def registered():
+            if not target.path.exists():
+                return False
+            data = read_registration(target)
+            owner, alive = registered_owner(target, data)
+            if owner is None or alive is not True or data["harness"] != "codex":
+                return False
+            native = native_session(target, data, owner)
+            if sid is not None and native.session_id != sid:
+                return False
+            assert owner.process == current.backend
+            assert native.launch_directory == WORK and read_context.home(native) == HOME
+            assert native.endpoints["socket"] == str(endpoint)
+            with runtime.connection(native, Budget(remaining())) as peer:
+                selected = peer.thread(native.session_id, WORK)
+                loaded = peer.loaded()
+            if not selected.loaded or not selected.direct_input or selected.status != "idle":
+                return False
+            assert selected.parent_id is None and not selected.ephemeral
+            assert native.session_id in loaded  # Auxiliary title sessions are not a veto.
+            current.native, current.owner, current.data = native, owner, data
+            current.state.update(
+                sid=native.session_id,
+                backend=asdict(owner.process),
+                loaded=list(loaded),
+                canonical_target=str(target.path),
+                argv=argv,
             )
+            return True
+
+        current.wait(registered)
+        current.wait(lambda: "?forshortcuts" in "".join(renderer.capture().split()))
+        assert request_count() == (0 if sid is None else 3)
+        (OUT / "selected-root.json").write_text(
+            json.dumps(dict(sid=current.native.session_id, target=str(target.path), cwd=str(WORK)))
         )
-        assert imported.verified and imported.session.session_id != source.session.session_id
-        imported_read = read_with_caller(imported.session, wrong)
-        destination = SourceIdentity("codex", imported.session.session_id)
-        writer.record_import_result(
-            intent["id"],
-            destination,
-            verified=True,
-            losses=imported.losses,
-            history_context=imported.session.history_context,
+        stamp(
+            "registered_before_input",
+            view=name,
+            sid=current.native.session_id,
+            backend=asdict(current.backend),
+            tui=asdict(current.tui),
         )
-        writer.complete_import(
-            intent["id"],
-            destination,
-            imported_read.cursor,
-            imported.projection,
-            verified=True,
-            losses=imported.losses,
-            native_losses=imported_read.losses,
-            history_context=imported.session.history_context,
+        return current
+
+    def turn(current, marker, *, queue=False):
+        before = request_count()
+        current.wait(lambda: "Working" not in renderer.capture())
+        text = protocol["user_text"](marker, target.path)
+        if queue:
+            result = cli(
+                "message",
+                "--target",
+                str(target.path),
+                "--from",
+                str(target.path),
+                protocol["ORDINARY_TEXT"],
+            )
+            assert "native accepted" in result.stdout
+            stamp("native_queue_admission", sid=current.native.session_id, text=text)
+        else:
+            os.write(current.master, text.encode())
+            current.wait(lambda: text in renderer.capture())
+            stamp("physical_text_visible", marker=marker)
+            os.write(current.master, b"\r")
+            stamp("separate_Enter", marker=marker)
+        pending = OUT / f"ordinary-{marker}-pending.json"
+        release = OUT / f"ordinary-{marker}-release"
+        first = OUT / f"ordinary-{marker}-first-write.json"
+        current.wait(pending.exists)
+        received = json.loads(pending.read_text())
+        assert received["sid"] == current.native.session_id and received["last_user_text"] == text
+        assert not release.exists() and not first.exists()
+        current.wait(lambda: re.search(r"\bWorking\b", renderer.capture()) is not None)
+        assert not release.exists() and not first.exists()
+        screen = renderer.capture()
+        (OUT / f"ordinary-{marker}-pending-screen.txt").write_text(screen)
+        stamp(
+            "Working_while_response_pending",
+            marker=marker,
+            sid=received["sid"],
+            screen_sha256=hashlib.sha256(screen.encode()).hexdigest(),
+            provider_pending_ns=received["pending_monotonic_ns"],
         )
-    report["import_setup"] = {
-        "method": (
-            "public adapter read then write/read plus existing shared canonical "
-            "HistoryWriter import; fixture setup"
-        ),
-        "source_sid": source.session.session_id,
-        "fresh_sid": imported.session.session_id,
-        "seal": {
-            "byte_offset": imported_read.cursor.byte_offset,
-            "prefix_sha256": imported_read.cursor.prefix_sha256,
-        },
-    }
-    imported_path = imported_read.session.history_path
-    assert imported_path is not None
-    imported_prefix = imported_path.read_bytes()
-    checkpoint(OUT, "controller", "view_import_c")
-    c = View(target_c, "imported-c", expected_sid=imported.session.session_id)
-    c.timer_start()
-    c.message("TASK011_CORE_IMPORTED")
-    c.wait(lambda: completed(c, ["TASK011_CORE_IMPORTED"]))
-    c.finish()
-    assert imported_path.read_bytes().startswith(imported_prefix)
-    assert a.path.read_bytes() == full_A_after_resume
-    assert read_registration(target_a) == resumed.data
-    report["A_C_same_native_cwd_intentionally_shared_canonical_distinct_descriptors"] = True
-    assert len(report["views"]) == 5 and request_count() == 6
-    assert all(process_alive(ProcessIdentity(**row)) is False for row in report["known_native"])
-    report["result"] = "passed"
+        stamp("mock_response_release", marker=marker)
+        release.touch(exist_ok=False)
+        current.wait(first.exists)
+        stamp("first_mock_response_write", **json.loads(first.read_text()))
+        current.wait(lambda: completed(current, [marker], users={marker: text}))
+        assert request_count() == before + 1
+        stamp("receiving_turn_completed", marker=marker, sid=received["sid"])
+
+    def close(current):
+        nonlocal renderer
+        os.write(current.master, b"/quit")
+        current.wait(lambda: "/quit" in renderer.capture())
+        os.write(current.master, b"\r")
+        current.wait(lambda: current.status is not None)
+        current.state["exit"] = os.waitstatus_to_exitcode(current.status)
+        assert current.state["exit"] == 0 and process_alive(current.backend) is True
+        after_exit = {
+            "tui_exited": process_alive(current.tui) is False,
+            "backend_alive": True,
+            "loaded": None,
+            "activity": "unknown",
+        }
+        assert after_exit["tui_exited"] is True
+        try:
+            with runtime.connection(current.native, Budget(remaining())) as peer:
+                loaded = peer.loaded()
+                after_exit.update(
+                    loaded=current.native.session_id in loaded, loaded_count=len(loaded)
+                )
+                row = peer.thread(current.native.session_id, WORK)
+            after_exit.update(activity=row.status, direct_input=row.direct_input)
+        except api.APIError:
+            after_exit["read_status"] = "unverified"
+        current.state["after_TUI_exit"] = after_exit
+        stamp("native_state_after_TUI_exit", view=current.name, **after_exit)
+        assert after_exit["loaded"] is False, (
+            "selected root remains loaded or unknown after visible TUI exit; "
+            "current native predicates cannot establish an attached receiver"
+        )
+        (OUT / (current.name + "-terminal.bin")).write_bytes(current.transcript)
+        renderer.close()
+        renderer = None
+        stamp("ordinary_TUI_exit_shared_backend_preserved", view=current.name, exit=0)
+
+    renderer = None
+    try:
+        first = view("ordinary-fresh")
+        for marker in ("TASK011_CORE_IDLE", "TASK011_CORE_BUSY"):
+            turn(first, marker)
+        turn(first, "TASK068_ORDINARY", queue=True)
+        close(first)
+        history = ADAPTER.read_history(ReadHistoryRequest(first.native, remaining()))
+        actual = [(e.role, e.content.text) for e in history.events if e.kind == EventKind.MESSAGE]
+        expected = [
+            pair
+            for marker in ("TASK011_CORE_IDLE", "TASK011_CORE_BUSY", "TASK068_ORDINARY")
+            for pair in (
+                (Role.USER, protocol["user_text"](marker, target.path)),
+                (Role.ASSISTANT, REPLIES[marker]),
+            )
+        ]
+        assert actual == expected
+        before = target.path.read_bytes()
+        resumed = view("ordinary-resume", first.native.session_id)
+        assert target.path.read_bytes() == before and resumed.owner == first.owner
+        close(resumed)
+        assert request_count() == 3
+        # This is fixture-owned private-daemon cleanup, never product exit behavior.
+        process = psutil.Process(first.backend.pid)
+        assert process.create_time() == first.backend.created_at
+        process.terminate()
+        process.wait(timeout=remaining())
+        report["fixture_daemon_cleanup"] = dict(process=asdict(first.backend), signal="SIGTERM")
+        report["ordinary_shared_daemon_gate"] = True
+        report["result"] = "passed"
+    finally:
+        if renderer is not None:
+            renderer.close()
+
+
+try:
+    if os.environ.get("GIT_HARNESS_NATIVE_CODEX_ORDINARY") == "1":
+        ordinary_gate()
+    elif os.environ.get("GIT_HARNESS_TASK059_COMPARISON") == "1":
+        from tests.native.codex.startup_comparison import run
+
+        run(globals())
+    else:
+        checkpoint(OUT, "controller", "setup")
+        target_a = Target(WORK / "core-a.json", WORK)
+        failed_cwd = WORK / "failed-sync"
+        failed_cwd.mkdir(mode=0o700)
+        target_b = Target(failed_cwd / "core-b.json", failed_cwd)
+        target_c = Target(WORK / "core-c.json", WORK)
+        assert not any(t.path.exists() for t in (target_a, target_b, target_c))
+        checkpoint(OUT, "controller", "view_new_a")
+        a = View(target_a, "new-a")
+        a.review_fixture_hooks()
+        a.timer_start()
+        cli("check", "--target", str(target_a.path), "--json")
+        a.message("TASK011_CORE_IDLE")
+        a.wait(lambda: completed(a, ["TASK011_CORE_IDLE"]))
+        report["configured_direct_hooks_first_turn_completed"] = True
+        a.message("TASK011_CORE_BUSY")
+
+        def busy_observed():
+            path = OUT / "busy-provider-entered.json"
+            if not path.exists():
+                return False
+            held = json.loads(path.read_text())
+            assert held["sid"] == a.native.session_id and held["marker"] == "TASK011_CORE_BUSY"
+            probe = a.probe()
+            report.setdefault("busy_samples", []).append(asdict(probe))
+            return probe.status == Activity.BUSY
+
+        a.wait(busy_observed)
+        a.message("TASK011_CORE_QUEUED")
+        uncertain_once(a)
+        assert request_count() == 2
+        (OUT / "release-busy-provider").touch()
+        a.wait(
+            lambda: completed(
+                a,
+                [
+                    "TASK011_CORE_IDLE",
+                    "TASK011_CORE_BUSY",
+                    "TASK011_CORE_QUEUED",
+                    "TASK011_CORE_UNCERTAIN",
+                ],
+            ),
+        )
+        cli("sync", "--target", str(target_a.path), "--json")
+        a.finish()
+        prefix_a = a.path.read_bytes()
+        before_a = read_registration(target_a)
+        cold_a = native_session(target_a, before_a)
+        assert ADAPTER.probe(ProbeRequest(cold_a, remaining())).available is False
+        wrong = dict(os.environ)
+        for key in ("HOME", "CODEX_HOME"):
+            path = WORK / ("unrelated-" + key.lower())
+            path.mkdir(mode=0o700)
+            wrong[key] = str(path)
+        cold_read = read_with_caller(cold_a, wrong)
+        assert cold_read.events and read_context.home(cold_read.session) == HOME
+        report["cold_context_ignores_caller_home"] = True
+
+        checkpoint(OUT, "controller", "view_new_b")
+        b = View(target_b, "new-b-failed-sync")
+        assert b.native.session_id != a.native.session_id
+        first_b = b.native
+        first_b_owner = b.owner
+        zero_turn_requests = http_count()
+        b.finish()
+        cold_first_b = native_session(target_b, read_registration(target_b))
+        absent_b = storage.absent_source(cold_first_b, remaining())
+        if not absent_b:
+            assert not read_with_caller(cold_first_b, wrong).events
+        b = View(
+            target_b, "reopen-zero-turn-b", expected_sid=None if absent_b else first_b.session_id
+        )
+        assert (b.native.session_id != first_b.session_id) is absent_b
+        assert (
+            b.owner.agent_id != first_b_owner.agent_id and b.owner.process != first_b_owner.process
+        )
+        warning = "codex has no saved native history; starting a new empty session"
+        assert (warning in (target_b.runtime_directory / "diagnostics.log").read_text()) is absent_b
+        assert b.target.path == target_b.path and http_count() == zero_turn_requests
+        report["zero_turn_same_target_reopen"] = {
+            "source_absent": absent_b,
+            "fresh_sid": b.native.session_id != first_b.session_id,
+            "new_owner": True,
+            "same_registration": True,
+            "no_inference": True,
+            "warning_recorded": absent_b,
+        }
+        b.timer_start()
+        store_b = HistoryStore(target_b)
+        assert store_b.index_path != HistoryStore(target_a).index_path
+        shared_index_before = HistoryStore(target_a).index_path.read_bytes()
+        with store_b.writer(create=True):
+            pass
+        store_b.index_path.write_text("{fixture final-sync failure")
+        b.finish(expected=5)
+        assert read_registration(target_a) == before_a
+        assert HistoryStore(target_a).index_path.read_bytes() == shared_index_before
+        report["failed_sync_index_isolated_from_A"] = True
+        cold_b = native_session(target_b, read_registration(target_b))
+        assert read_context.home(cold_b) == HOME and cold_b.launch_directory == failed_cwd
+        assert cold_b.history_context == b.native.history_context
+        assert cold_b.history_path is None
+        if storage.absent_source(cold_b, remaining()):
+            try:
+                read_with_caller(cold_b, wrong, timeout=5)
+            except HistoryConflict as error:
+                assert (
+                    str(error) == "Codex history has no verified path or exact-session index entry"
+                )
+                report["zero_turn_B_cold_history_absent_context_retained"] = True
+            else:
+                raise AssertionError("zero-turn B unexpectedly has persisted native history")
+        else:
+            assert not read_with_caller(cold_b, wrong, timeout=5).events
+            report["zero_turn_B_persisted_native_history_retained"] = True
+
+        checkpoint(OUT, "controller", "view_resume_a")
+        resumed = View(target_a, "resume-a", expected_sid=a.native.session_id, environment=wrong)
+        assert (
+            resumed.owner.agent_id != a.owner.agent_id and resumed.owner.process != a.owner.process
+        )
+        resumed.timer_start()
+        canonical_before_stale = HistoryStore(target_a).snapshot()
+        assert launch.finalize(a.receipt, HARNESSES, dict(os.environ)) is False
+        assert process_alive(resumed.timer) is True and read_registration(target_a) == resumed.data
+        assert HistoryStore(target_a).snapshot() == canonical_before_stale
+        report["late_original_receipt_refused_without_stopping_successor"] = True
+        resumed.message("TASK011_CORE_RESUME")
+        resumed.wait(lambda: completed(resumed, ["TASK011_CORE_RESUME"]))
+        resumed.finish()
+        assert a.path.read_bytes().startswith(prefix_a)
+
+        cold_a = native_session(target_a, read_registration(target_a))
+        source = read_with_caller(cold_a, wrong)
+        store_c = HistoryStore(target_c)
+        assert store_c.index_path == HistoryStore(target_a).index_path
+        full_A_after_resume = a.path.read_bytes()
+        with store_c.writer() as writer:
+            snapshot = writer.snapshot
+            assert snapshot.events and snapshot.source == SourceIdentity(
+                "codex", source.session.session_id
+            )
+            intent = writer.begin_import("codex")
+            imported = write_import(
+                WriteHistoryRequest(
+                    WORK, dict(os.environ), snapshot.events, snapshot.boundary, remaining()
+                )
+            )
+            assert imported.verified and imported.session.session_id != source.session.session_id
+            imported_read = read_with_caller(imported.session, wrong)
+            destination = SourceIdentity("codex", imported.session.session_id)
+            writer.record_import_result(
+                intent["id"],
+                destination,
+                verified=True,
+                losses=imported.losses,
+                history_context=imported.session.history_context,
+            )
+            writer.complete_import(
+                intent["id"],
+                destination,
+                imported_read.cursor,
+                imported.projection,
+                verified=True,
+                losses=imported.losses,
+                native_losses=imported_read.losses,
+                history_context=imported.session.history_context,
+            )
+        report["import_setup"] = {
+            "method": (
+                "public adapter read then write/read plus existing shared canonical "
+                "HistoryWriter import; fixture setup"
+            ),
+            "source_sid": source.session.session_id,
+            "fresh_sid": imported.session.session_id,
+            "seal": {
+                "byte_offset": imported_read.cursor.byte_offset,
+                "prefix_sha256": imported_read.cursor.prefix_sha256,
+            },
+        }
+        imported_path = imported_read.session.history_path
+        assert imported_path is not None
+        imported_prefix = imported_path.read_bytes()
+        checkpoint(OUT, "controller", "view_import_c")
+        c = View(target_c, "imported-c", expected_sid=imported.session.session_id)
+        c.timer_start()
+        c.message("TASK011_CORE_IMPORTED")
+        c.wait(lambda: completed(c, ["TASK011_CORE_IMPORTED"]))
+        c.finish()
+        assert imported_path.read_bytes().startswith(imported_prefix)
+        assert a.path.read_bytes() == full_A_after_resume
+        assert read_registration(target_a) == resumed.data
+        report["A_C_same_native_cwd_intentionally_shared_canonical_distinct_descriptors"] = True
+        assert len(report["views"]) == 5 and request_count() == 6
+        assert all(process_alive(ProcessIdentity(**row)) is False for row in report["known_native"])
+        report["result"] = "passed"
 except Exception as error:
     import traceback
 

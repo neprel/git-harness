@@ -9,8 +9,8 @@ from pathlib import Path
 
 import psutil
 
-from ...activation import Budget
 from ...errors import GitHarnessError
+from ...runtime import Budget
 from ...session import (
     _capture_launch_intent,
     _digest,
@@ -78,8 +78,6 @@ class RegistrationAdapter(OwnedAdapter):
                 or candidate.owner is None
                 or candidate.owner.agent_id
                 or candidate.owner.runtime_id != "codex:" + candidate.session_id
-                or candidate.enrollment is not None
-                or native.enrollment is not None
                 or candidate.history_context is None
                 or native.history_context != candidate.history_context
                 or native.launch_directory.resolve() != candidate.launch_directory.resolve()

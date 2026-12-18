@@ -55,7 +55,6 @@ def test_support_is_limited_to_pinned_platform_builds():
     expected = set(Capability) if sys.platform in {"linux", "darwin"} else set()
     assert adapter.Adapter.capabilities.supported == expected
     assert adapter.Adapter.capabilities.tested_versions == ((adapter.VERSION,) if expected else ())
-    assert not adapter.Adapter.capabilities.activation_ownership
     assert adapter.Adapter.capabilities.identity_environment == (
         registration.REGISTRATION,
         "CODEX_THREAD_ID",
@@ -139,7 +138,7 @@ def test_public_candidate_reuses_captured_only_history_and_guarded_plan(
     )
     assert isinstance(plan, LaunchPlan)
     assert plan.environment[registration.REGISTRATION] == str(workspace.work / "selected.json")
-    assert "git_harness.harnesses.codex.launch import main" in plan.argv[4]
+    assert plan.argv[1:5] == ("-I", "-B", "-m", "git_harness.harnesses.codex.launch")
 
 
 def test_public_discovery_delegates_only_verified_hook_context_and_preserves_original_guard(
@@ -207,12 +206,21 @@ def test_ordinary_run_print_uses_candidate_without_starting_native(
     candidate, workspace, monkeypatch, capsys
 ):
     monkeypatch.setenv("CODEX_THREAD_ID", "inherited-unrelated-thread")
-    monkeypatch.setattr(
-        subprocess, "Popen", lambda *args, **kwargs: pytest.fail("print cannot launch")
-    )
+    original = subprocess.Popen
+    verified = []
+
+    def preflight_only(command, *args, **kwargs):
+        assert tuple(command) == (*installed_invocation(module="git_harness"), "prime"), (
+            "print cannot launch Native"
+        )
+        verified.append(tuple(command))
+        return original(command, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "Popen", preflight_only)
     assert main(["run", "--harness", "codex", "--print"]) == 0
     output = capsys.readouterr().out
     assert "git_harness.harnesses.codex.launch" in output
+    assert len(verified) == 1
     assert not (workspace.work / ".harness" / "agent.json").exists()
 
 
@@ -220,7 +228,7 @@ def test_ordinary_init_preserves_existing_generic_discovery_fields_in_current_pr
     workspace, monkeypatch
 ):
     from git_harness.harnesses.base import Harness
-    from git_harness.session import Target, _digest, _proofs, native_session, read_registration
+    from git_harness.session import Target, native_session, read_registration
     from tests.support.fake_harness import FakeHarness
 
     fake = FakeHarness()
@@ -254,6 +262,4 @@ def test_ordinary_init_preserves_existing_generic_discovery_fields_in_current_pr
     assert captured[0].history_context == native.history_context
     target = Target(workspace.work / ".harness/agent.json", workspace.work)
     data = read_registration(target)
-    slot = _proofs(target)[_digest(data)]["native_contexts"][fake.name]
-    assert slot["history_context"] == native.history_context
     assert native_session(target, data).history_context == native.history_context

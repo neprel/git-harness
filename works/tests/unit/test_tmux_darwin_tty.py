@@ -27,8 +27,6 @@ def metadata(monkeypatch):
         pgid=7,
         foreground=7,
         device=34816,
-        birth_seconds=1,
-        birth_microseconds=100,
         session=7,
         calls=[],
     )
@@ -42,8 +40,6 @@ def metadata(monkeypatch):
             "pgid",
             "foreground",
             "device",
-            "birth_seconds",
-            "birth_microseconds",
         ):
             setattr(value, field, getattr(state, field))
         state.calls.append(pid)
@@ -64,7 +60,7 @@ def metadata(monkeypatch):
 
 
 def test_only_known_pid_public_fixed_size_metadata_is_used(metadata):
-    assert module._darwin_tty(77) == (1_000_100, 7, 7, 34816, 7)
+    assert module._darwin_tty(77) == (7, 7, 34816, 7)
     assert metadata.calls == [77]
 
 
@@ -80,14 +76,11 @@ def test_only_known_pid_public_fixed_size_metadata_is_used(metadata):
         ("pgid", 0),
         ("foreground", 0),
         ("device", 0),
-        ("birth_seconds", 0),
         ("session", 0),
     ],
 )
 def test_unreadable_partial_foreign_dead_or_unverified_state_refuses(metadata, field, value):
     setattr(metadata, field, value)
-    if field == "birth_seconds":
-        metadata.birth_microseconds = 0
     assert module._darwin_tty(77) is None
 
 

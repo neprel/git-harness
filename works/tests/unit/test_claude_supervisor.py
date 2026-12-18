@@ -52,6 +52,7 @@ def owned(workspace, monkeypatch):
                 # A later publication does not change the captured original label.
                 descriptor["agent_id"] = "newer"
             else:
+                descriptor["agent_id"] = "newer"
                 self.steps = 0
             if self.steps <= 0:
                 self.returncode = self.native_code
@@ -67,7 +68,7 @@ def owned(workspace, monkeypatch):
 
     monkeypatch.setattr(supervisor.subprocess, "Popen", popen)
     metadata = Observation(
-        42, "native-start", "linux::fixture", "fixture", workspace.work.resolve(), SID, "idle"
+        42, 101.0, "linux::fixture", "fixture", workspace.work.resolve(), SID, "idle"
     )
     monkeypatch.setattr(supervisor.metadata, "observe", lambda *args: metadata)
     monkeypatch.setattr(supervisor.TmuxTransport, "discover_current", lambda *args: {})
@@ -76,7 +77,7 @@ def owned(workspace, monkeypatch):
         calls.append(("register", native))
         assert kwargs["return_receipt"] and timeout > 0
         assert read_context.home(native) == supervisor.native_home(env)
-        return RegistrationReceipt(descriptor, None)
+        return RegistrationReceipt(descriptor)
 
     monkeypatch.setattr(supervisor, "register", register)
     checkpoint = SimpleNamespace(value=None)
@@ -336,7 +337,7 @@ def test_unrelated_registration_reply_cannot_become_cleanup_receipt(owned, monke
         supervisor,
         "register",
         lambda *args, **kwargs: RegistrationReceipt(
-            {"agent_id": "newer", "harness": "other", "other": {"session_id": SID}}, None
+            {"agent_id": "newer", "harness": "other", "other": {"session_id": SID}}
         ),
     )
     assert run(owned) == 1

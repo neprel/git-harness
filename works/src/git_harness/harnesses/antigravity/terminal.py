@@ -6,8 +6,8 @@ import unicodedata
 
 import psutil
 
-from ...activation import Budget
 from ...errors import GitHarnessError
+from ...runtime import Budget
 from ...tmux import TmuxTransport
 from ..base import Activity
 

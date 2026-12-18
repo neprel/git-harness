@@ -1,6 +1,14 @@
 # Local configuration and usage
 
 See the [CLI reference](cli.md#config) for complete options, outputs and errors.
+`config` prints required native trust/consent and non-inherited nested setup
+actions on stdout unless quiet; success stderr is empty. These are setup results,
+separate from suppressed nonfatal warnings. Dry-run reports them without writes.
+Normal `run` uses the same selective setup operation for its explicit or saved
+harness at the resolved target launch directory. Other adapters remain untouched;
+native trust is never granted automatically. Run previews plan setup without
+writes, and interactive setup diagnostics use the existing target log.
+
 Configured modes depend on actual native process, entry, session and transport
 contracts on Linux/macOS. The [mode table](../README.md#five-harnesses-explicit-boundaries)
 is not an application-release or CPU allowlist. Native test environments and
@@ -126,12 +134,13 @@ Conflicting receiving profile/database settings remain uncertain.
 Messages keep their original backend instance binding. Backend credentials come
 fresh from the verified native process/profile and stay in memory; registration
 and ownership records contain no credential.
-Plugin cleanup attempts sync only for enabled history and then
-captured-owner trigger cleanup even if sync fails. The native host may not await
-plugin cleanup on TUI quit: use explicit `stop` to reconcile triggers and do not
-depend on shutdown sync for durability. Retirement serializes cleanup of that
-activation's owned triggers before a successor init. Cleanup callbacks capture
-actual enrolled receipts; helpers keep the native startup environment snapshot.
+Plugin cleanup stops only captured-owner triggers and does no bulk history work.
+Managed `run` checkpoints after its foreground child exits. After an ordinary
+direct launch, use explicit `sync` or the next managed run to checkpoint retained
+native history. The native host may not await plugin cleanup on TUI quit: use
+explicit `stop` to reconcile triggers. Retirement serializes cleanup of the
+original owner's triggers before a successor init. Cleanup callbacks capture
+the original receipt; helpers keep the native startup environment snapshot.
 A surviving backend does not establish
 that an exited view is still current; such checks remain unknown.
 
@@ -181,9 +190,10 @@ regenerating callbacks.
 
 Review and grant native hook/plugin trust yourself. Config grants no trust and
 changes no approval policy or existing file modes. Native adapters must budget
-init/sync/stop within their verified native timeout and preserve native stdout
-protocols; diagnostics use stderr. They must call stop even if enabled shutdown
-sync fails. Do not depend on shutdown synchronization for durability. Native
+registration and original-worker stop within their verified native timeout and
+preserve native stdout protocols; diagnostics use stderr. Bulk checkpoints run on
+explicit sync, before managed resume/switch and after normal managed exit; owned
+foreground cleanup still attempts stop after a checkpoint failure. Native
 lifecycle behavior, timeout values and ownership proof require the corresponding
 adapter acceptance tests before support can be advertised.
 
@@ -228,7 +238,7 @@ rollback may overwrite newly edited user data. Only explicitly selected local
 paths are written; do not use tests or config to modify a user's real home/global
 native settings implicitly.
 
-Claude requires the documented native process and Channels interfaces. Use
+Claude uses the documented native process interfaces; Channels is explicit opt-in. Use
 `git-harness config --harness claude`, then `git-harness run --harness claude`.
 Configuration selectively merges Python-generated `SessionStart`/`SessionEnd`
 entries in the selected local `.claude/settings.json`; unrelated hooks/settings
@@ -236,19 +246,35 @@ remain intact. Normal native project trust is still required. No trust flags,
 global settings or credentials are installed. Nested native settings discovery
 is unverified; configure that launch directory or arrange a native settings link.
 
-The foreground helper owns one requested SID and saves its original registration
-receipt in memory. Only that helper finalizes at its child's OS exit: guarded sync,
-then stop of its workers. Direct startup remains delegated to the verified MCP
-child. Direct End independently checks the captured Native
-parent PID/birth/UID, selected target, SID, cwd/profile and existing original
-owner/context before capturing a receipt. It can run after the MCP child has died,
-uses the parent's captured environment and leaves unpaired/newer owners alone.
-It attempts sync only when history is enabled, then worker stop even after sync
-failure, within the managed3s hook budget. Normal explicit-opt-in exit is verified
-after MCP termination; the owned-run lifecycle remains unchanged. After native
-`/clear`, delivery against the original registered SID refuses; no new activation
-or registration is invented. A cold `run` resumes saved context from its captured
-native home, without substituting the caller's ambient profile.
+The foreground helper retains its original registration receipt in memory. At its
+child's OS exit it checkpoints history, then attempts original-worker cleanup even
+if sync fails. Direct `SessionStart` separately observes the actual native
+PID/birth, SID, cwd and selected profile once and registers that Claude identity;
+it does not wait for MCP or a model turn. Same-SID reload retains the current
+label and endpoint. A verified native SID change uses the existing Core transition.
+Missing essential PID publication reports an integration error, never a made-up
+registration. Actual publication/hook ordering remains a native acceptance gate.
+Owned foreground startup retains the existing supervisor handoff and original
+receipt; this change does not add an owned clear/fork registration protocol.
+Direct versus owned SID/event behavior needs separate native qualification.
+
+Direct `SessionEnd` does no bulk history work. It checks native parent
+PID/birth/UID, target, SID and profile before capturing an owner for bounded worker
+stop; owned runs retain their foreground finalizer. An unpaired callback does
+nothing. Changes after capture cannot transfer cleanup to a successor. A delayed
+SID-only event entering after A→B→A in the same process does not identify the
+original generation. Existing saved source locators that show another label for
+that process make direct End refuse cleanup, including after reload. These
+locators only refuse ambiguous pairing; they never grant cleanup authority.
+No callback nonce or enrollment registry is added. Native qualification must
+establish actual ordering for the single-root pairing; managed original
+finalization and explicit worker stop remain available. Direct history checkpoints
+use explicit sync or the next managed run. A cold `run` resumes saved context from its captured native home.
+
+An ordinary configured MCP connection without Channels is inert: initialize,
+empty standard tools/resources/templates/prompts discovery, ping and stdin EOF
+succeed without the experimental capability, ingress, notifications, registration
+or worker cleanup. Actual startup registration belongs to the native hook.
 
 Configure the actual native launch directory with `git-harness config --harness
 claude`, then start an ordinary native TUI with:
@@ -257,7 +283,12 @@ claude`, then start an ordinary native TUI with:
 claude --dangerously-load-development-channels server:git-harness
 ```
 
-The native development-channel option comes first. Normal project trust, MCP
+Keep the native development-channel option first in examples. The bounded parser
+also accepts preceding `--model VALUE`, `--model=VALUE` and UUID
+`--session-id`, `--resume` or `-r` options. It consumes option values as data;
+unknown prefixes, literal prompts, `--`, missing values and ambiguous forms do
+not establish selection. This is not a general native argument parser.
+Normal project trust, MCP
 consent, local-development confirmation and native Channels eligibility/policy
 still apply. Configuration preserves unrelated entries and installs no permission
 or entitlement override. An MCP connection without verified native selection is
@@ -281,7 +312,8 @@ history; no automatic cursor migration or canonical rewrite is performed. The
 Linux evidence alone does not establish other platforms/builds; the
 configured macOS Intel mode has separate acceptance. Neither establishes
 real-account eligibility, clear/resume re-enrollment or arbitrary native settings
-discovery. Unpaired or replaced callbacks never acquire current-owner authority.
+discovery. Captured original callbacks cannot acquire a replacement owner's authority;
+pre-entry SID-only replay has the ordering limitation described above.
 
 
 ## Pi native extension

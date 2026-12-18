@@ -15,7 +15,7 @@ from git_harness.history import (
     Provenance,
     Role,
 )
-from git_harness.session import NativeSession, Target, read_registration, register
+from git_harness.session import Target, atomic_json, read_registration
 from tests.support.history_harness import HistoryHarness
 
 pytestmark = pytest.mark.integration
@@ -37,7 +37,11 @@ def incoming(workspace, monkeypatch):
         ),
     )
     target = Target(workspace.work / "agent.json", workspace.work)
-    register(target, NativeSession("alpha", "A", workspace.work), source, 5)
+    # Restored offline descriptor: no live native process is being registered.
+    atomic_json(
+        target.path,
+        {"agent_id": "fixture-source", "harness": "alpha", "alpha": {"session_id": "A"}},
+    )
     monkeypatch.setitem(HARNESSES, "alpha", source)
     client = workspace.work / "unverified-client"
     client.write_bytes(b"literal fixture; never executed")

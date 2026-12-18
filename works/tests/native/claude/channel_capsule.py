@@ -37,7 +37,9 @@ def _redirect_mcp(request, output):
     edit.path.write_text(json.dumps(data, indent=2) + "\n")
 
 
-def exercise(request, monkeypatch, output, root):
+def exercise(
+    request, monkeypatch, output, root, *, comparison_plain=False, comparison_capture=False
+):
     mac = sys.platform == "darwin" and platform.machine() == "x86_64"
     assert mac or (
         sys.platform == "linux"
@@ -113,6 +115,8 @@ def exercise(request, monkeypatch, output, root):
                 tls, hostnames=(channel_fixture.HOST, channel_fixture.AUTH_HOST)
             )
         environment = workspace.environment
+        if comparison_plain or comparison_capture:
+            environment["GIT_HARNESS_TASK059_COMPARISON"] = "1"
         environment.update(
             PATH=str(Path(sys.executable).parent) + ":/usr/local/bin:/usr/bin:/bin",
             TERM="xterm-256color",
@@ -126,6 +130,13 @@ def exercise(request, monkeypatch, output, root):
             CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL="1",
             GIT_HARNESS_CHANNEL_CASE_ROOT=str(root),
         )
+        if comparison_plain:
+            # Direct Channels uses an absolute client; Core resolves this same private client.
+            (workspace.bin / "claude").symlink_to(client)
+            environment["PATH"] = str(workspace.bin) + ":" + environment["PATH"]
+            environment["ANTHROPIC_MODEL"] = json.loads(
+                Path(__file__).with_name("wire.json").read_text()
+            )["model"]
         assert not any(
             name in environment
             for name in (
@@ -171,7 +182,9 @@ def exercise(request, monkeypatch, output, root):
         assert configured["env"]["TASK027_USER_SETTING"] == "preserve"
         assert configured["hooks"]["SessionEnd"][0]["hooks"][0]["command"] == "/usr/bin/true"
         report["configuration_preserved"] = True
-        if mac:
+        if comparison_capture:
+            environment["GIT_HARNESS_TASK059_CURRENT_EVIDENCE"] = str(output)
+        if mac or comparison_plain or comparison_capture:
             _redirect_mcp(configuration, output)
 
         class RejectProxy(BaseHTTPRequestHandler):
@@ -229,7 +242,14 @@ def exercise(request, monkeypatch, output, root):
                         sys.executable,
                         "-I",
                         "-B",
-                        str(support / "channel_controller.py"),
+                        str(
+                            support
+                            / (
+                                "startup_plain_controller.py"
+                                if comparison_plain
+                                else "channel_controller.py"
+                            )
+                        ),
                         str(output),
                         str(client),
                     ],
@@ -248,18 +268,26 @@ def exercise(request, monkeypatch, output, root):
                 )
                 report["controller"] = state
                 assert result.returncode == 0, "current Channels controller failed"
-                assert state["result"] == "observation-complete" and state["native_exit"] == 0
-                assert not state["forced_fixture_cleanup"] and not state["forced_worker_cleanup"]
-                assert state["workers"] == state["timers"] == 1
-                assert state["current_runtime_hashes"] == runtime
-                assert server.counts["main"] == 1 and not server.rejections
-                assert not output.joinpath("unexpected-request").exists()
-                if mac:
-                    from tests.native.claude.channel_darwin import functional_lifecycle
-
-                    report["managed_lifecycle"] = functional_lifecycle(state)
+                if comparison_plain:
+                    assert state["result"] == "observation-complete"
+                    assert not state["forced_fixture_cleanup"] and state["known_native_dead"]
+                    assert state["native_tuis"] == 1 and state["workers"] == state["timers"] == 0
+                    assert server.counts["main"] == 0 and not server.rejections
                 else:
-                    linux_lifecycle(output, state, report)
+                    assert state["result"] == "observation-complete" and state["native_exit"] == 0
+                    assert (
+                        not state["forced_fixture_cleanup"] and not state["forced_worker_cleanup"]
+                    )
+                    assert state["workers"] == state["timers"] == 1
+                    assert state["current_runtime_hashes"] == runtime
+                    assert server.counts["main"] == 1 and not server.rejections
+                    assert not output.joinpath("unexpected-request").exists()
+                    if mac:
+                        from tests.native.claude.channel_darwin import functional_lifecycle
+
+                        report["managed_lifecycle"] = functional_lifecycle(state)
+                    else:
+                        linux_lifecycle(output, state, report)
             finally:
                 report["http_counts"] = server.counts
                 report["rejections"] = server.rejections

@@ -9,8 +9,8 @@ from pathlib import Path
 
 import psutil
 
-from ...activation import _private_read
 from ...processes import ProcessIdentity
+from ...runtime import _private_read
 from ...session import process_alive
 from .api import APIError, Client, Endpoint
 

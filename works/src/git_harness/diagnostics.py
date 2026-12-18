@@ -3,10 +3,61 @@
 import os
 import stat
 import sys
-from contextlib import redirect_stderr
+import threading
+from contextlib import contextmanager, redirect_stderr
+from contextvars import ContextVar
 
 from .errors import ExitCode, GitHarnessError
 from .session import _runtime_directory
+
+_field_scope = ContextVar("native_field_warning_scope", default=None)
+
+
+@contextmanager
+def warning_scope(*, new=False):
+    """Keep field observations in one command/helper lifetime, never on disk."""
+    if not new and _field_scope.get() is not None:
+        yield
+        return
+    token = _field_scope.set((set(), threading.Lock()))
+    try:
+        yield
+    finally:
+        _field_scope.reset(token)
+
+
+def warn_native(harness, operation, field, message):
+    # Do not consume a warning before diagnostics become available, or open a log.
+    if not isinstance(sys.stderr, _Stream):
+        return
+    state = _field_scope.get()
+    if state is None:
+        warn(message)
+        return
+    seen, lock = state
+    key = harness, operation, field
+    with lock:
+        if key not in seen:
+            warn(message)
+            seen.add(key)
+
+
+def native_fields(harness, value, known, optional=(), *, operation="read_history"):
+    for field in sorted(set(value) - set(known)):
+        warn_native(
+            harness,
+            operation,
+            field,
+            f"warning: {harness} {operation}: additional native field {field!a:.80}",
+        )
+    for field in optional:
+        if field not in value:
+            warn_native(
+                harness,
+                operation,
+                field,
+                f"warning: {harness} {operation}: missing optional native field {field}",
+            )
 
 
 class DiagnosticFileError(GitHarnessError):
@@ -48,6 +99,7 @@ def warn(message):
         print(message, file=sys.stderr)
 
 
+@warning_scope()
 def run_with_diagnostics(target, operation):
     """Keep diagnostic I/O failures outside the original operation and cleanup."""
     path = target.runtime_directory / "diagnostics.log"

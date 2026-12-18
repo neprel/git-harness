@@ -79,9 +79,9 @@ def test_only_one_known_file_read_and_closed_fields_no_process_observation(monke
         "kind_match",
         "entrypoint_match",
         "domain_match",
-        "start_grammar",
     ]:
         assert facts["native_metadata_" + key] is True
+    assert facts["native_metadata_start_grammar"] is None
     assert facts["native_metadata_status"] == 1
     assert all(value is None or type(value) in (bool, int) for value in facts.values())
     assert "PRIVATE" not in json.dumps(facts) and record["sessionId"] not in json.dumps(facts)
@@ -160,7 +160,7 @@ def test_literal_guard_mismatches_are_flags_not_values(tmp_path, field, value, f
     facts = projection.metadata_facts(
         tmp_path, 91, metadata_record(tmp_path)["sessionId"], tmp_path
     )
-    assert facts["native_metadata_" + flag] is False
+    assert facts["native_metadata_" + flag] is (None if flag == "start_grammar" else False)
     assert "PRIVATE" not in json.dumps(facts) and "foreign" not in json.dumps(facts)
 
 

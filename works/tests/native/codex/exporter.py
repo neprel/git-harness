@@ -1,4 +1,4 @@
-"""Future fixture-only raw export. No native client or product operation is invoked."""
+"""Fixture-only exports and closed ordering facts; no native operation is invoked."""
 
 import hashlib
 import json
@@ -201,3 +201,78 @@ def export_provider_requests(requests, destination):
         )
     (destination / "manifest.json").write_text(json.dumps(records, indent=2) + "\n")
     return records
+
+
+def ordinary_gate_observation(controller):
+    """Small functional ordering facts for the existing CI observation channel."""
+    assert controller["ordinary_shared_daemon_gate"] is True
+    assert not controller["forced_cleanup"] and not controller["remaining_known_native"]
+    assert len(controller["views"]) == 2
+    assert all(item["exit"] == 0 for item in controller["views"])
+    after_exit = []
+    for view in controller["views"]:
+        state = view["after_TUI_exit"]
+        assert state["tui_exited"] is True and state["backend_alive"] is True
+        assert state["loaded"] is False
+        activity = state["activity"]
+        after_exit.append(
+            dict(
+                tui_exited=True,
+                backend_alive=True,
+                native_loaded=False,
+                activity=activity if activity in {"idle", "active", "notLoaded"} else "unknown",
+            )
+        )
+    assert controller["fixture_daemon_cleanup"]["signal"] == "SIGTERM"
+    progress = []
+    for marker in ("TASK011_CORE_IDLE", "TASK011_CORE_BUSY", "TASK068_ORDINARY"):
+        rows = {}
+        for event in (
+            "Working_while_response_pending",
+            "mock_response_release",
+            "first_mock_response_write",
+            "receiving_turn_completed",
+        ):
+            selected = [
+                item
+                for item in controller["ordering"]
+                if item["event"] == event and item.get("marker") == marker
+            ]
+            assert len(selected) == 1
+            rows[event] = selected[0]
+        working = rows["Working_while_response_pending"]
+        pending, visible = working["provider_pending_ns"], working["monotonic_ns"]
+        release = rows["mock_response_release"]["monotonic_ns"]
+        written = rows["first_mock_response_write"]["write_returned_monotonic_ns"]
+        completed = rows["receiving_turn_completed"]["monotonic_ns"]
+        assert all(type(value) is int for value in (pending, visible, release, written, completed))
+        assert pending <= visible < release <= written <= completed
+        digest = working["screen_sha256"]
+        assert len(digest) == 64 and all(letter in "0123456789abcdef" for letter in digest)
+        progress.append(
+            dict(
+                marker=marker,
+                pending_ns=pending,
+                Working_ns=visible,
+                release_ns=release,
+                write_ns=written,
+                completed_ns=completed,
+                screen_sha256=digest,
+            )
+        )
+    return dict(
+        case="codex-ordinary-shared-daemon",
+        gate=True,
+        views=2,
+        main_turns=3,
+        canonical_registration_before_input=True,
+        queue_admission_and_receiving_turn=True,
+        exact_unicode_multiline_from=True,
+        ordered_history=True,
+        resume_zero_turn=True,
+        native_exit_codes=[0, 0],
+        product_preserved_shared_daemon=True,
+        after_exit=after_exit,
+        timing_threshold=None,
+        progress=progress,
+    )

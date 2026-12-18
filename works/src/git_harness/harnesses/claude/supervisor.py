@@ -10,11 +10,11 @@ from pathlib import Path
 
 import psutil
 
-from ...activation import Budget
 from ...defaults import DEFAULTS, Environment
 from ...errors import GitHarnessError
 from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...processes import ProcessIdentity, stop_workers
+from ...runtime import Budget
 from ...session import NativeSession, RuntimeOwner, Target, local_boot, register
 from ...tmux import TmuxTransport
 from ...validation import duration
@@ -34,6 +34,7 @@ class Receipt:
     target: Target
     session_id: str
     owner: RuntimeOwner
+    fresh: bool = False
 
 
 def supported_platform():
@@ -70,21 +71,23 @@ def runtime_id(target, cwd, home, sid, helper, child):
     )
 
 
-def finalize(receipt, adapters, environment, *, timeout=None, stop_timeout=None):
+def finalize(receipt, adapters, environment, *, timeout=None, stop_timeout=None, checkpoint=True):
     """Captured original owner/source; stop runs even after failed sync."""
     clean = True
     try:
-        synchronize(
-            HistoryStore(receipt.target, Environment.from_environ(environment)),
-            adapters,
-            environment,
-            SyncRequest(
-                duration(DEFAULTS.timeout) if timeout is None else timeout,
-                expected_owner=receipt.owner,
-                expected_source=SourceIdentity("claude", receipt.session_id),
-                enable=False,
-            ),
-        )
+        if checkpoint:
+            synchronize(
+                HistoryStore(receipt.target, Environment.from_environ(environment)),
+                adapters,
+                environment,
+                SyncRequest(
+                    duration(DEFAULTS.timeout) if timeout is None else timeout,
+                    expected_owner=receipt.owner,
+                    expected_source=SourceIdentity("claude", receipt.session_id),
+                    enable=False,
+                    allow_empty=receipt.fresh,
+                ),
+            )
     except (OSError, ValueError, GitHarnessError):
         clean = False
         print("git-harness: Claude original-owner final sync failed", file=sys.stderr)
@@ -151,7 +154,11 @@ def supervise(
                         observed = metadata.observe(
                             home, identity.pid, sid, cwd, budget.remaining()
                         )
-                        if process.ppid() != helper.pid or process.uids().real != os.geteuid():
+                        if (
+                            observed.created_at != identity.created_at
+                            or process.ppid() != helper.pid
+                            or process.uids().real != os.geteuid()
+                        ):
                             raise OwnedUnknown("Claude child association is unverified")
                         native = NativeSession("claude", sid, cwd, owner=owner)
                         native = replace(
@@ -187,14 +194,16 @@ def supervise(
                             return_receipt=True,
                         )
                         if (
-                            committed.enrollment is not None
-                            or committed.descriptor.get("harness") != "claude"
+                            committed.descriptor.get("harness") != "claude"
                             or committed.descriptor.get("claude", {}).get("session_id") != sid
                             or not committed.descriptor.get("agent_id")
                         ):
                             raise OwnedUnknown("Claude registration reply is unverified")
                         receipt = Receipt(
-                            target, sid, replace(owner, agent_id=committed.descriptor["agent_id"])
+                            target,
+                            sid,
+                            replace(owner, agent_id=committed.descriptor["agent_id"]),
+                            fresh=not resumed,
                         )
                     except metadata.MetadataUnknown as error:
                         failure = f": {error}"
@@ -216,7 +225,9 @@ def supervise(
                         file=sys.stderr,
                     )
                     warned = True
-                child.wait(timeout=0.05)
+                child.wait() if receipt is not None or failed or warned else child.wait(
+                    timeout=0.05
+                )
             except subprocess.TimeoutExpired:
                 continue
             except KeyboardInterrupt:

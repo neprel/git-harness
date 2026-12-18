@@ -3,12 +3,11 @@
 import os
 import re
 import stat
-import sys
 
 import psutil
 
-from ...activation import Budget
 from ...history import HistoryConflict
+from ...runtime import Budget
 from ..base import MissingHistory, ReadHistoryRequest
 from . import metadata, read_context, storage
 from .history import _json, session_id
@@ -46,11 +45,8 @@ def _published(home, budget):
                         continue
                     if not re.fullmatch(r"[1-9][0-9]*\.json", name):
                         raise metadata.MetadataUnknown("Claude published PID name is unverified")
-                    if sys.platform == "darwin":
-                        raw, stamp = metadata._read_snapshot(sessions, name)
-                        records.append((name, raw, stamp))
-                    else:
-                        records.append((name, metadata._read(sessions, name)))
+                    raw, stamp = metadata._read_snapshot(sessions, name)
+                    records.append((name, raw, stamp))
                 opened = os.fstat(sessions)
                 current = os.stat("sessions", dir_fd=directory, follow_symlinks=False)
                 if _stamp(opened) != _stamp(current) or names != sorted(os.listdir(sessions)):
@@ -72,7 +68,7 @@ def _writers(snapshot, native, budget):
     states = []
     for reference in registry[2]:
         name, raw = reference[:2]
-        stamp = reference[2] if sys.platform == "darwin" and len(reference) == 3 else None
+        stamp = reference[2]
         budget.remaining()
         record = _json(raw)
         if (
@@ -84,18 +80,14 @@ def _writers(snapshot, native, budget):
         existing = session_id(record.get("sessionId"))
         if existing != native.session_id:
             continue
-        missing_start = sys.platform == "darwin" and "procStart" not in record
         if (
             record.get("cwd") != str(native.launch_directory)
             or record.get("pidDomain") != metadata.pid_domain()
-            or (not missing_start and not metadata.valid_proc_start(record.get("procStart")))
         ):
             raise metadata.MetadataUnknown("Claude matching writer identity is unverified")
         pid = record["pid"]
         if not psutil.pid_exists(pid):
-            if missing_start:
-                raise metadata.MetadataUnknown("Claude missing-token writer birth is unverified")
-            states.append((pid, record["procStart"], False))
+            states.append((pid, None, False))
             continue
         process = metadata._process(pid, budget.deadline)
         if (
@@ -103,15 +95,15 @@ def _writers(snapshot, native, budget):
             or process[3] != native.launch_directory
         ):
             raise metadata.MetadataUnknown("Claude matching writer changed")
-        # Preserve full Darwin birth in the existing before/after writer witness.
-        states.append((pid, process if sys.platform == "darwin" else record["procStart"], True))
+        # Retain ordinary OS identity across the before/after activity check.
+        states.append((pid, process, True))
     return tuple(states)
 
 
 def active(request):
     """Return activity at this observation only; uncertainty raises, never caches."""
     native = request.session
-    if native.owner is not None or native.enrollment is not None:
+    if native.owner is not None:
         raise HistoryConflict("Claude fresh import has runtime ownership")
     budget = Budget(request.timeout)
     home = read_context.home(native)
@@ -123,25 +115,18 @@ def active(request):
     if evidence is None:
         raise HistoryConflict("Claude fresh projection evidence is missing")
 
-    def sealed():
+    def validated():
         result = storage.read(
             ReadHistoryRequest(native, budget.remaining()), {"CLAUDE_CONFIG_DIR": str(home)}
         )
-        if (
-            isinstance(result, MissingHistory)
-            or result.projection is None
-            or result.cursor.byte_offset != evidence["byte_offset"]
-            or result.cursor.prefix_sha256 != evidence["prefix_sha256"]
-            or path.stat().st_size != evidence["byte_offset"]
-            or (_file(path), _file(sidecar)) != stamps
-        ):
-            raise HistoryConflict("Claude fresh projection is extended or changed")
+        if isinstance(result, MissingHistory) or (_file(path), _file(sidecar)) != stamps:
+            raise HistoryConflict("Claude imported history changed during activity observation")
         return result
 
-    before = sealed()
+    before = validated()
     first = _published(home, budget)
     writers = _writers(first, native, budget)
-    after = sealed()
+    after = validated()
     second = _published(home, budget)
     if (
         first != second

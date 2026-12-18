@@ -25,10 +25,10 @@ from typing import Literal
 
 import psutil
 
-from ...activation import Budget
 from ...errors import GitHarnessError
 from ...history import JSONValue
 from ...processes import ProcessIdentity
+from ...runtime import Budget
 from ...session import NativeSession, RuntimeOwner
 from .history import session_id
 from .wire import bytes_field, fields, integer_field, one, text_field

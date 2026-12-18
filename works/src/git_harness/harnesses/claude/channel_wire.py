@@ -5,7 +5,7 @@ import selectors
 import threading
 import time
 
-from ...activation import Budget
+from ...runtime import Budget
 from .history import _dump, _json
 
 VERSION = "2025-11-25"
@@ -59,8 +59,9 @@ class Output:
 
 
 class Wire:
-    def __init__(self, output):
+    def __init__(self, output, *, channel_enabled=False):
         self.output = output
+        self.channel_enabled = channel_enabled
         self.negotiated = False
         self.failed = False
         self.ready = threading.Event()
@@ -110,7 +111,11 @@ class Wire:
                         "result": {
                             "protocolVersion": VERSION,
                             "serverInfo": {"name": NAME, "version": "1.0.0"},
-                            "capabilities": {"experimental": {"claude/channel": {}}},
+                            "capabilities": (
+                                {"experimental": {"claude/channel": {}}}
+                                if self.channel_enabled
+                                else {}
+                            ),
                         },
                     }
                 ),
@@ -124,13 +129,26 @@ class Wire:
         elif "id" in value:
             if method == "ping":
                 result = {"result": {}}
+            elif not self.channel_enabled and method in {
+                "tools/list",
+                "resources/list",
+                "resources/templates/list",
+                "prompts/list",
+            }:
+                key = {
+                    "tools/list": "tools",
+                    "resources/list": "resources",
+                    "resources/templates/list": "resourceTemplates",
+                    "prompts/list": "prompts",
+                }[method]
+                result = {"result": {key: []}}
             else:
                 result = {"error": {"code": -32601, "message": "Method not found"}}
             self.emit(frame({"jsonrpc": "2.0", "id": identifier, **result}), timeout)
         # MCP notifications without a supported handler do not require a reply.
 
     def channel(self, text, timeout):
-        if not self.ready.is_set():
+        if not self.channel_enabled or not self.ready.is_set():
             raise ValueError("Claude MCP initialization is incomplete")
         raw = frame(
             {

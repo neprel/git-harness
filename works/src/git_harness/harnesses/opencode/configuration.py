@@ -50,6 +50,11 @@ def configure(request):
             "in the actual launch directory.",
             "TUI quit cleanup is not guaranteed; use git-harness stop to reconcile triggers.",
         ),
+        setup_actions=(
+            "OpenCode: grant native project/plugin trust; no trust was granted.",
+            "If the plugin is outside native Git/Hg project discovery, run "
+            "git-harness config --harness opencode in the actual launch directory.",
+        ),
     )
     if not request.dry_run:
         for edit in edits:

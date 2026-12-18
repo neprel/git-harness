@@ -1,4 +1,4 @@
-"""Private owned-server common operations; public capabilities remain unverified."""
+"""Operations against a captured local Codex server and selected native root."""
 
 import os
 import sys
@@ -9,10 +9,10 @@ from pathlib import Path
 
 import psutil
 
-from ...activation import Budget
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
 from ...history import HistoryConflict
+from ...runtime import Budget
 from ...session import process_alive
 from ..base import Activity, MissingHistory, ProbeResult, ReadHistoryRequest
 from . import api, owned, read_context, storage
@@ -25,7 +25,6 @@ def connection(native, budget):
     owner = native.owner
     if (
         native.harness != "codex"
-        or native.enrollment is not None
         or owner is None
         or not owner.agent_id
         or owner.runtime_id != "codex:" + session_id(native.session_id)
@@ -283,17 +282,13 @@ def _fd_owned(info, process, budget):
 
 
 class OwnedAdapter(Adapter):
-    """Used only by the private supervisor/verification, not the public registry."""
+    """Probe and deliver against existing native identity without starting a server."""
 
     def probe(self, request):
         native = request.session
         try:
             budget = Budget(request.timeout)
-            if (
-                native.harness != self.name
-                or native.enrollment is not None
-                or native.history_context is None
-            ):
+            if native.harness != self.name or native.history_context is None:
                 raise api.APIError("Codex native origin or legacy binding is missing")
             if native.owner is not None:
                 if not native.owner.agent_id or native.owner.runtime_id != "codex:" + session_id(

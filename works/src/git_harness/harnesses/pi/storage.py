@@ -11,8 +11,8 @@ import uuid
 from dataclasses import replace
 from datetime import UTC, datetime
 
-from ...activation import Budget
 from ...history import HistoryConflict, _boundary
+from ...runtime import Budget
 from ...session import NativeSession, local_boot, process_alive
 from ..base import ReadHistoryResult, WriteHistoryResult
 from . import history, native, read_context
@@ -56,25 +56,47 @@ def prefix(session, raw):
     )
 
 
+def _continued_leaf(raw, cursor):
+    """Qualify a linear cold continuation; never guess a changed native branch."""
+    try:
+        if not raw.endswith(b"\n"):
+            raise ValueError
+        leaf = cursor.branch_head
+        records = raw.splitlines()
+        for line in records[cursor.record_count :]:
+            record = history._load(line)
+            if not isinstance(record, dict) or record["parentId"] != leaf:
+                raise ValueError
+            leaf = record["id"]
+        return leaf
+    except (KeyError, TypeError, ValueError) as error:
+        raise HistoryConflict(
+            "Pi cold continuation has an unverified or divergent branch"
+        ) from error
+
+
 def read_import(request):
     """Read the sealed file projection, never infer a live SDK branch or activity."""
     budget = Budget(request.timeout)
     session = request.session
     origin = read_context.decode(session)
     receipt = origin.get("import")
-    if session.owner is not None or receipt is None:
+    if (session.owner is not None and not ended(session)) or receipt is None:
         raise HistoryConflict("Pi sealed projection needs an ownerless import receipt")
     path = origin["session_file"]
     raw = native.raw_file(path, 256 * 1024**2)
-    prefix(session, raw)
+    imported = prefix(session, raw)
+    leaf = receipt["leaf_id"]
     if len(raw) != receipt["byte_offset"]:
-        raise HistoryConflict("Pi extended native file needs a verified SDK branch")
+        if not ended(session):
+            raise HistoryConflict("Pi extended native file needs a verified SDK branch")
+        leaf = _continued_leaf(raw, imported.cursor)
     value = history.decode(
         raw,
         session.session_id,
         session.launch_directory,
         native_version=origin["client_version"],
-        leaf_id=receipt["leaf_id"],
+        leaf_id=leaf,
         cursor=request.cursor,
     )
     budget.remaining()
@@ -83,7 +105,7 @@ def read_import(request):
         value.events,
         value.cursor,
         value.losses,
-        _boundary(receipt["projection"]),
+        _boundary(receipt["projection"]) if len(raw) == receipt["byte_offset"] else None,
     )
 
 
@@ -98,23 +120,31 @@ def ended(session):
 
 
 def read_checkpoint(request):
-    """Ended view's exact known checkpoint; no replacement-inactivity claim."""
+    """Ended view's validated prefix and linear suffix; no replacement activity claim."""
     budget = Budget(request.timeout)
     session, cursor = request.session, request.cursor
-    if not ended(session) or cursor is None:
-        raise HistoryConflict("Pi cold read needs an ended owner and explicit checkpoint")
+    if not ended(session):
+        raise HistoryConflict("Pi cold read needs an ended owner")
     origin = read_context.decode(session)
     path = origin["session_file"]
     raw = native.raw_file(path, 256 * 1024**2)
-    if cursor.byte_offset != len(raw) or cursor.prefix_sha256 != hashlib.sha256(raw).hexdigest():
-        raise HistoryConflict("Pi cold native file differs from the known checkpoint")
     imported = prefix(session, raw)
+    anchor = cursor or (imported.cursor if imported is not None else None)
+    if anchor is None:
+        anchor = history.decode(
+            raw.split(b"\n", 1)[0] + b"\n",
+            session.session_id,
+            session.launch_directory,
+            native_version=origin["client_version"],
+            leaf_id=None,
+        ).cursor
+    leaf = _continued_leaf(raw, anchor)
     value = history.decode(
         raw,
         session.session_id,
         session.launch_directory,
         native_version=origin["client_version"],
-        leaf_id=cursor.branch_head,
+        leaf_id=leaf,
         cursor=cursor,
     )
     if imported is not None:
@@ -123,7 +153,7 @@ def read_checkpoint(request):
             session.session_id,
             session.launch_directory,
             native_version=origin["client_version"],
-            leaf_id=cursor.branch_head,
+            leaf_id=leaf,
             cursor=imported.cursor,
         )
     if not ended(session):

@@ -470,18 +470,15 @@ def test_missing_platform_peer_credentials_is_explicitly_unsupported(monkeypatch
         api._peer(None)
 
 
-@pytest.mark.parametrize("adapter", ["codex", "opencode", "pi"])
+@pytest.mark.parametrize("adapter", ["codex", "pi"])
 def test_kernel_peer_identity_is_the_actual_python_server_child(processes, adapter):
     import select
     import sys
     import tempfile
 
-    from git_harness.harnesses.opencode import witness
     from git_harness.harnesses.pi import protocol
 
-    peer = {"codex": api._peer, "opencode": witness.peer_identity, "pi": protocol.peer_identity}[
-        adapter
-    ]
+    peer = {"codex": api._peer, "pi": protocol.peer_identity}[adapter]
     program = (
         "import socket,sys;server=socket.socket(socket.AF_UNIX);"
         "server.bind(sys.argv[1]);server.listen(1);print('ready',flush=True);"

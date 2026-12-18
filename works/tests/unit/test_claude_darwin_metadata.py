@@ -1,9 +1,7 @@
 """Known-PID Darwin native token controls; never a Claude process."""
 
-import hashlib
 import json
 import os
-import subprocess
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -14,7 +12,7 @@ import pytest
 from git_harness.harnesses.claude import metadata, supervisor
 from git_harness.processes import ProcessIdentity
 
-START = "Thu Dec  3 11:00:00 2026"
+START = "former optional native token"
 
 
 @pytest.fixture
@@ -22,10 +20,17 @@ def candidate(monkeypatch, tmp_path, fake_clock):
     monkeypatch.setattr(metadata, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     binary = tmp_path / "not-native"
     binary.write_bytes(b"synthetic executable identity; never executed")
-    checksum = hashlib.sha256(binary.read_bytes()).hexdigest()
+    info = binary.stat()
+    executable_identity = (
+        info.st_dev,
+        info.st_ino,
+        info.st_size,
+        info.st_mtime_ns,
+        info.st_ctime_ns,
+    )
     state = SimpleNamespace(
         identity=ProcessIdentity(42, 1796295600.5),
-        checksum=checksum,
+        executable_identity=executable_identity,
         binary=binary,
         executable=binary,
         arguments=[str(binary)],
@@ -63,20 +68,19 @@ def observed(candidate):
     return metadata._process(42, candidate.clock.monotonic() + 5)
 
 
-def test_exact_native_birth_string_domain_hash_and_cwd(candidate):
+def test_exact_os_creation_time_domain_file_identity_and_cwd(candidate):
     assert observed(candidate) == (
-        START,
-        "darwin",
-        candidate.checksum,
-        candidate.cwd,
         candidate.identity.created_at,
+        "darwin",
+        candidate.executable_identity,
+        candidate.cwd,
     )
     assert candidate.calls == [42]
     assert candidate.live == [candidate.identity, candidate.identity]
     assert candidate.identity.created_at % 1 == 0.5
 
 
-@pytest.mark.parametrize("birth", [float("nan"), float("inf"), float("-inf"), 1e30])
+@pytest.mark.parametrize("birth", [float("nan"), float("inf"), float("-inf"), 0, -1])
 def test_unrepresentable_kernel_birth_refuses(candidate, birth):
     candidate.identity = ProcessIdentity(42, birth)
     with pytest.raises(metadata.MetadataUnknown):
@@ -96,24 +100,16 @@ def test_unreadable_kernel_identity_refuses(candidate, monkeypatch, error):
 
 
 @pytest.mark.parametrize(
-    "birth,expected",
-    [
-        (0.5, "Thu Jan  1 00:00:00 1970"),
-        (951827696.999999, "Tue Feb 29 12:34:56 2000"),
-        (1709251199.9, "Thu Feb 29 23:59:59 2024"),
-        (2147483647.999999, "Tue Jan 19 03:14:07 2038"),
-        (4102444800.5, "Fri Jan  1 00:00:00 2100"),
-    ],
+    "birth", [0.5, 951827696.999999, 1709251199.9, 2147483647.999999, 4102444800.5]
 )
-def test_exact_kernel_seconds_UTC_C_day_padding(candidate, monkeypatch, birth, expected):
+def test_os_create_time_needs_no_timezone_formatting(candidate, monkeypatch, birth):
     candidate.identity = ProcessIdentity(42, birth)
-    # Locale/timezone APIs are not used or mutated by the reader.
     import locale
 
     monkeypatch.setattr(locale, "setlocale", lambda *args: pytest.fail("global locale mutation"))
     monkeypatch.setattr(time, "tzset", lambda: pytest.fail("global timezone mutation"))
     monkeypatch.setenv("TZ", "Pacific/Honolulu")
-    assert observed(candidate)[0] == expected
+    assert observed(candidate)[0] == birth
     assert candidate.live == [candidate.identity, candidate.identity]
 
 
@@ -127,7 +123,8 @@ def test_changed_exact_process_birth_refuses(candidate, monkeypatch):
 def test_changed_binary_is_observed_but_expired_deadline_still_refuses(candidate):
     candidate.binary.write_bytes(b"new compatible executable bytes")
     result = observed(candidate)
-    assert result[2] == hashlib.sha256(candidate.binary.read_bytes()).hexdigest()
+    assert result[2] != candidate.executable_identity
+    assert result[2][:2] == candidate.executable_identity[:2]
     with pytest.raises(metadata.MetadataUnknown):
         metadata._process(42, candidate.clock.monotonic())
 
@@ -141,7 +138,9 @@ def test_changed_binary_is_observed_but_expired_deadline_still_refuses(candidate
         ("pidDomain", "linux::fixture"),
     ],
 )
-def test_published_mac_record_requires_native_domain_and_token(tmp_path, monkeypatch, field, value):
+def test_published_mac_record_uses_domain_and_os_publication_time(
+    tmp_path, monkeypatch, field, value
+):
     home = tmp_path / "profile"
     folder = home / "sessions"
     folder.mkdir(parents=True, mode=0o700)
@@ -164,15 +163,15 @@ def test_published_mac_record_requires_native_domain_and_token(tmp_path, monkeyp
     (folder / "42.json").write_text(json.dumps(record))
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
     monkeypatch.setattr(
-        metadata, "_process", lambda pid, deadline: (START, "darwin", "pin", tmp_path)
+        metadata, "_process", lambda pid, deadline: (100.5, "darwin", (1, 2, 3, 4, 5), tmp_path)
     )
-    if field:
+    if field == "pidDomain":
         with pytest.raises(metadata.MetadataUnknown):
             metadata.observe(home, 42, native_id, tmp_path)
     else:
         before = (folder / "42.json").read_bytes()
         result = metadata.observe(home, 42, native_id, tmp_path)
-        assert (result.proc_start, result.pid_domain, result.status) == (START, "darwin", "idle")
+        assert (result.created_at, result.pid_domain, result.status) == (100.5, "darwin", "idle")
         assert (folder / "42.json").read_bytes() == before
 
 
@@ -192,21 +191,19 @@ def test_platform_and_native_pin_selection(monkeypatch, platform, machine, suppo
 
 
 @pytest.mark.darwin_kernel
-def test_real_ordinary_python_identity_uses_native_ps_string(monkeypatch, fake_clock):
+def test_real_ordinary_python_identity_uses_os_create_time(monkeypatch, fake_clock):
     monkeypatch.setattr(metadata, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     path = Path(psutil.Process().exe())
-    checksum = hashlib.sha256(path.read_bytes()).hexdigest()
-    result = metadata._darwin_process(os.getpid(), fake_clock.monotonic() + 5)
-    oracle = subprocess.run(
-        ["/bin/ps", "-o", "lstart=", "-p", str(os.getpid())],
-        env={**os.environ, "LC_ALL": "C", "TZ": "UTC"},
-        capture_output=True,
-        check=True,
+    info = path.stat()
+    executable_identity = (
+        info.st_dev,
+        info.st_ino,
+        info.st_size,
+        info.st_mtime_ns,
+        info.st_ctime_ns,
     )
-    assert result[0] == oracle.stdout.decode("ascii").strip()
-    assert not oracle.stderr and metadata.valid_proc_start(result[0])
-    assert result[1:4] == ("darwin", checksum, Path.cwd())
-    assert result[4] == psutil.Process(os.getpid()).create_time()
+    result = metadata._process(os.getpid(), fake_clock.monotonic() + 5)
+    assert result == (psutil.Process().create_time(), "darwin", executable_identity, Path.cwd())
 
 
 @pytest.mark.parametrize("route", ["absolute", "relative", "alias", "process-path"])
@@ -221,7 +218,14 @@ def test_actual_entry_aliases_bind_to_same_executable(candidate, route):
         candidate.binary.chmod(0o700)
         candidate.arguments[:] = [candidate.binary.name]
         candidate.environment["PATH"] = str(candidate.binary.parent)
-    assert observed(candidate)[2] == candidate.checksum
+    info = candidate.binary.stat()
+    assert observed(candidate)[2] == (
+        info.st_dev,
+        info.st_ino,
+        info.st_size,
+        info.st_mtime_ns,
+        info.st_ctime_ns,
+    )
 
 
 @pytest.mark.parametrize("change", ["wrong-executable", "missing-process-path", "wrong-uid"])

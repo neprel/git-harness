@@ -8,6 +8,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from dataclasses import asdict, replace
 from pathlib import Path
@@ -18,8 +19,7 @@ import pytest
 
 import git_harness.launch as core_launch
 import git_harness.session as session
-from git_harness import activation
-from git_harness.activation import Budget
+from git_harness import runtime as activation
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import LaunchRequest, ProbeRequest
 from git_harness.harnesses.codex import (
@@ -33,6 +33,7 @@ from git_harness.harnesses.codex import (
 )
 from git_harness.history import HistoryStore
 from git_harness.processes import ProcessIdentity
+from git_harness.runtime import Budget
 from git_harness.session import NativeSession, RuntimeOwner, Target, register
 from tests.support.fake_harness import FakeHarness
 
@@ -193,11 +194,14 @@ class Child:
         self.pid, self.events, self.kind = pid, events, kind
         self.returncode = None
         self.interrupted = False
+        self.stopped = threading.Event()
 
     def poll(self):
         return self.returncode
 
-    def wait(self, timeout):
+    def wait(self, timeout=None):
+        if timeout is None and self.kind == "server":
+            self.stopped.wait()
         if self.returncode is not None:
             return self.returncode
         if self.kind == "tui" and not self.interrupted:
@@ -210,15 +214,25 @@ class Child:
     def terminate(self):
         self.events.append(self.kind + "-term")
         self.returncode = 0
+        self.stopped.set()
 
     def kill(self):
         self.events.append(self.kind + "-kill")
         self.returncode = -9
+        self.stopped.set()
 
 
 @pytest.fixture
 def supervisor(workspace, monkeypatch):
-    events, children, argv = [], [], []
+    events, children, argv, waiters = [], [], [], []
+    thread = threading.Thread
+
+    def waiter(*args, **kwargs):
+        value = thread(*args, **kwargs)
+        waiters.append(value)
+        return value
+
+    monkeypatch.setattr(launch, "threading", SimpleNamespace(Thread=waiter))
     real_popen = subprocess.Popen
     endpoint_holder = []
     binary = workspace.executable("codex", "raise AssertionError('must not execute')")
@@ -276,7 +290,7 @@ def supervisor(workspace, monkeypatch):
         return True
 
     monkeypatch.setattr(launch, "finalize", finalize)
-    return SimpleNamespace(
+    yield SimpleNamespace(
         real_popen=real_popen,
         events=events,
         children=children,
@@ -286,6 +300,13 @@ def supervisor(workspace, monkeypatch):
         receipts=receipts,
         endpoint=endpoint_holder,
     )
+    # Even deliberately unreapable fake children must not leave unit waiters
+    # running into unrelated real PTY tests in this pytest process.
+    for child in children:
+        child.stopped.set()
+    for value in waiters:
+        value.join(timeout=1)
+        assert not value.is_alive()
 
 
 def test_supervisor_exact_two_children_idle_receipt_and_drain_before_sync(supervisor, workspace):
@@ -609,7 +630,13 @@ def test_resume_plan_uses_captured_home_cwd_and_canonical_file(workspace, monkey
     assert result.environment["CODEX_HOME"] == workspace.environment["CODEX_HOME"]
     assert result.environment[registration.REGISTRATION] == str(target.path)
     assert result.argv[-3:] == (str(target.path), str(cwd.resolve()), SID)
-    assert "from git_harness.harnesses.codex.launch import main" in result.argv[4]
+    assert result.argv[:5] == (
+        sys.executable,
+        "-I",
+        "-B",
+        "-m",
+        "git_harness.harnesses.codex.launch",
+    )
     assert "from git_harness.cli import main" not in result.argv[4]
     assert "_GIT_HARNESS_CODEX_REGISTRATION" not in environment
     assert not HistoryStore(target).index_path.exists()
@@ -1074,7 +1101,7 @@ def test_installed_helper_signal_and_failure_status_restores_handler(
 @pytest.mark.parametrize(
     "failure,reason",
     [
-        ("budget", ": uncertain_owner: activation operation exceeded its total time budget"),
+        ("budget", ": uncertain_owner: operation exceeded its time budget"),
         ("server", ": Codex owned server exited during startup"),
         ("rpc-budget", ": Codex RPC operation exceeded its time budget"),
         ("rpc-error", ": Codex RPC request was not verified"),
@@ -1457,7 +1484,7 @@ def test_zero_turn_finalizer_preserves_empty_storage_and_original_stop(empty_fin
         assert snapshot.source is None
 
 
-@pytest.mark.parametrize("kind", ["label", "pid", "birth", "runtime", "missing-proof", "unknown"])
+@pytest.mark.parametrize("kind", ["label", "pid", "birth", "missing-proof", "unknown"])
 def test_empty_finalizer_never_borrows_current_or_unknown_authority(
     empty_finalizer, workspace, monkeypatch, kind
 ):
@@ -1797,3 +1824,131 @@ def test_empty_handoff_cannot_replace_a_previously_verified_empty_source(ended_e
             warning=lambda _: None,
         )
     assert store.index_path.read_bytes() == before
+
+
+def test_empty_finalizer_uses_os_identity_instead_of_opaque_runtime_token(
+    empty_finalizer, workspace
+):
+    state = empty_finalizer
+    receipt = replace(
+        state.receipt, owner=replace(state.receipt.owner, runtime_id="former optional token")
+    )
+    assert launch.finalize(receipt, state.adapters, workspace.environment) is True
+
+
+@pytest.mark.parametrize("first", ["tui", "backend"])
+def test_ordinary_wait_reaps_only_owned_children_and_detects_backend_loss(first):
+    command = [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"]
+    children = [subprocess.Popen(command, stdin=subprocess.PIPE) for _ in range(3)]
+    tui, backend, unrelated = children
+    try:
+        selected = tui if first == "tui" else backend
+        selected.stdin.close()
+        if first == "tui":
+            assert launch._wait_native(tui, backend) == 0
+            assert backend.poll() is None
+        else:
+            with pytest.raises(api.APIError, match="backend exited before its TUI"):
+                launch._wait_native(tui, backend)
+            assert tui.poll() is None
+        assert unrelated.returncode is None
+        unrelated.stdin.close()
+        assert unrelated.wait(timeout=5) == 0
+    finally:
+        for child in children:
+            if child.poll() is None:
+                child.terminate()
+            child.wait(timeout=5)
+            if not child.stdin.closed:
+                child.stdin.close()
+
+
+@pytest.mark.parametrize("operation", ["route", "snapshot", "empty-final-sync", "final-sync"])
+def test_history_store_uses_supplied_environment_when_ambient_differs(
+    workspace, monkeypatch, operation
+):
+    monkeypatch.setenv("GIT_HARNESS_HISTORY_MAX_SIZE", "64K")
+    supplied = {**workspace.environment, "GIT_HARNESS_HISTORY_MAX_SIZE": "512K"}
+    target = Target(workspace.work / "selected.json", workspace.work)
+    session.atomic_json(
+        target.path, {"agent_id": "former", "harness": "codex", "codex": {"session_id": SID}}
+    )
+    receipt = launch.Receipt(target, SID, RuntimeOwner("former", ProcessIdentity(42, 100)))
+    stores = []
+
+    def store(*args, **kwargs):
+        value = HistoryStore(*args, **kwargs)
+        stores.append(value)
+        return value
+
+    monkeypatch.setattr(launch, "HistoryStore", store)
+    monkeypatch.setattr(launch, "synchronize", lambda *args: None)
+    monkeypatch.setattr(launch, "stop_workers", lambda *args, **kwargs: None)
+    request = LaunchRequest(workspace.work, target.path, supplied, SID)
+    if operation == "route":
+        native = NativeSession("codex", SID, workspace.work)
+        native = replace(
+            native, history_context=read_context.encode(native, Path(supplied["CODEX_HOME"]))
+        )
+        monkeypatch.setattr(launch, "retained_native_sessions", lambda *args: (native,))
+        assert launch._route(request)[0] == workspace.work
+    elif operation == "snapshot":
+        assert launch._fresh_session(request) is False
+    elif operation == "empty-final-sync":
+        assert launch._empty_final_sync(receipt, {}, supplied, Budget(1)) is False
+    else:
+        monkeypatch.setattr(launch, "_empty_final_sync", lambda *args: False)
+        assert launch.finalize(receipt, {}, supplied) is True
+    assert stores and all(store.environment.history_max_size == 512 * 1024 for store in stores)
+    assert all(store.target == target for store in stores)
+
+
+def test_requested_root_survives_auxiliary_title_inventory(workspace):
+    calls = []
+
+    def selected(sid, cwd):
+        calls.append(sid)
+        assert sid == SID
+        return row(cwd)
+
+    client = SimpleNamespace(loaded=lambda: (OTHER, SID), thread=selected)
+    assert owned.root(client, workspace.work, SID).session_id == SID
+    assert calls == [SID]
+
+
+@pytest.mark.parametrize("change", [None, "endpoint", "home", "arguments", "uid"])
+def test_shared_server_requires_exact_private_profile_and_socket_identity(
+    workspace, monkeypatch, change
+):
+    home = Path(workspace.environment["CODEX_HOME"])
+    endpoint = home / "app-server-control/app-server-control.sock"
+    binary = workspace.bin / "fake-native"
+    binary.write_text("synthetic native path; never executed")
+    native = identity()
+    facts = [
+        native,
+        os.getuid(),
+        binary,
+        (str(binary), "app-server", "--listen", "unix://"),
+        workspace.root,
+        workspace.environment,
+    ]
+    if change == "endpoint":
+        endpoint = workspace.work / "different.sock"
+    elif change == "home":
+        facts[5] = {**workspace.environment, "CODEX_HOME": str(workspace.root)}
+    elif change == "arguments":
+        facts[3] += ("--unknown",)
+    elif change == "uid":
+        facts[1] += 1
+    monkeypatch.setattr(registration, "_snapshot", lambda process: tuple(facts))
+    checked = []
+    monkeypatch.setattr(owned, "endpoint_identity", lambda path: checked.append(path))
+    monkeypatch.setattr(owned, "executable", lambda *args: binary)
+    if change:
+        with pytest.raises(api.APIError):
+            owned.server(native, endpoint, workspace.work, home, Budget(1))
+        assert checked == []
+    else:
+        owned.server(native, endpoint, workspace.work, home, Budget(1))
+        assert checked == [endpoint]

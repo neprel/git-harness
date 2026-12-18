@@ -8,10 +8,10 @@ from unittest.mock import Mock
 
 import pytest
 
-from git_harness.activation import Budget
 from git_harness.defaults import Environment
 from git_harness.errors import ExitCode, GitHarnessError
 from git_harness.harnesses.claude import channel_server, history, read_context, storage
+from git_harness.runtime import Budget
 from git_harness.session import resolve_target
 from tests.native.claude import controller, import_controller
 from tests.native.claude import failure_projection as projection

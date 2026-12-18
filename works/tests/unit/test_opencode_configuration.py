@@ -88,15 +88,9 @@ def test_public_probe_without_enrollment_is_unknown_and_does_not_launch(tmp_path
 
 
 def test_manual_native_id_does_not_replace_the_owned_registration_channel(workspace, monkeypatch):
-    from dataclasses import replace
 
     from git_harness.cli import main
-    from git_harness.harnesses import HARNESSES
 
-    adapter = HARNESSES["opencode"]
-    monkeypatch.setattr(
-        adapter, "capabilities", replace(adapter.capabilities, activation_ownership=True)
-    )
     assert (
         main(
             [

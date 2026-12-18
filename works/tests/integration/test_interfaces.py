@@ -129,7 +129,6 @@ def test_native_capabilities_match_the_verified_platform(name, tmp_path):
                 Capability.WRITE_HISTORY,
             }
         )
-        assert adapter.capabilities.activation_ownership
     elif name == "pi" and pi_supported:
         from git_harness.harnesses.base import Capability
 

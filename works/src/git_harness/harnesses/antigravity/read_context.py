@@ -72,9 +72,7 @@ def _origin(session):
         if session_id(value["session_id"]) != session.session_id:
             raise ValueError
         cwd = _path(value["launch_directory"])
-        if (session.owner is not None or session.enrollment is not None) and cwd != _path(
-            str(session.launch_directory)
-        ):
+        if (session.owner is not None) and cwd != _path(str(session.launch_directory)):
             raise ValueError
         _path(value["home"])
         return value

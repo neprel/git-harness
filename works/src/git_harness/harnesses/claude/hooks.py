@@ -2,8 +2,8 @@
 
 import sys
 
-from ...activation import Budget
-from ...errors import GitHarnessError
+from ...diagnostics import warning_scope
+from ...runtime import Budget
 from . import channel, channel_binding, supervisor
 from .history import _json, _warn_fields, session_id
 from .read_context import _path
@@ -35,6 +35,8 @@ def handle(raw):
     )
     sid = session_id(payload.get("session_id"))
     cwd = _path(payload.get("cwd"))
+    if payload["hook_event_name"] == "SessionStart":
+        return channel_binding.starting(sid, cwd, 2.0)
     if payload["hook_event_name"] == "SessionEnd":
         # Leave startup/import overhead inside the managed Native 3s hook limit.
         budget = Budget(2.0)
@@ -46,19 +48,25 @@ def handle(raw):
             from .. import HARNESSES
 
             receipt, environment = paired
-            # Reserve a separate stop attempt even when bounded sync fails.
-            share = budget.remaining() / 2
             return supervisor.finalize(
-                receipt, HARNESSES, environment, timeout=share, stop_timeout=share
+                receipt,
+                HARNESSES,
+                environment,
+                stop_timeout=budget.remaining(),
+                checkpoint=False,
             )
     return None
 
 
+@warning_scope(new=True)
 def main():
     try:
         return 1 if handle(sys.stdin.buffer.read(65537)) is False else 0
-    except (ValueError, TypeError, OSError, GitHarnessError):
-        print("git-harness: Claude lifecycle hook input is unverified", file=sys.stderr)
+    except channel.ERRORS:
+        print(
+            "git-harness: Claude lifecycle hook input or native identity is unverified",
+            file=sys.stderr,
+        )
         return 1
 
 

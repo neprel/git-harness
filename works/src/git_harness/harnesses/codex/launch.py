@@ -5,11 +5,13 @@ No backend is launched by metadata checks or message delivery.
 """
 
 import os
+import queue
 import shutil
 import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass, replace
@@ -17,13 +19,13 @@ from pathlib import Path
 
 import psutil
 
-from ...activation import Budget
-from ...defaults import DEFAULTS
-from ...diagnostics import DiagnosticFileError, run_with_diagnostics
+from ...defaults import DEFAULTS, Environment
+from ...diagnostics import DiagnosticFileError, run_with_diagnostics, warning_scope
 from ...errors import ExitCode, GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity, SyncRequest, synchronize
-from ...invocation import GUARD, installed_invocation
+from ...invocation import installed_invocation
 from ...processes import ProcessIdentity, stop_workers
+from ...runtime import Budget
 from ...session import (
     NativeSession,
     RuntimeOwner,
@@ -38,7 +40,6 @@ from ...session import (
 from ...validation import duration
 from ..base import LaunchPlan
 from . import api, owned, read_context, registration, storage
-from .configuration import DISPATCH
 from .history import _json, session_id
 
 
@@ -61,7 +62,7 @@ def _route(request):
         for native in retained_native_sessions(target, "codex", sid)
         if native.history_context is not None
     ]
-    snapshot = HistoryStore(target).snapshot()
+    snapshot = HistoryStore(target, Environment.from_environ(environment)).snapshot()
     entry = snapshot.sessions.get(SourceIdentity("codex", sid).key) if snapshot else None
     if entry is not None and entry.history_context is not None:
         value = _json(entry.history_context)
@@ -86,7 +87,7 @@ def _fresh_session(request, *, budget=None):
     target = Target(request.registration_path, request.launch_directory)
     if request.session_id is None or not target.path.exists():
         return False
-    snapshot = HistoryStore(target).snapshot()
+    snapshot = HistoryStore(target, Environment.from_environ(request.environment)).snapshot()
     if snapshot is not None and (
         snapshot.source is not None
         or snapshot.events
@@ -103,10 +104,8 @@ def _fresh_session(request, *, budget=None):
     if owner is None or alive is not False:
         return False
     native = native_session(target, data, owner)
-    if (
-        native.enrollment is not None
-        or native.history_context is None
-        or owner.runtime_id != "codex:" + session_id(native.session_id)
+    if native.history_context is None or owner.runtime_id != "codex:" + session_id(
+        native.session_id
     ):
         return False
     budget = Budget(duration(DEFAULTS.timeout)) if budget is None else budget
@@ -122,21 +121,17 @@ def _fresh_session(request, *, budget=None):
 def plan(request):
     cwd, environment = _route(request)
     fresh = _fresh_session(request)
-    invocation = installed_invocation()
-    script = GUARD.replace(
-        DISPATCH,
-        "from git_harness.harnesses.codex.launch import main\nraise SystemExit(main(sys.argv[4:]))",
-    )
+    invocation = installed_invocation(module="git_harness.harnesses.codex.launch")
     argv = (
-        *invocation[:4],
-        script,
-        *invocation[5:],
+        *invocation,
         str(registration.selected_file(str(request.registration_path))),
         str(cwd),
         "" if fresh else request.session_id or "",
     )
     # Core owns the outer cwd; the captured native cwd is an explicit helper arg.
-    return LaunchPlan(argv, request.launch_directory, environment, fresh_session=fresh)
+    return LaunchPlan(
+        argv, request.launch_directory, environment, fresh_session=fresh, finalizes_history=True
+    )
 
 
 def _identity(child):
@@ -204,7 +199,7 @@ def _empty_final_sync(receipt, adapters, environment, budget):
     from ...launch import guard
     from ..base import LaunchRequest
 
-    store = HistoryStore(receipt.target)
+    store = HistoryStore(receipt.target, Environment.from_environ(environment))
     if not store.index_path.exists():
         return False  # Preserve ordinary disabled/non-enabling synchronization.
     pin = store.pin()
@@ -318,7 +313,7 @@ def finalize(receipt, adapters, environment):
         budget = Budget(duration(DEFAULTS.timeout))
         if not _empty_final_sync(receipt, adapters, environment, budget):
             synchronize(
-                HistoryStore(receipt.target),
+                HistoryStore(receipt.target, Environment.from_environ(environment)),
                 adapters,
                 environment,
                 SyncRequest(
@@ -361,6 +356,42 @@ def _cleanup_signals():
     finally:
         for signum, handler in saved.items():
             signal.signal(signum, handler)
+
+
+def _wait_native(tui, backend):
+    """Wait on the two owned children without polling their lifetime.
+
+    Each waiter reaps only its captured Popen child. A backend exit wakes the
+    supervisor even while the TUI is still running; no unrelated child is reaped.
+    The normal finally path stops and reaps any surviving child.
+    """
+    ended = queue.Queue()
+
+    def wait(child):
+        while True:
+            try:
+                ended.put((child, child.wait(timeout=None), None))
+                return
+            except KeyboardInterrupt:
+                continue
+            except Exception as error:
+                ended.put((child, None, error))
+                return
+
+    for child in (tui, backend):
+        threading.Thread(target=wait, args=(child,), daemon=True).start()
+    while True:
+        try:
+            child, code, error = ended.get()
+        except KeyboardInterrupt:
+            # Native Ctrl+C cancels a turn; the children own that behavior.
+            continue
+        if error is not None:
+            raise error
+        if child is tui:
+            return code
+        if tui.poll() is None:
+            raise api.APIError("Codex owned backend exited before its TUI")
 
 
 def run(target, cwd, environment, requested, adapters):
@@ -424,25 +455,12 @@ def run(target, cwd, environment, requested, adapters):
                 adapters={**adapters, "codex": registration_adapter},
                 return_receipt=True,
             )
-            if registered.enrollment is not None:
-                raise api.APIError("Codex owned mode has no optional activation contract")
             receipt = Receipt(
                 target,
                 row.session_id,
                 replace(native.owner, agent_id=registered.descriptor["agent_id"]),
             )
-        while True:
-            try:
-                if backend.poll() is not None and tui.poll() is None:
-                    raise api.APIError("Codex owned backend exited before its TUI")
-                code = tui.wait(timeout=0.1)
-                break
-            except subprocess.TimeoutExpired:
-                continue
-            except KeyboardInterrupt:
-                # Both inherited terminal processes receive native Ctrl+C. Do not
-                # tear down the backend when the user merely cancels a turn.
-                continue
+        code = _wait_native(tui, backend)
         code = code if code >= 0 else 128 - code
     finally:
         with _cleanup_signals():
@@ -488,6 +506,7 @@ class _Termination(BaseException):
     pass
 
 
+@warning_scope(new=True)
 def main(arguments=None):
     """Installed private helper. No current descriptor lookup during finalization."""
     previous = signal.getsignal(signal.SIGTERM)
@@ -540,3 +559,7 @@ def main(arguments=None):
         return int(ExitCode.UNCERTAIN)
     finally:
         signal.signal(signal.SIGTERM, previous)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -14,12 +14,12 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import activation
-from git_harness.activation import Budget
+from git_harness import runtime as activation
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.pi import native, protocol, registration
 from git_harness.harnesses.pi.adapter import Adapter
 from git_harness.processes import ProcessIdentity
+from git_harness.runtime import Budget
 from git_harness.session import (
     NativeSession,
     RuntimeOwner,
@@ -198,22 +198,20 @@ def test_different_sid_live_replacement_remains_refused(runtime, tmp_path):
     )
 
 
-def test_finalization_uses_original_owner_and_stops_even_after_failed_sync(
+def test_native_shutdown_only_stops_original_owner_without_bulk_history(
     runtime, tmp_path, monkeypatch
 ):
     receipt = register_scope(runtime, tmp_path, "first")
     context, identity, environment = runtime
     seen = []
 
-    def sync(store, adapters, env, request):
-        assert store.environment.history_max_size > 0
-        seen.append(("sync", request))
-        raise ValueError("synthetic read failure")
+    def sync(*args, **kwargs):
+        pytest.fail("native shutdown must not perform bulk history work")
 
     def stop(target, timeout, **options):
         seen.append(("stop", options))
 
-    monkeypatch.setattr(registration, "synchronize", sync)
+    monkeypatch.setattr("git_harness.history.synchronize", sync)
     monkeypatch.setattr(registration, "stop_workers", stop)
     result = registration.handle(
         "finalize",
@@ -221,12 +219,10 @@ def test_finalization_uses_original_owner_and_stops_even_after_failed_sync(
         Budget(1),
         {"pi": Adapter()},
     )
-    assert result == {"clean": False} and [item[0] for item in seen] == ["sync", "stop"]
-    assert seen[0][1].require_owner is True
-    assert seen[0][1].expected_owner == seen[1][1]["expected_owner"]
-    assert seen[1][1]["agent_id"] == receipt["owner"]["agent_id"]
-    assert seen[1][1]["session_id"] == context["session_id"]
-    assert seen[1][1]["expected_owner"].process == identity
+    assert result == {"clean": True} and [item[0] for item in seen] == ["stop"]
+    assert seen[0][1]["agent_id"] == receipt["owner"]["agent_id"]
+    assert seen[0][1]["session_id"] == context["session_id"]
+    assert seen[0][1]["expected_owner"].process == identity
     assert registration.original_receipt(receipt, identity, environment)[1] == SID
 
 

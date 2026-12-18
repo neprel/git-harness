@@ -4,7 +4,7 @@ import shlex
 
 from ...configuration import invalid, json_edit, owned_entries
 from ...defaults import DEFAULTS
-from ...invocation import module_invocation, same_executable
+from ...invocation import module_invocation, python_interpreter_path
 from ...validation import duration
 
 DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
@@ -32,9 +32,12 @@ def hook_edit(request):
             return False
         if args and args[0] == "exec":
             args.pop(0)
-        if len(args) != 5 or args[1:] != ["-I", "-B", "-m", ENTRY]:
-            return False
-        return same_executable(args[0], request.executable[0])
+        # The exact callback signature owns the entry; its interpreter can move.
+        return (
+            len(args) == 5
+            and python_interpreter_path(args[0])
+            and args[1:] == ["-I", "-B", "-m", ENTRY]
+        )
 
     def merge(data):
         hooks = data.setdefault("hooks", {})
@@ -79,6 +82,12 @@ def configure(request):
             "and actual process identity.",
             "Direct native sessions require git-harness stop for trigger cleanup.",
             "Owned run, native queue and history require their actual native contracts.",
+        ),
+        setup_actions=(
+            "Codex: enable the native hooks feature and grant normal project trust; "
+            "review changed hooks in the native Review hooks dialog or /hooks.",
+            "For a nested launch outside hook discovery, run "
+            "git-harness config --harness codex in that launch directory.",
         ),
     )
     if not request.dry_run:

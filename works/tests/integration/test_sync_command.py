@@ -27,6 +27,7 @@ from git_harness.session import (
     NativeSession,
     RuntimeOwner,
     Target,
+    atomic_json,
     read_registration,
     register,
     registered_owner,
@@ -51,7 +52,11 @@ def context(workspace, monkeypatch):
     )
     a.create("A", (event,))
     target = Target(workspace.work / "agent.json", workspace.work)
-    register(target, NativeSession("alpha", "A", workspace.work), a, 1)
+    # A restored offline source descriptor does not claim a live native process.
+    atomic_json(
+        target.path,
+        {"agent_id": "fixture-source", "harness": "alpha", "alpha": {"session_id": "A"}},
+    )
     monkeypatch.setitem(HARNESSES, "alpha", a)
     monkeypatch.setitem(HARNESSES, "beta", b)
     return target, a, b
@@ -219,7 +224,7 @@ def test_late_or_unlabelled_hook_preserves_enabled_history_and_new_owner(
     store.enable()
     before = files(workspace.root)
     for changed, code in [
-        (replace(owner, runtime_id="stale-hook"), 6),
+        (replace(owner, agent_id="stale-hook"), 6),
         (replace(owner, agent_id=""), 5),
     ]:
         a.discover = lambda request, changed=changed: DiscoverResult(

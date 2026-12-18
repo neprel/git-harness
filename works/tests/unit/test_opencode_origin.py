@@ -3,7 +3,6 @@
 import json
 import os
 import sys
-import uuid
 from dataclasses import asdict, replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -163,12 +162,11 @@ def test_enrolled_memory_read_and_activity_require_saved_exact_instance(
         atomic_json(state / "service.json", info)
         selected = origin.capture(backend, client.endpoint.url)
         request = history_request()
-        old = request.session.enrollment
-        metadata = json.loads(old.responder.identity)
+        metadata = json.loads(request.session.runtime_context)
         metadata.update(
             version=2, origin=selected, backend=asdict(backend), url=client.endpoint.url
         )
-        enrolled = replace(old, responder=replace(old.responder, identity=json.dumps(metadata)))
+        captured = json.dumps(metadata)
         instance = backend
         if saved == "birth":
             instance = replace(backend, created_at=backend.created_at + 1)
@@ -176,10 +174,11 @@ def test_enrolled_memory_read_and_activity_require_saved_exact_instance(
             instance = replace(backend, pid=backend.pid + 1)
         context = read_context.encode(selected, request.session.launch_directory, backend=instance)
         request = replace(
-            request, session=replace(request.session, enrollment=enrolled, history_context=context)
+            request,
+            session=replace(request.session, runtime_context=captured, history_context=context),
         )
         monkeypatch.setattr(read, "native_client", lambda captured: (client, backend))
-        monkeypatch.setattr(read_context, "enrolled_client", lambda captured: (client, backend))
+        monkeypatch.setattr(read_context, "bound_client", lambda captured: (client, backend))
         if saved == "same":
             if operation == "read":
                 result = read.read(request)
@@ -273,38 +272,24 @@ def test_capture_requires_exact_live_native_process_before_profile_access(
         origin.capture(backend, info["url"])
 
 
-def enrolled_origin(workspace, old, selected):
-    from git_harness.activation import (
-        ActivationKey,
-        BoundOwner,
-        Enrollment,
-        ResponderIdentity,
-        namespace,
-    )
-    from git_harness.session import local_boot
+def bound_origin(workspace, old, selected):
+    from git_harness.session import NativeSession, RuntimeOwner
 
-    key = ActivationKey(
-        str(workspace.work / "agent.json"),
-        str(workspace.work),
+    return NativeSession(
         "opencode",
         "ses_origin",
-        local_boot(),
-        namespace(),
-        old,
-        "old-view-token",
-    )
-    metadata = {
-        "version": 2,
-        "setup": "old-setup",
-        "endpoint": str(workspace.work / "old.sock"),
-        "backend": asdict(old),
-        "url": "http://127.0.0.1:12345",
-        "origin": selected,
-    }
-    return Enrollment(
-        str(uuid.uuid4()),
-        BoundOwner(key, "old-owner", "old-runtime"),
-        ResponderIdentity(old, key.boot, key.namespace, json.dumps(metadata)),
+        workspace.work,
+        owner=RuntimeOwner("old-owner", old),
+        runtime_context=json.dumps(
+            {
+                "version": 1,
+                "target": str(workspace.work / "agent.json"),
+                "view": str(workspace.work / "old.sock"),
+                "backend": asdict(old),
+                "url": "http://127.0.0.1:12345",
+                "origin": selected,
+            }
+        ),
     )
 
 
@@ -323,8 +308,8 @@ def test_history_reconnect_never_rebinds_send_client_to_replacement(managed, wor
 
     backend, _, _, _, _, _, info = managed
     saved = origin.capture(backend, info["url"])
-    enrolled = enrolled_origin(workspace, dead_child(processes), saved)
-    client, replacement = read_context.enrolled_client(enrolled)
+    enrolled = bound_origin(workspace, dead_child(processes), saved)
+    client, replacement = read_context.bound_client(enrolled)
     assert replacement == backend and client.expected_pid == backend.pid
     with pytest.raises(APIError, match="bound native backend is unverified"):
         witness.native_client(enrolled)
@@ -362,8 +347,8 @@ def test_activity_uses_verified_replacement_or_import_context_without_token_auth
             history_context=read_context.encode(saved, workspace.work),
         )
     else:
-        enrolled = enrolled_origin(workspace, dead_child(processes), saved)
-        native = NativeSession("opencode", "ses_origin", workspace.work, enrollment=enrolled)
+        enrolled = bound_origin(workspace, dead_child(processes), saved)
+        native = enrolled
     result = witness.WitnessAdapter().probe(ProbeRequest(native, 1))
     assert result.available is busy and result.status == (
         Activity.BUSY if busy else Activity.OFFLINE
@@ -411,3 +396,36 @@ def test_future_release_service_keeps_actual_backend_origin(managed, release):
     assert origin.capture(backend, info["url"]) == expected
     client, observed = origin.connect(expected)
     assert observed == backend and client.endpoint.url == info["url"]
+
+
+@pytest.mark.parametrize("memory", [False, True])
+def test_other_boot_binding_never_inspects_or_revives_historical_backend_pid(
+    workspace, monkeypatch, memory
+):
+    from git_harness.harnesses.opencode import read_context
+
+    selected = {
+        "version": 1,
+        "mode": "managed",
+        "service_file": str(workspace.work / "service.json"),
+        "database": ":memory:" if memory else str(workspace.work / "native.db"),
+    }
+    native = replace(bound_origin(workspace, ProcessIdentity(1, 100), selected), owner=None)
+    monkeypatch.setattr(
+        read_context, "process_alive", lambda *args: pytest.fail("historical PID inspected")
+    )
+    sentinel = object()
+    calls = []
+
+    def connect(value):
+        calls.append(value)
+        return sentinel, ProcessIdentity(42, 200)
+
+    monkeypatch.setattr(origin, "connect", connect)
+    if memory:
+        with pytest.raises(APIError, match="instance is unverified"):
+            read_context.bound_client(native)
+        assert calls == []
+    else:
+        assert read_context.bound_client(native)[0] is sentinel
+        assert calls == [selected]

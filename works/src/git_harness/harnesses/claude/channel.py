@@ -12,9 +12,9 @@ from urllib.parse import urlsplit
 
 import psutil
 
-from ...activation import Budget
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
+from ...runtime import Budget
 from ...session import Target, native_session, read_registration, registered_owner
 from ..base import Activity, ProbeResult
 from . import channel_binding, metadata, read_context, storage, supervisor
@@ -89,21 +89,7 @@ def verify(native, timeout):
         raise supervisor.OwnedUnknown("Claude channel owner is unverified")
     home = read_context.home(native)
     if owner.runtime_id.startswith(channel_binding.PREFIX):
-        value = _json(owner.runtime_id[len(channel_binding.PREFIX) :])
-        if (
-            not isinstance(value, dict)
-            or set(value) != {"target", "cwd", "home", "sid", "parent", "boot"}
-            or value["cwd"] != str(native.launch_directory)
-            or value["home"] != str(home)
-            or value["sid"] != native.session_id
-            or value["parent"] != asdict(owner.process)
-        ):
-            raise supervisor.OwnedUnknown("Claude direct channel scope differs")
-        from ...session import local_boot
-
-        if value["boot"] != local_boot():
-            raise supervisor.OwnedUnknown("Claude direct channel boot differs")
-        target = Target(read_context._path(value["target"]), native.launch_directory)
+        target = channel_binding.direct_scope(native)
     else:
         value = scope(native)
         _owned(native, value)
@@ -124,6 +110,8 @@ def verify(native, timeout):
     state = metadata.observe(
         home, owner.process.pid, native.session_id, native.launch_directory, budget.remaining()
     )
+    if state.created_at != owner.process.created_at:
+        raise supervisor.OwnedUnknown("Claude channel parent process changed")
     data = read_registration(target)
     actual, alive = registered_owner(target, data)
     if alive is not True or actual != owner or native_session(target, data, actual) != native:

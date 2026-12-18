@@ -9,14 +9,15 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import activation
 from git_harness import launch as core_launch
-from git_harness.activation import Budget
+from git_harness import local_state
+from git_harness import runtime as activation
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import ProbeRequest, WriteHistoryRequest
 from git_harness.harnesses.codex import api, handoff, owned, read_context, runtime, storage
 from git_harness.history import ProjectionBoundary
 from git_harness.processes import ProcessIdentity
+from git_harness.runtime import Budget
 from git_harness.session import (
     RuntimeOwner,
     Target,
@@ -227,7 +228,7 @@ def test_generic_successor_self_conflict_then_registration_only_exact_core_hando
     generic = runtime.OwnedAdapter()
     assert generic.probe(ProbeRequest(state.old, 1)).available is True
     before = state.target.path.read_bytes()
-    (state.target.runtime_directory / "launch.json").unlink()
+    local_state.write_launch(state.target, None)
     with core_launch.launch_lease(state.target):
         core_launch.publish_intent(state.target, state.proof)
         with pytest.raises(GitHarnessError, match="reachable native session"):
@@ -244,7 +245,6 @@ def test_generic_successor_self_conflict_then_registration_only_exact_core_hando
         )
     assert receipt.descriptor["agent_id"] != state.previous["agent_id"]
     assert receipt.descriptor["codex"]["session_id"] == state.candidate.session_id
-    assert receipt.enrollment is None
     assert not (state.target.runtime_directory / "launch.json").exists()
     selected = native_session(state.target, read_registration(state.target))
     assert selected.owner.process == state.process
@@ -275,7 +275,7 @@ def test_wrong_or_missing_origin_owner_and_handoff_never_attribute_writer(state,
     elif wrong == "missing-context":
         native = replace(native, history_context=None)
     else:
-        (state.target.runtime_directory / "launch.json").unlink()
+        local_state.write_launch(state.target, None)
     assert adapter(state).probe(ProbeRequest(native, 1)).available is None
     assert not state.calls
 
@@ -338,9 +338,7 @@ def test_successor_or_core_changes_after_writer_check_refuse_without_repair(
         elif changed == "descriptor":
             atomic_json(state.target.path, {**state.previous, "agent_id": "newer-owner"})
         elif changed == "intent":
-            atomic_json(
-                state.target.runtime_directory / "launch.json", {**state.proof, "previous": "wrong"}
-            )
+            local_state.write_launch(state.target, {**state.proof, "previous": "wrong"})
         elif changed == "endpoint":
             monkeypatch.setattr(owned, "endpoint_identity", lambda path: "replacement")
         else:
@@ -451,7 +449,6 @@ def test_registration_exception_is_not_installed_in_public_or_ordinary_adapters(
     from git_harness.harnesses import HARNESSES
 
     assert type(HARNESSES["codex"]) is runtime.Adapter
-    assert not HARNESSES["codex"].capabilities.activation_ownership
     assert not hasattr(runtime.OwnedAdapter(), "candidate")
 
 
@@ -462,10 +459,10 @@ def historical_boot(state, *, coincident_process=False):
 
     path = state.target.runtime_directory / "owners.json"
     proofs = json.loads(path.read_text())
-    entry = proofs[_digest(state.previous)]
+    entry = proofs["current"]["entry"]
     different = "os-boot-v1:" + ("b" if local_boot().endswith("a" * 64) else "a") * 64
     entry["boot"] = different
-    slot = entry["native_contexts"]["codex"]
+    slot = next(item for item in proofs["bindings"] if item["harness"] == "codex")
     slot["boot"] = different
     if coincident_process:
         entry["owner"]["process"] = asdict(state.process)
@@ -514,9 +511,11 @@ def test_changed_historical_owner_is_refused_even_with_same_none_false_and_descr
 
     def change():
         proofs = json.loads(path.read_text())
-        entry = proofs[_digest(state.previous)]
+        entry = proofs["current"]["entry"]
         entry["owner"]["process"]["pid"] += 10000
-        entry["native_contexts"]["codex"]["owner"]["process"]["pid"] += 10000
+        next(item for item in proofs["bindings"] if item["harness"] == "codex")["owner"]["process"][
+            "pid"
+        ] += 10000
         atomic_json(path, proofs)
         assert registered_owner(state.target, state.previous) == (None, False)
 
@@ -548,21 +547,20 @@ def test_different_boot_requires_exact_current_original_slot_and_never_repairs_a
 
     path = historical_boot(state)
     proofs = json.loads(path.read_text())
-    key = _digest(state.previous)
-    entry = proofs[key]
-    slot = entry["native_contexts"]["codex"]
+    entry = proofs["current"]["entry"]
+    slot = next(item for item in proofs["bindings"] if item["harness"] == "codex")
     if invalid == "missing-proof":
-        del proofs[key]
+        proofs["current"] = None
     elif invalid == "missing-slot":
-        del entry["native_contexts"]
+        proofs["bindings"] = []
     elif invalid == "invalid-boot":
         entry["boot"] = slot["boot"] = "old-unverified-boot"
     elif invalid == "slot-boot":
         slot["boot"] = local_boot()
     elif invalid == "slot-owner":
-        slot["owner"]["runtime_id"] = "different-original-owner"
+        slot["owner"]["process"]["created_at"] += 1
     elif invalid == "slot-target":
-        slot["target"] = str(state.target.path.with_name("different.json"))
+        proofs["target"] = str(state.target.path.with_name("different.json"))
     else:
         entry["boot"] = slot["boot"] = local_boot()
     atomic_json(path, proofs)

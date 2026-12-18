@@ -435,7 +435,7 @@ def test_completed_turn_mandatory_parent_over_one_second_uses_bounded_shared_bud
 ):
     from types import SimpleNamespace
 
-    from git_harness import activation
+    from git_harness import runtime as activation
 
     source, _, saved, payload, store = paired
     store.enable()
@@ -473,7 +473,7 @@ def test_same_invocation_reuses_parent_and_keeps_current_check_budget(
 ):
     from types import SimpleNamespace
 
-    from git_harness import activation
+    from git_harness import runtime as activation
 
     source, _, saved, payload, store = paired
     native_turns(source, 2)
@@ -517,7 +517,7 @@ def test_same_invocation_reuses_parent_and_keeps_current_check_budget(
     if check_cost > 3:
         from git_harness.errors import GitHarnessError
 
-        with pytest.raises(GitHarnessError, match="total time budget"):
+        with pytest.raises(GitHarnessError, match="time budget"):
             complete()
         assert len(store.snapshot().events) == 0
         assert "pending_stop" in json.loads(Path(runtime.context(saved)["view"]).read_text())

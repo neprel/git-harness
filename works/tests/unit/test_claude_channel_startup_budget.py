@@ -7,7 +7,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from git_harness import activation
+from git_harness import runtime as activation
 from git_harness.harnesses.claude import channel_binding, channel_server, channel_wire
 
 
@@ -267,14 +267,14 @@ def test_actual_main_cancels_before_ingress_and_preserves_exit_join_and_transpor
 
     class Thread:
         def __init__(self, target, args, name):
-            assert target is channel_server.serve and name == "claude-channel-ingress"
+            assert args[0] is channel_server.serve and name == "claude-channel-ingress"
             self.target, self.args = target, args
 
         def start(self):
             events.append("start")
 
         def join(self, timeout):
-            assert timeout == 16 and self.args[1].is_set()
+            assert timeout == 16 and self.args[2].is_set()
             events.append("join")
             self.target(*self.args)  # Actual serve observes cancellation before capture.
 
@@ -308,6 +308,7 @@ def test_actual_main_cancels_before_ingress_and_preserves_exit_join_and_transpor
         if mode == "failed":
             wire.failed = True
 
+    monkeypatch.setattr(channel_binding, "parent_opted_in", lambda: True)
     monkeypatch.setattr(channel_server.threading, "Thread", Thread)
     monkeypatch.setattr(
         channel_server,
