@@ -747,13 +747,29 @@ def test_owned_callback_unrecognized_context_still_refuses(
 
 
 @pytest.mark.parametrize("different_cwd", [False, True])
+@pytest.mark.parametrize(
+    "flags",
+    [
+        (),
+        ("--analytics-default-enabled",),
+        ("--managed-daemon",),
+        ("--analytics-default-enabled", "--managed-daemon"),
+        ("--managed-daemon", "--analytics-default-enabled"),
+    ],
+)
 def test_shared_daemon_hook_uses_verified_session_cwd_and_fixed_native_endpoint(
-    startup, monkeypatch, different_cwd
+    startup, monkeypatch, different_cwd, flags
 ):
     from git_harness.harnesses.codex import owned
 
     request = startup.request
-    startup.parent.cmdline = lambda: [str(startup.executable), "app-server", "--listen", "unix://"]
+    startup.parent.cmdline = lambda: [
+        str(startup.executable),
+        "app-server",
+        "--listen",
+        "unix://",
+        *flags,
+    ]
     if different_cwd:
         startup.parent.cwd = lambda: str(request.launch_directory.parent)
     calls = []
@@ -824,3 +840,30 @@ def test_shared_backend_pid_cannot_replace_another_live_sid_in_selected_target(
         bridge.register_start(other_request)
     assert selected.read_bytes() == before
     assert json.loads(before)["agent_id"] == original["agent_id"]
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        ("--unknown",),
+        ("--managed-daemon", "--managed-daemon"),
+        ("--analytics-default-enabled", "--analytics-default-enabled"),
+        ("--managed-daemon=false",),
+        ("--analytics-default-enabled=true",),
+        ("--managed-daemon", "false"),
+        ("resume",),
+        ("--listen", "unix://"),
+    ],
+)
+def test_shared_mode_rejects_unknown_duplicate_or_value_bearing_options(startup, tail):
+    startup.parent.cmdline = lambda: [
+        str(startup.executable),
+        "app-server",
+        "--listen",
+        "unix://",
+        *tail,
+    ]
+    assert not bridge.shared_mode(startup.parent.cmdline())
+    with pytest.raises(GitHarnessError):
+        bridge.register_start(startup.request)
+    assert not (startup.request.launch_directory / ".harness").exists()

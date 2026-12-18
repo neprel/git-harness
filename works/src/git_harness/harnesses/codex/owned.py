@@ -35,7 +35,7 @@ def server(identity, endpoint, cwd, home, budget, *, selected=None):
     actual, uid, binary, arguments, native_cwd, environment = facts
     endpoint = Path(endpoint)
     shared = (
-        arguments[1:] == ("app-server", "--listen", "unix://")
+        registration.shared_mode(arguments)
         and registration.entry_matches(binary, arguments, native_cwd, environment)
         and endpoint == home.resolve() / "app-server-control/app-server-control.sock"
     )

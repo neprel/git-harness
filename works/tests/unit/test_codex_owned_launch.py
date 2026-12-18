@@ -1917,8 +1917,9 @@ def test_requested_root_survives_auxiliary_title_inventory(workspace):
 
 
 @pytest.mark.parametrize("change", [None, "endpoint", "home", "arguments", "uid"])
+@pytest.mark.parametrize("flags", [(), ("--analytics-default-enabled", "--managed-daemon")])
 def test_shared_server_requires_exact_private_profile_and_socket_identity(
-    workspace, monkeypatch, change
+    workspace, monkeypatch, change, flags
 ):
     home = Path(workspace.environment["CODEX_HOME"])
     endpoint = home / "app-server-control/app-server-control.sock"
@@ -1929,7 +1930,7 @@ def test_shared_server_requires_exact_private_profile_and_socket_identity(
         native,
         os.getuid(),
         binary,
-        (str(binary), "app-server", "--listen", "unix://"),
+        (str(binary), "app-server", "--listen", "unix://", *flags),
         workspace.root,
         workspace.environment,
     ]

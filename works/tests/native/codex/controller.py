@@ -39,6 +39,7 @@ from git_harness.harnesses.codex import (
     launch,
     owned,
     read_context,
+    registration,
     runtime,
     storage,
 )
@@ -112,6 +113,32 @@ def remaining(cap=DEFAULT_TIMEOUT):
 
 def identity(pid):
     return ProcessIdentity(pid, psutil.Process(pid).create_time())
+
+
+def capture_private_daemon(pid, started, *, updater=False):
+    """Inventory this fixture's processes independently of the tested mode predicate."""
+    process = psutil.Process(pid)
+    facts = registration._snapshot(process)
+    actual, uid, binary, arguments, cwd, environment = facts
+    assert uid == os.getuid() and actual.created_at >= started
+    assert storage.native_home(environment) == HOME
+    assert binary.samefile(CLIENT) or binary.is_relative_to(HOME / "app-server-daemon/releases")
+    assert registration.entry_matches(binary, arguments, cwd, environment)
+    if updater:
+        assert arguments[1:] == ("app-server", "daemon", "pid-update-loop")
+    assert registration._snapshot(process) == facts and process_alive(actual) is True
+    row = asdict(actual)
+    if row not in report["known_native"]:
+        report["known_native"].append(row)
+    return actual
+
+
+def capture_private_updater(started):
+    # Native-owned locator, never a PID-only cleanup authority.
+    with storage._regular_file(HOME / "app-server-daemon/daemon-updater.pid") as stream:
+        record = json.load(stream)
+    assert type(record["pid"]) is int and record["pid"] > 0
+    return capture_private_daemon(record["pid"], started, updater=True)
 
 
 def cli(*arguments, environment=None, expected=0):
@@ -888,6 +915,8 @@ def ordinary_gate():
     target = Target(WORK / "unused-configured/unused-agent.json", WORK)
     report.update(native_views_limit=2, native_turn_limit=3, ordering=[])
     endpoint = HOME / "app-server-control/app-server-control.sock"
+    started = psutil.Process().create_time()
+    private_daemons = []
 
     def stamp(event, **facts):
         report["ordering"].append(dict(event=event, monotonic_ns=time.monotonic_ns(), **facts))
@@ -945,13 +974,20 @@ def ordinary_gate():
                     peer.connect(str(endpoint))
                     pid, uid, _ = api._peer(peer)
                 assert uid == os.getuid()
-                backend = identity(pid)
-                owned.server(backend, endpoint, WORK, HOME, Budget(remaining()))
+                owned.endpoint_identity(endpoint)
+                backend = capture_private_daemon(pid, started)
                 current.backend = backend
-                if asdict(backend) not in report["known_native"]:
-                    report["known_native"].append(asdict(backend))
+                if backend not in private_daemons:
+                    private_daemons.append(backend)
+                # The native PID file is a locator only. Independently verify
+                # actual birth, executable, UID, profile and updater entry before
+                # recording it, even when the product server predicate will fail.
+                updater = capture_private_updater(started)
+                if updater not in private_daemons:
+                    private_daemons.append(updater)
+                owned.server(backend, endpoint, WORK, HOME, Budget(remaining()))
                 return True
-            except (FileNotFoundError, ConnectionRefusedError):
+            except (FileNotFoundError, ConnectionRefusedError, json.JSONDecodeError):
                 return False
 
         current.wait(private_backend)
@@ -1108,16 +1144,30 @@ def ordinary_gate():
         close(resumed)
         assert request_count() == 3
         # This is fixture-owned private-daemon cleanup, never product exit behavior.
-        process = psutil.Process(first.backend.pid)
-        assert process.create_time() == first.backend.created_at
-        process.terminate()
-        process.wait(timeout=remaining())
-        report["fixture_daemon_cleanup"] = dict(process=asdict(first.backend), signal="SIGTERM")
+        for captured in reversed(private_daemons):
+            if process_alive(captured) is False:
+                continue
+            process = psutil.Process(captured.pid)
+            assert process.create_time() == captured.created_at
+            process.terminate()
+            process.wait(timeout=remaining())
+        report["fixture_daemon_cleanup"] = dict(
+            processes=[asdict(value) for value in private_daemons], signal="SIGTERM"
+        )
         report["ordinary_shared_daemon_gate"] = True
         report["result"] = "passed"
     finally:
         if renderer is not None:
             renderer.close()
+        # Also inventory an updater published after a failed readiness predicate.
+        # Global cleanup below stops only independently captured private identities.
+        try:
+            capture_private_updater(started)
+        except (FileNotFoundError, psutil.NoSuchProcess, json.JSONDecodeError):
+            pass
+        except Exception as error:
+            report["private_updater_inventory_error"] = repr(error)
+            raise
 
 
 try:
@@ -1342,6 +1392,8 @@ finally:
         (OUT / (active.name + "-terminal.bin")).write_bytes(active.transcript)
     checkpoint(OUT, "controller", "cleanup", report=report)
     candidates = report["known_native"] + report.get("known_workers", [])
+    if any(view.get("mode") == "ordinary-shared-daemon" for view in report["views"]):
+        candidates.reverse()  # Stop captured private updater before its backend.
     if active is not None:
         candidates.append(asdict(active.core))
         if active.proof:

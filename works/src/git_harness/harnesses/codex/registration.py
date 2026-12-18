@@ -129,6 +129,18 @@ def entry_matches(executable, arguments, cwd, environment):
         return False
 
 
+def shared_mode(arguments):
+    """Recognize the local daemon form; process/profile/socket checks still apply."""
+    tail = tuple(arguments[1:])
+    if tail[:3] != ("app-server", "--listen", "unix://"):
+        return False
+    flags = tail[3:]
+    return len(flags) == len(set(flags)) and set(flags) <= {
+        "--analytics-default-enabled",
+        "--managed-daemon",
+    }
+
+
 def _mode(arguments, sid, source):
     # Only the new/resume forms actually observed with the embedded TUI. Unknown
     # options/subcommands are not inferred to be interactive from a process name.
@@ -176,7 +188,7 @@ def _discover(request):
     parent = _parent()
     snapshot = _snapshot(parent)
     identity, uid, executable, arguments, parent_cwd, environment = snapshot
-    shared = arguments[1:] == ("app-server", "--listen", "unix://")
+    shared = shared_mode(arguments)
     cwd = request.launch_directory.resolve()
     if (
         uid != os.getuid()

@@ -674,3 +674,311 @@ def test_native_worker_diagnostic_reads_current_single_pid_record(workspace):
     (directory / (value["id"] + ".pid")).write_text(json.dumps({**value, "runtime": expected}))
     assert scope["captured_worker_state"](target, value) == expected
     assert not (target.runtime_directory / "workers").exists()
+
+
+@pytest.mark.parametrize(
+    "change", [None, "home", "uid", "old", "binary", "updater-mode", "changed"]
+)
+def test_private_cleanup_inventory_requires_actual_fixture_process_context(
+    tmp_path, monkeypatch, change
+):
+    import os
+
+    from git_harness.harnesses.codex import registration, storage
+    from git_harness.session import process_alive
+
+    source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    function = next(
+        n
+        for n in source.body
+        if isinstance(n, ast.FunctionDef) and n.name == "capture_private_daemon"
+    )
+    home = tmp_path / "private-home"
+    home.mkdir()
+    started = psutil.Process().create_time()
+    child = subprocess.Popen(
+        [sys.executable, "-c", "import time; time.sleep(60)"],
+        env={**os.environ, "CODEX_HOME": str(home)},
+    )
+    original = registration._snapshot
+    calls = []
+    outsider = tmp_path / "other-binary"
+    outsider.touch()
+
+    def snapshot(process):
+        facts = list(original(process))
+        facts[3] = (sys.executable, "app-server", "daemon", "pid-update-loop")
+        if change == "home":
+            facts[5] = {"CODEX_HOME": str(tmp_path)}
+        elif change == "uid":
+            facts[1] += 1
+        elif change == "binary":
+            facts[2] = outsider
+        elif change == "updater-mode":
+            facts[3] += ("--unknown",)
+        elif change == "changed" and calls:
+            facts[4] = tmp_path / "changed"
+        calls.append(True)
+        return tuple(facts)
+
+    monkeypatch.setattr(registration, "_snapshot", snapshot)
+    report = {"known_native": []}
+    scope = dict(
+        psutil=psutil,
+        registration=registration,
+        os=os,
+        storage=storage,
+        HOME=home,
+        CLIENT=Path(sys.executable),
+        process_alive=process_alive,
+        asdict=asdict,
+        report=report,
+    )
+    exec(
+        compile(ast.Module(body=[function], type_ignores=[]), "<private inventory>", "exec"), scope
+    )
+    try:
+        if change:
+            with pytest.raises(AssertionError):
+                scope["capture_private_daemon"](
+                    child.pid,
+                    psutil.Process(child.pid).create_time() + 1 if change == "old" else started,
+                    updater=True,
+                )
+            assert report["known_native"] == []
+        else:
+            actual = scope["capture_private_daemon"](child.pid, started, updater=True)
+            assert actual == ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+            assert report["known_native"] == [asdict(actual)]
+    finally:
+        child.terminate()
+        child.wait(timeout=5)
+
+
+def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_cleanup(
+    tmp_path, monkeypatch
+):
+    import os
+    import select
+    import socket
+
+    from git_harness.harnesses.codex import api, registration, storage
+    from git_harness.session import process_alive
+
+    source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    functions = [
+        n
+        for n in source.body
+        if isinstance(n, ast.FunctionDef)
+        and n.name in {"capture_private_daemon", "capture_private_updater"}
+    ]
+    backend_function = next(
+        n
+        for n in ast.walk(source)
+        if isinstance(n, ast.FunctionDef) and n.name == "private_backend"
+    )
+    home = tmp_path / "private-home"
+    (home / "app-server-daemon").mkdir(parents=True)
+    started = psutil.Process().create_time()
+    children = [
+        subprocess.Popen(
+            [sys.executable, "-c", "import time; time.sleep(60)"],
+            env={**os.environ, "CODEX_HOME": str(home)},
+        )
+        for _ in range(2)
+    ]
+    backend, updater = children
+    (home / "app-server-daemon/daemon-updater.pid").write_text(json.dumps({"pid": updater.pid}))
+    original = registration._snapshot
+
+    def snapshot(process):
+        facts = list(original(process))
+        facts[3] = (
+            (sys.executable, "app-server", "daemon", "pid-update-loop")
+            if process.pid == updater.pid
+            else (sys.executable, "app-server", "--listen", "unix://", "--new-unrecognized-mode")
+        )
+        return tuple(facts)
+
+    monkeypatch.setattr(registration, "_snapshot", snapshot)
+    report = {"known_native": [], "forced_cleanup": []}
+    private_daemons = []
+
+    def rejected(*args):
+        assert len(report["known_native"]) == 2
+        raise api.APIError("controlled native predicate rejection")
+
+    class Peer:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def connect(self, path):
+            assert path == str(home / "control.sock")
+
+    scope = dict(
+        psutil=psutil,
+        registration=registration,
+        os=os,
+        storage=storage,
+        HOME=home,
+        CLIENT=Path(sys.executable),
+        process_alive=process_alive,
+        asdict=asdict,
+        report=report,
+        json=json,
+        current=SimpleNamespace(),
+        socket=SimpleNamespace(
+            socket=lambda *args: Peer(), AF_UNIX=socket.AF_UNIX, SOCK_STREAM=socket.SOCK_STREAM
+        ),
+        endpoint=home / "control.sock",
+        api=SimpleNamespace(_peer=lambda peer: (backend.pid, os.getuid(), None)),
+        owned=SimpleNamespace(endpoint_identity=lambda endpoint: None, server=rejected),
+        started=started,
+        private_daemons=private_daemons,
+        WORK=tmp_path,
+        Budget=lambda value: value,
+        remaining=lambda: 1,
+        sys=sys,
+        ProcessIdentity=ProcessIdentity,
+        select=select,
+        signal=signal,
+    )
+    exec(
+        compile(
+            ast.Module(body=functions + [backend_function], type_ignores=[]),
+            "<actual private readiness>",
+            "exec",
+        ),
+        scope,
+    )
+    try:
+        with pytest.raises(api.APIError, match="controlled native predicate"):
+            scope["private_backend"]()
+        assert [p.pid for p in private_daemons] == [backend.pid, updater.pid]
+        # Execute the existing finally cleanup loop against these actual Python
+        # children. No Codex process or native provider is launched.
+        cleanup = next(
+            n
+            for n in ast.walk(source)
+            if isinstance(n, ast.For)
+            and isinstance(n.target, ast.Name)
+            and n.target.id == "row"
+            and isinstance(n.iter, ast.Name)
+            and n.iter.id == "candidates"
+        )
+        scope["candidates"] = list(reversed(report["known_native"]))
+        exec(
+            compile(ast.Module(body=[cleanup], type_ignores=[]), "<actual cleanup>", "exec"), scope
+        )
+        assert [row["pid"] for row in report["forced_cleanup"]] == [updater.pid, backend.pid]
+        assert all(process_alive(ProcessIdentity(**row)) is False for row in report["known_native"])
+    finally:
+        for child in children:
+            if child.poll() is None:
+                child.kill()
+            child.wait(timeout=5)
+
+
+@pytest.mark.parametrize("age", [-0.01, 0, 0.01])
+def test_private_inventory_uses_one_birth_clock_even_when_wall_epoch_is_ahead(tmp_path, age):
+    import os
+
+    from git_harness.harnesses.codex import registration, storage
+
+    source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    ordinary = next(
+        n for n in source.body if isinstance(n, ast.FunctionDef) and n.name == "ordinary_gate"
+    )
+    boundary = next(
+        n
+        for n in ordinary.body
+        if isinstance(n, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "started" for t in n.targets)
+    )
+    # Model Linux's integer boot-time offset explicitly: the wall epoch can be
+    # ahead of an actual newly born process's reported create_time(). No sleep or
+    # time padding is permitted to make a process enter cleanup inventory.
+    process = SimpleNamespace(create_time=lambda: 100.0)
+    clocks = dict(
+        psutil=SimpleNamespace(Process=lambda: process), time=SimpleNamespace(time=lambda: 100.999)
+    )
+    exec(
+        compile(ast.Module(body=[boundary], type_ignores=[]), "<actual fixture boundary>", "exec"),
+        clocks,
+    )
+    assert clocks["started"] == 100.0
+    actual = ProcessIdentity(1234, 100.0 + age)
+    binary = Path(sys.executable).resolve()
+    arguments = (str(binary), "app-server", "daemon", "pid-update-loop")
+    facts = (actual, os.getuid(), binary, arguments, tmp_path, {"CODEX_HOME": str(tmp_path)})
+    assert actual.created_at < clocks["time"].time()
+    report = {"known_native": []}
+    helper = next(
+        n
+        for n in source.body
+        if isinstance(n, ast.FunctionDef) and n.name == "capture_private_daemon"
+    )
+    scope = dict(
+        psutil=SimpleNamespace(Process=lambda pid: process),
+        registration=SimpleNamespace(
+            _snapshot=lambda p: facts, entry_matches=registration.entry_matches
+        ),
+        os=os,
+        storage=storage,
+        HOME=tmp_path,
+        CLIENT=binary,
+        process_alive=lambda value: True,
+        asdict=asdict,
+        report=report,
+    )
+    exec(
+        compile(ast.Module(body=[helper], type_ignores=[]), "<actual private capture>", "exec"),
+        scope,
+    )
+    if age < 0:
+        with pytest.raises(AssertionError):
+            scope["capture_private_daemon"](actual.pid, clocks["started"], updater=True)
+        assert not report["known_native"]
+    else:
+        assert (
+            scope["capture_private_daemon"](actual.pid, clocks["started"], updater=True) == actual
+        )
+        assert report["known_native"] == [asdict(actual)]
+
+
+@pytest.mark.parametrize("prior", [None, "original failure"])
+def test_partial_updater_pid_json_in_finally_preserves_the_primary_result(prior):
+    source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    ordinary = next(
+        n for n in source.body if isinstance(n, ast.FunctionDef) and n.name == "ordinary_gate"
+    )
+    block = next(n for n in ordinary.body if isinstance(n, ast.Try))
+
+    def incomplete(_started):
+        json.loads('{"pid":')
+
+    scope = dict(
+        renderer=None,
+        capture_private_updater=incomplete,
+        started=100.0,
+        psutil=psutil,
+        json=json,
+        report={},
+    )
+    body = ast.parse("raise RuntimeError('original failure')" if prior else "completed=True").body
+    guarded = ast.Try(body=body, handlers=[], orelse=[], finalbody=block.finalbody)
+    code = compile(
+        ast.fix_missing_locations(ast.Module(body=[guarded], type_ignores=[])),
+        "<actual ordinary finally>",
+        "exec",
+    )
+    if prior:
+        with pytest.raises(RuntimeError, match=prior):
+            exec(code, scope)
+    else:
+        exec(code, scope)
+        assert scope["completed"] is True
+    assert scope["report"] == {}
