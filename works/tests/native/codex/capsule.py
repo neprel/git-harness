@@ -256,6 +256,7 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
             destination.mkdir(exist_ok=True)
             raw = json.dumps(request, ensure_ascii=False, indent=2) + "\n"
             (destination / f"{sequence:02d}.json").write_text(raw)
+            stage = "root_lookup"
             try:
                 if comparison and not (out / "selected-root.json").exists():
                     # Typed first turn only: provisional request identity is NOT authority.
@@ -280,7 +281,9 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
                     )
                 else:
                     active_root = json.loads((out / "selected-root.json").read_text())
+                stage = "recognition"
                 recognized = protocol["recognize"](request, active_root)
+                stage = "admission"
                 with state_lock:
                     kind = recognized["kind"]
                     if kind == "main":
@@ -303,6 +306,7 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
                     temporary = out / "provider-state.pending"
                     temporary.write_text(json.dumps(state))
                     temporary.replace(out / "provider-state.json")
+                stage = "response"
                 if (comparison or ordinary) and kind == "main":
                     return comparison_response(self, request, step, sequence, recognized)
                 if kind == "main" and recognized["marker"] == "TASK011_CORE_BUSY":
@@ -324,6 +328,8 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
                             "sequence": sequence,
                             "http_path": self.path,
                             "error": repr(error),
+                            "error_type": type(error).__name__,
+                            "stage": stage,
                             "raw_file": f"{sequence:02d}.json",
                         }
                     )

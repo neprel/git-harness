@@ -2224,3 +2224,58 @@ threading.Event().wait()
     observed = facts["progress"]["cases"][0]
     assert observed["fixture_mode"] == "ordinary" and observed["controller"]["incomplete"]
     assert observed["controller"]["prior"]["last_view"]["readiness"]["stage"] == "connect"
+
+
+@pytest.mark.parametrize("bad_sequence", [None, True, 0, 13, "1", []])
+def test_provider_failure_projection_refuses_invalid_sequence(bad_sequence):
+    assert progress.closed_provider_failure(dict(sequence=bad_sequence, error="SECRET")) is None
+
+
+@pytest.mark.parametrize(
+    "error,reason",
+    [
+        (
+            "ValueError('unknown current-user/source/schema/root combination')",
+            "user_source_schema_root",
+        ),
+        ("ValueError('unrecognized turn metadata')", "turn_metadata_shape"),
+        ("AssertionError('duplicate or excess main request')", "main_admission"),
+        ("ValueError('PRIVATE-SECRET')", "unknown"),
+    ],
+)
+def test_provider_failure_projection_is_closed_and_idempotent(tmp_path, monkeypatch, error, reason):
+    from scripts import run_native
+
+    monkeypatch.setattr(progress.sys, "platform", "darwin")
+    public = tmp_path / "public.json"
+    monkeypatch.setenv("GIT_HARNESS_NATIVE_PROGRESS_REPORT", str(public))
+    output = tmp_path / "codex-ordinary-evidence"
+    output.mkdir()
+    report = dict(
+        result="failed",
+        first_provider_failure=dict(
+            sequence=2,
+            error=error,
+            stage="recognition",
+            http_path="/PRIVATE-SECRET",
+            raw_file="PRIVATE-SECRET",
+        ),
+    )
+    progress.checkpoint(output, "controller", "cleanup", report=report)
+    value = json.loads(public.read_text())
+    assert value["case"] == "codex-ordinary" and value["phase"] == "controller-cleanup"
+    facts = value["controller"]
+    assert facts["result_before_cleanup"] == "failed"
+    assert facts["first_provider_failure"] == dict(
+        sequence=2,
+        stage="recognition",
+        error_type="AssertionError" if error.startswith("AssertionError") else "ValueError",
+        reason=reason,
+    )
+    assert progress.closed_controller_details(facts) == facts
+    assert "PRIVATE" not in public.read_text() and "raw_file" not in public.read_text()
+    # Same consumer as outer interruption preservation; no private exception text copied.
+    run_native.write_incomplete_report(
+        public, "codex-ordinary", "controller-cleanup", controller=facts
+    )
+    assert json.loads(public.read_text()) == value

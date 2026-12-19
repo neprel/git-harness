@@ -407,11 +407,70 @@ def closed_startup_state(value):
     return result
 
 
+def closed_provider_failure(value):
+    """The first saved request rejection, never its payload, identity or path."""
+    if not (
+        type(value) is dict and type(value.get("sequence")) is int and 1 <= value["sequence"] <= 12
+    ):
+        return None
+    classes = {
+        "AssertionError",
+        "ValueError",
+        "TypeError",
+        "KeyError",
+        "RuntimeError",
+        "OSError",
+        "FileNotFoundError",
+        "PermissionError",
+        "BrokenPipeError",
+        "ConnectionResetError",
+        "GitHarnessError",
+        "HistoryConflict",
+    }
+    reasons = {
+        "unexpected fixture model/stream/body": "model_stream_body",
+        "unrecognized input shape": "input_shape",
+        "missing last user": "missing_user",
+        "unrecognized last user message": "user_message_shape",
+        "unrecognized last user content": "user_content_shape",
+        "missing client metadata": "missing_metadata",
+        "inconsistent request identity": "request_identity",
+        "inconsistent turn metadata": "turn_identity",
+        "unrecognized turn metadata": "turn_metadata_shape",
+        "no current fixture root captured": "missing_root",
+        "unknown current-user/source/schema/root combination": "user_source_schema_root",
+        "duplicate or excess main request": "main_admission",
+        "excess auxiliary title request": "title_admission",
+    }
+    # Exact static fixture messages only; arbitrary exception text stays private.
+    errors = {
+        repr(error(message)): reason
+        for message, reason in reasons.items()
+        for error in (ValueError, AssertionError)
+    }
+    kind = value.get("error_type")
+    if kind is None and type(value.get("error")) is str:
+        kind = value["error"].partition("(")[0]
+    reason = value.get("reason")
+    if type(reason) is not str or reason not in reasons.values():
+        reason = errors.get(value.get("error")) if type(value.get("error")) is str else None
+    return {
+        "sequence": value["sequence"],
+        "stage": value.get("stage")
+        if value.get("stage") in ("root_lookup", "recognition", "admission", "response")
+        else "unknown",
+        "error_type": kind if type(kind) is str and kind in classes else "unknown",
+        "reason": reason or "unknown",
+    }
+
+
 def closed_controller_details(value):
     """Closed pre-cleanup facts, never controller completion or raw error text."""
     if type(value) is not dict:
         return {}
     details = {}
+    if failure := closed_provider_failure(value.get("first_provider_failure")):
+        details["first_provider_failure"] = failure
     result = value.get("result_before_cleanup")
     if type(result) is str and result in {"passed", "failed"}:
         details["result_before_cleanup"] = result
@@ -483,6 +542,8 @@ def controller_details(report):
     if type(report) is not dict:
         return {}
     details = {"result_before_cleanup": report.get("result")}
+    if "first_provider_failure" in report:
+        details["first_provider_failure"] = report["first_provider_failure"]
     error = report.get("error")
     if type(error) is str:
         kind = re.match(r"[A-Za-z_][A-Za-z_0-9]{0,63}", error[:128])

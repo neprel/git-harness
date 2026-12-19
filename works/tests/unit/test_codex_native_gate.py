@@ -1691,3 +1691,85 @@ def test_ordinary_view_uses_original_event_wait_without_added_phase_budget():
         isinstance(n, ast.Assign) and any(ast.unparse(t) == "current.wait" for t in n.targets)
         for n in view.body
     )
+
+
+@pytest.mark.parametrize(
+    "failure_stage", ["root_lookup", "recognition", "admission", "response", None]
+)
+def test_actual_provider_callback_records_rejection_stage_without_relaxing_contract(
+    tmp_path, failure_stage
+):
+    import hashlib
+    from dataclasses import replace
+
+    from tests.support import codex_progress
+    from tests.support.offline_provider import Step
+
+    tree = ast.parse(Path(capsule.__file__).read_text())
+    callback = next(
+        n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "response"
+    )
+    body = main_body()
+    root = {"sid": body["client_metadata"]["thread_id"]}
+    if failure_stage != "root_lookup":
+        (tmp_path / "selected-root.json").write_text(json.dumps(root))
+    if failure_stage == "recognition":
+        body["model"] = "PRIVATE-SECRET"
+    state = {"main": [], "title": [], "unknown": []}
+    if failure_stage == "admission":
+        state["main"].append({"marker": "TASK011_CORE_IMPORTED"})
+
+    def deliver(*args):
+        if failure_stage == "response":
+            raise BrokenPipeError("PRIVATE-SECRET")
+        return "delivered"
+
+    scope = dict(
+        out=tmp_path,
+        json=json,
+        comparison=False,
+        ordinary=False,
+        protocol={"recognize": protocol.recognize},
+        state=state,
+        state_lock=threading.Lock(),
+        hashlib=hashlib,
+        original_responses=deliver,
+        replace=replace,
+    )
+    exec(
+        compile(ast.Module(body=[callback], type_ignores=[]), "<actual provider callback>", "exec"),
+        scope,
+    )
+    rejected = []
+    server = SimpleNamespace(path="/v1/responses", reject=lambda *args: rejected.append(args))
+    result = scope["response"](server, body, Step(), 1)
+    if failure_stage is None:
+        assert result == "delivered" and not rejected and not state["unknown"]
+        return
+    assert rejected == [(422, "unrecognized_or_excess_fixture_request")]
+    saved = state["unknown"][0]
+    assert saved["stage"] == failure_stage and saved["sequence"] == 1
+    facts = codex_progress.controller_details(dict(result="failed", first_provider_failure=saved))
+    failure = facts["first_provider_failure"]
+    assert failure["stage"] == failure_stage and failure["sequence"] == 1
+    assert (
+        failure["error_type"]
+        == {
+            "root_lookup": "FileNotFoundError",
+            "recognition": "ValueError",
+            "admission": "AssertionError",
+            "response": "BrokenPipeError",
+        }[failure_stage]
+    )
+    assert (
+        failure["reason"]
+        == {
+            "root_lookup": "unknown",
+            "recognition": "model_stream_body",
+            "admission": "main_admission",
+            "response": "unknown",
+        }[failure_stage]
+    )
+    assert "PRIVATE" not in json.dumps(facts) and "raw_file" not in json.dumps(facts)
+    # The real saved request stays private and unchanged for an offline contract replay.
+    assert json.loads((tmp_path / "provider-live/01.json").read_text()) == body
