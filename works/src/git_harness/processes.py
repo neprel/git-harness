@@ -719,11 +719,47 @@ def stop_workers(
     adapters: Mapping[str, Harness] | None = None,
     _locked: bool = False,
 ) -> list[str]:
+    from .diagnostics import warn, warn_exception
     from .runtime import conflict
     from .session import mutation_lock, read_registration, registered_owner
 
     stopped = []
     failures = []
+
+    def refused(reason, kind, report, state="unknown", error=None):
+        failures.append(report["id"])
+        pid, birth = report.get("pid"), report.get("created_at")
+        pid = pid if type(pid) is int and pid > 0 else "unknown"
+        birth = (
+            birth
+            if type(birth) in {int, float} and math.isfinite(birth) and birth > 0
+            else "unknown"
+        )
+        error_class = type(error).__name__ if error is not None else "none"
+        if error_class not in {
+            "none",
+            "AccessDenied",
+            "TimeoutExpired",
+            "GitHarnessError",
+            "HistoryConflict",
+            "KeyError",
+            "OSError",
+            "FileNotFoundError",
+            "PermissionError",
+            "TimeoutError",
+        }:
+            error_class = "unknown"
+        errno = (
+            error.errno if isinstance(error, OSError) and type(error.errno) is int else "unknown"
+        )
+        warn(
+            f"git-harness: worker stop refused (launcher_pid={os.getpid()}, kind={kind}, "
+            f"reason={reason}, worker_pid={pid}, worker_birth={birth}, state={state}, "
+            f"exception_class={error_class}, exception_errno={errno})"
+        )
+        if error is not None:
+            warn_exception("git-harness: worker stop exception", error)
+
     deadline = time.monotonic() + timeout
     with nullcontext() if _locked else mutation_lock(target, timeout):
         data = read_registration(target)
@@ -761,7 +797,7 @@ def stop_workers(
             )
         for kind, report in selection:
             if report["status"] == "unknown":
-                failures.append(report["id"])
+                refused("inspection_unknown", kind, report)
                 continue
             record = _record(report, kind)
             if (agent_id is not None and record.agent_id != agent_id) or (
@@ -770,11 +806,11 @@ def stop_workers(
                 continue
             status = worker_status(target, record)
             if status == "unknown":
-                failures.append(record.identifier)
+                refused("status_unknown", kind, report)
                 continue
             if status == "running":
                 if record.pid == (owner.process.pid if owner else None):
-                    failures.append(record.identifier)
+                    refused("owner_pid", kind, report, status)
                     continue
                 try:
                     process = psutil.Process(record.pid)
@@ -785,7 +821,7 @@ def stop_workers(
                         or read_registration(target) != data
                         or time.monotonic() >= deadline
                     ):
-                        failures.append(record.identifier)
+                        refused("identity_registration_or_deadline", kind, report, status)
                         continue
                     callback_proof()
                     from .local_state import owner as captured_owner
@@ -799,8 +835,8 @@ def stop_workers(
                     process.wait(timeout=max(0, deadline - time.monotonic()))
                 except psutil.NoSuchProcess:
                     pass
-                except (psutil.Error, OSError, GitHarnessError, KeyError):
-                    failures.append(record.identifier)
+                except (psutil.Error, OSError, GitHarnessError, KeyError) as error:
+                    refused("process_exception", kind, report, status, error)
                     continue
             _remove(target, record)
             stopped.append(record.identifier)

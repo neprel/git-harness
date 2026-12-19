@@ -1963,3 +1963,40 @@ def test_ordinary_startup_unknown_fields_do_not_leak_to_public_projection():
     )
     value["private"] = "SECRET"
     assert "SECRET" not in json.dumps(progress.closed_ordinary_startup(value))
+
+
+def test_actual_worker_stop_refusal_and_exception_keep_pid_and_unknowns_closed(tmp_path):
+    path = tmp_path / "diagnostics.log"
+    path.write_text(
+        "SECRET-private-prefix\n"
+        "git-harness: worker stop refused (launcher_pid=42, kind=timers, "
+        "reason=process_exception, worker_pid=73, worker_birth=123.25, state=running, "
+        "exception_class=AccessDenied, exception_errno=unknown)\n"
+        "git-harness: Codex original-owner worker stop failed (launcher_pid=42, "
+        "exception_class=GitHarnessError, exception_code=5, exception_file=processes.py, "
+        "exception_function=stop_workers, exception_line=800)\n"
+    )
+    result = progress.exported_close_details(path)
+    assert result["owner_stop_warning"] is True
+    failure = result["last_retained_worker_stop_failure"]
+    refusal = result["last_retained_worker_stop_refusal"]
+    assert "launcher_pid=42" in failure and "exception_function=stop_workers" in failure
+    assert "kind=timers, reason=process_exception, worker_pid=73, worker_birth=123.25" in refusal
+    assert "state=running, exception_class=AccessDenied, exception_errno=unknown" in refusal
+    assert "SECRET" not in json.dumps(result)
+    assert "last_retained_final_sync_failure" not in result
+    assert progress.closed_retained_diagnostics({"target_a": result})["target_a"] == result
+
+
+@pytest.mark.parametrize("value", [None, {}, True, "SECRET", "worker_pid=73", "\nSECRET"])
+def test_worker_stop_closed_projection_rejects_malformed_facts(value):
+    result = progress.closed_retained_diagnostics(
+        {
+            "target_a": {
+                "status": "present",
+                "last_retained_worker_stop_refusal": value,
+                "last_retained_worker_stop_failure": value,
+            }
+        }
+    )
+    assert result == {"target_a": {"status": "present"}}

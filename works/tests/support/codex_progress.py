@@ -49,6 +49,33 @@ STAGES = {
 FILES = {"capsule": "report.json", "controller": "controller.json"}
 
 
+# New failure observations stay bounded closed lines; no new history/proof schema.
+WORKER_STOP_PATTERNS = {
+    "last_retained_worker_stop_failure": re.compile(
+        rb"^git-harness: Codex original-owner worker stop failed \("
+        rb"launcher_pid=([1-9][0-9]{0,9}), "
+        rb"exception_class=(GitHarnessError|HistoryConflict|OSError|ValueError|RuntimeError|"
+        rb"FileNotFoundError|PermissionError|TimeoutError|FileExistsError|NotADirectoryError|"
+        rb"IsADirectoryError|unknown), exception_code=(unknown|[0-6]), "
+        rb"exception_file=(unknown|[A-Za-z_][A-Za-z_0-9]{0,76}\.py), "
+        rb"exception_function=([A-Za-z_][A-Za-z_0-9]{0,79}), "
+        rb"exception_line=(unknown|[1-9][0-9]{0,5}|1000000)\)$",
+        re.M,
+    ),
+    "last_retained_worker_stop_refusal": re.compile(
+        rb"^git-harness: worker stop refused \(launcher_pid=([1-9][0-9]{0,9}), "
+        rb"kind=(watchers|timers), reason=(inspection_unknown|status_unknown|owner_pid|"
+        rb"identity_registration_or_deadline|process_exception), "
+        rb"worker_pid=(unknown|[1-9][0-9]{0,9}), "
+        rb"worker_birth=(unknown|[0-9]{1,12}(?:\.[0-9]{1,9})?), state=(unknown|running), "
+        rb"exception_class=(none|unknown|AccessDenied|TimeoutExpired|GitHarnessError|HistoryConflict|"
+        rb"KeyError|OSError|FileNotFoundError|PermissionError|TimeoutError), "
+        rb"exception_errno=(unknown|-?[0-9]{1,4})\)$",
+        re.M,
+    ),
+}
+
+
 def exported_close_details(path):
     """Informative retained target diagnostics, never attributed to one launch."""
     try:
@@ -102,6 +129,10 @@ def exported_close_details(path):
             "function": function.decode(),
             "line": None if line == b"unknown" else int(line),
         }
+    for key, pattern in WORKER_STOP_PATTERNS.items():
+        matches = list(pattern.finditer(raw))
+        if matches:
+            result[key] = matches[-1].group().decode("ascii")
     return closed_retained_diagnostics({"target_a": result})["target_a"]
 
 
@@ -182,6 +213,15 @@ def closed_retained_diagnostics(value):
                 )
             ):
                 clean["last_retained_final_sync_failure"] = dict(failure)
+            for key, pattern in WORKER_STOP_PATTERNS.items():
+                fact = record.get(key)
+                if (
+                    type(fact) is str
+                    and fact.isascii()
+                    and len(fact) <= 1024
+                    and pattern.fullmatch(fact.encode("ascii"))
+                ):
+                    clean[key] = fact
         result[label] = clean
     return result
 

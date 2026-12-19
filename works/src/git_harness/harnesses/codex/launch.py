@@ -343,9 +343,13 @@ def finalize(receipt, adapters, environment):
                 expected_owner=receipt.owner,
                 adapters=adapters,
             )
-        except (GitHarnessError, OSError, ValueError, RuntimeError):
+        except (GitHarnessError, OSError, ValueError, RuntimeError) as error:
             succeeded = False
-            print("git-harness: Codex original-owner worker stop failed", file=sys.stderr)
+            print(
+                "git-harness: Codex original-owner worker stop failed "
+                f"(launcher_pid={os.getpid()}, {_final_sync_failure(error)})",
+                file=sys.stderr,
+            )
     return succeeded
 
 

@@ -1712,14 +1712,18 @@ def test_empty_finalizer_rechecks_owner_pin_and_source_during_proof(
 
 
 def test_empty_final_sync_success_does_not_hide_original_worker_stop_failure(
-    empty_finalizer, monkeypatch
+    empty_finalizer, monkeypatch, capsys
 ):
     def failed(*args, **kwargs):
-        raise GitHarnessError("test", "worker stop refused")
+        raise GitHarnessError("test", "SECRET worker stop refused")
 
     monkeypatch.setattr(launch, "stop_workers", failed)
     assert empty_finalizer.run() is False
     assert not empty_finalizer.synced
+    text = capsys.readouterr().err
+    assert "Codex original-owner worker stop failed (launcher_pid=" in text
+    assert "exception_class=GitHarnessError" in text
+    assert "SECRET" not in text
 
 
 @pytest.mark.parametrize("exhausted", [False, True])

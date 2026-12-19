@@ -434,3 +434,79 @@ def test_child_failure_before_expiry_keeps_exit_and_does_not_wait(worker_spec, b
     assert error.value.code == "worker_start_failed" and error.value.exit_code == 5
     assert state["sleeps"] == state["waits"] == [] and not state["terminated"]
     assert not state["path"].parent.exists()
+
+
+@pytest.mark.parametrize(
+    "reason",
+    [
+        "inspection_unknown",
+        "status_unknown",
+        "owner_pid",
+        "identity_registration_or_deadline",
+        "process_exception",
+    ],
+)
+@pytest.mark.parametrize("active", [False, True])
+def test_stop_refusal_retains_closed_actual_boundary_without_changing_failure(
+    worker_spec, monkeypatch, capsys, reason, active
+):
+    from git_harness.diagnostics import run_with_diagnostics
+
+    owner = worker_spec.owner
+    record = service.WorkerRecord(
+        uuid.uuid4().hex,
+        "timers",
+        owner.process.pid if reason == "owner_pid" else owner.process.pid + 100000,
+        owner.process.created_at,
+        owner.agent_id,
+        str(worker_spec.target.launch_directory),
+        ("SECRET-private-command",),
+        None,
+    )
+    report = {"id": record.identifier, **record.public(), "status": "running"}
+    if reason == "inspection_unknown":
+        report = {"id": record.identifier, "status": "unknown"}
+    monkeypatch.setattr(
+        service, "read_workers", lambda target, kind: [report] if kind == "timers" else []
+    )
+    monkeypatch.setattr(
+        service,
+        "worker_status",
+        lambda *args: "unknown" if reason == "status_unknown" else "running",
+    )
+
+    monkeypatch.setattr(service, "_worker_state", lambda *args: {"argv": []})
+
+    class Process:
+        def create_time(self):
+            if reason == "process_exception":
+                raise psutil.AccessDenied(record.pid, msg="SECRET-private-error")
+            return record.created_at + 1
+
+    monkeypatch.setattr(
+        service, "psutil", SimpleNamespace(**{**vars(psutil), "Process": lambda pid: Process()})
+    )
+
+    def operation():
+        return service.stop_workers(worker_spec.target, 1, expected_owner=owner)
+
+    with pytest.raises(GitHarnessError) as error:
+        if active:
+            run_with_diagnostics(worker_spec.target, operation)
+        else:
+            operation()
+    assert error.value.code == "worker_stop_failed"
+    assert capsys.readouterr().err == ""
+    path = worker_spec.target.runtime_directory / "diagnostics.log"
+    if active:
+        text = path.read_text()
+        assert "reason=" + reason in text and "kind=timers" in text
+        assert "SECRET" not in text and str(worker_spec.target.launch_directory) not in text
+        if reason == "inspection_unknown":
+            assert "worker_pid=unknown, worker_birth=unknown, state=unknown" in text
+        else:
+            assert "worker_pid=" + str(record.pid) in text
+            assert "worker_birth=" + str(record.created_at) in text
+        assert ("exception_class=AccessDenied" in text) == (reason == "process_exception")
+    else:
+        assert not path.exists()
