@@ -442,7 +442,7 @@ def test_child_failure_before_expiry_keeps_exit_and_does_not_wait(worker_spec, b
         "inspection_unknown",
         "status_unknown",
         "owner_pid",
-        "identity_registration_or_deadline",
+        "create_time_mismatch",
         "process_exception",
     ],
 )
@@ -501,6 +501,10 @@ def test_stop_refusal_retains_closed_actual_boundary_without_changing_failure(
     if active:
         text = path.read_text()
         assert "reason=" + reason in text and "kind=timers" in text
+        from tests.support.codex_progress import exported_close_details
+
+        facts = exported_close_details(path)
+        assert "reason=" + reason in facts["last_retained_worker_stop_refusal"]
         assert "SECRET" not in text and str(worker_spec.target.launch_directory) not in text
         if reason == "inspection_unknown":
             assert "worker_pid=unknown, worker_birth=unknown, state=unknown" in text
@@ -510,3 +514,152 @@ def test_stop_refusal_retains_closed_actual_boundary_without_changing_failure(
         assert ("exception_class=AccessDenied" in text) == (reason == "process_exception")
     else:
         assert not path.exists()
+
+
+@pytest.fixture
+def empty_command_worker(worker_spec):
+    from dataclasses import asdict
+
+    from git_harness.session import local_boot
+
+    target = worker_spec.target
+    process = psutil.Process()
+    record = service.WorkerRecord(
+        uuid.uuid4().hex,
+        "timers",
+        process.pid,
+        process.create_time(),
+        worker_spec.owner.agent_id,
+        process.cwd(),
+        worker_spec.command,
+        None,
+    )
+    proof = {
+        "boot": local_boot(),
+        "state": "running",
+        "argv": process.cmdline(),
+        "fingerprint": service._fingerprint(worker_spec),
+        "owner": asdict(worker_spec.owner),
+    }
+    path = service._record_path(target, record)
+    path.parent.mkdir(exist_ok=True)
+    atomic_json(path, {**record.public(), "runtime": proof})
+    lease = target.runtime_directory / ("worker-" + proof["fingerprint"] + ".lock")
+    lease.touch()
+    return target, record, proof, lease
+
+
+@pytest.mark.parametrize("held", [False, True])
+@pytest.mark.parametrize("liveness", ["live", "gone", "zombie"])
+def test_empty_command_requires_process_or_lease_inactivity_before_stale(
+    empty_command_worker, monkeypatch, held, liveness
+):
+    from contextlib import nullcontext
+
+    target, record, proof, path = empty_command_worker
+    queries = []
+
+    class Process:
+        def create_time(self):
+            return record.created_at
+
+        def status(self):
+            queries.append("status")
+            return (
+                psutil.STATUS_ZOMBIE
+                if liveness == "zombie" and len(queries) > 1
+                else psutil.STATUS_RUNNING
+            )
+
+        def cmdline(self):
+            return []
+
+        def is_running(self):
+            return liveness != "gone"
+
+    monkeypatch.setattr(
+        service, "psutil", SimpleNamespace(**{**vars(psutil), "Process": lambda pid: Process()})
+    )
+    with service._lease(path) if held else nullcontext():
+        assert service.worker_status(target, record) == (
+            "unknown" if held and liveness == "live" else "stale"
+        )
+
+
+@pytest.mark.parametrize("ended", [False, True])
+def test_empty_command_during_stop_never_signals_live_unknown_or_refuses_confirmed_exit(
+    empty_command_worker, worker_spec, monkeypatch, ended
+):
+    target, record, proof, path = empty_command_worker
+    calls = []
+    monkeypatch.setattr(
+        service,
+        "read_workers",
+        lambda target, kind: (
+            [{"id": record.identifier, **record.public(), "status": "running"}]
+            if kind == "timers"
+            else []
+        ),
+    )
+
+    class Process:
+        def create_time(self):
+            return record.created_at
+
+        def status(self):
+            return psutil.STATUS_RUNNING
+
+        def cmdline(self):
+            calls.append("cmdline")
+            return proof["argv"] if len(calls) == 1 else []
+
+        def is_running(self):
+            return not ended
+
+        def terminate(self):
+            pytest.fail("empty command is not signal authority")
+
+    monkeypatch.setattr(
+        service, "psutil", SimpleNamespace(**{**vars(psutil), "Process": lambda pid: Process()})
+    )
+    with service._lease(path):
+        if ended:
+            assert service.stop_workers(target, 1, expected_owner=worker_spec.owner) == [
+                record.identifier
+            ]
+            assert not service._record_path(target, record).exists()
+        else:
+            with pytest.raises(GitHarnessError, match="could not be verified"):
+                service.stop_workers(target, 1, expected_owner=worker_spec.owner)
+            assert service._record_path(target, record).exists()
+
+
+def test_sigterm_during_closed_publication_always_releases_lease_and_handler(
+    worker_spec, monkeypatch
+):
+    import signal
+
+    from git_harness import session
+
+    previous = signal.getsignal(signal.SIGTERM)
+    original = session.atomic_json
+
+    def interrupted(path, data):
+        if data.get("runtime", {}).get("state") == "closed":
+            service._terminate_worker(signal.SIGTERM, None)
+        return original(path, data)
+
+    monkeypatch.setattr(session, "atomic_json", interrupted)
+    with (
+        pytest.raises(SystemExit),
+        service.worker(worker_spec, lambda: None) as (record, duplicate),
+    ):
+        assert not duplicate
+        proof = service._worker_state(worker_spec.target, record)
+    assert signal.getsignal(signal.SIGTERM) == previous
+    path = worker_spec.target.runtime_directory / ("worker-" + proof["fingerprint"] + ".lock")
+    with service._lease(path):
+        pass
+    assert service.worker_status(worker_spec.target, record) == "stale"
+    assert service.stop_workers(worker_spec.target, 1) == [record.identifier]
+    assert psutil.Process().is_running()

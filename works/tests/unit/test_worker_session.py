@@ -157,3 +157,94 @@ def test_missing_or_unsupported_adapter_is_explicit(monitor, fake_harness):
     with pytest.raises(GitHarnessError) as error:
         monitor.check()
     assert error.value.exit_code == 4
+
+
+@pytest.mark.parametrize("ending", ["normal", "sigterm", "other_exit", "sigterm_cleanup"])
+def test_only_explicit_sigterm_skips_duplicate_owner_ended_checkpoint(monitor, monkeypatch, ending):
+    import signal
+
+    from git_harness import history, processes, session
+
+    monitor.check()
+    assert monitor._receipt is not None
+    monitor._owner_ended = True
+    monkeypatch.setattr(session, "process_alive", lambda process: False)
+    calls = []
+    monkeypatch.setattr(
+        history, "synchronize", lambda *args, **kwargs: calls.append((args, kwargs))
+    )
+
+    def finish():
+        try:
+            if ending.startswith("sigterm"):
+                try:
+                    processes._terminate_worker(signal.SIGTERM, None)
+                finally:
+                    if ending == "sigterm_cleanup":
+                        raise OSError("cleanup failure")
+            if ending == "other_exit":
+                raise SystemExit(7)
+        finally:
+            monitor.finish()
+
+    if ending == "normal":
+        finish()
+    else:
+        with pytest.raises(OSError if ending == "sigterm_cleanup" else SystemExit) as error:
+            finish()
+        if ending != "sigterm_cleanup":
+            assert error.value.code == (0 if ending == "sigterm" else 7)
+    assert len(calls) == (0 if ending.startswith("sigterm") else 1)
+    assert monitor._receipt is None
+    monitor.finish()
+    assert len(calls) == (0 if ending.startswith("sigterm") else 1)
+
+
+@pytest.mark.parametrize("kind", ["timer", "watcher"])
+@pytest.mark.parametrize("terminated", [False, True])
+def test_timer_and_watcher_finally_keep_normal_checkpoint_but_skip_sigterm_duplicate(
+    monitor, workspace, fake_harness, monkeypatch, kind, terminated
+):
+    import signal
+
+    from git_harness import history, processes, session
+    from git_harness.cli import build_parser
+    from git_harness.commands import timer, watcher
+    from git_harness.defaults import Environment
+    from git_harness.harnesses import HARNESSES
+
+    module = timer if kind == "timer" else watcher
+    command = timer.TimerCommand() if kind == "timer" else watcher.WatcherCommand()
+    application = [
+        kind,
+        *(["--every", "1m"] if kind == "timer" else ["--path", "tasks/**"]),
+        "--target",
+        str(monitor.spec.target.path),
+        "--quiet",
+    ]
+    args = build_parser().parse_args(application)
+    args.application_arguments = tuple(application)
+    args.environment = Environment.from_environ(workspace.environment)
+    args.launch_directory = workspace.work
+    monkeypatch.setitem(HARNESSES, "fake", fake_harness)
+    monitor.check()
+    monkeypatch.setattr(module, "WorkerSession", lambda *args: monitor)
+    calls = []
+    monkeypatch.setattr(
+        history, "synchronize", lambda *args, **kwargs: calls.append((args, kwargs))
+    )
+
+    def foreground(*args, **kwargs):
+        monitor._owner_ended = True
+        monkeypatch.setattr(session, "process_alive", lambda process: False)
+        if terminated:
+            processes._terminate_worker(signal.SIGTERM, None)
+
+    monkeypatch.setattr(module, "run_foreground", foreground)
+    if terminated:
+        with pytest.raises(processes._WorkerTerminated):
+            command.execute(args)
+    else:
+        assert command.execute(args) == 0
+    assert len(calls) == (0 if terminated else 1)
+    assert monitor._receipt is None

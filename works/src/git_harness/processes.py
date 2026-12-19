@@ -330,6 +330,13 @@ class WorkerSession:
         from .history import HistoryStore, SourceIdentity, SyncRequest, synchronize
         from .session import native_session, process_alive, read_registration
 
+        error = sys.exception()
+        while error is not None:
+            if isinstance(error, _WorkerTerminated):
+                # Explicit stop's caller owns finalization, even if cleanup failed.
+                self._receipt = None
+                return
+            error = error.__context__
         if not self._owner_ended or self._receipt is None:
             return
         original, data = self._receipt
@@ -461,8 +468,20 @@ def worker_status(target: Target, record: WorkerRecord) -> str:
             psutil.STATUS_DEAD,
         }:
             return "stale"
-        if process.cmdline() != proof["argv"] or proof["owner"]["process"]["pid"] == record.pid:
+        if proof["owner"]["process"]["pid"] == record.pid:
             return "unknown"
+        arguments = process.cmdline()
+        empty = not arguments
+        if empty or arguments != proof["argv"]:
+            if not empty:
+                return "unknown"
+            # Linux exit_mm can empty cmdline before status becomes zombie.
+            # Empty argv alone never authorizes a signal or proves inactivity.
+            if not process.is_running() or process.status() in {
+                psutil.STATUS_ZOMBIE,
+                psutil.STATUS_DEAD,
+            }:
+                return "stale"
         fingerprint = proof["fingerprint"]
         if (
             not isinstance(fingerprint, str)
@@ -487,9 +506,9 @@ def worker_status(target: Target, record: WorkerRecord) -> str:
                     fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 return "stale"
             except BlockingIOError:
-                return "running"
+                return "unknown" if empty else "running"
             except PermissionError:
-                return "running" if os.name == "nt" else "unknown"
+                return "running" if os.name == "nt" and not empty else "unknown"
         finally:
             os.close(descriptor)
     except psutil.NoSuchProcess:
@@ -528,8 +547,12 @@ def _exclusive_json(path: Path, data: dict) -> None:
         Path(temporary).unlink(missing_ok=True)
 
 
+class _WorkerTerminated(SystemExit):
+    """Distinguish explicit SIGTERM from normal owner-ended trigger completion."""
+
+
 def _terminate_worker(signum, frame):
-    raise SystemExit(0)
+    raise _WorkerTerminated(0)
 
 
 @contextmanager
@@ -669,18 +692,21 @@ def worker(
                 )
         yield record, duplicate
     finally:
-        if published:
-            # Mark the context closed before releasing its lease. A read-only
-            # lock probe must never make an exited worker look like a duplicate.
-            with suppress(OSError, GitHarnessError):
-                record_path = _record_path(spec.target, record)
-                data = _load(record_path)
-                data["runtime"]["state"] = "closed"
-                atomic_json(record_path, data)
-        if lease is not None:
-            lease.__exit__(None, None, None)
-        if previous_term is not None:
-            signal.signal(signal.SIGTERM, previous_term)
+        try:
+            if published:
+                # Closed publication is best effort; termination can interrupt it.
+                with suppress(OSError, GitHarnessError):
+                    record_path = _record_path(spec.target, record)
+                    data = _load(record_path)
+                    data["runtime"]["state"] = "closed"
+                    atomic_json(record_path, data)
+        finally:
+            try:
+                if lease is not None:
+                    lease.__exit__(None, None, None)
+            finally:
+                if previous_term is not None:
+                    signal.signal(signal.SIGTERM, previous_term)
         if published:
             try:
                 with mutation_lock(spec.target, 0):
@@ -815,13 +841,26 @@ def stop_workers(
                 try:
                     process = psutil.Process(record.pid)
                     proof = _worker_state(target, record)
-                    if (
-                        process.create_time() != record.created_at
-                        or process.cmdline() != proof["argv"]
-                        or read_registration(target) != data
-                        or time.monotonic() >= deadline
-                    ):
-                        refused("identity_registration_or_deadline", kind, report, status)
+                    if process.create_time() != record.created_at:
+                        refused("create_time_mismatch", kind, report, status)
+                        continue
+                    arguments = process.cmdline()
+                    if not arguments or arguments != proof["argv"]:
+                        if not arguments:
+                            current_status = worker_status(target, record)
+                            if current_status == "stale":
+                                _remove(target, record)
+                                stopped.append(record.identifier)
+                                continue
+                            refused("cmdline_empty", kind, report, current_status)
+                        else:
+                            refused("cmdline_mismatch", kind, report, status)
+                        continue
+                    if read_registration(target) != data:
+                        refused("registration_changed", kind, report, status)
+                        continue
+                    if time.monotonic() >= deadline:
+                        refused("deadline_expired", kind, report, status)
                         continue
                     callback_proof()
                     from .local_state import owner as captured_owner

@@ -65,7 +65,8 @@ WORKER_STOP_PATTERNS = {
     "last_retained_worker_stop_refusal": re.compile(
         rb"^git-harness: worker stop refused \(launcher_pid=([1-9][0-9]{0,9}), "
         rb"kind=(watchers|timers), reason=(inspection_unknown|status_unknown|owner_pid|"
-        rb"identity_registration_or_deadline|process_exception), "
+        rb"identity_registration_or_deadline|process_exception|create_time_mismatch|cmdline_empty|"
+        rb"cmdline_mismatch|registration_changed|deadline_expired), "
         rb"worker_pid=(unknown|[1-9][0-9]{0,9}), "
         rb"worker_birth=(unknown|[0-9]{1,12}(?:\.[0-9]{1,9})?), state=(unknown|running), "
         rb"exception_class=(none|unknown|AccessDenied|TimeoutExpired|GitHarnessError|HistoryConflict|"
