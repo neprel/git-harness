@@ -15,8 +15,43 @@ SKIPPED = pytest.StashKey[bool]()
 COLLECTION_SKIPS = []
 
 
+def _native_progress(config, phase, item=None):
+    if sys.platform != "darwin" or config.getoption("--native-client", default=None) != "codex":
+        return
+    path = config.getoption("--native-progress-report", default=None)
+    case = "codex"
+    if item is not None:
+        cases = {
+            "test_owned_core_composition": "codex-managed",
+            "test_ordinary_shared_daemon_gate": "codex-ordinary",
+        }
+        if Path(str(item.path)).name != "test_codex.py" or item.name not in cases:
+            return
+        case = cases[item.name]
+    from scripts.run_native import write_incomplete_report
+
+    write_incomplete_report(path, case, phase)
+
+
 def pytest_sessionstart(session):
     COLLECTION_SKIPS.clear()
+    _native_progress(session.config, "entry")
+
+
+def pytest_collection_finish(session):
+    _native_progress(session.config, "collected")
+
+
+def pytest_runtest_setup(item):
+    _native_progress(item.config, "setup", item)
+
+
+def pytest_runtest_call(item):
+    _native_progress(item.config, "call", item)
+
+
+def pytest_runtest_teardown(item):
+    _native_progress(item.config, "teardown", item)
 
 
 def pytest_collection_modifyitems(config, items):

@@ -207,6 +207,13 @@ def write_incomplete_report(
         "provider-join",
         "provider-closed",
     }
+    if case in ("codex-managed", "codex-ordinary"):
+        from tests.support.codex_progress import STAGES
+
+        phases[case] = {"setup", "call", "teardown"} | {
+            scope + "-" + stage for scope, stages in STAGES.items() for stage in stages
+        }
+    phases["codex"] = {"pytest", "entry", "collected"}
     if path is None:
         return
     if (
@@ -241,6 +248,11 @@ def write_incomplete_report(
                 for key in ("tui_exit", "server_exit")
             },
         }
+    if case in ("codex-managed", "codex-ordinary") and controller is not None:
+        from tests.support.codex_progress import closed_controller_details
+
+        if details := closed_controller_details(controller):
+            value["controller"] = details
     if type(counts) is dict:
         limits = {
             "phase_index": 5,
@@ -575,16 +587,19 @@ def main(argv=None):
                 if args.report
                 and (
                     args.suite == "cycle"
-                    or args.client == "opencode"
+                    or args.client in {"codex", "opencode"}
                     and args.suite in {"adapter", "acceptance"}
                     or args.client == "antigravity"
                     and args.suite in {"adapter", "acceptance"}
                 )
                 else None
             )
-            write_incomplete_report(
-                progress_report, "shared-cycle" if args.suite == "cycle" else args.client, "pytest"
-            )
+            if args.client != "codex" or args.suite == "cycle":
+                write_incomplete_report(
+                    progress_report,
+                    "shared-cycle" if args.suite == "cycle" else args.client,
+                    "pytest",
+                )
             # Safe provenance is printed before any Native case can block.
             with suppress(OSError, ValueError, KeyError, TypeError):
                 manifest = json.loads(args.manifest.read_text())
@@ -615,7 +630,7 @@ def main(argv=None):
                     flush=True,
                 )
             with tempfile.TemporaryDirectory(prefix="native-tests-") as directory:
-                if progress_report is None:
+                if progress_report is None or args.client == "codex" and args.suite != "cycle":
                     runner_progress("before-pytest")
                 result = pytest.main(
                     [

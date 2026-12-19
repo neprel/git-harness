@@ -53,6 +53,13 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
         "Codex native acceptance requires private Linux ARM Docker or macOS Intel "
         "before client lookup"
     )
+    progress = (
+        getattr(getattr(request.config, "option", None), "native_progress_report", None)
+        if mac
+        else None
+    )
+    if progress:
+        monkeypatch.setenv("GIT_HARNESS_NATIVE_PROGRESS_REPORT", str(progress))
     out = Path(out)
     out.mkdir()
     report = {
@@ -106,6 +113,8 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
         )
         workspace = Workspace(workspace_root)
         env = workspace.environment
+        if progress:
+            env["GIT_HARNESS_NATIVE_PROGRESS_REPORT"] = str(progress)
         if comparison:
             env["GIT_HARNESS_TASK059_COMPARISON"] = "1"
         if ordinary:

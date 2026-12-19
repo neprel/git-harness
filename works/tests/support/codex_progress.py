@@ -534,6 +534,17 @@ def checkpoint(output, scope, stage, *, report=None):
             encoded = json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
             assert len(encoded.encode()) <= LIMIT
             atomic_json(output / FILES[scope], value)
+            path = os.environ.get("GIT_HARNESS_NATIVE_PROGRESS_REPORT")
+            case = {
+                "codex-evidence": "codex-managed",
+                "codex-ordinary-evidence": "codex-ordinary",
+            }.get(output.name)
+            if path and case:
+                from scripts.run_native import write_incomplete_report
+
+                write_incomplete_report(
+                    path, case, scope + "-" + stage, controller=value.get("prior")
+                )
 
 
 def _read(path, root):

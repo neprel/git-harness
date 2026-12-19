@@ -570,3 +570,133 @@ def test_outer_failure_preserves_only_valid_inner_entry_receipt(monkeypatch, tmp
     else:
         assert "inner_progress" not in value
     assert "SECRET" not in path.read_text() and "PRIVATE" not in path.read_text()
+
+
+def test_real_pytest_codex_case_publishes_current_wait_without_outer_recovery(
+    tmp_path, processes, workspace
+):
+    """Actual collection/hooks/body, with owned Python replacing every Native action."""
+    import textwrap
+
+    report = tmp_path / "public.json"
+    test = tmp_path / "test_codex.py"
+    test.write_text(
+        textwrap.dedent(f"""
+        import json,os,sys,subprocess
+        from pathlib import Path
+        from tests.support.codex_progress import checkpoint
+        REPORT=Path({str(report)!r})
+        def test_owned_core_composition(monkeypatch,tmp_path):
+            assert json.loads(REPORT.read_text())==dict(
+                result='incomplete',case='codex-managed',phase='call')
+            out=tmp_path/'codex-evidence';out.mkdir()
+            monkeypatch.setenv('GIT_HARNESS_NATIVE_PROGRESS_REPORT',str(REPORT))
+            checkpoint(out,'capsule','controller_wait')
+            assert json.loads(REPORT.read_text())['phase']=='capsule-controller_wait'
+            code="import sys;sys.path.insert(0,"+repr({str(run_native.ROOT)!r})+");"
+            code+="from pathlib import Path;from tests.support.codex_progress import checkpoint;"
+            code+="checkpoint(Path(sys.argv[1]),'controller','wait',report="
+            code+="{{'views':[],'commands':[1],'private':'SECRET'}})"
+            result=subprocess.run([sys.executable,'-I','-c',code,str(out)])
+            assert result.returncode==0
+            value=json.loads(REPORT.read_text())
+            assert value['phase']=='controller-wait'
+            assert value['controller']['counts']=={{'views':0,'commands':1}}
+            assert 'SECRET' not in REPORT.read_text()
+        def test_ordinary_shared_daemon_gate(monkeypatch,tmp_path):
+            assert json.loads(REPORT.read_text())==dict(
+                result='incomplete',case='codex-ordinary',phase='call')
+            out=tmp_path/'codex-ordinary-evidence';out.mkdir()
+            monkeypatch.setenv('GIT_HARNESS_NATIVE_PROGRESS_REPORT',str(REPORT))
+            checkpoint(out,'controller','wait')
+            assert json.loads(REPORT.read_text())==dict(
+                result='incomplete',case='codex-ordinary',phase='controller-wait')
+    """)
+    )
+    driver = tmp_path / "driver.py"
+    driver.write_text(
+        textwrap.dedent(f"""
+        import sys,json
+        sys.path.insert(0,{str(run_native.ROOT)!r})
+        import pytest
+        from scripts import run_native
+        sys.platform='darwin'
+        class Observer:
+            @pytest.hookimpl(trylast=True)
+            def pytest_sessionstart(self,session):
+                value=json.loads(__import__('pathlib').Path({str(report)!r}).read_text())
+                assert value['phase']=='entry'
+            @pytest.hookimpl(trylast=True)
+            def pytest_collection_finish(self,session):
+                value=json.loads(__import__('pathlib').Path({str(report)!r}).read_text())
+                assert value['phase']=='collected'
+        result=pytest.main(['-p','tests.conftest','-o','addopts=','--native-client','codex',
+            '--native-progress-report',{str(report)!r},
+            '--basetemp',{str(tmp_path / "child-temp")!r},
+            {str(test)!r},'-q'],plugins=[Observer()])
+        assert result==0
+        value=json.loads(__import__('pathlib').Path({str(report)!r}).read_text())
+        assert value==dict(result='incomplete',case='codex-ordinary',phase='teardown')
+    """)
+    )
+    workspace.work = run_native.ROOT
+    result = processes.capture([sys.executable, "-I", str(driver)])
+    assert result.returncode == 0, (result.stdout, result.stderr)
+    assert json.loads(report.read_text())["phase"] == "teardown"
+
+
+@pytest.mark.parametrize("exit_code", [0, 1])
+def test_codex_progress_forwarding_preserves_completed_primary_result(
+    monkeypatch, tmp_path, exit_code
+):
+    monkeypatch.chdir(run_native.ROOT)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
+    monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
+    monkeypatch.setattr(
+        report_ci, "summarize", lambda path: dict(tests=2, failures=exit_code, errors=0, skipped=0)
+    )
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "clients": {"codex": {"version": "controlled"}},
+                "node": {
+                    "version": "controlled",
+                    "sha256": "controlled",
+                    "archive_sha256": "controlled",
+                },
+            }
+        )
+    )
+    path = tmp_path / "report.json"
+
+    def exercise(arguments):
+        assert Path(arguments[arguments.index("--native-progress-report") + 1]) == path
+        run_native.write_incomplete_report(
+            path, "codex-ordinary", "controller-wait", controller={"PRIVATE": "SECRET"}
+        )
+        value = json.loads(path.read_text())
+        assert value["phase"] == "controller-wait" and "SECRET" not in path.read_text()
+        return exit_code
+
+    monkeypatch.setattr(pytest, "main", exercise)
+    assert (
+        run_native.main(
+            [
+                "--inside",
+                "--client",
+                "codex",
+                "--suite",
+                "acceptance",
+                "--manifest",
+                str(manifest),
+                "--report",
+                str(path),
+            ]
+        )
+        == exit_code
+    )
+    value = json.loads(path.read_text())
+    assert value["exit"] == exit_code and value["tests"] == 2 and value["failures"] == exit_code
+    assert value.get("result") != "incomplete"
