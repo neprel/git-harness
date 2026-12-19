@@ -14,6 +14,7 @@ from pathlib import Path
 
 import git_harness
 from git_harness.session import Target, native_session, read_registration, registered_owner
+from tests.native.codex.ps_compat import install as install_ps_compat
 from tests.support.codex_progress import checkpoint, exported_close_details
 from tests.support.native_isolation import (
     closed_codex_hook_commands,
@@ -114,6 +115,18 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
         custom_profile.mkdir()
         env["CODEX_HOME"] = str(custom_profile)
         (workspace.bin / "codex").symlink_to(client)
+        if mac and ordinary:
+            report["ordinary_process_query_fixture"] = install_ps_compat(workspace)
+            # Disclose configuration even if startup fails before the gate result.
+            (out.parent / "native-observation.json").write_text(
+                json.dumps(
+                    {
+                        "case": "codex-ordinary-test-process-query",
+                        "configured_helper": report["ordinary_process_query_fixture"],
+                    }
+                )
+                + "\n"
+            )
         env.update(
             PATH=str(workspace.bin)
             + ":"
@@ -524,6 +537,8 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
     assert report["result"] == "passed", json.dumps(facts)
     if report.get("result") == "passed" and ordinary:
         observation = exporter["ordinary_gate_observation"](report["controller"])
+        if "ordinary_process_query_fixture" in report:
+            observation["process_query_fixture"] = report["ordinary_process_query_fixture"]
         (out.parent / "native-observation.json").write_text(json.dumps(observation) + "\n")
     if report.get("result") == "passed" and not ordinary:
         reopen = report["controller"]["zero_turn_same_target_reopen"]
