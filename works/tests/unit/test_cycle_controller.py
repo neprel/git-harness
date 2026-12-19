@@ -1339,3 +1339,60 @@ def test_opencode_startup_observation_reuses_readonly_fixture_without_other_tui(
     else:
         assert not observer.exists()
         assert "TASK013_EVIDENCE" not in case.env
+
+
+@pytest.mark.parametrize("current", [False, True])
+@pytest.mark.parametrize("numbered", [False, True])
+def test_cycle_trust_headers_preserve_selection_confirmation_and_no_replay(
+    tmp_path, current, numbered
+):
+    header = "Trust this folder?" if current else "Accessing workspace:"
+    no = "1. No, exit" if current and numbered else "2. No, exit" if numbered else "No, exit"
+    yes = (
+        "2. Yes, I trust this folder"
+        if current and numbered
+        else "1. Yes, I trust this folder"
+        if numbered
+        else "Yes, I trust this folder"
+    )
+    declined = f"{header}\n{tmp_path}\n❯ {no}\n  {yes}"
+    selected = f"{header}\n{tmp_path}\n  {no}\n❯ {yes}"
+    arrow = b"\x1b[B" if current else b"\x1b[A"
+    assert claude_consent(declined, [], tmp_path) == ("trust-select", arrow)
+    assert claude_consent(declined, ["trust-select"], tmp_path) is None
+    assert claude_consent(selected, ["trust-select"], tmp_path) == ("trust", b"\r")
+    assert claude_consent(selected, ["trust-select", "trust"], tmp_path) is None
+    with pytest.raises(AssertionError):
+        claude_consent(selected.replace(str(tmp_path), "/unrelated"), [], tmp_path)
+
+
+@pytest.mark.parametrize("header", ["Trust this folder?", "Accessing workspace:"])
+def test_cycle_trust_modal_stays_closed_after_consumed_action(tmp_path, header):
+    frame = [f"{header}\n{tmp_path}\n❯ No, exit\n  Yes, I trust this folder"]
+    writes, actions = [], []
+    case = object.__new__(Cycle)
+    case.cwd, case.env, case.responses, case.report = tmp_path, {}, set(), {}
+    case.view = SimpleNamespace(
+        pump=lambda: None, output=b"", screen=lambda: frame[0], write=writes.append
+    )
+    assert case.frame("claude", actions, {}) == ""
+    expected = b"\x1b[B" if header.startswith("Trust") else b"\x1b[A"
+    assert writes == [expected] and actions == ["trust-select"]
+    assert case.frame("claude", actions, {}) == ""
+    assert writes == [expected]
+    frame[0] = f"{header}\n{tmp_path}\n  No, exit\n❯ Yes, I trust this folder"
+    assert case.frame("claude", actions, {}) == ""
+    assert writes == [expected, b"\r"] and actions == ["trust-select", "trust"]
+    assert case.frame("claude", actions, {}) == "" and writes == [expected, b"\r"]
+    assert "".join(header.split()) in case.report["last_frame"]["known_labels"]
+
+
+@pytest.mark.parametrize(
+    "frame",
+    [
+        "Unknown folder approval\n❯ Yes, I trust this folder",
+        "Trust this folder?\n❯ No, exit",
+    ],
+)
+def test_cycle_unknown_or_incomplete_workspace_consent_receives_no_key(tmp_path, frame):
+    assert claude_consent(frame, [], tmp_path) is None

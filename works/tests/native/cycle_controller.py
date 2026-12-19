@@ -195,13 +195,18 @@ def claude_consent(frame, actions, cwd, *, observe=False):
             return "key", b"\r"
     if "Securitynotes:" in compact and "security" not in actions:
         return "security", b"\r"
-    if "Accessingworkspace:" in compact and "Yes,Itrustthisfolder" in compact:
+    current_trust = "Trustthisfolder?" in compact
+    if (current_trust or "Accessingworkspace:" in compact) and "Yes,Itrustthisfolder" in compact:
         assert str(cwd) in frame
-        if "trust-select" not in actions and any(v in compact for v in ("❯No", "❯2.No")):
-            return "trust-select", b"\x1b[A"
-        if "trust" not in actions and any(
-            v in compact for v in ("❯Yes,Itrustthisfolder", "❯1.Yes,Itrustthisfolder")
-        ):
+        declined = ("❯No", "❯1.No") if current_trust else ("❯No", "❯2.No")
+        selected = (
+            ("❯Yes,Itrustthisfolder", "❯2.Yes,Itrustthisfolder")
+            if current_trust
+            else ("❯Yes,Itrustthisfolder", "❯1.Yes,Itrustthisfolder")
+        )
+        if "trust-select" not in actions and any(v in compact for v in declined):
+            return "trust-select", b"\x1b[B" if current_trust else b"\x1b[A"
+        if "trust" not in actions and any(v in compact for v in selected):
             return "trust", b"\r"
     if "NewMCPserverfoundinthisproject:" in compact and "git-harness" in compact:
         if not all(
@@ -374,6 +379,7 @@ class Cycle:
                     "DoyouwanttousethisAPIkey?",
                     "Securitynotes:",
                     "Accessingworkspace:",
+                    "Trustthisfolder?",
                     "NewMCPserverfoundinthisproject:",
                     "WARNING:Loadingdevelopmentchannels",
                     "❯UsethisMCPserver",
@@ -453,6 +459,7 @@ class Cycle:
                         "DoyouwanttousethisAPIkey?",
                         "Securitynotes:",
                         "Accessingworkspace:",
+                        "Trustthisfolder?",
                         "NewMCPserverfoundinthisproject:",
                         "WARNING:Loadingdevelopmentchannels",
                     )
