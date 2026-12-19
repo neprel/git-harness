@@ -255,9 +255,26 @@ def write_incomplete_report(
                 for key in ("tui_exit", "server_exit")
             },
         }
-    if case in ("codex-managed", "codex-ordinary") and controller is not None:
+    if case in ("codex-managed", "codex-ordinary"):
         from tests.support.codex_progress import closed_controller_details
 
+        if controller is None and phase in {
+            "teardown",
+            "capsule-oracles",
+            "capsule-provider_teardown",
+            "capsule-final_exports",
+            "capsule-proxy_teardown",
+        }:
+            with suppress(OSError, ValueError, TypeError):
+                prior = json.loads(Path(path).read_text())
+                if (
+                    type(prior) is dict
+                    and prior.get("result") == "incomplete"
+                    and prior.get("case") == case
+                    and type(prior.get("phase")) is str
+                    and prior["phase"] in codex_progress_phases(case)
+                ):
+                    controller = prior.get("controller")
         if details := closed_controller_details(controller):
             value["controller"] = details
     if type(counts) is dict:

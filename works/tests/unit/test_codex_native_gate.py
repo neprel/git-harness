@@ -1773,3 +1773,59 @@ def test_actual_provider_callback_records_rejection_stage_without_relaxing_contr
     assert "PRIVATE" not in json.dumps(facts) and "raw_file" not in json.dumps(facts)
     # The real saved request stays private and unchanged for an offline contract replay.
     assert json.loads((tmp_path / "provider-live/01.json").read_text()) == body
+
+
+@pytest.mark.parametrize("controller_file", ["present", "missing", "malformed"])
+def test_provider_rejection_retains_controller_before_actual_assert_clean(
+    tmp_path, controller_file
+):
+    from tests.support.native_isolation import record_failure
+    from tests.support.offline_provider import OfflineProvider
+
+    tree = ast.parse(Path(capsule.__file__).read_text())
+    guarded = next(
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Try)
+        and any(
+            isinstance(s, ast.Expr)
+            and isinstance(s.value, ast.Call)
+            and isinstance(s.value.func, ast.Attribute)
+            and s.value.func.attr == "assert_clean"
+            for s in n.finalbody
+        )
+    )
+    first = dict(sequence=1, stage="recognition", error="ValueError('unrecognized input shape')")
+    report = {}
+    controller = dict(result="failed", error="AssertionError", first_provider_failure=first)
+    path = tmp_path / "controller.json"
+    if controller_file == "present":
+        path.write_text(json.dumps(controller))
+    elif controller_file == "malformed":
+        path.write_text("{invalid")
+    provider = SimpleNamespace(requests=[{}], rejections=[(422, "saved request refused")])
+    provider.assert_clean = lambda: OfflineProvider.assert_clean(provider)
+    scope = dict(
+        out=tmp_path, report=report, provider=provider, state={"unknown": [first]}, json=json
+    )
+    with pytest.raises(AssertionError, match="unexpected provider requests") as caught:
+        exec(
+            compile(
+                ast.Module(body=guarded.finalbody, type_ignores=[]),
+                "<actual post-controller finally>",
+                "exec",
+            ),
+            scope,
+        )
+    report.update(result="failed", error=repr(caught.value))
+    facts = record_failure(tmp_path, "codex", report)
+    persisted = json.loads((tmp_path.parent / "native-failure.json").read_text())
+    assert persisted == facts
+    failure = facts["controller_details"]["first_provider_failure"]
+    assert failure == dict(
+        sequence=1, stage="recognition", error_type="ValueError", reason="input_shape"
+    )
+    if controller_file == "present":
+        assert report["controller"] == controller
+        assert facts["controller_details"]["result_before_cleanup"] == "failed"
+    assert provider.rejections and report["result"] == "failed"

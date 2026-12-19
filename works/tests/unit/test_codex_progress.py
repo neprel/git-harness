@@ -2279,3 +2279,47 @@ def test_provider_failure_projection_is_closed_and_idempotent(tmp_path, monkeypa
         public, "codex-ordinary", "controller-cleanup", controller=facts
     )
     assert json.loads(public.read_text()) == value
+
+
+def test_actual_capsule_and_pytest_teardown_keep_closed_primary_controller_facts(
+    monkeypatch, tmp_path
+):
+    from types import SimpleNamespace
+
+    from scripts import run_native
+    from tests import conftest
+
+    monkeypatch.setattr(progress.sys, "platform", "darwin")
+    public = tmp_path / "public.json"
+    monkeypatch.setenv("GIT_HARNESS_NATIVE_PROGRESS_REPORT", str(public))
+    output = tmp_path / "codex-ordinary-evidence"
+    output.mkdir()
+    report = dict(
+        result="failed",
+        first_provider_failure=dict(
+            sequence=1,
+            stage="recognition",
+            error="ValueError('missing client metadata')",
+            private="SECRET",
+        ),
+    )
+    progress.checkpoint(output, "controller", "cleanup", report=report)
+    expected = json.loads(public.read_text())["controller"]
+    for stage in ("provider_teardown", "oracles", "final_exports", "proxy_teardown"):
+        progress.checkpoint(output, "capsule", stage)
+        value = json.loads(public.read_text())
+        assert value["phase"] == "capsule-" + stage and value["controller"] == expected
+    options = {"--native-client": "codex", "--native-progress-report": public}
+    item = SimpleNamespace(
+        name="test_ordinary_shared_daemon_gate",
+        path=Path("test_codex.py"),
+        config=SimpleNamespace(getoption=lambda name, default=None: options.get(name, default)),
+    )
+    conftest.pytest_runtest_teardown(item)
+    assert json.loads(public.read_text())["controller"] == expected
+    assert "SECRET" not in public.read_text()
+    # New cases and new setup/call phases never inherit an earlier case's facts.
+    run_native.write_incomplete_report(public, "codex-managed", "teardown")
+    assert "controller" not in json.loads(public.read_text())
+    run_native.write_incomplete_report(public, "codex-ordinary", "setup")
+    assert "controller" not in json.loads(public.read_text())

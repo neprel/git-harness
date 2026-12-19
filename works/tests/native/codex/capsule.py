@@ -417,9 +417,18 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
                     (out / "release-busy-provider").touch()
                     report["provider_requests"] = len(provider.requests)
                     report["provider_rejections"] = provider.rejections
+                    try:
+                        saved = json.loads((out / "controller.json").read_text())
+                        if type(saved) is dict:
+                            report["controller"] = saved
+                    except (OSError, ValueError):
+                        pass
+                    if state["unknown"]:
+                        report.setdefault("controller", {}).setdefault(
+                            "first_provider_failure", state["unknown"][0]
+                        )
                     provider.assert_clean()
                 checkpoint(out, "capsule", "oracles")
-                report["controller"] = json.loads((out / "controller.json").read_text())
                 assert result.returncode == 0 and report["controller"]["result"] == "passed"
                 if ordinary:
                     assert report["controller"]["ordinary_shared_daemon_gate"] is True
