@@ -523,34 +523,57 @@ def test_ordinary_queue_classifier_requires_exact_unicode_from_and_selected_main
 
 @pytest.mark.parametrize(
     "change",
-    [None, "missing-Working", "early-response", "unknown", "cleanup", "detached", "unknown-exit"],
+    [
+        None,
+        "missing-Working",
+        "early-response",
+        "unknown",
+        "cleanup",
+        "postexit-loaded",
+        "postexit-unknown",
+        "tui-still-alive",
+        "backend-dead",
+        "exit-nonzero",
+        "missing-registration",
+        "registration-after-release",
+        "queue-before-registration",
+    ],
 )
-def test_ordinary_public_observation_cannot_turn_unknown_or_failed_order_into_pass(change):
+@pytest.mark.parametrize("clock", [0, 10**18])
+def test_ordinary_public_observation_cannot_turn_unknown_or_failed_order_into_pass(change, clock):
     import runpy
 
     source = Path(capsule.__file__).with_name("exporter.py")
     function = runpy.run_path(str(source))["ordinary_gate_observation"]
     events = []
-    for marker in ("TASK011_CORE_IDLE", "TASK011_CORE_BUSY", "TASK068_ORDINARY"):
+    for index, marker in enumerate(("TASK011_CORE_IDLE", "TASK011_CORE_BUSY", "TASK068_ORDINARY")):
+        offset = clock + index * 10
         events.extend(
             [
                 dict(
                     event="Working_while_response_pending",
                     marker=marker,
-                    provider_pending_ns=1,
-                    monotonic_ns=2,
+                    provider_pending_ns=offset + 1,
+                    monotonic_ns=offset + 2,
                     screen_sha256="a" * 64,
                 ),
-                dict(event="mock_response_release", marker=marker, monotonic_ns=3),
+                dict(event="mock_response_release", marker=marker, monotonic_ns=offset + 3),
                 dict(
                     event="first_mock_response_write",
                     marker=marker,
-                    monotonic_ns=5,
-                    write_returned_monotonic_ns=4,
+                    monotonic_ns=offset + 5,
+                    write_returned_monotonic_ns=offset + 4,
                 ),
-                dict(event="receiving_turn_completed", marker=marker, monotonic_ns=6),
+                dict(event="receiving_turn_completed", marker=marker, monotonic_ns=offset + 6),
             ]
         )
+    events.extend(
+        [
+            dict(event="separate_Enter", marker="TASK011_CORE_IDLE", monotonic_ns=clock),
+            dict(event="canonical_registered", view="ordinary-fresh", monotonic_ns=clock + 2),
+            dict(event="native_queue_admission", monotonic_ns=clock + 20),
+        ]
+    )
     controller = dict(
         ordinary_shared_daemon_gate=True,
         forced_cleanup=[],
@@ -575,14 +598,37 @@ def test_ordinary_public_observation_cannot_turn_unknown_or_failed_order_into_pa
         events[0]["monotonic_ns"] = None
     elif change == "cleanup":
         controller["forced_cleanup"] = [dict(pid=1)]
-    elif change in {"detached", "unknown-exit"}:
-        controller["views"][0]["after_TUI_exit"]["loaded"] = True if change == "detached" else None
-    if change:
+    elif change in {"postexit-loaded", "postexit-unknown"}:
+        state = controller["views"][0]["after_TUI_exit"]
+        state["loaded"] = True if change == "postexit-loaded" else None
+        state["activity"] = "idle" if change == "postexit-loaded" else "unknown"
+    elif change == "tui-still-alive":
+        controller["views"][0]["after_TUI_exit"]["tui_exited"] = False
+    elif change == "backend-dead":
+        controller["views"][0]["after_TUI_exit"]["backend_alive"] = False
+    elif change == "exit-nonzero":
+        controller["views"][0]["exit"] = 1
+    elif change == "missing-registration":
+        events.pop(-2)
+    elif change == "registration-after-release":
+        events[-2]["monotonic_ns"] = clock + 4
+    elif change == "queue-before-registration":
+        events[-1]["monotonic_ns"] = clock + 1
+    if change and change not in {"postexit-loaded", "postexit-unknown"}:
         with pytest.raises(AssertionError):
             function(controller)
     else:
         value = function(controller)
         assert value["gate"] and value["timing_threshold"] is None
+        assert value["canonical_registration_before_response_release"] is True
+        assert (
+            value["after_exit"][0]["native_loaded"]
+            is controller["views"][0]["after_TUI_exit"]["loaded"]
+        )
+        assert (
+            value["after_exit"][0]["activity"]
+            == controller["views"][0]["after_TUI_exit"]["activity"]
+        )
         assert len(value["progress"]) == 3 and len(json.dumps(value).encode()) <= 2048
 
 
@@ -677,7 +723,7 @@ def test_native_worker_diagnostic_reads_current_single_pid_record(workspace):
 
 
 @pytest.mark.parametrize(
-    "change", [None, "home", "uid", "old", "binary", "updater-mode", "changed"]
+    "change", [None, "home", "uid", "old", "relocated", "updater-mode", "changed"]
 )
 def test_private_cleanup_inventory_requires_actual_fixture_process_context(
     tmp_path, monkeypatch, change
@@ -712,7 +758,7 @@ def test_private_cleanup_inventory_requires_actual_fixture_process_context(
             facts[5] = {"CODEX_HOME": str(tmp_path)}
         elif change == "uid":
             facts[1] += 1
-        elif change == "binary":
+        elif change == "relocated":
             facts[2] = outsider
         elif change == "updater-mode":
             facts[3] += ("--unknown",)
@@ -738,7 +784,7 @@ def test_private_cleanup_inventory_requires_actual_fixture_process_context(
         compile(ast.Module(body=[function], type_ignores=[]), "<private inventory>", "exec"), scope
     )
     try:
-        if change:
+        if change not in (None, "relocated"):
             with pytest.raises(AssertionError):
                 scope["capture_private_daemon"](
                     child.pid,
@@ -755,14 +801,15 @@ def test_private_cleanup_inventory_requires_actual_fixture_process_context(
         child.wait(timeout=5)
 
 
+@pytest.mark.parametrize("rejection", ["mode", "relocated-entry"])
 def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_cleanup(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, rejection
 ):
     import os
     import select
     import socket
 
-    from git_harness.harnesses.codex import api, registration, storage
+    from git_harness.harnesses.codex import api, owned, registration, storage
     from git_harness.session import process_alive
 
     source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
@@ -788,6 +835,9 @@ def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_clea
         for _ in range(2)
     ]
     backend, updater = children
+    relocated = home / "packages/app-server-daemon/releases/observed-native/bin/codex"
+    relocated.parent.mkdir(parents=True)
+    relocated.touch()
     (home / "app-server-daemon/daemon-updater.pid").write_text(json.dumps({"pid": updater.pid}))
     original = registration._snapshot
 
@@ -798,6 +848,17 @@ def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_clea
             if process.pid == updater.pid
             else (sys.executable, "app-server", "--listen", "unix://", "--new-unrecognized-mode")
         )
+        if rejection == "relocated-entry":
+            facts[2] = relocated
+            if process.pid == backend.pid:
+                facts[3] = (
+                    sys.executable,
+                    "app-server",
+                    "--listen",
+                    "unix://",
+                    "--analytics-default-enabled",
+                    "--managed-daemon",
+                )
         return tuple(facts)
 
     monkeypatch.setattr(registration, "_snapshot", snapshot)
@@ -806,6 +867,8 @@ def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_clea
 
     def rejected(*args):
         assert len(report["known_native"]) == 2
+        if rejection == "relocated-entry":
+            return owned.server(*args)
         raise api.APIError("controlled native predicate rejection")
 
     class Peer:
@@ -816,7 +879,7 @@ def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_clea
             pass
 
         def connect(self, path):
-            assert path == str(home / "control.sock")
+            assert path == str(home / "app-server-control/app-server-control.sock")
 
     scope = dict(
         psutil=psutil,
@@ -833,7 +896,7 @@ def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_clea
         socket=SimpleNamespace(
             socket=lambda *args: Peer(), AF_UNIX=socket.AF_UNIX, SOCK_STREAM=socket.SOCK_STREAM
         ),
-        endpoint=home / "control.sock",
+        endpoint=home / "app-server-control/app-server-control.sock",
         api=SimpleNamespace(_peer=lambda peer: (backend.pid, os.getuid(), None)),
         owned=SimpleNamespace(endpoint_identity=lambda endpoint: None, server=rejected),
         started=started,
@@ -855,7 +918,9 @@ def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_clea
         scope,
     )
     try:
-        with pytest.raises(api.APIError, match="controlled native predicate"):
+        with pytest.raises(
+            api.APIError, match="controlled native predicate|process context differs"
+        ):
             scope["private_backend"]()
         assert [p.pid for p in private_daemons] == [backend.pid, updater.pid]
         # Execute the existing finally cleanup loop against these actual Python
@@ -982,3 +1047,390 @@ def test_partial_updater_pid_json_in_finally_preserves_the_primary_result(prior)
         exec(code, scope)
         assert scope["completed"] is True
     assert scope["report"] == {}
+
+
+@pytest.mark.parametrize(
+    "client,suite,result,retained",
+    [
+        ("codex", "acceptance", 1, True),
+        ("codex", "acceptance", 0, False),
+        ("codex", "cycle", 1, False),
+        ("claude", "acceptance", 1, False),
+    ],
+)
+def test_actual_runner_retains_private_codex_failure_before_temporary_cleanup(
+    tmp_path, client, suite, result, retained
+):
+    import shutil
+    import tempfile
+
+    root = Path(__file__).parents[2]
+    source = ast.parse((root / "scripts/run_native.py").read_text())
+    block = next(
+        n
+        for n in ast.walk(source)
+        if isinstance(n, ast.If)
+        and any(
+            isinstance(s, ast.Expr)
+            and isinstance(s.value, ast.Call)
+            and isinstance(s.value.func, ast.Attribute)
+            and s.value.func.attr == "copytree"
+            for s in n.body
+        )
+    )
+    report = tmp_path / "reports/codex.json"
+    report.parent.mkdir()
+    report.write_text('{"tests":2,"failures":1}\n')
+    public = report.read_bytes()
+    diagnostic = (
+        "SYNTHETIC_PRIVATE traceback: controller.py current.wait(registered); GitHarnessError\n"
+    )
+    outside = tmp_path / "outside-fixture"
+    outside.write_text("not followed")
+    with tempfile.TemporaryDirectory(dir=tmp_path) as directory:
+        case = Path(directory) / "ordinary/codex-ordinary-evidence"
+        case.mkdir(parents=True)
+        (case / "controller.json").write_text(json.dumps({"traceback": diagnostic}))
+        (case / "ordinary-terminal.bin").write_bytes(b"SYNTHETIC_PRIVATE TUI")
+        (case / "provider-state.json").write_text('{"main":[],"title":[],"unknown":[]}')
+        (case / "external-link").symlink_to(outside)
+        scope = dict(
+            result=result,
+            args=SimpleNamespace(client=client, suite=suite, report=report),
+            directory=directory,
+            shutil=shutil,
+        )
+        exec(
+            compile(ast.Module(body=[block], type_ignores=[]), "<actual runner retention>", "exec"),
+            scope,
+        )
+    assert not Path(directory).exists()
+    private = report.with_suffix(".private")
+    assert private.exists() is retained
+    if retained:
+        saved = private / "ordinary/codex-ordinary-evidence"
+        assert json.loads((saved / "controller.json").read_text())["traceback"] == diagnostic
+        assert (saved / "ordinary-terminal.bin").read_bytes() == b"SYNTHETIC_PRIVATE TUI"
+        assert json.loads((saved / "provider-state.json").read_text())["main"] == []
+        assert (saved / "external-link").is_symlink()
+    assert report.read_bytes() == public
+    assert list(report.parent.glob("*.json")) == [report]
+
+
+def test_actual_runner_private_failure_retention_refuses_existing_evidence(tmp_path):
+    import shutil
+
+    root = Path(__file__).parents[2]
+    source = ast.parse((root / "scripts/run_native.py").read_text())
+    block = next(
+        n
+        for n in ast.walk(source)
+        if isinstance(n, ast.If)
+        and any(
+            isinstance(s, ast.Expr)
+            and isinstance(s.value, ast.Call)
+            and isinstance(s.value.func, ast.Attribute)
+            and s.value.func.attr == "copytree"
+            for s in n.body
+        )
+    )
+    report = tmp_path / "codex.json"
+    private = report.with_suffix(".private")
+    private.mkdir()
+    sentinel = private / "prior-evidence"
+    sentinel.write_text("preserve")
+    source_dir = tmp_path / "current-fixture"
+    source_dir.mkdir()
+    scope = dict(
+        result=1,
+        args=SimpleNamespace(client="codex", suite="acceptance", report=report),
+        directory=str(source_dir),
+        shutil=shutil,
+    )
+    with pytest.raises(FileExistsError):
+        exec(
+            compile(ast.Module(body=[block], type_ignores=[]), "<actual runner retention>", "exec"),
+            scope,
+        )
+    assert sentinel.read_text() == "preserve"
+
+
+@pytest.mark.parametrize(
+    "label,state_oversized", [("native", False), ("native", True), ("core", False)]
+)
+def test_native_release_cache_inventory_does_not_hide_incomplete_session_state(
+    tmp_path, label, state_oversized
+):
+    import runpy
+
+    export = runpy.run_path(str(capsule.SUPPORT / "exporter.py"))["export_roots"]
+    root = tmp_path / "private-home"
+    binary = root / "packages/app-server-daemon/releases/future-release/bin/any-binary"
+    binary.parent.mkdir(parents=True)
+    binary.write_bytes(b"cache exceeds test limit")
+    state = root / "sessions/session.jsonl"
+    state.parent.mkdir()
+    state.write_bytes(b"state-too-large" if state_oversized else b"{}")
+    destination = tmp_path / "exported"
+    result = export({label: root}, destination, max_file=4)
+    items = {item["path"]: item for item in result["files"]}
+    assert items[str(binary.relative_to(root))]["result"] == (
+        "native_tool_cache_excluded" if label == "native" else "size_limit_not_read"
+    )
+    assert not (destination / label / binary.relative_to(root)).exists()
+    assert result["complete_regular_files"] is (label == "native" and not state_oversized)
+    if not state_oversized:
+        assert (destination / label / state.relative_to(root)).read_bytes() == b"{}"
+
+
+@pytest.mark.parametrize("physical_text", [None, "Вопрос 世界\nliteral second line"])
+@pytest.mark.parametrize("advertisement", [b"\x1b[?2004h", b"", b"\x1b[?2004h\x1b[?2004l"])
+def test_first_real_enter_defers_registration_check_until_mock_response_is_pending(
+    tmp_path, physical_text, advertisement
+):
+    import hashlib
+    import re
+
+    source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    function = next(
+        n for n in ast.walk(source) if isinstance(n, ast.FunctionDef) and n.name == "turn"
+    )
+    marker = "TASK011_CORE_IDLE"
+    sid = "01900000-0000-7000-8000-000000000001"
+    pending = tmp_path / f"ordinary-{marker}-pending.json"
+    release = tmp_path / f"ordinary-{marker}-release"
+    first = tmp_path / f"ordinary-{marker}-first-write.json"
+    target = SimpleNamespace(path=tmp_path / "selected.json")
+    state = dict(count=0, text="", working=False)
+    calls = []
+    current = SimpleNamespace(master=12345, transcript=bytearray(advertisement))
+
+    def write(_master, data):
+        calls.append(data)
+        if data == b"\r":
+            assert not hasattr(current, "native") and state["count"] == 0
+            state.update(count=1, working=True)
+            pending.write_text(
+                json.dumps(dict(sid=sid, last_user_text=state["text"], pending_monotonic_ns=1))
+            )
+        else:
+            assert data.startswith(b"\x1b[200~") and data.endswith(b"\x1b[201~")
+            state["text"] = data[len(b"\x1b[200~") : -len(b"\x1b[201~")].decode()
+        return len(data)
+
+    def registered():
+        assert pending.exists() and not release.exists() and not first.exists()
+        calls.append("registered-while-pending")
+        current.native = SimpleNamespace(session_id=sid)
+        return True
+
+    def wait(predicate):
+        if release.exists() and not first.exists():
+            first.write_text(json.dumps(dict(marker=marker, write_returned_monotonic_ns=4)))
+            state["working"] = False
+        assert predicate()
+
+    current.wait, current.registered = wait, registered
+    events = []
+    native_protocol = dict(vars(protocol))
+    if physical_text is not None:
+        native_protocol["user_text"] = lambda *args: physical_text
+    scope = dict(
+        request_count=lambda: state["count"],
+        renderer=SimpleNamespace(
+            capture=lambda: ("Working " if state["working"] else "") + state["text"]
+        ),
+        protocol=native_protocol,
+        target=target,
+        os=SimpleNamespace(write=write),
+        stamp=lambda event, **fields: events.append(event),
+        OUT=tmp_path,
+        json=json,
+        re=re,
+        hashlib=hashlib,
+        publish_registered=lambda view: calls.append("published"),
+        completed=lambda *args, **kwargs: release.exists() and first.exists(),
+        cli=lambda *args: pytest.fail("first turn must not submit a bootstrap queue command"),
+    )
+    exec(
+        compile(ast.Module(body=[function], type_ignores=[]), "<actual ordinary turn>", "exec"),
+        scope,
+    )
+    if advertisement != b"\x1b[?2004h":
+        with pytest.raises(AssertionError, match="bracketed paste is not enabled"):
+            scope["turn"](current, marker)
+        assert calls == [] and state["count"] == 0 and not pending.exists()
+        return
+    scope["turn"](current, marker)
+    expected_text = native_protocol["user_text"](marker, target.path)
+    assert calls == [
+        b"\x1b[200~" + expected_text.encode() + b"\x1b[201~",
+        b"\r",
+        "registered-while-pending",
+        "published",
+    ]
+    assert events.count("separate_Enter") == 1
+    assert events.index("Working_while_response_pending") < events.index("mock_response_release")
+    assert state["count"] == 1
+
+
+@pytest.mark.parametrize(
+    "trusted,screen,ready",
+    [
+        (False, "? for shortcuts", False),
+        (True, "? for shortcuts Hooks need review", False),
+        (True, "? for shortcuts Trusting hooks", False),
+        (True, "? for shortcuts", True),
+    ],
+)
+def test_first_physical_input_waits_for_normal_hook_consent_to_finish(trusted, screen, ready):
+    source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    function = next(
+        n for n in ast.walk(source) if isinstance(n, ast.FunctionDef) and n.name == "ready"
+    )
+    scope = dict(
+        renderer=SimpleNamespace(capture=lambda: screen),
+        sid=None,
+        current=SimpleNamespace(trust_confirmed=trusted),
+    )
+    exec(
+        compile(ast.Module(body=[function], type_ignores=[]), "<actual ordinary ready>", "exec"),
+        scope,
+    )
+    assert scope["ready"]() is ready
+
+
+@pytest.mark.parametrize(
+    "state",
+    [
+        "loaded",
+        "unloaded",
+        "unknown",
+        "api-error",
+        "tui-alive",
+        "backend-dead",
+        "exit-nonzero",
+        "no-paste-mode",
+        "disabled-paste-mode",
+        "history-only",
+        "wrong-text",
+        "wrong-cursor",
+    ],
+)
+def test_ordinary_close_requires_actual_tui_exit_and_preserves_backend_metadata(tmp_path, state):
+    import re
+    from contextlib import contextmanager
+
+    from git_harness.harnesses.codex import api
+
+    tree = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    gate = next(
+        n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "ordinary_gate"
+    )
+    close = next(n for n in gate.body if isinstance(n, ast.FunctionDef) and n.name == "close")
+    close.body = [
+        ast.copy_location(ast.Global(names=n.names), n) if isinstance(n, ast.Nonlocal) else n
+        for n in close.body
+    ]
+    loaded = True if state == "loaded" else False if state == "unloaded" else None
+    activity = "idle" if loaded is True else "notLoaded" if loaded is False else "unknown"
+    writes, events, closed, requests = [], [], [], []
+    current = SimpleNamespace(
+        master=5,
+        status=256 if state == "exit-nonzero" else 0,
+        backend="backend",
+        tui="tui",
+        name="fresh",
+        state={},
+        native=SimpleNamespace(session_id="selected"),
+        transcript=b"\x1b[?2004h/quit",
+    )
+    current.wait = lambda predicate: require(predicate())
+
+    def require(value):
+        assert value
+
+    @contextmanager
+    def connection(native, budget):
+        requests.append(native)
+        if state == "api-error":
+            raise api.APIError("unverified metadata")
+        peer = SimpleNamespace(
+            loaded=lambda: ["selected"] if loaded is True else [],
+            thread=lambda *args: SimpleNamespace(status=activity, direct_input=True),
+        )
+        yield peer
+
+    if state == "no-paste-mode":
+        current.transcript = b"/quit"
+    elif state == "disabled-paste-mode":
+        current.transcript += b"\x1b[?2004l"
+    screen = "› /quit"
+    cursor = (7, 0)
+    if state == "history-only":
+        screen, cursor = "› /quit\n› unrelated", (11, 1)
+    elif state == "wrong-text":
+        screen, cursor = "› /quit extra", (13, 0)
+    elif state == "wrong-cursor":
+        cursor = (2, 0)
+    renderer = SimpleNamespace(
+        capture=lambda: screen, cursor=lambda: cursor, close=lambda: closed.append(True)
+    )
+    scope = dict(
+        re=re,
+        os=SimpleNamespace(
+            write=lambda *args: writes.append(args),
+            waitstatus_to_exitcode=lambda status: status >> 8,
+        ),
+        process_alive=lambda identity: (
+            state != "backend-dead" if identity == "backend" else state == "tui-alive"
+        ),
+        renderer=renderer,
+        runtime=SimpleNamespace(connection=connection),
+        Budget=lambda timeout: timeout,
+        remaining=lambda: 1,
+        WORK=tmp_path,
+        OUT=tmp_path,
+        stamp=lambda event, **facts: events.append(dict(event=event, **facts)),
+        api=api,
+    )
+    exec(
+        compile(ast.Module(body=[close], type_ignores=[]), "<actual ordinary close>", "exec"), scope
+    )
+    refused_input = state in {
+        "no-paste-mode",
+        "disabled-paste-mode",
+        "history-only",
+        "wrong-text",
+        "wrong-cursor",
+    }
+    if refused_input or state in {"tui-alive", "backend-dead", "exit-nonzero"}:
+        with pytest.raises(AssertionError):
+            scope["close"](current)
+        assert not closed and not requests
+    else:
+        scope["close"](current)
+        assert closed == [True] and len(requests) == 1
+        actual = current.state["after_TUI_exit"]
+        assert actual["tui_exited"] is True and actual["backend_alive"] is True
+        if state == "api-error":
+            assert actual["loaded"] is None and actual["activity"] == "unknown"
+            assert actual["read_status"] == "unverified"
+        else:
+            assert actual["loaded"] is (loaded is True)
+            assert actual["activity"] == activity
+        assert events[-1]["event"] == "ordinary_TUI_exit_shared_backend_preserved"
+        assert (tmp_path / "fresh-terminal.bin").read_bytes() == current.transcript
+    expected = (
+        []
+        if state in {"no-paste-mode", "disabled-paste-mode"}
+        else [(5, b"\x1b[200~/quit\x1b[201~")]
+    )
+    if not refused_input:
+        expected.append((5, b"\r"))
+        assert [event["event"] for event in events[:3]] == [
+            "ordinary_quit_text_written",
+            "ordinary_quit_text_visible",
+            "ordinary_quit_Enter",
+        ]
+    assert writes == expected

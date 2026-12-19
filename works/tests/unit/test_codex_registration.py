@@ -747,6 +747,7 @@ def test_owned_callback_unrecognized_context_still_refuses(
 
 
 @pytest.mark.parametrize("different_cwd", [False, True])
+@pytest.mark.parametrize("source_hint", ["cli", "vscode", "native-future-label"])
 @pytest.mark.parametrize(
     "flags",
     [
@@ -758,11 +759,13 @@ def test_owned_callback_unrecognized_context_still_refuses(
     ],
 )
 def test_shared_daemon_hook_uses_verified_session_cwd_and_fixed_native_endpoint(
-    startup, monkeypatch, different_cwd, flags
+    startup, monkeypatch, different_cwd, flags, source_hint
 ):
     from git_harness.harnesses.codex import owned
 
     request = startup.request
+    startup.meta["source"] = source_hint
+    startup.rollout.write_text(json.dumps({"type": "session_meta", "payload": startup.meta}) + "\n")
     startup.parent.cmdline = lambda: [
         str(startup.executable),
         "app-server",
@@ -867,3 +870,54 @@ def test_shared_mode_rejects_unknown_duplicate_or_value_bearing_options(startup,
     with pytest.raises(GitHarnessError):
         bridge.register_start(startup.request)
     assert not (startup.request.launch_directory / ".harness").exists()
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("id", str(uuid4())),
+        ("session_id", str(uuid4())),
+        ("cwd", "/different"),
+        ("thread_source", "subagent"),
+        ("history_base", "other"),
+    ],
+)
+def test_shared_metadata_hint_does_not_relax_sid_root_or_user_identity(
+    startup, monkeypatch, field, value
+):
+    from git_harness.harnesses.codex import owned
+
+    startup.parent.cmdline = lambda: [str(startup.executable), "app-server", "--listen", "unix://"]
+    startup.meta.update(source="vscode", **{field: value})
+    startup.rollout.write_text(json.dumps({"type": "session_meta", "payload": startup.meta}) + "\n")
+    monkeypatch.setattr(owned, "server", lambda *args: None)
+    with pytest.raises(GitHarnessError):
+        bridge.register_start(startup.request)
+    assert not (startup.request.launch_directory / ".harness").exists()
+
+
+@pytest.mark.parametrize("state", ["current", "absent", "dead"])
+def test_first_provider_root_comes_from_actual_core_registration(startup, monkeypatch, state):
+    from git_harness.harnesses.codex import owned
+    from tests.native.codex import capsule
+
+    startup.parent.cmdline = lambda: [str(startup.executable), "app-server", "--listen", "unix://"]
+    startup.meta["source"] = "vscode"
+    startup.rollout.write_text(json.dumps({"type": "session_meta", "payload": startup.meta}) + "\n")
+    monkeypatch.setattr(owned, "server", lambda *args: None)
+    target = Target(
+        startup.request.launch_directory / ".harness/agent.json", startup.request.launch_directory
+    )
+    if state != "absent":
+        data = bridge.register_start(startup.request)
+    if state == "dead":
+        owner, _ = registered_owner(target, data)
+        monkeypatch.setattr(capsule, "registered_owner", lambda *args: (owner, False))
+    if state != "current":
+        with pytest.raises((GitHarnessError, AssertionError, OSError)):
+            capsule.ordinary_registered_root(target)
+    else:
+        root = capsule.ordinary_registered_root(target)
+        assert root["sid"] == startup.request.hook_payload["session_id"]
+        assert root["sid"] != data["agent_id"]
+        assert root["target"] == str(target.path) and root["cwd"] == str(target.launch_directory)

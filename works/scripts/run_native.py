@@ -605,6 +605,13 @@ def main(argv=None):
                     }
                     args.report.parent.mkdir(parents=True, exist_ok=True)
                     args.report.write_text(json.dumps(report, indent=2) + "\n")
+                    if result != 0 and args.client == "codex" and args.suite == "acceptance":
+                        # Retain existing private controller/PTY/provider evidence
+                        # before TemporaryDirectory removes the original cases.
+                        # CI uploads only top-level JSON, not this private tree.
+                        shutil.copytree(
+                            directory, args.report.with_suffix(".private"), symlinks=True
+                        )
                     if (
                         sys.platform == "darwin"
                         and args.client == "claude"

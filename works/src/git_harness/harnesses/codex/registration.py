@@ -227,7 +227,9 @@ def _discover(request):
         or not isinstance(meta, dict)
         or meta.get("id", meta.get("session_id")) != sid
         or meta.get("session_id", sid) != sid
-        or meta.get("source") != "cli"
+        # The shared daemon labels an actual TUI user thread as "vscode".
+        # Its source label is a hint, not the verified SID/process/root binding.
+        or (not shared and meta.get("source") != "cli")
         or meta.get("thread_source", "user") != "user"
         or not isinstance(meta.get("cwd"), str)
         or not Path(meta["cwd"]).is_absolute()

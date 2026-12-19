@@ -119,11 +119,11 @@ def capture_private_daemon(pid, started, *, updater=False):
     """Inventory this fixture's processes independently of the tested mode predicate."""
     process = psutil.Process(pid)
     facts = registration._snapshot(process)
-    actual, uid, binary, arguments, cwd, environment = facts
+    actual, uid, _binary, arguments, _cwd, environment = facts
     assert uid == os.getuid() and actual.created_at >= started
     assert storage.native_home(environment) == HOME
-    assert binary.samefile(CLIENT) or binary.is_relative_to(HOME / "app-server-daemon/releases")
-    assert registration.entry_matches(binary, arguments, cwd, environment)
+    # Cleanup of a verified private peer must survive a rejected product entry
+    # or relocated native install. Mode/entry authority is checked after capture.
     if updater:
         assert arguments[1:] == ("app-server", "daemon", "pid-update-loop")
     assert registration._snapshot(process) == facts and process_alive(actual) is True
@@ -980,7 +980,7 @@ def ordinary_gate():
                 if backend not in private_daemons:
                     private_daemons.append(backend)
                 # The native PID file is a locator only. Independently verify
-                # actual birth, executable, UID, profile and updater entry before
+                # actual birth, UID, profile and updater command before
                 # recording it, even when the product server predicate will fail.
                 updater = capture_private_updater(started)
                 if updater not in private_daemons:
@@ -1008,7 +1008,11 @@ def ordinary_gate():
             with runtime.connection(native, Budget(remaining())) as peer:
                 selected = peer.thread(native.session_id, WORK)
                 loaded = peer.loaded()
-            if not selected.loaded or not selected.direct_input or selected.status != "idle":
+            if (
+                not selected.loaded
+                or not selected.direct_input
+                or (sid is not None and selected.status != "idle")
+            ):
                 return False
             assert selected.parent_id is None and not selected.ephemeral
             assert native.session_id in loaded  # Auxiliary title sessions are not a veto.
@@ -1022,20 +1026,36 @@ def ordinary_gate():
             )
             return True
 
-        current.wait(registered)
-        current.wait(lambda: "?forshortcuts" in "".join(renderer.capture().split()))
+        current.registered = registered
+        if sid is not None:
+            current.wait(registered)
+            publish_registered(current)
+
+        def ready():
+            screen = "".join(renderer.capture().split())
+            return (
+                "?forshortcuts" in screen
+                and (sid is not None or current.trust_confirmed)
+                and "Hooksneedreview" not in screen
+                and "Trustinghooks" not in screen
+            )
+
+        current.wait(ready)
         assert request_count() == (0 if sid is None else 3)
+        stamp("ordinary_TUI_ready", view=name)
+        return current
+
+    def publish_registered(current):
         (OUT / "selected-root.json").write_text(
             json.dumps(dict(sid=current.native.session_id, target=str(target.path), cwd=str(WORK)))
         )
         stamp(
-            "registered_before_input",
-            view=name,
+            "canonical_registered",
+            view=current.name,
             sid=current.native.session_id,
             backend=asdict(current.backend),
             tui=asdict(current.tui),
         )
-        return current
 
     def turn(current, marker, *, queue=False):
         before = request_count()
@@ -1053,15 +1073,24 @@ def ordinary_gate():
             assert "native accepted" in result.stdout
             stamp("native_queue_admission", sid=current.native.session_id, text=text)
         else:
-            os.write(current.master, text.encode())
+            # Native advertises bracketed paste. An unframed fast character
+            # burst can keep Enter in paste/newline mode even after echo appears.
+            paste_mode = re.findall(rb"\x1b\[\?2004([hl])", current.transcript)
+            assert paste_mode and paste_mode[-1] == b"h", "native bracketed paste is not enabled"
+            os.write(current.master, b"\x1b[200~" + text.encode() + b"\x1b[201~")
             current.wait(lambda: text in renderer.capture())
-            stamp("physical_text_visible", marker=marker)
+            stamp("physical_text_visible", marker=marker, input_framing="bracketed-paste")
             os.write(current.master, b"\r")
             stamp("separate_Enter", marker=marker)
         pending = OUT / f"ordinary-{marker}-pending.json"
         release = OUT / f"ordinary-{marker}-release"
         first = OUT / f"ordinary-{marker}-first-write.json"
         current.wait(pending.exists)
+        if not hasattr(current, "native"):
+            # Native dispatches SessionStart in this first real turn. Its hook
+            # publishes registration; verify it with the response held pending.
+            current.wait(current.registered)
+            publish_registered(current)
         received = json.loads(pending.read_text())
         assert received["sid"] == current.native.session_id and received["last_user_text"] == text
         assert not release.exists() and not first.exists()
@@ -1086,9 +1115,23 @@ def ordinary_gate():
 
     def close(current):
         nonlocal renderer
-        os.write(current.master, b"/quit")
-        current.wait(lambda: "/quit" in renderer.capture())
+        paste_mode = re.findall(rb"\x1b\[\?2004([hl])", current.transcript)
+        assert paste_mode and paste_mode[-1] == b"h", "native bracketed paste is not enabled"
+        os.write(current.master, b"\x1b[200~/quit\x1b[201~")
+        stamp("ordinary_quit_text_written", view=current.name, input_framing="bracketed-paste")
+
+        def quit_visible():
+            rows = renderer.capture().splitlines()
+            x, y = renderer.cursor()
+            if not 0 <= y < len(rows):
+                return False
+            line = rows[y].rstrip()
+            return line.strip() == "› /quit" and x == len(line)
+
+        current.wait(quit_visible)
+        stamp("ordinary_quit_text_visible", view=current.name)
         os.write(current.master, b"\r")
+        stamp("ordinary_quit_Enter", view=current.name)
         current.wait(lambda: current.status is not None)
         current.state["exit"] = os.waitstatus_to_exitcode(current.status)
         assert current.state["exit"] == 0 and process_alive(current.backend) is True
@@ -1111,10 +1154,8 @@ def ordinary_gate():
             after_exit["read_status"] = "unverified"
         current.state["after_TUI_exit"] = after_exit
         stamp("native_state_after_TUI_exit", view=current.name, **after_exit)
-        assert after_exit["loaded"] is False, (
-            "selected root remains loaded or unknown after visible TUI exit; "
-            "current native predicates cannot establish an attached receiver"
-        )
+        # A shared backend may retain a loaded thread after its TUI exits.
+        # Record those native facts without treating them as TUI attachment.
         (OUT / (current.name + "-terminal.bin")).write_bytes(current.transcript)
         renderer.close()
         renderer = None

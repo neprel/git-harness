@@ -13,6 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import git_harness
+from git_harness.session import Target, native_session, read_registration, registered_owner
 from tests.support.codex_progress import checkpoint, exported_close_details
 from tests.support.native_isolation import (
     closed_codex_hook_commands,
@@ -28,6 +29,16 @@ from tests.support.workspace import Workspace
 
 ROOT = Path(__file__).resolve().parents[3]
 SUPPORT = Path(__file__).resolve().parent
+
+
+def ordinary_registered_root(target):
+    """Classify the first request from actual canonical registration, never its claimed SID."""
+    data = read_registration(target)
+    owner, alive = registered_owner(target, data)
+    assert data["harness"] == "codex" and owner is not None and alive is True
+    native = native_session(target, data, owner)
+    assert native.launch_directory == target.launch_directory
+    return dict(sid=native.session_id, target=str(target.path), cwd=str(target.launch_directory))
 
 
 def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ordinary=False):
@@ -235,6 +246,16 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
                             active_root = {"sid": state["main"][-1]["sid"]}
                     else:
                         active_root = {"sid": metadata["thread_id"]}
+                elif ordinary and not (out / "selected-root.json").exists():
+                    # SessionStart dispatches during the first physical turn.
+                    # Its synchronous hook publishes Core registration before
+                    # inference; the controller verifies the same SID while held.
+                    active_root = ordinary_registered_root(
+                        Target(
+                            workspace.work / env["GIT_HARNESS_DIR"] / env["GIT_HARNESS_FILE"],
+                            workspace.work,
+                        )
+                    )
                 else:
                     active_root = json.loads((out / "selected-root.json").read_text())
                 recognized = protocol["recognize"](request, active_root)

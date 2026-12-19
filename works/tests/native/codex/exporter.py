@@ -134,6 +134,15 @@ def export_roots(roots, destination, *, max_bytes=32 * 1024**2, max_file=MAX_FIL
                     if not stat.S_ISREG(info.st_mode):
                         record["result"] = "nonregular_not_read"
                         continue
+                    if label == "native" and relative.parts[:3] == (
+                        "packages",
+                        "app-server-daemon",
+                        "releases",
+                    ):
+                        # Installed application cache is not session state.
+                        # Preserve its inventory without copying bundled binaries.
+                        record["result"] = "native_tool_cache_excluded"
+                        continue
                     if info.st_size > max_file or total + info.st_size > max_bytes:
                         record["result"] = "size_limit_not_read"
                         continue
@@ -169,6 +178,7 @@ def export_roots(roots, destination, *, max_bytes=32 * 1024**2, max_file=MAX_FIL
                 "link_not_followed",
                 "nonregular_not_read",
                 "authentication_store_excluded",
+                "native_tool_cache_excluded",
             }
             for item in records
         ),
@@ -213,17 +223,33 @@ def ordinary_gate_observation(controller):
     for view in controller["views"]:
         state = view["after_TUI_exit"]
         assert state["tui_exited"] is True and state["backend_alive"] is True
-        assert state["loaded"] is False
         activity = state["activity"]
         after_exit.append(
             dict(
                 tui_exited=True,
                 backend_alive=True,
-                native_loaded=False,
+                native_loaded=state["loaded"],
                 activity=activity if activity in {"idle", "active", "notLoaded"} else "unknown",
             )
         )
     assert controller["fixture_daemon_cleanup"]["signal"] == "SIGTERM"
+    ordering = controller["ordering"]
+    registrations = [
+        item
+        for item in ordering
+        if item["event"] == "canonical_registered" and item.get("view") == "ordinary-fresh"
+    ]
+    enters = [
+        item
+        for item in ordering
+        if item["event"] == "separate_Enter" and item.get("marker") == "TASK011_CORE_IDLE"
+    ]
+    queues = [item for item in ordering if item["event"] == "native_queue_admission"]
+    assert len(registrations) == len(enters) == len(queues) == 1
+    registered = registrations[0]["monotonic_ns"]
+    entered, queued = enters[0]["monotonic_ns"], queues[0]["monotonic_ns"]
+    assert all(type(value) is int for value in (registered, entered, queued))
+    assert entered < registered < queued
     progress = []
     for marker in ("TASK011_CORE_IDLE", "TASK011_CORE_BUSY", "TASK068_ORDINARY"):
         rows = {}
@@ -247,6 +273,10 @@ def ordinary_gate_observation(controller):
         completed = rows["receiving_turn_completed"]["monotonic_ns"]
         assert all(type(value) is int for value in (pending, visible, release, written, completed))
         assert pending <= visible < release <= written <= completed
+        if marker == "TASK011_CORE_IDLE":
+            assert pending <= registered < release
+        if marker == "TASK068_ORDINARY":
+            assert queued < release
         digest = working["screen_sha256"]
         assert len(digest) == 64 and all(letter in "0123456789abcdef" for letter in digest)
         progress.append(
@@ -265,7 +295,7 @@ def ordinary_gate_observation(controller):
         gate=True,
         views=2,
         main_turns=3,
-        canonical_registration_before_input=True,
+        canonical_registration_before_response_release=True,
         queue_admission_and_receiving_turn=True,
         exact_unicode_multiline_from=True,
         ordered_history=True,
