@@ -700,3 +700,80 @@ def test_codex_progress_forwarding_preserves_completed_primary_result(
     value = json.loads(path.read_text())
     assert value["exit"] == exit_code and value["tests"] == 2 and value["failures"] == exit_code
     assert value.get("result") != "incomplete"
+
+
+@pytest.mark.parametrize("interruption", [None, 2, 15])
+@pytest.mark.parametrize(
+    "case,phase,metadata",
+    [
+        ("codex", "entry", {}),
+        ("codex", "collected", {}),
+        ("codex-managed", "setup", {}),
+        ("codex-managed", "call", {}),
+        ("codex-managed", "teardown", {}),
+        ("codex-managed", "capsule-controller_wait", {}),
+        ("codex-ordinary", "controller-wait", {}),
+        ("codex-ordinary", "PRIVATE", {}),
+        ("codex", "controller-wait", {}),
+        ("codex-managed", "call", {"client": "claude"}),
+        ("codex-managed", "call", {"suite": "cycle"}),
+    ],
+)
+def test_outer_failure_keeps_current_codex_pytest_progress(
+    monkeypatch, tmp_path, interruption, case, phase, metadata
+):
+    monkeypatch.chdir(run_native.ROOT)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    monkeypatch.setattr(run_native, "confinement_command", lambda *a, **k: ["unexecuted"])
+    path = tmp_path / "report.json"
+
+    class Processes:
+        def __init__(self, workspace):
+            pass
+
+        def capture(self, argv, *, timeout=None):
+            path.write_text(
+                json.dumps(
+                    dict(
+                        result="incomplete",
+                        case=case,
+                        phase=phase,
+                        controller={"counts": {"commands": 2}, "PRIVATE": "SECRET"},
+                        private="SECRET",
+                        **metadata,
+                    )
+                )
+            )
+            if interruption is not None:
+                raise run_native.NativeInterrupted(interruption)
+            raise OSError("controlled outer failure")
+
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    expected = 4 if interruption is None else 128 + interruption
+    assert (
+        run_native.main(
+            [
+                "--client",
+                "codex",
+                "--suite",
+                "acceptance",
+                "--manifest",
+                str(tmp_path / "unused"),
+                "--report",
+                str(path),
+            ]
+        )
+        == expected
+    )
+    value = json.loads(path.read_text())
+    assert value["exit"] == expected and value["phase"] == "before-capture"
+    if metadata or phase == "PRIVATE" or case == "codex" and phase == "controller-wait":
+        assert "inner_progress" not in value
+    else:
+        progress = value["inner_progress"]
+        assert {k: progress[k] for k in ("result", "case", "phase")} == dict(
+            result="incomplete", case=case, phase=phase
+        )
+        if case != "codex":
+            assert progress["controller"] == {"counts": {"commands": 2}}
+    assert "SECRET" not in path.read_text()

@@ -129,6 +129,18 @@ def cycle_diagnostics(directory):
         return {"status": "unavailable"}
 
 
+def codex_progress_phases(case):
+    if case == "codex":
+        return {"pytest", "entry", "collected"}
+    if case in ("codex-managed", "codex-ordinary"):
+        from tests.support.codex_progress import STAGES
+
+        return {"setup", "call", "teardown"} | {
+            scope + "-" + stage for scope, stages in STAGES.items() for stage in stages
+        }
+    return set()
+
+
 def write_incomplete_report(
     path, case, phase, *, controller=None, counts=None, client=None, suite=None
 ):
@@ -207,13 +219,8 @@ def write_incomplete_report(
         "provider-join",
         "provider-closed",
     }
-    if case in ("codex-managed", "codex-ordinary"):
-        from tests.support.codex_progress import STAGES
-
-        phases[case] = {"setup", "call", "teardown"} | {
-            scope + "-" + stage for scope, stages in STAGES.items() for stage in stages
-        }
-    phases["codex"] = {"pytest", "entry", "collected"}
+    if selected := codex_progress_phases(case):
+        phases[case] = selected
     if path is None:
         return
     if (
@@ -806,6 +813,26 @@ def main(argv=None):
 
                 with suppress(OSError, ValueError):
                     prior = json.loads(args.report.read_text())
+                    if (
+                        not args.inside
+                        and args.client == "codex"
+                        and args.suite in {"adapter", "acceptance"}
+                        and type(prior) is dict
+                        and prior.get("result") == "incomplete"
+                        and prior.get("client", args.client) == args.client
+                        and prior.get("suite", args.suite) == args.suite
+                        and type(prior.get("case")) is str
+                        and type(prior.get("phase")) is str
+                        and prior["phase"] in codex_progress_phases(prior["case"])
+                    ):
+                        failure["inner_progress"] = {
+                            key: prior[key] for key in ("result", "case", "phase")
+                        }
+                        if prior["case"] != "codex":
+                            from tests.support.codex_progress import closed_controller_details
+
+                            if details := closed_controller_details(prior.get("controller")):
+                                failure["inner_progress"]["controller"] = details
                     if (
                         type(prior) is dict
                         and prior.get("client") == args.client
