@@ -46,7 +46,7 @@ Reviewer/2 independently reviews the submitted exact source revision, affected r
 
 ## Decisions
 
-Estimate and dependency definitions match the approved full-release plan. Only canonical close/ tasks satisfy dependencies; do not bypass blocked work. Use uv and existing approved test tooling. Native clients run only in isolated Linux Docker or hosted macOS with local mocks, never the owner's installed clients/profiles or paid inference. Preserve Git history, original failed evidence, licenses and unrelated owner files. No unapproved dependencies, transports, CLI options, new workflows or scope expansion. Report material gaps before changing the contract.
+Approved scope, estimates and dependencies are unchanged. Execute and review under rules/tasks/PLAYBOOK.md and QUALITY.md; preserve the applicable product/native/release gates. Optional findings receive a closure disposition rather than extending this task. The original plan and decisions remain recoverable in Git214a4020.
 
 
 ### Owner Codex release-mode disposition — 2026-12-19

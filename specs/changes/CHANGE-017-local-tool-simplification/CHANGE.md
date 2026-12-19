@@ -11,7 +11,7 @@ Make Git Harness a reliable small helper for local trusted-environment multiagen
 and multiharness work: message, watcher, timer, cleanup and portable conversation
 history. Keep the existing ten commands, five adapters and Linux/macOS support.
 Preserve normal native TUI behavior. Remove implementation complexity that does
-not serve these outcomes. This is the full proposed next patch-release scope,
+not serve these outcomes. This is the approved next patch-release scope,
 not permission to redesign the public CLI or add features.
 
 ## Confirmed discovery and scope
@@ -43,8 +43,8 @@ verified Enter and uncertain delivery is not retried.
 
 ## Changes
 
-Complete proposed replacement files are in git-harness/. Current specifications
-and runtime code are not changed by this draft. FEATURE-004 and public defaults
+Complete approved replacement files are in git-harness/. Apply them after the
+required task closures and verification; canonical tasks track implementation. FEATURE-004 and public defaults
 not explicitly listed remain authoritative at this base. Preserve all existing
 R identifiers; R5 of FEATURE-003 changes from enrollment machinery to simple
 local session identity. New behavioral examples do not require a new test runner
@@ -82,12 +82,9 @@ same behavior with the simplified lifecycle. All seven reviewed auto-config
 scenarios are retained: first launch, missing selection and read-only preview in
 the simplification scenario file, plus the four explicitly folded saved-harness
 no-op, explicit switch setup, invalid-config/no-launch and external-target cases.
-No reviewed TASK-056 acceptance scenario is dropped by superseding016. CHANGE-016 remains unapproved and
-preserved, not silently applied/cancelled. These overlapping drafts are explicitly
-coordinated: do not independently implement/apply 016. On final approval of 017,
-record the owner's chosen combined scope and archive016 as superseded without
-applying its older overlapping replacements. Until then its approvals/history and
-TASK-056 remain untouched except coordination annotations.
+No reviewed TASK-056 acceptance scenario is dropped by superseding016. CHANGE-016 was superseded without application when the owner approved017;
+its reviewed content and history remain in specs/archive/CHANGE-016-run-auto-configuration.
+Do not apply its overlapping replacements separately.
 
 ## Design
 
@@ -179,150 +176,19 @@ Required release coverage:
 | Thin hooks, idle Claude MCP, target-local diagnostics and per-command/helper field-warning deduplication | FEATURE-003 R6; FEATURE-006 R3; FEATURE-008 R1/R2 | TASK-062/069/070 |
 | Functional tests, latest clients, both OS cohorts, installed resources and exact-SHA CI | FEATURE-011 R1-R9 | TASK-063/070/071 |
 
-## Task definitions and sequencing
+## Implementation records
 
-These are proposed task definitions/ID reservations for owner review, not active
-implementation assignments. Existing task files retain their original estimates,
-assignments and review history. New canonical tasks are created through task-plan
-only after final specification approval under rules/specs/LIFECYCLE.md. No worker
-may implement a reserved task from this draft alone. Tasks referenced as closed
-satisfy dependencies only through their actual canonical close path.
+The coverage table above identifies the required work. Canonical task files hold
+acceptance details, assignments, estimates, dependencies and outcomes; do not
+maintain a second live plan here. Unfinished work is:
 
-Initial full scope 59points includes the original 19 exactly once. TASK-060 is now
-closed after independent corrected-packet acceptance:3 points delivered,56 remain
-in the proposed full scope. The 45–75 initial uncertainty range is not added task
-points and does not rewrite estimates. No reliable calendar ETA follows from the
-historical 2.48 summed-task-elapsed-hours/point proxy.
+- [TASK-068](../../../tasks/work/developer/1/TASK-068-ordinary-tui-integration.md): current native integration qualification.
+- [TASK-070](../../../tasks/work/developer/.unassigned/TASK-070-functional-native-verification.md): shared verification and integrated cycle.
+- [TASK-071](../../../tasks/work/developer/.unassigned/TASK-071-full-release-integration.md): documentation, package and release integration.
 
-| Task | Points | Definition / scope | Depends on | Worker / independent reviewer |
-|---|---:|---|---|---|
-| TASK-056 existing | 3 | Coordinate selected-harness auto-config contracts into approved017; preserve016 review/scenarios and formal close/manager outcome before065 activation | none | manager/1; reviewer/1 |
-| TASK-060 closed | 3 | Relocated-interpreter selective config; retain accepted7eeca59e scope | none | developer/1; reviewer/2 |
-| TASK-061 existing queued | 5 | Remove redundant whole-binary observation while preserving simple actual process/session identity; reconcile its old proof checks to017 | approved017 | developer/1; reviewer/2 |
-| TASK-062 existing queued | 2 | Apply shared Python diagnostic boundary to Antigravity owned helper | approved017 | developer/1; reviewer/2 |
-| TASK-063 existing queued | 3 | Validate remaining audit claims and select concrete public-behavior regressions; no speculative fixes | approved017 | developer/1; reviewer/2 |
-| TASK-064 existing | 3 | Confirm this full scope/handoff, complete replacement draft, independent review and owner decision | none | manager/1; reviewer/2 |
-| TASK-065 reserved | 3 | Automatic selected-harness configuration before run/print | TASK-056, TASK-060, TASK-066 | developer/1; reviewer/2 |
-| TASK-066 reserved | 8 | Consolidate local session/state/launch handling; replace activation enrollment and busy polling | TASK-061 | developer/1; reviewer/2 |
-| TASK-067 reserved | 8 | Separate history continuity from liveness; lazy sync and inactive grown-import recovery | TASK-066 | developer/1; reviewer/2 |
-| TASK-068 reserved | 8 | Ordinary Codex/TUI native delivery and current registration across adapters | TASK-066, TASK-069 | developer/1; reviewer/2 |
-| TASK-069 reserved | 3 | Thin lifecycle integrations and inert ordinary Claude MCP | TASK-062, TASK-067 | developer/1; reviewer/2 |
-| TASK-070 reserved | 5 | Consolidate native runner, preserve functional regressions, perform integrated mock-backed qualification | TASK-063, TASK-065, TASK-067, TASK-068, TASK-069 | developer/1; reviewer/2 |
-| TASK-071 reserved | 5 | Docs, integrated requirements, clean packages, exact-commit CI and release preparation | TASK-061, TASK-062, TASK-063, TASK-065, TASK-066, TASK-067, TASK-068, TASK-069, TASK-070 | developer/1; reviewer/2 |
-
-Approval of 017 is a common eligibility gate, not a fake depends_on task ID.
-After approval, existing queued tasks are reconciled in place, not deleted or
-silently superseded. Manager allocates no new conflicting task IDs elsewhere.
-Draft dependencies above form one DAG; no implementation starts merely because
-its technical predecessor is closed before 017approval.
-
-### TASK-065 acceptance
-
-Use the same selective configuration operation for config/run; choose explicit
-harness then saved harness, otherwise error. Configure only the selected adapter
-at actual launch cwd/canonical target, preserving other settings/consent. Read-only
-print shows required setup without writes/native initialization. Standalone
-config must print concise required native-trust and non-inherited nested setup
-actions on stdout unless --quiet, keep stderr empty on success and keep ordinary
-nonfatal warnings suppressed. Test normal/quiet/dry-run setup output separately
-from run's interactive diagnostics. Test fresh/repeat/saved no-op/explicit switch/
-invalid settings/no launch/external target and installed entry points, covering
-all seven TASK-056 reviewed scenarios. No new flags or default changes.
-
-### TASK-066 acceptance
-
-Document minimal ignored local serialization and recovery before changing code;
-retain usable existing native history bindings and public descriptor fields.
-Replace activation-specific interfaces and redundant proof ledgers with direct
-native session/root query and PID/create_time/boot checks. Remove hidden helper
-attestation and polling after registration. Verify concurrent init/run/stop,
-crash between local/descriptor writes, copied/stale PID state, delayed callbacks,
-OpenCode root/descendant switching and explicit manual GC. Do not lose history or
-repair genuinely ambiguous active writers by deletion. Native-dependent claims
-wait for actual mock-backed verification; portable tests cover deterministic races.
-
-### TASK-067 acceptance
-
-Checkpoint inactive appended imports once, preserve validated imported prefix/
-projection/cursor/losses and detect real divergence. Preserve identified uncertain
-import recovery without a second blind import. Zero-turn normal managed exit
-succeeds; known lost/corrupt history errors remain. Explicit sync, pre-switch and
-managed post-exit share one operation. Cross-computer Git handoff needs no copied
-native/profile/local metadata, preserves receiving model and produces exactly one
-new canonical suffix. No automatic Git or native transcript mutation.
-
-### TASK-068 acceptance
-
-Retain the existing scoped app-server/remote-TUI route for Git Harness run in
-this release, as explicitly approved by the owner (Option 1). Preserve canonical
-custom-target binding, actual child/session association and captured-original
-history/worker finalization. Ordinary user-launched Codex uses cwd-resolved
-configured DIR/FILE registration and live native queue delivery, with direct
-post-exit/writer/manual-sync/stop limits stated explicitly. A separate private
-backend is not required for messaging.
-
-Verify ordinary direct-TUI registration, queue admission/consumption,
-first/later progress, history, normal exits and same-session zero-turn resume on
-both Linux Docker and hosted macOS with isolated mocks. Do not claim these
-results qualify ordinary Git Harness run or change the default. Retained shared
-threads need not unload after TUI exit; actual child exit and truthful native
-state remain distinct from writer inactivity. Preserve safe verified tmux only
-after definite native non-delivery; otherwise unsupported/unknown, with no new
-public selector, replacement conversation, attachment registry or process census.
-
-Prove actual selected main association despite auxiliary title sessions. First/
-later physical prompts show native progress with the mocked response held pending;
-no timing threshold. Native queue addresses the current TUI and actual receiving
-turn, not an offline resumed/new session. Retain current native delivery for
-Claude/Pi/OpenCode/Antigravity, their truthful admission/uncertainty semantics and
-verified fallback. Check registration harness after actual startup/switch and
-normal relaunch. Report any mode gap for owner decision before a support reduction.
-
-### TASK-069 acceptance
-
-Direct module callbacks remain short and preserve native consent/stdout. Startup
-registers actual identity without model prompts; native End does no bulk sync.
-Foreground exit sync/cleanup retains the original label; stale callback cannot
-stop a successor. Ordinary Claude MCP without Channels completes valid stdio
-handshake/standard-discovery/EOF with no experimental claude/channel capability,
-no ingress or notifications, while explicit Channels retains actual native
-behavior and no automatic opt-in. Test unambiguous known leading native options
-(e.g. model selection) and option-value/prompt ambiguity; do not silently downgrade
-a real selected channel because of the old prefix-only parser. Document actual
-verified ordering limits without a new general native CLI parser.
-
-Implement content-free native-field warning deduplication scoped to each command
-or long-lived helper (harness/operation/field), with no persisted registry and no
-normal-output warning lines. Verify repeated fields log once in the same scope,
-separate scopes remain observable, read-only commands create no log, and essential
-missing data still yields its command error. Native UI and signals stay intact;
-no new daemon, background history timer or registration receipt machinery.
-
-### TASK-070 acceptance
-
-Use shared runner lifecycle/provider/terminal/cleanup code with focused adapter
-helpers, existing dependencies and real interactive terminal semantics. Replace
-old private-proof assertions with public behavior regressions; no coverage gaming.
-Verify effective Linux/macOS network isolation without owner state/paid inference.
-Keep 20 synthetic routes, per-adapter native common-history continuation/current
-TUI delivery and one all-five native cycle. Preserve exact text, prefix/order/
-provenance/loss/cursor/no-duplicate, true native exits and worker cleanup, including
-empty exit, stale callback, busy/approval and uncertain delivery. Retain 85% branch
-coverage and source/mode/OS scoped evidence. Do not require custom syscall parsers
-or arbitrary fixture deadlines where direct process/container observations suffice.
-
-### TASK-071 acceptance
-
-Root README remains short/engineer-oriented: capabilities with CLI examples,
-get-started, official native transports/fallback limits, agent identification and
-agent/spec/task development approach. CLI reference accurately covers arguments,
-results, named errors, local state, lazy direct-native vs managed history and Git
-portability. No concrete native release numbers in current user docs. Verify
-wheel/sdist entry points/resources/licenses in clean installs. Only CI/Release
-workflows, same portable criteria and native five-adapter/cycle on Linux/macOS,
-latest native clients/local mocks, exact-SHA successful gates and existing Trusted
-Publishing. Preserve owner publication authorization boundary; this planning
-request alone does not authorize a tag/publish or local user reconfiguration.
+Original approved task definitions and subsequent planning history remain in Git
+`214a4020` and the preserved approved-r1-85c52ffa snapshot. IDs, original estimates,
+required outcomes and approval records are unchanged.
 
 ## Decisions and approval
 
@@ -339,12 +205,9 @@ native End hooks into explicit/switch/managed-exit sync; functional shared nativ
 runner replacing redundant syscall evidence. Preserve ordinary mistakes/concurrency,
 history integrity, native permissions and no uncertain resend.
 
-After independent requirement/feasibility review, manager presents the concrete
-scope and any remaining material questions to owner. Record approved artifact
-hashes/revision before creating/activating new implementation tasks. Before
-application, close all required implementation tasks, verify integrated coverage,
-compare each affected file to base, reconcile norms and then apply/archive017.
-Record016's superseded outcome only when the owner approves combined scope.
+Approval is recorded below. Before application, close the required tasks, verify
+integrated coverage and reconcile affected paths/norms under rules/specs/LIFECYCLE.md.
+The owner-approved combined scope superseded016 without application.
 
 ## Sources
 
@@ -352,7 +215,7 @@ Record016's superseded outcome only when the owner approves combined scope.
 - TASK-058 frozen research and TASK-059 bounded assessment: actual failures,
   preserved unknowns and scope limits, not an owner-fix certificate.
 - TASK-060 corrected independent acceptance7eeca59e: selective config baseline.
-- CHANGE-016 and TASK-056: reviewed auto-config requirements, still unapproved.
+- CHANGE-016 and TASK-056: reviewed auto-config history, superseded by approved017 without applying016.
 - [Codex developer command reference](https://learn.chatgpt.com/docs/developer-commands#codex-queue), inspected 2026-12-18: official queue targets an existing session; no claim TASK-059 proved its ordinary-TUI applicability.
 - [Claude Channels reference](https://code.claude.com/docs/en/channels-reference), inspected 2026-12-18: stdio channel/opt-in surface; inert nonchannel mode is this proposed product behavior, not a claim official docs implement it.
 
@@ -384,10 +247,10 @@ base d878d73e3ba81fba1e460197a84485fad8de2651. Original approved15 artifacts
 are preserved in probes/TASK-064-simplification-discovery/approved-r1-85c52ffa;
 owner-approval.json records the decision and independent verdict. This approval
 authorizes the defined implementation/task activation, not premature current-spec
-application or publication. Only status/approval/task-activation records are
-added after the accepted payload; replacement requirement/scenario bytes remain
-exact. Reverify changes through normal task review, preserve all existing evidence
-and perform integrated closure/application before archiving017.
+application or publication. The original accepted payload remains preserved. Later owner clarifications and
+editorial planning cleanup are recorded in Git; replacement requirements change
+only through the recorded approvals. Preserve existing evidence and complete
+integrated closure/application before archiving017.
 
 CHANGE-016 is superseded without application by this combined approval; retain
 its full reviewed content/history in specs/archive/CHANGE-016-run-auto-configuration.
@@ -396,18 +259,14 @@ work can count them closed. TASK-065–071 are now allocated from their reserved
 definitions as canonical queued tasks; existing061–063 are reconciled in place.
 
 
-### Planning closure progress — 2026-12-18
-
-After independent formal task acceptance, TASK-064 and TASK-056 are closed in close/manager. Together with configuration-only TASK-060,9 of the approved59points are closed;50implementation/verification points remain. Task estimates, approved replacement bytes and dependencies are unchanged. TASK-061 is the first assigned implementation; TASK-065 cannot start until its remaining TASK-066 dependency is closed.
-
-
 ### Verified audit correction allocation — 2026-12-18
 
-TASK-063 closed after independent ACCEPT of d98cbd2e with no source edits. Confirmed background argv defect A receives canonical TASK-072,2points, depends_on063; TASK-070 depends on072. Captured Codex Environment and closed OpenCode error-pipe defects B/C are explicit acceptance additions to066's already approved helper/state boundary, retaining its8point estimate. Original estimates and59point approval record remain intact: this discovered existing-contract correction adds2points, making14scope tasks/61total,19closed/42remaining. No replacement requirement/scenario bytes changed. This is implementation planning for verified public-contract defects, not new product scope or owner-failure attribution. Coordinate shared processes.py edits before active-task reassignment; no artificial066 dependency is introduced for072.
-
-
-2026-12-18 TASK-072 independently accepted and manager closed (2points). Full release61points now21closed/40remaining;066 resumes from the agreed read-only checkpoint with submitted072source protected by its accepted revision. Original59point estimate and approved requirement payload remain preserved.
-
+Accepted TASK-063 identified the background-argument defect assigned to TASK-072
+(2points, dependency063 and prerequisite070). Captured Codex Environment and
+OpenCode error-pipe corrections were incorporated in TASK-066's approved boundary
+without changing its8point estimate. This existing-contract correction increased
+the original59point plan to61; original estimates/approval remain preserved.
+Canonical tasks hold completion state and detailed evidence.
 
 ### Explicit owner clarification: preserve manual SID-only init — 2026-12-18
 
@@ -431,10 +290,6 @@ this public compatibility along with live hook/run and replacement negatives.
 No extra change document, task, points or general owner-approval gate is added.
 
 
-2026-12-18 TASK-066 independently accepted442d6057 and manager closed (8points), including explicit owner manual-init compatibility. Release61total/29closed/32remaining.067 is now sole personal implementation assignment;065 also has its technical prerequisites closed and remains queued. No current-spec application or native qualification is inferred from core acceptance.
-
-
-2026-12-18 TASK-067 independently accepted e75c7bda and manager closed (8points). Release61total/37closed/24remaining.065 proceeds from read-only preparation to implementation;069 is eligible after062/067 closure. Portable/Core/codec/synthetic-Git qualification is not native acceptance;068/070 remain required.
 
 
 ### Owner release-mode disposition: Codex Option 1 — 2026-12-19
