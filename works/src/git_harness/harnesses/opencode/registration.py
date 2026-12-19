@@ -163,11 +163,27 @@ def _native(context, target):
         runtime_context=json.dumps(runtime, separators=(",", ":")),
     )
     if selected is not None:
+        from ...history import HistoryStore, SourceIdentity
+
+        snapshot = HistoryStore(target).snapshot()
+        entry = (
+            snapshot.sessions.get(SourceIdentity("opencode", native.session_id).key)
+            if snapshot
+            else None
+        )
+        saved = entry.history_context if entry is not None else None
+        if saved is not None:
+            captured = read_context.parse(saved, native.session_id)
+            if (
+                captured.origin != selected
+                or captured.launch_directory != target.launch_directory
+                or (captured.instance is not None and captured.instance != identity)
+            ):
+                raise ValueError("OpenCode selected root differs from checkpoint context")
         native = replace(
             native,
-            history_context=read_context.encode(
-                selected, target.launch_directory, backend=identity
-            ),
+            history_context=saved
+            or read_context.encode(selected, target.launch_directory, backend=identity),
         )
     return native
 

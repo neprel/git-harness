@@ -230,7 +230,20 @@ def test_owned_socketpair_uses_same_bounded_frames(pipe_io):
         assert parent.recv(100) == b'{"core":"reply"}\n'
 
 
-@pytest.mark.parametrize("change", ["valid", "parent-pid", "cwd", "backend-pid"])
+@pytest.mark.parametrize(
+    "change",
+    [
+        "valid",
+        "imported",
+        "imported-memory",
+        "imported-origin",
+        "imported-cwd",
+        "imported-instance",
+        "parent-pid",
+        "cwd",
+        "backend-pid",
+    ],
+)
 def test_native_context_binds_actual_owned_python_parent_without_starting_a_client(
     workspace, processes, change
 ):
@@ -241,12 +254,33 @@ import json,sys
 import psutil
 from dataclasses import asdict
 from git_harness.harnesses.opencode import registration
-registration.origin.capture=lambda *args:None
+from git_harness.history import HistoryStore, SourceIdentity, NativeCursor
+from git_harness.harnesses.opencode import read_context
+from git_harness.harnesses.opencode.history import VERSION
+from git_harness.processes import ProcessIdentity
+import hashlib
 context=json.loads(sys.argv[1])
+change=context.pop("saved_change","valid")
+selected=context.pop("selected",None)
+registration.origin.capture=lambda *args:selected
 try:
     target=registration._target(context)
+    saved=None
+    if selected is not None:
+        store=HistoryStore(target)
+        store.enable()
+        cursor=NativeCursor("opencode",context["session_id"],VERSION,0,hashlib.sha256(b"").hexdigest())
+        captured=dict(selected)
+        launch=target.launch_directory
+        backend=ProcessIdentity(context["backend_pid"],psutil.Process(context["backend_pid"]).create_time())
+        if change=="imported-origin":captured["database"]+=".other"
+        if change=="imported-cwd":launch=launch.parent
+        if change=="imported-instance":backend=ProcessIdentity(backend.pid,backend.created_at+1)
+        saved=read_context.encode(captured,launch,backend=backend,imported_cursor=cursor,projection=store.snapshot().boundary)
+        with store.writer() as writer:
+            writer.checkpoint(SourceIdentity("opencode",context["session_id"]),(),cursor,history_context=saved)
     native=registration._native(context,target)
-    print(json.dumps({"owner":asdict(native.owner),"session_id":native.session_id,"cwd":str(native.launch_directory)}))
+    print(json.dumps({"owner":asdict(native.owner),"session_id":native.session_id,"cwd":str(native.launch_directory),"history_context":native.history_context,"saved":saved}))
 except (ValueError,psutil.Error):
     print(json.dumps({"refused":True}))
 """
@@ -254,6 +288,15 @@ except (ValueError,psutil.Error):
 import json,os,subprocess,sys
 context={{"target":{str(workspace.work / "selected.json")!r},"launch_directory":{str(workspace.work)!r},"pid":os.getpid(),"backend_pid":os.getpid(),"url":"http://127.0.0.1:1","endpoint":"/tmp/unused-test-root.sock","session_id":"ses_parent"}}
 change={change!r}
+if change.startswith("imported"):
+    context["saved_change"]=change
+    context["selected"]={{
+        "version":1,"mode":"managed",
+        "service_file":{str(workspace.work / "service.json")!r},
+        "database":{str(workspace.work / "opencode.db")!r},
+    }}
+    if change in {{"imported-memory","imported-instance"}}:
+        context["selected"]["database"]=":memory:"
 if change=="parent-pid":context["pid"]+=1
 if change=="cwd":context["launch_directory"]={str(workspace.root)!r}
 if change=="backend-pid":context["backend_pid"]=999999999
@@ -265,10 +308,11 @@ print(json.dumps({{"parent_pid":os.getpid(),"result":json.loads(result.stdout)}}
     assert completed.returncode == 0, completed.stderr
     response = json.loads(completed.stdout)
     result = response["result"]
-    if change == "valid":
+    if change in {"valid", "imported", "imported-memory"}:
         assert result["owner"]["process"]["pid"] == response["parent_pid"]
         assert result["owner"]["process"]["created_at"] > 0
         assert result["session_id"] == "ses_parent" and result["cwd"] == str(workspace.work)
+        assert result["history_context"] == result["saved"]
     else:
         assert result == {"refused": True}
     assert not (workspace.work / "selected.json").exists()
