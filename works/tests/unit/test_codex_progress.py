@@ -1665,7 +1665,7 @@ def test_successful_runner_does_not_recover_or_change_original_output(
 
     monkeypatch.setattr(run_native, "Processes", Processes)
     monkeypatch.setattr(progress, "recover", unexpected)
-    report = tmp_path / "not-written.json"
+    report = tmp_path / "progress.json"
     assert (
         run_native.main(
             [
@@ -1683,7 +1683,13 @@ def test_successful_runner_does_not_recover_or_change_original_output(
     )
     output = capsys.readouterr()
     assert output.out == "ordinary-out" and output.err == "ordinary-err"
-    assert not report.exists()
+    assert json.loads(report.read_text()) == {
+        "result": "incomplete",
+        "case": "outer-runner",
+        "phase": "before-capture",
+        "client": "codex",
+        "suite": "acceptance",
+    }
 
 
 def test_outer_timeout_retains_closed_precleanup_failure_without_a_success_receipt(
@@ -2074,12 +2080,6 @@ def test_external_cancellation_recovers_ordinary_live_state_and_restores_handler
     monkeypatch.setattr(run_native, "confinement_command", lambda *a, **k: ["unexecuted"])
     previous = {value: signal.getsignal(value) for value in (signal.SIGINT, signal.SIGTERM)}
     report = tmp_path / "report.json"
-    if completed:
-        report.write_text(
-            json.dumps(
-                {"client": "codex", "suite": "acceptance", "exit": 0, "tests": 2, "failures": 0}
-            )
-        )
     outputs = []
 
     class Processes:
@@ -2114,6 +2114,18 @@ def test_external_cancellation_recovers_ordinary_live_state_and_restores_handler
                     ]
                 },
             )
+            if completed:
+                report.write_text(
+                    json.dumps(
+                        {
+                            "client": "codex",
+                            "suite": "acceptance",
+                            "exit": 0,
+                            "tests": 2,
+                            "failures": 0,
+                        }
+                    )
+                )
             handler = signal.getsignal(signum)
             assert handler is run_native.interrupted
             handler(signum, None)
@@ -2138,6 +2150,7 @@ def test_external_cancellation_recovers_ordinary_live_state_and_restores_handler
     facts = result["outer_interruption"] if completed else result
     assert facts["exit"] == code and facts["interrupted_signal"] == signum
     assert facts["error_type"] == "NativeInterrupted"
+    assert facts["phase"] == "before-capture"
     assert "timeout_seconds" not in facts and not {"tests", "failures"} & facts.keys()
     cases = facts["progress"]["cases"]
     assert len(cases) == 1 and cases[0]["fixture_mode"] == "ordinary"

@@ -129,9 +129,12 @@ def cycle_diagnostics(directory):
         return {"status": "unavailable"}
 
 
-def write_incomplete_report(path, case, phase, *, controller=None, counts=None):
+def write_incomplete_report(
+    path, case, phase, *, controller=None, counts=None, client=None, suite=None
+):
     """Last observed stage only; this is never a test result or a cause."""
     phases = {
+        "outer-runner": {"entry", "before-confinement", "before-capture"},
         "antigravity": {"pytest"},
         "opencode": {"pytest"},
         "antigravity-checkpoint": {
@@ -213,6 +216,15 @@ def write_incomplete_report(path, case, phase, *, controller=None, counts=None):
     ):
         return
     value = {"result": "incomplete", "case": case, "phase": phase}
+    if case == "outer-runner":
+        if (
+            type(client) is not str
+            or client not in {"codex", "claude", "opencode", "pi", "antigravity"}
+            or type(suite) is not str
+            or suite not in {"foundation", "adapter", "acceptance", "cycle"}
+        ):
+            return
+        value.update(client=client, suite=suite)
     if case == "opencode-family" and phase == "controller-return" and controller is not None:
         facts = controller if type(controller) is dict else {}
         value["controller"] = {
@@ -485,6 +497,22 @@ def main(argv=None):
         parser.error("native client gates require a provisioned --manifest and --client")
     progress = []
     previous_signals = {}
+    outer_phase = None
+
+    def outer_progress(phase):
+        nonlocal outer_phase
+        if (
+            sys.platform == "darwin"
+            and not args.inside
+            and not args.isolation_only
+            and args.report
+            and args.client
+        ):
+            outer_phase = phase
+            write_incomplete_report(
+                args.report, "outer-runner", phase, client=args.client, suite=args.suite
+            )
+
     try:
         if (
             sys.platform == "darwin"
@@ -496,6 +524,7 @@ def main(argv=None):
         ):
             for signum in (signal.SIGINT, signal.SIGTERM):
                 previous_signals[signum] = signal.signal(signum, interrupted)
+        outer_progress("entry")
         if args.inside:
             enable_loopback()
             evidence = verify_isolation()
@@ -687,6 +716,7 @@ def main(argv=None):
             if args.isolation_only
             else ["--manifest", str(args.manifest.resolve()), "--client", args.client]
         )
+        outer_progress("before-confinement")
         confined = confinement_command(sys.platform, arguments, tools, linux_sudo=args.linux_sudo)
         with tempfile.TemporaryDirectory(prefix="as-native-", dir="/tmp") as temporary:
             workspace = Workspace(Path(temporary))
@@ -696,6 +726,7 @@ def main(argv=None):
             workspace.work = ROOT
             owned = Processes(workspace)
             if sys.platform == "darwin":
+                outer_progress("before-capture")
                 try:
                     result = owned.capture(confined)
                 except (
@@ -745,6 +776,8 @@ def main(argv=None):
                 "error_scope": "inner_entrypoint" if args.inside else "outer_runner",
                 "error_type": type(exc).__name__,
             }
+            if outer_phase is not None:
+                failure["phase"] = outer_phase
             if isinstance(exc, NativeInterrupted):
                 failure["interrupted_signal"] = exc.signum
             if progress:

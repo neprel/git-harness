@@ -335,3 +335,131 @@ def test_cycle_missing_optional_count_state_still_writes_milestone(tmp_path):
     # No reporting option means no access to optional state at all.
     del case.progress_report
     case.progress("cleanup-export")
+
+
+@pytest.mark.parametrize(
+    "client,suite",
+    [
+        ("codex", "acceptance"),
+        ("claude", "acceptance"),
+        ("opencode", "acceptance"),
+        ("pi", "acceptance"),
+        ("antigravity", "acceptance"),
+        ("codex", "cycle"),
+    ],
+)
+def test_outer_client_entry_is_durable_before_confinement_and_capture(
+    monkeypatch, tmp_path, client, suite
+):
+    from types import SimpleNamespace
+
+    monkeypatch.chdir(run_native.ROOT)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    path = tmp_path / "report.json"
+    observed = []
+
+    def inspect(phase):
+        value = json.loads(path.read_text())
+        assert value == {
+            "result": "incomplete",
+            "case": "outer-runner",
+            "phase": phase,
+            "client": client,
+            "suite": suite,
+        }
+        assert not {"exit", "tests", "failures", "errors", "skipped"} & value.keys()
+        observed.append(phase)
+
+    def which(name):
+        inspect("entry")
+        return None
+
+    def confinement(*args, **kwargs):
+        inspect("before-confinement")
+        return ["not-executed"]
+
+    class Processes:
+        def __init__(self, workspace):
+            pass
+
+        def capture(self, argv, *, timeout=None):
+            inspect("before-capture")
+            assert timeout is None
+            # Stand in for the already existing inner result writer.
+            path.write_text(json.dumps({"client": client, "suite": suite, "exit": 0, "tests": 1}))
+            return SimpleNamespace(stdout=b"", stderr=b"", returncode=0)
+
+    monkeypatch.setattr(run_native.shutil, "which", which)
+    monkeypatch.setattr(run_native, "confinement_command", confinement)
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    assert (
+        run_native.main(
+            [
+                "--client",
+                client,
+                "--suite",
+                suite,
+                "--manifest",
+                str(tmp_path / "unused"),
+                "--report",
+                str(path),
+            ]
+        )
+        == 0
+    )
+    assert observed[-2:] == ["before-confinement", "before-capture"]
+    assert json.loads(path.read_text())["tests"] == 1
+
+
+def test_outer_entry_survives_signal_before_any_child_launch(monkeypatch, tmp_path):
+    import signal
+
+    monkeypatch.chdir(run_native.ROOT)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    path = tmp_path / "report.json"
+    previous = {value: signal.getsignal(value) for value in (signal.SIGINT, signal.SIGTERM)}
+
+    def interrupted_lookup(name):
+        assert json.loads(path.read_text())["phase"] == "entry"
+        signal.getsignal(signal.SIGTERM)(signal.SIGTERM, None)
+
+    monkeypatch.setattr(run_native.shutil, "which", interrupted_lookup)
+    assert (
+        run_native.main(
+            [
+                "--client",
+                "codex",
+                "--suite",
+                "acceptance",
+                "--manifest",
+                str(tmp_path / "unused"),
+                "--report",
+                str(path),
+            ]
+        )
+        == 143
+    )
+    value = json.loads(path.read_text())
+    assert value["phase"] == "entry" and value["interrupted_signal"] == signal.SIGTERM
+    assert value["error_type"] == "NativeInterrupted" and "progress" not in value
+    assert not {"tests", "failures", "errors", "skipped"} & value.keys()
+    assert {value: signal.getsignal(value) for value in previous} == previous
+
+
+def test_outer_progress_metadata_rejects_unknown_values_without_replacing_state(tmp_path):
+    path = tmp_path / "report.json"
+    run_native.write_incomplete_report(
+        path, "outer-runner", "entry", client="codex", suite="acceptance"
+    )
+    original = path.read_bytes()
+    for client, suite in [
+        ("PRIVATE", "acceptance"),
+        ([], "cycle"),
+        ("codex", "PRIVATE"),
+        ("pi", {}),
+    ]:
+        run_native.write_incomplete_report(
+            path, "outer-runner", "entry", client=client, suite=suite
+        )
+        assert path.read_bytes() == original
+    assert "PRIVATE" not in path.read_text()
