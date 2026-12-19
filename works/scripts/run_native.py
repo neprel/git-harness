@@ -12,6 +12,7 @@ import json
 import os
 import platform
 import shutil
+import signal
 import stat
 import subprocess
 import sys
@@ -441,6 +442,18 @@ def emit_claude_failure_facts(facts):
             raise OSError("optional failure-fact output was incomplete")
 
 
+class NativeInterrupted(Exception):
+    """External runner cancellation, distinct from isolation or functional failure."""
+
+    def __init__(self, signum):
+        self.signum = signum
+        super().__init__(f"signal={signum}")
+
+
+def interrupted(signum, _frame):
+    raise NativeInterrupted(signum)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--isolation-only", action="store_true")
@@ -471,7 +484,18 @@ def main(argv=None):
     if not args.isolation_only and (args.manifest is None or args.client is None):
         parser.error("native client gates require a provisioned --manifest and --client")
     progress = []
+    previous_signals = {}
     try:
+        if (
+            sys.platform == "darwin"
+            and not args.inside
+            and args.report
+            and not args.isolation_only
+            and args.client == "codex"
+            and args.suite in {"acceptance", "adapter"}
+        ):
+            for signum in (signal.SIGINT, signal.SIGTERM):
+                previous_signals[signum] = signal.signal(signum, interrupted)
         if args.inside:
             enable_loopback()
             evidence = verify_isolation()
@@ -674,7 +698,13 @@ def main(argv=None):
             if sys.platform == "darwin":
                 try:
                     result = owned.capture(confined)
-                except (IsolationUnavailable, OSError, subprocess.TimeoutExpired, ValueError):
+                except (
+                    IsolationUnavailable,
+                    OSError,
+                    subprocess.TimeoutExpired,
+                    ValueError,
+                    NativeInterrupted,
+                ):
                     if (
                         args.report
                         and not args.isolation_only
@@ -697,28 +727,59 @@ def main(argv=None):
                 return process.returncode
             finally:
                 owned.close()
-    except (IsolationUnavailable, OSError, subprocess.TimeoutExpired, ValueError) as exc:
+    except (
+        IsolationUnavailable,
+        OSError,
+        subprocess.TimeoutExpired,
+        ValueError,
+        NativeInterrupted,
+    ) as exc:
+        code = 128 + exc.signum if isinstance(exc, NativeInterrupted) else 4
         if args.report and sys.platform == "darwin":
             failure = {
                 "client": args.client,
                 "suite": args.suite,
-                "exit": 4,
+                "exit": code,
                 "platform": sys.platform,
                 "architecture": platform.machine(),
                 "error_scope": "inner_entrypoint" if args.inside else "outer_runner",
                 "error_type": type(exc).__name__,
             }
+            if isinstance(exc, NativeInterrupted):
+                failure["interrupted_signal"] = exc.signum
             if progress:
                 failure["progress"] = {"incomplete": True, "cases": progress}
             if isinstance(exc, subprocess.TimeoutExpired):
                 failure["timeout_seconds"] = exc.timeout
             try:
+                from git_harness.session import atomic_json
+
+                if isinstance(exc, NativeInterrupted):
+                    # Preserve a completed inner result if cancellation follows it.
+                    with suppress(OSError, ValueError):
+                        prior = json.loads(args.report.read_text())
+                        if (
+                            type(prior) is dict
+                            and prior.get("client") == args.client
+                            and prior.get("suite") == args.suite
+                            and type(prior.get("exit")) is int
+                        ):
+                            prior["outer_interruption"] = failure
+                            failure = prior
                 args.report.parent.mkdir(parents=True, exist_ok=True)
-                args.report.write_text(json.dumps(failure, indent=2) + "\n")
+                atomic_json(args.report, failure)
             except OSError:
                 print("native_runner_report_unavailable", file=sys.stderr)
-        print(f"native_isolation_unavailable: {exc}", file=sys.stderr)
-        return 4
+        label = (
+            "native_interrupted"
+            if isinstance(exc, NativeInterrupted)
+            else "native_isolation_unavailable"
+        )
+        print(f"{label}: {exc}", file=sys.stderr)
+        return code
+    finally:
+        for signum, previous in previous_signals.items():
+            signal.signal(signum, previous)
 
 
 if __name__ == "__main__":

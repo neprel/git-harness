@@ -2,6 +2,7 @@
 
 import json
 import os
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -2038,3 +2039,175 @@ def test_ordinary_failure_retains_only_observed_endpoint_and_stage_facts(tmp_pat
     assert facts["readlink_matches_physical"] is (False if shape == "wrong-link" else None)
     assert "SECRET" not in json.dumps(value)
     assert progress.closed_ordinary_startup(value) == value
+
+
+def test_atomic_checkpoint_keeps_preceding_state_when_publication_is_interrupted(
+    monkeypatch, tmp_path
+):
+    from types import SimpleNamespace
+
+    from git_harness import session
+
+    monkeypatch.setattr(progress, "sys", SimpleNamespace(platform="darwin"))
+    progress.checkpoint(tmp_path, "controller", "setup")
+    original = (tmp_path / "controller.json").read_bytes()
+
+    def failed_replace(*args):
+        raise OSError("interrupted before publication")
+
+    monkeypatch.setattr(session.os, "replace", failed_replace)
+    progress.checkpoint(tmp_path, "controller", "wait", report={"views": [{}]})
+    assert (tmp_path / "controller.json").read_bytes() == original
+    assert list(tmp_path.glob(".controller.json.*")) == []
+
+
+@pytest.mark.parametrize("signum", [signal.SIGINT, signal.SIGTERM])
+@pytest.mark.parametrize("completed", [False, True])
+def test_external_cancellation_recovers_ordinary_live_state_and_restores_handlers(
+    monkeypatch, tmp_path, capsys, signum, completed
+):
+    from scripts import run_native
+
+    root = Path(__file__).resolve().parents[2]
+    monkeypatch.chdir(root)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    monkeypatch.setattr(run_native, "confinement_command", lambda *a, **k: ["unexecuted"])
+    previous = {value: signal.getsignal(value) for value in (signal.SIGINT, signal.SIGTERM)}
+    report = tmp_path / "report.json"
+    if completed:
+        report.write_text(
+            json.dumps(
+                {"client": "codex", "suite": "acceptance", "exit": 0, "tests": 2, "failures": 0}
+            )
+        )
+    outputs = []
+
+    class Processes:
+        def __init__(self, workspace):
+            self.workspace = workspace
+
+        def capture(self, argv, *, timeout=None):
+            assert timeout is None
+            out = (
+                Path(self.workspace.environment["TMPDIR"])
+                / "native-tests-1/test_ordinary_shared_daemon_g0/codex-ordinary-evidence"
+            )
+            out.mkdir(parents=True)
+            outputs.append(out)
+            progress.checkpoint(
+                out,
+                "controller",
+                "wait",
+                report={
+                    "views": [
+                        {
+                            "readiness": {
+                                "stage": "connect",
+                                "attempts": 3,
+                                "connect_succeeded": False,
+                                "error_class": "FileNotFoundError",
+                                "errno": 2,
+                            },
+                            "endpoint_state": {"alias_exists": False},
+                            "private": "SECRET",
+                        }
+                    ]
+                },
+            )
+            handler = signal.getsignal(signum)
+            assert handler is run_native.interrupted
+            handler(signum, None)
+
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    code = run_native.main(
+        [
+            "--client",
+            "codex",
+            "--suite",
+            "acceptance",
+            "--manifest",
+            str(tmp_path / "unused"),
+            "--report",
+            str(report),
+        ]
+    )
+    assert code == 128 + signum
+    assert {value: signal.getsignal(value) for value in previous} == previous
+    assert not outputs[0].exists()
+    result = json.loads(report.read_text())
+    facts = result["outer_interruption"] if completed else result
+    assert facts["exit"] == code and facts["interrupted_signal"] == signum
+    assert facts["error_type"] == "NativeInterrupted"
+    assert "timeout_seconds" not in facts and not {"tests", "failures"} & facts.keys()
+    cases = facts["progress"]["cases"]
+    assert len(cases) == 1 and cases[0]["fixture_mode"] == "ordinary"
+    state = cases[0]["controller"]["prior"]["last_view"]
+    assert state["readiness"]["stage"] == "connect" and state["readiness"]["attempts"] == 3
+    assert state["endpoint_state"] == {"alias_exists": False}
+    if completed:
+        assert result["exit"] == 0 and result["tests"] == 2 and result["failures"] == 0
+    text = capsys.readouterr().err
+    assert "native_interrupted" in text and "native_isolation_unavailable" not in text
+    assert "SECRET" not in report.read_text()
+
+
+@pytest.mark.parametrize("signum", [signal.SIGINT, signal.SIGTERM])
+def test_actual_outer_signal_recovers_ordinary_checkpoint_and_reaps_owned_child(
+    monkeypatch, tmp_path, signum
+):
+    import sys
+
+    from scripts import run_native
+
+    root = Path(__file__).resolve().parents[2]
+    monkeypatch.chdir(root)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    previous = {value: signal.getsignal(value) for value in (signal.SIGINT, signal.SIGTERM)}
+    child = f"""
+import json,os,threading
+from pathlib import Path
+out=Path(os.environ['TMPDIR'])/'native-tests-owned/test_ordinary_shared_daemon_g0/codex-ordinary-evidence'
+out.mkdir(parents=True)
+(out/'controller.json').write_text(json.dumps({{'incomplete':True,'stage':'wait','prior':{{
+ 'counts':{{'views':1}},'last_view':{{'readiness':{{'stage':'connect','attempts':1,
+ 'connect_succeeded':False,'error_class':'FileNotFoundError','errno':2}},
+ 'endpoint_state':{{'alias_exists':False}}}}}}}}))
+os.kill(os.getppid(),{int(signum)})
+threading.Event().wait()
+"""
+    monkeypatch.setattr(
+        run_native, "confinement_command", lambda *a, **k: [sys.executable, "-c", child]
+    )
+    original = run_native.Processes
+    children = []
+
+    class Owned(original):
+        def capture(self, *args, **kwargs):
+            assert signal.getsignal(signum) is run_native.interrupted
+            try:
+                return super().capture(*args, **kwargs)
+            finally:
+                children.extend(self.children)
+
+    monkeypatch.setattr(run_native, "Processes", Owned)
+    report = tmp_path / "report.json"
+    result = run_native.main(
+        [
+            "--client",
+            "codex",
+            "--suite",
+            "acceptance",
+            "--manifest",
+            str(tmp_path / "unused"),
+            "--report",
+            str(report),
+        ]
+    )
+    assert result == 128 + signum
+    assert len(children) == 1 and children[0].poll() is not None
+    assert {value: signal.getsignal(value) for value in previous} == previous
+    facts = json.loads(report.read_text())
+    assert facts["error_type"] == "NativeInterrupted" and facts["exit"] == result
+    observed = facts["progress"]["cases"][0]
+    assert observed["fixture_mode"] == "ordinary" and observed["controller"]["incomplete"]
+    assert observed["controller"]["prior"]["last_view"]["readiness"]["stage"] == "connect"

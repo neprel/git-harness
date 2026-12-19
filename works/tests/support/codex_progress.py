@@ -356,6 +356,12 @@ def closed_ordinary_startup(value):
         "process": dict(process),
         "output": _closed_codex_diagnostic_text(value["output"]),
     }
+    result.update(closed_startup_state(value))
+    return result
+
+
+def closed_startup_state(value):
+    result = {}
     readiness = value.get("readiness")
     if (
         type(readiness) is dict
@@ -463,6 +469,7 @@ def closed_controller_details(value):
             }
             if flags:
                 valid["warnings"] = flags
+        valid.update(closed_startup_state(view))
         startup = closed_ordinary_startup(view.get("startup_failure"))
         if startup is not None:
             valid["startup_failure"] = startup
@@ -500,6 +507,9 @@ def controller_details(report):
         details["last_view"] = {"expected_exit": view.get("expected_close_exit")}
         if "exit" in view:
             details["last_view"]["exit"] = view["exit"]
+        for key in ("readiness", "endpoint_state"):
+            if key in view:
+                details["last_view"][key] = view[key]
         if "startup_failure" in view:
             details["last_view"]["startup_failure"] = view["startup_failure"]
         if "close_warnings" in view:
@@ -519,9 +529,11 @@ def checkpoint(output, scope, stage, *, report=None):
             value = {"incomplete": True, "stage": stage}
             if scope == "controller" and (details := controller_details(report)):
                 value["prior"] = details
-            encoded = json.dumps(value) + "\n"
+            from git_harness.session import atomic_json
+
+            encoded = json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
             assert len(encoded.encode()) <= LIMIT
-            (output / FILES[scope]).write_text(encoded)
+            atomic_json(output / FILES[scope], value)
 
 
 def _read(path, root):
@@ -549,7 +561,11 @@ def recover(temporary):
         root = Path(temporary).resolve()
         outputs = {
             path.resolve()
-            for path in root.glob("native-tests-*/test_owned_core_composition*/codex-evidence")
+            for pattern in (
+                "native-tests-*/test_owned_core_composition*/codex-evidence",
+                "native-tests-*/test_ordinary_shared_daemon*/codex-ordinary-evidence",
+            )
+            for path in root.glob(pattern)
         }
         if len(outputs) > 11:
             return []
@@ -580,5 +596,7 @@ def recover(temporary):
                     if counts["main"] <= 6 and counts["title"] <= 6 and sum(counts.values()) <= 12:
                         case["recognized_requests"] = counts
             if case:
+                if output.name == "codex-ordinary-evidence":
+                    case["fixture_mode"] = "ordinary"
                 cases.append(case)
     return cases

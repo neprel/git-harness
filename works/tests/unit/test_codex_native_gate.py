@@ -1576,7 +1576,9 @@ def test_ordinary_close_requires_actual_tui_exit_and_preserves_backend_metadata(
 
 
 @pytest.mark.parametrize("fault", [None, "missing", "refused", "permission", "endpoint", "server"])
-def test_ordinary_backend_retries_only_connect_and_never_waits_for_updater(fault, tmp_path):
+def test_ordinary_backend_retries_only_connect_and_never_waits_for_updater(
+    fault, tmp_path, monkeypatch
+):
     import os
     import socket
 
@@ -1590,6 +1592,11 @@ def test_ordinary_backend_retries_only_connect_and_never_waits_for_updater(fault
         for n in ast.walk(source)
         if isinstance(n, ast.FunctionDef) and n.name == "private_backend"
     )
+    from tests.support import codex_progress as progress
+
+    monkeypatch.setattr(progress, "sys", SimpleNamespace(platform="darwin"))
+    out = tmp_path / "native-tests-live/test_ordinary_shared_daemon_g0/codex-ordinary-evidence"
+    out.mkdir(parents=True)
     calls = []
     current = SimpleNamespace(state={})
     backend = ProcessIdentity(42, 1.5)
@@ -1625,6 +1632,11 @@ def test_ordinary_backend_retries_only_connect_and_never_waits_for_updater(fault
 
     scope = dict(
         current=current,
+        sys=SimpleNamespace(platform="darwin"),
+        OUT=out,
+        report={"views": [current.state]},
+        checkpoint=progress.checkpoint,
+        ordinary_endpoint_state=progress.ordinary_endpoint_state,
         socket=SimpleNamespace(
             socket=lambda *args: Peer(), AF_UNIX=socket.AF_UNIX, SOCK_STREAM=socket.SOCK_STREAM
         ),
@@ -1646,6 +1658,12 @@ def test_ordinary_backend_retries_only_connect_and_never_waits_for_updater(fault
         assert scope["private_backend"]() is False
         assert calls == ["connect"]
         assert current.state["readiness"]["connect_succeeded"] is False
+        recovered = progress.recover(tmp_path)
+        assert len(recovered) == 1 and recovered[0]["fixture_mode"] == "ordinary"
+        observed = recovered[0]["controller"]["prior"]["last_view"]
+        assert observed["readiness"] == current.state["readiness"]
+        assert observed["endpoint_state"]["alias_exists"] is False
+        assert "startup_failure" not in observed
     elif error is not None:
         with pytest.raises(type(error)) as caught:
             scope["private_backend"]()

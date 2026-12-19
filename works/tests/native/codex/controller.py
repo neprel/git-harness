@@ -66,7 +66,11 @@ from git_harness.session import (
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from git_harness.defaults import DEFAULTS  # noqa: E402
 from git_harness.validation import duration  # noqa: E402
-from tests.support.codex_progress import checkpoint, ordinary_startup_details  # noqa: E402
+from tests.support.codex_progress import (  # noqa: E402
+    checkpoint,
+    ordinary_endpoint_state,
+    ordinary_startup_details,
+)
 from tests.support.native_isolation import closed_codex_hook_error  # noqa: E402
 
 # This fixture requires an explicitly confined native-test environment.
@@ -509,7 +513,7 @@ class View:
                 self.status = value
 
     def wait(self, predicate):
-        checkpoint(OUT, "controller", "wait")
+        checkpoint(OUT, "controller", "wait", report=report)
         while True:
             self.pump()
             failure = provider_state()["unknown"]
@@ -967,6 +971,9 @@ def ordinary_gate():
                     peer.connect(str(endpoint))
                 except (FileNotFoundError, ConnectionRefusedError) as error:
                     state.update(error_class=type(error).__name__, errno=error.errno)
+                    if sys.platform == "darwin":
+                        current.state["endpoint_state"] = ordinary_endpoint_state(endpoint)
+                        checkpoint(OUT, "controller", "wait", report=report)
                     return False
                 state["connect_succeeded"] = True
                 state.pop("error_class", None)
