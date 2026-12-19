@@ -226,7 +226,9 @@ def closed_retained_diagnostics(value):
     return result
 
 
-def ordinary_startup_details(name, process, endpoint, requested_sid, status, transcript):
+def ordinary_startup_details(
+    name, process, endpoint, requested_sid, status, transcript, *, readiness=None
+):
     """An attributed private-backend wait failure, never a later conversation."""
     from tests.support.native_isolation import _closed_codex_diagnostic_text
 
@@ -247,8 +249,52 @@ def ordinary_startup_details(name, process, endpoint, requested_sid, status, tra
             output_bytes=len(raw),
             output_sha256=hashlib.sha256(raw).hexdigest(),
             output=_closed_codex_diagnostic_text(text),
+            readiness=readiness,
+            endpoint_state=ordinary_endpoint_state(endpoint),
         )
     )
+
+
+def ordinary_endpoint_state(endpoint):
+    """Failure-only observations of this fixture's exact locator; never authority."""
+    from git_harness.harnesses.codex.api import APIError
+    from git_harness.harnesses.codex.owned import _physical
+
+    endpoint = Path(endpoint)
+    try:
+        physical = _physical(endpoint)
+    except (OSError, ValueError, APIError):
+        physical = None
+    result = dict(
+        alias_exists=None,
+        is_symlink=None,
+        is_socket=None,
+        readlink_matches_physical=None,
+        physical_exists=None,
+    )
+    try:
+        alias = endpoint.lstat()
+        result.update(
+            alias_exists=True,
+            is_symlink=stat.S_ISLNK(alias.st_mode),
+            is_socket=stat.S_ISSOCK(alias.st_mode),
+        )
+        if result["is_symlink"] and physical is not None:
+            result["readlink_matches_physical"] = os.readlink(endpoint) == str(physical)
+    except FileNotFoundError:
+        result["alias_exists"] = False
+    except OSError:
+        pass
+    if physical is None:
+        return result
+    try:
+        physical.lstat()
+        result["physical_exists"] = True
+    except FileNotFoundError:
+        result["physical_exists"] = False
+    except OSError:
+        pass
+    return result
 
 
 def closed_ordinary_startup(value):
@@ -304,11 +350,54 @@ def closed_ordinary_startup(value):
             return None
     except ValueError:
         return None
-    return {
+    result = {
         **{key: value[key] for key in fields},
         "process": dict(process),
         "output": _closed_codex_diagnostic_text(value["output"]),
     }
+    readiness = value.get("readiness")
+    if (
+        type(readiness) is dict
+        and readiness.get("stage")
+        in ("connect", "peer_identity", "endpoint_identity", "daemon_capture", "server_check")
+        and type(readiness.get("attempts")) is int
+        and readiness["attempts"] >= 0
+        and type(readiness.get("connect_succeeded")) is bool
+    ):
+        result["readiness"] = {
+            key: readiness[key] for key in ("stage", "attempts", "connect_succeeded")
+        }
+        kind = readiness.get("error_class")
+        if kind in (
+            "FileNotFoundError",
+            "ConnectionRefusedError",
+            "PermissionError",
+            "OSError",
+            "APIError",
+            "AssertionError",
+            "NoSuchProcess",
+            "ValueError",
+            "JSONDecodeError",
+        ):
+            result["readiness"]["error_class"] = kind
+        errno = readiness.get("errno")
+        if errno is None or type(errno) is int and -9999 <= errno <= 9999:
+            result["readiness"]["errno"] = errno
+    endpoint_state = value.get("endpoint_state")
+    if type(endpoint_state) is dict:
+        result["endpoint_state"] = {
+            key: endpoint_state[key]
+            for key in (
+                "alias_exists",
+                "is_symlink",
+                "is_socket",
+                "readlink_matches_physical",
+                "physical_exists",
+            )
+            if endpoint_state.get(key) is None or type(endpoint_state.get(key)) is bool
+            if key in endpoint_state
+        }
+    return result
 
 
 def closed_controller_details(value):

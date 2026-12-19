@@ -91,13 +91,16 @@ def endpoint_identity(endpoint):
     endpoint = Path(endpoint)
     physical = _physical(endpoint)
     alias = endpoint.lstat()
-    directory = physical.parent.lstat()
-    sock = physical.lstat()
     if (
         not stat.S_ISLNK(alias.st_mode)
         or alias.st_uid != os.getuid()
         or os.readlink(endpoint) != str(physical)
-        or not stat.S_ISDIR(directory.st_mode)
+    ):
+        raise api.APIError("Codex native rendezvous alias is unverified")
+    directory = physical.parent.lstat()
+    sock = physical.lstat()
+    if (
+        not stat.S_ISDIR(directory.st_mode)
         or directory.st_uid != os.getuid()
         or stat.S_IMODE(directory.st_mode) != 0o700
         or not stat.S_ISSOCK(sock.st_mode)

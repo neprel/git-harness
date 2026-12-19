@@ -1294,7 +1294,7 @@ def test_only_pinned_native_rendezvous_shape_is_accepted(protected_directory, sh
         if shape == "plain":
             with socket.socket(socket.AF_UNIX) as sock:
                 sock.bind(str(alias))
-                with pytest.raises((api.APIError, OSError)):
+                with pytest.raises(api.APIError, match="alias is unverified"):
                     owned.endpoint_identity(alias)
             alias.unlink()
         elif shape == "regular-target":
@@ -2080,3 +2080,23 @@ def test_finalizer_serializes_nonempty_snapshot_after_same_owner_timer_commit(
     ]
     assert final.events[:2] == initial.events
     assert session.read_registration(target) == data
+
+
+@pytest.mark.parametrize("alias_kind", ["plain", "wrong-link", "correct-link"])
+def test_alias_validation_precedes_missing_physical_endpoint(
+    protected_directory, tmp_path, alias_kind
+):
+    alias = tmp_path / "control.sock"
+    physical = owned._physical(alias)
+    assert not physical.exists()
+    if alias_kind == "plain":
+        alias.touch()
+    else:
+        alias.symlink_to(physical if alias_kind == "correct-link" else tmp_path / "other-missing")
+    if alias_kind == "correct-link":
+        with pytest.raises(FileNotFoundError):
+            owned.endpoint_identity(alias)
+    else:
+        with pytest.raises(api.APIError, match="alias is unverified"):
+            owned.endpoint_identity(alias)
+    assert alias.exists() if alias_kind == "plain" else alias.is_symlink()

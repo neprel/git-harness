@@ -894,7 +894,7 @@ def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_clea
     private_daemons = []
 
     def rejected(*args):
-        assert len(report["known_native"]) == 2
+        assert len(report["known_native"]) == 1
         if rejection == "relocated-entry":
             return owned.server(*args)
         raise api.APIError("controlled native predicate rejection")
@@ -920,7 +920,7 @@ def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_clea
         asdict=asdict,
         report=report,
         json=json,
-        current=SimpleNamespace(),
+        current=SimpleNamespace(state={}),
         socket=SimpleNamespace(
             socket=lambda *args: Peer(), AF_UNIX=socket.AF_UNIX, SOCK_STREAM=socket.SOCK_STREAM
         ),
@@ -954,7 +954,21 @@ def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_clea
             api.APIError, match="controlled native predicate|process context differs"
         ):
             scope["private_backend"]()
-        assert [p.pid for p in private_daemons] == [backend.pid, updater.pid]
+        assert [p.pid for p in private_daemons] == [backend.pid]
+        # Execute actual best-effort finally inventory after the failed server oracle.
+        inventory = next(
+            n
+            for n in ast.walk(source)
+            if isinstance(n, ast.Try)
+            and n.body
+            and isinstance(n.body[0], ast.Expr)
+            and ast.unparse(n.body[0]) == "capture_private_updater(started)"
+        )
+        exec(
+            compile(ast.Module(body=[inventory], type_ignores=[]), "<updater inventory>", "exec"),
+            scope,
+        )
+        assert len(report["known_native"]) == 2
         # Execute the existing finally cleanup loop against these actual Python
         # children. No Codex process or native provider is launched.
         cleanup = next(
@@ -1559,3 +1573,103 @@ def test_ordinary_close_requires_actual_tui_exit_and_preserves_backend_metadata(
             "ordinary_quit_Enter",
         ]
     assert writes == expected
+
+
+@pytest.mark.parametrize("fault", [None, "missing", "refused", "permission", "endpoint", "server"])
+def test_ordinary_backend_retries_only_connect_and_never_waits_for_updater(fault, tmp_path):
+    import os
+    import socket
+
+    from git_harness.harnesses.codex import api
+
+    source = ast.parse(
+        (Path(__file__).resolve().parents[1] / "native/codex/controller.py").read_text()
+    )
+    function = next(
+        n
+        for n in ast.walk(source)
+        if isinstance(n, ast.FunctionDef) and n.name == "private_backend"
+    )
+    calls = []
+    current = SimpleNamespace(state={})
+    backend = ProcessIdentity(42, 1.5)
+    error = {
+        "missing": FileNotFoundError(2, "private"),
+        "refused": ConnectionRefusedError(61, "private"),
+        "permission": PermissionError(1, "private"),
+        "endpoint": FileNotFoundError(2, "private"),
+        "server": api.APIError("private"),
+    }.get(fault)
+
+    class Peer:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def connect(self, path):
+            calls.append("connect")
+            if fault in {"missing", "refused", "permission"}:
+                raise error
+
+    def endpoint_identity(path):
+        calls.append("endpoint")
+        if fault == "endpoint":
+            raise error
+
+    def server(*args):
+        calls.append("server")
+        if fault == "server":
+            raise error
+
+    scope = dict(
+        current=current,
+        socket=SimpleNamespace(
+            socket=lambda *args: Peer(), AF_UNIX=socket.AF_UNIX, SOCK_STREAM=socket.SOCK_STREAM
+        ),
+        endpoint=tmp_path / "socket",
+        api=SimpleNamespace(_peer=lambda peer: (42, os.getuid(), None)),
+        os=os,
+        owned=SimpleNamespace(endpoint_identity=endpoint_identity, server=server),
+        capture_private_daemon=lambda *args: backend,
+        started=1.0,
+        private_daemons=[],
+        capture_private_updater=lambda *args: pytest.fail("updater is not readiness"),
+        WORK=tmp_path,
+        HOME=tmp_path,
+        Budget=lambda value: value,
+        remaining=lambda: 15,
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), "<actual readiness>", "exec"), scope)
+    if fault in {"missing", "refused"}:
+        assert scope["private_backend"]() is False
+        assert calls == ["connect"]
+        assert current.state["readiness"]["connect_succeeded"] is False
+    elif error is not None:
+        with pytest.raises(type(error)) as caught:
+            scope["private_backend"]()
+        assert caught.value is error
+        assert len(calls) == (1 if fault == "permission" else 2 if fault == "endpoint" else 3)
+    else:
+        assert scope["private_backend"]() is True
+        assert calls == ["connect", "endpoint", "server"]
+    assert current.state["readiness"]["attempts"] == 1
+    if fault in {None, "server"}:
+        assert scope["private_daemons"] == [backend]
+
+
+def test_ordinary_view_uses_original_event_wait_without_added_phase_budget():
+    source = ast.parse(
+        (Path(__file__).resolve().parents[1] / "native/codex/controller.py").read_text()
+    )
+    ordinary = next(
+        n for n in source.body if isinstance(n, ast.FunctionDef) and n.name == "ordinary_gate"
+    )
+    view = next(n for n in ordinary.body if isinstance(n, ast.FunctionDef) and n.name == "view")
+    # The original View.wait pumps native/process/provider events; API calls retain their budgets.
+    assert not any(isinstance(n, ast.FunctionDef) and n.name == "wait" for n in view.body)
+    assert not any(
+        isinstance(n, ast.Assign) and any(ast.unparse(t) == "current.wait" for t in n.targets)
+        for n in view.body
+    )

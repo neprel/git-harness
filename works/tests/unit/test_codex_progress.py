@@ -2000,3 +2000,41 @@ def test_worker_stop_closed_projection_rejects_malformed_facts(value):
         }
     )
     assert result == {"target_a": {"status": "present"}}
+
+
+@pytest.mark.parametrize("shape", ["absent", "plain", "wrong-link"])
+def test_ordinary_failure_retains_only_observed_endpoint_and_stage_facts(tmp_path, shape):
+    endpoint = tmp_path / "socket"
+    if shape == "plain":
+        endpoint.touch()
+    elif shape == "wrong-link":
+        endpoint.symlink_to(tmp_path / "SECRET-missing")
+    value = progress.ordinary_startup_details(
+        "ordinary-fresh",
+        {"pid": 42, "created_at": 1.5},
+        endpoint,
+        None,
+        None,
+        b"loading",
+        readiness={
+            "stage": "endpoint_identity",
+            "attempts": 3,
+            "connect_succeeded": True,
+            "error_class": "APIError",
+            "errno": None,
+            "private": "SECRET",
+        },
+    )
+    assert value["readiness"] == {
+        "stage": "endpoint_identity",
+        "attempts": 3,
+        "connect_succeeded": True,
+        "error_class": "APIError",
+        "errno": None,
+    }
+    facts = value["endpoint_state"]
+    assert facts["alias_exists"] is (shape != "absent")
+    assert facts["is_symlink"] is (None if shape == "absent" else shape == "wrong-link")
+    assert facts["readlink_matches_physical"] is (False if shape == "wrong-link" else None)
+    assert "SECRET" not in json.dumps(value)
+    assert progress.closed_ordinary_startup(value) == value

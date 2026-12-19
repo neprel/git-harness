@@ -952,47 +952,45 @@ def ordinary_gate():
                 renderer.feed(data)
 
         current.pump = pump
-        original_wait = current.wait
-
-        def wait(predicate):
-            budget = Budget(remaining())
-
-            def bounded():
-                budget.remaining()
-                return predicate()
-
-            return original_wait(bounded)
-
-        current.wait = wait
         fcntl.ioctl(current.master, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
 
         # Observe only the fixture's private endpoint, also before a failed hook
         # can publish a descriptor. This is cleanup inventory, not product authority.
         def private_backend():
-            try:
-                with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as peer:
+            state = current.state.setdefault(
+                "readiness", dict(stage="connect", attempts=0, connect_succeeded=False)
+            )
+            state["stage"] = "connect"
+            state["attempts"] += 1
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as peer:
+                try:
                     peer.connect(str(endpoint))
-                    pid, uid, _ = api._peer(peer)
-                assert uid == os.getuid()
-                owned.endpoint_identity(endpoint)
-                backend = capture_private_daemon(pid, started)
-                current.backend = backend
-                if backend not in private_daemons:
-                    private_daemons.append(backend)
-                # The native PID file is a locator only. Independently verify
-                # actual birth, UID, profile and updater command before
-                # recording it, even when the product server predicate will fail.
-                updater = capture_private_updater(started)
-                if updater not in private_daemons:
-                    private_daemons.append(updater)
-                owned.server(backend, endpoint, WORK, HOME, Budget(remaining()))
-                return True
-            except (FileNotFoundError, ConnectionRefusedError, json.JSONDecodeError):
-                return False
+                except (FileNotFoundError, ConnectionRefusedError) as error:
+                    state.update(error_class=type(error).__name__, errno=error.errno)
+                    return False
+                state["connect_succeeded"] = True
+                state.pop("error_class", None)
+                state.pop("errno", None)
+                state["stage"] = "peer_identity"
+                pid, uid, _ = api._peer(peer)
+            assert uid == os.getuid()
+            state["stage"] = "endpoint_identity"
+            owned.endpoint_identity(endpoint)
+            state["stage"] = "daemon_capture"
+            backend = capture_private_daemon(pid, started)
+            current.backend = backend
+            if backend not in private_daemons:
+                private_daemons.append(backend)
+            state["stage"] = "server_check"
+            owned.server(backend, endpoint, WORK, HOME, Budget(remaining()))
+            return True
 
         try:
             current.wait(private_backend)
-        except Exception:
+        except Exception as error:
+            state = current.state.get("readiness", {})
+            if state.get("stage") != "connect" or "error_class" not in state:
+                state.update(error_class=type(error).__name__, errno=getattr(error, "errno", None))
             # Drain only bytes already ready; retain the original failed wait.
             # No input, new wait, process query or readiness retry is introduced.
             captured = 0
@@ -1015,8 +1013,17 @@ def ordinary_gate():
                 sid,
                 current.status,
                 current.transcript,
+                readiness=state,
             )
             raise
+
+        # Updater publication is cleanup inventory, never a readiness oracle.
+        try:
+            updater = capture_private_updater(started)
+            if updater not in private_daemons:
+                private_daemons.append(updater)
+        except (FileNotFoundError, psutil.NoSuchProcess, json.JSONDecodeError):
+            pass
 
         def registered():
             if not target.path.exists():
