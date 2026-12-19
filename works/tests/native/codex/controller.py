@@ -66,7 +66,7 @@ from git_harness.session import (
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from git_harness.defaults import DEFAULTS  # noqa: E402
 from git_harness.validation import duration  # noqa: E402
-from tests.support.codex_progress import checkpoint  # noqa: E402
+from tests.support.codex_progress import checkpoint, ordinary_startup_details  # noqa: E402
 from tests.support.native_isolation import closed_codex_hook_error  # noqa: E402
 
 # This fixture requires an explicitly confined native-test environment.
@@ -990,7 +990,33 @@ def ordinary_gate():
             except (FileNotFoundError, ConnectionRefusedError, json.JSONDecodeError):
                 return False
 
-        current.wait(private_backend)
+        try:
+            current.wait(private_backend)
+        except Exception:
+            # Drain only bytes already ready; retain the original failed wait.
+            # No input, new wait, process query or readiness retry is introduced.
+            captured = 0
+            while captured < 65536 and select.select([current.master], [], [], 0)[0]:
+                try:
+                    chunk = os.read(current.master, min(65536 - captured, 65536))
+                except OSError:
+                    break
+                if not chunk:
+                    break
+                current.transcript.extend(chunk)
+                captured += len(chunk)
+            current.state["exit"] = (
+                os.waitstatus_to_exitcode(current.status) if current.status is not None else None
+            )
+            current.state["startup_failure"] = ordinary_startup_details(
+                current.name,
+                asdict(current.core),
+                endpoint,
+                sid,
+                current.status,
+                current.transcript,
+            )
+            raise
 
         def registered():
             if not target.path.exists():

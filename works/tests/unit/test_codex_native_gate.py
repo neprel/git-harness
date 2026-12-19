@@ -826,7 +826,7 @@ def test_private_cleanup_inventory_requires_actual_fixture_process_context(
 
 @pytest.mark.parametrize("rejection", ["mode", "relocated-entry"])
 def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_cleanup(
-    tmp_path, monkeypatch, rejection
+    tmp_path, monkeypatch, processes, rejection
 ):
     import os
     import select
@@ -850,10 +850,15 @@ def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_clea
     home = tmp_path / "private-home"
     (home / "app-server-daemon").mkdir(parents=True)
     started = psutil.Process().create_time()
+    processes.workspace.environment["CODEX_HOME"] = str(home)
     children = [
-        subprocess.Popen(
-            [sys.executable, "-c", "import time; time.sleep(60)"],
-            env={**os.environ, "CODEX_HOME": str(home)},
+        processes.spawn(
+            [
+                sys.executable,
+                "-c",
+                "import threading; print('ready', flush=True); threading.Event().wait()",
+            ],
+            stdout=subprocess.PIPE,
         )
         for _ in range(2)
     ]
@@ -941,6 +946,10 @@ def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_clea
         scope,
     )
     try:
+        # The mocked peer can return a PID before the intended child program
+        # enters. Establish that precondition before reading real OS metadata.
+        for child in children:
+            assert child.stdout.readline() == b"ready\n"
         with pytest.raises(
             api.APIError, match="controlled native predicate|process context differs"
         ):
@@ -968,6 +977,7 @@ def test_failed_native_mode_validation_keeps_backend_and_updater_for_actual_clea
             if child.poll() is None:
                 child.kill()
             child.wait(timeout=5)
+            child.stdout.close()
 
 
 @pytest.mark.parametrize("age", [-0.01, 0, 0.01])

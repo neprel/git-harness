@@ -45,6 +45,23 @@ def test_exported_target_diagnostics_retains_only_closed_unattributed_facts(tmp_
     assert "SECRET" not in json.dumps(result) and "/private" not in json.dumps(result)
 
 
+def test_exported_diagnostics_reads_closed_shutdown_after_checkpoint_size(tmp_path):
+    path = tmp_path / "diagnostics.log"
+    path.write_bytes(
+        b"SECRET native output\n"
+        * progress.LIMIT
+        + b"git-harness: Codex shutdown is uncertain (tui_stop=True, backend_stop=True, "
+        b"final_sync=True, backend_reaped=True, backend_returncode=7)\n"
+    )
+    result = progress.exported_close_details(path)
+    assert result["status"] == "present"
+    assert result["last_retained_shutdown"]["backend_returncode"] == 7
+    assert result["last_retained_shutdown"]["final_sync"] is True
+    assert result["final_sync_warning"] is False
+    assert "SECRET" not in json.dumps(result)
+    assert progress.LIMIT == 16 * 1024
+
+
 @pytest.mark.parametrize(
     "raw",
     [
@@ -67,7 +84,7 @@ def test_exported_diagnostics_never_invents_incomplete_or_out_of_range_shutdown(
 def test_exported_diagnostic_bounds_missing_and_oversize_are_unknown(tmp_path):
     path = tmp_path / "diagnostics.log"
     assert progress.exported_close_details(path) == {"status": "unavailable"}
-    path.write_bytes(b"x" * (progress.LIMIT + 1))
+    path.write_bytes(b"x" * (progress.DIAGNOSTIC_LIMIT + 1))
     assert progress.exported_close_details(path) == {"status": "oversize"}
 
 
@@ -1729,3 +1746,220 @@ def test_outer_timeout_retains_closed_precleanup_failure_without_a_success_recei
         "cases": [{"controller": {"incomplete": True, "stage": "cleanup", "prior": expected}}],
     }
     assert "PRIVATE" not in destination.read_text() + capsys.readouterr().out
+
+
+@pytest.mark.parametrize("status", [None, 0, 5 << 8, 9, 137])
+@pytest.mark.parametrize("view", ["ordinary-fresh", "ordinary-resume"])
+def test_ordinary_startup_projection_keeps_attributed_wait_and_redacts_output(
+    tmp_path, status, view
+):
+    import hashlib
+
+    sid = "00000000-0000-0000-0000-000000000001" if view.endswith("resume") else None
+    raw = b"\x1b[31mError: backend startup failed (os error 36)\x1b[0m\n"
+    raw += b'api_key=SECRET /Users/fixture/profile {"private":"BODY"}\n'
+    value = progress.ordinary_startup_details(
+        view, {"pid": 123, "created_at": 4.0}, "/tmp/profile/socket", sid, status, raw
+    )
+    assert value["view"] == view and value["stage"] == "private_backend_confirmation"
+    assert value["requested_sid"] == sid
+    assert value["process"] == {"pid": 123, "created_at": 4.0}
+    assert value["wait_status"] == status
+    assert value["exit"] == (os.waitstatus_to_exitcode(status) if status is not None else None)
+    assert value["endpoint_sha256"] == hashlib.sha256(b"/tmp/profile/socket").hexdigest()
+    assert value["output_bytes"] == len(raw)
+    assert value["output_sha256"] == hashlib.sha256(raw).hexdigest()
+    assert "os error 36" in value["output"]
+    assert all(
+        secret not in json.dumps(value) for secret in ("SECRET", "BODY", "/Users", "\\u001b")
+    )
+    from tests.support.native_isolation import record_failure
+
+    facts = record_failure(
+        tmp_path / "case", "codex", {"controller": {"views": [{"startup_failure": value}]}}
+    )["controller_details"]
+    assert facts["last_view"]["startup_failure"] == value
+    assert progress.closed_controller_details(facts) == facts
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"view": "managed"},
+        {"stage": "after_prompt"},
+        {"process": {"pid": True, "created_at": 4.0}},
+        {"wait_status": 5 << 8, "exit": 0},
+        {"wait_status": 127, "exit": 0},
+        {"requested_sid": "PRIVATE"},
+        {"endpoint_sha256": "PRIVATE"},
+        {"output_sha256": "PRIVATE"},
+        {"output": "x" * 2049},
+        {"output_bytes": True},
+    ],
+)
+def test_ordinary_startup_projection_refuses_other_modes_or_unverified_status(change):
+    value = progress.ordinary_startup_details(
+        "ordinary-fresh", {"pid": 123, "created_at": 4.0}, "endpoint", None, 0, b"Error: startup"
+    )
+    value.update(change)
+    assert progress.closed_ordinary_startup(value) is None
+    assert progress.controller_details({"views": [{"startup_failure": value}]}) == {
+        "counts": {"views": 1}
+    }
+
+
+def test_ordinary_startup_output_is_bounded_without_changing_digest():
+    import hashlib
+
+    raw = b"prefix\n" * 10000 + b"error: " + "\u00e9".encode() * 2000
+    value = progress.ordinary_startup_details(
+        "ordinary-fresh", {"pid": 123, "created_at": 4.0}, "endpoint", None, None, raw
+    )
+    assert value["output_bytes"] == len(raw)
+    assert value["output_sha256"] == hashlib.sha256(raw).hexdigest()
+    assert len(value["output"].encode()) <= 2048
+    assert len(value["output"].splitlines()) <= 8
+
+
+@pytest.mark.parametrize("ending", ["EIO", "EOF", "not-ready", "bound"])
+@pytest.mark.parametrize("status", [None, 0, 5 << 8, 9])
+def test_actual_ordinary_backend_wait_retains_failure_without_retry_or_input(
+    tmp_path, ending, status
+):
+    import ast
+    import errno
+    from dataclasses import dataclass
+    from types import SimpleNamespace
+
+    source = Path(__file__).resolve().parents[1] / "native/codex/controller.py"
+    tree = ast.parse(source.read_text())
+    ordinary = next(
+        n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "ordinary_gate"
+    )
+    view = next(n for n in ordinary.body if isinstance(n, ast.FunctionDef) and n.name == "view")
+    guard = next(
+        n
+        for n in view.body
+        if isinstance(n, ast.Try)
+        and isinstance(n.body[0], ast.Expr)
+        and ast.unparse(n.body[0]).startswith("current.wait(private_backend)")
+    )
+
+    @dataclass
+    class Identity:
+        pid: int
+        created_at: float
+
+    from dataclasses import asdict
+
+    error = AssertionError("Core run exited while active")
+    calls, reads, selections = [], [], []
+
+    def wait(predicate):
+        calls.append(predicate)
+        raise error
+
+    current = SimpleNamespace(
+        name="ordinary-fresh",
+        core=Identity(123, 4.0),
+        state={},
+        status=status,
+        master=7,
+        transcript=bytearray(b"Error: start\n"),
+        wait=wait,
+    )
+
+    def read(fd, size):
+        reads.append((fd, size))
+        if len(reads) == 1 or ending == "bound":
+            return b"x" * size if ending == "bound" else b"Error: native failed (os error 36)\n"
+        if ending == "EIO":
+            raise OSError(errno.EIO, "PTY end")
+        return b""
+
+    def select(r, w, x, timeout):
+        selections.append(timeout)
+        return ([], [], []) if ending == "not-ready" else ([7], [], [])
+
+    scope = {
+        "current": current,
+        "private_backend": object(),
+        "select": SimpleNamespace(select=select),
+        "os": SimpleNamespace(read=read, waitstatus_to_exitcode=os.waitstatus_to_exitcode),
+        "ordinary_startup_details": progress.ordinary_startup_details,
+        "asdict": asdict,
+        "endpoint": tmp_path / "socket",
+        "sid": None,
+    }
+    with pytest.raises(AssertionError) as raised:
+        exec(compile(ast.Module(body=[guard], type_ignores=[]), str(source), "exec"), scope)
+    assert raised.value is error and len(calls) == 1
+    assert all(timeout == 0 for timeout in selections)
+    assert sum(size for _, size in reads[:1]) <= 65536
+    if ending == "bound":
+        assert reads == [(7, 65536)]
+    value = current.state["startup_failure"]
+    assert current.state["exit"] == value["exit"]
+    assert value["wait_status"] == status and value["process"] == asdict(current.core)
+    assert value["output_bytes"] == len(current.transcript)
+    if ending in {"EIO", "EOF"}:
+        assert "os error 36" in value["output"]
+
+
+def test_actual_ordinary_backend_wait_success_adds_no_failure_diagnostic():
+    import ast
+    from types import SimpleNamespace
+
+    source = Path(__file__).resolve().parents[1] / "native/codex/controller.py"
+    ordinary = next(
+        n
+        for n in ast.parse(source.read_text()).body
+        if isinstance(n, ast.FunctionDef) and n.name == "ordinary_gate"
+    )
+    view = next(n for n in ordinary.body if isinstance(n, ast.FunctionDef) and n.name == "view")
+    guard = next(
+        n
+        for n in view.body
+        if isinstance(n, ast.Try)
+        and isinstance(n.body[0], ast.Expr)
+        and ast.unparse(n.body[0]).startswith("current.wait(private_backend)")
+    )
+    calls = []
+    current = SimpleNamespace(state={}, wait=lambda predicate: calls.append(predicate))
+    predicate = object()
+    exec(
+        compile(ast.Module(body=[guard], type_ignores=[]), str(source), "exec"),
+        {"current": current, "private_backend": predicate},
+    )
+    assert calls == [predicate] and current.state == {}
+
+
+@pytest.mark.parametrize(
+    "missing",
+    [
+        "view",
+        "stage",
+        "process",
+        "endpoint_sha256",
+        "requested_sid",
+        "wait_status",
+        "exit",
+        "output_bytes",
+        "output_sha256",
+        "output",
+    ],
+)
+def test_ordinary_startup_incomplete_record_remains_unknown(missing):
+    value = progress.ordinary_startup_details(
+        "ordinary-fresh", {"pid": 123, "created_at": 4.0}, "endpoint", None, 0, b"Error: startup"
+    )
+    del value[missing]
+    assert progress.closed_ordinary_startup(value) is None
+
+
+def test_ordinary_startup_unknown_fields_do_not_leak_to_public_projection():
+    value = progress.ordinary_startup_details(
+        "ordinary-fresh", {"pid": 123, "created_at": 4.0}, "endpoint", None, 0, b"Error: startup"
+    )
+    value["private"] = "SECRET"
+    assert "SECRET" not in json.dumps(progress.closed_ordinary_startup(value))

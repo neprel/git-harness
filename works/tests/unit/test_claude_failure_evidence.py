@@ -5,6 +5,7 @@ import inspect
 import json
 import subprocess
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -145,11 +146,20 @@ def test_unknown_frame_has_no_inferred_menu_or_completed_controller_step():
 
 
 @pytest.mark.parametrize("header", ["Trust this folder?", "Accessing workspace:"])
-def test_both_native_trust_headers_are_closed_visibility_without_consent(header):
-    from tests.native.claude.failure_projection import frame_facts
+@pytest.mark.parametrize("platform", ["linux", "darwin"])
+def test_both_native_trust_headers_are_closed_visibility_without_consent(
+    monkeypatch, header, platform
+):
+    from tests.native.claude import failure_projection
+
+    monkeypatch.setattr(failure_projection, "sys", SimpleNamespace(platform=platform))
 
     text = header + "\nPRIVATE_WORKSPACE\n❯ No, exit\nYes, I trust this folder"
     channels = channel_controller.onboarding_observation(text, set())
     assert channels["onboard_trust_visible"] and not channels["controller_trust_step_done"]
-    assert frame_facts(text)["frame_trust_visible"]
-    assert "PRIVATE" not in json.dumps(channels) + json.dumps(frame_facts(text))
+    projected = failure_projection.frame_facts(text)
+    if platform == "darwin":
+        assert projected["frame_trust_visible"] is True
+    else:
+        assert projected == {}
+    assert "PRIVATE" not in json.dumps(channels) + json.dumps(projected)

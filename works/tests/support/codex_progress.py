@@ -1,5 +1,6 @@
 """Optional closed checkpoints in existing Mac Codex fixture reports only."""
 
+import hashlib
 import json
 import os
 import re
@@ -9,6 +10,8 @@ from contextlib import suppress
 from pathlib import Path
 
 LIMIT = 16 * 1024
+# Match the existing native exporter file bound; checkpoint/output limits stay small.
+DIAGNOSTIC_LIMIT = 8 * 1024**2
 STAGES = {
     "capsule": frozenset(
         {
@@ -50,10 +53,10 @@ def exported_close_details(path):
     """Informative retained target diagnostics, never attributed to one launch."""
     try:
         with path.open("rb") as stream:
-            raw = stream.read(LIMIT + 1)
+            raw = stream.read(DIAGNOSTIC_LIMIT + 1)
     except OSError:
         return {"status": "unavailable"}
-    if len(raw) > LIMIT:
+    if len(raw) > DIAGNOSTIC_LIMIT:
         return {"status": "oversize"}
     result = {"status": "present"}
     for key, marker in {
@@ -183,6 +186,91 @@ def closed_retained_diagnostics(value):
     return result
 
 
+def ordinary_startup_details(name, process, endpoint, requested_sid, status, transcript):
+    """An attributed private-backend wait failure, never a later conversation."""
+    from tests.support.native_isolation import _closed_codex_diagnostic_text
+
+    raw = bytes(transcript)
+    text = raw[-65536:].decode(errors="replace")
+    text = re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", "", text)
+    text = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text)
+    text = "\n".join(text.splitlines()[-8:])
+    return closed_ordinary_startup(
+        dict(
+            view=name,
+            stage="private_backend_confirmation",
+            process=process,
+            endpoint_sha256=hashlib.sha256(str(endpoint).encode()).hexdigest(),
+            requested_sid=requested_sid,
+            wait_status=status,
+            exit=os.waitstatus_to_exitcode(status) if status is not None else None,
+            output_bytes=len(raw),
+            output_sha256=hashlib.sha256(raw).hexdigest(),
+            output=_closed_codex_diagnostic_text(text),
+        )
+    )
+
+
+def closed_ordinary_startup(value):
+    """Only the fixture's pre-confirmation view/process/output diagnostic."""
+    from tests.support.native_isolation import _closed_codex_diagnostic_text
+
+    fields = (
+        "view",
+        "stage",
+        "process",
+        "endpoint_sha256",
+        "requested_sid",
+        "wait_status",
+        "exit",
+        "output_bytes",
+        "output_sha256",
+        "output",
+    )
+    if type(value) is not dict or not set(fields).issubset(value):
+        return None
+    process = value.get("process")
+    sid = value.get("requested_sid")
+    status = value.get("wait_status")
+    code = value.get("exit")
+    if not (
+        value.get("view") in ("ordinary-fresh", "ordinary-resume")
+        and value.get("stage") == "private_backend_confirmation"
+        and type(process) is dict
+        and set(process) == {"pid", "created_at"}
+        and type(process["pid"]) is int
+        and process["pid"] > 0
+        and type(process["created_at"]) in (int, float)
+        and 0 < process["created_at"] < 1e12
+        and (
+            sid is None
+            or type(sid) is str
+            and re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", sid)
+        )
+        and (status is None or type(status) is int and 0 <= status <= 65535)
+        and (code is None or type(code) is int and -255 <= code <= 255)
+        and type(value.get("output_bytes")) is int
+        and value["output_bytes"] >= 0
+        and all(
+            type(value.get(k)) is str and re.fullmatch(r"[0-9a-f]{64}", value[k])
+            for k in ("endpoint_sha256", "output_sha256")
+        )
+        and type(value.get("output")) is str
+        and len(value["output"].encode()) <= 2048
+    ):
+        return None
+    try:
+        if (os.waitstatus_to_exitcode(status) if status is not None else None) != code:
+            return None
+    except ValueError:
+        return None
+    return {
+        **{key: value[key] for key in fields},
+        "process": dict(process),
+        "output": _closed_codex_diagnostic_text(value["output"]),
+    }
+
+
 def closed_controller_details(value):
     """Closed pre-cleanup facts, never controller completion or raw error text."""
     if type(value) is not dict:
@@ -245,6 +333,9 @@ def closed_controller_details(value):
             }
             if flags:
                 valid["warnings"] = flags
+        startup = closed_ordinary_startup(view.get("startup_failure"))
+        if startup is not None:
+            valid["startup_failure"] = startup
         if valid:
             details["last_view"] = valid
     return details
@@ -279,6 +370,8 @@ def controller_details(report):
         details["last_view"] = {"expected_exit": view.get("expected_close_exit")}
         if "exit" in view:
             details["last_view"]["exit"] = view["exit"]
+        if "startup_failure" in view:
+            details["last_view"]["startup_failure"] = view["startup_failure"]
         if "close_warnings" in view:
             details["last_view"]["warnings"] = view["close_warnings"]
         for key in ("quit_echo_observed", "quit_enter_sent"):

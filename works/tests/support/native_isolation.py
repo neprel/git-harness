@@ -64,6 +64,11 @@ def closed_codex_hook_error(value, *, secrets=(), paths=()):
         )
     ):
         return None
+    return _closed_codex_diagnostic_text(value, secrets=secrets, paths=paths)
+
+
+def _closed_codex_diagnostic_text(value, *, secrets=(), paths=()):
+    """Shared bounded redaction; callers define which diagnostic source is allowed."""
     # Decode complete embedded containers to retain the explanation after them.
     # An incomplete container has no safe end: omit the rest of the block.
     container = re.compile(r'\{|\[(?=\s*(?:["{\[\]\d-]|true\b|false\b|null\b|$))')
