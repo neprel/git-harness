@@ -768,6 +768,7 @@ def frame_facts(text):
         ("frame_dev_visible", "WARNING:Loadingdevelopmentchannels"),
     ):
         facts[key] = label in compact
+    facts["frame_trust_visible"] |= "Trustthisfolder?" in compact
     for key, label in (
         ("frame_owned_warning", "git-harness: Claude owned startup did not confirm init"),
         ("frame_channel_warning", "git-harness: Claude channel parent/publication is unverified"),

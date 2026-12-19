@@ -75,6 +75,7 @@ def onboarding_observation(frame, completed):
     }
     return {
         **{"onboard_" + key + "_visible": text in compact for key, text in visible.items()},
+        "onboard_trust_visible": "Trustthisfolder?" in compact or visible["trust"] in compact,
         **{
             "controller_" + key + "_step_done": key in completed
             for key in ("theme", "key", "security", "trust", "mcp", "dev")
@@ -171,28 +172,37 @@ def process_alive(pid, birth):
         return False
 
 
-def validate_automatic(report, automatic):
+def validate_end(report, automatic):
     history = report["history"]
     before = history["before_reply"]
     assert history["baseline_sync_exit"] == 0, "held-user sync did not establish history"
     assert [event.get("role") for event in before["events"]] == ["user"]
     assert history["before_exit_unsynced"] == before
     assert automatic["events"][: len(before["events"])] == before["events"]
-    suffix = automatic["events"][len(before["events"]) :]
-    assert suffix and any(
-        event.get("role") == "assistant" and event.get("content", {}).get("text") == FIXED
-        for event in suffix
-    ), "End did not append actual unsynced assistant"
     assert any(
         event.get("role") == "user" and event.get("content", {}).get("text") == channel_envelope()
         for event in automatic["events"]
     ), "actual channel user missing"
     assert automatic["source"] == {"harness": "claude", "session_id": SID}
-    assert automatic["sessions"] != before["sessions"], "End did not advance cursor"
+    assert set(before["sessions"]) <= set(automatic["sessions"]), "End lost captured history source"
     assert report["timer_alive_before_exit"] is True
     assert report["timer_after_end"]["same_process_alive"] is False
     assert not report["timer_after_end"]["records"]
     assert report["descriptor_after_end"] == report["original_descriptor"]
+
+
+def validate_checkpoint(report, checkpoint):
+    """Direct-native exit uses supported explicit sync, not bulk work in End."""
+    validate_end(report, report["history"]["after_automatic_end"])
+    before = report["history"]["before_reply"]
+    assert checkpoint["events"][: len(before["events"])] == before["events"]
+    suffix = checkpoint["events"][len(before["events"]) :]
+    assert suffix and any(
+        event.get("role") == "assistant" and event.get("content", {}).get("text") == FIXED
+        for event in suffix
+    ), "sync did not append actual unsynced assistant"
+    assert checkpoint["source"] == {"harness": "claude", "session_id": SID}
+    assert checkpoint["sessions"] != before["sessions"], "sync did not advance cursor"
 
 
 class View:
@@ -268,7 +278,7 @@ class View:
     def write(self, raw):
         # No message payload, tmux paste, arbitrary native slash command or
         # permission-skip switch may enter the terminal.
-        if raw not in {b"\r", b"1", b"\x1b[A", b"\x1b[A\x1b[A", b"/exit"}:
+        if raw not in {b"\r", b"1", b"\x1b[A", b"\x1b[B", b"\x1b[A\x1b[A", b"/exit"}:
             raise ValueError("unexpected fixture terminal input")
         if self.status is not None:
             raise ValueError("fixture TUI ended")
@@ -715,6 +725,7 @@ class Scenario:
             self.view.pump()
             frame = self.view.screen()
             compact = "".join(frame.split())
+            current_trust = "Trustthisfolder?" in compact
             choice = None
             if "Choosethetextstyle" in compact and "theme" not in done:
                 choice = ("theme", b"\r")
@@ -732,13 +743,15 @@ class Scenario:
             elif "Securitynotes:" in compact and "security" not in done:
                 choice = ("security", b"\r")
             elif (
-                "Accessingworkspace:" in compact
+                (current_trust or "Accessingworkspace:" in compact)
                 and "Yes,Itrustthisfolder" in compact
                 and "trust" not in done
             ):
                 assert str(self.target.launch_directory) in frame
                 if "❯No" in compact or "❯2.No" in compact:
-                    self.action("select-only-generated-workspace", b"\x1b[A")
+                    self.action(
+                        "select-only-generated-workspace", b"\x1b[B" if current_trust else b"\x1b[A"
+                    )
                     self.wait(
                         lambda: (
                             "❯Yes,Itrustthisfolder" in "".join(self.view.screen().split())
@@ -802,6 +815,7 @@ class Scenario:
                                     "?forshortcuts",
                                     "NewMCPserverfoundinthisproject:",
                                     "Accessingworkspace:",
+                                    "Trustthisfolder?",
                                     "Securitynotes:",
                                     "DoyouwanttousethisAPIkey?",
                                 )
@@ -935,18 +949,31 @@ class Scenario:
             for checkpoint in automatic["sessions"].values()
         )
         self.save()
-        validate_automatic(self.report, automatic)
+        validate_end(self.report, automatic)
         assert self.report["history"]["native_original_prefix_preserved"]
         assert self.report["history"]["automatic_cursors_match_native_prefix"]
         sync = self.core("sync", "--json", expected=None)
         self.report["history"]["post_exit_sync_exit"] = sync.returncode
+        checkpoint = self.canonical("after_explicit_sync")
+        self.report["history"]["checkpoint_cursors_match_native_prefix"] = all(
+            saved["cursor"]["prefix_sha256"]
+            == hashlib.sha256(raw[: saved["cursor"]["byte_offset"]]).hexdigest()
+            and saved["cursor"]["session_id"] == SID
+            for saved in checkpoint["sessions"].values()
+        )
+        self.save()
+        assert sync.returncode == 0
+        validate_checkpoint(self.report, checkpoint)
+        assert self.report["history"]["checkpoint_cursors_match_native_prefix"]
+        noop = self.core("sync", "--json", expected=None)
+        self.report["history"]["post_exit_noop_sync_exit"] = noop.returncode
         repeated = self.canonical("after_manual_noop")
         self.report["history"]["native_unchanged_by_manual_sync"] = (
             hashlib.sha256(Path(after["path"]).read_bytes()).hexdigest() == after["sha256"]
         )
         self.save()
-        assert sync.returncode == 0 and repeated["events"] == automatic["events"]
-        assert repeated["source"] == automatic["source"]
+        assert noop.returncode == 0 and repeated["events"] == checkpoint["events"]
+        assert repeated["source"] == checkpoint["source"]
         assert self.report["history"]["native_unchanged_by_manual_sync"]
 
     def run(self):

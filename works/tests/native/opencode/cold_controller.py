@@ -3,11 +3,14 @@
 import contextlib
 import errno
 import fcntl
+import hashlib
 import json
 import os
 import pty
+import re
 import select
 import signal
+import stat
 import struct
 import subprocess
 import sys
@@ -15,6 +18,9 @@ import termios
 import threading
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
+
+import psutil
 
 # Same public partial report as the parent fixture; never a test result.
 sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
@@ -43,6 +49,105 @@ transcript = bytearray()
 closed = False
 stop_io = threading.Event()
 base = dict(os.environ)
+
+
+def startup_diagnostic(environment, executable, failure=None):
+    """Informative owned-state/selected-port snapshot; never a startup gate."""
+    facts = {"informative_only": True, "owned_state": {}, "port": None}
+    try:
+        config = (
+            Path(environment["OPENCODE_CONFIG_DIR"])
+            if environment.get("OPENCODE_CONFIG_DIR")
+            else Path(environment["XDG_CONFIG_HOME"]) / "opencode"
+        )
+        roots = {"config": config, "registration": Path(environment["XDG_STATE_HOME"]) / "opencode"}
+        source = None
+        for kind, directory in roots.items():
+            row = {}
+            facts["owned_state"][kind] = row
+            try:
+                descriptor = os.open(
+                    directory / "service.json", os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
+                )
+            except FileNotFoundError:
+                row["status"] = "absent"
+                continue
+            with os.fdopen(descriptor, "rb") as stream:
+                if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                    row["status"] = "nonregular"
+                    continue
+                raw = stream.read(65537)
+            if len(raw) > 65536:
+                row["status"] = "oversized"
+                continue
+            row["sha256"] = hashlib.sha256(raw).hexdigest()
+            try:
+                value = json.loads(raw)
+            except ValueError:
+                row["status"] = "malformed"
+                continue
+            if not isinstance(value, dict):
+                row["status"] = "malformed"
+                continue
+            row["status"] = "present"
+            if kind == "config":
+                port = value.get("port")
+            else:
+                if type(value.get("pid")) is int and value["pid"] > 0:
+                    row["pid"] = value["pid"]
+                address = urlsplit(value.get("url", ""))
+                port = (
+                    address.port
+                    if address.hostname in {"127.0.0.1", "::1", "0.0.0.0", "::"}
+                    else None
+                )
+            if type(port) is int and 1 <= port <= 65535:
+                row["port"] = port
+                if facts["port"] is None:
+                    facts["port"], source = port, "owned_" + kind
+        if failure is not None:
+            match = re.search(
+                rb"Managed service port ([0-9]{1,5}) on "
+                rb"(?:127\.0\.0\.1|\[?::1\]?) is already in use",
+                failure[-16384:],
+            )
+            facts["port"] = int(match[1]) if match and 1 <= int(match[1]) <= 65535 else None
+            source = "native_error" if facts["port"] is not None else None
+        facts["port_source"] = source
+        if facts["port"] is None:
+            facts["status"] = "unknown_no_selected_port"
+            return facts
+        listeners = {}
+        for connection in psutil.net_connections(kind="tcp"):
+            if connection.status != psutil.CONN_LISTEN or not connection.laddr:
+                continue
+            if connection.laddr.port != facts["port"] or connection.laddr.ip not in {
+                "127.0.0.1",
+                "::1",
+                "0.0.0.0",
+                "::",
+            }:
+                continue
+            listeners[connection.pid] = {"pid": connection.pid}
+        for pid, row in listeners.items():
+            if pid is None:
+                row["status"] = "unknown_pid"
+                continue
+            try:
+                process = psutil.Process(pid)
+                row.update(
+                    status="observed",
+                    birth=process.create_time(),
+                    ppid=process.ppid(),
+                    official_executable=Path(process.exe()).resolve() == Path(executable).resolve(),
+                )
+            except (OSError, psutil.Error):
+                row["status"] = "unknown_process"
+        facts.update(status="observed_point_in_time", listeners=list(listeners.values()))
+    except Exception as error:
+        # Optional evidence must not replace the actual native startup failure.
+        facts.update(status="unknown_observation", error_type=type(error).__name__)
+    return facts
 
 
 def cli(args, environment, cwd):
@@ -171,17 +276,16 @@ def finish_view(label):
 
 progress("configure")
 try:
-    import psutil
-
     import git_harness
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import ProbeRequest
     from git_harness.harnesses.opencode.api import Client, Endpoint
-    from git_harness.harnesses.opencode.witness import verify
     from git_harness.history import EventKind, HistoryStore, Role, SourceIdentity
-    from git_harness.runtime import ActivationState, EnrollmentRequest, binding
     from git_harness.session import (
         NativeSession,
         Target,
         atomic_json,
+        native_session,
         process_alive,
         read_registration,
         register,
@@ -219,6 +323,8 @@ try:
     launch = root / "agents/resume/1"
     launch.mkdir(parents=True)
     target = Target(launch / "resume.json", launch)
+    report["startup_diagnostics"] = {"before_initial": startup_diagnostic(base, client)}
+    (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
     first, first_rows = start_view("initial", target)
     text = "COLD_SCOPE_OLD_CONTEXT"
     os.write(master, text.encode())
@@ -226,9 +332,9 @@ try:
     os.write(master, b"\r")
     wait_for(lambda: target.path.is_file())
     old_data = read_registration(target)
-    old = binding(target, old_data)
+    old = native_session(target, old_data)
     sid = old_data["opencode"]["session_id"]
-    assert old.owner.key.process.pid == first["pid"]
+    assert old.owner.process.pid == first["pid"]
     info = json.loads((Path(base["XDG_STATE_HOME"]) / "opencode/service.json").read_text())
     api = Client(Endpoint(info["url"], password=info["password"]), info["pid"])
 
@@ -253,7 +359,7 @@ try:
     canonical = store.snapshot().events
     assert len(canonical) == 2
     report["first_exit"] = finish_view("initial")
-    assert process_alive(old.owner.key.process) is False
+    assert process_alive(old.owner.process) is False
     stopped = subprocess.run(
         [client, "service", "stop"], env=base, cwd=root, capture_output=True, text=True
     )
@@ -419,9 +525,9 @@ try:
     api = Client(Endpoint(replacement["url"], password=replacement["password"]), replacement["pid"])
     wait_for(lambda: read_registration(target)["agent_id"] != old_data["agent_id"])
     current = read_registration(target)
-    new = binding(target, current)
-    assert current["opencode"]["session_id"] == sid and new.owner.key.token != old.owner.key.token
-    assert new.owner.key.process.pid == second["pid"] and second["pid"] != first["pid"]
+    new = native_session(target, current)
+    assert current["opencode"]["session_id"] == sid and new.owner != old.owner
+    assert new.owner.process.pid == second["pid"] and second["pid"] != first["pid"]
     assert text.encode() in transcript, "old native context was not rendered by resumed TUI"
     appended = "COLD_SCOPE_NEW_TURN"
     os.write(master, appended.encode())
@@ -437,7 +543,14 @@ try:
     after = api.export(sid, launch, 5)
     assert after.events[: len(original.events)] == original.events
     assert len(api.export(sid, launch, 5, cursor=original.cursor).events) == 2
-    assert verify(EnrollmentRequest(old, "old-after-resume", 2)).state == ActivationState.UNKNOWN
+    old_state = HARNESSES["opencode"].probe(ProbeRequest(old, 2, registration_path=target.path))
+    assert (
+        old_state.available is not True and not old_state.safe_queue and not old_state.safe_terminal
+    )
+    report["old_view_after_resume"] = {
+        "available": old_state.available,
+        "status": old_state.status.value,
+    }
     current_sync = cli(["sync", "--target", str(target.path), "--json"], base, launch)
     assert current_sync.returncode == 0, (current_sync.stdout, current_sync.stderr)
     updated = store.snapshot()
@@ -463,6 +576,9 @@ except Exception as error:
     report["result"] = "failed"
     report["error"] = repr(error)
     report["traceback"] = traceback.format_exc()
+    report.setdefault("startup_diagnostics", {})["after_failure"] = startup_diagnostic(
+        base, client, transcript
+    )
 finally:
     progress("cleanup")
     if pid and status is None:

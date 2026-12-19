@@ -108,7 +108,11 @@ def failure_facts(server):
 
 def classify(body, wire):
     """Only the exact synthetic turn or known title template can receive a reply."""
-    from tests.native.claude.capsule import complete_system_reminder, deferred_tools_reminder
+    from tests.native.claude.capsule import (
+        complete_system_reminder,
+        deferred_tools_reminder,
+        without_project_instructions,
+    )
 
     if body.get("model") != wire["model"]:
         raise ValueError("unexpected model")
@@ -133,6 +137,7 @@ def classify(body, wire):
         wire["title_template"].format(payload=value) for value in (PAYLOAD, ENVELOPE)
     }:
         return "title"
+    context = without_project_instructions(content[:-1], wire)
     if content[-1]["text"] != ENVELOPE or any(
         not any(
             block["text"].startswith(prefix)
@@ -146,7 +151,7 @@ def classify(body, wire):
             or block["text"].count("<tools-used-before-summary>") != 1
             or block["text"].count("</tools-used-before-summary>") != 1
         )
-        for block in content[:-1]
+        for block in context
     ):
         raise ValueError("channel payload or context differs")
     return "main"

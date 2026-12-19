@@ -46,6 +46,13 @@ def main():
             }
         )
     )
+    if request.get("release"):
+        import fcntl
+
+        # The owning test holds this independent gate until its concurrent
+        # launch observation is complete; no elapsed sleep establishes overlap.
+        with Path(request["release"]).open("rb") as release:
+            fcntl.flock(release, fcntl.LOCK_SH)
     time.sleep(request["duration"])
     if request.get("signal"):
         import signal

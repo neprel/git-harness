@@ -142,3 +142,14 @@ def test_onboarding_diagnostics_are_closed_predicates_not_consent_receipts(tmp_p
 def test_unknown_frame_has_no_inferred_menu_or_completed_controller_step():
     result = channel_controller.onboarding_observation("PRIVATE_UNKNOWN_FRAME", set())
     assert len(result) == 13 and not any(result.values())
+
+
+@pytest.mark.parametrize("header", ["Trust this folder?", "Accessing workspace:"])
+def test_both_native_trust_headers_are_closed_visibility_without_consent(header):
+    from tests.native.claude.failure_projection import frame_facts
+
+    text = header + "\nPRIVATE_WORKSPACE\n❯ No, exit\nYes, I trust this folder"
+    channels = channel_controller.onboarding_observation(text, set())
+    assert channels["onboard_trust_visible"] and not channels["controller_trust_step_done"]
+    assert frame_facts(text)["frame_trust_visible"]
+    assert "PRIVATE" not in json.dumps(channels) + json.dumps(frame_facts(text))

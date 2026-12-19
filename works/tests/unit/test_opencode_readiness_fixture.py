@@ -10,6 +10,224 @@ from tests.native.opencode.readiness import wait_initial
 pytestmark = pytest.mark.unit
 
 
+@pytest.fixture
+def cold_diagnostic(tmp_path):
+    import ast
+    import hashlib
+    import os
+    import re
+    import stat
+    from pathlib import Path
+    from urllib.parse import urlsplit
+
+    import psutil
+
+    source = Path(__file__).parents[1] / "native/opencode/cold_controller.py"
+    tree = ast.parse(source.read_text())
+    function = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "startup_diagnostic"
+    )
+    calls, processes, connections = [], [], []
+    client = tmp_path / "official-opencode"
+    client.touch()
+
+    def net_connections(**kwargs):
+        calls.append(kwargs)
+        return connections
+
+    def process(pid):
+        processes.append(pid)
+        return SimpleNamespace(create_time=lambda: 1.5, ppid=lambda: 12, exe=lambda: str(client))
+
+    observer = SimpleNamespace(
+        net_connections=net_connections,
+        Process=process,
+        Error=psutil.Error,
+        CONN_LISTEN=psutil.CONN_LISTEN,
+    )
+    scope = dict(
+        Path=Path,
+        hashlib=hashlib,
+        os=os,
+        re=re,
+        stat=stat,
+        urlsplit=urlsplit,
+        json=json,
+        psutil=observer,
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), scope)
+    config, state = tmp_path / "config/opencode", tmp_path / "state/opencode"
+    config.mkdir(parents=True)
+    state.mkdir(parents=True)
+    return SimpleNamespace(
+        observe=scope["startup_diagnostic"],
+        config=config / "service.json",
+        state=state / "service.json",
+        environment={"XDG_CONFIG_HOME": str(config.parent), "XDG_STATE_HOME": str(state.parent)},
+        client=client,
+        observer=observer,
+        calls=calls,
+        processes=processes,
+        connections=connections,
+        tree=tree,
+    )
+
+
+def test_cold_diagnostic_does_not_guess_a_default_port_or_query_without_owned_selection(
+    cold_diagnostic,
+):
+    case = cold_diagnostic
+    facts = case.observe(case.environment, case.client)
+    assert facts["status"] == "unknown_no_selected_port" and facts["port"] is None
+    assert all(row["status"] == "absent" for row in facts["owned_state"].values())
+    assert not case.calls and not case.processes
+
+
+def test_cold_diagnostic_reads_only_current_selected_listeners_and_exports_no_credentials(
+    cold_diagnostic,
+):
+    case = cold_diagnostic
+    case.config.write_text(
+        json.dumps(
+            {"port": 24680, "password": "PRIVATE_PASSWORD", "env": {"PRIVATE_ENV": "PRIVATE_VALUE"}}
+        )
+    )
+    case.state.write_text(
+        json.dumps({"pid": 81, "url": "http://127.0.0.1:22222", "password": "PRIVATE_PASSWORD"})
+    )
+    before = case.config.read_bytes(), case.state.read_bytes(), dict(case.environment)
+    for port, address, status, pid in [
+        (24680, "127.0.0.1", "LISTEN", 81),
+        (9999, "127.0.0.1", "LISTEN", 99),
+        (24680, "192.0.2.1", "LISTEN", 83),
+        (24680, "127.0.0.1", "ESTABLISHED", 82),
+    ]:
+        case.connections.append(
+            SimpleNamespace(laddr=SimpleNamespace(port=port, ip=address), status=status, pid=pid)
+        )
+    facts = case.observe(case.environment, case.client)
+    assert facts["port"] == 24680 and facts["port_source"] == "owned_config"
+    assert facts["listeners"] == [
+        {"pid": 81, "status": "observed", "birth": 1.5, "ppid": 12, "official_executable": True}
+    ]
+    assert case.processes == [81] and case.calls == [{"kind": "tcp"}]
+    assert "PRIVATE" not in json.dumps(facts)
+    assert (case.config.read_bytes(), case.state.read_bytes(), case.environment) == before
+    assert "available" not in facts and "ready" not in facts
+
+
+def test_cold_diagnostic_can_use_owned_registration_and_actual_error_port_without_polling(
+    cold_diagnostic,
+):
+    case = cold_diagnostic
+    case.state.write_text('{"url":"http://127.0.0.1:22222","pid":81}')
+    first = case.observe(case.environment, case.client)
+    last = case.observe(
+        case.environment,
+        case.client,
+        b"Managed service port 33333 on 127.0.0.1 is already in use by another process",
+    )
+    assert (first["port"], first["port_source"]) == (22222, "owned_registration")
+    assert (last["port"], last["port_source"]) == (33333, "native_error")
+    assert len(case.calls) == 2 and not case.processes
+    assert first["listeners"] == last["listeners"] == []
+    assert "free" not in json.dumps(last)
+
+
+def test_unrelated_startup_failure_does_not_requery_an_old_owned_port(cold_diagnostic):
+    case = cold_diagnostic
+    case.config.write_text('{"port":24680}')
+    facts = case.observe(case.environment, case.client, b"some other native startup error")
+    assert facts["port"] is None and not case.calls
+
+
+@pytest.mark.parametrize(
+    "value", ["broken JSON", "[]", '{"port":true}', '{"port":0}', '{"port":65536}']
+)
+def test_malformed_or_invalid_owned_state_cannot_select_a_diagnostic_port(cold_diagnostic, value):
+    case = cold_diagnostic
+    case.config.write_text(value)
+    facts = case.observe(case.environment, case.client)
+    assert facts["port"] is None and not case.calls
+
+
+def test_diagnostic_refuses_symlink_and_nonregular_owned_state(cold_diagnostic, tmp_path):
+    import os
+
+    case = cold_diagnostic
+    outside = tmp_path / "outside"
+    outside.write_text('{"port":24680,"password":"PRIVATE_VALUE"}')
+    case.config.symlink_to(outside)
+    facts = case.observe(case.environment, case.client)
+    assert facts["status"] == "unknown_observation" and not case.calls
+    case.config.unlink()
+    os.mkfifo(case.config)
+    facts = case.observe(case.environment, case.client)
+    assert facts["owned_state"]["config"]["status"] == "nonregular"
+    assert not case.calls and "PRIVATE" not in json.dumps(facts)
+
+
+def test_optional_observer_failure_preserves_original_startup_exception(cold_diagnostic):
+    import ast
+
+    case = cold_diagnostic
+    case.config.write_text('{"port":24680}')
+
+    def unavailable(**kwargs):
+        raise RuntimeError("PRIVATE_OS_DETAIL")
+
+    case.observer.net_connections = unavailable
+    native_error = RuntimeError("actual native startup failure")
+    setup = next(node for node in case.tree.body if isinstance(node, ast.Try))
+    controlled = ast.Try(
+        body=[ast.Raise(exc=ast.Name(id="native_error", ctx=ast.Load()), cause=None)],
+        handlers=setup.handlers,
+        orelse=[],
+        finalbody=[],
+    )
+    scope = dict(
+        native_error=native_error,
+        report={},
+        startup_diagnostic=case.observe,
+        base=case.environment,
+        client=case.client,
+        transcript=b"Managed service port 33333 on 127.0.0.1 is already in use",
+    )
+    exec(
+        compile(
+            ast.fix_missing_locations(ast.Module(body=[controlled], type_ignores=[])),
+            "<actual cold failure handler>",
+            "exec",
+        ),
+        scope,
+    )
+    report = scope["report"]
+    assert report["error"] == repr(native_error) and report["result"] == "failed"
+    assert report["startup_diagnostics"]["after_failure"]["status"] == "unknown_observation"
+    assert "PRIVATE" not in json.dumps(report["startup_diagnostics"])
+
+
+def test_only_two_informative_observation_sites_exist_outside_polling(cold_diagnostic):
+    import ast
+
+    tree = cold_diagnostic.tree
+    calls = [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "startup_diagnostic"
+    ]
+    assert len(calls) == 2
+    for loop in (node for node in ast.walk(tree) if isinstance(node, ast.While)):
+        assert not any(call in list(ast.walk(loop)) for call in calls)
+    assert not any(
+        isinstance(node, ast.Constant) and node.value == 49374 for node in ast.walk(tree)
+    )
+
+
 def test_actual_four_case_layout_keeps_independent_history_and_exact_file_selection(tmp_path):
     import ast
     from pathlib import Path
@@ -240,19 +458,9 @@ def test_actual_initial_prefix_waits_for_verified_available_busy_without_message
         )
 
     data = json.loads(case.target.path.read_text())
-    binding = Mock(
-        return_value=SimpleNamespace(
-            owner=SimpleNamespace(
-                key=SimpleNamespace(
-                    process=SimpleNamespace(pid=123),
-                    target=str(case.target.path),
-                    launch_directory=str(tmp_path),
-                    token="original",
-                )
-            ),
-            responder="original endpoint",
-        )
-    )
+    owner = SimpleNamespace(process=SimpleNamespace(pid=123))
+    captured = SimpleNamespace(owner=owner, launch_directory=tmp_path)
+    native_session = Mock(return_value=captured)
     namespace = dict(
         target=case.target,
         selected=case.target.path,
@@ -264,7 +472,9 @@ def test_actual_initial_prefix_waits_for_verified_available_busy_without_message
         a="controlled-session",
         data=data,
         read_registration=lambda target: data,
-        binding=binding,
+        native_session=native_session,
+        registered_owner=lambda *args: (owner, True),
+        reference=lambda native: ({"view": "/tmp/view", "url": "http://127.0.0.1"}, "backend"),
         wait_initial=wait_initial,
         cli=cli,
     )
@@ -286,10 +496,199 @@ def test_actual_initial_prefix_waits_for_verified_available_busy_without_message
         )
     exec(compile(prefix, str(source), "exec"), namespace)
     assert len(calls) == 2
-    binding.assert_called_once_with(case.target, data)
+    native_session.assert_called_once_with(case.target, data)
     if fixture == "family":
         assert json.loads((tmp_path / "progress.json").read_text()) == {
             "result": "incomplete",
             "case": "opencode-family",
             "phase": "timer",
         }
+
+
+@pytest.mark.parametrize("change", ["dead", "owner", "pid", "cwd"])
+def test_actual_launch_case_refuses_foreign_current_owner_before_readiness(case, tmp_path, change):
+    import ast
+    from pathlib import Path
+
+    source = Path(__file__).parents[1] / "native/opencode/cases_controller.py"
+    function = next(
+        n
+        for n in ast.parse(source.read_text()).body
+        if isinstance(n, ast.FunctionDef) and n.name == "launch_case"
+    )
+    start = next(
+        i
+        for i, n in enumerate(function.body)
+        if isinstance(n, ast.Assign) and ast.unparse(n.targets[0]) == "data"
+    )
+    end = next(
+        i
+        for i, n in enumerate(function.body)
+        if isinstance(n, ast.Expr)
+        and isinstance(n.value, ast.Call)
+        and ast.unparse(n.value.func) == "wait_initial"
+    )
+    owner = SimpleNamespace(process=SimpleNamespace(pid=124 if change == "pid" else 123))
+    captured = SimpleNamespace(
+        owner=owner, launch_directory=tmp_path / "foreign" if change == "cwd" else tmp_path
+    )
+    scope = dict(
+        target=case.target,
+        selected=case.target.path,
+        cwd=tmp_path,
+        native={"pid": 123},
+        record={},
+        read_registration=lambda target: json.loads(case.target.path.read_text()),
+        native_session=lambda *args: captured,
+        registered_owner=lambda *args: (object() if change == "owner" else owner, change != "dead"),
+    )
+    with pytest.raises(AssertionError):
+        exec(
+            compile(
+                ast.Module(body=function.body[start:end], type_ignores=[]), str(source), "exec"
+            ),
+            scope,
+        )
+
+
+@pytest.mark.parametrize("state", ["ended", "different-root", "same-root", "unknown"])
+def test_retirement_after_real_receipt_queries_current_root_without_retrying_queue(
+    tmp_path, monkeypatch, state
+):
+    import ast
+    import os
+    from pathlib import Path
+
+    source = Path(__file__).parents[1] / "native/opencode/send_controller.py"
+    function = next(
+        n
+        for n in ast.walk(ast.parse(source.read_text()))
+        if isinstance(n, ast.FunctionDef) and n.name == "wrapped_client"
+    )
+    route = tmp_path / "route"
+    monkeypatch.setenv("TASK013_ROUTE_HOME", str(route))
+    captured = SimpleNamespace(session_id="selected")
+    target = SimpleNamespace(path=tmp_path / "agent.json")
+    result = SimpleNamespace(status=SimpleNamespace(value="accepted"))
+    queues, roots, attempts, report = [], [], [], {}
+
+    def queue(*args):
+        queues.append(args)
+        return result
+
+    def pump():
+        if len(roots) >= 2:
+            raise RuntimeError("existing operation ended without verified retirement")
+
+    def current(native, timeout, *, target):
+        assert native is captured and queues and route.is_file()
+        roots.append(target)
+        return {
+            "state": "root" if state in {"same-root", "different-root"} else state,
+            "session_id": "other" if state == "different-root" else "selected",
+        }
+
+    scope = dict(
+        original=lambda native: (SimpleNamespace(queue=queue), "backend"),
+        current=current,
+        pump=pump,
+        attempts=attempts,
+        report=report,
+        target=target,
+        Path=Path,
+        os=os,
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), scope)
+    client, backend = scope["wrapped_client"](captured)
+    if state in {"same-root", "unknown"}:
+        with pytest.raises(RuntimeError, match="without verified retirement"):
+            client.queue("exact 世界\ntext")
+        assert not report
+    else:
+        assert client.queue("exact 世界\ntext") is result
+        assert report["actual_view_revoked_after_real_receipt"] is True
+    assert queues == [("exact 世界\ntext",)] and attempts == ["accepted"]
+    assert backend == "backend" and roots and all(p == target.path for p in roots)
+
+
+@pytest.mark.parametrize("changed", [False, True])
+def test_root_family_checks_actual_session_continuity_and_original_worker(case, changed):
+    import ast
+    from pathlib import Path
+
+    source = Path(__file__).parents[1] / "native/opencode/family_controller.py"
+    function = next(
+        n
+        for n in ast.walk(ast.parse(source.read_text()))
+        if isinstance(n, ast.FunctionDef) and n.name == "same_family"
+    )
+    captured = SimpleNamespace(owner="original", session_id="selected")
+    current = SimpleNamespace(owner="successor", session_id="selected") if changed else captured
+    calls = []
+    scope = dict(
+        first=(
+            case.target.path.read_bytes(),
+            (case.target.runtime_directory / "owners.json").read_bytes(),
+        ),
+        target=case.target,
+        captured=captured,
+        read_registration=lambda _: case.payload,
+        native_session=lambda *args: current,
+        worker_id="original-worker",
+        read_workers=lambda *args: [{"id": "original-worker", "status": "running"}],
+        a="selected",
+        caller={},
+        check=lambda *args: calls.append(args),
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), scope)
+    if changed:
+        with pytest.raises(AssertionError):
+            scope["same_family"]()
+        assert not calls
+    else:
+        scope["same_family"]()
+        assert calls == [(case.target, "selected", {})]
+
+
+@pytest.mark.parametrize(
+    "available,safe", [(False, False), (None, False), (True, False), (None, True)]
+)
+def test_cold_resumed_view_cannot_adopt_old_native_owner_as_available(available, safe):
+    import ast
+    from pathlib import Path
+
+    from git_harness.harnesses.base import Activity
+
+    source = Path(__file__).parents[1] / "native/opencode/cold_controller.py"
+    setup = next(n for n in ast.parse(source.read_text()).body if isinstance(n, ast.Try))
+    index = next(
+        i
+        for i, n in enumerate(setup.body)
+        if isinstance(n, ast.Assign) and ast.unparse(n.targets[0]) == "old_state"
+    )
+    checks = setup.body[index : index + 3]
+    result = SimpleNamespace(
+        available=available,
+        safe_queue=safe,
+        safe_terminal=False,
+        status=Activity.OFFLINE if available is False else Activity.UNKNOWN,
+    )
+    calls, report = [], {}
+    old, target = object(), SimpleNamespace(path=Path("/tmp/original.json"))
+    scope = dict(
+        old=old,
+        target=target,
+        report=report,
+        ProbeRequest=lambda *args, **kwargs: (args, kwargs),
+        HARNESSES={
+            "opencode": SimpleNamespace(probe=lambda request: calls.append(request) or result)
+        },
+    )
+    if available is True or safe:
+        with pytest.raises(AssertionError):
+            exec(compile(ast.Module(body=checks, type_ignores=[]), str(source), "exec"), scope)
+        assert not report
+    else:
+        exec(compile(ast.Module(body=checks, type_ignores=[]), str(source), "exec"), scope)
+        assert report["old_view_after_resume"]["available"] is available
+    assert len(calls) == 1 and calls[0][0][0] is old

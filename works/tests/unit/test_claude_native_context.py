@@ -33,6 +33,69 @@ def test_specific_complete_native_reminder_keeps_fixed_main_turn(request_case):
     assert module.classify(body, wire) == "main"
 
 
+@pytest.mark.parametrize("slot", range(9))
+def test_optional_project_envelope_preserves_every_required_context_position(request_case, slot):
+    module, wire, body = request_case
+    original = copy.deepcopy(body)
+    block = {
+        "type": "text",
+        "text": wire["project_instruction_context_prefix"]
+        + "\nContents of /generated/work/AGENTS.md:\ncontrolled instructions\n</system-reminder>",
+    }
+    body["messages"][-1]["content"].insert(slot, block)
+    before = copy.deepcopy(body)
+    assert module.classify(body, wire) == "main"
+    assert body == before
+    assert module.classify(original, wire) == "main"
+
+
+@pytest.mark.parametrize(
+    "change", ["unknown", "truncated", "nested", "duplicate", "required_order", "payload"]
+)
+def test_project_envelope_cannot_relax_required_context_or_exact_turn(request_case, change):
+    module, wire, body = request_case
+    content = body["messages"][-1]["content"]
+    block = {
+        "type": "text",
+        "text": wire["project_instruction_context_prefix"] + "\n</system-reminder>",
+    }
+    if change == "unknown":
+        block["text"] = "<system-reminder>\nUnknown native framing\n</system-reminder>"
+    elif change == "truncated":
+        block["text"] = block["text"].removesuffix("</system-reminder>")
+    elif change == "nested":
+        block["text"] += "<system-reminder>extra</system-reminder>"
+    elif change == "duplicate":
+        content.insert(0, copy.deepcopy(block))
+    elif change == "required_order":
+        content[0], content[1] = content[1], content[0]
+    else:
+        content[-1]["text"] += " another turn"
+    content.insert(0, block)
+    with pytest.raises(ValueError):
+        module.classify(body, wire)
+
+
+@pytest.mark.parametrize("current", [False, True])
+def test_imported_title_keeps_only_known_legacy_or_observed_native_format(current):
+    wire = json.loads((Path(capsule.__file__).parent / "import_wire.json").read_text())
+    payload = import_capsule.PAYLOAD.replace("\n", " ") if current else import_capsule.PAYLOAD
+    text = wire["title_template"].format(payload=payload)
+    if current:
+        text = capsule.TITLE_TOOLS_PREFIX + "\n" + text
+    body = {
+        "model": wire["model"],
+        "messages": [{"role": "user", "content": [{"type": "text", "text": text}]}],
+    }
+    classes = []
+    assert import_capsule.admit(body, wire, classes) == "title"
+    with pytest.raises(ValueError, match="duplicate"):
+        import_capsule.admit(body, wire, classes)
+    body["messages"][0]["content"][0]["text"] += " unknown suffix"
+    with pytest.raises(ValueError):
+        import_capsule.classify(body, wire)
+
+
 @pytest.mark.parametrize("change", ["unknown", "truncated", "nested", "wrong_slot", "payload"])
 def test_unknown_or_malformed_reminder_does_not_relax_request(request_case, change):
     module, wire, original = request_case

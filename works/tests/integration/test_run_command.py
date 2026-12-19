@@ -437,14 +437,28 @@ def test_empty_missing_saved_context_never_becomes_a_new_session(context):
 
 def test_launch_lease_blocks_concurrent_attempt_and_allows_child_init(context):
     target, a, _ = context
-    a.settings["duration"] = 0.3
-    with ThreadPoolExecutor(1) as executor:
-        running = executor.submit(invoke, target, "--harness", "alpha")
-        wait_for(a.capture)
-        assert target.path.exists()  # Init acquired its own target mutation lease.
-        assert not (target.runtime_directory / "launch.json").exists()
-        assert invoke(target, "--harness", "alpha", "--timeout", "10ms") == 6
-        assert running.result() == 0
+    import fcntl
+
+    release = a.root / "release-alpha"
+    release.parent.mkdir(parents=True, exist_ok=True)
+    with release.open("wb") as gate:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+        a.settings.update(duration=0, release=str(release))
+        with ThreadPoolExecutor(1) as executor:
+            running = executor.submit(invoke, target, "--harness", "alpha")
+            try:
+                wait_for(a.capture)
+                assert target.path.exists()  # Child init acquired its own target mutation lease.
+                assert not (target.runtime_directory / "launch.json").exists()
+                # Only the first child waits. A broken lease must fail with a
+                # second launch, rather than deadlock another child on this gate.
+                a.settings.pop("release")
+                assert not running.done()
+                assert invoke(target, "--harness", "alpha", "--timeout", "10ms") == 6
+                assert len(a.requests) == 1
+            finally:
+                fcntl.flock(gate, fcntl.LOCK_UN)
+            assert running.result() == 0
     assert len(a.requests) == 1
 
 

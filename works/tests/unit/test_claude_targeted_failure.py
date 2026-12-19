@@ -227,7 +227,12 @@ def intent():
         ("same-parent", []),
         ("not-alive", ["alive"]),
         ("not-descendant", ["alive", "ancestry"]),
-        ("invalid-schema", []),
+        ("invalid-child", []),
+        ("wrong-boot", []),
+        ("wrong-parent", []),
+        ("wrong-harness", []),
+        ("wrong-sid", []),
+        ("wrong-previous", []),
     ],
 )
 def test_existing_pending_guard_short_circuit_and_call_counts(
@@ -238,9 +243,19 @@ def test_existing_pending_guard_short_circuit_and_call_counts(
     calls = []
     if mode == "same-parent":
         data["child"] = copy.deepcopy(data["parent"])
-    if mode == "invalid-schema":
-        data["version"] = 2
-    monkeypatch.setattr(ordinary, "_read_json", lambda _path: data)
+    if mode == "invalid-child":
+        data["child"] = {"pid": 11}
+    if mode == "wrong-boot":
+        data["boot"] = "another-boot"
+    if mode == "wrong-parent":
+        data["parent"] = {"pid": 20, "created_at": 1.0}
+    if mode == "wrong-harness":
+        data["harness"] = "another-harness"
+    if mode == "wrong-sid":
+        data["session_id"] = "another-session"
+    if mode == "wrong-previous":
+        data["previous"] = {"another": "descriptor"}
+    monkeypatch.setattr(ordinary, "launch_record", lambda _target: data)
     monkeypatch.setattr(ordinary, "local_boot", lambda: "boot")
 
     def alive(_identity):
@@ -272,7 +287,7 @@ def test_pending_original_exception_identity_and_cause_preserved(monkeypatch, tm
     def read(_path):
         raise error
 
-    monkeypatch.setattr(ordinary, "_read_json", read)
+    monkeypatch.setattr(ordinary, "launch_record", read)
     with pytest.raises(kind) as caught:
         case.pending_launch()
     assert caught.value is error and error.__cause__.args == ("cause",)
@@ -332,7 +347,7 @@ def test_optional_observer_failure_preserves_pending_guard_and_no_extra_queries(
 
     case = pending_case(tmp_path)
     case.state = BrokenObservation()
-    monkeypatch.setattr(ordinary, "_read_json", lambda _path: intent())
+    monkeypatch.setattr(ordinary, "launch_record", lambda _target: intent())
     monkeypatch.setattr(ordinary, "local_boot", lambda: "boot")
     monkeypatch.setattr(ordinary, "process_alive", lambda _identity: True)
     monkeypatch.setattr(ordinary, "process_descends", lambda *args: True)

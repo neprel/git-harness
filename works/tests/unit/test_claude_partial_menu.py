@@ -35,7 +35,19 @@ def test_actual_startup_callers_wait_for_complete_fresh_frame_without_premature_
         session_id="fixture",
         launch_directory=None,
     )
-    case.keys = lambda *args: actions.append(args)
+    enabled = kind is controller.Scenario
+    selection, accepted = [2], [False]
+
+    def keys(*args):
+        actions.append(args)
+        if args[-1] == "Up":
+            assert enabled and selection[0] > 0
+            selection[0] -= 1
+        else:
+            assert args[-1] == "Enter" and selection[0] == (0 if enabled else 2)
+            accepted[0] = True
+
+    case.keys = keys
     case.startup_pending = lambda: False
     case.view = Mock(return_value=(native, SimpleNamespace(available=True, safe_terminal=True)))
 
@@ -44,10 +56,20 @@ def test_actual_startup_callers_wait_for_complete_fresh_frame_without_premature_
         if not completes and len(frames) == 3:
             raise RuntimeError("controlled observation ended")
         text = PARTIAL
-        if completes and len(frames) == 1:
-            assert not actions
-            text = COMPLETE
-        elif completes and len(frames) > 1:
+        if completes and len(frames) >= 1 and not accepted[0]:
+            if len(frames) == 1:
+                assert not actions
+            text = "\n".join(
+                (
+                    HEADER,
+                    *[
+                        ("❯ " if i == selection[0] else "") + option
+                        for i, option in enumerate(OPTIONS)
+                    ],
+                    FOOTER,
+                )
+            )
+        elif completes and accepted[0]:
             text = "? for shortcuts"
         frames.append(text)
         return {"text": text, "fields": ["1", "0", "", "2", "37", "120", "40", "2"]}
@@ -55,8 +77,17 @@ def test_actual_startup_callers_wait_for_complete_fresh_frame_without_premature_
     case.screen = screen
     if completes:
         result = case.onboard() if method == "onboard" else case.wait_empty(startup=True)
-        assert result is native and case.state["mcp_declined"] is True
-        assert actions == [("decline-optional-managed-mcp-server", "Enter")]
+        assert result is native
+        if enabled:
+            assert case.state["mcp_accepted"] is True and not case.state.get("mcp_declined", False)
+            assert actions == [
+                ("select-only-owned-inert-mcp", "Up"),
+                ("select-only-owned-inert-mcp", "Up"),
+                ("accept-only-owned-inert-mcp", "Enter"),
+            ]
+        else:
+            assert case.state["mcp_declined"] is True
+            assert actions == [("decline-optional-managed-mcp-server", "Enter")]
         assert len(frames) >= 3
     else:
         with pytest.raises(RuntimeError, match="controlled observation"):

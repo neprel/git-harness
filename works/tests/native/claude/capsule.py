@@ -67,6 +67,21 @@ def deferred_tools_reminder(block, fixture):
     return text.startswith(fixture["main_context_prefixes"][2]) and complete_system_reminder(text)
 
 
+def without_project_instructions(blocks, fixture):
+    """Allow one complete known native envelope without changing turn context."""
+    remaining = []
+    seen = False
+    for block in blocks:
+        text = block.get("text", "") if isinstance(block, dict) else ""
+        if isinstance(text, str) and text.startswith(fixture["project_instruction_context_prefix"]):
+            if seen or block.get("type") != "text" or not complete_system_reminder(text):
+                raise ValueError("unrecognized project instruction envelope")
+            seen = True
+        else:
+            remaining.append(block)
+    return remaining
+
+
 def classify(request, fixture):
     if request.get("model") != fixture["model"]:
         raise ValueError("unrecognized fixture model")
@@ -89,12 +104,13 @@ def classify(request, fixture):
     if len(content) == 1 and content[0].get("text") in titles:
         title_reply(request)
         return "title"
+    context = without_project_instructions(content[:-1], fixture)
     if (
-        len(content) == len(fixture["main_context_prefixes"]) + 1
-        and deferred_tools_reminder(content[2], fixture)
+        len(context) == len(fixture["main_context_prefixes"])
+        and deferred_tools_reminder(context[2], fixture)
         and all(
             block.get("text", "").startswith(prefix)
-            for block, prefix in zip(content[:-1], fixture["main_context_prefixes"], strict=True)
+            for block, prefix in zip(context, fixture["main_context_prefixes"], strict=True)
         )
         and content[-1].get("text") == PAYLOAD
     ):
@@ -303,7 +319,7 @@ def exercise(request, monkeypatch, output, root):
             project.joinpath("settings.json").write_text(
                 json.dumps(
                     {
-                        "disabledMcpjsonServers": ["git-harness"],
+                        "disabledMcpjsonServers": ["unrelated-server"],
                         "env": {"TASK012_USER_SETTING": "preserve"},
                         "hooks": {
                             "SessionStart": [
@@ -322,11 +338,13 @@ def exercise(request, monkeypatch, output, root):
                 )
             )
             configured = json.loads(project.joinpath("settings.json").read_text())
-            assert configured["disabledMcpjsonServers"] == ["git-harness"]
+            assert configured["disabledMcpjsonServers"] == ["unrelated-server"]
             assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
             assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
             report["configuration_preserved_user_entries"] = True
-            report["configuration_scope"] = "owned lifecycle hooks only; Channels tested separately"
+            report["configuration_scope"] = (
+                "ordinary Core auto-config with enabled inert MCP; Channels verified separately"
+            )
             try:
                 report["audited_root_invocations"] += 1
                 try:
@@ -363,6 +381,7 @@ def exercise(request, monkeypatch, output, root):
                 and not state["forced_cleanup"]
                 and state["known_remaining"] == []
             )
+            assert state["ordinary_idle_mcp"]["connected"] is True
             assert state["normal_core_exit"] == {"fresh": 0, "resume": 0}
             assert state["fresh_timer_stopped_by_normal_finalizer"] is True
             assert len(provider.requests) == 2 and sorted(classes) == ["main", "title"]

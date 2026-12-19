@@ -27,7 +27,7 @@ def test_owned_core_composition(request, monkeypatch, tmp_path):
 
 
 def test_ordinary_shared_daemon_gate(request, monkeypatch, tmp_path):
-    with tempfile.TemporaryDirectory(prefix="gh-codex-ordinary-", dir="/tmp") as directory:
+    with tempfile.TemporaryDirectory(prefix="gh-co-", dir="/tmp") as directory:
         report = exercise(
             request,
             monkeypatch,

@@ -299,11 +299,14 @@ def functional_state():
             "baseline_sync_exit": 0,
             "before_reply": before,
             "before_exit_unsynced": copy.deepcopy(before),
-            "after_automatic_end": after,
+            "after_automatic_end": copy.deepcopy(before),
+            "after_explicit_sync": after,
             "after_manual_noop": copy.deepcopy(after),
             "post_exit_sync_exit": 0,
+            "post_exit_noop_sync_exit": 0,
             "native_original_prefix_preserved": True,
             "automatic_cursors_match_native_prefix": True,
+            "checkpoint_cursors_match_native_prefix": True,
             "native_unchanged_by_manual_sync": True,
         },
     }
@@ -343,7 +346,7 @@ def test_functional_report_preserves_required_end_facts_without_fabricated_sende
     elif change == "replacement":
         state["descriptor_after_end"] = {"agent_id": "replacement"}
     elif change == "manual_history":
-        state["history"]["after_automatic_end"]["events"].pop()
+        state["history"]["after_explicit_sync"]["events"].pop()
     if change:
         with pytest.raises(AssertionError):
             channel_darwin.functional_lifecycle(state)
@@ -390,7 +393,12 @@ def test_controlled_end_status_is_truthful_only_after_all_functional_proofs(stat
         (("history", "before_reply", "events"), []),
         (("history", "before_exit_unsynced"), {}),
         (("history", "after_automatic_end", "events"), []),
-        (("history", "after_automatic_end", "sessions"), {"native": {"cursor": 1}}),
+        (("history", "after_automatic_end", "sessions"), {}),
+        (("history", "after_explicit_sync", "events"), []),
+        (("history", "after_explicit_sync", "sessions"), {"native": {"cursor": 1}}),
+        (("history", "after_explicit_sync", "source"), {}),
+        (("history", "post_exit_noop_sync_exit"), 1),
+        (("history", "checkpoint_cursors_match_native_prefix"), False),
         (
             ("history", "after_automatic_end", "source"),
             {"harness": "claude", "session_id": "foreign"},
@@ -421,11 +429,16 @@ def test_actual_unsynced_reply_and_channel_user_are_required_for_both_statuses(s
     state["original_timer_exit"]["exit"] = status
     history = state["history"]
     if change == "missing_assistant":
-        history["after_automatic_end"]["events"].pop()
+        history["after_explicit_sync"]["events"].pop()
     elif change == "wrong_assistant":
-        history["after_automatic_end"]["events"][-1]["content"]["text"] = "other"
+        history["after_explicit_sync"]["events"][-1]["content"]["text"] = "other"
     else:
-        for name in ("before_reply", "before_exit_unsynced", "after_automatic_end"):
+        for name in (
+            "before_reply",
+            "before_exit_unsynced",
+            "after_automatic_end",
+            "after_explicit_sync",
+        ):
             history[name]["events"][0]["content"]["text"] = "other"
     with pytest.raises(AssertionError):
         channel_darwin.functional_lifecycle(state)

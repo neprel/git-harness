@@ -78,7 +78,7 @@ class OriginalTimerExit:
 
 def functional_lifecycle(state):
     """Qualified functional facts; no inferred signal sender or syscall ordering."""
-    from tests.native.claude.channel_controller import validate_automatic
+    from tests.native.claude.channel_controller import validate_checkpoint, validate_end
 
     assert state["result"] == "observation-complete" and state["native_exit"] == 0
     assert state["forced_fixture_cleanup"] is False and state["forced_worker_cleanup"] is False
@@ -89,15 +89,18 @@ def functional_lifecycle(state):
     assert observed["before_fixture_cleanup"] is True
     assert observed["method"] == "known-PID Darwin NOTE_EXITSTATUS"
     assert state["timer_after_end"]["records"] == []
-    validate_automatic(state, state["history"]["after_automatic_end"])
+    validate_end(state, state["history"]["after_automatic_end"])
     assert state["history"]["post_exit_sync_exit"] == 0
+    validate_checkpoint(state, state["history"]["after_explicit_sync"])
+    assert state["history"]["post_exit_noop_sync_exit"] == 0
     for key in ("events", "source"):
         assert (
             state["history"]["after_manual_noop"][key]
-            == (state["history"]["after_automatic_end"][key])
+            == (state["history"]["after_explicit_sync"][key])
         )
     assert state["history"]["native_original_prefix_preserved"]
     assert state["history"]["automatic_cursors_match_native_prefix"]
+    assert state["history"]["checkpoint_cursors_match_native_prefix"]
     assert state["history"]["native_unchanged_by_manual_sync"]
     return {
         "mode": "darwin_functional_automatic_end",

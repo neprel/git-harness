@@ -33,22 +33,31 @@ def controller_report(path, returncode):
 
 
 def classify(request, fixture):
-    from tests.native.claude.capsule import deferred_tools_reminder
+    from tests.native.claude.capsule import (
+        TITLE_TOOLS_PREFIX,
+        deferred_tools_reminder,
+        without_project_instructions,
+    )
 
     if request.get("model") != fixture["model"]:
         raise ValueError("unrecognized fixture model")
     messages = request.get("messages")
     if not isinstance(messages, list):
         raise ValueError("unrecognized imported messages")
+    titles = (
+        fixture["title_template"].format(payload=PAYLOAD),
+        TITLE_TOOLS_PREFIX
+        + "\n"
+        + fixture["title_template"].format(payload=PAYLOAD.replace("\n", " ")),
+    )
     title = [
         {
             "role": "user",
-            "content": [
-                {"type": "text", "text": fixture["title_template"].format(payload=PAYLOAD)}
-            ],
+            "content": [{"type": "text", "text": titles[0]}],
         }
     ]
-    if messages == title:
+    current_title = [{"role": "user", "content": [{"type": "text", "text": titles[1]}]}]
+    if messages in (title, current_title):
         return "title"
     if (
         len(messages) != 3
@@ -61,14 +70,18 @@ def classify(request, fixture):
     ):
         raise ValueError("ordered imported context differs")
     content = messages[-1].get("content")
+    context = (
+        without_project_instructions(content[:-1], fixture) if isinstance(content, list) else []
+    )
     if (
         not isinstance(content, list)
-        or len(content) != len(fixture["main_context_prefixes"]) + 1
-        or not deferred_tools_reminder(content[2], fixture)
+        or not content
+        or len(context) != len(fixture["main_context_prefixes"])
+        or not deferred_tools_reminder(context[2], fixture)
         or any(not isinstance(block, dict) or block.get("type") != "text" for block in content)
         or not all(
             block.get("text", "").startswith(prefix)
-            for block, prefix in zip(content[:-1], fixture["main_context_prefixes"], strict=True)
+            for block, prefix in zip(context, fixture["main_context_prefixes"], strict=True)
         )
         or content[-1].get("text") != PAYLOAD
     ):

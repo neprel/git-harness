@@ -1,6 +1,7 @@
 """Current Channels test support: Python-only protocol/renderer/oracle checks."""
 
 import copy
+import hashlib
 import http.client
 import json
 import os
@@ -252,6 +253,47 @@ def test_native_controlled_tool_context_keeps_exact_channel_envelope():
         {"type": "text", "text": fixture.ENVELOPE},
     ]
     assert fixture.classify(body, WIRE) == "main"
+
+
+@pytest.mark.parametrize("slot", [0, 1])
+def test_optional_project_context_keeps_native_channel_payload_and_tool_context(slot):
+    body = request()
+    content = body["messages"][0]["content"]
+    content.insert(
+        0, {"type": "text", "text": WIRE["channel_tool_context_prefix"] + "\n</system-reminder>"}
+    )
+    content.insert(
+        slot,
+        {
+            "type": "text",
+            "text": WIRE["project_instruction_context_prefix"]
+            + "\ncontrolled project instructions\n</system-reminder>",
+        },
+    )
+    assert fixture.classify(body, WIRE) == "main"
+
+
+@pytest.mark.parametrize("change", ["unknown", "truncated", "nested", "duplicate", "payload"])
+def test_project_context_never_admits_unknown_channel_context_or_changed_payload(change):
+    body = request()
+    content = body["messages"][0]["content"]
+    block = {
+        "type": "text",
+        "text": WIRE["project_instruction_context_prefix"] + "\n</system-reminder>",
+    }
+    if change == "unknown":
+        block["text"] = "<system-reminder>\nUnknown project framing\n</system-reminder>"
+    elif change == "truncated":
+        block["text"] = block["text"].removesuffix("</system-reminder>")
+    elif change == "nested":
+        block["text"] += "<system-reminder>extra</system-reminder>"
+    elif change == "duplicate":
+        content.insert(0, copy.deepcopy(block))
+    else:
+        content[-1]["text"] += " changed"
+    content.insert(0, block)
+    with pytest.raises(ValueError):
+        fixture.classify(body, WIRE)
 
 
 @pytest.mark.parametrize("change", ["unknown_tool", "truncated", "nested"])
@@ -880,6 +922,125 @@ def test_exact_current_development_dialog_selects_one_once_and_requires_transiti
     assert (tmp_path / "screen-normal-local-development-consent-once.txt").exists()
 
 
+@pytest.mark.parametrize("current", [False, True])
+@pytest.mark.parametrize("selected_yes", [False, True])
+def test_channel_trust_requires_selected_yes_and_one_enter_before_development_consent(
+    tmp_path, monkeypatch, current, selected_yes
+):
+    case = controller.Scenario(tmp_path, "never-executed")
+    header = "Trust this folder?" if current else "Accessing workspace:"
+    yes = f"{header}\n{case.target.launch_directory}\n❯ Yes, I trust this folder"
+    no = f"{header}\n{case.target.launch_directory}\n❯ No, exit\nYes, I trust this folder"
+    frame = [yes if selected_yes else no]
+    writes = []
+    development = (
+        "WARNING: Loading development channels\n1. I am using this for local development\n2. Exit"
+    )
+
+    def write(raw):
+        writes.append(raw)
+        if raw == (b"\x1b[B" if current else b"\x1b[A"):
+            assert frame[0] == no
+            frame[0] = yes
+        elif raw == b"\r":
+            assert frame[0] == yes
+            frame[0] = development
+        elif raw == b"1":
+            assert frame[0] == development
+            frame[0] = "? for shortcuts"
+        else:
+            pytest.fail("unexpected consent key")
+
+    case.view = SimpleNamespace(
+        status=None, output=bytearray(), pump=lambda: None, screen=lambda: frame[0], write=write
+    )
+    native = object()
+    monkeypatch.setattr(case, "selected", lambda: native)
+    monkeypatch.setattr(controller.time, "sleep", lambda _: None)
+    assert case.onboard() is native
+    assert writes == ([] if selected_yes else [b"\x1b[B" if current else b"\x1b[A"]) + [b"\r", b"1"]
+
+
+@pytest.mark.parametrize("header", ["Trust this folder?", "Accessing workspace:"])
+def test_channel_trust_refuses_another_directory_before_any_key(tmp_path, header):
+    case = controller.Scenario(tmp_path, "never-executed")
+    writes = []
+    case.view = SimpleNamespace(
+        status=None,
+        pump=lambda: None,
+        screen=lambda: f"{header}\n/another/work\n❯ No, exit\nYes, I trust this folder",
+        write=lambda raw: writes.append(raw),
+    )
+    with pytest.raises(AssertionError):
+        case.onboard()
+    assert not writes
+
+
+def test_development_consent_transitions_to_current_trust_without_an_extra_key(
+    tmp_path, monkeypatch
+):
+    case = controller.Scenario(tmp_path, "never-executed")
+    trust = f"Trust this folder?\n{case.target.launch_directory}"
+    no, yes = (
+        trust + "\n❯ No, exit\nYes, I trust this folder",
+        trust + "\n❯ Yes, I trust this folder",
+    )
+    frame = [
+        "WARNING: Loading development channels\n1. I am using this for local development\n2. Exit"
+    ]
+    writes = []
+
+    def write(raw):
+        writes.append(raw)
+        if raw == b"1":
+            frame[0] = no
+        elif raw == b"\x1b[B":
+            assert frame[0] == no
+            frame[0] = yes
+        else:
+            assert raw == b"\r" and frame[0] == yes
+            frame[0] = "? for shortcuts"
+
+    case.view = SimpleNamespace(
+        status=None, output=bytearray(), pump=lambda: None, screen=lambda: frame[0], write=write
+    )
+    native = object()
+    monkeypatch.setattr(case, "selected", lambda: native)
+    monkeypatch.setattr(controller.time, "sleep", lambda _: None)
+    assert case.onboard() is native
+    assert writes == [b"1", b"\x1b[B", b"\r"]
+
+
+def test_historical_current_trust_text_cannot_authorize_any_consent_key(tmp_path):
+    case = controller.Scenario(tmp_path, "never-executed")
+    writes = []
+    case.view = SimpleNamespace(
+        status=None,
+        output=bytearray(b"Trust this folder?\nYes, I trust this folder"),
+        pump=lambda: None,
+        screen=Mock(side_effect=["unrelated current frame", RuntimeError("observation ended")]),
+        write=lambda raw: writes.append(raw),
+    )
+    with pytest.raises(RuntimeError, match="observation ended"):
+        case.onboard()
+    assert not writes
+
+
+@pytest.mark.parametrize("text", ["Trust this folder?\n❯ No, exit", "Yes, I trust this folder"])
+def test_channel_trust_refuses_missing_header_or_affirmative_without_retry(tmp_path, text):
+    case = controller.Scenario(tmp_path, "never-executed")
+    writes = []
+    case.view = SimpleNamespace(
+        status=None,
+        pump=lambda: None,
+        screen=Mock(side_effect=[text, RuntimeError("observation ended")]),
+        write=lambda raw: writes.append(raw),
+    )
+    with pytest.raises(RuntimeError, match="observation ended"):
+        case.onboard()
+    assert not writes
+
+
 @pytest.mark.parametrize("indexed", [False, True])
 def test_unknown_or_untransitioned_dialog_never_gets_a_key_retry(tmp_path, monkeypatch, indexed):
     frame = (
@@ -1010,6 +1171,8 @@ def test_current_plain_pty_is_separate_from_cat_only_renderer(monkeypatch, tmp_p
     assert ("native-input", 55, b"\x1b[7;5R") in calls
     view.write(b"1")
     assert calls[-1] == ("native-input", 55, b"1")
+    view.write(b"\x1b[B")
+    assert calls[-1] == ("native-input", 55, b"\x1b[B")
     before = calls.copy()
     with pytest.raises(ValueError, match="unexpected fixture terminal input"):
         view.write(b"unapproved payload")
@@ -1190,6 +1353,7 @@ def automatic_fixture():
             "baseline_sync_exit": 0,
             "before_reply": before,
             "before_exit_unsynced": copy.deepcopy(before),
+            "after_automatic_end": copy.deepcopy(before),
         },
         "timer_alive_before_exit": True,
         "timer_after_end": {"same_process_alive": False, "records": []},
@@ -1199,12 +1363,104 @@ def automatic_fixture():
     return report, after
 
 
-def test_automatic_oracle_requires_actual_unsynced_assistant():
+def test_explicit_checkpoint_requires_actual_unsynced_assistant():
     report, after = automatic_fixture()
-    controller.validate_automatic(report, after)
+    controller.validate_checkpoint(report, after)
     after["events"].pop()
     with pytest.raises(AssertionError, match="unsynced assistant"):
-        controller.validate_automatic(report, after)
+        controller.validate_checkpoint(report, after)
+
+
+@pytest.mark.parametrize("completed_checkpoint", [False, True])
+def test_end_stops_original_worker_without_requiring_bulk_history(completed_checkpoint):
+    report, after = automatic_fixture()
+    snapshot = after if completed_checkpoint else report["history"]["before_reply"]
+    controller.validate_end(report, snapshot)
+
+
+@pytest.mark.parametrize("failure", [None, "sync", "missing_reply", "noop_duplicate"])
+def test_actual_direct_exit_history_uses_explicit_checkpoint_then_noop(
+    tmp_path, monkeypatch, failure
+):
+    report, checkpoint = automatic_fixture()
+    raw = b"held-user\nfixed-assistant\n"
+    native = tmp_path / "native.jsonl"
+    native.write_bytes(raw)
+    before = report["history"]["before_reply"]
+    before["sessions"] = {
+        "native": {
+            "cursor": {
+                "session_id": fixture.SID,
+                "byte_offset": 10,
+                "prefix_sha256": hashlib.sha256(raw[:10]).hexdigest(),
+            }
+        }
+    }
+    report["history"]["before_exit_unsynced"] = copy.deepcopy(before)
+    report["history"]["baseline_native"] = {
+        "bytes": 10,
+        "sha256": hashlib.sha256(raw[:10]).hexdigest(),
+    }
+    checkpoint["sessions"] = {
+        "native": {
+            "cursor": {
+                "session_id": fixture.SID,
+                "byte_offset": len(raw),
+                "prefix_sha256": hashlib.sha256(raw).hexdigest(),
+            }
+        }
+    }
+    if failure == "missing_reply":
+        checkpoint["events"].pop()
+    repeated = copy.deepcopy(checkpoint)
+    if failure == "noop_duplicate":
+        repeated["events"].append(copy.deepcopy(repeated["events"][-1]))
+    snapshots = {
+        "after_automatic_end": copy.deepcopy(before),
+        "after_explicit_sync": checkpoint,
+        "after_manual_noop": repeated,
+    }
+    calls = []
+
+    def canonical(label):
+        calls.append(label)
+        report["history"][label] = copy.deepcopy(snapshots[label])
+        return report["history"][label]
+
+    def sync(*args, **kwargs):
+        calls.append("sync")
+        assert args == ("sync", "--json")
+        return SimpleNamespace(returncode=6 if failure == "sync" else 0)
+
+    case = SimpleNamespace(
+        report=report,
+        target=object(),
+        canonical=canonical,
+        core=sync,
+        save=lambda: None,
+        transcript=lambda _: {"path": str(native), "sha256": hashlib.sha256(raw).hexdigest()},
+    )
+    monkeypatch.setattr(controller, "process_alive", lambda *args: False)
+    monkeypatch.setattr(controller, "read_workers", lambda *args: [])
+    monkeypatch.setattr(
+        controller, "read_registration", lambda *args: report["original_descriptor"]
+    )
+    report["timer"] = {"pid": 20, "created_at": 1}
+    if failure:
+        with pytest.raises(AssertionError):
+            controller.Scenario.history(case, object())
+    else:
+        controller.Scenario.history(case, object())
+        assert calls == [
+            "after_automatic_end",
+            "sync",
+            "after_explicit_sync",
+            "sync",
+            "after_manual_noop",
+        ]
+        assert report["history"]["native_unchanged_by_manual_sync"]
+    assert calls[0] == "after_automatic_end"
+    assert native.read_bytes() == raw
 
 
 @pytest.mark.parametrize("role", ["user", "system", "tool"])
@@ -1212,7 +1468,7 @@ def test_rendered_reply_cannot_replace_actual_assistant_history(role):
     report, after = automatic_fixture()
     after["events"][-1]["role"] = role
     with pytest.raises(AssertionError, match="unsynced assistant"):
-        controller.validate_automatic(report, after)
+        controller.validate_checkpoint(report, after)
 
 
 @pytest.mark.parametrize(
@@ -1228,7 +1484,7 @@ def test_rendered_reply_cannot_replace_actual_assistant_history(role):
         "replacement",
     ],
 )
-def test_automatic_oracle_rejects_masked_finalizer_or_replacement(change):
+def test_explicit_checkpoint_rejects_history_loss_or_replacement(change):
     report, after = automatic_fixture()
     if change == "presynced":
         report["history"]["before_reply"] = copy.deepcopy(after)
@@ -1248,7 +1504,7 @@ def test_automatic_oracle_rejects_masked_finalizer_or_replacement(change):
     else:
         report["descriptor_after_end"]["agent_id"] = "newer"
     with pytest.raises(AssertionError):
-        controller.validate_automatic(report, after)
+        controller.validate_checkpoint(report, after)
 
 
 def test_complete_graph_retains_nonconversation_parent_and_redacts_other_text():

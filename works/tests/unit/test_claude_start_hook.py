@@ -46,7 +46,16 @@ def native(workspace, processes, monkeypatch, fake_harness):
     )
     old.terminate()
     old.wait(timeout=2)
-    child = processes.spawn([sys.executable, "-c", "import threading; threading.Event().wait()"])
+    child = processes.spawn(
+        [
+            sys.executable,
+            "-c",
+            "import sys, threading; print('ready', flush=True); threading.Event().wait()",
+        ]
+    )
+    # Publish only after the intended child program has actually entered its
+    # waiting state, rather than during process entry/startup observations.
+    assert child.stdout.readline() == b"ready\n"
     process = psutil.Process(child.pid)
     home = storage.native_home(workspace.environment)
     directory = home / "sessions"

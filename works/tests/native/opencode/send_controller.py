@@ -18,7 +18,6 @@ import termios
 import threading
 import time
 import urllib.request
-import uuid
 from pathlib import Path
 
 # Same public partial report as the parent fixture; never a test result.
@@ -134,15 +133,15 @@ def exercise(url, sid, target, environment):
     from git_harness.cli import main
     from git_harness.harnesses.opencode import send as operation
     from git_harness.harnesses.opencode.api import Client, Endpoint
-    from git_harness.harnesses.opencode.witness import verify
+    from git_harness.harnesses.opencode.witness import current
     from git_harness.history import EventKind, Role
     from git_harness.processes import read_workers
-    from git_harness.runtime import ActivationState, EnrollmentRequest, binding
-    from git_harness.session import read_registration
+    from git_harness.session import native_session, read_registration, registered_owner
 
     data = read_registration(target)
     readiness = target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes()
-    binding(target, data)
+    captured = native_session(target, data)
+    assert registered_owner(target, data) == (captured.owner, True)
     caller = {**environment, "OPENCODE_PASSWORD": "unrelated-caller-password"}
     sender = Path.cwd() / "sender/state/record"
     sender.parent.mkdir(parents=True)
@@ -230,8 +229,10 @@ def exercise(url, sid, target, environment):
                 )
                 while True:
                     pump()
-                    state = verify(EnrollmentRequest(captured, uuid.uuid4().hex, 0.25)).state
-                    if state == ActivationState.REVOKED:
+                    state = current(captured, 0.25, target=target.path)
+                    if state["state"] == "ended" or (
+                        state["state"] == "root" and state["session_id"] != captured.session_id
+                    ):
                         report["actual_view_revoked_after_real_receipt"] = True
                         return result
                 raise AssertionError("actual view did not retire")

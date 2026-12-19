@@ -33,6 +33,35 @@ from tests.support.native_isolation import (  # noqa: E402
 )
 from tests.support.workspace import Processes, Workspace  # noqa: E402
 
+
+def retain_private_evidence(directory, destination):
+    """Archive evidence bytes and links; ephemeral endpoints have no archive bytes."""
+    omitted = 0
+
+    def endpoints(parent, names):
+        nonlocal omitted
+        skipped = []
+        for name in names:
+            mode = Path(parent, name).lstat().st_mode
+            if not (stat.S_ISREG(mode) or stat.S_ISDIR(mode) or stat.S_ISLNK(mode)):
+                skipped.append(name)
+        omitted += len(skipped)
+        return skipped
+
+    try:
+        shutil.copytree(directory, destination, symlinks=True, ignore=endpoints)
+    except OSError as error:
+        # The functional JSON/JUnit already records the primary failure. Keep
+        # partial evidence and make retention failure visible without replacing it.
+        print(f"native evidence retention incomplete: {type(error).__name__}", file=sys.stderr)
+    else:
+        if omitted:
+            print(
+                f"native evidence retention: omitted {omitted} non-regular endpoints",
+                file=sys.stderr,
+            )
+
+
 CLIENT_REPORT_FIELDS = (
     "version",
     "sha256",
@@ -469,7 +498,7 @@ def main(argv=None):
                 )
             import pytest
 
-            from tests.support.acceptance import acceptance_nodes, integration_nodes
+            from tests.support.acceptance import CLIENTS, acceptance_nodes, integration_nodes
 
             nodes = (
                 acceptance_nodes(args.client)
@@ -605,13 +634,11 @@ def main(argv=None):
                     }
                     args.report.parent.mkdir(parents=True, exist_ok=True)
                     args.report.write_text(json.dumps(report, indent=2) + "\n")
-                    if result != 0 and args.client == "codex" and args.suite == "acceptance":
+                    if result != 0 and args.client in CLIENTS and args.suite == "acceptance":
                         # Retain existing private controller/PTY/provider evidence
                         # before TemporaryDirectory removes the original cases.
                         # CI uploads only top-level JSON, not this private tree.
-                        shutil.copytree(
-                            directory, args.report.with_suffix(".private"), symlinks=True
-                        )
+                        retain_private_evidence(directory, args.report.with_suffix(".private"))
                     if (
                         sys.platform == "darwin"
                         and args.client == "claude"

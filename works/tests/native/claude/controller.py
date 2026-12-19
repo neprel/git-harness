@@ -28,11 +28,10 @@ from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ProbeRequest
 from git_harness.harnesses.claude.storage import _regular_file, native_home
 from git_harness.history import HistoryStore
+from git_harness.local_state import launch_record
 from git_harness.processes import ProcessIdentity, read_workers
 from git_harness.session import (
     Target,
-    _digest,
-    _read_json,
     local_boot,
     native_session,
     process_alive,
@@ -246,6 +245,48 @@ def decline_managed_mcp(text, state, keys):
         state["mcp_declined"] = True
 
 
+def managed_mcp_consent(text, case):
+    """Ordinary mode enables this owned inert server; imported keeps its scope."""
+    if getattr(case, "case", None) != "ordinary":
+        return decline_managed_mcp(text, case.state, case.keys)
+
+    def selection(frame):
+        try:
+            return managed_mcp_selection(frame, case.state)
+        except RuntimeError as error:
+            if error.args == ("unexpected MCP consent options",) and _incomplete_managed_mcp(frame):
+                return None
+            raise
+
+    selected = selection(text)
+    if selected is None or case.state.get("mcp_accepted", False):
+        return False
+    while selected > 0:
+        expected = selected - 1
+        case.keys("select-only-owned-inert-mcp", "Up")
+        case.wait_screen(lambda row, expected=expected: selection(row["text"]) == expected)
+        selected = expected
+    case.keys("accept-only-owned-inert-mcp", "Enter")
+    case.state["mcp_accepted"] = True
+    return True
+
+
+def idle_mcp_dialog(text):
+    """Inspect the current native status dialog, never byte-history or a PID."""
+    if not re.search(r"\bMCP servers\b", text, re.IGNORECASE):
+        return False
+    rows = [line for line in text.splitlines() if re.search(r"\bgit-harness\b", line)]
+    if len(rows) != 1:
+        return False
+    row = rows[0]
+    if re.search(r"\b(?:failed|error|disconnected)\b|\bnot\s+connected\b", row, re.IGNORECASE):
+        raise RuntimeError("configured idle MCP server is not connected")
+    return bool(
+        re.search(r"\bconnected\b", row, re.IGNORECASE)
+        and re.search(r"\bEsc(?:ape)? to (?:close|cancel)\b", text, re.IGNORECASE)
+    )
+
+
 def composer_facts(row):
     """Only geometry and literal structural predicates, never screen text."""
     from git_harness.harnesses.claude.composer import _FOOTERS
@@ -371,7 +412,6 @@ class Scenario:
         paths = [
             ("registration", self.target.path),
             ("owners", self.target.runtime_directory / "owners.json"),
-            ("launch", self.target.runtime_directory / "launch.json"),
         ]
         paths += [
             ("native-pid-" + str(pid), self.home / "sessions" / (str(pid) + ".json"))
@@ -735,9 +775,8 @@ class Scenario:
                 owned_pending_error_group=None,
                 owned_pending_missing_cause=None,
             )
-            try:
-                intent = _read_json(self.target.runtime_directory / "launch.json")
-            except FileNotFoundError:
+            intent = launch_record(self.target)
+            if intent is None:
                 observe(self.state, owned_pending_missing_cause=True)
                 if self.target.path.is_file():
                     return False  # Publication raced the read; require an actual public view.
@@ -746,15 +785,11 @@ class Scenario:
             assert self.pane in self.known
             expected = {"pid": self.pane, "created_at": self.known[self.pane]}
             if (
-                set(intent)
-                != {"version", "boot", "parent", "child", "previous", "harness", "session_id"}
-                or type(intent.get("version")) is not int
-                or intent["version"] != 1
-                or intent.get("boot") != local_boot()
+                intent.get("boot") != local_boot()
                 or intent.get("parent") != expected
                 or intent.get("harness") != "claude"
                 or intent.get("session_id") != self.expected_launch_sid()
-                or intent.get("previous") != (_digest(self.previous) if self.previous else None)
+                or intent.get("previous") != self.previous
             ):
                 raise RuntimeError("Core launch proof differs from this fixture launch")
             child = intent.get("child")
@@ -868,7 +903,7 @@ class Scenario:
             if row["fields"][1] == "1":
                 raise RuntimeError("actual Core/helper exited before verified input")
             if startup and "NewMCPserverfoundinthisproject:" in "".join(row["text"].split()):
-                decline_managed_mcp(row["text"], self.state, self.keys)
+                managed_mcp_consent(row["text"], self)
                 time.sleep(0.15)
                 continue
             if startup and self.startup_pending():
@@ -893,14 +928,17 @@ class Scenario:
     def onboard(self):
         done = set()
         self.state["mcp_declined"] = False
+        self.state["mcp_accepted"] = False
         while True:
             row = self.screen()
             compact = "".join(row["text"].split())
+            current_trust = "Trustthisfolder?" in compact
+            trust_visible = current_trust or "Accessingworkspace:" in compact
             self.state["failure_observation"] = {
                 "theme_visible": "Choosethetextstyle" in compact,
                 "key_confirmation_visible": "DoyouwanttousethisAPIkey?" in compact,
                 "security_visible": "Securitynotes:" in compact,
-                "trust_visible": "Accessingworkspace:" in compact,
+                "trust_visible": trust_visible,
                 "shortcuts_visible": "?forshortcuts" in compact,
                 "theme_action_sent": "theme" in done,
                 "key_action_sent": "key" in done,
@@ -924,14 +962,10 @@ class Scenario:
             elif "Securitynotes:" in compact and "security" not in done:
                 self.keys("normal-security-notes", "Enter")
                 done.add("security")
-            elif (
-                "Accessingworkspace:" in compact
-                and "Yes,Itrustthisfolder" in compact
-                and "trust" not in done
-            ):
+            elif trust_visible and "Yes,Itrustthisfolder" in compact and "trust" not in done:
                 assert str(self.target.launch_directory) in compact
                 if "❯No" in compact or "❯2.No" in compact:
-                    self.keys("select-generated-workspace-trust", "Up")
+                    self.keys("select-generated-workspace-trust", "Down" if current_trust else "Up")
                     self.wait_screen(
                         lambda row: any(
                             selected in "".join(row["text"].split())
@@ -941,7 +975,7 @@ class Scenario:
                 self.keys("confirm-generated-workspace-trust", "Enter")
                 done.add("trust")
             elif "NewMCPserverfoundinthisproject:" in compact:
-                decline_managed_mcp(row["text"], self.state, self.keys)
+                managed_mcp_consent(row["text"], self)
             elif "?forshortcuts" in compact or "trust" in done:
                 # After normal generated-workspace consent, readiness is the
                 # existing exact-owner/actual-empty-input probe, not footer text.
@@ -1069,6 +1103,32 @@ class Scenario:
         self.wait_screen(lambda row: ("❯\u00a0" + text) in row["text"])
         self.keys("submit-native-command", "Enter")
 
+    def verify_idle_mcp(self, native):
+        settings = json.loads((self.target.launch_directory / ".claude/settings.json").read_text())
+        disabled = settings.get("disabledMcpjsonServers", [])
+        assert isinstance(disabled, list) and "git-harness" not in disabled
+        configured = json.loads((self.target.launch_directory / ".mcp.json").read_text())
+        entry = configured["mcpServers"]["git-harness"]
+        assert Path(entry["command"]).is_absolute()
+        assert Path(entry["command"]).resolve() == Path(sys.executable).resolve()
+        assert entry["args"] == ["-I", "-B", "-m", "git_harness.harnesses.claude.channel_server"]
+        assert native.owner.runtime_id.startswith("claude-owned-v1:")
+        original = read_registration(self.target)
+        owner, alive = registered_owner(self.target, original)
+        assert owner == native.owner and alive is True
+        self.native_command("/mcp")
+        row = self.wait_screen(lambda row: idle_mcp_dialog(row["text"]))
+        self.state["ordinary_idle_mcp"] = {
+            "installed_declaration": True,
+            "connected": True,
+            "status_frame_sha256": hashlib.sha256(row["text"].encode()).hexdigest(),
+            "channels_opt_in": False,
+        }
+        self.keys("close-observed-idle-mcp-status", "Escape")
+        current = self.wait_empty()
+        assert read_registration(self.target) == original
+        assert current.owner == native.owner and current.session_id == native.session_id
+
     def exit(self):
         self.native_command("/exit")
         while True:
@@ -1111,6 +1171,7 @@ class Scenario:
         first = self.launch("fresh")
         self.state["first_sid"] = first.session_id
         self.state["first_label"] = first.owner.agent_id
+        self.verify_idle_mcp(first)
         self.cli("check", "--json")
         timer = self.start_timer(first)
         self.keys("type-unsent-marker", "-l", UNSENT)
@@ -1145,7 +1206,7 @@ class Scenario:
         after = HistoryStore(self.target).snapshot()
         assert after.events[: len(prefix.events)] == prefix.events
         prefix = after
-        assert not (self.target.runtime_directory / "launch.json").exists()
+        assert launch_record(self.target) is None
         # Resume must use captured native home, not this deliberately wrong ambient home.
         os.environ["CLAUDE_CONFIG_DIR"] = str(self.output / "unused-resume-home")
         resumed = self.launch("resume", resume=True)

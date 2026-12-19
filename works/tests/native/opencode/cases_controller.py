@@ -113,9 +113,9 @@ def launch_case(label, cwd, argument, selected, names):
 
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.harnesses.opencode.launch import REGISTRATION
+    from git_harness.harnesses.opencode.witness import reference
     from git_harness.history import EventKind, HistoryStore, Role
-    from git_harness.runtime import binding
-    from git_harness.session import Target, read_registration
+    from git_harness.session import Target, native_session, read_registration, registered_owner
 
     cwd.mkdir(parents=True, exist_ok=True)
     env = {**base, **names, "TASK013_LAUNCH_CASE": label, REGISTRATION: "/inherited/wrong.json"}
@@ -182,14 +182,13 @@ def launch_case(label, cwd, argument, selected, names):
     progress("readiness")
     data = read_registration(target)
     original = target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes()
-    enrolled = binding(target, data)
+    captured = native_session(target, data)
+    owner, alive = registered_owner(target, data)
     sid = data["opencode"]["session_id"]
     record["session_id"] = sid
     record["agent_id"] = data["agent_id"]
-    assert enrolled.owner.key.process.pid == native["pid"]
-    assert enrolled.owner.key.target == str(
-        selected
-    ) and enrolled.owner.key.launch_directory == str(cwd)
+    assert alive is True and captured.owner == owner and owner.process.pid == native["pid"]
+    assert target.path == selected and captured.launch_directory == cwd
     wait_initial(
         target,
         data,
@@ -198,10 +197,10 @@ def launch_case(label, cwd, argument, selected, names):
         lambda: cli(["check", "--target", str(selected), "--json"], env, cwd),
     )
     connection = json.loads((Path(env["XDG_STATE_HOME"]) / "opencode/service.json").read_text())
-    reference = json.loads(enrolled.responder.identity)
+    endpoint, backend = reference(captured)
     assert (
-        connection["pid"] == reference["backend"]["pid"]
-        and connection["url"] == reference["url"]
+        connection["pid"] == backend.pid
+        and connection["url"] == endpoint["url"]
         and isinstance(connection["version"], str)
         and connection["version"]
     )

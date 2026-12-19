@@ -118,19 +118,21 @@ def check(target, sid, environment):
 
 def exercise(url, ids, target, environment):
     from git_harness.harnesses.opencode.api import Client, Endpoint
+    from git_harness.harnesses.opencode.witness import reference
     from git_harness.history import EventKind, Role
     from git_harness.processes import read_workers
-    from git_harness.runtime import binding
-    from git_harness.session import read_registration
+    from git_harness.session import native_session, read_registration, registered_owner
 
     a, b, c, d = ids
     data = read_registration(target)
     assert data["opencode"]["session_id"] == a, data
     first = (target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes())
-    enrolled = binding(target, data)
+    captured = native_session(target, data)
+    owner, alive = registered_owner(target, data)
+    assert alive is True and captured.owner == owner
     first_label = data["agent_id"]
-    first_token = enrolled.owner.key.token
-    first_endpoint = enrolled.responder
+    first_reference, first_backend = reference(captured)
+    first_endpoint = first_reference.get("view", first_reference.get("endpoint"))
     caller = {**environment, "OPENCODE_PASSWORD": "unrelated-caller"}
     progress("readiness")
     wait_initial(
@@ -167,8 +169,8 @@ def exercise(url, ids, target, environment):
             target.path.read_bytes(),
             (target.runtime_directory / "owners.json").read_bytes(),
         )
-        current = binding(target, read_registration(target))
-        assert current == enrolled
+        current = native_session(target, read_registration(target))
+        assert current == captured
         rows = read_workers(target, "timers")
         assert len(rows) == 1 and rows[0]["id"] == worker_id and rows[0]["status"] == "running", (
             rows
@@ -226,9 +228,16 @@ def exercise(url, ids, target, environment):
             break
         time.sleep(0.02)
     assert current["opencode"]["session_id"] == b, current
-    second = binding(target, current)
-    assert current["agent_id"] != first_label and second.owner.key.token != first_token
-    assert second.responder == first_endpoint and not read_workers(target, "timers")
+    second = native_session(target, current)
+    assert (
+        current["agent_id"] != first_label
+        and second.owner != captured.owner
+        and second.owner.process == captured.owner.process
+    )
+    second_reference, second_backend = reference(second)
+    assert second_backend == first_backend and second_reference["url"] == first_reference["url"]
+    assert second_reference.get("view", second_reference.get("endpoint")) == first_endpoint
+    assert not read_workers(target, "timers")
     report["unrelated_root_new_owner_and_old_timer_clean"] = True
     progress("route")
     route("return", a, [a])
@@ -240,8 +249,12 @@ def exercise(url, ids, target, environment):
             break
         time.sleep(0.02)
     assert current["opencode"]["session_id"] == a, current
-    last = binding(target, current)
-    assert current["agent_id"] != first_label and last.owner.key.token != first_token
+    last = native_session(target, current)
+    assert (
+        current["agent_id"] != first_label
+        and last.owner != captured.owner
+        and last.owner.process == captured.owner.process
+    )
     check(target, a, caller)
     report["root_child_root_same_binding_trigger_endpoints"] = True
     report["initial_viewed_grandchild_registered_root"] = True

@@ -17,7 +17,30 @@ import pytest
 
 from git_harness.processes import ProcessIdentity
 from tests.native.codex import capsule, protocol
+from tests.support.acceptance import CLIENTS
 from tests.support.offline_provider import Handler, offline_provider
+
+
+def test_ordinary_private_profile_endpoint_fits_resolved_darwin_unix_address(monkeypatch, tmp_path):
+    from tests.native import test_codex
+
+    calls = []
+
+    def observe(request, patched, output, workspace_root, *, ordinary):
+        calls.append((request, patched, output, ordinary))
+        resolved = workspace_root.resolve()
+        # The same private /tmp root gains /private on Darwin; include it even
+        # when this portable regression runs on Linux.
+        if resolved.is_relative_to("/tmp"):
+            resolved = Path("/private") / resolved.relative_to("/")
+        endpoint = resolved / "custom-native-codex/app-server-control/app-server-control.sock"
+        assert len(str(endpoint).encode()) < 104
+        return {"result": "passed", "controller": {"ordinary_shared_daemon_gate": True}}
+
+    monkeypatch.setattr(test_codex, "exercise", observe)
+    request = object()
+    test_codex.test_ordinary_shared_daemon_gate(request, monkeypatch, tmp_path)
+    assert calls == [(request, monkeypatch, tmp_path / "codex-ordinary-evidence", True)]
 
 
 def test_actual_capsule_projects_only_already_exported_target_diagnostics(tmp_path):
@@ -1049,20 +1072,24 @@ def test_partial_updater_pid_json_in_finally_preserves_the_primary_result(prior)
     assert scope["report"] == {}
 
 
+@pytest.mark.parametrize("client", CLIENTS)
 @pytest.mark.parametrize(
-    "client,suite,result,retained",
+    "suite,result,retained",
     [
-        ("codex", "acceptance", 1, True),
-        ("codex", "acceptance", 0, False),
-        ("codex", "cycle", 1, False),
-        ("claude", "acceptance", 1, False),
+        ("acceptance", 1, True),
+        ("acceptance", 0, False),
+        ("foundation", 1, False),
+        ("adapter", 1, False),
+        ("cycle", 1, False),
     ],
 )
-def test_actual_runner_retains_private_codex_failure_before_temporary_cleanup(
+def test_actual_runner_retains_private_normal_acceptance_failure_before_temporary_cleanup(
     tmp_path, client, suite, result, retained
 ):
     import shutil
     import tempfile
+
+    from scripts.run_native import retain_private_evidence
 
     root = Path(__file__).parents[2]
     source = ast.parse((root / "scripts/run_native.py").read_text())
@@ -1073,12 +1100,12 @@ def test_actual_runner_retains_private_codex_failure_before_temporary_cleanup(
         and any(
             isinstance(s, ast.Expr)
             and isinstance(s.value, ast.Call)
-            and isinstance(s.value.func, ast.Attribute)
-            and s.value.func.attr == "copytree"
+            and isinstance(s.value.func, ast.Name)
+            and s.value.func.id == "retain_private_evidence"
             for s in n.body
         )
     )
-    report = tmp_path / "reports/codex.json"
+    report = tmp_path / f"reports/{client}.json"
     report.parent.mkdir()
     report.write_text('{"tests":2,"failures":1}\n')
     public = report.read_bytes()
@@ -1088,17 +1115,19 @@ def test_actual_runner_retains_private_codex_failure_before_temporary_cleanup(
     outside = tmp_path / "outside-fixture"
     outside.write_text("not followed")
     with tempfile.TemporaryDirectory(dir=tmp_path) as directory:
-        case = Path(directory) / "ordinary/codex-ordinary-evidence"
+        case = Path(directory) / f"selected/{client}-evidence"
         case.mkdir(parents=True)
         (case / "controller.json").write_text(json.dumps({"traceback": diagnostic}))
-        (case / "ordinary-terminal.bin").write_bytes(b"SYNTHETIC_PRIVATE TUI")
+        (case / "native-terminal.bin").write_bytes(b"SYNTHETIC_PRIVATE TUI")
         (case / "provider-state.json").write_text('{"main":[],"title":[],"unknown":[]}')
         (case / "external-link").symlink_to(outside)
         scope = dict(
+            CLIENTS=CLIENTS,
             result=result,
             args=SimpleNamespace(client=client, suite=suite, report=report),
             directory=directory,
             shutil=shutil,
+            retain_private_evidence=retain_private_evidence,
         )
         exec(
             compile(ast.Module(body=[block], type_ignores=[]), "<actual runner retention>", "exec"),
@@ -1108,17 +1137,24 @@ def test_actual_runner_retains_private_codex_failure_before_temporary_cleanup(
     private = report.with_suffix(".private")
     assert private.exists() is retained
     if retained:
-        saved = private / "ordinary/codex-ordinary-evidence"
+        saved = private / f"selected/{client}-evidence"
         assert json.loads((saved / "controller.json").read_text())["traceback"] == diagnostic
-        assert (saved / "ordinary-terminal.bin").read_bytes() == b"SYNTHETIC_PRIVATE TUI"
+        assert (saved / "native-terminal.bin").read_bytes() == b"SYNTHETIC_PRIVATE TUI"
         assert json.loads((saved / "provider-state.json").read_text())["main"] == []
         assert (saved / "external-link").is_symlink()
+        assert (saved / "external-link").readlink() == outside
+        assert outside.read_text() == "not followed"
     assert report.read_bytes() == public
     assert list(report.parent.glob("*.json")) == [report]
 
 
-def test_actual_runner_private_failure_retention_refuses_existing_evidence(tmp_path):
+@pytest.mark.parametrize("client", CLIENTS)
+def test_actual_runner_private_failure_retention_refuses_existing_evidence(
+    tmp_path, client, capsys
+):
     import shutil
+
+    from scripts.run_native import retain_private_evidence
 
     root = Path(__file__).parents[2]
     source = ast.parse((root / "scripts/run_native.py").read_text())
@@ -1129,12 +1165,12 @@ def test_actual_runner_private_failure_retention_refuses_existing_evidence(tmp_p
         and any(
             isinstance(s, ast.Expr)
             and isinstance(s.value, ast.Call)
-            and isinstance(s.value.func, ast.Attribute)
-            and s.value.func.attr == "copytree"
+            and isinstance(s.value.func, ast.Name)
+            and s.value.func.id == "retain_private_evidence"
             for s in n.body
         )
     )
-    report = tmp_path / "codex.json"
+    report = tmp_path / f"{client}.json"
     private = report.with_suffix(".private")
     private.mkdir()
     sentinel = private / "prior-evidence"
@@ -1142,17 +1178,96 @@ def test_actual_runner_private_failure_retention_refuses_existing_evidence(tmp_p
     source_dir = tmp_path / "current-fixture"
     source_dir.mkdir()
     scope = dict(
+        CLIENTS=CLIENTS,
         result=1,
-        args=SimpleNamespace(client="codex", suite="acceptance", report=report),
+        args=SimpleNamespace(client=client, suite="acceptance", report=report),
         directory=str(source_dir),
         shutil=shutil,
+        retain_private_evidence=retain_private_evidence,
     )
-    with pytest.raises(FileExistsError):
-        exec(
-            compile(ast.Module(body=[block], type_ignores=[]), "<actual runner retention>", "exec"),
-            scope,
-        )
+    exec(
+        compile(ast.Module(body=[block], type_ignores=[]), "<actual runner retention>", "exec"),
+        scope,
+    )
+    assert scope["result"] == 1
+    assert "retention incomplete: FileExistsError" in capsys.readouterr().err
     assert sentinel.read_text() == "preserve"
+
+
+def test_retention_copies_regular_socket_names_and_links_but_skips_ephemeral_endpoints(
+    tmp_path, monkeypatch, capsys
+):
+    import os
+    import socket
+    import stat
+    import tempfile
+
+    from scripts.run_native import retain_private_evidence
+
+    with tempfile.TemporaryDirectory(prefix="gh-ret-", dir="/tmp") as short:
+        source = Path(short) / "case"
+        source.mkdir()
+        (source / "regular.sock").write_bytes(b"preserved evidence")
+        (source / "directory.sock").mkdir()
+        (source / "directory.sock" / "state").write_bytes(b"directory retained")
+        os.mkfifo(source / "pipe-state")
+        (source / "fake-device").touch()
+        (source / "outside-link").symlink_to(tmp_path / "outside")
+        (tmp_path / "outside").write_text("not followed")
+        original = Path.lstat
+
+        def lstat(path, *args, **kwargs):
+            value = original(path, *args, **kwargs)
+            if path == source / "fake-device":
+                return os.stat_result((stat.S_IFCHR | 0o600, *value[1:]))
+            return value
+
+        monkeypatch.setattr(Path, "lstat", lstat)
+        saved = tmp_path / "retained"
+        with socket.socket(socket.AF_UNIX) as endpoint:
+            endpoint.bind(str(source / "unrelated-extension"))
+            (source / "socket-link").symlink_to(source / "unrelated-extension")
+            retain_private_evidence(source, saved)
+        assert (saved / "regular.sock").read_bytes() == b"preserved evidence"
+        assert (saved / "directory.sock" / "state").read_bytes() == b"directory retained"
+        assert (saved / "outside-link").is_symlink()
+        assert (saved / "outside-link").readlink() == tmp_path / "outside"
+        assert (saved / "socket-link").is_symlink()
+        assert (saved / "socket-link").readlink() == source / "unrelated-extension"
+        assert not any(
+            (saved / name).exists() for name in ("pipe-state", "fake-device", "unrelated-extension")
+        )
+        assert "omitted 3 non-regular endpoints" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("error_kind", ["io", "copytree"])
+def test_retention_io_failure_preserves_primary_result_public_report_and_partial_bytes(
+    tmp_path, monkeypatch, capsys, error_kind
+):
+    import shutil
+
+    from scripts import run_native
+
+    report = tmp_path / "client.json"
+    report.write_text('{"tests":3,"failures":1,"exit":1}\n')
+    source = tmp_path / "source"
+    source.mkdir()
+    destination = report.with_suffix(".private")
+
+    def failed_copy(*args, **kwargs):
+        assert kwargs["symlinks"] is True and callable(kwargs["ignore"])
+        destination.mkdir()
+        (destination / "partial").write_bytes(b"actual retained bytes")
+        if error_kind == "io":
+            raise PermissionError("private path not exported")
+        raise shutil.Error([("private source", "private target", "copy failed")])
+
+    monkeypatch.setattr(run_native.shutil, "copytree", failed_copy)
+    assert run_native.retain_private_evidence(source, destination) is None
+    assert json.loads(report.read_text())["exit"] == 1
+    assert (destination / "partial").read_bytes() == b"actual retained bytes"
+    warning = capsys.readouterr().err
+    assert "retention incomplete:" in warning and "private" not in warning
 
 
 @pytest.mark.parametrize(
