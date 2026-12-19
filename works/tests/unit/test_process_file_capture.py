@@ -3,15 +3,22 @@
 import io
 import json
 import os
+import shlex
+import shutil
+import signal
 import subprocess
 import sys
 import time
 from pathlib import Path
 from types import SimpleNamespace
 
+import psutil
 import pytest
 
 from tests.support import workspace as module
+
+UV_EXECUTABLE = shutil.which("uv")
+SANDBOX_EXECUTABLE = shutil.which("sandbox-exec")
 
 
 @pytest.mark.darwin_kernel
@@ -195,3 +202,111 @@ def test_collection_reads_fixed_file_size_not_future_descendant_output(workspace
     result = owned.capture(["never-executed"], timeout=1)
     assert result.returncode == 0 and (result.stdout, result.stderr) == (b"root-out", b"root-err")
     assert sizes == [8, 8]
+
+
+@pytest.mark.darwin_kernel
+@pytest.mark.parametrize("route", ["shell-sigint", "python-sigterm"])
+def test_real_shell_uv_capture_signal_route_preserves_only_observed_boundaries(
+    workspace, processes, route
+):
+    assert UV_EXECUTABLE and SANDBOX_EXECUTABLE, "existing uv/seatbelt tools required"
+    product = Path(__file__).resolve().parents[2]
+    report = workspace.root / "observed.json"
+    inner = workspace.root / "inner.py"
+    inner.write_text(rf"""
+import os,sys
+sys.path.insert(0,{str(product)!r})
+import pytest
+from scripts import run_native
+def controlled(arguments):
+ print('controlled-inner-output',flush=True)
+ os.write(int(sys.argv[1]),b'R\n');os.close(int(sys.argv[1]))
+ assert sys.stdin.readline()=='release\n'
+ raise KeyboardInterrupt('controlled fake inner exit')
+pytest.main=controlled
+raise SystemExit(run_native.main(['--inside','--client','codex','--suite','acceptance',
+ '--manifest',{str(workspace.root / "unused-manifest")!r},'--report',{str(report)!r}]))
+""")
+    outer = workspace.root / "outer.py"
+    outer.write_text(rf"""
+import json,os,sys,psutil
+sys.path.insert(0,{str(product)!r})
+from scripts import run_native
+original=run_native.Processes
+confined=run_native.confinement_command
+reader,writer=os.pipe()
+instances=[]
+class Observed(original):
+ def __init__(self,workspace):
+  super().__init__(workspace);instances.append(self)
+ def spawn(self,argv,**kwargs):
+  child=super().spawn(argv,pass_fds=(writer,),**kwargs)
+  birth=psutil.Process(child.pid).create_time()
+  print(json.dumps(dict(event='spawn-returned',pid=child.pid,birth=birth,
+   outer_pid=os.getpid(),outer_parent=os.getppid(),pgid=os.getpgid(child.pid))),flush=True)
+  os.close(writer)
+  with os.fdopen(reader,'rb') as ready:
+   assert ready.readline()==b'R\n'
+  print(json.dumps(dict(event='inner-entered-confinement-verified')),flush=True)
+  return child
+run_native.Processes=Observed
+run_native.confinement_command=lambda *a,**k:confined('darwin',
+ [sys.executable,'-I',{str(inner)!r},str(writer)],{{'sandbox-exec':{SANDBOX_EXECUTABLE!r}}})
+try:
+ result=run_native.main(['--client','codex','--suite','acceptance','--manifest',
+ {str(workspace.root / "unused-manifest")!r},'--report',{str(report)!r}])
+finally:
+ for owned in instances:owned.close()
+raise SystemExit(result)
+""")
+    command = shlex.join(
+        [UV_EXECUTABLE, "run", "--locked", "--offline", "--no-sync", "python", "-I", str(outer)]
+    )
+    shell = "if " + command + '; then exit 0; else exit "$?"; fi'
+    workspace.work = product
+    child = processes.spawn(["/bin/bash", "-c", shell], stdin=subprocess.PIPE)
+    observed = None
+    try:
+        first = child.stdout.readline()
+        assert first, child.stderr.read().decode(errors="replace")
+        observed = json.loads(first)
+        assert observed["event"] == "spawn-returned"
+        assert observed["pgid"] == observed["pid"]
+        entered = json.loads(child.stdout.readline())
+        assert entered["event"] == "inner-entered-confinement-verified"
+        print(json.dumps({"route": route, "observed": "inner-ready", **observed}), flush=True)
+        before = json.loads(report.read_text())
+        assert before["case"] == "inner-runner" and before["phase"] == "before-pytest"
+        if route == "shell-sigint":
+            os.kill(child.pid, signal.SIGINT)
+            child.stdin.write(b"release\n")
+            child.stdin.flush()
+        else:
+            os.kill(observed["outer_pid"], signal.SIGTERM)
+        out, err = child.communicate()
+        facts = json.loads(report.read_text())
+        if route == "shell-sigint":
+            assert facts["result"] == "incomplete" and facts["phase"] == "before-pytest"
+            assert facts["case"] == "inner-runner"
+            assert "interrupted_signal" not in facts
+            assert b"controlled-inner-output" in out
+        else:
+            assert facts["error_type"] == "NativeInterrupted"
+            assert facts["interrupted_signal"] == signal.SIGTERM
+            assert facts["inner_progress"]["phase"] == "before-pytest"
+            assert facts["inner_progress"]["case"] == "inner-runner"
+            assert b"native_interrupted" in err
+        try:
+            process = psutil.Process(observed["pid"])
+            assert process.create_time() != observed["birth"]
+        except psutil.NoSuchProcess:
+            pass
+    finally:
+        if observed is not None:
+            try:
+                process = psutil.Process(observed["pid"])
+                if process.create_time() == observed["birth"]:
+                    process.terminate()
+                    process.wait()
+            except psutil.NoSuchProcess:
+                pass

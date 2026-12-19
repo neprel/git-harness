@@ -135,6 +135,7 @@ def write_incomplete_report(
     """Last observed stage only; this is never a test result or a cause."""
     phases = {
         "outer-runner": {"entry", "before-confinement", "before-capture"},
+        "inner-runner": {"entry", "before-isolation", "before-pytest"},
         "antigravity": {"pytest"},
         "opencode": {"pytest"},
         "antigravity-checkpoint": {
@@ -216,7 +217,7 @@ def write_incomplete_report(
     ):
         return
     value = {"result": "incomplete", "case": case, "phase": phase}
-    if case == "outer-runner":
+    if case in ("outer-runner", "inner-runner"):
         if (
             type(client) is not str
             or client not in {"codex", "claude", "opencode", "pi", "antigravity"}
@@ -497,20 +498,18 @@ def main(argv=None):
         parser.error("native client gates require a provisioned --manifest and --client")
     progress = []
     previous_signals = {}
-    outer_phase = None
+    runner_phase = None
 
-    def outer_progress(phase):
-        nonlocal outer_phase
-        if (
-            sys.platform == "darwin"
-            and not args.inside
-            and not args.isolation_only
-            and args.report
-            and args.client
-        ):
-            outer_phase = phase
+    def runner_progress(phase):
+        nonlocal runner_phase
+        if sys.platform == "darwin" and not args.isolation_only and args.report and args.client:
+            runner_phase = phase
             write_incomplete_report(
-                args.report, "outer-runner", phase, client=args.client, suite=args.suite
+                args.report,
+                "inner-runner" if args.inside else "outer-runner",
+                phase,
+                client=args.client,
+                suite=args.suite,
             )
 
     try:
@@ -524,9 +523,10 @@ def main(argv=None):
         ):
             for signum in (signal.SIGINT, signal.SIGTERM):
                 previous_signals[signum] = signal.signal(signum, interrupted)
-        outer_progress("entry")
+        runner_progress("entry")
         if args.inside:
             enable_loopback()
+            runner_progress("before-isolation")
             evidence = verify_isolation()
             print(json.dumps(evidence), flush=True)
             if args.isolation_only:
@@ -615,6 +615,8 @@ def main(argv=None):
                     flush=True,
                 )
             with tempfile.TemporaryDirectory(prefix="native-tests-") as directory:
+                if progress_report is None:
+                    runner_progress("before-pytest")
                 result = pytest.main(
                     [
                         "-o",
@@ -716,7 +718,7 @@ def main(argv=None):
             if args.isolation_only
             else ["--manifest", str(args.manifest.resolve()), "--client", args.client]
         )
-        outer_progress("before-confinement")
+        runner_progress("before-confinement")
         confined = confinement_command(sys.platform, arguments, tools, linux_sudo=args.linux_sudo)
         with tempfile.TemporaryDirectory(prefix="as-native-", dir="/tmp") as temporary:
             workspace = Workspace(Path(temporary))
@@ -726,7 +728,7 @@ def main(argv=None):
             workspace.work = ROOT
             owned = Processes(workspace)
             if sys.platform == "darwin":
-                outer_progress("before-capture")
+                runner_progress("before-capture")
                 try:
                     result = owned.capture(confined)
                 except (
@@ -776,8 +778,8 @@ def main(argv=None):
                 "error_scope": "inner_entrypoint" if args.inside else "outer_runner",
                 "error_type": type(exc).__name__,
             }
-            if outer_phase is not None:
-                failure["phase"] = outer_phase
+            if runner_phase is not None:
+                failure["phase"] = runner_phase
             if isinstance(exc, NativeInterrupted):
                 failure["interrupted_signal"] = exc.signum
             if progress:
@@ -787,16 +789,25 @@ def main(argv=None):
             try:
                 from git_harness.session import atomic_json
 
-                if isinstance(exc, NativeInterrupted):
-                    # Preserve a completed inner result if cancellation follows it.
-                    with suppress(OSError, ValueError):
-                        prior = json.loads(args.report.read_text())
+                with suppress(OSError, ValueError):
+                    prior = json.loads(args.report.read_text())
+                    if (
+                        type(prior) is dict
+                        and prior.get("client") == args.client
+                        and prior.get("suite") == args.suite
+                    ):
                         if (
-                            type(prior) is dict
-                            and prior.get("client") == args.client
-                            and prior.get("suite") == args.suite
-                            and type(prior.get("exit")) is int
+                            not args.inside
+                            and prior.get("result") == "incomplete"
+                            and prior.get("case") == "inner-runner"
+                            and prior.get("phase") in ("entry", "before-isolation", "before-pytest")
                         ):
+                            failure["inner_progress"] = {
+                                key: prior[key]
+                                for key in ("result", "case", "phase", "client", "suite")
+                            }
+                        elif isinstance(exc, NativeInterrupted) and type(prior.get("exit")) is int:
+                            # Preserve a completed inner result if cancellation follows it.
                             prior["outer_interruption"] = failure
                             failure = prior
                 args.report.parent.mkdir(parents=True, exist_ok=True)

@@ -463,3 +463,110 @@ def test_outer_progress_metadata_rejects_unknown_values_without_replacing_state(
         )
         assert path.read_bytes() == original
     assert "PRIVATE" not in path.read_text()
+
+
+@pytest.mark.parametrize("stop_at", ["entry", "before-isolation", "before-pytest"])
+def test_inside_entry_receipt_precedes_isolation_and_pytest_without_native(
+    monkeypatch, tmp_path, stop_at
+):
+    monkeypatch.chdir(run_native.ROOT)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    path = tmp_path / "report.json"
+    observed = []
+
+    def stage(phase):
+        value = json.loads(path.read_text())
+        assert value == {
+            "result": "incomplete",
+            "case": "inner-runner",
+            "phase": phase,
+            "client": "codex",
+            "suite": "acceptance",
+        }
+        observed.append(phase)
+        if phase == stop_at:
+            raise KeyboardInterrupt("controlled incomplete boundary")
+
+    monkeypatch.setattr(run_native, "enable_loopback", lambda: stage("entry"))
+
+    def isolation():
+        stage("before-isolation")
+        return {}
+
+    monkeypatch.setattr(run_native, "verify_isolation", isolation)
+    monkeypatch.setattr(pytest, "main", lambda args: stage("before-pytest"))
+    with pytest.raises(KeyboardInterrupt):
+        run_native.main(
+            [
+                "--inside",
+                "--client",
+                "codex",
+                "--suite",
+                "acceptance",
+                "--manifest",
+                str(tmp_path / "unused"),
+                "--report",
+                str(path),
+            ]
+        )
+    assert observed[-1] == stop_at
+    assert "exit" not in json.loads(path.read_text())
+
+
+@pytest.mark.parametrize(
+    "inner_phase", ["entry", "before-isolation", "before-pytest", "PRIVATE", []]
+)
+def test_outer_failure_preserves_only_valid_inner_entry_receipt(monkeypatch, tmp_path, inner_phase):
+    monkeypatch.chdir(run_native.ROOT)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    monkeypatch.setattr(run_native, "confinement_command", lambda *a, **k: ["unexecuted"])
+    path = tmp_path / "report.json"
+
+    class Processes:
+        def __init__(self, workspace):
+            pass
+
+        def capture(self, argv, *, timeout=None):
+            path.write_text(
+                json.dumps(
+                    {
+                        "result": "incomplete",
+                        "case": "inner-runner",
+                        "phase": inner_phase,
+                        "client": "codex",
+                        "suite": "acceptance",
+                        "private": "SECRET",
+                    }
+                )
+            )
+            raise OSError("controlled capture failure")
+
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    assert (
+        run_native.main(
+            [
+                "--client",
+                "codex",
+                "--suite",
+                "acceptance",
+                "--manifest",
+                str(tmp_path / "unused"),
+                "--report",
+                str(path),
+            ]
+        )
+        == 4
+    )
+    value = json.loads(path.read_text())
+    assert value["phase"] == "before-capture" and value["error_type"] == "OSError"
+    if type(inner_phase) is str and inner_phase != "PRIVATE":
+        assert value["inner_progress"] == {
+            "result": "incomplete",
+            "case": "inner-runner",
+            "phase": inner_phase,
+            "client": "codex",
+            "suite": "acceptance",
+        }
+    else:
+        assert "inner_progress" not in value
+    assert "SECRET" not in path.read_text() and "PRIVATE" not in path.read_text()
