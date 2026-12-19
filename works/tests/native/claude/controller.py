@@ -71,6 +71,10 @@ _MANAGED_MCP_OPTIONS = (
     "Use this and all future MCP servers in this project",
     "Continue without using this MCP server",
 )
+_MANAGED_MCP_FOOTERS = (
+    "Enter to confirm · Esc to cancel",
+    "enter to confirm · esc to reject",
+)
 _CORE_STDERR_ENTRY = """import runpy, sys
 from contextlib import redirect_stderr
 with open(sys.argv.pop(1), 'a', encoding='utf-8', buffering=1) as errors:
@@ -207,7 +211,7 @@ def _incomplete_managed_mcp(text):
         return False
     rows, other, selected = [], [], []
     for line in lines[lines.index(header) + 1 :]:
-        if not line or line == "Enter to confirm · Esc to cancel":
+        if not line or line in _MANAGED_MCP_FOOTERS:
             continue
         option = line.removeprefix("❯ ")
         if option not in _MANAGED_MCP_OPTIONS:
@@ -236,7 +240,7 @@ def decline_managed_mcp(text, state, keys):
         selected = managed_mcp_selection(text, state)
     except RuntimeError as error:
         if error.args == ("unexpected MCP consent options",) and _incomplete_managed_mcp(text):
-            return False  # Both callers obtain a fresh frame under their original startup deadline.
+            return False  # Obtain a fresh frame with the existing process/error checks.
         raise
     if selected != 2:
         raise RuntimeError("optional managed MCP decline is not freshly selected")
@@ -246,29 +250,10 @@ def decline_managed_mcp(text, state, keys):
 
 
 def managed_mcp_consent(text, case):
-    """Ordinary mode enables this owned inert server; imported keeps its scope."""
-    if getattr(case, "case", None) != "ordinary":
-        return decline_managed_mcp(text, case.state, case.keys)
-
-    def selection(frame):
-        try:
-            return managed_mcp_selection(frame, case.state)
-        except RuntimeError as error:
-            if error.args == ("unexpected MCP consent options",) and _incomplete_managed_mcp(frame):
-                return None
-            raise
-
-    selected = selection(text)
-    if selected is None or case.state.get("mcp_accepted", False):
-        return False
-    while selected > 0:
-        expected = selected - 1
-        case.keys("select-only-owned-inert-mcp", "Up")
-        case.wait_screen(lambda row, expected=expected: selection(row["text"]) == expected)
-        selected = expected
-    case.keys("accept-only-owned-inert-mcp", "Enter")
-    case.state["mcp_accepted"] = True
-    return True
+    """Ordinary fixture uses scoped native settings; imported keeps its scope."""
+    if getattr(case, "case", None) == "ordinary":
+        raise RuntimeError("generated project MCP approval did not apply")
+    return decline_managed_mcp(text, case.state, case.keys)
 
 
 def idle_mcp_dialog(text):
@@ -279,10 +264,17 @@ def idle_mcp_dialog(text):
     if len(rows) != 1:
         return False
     row = rows[0]
-    if re.search(r"\b(?:failed|error|disconnected)\b|\bnot\s+connected\b", row, re.IGNORECASE):
+    if re.search(
+        r"\b(?:failed|error|disconnected)\b|\bnot\s+connected\b|✘\s+git-harness",
+        row,
+        re.IGNORECASE,
+    ):
         raise RuntimeError("configured idle MCP server is not connected")
     return bool(
-        re.search(r"\bconnected\b", row, re.IGNORECASE)
+        (
+            re.search(r"\bconnected\b", row, re.IGNORECASE)
+            or re.fullmatch(r"(?:❯\s+)?✔\s+git-harness", row.strip())
+        )
         and re.search(r"\bEsc(?:ape)? to (?:close|cancel)\b", text, re.IGNORECASE)
     )
 
@@ -928,8 +920,8 @@ class Scenario:
     def onboard(self):
         done = set()
         self.state["mcp_declined"] = False
-        self.state["mcp_accepted"] = False
         while True:
+            self.remaining(1)
             row = self.screen()
             compact = "".join(row["text"].split())
             current_trust = "Trustthisfolder?" in compact
@@ -1038,6 +1030,7 @@ class Scenario:
 
     def wait_screen(self, predicate):
         while True:
+            self.remaining(1)
             row = self.screen()
             if row["fields"][1] == "1":
                 raise RuntimeError("Core/native ended before required input observation")
@@ -1107,6 +1100,8 @@ class Scenario:
         settings = json.loads((self.target.launch_directory / ".claude/settings.json").read_text())
         disabled = settings.get("disabledMcpjsonServers", [])
         assert isinstance(disabled, list) and "git-harness" not in disabled
+        assert settings.get("enabledMcpjsonServers") == ["git-harness"]
+        assert settings.get("enableAllProjectMcpServers") in (None, False)
         configured = json.loads((self.target.launch_directory / ".mcp.json").read_text())
         entry = configured["mcpServers"]["git-harness"]
         assert Path(entry["command"]).is_absolute()
@@ -1123,6 +1118,11 @@ class Scenario:
             "connected": True,
             "status_frame_sha256": hashlib.sha256(row["text"].encode()).hexdigest(),
             "channels_opt_in": False,
+            "approval_scope": "generated_project_settings_owned_server_only",
+            "consent_menu_coverage": False,
+            "native_status_row": next(
+                line.strip() for line in row["text"].splitlines() if "git-harness" in line
+            ),
         }
         self.keys("close-observed-idle-mcp-status", "Escape")
         current = self.wait_empty()

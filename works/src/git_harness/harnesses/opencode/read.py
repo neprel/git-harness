@@ -71,7 +71,10 @@ def read(request):
             ):
                 raise ValueError("native history origin differs")
             selected_origin = value.get("origin") or selected_origin
-            client, backend = native_client(native)
+            try:
+                client, backend = native_client(native)
+            except (OSError, APIError, psutil.Error):
+                return _cold(request, native, selected_origin, context, budget)
         elif context is not None:
             native = replace(native, launch_directory=context.launch_directory)
             try:

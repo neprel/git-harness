@@ -462,7 +462,13 @@ try:
     source_root = root / "synthetic-source"
     source = HistoryHarness("fixture", source_root)
     source.create("A", canonical)
-    register(imported_target, NativeSession("fixture", "A", import_launch), source, 3)
+    register(
+        imported_target,
+        NativeSession("fixture", "A", import_launch),
+        source,
+        3,
+        descriptor_only=True,
+    )
     source_bytes = source.path("A").read_bytes()
 
     def child(mode, selected):

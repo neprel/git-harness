@@ -134,6 +134,7 @@ def test_incomplete_success_snapshot_cannot_be_accepted(monkeypatch, tmp_path):
 @pytest.mark.parametrize("ends", [False, True])
 def test_native_command_waits_for_input_echo_and_never_enters_after_terminal_end(monkeypatch, ends):
     case = controller.Scenario.__new__(controller.Scenario)
+    case.remaining = lambda maximum: maximum
     writes = []
     frames = iter(
         [

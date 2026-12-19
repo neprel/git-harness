@@ -140,6 +140,62 @@ def test_real_writer_scoped_import_then_cold_reader_validates_receipt_and_delta(
     assert witness.WitnessAdapter().probe(ProbeRequest(written.session, 1)).available is False
 
 
+def test_ended_bound_view_reads_cold_prefix_without_reviving_backend(native, workspace, processes):
+    selected, request, _, log = native
+    written = adapter.Adapter().write_history(request)
+    ended = dead_child(processes)
+    bound = bound_origin(workspace, ended, selected)
+    session = replace(written.session, owner=bound.owner, runtime_context=bound.runtime_context)
+    before = calls(log)
+    loaded = read.read(ReadHistoryRequest(session, 3))
+    assert loaded.events[0].content.text == request.events[0].content.text
+    assert loaded.projection == request.projection
+    assert loaded.session.owner == bound.owner
+    assert loaded.session.runtime_context == bound.runtime_context
+    repeated = read.read(ReadHistoryRequest(loaded.session, 3, loaded.cursor))
+    assert repeated.events == () and repeated.cursor == loaded.cursor
+    assert (
+        calls(log)[len(before) :]
+        == [
+            ["--version"],
+            ["session", "export", session.session_id, "--standalone"],
+        ]
+        * 2
+    )
+    assert process_alive(ended) is False and not Path(selected["service_file"]).exists()
+
+
+@pytest.mark.parametrize("change", ["preview", "live-view", "unknown-view", "profile"])
+def test_bound_cold_read_preserves_writer_preview_and_profile_guards(
+    native, workspace, processes, monkeypatch, change
+):
+    selected, request, _, log = native
+    written = adapter.Adapter().write_history(request)
+    ended = dead_child(processes)
+    bound = bound_origin(workspace, ended, selected)
+    owner = bound.owner
+    if change in {"live-view", "unknown-view"}:
+        live = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+        owner = replace(owner, process=live)
+        monkeypatch.setattr(
+            witness,
+            "current",
+            lambda *args, **kwargs: {
+                "state": "root" if change == "live-view" else "unknown",
+                "session_id": written.session.session_id,
+            },
+        )
+    elif change == "profile":
+        config = origin._root(workspace.environment, "XDG_CONFIG_HOME", ".config")
+        config.mkdir(parents=True, exist_ok=True)
+        atomic_json(config / "service.json", {"env": {"OPENCODE_DB": "/other.sqlite"}})
+    session = replace(written.session, owner=owner, runtime_context=bound.runtime_context)
+    before = calls(log)
+    with pytest.raises(GitHarnessError) as error:
+        read.read(ReadHistoryRequest(session, 3, dry_run=change == "preview"))
+    assert error.value.exit_code == 5 and calls(log) == before
+
+
 def test_cold_preview_refuses_before_any_native_command_or_metadata_write(native):
     selected, request, _, log = native
     context = read_context.encode(selected, request.launch_directory)

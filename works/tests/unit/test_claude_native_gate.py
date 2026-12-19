@@ -30,57 +30,38 @@ def mcp_menu(selected=2):
 
 
 @pytest.mark.parametrize("selected", [0, 1, 2])
-def test_ordinary_inert_mcp_accepts_only_this_server_after_selected_option_observation(selected):
+def test_scoped_ordinary_fixture_does_not_automate_an_unexpected_approval_menu(selected):
     from tests.native.claude import controller
 
-    current = [selected]
-    actions, checks = [], []
-    case = SimpleNamespace(case="ordinary", state={})
-
-    def keys(label, key):
-        actions.append((label, key))
-        if key == "Up":
-            current[0] -= 1
-        else:
-            assert key == "Enter" and current[0] == 0
-
-    def wait_screen(predicate):
-        assert predicate({"text": mcp_menu(current[0])})
-        assert not predicate({"text": mcp_menu((current[0] + 1) % 3)})
-        checks.append(current[0])
-
-    case.keys, case.wait_screen = keys, wait_screen
-    assert controller.managed_mcp_consent(mcp_menu(selected), case)
-    assert checks == list(range(selected - 1, -1, -1))
-    assert actions == [("select-only-owned-inert-mcp", "Up")] * selected + [
-        ("accept-only-owned-inert-mcp", "Enter")
-    ]
-    assert case.state["mcp_accepted"]
-    assert controller.managed_mcp_consent(mcp_menu(0), case) is False
-    assert len(actions) == selected + 1
-
-
-@pytest.mark.parametrize("change", ["partial", "foreign", "duplicate", "unselected"])
-def test_ordinary_mcp_unknown_or_incomplete_menu_never_gets_consent(change):
-    from tests.native.claude import controller
-
-    text = mcp_menu()
-    if change == "partial":
-        text = text.replace("❯ Continue without using this MCP server\n", "")
-    elif change == "foreign":
-        text = text.replace("git-harness", "foreign")
-    elif change == "duplicate":
-        text += "\nNew MCP server found in this project: git-harness"
-    else:
-        text = text.replace("❯ ", "")
     actions = []
     case = SimpleNamespace(case="ordinary", state={}, keys=lambda *args: actions.append(args))
-    if change == "partial":
-        assert controller.managed_mcp_consent(text, case) is False
-    else:
-        with pytest.raises(RuntimeError):
-            controller.managed_mcp_consent(text, case)
+    with pytest.raises(RuntimeError, match="project MCP approval did not apply"):
+        controller.managed_mcp_consent(mcp_menu(selected), case)
     assert not actions
+
+
+@pytest.mark.parametrize("method", ["onboard", "wait_screen"])
+def test_onboarding_observation_loops_surface_existing_mock_error_before_more_input(
+    tmp_path, method
+):
+    from tests.native.claude import controller
+
+    case = controller.Scenario.__new__(controller.Scenario)
+    case.output, case.state = tmp_path, {}
+    (tmp_path / "unexpected-request").touch()
+    case.screen = lambda: pytest.fail("mock failure must be checked before further observations")
+    with pytest.raises(RuntimeError, match="unknown mock request"):
+        case.onboard() if method == "onboard" else case.wait_screen(lambda row: False)
+
+
+def test_selection_observation_stops_on_actual_pane_exit(tmp_path):
+    from tests.native.claude import controller
+
+    case = controller.Scenario.__new__(controller.Scenario)
+    case.output = tmp_path
+    case.screen = lambda: {"fields": ["pid", "1"], "text": ""}
+    with pytest.raises(RuntimeError, match="Core/native ended"):
+        case.wait_screen(lambda row: False)
 
 
 @pytest.mark.parametrize("footer", ["Esc to close", "Escape to cancel"])
@@ -88,6 +69,21 @@ def test_current_mcp_dialog_requires_exact_server_connected_and_advertised_close
     from tests.native.claude.controller import idle_mcp_dialog
 
     assert idle_mcp_dialog(f"Manage MCP servers\n git-harness · Connected · 0 tools\n{footer}")
+
+
+def test_observed_native_project_status_uses_exact_connected_checkmark_and_lowercase_footer():
+    from tests.native.claude.controller import idle_mcp_dialog
+
+    frame = (
+        "MCP servers\n1 server\nProject MCPs (/generated/.mcp.json)\n"
+        "❯ ✔ git-harness\nenter to view · esc to close"
+    )
+    assert idle_mcp_dialog(frame)
+    assert not idle_mcp_dialog(frame.replace("✔", "⏳"))
+    assert not idle_mcp_dialog(frame.replace("git-harness", "foreign"))
+    assert not idle_mcp_dialog(frame.replace("✔ git-harness", "✔ git-harness-extra"))
+    with pytest.raises(RuntimeError, match="not connected"):
+        idle_mcp_dialog(frame.replace("✔", "✘"))
 
 
 @pytest.mark.parametrize(
@@ -125,7 +121,9 @@ def idle_mcp_case(tmp_path, monkeypatch):
     project = tmp_path / ".claude"
     project.mkdir()
     settings = project / "settings.json"
-    settings.write_text('{"disabledMcpjsonServers":["unrelated-server"]}')
+    settings.write_text(
+        '{"disabledMcpjsonServers":["unrelated-server"],"enabledMcpjsonServers":["git-harness"]}'
+    )
     entry = {
         "command": sys.executable,
         "args": ["-I", "-B", "-m", "git_harness.harnesses.claude.channel_server"],
@@ -137,6 +135,7 @@ def idle_mcp_case(tmp_path, monkeypatch):
     )
     descriptor = {"agent_id": "original"}
     case = controller.Scenario.__new__(controller.Scenario)
+    case.remaining = lambda maximum: maximum
     case.target, case.state = SimpleNamespace(launch_directory=tmp_path), {}
     actions = []
     case.native_command = lambda text: actions.append(("command", text))
@@ -168,9 +167,20 @@ def test_idle_mcp_observation_keeps_actual_owner_and_composer_without_a_model_tu
     assert fixture.actions == [("command", "/mcp"), ("close-observed-idle-mcp-status", "Escape")]
     assert fixture.case.state["ordinary_idle_mcp"]["connected"]
     assert fixture.case.state["ordinary_idle_mcp"]["channels_opt_in"] is False
+    assert fixture.case.state["ordinary_idle_mcp"]["consent_menu_coverage"] is False
 
 
-@pytest.mark.parametrize("change", ["disabled", "foreign_entry", "wrong_owner_mode"])
+@pytest.mark.parametrize(
+    "change",
+    [
+        "disabled",
+        "foreign_entry",
+        "wrong_owner_mode",
+        "unapproved",
+        "all_servers",
+        "foreign_approval",
+    ],
+)
 def test_idle_mcp_requires_enabled_installed_declaration_and_ordinary_owner(idle_mcp_case, change):
     import json
 
@@ -180,8 +190,17 @@ def test_idle_mcp_requires_enabled_installed_declaration_and_ordinary_owner(idle
     elif change == "foreign_entry":
         fixture.entry["args"][-1] = "unrelated.module"
         fixture.declaration.write_text(json.dumps({"mcpServers": {"git-harness": fixture.entry}}))
-    else:
+    elif change == "wrong_owner_mode":
         fixture.native.owner.runtime_id = "claude-channel-v1:controlled"
+    else:
+        settings = json.loads(fixture.settings.read_text())
+        if change == "unapproved":
+            settings.pop("enabledMcpjsonServers")
+        elif change == "all_servers":
+            settings["enableAllProjectMcpServers"] = True
+        else:
+            settings["enabledMcpjsonServers"].append("unrelated-server")
+        fixture.settings.write_text(json.dumps(settings))
     with pytest.raises(AssertionError):
         fixture.case.verify_idle_mcp(fixture.native)
     assert not fixture.actions
@@ -227,6 +246,7 @@ def test_owned_onboarding_observes_current_and_legacy_trust_choice(
         ]
     )
     case = controller.Scenario.__new__(controller.Scenario)
+    case.remaining = lambda maximum: maximum
     case.target = SimpleNamespace(launch_directory=root)
     case.state = {}
     case.screen = lambda: next(frames)
@@ -256,6 +276,7 @@ def test_owned_onboarding_refuses_trust_for_another_directory(monkeypatch, heade
     from tests.native.claude import controller
 
     case = controller.Scenario.__new__(controller.Scenario)
+    case.remaining = lambda maximum: maximum
     case.target = SimpleNamespace(launch_directory=Path("/generated/private/work"))
     case.state = {}
     case.screen = lambda: {
@@ -281,6 +302,7 @@ def test_owned_onboarding_requires_header_and_affirmative_before_any_key(text):
     from tests.native.claude import controller
 
     case = controller.Scenario.__new__(controller.Scenario)
+    case.remaining = lambda maximum: maximum
     case.target = SimpleNamespace(launch_directory=Path("/generated/private/work"))
     case.state = {}
     case.screen = lambda: {"text": text, "fields": ["pid", "1"]}

@@ -320,6 +320,7 @@ def exercise(request, monkeypatch, output, root):
                 json.dumps(
                     {
                         "disabledMcpjsonServers": ["unrelated-server"],
+                        "enabledMcpjsonServers": ["git-harness"],
                         "env": {"TASK012_USER_SETTING": "preserve"},
                         "hooks": {
                             "SessionStart": [
@@ -339,12 +340,20 @@ def exercise(request, monkeypatch, output, root):
             )
             configured = json.loads(project.joinpath("settings.json").read_text())
             assert configured["disabledMcpjsonServers"] == ["unrelated-server"]
+            assert configured["enabledMcpjsonServers"] == ["git-harness"]
+            assert "enableAllProjectMcpServers" not in configured
             assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
             assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
             report["configuration_preserved_user_entries"] = True
             report["configuration_scope"] = (
-                "ordinary Core auto-config with enabled inert MCP; Channels verified separately"
+                "ordinary Core auto-config with scoped project MCP approval; "
+                "Channels verified separately"
             )
+            report["fixture_mcp_approval"] = {
+                "file": ".claude/settings.json",
+                "enabledMcpjsonServers": ["git-harness"],
+                "consent_menu_coverage": False,
+            }
             try:
                 report["audited_root_invocations"] += 1
                 try:
@@ -382,6 +391,13 @@ def exercise(request, monkeypatch, output, root):
                 and state["known_remaining"] == []
             )
             assert state["ordinary_idle_mcp"]["connected"] is True
+            for line in (output / "owned-screens.jsonl").read_text().splitlines():
+                text = json.loads(line)["text"].casefold()
+                assert not any(
+                    notice in text
+                    for notice in ("failed to connect", "mcp server failed", "mcp servers failed")
+                )
+            report["no_mcp_failure_notice_in_sampled_frames"] = True
             assert state["normal_core_exit"] == {"fresh": 0, "resume": 0}
             assert state["fresh_timer_stopped_by_normal_finalizer"] is True
             assert len(provider.requests) == 2 and sorted(classes) == ["main", "title"]

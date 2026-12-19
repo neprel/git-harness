@@ -475,6 +475,7 @@ def test_ordinary_known_consent_requires_actual_empty_probe_without_footer(ready
         screen=lambda: next(screens),
         keys=lambda *args: actions.append(args),
         wait_empty=probe,
+        remaining=lambda maximum: maximum,
     )
     if ready:
         assert ordinary.Scenario.onboard(case) is expected
