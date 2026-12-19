@@ -166,3 +166,59 @@ def test_nonfatal_warning_without_active_diagnostics_is_quiet_and_has_no_files(t
     assert {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in tmp_path.rglob("*")} == before
     print("operation_failed: actual command error", file=sys.stderr)
     assert capsys.readouterr().err == "operation_failed: actual command error\n"
+
+
+@pytest.mark.parametrize("active", [False, True])
+@pytest.mark.parametrize("kind", ["conflict", "os", "value"])
+def test_checkpoint_failure_keeps_closed_correlated_log_and_original_warning(
+    tmp_path, monkeypatch, capsys, active, kind
+):
+    import os
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    from git_harness import launch, processes
+    from git_harness.history import HistoryConflict
+
+    errors = {
+        "conflict": HistoryConflict("PRIVATE history BODY"),
+        "os": PermissionError(13, "PRIVATE history BODY"),
+        "value": ValueError("PRIVATE history BODY"),
+    }
+    error = errors[kind]
+
+    def rejected(*args, **kwargs):
+        raise error
+
+    monkeypatch.setattr(launch, "synchronize", rejected)
+    stop = Mock()
+    monkeypatch.setattr(processes, "stop_workers", stop)
+    warnings = []
+    target = Target(tmp_path / "selected.json", tmp_path)
+    native = SimpleNamespace(
+        owner=SimpleNamespace(agent_id="original"), harness="opencode", session_id="ses_test"
+    )
+
+    def operation():
+        clean = launch.checkpoint_exit(
+            target, object(), {}, {}, native, 3, warning=warnings.append, fresh=False, normal=True
+        )
+        return ExitCode.SUCCESS if clean else ExitCode.UNCERTAIN
+
+    if active:
+        assert diagnostics.run_with_diagnostics(target, operation) == ExitCode.UNCERTAIN
+        text = (target.runtime_directory / "diagnostics.log").read_text()
+        assert f"launcher_pid={os.getpid()}" in text
+        assert f"exception_class={type(error).__name__}" in text
+        assert "exception_file=launch.py" in text and "exception_function=checkpoint_exit" in text
+        assert "PRIVATE" not in text and str(tmp_path) not in text
+        assert f"exception_code={6 if kind == 'conflict' else 'unknown'}" in text
+        assert f"exception_errno={13 if kind == 'os' else 'unknown'}" in text
+    else:
+        assert operation() == ExitCode.UNCERTAIN
+        assert not (target.runtime_directory / "diagnostics.log").exists()
+    assert warnings == ["original native history checkpoint failed"]
+    stop.assert_called_once()
+    assert stop.call_args.kwargs["expected_owner"] is native.owner
+    captured = capsys.readouterr()
+    assert not captured.out and not captured.err

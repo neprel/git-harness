@@ -202,11 +202,14 @@ def _empty_final_sync(receipt, adapters, environment, budget):
     store = HistoryStore(receipt.target, Environment.from_environ(environment))
     if not store.index_path.exists():
         return False  # Preserve ordinary disabled/non-enabling synchronization.
-    pin = store.pin()
+    store._layout()
     with (
-        store.unchanged(pin, budget.remaining()),
+        mutation_lock(store.lock_target, budget.remaining()),
         mutation_lock(receipt.target, budget.remaining()),
     ):
+        pin = store.pin()
+        if pin.import_sha256 is not None:
+            raise HistoryConflict("unresolved native import cannot authorize launch")
         snapshot = store.snapshot()
         if snapshot is None or (
             snapshot.source is not None

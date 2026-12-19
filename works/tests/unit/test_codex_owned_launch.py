@@ -1953,3 +1953,126 @@ def test_shared_server_requires_exact_private_profile_and_socket_identity(
     else:
         owned.server(native, endpoint, workspace.work, home, Budget(1))
         assert checked == [endpoint]
+
+
+def test_finalizer_serializes_nonempty_snapshot_after_same_owner_timer_commit(
+    workspace, processes, monkeypatch
+):
+    """Real worker.finish can checkpoint the resumed turn before finalizer locks."""
+    from contextlib import contextmanager
+
+    from git_harness.history import (
+        EventKind,
+        MessageContent,
+        PortableEvent,
+        Provenance,
+        Role,
+        SyncRequest,
+        synchronize,
+    )
+    from git_harness.processes import WorkerSession, WorkerSpec
+    from tests.support.history_harness import HistoryHarness
+
+    adapter = HistoryHarness("codex", workspace.root / "timer-native")
+    events = tuple(
+        PortableEvent(
+            str(i),
+            Provenance("codex", SID, i),
+            EventKind.MESSAGE,
+            MessageContent(text),
+            Role.USER if i % 2 == 0 else Role.ASSISTANT,
+        )
+        for i, text in enumerate(("initial", "initial reply", "resumed", "resumed reply"))
+    )
+    adapter.create(SID, events[:2])
+    adapter.active.add(SID)
+    child = processes.spawn(
+        [sys.executable, "-I", "-c", "import sys; print('ready',flush=True); sys.stdin.read()"],
+        stdin=subprocess.PIPE,
+    )
+    assert child.stdout.readline() == b"ready\n"
+    target = Target(workspace.work / "timer-target.json", workspace.work)
+    native = NativeSession(
+        "codex",
+        SID,
+        workspace.work,
+        owner=RuntimeOwner(
+            "", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()), "codex:" + SID
+        ),
+    )
+    native = replace(
+        native,
+        history_context=read_context.encode(native, Path(workspace.environment["CODEX_HOME"])),
+    )
+    register(target, native, adapter, 1)
+    data = session.read_registration(target)
+    native = session.native_session(target, data, session.registered_owner(target, data)[0])
+    adapters = {"codex": adapter}
+    with monkeypatch.context() as environment:
+        environment.setattr(os, "environ", workspace.environment)
+        worker = WorkerSession(
+            WorkerSpec(target, "timers", native.owner, {}, ("timer",)), adapters, 1, None
+        )
+    assert worker.check().available is True
+    child.stdin.close()
+    child.stdin = None
+    child.wait()
+    adapter.active.clear()
+    with pytest.raises(GitHarnessError, match="owner changed"):
+        worker.check_owner()
+    store = HistoryStore(target)
+    synchronize(store, adapters, workspace.environment, SyncRequest(1, enable=True))
+    initial = store.snapshot()
+    assert len(initial.events) == 2
+    adapter.append(SID, events[2])
+    adapter.append(SID, events[3])
+    go, committed = threading.Event(), threading.Event()
+    errors = []
+
+    def timer_finish():
+        try:
+            assert go.wait(15), "finalizer never reached history lock"
+            worker.finish()
+            assert len(store.snapshot().events) == 4
+        except BaseException as error:
+            errors.append(error)
+        finally:
+            committed.set()
+
+    timer = threading.Thread(target=timer_finish)
+    original_lock = session.mutation_lock
+    finalizer_thread = threading.current_thread()
+    reached = []
+
+    @contextmanager
+    def before_first_history_lock(selected, timeout=15):
+        if (
+            threading.current_thread() is finalizer_thread
+            and selected.path == store.lock_target.path
+            and not reached
+        ):
+            reached.append(True)
+            go.set()
+            assert committed.wait(15), "same-owner final checkpoint did not finish"
+            assert not errors
+        with original_lock(selected, timeout):
+            yield
+
+    monkeypatch.setattr(session, "mutation_lock", before_first_history_lock)
+    monkeypatch.setattr(launch, "mutation_lock", before_first_history_lock)
+    timer.start()
+    try:
+        actual = launch.finalize(
+            launch.Receipt(target, SID, native.owner), adapters, workspace.environment
+        )
+    finally:
+        go.set()
+        timer.join(15)
+    assert not timer.is_alive() and not errors and reached == [True]
+    assert actual is True
+    final = store.snapshot()
+    assert [event.content.text for event in final.events] == [
+        event.content.text for event in events
+    ]
+    assert final.events[:2] == initial.events
+    assert session.read_registration(target) == data

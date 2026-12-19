@@ -6,6 +6,7 @@ import sys
 import threading
 from contextlib import contextmanager, redirect_stderr
 from contextvars import ContextVar
+from pathlib import Path
 
 from .errors import ExitCode, GitHarnessError
 from .session import _runtime_directory
@@ -97,6 +98,44 @@ def warn(message):
     """Retain nonfatal warnings only in an already active diagnostic stream."""
     if isinstance(sys.stderr, _Stream):
         print(message, file=sys.stderr)
+
+
+def warn_exception(message, error):
+    """Closed caught-error facts in an active log; no message, locals or console."""
+    if not isinstance(sys.stderr, _Stream):
+        return
+    name = type(error).__name__
+    name = name if name.isascii() and name.isidentifier() and len(name) <= 80 else "unknown"
+    code = error.exit_code if isinstance(error, GitHarnessError) else None
+    code = int(code) if type(code) is ExitCode else "unknown"
+    location = ("unknown", "unknown", "unknown")
+    trace = error.__traceback__
+    while trace is not None:
+        frame = trace.tb_frame.f_code
+        try:
+            filename = Path(frame.co_filename).relative_to(Path(__file__).parent).name
+        except ValueError:
+            pass
+        else:
+            function = frame.co_name
+            if (
+                filename.endswith(".py")
+                and filename[:-3].isascii()
+                and filename[:-3].isidentifier()
+                and len(filename) <= 80
+                and function.isascii()
+                and function.isidentifier()
+                and len(function) <= 80
+            ):
+                location = (filename, function, trace.tb_lineno)
+        trace = trace.tb_next
+    filename, function, line = location
+    errno = error.errno if isinstance(error, OSError) and type(error.errno) is int else "unknown"
+    warn(
+        f"{message} (launcher_pid={os.getpid()}, exception_class={name}, "
+        f"exception_code={code}, exception_errno={errno}, exception_file={filename}, "
+        f"exception_function={function}, exception_line={line})"
+    )
 
 
 @warning_scope()

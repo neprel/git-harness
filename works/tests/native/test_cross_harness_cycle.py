@@ -54,6 +54,7 @@ def record_cycle_failure(out, report, state):
                 "last_current_error",
                 "last_current_code",
                 "last_probe",
+                "closing_foreground",
             )
         }
     )

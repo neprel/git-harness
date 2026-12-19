@@ -152,6 +152,28 @@ def closed_cycle_details(state):
         and probe["activity"] in {"idle", "busy", "waiting", "offline", "unknown"}
     ):
         values["last_probe"] = probe
+    closing = state.get("closing_foreground")
+    if (
+        type(closing) is dict
+        and closing.get("harness") in harnesses
+        and integer(closing.get("pid"), 1, 2**31 - 1)
+        and type(closing.get("created_at")) in (int, float)
+        and 0 < closing["created_at"] < 1e12
+        and closing.get("expected_exit") == 0
+        and type(closing.get("expected_exit")) is int
+        and "exit" in closing
+        and (closing["exit"] is None or integer(closing["exit"], -255, 255))
+    ):
+        record = {
+            key: closing[key] for key in ("harness", "pid", "created_at", "expected_exit", "exit")
+        }
+        if type(closing.get("forced_cleanup")) is bool:
+            record["forced_cleanup"] = closing["forced_cleanup"]
+        if "service_stop_exit" in closing and (
+            closing["service_stop_exit"] is None or integer(closing["service_stop_exit"], -255, 255)
+        ):
+            record["service_stop_exit"] = closing["service_stop_exit"]
+        values["closing_foreground"] = record
     return (
         values
         if any(value is not None for key, value in values.items() if key != "cached_state")

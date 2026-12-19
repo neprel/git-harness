@@ -473,8 +473,11 @@ def checkpoint_exit(
                     allow_empty=fresh,
                 ),
             )
-    except (OSError, ValueError, GitHarnessError):
+    except (OSError, ValueError, GitHarnessError) as error:
+        from .diagnostics import warn_exception
+
         clean = False
+        warn_exception("warning: original native history checkpoint failed", error)
         warning("original native history checkpoint failed")
     finally:
         try:

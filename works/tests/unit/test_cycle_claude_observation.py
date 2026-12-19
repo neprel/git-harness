@@ -205,3 +205,84 @@ def test_closed_validator_collectible_without_fixture_or_producer_imports():
     assert namespace["closed_cycle_details"](state()) == closed_cycle_details(state())
     assert closed_cycle_details({}) == {}
     assert closed_cycle_details({"claude_empty_input": {"unexpected": True}}) == {}
+
+
+@pytest.mark.parametrize(
+    "name,code,forced,service",
+    [
+        ("opencode", 5, False, 0),
+        ("opencode", -9, False, 0),
+        ("opencode", 0, True, 0),
+        ("opencode", 0, False, 1),
+        ("opencode", 0, False, 0),
+        ("codex", 0, False, 0),
+    ],
+)
+def test_actual_close_records_own_exit_before_assert_and_service_outcome(
+    tmp_path, monkeypatch, name, code, forced, service
+):
+    value = module.Cycle.__new__(module.Cycle)
+    close = Mock(return_value=forced)
+    view = SimpleNamespace(pid=123, birth=4.0, status=None, close=close)
+    view.pump = lambda: setattr(view, "status", code)
+    value.view, value.report = view, {}
+    value.enter = Mock()
+    value.workspace = SimpleNamespace(bin=tmp_path)
+    value.cwd, value.env = tmp_path, {}
+    stop = Mock(return_value=SimpleNamespace(returncode=service))
+    monkeypatch.setattr(module.subprocess, "run", stop)
+    if code or forced or name == "opencode" and service:
+        with pytest.raises(AssertionError):
+            value.close_normally(name, [], {})
+    else:
+        value.close_normally(name, [], {})
+    record = value.report["closing_foreground"]
+    assert record["harness"] == name and record["pid"] == 123 and record["created_at"] == 4.0
+    assert record["expected_exit"] == 0 and record["exit"] == code
+    assert close.call_count == (0 if code else 1)
+    assert stop.call_count == (1 if not code and not forced and name == "opencode" else 0)
+    if stop.called:
+        assert record["service_stop_exit"] == service
+    report = {"result": "failed"}
+    record_cycle_failure(tmp_path / "case.json", report, value.report)
+    assert report["failure_facts"]["cycle_details"]["closing_foreground"] == record
+    assert (
+        closed_cycle_details(report["failure_facts"]["cycle_details"])["closing_foreground"]
+        == record
+    )
+    value.enter.assert_called_once_with(
+        name, [], {}, "/quit" if name == "codex" else "/exit", paste=False
+    )
+
+
+def test_close_wait_failure_keeps_unknown_exit_and_primary_error():
+    value = module.Cycle.__new__(module.Cycle)
+    error = RuntimeError("original wait failure")
+
+    def pump():
+        raise error
+
+    value.view = SimpleNamespace(pid=123, birth=4.0, status=None, pump=pump)
+    value.report, value.enter = {}, Mock()
+    with pytest.raises(RuntimeError) as raised:
+        value.close_normally("opencode", [], {})
+    assert raised.value is error
+    assert value.report["closing_foreground"]["exit"] is None
+    assert closed_cycle_details(value.report)["closing_foreground"]["exit"] is None
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"harness": "unknown"},
+        {"pid": True},
+        {"created_at": float("nan")},
+        {"exit": True},
+        {"exit": 256},
+        {"expected_exit": False},
+    ],
+)
+def test_closed_foreground_refuses_invalid_exit_or_identity(change):
+    record = dict(harness="opencode", pid=123, created_at=4.0, expected_exit=0, exit=5)
+    record.update(change)
+    assert "closing_foreground" not in closed_cycle_details({"closing_foreground": record})

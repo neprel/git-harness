@@ -687,22 +687,34 @@ class Cycle:
             return None
 
     def close_normally(self, name, actions, seen):
+        closing = {
+            "harness": name,
+            "pid": self.view.pid,
+            "created_at": self.view.birth,
+            "expected_exit": 0,
+            "exit": None,
+        }
+        self.report["closing_foreground"] = closing
         command = "/quit" if name in {"codex", "pi"} else "/exit"
         self.enter(name, actions, seen, command, paste=False)
         while self.view.status is None:
             self.view.pump()
+        closing["exit"] = self.view.status
         assert self.view.status == 0, "normal foreground/native exit missing"
-        assert not self.view.close(), "normal close required forced cleanup"
+        closing["forced_cleanup"] = self.view.close()
+        assert not closing["forced_cleanup"], "normal close required forced cleanup"
         self.view = None
         if name == "opencode":
             # The accepted managed service can outlive its TUI. Stop only this
             # private selected service, then use verified cold history next.
+            closing["service_stop_exit"] = None
             result = subprocess.run(
                 [str(self.workspace.bin / "opencode"), "service", "stop"],
                 cwd=self.cwd,
                 env=self.env,
                 capture_output=True,
             )
+            closing["service_stop_exit"] = result.returncode
             assert result.returncode == 0
 
     def observe_codex_completion(self):

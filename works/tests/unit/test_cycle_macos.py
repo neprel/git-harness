@@ -163,7 +163,9 @@ def test_normal_close_gets_new_exit_window_but_keeps_exit_and_force_oracles(
     monkeypatch, status, forced, succeeds
 ):
     value, clock = case(monkeypatch)
-    value.view = SimpleNamespace(status=None, pump=lambda: None, close=lambda: forced)
+    value.view = SimpleNamespace(
+        pid=123, birth=4.0, status=None, pump=lambda: None, close=lambda: forced
+    )
     view = value.view
     seen = []
 
