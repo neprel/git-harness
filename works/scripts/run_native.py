@@ -161,7 +161,11 @@ def codex_manifest_pin(manifest):
         return {}
 
 
-def codex_progress_phases(case):
+def progress_phases(case):
+    if case == "claude":
+        return {"pytest", "entry", "collected"}
+    if case in ("claude-ordinary", "claude-channels", "claude-imported"):
+        return {"setup", "call", "teardown"}
     if case == "codex":
         return {"pytest", "entry", "collected"}
     if case in ("codex-managed", "codex-ordinary"):
@@ -264,7 +268,7 @@ def write_incomplete_report(
         "provider-join",
         "provider-closed",
     }
-    if selected := codex_progress_phases(case):
+    if selected := progress_phases(case):
         phases[case] = selected
     if path is None:
         return
@@ -339,7 +343,7 @@ def write_incomplete_report(
                     and prior.get("result") == "incomplete"
                     and prior.get("case") == case
                     and type(prior.get("phase")) is str
-                    and prior["phase"] in codex_progress_phases(case)
+                    and prior["phase"] in progress_phases(case)
                 ):
                     controller = prior.get("controller")
         if details := closed_controller_details(controller):
@@ -679,7 +683,7 @@ def main(argv=None):
                 if args.report
                 and (
                     args.suite == "cycle"
-                    or args.client in {"codex", "opencode"}
+                    or args.client in {"codex", "claude", "opencode"}
                     and args.suite in {"adapter", "acceptance"}
                     or args.client == "antigravity"
                     and args.suite in {"adapter", "acceptance"}
@@ -902,7 +906,7 @@ def main(argv=None):
                     prior = json.loads(args.report.read_text())
                     if (
                         not args.inside
-                        and args.client == "codex"
+                        and args.client in {"codex", "claude"}
                         and args.suite in {"adapter", "acceptance"}
                         and type(prior) is dict
                         and prior.get("result") == "incomplete"
@@ -910,12 +914,13 @@ def main(argv=None):
                         and prior.get("suite", args.suite) == args.suite
                         and type(prior.get("case")) is str
                         and type(prior.get("phase")) is str
-                        and prior["phase"] in codex_progress_phases(prior["case"])
+                        and prior["case"].split("-", 1)[0] == args.client
+                        and prior["phase"] in progress_phases(prior["case"])
                     ):
                         failure["inner_progress"] = {
                             key: prior[key] for key in ("result", "case", "phase")
                         }
-                        if prior["case"] != "codex":
+                        if prior["case"] in {"codex-managed", "codex-ordinary"}:
                             from tests.support.codex_progress import closed_controller_details
 
                             if details := closed_controller_details(prior.get("controller")):

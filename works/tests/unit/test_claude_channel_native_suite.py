@@ -30,6 +30,77 @@ REGISTRY_QUERY = urlencode(
 )
 
 
+@pytest.mark.parametrize("change", [None, "enabled", "disabled", "all-servers"])
+def test_channel_project_approval_survives_real_configure_before_native_start(
+    tmp_path, monkeypatch, change
+):
+    from contextlib import nullcontext
+
+    from git_harness.harnesses import HARNESSES
+    from tests.native.claude import channel_capsule as capsule
+    from tests.support import native_isolation
+
+    output, root = tmp_path / "output", tmp_path / "native"
+    manifest = tmp_path / "manifest.json"
+    record = {"executable": "/never-executed/claude", "sha256": "controlled"}
+    manifest.write_text(json.dumps({"schema_version": 1, "clients": {"claude": record}}))
+    request = SimpleNamespace(
+        config=SimpleNamespace(
+            getoption=lambda name: manifest if name == "--native-manifest" else "claude"
+        )
+    )
+    monkeypatch.setattr(capsule.platform, "machine", lambda: "x86_64")
+    monkeypatch.setattr(capsule.sys, "platform", "darwin")
+    monkeypatch.setattr(capsule.socket, "gethostbyname", lambda _: "127.0.0.1")
+    listener = SimpleNamespace(bind=lambda _: None)
+    monkeypatch.setattr(capsule.socket, "socket", lambda: nullcontext(listener))
+    monkeypatch.setattr(native_isolation, "enable_loopback", lambda: None)
+    monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {"controlled": True})
+    monkeypatch.setattr(capsule, "verify_client", lambda actual: actual == record)
+    monkeypatch.setattr(capsule, "certificates", lambda *a, **k: (tmp_path,) * 3)
+    monkeypatch.setattr(capsule, "_redirect_mcp", lambda *a: None)
+    for name in ("ROOT", "TARGET", "PAYLOAD", "ENVELOPE"):
+        monkeypatch.setattr(fixture, name, getattr(fixture, name))
+    configured = HARNESSES["claude"].configure
+
+    def configure(actual):
+        result = configured(actual)
+        settings = actual.config_directory / ".claude/settings.json"
+        data = json.loads(settings.read_text())
+        if change == "enabled":
+            data["enabledMcpjsonServers"].append("unrelated-server")
+        elif change == "disabled":
+            data["disabledMcpjsonServers"] = ["git-harness"]
+        elif change == "all-servers":
+            data["enableAllProjectMcpServers"] = True
+        settings.write_text(json.dumps(data))
+        return result
+
+    monkeypatch.setattr(HARNESSES["claude"], "configure", configure)
+    reached = []
+
+    def stop_before_proxy(*args):
+        reached.append(True)
+        raise RuntimeError("controlled stop before network and native startup")
+
+    monkeypatch.setattr(capsule, "ThreadingHTTPServer", stop_before_proxy)
+    report = capsule.exercise(request, monkeypatch, output, root)
+    if change:
+        assert report["error_type"] == "AssertionError" and not reached
+        assert "fixture_mcp_approval" not in report
+    else:
+        assert reached == [True]
+        assert report["configuration_preserved"]
+        assert report["fixture_mcp_approval"] == {
+            "file": ".claude/settings.json",
+            "enabledMcpjsonServers": ["git-harness"],
+            "consent_menu_coverage": False,
+        }
+        assert report["error"] == repr(
+            RuntimeError("controlled stop before network and native startup")
+        )
+
+
 def test_wait_failure_reports_predicate_call_site_without_native(tmp_path):
     case = controller.Scenario(tmp_path, "never-executed")
     case.view = SimpleNamespace(pump=lambda: None, status=0)

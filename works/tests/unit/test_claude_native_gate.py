@@ -14,6 +14,85 @@ from tests.native.claude import capsule, channel_capsule, import_capsule
 pytestmark = pytest.mark.unit
 
 
+@pytest.mark.parametrize("expected_status", ["idle", "busy"])
+def test_channels_readiness_waits_for_required_activity_while_live_input_is_unknown(
+    tmp_path, monkeypatch, expected_status
+):
+    import json
+
+    from tests.native.claude import channel_controller
+
+    descriptor = {"agent_id": "fixture-owner"}
+    native = SimpleNamespace(harness="claude", session_id="fixture-session")
+    case = channel_controller.Scenario.__new__(channel_controller.Scenario)
+    case.target = SimpleNamespace(path=tmp_path / "agent.json")
+    case.report = {"original_descriptor": descriptor}
+    case.view = SimpleNamespace(status=None, pump=lambda: None)
+    case.remaining = lambda: None
+    case.selected = lambda: native
+    monkeypatch.setattr(channel_controller, "read_registration", lambda _: descriptor)
+    sequence = [
+        (None, "unknown", 5),
+        (False, "offline", 3),
+        (True, "unknown", 0),
+        (True, "waiting", 0),
+        (True, "busy" if expected_status == "idle" else "idle", 0),
+        (True, expected_status, 0),
+    ]
+    observations, pending = [], iter(sequence)
+
+    def core(*arguments, expected):
+        assert arguments == ("check", "--json") and expected is None
+        available, status, exit_code = next(pending)
+        observations.append((available, status, exit_code))
+        value = {
+            "target": str(case.target.path),
+            "agent_id": descriptor["agent_id"],
+            "harness": native.harness,
+            "session_id": native.session_id,
+            "available": available,
+            "status": status,
+        }
+        return subprocess.CompletedProcess(arguments, exit_code, json.dumps(value), "")
+
+    case.core = core
+    case.wait_ready(native, expected_status=expected_status)
+    assert observations == sequence  # Unknown activity is not readiness or a failure.
+
+
+@pytest.mark.parametrize(
+    "available,status,exit_code",
+    [(None, "unknown", 0), (False, "offline", 0), (True, "unknown", 5), (True, "PRIVATE", 0)],
+)
+def test_channels_readiness_still_rejects_invalid_public_check_results(
+    tmp_path, monkeypatch, available, status, exit_code
+):
+    import json
+
+    from tests.native.claude import channel_controller
+
+    descriptor = {"agent_id": "fixture-owner"}
+    native = SimpleNamespace(harness="claude", session_id="fixture-session")
+    case = channel_controller.Scenario.__new__(channel_controller.Scenario)
+    case.target = SimpleNamespace(path=tmp_path / "agent.json")
+    case.report = {"original_descriptor": descriptor}
+    case.view = SimpleNamespace(status=None, pump=lambda: None)
+    case.remaining = lambda: None
+    case.selected = lambda: native
+    monkeypatch.setattr(channel_controller, "read_registration", lambda _: descriptor)
+    value = {
+        "target": str(case.target.path),
+        "agent_id": descriptor["agent_id"],
+        "harness": native.harness,
+        "session_id": native.session_id,
+        "available": available,
+        "status": status,
+    }
+    case.core = lambda *a, **kw: subprocess.CompletedProcess(a, exit_code, json.dumps(value), "")
+    with pytest.raises(AssertionError):
+        case.wait_ready(native)
+
+
 def mcp_menu(selected=2):
     from tests.native.claude import controller
 
