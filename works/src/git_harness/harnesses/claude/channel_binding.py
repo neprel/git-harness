@@ -234,7 +234,16 @@ def starting(sid, cwd, timeout):
             ):
                 current = native_session(target, data, owner)
                 if direct_scope(current) == target:
-                    native = replace(native, owner=owner, endpoints=current.endpoints)
+                    if read_context.home(current) != home:
+                        raise supervisor.OwnedUnknown(
+                            "Claude startup profile differs from current owner"
+                        )
+                    native = replace(
+                        native,
+                        owner=owner,
+                        endpoints=current.endpoints,
+                        history_context=current.history_context,
+                    )
         register(
             target,
             native,
