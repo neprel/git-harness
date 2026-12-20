@@ -1,6 +1,7 @@
 """Actual mock-owned I/O cancellation and original-error preservation, no Native."""
 
 import errno
+import json
 import socket
 import subprocess
 import threading
@@ -29,8 +30,13 @@ def capture_server_thread(monkeypatch):
     return threads
 
 
+@pytest.mark.parametrize("provider_kind", ["ordinary", "cycle"])
 @pytest.mark.parametrize("mode", ["idle", "partial_line", "partial_body", "pending_reply"])
-def test_context_closes_only_its_accepted_io_and_joins_non_daemon_handlers(monkeypatch, mode):
+def test_context_closes_only_its_accepted_io_and_joins_non_daemon_handlers(
+    monkeypatch, tmp_path, mode, provider_kind
+):
+    from tests.native import cycle_provider
+
     server_threads = capture_server_thread(monkeypatch)
     accepted, replying, stop = threading.Event(), threading.Event(), threading.Event()
     handlers, errors = [], []
@@ -49,8 +55,14 @@ def test_context_closes_only_its_accepted_io_and_joins_non_daemon_handlers(monke
             replying.set()
             assert handler.server.release.wait()
 
-        monkeypatch.setattr(support.Handler, "_chat", pending)
-    context = support.offline_provider()
+        handler = cycle_provider.CycleHandler if provider_kind == "cycle" else support.Handler
+        monkeypatch.setattr(handler, "_chat", pending)
+    progress = tmp_path / "cycle.json"
+    context = (
+        cycle_provider.provider(progress_report=progress)
+        if provider_kind == "cycle"
+        else support.offline_provider()
+    )
     provider = context.__enter__()
     provider.handle_error = lambda *_: None  # Expected EOF during fixture cleanup.
     client = socket.create_connection(provider.server_address)
@@ -122,6 +134,12 @@ def test_context_closes_only_its_accepted_io_and_joins_non_daemon_handlers(monke
     assert not handlers[0].daemon and provider.daemon_threads is False
     assert not provider._connections
     provider.server_close()  # A completed close is repeatable.
+    if provider_kind == "cycle":
+        assert json.loads(progress.read_text()) == {
+            "result": "incomplete",
+            "case": "shared-cycle",
+            "phase": "provider-closed",
+        }
 
 
 @pytest.mark.parametrize("error_number", [None, errno.EBADF, errno.ENOTCONN, errno.EIO])
@@ -172,16 +190,22 @@ def test_constructor_bind_failure_keeps_original_error_and_closes_socket(monkeyp
     assert caught.value is failure and sockets[0].fileno() == -1
 
 
+@pytest.mark.parametrize("provider_kind", ["ordinary", "cycle"])
 @pytest.mark.parametrize(
     "primary",
     [
         None,
-        subprocess.TimeoutExpired(["ordinary-fixture"], 0.2),
-        RuntimeError("original failure"),
-        KeyboardInterrupt(),
+        pytest.param(lambda: subprocess.TimeoutExpired(["ordinary-fixture"], 0.2), id="timeout"),
+        pytest.param(lambda: RuntimeError("original failure"), id="runtime"),
+        pytest.param(KeyboardInterrupt, id="interrupt"),
     ],
 )
-def test_cleanup_error_is_failure_and_cannot_replace_existing_exception(monkeypatch, primary):
+def test_cleanup_error_is_failure_and_cannot_replace_existing_exception(
+    monkeypatch, tmp_path, primary, provider_kind
+):
+    from tests.native import cycle_provider
+
+    primary = primary() if primary is not None else None
     server_threads = capture_server_thread(monkeypatch)
     original = support.OfflineProvider.server_close
     failure = OSError(errno.EIO, "private cleanup detail")
@@ -192,11 +216,19 @@ def test_cleanup_error_is_failure_and_cannot_replace_existing_exception(monkeypa
 
     monkeypatch.setattr(support.OfflineProvider, "server_close", close)
     expected = failure if primary is None else primary
-    with pytest.raises(type(expected)) as caught, support.offline_provider():
+    progress = tmp_path / "cycle.json"
+    context = (
+        cycle_provider.provider(progress_report=progress)
+        if provider_kind == "cycle"
+        else support.offline_provider()
+    )
+    with pytest.raises(type(expected)) as caught, context:
         if primary is not None:
             raise primary
     assert caught.value is expected
     assert len(server_threads) == 1 and not server_threads[0].is_alive()
+    if provider_kind == "cycle":
+        assert json.loads(progress.read_text())["phase"] == "provider-join"
     if primary is not None:
         assert caught.value.__notes__ == ["Mock cleanup also raised OSError"]
         assert "private cleanup detail" not in caught.value.__notes__[0]

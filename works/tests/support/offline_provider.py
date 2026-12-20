@@ -469,10 +469,13 @@ class Handler(BaseHTTPRequestHandler):
 
 
 @contextmanager
-def offline_provider(
-    steps: tuple[Step, ...] = (), *, max_body=4 * 1024**2, max_requests=32
-) -> Iterator[OfflineProvider]:
-    provider = OfflineProvider(steps, max_body, max_requests)
+def running_provider(provider: OfflineProvider, *, progress=None) -> Iterator[OfflineProvider]:
+    """Own one configured mock's serving thread and accepted I/O lifetime."""
+
+    def checkpoint(stage):
+        if progress is not None:
+            progress(stage)
+
     thread = threading.Thread(target=provider.serve_forever, kwargs={"poll_interval": 0.01})
     thread.start()
     failure = None
@@ -484,13 +487,25 @@ def offline_provider(
     finally:
         try:
             provider.release.set()
+            checkpoint("shutdown")
             provider.shutdown()
             try:
+                checkpoint("close")
                 provider.server_close()
             finally:
+                checkpoint("join")
                 thread.join()
                 assert not thread.is_alive(), "provider did not terminate"
+            checkpoint("closed")
         except Exception as error:
             if failure is None:
                 raise
             failure.add_note("Mock cleanup also raised " + type(error).__name__)
+
+
+@contextmanager
+def offline_provider(
+    steps: tuple[Step, ...] = (), *, max_body=4 * 1024**2, max_requests=32
+) -> Iterator[OfflineProvider]:
+    with running_provider(OfflineProvider(steps, max_body, max_requests)) as provider:
+        yield provider

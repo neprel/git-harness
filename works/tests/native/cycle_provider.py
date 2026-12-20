@@ -1,14 +1,19 @@
 """Existing deterministic provider envelopes with the cycle's strict context oracle."""
 
 import json
-import threading
 from contextlib import contextmanager
 from urllib.parse import urlsplit
 
 from scripts.run_native import write_incomplete_report
 from tests.native.antigravity import protocol as gemini
 from tests.native.cycle_protocol import MODELS, TITLE_FORMAT, TITLE_PREFIX, USERS, State, text
-from tests.support.offline_provider import Handler, OfflineProvider, Step, strict_object
+from tests.support.offline_provider import (
+    Handler,
+    OfflineProvider,
+    Step,
+    running_provider,
+    strict_object,
+)
 
 
 def refusal_shape(body, protocol, sequence, state, error):
@@ -168,17 +173,9 @@ def provider(*, progress_report=None):
     server.state = State()
     server.discoveries = 0
     server.refusal_facts = []
-    thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01})
-    thread.start()
-    try:
-        yield server
-    finally:
-        server.release.set()
-        write_incomplete_report(progress_report, "shared-cycle", "provider-shutdown")
-        server.shutdown()
-        write_incomplete_report(progress_report, "shared-cycle", "provider-close")
-        server.server_close()
-        write_incomplete_report(progress_report, "shared-cycle", "provider-join")
-        thread.join()
-        assert not thread.is_alive(), "cycle mock did not terminate"
-        write_incomplete_report(progress_report, "shared-cycle", "provider-closed")
+
+    def checkpoint(stage):
+        write_incomplete_report(progress_report, "shared-cycle", "provider-" + stage)
+
+    with running_provider(server, progress=checkpoint) as active:
+        yield active
