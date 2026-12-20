@@ -441,7 +441,7 @@ def test_native_option_values_and_prompt_boundaries_cannot_invent_selection(argu
 
 
 @pytest.fixture
-def registered(workspace, monkeypatch, fake_clock):
+def registered(workspace, monkeypatch, fake_clock, request):
     # These are functional ingress cases, not runner-speed/deadline tests.
     # Keep real loopback HTTP, but let logical time own the product budget.
     monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
@@ -488,6 +488,7 @@ def registered(workspace, monkeypatch, fake_clock):
         False,
         parent.created_at,
         "linux::fake",
+        getattr(request, "param", None),
     )
     monkeypatch.setattr(binding, "capture", lambda timeout: captured)
     monkeypatch.setattr(supervisor, "supported_platform", lambda: True)
@@ -513,7 +514,14 @@ def registered(workspace, monkeypatch, fake_clock):
     )
     server.binding, server.native = captured, native
     state = metadata.Observation(
-        parent.pid, parent.created_at, "linux::fake", "fake-pin", workspace.work, SID, "idle"
+        parent.pid,
+        parent.created_at,
+        "linux::fake",
+        "fake-pin",
+        workspace.work,
+        SID,
+        "idle",
+        client_version=captured.client_version,
     )
     monkeypatch.setattr(metadata, "observe", lambda *args: state)
     parent_process = SimpleNamespace(
@@ -568,6 +576,30 @@ def test_product_core_channel_delivery_preserves_payload_and_never_claims_admiss
     assert len(sent) == 1 and json.loads(sent[0])["params"] == {"content": payload}
     state = r.adapter.probe(ProbeRequest(r.native, 2, registration_path=r.binding.target.path))
     assert state.status is Activity.IDLE and not state.safe_queue and not state.safe_terminal
+
+
+@pytest.mark.parametrize("registered", ["observed-release"], indirect=True)
+def test_start_hook_preserves_published_ingress_context_and_idle_probe(registered, monkeypatch):
+    from git_harness.harnesses.claude import observation
+
+    r = registered
+    target = r.binding.target
+    published = r.native
+    assert json.loads(published.history_context)["client_version"] == "observed-release"
+    monkeypatch.setattr(r.parent, "pid", r.binding.parent.pid, raising=False)
+    monkeypatch.setattr(binding, "_process", lambda _: r.parent)
+    monkeypatch.setattr(binding.os, "getppid", lambda: r.binding.parent.pid)
+    # Ordinary Channels is outside the renderer's tmux pane: failed ingress
+    # cannot certify exact terminal input through the shared fallback.
+    monkeypatch.setattr(observation, "capture_visible", lambda *a: None)
+    request = ProbeRequest(published, 2, registration_path=target.path)
+    assert r.adapter.probe(request).status is Activity.IDLE
+    binding.starting(SID, r.binding.cwd, 2)
+    current = native_session(target, read_registration(target))
+    assert current.owner == published.owner and current.endpoints == published.endpoints
+    result = r.adapter.probe(replace(request, session=current))
+    assert result.available is True and result.status is Activity.IDLE
+    assert current.history_context == published.history_context
 
 
 def test_product_partial_write_disables_channel_without_retry_or_fallback(registered):

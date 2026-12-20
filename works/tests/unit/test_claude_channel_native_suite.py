@@ -1047,10 +1047,14 @@ def test_channel_trust_refuses_another_directory_before_any_key(tmp_path, header
     assert not writes
 
 
+@pytest.mark.parametrize("progress", [False, True])
 def test_development_consent_transitions_to_current_trust_without_an_extra_key(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, progress
 ):
-    case = controller.Scenario(tmp_path, "never-executed")
+    path = tmp_path / "public.json"
+    case = controller.Scenario(
+        tmp_path, "never-executed", progress_report=path if progress else None
+    )
     trust = f"Trust this folder?\n{case.target.launch_directory}"
     no, yes = (
         trust + "\n❯ No, exit\nYes, I trust this folder",
@@ -1080,6 +1084,27 @@ def test_development_consent_transitions_to_current_trust_without_an_extra_key(
     monkeypatch.setattr(controller.time, "sleep", lambda _: None)
     assert case.onboard() is native
     assert writes == [b"1", b"\x1b[B", b"\r"]
+    if progress:
+        facts = json.loads(path.read_text())["controller"]["observation"]
+        assert facts["controller_dev_step_done"] and facts["controller_trust_step_done"]
+        assert facts["onboard_shortcuts_visible"]
+        assert not facts["onboard_dev_warning_visible"]
+        assert not facts["controller_mcp_step_done"]
+    else:
+        assert not path.exists()
+
+
+def test_channel_progress_publication_failure_cannot_change_existing_wait(tmp_path, monkeypatch):
+    from scripts import run_native
+
+    case = controller.Scenario(tmp_path, "never-executed", progress_report=tmp_path / "public")
+    case.view = SimpleNamespace(status=None, pump=lambda: None)
+    monkeypatch.setattr(
+        run_native, "write_incomplete_report", Mock(side_effect=OSError("controlled write failure"))
+    )
+    assert case.wait(lambda: True) is True
+    case.save()
+    assert (tmp_path / "controller.json").exists()
 
 
 def test_historical_current_trust_text_cannot_authorize_any_consent_key(tmp_path):

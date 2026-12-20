@@ -18,7 +18,7 @@ import tempfile
 import time
 import uuid
 from collections.abc import Iterator, Mapping
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from dataclasses import asdict, dataclass, field
 from dataclasses import replace as dataclass_replace
 from functools import lru_cache
@@ -685,8 +685,9 @@ def register(
     return_receipt: bool = False,
     retired_owner: RuntimeOwner | None = None,
     descriptor_only: bool = False,
+    _locked: bool = False,
 ) -> dict | RegistrationReceipt:
-    """Publish one coherent process/session pair under the target mutation lock."""
+    """Publish a coherent pair; an internal caller may already hold the target lock."""
     from . import local_state
     from .harnesses.base import ProbeRequest, ProbeResult
     from .processes import stop_workers
@@ -700,7 +701,7 @@ def register(
         session.owner is not None and process_alive(session.owner.process) is not True
     ):
         raise local_state.unknown("new native process cannot be verified")
-    with mutation_lock(target, budget.remaining()):
+    with nullcontext() if _locked else mutation_lock(target, budget.remaining()):
         previous = read_registration(target) if target.path.exists() else None
         pending_label = None
         state = local_state.load(target)

@@ -435,8 +435,9 @@ class Renderer:
 
 
 class Scenario:
-    def __init__(self, output, client):
+    def __init__(self, output, client, *, progress_report=None):
         self.output, self.client = Path(output), client
+        self.progress_report = progress_report
         self.view = None
         self.timer_exit = None
         self.target = Target(TARGET, ROOT / "work")
@@ -454,6 +455,16 @@ class Scenario:
 
     def save(self):
         self.output.joinpath("controller.json").write_text(json.dumps(self.report, indent=2))
+        self.checkpoint()
+
+    def checkpoint(self):
+        if getattr(self, "progress_report", None) is not None:
+            with suppress(Exception):
+                from scripts.run_native import write_incomplete_report
+
+                write_incomplete_report(
+                    self.progress_report, "claude-channels", "call", controller=self.report
+                )
 
     def remaining(self, maximum=15):
         if self.output.joinpath("unexpected-request").exists():
@@ -485,11 +496,15 @@ class Scenario:
         self.report.setdefault("failure_observation", {})["wait_call_line"] = sys._getframe(
             1
         ).f_lineno
+        self.checkpoint()
         while True:
             self.remaining()
             self.view.pump()
             result = predicate()
             if result:
+                if getattr(self, "progress_report", None) is not None:
+                    self.report["failure_observation"].pop("wait_call_line", None)
+                    self.checkpoint()
                 return result
             if self.view.status is not None:
                 raise RuntimeError("TUI ended before observation")
@@ -724,6 +739,11 @@ class Scenario:
             self.remaining()
             self.view.pump()
             frame = self.view.screen()
+            if getattr(self, "progress_report", None) is not None:
+                self.report.setdefault("failure_observation", {}).update(
+                    onboarding_observation(frame, done)
+                )
+                self.checkpoint()
             compact = "".join(frame.split())
             current_trust = "Trustthisfolder?" in compact
             choice = None
@@ -1162,5 +1182,13 @@ class Scenario:
 
 
 if __name__ == "__main__":
-    case = Scenario(sys.argv[1], sys.argv[2])
+    case = Scenario(
+        sys.argv[1],
+        sys.argv[2],
+        progress_report=(
+            Path(sys.argv[sys.argv.index("--progress-report") + 1])
+            if "--progress-report" in sys.argv[3:]
+            else None
+        ),
+    )
     case.run()
