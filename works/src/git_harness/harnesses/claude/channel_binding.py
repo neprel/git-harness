@@ -16,6 +16,7 @@ from ...session import (
     RuntimeOwner,
     Target,
     local_boot,
+    mutation_lock,
     native_session,
     read_registration,
     register,
@@ -218,20 +219,30 @@ def starting(sid, cwd, timeout):
         owner=RuntimeOwner("", identity, _runtime(target, cwd, home, sid, identity)),
     )
     native = replace(native, history_context=read_context.encode(native, home))
-    if target.path.exists():
-        data = read_registration(target)
-        owner, alive = registered_owner(target, data)
-        if (
-            data["harness"] == "claude"
-            and data["claude"]["session_id"] == sid
-            and alive is True
-            and owner is not None
-            and owner.process == identity
-        ):
-            current = native_session(target, data, owner)
-            if direct_scope(current) == target:
-                native = replace(native, owner=owner, endpoints=current.endpoints)
-    register(target, native, HARNESSES["claude"], budget.remaining(), adapters=HARNESSES)
+    # The hook and MCP publish the same owner concurrently. Read and preserve
+    # endpoint state inside the same mutation boundary as the hook commit.
+    with mutation_lock(target, budget.remaining()):
+        if target.path.exists():
+            data = read_registration(target)
+            owner, alive = registered_owner(target, data)
+            if (
+                data["harness"] == "claude"
+                and data["claude"]["session_id"] == sid
+                and alive is True
+                and owner is not None
+                and owner.process == identity
+            ):
+                current = native_session(target, data, owner)
+                if direct_scope(current) == target:
+                    native = replace(native, owner=owner, endpoints=current.endpoints)
+        register(
+            target,
+            native,
+            HARNESSES["claude"],
+            budget.remaining(),
+            adapters=HARNESSES,
+            _locked=True,
+        )
     return None
 
 
