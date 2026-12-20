@@ -410,7 +410,8 @@ class Scenario:
             raise RuntimeError("owned fixture identity bound exceeded")
         self.known[pid] = birth
 
-    def capture_metadata(self, until):
+    def capture_metadata(self, until, *, startup=False):
+        """Private owned snapshot; startup counts cover tracked identities, not a census."""
         paths = [
             ("registration", self.target.path),
             ("owners", self.target.runtime_directory / "owners.json"),
@@ -425,6 +426,70 @@ class Scenario:
             "processes": [],
             "files": [],
         }
+        if startup:
+            facts = {"complete": False}
+            association = {"native": []}
+            try:
+                launch = launch_record(self.target)
+                child = launch.get("child") if launch else None
+                association["child"] = child
+                facts["launch_present"] = launch is not None
+                expected = shutil.which("claude")
+                if expected is None:
+                    raise ValueError("fixture executable is unavailable")
+                expected = Path(expected).resolve(strict=True)
+                for pid, birth in self.known.items():
+                    if time.monotonic() >= until:
+                        raise TimeoutError("existing metadata capture budget exhausted")
+                    try:
+                        process = psutil.Process(pid)
+                        if (
+                            process.create_time() != birth
+                            or Path(process.exe()).resolve() != expected
+                        ):
+                            continue
+                        environment = process.environ()
+                        actual_home = native_home(environment)
+                        actual_cwd = Path(process.cwd())
+                        item = {
+                            "pid": pid,
+                            "created_at": birth,
+                            "parent_pid": process.ppid(),
+                            "child_match": child == {"pid": pid, "created_at": birth},
+                            "parent_match": bool(child)
+                            and process.ppid() == child["pid"]
+                            and same_process(child["pid"], child["created_at"]) is True,
+                            "home": str(actual_home),
+                            "cwd": str(actual_cwd),
+                            "home_match": actual_home == self.home,
+                            "cwd_match": actual_cwd == self.target.launch_directory,
+                            "profile_publication_present": (
+                                actual_home / "sessions" / f"{pid}.json"
+                            ).exists(),
+                            "publication_present": (
+                                self.home / "sessions" / f"{pid}.json"
+                            ).exists(),
+                        }
+                        if process.create_time() != birth:
+                            raise ValueError("captured identity changed")
+                        association["native"].append(item)
+                    except psutil.NoSuchProcess:
+                        continue
+                facts["native_count"] = len(association["native"])
+                for field in (
+                    "child_match",
+                    "parent_match",
+                    "home_match",
+                    "cwd_match",
+                    "publication_present",
+                ):
+                    facts[field + "_count"] = sum(item[field] for item in association["native"])
+                facts["complete"] = True
+            except (OSError, ValueError, KeyError, TypeError, GitHarnessError, psutil.Error):
+                pass  # Optional observation must never replace the original refusal.
+            association["facts"] = facts
+            row["startup_association"] = association
+            self.state.setdefault("failure_observation", {})["startup_association"] = facts
         for directory in (self.home, self.home / "sessions"):
             if time.monotonic() >= until:
                 row["incomplete"] = True
@@ -911,6 +976,8 @@ class Scenario:
             if startup and self.startup_pending():
                 if owned_startup_failed(self.target, self.state):
                     self.state["owned_startup_failure"] = "claude"
+                    with suppress(Exception):
+                        self.capture_metadata(time.monotonic() + 0.5, startup=True)
                     raise RuntimeError("Claude owning helper permanently refused init")
                 time.sleep(0.15)
                 continue

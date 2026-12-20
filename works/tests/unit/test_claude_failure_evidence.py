@@ -3,10 +3,13 @@
 import ast
 import inspect
 import json
+import os
 import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
+import psutil
 import pytest
 
 from tests.native.claude import channel_controller, import_capsule, import_controller
@@ -19,6 +22,139 @@ OWNED_METADATA_WARNING = (
     "metadata_cause=FileNotFoundError, metadata_errno=2, "
     "metadata_entry=owner-publication) (init_stage=metadata)"
 )
+
+
+@pytest.mark.parametrize("imported", [False, True])
+@pytest.mark.parametrize("published", [False, True])
+@pytest.mark.parametrize("platform", ["linux", "darwin"])
+def test_owned_python_refusal_captures_association_before_cleanup_and_closed_export(
+    tmp_path, monkeypatch, imported, published, platform
+):
+    from tests.native.claude import controller, failure_projection
+
+    module = import_controller.base if imported else controller
+    kind = import_controller.ImportedScenario if imported else controller.Scenario
+    home = tmp_path / "PRIVATE_HOME"
+    sessions = home / "sessions"
+    sessions.mkdir(parents=True)
+    runtime, output = tmp_path / "runtime", tmp_path / "output"
+    runtime.mkdir()
+    output.mkdir()
+    (runtime / "diagnostics.log").write_text(OWNED_METADATA_WARNING + "\n")
+    child = subprocess.Popen(
+        [sys.executable, "-c", "import sys; print('ready', flush=True); sys.stdin.read()"],
+        cwd=tmp_path,
+        env={**os.environ, "HOME": str(home.parent), "CLAUDE_CONFIG_DIR": str(home)},
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+    )
+    try:
+        assert child.stdout.readline() == b"ready\n"
+        birth = psutil.Process(child.pid).create_time()
+        publication = sessions / f"{child.pid}.json"
+        if published:
+            publication.write_text('{"PRIVATE": true}')
+        monkeypatch.setattr(
+            module,
+            "launch_record",
+            lambda target: {"child": {"pid": child.pid, "created_at": birth}},
+        )
+        monkeypatch.setattr(module.shutil, "which", lambda name: sys.executable)
+        case = kind.__new__(kind)
+        case.target = SimpleNamespace(
+            path=tmp_path / "target", runtime_directory=runtime, launch_directory=tmp_path
+        )
+        case.output, case.home, case.known = output, home, {child.pid: birth}
+        case.state, case.started, case.phase = {}, module.time.monotonic(), "import"
+        case.remaining = lambda maximum: maximum
+        case.startup_pending = lambda: True
+        case.screen = lambda: {"fields": ["0", "0", "", "0", "0", "120", "40", "0", ""], "text": ""}
+        with pytest.raises(RuntimeError, match="permanently refused init"):
+            case.wait_empty(startup=True)
+        private = json.loads((output / "owned-metadata.jsonl").read_text())
+        assert private["startup_association"]["child"] == {"pid": child.pid, "created_at": birth}
+        actual = private["startup_association"]["native"]
+        assert len(actual) == 1 and actual[0]["pid"] == child.pid
+        assert actual[0]["publication_present"] is published
+        assert actual[0]["home"] == str(home) and actual[0]["cwd"] == str(tmp_path)
+        assert actual[0]["profile_publication_present"] is published
+        # Original cleanup can now remove live evidence; exports use the snapshot.
+        child.terminate()
+        child.wait()
+        publication.unlink(missing_ok=True)
+        monkeypatch.setattr(failure_projection, "sys", SimpleNamespace(platform=platform))
+        case.state.update(error_type="RuntimeError", error_file="controller.py", error_line=914)
+        facts = record_failure(
+            output,
+            "claude-imported" if imported else "claude-ordinary",
+            {"result": "failed", "audited_exit": 1, "controller": case.state},
+        )
+        association = facts["observation"]["startup_association"]
+        assert association == dict(
+            complete=True,
+            launch_present=True,
+            native_count=1,
+            child_match_count=1,
+            parent_match_count=0,
+            home_match_count=1,
+            cwd_match_count=1,
+            publication_present_count=int(published),
+        )
+        assert (
+            failure_projection.closed_text_facts(facts["observation"])["startup_association"]
+            == association
+        )
+        assert "PRIVATE" not in json.dumps(facts)
+        assert str(child.pid) not in json.dumps(association)
+    finally:
+        if child.poll() is None:
+            child.terminate()
+            child.wait()
+        child.stdin.close()
+        child.stdout.close()
+
+
+def test_startup_association_projection_rejects_private_and_invalid_values():
+    from tests.native.claude.failure_projection import closed_text_facts
+
+    assert (
+        closed_text_facts(
+            {
+                "startup_association": {
+                    "pid": 1234,
+                    "path": "/PRIVATE",
+                    "native_count": True,
+                    "child_match_count": -1,
+                    "home_match_count": 257,
+                    "complete": "PRIVATE",
+                    "launch_present": None,
+                }
+            }
+        )
+        == {}
+    )
+
+
+def test_association_capture_error_never_replaces_primary_refusal(tmp_path, monkeypatch):
+    from tests.native.claude import controller
+
+    runtime = tmp_path / "runtime"
+    runtime.mkdir()
+    (runtime / "diagnostics.log").write_text(OWNED_METADATA_WARNING + "\n")
+    case = controller.Scenario.__new__(controller.Scenario)
+    case.target = SimpleNamespace(runtime_directory=runtime)
+    case.state = {}
+    case.remaining = lambda maximum: maximum
+    case.startup_pending = lambda: True
+    case.screen = lambda: {"fields": ["0", "0", "", "0", "0", "120", "40", "0", ""], "text": ""}
+
+    def denied(*args, **kwargs):
+        raise PermissionError("PRIVATE")
+
+    monkeypatch.setattr(case, "capture_metadata", denied)
+    with pytest.raises(RuntimeError, match="permanently refused init"):
+        case.wait_empty(startup=True)
+    assert case.state["owned_startup_failure"] == "claude"
 
 
 @pytest.mark.parametrize("platform", ["linux", "darwin"])

@@ -415,6 +415,24 @@ def closed_channel_wait(state):
 def closed_text_facts(observation):
     """Same privacy contract for the artifact and duplicate stdout projection."""
     values = {}
+    association = observation.get("startup_association")
+    if type(association) is dict:
+        closed = {}
+        for key in ("complete", "launch_present"):
+            if type(association.get(key)) is bool:
+                closed[key] = association[key]
+        for key in (
+            "native_count",
+            "child_match_count",
+            "parent_match_count",
+            "home_match_count",
+            "cwd_match_count",
+            "publication_present_count",
+        ):
+            if type(association.get(key)) is int and 0 <= association[key] <= 256:
+                closed[key] = association[key]
+        if closed:
+            values["startup_association"] = closed
     warning = closed_owned_startup_warning(observation.get("retained_owned_startup_warning"))
     if warning is not None:
         values["retained_owned_startup_warning"] = warning
