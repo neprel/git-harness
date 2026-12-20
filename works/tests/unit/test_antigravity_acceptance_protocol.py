@@ -1395,9 +1395,11 @@ def test_native_capsule_requires_recorded_integrity_before_client_or_confinement
         capsule.exercise(request, tmp_path / "out", delivery_only=True)
 
 
-@pytest.mark.parametrize("checkpoint_only", [False, True])
-def test_capsule_capture_observations_are_scoped_to_checkpoint_and_keep_real_exit(
-    tmp_path, monkeypatch, checkpoint_only
+@pytest.mark.parametrize(
+    "checkpoint_only,delivery_only", [(False, False), (True, False), (False, True)]
+)
+def test_capsule_capture_observations_identify_each_mode_and_keep_real_exit(
+    tmp_path, monkeypatch, checkpoint_only, delivery_only
 ):
     import subprocess
     from pathlib import Path
@@ -1423,9 +1425,21 @@ def test_capsule_capture_observations_are_scoped_to_checkpoint_and_keep_real_exi
     monkeypatch.setattr(capsule, "enable_loopback", lambda: None)
     monkeypatch.setattr(capsule, "verify_isolation", lambda: {"loopback": "connected"})
     observations = []
+    observing = checkpoint_only or delivery_only
+    case = "antigravity-delivery" if delivery_only else "antigravity-checkpoint"
+    if delivery_only:
+        from scripts.run_native import write_incomplete_report
+
+        write_incomplete_report(
+            public,
+            "antigravity-checkpoint",
+            "evidence-copied",
+            controller={"result": "passed", "root_pid": 123, "root_exit": 0},
+        )
 
     def controlled_capture(argv, **kwargs):
-        assert ("progress" in kwargs) == checkpoint_only
+        assert ("progress" in kwargs) == observing
+        assert ("--progress-report" in argv) == observing
         root = Path(argv[4])
         evidence = root / "evidence"
         evidence.mkdir(parents=True)
@@ -1439,7 +1453,7 @@ def test_capsule_capture_observations_are_scoped_to_checkpoint_and_keep_real_exi
                 (evidence / "controller.json").write_text(
                     json.dumps({"result": "failed", "payload": "PRIVATE"})
                 )
-            if checkpoint_only:
+            if observing:
                 kwargs["progress"](stage, 321, code)
                 observations.append(json.loads(public.read_text()))
         return subprocess.CompletedProcess(argv, 7, b"", b"")
@@ -1452,10 +1466,19 @@ def test_capsule_capture_observations_are_scoped_to_checkpoint_and_keep_real_exi
             )
         )
     )
-    report = capsule.exercise(request, tmp_path / "out", checkpoint_only=checkpoint_only)
+    report = capsule.exercise(
+        request, tmp_path / "out", checkpoint_only=checkpoint_only, delivery_only=delivery_only
+    )
     assert report["result"] == "failed" and report["controller_exit"] == 7
-    if checkpoint_only:
+    if observing:
+        assert observations[0] == {
+            "result": "incomplete",
+            "case": case,
+            "phase": "capture-root-started",
+            "controller": {"root_pid": 321},
+        }
         final = json.loads(public.read_text())
+        assert final["case"] == case
         assert final["result"] == "incomplete" and final["phase"] == "evidence-copied"
         assert final["controller"] == {"result": "failed", "root_pid": 321, "root_exit": 7}
         assert all("PRIVATE" not in json.dumps(row) for row in observations)

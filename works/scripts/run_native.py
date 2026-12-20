@@ -210,6 +210,13 @@ def write_incomplete_report(
             "controller-return",
         },
     }
+    phases["antigravity-delivery"] = phases["antigravity-checkpoint"] | {
+        "busy-from",
+        "watcher",
+        "timer",
+        "primary-exit",
+        "final-sync",
+    }
     opencode_phases = {
         "entry",
         "controller-wait",
@@ -283,7 +290,7 @@ def write_incomplete_report(
             return
         value.update(client=client, suite=suite)
     if (
-        case == "antigravity-checkpoint"
+        case in {"antigravity-checkpoint", "antigravity-delivery"}
         and (
             phase == "controller-return"
             or phase.startswith("capture-")

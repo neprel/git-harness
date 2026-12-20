@@ -82,9 +82,10 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
         progress = request.config.getoption("--native-progress-report", default=None)
         root = Path(temporary) / "native"
         capture_facts = {}
+        progress_case = "antigravity-delivery" if delivery_only else "antigravity-checkpoint"
 
         def checkpoint(stage, pid=None, code=None):
-            if not checkpoint_only:
+            if not (checkpoint_only or delivery_only):
                 return
             from scripts.run_native import write_incomplete_report
 
@@ -100,7 +101,7 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
                 capture_facts["root_exit"] = code
             write_incomplete_report(
                 progress,
-                "antigravity-checkpoint",
+                progress_case,
                 "capture-" + stage if stage != "evidence-copied" else stage,
                 controller=capture_facts,
             )
@@ -115,11 +116,15 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
                 str(binary),
                 *(["--checkpoint-only"] if checkpoint_only else []),
                 *(["--delivery-only"] if delivery_only else []),
-                *(["--progress-report", str(progress)] if checkpoint_only and progress else []),
+                *(
+                    ["--progress-report", str(progress)]
+                    if (checkpoint_only or delivery_only) and progress
+                    else []
+                ),
             ],
             environment={"HOME": temporary, "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin"},
             cwd=Path(temporary),
-            **({"progress": checkpoint} if checkpoint_only else {}),
+            **({"progress": checkpoint} if checkpoint_only or delivery_only else {}),
         )
         checkpoint("return")
         if (root / "evidence").exists():

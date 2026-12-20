@@ -811,14 +811,15 @@ def test_incomplete_codex_manifest_identity_is_closed(tmp_path, change):
     assert "PRIVATE" not in path.read_text()
 
 
+@pytest.mark.parametrize("case", ["antigravity-checkpoint", "antigravity-delivery"])
 @pytest.mark.parametrize("result,code", [("passed", 0), ("failed", 1), ("failed", -15)])
 def test_antigravity_capture_keeps_reported_result_separate_from_observed_exit(
-    tmp_path, result, code
+    tmp_path, result, code, case
 ):
     path = tmp_path / "public.json"
     run_native.write_incomplete_report(
         path,
-        "antigravity-checkpoint",
+        case,
         "capture-root-exited",
         controller={"result": result, "root_pid": 123, "root_exit": code, "payload": "PRIVATE"},
     )
@@ -836,13 +837,29 @@ def test_antigravity_capture_keeps_reported_result_separate_from_observed_exit(
         {"result": {}, "root_pid": 2**31, "root_exit": "PRIVATE"},
     ],
 )
-def test_antigravity_capture_rejects_invalid_or_private_result_facts(tmp_path, facts):
+@pytest.mark.parametrize("case", ["antigravity-checkpoint", "antigravity-delivery"])
+def test_antigravity_capture_rejects_invalid_or_private_result_facts(tmp_path, facts, case):
     path = tmp_path / "public.json"
-    run_native.write_incomplete_report(
-        path, "antigravity-checkpoint", "controller-return", controller=facts
-    )
+    run_native.write_incomplete_report(path, case, "controller-return", controller=facts)
     assert json.loads(path.read_text()) == {
         "result": "incomplete",
-        "case": "antigravity-checkpoint",
+        "case": case,
         "phase": "controller-return",
+    }
+
+
+@pytest.mark.parametrize("phase", ["busy-from", "watcher", "timer", "primary-exit", "final-sync"])
+def test_delivery_stage_replaces_prior_checkpoint_facts_without_inheritance(tmp_path, phase):
+    path = tmp_path / "public.json"
+    run_native.write_incomplete_report(
+        path,
+        "antigravity-checkpoint",
+        "evidence-copied",
+        controller={"result": "passed", "root_pid": 123, "root_exit": 0},
+    )
+    run_native.write_incomplete_report(path, "antigravity-delivery", phase)
+    assert json.loads(path.read_text()) == {
+        "result": "incomplete",
+        "case": "antigravity-delivery",
+        "phase": phase,
     }
