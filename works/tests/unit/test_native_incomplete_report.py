@@ -594,6 +594,7 @@ def test_real_pytest_codex_case_publishes_current_wait_without_outer_recovery(
             checkpoint(out,'capsule','controller_wait')
             assert json.loads(REPORT.read_text())['phase']=='capsule-controller_wait'
             code="import sys;sys.path.insert(0,"+repr({str(run_native.ROOT)!r})+");"
+            code+="from scripts import run_native;sys.platform='darwin';"
             code+="from pathlib import Path;from tests.support.codex_progress import checkpoint;"
             code+="checkpoint(Path(sys.argv[1]),'controller','wait',report="
             code+="{{'views':[],'commands':[1],'private':'SECRET'}})"
@@ -641,7 +642,9 @@ def test_real_pytest_codex_case_publishes_current_wait_without_outer_recovery(
     )
     workspace.work = run_native.ROOT
     result = processes.capture([sys.executable, "-I", str(driver)])
-    assert result.returncode == 0, (result.stdout, result.stderr)
+    assert result.returncode == 0, "\n".join(
+        output.decode("utf-8", errors="replace") for output in (result.stdout, result.stderr)
+    )
     assert json.loads(report.read_text())["phase"] == "teardown"
 
 
