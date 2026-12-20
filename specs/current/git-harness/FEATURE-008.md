@@ -2,113 +2,87 @@
 
 ## R1 - Native integration
 
-Use one Claude-owned foreground helper for Git Harness run. Launch exactly one
-verified native child with the selected canonical registration file, actual cwd
-and native home/configuration; use the native requested UUID or
-`claude --resume ID`. Verify native PID/birth, SID, cwd/profile and Core
-launch provenance before registration. Keep the original registration receipt in
-memory and use only that owner/source for final sync and worker stop at child
-exit; stop is attempted even when sync fails. Do not reconstruct authority from
-the newest descriptor. Startup/cleanup are bounded; interactive lifetime is not.
-No additional backend, callback receipt store or common finalizer is required.
+Run the ordinary interactive Claude child in the selected launch directory,
+configured native home/profile and canonical registration target. Resume the
+requested saved SID with the native resume interface. Use lightweight native
+metadata/hooks to bind SID, process/create_time/boot and cwd; do not hash the
+native binary, parse raw process tables through custom ctypes or repeatedly
+revalidate fixed parent argument lists. Missing optional procStart/native fields
+follow FEATURE-003 R6; actual session/PID disagreement is still an error. Keep
+the accepted rare clock-rollback plus PID-reuse limitation explicit.
 
-On macOS, verify full-precision process birth from the OS. A present native
-`procStart` must match; invalid or mismatched values refuse. If the field is
-absent, require native `startedAt` generation after OS birth and no later than
-both verified stable file write timestamps. Apply the same rule to registration,
-activity and import writer observations, retaining all other identity, profile,
-stable-file/process and original receipt checks. This missing-token rule accepts
-a possible stale record when clock rollback together with PID reuse makes old
-timestamps appear fresh; the owner accepts this limitation. It does not create
-callback or cleanup authority. Linux verification remains unchanged.
+Register the actually started Claude session even when Channels is not selected;
+agent.json must not remain attributed to Codex after successful Claude init.
+No generated discovery prompt or endpoint-ready handshake blocks ordinary user
+input. Repeated start/exit and zero-turn exit must not leave a permanent launch
+conflict. A real different active owner still blocks duplicate startup.
 
-Merge Python-generated SessionStart/SessionEnd hooks at the native settings path
-(default .claude/settings.json), preserving unrelated configuration. Read native
-hook identity and cwd where applicable. Hooks delegate to the verified owned run;
-an unpaired hook or ambient session ID cannot invent cleanup/registration
-permission. Fresh-process resume gets a fresh Core label. Keep conservative
-legacy process/SID replacement rules; optional activation ownership is not a
-prerequisite. A different SID after in-process /clear must not inherit the old
-registration or delivery authority. Document direct-native and switching limits.
+Keep the selectively merged project .mcp.json declaration for the Python stdio
+Channels server and direct SessionStart/SessionEnd callbacks. Preserve unrelated
+MCP servers/settings/hooks and normal native consent. Do not move or override
+user configuration merely to make this integration work. Test actual native
+configuration discovery in private default/custom profiles and nested targets.
 
-Use the official experimental Claude Channels integration as the PRIMARY
-delivery path to the existing TUI, with its documented native opt-in and actual
-session/owner verification. Do not bypass native authentication or permissions.
-The safe shared tmux transport in FEATURE-003 R3 is fallback only after definite
-native unavailability/non-delivery; never after uncertain admission. Do not invent a socket protocol or invoke headless
-Claude to deliver messages. Native Channels/auth requirements are not bypassed.
-For verified fallback, combine current native identity/idle metadata, actual
-foreground pane and a stable ordinary input layout with exact text/cursor
-coordinates. Known hidden/visible physical cursor states are not by themselves
-input authority. Unknown, busy, approval or unmatched input cannot authorize
-Enter. After paste, verify the exact original text before separate Enter; an
-uncertain outcome is never retried. Native queue support is not implied by
-fallback delivery or busy refusal.
+When development Channels is NOT selected, the configured MCP helper remains a
+valid inert stdio MCP server: complete the ordinary MCP handshake and standard
+discovery with no experimental claude/channel capability, expose no active Git
+Harness delivery ingress, send no channel notification and create no registration/
+cleanup authority. Exit cleanly on stdin EOF. This prevents an
+expected no-opt-in mode from appearing as a broken server. Do not auto-enable
+Channels or bypass native organization policy/consent. When explicitly selected,
+use the official experimental Channels notification path as primary delivery to
+the actual current TUI, with its selected session/process association. Preserve
+unambiguously recognized native opt-in when known ordinary flags precede it;
+do not silently select standby merely because the old parser expected an option
+prefix. Test known leading options and option-value/prompt ambiguity without
+reimplementing the whole native parser. Document verified ordering/mode limits;
+keep the development-channel selection first in concise setup examples.
 
-Read/write native JSONL through adapted reference codecs; never rewrite live
-transcripts. Preserve captured native origin, validated cursor and imported
-prefix/projection. For a fresh ownerless import, require the exact captured
-origin/layout, validated sidecar and sealed full native prefix together with a
-bounded stable snapshot of published matching-SID and known replacement
-references. Live evidence means active; malformed, foreign, changing or
-unresolved evidence stays unknown. Exact known-reference absence can establish
-inactivity at that observation; no hypothetical global writer census is required.
-Do not cache this result after native extension or infer it from the sidecar or
-missing PID alone. Preserve common retained-writer and history/launch guards.
-Verify common import admission, same-candidate reuse/recovery, native loading of
-ordered prior context, a new turn, exact prefix preservation and finalization.
+Native channel writes do not provide a delivery admission acknowledgement:
+possible submission remains UNCERTAIN (exit5), with no retry/fallback. Verified
+busy refusal remains DEFERRED (exit3). With no active native channel, use only
+safe shared tmux fallback after definite native non-delivery. Never launch a
+headless Claude or replacement MCP agent to deliver a message. Preserve exact
+text/from routing and approval/partial-input refusal.
+
+Hooks perform lightweight registration/owned-worker stop, not bulk history work.
+The managed foreground helper waits for the native child, then checkpoints with
+its original owner/source and attempts stop even if checkpoint fails. Native
+exit0 plus verified zero conversation is successful; native or nonempty-history
+errors remain visible. Native in-process clear/fork must update/withdraw the
+old selected session; delayed old callbacks cannot touch a successor.
+
+Read/write native JSONL through the owning codecs. An inactive imported transcript
+that has its valid imported prefix plus newly appended turns must checkpoint
+normally; do not require whole-file equality to its creation seal as a liveness
+condition. Preserve actual prefix/cursor continuity, branch/compaction/loss
+semantics and interrupted-import no-duplicate recovery. Unknown real writers or
+changed required imported content still block mutation.
+
+Reference: [official Channels reference](https://code.claude.com/docs/en/channels-reference).
+Keep the existing Python transport implementation; a documentation example using
+another language is not permission for a new dependency or rewrite.
 
 ## R2 - Acceptance
 
-Record exact tested harness version, OS, supported features, commands and reproducible evidence. Use sanitized fixtures and isolated native sessions. Test register, check, message, run, stop and history import/export. Fail closed when identity, liveness or delivery safety cannot be established. Document unsupported features; do not advertise unverified behavior.
+Verify latest Claude on Linux Docker and hosted macOS with private generated
+profiles and local mock APIs. Record actual client/OS/mode identities in technical
+reports; no release allowlist in product code/docs. Preserve archived evidence.
 
-TASK-012, TASK-027 and TASK-028 retain historical lifecycle, Channels,
-fallback and history evidence. Their reports record the actual tested releases;
-these are not runtime allowlists. Verify the latest published Claude release
-against the existing interfaces, consent and configured-mode requirements.
-Unsupported layouts remain unknown rather than gaining a public input rule.
+Cover ordinary configured launch without Channels: valid idle MCP handshake,
+no failed-server notice, current Claude registration, first/later user turns,
+normal/zero-turn exit, relaunch and a subsequent different-harness continuation.
+With explicit Channels selection verify exact notification text, actual receiving
+turn, idle wake, truthful busy/uncertain outcomes and no automatic retry. Include
+safe tmux fallback and unsupported ordinary-window paths without false claims.
 
-Channels use a Claude-spawned Python MCP stdio resource declared by an owned
-project .mcp.json entry. Selectively merge configuration and preserve unrelated
-servers/hooks/settings. Verify actual native parent PID/birth/UID, actual executable,
-SID/cwd/profile and selected target; environment or supplied JSON alone does not
-provide ownership. The same child has a bounded local ingress; there is no generic
-daemon, common interface extension or new runtime dependency. Public native opt-in
-and policy/consent remain required. Core run does not automatically enable the
-development-channel flag or override native MCP configuration precedence.
-
-Native notification writes do not provide admission acknowledgements. Verified
-possible delivery returns UNCERTAIN (exit5), with no retry/fallback. Exact
-Unicode/newline/slash/--from delivery and idle wake are verified; busy returns
-DEFERRED (exit3) without a second model request. This does not prove busy queuing.
-Safe tmux is fallback only on definite native non-delivery and its verified input
-contract; keep the TASK-012 recognizer's actual layout limitations scoped to it.
-
-Current graph-v3 history preserves the actual channel USER and assistant through
-attachment parents, retaining native prefix/provenance and exact canonical suffix.
-SessionEnd can occur after Claude has terminated its MCP child. Verify the genuine
-native parent/SID against the original existing owner record, construct the exact
-captured receipt and reuse bounded finalization/captured Environment. MCP EOF or
-child death alone cannot stop workers. Actual native End appended an unsynced
-assistant before manual no-op sync, stopped the original timer, and exited within
-the configured hook budget; replacement/unpaired callbacks retain refusal.
-
-Reusable acceptance is tests/native/test_claude.py::test_channels_existing_tui
-using current product code and existing isolated mock support. Its map proves
-native_delivery only; busy_queue and nested native launch remain open in TASK-018.
-Cross-harness routes and hosted/release gates remain TASK-015/018/016. Qualified
-native evidence preserves all original failed runs and separate offline correction
-of the split-syscall exit parser; no native replay was required for that parser.
-
-### First-release checkpoint scope
-
-Owner clarification2026-11-30: the product has not been released and there is no
-released-user checkpoint history to migrate. Do not implement migration of the
-internal development checkpoint format v2 to v3. Channels acceptance uses current
-v3 history. Existing ordinary v2 behavior and refusal of ambiguous old prefixes
-may remain; no further legacy migration or common lineage change is required.
-This concerns internal development checkpoints; native cross-harness session
-import/export remains governed by FEATURE-005.
+Verify native export/import through the portable model, prior-context loading,
+new completed mocked turn, appended suffix, no duplicates, normal wrapper exit
+checkpoint and original-worker cleanup. A native SessionEnd after MCP death
+cannot borrow a new label. Check inactive grown-import recovery, real active
+writer conflict and changed-prefix refusal separately. Purely synthetic results
+do not establish native compatibility. TASK-058/059 preserved failures and
+unknown predicates remain evidence, not a declaration these defects were fixed.
 
 ## R3 - Package boundary
 

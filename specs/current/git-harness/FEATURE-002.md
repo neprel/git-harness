@@ -25,59 +25,121 @@ With the defaults only, DIR/FILE is .harness/agent.json. Overrides apply through
 
 Path completion alone creates no directories, registration, owner identity or harness process. Commands requiring a registration still fail if the completed file is missing. --from must identify a valid sender registration, without requiring a live sender. init retains its allowed creation in an existing directory or an explicit nonexisting JSON file; run may start a new harness in an existing launch directory. Completion does not authorize mkdir or automatic init during check/message.
 
-Canonicalize aliases for locking and existing-registration identity. For operations on an existing runtime, the same canonical registration file retains its exact validated captured native launch context regardless of path spelling; never infer it from retained ledger entries or repair missing proof. Missing/unprovable context remains unknown. For new runtime discovery/launch, retain the existing rules: conventional nested registrations launch from the parent of DIR, direct file targets from the file's parent. Keep predecessor runtime inspection in its captured context separate from any requested successor launch context. Reject ambiguous custom launch layouts rather than guessing. Auxiliary directories are siblings of the registration file. Long-running processes fix target path and environment at startup.
+Canonicalize aliases for locking and existing-registration identity. For operations on an existing runtime, the same canonical registration file retains its exact validated captured native launch context regardless of path spelling; do not infer a native origin from a copied remote descriptor. Missing operation-essential local context requires a clear error; positively ended ownership alone does not make a retained transcript invalid. For new runtime discovery/launch, retain the existing rules: conventional nested registrations launch from the parent of DIR, direct file targets from the file's parent. Inspect a saved local source in its captured context, separately from the requested successor launch context. Reject ambiguous custom launch layouts rather than guessing. Auxiliary directories are siblings of the registration file. Long-running processes fix target path and environment at startup.
 
 ## R2 - Registration file
 
-UTF-8 JSON object. Preserve native IDs for all previously used harnesses. Example:
+Keep one UTF-8 JSON registration per selected target. Preserve the existing public
+agent_id, harness, per-harness session_id and optional endpoint/tmux fields.
+FEATURE-001 defines configurable directory/filename defaults. Retain previously
+used native IDs; omit unavailable optional fields and remove obsolete endpoints.
+The current harness field identifies the successfully registered current/latest
+session, not liveness. Publish a harness change only after actual startup discovery.
+Store no credentials. Agent labels retain the existing unique-namer format.
 
-```json
-{
-  "agent_id": "curious-fox-a82f",
-  "harness": "codex",
-  "codex": {"session_id": "thread-A"},
-  "claude": {"session_id": "session-B"},
-  "opencode": {"session_id": "ses_C", "url": "http://localhost:4096"},
-  "pi": {"session_id": "session-D"},
-  "tmux": {"pane_id": "%27", "socket": "/tmp/tmux-1000/default"}
-}
-```
+Keep local process/session information and native history bindings in ignored
+runtime storage beside the selected registration. Use PID, OS process creation
+time and boot identity to distinguish a current process from stale or copied
+state. Record only the target/launch directory, harness/SID, current owner label,
+endpoints and native history bindings needed for supported operations. Preserve
+bindings needed to read older local sources, not just the last-used harness.
+No configured old binary path, package hash or native release is owner identity.
 
-Required: agent_id, harness and the selected harness object with nonempty session_id. Each used harness, including antigravity, has session_id. Optional codex.socket, claude.socket, pi.socket, opencode.url, tmux.pane_id (required if tmux object exists), tmux.socket. Omit unused objects and unavailable optional fields. `harness` is current or latest used, not a liveness flag. No top-level session_id, transport array or state.json. Store no credentials. Generate agent_id via unique-namer with animal category and four alphanumeric suffix characters; retry a detected collision. It is a registration label, not a security token. Preserve it for repeated init in the same live runtime; replace on new runtime or harness change. Use verified OS/runtime identity to distinguish resumed instances; an ownership guard must distinguish two processes even with the same native ID. A small private local ownership record or lock is permitted if necessary; do not track it in Git. Document the concrete proof and test it.
+Use one coherent local record model and the existing per-target lock. Consolidate
+redundant ownership/enrollment/launch-proof ledgers; no particular number of files
+or new central registry is required. Keep history publication/import recovery data
+only where it prevents duplicate writes or loss. Atomic writes and recoverable
+publication must leave either a coherent old state or a recognized incomplete
+operation. A stale local record can be retired after its process is positively
+ended; copied state from a different boot/machine cannot claim a live local session.
+Malformed state with a possibly active local process requires a clear error,
+not an automatic destructive reset.
 
-### Captured native origin
-
-The current descriptor-keyed owners.json proof may contain a bounded
-native_contexts map, with at most one saved-SID slot per harness. Each slot has
-exactly target, descriptor, boot, owner, launch_directory and history_context.
-Target is the canonical registration file; descriptor is the original published
-Core descriptor. Derive harness SID, label and endpoints from that descriptor.
-Require the slot SID to match the current descriptor's saved harness record,
-and original boot/owner to agree with the captured Core binding. Store no
-credentials, transcript or additional configuration fields.
-
-Capture under the existing registration lock before descriptor publication.
-Carry slots only from the previously current exact proof while their saved SIDs
-still match. Never scan historical/orphan proofs to promote a SID. Preserve
-existing optional activation seals, publication/rollback and old-writer checks.
-Restore current cwd/context only from its exact validated proof; hydrate former
-saved sessions from their validated slots, including without a history index or
-after obsolete endpoints are cleared. Context cannot enroll or revive an owner,
-repair a missing selected proof or authorize a stale callback. Missing,
-mismatched or conflicting required context stays unknown, without caller-home
-fallback. Old absent-context proofs retain their behavior; older strict binaries
-need not understand the extended proof. Owner lookup, explicit stop, stop --gc
-and original-receipt worker stop remain independent of optional origin validity.
+Retain existing portable JSONL and native transcripts without rewriting them.
+Read usable existing local bindings when unambiguous; obsolete enrollment seals
+are not required to prove a positively ended session. No migration command,
+compatibility service or rewrite of Git history is introduced. Document actual
+ignored local files and their purpose. Verification: stale PID/boot, copied
+registration, interrupted publication, preserved saved IDs and local resume.
 
 ## R3 - init
 
-Discover only verified current session information from hook payload, extension, environment or explicit arguments. Never launch a harness. Do not copy the caller's environment endpoints into a different target session. Reject ambiguous discovery. Update only the selected harness record and current runtime endpoints. Preserve other native session IDs. Remove obsolete runtime endpoints. Publish atomically under a per-target mutation lock. Failed initialization leaves previous data intact. Reconcile stale PID records. Do not replace a different confirmed live session in the same target. The sole optional same-native-process activation exception follows FEATURE-003 R5: positively revoked exact predecessor, verified fresh enrollment and all old-writer/trigger guards. Missing or unknown proof retains the prohibition; activation revocation is not writer inactivity. Hook invocation uses fixed launch directory and ownership evidence, never current shell changes or a guessed session.
+Discover the current native session from the configured hook/plugin, process
+metadata or explicit session arguments. For live runtime registration, bind SID,
+native process and actual launch directory/profile to the selected canonical
+target. Do not launch a harness or borrow endpoints from another session.
+Missing essential identity for that live operation fails the command clearly;
+optional/unknown native fields follow FEATURE-003 R6.
+
+Ordinary manual init with an explicitly supplied native session ID may preserve
+its existing descriptor-only registration behavior when no native process can be
+identified. If otherwise valid, save the descriptor and return success; while
+runtime identity remains unresolved, check reports available:null/status:unknown
+with exit5. This is saved addressing metadata, not a verified live runtime.
+Do not invent PID/create_time/boot, callback authority or a live-owner receipt,
+inherit the caller's unrelated endpoints, or bypass existing live/uncertain
+registration replacement guards. Hooks and managed startup still require actual
+native process/session identity; a saved SID alone does not authorize live worker
+publication, cleanup or message submission.
+
+Under the target lock, preserve a confirmed different live owner and serialize
+registration with trigger creation/stop. A positively observed native conversation/
+root transition in that same native process is the explicit exception, not an
+arbitrary manual claim to replace a live session. Repeated init for the same
+process/SID, including reload, retains its label and updates current endpoints.
+A new process, different harness, or different verified conversation/root SID
+retires the prior registered owner and its original workers and gets a fresh
+label. This includes same-process Claude clear/fork and Pi session switches.
+Retire only the original workers; do not signal the native session or unrelated
+processes. Observe and serialize the transition rather than reconstructing it
+from an arbitrary SID argument. Preserve local history bindings for old sources;
+UI selection change alone does not establish native writer inactivity.
+
+OpenCode descendant views retain the verified root SID/label; unrelated child
+sessions never register as a new agent. Capture the old session label before an
+asynchronous cleanup callback; a stale callback cannot stop workers or update
+registration for a newer label.
+
+Publish validated registration/local state atomically with recoverable ordering.
+Use the configured target and startup environment fixed by the launcher; do not
+rediscover a default path from a later shell cwd. Retire positively ended local
+runtime entries rather than requiring historical enrollment/challenge receipts.
+Reconcile stale worker records without signaling unrelated or reused PIDs.
 
 ## R4 - run
 
-Use saved harness if --harness is absent. If no saved session exists, require a harness and start new. For a saved session, resume it. A normal managed run enables common history automatically under the existing history lease, including an existing configured target without an index. Synchronize the applicable saved source before launch or switching and use the returned native ID. For a fresh target, prepare empty common storage without inventing a source or conversation, then let verified registration and existing lifecycle checkpoints capture the launched source. A repeated unchanged run must not duplicate portable events. Read-only --print does not enable or write history. Do not silently fall back to a new session on failure. Refuse a confirmed duplicate or uncertain live owner. Serialize launch attempts until registration or launch failure. Run interactively in target directory with inherited terminal I/O. --print prints the planned launch or migration steps without mutation. Do not manage tmux layout. First-start native hooks, extensions or the verified owning run helper call init; report missing integration. Strip unrelated inherited harness identity variables before launching another harness.
+Select explicit --harness first; otherwise use the selected registration's saved
+harness. If neither exists, return a clear error. Do not guess from installed
+clients. Ensure only that harness's integrations at the actual launch directory
+through the same idempotent configuration operation as config; preserve native
+consent and unrelated settings. Keep config as setup-only/dry-run. Invalid
+configuration or failed setup prevents launch. --print describes setup/history/
+launch steps without writes, native initialization or enabling history.
 
-The selected canonical registration file is passed to the adapter through LaunchRequest.registration_path, separately from launch_directory. A managed startup integration must register that exact file for a Core run, including an explicit file target or configured names, rather than rediscovering the default target from cwd alone. Keep existing launch evidence/owner validation and public environment settings unchanged.
+Enable common history by default and checkpoint the inactive saved local source
+before resume or switch. Reuse an up-to-date local session; otherwise import the
+portable conversation as a new native session. A portable snapshot without a
+local binding uses the receiving home/profile, not remote paths or process proof.
+Never silently discard canonical context or replace a genuinely active session.
+Serialize concurrent launch attempts with the existing target lock/local launch
+state. Stale positively ended state must not permanently block a subsequent run.
+Unknown actual local activity remains a command-scoped uncertainty error.
+
+Launch interactively with native stdin/stdout/stderr and the user's configuration
+and model choice. Preserve the native UI workflow, startup and progress display;
+no model prompt may be manufactured for registration. Strip unrelated inherited
+harness identity variables. Pass canonical registration_path separately from cwd
+to the adapter. Do not manage tmux layout, copy owner profiles or start a second
+conversation to simulate attachment to an existing TUI.
+
+The foreground wrapper may perform setup, lightweight registration and final
+sync/worker cleanup; it must not proxy every user turn or busy-poll a registered
+session. Wait for native child termination with ordinary process waiting and
+normal signal handling. Native interactive lifetime has no total deadline.
+Capture the original owner for finalization; attempt worker cleanup even when
+sync fails. Return the native exit status when nonzero; preserve clear wrapper
+errors when native exit succeeds but required finalization fails. An empty
+zero-turn session is a valid exit and must not invent or require conversation.
 
 ## R5 - check and stop
 
@@ -95,7 +157,7 @@ are not evidence of a receiving-machine runtime. Do not probe or resume the remo
 source solely because that descriptor was copied. With valid portable history
 and no conflicting local runtime, create and register a new local session with
 the receiving target and selected native profile. Same-checkout local resume
-retains its exact local ownership rules. Keep runtime proofs, native origins and
-transactions outside tracked shared history. Never auto-commit or push.
+retains its exact local ownership rules. Keep local process state, native origins and
+publication/import recovery metadata outside tracked shared history. Never auto-commit or push.
 
-Track history and the registration file if the user opts in; do not auto-commit or push. Ignore watchers, timers, locks, sockets and temporary files. Keep local-only runtime proof out of Git. Restored descriptors from another machine are not live registrations. Use owner-only permissions for new runtime and history files where supported. Warn that transcript data can contain private code or credentials and Git history persists deleted data.
+Track history and the registration file if the user opts in; do not auto-commit or push. Ignore watchers, timers, locks, sockets and temporary files. Keep machine-local runtime state out of Git. Restored descriptors from another machine are not live registrations. Use owner-only permissions for new runtime and history files where supported. Warn that transcript data can contain private code or credentials and Git history persists deleted data.

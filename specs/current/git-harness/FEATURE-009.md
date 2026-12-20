@@ -2,23 +2,36 @@
 
 ## R1 - Native integration
 
-Use project-local TUI plugin, proposed .opencode/plugins/git-harness/tui.ts; verify required cli.json/plugin loading syntax against the actual native interface. Observe active session route and dispose/cleanup lifecycle; session.created/deleted are not equivalent to resume/exit. Obtain session ID directly from plugin; manual init can use OPENCODE_SESSION_ID only if verified. Resume with native --session option. Use documented session API with queued follow-up delivery; do not start a service during probe/send. Support verified server endpoint via opencode.url. Validate the actual required API paths and request/response bodies; do not choose or reject them through a release-version allowlist. Use official export/import, not direct writes to shared database. Test session switch, resume, TUI exit, server remaining alive, nested plugin discovery and external delivery. If TUI cleanup cannot be verified, document limitation and rely on explicit stop/reconcile.
+Keep the existing project-local OpenCode TUI plugin and local official session
+API. Configure actual cli.json/plugin discovery in each launch directory. Obtain
+selected conversation/root and local endpoint from the running native plugin;
+check/message do not launch a server. Native --session resume and official
+export/import remain inside this adapter. Do not write shared native databases
+or use a native release/binary allowlist.
 
-The registered OpenCode session is the verified main/root conversation. Explicitly viewing one of its verified descendants in the same TUI keeps the same root activation, agent_id and endpoints; do not stop/recreate its watcher or timer merely because the viewed session is a child. Check and message continue to address the root SID, never the child SID. Background child creation/update events and explicit child views do not create separate registrations. When initially viewing a child, only its verified root may become eligible for registration under the normal target/ownership rules.
+Use a direct current-root/plugin query and simple local owner record instead of
+activation enrollment, challenges or a separate proof ledger. Verify root and
+its descendants using actual native metadata. Viewing a child preserves the
+root label, endpoints and workers; messages still address the root. Background
+child creation does not register a new agent. An unrelated root switch captures
+and retires the old label/workers before registering a fresh label for the new
+root. Returning later is a new activation in the ordinary sense, not a revived
+cleanup receipt. Unknown ancestry means unknown, not an arbitrary root choice.
 
-Switching to an unrelated verified root uses the existing retire/cleanup/new-registration behavior. Returning to a retired root requires a fresh activation; do not revive its old token. Determine root/descendant membership from actual native session metadata; unavailable or incomplete ancestry is unknown, not evidence that the viewed SID is a root. Keep native logical writer/history activity separate from this UI eligibility policy.
+Use the existing native prompt/follow-up API for delivery to that root. Preserve
+real admission results, idle/busy semantics and uncertainty without retry. Root
+view selection alone proves neither writer inactivity nor model consumption.
+If native shutdown cannot be observed, document explicit stop/reconciliation.
+A stale callback may stop only its original workers; it cannot act on the newest
+registration. Same-process switches follow observed actual root changes.
 
-OpenCode history context captures a noncredential managed origin: native
-service-file locator, effective database identity and mode, using adapter-private
-versioning. Preserve existing v1 live-instance behavior; never infer missing old
-origin. Reconnect to a replacement only after verifying its actual process and
-origin. Credentials are obtained fresh in memory and never persisted. In-memory
-history remains bound to its exact original live instance. Reuse the official
-session export/import --standalone approach for cold persistent history under
-FEATURE-005's scoped-operation and strict preview rules. Export to a private
-regular file and verify imported history through official readback. Do not encode
-a fictional live managed backend in a scoped CLI receipt. Generic CLI/HTTP errors
-are uncertain; only an exact verified native absence attestation is MissingHistory.
+Capture native origin/database/service location in ignored local history bindings,
+never portable metadata or credentials. Resume/export/import using the actual
+receiving profile and official APIs/standalone export/import as appropriate.
+Verify readback, imported context/new turn and suffix. A scoped history helper
+is allowed only for an actual sync/materialization; it is not a running owner or
+a service started by probe/message. Distinguish absent history from generic CLI/
+HTTP failure, and preserve strict read-only preview limitations.
 
 ## R2 - Acceptance
 

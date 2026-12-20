@@ -1,0 +1,66 @@
+{
+  "base_revision": "d878d73e3ba81fba1e460197a84485fad8de2651",
+  "artifacts": {
+    "specs/current/git-harness/FEATURE-001.md": {
+      "exists": true,
+      "sha256": "f93c5fead92e85918280d681caa0483b0cafa1198ac864ec15dafd87772171ec"
+    },
+    "specs/current/git-harness/FEATURE-002.md": {
+      "exists": true,
+      "sha256": "8d342fd42827633404352cf10813cabf33f70525709e84e5dcecd1d1694be009"
+    },
+    "specs/current/git-harness/FEATURE-003.md": {
+      "exists": true,
+      "sha256": "830810d9a99de9aed853bef8a929a0b316390fc7a1c8c0d2321d919f027f1550"
+    },
+    "specs/current/git-harness/FEATURE-005.md": {
+      "exists": true,
+      "sha256": "17181912058ea84ea179dc14854418b311cf46d4f70f9429c767139b90388707"
+    },
+    "specs/current/git-harness/FEATURE-006.md": {
+      "exists": true,
+      "sha256": "8937098b751e637501839bd7f1d65a133d3f6722471fdebf73508bcc1bb4055b"
+    },
+    "specs/current/git-harness/FEATURE-007.md": {
+      "exists": true,
+      "sha256": "ff7365c44733848884072e6072a7cd75298ee252baed2dc16a375e898f8c1cb0"
+    },
+    "specs/current/git-harness/FEATURE-008.md": {
+      "exists": true,
+      "sha256": "ee8d051fd344005329f364a16c89f748a3327ac6f14201ed38faf17be0f2835d"
+    },
+    "specs/current/git-harness/FEATURE-009.md": {
+      "exists": true,
+      "sha256": "18a9a7a63f7e72ccd0f14a6c8980445a1b0cae42e6b9237c4b318e59eb778503"
+    },
+    "specs/current/git-harness/FEATURE-010.md": {
+      "exists": true,
+      "sha256": "cfebd4ad5900bd44d4fd63a09c3e1037f052ab7b36a72bbc456eb1c02d382157"
+    },
+    "specs/current/git-harness/FEATURE-011.md": {
+      "exists": true,
+      "sha256": "87ed15453f3bd51c09a73fc135fc8eab33ec004a8a4a7c562e7a648b1c434f00"
+    },
+    "specs/current/git-harness/FEATURE-012.md": {
+      "exists": true,
+      "sha256": "8a891c95582fca43a1c42df835bc74fe5bf90d6c19a30b1e8c024fc587b0a269"
+    },
+    "specs/current/git-harness/SPEC.md": {
+      "exists": true,
+      "sha256": "95971f99922e23c8156c6915fcfbaa529ad12c287d010442324c6e999dc11e42"
+    },
+    "specs/current/git-harness/scenarios/FEATURE-002-local-fleet-simplification.feature": {
+      "exists": false,
+      "sha256": null
+    }
+  },
+  "coordinated_current_clarifications": [
+    {
+      "artifact": "specs/current/git-harness/FEATURE-002.md",
+      "original_base_sha256": "8d342fd42827633404352cf10813cabf33f70525709e84e5dcecd1d1694be009",
+      "current_sha256": "4c70156135f704dd635122f8a83a2fe610cb71c63b0b45401a63d6c2b1cba27f",
+      "authority": "2026-12-18 owner: preserving existing behavior",
+      "scope": "Explicit manual SID-only descriptor registration remains supported without fabricated live identity; hook/run and replacement guards unchanged"
+    }
+  ]
+}

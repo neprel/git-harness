@@ -34,9 +34,19 @@ model call. Native delivery is primary; tmux is a verified fallback only.
 Record actual configured-mode and terminal limitations separately. A tmux-only or
 owned-run test does not prove every standalone-window attachment mode.
 
+## Operating environment
+
+Git Harness is a local, single-user engineering tool used in a trusted environment.
+Its runtime must prevent ordinary mistakes, stale sessions, PID reuse, duplicate
+workers, concurrent publication and history loss. It is not a boundary against a
+malicious local user who can replace the tool, its configuration or native clients.
+Use normal file permissions and native trust/consent; store no credentials in
+tracked metadata. Do not add executable attestation, binary self-hashing,
+nonce-challenged enrollment or adversarial filesystem proof machinery.
+
 ## Architecture
 
-CLI -> command implementations -> shared services -> harness implementations. The harness registry selects one adapter by name. An adapter provides discovery, probe, launch, delivery, history read/write and integration configuration capabilities. Do not require every adapter to implement an unsupported capability. Return a clear unsupported result. Keep tmux as a shared transport, not a harness. Do not create a central daemon, database, agent registry, workflow engine or background history process. Use subprocess argument arrays, not shell evaluation. Use bounded timeouts. Do not launch an agent during message delivery or availability checks.
+CLI -> command implementations -> shared services -> harness implementations. The harness registry selects one adapter by name. An adapter provides discovery, probe, launch, delivery, history read/write and integration configuration capabilities. Do not require every adapter to implement an unsupported capability. Return a clear unsupported result. Keep tmux as a shared transport, not a harness. Do not create a central daemon, database, agent registry, workflow engine or background history process. Use subprocess argument arrays, not shell evaluation. Bound transport, setup and cleanup operations; never put a total deadline on an interactive session or busy-poll its lifetime. Do not launch an agent during message delivery or availability checks.
 
 ## Source layout
 
@@ -112,7 +122,7 @@ Use explicit command and harness registries. Keep cli.py limited to parser setup
 
 ## Common rules
 
-The package MUST NOT make LLM calls. The receiving harness can use inference to process a message. The CLI MUST work without AGENTS.md or skills. Keep configuration local. Use atomic publication and ownership checks. Do not modify a native session that is active. Do not remove conversation history. Do not bypass harness trust or approval. Keep stdout machine-readable when JSON output is requested; send diagnostics to stderr. Do not print transcript contents or secrets in diagnostics. Fail safely when session identity or delivery is uncertain.
+The package MUST NOT make LLM calls. The receiving harness can use inference to process a message. The CLI MUST work without AGENTS.md or skills. Keep configuration local. Use atomic publication, per-target locking and simple current-session checks under FEATURE-002/FEATURE-003. Do not modify a native session that is active. Do not remove conversation history. Do not bypass harness trust or approval. Keep stdout machine-readable when JSON output is requested; send diagnostics to stderr. Do not print transcript contents or secrets in diagnostics. Fail safely when session identity or delivery is uncertain.
 
 ## Status
 

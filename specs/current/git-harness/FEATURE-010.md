@@ -6,35 +6,27 @@ Use project-local .pi/extensions/git-harness.ts. Verify extension discovery at a
 
 ## R2 - Acceptance
 
-Record exact tested harness version, OS, supported features, commands and reproducible evidence. Use sanitized fixtures and isolated native sessions. Test register, check, message, run, stop and history import/export. Fail closed when identity, liveness or delivery safety cannot be established. Document unsupported features; do not advertise unverified behavior.
-### Accepted implementation scope
+Verify current latest Pi on Linux Docker and hosted macOS in private mock-backed
+sessions. Preserve direct extension sendUserMessage(followUp) delivery inside
+the already open native TUI. No separate RPC/headless process counts as attach.
+Native sendUserMessage is asynchronous/void: successful local invocation remains
+UNCERTAIN (exit5), with no invented receipt, retry or fallback. Demonstrate actual
+idle/busy receiving turns separately from sender status. Unsupported tmux layouts
+remain explicit limitations.
 
-TASK-014 and TASK-028 retain historical configured native evidence. Current
-acceptance verifies the latest published Pi release on the required OSes; the
-historically tested package release, Node/entry hashes and module counts are not
-runtime allowlists. Preserve actual package/entry routing, extension/session
-identity and the existing admission/lifecycle/history contracts. Unsupported safe
-tmux submission remains an explicit limitation.
+Same-SID extension reload retains the local process/session label and workers,
+replacing only its owned endpoint. A changed SID must be observed before new
+registration; a delayed old callback cannot touch new workers. Follow the simple
+process/session identity model, not optional activation enrollment. Verify current
+session discovery and ordinary nested extension loading.
 
-Native sendUserMessage is asynchronous/void. Successful local invocation returns
-UNCERTAIN (exit5), never a fabricated acceptance receipt, and forbids automatic
-retry or fallback. Actual idle/busy receiving turns are verified with fixed mocks.
-Same-SID reload preserves owner/label/workers and replaces its owned endpoint;
-this does not authorize different-SID live replacement by optional activation.
-
-Native import, receiving prior context/new turn, canonical suffix/source/no-op
-reconciliation, original-owner normal shutdown and final cursor are independently
-verified. Capture validated backend identity in Pi's existing opaque history
-context for required former-writer checks; absent legacy evidence stays unknown.
-Ownerless/unbound history reads may normalize their locator from fully validated
-unchanged captured origin; bound/current and other operations retain strict
-identity checks. Exact absent ended-source history can restore from canonical
-storage; endpoint loss alone is not missing history. Preserve all cursor/prefix,
-known replacement, optional probe-selection and configured-file association checks.
-
-Current-runtime reusable native tests are in works/tests/native/test_pi.py.
-Accepted evidence covers scoped adapter behavior, not the twenty cross-harness
-routes, hosted gates or release acceptance (TASK-015/018/016).
+Verify import/export through the common history model, native prior context and
+new completed turn, canonical suffix/projection/no-op, normal managed post-exit
+checkpoint and original-owner worker stop. Normal appended imported history is
+not a liveness failure. Capture required native origin locally; endpoint loss
+alone is not proof history is absent. Missing essential context remains a clear
+command error. Exact build/hash/module observations are report provenance, not
+runtime allowlists. Preserve TASK-014/028's historical evidence unchanged.
 
 ## R3 - Package boundary
 

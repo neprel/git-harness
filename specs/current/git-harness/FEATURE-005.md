@@ -2,7 +2,7 @@
 
 ## R1 - Source and policy
 
-Use xhluca/session-migrate as the source reference for neutral events, readers, writers, validation, loss accounting and test approach. Pin the reviewed upstream revision. Preserve its MIT copyright and license in copied or adapted substantial code; identify provenance and modifications. Do not copy proprietary harness code. No LLM inference or background Keeper. Common history MUST be enabled automatically by normal managed `run`, including an existing configured target without history/index.json. Explicit `sync` also enables it. Configuration, check, run --print and sync --dry-run do not enable or write history. Direct-native callbacks retain their enabled-target rule; they do not enable storage merely because a native hook fires. Reuse existing lifecycle checkpoints and guarded final sync; add no background Keeper, new CLI option or environment variable. Native transcripts remain untouched. Document that a resumed cloud harness can submit historical content to its provider; retain existing structured transfer warnings and available diagnostics under the quiet-warning policy in FEATURE-003 R6. No automatic redaction promise.
+Use xhluca/session-migrate as the source reference for neutral events, readers, writers, validation, loss accounting and test approach. Pin the reviewed upstream revision. Preserve its MIT copyright and license in copied or adapted substantial code; identify provenance and modifications. Do not copy proprietary harness code. No LLM inference or background Keeper. Common history MUST be enabled automatically by normal managed `run`, including an existing configured target without history/index.json. Explicit `sync` also enables it. Configuration, check, run --print and sync --dry-run do not enable or write history. Direct-native callbacks retain their enabled-target rule; they do not enable storage merely because a native hook fires. Follow R5 for lazy checkpoints and normal managed final sync; add no background Keeper, new CLI option or environment variable. Native transcripts remain untouched. Document that a resumed cloud harness can submit historical content to its provider; retain existing structured transfer warnings and available diagnostics under the quiet-warning policy in FEATURE-003 R6. No automatic redaction promise.
 
 Adapt code, ideas and verified approaches into Git Harness. Do not require,
 import or invoke session-migrate at runtime. Native CLI import/export remains
@@ -36,76 +36,82 @@ Adopt the upstream validated event model where practical; define and document a 
 
 ## R4 - Index and transaction
 
-index.json contains version, canonical revision, active source harness/session, per-session imported boundary and validated native cursor, segment publication metadata if necessary, and content-free loss counters. A checkpoint binds to exact native session identity, not merely harness or event count. Track canonical-to-native projection boundary, including omitted events; a re-export of imported content is not new history. Use durable staged writes under one target/history lock; publish index only after data is durable. Recovery must detect uncommitted tails, incomplete records and incomplete native imports without duplicating events or clobbering source. Never guess based on timestamps or text equality. If cursor validation fails due to rewind, branch, compaction or transcript replacement, stop with conflict unless adapter can prove continuity. Keep one authoritative writer for the logical history.
+Keep a versioned portable index for canonical revision, source/event provenance,
+projection boundaries, segments and content-free loss counters. Keep native
+paths, cursors, receiving profiles, process identity and incomplete-import
+metadata in ignored local state, not shared history. Source session IDs in a
+Git snapshot are provenance, not receiving-machine liveness or resume authority.
 
-Separate portable conversation/projection metadata from machine-local native
-bindings. Use the existing history runtime/checkpoint/import persistence boundary,
-under its existing lease and ignored runtime directory. Do not add a registry,
-service, background observer, dependency, public option or transfer command.
-Native origins, opaque history_context, native lookup cursors, process/owner proofs
-and pending import receipts needed for local operations remain machine-local.
-Portable source session/event IDs identify provenance; they do not grant authority
-to resume or inspect processes on the receiving computer. Preserve portable
-canonical-to-native event boundaries and loss accounting without requiring the
-remote native files. Common code treats native context as opaque and each adapter
-validates its own exact local origin.
+Use atomic writes and one target/history lock with durable, recoverable ordering.
+Detect incomplete records and uncommitted tails without discarding published
+canonical conversation. Retain only recovery metadata needed for these real
+publication/import failure cases; no enrollment transaction or duplicate proof
+ledger is required. Document the serialization mapping before code changes.
+Existing valid portable history remains readable with stable event IDs and
+loss/projection information. Do not rewrite canonical JSONL or Git history to
+simplify local metadata; previews perform no conversion.
 
-Retain bindings for every required local checkpoint/import, including older saved
-sessions and ownerless pending imports; do not replace them with only the latest
-per-harness owner slot. Preserve known context when a later local checkpoint omits
-it, reject disagreeing known contexts, verify local native prefixes, and never
-repeat an uncertain local import blindly. Missing or copied proof cannot revive
-an owner or authorize a stale callback.
+Maintain local source bindings needed for saved native sessions, not only the
+current harness. Validate the already imported canonical prefix and cursor so
+re-exported context is not duplicated. A normal appended native suffix after an
+import is new conversation to checkpoint, not a malformed sealed whole file.
+Rewind, changed required prefix, unsupported compaction or divergent continuation
+requires a clear conflict unless the adapter can establish continuity. Determine
+current writer activity independently through native process/session observations.
+Do not declare a writer active/unknown solely because an import grew.
 
-Document a versioned index/local-record serialization mapping before source
-implementation. Read valid existing version1 history without losing events,
-provenance or usable local bindings. On a normal writing operation, separate its
-machine-local metadata under the existing history transaction/lease without
-rewriting canonical JSONL or Git history; previews perform no conversion. Publish
-shared/local metadata durably with recoverable consistency and retain exact local
-native validation. Reject malformed or incomplete history with a clear command
-error rather than treating it as empty. Existing strict older clients may reject
-the new format; add no compatibility wrapper or migration command.
+Publish import completion only after actual native creation/readback. Reuse the
+same verified materialization for unchanged context. An ambiguous interrupted
+import must not be repeated blindly: recover its identified candidate or return
+a clear conflict/uncertainty without loss. Keep this no-duplicate recovery; do
+not replace it with timestamps, text equality or a new automatic repair service.
 
 ## R5 - Direction and run
 
-`sync` with no harness checkpoints current/last native session into history. `sync --harness H` first checkpoints authoritative source, then materializes latest history for H if necessary. If same session is up to date, no-op. If target native session is older, create a new native session; do not rewrite existing native transcript/database. If native history is missing and a valid canonical copy exists, materialize a new session with explicit result. If no history exists, report no history; do not invent content. If independently extended histories diverge, fail with conflict. Do not materialize into an active session or switch while another writer is active. Explicit --session identifies the requested native session; reject unrelated history unless deliberately initialized as the first source. --dry-run makes no changes. JSON result includes direction, source/target harness and ID, revision, added count, omission counters and warnings. Update destination mapping only after verified import; do not change current harness until init confirms launch. Repeated sync without changes must reuse the already verified materialization. Normal `run` enables common history by default and performs the existing synchronization before launch or a switch, including recovery after failed shutdown; a separate manual sync is not required. A fresh target creates empty canonical storage without inventing native history; verified registration establishes the actual source. Repeated unchanged synchronization reuses the validated session and appends no duplicate events. Preserve previous canonical data and all source/cursor/owner/transaction guards; never silently start fresh or discard context. For Codex, apply the inactive empty-session exception in FEATURE-007 R1. Shutdown sync is best effort; always attempt stop within hook budget. Do not use timestamps alone for direction.
+sync without --harness checkpoints the current/latest saved source. With a
+receiving harness, first checkpoint the inactive source, then materialize the
+latest common conversation if necessary. Up-to-date same-session synchronization
+is a no-op. A stale receiving session becomes a new native session; never rewrite
+an existing native transcript/database. Preserve explicit --session selection,
+structured direction/source/destination/revision/count/loss results and strict
+read-only --dry-run. Corrupt or divergent history fails clearly, never as empty.
 
-For a valid shared snapshot with no receiving-machine native binding, normal run
-MUST materialize its conversation into a new verified local native session using
-the current target/launch directory and selected default/custom native profile.
-This applies to the same or a different receiving harness. Do not require a manual
-sync, export/import, remote process query, remote shutdown proof, copied native
-profile, authentication file or restoration of the source model. Never silently
-start with empty context when the snapshot contains conversation. Update the
-receiving descriptor only through verified local registration; keep remote IDs
-as provenance rather than local session authority. Repeated unchanged local runs
-reuse the validated receiving materialization instead of importing it again.
+Normal run configures the selected harness, enables common history and performs
+this same checkpoint/resume/switch operation. On a normal managed foreground
+exit, checkpoint completed native conversation after the child exits, then stop
+its captured original workers even if checkpoint fails. A valid zero-turn native
+session may have no conversation file: treat verified empty history as zero
+added events and successful exit, not a failed mandatory transcript read. Known
+lost/corrupt nonempty history remains an error. Do not manufacture a model turn.
 
-If an exact receiving local binding exists, use the existing guarded local
-checkpoint/resume path. Conflicting or unknown local activity, changed native
-prefixes and unresolved local imports retain their clear failure/recovery behavior.
-Do not require B to recreate A's local bindings or inspect A's native files before
-continuing the validated snapshot. The owner workflow ends A normally before
-commit/push; B need not contact A to prove that exit. A later independent change
-on A cannot mutate B's fixed Git snapshot. Concurrent mutation of one live shared
-store and automatic merging of divergent continued histories are outside scope.
-Never erase or reseal an existing uncertain owner import as a portability repair.
+Do bulk history work on explicit sync, before managed resume/switch and after
+normal managed exit. Native SessionStart/SessionEnd callbacks must not perform
+bulk read/import/export or block ordinary TUI input. They do lightweight
+registration/owned-worker stop under FEATURE-006. Existing enabled-target
+completed-turn checkpoints may remain only where a native integration offers
+that small supported callback without disrupting input; no background history
+observer or timer is added. Ordinary direct-native exit without a verified
+checkpoint is documented: explicit sync or the next managed run checkpoints
+retained native history. Abrupt death cannot promise all displayed turns persisted.
 
-For actual authorized history operations, an owning adapter may use a bounded
-official CLI with a temporary scoped backend, adapting the verified upstream
-approach. Preserve exact native origin, database, SID, version, prefix and process
-cleanup checks. Do not add a persistent service or hidden startup to probe/send.
-Strict previews cannot run native initialization that creates directories, WAL
-state or migrations; report uncertainty if cold reading requires such changes.
-Keep ordinary foreground harness startup and final Core guards unchanged.
+A valid Git history snapshot received without local bindings must materialize a
+new local native session using the receiving launch directory/home/profile and
+user-selected model. No remote process query, copied profile or manual export/
+import is required. Never silently start empty when conversation exists. Shared
+metadata excludes machine paths, endpoints, processes and model selection; do
+not rewrite paths inside user content. The owner stops A before commit/push,
+pulls on B, then runs the chosen harness. Automatic Git operations, live shared
+writers and divergent cross-computer merging remain excluded.
 
-Inactivity for each known reference requires its existing view/local-owner rules
-plus independent backend evidence. Positively ended known backend processes and
-positive absence/death of the exact origin's registered replacement can establish
-backend inactivity. Unknown discovery is not absence; a temporary helper's empty
-activity map does not prove another writer inactive. Live verified replacements
-use fresh native activity checks. No arbitrary client census is required.
+For an existing local source, use native process/session evidence to avoid active
+writers. Positively ended local owners can be checkpointed even if their imported
+transcript has normally grown or old enrollment records are absent. Preserve
+validated prefix/projection/cursor continuity, ordinary lock races and incomplete
+import recovery. Unknown real activity remains a clear error. Only authorized
+actual history operations may invoke a scoped official CLI/backend where native
+export/import requires it; probe/send/previews cannot start native services or
+perform hidden initialization. Keep adapter-specific history mechanics inside
+its package and verify all owned scoped processes exit.
 
 ## R6 - Verification
 

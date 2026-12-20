@@ -2,7 +2,22 @@
 
 ## R1 - Test strategy
 
-Use pytest with temporary homes, mock executable commands, fake clock and fake adapter. Unit tests must not need AI credentials. Test malformed input, symlink aliases, hidden globs, atomic writes, stale PID reuse, concurrent init/stop, delayed hooks, duplicate triggers, approval states, timeouts, uncertain delivery, offline recovery and session switching. Use process-level tests for foreground/background and worker cleanup. Verify no LLM invocation by infrastructure. Use the native acceptance suite in R7. Do not use paid inference in any test. Test all 20 synthetic Core/codec routes and the native per-adapter/all-five cycle proofs in R7. Record evidence and explicit omissions. Never use user transcripts or secrets as test fixtures.
+Verify public behavior and the small common Command/Harness interfaces. Use
+pytest, temporary generated homes, fake adapters/executables and controlled
+clocks. Keep regression tests for malformed input, defaults, alias resolution,
+concurrent publication, stale PID/session/callback, no duplicate workers/events,
+normal/abrupt exit, unavailable/busy/uncertain delivery, approval refusal and
+portable history integrity. Use real process tests where fake objects cannot
+prove foreground/background or cleanup behavior. Never use owner transcripts or
+credentials and never spend real inference tokens.
+
+Replace assertions tied only to removed private proof/enrollment structures with
+observable behavior tests. Do not delete a failure case merely because the
+internal mechanism changes. Trace every affected requirement to its functional
+proof in works/docs/testing.md; preserve accepted upstream/probe evidence and
+prior failed results. Synthetic route coverage and native context/consumption
+are distinct claims. A smaller test suite must still detect wrong recipient,
+lost/duplicated history, stale cleanup and broken ordinary TUI startup.
 
 ## R2 - Documentation
 
@@ -13,117 +28,128 @@ Use pytest with temporary homes, mock executable commands, fake clock and fake a
 Run tests and build wheel/sdist. Verify packaged resources, entry points and license notices. Install wheel in clean environment; run help, prime and fake adapter tests. Verify PyPI name and publish credentials without printing or storing secrets. Use GitHub Actions and PyPI Trusted Publishing in accordance with R8 and R9. Publishing is an external action requiring explicit owner approval. Do not publish merely because implementation tasks are accepted.
 ## R4 - Architecture tests
 
-Verify that all ten commands have separate modules and implement Command. Verify that all five harnesses have separate packages and implement Harness. Run a fake command through the common CLI. Run a fake harness through discovery, probe, launch planning, delivery, portable history read/write and configuration. Do not require changes to common services to register the fake harness. Verify that core code has no concrete harness imports outside the explicit registry. Verify all native resources are available from the installed wheel. Document the two interfaces and the procedure to add a command or harness.
+Verify the ten Command implementations and five Harness adapters through their
+public typed interfaces and explicit registries. A fake harness exercises common
+registration, probe, launch planning, delivery, portable read/write and config
+without concrete-harness imports in Core outside the registry. Verify installed
+wheel resources and entry points. Preserve package boundaries; do not test exact
+private filenames, helper function bodies or enrollment protocols that no longer
+implement a requirement. Keep sufficient integration checks to detect an adapter
+leaking native parsing/configuration into common services.
 
 ## R5 - Defaults and configuration tests
 
-Test every default in FEATURE-001 R6. Verify normal run creates/enables common history without prior explicit sync for fresh and existing configured targets, captures completed conversation through existing lifecycle checkpoints, reuses a saved session and appends no duplicates on an unchanged repeat. Verify read-only check/preview/dry-run and config do not enable history. Preserve the verified inactive empty-Codex exception with a newly enabled empty store, and refusal for known lost/corrupt history. Verify normal human/JSON CLI execution emits no nonfatal warning lines, preserves structured warning fields and actual command errors/exit codes, retains available existing diagnostics and creates no log for a read-only command. Test through existing command/adapter/installed and isolated native homes; add no timing assertion or framework. Test all three environment variables when unset, overridden, empty and invalid. Verify help and actual behavior use the same defaults. Test non-destructive configuration merge, including existing hook arrays, repeated configuration, invalid JSON and dry-run. Verify the wheel does not contain Codex or Claude JSON configuration templates.
+Verify all FEATURE-001 defaults and public environment overrides, including empty
+or invalid values and both configured target components. Shared defaults drive
+help and actual behavior. Config is selective/idempotent, preserves user entries,
+uses direct unbound callbacks, handles relocated Python as defined in FEATURE-006,
+and performs no native trust changes. Installed wheel resources must work.
 
-For all five adapters, verify the FEATURE-006 R1 direct hook/callback command
-against actual generated configuration and installed entry points. A package
-version/content update at the same executable/module location must not reject a
-previously generated command. Check previously supported and newer compatible
-hook payload forms, unknown optional fields, missing essential data, unchanged
-native output and the original runtime/session/target/lifecycle outcomes. Test
-selective merge, repeated config and unrelated user hooks without installing or
-migrating the old inline bound commands. Reuse existing unit/integration/native
-homes, latest-client mock endpoints and both-OS acceptance; do not add an old
-binary-version matrix or spend real inference tokens.
-
+Run automatically ensures only the chosen harness configuration. Cover explicit
+fresh harness, saved harness, missing selection error, explicit switch, unchanged
+repeat, invalid settings/no launch, default history, zero-turn exit and read-only
+print/dry-run with no writes. Verify normal commands suppress nonfatal warnings,
+structured warning fields remain and config required actions use concise stdout.
+Actual command errors/exit codes remain. Config/check/previews do not create
+history or diagnostic logs simply to retain warnings.
 
 ## R6 - Portable test suite
 
-Use pytest. Keep test dependencies in the development dependency group. Commit `works/uv.lock`. Run product commands from `works/`. Separate tests into unit, integration and native groups. The default `uv run --locked pytest` runs the unit and synthetic integration groups without installed harnesses, tmux, model credentials, a GPU or a local model. Use explicit opt-in for native tests. Do not skip required tests because a harness is absent from the default environment.
+Use the existing pytest/uv development toolchain and lockfile. Test the same
+portable functional suite on Linux and macOS for supported Python versions.
+Maintain at least 85% total product branch coverage, justified exclusions and the
+requirement-to-test map; do not exempt modules or keep obsolete private tests
+merely to manipulate the threshold. Failed required tests, unexpected skips or
+missing required coverage fail CI. Do not add a test dependency/framework without
+owner approval.
 
-Use synthetic records for all five harnesses. Include native history, tool calls and results, compaction, branches, invalid records, lifecycle payloads and endpoint responses. Pin the fixture format and version. Use temporary home, configuration, state and workspace directories. Do not read the user's real sessions, credentials, hooks or tmux server. Use fake executables on a controlled PATH, fake HTTP/socket services, a fake clock and real temporary files and worker processes as applicable. Test the actual adapter logic, not only the fake Harness interface.
-
-Test all ten commands, all public options and defaults, all environment variables, output, exit codes, all supported event formats, all adapters, safety and failure paths. Test all 20 ordered cross-harness routes with synthetic fixtures and independent target parsing. Test repeated synchronization, crash recovery, conflicts, history rotation, ownership and no duplicate events. Verify source history remains unchanged. Test actual installed CLI entry points and packaged integration resources.
-
-Maintain a requirement-to-test map in `works/docs/testing.md`. Measure branch coverage with a development-only coverage tool. Require at least 85% total branch coverage of product code. Coverage does not replace requirement tests. Do not exempt a module to meet the threshold. Document justified exclusions. Fail CI on a failed required test, unexpected skip or coverage below the threshold.
-
-Owner clarification: functional CI tests verify states and results, not runner
-speed. Do not add short per-test, per-phase or CLI-wrapper time limits or elapsed
-wall-time assertions to ordinary functional verification. Wait for the required
-readiness, completion, input and lifecycle events. Use the overall CI job watchdog
-for a hang; do not build additional fixture watchdog layers or increase constants
-to mask a failure. Test deadline behavior with controlled time and explicit I/O
-boundaries so the test reaches the intended stage. Preserve specified product
-CLI/runtime deadlines, original ownership/delivery/history/cleanup protections,
-exact outcome assertions and the prohibition on retrying uncertain messages.
+Keep deterministic Core/owning-codec tests for all 20 ordered source/destination
+combinations; these need not start native clients. Verify content, linked tools,
+images/omissions, provenance/projection, repeated identical messages, rotation,
+large records, interrupted publication/import recovery, conflicts and no-op.
+Use failure injection at actual public storage/process boundaries. Ordinary
+functional tests wait for states/events, not short elapsed-time thresholds.
+Product transport/shutdown deadlines remain and are tested with controlled time.
+Use the standard overall CI watchdog for hangs; no per-phase native watchdog
+layers or speed quotas. Preserve wrong-recipient, stale-callback and uncertain
+admission behavior rather than exact old proof data structures.
 
 ## R7 - Native acceptance without inference
 
-Execute native client verification in disposable Linux Docker containers or
-isolated standard GitHub-hosted macOS runners, with private HOME/configuration/
-state/workspace and local mock APIs. The approved macOS parity extends the earlier
-Linux-only test location; it never authorizes the owner's host-installed clients,
-including version/help checks, or access to their settings, sessions or credentials.
-Portable fakes do not authorize access to actual local clients or user state.
+Use latest published official Codex, Claude, OpenCode, Pi and Antigravity clients.
+Provision dependencies before offline execution; record actual release, OS/CPU,
+source and artifact identity in technical reports with normal download integrity.
+Never fall back to older releases or gate product operation on those hashes.
+Execute only in disposable Linux Docker or isolated standard hosted macOS;
+never invoke owner-installed clients (including help/version) or owner profiles.
 
-Use the MIT-licensed session-migrate test provider and synthetic fixture techniques as source references. Inspect tests/offline_provider.py and native test scripts at the reviewed revision. Reuse only required code and retain notices. Keep the provider under `works/tests/support/`. Do not include it in the runtime package.
+Use private generated HOME/configuration/workspace, no real credentials and the
+existing deterministic local HTTP provider techniques. Support only actual
+needed OpenAI Responses/Chat and Anthropic Messages shapes, with fixed replies,
+required streaming/tool events and explicit unexpected-request failures. Preserve
+applicable session-migrate notices. No real model inference, cloud fallback or
+external provider connection; mock titles/auxiliary requests must be recognized
+without mistaking them for the target user turn.
 
-Run the latest published harness executables against a deterministic loopback HTTP provider. Support the OpenAI Chat Completions and Responses protocols and Anthropic Messages protocol only as needed by the tested clients. Implement required streaming, tool-call, tool-result and terminal events. Return fixed responses. Record requests and verify the imported conversation reaches the receiving client, a new turn completes and native history can be read again. Use no model inference, real or simulated credentials for external services, or external provider requests. Dummy credentials are local test values only. Reject unexpected endpoints and requests. Add tests for provider errors, timeouts and malformed events.
+Use one shared native test runner for provisioning handoff, process lifecycle,
+mock provider, terminal control, evidence and cleanup, with small adapter-specific
+behavior/scenario helpers. Reuse the existing pytest, subprocess/PTY/tmux, provider
+and platform-isolation tools; no new framework, runtime daemon or fixed LOC/file
+count mandate. Remove duplicated controller machinery and trace parsers only as
+the simpler runner independently proves their required outcomes. Tests must use
+an actual interactive terminal, including required terminal-query responses;
+a text echo proxy alone does not prove the real native UI's behavior.
 
-Resolve and provision the latest published release of each harness and required native prerequisites on clean GitHub runners. Record the actual resolved releases/artifacts in technical reports and manifests. Use official sources and normal package/download integrity; do not compare a new release to an old CI binary hash. Never fall back to an older release merely to obtain a passing result. Do not depend on preinstalled user harnesses. Use an isolated tmux server or PTY where necessary. Deny non-loopback network access for the native test execution, including child processes. Verify the deny rule. Separate dependency installation from offline execution. If a platform cannot enforce isolation, do not run the native harness there; report this limitation. Do not pass real credentials, OAuth state or provider secrets to tests. Fail if a test attempts an external provider connection. Terminate all child processes after each test.
+For Linux, an offline Docker network namespace with --network none and enabled
+loopback is the network boundary. Verify the effective boundary and local mock
+reachability before clients start, and reject any observed external-provider
+request. No custom strace/syscall parser is required to re-prove every native
+connect/exec/exit if container/network isolation and direct owned process outcomes
+already prove the requirement. On hosted macOS retain the effective inherited
+non-loopback-denial facility and verify it for clients/children; do not assume
+Docker isolation applies to macOS. If enforced isolation cannot be established,
+do not run clients or claim native success. No real provider secrets enter either
+cohort. Preserve original reports, ownership of spawned children and cleanup;
+cleanup failure or missing native outcomes fail the relevant case.
 
-For each of Codex, Claude, OpenCode, Pi and Antigravity, verify discovery, config installation, hook/plugin startup and shutdown, registration, native delivery, idle wake, busy queue, check, run/resume and safe cleanup. Verify each adapter's native export/import, prior-context loading, completed
-mocked turn and exported suffix; reuse applicable accepted contract/mode evidence where
-applicable. Execute the one five-switch native Core cycle in FEATURE-005 R6,
-checking those actual receiving/suffix semantics at every switch. Twenty synthetic
-Core/owning-codec combinations plus these per-adapter and cycle native proofs
-replace universal pairwise native runs. Report them under their actual names,
-never as twenty native pair passes. Add a targeted native pair only for a concrete
-unresolved integration issue. Preserve queue, nested, lifecycle, cleanup, fault,
-event/loss and hosted release gates; no blanket native replay is required. Test clean and nested project layouts. Required native gates must not silently skip. An unavailable interface or unprovisionable harness blocks the corresponding support claim and release until resolved or the owner approves a scope change. A synthetic pass is not proof of native compatibility.
+For each adapter, demonstrate ordinary configured TUI registration, first/later
+user turn, native delivery to the same actual conversation, truthful idle/busy/
+uncertain behavior, run/resume, normal/empty exit and original-worker cleanup.
+Test safe tmux fallback separately in verified layouts, including paste then
+separate Enter and refusal for busy/partial input/approval; no automatic retry.
+Native UI Working is observed while a mock response is deliberately pending,
+without an Enter-to-paint timing threshold. Unknown mode/layout support remains
+explicit; no headless/new-conversation substitution or silent required skip.
 
-For native-field compatibility under FEATURE-003 R6, use focused existing
-adapter tests to verify that an added unknown field and omitted nonessential
-field keep the requested behavior with a warning, while missing essential data
-ends only the affected command with a clear error and no fabricated success.
-Check preserved required conversation content, source/cursor proofs and message
-recipient/admission behavior. Assert required functional content rather than
-complete equality to an old native payload merely for metadata shape. Reuse
-existing warning/error output; no compatibility registry or new logging service.
+Verify each adapter exports/imports through the common model, loads prior context,
+completes a new mocked turn and exports only the new canonical suffix. Reuse
+unchanged accepted evidence at its actual code/mode scope; changed behavior needs
+affected regression evidence. Run the single five-switch Core cycle in
+FEATURE-005 R6 on both required OS cohorts. Keep all 20 synthetic routes; do not
+add 20 native pairs. A new native pair requires a concrete unresolved integration
+issue. Cover regular/nested targets and configured names with focused cases,
+not redundant universal matrices.
 
-For interactive diagnostic capture under FEATURE-003 R6, verify the same file
-from Core and its owned Claude helper with default/custom registration directory
-and filename settings and an explicit file target. Verify append preservation,
-readability and documented location; ordinary CLI stderr remains unchanged.
-Use ordinary subprocess/PTY controls to prove Python diagnostics reach the file
-while native TUI/direct-child fd2 remains the original terminal and guarded
-invocation checks remain intact. For the owned Codex app-server exception in
-FEATURE-003 R6, verify backend stderr reaches the same already-open diagnostics
-file, backend stdin/stdout remain unchanged and TUI stderr stays inherited.
-Use ordinary child controls; direct native writes do not imply Python deferred
-write-loss detection or sanitized native output. Verify opening failure prevents native spawn. After a
-successful open, verify write/flush failures during preparation before spawn,
-the native lifetime and final flush use the same deferred policy: preserve the
-existing launch/lifetime/cleanup, report at command completion after any native
-exit, and prevent a false successful command status. Reuse the existing native
-adapter selections and single shared cycle with their original inputs, predicates,
-context/prefix/no-op/exit/ownership/quota/audit assertions. Retain and independently
-inspect captured diagnostic files; a clean TUI screen alone is not success proof.
-Do not claim this captured-cycle evidence proves unwrapped mixed-stream display
-behavior or the cause of earlier hosted runs.
+Verify the reported user failures as regression outcomes: current harness changes
+after actual init, ordinary Claude MCP without Channels is valid idle, zero-turn
+exit/relaunch works, an inactive appended import can checkpoint/switch, and
+Codex auxiliary title threads do not alone invalidate the associated main TUI.
+No original failure is declared fixed from a fixture assertion or synthetic pass.
 
-Optional local smoke tests may use installed OpenCode and Pi on macOS and an explicitly configured local model. Run them only on request, with no cloud fallback. They are not required for CI or release and must not access the user's real history. No test may spend paid inference tokens.
-
-Owner clarification: in the controlled macOS Claude normal-End test, the original
-timer may exit0 or conflict6. Do not require the End hook to win a race with the
-worker's existing owner-loss check. Acceptance still requires verified original
-PID/birth and exit event, normal native exit0, timer alive before exit then dead
-with no records, unchanged registration, automatic End history/prefix/cursor
-proof and manual no-op sync, with no forced cleanup. Retain the actual signed
-worker status; other statuses/signals fail. This is fixture-only and does not
-change runtime conflict handling or unknown/replacement refusal tests.
-
-Local Linux verification may run in disposable Docker containers. Record the source revision, image identity, CPU architecture, commands and results. Apply the same isolation and audit requirements as other tests. This local evidence does not replace the required hosted CI runs.
+Exact test versions, manifests, failed attempts and bounded results belong in
+technical reports. Sanitized public artifacts must not contain real histories,
+credentials or native profiles. Native observations and success/exit status come
+from the actual owned processes/containers and exported content; do not require
+custom syscall-derived evidence when direct observation suffices. All owned test
+processes must be stopped/reaped; cleanup never signals unrelated processes.
 
 ## R8 - GitHub Actions CI
 
-Use free standard GitHub-hosted runners for the public repository. Add `.github/workflows/ci.yml` at the repository root. Run product steps from `works/`; resolve cache, report, script and distribution paths from that directory. Run on pull_request, push to the default branch and workflow_dispatch. Use ubuntu-latest and macos-15-intel for the default portable suite. Test Python 3.11, 3.12 and 3.13 on each. Test any additional Python version advertised as supported before release. Windows is not a release requirement.
+Use free standard GitHub-hosted runners for the public repository. Add `.github/workflows/ci.yml` at the repository root. Run product steps from `works/`; resolve cache, report, script and distribution paths from that directory. Run on pull_request, push to the default branch and workflow_dispatch. Use ubuntu-latest and standard macos-15 ARM64 for the default portable suite. Test Python 3.11, 3.12 and 3.13 on each. Test any additional Python version advertised as supported before release. Windows is not a release requirement.
 
-Use the official setup-uv action. Pin external actions to reviewed full commit SHAs and pin uv; native harness clients always use their latest published releases. Use uv sync --locked --dev and uv run --locked pytest. Run lint, requirement coverage, architecture tests and package build/install checks. Run the same five native adapter scenarios and one shared history cycle on provisioned Linux and macOS runners, using platform-specific setup and observations with the same functional criteria. Upload concise test reports and sanitized diagnostics. Do not upload real histories, credentials, or agent session state. Use contents: read, no id-token permission and no publishing secrets. Do not use pull_request_target to execute untrusted code. Use the standard GitHub Actions job execution limit; do not impose shorter workflow job caps that turn slower functional verification into cancellation. Do not require a self-hosted runner.
+Use the official setup-uv action. Pin external actions to reviewed full commit SHAs and pin uv; native harness clients always use their latest published releases. Use uv sync --locked --dev and uv run --locked pytest. Run lint, requirement coverage, architecture tests and package build/install checks. Run the same five native adapter scenarios and one shared history cycle on provisioned Linux and macOS runners, using platform-specific setup and observations with the same functional criteria. Upload concise test reports and sanitized diagnostics. Do not upload real histories, credentials, or agent session state. Use contents: read, no id-token permission and no publishing secrets. Do not use pull_request_target to execute untrusted code. Use explicit generous overall job watchdogs and whole-adapter/cycle execution limits so hangs terminate with an honest incomplete/failure result, owned cleanup and remaining-case/artifact collection where infrastructure permits. Keep native state/event waits free of per-phase speed quotas. Enable portable Python faulthandler diagnostics without making stack-dump intervals test deadlines. Do not require a self-hosted runner.
+
+Run lint/format/requirements/workflow checks once; retain all six portable functional and branch-coverage cells. Verify fresh wheel/sdist clean installs once per OS on Python3.12, offline from pre-provisioned locked dependency cache with explicit cold-cache failure. Merge native-version verification into the existing all-client Linux native job rather than four additional image builds. The required set is nine jobs: six portable cells, lint and both native suites. Use architecture-matching verified provisioning artifacts; do not add an Intel matrix solely to preserve the retired CI runner choice.
 
 Keep only two workflow files: `ci.yml` (CI) contains portable tests, workflow lint,
 actual native-version reporting/checks and Linux/macOS functional checks. `release.yml`

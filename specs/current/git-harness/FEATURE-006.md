@@ -38,37 +38,45 @@ Use `uvx git-harness message --target PATH "TEXT"` to contact a running agent. U
 <!-- git-harness:end -->
 ```
 
+Required native trust/consent actions and exact non-inherited nested setup steps
+MUST appear as concise setup results on config stdout unless --quiet. Keep stderr
+empty on success and keep ordinary nonfatal adapter warnings suppressed by
+default. Dry-run shows required actions without changing files or trust. Reuse
+this same selected-adapter setup operation from run; do not configure every
+harness during one selected launch. Run's interactive diagnostics follow
+FEATURE-003 R6; never inject setup chatter into the native UI.
+
 ## R2 - prime
 
 Print concise Markdown (target <=200 words) with init, check, run, stop, message, watcher, timer, sync, config and help examples; explain default target and foreground/background. Use `--from .` when a reply is necessary. To reply, use the received `from` value as `--target`. No model calls or filesystem mutation.
 
 ## R3 - Lifecycle
 
-Integrations use deterministic commands only. Codex and Claude owned foreground startup/finalization follow FEATURE-007 R1 and FEATURE-008 R1; direct native hooks retain their documented limits. Startup/resume calls init with verified native ID, fixed launch target and owner evidence; shutdown calls sync if enabled, then stop even if sync fails. Respect native timeout; do not depend on shutdown sync for data durability. Use a guard that identifies the specific runtime, including same-ID resume. Repeated hooks must not replace a live registration or stop a newer owner. Distinguish compaction, reload, fork, session switch and actual exit; document verified behavior per harness. Do not register subagents or other conversations accidentally. On crash, run and init reconcile. Hook stdout must conform to native protocol; diagnostics go to stderr.
+Keep deterministic native hooks/plugins small. Startup records verified native
+SID/process/cwd and the fixed selected target. Exit stops only workers bound to
+the captured original session label/process; repeated or stale callbacks do not
+replace a live session or stop a successor's workers. Follow FEATURE-003 R5's
+simple identity model; do not enroll activation nonces or reconstruct callback
+ownership from the newest descriptor. Same-SID reload may refresh an endpoint
+without changing the label or destroying workers.
 
-For adapters declaring verified optional activation ownership, use FEATURE-003 R5
-for exact enrollment, repeated init, immutable callback binding and mutation
-recovery. Adapters without it retain their process/SID behavior. Automatic cleanup
-cannot borrow today's owner; explicit user stop remains available for verified
-workers despite native uncertainty. Pi's same-SID reload preserves its current
-owner/socket replacement and workers; normal exit sync/stop uses its captured
-original receipt.
+Native hooks must not perform bulk history sync/import/export or wait for a model
+turn, endpoint handshake or repeated process attestation before allowing user
+input. Keep native stdout/event semantics and consent. Preserve the original
+owner in the foreground wrapper for lazy post-exit sync then worker cleanup;
+ordinary direct launch uses explicit sync/next managed run if no verified
+checkpoint was available. FEATURE-005 R5 defines durability limits and allowed
+existing completed-turn checkpoints. No background observer is introduced.
 
-Claude's verified explicitly enabled Channels mode follows FEATURE-008: the
-native-owned MCP child may already be terminated when SessionEnd runs. The managed
-hook must independently bind its original verified native parent/owner and reuse
-the captured receipt/history Environment; neither MCP EOF nor incoming hook JSON
-alone authorizes cleanup. Preserve the existing owned-run finalizer and fallback.
-
-For ordinary user-launched Antigravity CLI without watcher/timer workers,
-verified completed fully-idle turns trigger best-effort checkpoints when history
-synchronization is enabled. This owner-approved mode does not require a separate
-exit-time checkpoint: no verified native exit callback is available. A turn-end
-Stop is not session exit and must not stop live workers. An incomplete turn on
-abrupt closure may be absent from portable history. Reuse the existing guarded
-synchronization with the captured original runtime/source; do not enable history
-implicitly or add an observer process. Owned-run exit and existing-worker exit
-finalization retain their verified behavior.
+Distinguish turn completion, root/session switch, compaction, reload and actual
+exit using actual native events. A turn-end Stop is not process exit and cannot
+stop current workers. An MCP EOF is not a new owner's cleanup permission.
+If startup identity is not yet available, retain a pending lightweight discovery
+without generating a prompt or busy-polling indefinitely. Publish registration
+when actual SID arrives; until then report unavailable/unknown truthfully.
+Native UI lifetime is not the startup timeout. Missing optional native fields
+must not abort the TUI. Diagnose essential integration failures without silently
+leaving registration attributed to a new harness that never registered.
 
 ## R4 - Nested and regular projects
 
@@ -79,4 +87,4 @@ The config command calls the common Harness.configure interface. Each harness ow
 
 ## R6 - Selective configuration merge
 
-Read the existing user configuration before a write. Create a file only if it does not exist. Update only entries owned by git-harness. Identify these entries by a stable, documented command signature. Preserve unrelated hook entries, matchers, order and other settings. Do not replace a complete lifecycle event array. Do not use a generic recursive merge for arrays. Reject invalid JSON or incompatible structures before a write. Do not change files that already have the required configuration. Use atomic writes. Do not change a user-owned TypeScript file that has a conflicting name. Test first install, repeated install, upgrade, unrelated hooks, invalid JSON and dry-run.
+Read the existing user configuration before a write. Create a file only if it does not exist. Update only entries owned by git-harness. Identify these entries by the stable direct absolute Python/PyPy interpreter-token plus exact isolated module/argument signature documented by configuration. Reconfiguration replaces a moved or missing historical interpreter location without executing it; non-Python, relative, wrapped and unrelated-module commands remain foreign. Preserve any documented interpreter-naming limitation; no executable hash or old-path equality is required. Preserve unrelated hook entries, matchers, order and other settings. Do not replace a complete lifecycle event array. Do not use a generic recursive merge for arrays. Reject invalid JSON or incompatible structures before a write. Do not change files that already have the required configuration. Use atomic writes. Do not change a user-owned TypeScript file that has a conflicting name. Test first install, repeated install, upgrade, unrelated hooks, invalid JSON and dry-run.

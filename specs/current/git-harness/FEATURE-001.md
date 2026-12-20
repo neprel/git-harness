@@ -27,7 +27,7 @@ All target commands accept `--target PATH` (default `.`, except system-wide `sto
 | prime | none | Short Markdown usage on stdout |
 | init | --harness H, --session ID, --claude-socket PATH, --opencode-url URL, --pi-socket PATH, --tmux-pane ID, --tmux-socket PATH, --no-tmux, internal --hook H | Register current or explicitly identified session; print target and agent ID |
 | check | --json | Read-only session, transport, trigger and history report |
-| run | --harness H (saved if absent), --print | Start or resume interactive harness; print mode does not write or launch |
+| run | --harness H (saved if absent), --print | Ensure selected harness configuration, then start or resume; print mode plans setup/launch without writes |
 | stop | --gc, --agent-id ID, --session ID, --watcher SELECTOR, --timer SELECTOR, --timeout DURATION (5s), internal --hook H | Stop target triggers or collect system-wide orphan workers with --gc; preserve history |
 | sync | --harness H (current), --session ID, --dry-run, --json, internal --hook H | Checkpoint history and prepare requested native session |
 | message | optional positional MESSAGE (stdin if absent), --from PATH (absent) | Submit one message and exit |
@@ -84,7 +84,7 @@ Use the following defaults when the user omits an option. An absent value is not
 | init | --no-tmux | false |
 | init, stop, sync | --hook | absent; internal native hook mode only when explicit |
 | check, sync | --json | false; human-readable output |
-| run | --harness | saved harness; required if no saved registration |
+| run | --harness | explicit selection, otherwise saved registration harness; error if neither is available |
 | run | --print | false |
 | stop | --agent-id, --session | absent; no explicit owner filter for manual stop; hooks MUST supply verified ownership |
 | stop | --watcher, --timer | absent; stop all owned triggers if neither is set |
