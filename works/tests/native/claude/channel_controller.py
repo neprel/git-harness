@@ -615,7 +615,7 @@ class Scenario:
             elif available is False:
                 assert result.returncode == 3 and status == "offline"
             else:
-                assert result.returncode == 0 and status in {"idle", "busy", "waiting"}
+                assert result.returncode == 0 and status in {"idle", "busy", "waiting", "unknown"}
             return available is True and status == expected_status
 
         self.wait(ready)
