@@ -34,6 +34,7 @@ SUPPORT = Path(__file__).resolve().parent
 
 def ordinary_registered_root(target):
     """Classify the first request from actual canonical registration, never its claimed SID."""
+    target = Target(target.path.resolve(), target.launch_directory.resolve())
     data = read_registration(target)
     owner, alive = registered_owner(target, data)
     assert data["harness"] == "codex" and owner is not None and alive is True

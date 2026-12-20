@@ -896,7 +896,7 @@ def test_shared_metadata_hint_does_not_relax_sid_root_or_user_identity(
     assert not (startup.request.launch_directory / ".harness").exists()
 
 
-@pytest.mark.parametrize("state", ["current", "absent", "dead"])
+@pytest.mark.parametrize("state", ["current", "absent", "dead", "alias", "wrong-cwd"])
 def test_first_provider_root_comes_from_actual_core_registration(startup, monkeypatch, state):
     from git_harness.harnesses.codex import owned
     from tests.native.codex import capsule
@@ -910,14 +910,122 @@ def test_first_provider_root_comes_from_actual_core_registration(startup, monkey
     )
     if state != "absent":
         data = bridge.register_start(startup.request)
+    if state == "alias":
+        alias = startup.request.launch_directory.parent / "work-alias"
+        alias.symlink_to(startup.request.launch_directory, target_is_directory=True)
+        target = Target(alias / ".harness/agent.json", alias)
+    elif state == "wrong-cwd":
+        target = Target(target.path, startup.request.launch_directory.parent)
     if state == "dead":
         owner, _ = registered_owner(target, data)
         monkeypatch.setattr(capsule, "registered_owner", lambda *args: (owner, False))
-    if state != "current":
+    if state not in {"current", "alias"}:
         with pytest.raises((GitHarnessError, AssertionError, OSError)):
             capsule.ordinary_registered_root(target)
     else:
         root = capsule.ordinary_registered_root(target)
         assert root["sid"] == startup.request.hook_payload["session_id"]
         assert root["sid"] != data["agent_id"]
-        assert root["target"] == str(target.path) and root["cwd"] == str(target.launch_directory)
+        assert root["target"] == str(target.path.resolve()) and root["cwd"] == str(
+            target.launch_directory.resolve()
+        )
+
+
+@pytest.mark.parametrize("title_first", [True, False])
+def test_ordinary_provider_alias_keeps_actual_main_with_auxiliary_ordering(
+    startup, monkeypatch, title_first
+):
+    import ast
+    import hashlib
+    import threading
+    from dataclasses import replace
+
+    from git_harness.harnesses.codex import owned
+    from tests.native.codex import capsule, protocol
+    from tests.support.offline_provider import Step
+
+    startup.parent.cmdline = lambda: [str(startup.executable), "app-server", "--listen", "unix://"]
+    startup.meta["source"] = "vscode"
+    startup.rollout.write_text(json.dumps({"type": "session_meta", "payload": startup.meta}) + "\n")
+    monkeypatch.setattr(owned, "server", lambda *args: None)
+    data = bridge.register_start(startup.request)
+    alias = startup.request.launch_directory.parent / "callback-work-alias"
+    alias.symlink_to(startup.request.launch_directory, target_is_directory=True)
+    output = startup.request.launch_directory / "provider-evidence"
+    output.mkdir()
+    canonical = data["codex"]["session_id"]
+
+    def body(title):
+        sid = str(uuid4()) if title else canonical
+        metadata = dict(thread_id=sid, session_id=sid, turn_id="fixture-turn")
+        turn = {
+            **metadata,
+            "request_kind": "turn",
+            "thread_source": "thread_title" if title else "user",
+        }
+        value = dict(
+            model="fixture-model",
+            stream=True,
+            client_metadata={**metadata, "x-codex-turn-metadata": json.dumps(turn)},
+            input=[
+                dict(
+                    type="message",
+                    role="user",
+                    content=[
+                        dict(
+                            type="input_text",
+                            text=(protocol.TITLE_PREFIX if title else "") + "TASK011_CORE_IDLE",
+                        )
+                    ],
+                )
+            ],
+        )
+        if title:
+            value["text"] = protocol.TITLE_FORMAT
+        return value
+
+    tree = ast.parse(Path(capsule.__file__).read_text())
+    callback = next(
+        n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "response"
+    )
+    state = {"main": [], "title": [], "unknown": []}
+    scope = dict(
+        out=output,
+        json=json,
+        comparison=False,
+        ordinary=True,
+        ordinary_registered_root=capsule.ordinary_registered_root,
+        Target=Target,
+        workspace=SimpleNamespace(work=alias),
+        env={"GIT_HARNESS_DIR": ".harness", "GIT_HARNESS_FILE": "agent.json"},
+        protocol={"recognize": protocol.recognize},
+        state=state,
+        state_lock=threading.Lock(),
+        hashlib=hashlib,
+        replace=replace,
+        original_responses=lambda *a: "auxiliary",
+        comparison_response=lambda *a: "main",
+    )
+    exec(
+        compile(ast.Module(body=[callback], type_ignores=[]), "<actual ordinary provider>", "exec"),
+        scope,
+    )
+    rejected = []
+    server = SimpleNamespace(path="/v1/responses", reject=lambda *a: rejected.append(a))
+    for index, title in enumerate((title_first, not title_first), 1):
+        assert scope["response"](server, body(title), Step(), index) == (
+            "auxiliary" if title else "main"
+        )
+    assert not rejected and not state["unknown"]
+    assert len(state["main"]) == len(state["title"]) == 1
+    assert state["main"][0]["sid"] == canonical and state["title"][0]["sid"] != canonical
+    wrong = body(False)
+    claimed = str(uuid4())
+    wrong["client_metadata"].update(thread_id=claimed, session_id=claimed)
+    turn = json.loads(wrong["client_metadata"]["x-codex-turn-metadata"])
+    turn.update(thread_id=claimed, session_id=claimed)
+    wrong["client_metadata"]["x-codex-turn-metadata"] = json.dumps(turn)
+    assert scope["response"](server, wrong, Step(), 3) is None
+    assert rejected == [(422, "unrecognized_or_excess_fixture_request")]
+    assert state["unknown"][0]["stage"] == "recognition"
+    assert read_registration(Target(alias / ".harness/agent.json", alias)) == data
