@@ -374,3 +374,22 @@ def test_init_budget_expiry_does_not_end_the_native_child_early(owned, monkeypat
     assert capsys.readouterr().err == (
         "git-harness: Claude owned startup did not confirm init: not ready 3\n"
     )
+
+
+def test_actual_metadata_refusal_detail_preserves_init_failure_and_native_exit(
+    owned, monkeypatch, capsys
+):
+    def missing(*args):
+        supervisor.metadata._budget(float("-inf"))
+
+    monkeypatch.setattr(supervisor.metadata, "observe", missing)
+    assert run(owned) == 1
+    assert owned.child.returncode == 0
+    assert [call[0] for call in owned.calls] == ["spawn"]
+    warning = capsys.readouterr().err
+    assert warning.startswith(
+        "git-harness: Claude owned startup did not confirm init: "
+        "Claude native metadata cannot be verified"
+    )
+    assert "metadata_site=_budget:" in warning and "metadata_fields=unknown" in warning
+    assert str(owned.target.path) not in warning

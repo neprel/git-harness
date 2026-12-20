@@ -36,6 +36,70 @@ def _unknown():
     return MetadataUnknown("Claude native metadata cannot be verified")
 
 
+def failure_details(error):
+    """Closed facts from this actual failed observation, never a later reread."""
+    site = None
+    cause = error.__cause__
+    for exception in (error, cause):
+        trace = exception.__traceback__ if exception is not None else None
+        while trace is not None:
+            if trace.tb_frame.f_globals.get("__name__") == __name__:
+                function = trace.tb_frame.f_code.co_name
+                if function in {
+                    "observe",
+                    "_budget",
+                    "_process",
+                    "_entry",
+                    "_directory",
+                    "_read_snapshot",
+                }:
+                    site = function, min(trace.tb_lineno, 1_000_000)
+            trace = trace.tb_next
+    if site is None:
+        return ""
+    fields = []
+    allowed = {
+        "pid",
+        "kind",
+        "entrypoint",
+        "session_id",
+        "start",
+        "pid_domain",
+        "cwd_native",
+        "cwd_target",
+        "status",
+    }
+    for note in getattr(error, "__notes__", ()):
+        if type(note) is str and note.startswith("metadata_fields="):
+            values = note.removeprefix("metadata_fields=").split(",")
+            if values and all(value in allowed for value in values):
+                fields = sorted(set(values))
+    name = type(cause).__name__ if cause is not None else "none"
+    if name not in {
+        "none",
+        "OSError",
+        "FileNotFoundError",
+        "PermissionError",
+        "NotADirectoryError",
+        "ValueError",
+        "TypeError",
+        "IndexError",
+        "RecursionError",
+        "OverflowError",
+        "GitHarnessError",
+        "AccessDenied",
+        "NoSuchProcess",
+        "ZombieProcess",
+    }:
+        name = "unknown"
+    number = getattr(cause, "errno", None)
+    number = number if type(number) is int and -4096 <= number <= 4096 else "unknown"
+    return (
+        f" (metadata_site={site[0]}:{site[1]}, metadata_fields={','.join(fields) or 'unknown'}, "
+        f"metadata_cause={name}, metadata_errno={number})"
+    )
+
+
 def _budget(deadline):
     if time.monotonic() >= deadline:
         raise _unknown()
@@ -220,21 +284,25 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
                 raw, stamp = _read_snapshot(sessions_fd, name)
                 record = _json(raw)
                 process = _process(pid, deadline)
-                if (
-                    not isinstance(record, dict)
-                    or type(record.get("pid")) is not int
-                    or record["pid"] != pid
-                    or record.get("kind") != "interactive"
-                    or record.get("entrypoint") != "cli"
-                    or record.get("sessionId") != native_id
-                    or not _matches_start(record, process, stamp)
-                    or record.get("pidDomain") != process[1]
-                    or not isinstance(record.get("cwd"), str)
-                    or record["cwd"] != str(process[3])
-                    or process[3].resolve() != cwd.resolve()
-                    or record.get("status") not in {"idle", "busy"}
-                ):
+                if not isinstance(record, dict):
                     raise _unknown()
+                checks = {
+                    "pid": type(record.get("pid")) is int and record["pid"] == pid,
+                    "kind": record.get("kind") == "interactive",
+                    "entrypoint": record.get("entrypoint") == "cli",
+                    "session_id": record.get("sessionId") == native_id,
+                    "start": _matches_start(record, process, stamp),
+                    "pid_domain": record.get("pidDomain") == process[1],
+                    "cwd_native": isinstance(record.get("cwd"), str)
+                    and record["cwd"] == str(process[3]),
+                    "cwd_target": process[3].resolve() == cwd.resolve(),
+                    "status": isinstance(record.get("status"), str)
+                    and record["status"] in {"idle", "busy"},
+                }
+                if failed := [name for name, matches in checks.items() if not matches]:
+                    error = _unknown()
+                    error.add_note("metadata_fields=" + ",".join(failed))
+                    raise error
                 current_raw, current_stamp = _read_snapshot(sessions_fd, name)
                 if current_raw != raw or current_stamp != stamp:
                     raise _unknown()

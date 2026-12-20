@@ -227,3 +227,48 @@ def test_pid_publication_older_than_current_process_is_unknown(published, monkey
         metadata, "_process", lambda *args: (birth, "linux::pid:[42]", EXECUTABLE, cwd)
     )
     unknown(published)
+
+
+@pytest.mark.parametrize(
+    "field,value,label",
+    [
+        ("pid", 43, "pid"),
+        ("kind", "PRIVATE", "kind"),
+        ("entrypoint", "PRIVATE", "entrypoint"),
+        ("sessionId", "PRIVATE", "session_id"),
+        ("startedAt", 1, "start"),
+        ("pidDomain", "PRIVATE", "pid_domain"),
+        ("cwd", "/PRIVATE", "cwd_native"),
+        ("status", ["PRIVATE"], "status"),
+    ],
+)
+def test_actual_record_refusal_retains_only_failed_field_names(published, field, value, label):
+    _, _, path, record = published
+    record[field] = value
+    path.write_text(json.dumps(record))
+    with pytest.raises(metadata.MetadataUnknown) as caught:
+        observe(published)
+    error = caught.value
+    error.add_note("metadata_fields=PRIVATE")
+    details = metadata.failure_details(error)
+    assert str(error) == "Claude native metadata cannot be verified"
+    assert "metadata_site=observe:" in details
+    assert f"metadata_fields={label}," in details
+    assert "metadata_cause=none" in details
+    assert "PRIVATE" not in details and str(path) not in details
+
+
+def test_actual_missing_publication_retains_only_closed_cause_and_site(published):
+    published[2].unlink()
+    with pytest.raises(metadata.MetadataUnknown) as caught:
+        observe(published)
+    details = metadata.failure_details(caught.value)
+    assert "metadata_site=_read_snapshot:" in details
+    assert "metadata_cause=FileNotFoundError" in details and "metadata_errno=2" in details
+    assert str(published[0]) not in details
+
+
+def test_unattributed_error_does_not_invent_a_metadata_site():
+    error = metadata.MetadataUnknown("PRIVATE")
+    error.__cause__ = OSError(13, "/PRIVATE")
+    assert metadata.failure_details(error) == ""
