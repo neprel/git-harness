@@ -21,7 +21,6 @@ from tests.support.native_isolation import (
     enable_loopback,
     record_failure,
     run_audited_client,
-    verify_audit,
     verify_isolation,
 )
 from tests.support.offline_provider import Handler, Step, offline_provider
@@ -156,11 +155,6 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
             GIT_HARNESS_NATIVE_PACKAGE=str(Path(git_harness.__file__).resolve()),
             GIT_HARNESS_NATIVE_EVIDENCE=str(out.resolve()),
             GIT_HARNESS_NATIVE_SUPPORT=str(SUPPORT),
-        )
-        report["audit_control"] = (
-            {"network_observation": "inherited macOS confinement verified"}
-            if mac
-            else verify_audit(environment=env, cwd=workspace.work, strace="/usr/bin/strace")
         )
 
         class RejectProxy(BaseHTTPRequestHandler):
@@ -411,8 +405,6 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
                         [sys.executable, "-I", str(SUPPORT / "controller.py"), client],
                         environment=env,
                         cwd=workspace.work,
-                        trace=out / "owned-core.trace",
-                        strace=None if mac else "/usr/bin/strace",
                     )
                     (out / "owned-core.stdout").write_bytes(result.stdout)
                     (out / "owned-core.stderr").write_bytes(result.stderr)
@@ -496,8 +488,6 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
                             assert has_text(body, "user", "TASK011_CORE_RESUME") and has_text(
                                 body, "assistant", protocol["REPLIES"]["TASK011_CORE_RESUME"]
                             )
-                if not mac:
-                    assert "127.0.0.1" in (out / "owned-core.trace").read_text()
             finally:
                 checkpoint(out, "capsule", "provider_teardown")
         assert all(

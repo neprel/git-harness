@@ -88,7 +88,7 @@ def test_capsule_verifies_installation_then_uses_confined_child_and_canonical_pa
 
     def audited(argv, **kwargs):
         calls.append((argv, kwargs))
-        assert kwargs["strace"] == (None if mac else "/usr/bin/strace")
+        assert "strace" not in kwargs and "trace" not in kwargs
         assert "timeout" not in kwargs
         assert argv[-1] == str(manifest.resolve() if mac else manifest)
         if mac:
@@ -107,7 +107,7 @@ def test_capsule_verifies_installation_then_uses_confined_child_and_canonical_pa
     assert report["versions"] == {name: record["version"] for name, record in clients.items()}
     assert report["runtime_unchanged"]
     assert ("network_observation" in report) is mac
-    assert report["result"] == "incomplete" and report["audit_bytes"] == 0
+    assert report["result"] == "incomplete"
 
 
 def case(monkeypatch, *, active=True):

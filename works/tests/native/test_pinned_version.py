@@ -2,7 +2,6 @@
 
 import json
 import re
-import shutil
 from pathlib import Path
 
 import pytest
@@ -36,17 +35,14 @@ def test_provisioned_version_is_integrity_checked_and_confined(request, workspac
         DISABLE_AUTOUPDATER="1",
         OPENCODE_DISABLE_AUTOUPDATE="true",
     )
-    strace = shutil.which("strace", path="/usr/bin:/bin")
-    for name, binary, version in [
-        ("node", node / "bin/node", NODE_VERSION),
-        (client, executable, pin["version"]),
+    for binary, version in [
+        (node / "bin/node", NODE_VERSION),
+        (executable, pin["version"]),
     ]:
         result = run_audited_client(
             [str(binary), "--version"],
             environment=environment,
             cwd=workspace.work,
-            trace=workspace.work / f"{name}.trace",
-            strace=strace,
         )
         assert result.returncode == 0
         assert re.search(rf"(?<![\d.]){re.escape(version)}(?![\d.])", result.stdout.decode())

@@ -158,8 +158,6 @@ def exercise(
                     "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin",
                 },
                 cwd=private,
-                trace=out / "network.trace",
-                strace=None if mac else "/usr/bin/strace",
             )
             checkpoint("controller-return")
             report["controller_exit"] = result.returncode
@@ -229,9 +227,7 @@ def exercise(
             if evidence.exists():
                 shutil.copytree(evidence, out / "observations")
             report["runtime_unchanged"] = current_runtime() == before
-            report["audit_bytes"] = (
-                (out / "network.trace").stat().st_size if (out / "network.trace").exists() else 0
-            )
+
             (out / "report.json").write_text(json.dumps(report, indent=2))
         assert report["runtime_unchanged"]
 

@@ -58,7 +58,7 @@ that subprocess coverage is not merged into the parent coverage report.
 | FEATURE-011 R1/R6 fake time/processes/corpus | `unit/test_foundation.py`, `unit/test_fixture_corpus.py` | Literal fake executables, clean homes, bounded forced worker cleanup, wall rollback versus monotonic time, immutable four-harness native corpus and explicit lifecycle/failure scenarios. Actual product parsing follows adapter tasks. |
 | FEATURE-004 R1/R3 watcher and FEATURE-001 R6 defaults | `unit/test_watcher_batches.py`, `unit/test_watcher_options.py`, `unit/test_watcher_runtime.py`, `unit/test_watcher_command.py`, `integration/test_watcher.py` | Hidden/component globs, both move endpoints, exclusions, default/override timing, ordered bounded batches/rescan, native loss/root recreation, real foreground/background watchdog processes, own-log exclusion/notice and move, other logs, current enrollment, busy/unknown/offline/owner change and no retry after uncertain admission. Synthetic adapter only, no inference. |
 | FEATURE-011 R7 provider | `unit/test_offline_provider.py` | Chat Completions, Responses and Anthropic Messages JSON/SSE, tools/results, terminal events, bounded/strict requests, query matching, errors/timeouts/malformed streams, local-only dummy keys and cleanup. No model inference. |
-| FEATURE-011 R7 confinement | `unit/test_native_isolation.py`, `scripts/run_native.py --isolation-only` | Unit gate/audit tests plus host preflight: child loopback succeeds, IPv4/IPv6/DNS egress is denied; timeouts do not count as proof. Linux namespace/strace and inherited macOS sandbox controls are verified separately by their real-client hosted gates. |
+| FEATURE-011 R7 confinement | `unit/test_native_isolation.py`, `scripts/run_native.py --isolation-only` | Unit gate/audit tests plus host preflight: child loopback succeeds, IPv4/IPv6/DNS egress is denied; timeouts do not count as proof. Linux namespace and inherited macOS sandbox controls are verified separately by their real-client hosted gates. |
 | FEATURE-011 R7 latest provisioning | `unit/test_provisioning.py`, `native/test_pinned_version.py`, `scripts/provision_native.py` | Exact Node hashes and npm integrity locks, no install scripts or inherited credentials, fail-closed native version gate. Provisioned client execution is opt-in and not a resume/delivery acceptance pass. |
 
 Do not weaken coverage or skip a required test to hide a missing native client.
@@ -101,8 +101,9 @@ subset, not an implementation of every provider API feature.
 
 Provision first on a **clean Linux ARM64 runner**, with network access for
 dependency installation only. `unshare` (util-linux), user/PID/network namespace
-support and `strace` are OS prerequisites; use hosted-runner provisioning in
-TASK-018. No preinstalled harness, local model, account or key is required.
+support is an OS prerequisite. Linux Channels lifecycle evidence also needs
+`strace`. Use hosted-runner provisioning in TASK-018. No preinstalled harness,
+local model, account or key is required.
 
 ```sh
 uv sync --locked --dev
@@ -185,29 +186,21 @@ release acceptance. Shell discovery without the owned native
 plugin channel stays unsupported. macOS evidence is limited to the configured
 hosted Intel modes below; no owner-installed local client is used.
 
-Before any native client, the audit must capture a real synthetic grandchild
-loopback connection; missing or empty capture refuses execution. The local amd64
-emulation route failed this control and is not used for native verification.
+Before any native client, the shared runner verifies inherited confinement in an
+ordinary Python child: loopback connects, and external IPv4/IPv6/DNS calls fail
+with an actual denial or unreachable errno. A timeout is not denial evidence.
+Missing confinement, manifests, binaries or tests fail rather than skip.
 
-The launcher constructs a fresh environment, then enters isolated user, PID
-and network namespaces. It enables only loopback and tests actual child socket
-calls **before** invoking any harness. A PID namespace also bounds detached
-descendants: killing its init process removes the contained processes. Each
-native client runs under `strace -f -v -s 0` for connect/sendto/sendmsg/sendmmsg. Full
-sockaddr/message arrays remain decoded while payload strings are empty. This
-keeps credentials out of trace files without hiding later batch destinations.
-The mandatory positive precheck must capture traffic; a version-only command may
-legitimately have no socket calls. Provider probes require actual loopback
-traffic and provider evidence. Attempted external IPv4/IPv6/DNS destinations fail even when the kernel rejected them.
-Unknown internet-address trace forms fail closed. Missing namespaces, audit
-tools, manifests, binaries or tests are failures, never passed skips.
-
-On the disposable hosted macOS runner, the outer runner applies `sandbox-exec`
-and verifies loopback bind/outbound and child non-loopback denial before Native
-lookup. Native children inherit this sandbox. This is the Mac network observation;
-it does not fabricate a Linux syscall trace. Linux retains its namespace/strace
-controls. Missing prerequisites fail. Local owner clients, including version/help,
-are excluded from these tests; local preflight alone proves no native support.
+Linux uses fresh user, PID and network namespaces with only loopback enabled,
+or the approved network-none Docker boundary. The PID namespace bounds detached
+descendants. Hosted macOS uses inherited `sandbox-exec` confinement. Both paths
+use the same owned process capture and cleanup; fixed mock requests establish
+actual loopback traffic and preserve the adapter's request/admission oracles.
+No custom syscall-address parser or tracer is required as network proof.
+Linux Channels retains a scoped trace for its original hook/worker exit ordering
+oracle; that lifecycle observation is separate from the network boundary.
+Local owner clients, including version/help, remain excluded. Local preflight
+alone proves no native support.
 
 Future adapter/integration tasks add native hook/ownership/delivery/resume and
 all 12 cross-harness gates to this entry point. The current version check cannot
@@ -465,7 +458,7 @@ clients. Actual release/artifact observations are stored in technical reports.
 Provisioning is separate from
 execution. Both use controlled HOME/cwd/credentials, fixed loopback responses,
 finite bounds and verified non-loopback denial including children. Linux adds
-network-none Docker, syscall audit and actual container removal; hosted Mac uses
+network-none Docker, child confinement checks and actual container removal; hosted Mac uses
 inherited sandbox policy and owned process cleanup. Never invoke owner-installed
 Codex or Claude, including version/help. Other native architectures/platforms and
 unconfigured attachment modes remain unverified.

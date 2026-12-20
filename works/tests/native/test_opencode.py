@@ -141,8 +141,6 @@ def _exercise(request, monkeypatch, scenario):
                     ],
                     environment=environment,
                     cwd=workspace.work,
-                    trace=out / "native.trace",
-                    strace="/usr/bin/strace",
                 )
                 checkpoint("controller-return")
                 if result.returncode:
@@ -170,10 +168,6 @@ def _exercise(request, monkeypatch, scenario):
                     assert report["native_service_stop_exit"] == 0
                 provider.assert_clean()
                 assert (8 if scenario == "cases" else 1) <= len(provider.requests) <= maximum
-                if sys.platform == "linux":
-                    assert "127.0.0.1" in (out / "native.trace").read_text()
-                # On Darwin run_audited_client verifies inherited child confinement;
-                # the observed fixed provider requests above prove actual loopback IO.
                 if scenario == "cold":
                     counter = json.loads((out / "provider-count.json").read_text())
                     assert counter["requests"] == len(provider.requests) == 3

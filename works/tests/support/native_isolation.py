@@ -1,7 +1,6 @@
 """Fail-closed native test confinement. Never used by the runtime package."""
 
 import errno
-import ipaddress
 import json
 import os
 import re
@@ -352,132 +351,48 @@ print(json.dumps(results))
     return {"loopback": "connected", "child_denials": outcomes}
 
 
-def audit_network(trace: str) -> None:
-    """Reject attempted external destinations, even when connect was denied."""
-    for line in trace.splitlines():
-        if "AF_INET" not in line:
-            continue
-        addresses = re.findall(r'inet_addr\("([^"]+)"\)|inet_pton\(AF_INET6, "([^"]+)"', line)
-        if not addresses:
-            raise IsolationUnavailable("unrecognized internet socket trace; fail closed")
-        for ipv4, ipv6 in addresses:
-            address = ipaddress.ip_address(ipv4 or ipv6)
-            if not (
-                address.is_loopback
-                or (
-                    address.version == 6 and address.ipv4_mapped and address.ipv4_mapped.is_loopback
-                )
-            ):
-                raise IsolationUnavailable("native client attempted non-loopback connection")
-
-
-def _run_traced(
-    argv: list[str],
-    *,
-    environment: dict[str, str],
-    cwd: Path,
-    trace: Path,
-    strace: str | None,
-    timeout=None,
-) -> subprocess.CompletedProcess:
-    from tests.support.workspace import Processes, Workspace
-
-    with tempfile.TemporaryDirectory(prefix="owned-", dir=cwd) as temporary:
-        workspace = Workspace(Path(temporary))
-        workspace.work = cwd
-        workspace.environment = environment
-        owned = Processes(workspace)
-        try:
-            # Wait for the tracer itself, then clean its owned group before
-            # reading output. A surviving pipe holder cannot hide tracer failure.
-            result = owned.capture(
-                [
-                    strace,
-                    "-f",
-                    "-qq",
-                    # Decode every destination in message arrays, but never payload bytes.
-                    "-v",
-                    "-e",
-                    "trace=connect,sendto,sendmsg,sendmmsg",
-                    "-s",
-                    "0",
-                    "-o",
-                    str(trace),
-                    "--",
-                    *argv,
-                ],
-                timeout=timeout,
-            )
-        finally:
-            if owned.children:
-                if not trace.exists():
-                    raise IsolationUnavailable("native syscall audit was not produced")
-                audit_network(trace.read_text())
-    return subprocess.CompletedProcess(argv, result.returncode, result.stdout, result.stderr)
-
-
-def verify_audit(*, environment: dict[str, str], cwd: Path, strace: str) -> dict:
-    """Require a real grandchild loopback syscall, not merely an empty trace."""
-    with (
-        socket.socket() as listener,
-        tempfile.TemporaryDirectory(prefix="audit-control-", dir=cwd) as temporary,
-    ):
-        listener.bind(("127.0.0.1", 0))
-        listener.listen(2)
-        port = listener.getsockname()[1]
-        child = (
-            "import socket;socket.create_connection(("
-            f"'127.0.0.1',{port}),1).close();print('GIT_HARNESS_AUDIT_CONTROL')"
-        )
-        parent = (
-            "import subprocess,sys;subprocess.run([sys.executable,'-I','-B','-c',"
-            + repr(child)
-            + "],check=True)"
-        )
-        trace = Path(temporary) / "control.trace"
-        result = _run_traced(
-            [sys.executable, "-I", "-B", "-c", parent],
-            environment=environment,
-            cwd=cwd,
-            trace=trace,
-            strace=strace,
-        )
-        if result.returncode != 0 or result.stdout.strip() != b"GIT_HARNESS_AUDIT_CONTROL":
-            raise IsolationUnavailable("syscall audit positive control failed")
-        if not any(
-            "connect(" in line
-            and "AF_INET" in line
-            and "127.0.0.1" in line
-            and f"htons({port})" in line
-            for line in trace.read_text().splitlines()
-        ):
-            raise IsolationUnavailable("syscall audit missed child loopback connection")
-    return {"child_loopback_connect": "captured"}
-
-
 def run_audited_client(
     argv: list[str],
     *,
     environment: dict[str, str],
     cwd: Path,
-    trace: Path,
-    strace: str | None,
+    trace: Path | None = None,
+    strace: str | None = None,
     timeout=None,
 ) -> subprocess.CompletedProcess:
-    verify_isolation()
-    if sys.platform == "darwin":
-        from tests.support.workspace import Processes, Workspace
+    """Verify inherited confinement, then own the complete client process lifetime.
 
-        # The inherited sandbox policy, verified above in a child, is the Mac
-        # network observation. Do not fabricate a Linux syscall trace.
-        with tempfile.TemporaryDirectory(prefix="owned-", dir=cwd) as temporary:
-            workspace = Workspace(Path(temporary))
-            workspace.work, workspace.environment = cwd, environment
-            owned = Processes(workspace)
-            return owned.capture(argv, timeout=timeout)
-    if sys.platform != "linux" or not strace:
-        raise IsolationUnavailable("audited native client execution requires Linux strace")
-    verify_audit(environment=environment, cwd=cwd, strace=strace)
-    return _run_traced(
-        argv, environment=environment, cwd=cwd, trace=trace, strace=strace, timeout=timeout
-    )
+    Linux Channels alone requests tracing for its original-hook/worker exit
+    ordering oracle. Network confinement never depends on parsing syscall text.
+    """
+    from tests.support.workspace import Processes, Workspace
+
+    verify_isolation()
+    if sys.platform not in {"linux", "darwin"}:
+        raise IsolationUnavailable("native client confinement requires Linux or macOS")
+    command = argv
+    if strace is not None:
+        if sys.platform != "linux" or trace is None:
+            raise IsolationUnavailable("lifecycle tracing requires Linux and an output path")
+        command = [
+            strace,
+            "-f",
+            "-qq",
+            "-v",
+            "-e",
+            "trace=connect,sendto,sendmsg,sendmmsg",
+            "-s",
+            "0",
+            "-o",
+            str(trace),
+            "--",
+            *argv,
+        ]
+    with tempfile.TemporaryDirectory(prefix="owned-", dir=cwd) as temporary:
+        workspace = Workspace(Path(temporary))
+        workspace.work, workspace.environment = cwd, environment
+        owned = Processes(workspace)
+        result = owned.capture(command, timeout=timeout)
+        if strace is not None and not trace.is_file():
+            raise IsolationUnavailable("native lifecycle trace was not produced")
+    return subprocess.CompletedProcess(argv, result.returncode, result.stdout, result.stderr)

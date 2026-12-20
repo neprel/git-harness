@@ -115,7 +115,6 @@ def exercise(request, monkeypatch, output, root):
     from tests.support.native_isolation import (
         enable_loopback,
         run_audited_client,
-        verify_audit,
         verify_isolation,
     )
     from tests.support.offline_provider import Handler, Step, offline_provider
@@ -195,11 +194,6 @@ def exercise(request, monkeypatch, output, root):
             DISABLE_AUTOUPDATER="1",
             CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
             CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL="1",
-        )
-        report["audit_control"] = (
-            {"network_observation": "inherited macOS confinement verified"}
-            if mac
-            else verify_audit(environment=environment, cwd=workspace.work, strace="/usr/bin/strace")
         )
 
         class RejectProxy(BaseHTTPRequestHandler):
@@ -365,8 +359,6 @@ def exercise(request, monkeypatch, output, root):
                         ],
                         environment=environment,
                         cwd=workspace.work,
-                        trace=output / "owned.trace",
-                        strace=None if mac else "/usr/bin/strace",
                     )
                 except subprocess.TimeoutExpired as error:
                     report["audited_timed_out"] = True

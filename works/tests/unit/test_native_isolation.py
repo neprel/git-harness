@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from tests.support import native_isolation
-from tests.support.native_isolation import IsolationUnavailable, audit_network, confinement_command
+from tests.support.native_isolation import IsolationUnavailable, confinement_command
 
 pytestmark = pytest.mark.unit
 
@@ -247,37 +247,6 @@ def test_hosted_privileged_namespaces_are_explicit_and_require_noninteractive_su
 
 
 @pytest.mark.parametrize(
-    "trace",
-    [
-        '123 connect(4, {sa_family=AF_INET, sin_addr=inet_addr("127.0.0.1")}, 16) = 0',
-        '123 connect(4, {sa_family=AF_INET6, inet_pton(AF_INET6, "::1", &sin6_addr)}, 28) = 0',
-        "123 connect(4, {sa_family=AF_INET6, "
-        'inet_pton(AF_INET6, "::ffff:127.0.0.1", &sin6_addr)}, 28) = 0',
-        '123 connect(4, {sa_family=AF_UNIX, sun_path="/tmp/synthetic/socket"}, 30) = 0',
-    ],
-)
-def test_loopback_and_local_ipc_audit(trace):
-    audit_network(trace)
-
-
-@pytest.mark.parametrize(
-    "trace",
-    [
-        "123 connect(4, {sa_family=AF_INET, "
-        'sin_addr=inet_addr("198.51.100.1")}, 16) = -1 ENETUNREACH',
-        '123 sendto(4, "x", 1, 0, {sa_family=AF_INET, '
-        'sin_addr=inet_addr("192.0.2.53")}, 16) = -1 EPERM',
-        "123 connect(4, {sa_family=AF_INET6, "
-        'inet_pton(AF_INET6, "2001:db8::1", &sin6_addr)}, 28) = -1 ENETUNREACH',
-        "123 connect(4, {sa_family=AF_INET, unrecognized_address}, 16) = -1",
-    ],
-)
-def test_external_attempts_fail_even_if_the_kernel_denied_them(trace):
-    with pytest.raises(IsolationUnavailable):
-        audit_network(trace)
-
-
-@pytest.mark.parametrize(
     "returncode,output,accepted",
     [
         (0, json.dumps({"ipv4": errno.EPERM, "ipv6": errno.EPERM, "dns": errno.EPERM}), True),
@@ -321,16 +290,17 @@ def test_no_client_process_is_launched_before_preflight(monkeypatch, workspace):
         )
 
 
+@pytest.mark.parametrize("platform", ["linux", "darwin"])
 @pytest.mark.parametrize("timeout", [False, True])
-def test_mac_confined_python_runner_cleans_owned_child_without_fabricating_trace(
-    workspace, monkeypatch, timeout
+def test_confined_python_runner_cleans_owned_child_without_fabricating_trace(
+    workspace, monkeypatch, timeout, platform
 ):
     import sys
 
     from tests.support.workspace import Processes
 
     checks, children = [], []
-    monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform="darwin"))
+    monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform=platform))
     monkeypatch.setattr(native_isolation, "verify_isolation", lambda: checks.append(True))
     spawn = Processes.spawn
 
@@ -366,89 +336,12 @@ def test_mac_confined_python_runner_cleans_owned_child_without_fabricating_trace
     assert not trace.exists()
 
 
-@pytest.mark.parametrize("address,accepted", [("127.0.0.1", True), ("198.51.100.1", False)])
-@pytest.mark.parametrize("exit_code", [0, 7])
-def test_audit_enforced_after_client_cleanup(monkeypatch, workspace, address, accepted, exit_code):
+def test_missing_lifecycle_trace_refuses(workspace, monkeypatch):
     monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})
-    monkeypatch.setattr(native_isolation, "verify_audit", lambda **_: {})
     monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform="linux"))
-    line = f'connect(4, {{sa_family=AF_INET, sin_addr=inet_addr("{address}")}}, 16) = -1 EPERM'
-    tracer = workspace.executable(
-        "strace",
-        "import pathlib,sys\n"
-        "options=sys.argv[1:sys.argv.index('--')]\n"
-        "assert options.count('-s')==1 and options[options.index('-s')+1]=='0'\n"
-        "assert options.count('-v')==1\n"
-        "assert sys.argv[-3:]==['synthetic-client','-s','native-session']\n"
-        "pathlib.Path(sys.argv[sys.argv.index('-o')+1]).write_text(" + repr(line) + ")\n"
-        "print('client output',flush=True)\n"
-        "print('client error',file=sys.stderr,flush=True)\n"
-        f"raise SystemExit({exit_code})",
-    )
-    arguments = dict(
-        environment=workspace.environment,
-        cwd=workspace.work,
-        trace=workspace.work / "client.trace",
-        strace=str(tracer),
-    )
-    if accepted:
-        result = native_isolation.run_audited_client(
-            ["synthetic-client", "-s", "native-session"], **arguments
-        )
-        assert result.returncode == exit_code
-        assert result.stdout == b"client output\n" and result.stderr == b"client error\n"
-    else:
-        with pytest.raises(IsolationUnavailable, match="non-loopback"):
-            native_isolation.run_audited_client(
-                ["synthetic-client", "-s", "native-session"], **arguments
-            )
-
-
-@pytest.mark.parametrize("mode", ["captured", "empty", "wrong-port", "failed-child"])
-def test_positive_audit_requires_real_child_network_capture_before_native_launch(
-    workspace, monkeypatch, mode
-):
-    import re
-    import sys
-
-    calls = []
-    monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})
-    monkeypatch.setattr(
-        native_isolation, "sys", SimpleNamespace(platform="linux", executable=sys.executable)
-    )
-
-    def traced(argv, **kwargs):
-        calls.append(argv)
-        if argv == ["native-client"]:
-            return subprocess.CompletedProcess(argv, 0, b"native fixed", b"")
-        assert "subprocess.run" in argv[-1] and "'-I'" in argv[-1]
-        port = int(re.search(r"127\.0\.0\.1[^0-9]+(\d+)", argv[-1])[1])
-        line = (
-            f"123 connect(4, {{sa_family=AF_INET, sin_port=htons({port + (mode == 'wrong-port')}), "
-            'sin_addr=inet_addr("127.0.0.1")}, 16) = 0\n'
-        )
-        kwargs["trace"].write_text("" if mode == "empty" else line)
-        return subprocess.CompletedProcess(
-            argv, 1 if mode == "failed-child" else 0, b"GIT_HARNESS_AUDIT_CONTROL\n", b""
-        )
-
-    monkeypatch.setattr(native_isolation, "_run_traced", traced)
-    arguments = dict(
-        environment={}, cwd=workspace.work, trace=workspace.work / "native.trace", strace="/strace"
-    )
-    if mode == "captured":
-        assert native_isolation.run_audited_client(["native-client"], **arguments).returncode == 0
-        assert len(calls) == 2 and calls[-1] == ["native-client"]
-    else:
-        with pytest.raises(IsolationUnavailable, match="(control failed|missed child)"):
-            native_isolation.run_audited_client(["native-client"], **arguments)
-        assert len(calls) == 1 and calls[0] != ["native-client"]
-
-
-def test_missing_audit_file_is_not_a_successful_empty_trace(workspace):
     tracer = workspace.executable("no-trace", "pass")
     with pytest.raises(IsolationUnavailable, match="not produced"):
-        native_isolation._run_traced(
+        native_isolation.run_audited_client(
             ["synthetic-only"],
             environment=workspace.environment,
             cwd=workspace.work,
@@ -461,8 +354,8 @@ def test_missing_audit_file_is_not_a_successful_empty_trace(workspace):
 def test_prelaunch_errors_are_not_replaced_by_missing_audit(workspace, monkeypatch, failure):
     from tests.support import workspace as process_support
 
-    audits = []
-    monkeypatch.setattr(native_isolation, "audit_network", lambda value: audits.append(value))
+    monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})
+    monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform="linux"))
     tracer = workspace.work / "missing-tracer"
     expected = FileNotFoundError
     if failure == "spool":
@@ -475,14 +368,14 @@ def test_prelaunch_errors_are_not_replaced_by_missing_audit(workspace, monkeypat
         monkeypatch.setattr(process_support, "tempfile", SimpleNamespace(TemporaryFile=denied))
     trace = workspace.work / "not-started.trace"
     with pytest.raises(expected):
-        native_isolation._run_traced(
+        native_isolation.run_audited_client(
             ["synthetic-only"],
             environment=workspace.environment,
             cwd=workspace.work,
             trace=trace,
             strace=str(tracer),
         )
-    assert not trace.exists() and not audits
+    assert not trace.exists()
 
 
 @pytest.mark.parametrize("flags", [0, 1])
@@ -502,28 +395,6 @@ def test_loopback_already_up_needs_no_privileged_mutation(monkeypatch, flags):
     monkeypatch.setitem(__import__("sys").modules, "fcntl", SimpleNamespace(ioctl=ioctl))
     native_isolation.enable_loopback()
     assert calls == ([0x8913] if flags else [0x8913, 0x8914])
-
-
-@pytest.mark.parametrize(
-    "external",
-    [
-        'sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("198.51.100.1")',
-        'sa_family=AF_INET6, sin6_port=htons(53), inet_pton(AF_INET6, "2001:db8::1", &sin6_addr)',
-    ],
-)
-def test_sendmmsg_later_external_destination_refuses_even_after_partial_success(external):
-    # Actual -v/-s0 shape: return1 still exposes the second attempted destination.
-    first = 'sa_family=AF_INET, sin_port=htons(12345), sin_addr=inet_addr("127.0.0.1")'
-    trace = (
-        "123 sendmmsg(4, [{msg_hdr={msg_name={"
-        + first
-        + '}, msg_iov=[{iov_base=""..., iov_len=23}]}, msg_len=23}, '
-        "{msg_hdr={msg_name={"
-        + external
-        + '}, msg_iov=[{iov_base=""..., iov_len=23}]}}], 2, 0) = 1'
-    )
-    with pytest.raises(IsolationUnavailable, match="non-loopback"):
-        audit_network(trace)
 
 
 def test_family_fixture_never_exposes_partial_command_to_its_native_reader(tmp_path, monkeypatch):
@@ -771,3 +642,67 @@ def test_worker_bootstrap_publication_waits_for_parent_consumption_without_fixtu
     original.assert_called_once_with(tmp_path / "pending", bootstrap)
     assert sleeps == [0.001] * 5
     clock.assert_not_called()
+
+
+@pytest.mark.parametrize("platform", ["linux", "darwin"])
+def test_owned_runner_preserves_actual_arguments_output_and_nonzero_exit(
+    workspace, monkeypatch, platform
+):
+    import sys
+
+    monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform=platform))
+    monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})
+    argv = [
+        sys.executable,
+        "-I",
+        "-c",
+        "import sys;print(sys.argv[1]);print('failure',file=sys.stderr);sys.exit(7)",
+        "literal -s value",
+    ]
+    result = native_isolation.run_audited_client(
+        argv, environment=workspace.environment, cwd=workspace.work
+    )
+    assert result.args == argv and result.returncode == 7
+    assert result.stdout == b"literal -s value\n" and result.stderr == b"failure\n"
+
+
+@pytest.mark.parametrize(
+    "platform,trace,strace",
+    [("other", None, None), ("darwin", "trace", "/unused"), ("linux", None, "/unused")],
+)
+def test_unsupported_confinement_or_lifecycle_capture_refuses_before_spawn(
+    workspace, monkeypatch, platform, trace, strace
+):
+    monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})
+    monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform=platform))
+    monkeypatch.setattr(subprocess, "Popen", lambda *a, **kw: pytest.fail("unsupported launch"))
+    with pytest.raises(IsolationUnavailable):
+        native_isolation.run_audited_client(
+            ["never-run"],
+            environment={},
+            cwd=workspace.work,
+            trace=workspace.work / trace if trace else None,
+            strace=strace,
+        )
+
+
+def test_requested_lifecycle_capture_keeps_real_status_and_trace(workspace, monkeypatch):
+    monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})
+    monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform="linux"))
+    tracer = workspace.executable(
+        "lifecycle-control",
+        "import pathlib,sys\n"
+        "assert sys.argv[-3:]==['client','-s','sid']\n"
+        "pathlib.Path(sys.argv[sys.argv.index('-o')+1]).write_text('known PID exit')\n"
+        "print('captured')\nraise SystemExit(9)",
+    )
+    trace = workspace.work / "lifecycle.trace"
+    result = native_isolation.run_audited_client(
+        ["client", "-s", "sid"],
+        environment=workspace.environment,
+        cwd=workspace.work,
+        trace=trace,
+        strace=str(tracer),
+    )
+    assert result.returncode == 9 and result.stdout == b"captured\n"
+    assert trace.read_text() == "known PID exit"

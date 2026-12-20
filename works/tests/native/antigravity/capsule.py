@@ -80,7 +80,6 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
     with tempfile.TemporaryDirectory(prefix="gh-agy-native-", dir="/tmp") as temporary:
         progress = request.config.getoption("--native-progress-report", default=None)
         root = Path(temporary) / "native"
-        trace = out / "network.trace"
         result = run_audited_client(
             [
                 sys.executable,
@@ -95,17 +94,11 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
             ],
             environment={"HOME": temporary, "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin"},
             cwd=Path(temporary),
-            trace=trace,
-            strace="/usr/bin/strace",
         )
         if (root / "evidence").exists():
             shutil.copytree(root / "evidence", out / "observations")
         report["controller_exit"] = result.returncode
-        if sys.platform == "linux":
-            report["audit_bytes"] = trace.stat().st_size
-            report["audit_passed"] = True  # Existing runner rejects disallowed destinations.
-        else:
-            report["os_confinement_passed"] = True  # Actual child denials are recorded above.
+        report["os_confinement_passed"] = True  # Actual child denials recorded above.
         report["current_runtime_unchanged"] = current_runtime() == report["current_runtime"]
         assert report["current_runtime_unchanged"]
         state = json.loads((out / "observations/controller.json").read_text())

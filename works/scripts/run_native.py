@@ -2,7 +2,7 @@
 
 Run from works/: uv run --locked python scripts/run_native.py --isolation-only
 For resolved latest version gates: --manifest PATH --client NAME (provision first).
-Linux uses private namespaces and strace; macOS uses inherited sandbox confinement.
+Linux uses private namespaces; macOS uses inherited sandbox confinement.
 Unavailable confinement means failure before any client starts.
 """
 

@@ -65,7 +65,6 @@ def exercise(
     from tests.support.native_isolation import (
         enable_loopback,
         run_audited_client,
-        verify_audit,
         verify_isolation,
     )
     from tests.support.workspace import Workspace
@@ -151,11 +150,7 @@ def exercise(
                 "TMUX_PANE",
             )
         )
-        report["audit_control"] = (
-            {"network_observation": "inherited macOS confinement verified"}
-            if mac
-            else verify_audit(environment=environment, cwd=workspace.work, strace="/usr/bin/strace")
-        )
+
         settings = workspace.work / ".claude/settings.json"
         settings.parent.mkdir()
         settings.write_text(
