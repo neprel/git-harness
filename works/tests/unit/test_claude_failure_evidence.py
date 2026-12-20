@@ -12,6 +12,82 @@ import pytest
 from tests.native.claude import channel_controller, import_capsule, import_controller
 from tests.support.native_isolation import record_failure
 
+OWNED_METADATA_WARNING = (
+    "git-harness: Claude owned startup did not confirm init: "
+    "Claude native metadata cannot be verified "
+    "(metadata_site=_read_snapshot:212, metadata_fields=unknown, "
+    "metadata_cause=FileNotFoundError, metadata_errno=2, "
+    "metadata_entry=owner-publication) (init_stage=metadata)"
+)
+
+
+@pytest.mark.parametrize("platform", ["linux", "darwin"])
+def test_actual_owned_refusal_survives_existing_failure_export_without_private_log(
+    tmp_path, monkeypatch, platform
+):
+    from tests.native.claude import controller, failure_projection
+
+    monkeypatch.setattr(failure_projection, "sys", SimpleNamespace(platform=platform))
+    runtime = tmp_path / "runtime"
+    runtime.mkdir()
+    path = runtime / "diagnostics.log"
+    path.write_text("PRIVATE_NATIVE_TEXT\n" + OWNED_METADATA_WARNING + "\n")
+    state = {"error_type": "RuntimeError", "error_file": "controller.py", "error_line": 904}
+    assert controller.owned_startup_failed(SimpleNamespace(runtime_directory=runtime), state)
+    # Publication uses the captured warning, not a later reread after cleanup.
+    path.unlink()
+    output = tmp_path / "evidence"
+    output.mkdir()
+    facts = record_failure(
+        output, "claude-ordinary", {"result": "failed", "audited_exit": 1, "controller": state}
+    )
+    assert facts["error_type"] == "RuntimeError" and facts["error_line"] == 904
+    assert facts["audited_exit"] == 1
+    assert facts["observation"]["retained_owned_startup_warning"] == OWNED_METADATA_WARNING
+    assert "PRIVATE" not in json.dumps(facts)
+    assert failure_projection.closed_text_facts(facts["observation"]) == facts["observation"]
+
+
+@pytest.mark.parametrize(
+    "warning",
+    [
+        OWNED_METADATA_WARNING + " PRIVATE",
+        OWNED_METADATA_WARNING.replace("_read_snapshot", "/PRIVATE/path"),
+        OWNED_METADATA_WARNING.replace("metadata_fields=unknown", "metadata_fields=PRIVATE"),
+        OWNED_METADATA_WARNING.replace(
+            "metadata_cause=FileNotFoundError", "metadata_cause=PRIVATE"
+        ),
+        OWNED_METADATA_WARNING.replace("metadata_errno=2", "metadata_errno=4097"),
+        OWNED_METADATA_WARNING.replace(":212,", ":1000001,"),
+        OWNED_METADATA_WARNING.replace("owner-publication", "PRIVATE"),
+        OWNED_METADATA_WARNING.replace("init_stage=metadata", "init_stage=PRIVATE"),
+        OWNED_METADATA_WARNING.replace("metadata_fields=unknown", "metadata_fields=pid,pid"),
+        OWNED_METADATA_WARNING.replace("metadata_fields=unknown", "metadata_fields=private_path"),
+        "git-harness: Claude owned startup did not confirm init: PRIVATE",
+        "PRIVATE" + OWNED_METADATA_WARNING,
+        "\ud800",
+        "x" * 1025,
+    ],
+)
+def test_unrecognized_latest_owned_warning_stays_unknown_without_leaking_or_stale_details(
+    tmp_path, warning
+):
+    from tests.native.claude import controller, failure_projection
+
+    runtime = tmp_path / "runtime"
+    runtime.mkdir()
+    marker = "git-harness: Claude owned startup did not confirm init"
+    latest = warning if marker in warning else marker + ": " + warning
+    (runtime / "diagnostics.log").write_text(
+        OWNED_METADATA_WARNING + "\n" + latest + "\n", errors="replace"
+    )
+    state = {"failure_observation": {"retained_owned_startup_warning": OWNED_METADATA_WARNING}}
+    # The permanent marker remains a refusal even when its suffix is not known.
+    assert controller.owned_startup_failed(SimpleNamespace(runtime_directory=runtime), state)
+    assert "retained_owned_startup_warning" not in state["failure_observation"]
+    assert failure_projection.closed_text_facts({"retained_owned_startup_warning": warning}) == {}
+
+
 pytestmark = pytest.mark.unit
 
 

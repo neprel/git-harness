@@ -3,6 +3,7 @@
 import json
 import math
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -300,9 +301,55 @@ def later_message_snapshot(state):
     return values
 
 
+def closed_owned_startup_warning(line):
+    """Retain only the existing static metadata refusal, never native values."""
+    if type(line) is not str or len(line) > 1024:
+        return None
+    matched = re.fullmatch(
+        r"git-harness: Claude owned startup did not confirm init: "
+        r"Claude native metadata cannot be verified "
+        r"\(metadata_site=(observe|_budget|_process|_entry|_directory|_read_snapshot):"
+        r"([1-9][0-9]{0,6}), metadata_fields=([a-z_,]+), "
+        r"metadata_cause=(none|OSError|FileNotFoundError|PermissionError|NotADirectoryError|"
+        r"ValueError|JSONDecodeError|TypeError|IndexError|RecursionError|OverflowError|"
+        r"GitHarnessError|AccessDenied|NoSuchProcess|ZombieProcess|unknown), "
+        r"metadata_errno=(unknown|-?[0-9]{1,4}), "
+        r"metadata_entry=(unknown|owner-publication|owner-recheck)\) "
+        r"\(init_stage=(metadata|registration)\)",
+        line,
+    )
+    if matched is None:
+        return None
+    _, number, fields, _, errno, _, _ = matched.groups()
+    allowed = {
+        "pid",
+        "kind",
+        "entrypoint",
+        "session_id",
+        "start",
+        "pid_domain",
+        "cwd_native",
+        "cwd_target",
+        "status",
+    }
+    names = fields.split(",")
+    if (
+        int(number) > 1_000_000
+        or errno != "unknown"
+        and not -4096 <= int(errno) <= 4096
+        or fields != "unknown"
+        and (names != sorted(set(names)) or not set(names) <= allowed)
+    ):
+        return None
+    return line
+
+
 def closed_text_facts(observation):
     """Same privacy contract for the artifact and duplicate stdout projection."""
     values = {}
+    warning = closed_owned_startup_warning(observation.get("retained_owned_startup_warning"))
+    if warning is not None:
+        values["retained_owned_startup_warning"] = warning
     for key, allowed in (
         ("cli_status", _CLI_STATUSES),
         ("cli_transport", _CLI_TRANSPORTS),

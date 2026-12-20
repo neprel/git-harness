@@ -46,6 +46,7 @@ from git_harness.defaults import DEFAULTS  # noqa: E402
 from git_harness.validation import duration  # noqa: E402
 from tests.native.claude.failure_projection import (  # noqa: E402
     _consent_region,
+    closed_owned_startup_warning,
     frame_facts,
     metadata_facts,
     observe,
@@ -334,8 +335,10 @@ def normal_exit_ready(fields):
     return True
 
 
-def owned_startup_failed(target):
-    """Observe only the existing permanent helper marker, never expose its reason."""
+def owned_startup_failed(target, state=None):
+    """Observe the permanent marker and an optional closed retained refusal."""
+    if state is not None:
+        state.get("failure_observation", {}).pop("retained_owned_startup_warning", None)
     path = target.runtime_directory / "diagnostics.log"
     with suppress(OSError):
         flags = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
@@ -343,9 +346,16 @@ def owned_startup_failed(target):
             status = os.fstat(stream.fileno())
             if stat.S_ISREG(status.st_mode):
                 stream.seek(max(0, status.st_size - DIAGNOSTIC_LIMIT))
-                return b"git-harness: Claude owned startup did not confirm init" in stream.read(
-                    DIAGNOSTIC_LIMIT
-                )
+                raw = stream.read(DIAGNOSTIC_LIMIT)
+                marker = b"git-harness: Claude owned startup did not confirm init"
+                lines = [line for line in raw.splitlines() if marker in line]
+                if lines and state is not None:
+                    warning = closed_owned_startup_warning(lines[-1].decode("utf-8", "replace"))
+                    if warning is not None:
+                        state.setdefault("failure_observation", {})[
+                            "retained_owned_startup_warning"
+                        ] = warning
+                return marker in raw
     return False
 
 
@@ -899,7 +909,7 @@ class Scenario:
                 time.sleep(0.15)
                 continue
             if startup and self.startup_pending():
-                if owned_startup_failed(self.target):
+                if owned_startup_failed(self.target, self.state):
                     self.state["owned_startup_failure"] = "claude"
                     raise RuntimeError("Claude owning helper permanently refused init")
                 time.sleep(0.15)
