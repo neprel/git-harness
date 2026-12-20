@@ -78,7 +78,7 @@ is stored separately in adjacent `history/` when enabled.
 Each agent has a launch directory, e.g. `agents/developer/1`.
 [Specs](specs/current/git-harness/SPEC.md) define behavior; the manager assigns
 [tasks](tasks/), the developer implements, an independent reviewer accepts:
-**work → review → done**.
+**work → review → done → close**. The manager closes accepted tasks.
 
 Substantial changes need owner approval. Accepted changes update current specs
 and enter the archive. [Probes](probes/) hold evidence; Git/task reviews preserve history.
