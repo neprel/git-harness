@@ -16,16 +16,26 @@ COLLECTION_SKIPS = []
 
 
 def _native_progress(config, phase, item=None):
-    if sys.platform != "darwin" or config.getoption("--native-client", default=None) != "codex":
+    client = config.getoption("--native-client", default=None)
+    if client not in {"codex", "claude"} or (
+        sys.platform != "darwin" and not (client == "claude" and sys.platform == "linux")
+    ):
         return
     path = config.getoption("--native-progress-report", default=None)
-    case = "codex"
+    case = client
     if item is not None:
         cases = {
-            "test_owned_core_composition": "codex-managed",
-            "test_ordinary_shared_daemon_gate": "codex-ordinary",
-        }
-        if Path(str(item.path)).name != "test_codex.py" or item.name not in cases:
+            "codex": {
+                "test_owned_core_composition": "codex-managed",
+                "test_ordinary_shared_daemon_gate": "codex-ordinary",
+            },
+            "claude": {
+                "test_owned_core_ordinary": "claude-ordinary",
+                "test_channels_existing_tui": "claude-channels",
+                "test_imported_core_context": "claude-imported",
+            },
+        }[client]
+        if Path(str(item.path)).name != "test_" + client + ".py" or item.name not in cases:
             return
         case = cases[item.name]
     from scripts.run_native import write_incomplete_report

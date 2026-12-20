@@ -648,12 +648,94 @@ def test_real_pytest_codex_case_publishes_current_wait_without_outer_recovery(
     assert json.loads(report.read_text())["phase"] == "teardown"
 
 
+@pytest.mark.parametrize("platform", ["linux", "darwin"])
+def test_real_claude_pytest_cases_publish_blocked_body_without_outer_recovery(
+    tmp_path, processes, workspace, platform
+):
+    """Owned Python pauses in each actual pytest body; no Native code executes."""
+    import textwrap
+
+    report = tmp_path / "public.json"
+    report.write_text('{"controller":{"PRIVATE":"SECRET"},"counts":{"phase_index":5}}')
+    test = tmp_path / "test_claude.py"
+    cases = {
+        "test_owned_core_ordinary": "claude-ordinary",
+        "test_channels_existing_tui": "claude-channels",
+        "test_imported_core_context": "claude-imported",
+    }
+    test.write_text(
+        textwrap.dedent(f"""
+        import json,sys
+        from pathlib import Path
+        REPORT=Path({str(report)!r})
+        def body(case):
+            assert json.loads(REPORT.read_text())==dict(
+                result='incomplete',case=case,phase='call')
+            print('CLAUDE_CASE:'+case,file=sys.__stdout__,flush=True)
+            assert sys.__stdin__.readline()=='continue\\n'
+        """)
+        + "".join(f"def {name}():\n    body({case!r})\n" for name, case in cases.items())
+    )
+    driver = tmp_path / "driver.py"
+    driver.write_text(
+        textwrap.dedent(f"""
+        import sys,json
+        from pathlib import Path
+        sys.path.insert(0,{str(run_native.ROOT)!r})
+        import pytest
+        from scripts import run_native
+        sys.platform={platform!r}
+        class Observer:
+            @pytest.hookimpl(trylast=True)
+            def pytest_sessionstart(self,session):
+                assert json.loads(Path({str(report)!r}).read_text())==dict(
+                    result='incomplete',case='claude',phase='entry')
+            @pytest.hookimpl(trylast=True)
+            def pytest_collection_finish(self,session):
+                assert json.loads(Path({str(report)!r}).read_text())==dict(
+                    result='incomplete',case='claude',phase='collected')
+        raise SystemExit(pytest.main(['-p','tests.conftest','-o','addopts=',
+            '--capture=sys','--native-client','claude','--native-progress-report',{str(report)!r},
+            '--basetemp',{str(tmp_path / "child-temp")!r},{str(test)!r},'-q'],
+            plugins=[Observer()]))
+    """)
+    )
+    workspace.work = run_native.ROOT
+    child = processes.spawn([sys.executable, "-I", str(driver)], stdin=subprocess.PIPE)
+    try:
+        for index, case in enumerate(cases.values()):
+            while True:
+                line = child.stdout.readline()
+                assert line, child.stderr.read().decode("utf-8", "replace")
+                if b"CLAUDE_CASE:" in line:
+                    assert line.split(b"CLAUDE_CASE:", 1)[1].strip().decode() == case
+                    break
+            assert json.loads(report.read_text()) == dict(
+                result="incomplete", case=case, phase="call"
+            )
+            if index < 2:
+                child.stdin.write(b"continue\n")
+                child.stdin.flush()
+        child.terminate()
+        child.communicate()
+        assert child.returncode != 0
+        assert json.loads(report.read_text()) == dict(
+            result="incomplete", case="claude-imported", phase="call"
+        )
+    finally:
+        if child.poll() is None:
+            child.kill()
+            child.communicate()
+
+
+@pytest.mark.parametrize("platform", ["linux", "darwin"])
+@pytest.mark.parametrize("client", ["codex", "claude"])
 @pytest.mark.parametrize("exit_code", [0, 1])
-def test_codex_progress_forwarding_preserves_completed_primary_result(
-    monkeypatch, tmp_path, exit_code
+def test_progress_forwarding_preserves_completed_primary_result(
+    monkeypatch, tmp_path, platform, client, exit_code
 ):
     monkeypatch.chdir(run_native.ROOT)
-    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    monkeypatch.setattr(run_native.sys, "platform", platform)
     monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
     monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
     monkeypatch.setattr(
@@ -663,7 +745,7 @@ def test_codex_progress_forwarding_preserves_completed_primary_result(
     manifest.write_text(
         json.dumps(
             {
-                "clients": {"codex": {"version": "controlled"}},
+                "clients": {client: {"version": "controlled"}},
                 "node": {
                     "version": "controlled",
                     "sha256": "controlled",
@@ -677,10 +759,10 @@ def test_codex_progress_forwarding_preserves_completed_primary_result(
     def exercise(arguments):
         assert Path(arguments[arguments.index("--native-progress-report") + 1]) == path
         run_native.write_incomplete_report(
-            path, "codex-ordinary", "controller-wait", controller={"PRIVATE": "SECRET"}
+            path, client + "-ordinary", "call", controller={"PRIVATE": "SECRET"}
         )
         value = json.loads(path.read_text())
-        assert value["phase"] == "controller-wait" and "SECRET" not in path.read_text()
+        assert value["phase"] == "call" and "SECRET" not in path.read_text()
         return exit_code
 
     monkeypatch.setattr(pytest, "main", exercise)
@@ -689,7 +771,7 @@ def test_codex_progress_forwarding_preserves_completed_primary_result(
             [
                 "--inside",
                 "--client",
-                "codex",
+                client,
                 "--suite",
                 "acceptance",
                 "--manifest",
@@ -709,6 +791,14 @@ def test_codex_progress_forwarding_preserves_completed_primary_result(
 @pytest.mark.parametrize(
     "case,phase,metadata",
     [
+        ("claude", "entry", {}),
+        ("claude", "collected", {}),
+        ("claude-ordinary", "setup", {}),
+        ("claude-channels", "call", {}),
+        ("claude-imported", "teardown", {}),
+        ("claude-channels", "controller-wait", {}),
+        ("claude-ordinary", "call", {"client": "codex"}),
+        ("claude-ordinary", "call", {"suite": "cycle"}),
         ("codex", "entry", {}),
         ("codex", "collected", {}),
         ("codex-managed", "setup", {}),
@@ -722,9 +812,10 @@ def test_codex_progress_forwarding_preserves_completed_primary_result(
         ("codex-managed", "call", {"suite": "cycle"}),
     ],
 )
-def test_outer_failure_keeps_current_codex_pytest_progress(
+def test_outer_failure_keeps_current_pytest_progress(
     monkeypatch, tmp_path, interruption, case, phase, metadata
 ):
+    client = case.split("-", 1)[0]
     monkeypatch.chdir(run_native.ROOT)
     monkeypatch.setattr(run_native.sys, "platform", "darwin")
     monkeypatch.setattr(run_native, "confinement_command", lambda *a, **k: ["unexecuted"])
@@ -757,7 +848,7 @@ def test_outer_failure_keeps_current_codex_pytest_progress(
         run_native.main(
             [
                 "--client",
-                "codex",
+                client,
                 "--suite",
                 "acceptance",
                 "--manifest",
@@ -770,15 +861,17 @@ def test_outer_failure_keeps_current_codex_pytest_progress(
     )
     value = json.loads(path.read_text())
     assert value["exit"] == expected and value["phase"] == "before-capture"
-    if metadata or phase == "PRIVATE" or case == "codex" and phase == "controller-wait":
+    if metadata or phase not in run_native.progress_phases(case):
         assert "inner_progress" not in value
     else:
         progress = value["inner_progress"]
         assert {k: progress[k] for k in ("result", "case", "phase")} == dict(
             result="incomplete", case=case, phase=phase
         )
-        if case != "codex":
+        if case in {"codex-managed", "codex-ordinary"}:
             assert progress["controller"] == {"counts": {"commands": 2}}
+        else:
+            assert set(progress) == {"result", "case", "phase"}
     assert "SECRET" not in path.read_text()
 
 
