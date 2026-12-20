@@ -230,7 +230,7 @@ def closed_retained_diagnostics(value):
 def ordinary_startup_details(
     name, process, endpoint, requested_sid, status, transcript, *, readiness=None
 ):
-    """An attributed private-backend wait failure, never a later conversation."""
+    """Captured private-backend wait facts; an incomplete snapshot is not a failure."""
     from tests.support.native_isolation import _closed_codex_diagnostic_text
 
     raw = bytes(transcript)
@@ -257,7 +257,7 @@ def ordinary_startup_details(
 
 
 def ordinary_endpoint_state(endpoint):
-    """Failure-only observations of this fixture's exact locator; never authority."""
+    """Observed state of this fixture's exact locator; never session authority."""
     from git_harness.harnesses.codex.api import APIError
     from git_harness.harnesses.codex.owned import _physical
 
@@ -604,7 +604,11 @@ def checkpoint(output, scope, stage, *, report=None):
                 from scripts.run_native import write_incomplete_report
 
                 write_incomplete_report(
-                    path, case, scope + "-" + stage, controller=value.get("prior")
+                    path,
+                    case,
+                    scope + "-" + stage,
+                    controller=value.get("prior"),
+                    manifest=os.environ.get("GIT_HARNESS_NATIVE_MANIFEST"),
                 )
 
 

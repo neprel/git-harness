@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import shutil
 import signal
 import stat
@@ -129,6 +130,37 @@ def cycle_diagnostics(directory):
         return {"status": "unavailable"}
 
 
+def codex_manifest_pin(manifest):
+    """Existing provisioned identity, not a client invocation or process observation."""
+    if manifest is None:
+        return {}
+    try:
+        record = json.loads(Path(manifest).read_text())["clients"]["codex"]
+        if not (
+            type(record) is dict
+            and type(record.get("version")) is str
+            and re.fullmatch(
+                r"[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]{1,64})?", record["version"]
+            )
+            and type(record.get("sha256")) is str
+            and re.fullmatch(r"[0-9a-f]{64}", record["sha256"])
+        ):
+            return {}
+        pin = {key: record[key] for key in ("version", "sha256")}
+        for key in ("lock_sha256", "archive_sha256"):
+            if type(record.get(key)) is str and re.fullmatch(r"[0-9a-f]{64}", record[key]):
+                pin[key] = record[key]
+        for key, allowed in (
+            ("platform", {"darwin", "linux"}),
+            ("architecture", {"x86_64", "aarch64", "arm64"}),
+        ):
+            if type(record.get(key)) is str and record[key] in allowed:
+                pin[key] = record[key]
+        return pin
+    except (OSError, ValueError, TypeError, KeyError):
+        return {}
+
+
 def codex_progress_phases(case):
     if case == "codex":
         return {"pytest", "entry", "collected"}
@@ -142,7 +174,7 @@ def codex_progress_phases(case):
 
 
 def write_incomplete_report(
-    path, case, phase, *, controller=None, counts=None, client=None, suite=None
+    path, case, phase, *, controller=None, counts=None, client=None, suite=None, manifest=None
 ):
     """Last observed stage only; this is never a test result or a cause."""
     phases = {
@@ -231,6 +263,10 @@ def write_incomplete_report(
     ):
         return
     value = {"result": "incomplete", "case": case, "phase": phase}
+    if (case in ("codex", "codex-managed", "codex-ordinary") or client == "codex") and (
+        pin := codex_manifest_pin(manifest)
+    ):
+        value["pin"] = pin
     if case in ("outer-runner", "inner-runner"):
         if (
             type(client) is not str
@@ -546,6 +582,7 @@ def main(argv=None):
                 phase,
                 client=args.client,
                 suite=args.suite,
+                manifest=args.manifest,
             )
 
     try:
@@ -819,6 +856,8 @@ def main(argv=None):
             }
             if runner_phase is not None:
                 failure["phase"] = runner_phase
+            if args.client == "codex" and (pin := codex_manifest_pin(args.manifest)):
+                failure["pin"] = pin
             if isinstance(exc, NativeInterrupted):
                 failure["interrupted_signal"] = exc.signum
             if progress:

@@ -777,3 +777,35 @@ def test_outer_failure_keeps_current_codex_pytest_progress(
         if case != "codex":
             assert progress["controller"] == {"counts": {"commands": 2}}
     assert "SECRET" not in path.read_text()
+
+
+@pytest.mark.parametrize("change", [None, "version", "digest", "private-platform"])
+def test_incomplete_codex_manifest_identity_is_closed(tmp_path, change):
+    record = dict(
+        version="0.179.0",
+        sha256="a" * 64,
+        lock_sha256="b" * 64,
+        platform="darwin",
+        architecture="x86_64",
+        executable="/PRIVATE",
+        source="/PRIVATE",
+    )
+    if change == "version":
+        record["version"] = "PRIVATE"
+    if change == "digest":
+        record["sha256"] = "PRIVATE"
+    if change == "private-platform":
+        record["platform"] = "PRIVATE"
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"clients": {"codex": record}}))
+    path = tmp_path / "public.json"
+    run_native.write_incomplete_report(path, "codex-ordinary", "call", manifest=manifest)
+    value = json.loads(path.read_text())
+    if change in {"version", "digest"}:
+        assert "pin" not in value
+    else:
+        pin = value["pin"]
+        assert pin["version"] == "0.179.0" and pin["sha256"] == "a" * 64
+        assert pin["lock_sha256"] == "b" * 64 and pin["architecture"] == "x86_64"
+        assert ("platform" in pin) == (change != "private-platform")
+    assert "PRIVATE" not in path.read_text()

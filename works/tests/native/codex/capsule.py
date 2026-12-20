@@ -91,6 +91,8 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
         foundation = ROOT / "tests/support/native_isolation.py"
         report["foundation_sha256"] = hashlib.sha256(foundation.read_bytes()).hexdigest()
         manifest_path = request.config.getoption("--native-manifest")
+        if progress and manifest_path:
+            monkeypatch.setenv("GIT_HARNESS_NATIVE_MANIFEST", str(manifest_path))
         assert request.config.getoption("--native-client") == "codex" and manifest_path, (
             "explicit Codex manifest/client required"
         )

@@ -30,7 +30,9 @@ def _native_progress(config, phase, item=None):
         case = cases[item.name]
     from scripts.run_native import write_incomplete_report
 
-    write_incomplete_report(path, case, phase)
+    write_incomplete_report(
+        path, case, phase, manifest=config.getoption("--native-manifest", default=None)
+    )
 
 
 def pytest_sessionstart(session):

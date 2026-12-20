@@ -68,7 +68,6 @@ from git_harness.defaults import DEFAULTS  # noqa: E402
 from git_harness.validation import duration  # noqa: E402
 from tests.support.codex_progress import (  # noqa: E402
     checkpoint,
-    ordinary_endpoint_state,
     ordinary_startup_details,
 )
 from tests.support.native_isolation import closed_codex_hook_error  # noqa: E402
@@ -972,7 +971,17 @@ def ordinary_gate():
                 except (FileNotFoundError, ConnectionRefusedError) as error:
                     state.update(error_class=type(error).__name__, errno=error.errno)
                     if sys.platform == "darwin":
-                        current.state["endpoint_state"] = ordinary_endpoint_state(endpoint)
+                        snapshot = ordinary_startup_details(
+                            current.name,
+                            asdict(current.core),
+                            endpoint,
+                            sid,
+                            current.status,
+                            current.transcript,
+                            readiness=state,
+                        )
+                        current.state["startup_failure"] = snapshot
+                        current.state["endpoint_state"] = snapshot["endpoint_state"]
                         checkpoint(OUT, "controller", "wait", report=report)
                     return False
                 state["connect_succeeded"] = True

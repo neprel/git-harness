@@ -1598,7 +1598,13 @@ def test_ordinary_backend_retries_only_connect_and_never_waits_for_updater(
     out = tmp_path / "native-tests-live/test_ordinary_shared_daemon_g0/codex-ordinary-evidence"
     out.mkdir(parents=True)
     calls = []
-    current = SimpleNamespace(state={})
+    current = SimpleNamespace(
+        state={},
+        name="ordinary-fresh",
+        core=ProcessIdentity(43, 1.0),
+        status=None,
+        transcript=bytearray(b"Error: controlled startup (os error 1) token=SECRET\n"),
+    )
     backend = ProcessIdentity(42, 1.5)
     error = {
         "missing": FileNotFoundError(2, "private"),
@@ -1637,6 +1643,9 @@ def test_ordinary_backend_retries_only_connect_and_never_waits_for_updater(
         report={"views": [current.state]},
         checkpoint=progress.checkpoint,
         ordinary_endpoint_state=progress.ordinary_endpoint_state,
+        ordinary_startup_details=progress.ordinary_startup_details,
+        asdict=asdict,
+        sid=None,
         socket=SimpleNamespace(
             socket=lambda *args: Peer(), AF_UNIX=socket.AF_UNIX, SOCK_STREAM=socket.SOCK_STREAM
         ),
@@ -1663,7 +1672,10 @@ def test_ordinary_backend_retries_only_connect_and_never_waits_for_updater(
         observed = recovered[0]["controller"]["prior"]["last_view"]
         assert observed["readiness"] == current.state["readiness"]
         assert observed["endpoint_state"]["alias_exists"] is False
-        assert "startup_failure" not in observed
+        snapshot = observed["startup_failure"]
+        assert snapshot["process"] == asdict(current.core) and snapshot["exit"] is None
+        assert snapshot["output_bytes"] == len(current.transcript)
+        assert "os error 1" in snapshot["output"] and "SECRET" not in json.dumps(snapshot)
     elif error is not None:
         with pytest.raises(type(error)) as caught:
             scope["private_backend"]()
@@ -1829,3 +1841,169 @@ def test_provider_rejection_retains_controller_before_actual_assert_clean(
         assert report["controller"] == controller
         assert facts["controller_details"]["result_before_cleanup"] == "failed"
     assert provider.rejections and report["result"] == "failed"
+
+
+def test_actual_view_failed_connect_retains_captured_tui_and_pin_on_outer_interrupt(
+    tmp_path, workspace, processes, monkeypatch
+):
+    import os
+    import pty
+    import re
+    import select
+    import socket
+
+    from scripts import run_native
+    from tests.support import codex_progress as progress
+
+    monkeypatch.chdir(run_native.ROOT)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    public = tmp_path / "public.json"
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "clients": {
+                    "codex": dict(
+                        version="0.179.0",
+                        sha256="a" * 64,
+                        lock_sha256="b" * 64,
+                        platform="darwin",
+                        architecture="x86_64",
+                        executable="/PRIVATE",
+                    )
+                }
+            }
+        )
+    )
+    monkeypatch.setenv("GIT_HARNESS_NATIVE_PROGRESS_REPORT", str(public))
+    monkeypatch.setenv("GIT_HARNESS_NATIVE_MANIFEST", str(manifest))
+    out = tmp_path / "codex-ordinary-evidence"
+    out.mkdir()
+    master, slave = pty.openpty()
+    reader, writer = os.pipe()
+    program = (
+        "import os,sys;os.write(1,b'Error: controlled startup (os error 1) token=SECRET\\n');"
+        "os.write(int(sys.argv[1]),b'R');os.close(int(sys.argv[1]));sys.stdin.readline()"
+    )
+    child = processes.spawn(
+        [sys.executable, "-I", "-c", program, str(writer)],
+        stdin=slave,
+        stdout=slave,
+        stderr=slave,
+        pass_fds=(writer,),
+    )
+    os.close(slave)
+    os.close(writer)
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    try:
+        assert os.read(reader, 1) == b"R"
+        tree = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+        view = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "View")
+        functions = [
+            n for n in view.body if isinstance(n, ast.FunctionDef) and n.name in {"pump", "wait"}
+        ]
+        functions.append(
+            next(
+                n
+                for n in ast.walk(tree)
+                if isinstance(n, ast.FunctionDef) and n.name == "private_backend"
+            )
+        )
+        current = SimpleNamespace(
+            name="ordinary-fresh",
+            core=identity,
+            proof=None,
+            trust_seen=None,
+            trust_selected=None,
+            trust_confirmed=False,
+            state={},
+            status=None,
+            master=master,
+            pid=child.pid,
+            transcript=bytearray(),
+        )
+
+        class Peer:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                pass
+
+            def connect(self, path):
+                raise FileNotFoundError(2, "controlled absent socket")
+
+        scope = dict(
+            current=current,
+            time=__import__("time"),
+            select=select,
+            os=os,
+            re=re,
+            OUT=out,
+            report={"views": [current.state], "commands": []},
+            checkpoint=progress.checkpoint,
+            provider_state=lambda: {"unknown": []},
+            socket=SimpleNamespace(
+                socket=lambda *args: Peer(), AF_UNIX=socket.AF_UNIX, SOCK_STREAM=socket.SOCK_STREAM
+            ),
+            endpoint=tmp_path / "socket",
+            sid=None,
+            sys=sys,
+            ordinary_startup_details=progress.ordinary_startup_details,
+            asdict=asdict,
+        )
+        exec(
+            compile(
+                ast.Module(body=functions, type_ignores=[]), "<actual View and connect>", "exec"
+            ),
+            scope,
+        )
+        current.pump = lambda: scope["pump"](current)
+
+        class Observed(Exception):
+            pass
+
+        def predicate():
+            assert scope["private_backend"]() is False
+            raise Observed
+
+        class Capture:
+            def __init__(self, workspace):
+                pass
+
+            def capture(self, argv, *, timeout=None):
+                with pytest.raises(Observed):
+                    scope["wait"](current, predicate)
+                raise run_native.NativeInterrupted(signal.SIGTERM)
+
+        monkeypatch.setattr(run_native, "Processes", Capture)
+        monkeypatch.setattr(run_native, "confinement_command", lambda *a, **k: ["unexecuted"])
+        assert (
+            run_native.main(
+                [
+                    "--client",
+                    "codex",
+                    "--suite",
+                    "acceptance",
+                    "--manifest",
+                    str(manifest),
+                    "--report",
+                    str(public),
+                ]
+            )
+            == 143
+        )
+        value = json.loads(public.read_text())
+        assert value["pin"] == run_native.codex_manifest_pin(manifest)
+        snapshot = value["inner_progress"]["controller"]["last_view"]["startup_failure"]
+        assert snapshot["process"] == asdict(identity)
+        assert snapshot["wait_status"] is None and snapshot["exit"] is None
+        assert snapshot["output_bytes"] == len(current.transcript) > 0
+        assert "os error 1" in snapshot["output"] and "SECRET" not in public.read_text()
+        assert value["error_type"] == "NativeInterrupted" and "result_before_cleanup" not in value
+        assert child.poll() is None  # snapshot/cancellation is not an owned cleanup claim
+    finally:
+        os.close(reader)
+        os.write(master, b"release\n")
+        child.wait()
+        os.close(master)
