@@ -27,8 +27,9 @@ OWNED_METADATA_WARNING = (
 @pytest.mark.parametrize("imported", [False, True])
 @pytest.mark.parametrize("published", [False, True])
 @pytest.mark.parametrize("platform", ["linux", "darwin"])
+@pytest.mark.parametrize("matching_executable", [False, True])
 def test_owned_python_refusal_captures_association_before_cleanup_and_closed_export(
-    tmp_path, monkeypatch, imported, published, platform
+    tmp_path, monkeypatch, imported, published, platform, matching_executable
 ):
     from tests.native.claude import controller, failure_projection
 
@@ -50,7 +51,17 @@ def test_owned_python_refusal_captures_association_before_cleanup_and_closed_exp
     )
     try:
         assert child.stdout.readline() == b"ready\n"
-        birth = psutil.Process(child.pid).create_time()
+        process = psutil.Process(child.pid)
+        birth = process.create_time()
+        # Model the fixture's installed Native executable, not Python's launcher.
+        # Those paths need not denote the same OS executable on every Python build.
+        observed_executable = process.exe()
+        assert observed_executable and Path(observed_executable).is_absolute()
+        executable = Path(observed_executable).resolve(strict=True)
+        assert executable.is_file()
+        if not matching_executable:
+            executable = tmp_path / "different-executable"
+            executable.write_bytes(b"not the owned child's executable")
         publication = sessions / f"{child.pid}.json"
         if published:
             publication.write_text('{"PRIVATE": true}')
@@ -59,7 +70,7 @@ def test_owned_python_refusal_captures_association_before_cleanup_and_closed_exp
             "launch_record",
             lambda target: {"child": {"pid": child.pid, "created_at": birth}},
         )
-        monkeypatch.setattr(module.shutil, "which", lambda name: sys.executable)
+        monkeypatch.setattr(module.shutil, "which", lambda name: str(executable))
         case = kind.__new__(kind)
         case.target = SimpleNamespace(
             path=tmp_path / "target", runtime_directory=runtime, launch_directory=tmp_path
@@ -74,10 +85,12 @@ def test_owned_python_refusal_captures_association_before_cleanup_and_closed_exp
         private = json.loads((output / "owned-metadata.jsonl").read_text())
         assert private["startup_association"]["child"] == {"pid": child.pid, "created_at": birth}
         actual = private["startup_association"]["native"]
-        assert len(actual) == 1 and actual[0]["pid"] == child.pid
-        assert actual[0]["publication_present"] is published
-        assert actual[0]["home"] == str(home) and actual[0]["cwd"] == str(tmp_path)
-        assert actual[0]["profile_publication_present"] is published
+        assert len(actual) == int(matching_executable), private["startup_association"]
+        if matching_executable:
+            assert actual[0]["pid"] == child.pid
+            assert actual[0]["publication_present"] is published
+            assert actual[0]["home"] == str(home) and actual[0]["cwd"] == str(tmp_path)
+            assert actual[0]["profile_publication_present"] is published
         # Original cleanup can now remove live evidence; exports use the snapshot.
         child.terminate()
         child.wait()
@@ -93,12 +106,12 @@ def test_owned_python_refusal_captures_association_before_cleanup_and_closed_exp
         assert association == dict(
             complete=True,
             launch_present=True,
-            native_count=1,
-            child_match_count=1,
+            native_count=int(matching_executable),
+            child_match_count=int(matching_executable),
             parent_match_count=0,
-            home_match_count=1,
-            cwd_match_count=1,
-            publication_present_count=int(published),
+            home_match_count=int(matching_executable),
+            cwd_match_count=int(matching_executable),
+            publication_present_count=int(published and matching_executable),
         )
         assert (
             failure_projection.closed_text_facts(facts["observation"])["startup_association"]
