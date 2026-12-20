@@ -12,7 +12,7 @@ from tests.native import test_cross_harness_cycle as capsule
 
 @pytest.mark.parametrize(
     "os_name, architecture",
-    [("darwin", "arm64"), ("linux", "x86_64"), ("win32", "x86_64"), ("freebsd", "x86_64")],
+    [("darwin", "unsupported"), ("linux", "x86_64"), ("win32", "x86_64"), ("freebsd", "x86_64")],
 )
 def test_capsule_refuses_unsupported_before_manifest_lookup(
     monkeypatch, tmp_path, os_name, architecture
@@ -26,24 +26,22 @@ def test_capsule_refuses_unsupported_before_manifest_lookup(
         capsule.exercise(request, tmp_path)
 
 
-@pytest.mark.parametrize("mac", [True, False])
+@pytest.mark.parametrize(
+    "os_name,architecture", [("darwin", "arm64"), ("darwin", "x86_64"), ("linux", "aarch64")]
+)
 def test_capsule_verifies_installation_then_uses_confined_child_and_canonical_paths(
-    monkeypatch, tmp_path, mac
+    monkeypatch, tmp_path, os_name, architecture
 ):
-    monkeypatch.setattr(capsule.sys, "platform", "darwin" if mac else "linux")
-    monkeypatch.setattr(capsule.platform, "machine", lambda: "x86_64" if mac else "aarch64")
+    mac = os_name == "darwin"
+    monkeypatch.setattr(capsule.sys, "platform", os_name)
+    monkeypatch.setattr(capsule.platform, "machine", lambda: architecture)
     original_exists = Path.exists
     monkeypatch.setattr(
         Path, "exists", lambda path: True if str(path) == "/.dockerenv" else original_exists(path)
     )
-    node_sha = (
-        "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
-        if mac
-        else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
-    )
-    from tests.support.provisioning import sha256
+    from tests.support.provisioning import NODE_ARCHIVES, NODE_BINARIES, sha256
 
-    clients, hashes = {}, {}
+    clients = {}
     for index, name in enumerate(capsule.CLIENT_NAMES):
         path = tmp_path / f"never-execute-{name}"
         path.write_text("data only " + name)
@@ -58,14 +56,23 @@ def test_capsule_verifies_installation_then_uses_confined_child_and_canonical_pa
             key + "_sha256": sha256(provenance),
         }
     node = tmp_path / "node"
-    hashes[node / "bin/node"] = node_sha
+    binary = node / "bin/node"
+    binary.parent.mkdir(parents=True)
+    binary.write_text("synthetic Node data; never executed")
+    node_sha = sha256(binary)
+    monkeypatch.setitem(NODE_BINARIES, (os_name, architecture), node_sha)
     manifest = tmp_path / "manifest.json"
     manifest.write_text(
         json.dumps(
             {
                 "schema_version": 1,
                 "clients": clients,
-                "node": {"directory": str(node), "version": "22.19.0", "sha256": node_sha},
+                "node": {
+                    "directory": str(node),
+                    "version": "22.19.0",
+                    "sha256": node_sha,
+                    "archive_sha256": NODE_ARCHIVES[(os_name, architecture)][1],
+                },
             }
         )
     )
@@ -73,7 +80,6 @@ def test_capsule_verifies_installation_then_uses_confined_child_and_canonical_pa
     target = tmp_path / "case"
     target.mkdir()
     alias.symlink_to(target, target_is_directory=True)
-    monkeypatch.setattr(capsule, "digest", lambda path: hashes[path])
     monkeypatch.setattr(capsule, "current_runtime", lambda: {"unchanged": "bytes"})
     monkeypatch.setattr(capsule, "enable_loopback", lambda: None)
     monkeypatch.setattr(

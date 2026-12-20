@@ -517,7 +517,8 @@ def test_current_runtime_is_the_current_package_and_all_resources():
     [
         ("darwin", "x86_64", False, True),
         ("linux", "aarch64", True, True),
-        ("darwin", "arm64", False, False),
+        ("darwin", "arm64", False, True),
+        ("darwin", "unsupported", False, False),
         ("linux", "x86_64", True, False),
         ("linux", "aarch64", False, False),
     ],
@@ -549,6 +550,79 @@ def test_capsule_requires_supported_private_os_and_isolation_before_manifest(
     with pytest.raises(ManifestBoundary if allowed else AssertionError):
         capsule.exercise(request, monkeypatch, tmp_path / "out", tmp_path / "native")
     assert calls == (["loopback", "isolated", "manifest"] if allowed else [])
+
+
+@pytest.mark.parametrize("architecture,cpu", [("arm64", 0x0100000C), ("x86_64", 0x01000007)])
+@pytest.mark.parametrize("mismatched_cpu", [False, True])
+def test_capsule_validates_optional_darwin_addon_before_workspace(
+    tmp_path, monkeypatch, architecture, cpu, mismatched_cpu
+):
+    from tests.native.pi import capsule
+    from tests.support.provisioning import NODE_ARCHIVES, NODE_BINARIES, sha256
+
+    monkeypatch.setattr(capsule, "sys", SimpleNamespace(platform="darwin"))
+    monkeypatch.setattr(capsule.platform, "machine", lambda: architecture)
+    monkeypatch.setattr(capsule, "enable_loopback", lambda: None)
+    monkeypatch.setattr(capsule, "verify_isolation", lambda: {})
+    monkeypatch.setattr(capsule, "record_failure", lambda *args: {})
+    node = tmp_path / "node/bin/node"
+    node.parent.mkdir(parents=True)
+    node.write_text("synthetic Node data; never executed")
+    node_sha = sha256(node)
+    monkeypatch.setitem(NODE_BINARIES, ("darwin", architecture), node_sha)
+    entry = tmp_path / "pi-entry"
+    entry.write_text("synthetic Pi entry; never executed")
+    lock = tmp_path / "package-lock.json"
+    lock.write_text("synthetic lock")
+    addon = tmp_path / "clipboard.node"
+    addon.write_text("synthetic addon; never loaded")
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "node": {
+                    "directory": str(node.parent.parent),
+                    "version": "22.19.0",
+                    "sha256": node_sha,
+                    "archive_sha256": NODE_ARCHIVES[("darwin", architecture)][1],
+                },
+                "clients": {
+                    "pi": {
+                        "version": "1.10.0",
+                        "architecture": architecture,
+                        "executable": str(entry),
+                        "sha256": sha256(entry),
+                        "lock_file": str(lock),
+                        "lock_sha256": sha256(lock),
+                        "optional_darwin_addon": {
+                            "path": str(addon),
+                            "sha256": sha256(addon),
+                            "mach_o_cpu": (cpu ^ 0xB) if mismatched_cpu else cpu,
+                        },
+                    }
+                },
+            }
+        )
+    )
+    reached = []
+
+    class WorkspaceBoundary(BaseException):
+        pass
+
+    def workspace(_root):
+        reached.append("workspace")
+        raise WorkspaceBoundary
+
+    monkeypatch.setattr(capsule, "Workspace", workspace)
+    request = SimpleNamespace(
+        config=SimpleNamespace(
+            getoption=lambda name: "pi" if name == "--native-client" else manifest
+        )
+    )
+    with pytest.raises(AssertionError if mismatched_cpu else WorkspaceBoundary):
+        capsule.exercise(request, monkeypatch, tmp_path / "out", tmp_path / "native")
+    assert reached == ([] if mismatched_cpu else ["workspace"])
 
 
 @pytest.mark.parametrize(

@@ -108,7 +108,9 @@ def exercise(request, monkeypatch, out, workspace_root):
         addon = record.get("optional_darwin_addon" if mac else "optional_arm_addon")
         if addon is not None:
             assert digest(Path(addon["path"])) == addon["sha256"]
-            assert addon["mach_o_cpu" if mac else "elf_machine"] == (0x01000007 if mac else 183)
+            assert addon["mach_o_cpu" if mac else "elf_machine"] == (
+                {"arm64": 0x0100000C, "x86_64": 0x01000007}[platform.machine()] if mac else 183
+            )
         workspace = Workspace(workspace_root.resolve())
         env = workspace.environment
         custom_profile = workspace.root / "custom-native-pi"
