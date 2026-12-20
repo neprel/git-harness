@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.base import ConfigureResult
+from git_harness.harnesses.base import ConfigureRequest, ConfigureResult
 from tests.native.cycle_controller import Cycle, claude_consent
 from tests.native.cycle_profiles import prepare
 
@@ -481,6 +481,7 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
         subprocess, "Popen", lambda *a, **k: pytest.fail("unexpected Native process")
     )
     configured = []
+    configure_claude = HARNESSES["claude"].configure
     for adapter in HARNESSES.values():
 
         def configure(request, name=adapter.name):
@@ -494,20 +495,21 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
         path = tmp_path / ("never-execute-" + name)
         path.write_text("data only")
         clients[name] = {"executable": str(path)}
-    workspace = prepare(
-        tmp_path / "private",
-        {"clients": clients, "node": {"directory": str(tmp_path / "node")}},
-        "http://127.0.0.1:12345",
-    )
+    manifest = {"clients": clients, "node": {"directory": str(tmp_path / "node")}}
+    workspace = prepare(tmp_path / "private", manifest, "http://127.0.0.1:12345")
     assert workspace.work.relative_to(workspace.root).as_posix() == "work/agents/developer/1"
     import json
 
     from git_harness.harnesses.claude.configuration import ENTRY
+    from git_harness.invocation import installed_invocation
 
     assert configured == [name for name in HARNESSES if name != "claude"]
     assert not (workspace.work / ".mcp.json").exists()
     assert not (workspace.work / ".mcp.json").is_symlink()
-    hooks = json.loads((workspace.work / ".claude/settings.json").read_text())["hooks"]
+    settings_path = workspace.work / ".claude/settings.json"
+    settings = json.loads(settings_path.read_text())
+    assert "disabledMcpjsonServers" not in settings
+    hooks = settings["hooks"]
     for event in ("SessionStart", "SessionEnd"):
         assert shlex.split(hooks[event][-1]["hooks"][0]["command"])[-4:] == [
             "-I",
@@ -552,6 +554,43 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
     assert not (profile / "conversations").exists()
     assert not (profile / "conversation_summaries.db").exists()
     assert not (workspace.root / "home/.gemini/config/projects").exists()
+    # Only functional run declares the unused MCP server disabled in both
+    # independent profiles. Explicit menu diagnostics still use plain prepare.
+    value = Cycle.__new__(Cycle)
+    value.workspace, value.manifest = workspace, manifest
+    value.server = SimpleNamespace(url="http://127.0.0.1:12345")
+    selected = []
+    value.select_workspace = selected.append
+
+    class BeforeNative(Exception):
+        pass
+
+    def stop():
+        raise BeforeNative
+
+    value.initialize_antigravity = stop
+    with pytest.raises(BeforeNative):
+        value.run()
+    assert len(selected) == 1 and selected[0] is not workspace
+    for prepared in (workspace, selected[0]):
+        settings_path = prepared.work / ".claude/settings.json"
+        declared = json.loads(settings_path.read_text())
+        assert declared == {"disabledMcpjsonServers": ["git-harness"], "hooks": hooks}
+        # Core's actual auto-configure preserves that declaration and hooks.
+        configure_claude(
+            ConfigureRequest(
+                prepared.work,
+                prepared.work,
+                prepared.environment,
+                installed_invocation(module="git_harness"),
+            )
+        )
+        assert (prepared.work / ".mcp.json").is_file()
+        assert json.loads(settings_path.read_text()) == declared
+        assert (
+            secret.encode()
+            not in settings_path.read_bytes() + (prepared.work / ".mcp.json").read_bytes()
+        )
 
 
 def test_claude_consent_requires_the_generated_workspace(tmp_path):
@@ -729,6 +768,8 @@ def test_continuously_changed_consent_gets_no_input(tmp_path, monkeypatch):
 def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
     tmp_path, monkeypatch, frame
 ):
+    import json
+
     from git_harness.defaults import Environment
     from git_harness.session import Target, resolve_target
     from tests.native import cycle_controller as controller
@@ -740,11 +781,15 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
     case.cwd, case.env = cwd, {"GIT_HARNESS_DIR": ".sessions", "GIT_HARNESS_FILE": "cycle.json"}
     case.target = Target(cwd / ".sessions/cycle.json", cwd)
     case.store = SimpleNamespace(snapshot=lambda: None)
-    case.workspace = SimpleNamespace(root=tmp_path / "source")
+    case.workspace = SimpleNamespace(root=tmp_path / "source", work=cwd)
     case.manifest = {}
     case.report, case.deadline = {"phases": []}, float("inf")
     case.server = SimpleNamespace(requests=[], rejections=[], url="http://127.0.0.1:1")
-    receiving, selections = object(), []
+    receiving, selections = SimpleNamespace(work=tmp_path / "receiving"), []
+    for workspace in (case.workspace, receiving):
+        settings = workspace.work / ".claude/settings.json"
+        settings.parent.mkdir(parents=True)
+        settings.write_text(json.dumps({"hooks": {}}))
     monkeypatch.setattr(controller, "prepare", lambda *args: receiving)
     monkeypatch.setattr(case, "select_workspace", selections.append)
     monkeypatch.setattr(controller, "seed_source", lambda *args, **kwargs: pytest.fail("preseed"))

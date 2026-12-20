@@ -984,6 +984,14 @@ class Cycle:
         receiving = prepare(
             source.root.with_name(source.root.name + "-receiving"), self.manifest, self.server.url
         )
+        # This functional cycle needs owned history, not MCP consent coverage.
+        # Match the imported-Claude fixture; explicit menu diagnostics keep
+        # prepare()'s ordinary profile and still exercise native consent.
+        for workspace in (source, receiving):
+            path = workspace.work / ".claude/settings.json"
+            settings = json.loads(path.read_text())
+            settings["disabledMcpjsonServers"] = ["git-harness"]
+            path.write_text(json.dumps(settings))
         self.select_workspace(receiving)
         self.initialize_antigravity()
         self.select_workspace(source)
