@@ -498,9 +498,17 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
 
 
 @pytest.mark.parametrize(
-    "condition", ["success", "install-fails", "install-output-fails", "closed-stderr"]
+    "condition",
+    [
+        "success",
+        "download-fails",
+        "checksum-fails",
+        "extract-fails",
+        "binary-fails",
+        "closed-stderr",
+    ],
 )
-def test_mac_preparation_preserves_ordinary_brew_and_actual_failure(tmp_path, condition):
+def test_mac_preparation_uses_private_prebuilt_and_preserves_actual_failure(tmp_path, condition):
     workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
     script = next(
         step["run"]
@@ -510,19 +518,41 @@ def test_mac_preparation_preserves_ordinary_brew_and_actual_failure(tmp_path, co
     binary = tmp_path / "tools"
     binary.mkdir()
     log = tmp_path / "calls.jsonl"
+    runner = tmp_path / "runner temp"
+    private = runner / "git-harness-tmux"
+    github_path = tmp_path / "github-path"
     fake = (
         f"#!{sys.executable}\n"
         "import json,os,sys\nfrom pathlib import Path\n"
-        "name=Path(sys.argv[0]).name\n"
-        "settings={k:v for k,v in os.environ.items() if k.startswith('HOMEBREW_')}\n"
+        "name=Path(sys.argv[0]).name; args=sys.argv[1:]\n"
+        "root=Path(os.environ['RUNNER_TEMP'])/'git-harness-tmux'\n"
         "with open(os.environ['COMMAND_LOG'],'a') as f:\n"
-        " f.write(json.dumps([name,sys.argv[1:],settings])+'\\n')\n"
-        "if name=='brew':\n"
-        " if sys.argv[1:]!=['install','tmux']: sys.exit(99)\n"
-        " if os.environ['CONDITION']=='install-output-fails': print('controlled build progress')\n"
-        " if os.environ['CONDITION']!='success': sys.exit(17)\n"
+        " f.write(json.dumps([name,args,os.environ['PATH']])+'\\n')\n"
+        "condition=os.environ['CONDITION']\n"
+        "if name=='mkdir':\n"
+        " assert args==['-p',str(root)];root.mkdir(parents=True)\n"
+        "if name=='curl':\n"
+        " assert args==['--fail','--location','--silent','--show-error','--output',"
+        "str(root/'tmux.tar.gz'),"
+        "'https://github.com/tmux/tmux-builds/releases/download/v3.8/tmux-3.8-macos-x86_64.tar.gz']\n"
+        " if condition in ('download-fails','closed-stderr'):sys.exit(17)\n"
+        " (root/'tmux.tar.gz').write_bytes(b'controlled archive')\n"
+        "if name=='shasum':\n"
+        " assert args==['-a','256','-c','-']\n"
+        " expected='e7b92e51d9e9610ce80d1c477da1e6ff6a6398ea6b6b4d4ff7b19cf60f594555'\n"
+        " assert sys.stdin.read()==expected+'  '+str(root/'tmux.tar.gz')+'\\n'\n"
+        " if condition=='checksum-fails':sys.exit(17)\n"
+        "if name=='tar':\n"
+        " assert args==['-xzf',str(root/'tmux.tar.gz'),'-C',str(root),'tmux']\n"
+        " if condition=='extract-fails':sys.exit(17)\n"
+        " target=root/'tmux';target.write_text(Path(sys.argv[0]).read_text());target.chmod(0o755)\n"
+        "if name=='tmux':\n"
+        " assert args==['-V']\n"
+        " if condition=='binary-fails':sys.exit(17)\n"
+        " print('tmux 3.8')\n"
+        "if name=='sudo':sys.stdin.read()\n"
     )
-    for name in ("brew", "uv", "sudo"):
+    for name in ("mkdir", "curl", "shasum", "tar", "uv", "sudo"):
         path = binary / name
         path.write_text(fake)
         path.chmod(0o755)
@@ -536,28 +566,36 @@ def test_mac_preparation_preserves_ordinary_brew_and_actual_failure(tmp_path, co
             "COMMAND_LOG": str(log),
             "CONDITION": condition,
             "GITHUB_ACTIONS": "true",
+            "GITHUB_PATH": str(github_path),
             "RUNNER_OS": "macOS",
-            "RUNNER_TEMP": str(tmp_path / "runner temp"),
+            "RUNNER_TEMP": str(runner),
         },
         capture_output=True,
         text=True,
     )
     calls = [json.loads(line) for line in log.read_text().splitlines()]
-    assert calls[0] == ["brew", ["install", "tmux"], {}]
     diagnostic = result.stdout + result.stderr
-    assert str(tmp_path) not in diagnostic
-    if condition != "closed-stderr":
-        assert "native renderer: phase=install" in diagnostic
     if condition == "success":
         assert result.returncode == 0, result.stderr
-        assert "native renderer: phase=complete" in diagnostic
-        assert [row[0] for row in calls[1:]] == ["uv"] * 5 + ["sudo"]
-        assert all(row[2] == {} for row in calls)
+        assert "native renderer: phase=complete" in diagnostic and "tmux 3.8" in result.stdout
+        assert [row[0] for row in calls] == ["mkdir", "curl", "shasum", "tar", "tmux"] + [
+            "uv"
+        ] * 5 + ["sudo"]
+        assert github_path.read_text() == str(private) + "\n"
+        assert all(row[2] == str(private) + ":" + str(binary) for row in calls[5:])
         provision = next(row[1] for row in calls if "scripts/provision_native.py" in row[1])
         assert provision[-2:] == ["--client", "all"]
     else:
-        assert result.returncode == 17 and len(calls) == 1
-        assert "phase=complete" not in diagnostic
+        assert result.returncode == 17
+        last = {
+            "download-fails": "curl",
+            "closed-stderr": "curl",
+            "checksum-fails": "shasum",
+            "extract-fails": "tar",
+            "binary-fails": "tmux",
+        }[condition]
+        assert calls[-1][0] == last and not any(row[0] == "uv" for row in calls)
+        assert not github_path.exists() and "phase=complete" not in diagnostic
         if condition != "closed-stderr":
             assert "phase=install failed returncode=17" in diagnostic
 
