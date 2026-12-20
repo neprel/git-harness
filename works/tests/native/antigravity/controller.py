@@ -230,7 +230,7 @@ class Actor:
         )
         self.sid = sid
 
-    def frame(self):
+    def frame(self, *, current=False):
         self.view.pump()
         for query, reply in (
             (b"\x1b[?2026$p", b"\x1b[?2026;0$y"),
@@ -240,7 +240,7 @@ class Actor:
             if query in self.view.output and query not in self.terminal_replies:
                 assert os.write(self.view.master, reply) == len(reply)
                 self.terminal_replies.add(query)
-        frame = self.view.screen()
+        frame = self.view.renderer.capture() if current else self.view.screen()
         if frame:
             self.last_frame = frame
         if not frame or self.view.status is not None:
@@ -366,7 +366,8 @@ class Actor:
 
     def close_normally(self):
         while self.view.status is None:
-            frame = self.frame()
+            # Exit checks its current composer/hint, not unrelated whole-frame stability.
+            frame = self.frame(current=True)
             if not frame:
                 continue
             if self.exit_requested and "press ctrl+d again to exit" in frame:

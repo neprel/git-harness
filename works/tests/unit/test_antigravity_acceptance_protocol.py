@@ -833,6 +833,90 @@ def test_normal_native_exit_keeps_observer_resources_for_postexit_failure():
             os.close(read_fd)
 
 
+@pytest.mark.parametrize("condition", ["normal", "nonzero", "draft", "approval", "hint", "pid"])
+def test_normal_close_uses_relevant_current_frame_and_actual_child_exit(
+    processes, workspace, monkeypatch, condition
+):
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    import psutil
+
+    from tests.native.antigravity.controller import Actor
+    from tests.native.claude.channel_controller import View
+
+    child = processes.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            "import os,sys;assert os.read(0,1)==b'\\x04';"
+            "assert os.read(0,1)==b'\\x04';sys.exit("
+            + ("7" if condition == "nonzero" else "0")
+            + ")",
+        ],
+        stdin=subprocess.PIPE,
+    )
+    base = (
+        (Path(__file__).parents[1] / "fixtures/antigravity-terminal/idle.txt")
+        .read_text()
+        .splitlines()
+    )
+    first, second = list(base), list(base)
+    first[18], second[18] = "TASK026_USER_STATUS first", "TASK026_USER_STATUS second"
+    second[20] = "unrecognized exit hint" if condition == "hint" else "press ctrl+d again to exit"
+    if condition == "draft":
+        first[13] = second[13] = "> unsent"
+    if condition == "approval":
+        first[20] = second[20] = "Requesting permission"
+    frames, current, writes = iter((first, second)), [], []
+    actor = Actor.__new__(Actor)
+    actor.cwd, actor.actions, actor.terminal_replies = workspace.work, [], set()
+    actor.exit_requested = actor.exit_confirmed = False
+    actor.view = view = SimpleNamespace(
+        pid=child.pid,
+        birth=psutil.Process(child.pid).create_time() + (1 if condition == "pid" else 0),
+        master=child.stdin.fileno(),
+        status=None,
+        output=b"\x1b[?2004h",
+        renderer=SimpleNamespace(cursor=lambda: (2, 13), capture=lambda: "\n".join(current)),
+    )
+
+    def pump():
+        if actor.exit_confirmed:
+            view.status = child.wait()  # Actual owned Python status, never a fabricated exit.
+        else:
+            current[:] = next(frames)  # Finite controlled frames, no elapsed-time assertion.
+
+    view.pump = pump
+    view.screen = lambda: View.screen(view)
+    original_write = os.write
+
+    def write(fd, data):
+        if fd == view.master:
+            writes.append(data)
+        return original_write(fd, data)
+
+    monkeypatch.setattr(os, "write", write)
+    if condition == "normal":
+        actor.close_normally()
+        assert view.status == child.returncode == 0
+    else:
+        with pytest.raises(AssertionError if condition in {"nonzero", "pid"} else StopIteration):
+            actor.close_normally()
+    expected = (
+        [b"\x04", b"\x04"]
+        if condition in {"normal", "nonzero"}
+        else ([b"\x04"] if condition == "hint" else [])
+    )
+    assert writes == expected
+    if condition == "nonzero":
+        assert view.status == child.returncode == 7
+
+
 @pytest.mark.parametrize("role,expected", [("assistant", "native_history"), ("user", None)])
 def test_reply_evidence_requires_exact_assistant_native_text(role, expected):
     from types import SimpleNamespace
