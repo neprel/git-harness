@@ -504,17 +504,28 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
         "download-fails",
         "checksum-fails",
         "extract-fails",
+        "install-fails",
         "binary-fails",
         "closed-stderr",
     ],
 )
-def test_mac_preparation_uses_private_prebuilt_and_preserves_actual_failure(tmp_path, condition):
+def test_mac_preparation_installs_prebuilt_at_isolated_consumer_path_and_preserves_failure(
+    tmp_path, condition
+):
     workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
     script = next(
         step["run"]
         for step in workflow["jobs"]["native-macos"]["steps"]
         if "scripts/provision_native.py" in step.get("run", "")
     )
+    assert (
+        'sudo -n /usr/bin/install -m 0755 "$harness_tmux_dir/tmux" "/usr/local/bin/tmux"' in script
+    )
+    assert '"/usr/local/bin/tmux" -V' in script
+    assert "GITHUB_PATH" not in script and "export PATH=" not in script
+    installed = tmp_path / "installed tools/tmux"
+    # Execute the real shell pipeline against a disposable prefix, never the host.
+    script = script.replace("/usr/local/bin/tmux", str(installed))
     binary = tmp_path / "tools"
     binary.mkdir()
     log = tmp_path / "calls.jsonl"
@@ -547,10 +558,17 @@ def test_mac_preparation_uses_private_prebuilt_and_preserves_actual_failure(tmp_
         " if condition=='extract-fails':sys.exit(17)\n"
         " target=root/'tmux';target.write_text(Path(sys.argv[0]).read_text());target.chmod(0o755)\n"
         "if name=='tmux':\n"
-        " assert args==['-V']\n"
+        " assert Path(sys.argv[0])==Path(os.environ['INSTALLED_TMUX']) and args==['-V']\n"
         " if condition=='binary-fails':sys.exit(17)\n"
         " print('tmux 3.8')\n"
-        "if name=='sudo':sys.stdin.read()\n"
+        "if name=='sudo':\n"
+        " if args[1]=='/usr/bin/install':\n"
+        "  assert args==['-n','/usr/bin/install','-m','0755',str(root/'tmux'),"
+        "os.environ['INSTALLED_TMUX']]\n"
+        "  if condition=='install-fails':sys.exit(17)\n"
+        "  target=Path(args[-1]);target.parent.mkdir(parents=True)\n"
+        "  target.write_bytes((root/'tmux').read_bytes());target.chmod(0o755)\n"
+        " else:sys.stdin.read()\n"
     )
     for name in ("mkdir", "curl", "shasum", "tar", "uv", "sudo"):
         path = binary / name
@@ -567,6 +585,7 @@ def test_mac_preparation_uses_private_prebuilt_and_preserves_actual_failure(tmp_
             "CONDITION": condition,
             "GITHUB_ACTIONS": "true",
             "GITHUB_PATH": str(github_path),
+            "INSTALLED_TMUX": str(installed),
             "RUNNER_OS": "macOS",
             "RUNNER_TEMP": str(runner),
         },
@@ -578,11 +597,20 @@ def test_mac_preparation_uses_private_prebuilt_and_preserves_actual_failure(tmp_
     if condition == "success":
         assert result.returncode == 0, result.stderr
         assert "native renderer: phase=complete" in diagnostic and "tmux 3.8" in result.stdout
-        assert [row[0] for row in calls] == ["mkdir", "curl", "shasum", "tar", "tmux"] + [
+        assert [row[0] for row in calls] == ["mkdir", "curl", "shasum", "tar", "sudo", "tmux"] + [
             "uv"
         ] * 5 + ["sudo"]
-        assert github_path.read_text() == str(private) + "\n"
-        assert all(row[2] == str(private) + ":" + str(binary) for row in calls[5:])
+        assert calls[4][1] == [
+            "-n",
+            "/usr/bin/install",
+            "-m",
+            "0755",
+            str(private / "tmux"),
+            str(installed),
+        ]
+        assert installed.is_file() and installed.stat().st_mode & 0o111
+        assert not github_path.exists()
+        assert all(row[2] == str(binary) for row in calls)
         provision = next(row[1] for row in calls if "scripts/provision_native.py" in row[1])
         assert provision[-2:] == ["--client", "all"]
     else:
@@ -592,6 +620,7 @@ def test_mac_preparation_uses_private_prebuilt_and_preserves_actual_failure(tmp_
             "closed-stderr": "curl",
             "checksum-fails": "shasum",
             "extract-fails": "tar",
+            "install-fails": "sudo",
             "binary-fails": "tmux",
         }[condition]
         assert calls[-1][0] == last and not any(row[0] == "uv" for row in calls)
