@@ -999,12 +999,12 @@ class Scenario:
     def run(self):
         from git_harness.harnesses.claude.channel_binding import DEVELOPMENT_FLAG
 
-        mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+        mac = sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
         assert mac or (
             sys.platform == "linux"
             and platform.machine() == "aarch64"
             and Path("/.dockerenv").is_file()
-        ), "private Linux ARM Docker or macOS Intel required before client lookup"
+        ), "private Linux ARM Docker or macOS required before client lookup"
         import git_harness
 
         package = Path(git_harness.__file__).resolve().parent

@@ -125,7 +125,7 @@ print('isolated helper import and product origin verified')
 
 @pytest.mark.parametrize(
     "system,machine,docker",
-    [("darwin", "arm64", False), ("linux", "x86_64", True), ("linux", "aarch64", False)],
+    [("darwin", "unsupported", False), ("linux", "x86_64", True), ("linux", "aarch64", False)],
 )
 def test_environment_guard_precedes_native_manifest_lookup(
     monkeypatch, tmp_path, system, machine, docker

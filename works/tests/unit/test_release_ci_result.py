@@ -257,14 +257,17 @@ def test_missing_or_foreign_job_attempt_is_not_accepted(api, execution):
 @pytest.mark.parametrize("failed", [False, True])
 def test_effective_job_selection_reads_all_pages_before_deciding(api, failed):
     original = api["jobs"]
-    api["runs"][0]["run_attempt"] = 8
-    api["jobs"] = [{**job, "run_attempt": attempt} for attempt in range(1, 9) for job in original]
+    attempts = 100 // len(original) + 1
+    api["runs"][0]["run_attempt"] = attempts
+    api["jobs"] = [
+        {**job, "run_attempt": attempt} for attempt in range(1, attempts + 1) for job in original
+    ]
     if failed:
         api["jobs"][-1]["conclusion"] = "failure"
         with pytest.raises(ValueError, match="effective latest"):
             gate.verify_ci(REPO, "main", SHA)
     else:
-        assert gate.verify_ci(REPO, "main", SHA)["ci_run_attempt"] == 8
+        assert gate.verify_ci(REPO, "main", SHA)["ci_run_attempt"] == attempts
     assert any("jobs?filter=all&per_page=100&page=2" in url for url in api["reads"])
 
 

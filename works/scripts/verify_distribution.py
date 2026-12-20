@@ -1,10 +1,12 @@
 """Verify built artifacts from works/ without installing into the user's Python.
 
 Run: uv run --locked python scripts/verify_distribution.py
-Build first with uv build. Installs require only normal dependency downloads.
+Build with uv build, then --prepare-cache after locked dependency provisioning.
+The verification itself is offline; preparation resolves locked cache metadata.
 No native clients, models, credentials or user session stores are used.
 """
 
+import argparse
 import json
 import os
 import shutil
@@ -19,7 +21,10 @@ from importlib.metadata import version as package_version
 from pathlib import Path
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prepare-cache", action="store_true")
+    args = parser.parse_args(argv)
     product = Path(__file__).resolve().parents[2] / "works"
     assert Path.cwd() == product, "Run from works/"
     uv = shutil.which("uv")
@@ -29,6 +34,45 @@ def main():
     uvx = shutil.which("uvx")
     git = shutil.which("git")
     assert uv is not None and uvx is not None and git is not None
+    provisioning = {**os.environ, "UV_OFFLINE": "1", "UV_PYTHON_DOWNLOADS": "never"}
+    cache = subprocess.check_output(
+        [uv, "--no-config", "cache", "dir"], env=provisioning, text=True
+    ).strip()
+    constraints = subprocess.check_output(
+        [
+            uv,
+            "--no-config",
+            "export",
+            "--locked",
+            "--all-groups",
+            "--no-emit-project",
+            "--no-hashes",
+        ],
+        env=provisioning,
+        text=True,
+    )
+    if args.prepare_cache:
+        # Locked sync supplies archives; compile also primes resolver metadata
+        # needed by fresh pip/tool environments. No new version is selected.
+        with tempfile.TemporaryDirectory(prefix="git-harness-dist-cache-") as directory:
+            requirements = Path(directory) / "locked.txt"
+            requirements.write_text(constraints)
+            subprocess.run(
+                [
+                    uv,
+                    "--no-config",
+                    "--quiet",
+                    "pip",
+                    "compile",
+                    "--python",
+                    sys.executable,
+                    "--output-file",
+                    str(Path(directory) / "resolved.txt"),
+                    str(requirements),
+                ],
+                check=True,
+            )
+        return
     (wheel,) = (product / "dist").glob("*.whl")
     (sdist,) = (product / "dist").glob("*.tar.gz")
     with zipfile.ZipFile(wheel) as archive:
@@ -47,6 +91,12 @@ def main():
         assert all(
             "pytest" not in r and "coverage" not in r and "ruff" not in r for r in requirements
         )
+        runtime_versions = {
+            package["name"]: package["version"]
+            for package in tomllib.loads((product / "uv.lock").read_text())["package"]
+            if package["name"] in {"croniter", "psutil", "unique-namer", "watchdog"}
+        }
+        assert len(runtime_versions) == 4
         for resource in ("opencode/plugin.ts", "pi/extension.ts"):
             assert f"git_harness/harnesses/{resource}" in names
         assert not any(n.endswith(("hooks.json", "settings.json")) for n in names)
@@ -66,7 +116,10 @@ def main():
         env = {"HOME": str(root / "home"), "PATH": "/usr/bin:/bin", "TERM": "dumb"}
         # A clean HOME prevents uv config inheritance. Dependency caches are
         # installation input, not native harness state.
-        env["UV_CACHE_DIR"] = str(Path(os.environ.get("UV_CACHE_DIR", Path.home() / ".cache/uv")))
+        env.update(UV_CACHE_DIR=cache, UV_OFFLINE="1", UV_PYTHON_DOWNLOADS="never")
+        constraint_path = root / "locked-requirements.txt"
+        constraint_path.write_text(constraints)
+        env["UV_CONSTRAINT"] = str(constraint_path)
         env.update(
             GIT_CONFIG_NOSYSTEM="1",
             GIT_CONFIG_GLOBAL=os.devnull,
@@ -87,7 +140,13 @@ def main():
 
         def run(arguments):
             result = subprocess.run(arguments, cwd=root, env=env, capture_output=True, text=True)
-            assert result.returncode == 0, result.stderr
+            hint = (
+                "Offline uv verification needs provisioned locked cache "
+                "(locked sync, uv build, verify_distribution.py --prepare-cache).\n"
+                if str(arguments[0]) in {uv, uvx}
+                else ""
+            )
+            assert result.returncode == 0, hint + result.stderr
             commands.append({"argv": [str(a) for a in arguments], "exit": result.returncode})
             return result.stdout
 
@@ -138,6 +197,9 @@ def main():
                         [
                             "from pathlib import Path",
                             "from importlib import resources, metadata",
+                            f"locked_runtime={runtime_versions!r}",
+                            "assert {n:metadata.version(n) "
+                            "for n in locked_runtime} == locked_runtime",
                             "scripts = metadata.distribution('git-harness').entry_points",
                             "assert [(s.name, s.value) for s in scripts "
                             "if s.group == 'console_scripts'] == "
@@ -197,6 +259,8 @@ def main():
                 uvx,
                 "--no-config",
                 "--isolated",
+                "--python",
+                sys.executable,
                 "--from",
                 str(wheel),
                 "git-harness",

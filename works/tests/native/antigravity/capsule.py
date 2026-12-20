@@ -1,4 +1,4 @@
-"""Pinned Linux ARM/macOS Intel cases against the current installed distribution."""
+"""Pinned Linux ARM/macOS cases against the current installed distribution."""
 
 import hashlib
 import json
@@ -57,6 +57,7 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
     assert (sys.platform, platform.machine()) in {
         ("linux", "aarch64"),
         ("darwin", "x86_64"),
+        ("darwin", "arm64"),
     }
     if sys.platform == "linux":
         assert Path("/.dockerenv").is_file(), "private Docker is required before client lookup"

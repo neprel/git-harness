@@ -9,6 +9,7 @@ Unavailable confinement means failure before any client starts.
 import argparse
 import hashlib
 import json
+import math
 import os
 import platform
 import re
@@ -20,6 +21,9 @@ import sys
 import tempfile
 from contextlib import suppress
 from pathlib import Path
+from types import SimpleNamespace
+
+import psutil
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -578,7 +582,7 @@ def emit_claude_failure_facts(facts):
             raise OSError("optional failure-fact output was incomplete")
 
 
-class NativeInterrupted(Exception):
+class NativeInterrupted(BaseException):
     """External runner cancellation, distinct from isolation or functional failure."""
 
     def __init__(self, signum):
@@ -588,6 +592,118 @@ class NativeInterrupted(Exception):
 
 def interrupted(signum, _frame):
     raise NativeInterrupted(signum)
+
+
+def bounded_case(args):
+    """One whole invocation, including normal owned cleanup; never a phase deadline."""
+    arguments = [sys.executable, str(Path(__file__).resolve()), "--suite", args.suite]
+    for flag in ("inside", "isolation_only", "linux_sudo", "task059_comparison"):
+        if getattr(args, flag):
+            arguments.append("--" + flag.replace("_", "-"))
+    for flag in ("manifest", "client", "report"):
+        if (value := getattr(args, flag)) is not None:
+            arguments += ["--" + flag, str(value)]
+    owned = Processes(SimpleNamespace(work=ROOT, environment=dict(os.environ)))
+    identities = []
+    cleanup = {"snapshot_complete": True, "group_complete": False}
+
+    def progress(stage, pid, returncode):
+        if stage == "cleanup-started" and returncode is None:
+            try:
+                # Rooted only in this owned child, before it can be terminated.
+                for child in psutil.Process(pid).children(recursive=True):
+                    with suppress(psutil.NoSuchProcess):
+                        identities.append((child.pid, child.create_time()))
+            except psutil.Error:
+                cleanup["snapshot_complete"] = False
+        elif stage == "cleanup-complete":
+            cleanup["group_complete"] = True
+
+    previous = {s: signal.signal(s, interrupted) for s in (signal.SIGTERM, signal.SIGINT)}
+    try:
+        try:
+            result = owned.capture(arguments, timeout=args.case_timeout, progress=progress)
+        except (subprocess.TimeoutExpired, NativeInterrupted, OSError, ValueError) as error:
+            if not cleanup["group_complete"]:
+                for process in owned.children:
+                    if process.poll() is None:
+                        progress("cleanup-started", process.pid, None)
+                try:
+                    owned.close()
+                    cleanup["group_complete"] = True
+                except Exception:
+                    pass  # Retain the original interruption and truthful cleanup state.
+            remaining = []
+            for pid, birth in identities:
+                try:
+                    child = psutil.Process(pid)
+                    if child.create_time() == birth and child.is_running():
+                        child.terminate()
+                        remaining.append(child)
+                except psutil.NoSuchProcess:
+                    pass
+                except psutil.Error:
+                    cleanup["snapshot_complete"] = False
+            _, alive = psutil.wait_procs(remaining, timeout=5)
+            for child in alive:
+                try:
+                    if child.is_running():
+                        child.kill()  # psutil retains/rechecks the captured birth identity.
+                except psutil.NoSuchProcess:
+                    pass
+                except psutil.Error:
+                    cleanup["snapshot_complete"] = False
+            _, alive = psutil.wait_procs(alive, timeout=3)
+            code = (
+                124
+                if isinstance(error, subprocess.TimeoutExpired)
+                else 128 + error.signum
+                if isinstance(error, NativeInterrupted)
+                else 4
+            )
+            facts = {
+                "exit": code,
+                "error_type": type(error).__name__,
+                "captured_cleanup_complete": all(cleanup.values()) and not alive,
+            }
+            if isinstance(error, subprocess.TimeoutExpired):
+                facts["timeout_seconds"] = error.timeout
+            for name, stream in (("output", sys.stdout), ("stderr", sys.stderr)):
+                value = getattr(error, name, None)
+                if value:
+                    stream.write(
+                        value.decode(errors="replace") if isinstance(value, bytes) else value
+                    )
+            if args.report:
+                from git_harness.session import atomic_json
+
+                report = {"result": "incomplete", "client": args.client, "suite": args.suite}
+                with suppress(OSError, ValueError):
+                    if args.report.stat().st_size <= FAILURE_REPORT_LIMIT:
+                        prior = json.loads(args.report.read_text())
+                        if (
+                            type(prior) is dict
+                            and prior.get("client", args.client) == args.client
+                            and prior.get("suite", args.suite) == args.suite
+                        ):
+                            report = prior  # Preserve the existing functional/progress result.
+                report["case_watchdog"] = facts
+                try:
+                    args.report.parent.mkdir(parents=True, exist_ok=True)
+                    atomic_json(args.report, report)
+                except OSError:
+                    print("native_runner_report_unavailable", file=sys.stderr)
+            print("native_case_failed: " + json.dumps(facts), file=sys.stderr, flush=True)
+            return code
+        sys.stdout.write(result.stdout.decode(errors="replace"))
+        sys.stderr.write(result.stderr.decode(errors="replace"))
+        return result.returncode
+    finally:
+        if not cleanup["group_complete"]:
+            with suppress(Exception):
+                owned.close()
+        for signum, handler in previous.items():
+            signal.signal(signum, handler)
 
 
 def main(argv=None):
@@ -606,6 +722,9 @@ def main(argv=None):
     parser.add_argument("--client", choices=("codex", "claude", "opencode", "pi", "antigravity"))
     parser.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument(
+        "--case-timeout", type=float, help="whole-invocation CI watchdog in seconds"
+    )
+    parser.add_argument(
         "--report", type=Path, help="write native counts and bounded fixture evidence"
     )
     args = parser.parse_args(argv)
@@ -619,6 +738,10 @@ def main(argv=None):
         parser.error("run product commands from works/")
     if not args.isolation_only and (args.manifest is None or args.client is None):
         parser.error("native client gates require a provisioned --manifest and --client")
+    if args.case_timeout is not None:
+        if not math.isfinite(args.case_timeout) or args.case_timeout <= 0:
+            parser.error("case timeout must be finite and positive")
+        return bounded_case(args)
     progress = []
     previous_signals = {}
     runner_phase = None
@@ -852,6 +975,7 @@ def main(argv=None):
             # Test dependencies are already installed by locked uv sync. Disable
             # user plugin auto-discovery and all inherited provider variables.
             workspace.environment["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+            workspace.environment["PYTHONFAULTHANDLER"] = "1"
             workspace.work = ROOT
             owned = Processes(workspace)
             if sys.platform == "darwin":

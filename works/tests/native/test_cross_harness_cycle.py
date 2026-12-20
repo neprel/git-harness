@@ -17,7 +17,7 @@ from tests.support.native_isolation import (
     run_audited_client,
     verify_isolation,
 )
-from tests.support.provisioning import verify_client
+from tests.support.provisioning import verify_client, verify_node
 
 pytestmark = pytest.mark.native
 CLIENT_NAMES = ("codex", "claude", "opencode", "pi", "antigravity")
@@ -73,10 +73,10 @@ def exercise(
 
     checkpoint("entry")
     assert sum((observe_startup, observe_opencode, observe_codex)) <= 1
-    mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+    mac = sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
     assert (
         sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
-    ) or mac, "private Linux ARM Docker or macOS Intel required before any native lookup"
+    ) or mac, "private Linux ARM Docker or macOS required before any native lookup"
     manifest_path = request.config.getoption("--native-manifest")
     assert manifest_path, "explicit combined five-client manifest required"
     if mac:
@@ -86,17 +86,8 @@ def exercise(
     source = Path(__file__).resolve().parents[2]
     for record in manifest["clients"].values():
         verify_client(record)
-    node = Path(manifest["node"]["directory"]) / "bin/node"
     assert manifest["node"]["version"] == "22.19.0"
-    assert (
-        digest(node)
-        == manifest["node"]["sha256"]
-        == (
-            "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
-            if mac
-            else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
-        )
-    )
+    verify_node(manifest["node"], sys.platform, platform.machine())
     before = current_runtime()
     enable_loopback()
     isolation = verify_isolation()

@@ -36,6 +36,12 @@ NODE_ARCHIVES = {
         "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c",
     ),
 }
+NODE_BINARIES = {
+    ("linux", "x86_64"): "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+    ("linux", "aarch64"): "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    ("darwin", "arm64"): "0d005c18e095027ca8f9fe1cc1126f767ee4ad7b004f4d6fb781ec4228a7c5d1",
+    ("darwin", "x86_64"): "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+}
 CLIENTS = {
     "codex": ("@openai/codex", "latest"),
     "claude": ("@anthropic-ai/claude-code", "latest"),
@@ -50,6 +56,20 @@ def sha256(path: Path) -> str:
         while chunk := stream.read(1024**2):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def verify_node(record, platform, architecture):
+    """Verify the already pinned archive/binary for the actual OS and CPU."""
+    key = (platform, architecture)
+    if key not in NODE_ARCHIVES or key not in NODE_BINARIES:
+        raise ValueError("Node platform artifact is unavailable")
+    if (
+        record.get("version") != NODE_VERSION
+        or record.get("archive_sha256") != NODE_ARCHIVES[key][1]
+        or record.get("sha256") != NODE_BINARIES[key]
+        or sha256(Path(record["directory"]) / "bin/node") != NODE_BINARIES[key]
+    ):
+        raise ValueError("Node archive/binary does not match the selected OS/CPU")
 
 
 def verify_client(record):
@@ -110,16 +130,20 @@ def npm_command(node: Path, arguments: list[str]) -> list[str]:
 def client_executable(
     root: Path, client: str, platform: str, *, architecture: str = "x86_64"
 ) -> Path:
-    if platform == "darwin" and architecture == "x86_64":
+    if platform == "darwin" and architecture in {"arm64", "x86_64"}:
+        label, triple = {
+            "arm64": ("arm64", "aarch64"),
+            "x86_64": ("x64", "x86_64"),
+        }[architecture]
         relative = {
-            "codex": "@openai/codex-darwin-x64/vendor/x86_64-apple-darwin/bin/codex",
-            "claude": "@anthropic-ai/claude-code-darwin-x64/claude",
-            "opencode": "@opencode/cli-darwin-x64/bin/opencode",
+            "codex": f"@openai/codex-darwin-{label}/vendor/{triple}-apple-darwin/bin/codex",
+            "claude": f"@anthropic-ai/claude-code-darwin-{label}/claude",
+            "opencode": f"@opencode/cli-darwin-{label}/bin/opencode",
             "pi": ".bin/pi",
         }[client]
         return root / "node_modules" / relative
     if platform != "linux":
-        raise ValueError("native client provisioning requires Linux or macOS Intel")
+        raise ValueError("native client provisioning requires a supported Linux or macOS CPU")
     if architecture == "aarch64":
         if client not in {"codex", "claude", "opencode", "pi"}:
             raise ValueError(

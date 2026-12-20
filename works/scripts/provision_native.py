@@ -24,6 +24,7 @@ from tests.support.provisioning import (  # noqa: E402
     extract_node,
     install_client,
     sha256,
+    verify_node,
 )
 
 
@@ -43,8 +44,9 @@ def main():
     if args.client == "all" and native_platform not in {
         ("linux", "aarch64"),
         ("darwin", "x86_64"),
+        ("darwin", "arm64"),
     }:
-        parser.error("combined acceptance requires Linux arm64 or macOS Intel")
+        parser.error("combined acceptance requires Linux arm64 or macOS")
     if args.client and args.client != "all":
         try:
             client_executable(Path("."), args.client, sys.platform, architecture=platform.machine())
@@ -72,6 +74,7 @@ def main():
         },
         "clients": {},
     }
+    verify_node(manifest["node"], *native_platform)
     print("native provision: client=node phase=complete", file=sys.stderr, flush=True)
     selected = tuple(CLIENTS) if args.client == "all" else ((args.client,) if args.client else ())
     for client in selected:
@@ -85,28 +88,31 @@ def main():
         manifest["clients"][client] = record
         print(f"native provision: client={client} phase=platform", file=sys.stderr, flush=True)
         if sys.platform == "darwin" and (args.client == "all" or client == "pi"):
-            record["architecture"] = "x86_64"
+            record["architecture"] = platform.machine()
+            mac_cpu = {"arm64": 0x0100000C, "x86_64": 0x01000007}[platform.machine()]
             if client != "pi":
                 with Path(record["executable"]).open("rb") as stream:
                     header = stream.read(16)
                 assert header[:4] == b"\xcf\xfa\xed\xfe"
-                assert int.from_bytes(header[4:8], "little") == 0x01000007
-                record["mach_o_cpu"] = 0x01000007
+                assert int.from_bytes(header[4:8], "little") == mac_cpu
+                record["mach_o_cpu"] = mac_cpu
             else:
                 entry = Path(record["executable"])
+                label = "arm64" if platform.machine() == "arm64" else "x64"
                 addon = entry.parents[1] / (
-                    "node_modules/@mariozechner/clipboard-darwin-x64/clipboard.darwin-x64.node"
+                    f"node_modules/@mariozechner/clipboard-darwin-{label}/"
+                    f"clipboard.darwin-{label}.node"
                 )
                 if addon.exists():
                     digest = sha256(addon)
                     with addon.open("rb") as stream:
                         header = stream.read(16)
                     assert header[:4] == b"\xcf\xfa\xed\xfe"
-                    assert int.from_bytes(header[4:8], "little") == 0x01000007
+                    assert int.from_bytes(header[4:8], "little") == mac_cpu
                     record["optional_darwin_addon"] = {
                         "path": str(addon),
                         "sha256": digest,
-                        "mach_o_cpu": 0x01000007,
+                        "mach_o_cpu": mac_cpu,
                     }
         elif args.client == "all" or (
             native_platform == ("linux", "aarch64") and client == "claude"

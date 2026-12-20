@@ -74,7 +74,7 @@ from tests.support.native_isolation import closed_codex_hook_error  # noqa: E402
 
 # This fixture requires an explicitly confined native-test environment.
 assert (sys.platform == "linux" and Path("/.dockerenv").is_file()) or (
-    sys.platform == "darwin" and platform.machine() == "x86_64"
+    sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
 )
 if sys.platform == "darwin":
     from tests.support.native_isolation import verify_isolation

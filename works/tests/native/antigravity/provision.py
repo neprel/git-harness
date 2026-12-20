@@ -18,6 +18,7 @@ def latest_asset(platform, architecture):
     name = {
         ("linux", "aarch64"): "agy_cli_linux_arm64.tar.gz",
         ("darwin", "x86_64"): "agy_cli_mac_x64.tar.gz",
+        ("darwin", "arm64"): "agy_cli_mac_arm64.tar.gz",
     }.get((platform, architecture))
     if name is None:
         raise ValueError("Antigravity platform artifact is unavailable")
@@ -81,6 +82,13 @@ def provision(destination, *, platform="linux", architecture="aarch64"):
         if binary.stat().st_size != members[0].size:
             raise ValueError("Antigravity archive member is incomplete")
     binary.chmod(0o700)
+    cpu = None
+    if platform == "darwin":
+        cpu = {"arm64": 0x0100000C, "x86_64": 0x01000007}[architecture]
+        with binary.open("rb") as stream:
+            header = stream.read(16)
+        if header[:4] != b"\xcf\xfa\xed\xfe" or int.from_bytes(header[4:8], "little") != cpu:
+            raise ValueError("Antigravity executable CPU does not match the selected artifact")
     return {
         "version": tag.removeprefix("v"),
         "release_tag": tag,
@@ -91,6 +99,7 @@ def provision(destination, *, platform="linux", architecture="aarch64"):
         "archive_sha256": checksum,
         "platform": platform,
         "architecture": architecture,
+        **({"mach_o_cpu": cpu} if cpu is not None else {}),
     }
 
 

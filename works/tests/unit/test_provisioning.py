@@ -9,15 +9,53 @@ import pytest
 
 from tests.support.provisioning import (
     CLIENTS,
+    NODE_ARCHIVES,
+    NODE_BINARIES,
+    NODE_VERSION,
     client_executable,
     download,
     extract_node,
     install_client,
     npm_command,
     sha256,
+    verify_node,
 )
 
 pytestmark = pytest.mark.unit
+
+
+@pytest.mark.parametrize("key", list(NODE_ARCHIVES))
+@pytest.mark.parametrize("change", [None, "version", "archive", "declared-binary", "binary"])
+def test_node_verification_binds_version_archive_binary_and_actual_cpu(
+    tmp_path, monkeypatch, key, change
+):
+    assert set(NODE_BINARIES) == set(NODE_ARCHIVES)
+    binary = tmp_path / "bin/node"
+    binary.parent.mkdir(exist_ok=True)
+    binary.write_bytes(b"synthetic Node data; never executed")
+    digest = sha256(binary)
+    monkeypatch.setitem(NODE_BINARIES, key, digest)
+    record = dict(
+        version=NODE_VERSION,
+        directory=str(tmp_path),
+        sha256=digest,
+        archive_sha256=NODE_ARCHIVES[key][1],
+    )
+    if change == "version":
+        record["version"] = "0.0.0"
+    elif change == "archive":
+        record["archive_sha256"] = "0" * 64
+    elif change == "declared-binary":
+        record["sha256"] = "0" * 64
+    elif change == "binary":
+        binary.write_bytes(b"changed")
+    if change:
+        with pytest.raises(ValueError, match="OS/CPU"):
+            verify_node(record, *key)
+    else:
+        verify_node(record, *key)
+        with pytest.raises(ValueError, match="unavailable"):
+            verify_node(record, key[0], "unsupported")
 
 
 class PhaseStream(io.StringIO):
@@ -29,8 +67,14 @@ class PhaseStream(io.StringIO):
         self.flushed = self.getvalue()
 
 
-def release_metadata(version, platform="linux"):
-    name = "agy_cli_linux_arm64.tar.gz" if platform == "linux" else "agy_cli_mac_x64.tar.gz"
+def release_metadata(version, platform="linux", architecture="x86_64"):
+    name = (
+        "agy_cli_linux_arm64.tar.gz"
+        if platform == "linux"
+        else "agy_cli_mac_arm64.tar.gz"
+        if architecture == "arm64"
+        else "agy_cli_mac_x64.tar.gz"
+    )
     return {
         "tag_name": version,
         "draft": False,
@@ -62,14 +106,16 @@ def mock_release(monkeypatch, metadata):
 
 
 @pytest.mark.parametrize("change", ["name", "link", "extra", "empty"])
-@pytest.mark.parametrize("platform, architecture", [("linux", "aarch64"), ("darwin", "x86_64")])
+@pytest.mark.parametrize(
+    "platform, architecture", [("linux", "aarch64"), ("darwin", "x86_64"), ("darwin", "arm64")]
+)
 def test_antigravity_archive_cannot_substitute_members(
     tmp_path, monkeypatch, change, platform, architecture
 ):
     from tests.native.antigravity import provision
     from tests.support import provisioning
 
-    mock_release(monkeypatch, release_metadata("v9.0.0", platform))
+    mock_release(monkeypatch, release_metadata("v9.0.0", platform, architecture))
 
     def download_archive(url, path, digest):
         assert "/v9.0.0/" in url and digest == "a" * 64
@@ -90,7 +136,9 @@ def test_antigravity_archive_cannot_substitute_members(
     assert not (tmp_path / "escape").exists()
 
 
-@pytest.mark.parametrize("platform, architecture", [("linux", "aarch64"), ("darwin", "x86_64")])
+@pytest.mark.parametrize(
+    "platform, architecture", [("linux", "aarch64"), ("darwin", "x86_64"), ("darwin", "arm64")]
+)
 def test_antigravity_resolves_each_latest_release_and_records_actual_artifacts(
     tmp_path, monkeypatch, platform, architecture
 ):
@@ -98,13 +146,16 @@ def test_antigravity_resolves_each_latest_release_and_records_actual_artifacts(
     from tests.support import provisioning
 
     for index, body in enumerate((b"data", b"changed binary bytes and size")):
+        if platform == "darwin":
+            cpu = 0x0100000C if architecture == "arm64" else 0x01000007
+            body = b"\xcf\xfa\xed\xfe" + cpu.to_bytes(4, "little") + body
         version = f"v9.{index}.0"
         archive = tmp_path / f"release{index}.tgz"
         with tarfile.open(archive, "w:gz") as output:
             member = tarfile.TarInfo("antigravity")
             member.size = len(body)
             output.addfile(member, io.BytesIO(body))
-        metadata = release_metadata(version, platform)
+        metadata = release_metadata(version, platform, architecture)
         metadata["assets"][0]["digest"] = "sha256:" + sha256(archive)
         mock_release(monkeypatch, metadata)
         # Only download response is mocked; real checksum and extraction are tested.
@@ -130,6 +181,38 @@ def test_antigravity_resolves_each_latest_release_and_records_actual_artifacts(
         assert (target / "antigravity").stat().st_mode & 0o777 == 0o700
         with pytest.raises(FileExistsError):
             provision.provision(target, platform=platform, architecture=architecture)
+
+
+@pytest.mark.parametrize("architecture", ["arm64", "x86_64"])
+@pytest.mark.parametrize("change", ["magic", "cpu"])
+def test_macos_antigravity_refuses_integrity_valid_archive_with_wrong_cpu(
+    tmp_path, monkeypatch, architecture, change
+):
+    from tests.native.antigravity import provision
+
+    cpu = 0x0100000C if architecture == "arm64" else 0x01000007
+    header = b"BAD!" if change == "magic" else b"\xcf\xfa\xed\xfe"
+    header += (0 if change == "cpu" else cpu).to_bytes(4, "little")
+    archive = tmp_path / "verified.tgz"
+    with tarfile.open(archive, "w:gz") as output:
+        member = tarfile.TarInfo("antigravity")
+        member.size = len(header)
+        output.addfile(member, io.BytesIO(header))
+    metadata = release_metadata("v9.0.0", "darwin", architecture)
+    metadata["assets"][0]["digest"] = "sha256:" + sha256(archive)
+
+    @contextmanager
+    def response(request):
+        if isinstance(request, str):
+            assert request == metadata["assets"][0]["browser_download_url"]
+            yield io.BytesIO(archive.read_bytes())
+        else:
+            assert request.full_url == provision.LATEST_URL
+            yield io.BytesIO(json.dumps(metadata).encode())
+
+    monkeypatch.setattr(provision.urllib.request, "urlopen", response)
+    with pytest.raises(ValueError, match="CPU"):
+        provision.provision(tmp_path / "new", platform="darwin", architecture=architecture)
 
 
 @pytest.mark.parametrize(
@@ -388,10 +471,20 @@ def test_manifest_integrity_refuses_changed_installed_artifact(tmp_path, artifac
         ("pi", ".bin/pi"),
     ],
 )
-def test_macos_intel_selects_locked_native_package_without_installer(tmp_path, client, relative):
-    assert client_executable(tmp_path, client, "darwin") == tmp_path / "node_modules" / relative
+@pytest.mark.parametrize("architecture", ["x86_64", "arm64"])
+def test_macos_selects_locked_native_package_without_installer(
+    tmp_path, client, relative, architecture
+):
+    if architecture == "arm64":
+        relative = relative.replace("darwin-x64", "darwin-arm64").replace(
+            "x86_64-apple", "aarch64-apple"
+        )
+    assert (
+        client_executable(tmp_path, client, "darwin", architecture=architecture)
+        == tmp_path / "node_modules" / relative
+    )
     with pytest.raises(ValueError):
-        client_executable(tmp_path, client, "darwin", architecture="arm64")
+        client_executable(tmp_path, client, "darwin", architecture="unsupported")
 
 
 def test_arm64_keeps_exact_locked_candidates_and_refuses_unknown_clients(tmp_path):
@@ -424,8 +517,16 @@ def test_arm64_keeps_exact_locked_candidates_and_refuses_unknown_clients(tmp_pat
 
 @pytest.mark.parametrize(
     "os_name,architecture,client,change",
-    [("darwin", "x86_64", "pi", change) for change in ("valid", "hash", "missing", "magic", "cpu")]
-    + [("darwin", "x86_64", "all", "valid"), ("linux", "aarch64", "all", "valid")],
+    [
+        ("darwin", cpu, "pi", change)
+        for cpu in ("x86_64", "arm64")
+        for change in ("valid", "hash", "missing", "magic", "cpu")
+    ]
+    + [
+        ("darwin", "x86_64", "all", "valid"),
+        ("darwin", "arm64", "all", "valid"),
+        ("linux", "aarch64", "all", "valid"),
+    ],
 )
 def test_pi_provision_records_only_verified_platform_addon(
     monkeypatch, tmp_path, os_name, architecture, client, change, capsys
@@ -441,6 +542,7 @@ def test_pi_provision_records_only_verified_platform_addon(
     arm_hash = "38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf"
     mac_hash = "57a7dad2e361cf1f5537c5e0f4b7d40d6ca793a8aa133d14f1330bd7c5670d70"
     real_sha = provision.sha256
+    mac_cpu = 0x0100000C if architecture == "arm64" else 0x01000007
 
     def download(url, path, digest):
         path.write_bytes(b"synthetic archive, not extracted or executed")
@@ -449,6 +551,7 @@ def test_pi_provision_records_only_verified_platform_addon(
         node = target / "fake-node"
         (node / "bin").mkdir(parents=True)
         (node / "bin/node").write_bytes(b"synthetic node, never executed")
+        monkeypatch.setitem(NODE_BINARIES, (os_name, architecture), sha256(node / "bin/node"))
         return node
 
     def install(node, target, name, **options):
@@ -458,7 +561,7 @@ def test_pi_provision_records_only_verified_platform_addon(
             entry.parent.mkdir(parents=True)
             header = bytearray(64)
             if os_name == "darwin":
-                header[:8] = b"\xcf\xfa\xed\xfe" + (0x01000007).to_bytes(4, "little")
+                header[:8] = b"\xcf\xfa\xed\xfe" + mac_cpu.to_bytes(4, "little")
             else:
                 header[:6] = b"\x7fELF\x02\x01"
                 header[18:20] = (183).to_bytes(2, "little")
@@ -468,16 +571,22 @@ def test_pi_provision_records_only_verified_platform_addon(
             entry = root / "dist/cli.js"
             entry.parent.mkdir(parents=True)
             entry.write_bytes(b"synthetic JS, never executed")
-            suffix = "darwin-x64" if os_name == "darwin" else "linux-arm64-gnu"
+            suffix = (
+                ("darwin-arm64" if architecture == "arm64" else "darwin-x64")
+                if os_name == "darwin"
+                else "linux-arm64-gnu"
+            )
             addon = root / f"node_modules/@mariozechner/clipboard-{suffix}/clipboard.{suffix}.node"
             addon.parent.mkdir(parents=True)
             header = bytearray(64)
             if os_name == "darwin":
-                header[:8] = b"\xcf\xfa\xed\xfe" + (0x01000007).to_bytes(4, "little")
+                header[:8] = b"\xcf\xfa\xed\xfe" + mac_cpu.to_bytes(4, "little")
                 if change == "magic":
                     header[0] = 0
                 if change == "cpu":
-                    header[4:8] = (0x0100000C).to_bytes(4, "little")
+                    header[4:8] = (0x01000007 if architecture == "arm64" else 0x0100000C).to_bytes(
+                        4, "little"
+                    )
             else:
                 header[:6] = b"\x7fELF\x02\x01"
                 header[18:20] = (183).to_bytes(2, "little")
@@ -546,7 +655,7 @@ def test_pi_provision_records_only_verified_platform_addon(
             "0" * 64 if change == "hash" else mac_hash if os_name == "darwin" else arm_hash
         )
         assert pin[key]["mach_o_cpu" if os_name == "darwin" else "elf_machine"] == (
-            0x01000007 if os_name == "darwin" else 183
+            mac_cpu if os_name == "darwin" else 183
         )
         assert ("optional_arm_addon" if os_name == "darwin" else "optional_darwin_addon") not in pin
         assert len(installs) == (1 if client == "pi" else 4)
@@ -581,6 +690,7 @@ def test_single_arm_claude_provision_requires_verified_elf(monkeypatch, tmp_path
         node = target / "fake-node"
         (node / "bin").mkdir(parents=True)
         (node / "bin/node").write_bytes(b"synthetic node, never executed")
+        monkeypatch.setitem(NODE_BINARIES, ("linux", "aarch64"), sha256(node / "bin/node"))
         return node
 
     def install(node, target, name, **options):
@@ -837,7 +947,7 @@ def test_antigravity_phases_precede_io_without_authorization_or_payload(
     assert capsys.readouterr().out == ""
 
 
-@pytest.mark.parametrize("fail_at", [None, "download", "extract"])
+@pytest.mark.parametrize("fail_at", [None, "download", "extract", "verify"])
 def test_node_only_cli_phases_preserve_json_and_abort_before_later_operations(
     tmp_path, monkeypatch, capsys, fail_at
 ):
@@ -866,6 +976,11 @@ def test_node_only_cli_phases_preserve_json_and_abort_before_later_operations(
         node = target / "synthetic-node"
         (node / "bin").mkdir(parents=True)
         (node / "bin/node").write_bytes(b"synthetic Node; never executed")
+        monkeypatch.setitem(
+            NODE_BINARIES,
+            ("linux", "aarch64"),
+            "0" * 64 if fail_at == "verify" else sha256(node / "bin/node"),
+        )
         return node
 
     monkeypatch.chdir(provision.ROOT)
@@ -888,9 +1003,10 @@ def test_node_only_cli_phases_preserve_json_and_abort_before_later_operations(
         assert json.loads((destination / "manifest.json").read_text())["clients"] == {}
         expected = ["download", "extract", "complete", "manifest"]
     else:
-        with pytest.raises(OSError) as caught:
+        with pytest.raises(ValueError if fail_at == "verify" else OSError) as caught:
             provision.main()
-        assert caught.value is failure
+        if fail_at != "verify":
+            assert caught.value is failure
         assert not (destination / "manifest.json").exists()
         assert capsys.readouterr().out == ""
         expected = seen

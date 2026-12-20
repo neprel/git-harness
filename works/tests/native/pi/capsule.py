@@ -21,7 +21,7 @@ from tests.support.native_isolation import (
     verify_isolation,
 )
 from tests.support.offline_provider import Handler, Step, offline_provider
-from tests.support.provisioning import verify_client
+from tests.support.provisioning import verify_client, verify_node
 from tests.support.workspace import Workspace
 
 SUPPORT = Path(__file__).resolve().parent
@@ -82,12 +82,12 @@ def current_runtime():
 
 
 def exercise(request, monkeypatch, out, workspace_root):
-    mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+    mac = sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
     assert mac or (
         sys.platform == "linux"
         and platform.machine() == "aarch64"
         and Path("/.dockerenv").is_file()
-    ), "Pi native acceptance requires private Linux ARM Docker or macOS Intel before client lookup"
+    ), "Pi native acceptance requires private Linux ARM Docker or macOS before client lookup"
     out.mkdir()
     report = {"scope": "current runtime; two sequential TUIs/3fixedMAIN/zeroAUX/one3600timer"}
     workspace = provider = None
@@ -103,16 +103,8 @@ def exercise(request, monkeypatch, out, workspace_root):
         node = Path(manifest["node"]["directory"]) / "bin/node"
         entry = Path(record["executable"]).resolve()
         assert manifest["node"]["version"] == "22.19.0"
-        assert (
-            digest(node)
-            == manifest["node"]["sha256"]
-            == (
-                "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
-                if mac
-                else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
-            )
-        )
-        assert record["architecture"] == ("x86_64" if mac else "aarch64")
+        verify_node(manifest["node"], sys.platform, platform.machine())
+        assert record["architecture"] == (platform.machine() if mac else "aarch64")
         addon = record.get("optional_darwin_addon" if mac else "optional_arm_addon")
         if addon is not None:
             assert digest(Path(addon["path"])) == addon["sha256"]

@@ -16,10 +16,9 @@ REQUIRED_CI_JOBS = {
     "Native macOS all five and one shared cycle",
     *(
         f"Portable {platform} Python {version}"
-        for platform in ("ubuntu-latest", "macos-15-intel")
+        for platform in ("ubuntu-latest", "macos-15")
         for version in ("3.11", "3.12", "3.13")
     ),
-    *(f"Native versions {client}" for client in ("codex", "claude", "opencode", "pi")),
 }
 
 

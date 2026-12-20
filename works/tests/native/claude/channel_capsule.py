@@ -40,12 +40,12 @@ def _redirect_mcp(request, output):
 def exercise(
     request, monkeypatch, output, root, *, comparison_plain=False, comparison_capture=False
 ):
-    mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+    mac = sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
     assert mac or (
         sys.platform == "linux"
         and platform.machine() == "aarch64"
         and Path("/.dockerenv").is_file()
-    ), "Claude Channels requires private Linux ARM Docker or macOS Intel before client lookup"
+    ), "Claude Channels requires private Linux ARM Docker or macOS before client lookup"
     # The disposable runner supplies these private names; this capsule never
     # rewrites host DNS/hosts/trust. Refuse before any native client lookup.
     assert all(

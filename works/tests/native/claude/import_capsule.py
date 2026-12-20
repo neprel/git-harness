@@ -11,7 +11,7 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from tests.support.provisioning import verify_client
+from tests.support.provisioning import verify_client, verify_node
 
 PAYLOAD = "TASK012_IMPORTED_NEW_世界\nexact new line"
 FIXED = "TASK012_IMPORTED_FIXED_REPLY"
@@ -98,15 +98,12 @@ def admit(request, fixture, classes):
 
 
 def exercise(request, monkeypatch, output, root):
-    mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+    mac = sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
     assert mac or (
         sys.platform == "linux"
         and platform.machine() == "aarch64"
         and Path("/.dockerenv").is_file()
-    ), (
-        "Claude native acceptance requires private Linux ARM Docker or macOS Intel "
-        "before client lookup"
-    )
+    ), "Claude native acceptance requires private Linux ARM Docker or macOS before client lookup"
     import git_harness
     from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.base import ConfigureRequest
@@ -155,17 +152,7 @@ def exercise(request, monkeypatch, output, root):
         client = Path(record["executable"])
         verify_client(record)
         assert manifest["node"]["version"] == "22.19.0"
-        assert (
-            hashlib.sha256(
-                (Path(manifest["node"]["directory"]) / "bin/node").read_bytes()
-            ).hexdigest()
-            == manifest["node"]["sha256"]
-            == (
-                "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
-                if mac
-                else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
-            )
-        )
+        verify_node(manifest["node"], sys.platform, platform.machine())
         report["client"] = {
             k: record[k]
             for k in (

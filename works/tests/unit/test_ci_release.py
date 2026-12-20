@@ -383,7 +383,7 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     assert set(workflows) == {"ci", "release"}
     portable = workflows["ci"]["jobs"]["portable"]
     assert portable["strategy"]["matrix"] == {
-        "os": ["ubuntu-latest", "macos-15-intel"],
+        "os": ["ubuntu-latest", "macos-15"],
         "python": ["3.11", "3.12", "3.13"],
     }
     for name, workflow in workflows.items():
@@ -393,7 +393,7 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
             if "uses" in job:
                 continue
             if name == "ci":
-                assert "timeout-minutes" not in job
+                assert type(job["timeout-minutes"]) is int and job["timeout-minutes"] >= 20
             else:
                 assert job["timeout-minutes"] > 0
             for step in job["steps"]:
@@ -426,7 +426,6 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     assert set(ci["jobs"]) == {
         "portable",
         "workflow-lint",
-        "native-versions",
         "native-linux",
         "native-macos",
     }
@@ -435,28 +434,63 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
 
 def test_native_foundation_never_executes_clients_outside_offline_docker():
     workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
-    job = workflow["jobs"]["native-versions"]
+    job = workflow["jobs"]["native-linux"]
     assert "if" not in job
-    assert job["strategy"]["matrix"]["client"] == ["codex", "claude", "opencode", "pi"]
+    assert "native-versions" not in workflow["jobs"]
     steps = job["steps"]
     runs = [step["run"] for step in steps if "run" in step]
     assert len(runs) == 2
     build, execute = runs
-    assert "docker build --no-cache" in build and "NATIVE_CLIENT=$NATIVE_CLIENT" in build
+    assert "docker build --no-cache" in build and "NATIVE_CLIENT=all" in build
     assert "scripts/run_native.py" not in build
     assert "docker create --network none" in execute
     assert "--cap-drop ALL --cap-add SYS_PTRACE" in execute
     assert "--security-opt no-new-privileges" in execute
     assert "--entrypoint /usr/local/bin/uv" in execute
-    assert "--inside" in execute and "--suite foundation" in execute
+    assert "--inside" in execute and "harness_suite=foundation" in execute
+    assert "codex-version claude-version opencode-version pi-version" in execute
+    assert "harness_client=${harness_case%-version}" in execute
     assert "docker start --attach" in execute and "trap finish EXIT" in execute
     assert "mkdir -p reports || harness_result=1" in execute
     assert "docker rm --force" in execute and "docker inspect" in execute
     assert "{{.State.ExitCode}}" in execute
-    assert "--mount" not in execute and "--volume" not in execute
+    assert "source=$PWD/reports,target=/reports" in execute and "--volume" not in execute
     dockerfile = (PRODUCT / "tests/native/Dockerfile.foundation").read_text()
     assert "scripts/provision_native.py" in dockerfile
     assert "scripts/run_native.py" not in dockerfile and "pytest" not in dockerfile
+
+
+def test_nine_required_jobs_keep_six_coverage_cells_and_single_shared_checks():
+    from scripts.verify_release import REQUIRED_CI_JOBS
+
+    workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
+    jobs = workflow["jobs"]
+    expected = {jobs[key]["name"] for key in ("workflow-lint", "native-linux", "native-macos")}
+    expected |= {
+        f"Portable {system} Python {python}"
+        for system in jobs["portable"]["strategy"]["matrix"]["os"]
+        for python in jobs["portable"]["strategy"]["matrix"]["python"]
+    }
+    assert len(expected) == 9 and expected == REQUIRED_CI_JOBS
+    assert workflow["env"]["PYTHONFAULTHANDLER"] == "1"
+    runs = [step.get("run", "") for job in jobs.values() for step in job["steps"]]
+    for command in (
+        "ruff check",
+        "ruff format",
+        "report_ci.py --requirements",
+        "lint_workflows.py",
+    ):
+        assert sum(command in script for script in runs) == 1
+        assert command in jobs["workflow-lint"]["steps"][-1]["run"]
+    portable = jobs["portable"]["steps"]
+    assert any("pytest -o faulthandler_timeout=120" in step.get("run", "") for step in portable)
+    build = next(step for step in portable if "verify_distribution.py" in step.get("run", ""))
+    assert build["if"] == "matrix.python == '3.12'"
+    assert "verify_distribution.py --prepare-cache" in build["run"]
+    assert "--offline --no-sync python scripts/verify_distribution.py" in build["run"]
+    assert "platform.machine() == 'arm64'" in next(
+        step["run"] for step in portable if step.get("name") == "Portable tests and branch coverage"
+    )
 
 
 def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
@@ -467,12 +501,13 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
     assert {"native-linux", "native-macos"} <= set(workflow["jobs"])
     assert all("if" not in job for job in workflow["jobs"].values())
     mac = workflow["jobs"]["native-macos"]
-    assert mac["runs-on"] == "macos-15-intel"
+    assert mac["runs-on"] == "macos-15"
     runs = [step["run"] for step in mac["steps"] if "run" in step]
     assert len(runs) == 2
     assert "scripts/provision_native.py" in runs[0] and "--client all" in runs[0]
     assert "uv build" in runs[0] and "--no-deps --reinstall dist/*.whl" in runs[0]
     assert "scripts/check_native_acceptance.py" in runs[0]
+    assert "platform.machine() == 'arm64'" in runs[0]
     prepare = next(
         step for step in mac["steps"] if "scripts/provision_native.py" in step.get("run", "")
     )
@@ -489,8 +524,9 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
     artifact = mac["steps"][-1]["with"]
     assert artifact["path"] == "works/reports/macos-native-acceptance-*.json"
     assert artifact["if-no-files-found"] == "error"
-    assert "timeout-minutes" not in mac
-    assert "timeout-minutes" not in workflow["jobs"]["native-linux"]
+    assert mac["timeout-minutes"] >= 6 * 15 + 30
+    assert workflow["jobs"]["native-linux"]["timeout-minutes"] >= 10 * 15 + 30
+    assert "--case-timeout 900" in runs[1]
     linux_build = [
         step["run"] for step in workflow["jobs"]["native-linux"]["steps"] if "run" in step
     ][0]
@@ -545,12 +581,12 @@ def test_mac_preparation_installs_prebuilt_at_isolated_consumer_path_and_preserv
         "if name=='curl':\n"
         " assert args==['--fail','--location','--silent','--show-error','--output',"
         "str(root/'tmux.tar.gz'),"
-        "'https://github.com/tmux/tmux-builds/releases/download/v3.8/tmux-3.8-macos-x86_64.tar.gz']\n"
+        "'https://github.com/tmux/tmux-builds/releases/download/v3.8/tmux-3.8-macos-arm64.tar.gz']\n"
         " if condition in ('download-fails','closed-stderr'):sys.exit(17)\n"
         " (root/'tmux.tar.gz').write_bytes(b'controlled archive')\n"
         "if name=='shasum':\n"
         " assert args==['-a','256','-c','-']\n"
-        " expected='e7b92e51d9e9610ce80d1c477da1e6ff6a6398ea6b6b4d4ff7b19cf60f594555'\n"
+        " expected='ec926bbf28ddf55d0dc7c9791d43e03e251ddab392d763f7fbb38d4b8408d051'\n"
         " assert sys.stdin.read()==expected+'  '+str(root/'tmux.tar.gz')+'\\n'\n"
         " if condition=='checksum-fails':sys.exit(17)\n"
         "if name=='tar':\n"
@@ -599,7 +635,7 @@ def test_mac_preparation_installs_prebuilt_at_isolated_consumer_path_and_preserv
         assert "native renderer: phase=complete" in diagnostic and "tmux 3.8" in result.stdout
         assert [row[0] for row in calls] == ["mkdir", "curl", "shasum", "tar", "sudo", "tmux"] + [
             "uv"
-        ] * 5 + ["sudo"]
+        ] * 6 + ["sudo"]
         assert calls[4][1] == [
             "-n",
             "/usr/bin/install",
@@ -640,10 +676,14 @@ def test_mac_serial_dispatch_runs_exact_six_cases_and_keeps_failure(tmp_path, fa
     uv.write_text(
         f"#!{sys.executable}\n"
         "import json,os,sys\n"
+        "from pathlib import Path\n"
         "with open(os.environ['COMMAND_LOG'],'a') as stream: "
         "stream.write(json.dumps(sys.argv[1:])+'\\n')\n"
         "client=sys.argv[sys.argv.index('--client')+1]\n"
-        "raise SystemExit(1 if client==os.environ.get('FAILED_CLIENT') else 0)\n"
+        "code=124 if client==os.environ.get('FAILED_CLIENT') else 0\n"
+        "report=Path(sys.argv[sys.argv.index('--report')+1]); report.parent.mkdir(exist_ok=True)\n"
+        "report.write_text(json.dumps({'exit':code}))\n"
+        "raise SystemExit(code)\n"
     )
     uv.chmod(0o755)
     result = subprocess.run(
@@ -663,15 +703,17 @@ def test_mac_serial_dispatch_runs_exact_six_cases_and_keeps_failure(tmp_path, fa
     assert len(calls) == 6
     clients, suites, reports = [], [], []
     for call in calls:
-        assert call[:6] == [
+        assert call[:8] == [
             "run",
             "--locked",
             "--no-sync",
             "python",
             "scripts/run_native.py",
+            "--case-timeout",
+            "900",
             "--manifest",
         ]
-        assert call[6] == str(tmp_path / "runner space/git-harness-native/manifest.json")
+        assert call[8] == str(tmp_path / "runner space/git-harness-native/manifest.json")
         assert "--inside" not in call
         clients.append(call[call.index("--client") + 1])
         suites.append(call[call.index("--suite") + 1])
@@ -682,6 +724,78 @@ def test_mac_serial_dispatch_runs_exact_six_cases_and_keeps_failure(tmp_path, fa
         f"reports/macos-native-acceptance-{case}.json"
         for case in ("codex", "claude", "opencode", "pi", "antigravity", "cycle")
     ]
+    for client, report in zip(clients, reports, strict=True):
+        assert json.loads((tmp_path / report).read_text())["exit"] == (
+            124 if client == failed_client else 0
+        )
+
+
+def test_linux_loop_keeps_timeout_report_removes_each_container_and_continues(workspace):
+    workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
+    script = workflow["jobs"]["native-linux"]["steps"][3]["run"]
+    log = workspace.work / "calls.jsonl"
+    workspace.executable(
+        "docker",
+        "\n".join(
+            [
+                "import json,os,sys",
+                "from pathlib import Path",
+                "case=os.environ['harness_case']; command=sys.argv[1]",
+                "state=Path(case+'.container')",
+                "if command=='create':",
+                " assert '--case-timeout' in sys.argv and '900' in sys.argv",
+                " suite=sys.argv[sys.argv.index('--suite')+1]",
+                " assert suite==('foundation' if case.endswith('-version') else "
+                "'cycle' if case=='cycle' else 'acceptance')",
+                " state.write_text('124' if case=='claude' else '0'); print(case)",
+                "elif command=='start':",
+                " code=int(state.read_text())",
+                " report=Path('reports', 'native-acceptance-'+case+'.json')",
+                " report.write_text(json.dumps({'exit':code}))",
+                "elif command=='inspect':",
+                " if not state.exists(): raise SystemExit(1)",
+                " print(state.read_text())",
+                "elif command=='rm': state.unlink()",
+                "with Path('calls.jsonl').open('a') as f:",
+                " f.write(json.dumps([command,case])+'\\n')",
+                "raise SystemExit(code if command=='start' else 0)",
+            ]
+        ),
+    )
+    result = subprocess.run(
+        ["/bin/bash", "-e", "-c", script],
+        cwd=workspace.work,
+        env={**workspace.environment, "PATH": f"{workspace.bin}:/usr/bin:/bin"},
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 1, result.stderr
+    calls = [json.loads(line) for line in log.read_text().splitlines()]
+    expected = [
+        "codex-version",
+        "claude-version",
+        "opencode-version",
+        "pi-version",
+        "codex",
+        "claude",
+        "opencode",
+        "pi",
+        "antigravity",
+        "cycle",
+    ]
+    assert [case for action, case in calls if action == "start"] == expected
+    assert [case for action, case in calls if action == "rm"] == expected
+    assert not list(workspace.work.glob("*.container"))
+    reports = list((workspace.work / "reports").glob("*.json"))
+    assert len(reports) == 10
+    assert (
+        json.loads((workspace.work / "reports/native-acceptance-claude.json").read_text())["exit"]
+        == 124
+    )
+    assert (
+        json.loads((workspace.work / "reports/native-acceptance-cycle.json").read_text())["exit"]
+        == 0
+    )
 
 
 @pytest.mark.parametrize("denied", [True, False])

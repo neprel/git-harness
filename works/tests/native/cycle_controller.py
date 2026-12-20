@@ -1188,7 +1188,7 @@ class Cycle:
 def main():
     assert (
         sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
-    ) or (sys.platform == "darwin" and platform.machine() == "x86_64")
+    ) or (sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"})
     assert "site-packages" in Path(git_harness.__file__).parts
     progress_report = None
     if "--progress-report" in sys.argv[4:]:
