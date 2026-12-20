@@ -649,8 +649,9 @@ def test_real_pytest_codex_case_publishes_current_wait_without_outer_recovery(
 
 
 @pytest.mark.parametrize("platform", ["linux", "darwin"])
+@pytest.mark.parametrize("stop_case", ["claude-channels", "claude-imported"])
 def test_real_claude_pytest_cases_publish_blocked_body_without_outer_recovery(
-    tmp_path, processes, workspace, platform
+    tmp_path, processes, workspace, platform, stop_case
 ):
     """Owned Python pauses in each actual pytest body; no Native code executes."""
     import textwrap
@@ -667,12 +668,27 @@ def test_real_claude_pytest_cases_publish_blocked_body_without_outer_recovery(
         textwrap.dedent(f"""
         import json,sys
         from pathlib import Path
+        from types import SimpleNamespace
+        from tests.native.claude.channel_controller import Scenario
         REPORT=Path({str(report)!r})
         def body(case):
             assert json.loads(REPORT.read_text())==dict(
                 result='incomplete',case=case,phase='call')
-            print('CLAUDE_CASE:'+case,file=sys.__stdout__,flush=True)
-            assert sys.__stdin__.readline()=='continue\\n'
+            def observed():
+                print('CLAUDE_CASE:'+case,file=sys.__stdout__,flush=True)
+                assert sys.__stdin__.readline()=='continue\\n'
+                return True
+            if case=='claude-channels':
+                scenario=Scenario(REPORT.parent/'controller','never-executed',progress_report=REPORT)
+                scenario.view=SimpleNamespace(status=None,pump=lambda:None)
+                scenario.report['failure_observation']=dict(
+                    cli_check_available='true',cli_check_status='unknown',selection_observed=True,
+                    cli_actual_exit=0,PRIVATE='SECRET')
+                scenario.wait(observed)
+                facts=json.loads(REPORT.read_text())['controller']['observation']
+                assert 'wait_call_line' not in facts
+            else:
+                assert observed()
         """)
         + "".join(f"def {name}():\n    body({case!r})\n" for name, case in cases.items())
     )
@@ -703,29 +719,99 @@ def test_real_claude_pytest_cases_publish_blocked_body_without_outer_recovery(
     workspace.work = run_native.ROOT
     child = processes.spawn([sys.executable, "-I", str(driver)], stdin=subprocess.PIPE)
     try:
-        for index, case in enumerate(cases.values()):
+        for case in cases.values():
             while True:
                 line = child.stdout.readline()
                 assert line, child.stderr.read().decode("utf-8", "replace")
                 if b"CLAUDE_CASE:" in line:
                     assert line.split(b"CLAUDE_CASE:", 1)[1].strip().decode() == case
                     break
-            assert json.loads(report.read_text()) == dict(
+            value = json.loads(report.read_text())
+            assert {k: value[k] for k in ("result", "case", "phase")} == dict(
                 result="incomplete", case=case, phase="call"
             )
-            if index < 2:
-                child.stdin.write(b"continue\n")
-                child.stdin.flush()
+            if case == "claude-channels":
+                facts = value["controller"]["observation"]
+                assert type(facts.pop("wait_call_line")) is int
+                assert facts == dict(
+                    cli_check_available="true",
+                    cli_check_status="unknown",
+                    selection_observed=True,
+                    cli_actual_exit=0,
+                )
+            else:
+                assert set(value) == {"result", "case", "phase"}
+            if case == stop_case:
+                before_cancel = report.read_bytes()
+                break
+            child.stdin.write(b"continue\n")
+            child.stdin.flush()
         child.terminate()
         child.communicate()
-        assert child.returncode != 0
-        assert json.loads(report.read_text()) == dict(
-            result="incomplete", case="claude-imported", phase="call"
-        )
+        assert child.returncode != 0 and report.read_bytes() == before_cancel
+        assert "SECRET" not in report.read_text()
     finally:
         if child.poll() is None:
             child.kill()
             child.communicate()
+
+
+def test_channels_wait_projection_lifetime_and_private_data_refusal(tmp_path):
+    from tests.native.claude.failure_projection import closed_channel_wait
+
+    path = tmp_path / "public.json"
+    raw = {
+        "result": "failed",
+        "error_type": "RuntimeError",
+        "error_line": 99,
+        "error": "SECRET /private/history",
+        "counts": {"private": "SECRET"},
+        "failure_observation": {
+            "wait_call_line": 123,
+            "cli_check_available": "true",
+            "cli_check_status": "unknown",
+            "cli_actual_exit": 0,
+            "selection_observed": True,
+            "controller_dev_step_done": True,
+            "onboard_mcp_visible": False,
+            "PRIVATE": "SECRET",
+            "frame": "SECRET",
+            "selection_error_at_call": 500,
+            "channel_failure_type": True,
+        },
+    }
+    expected = {
+        "result": "failed",
+        "error_type": "RuntimeError",
+        "error_line": 99,
+        "observation": {
+            "wait_call_line": 123,
+            "cli_check_available": "true",
+            "cli_check_status": "unknown",
+            "cli_actual_exit": 0,
+            "selection_observed": True,
+            "controller_dev_step_done": True,
+            "onboard_mcp_visible": False,
+        },
+    }
+    assert closed_channel_wait(raw) == expected
+    assert closed_channel_wait(expected) == expected
+    for malformed in (None, [], {"result": [], "error_type": [], "failure_observation": []}):
+        assert closed_channel_wait(malformed) == {}
+    run_native.write_incomplete_report(path, "claude-channels", "call", controller=raw)
+    assert json.loads(path.read_text())["controller"] == expected
+    run_native.write_incomplete_report(path, "claude-channels", "teardown")
+    assert json.loads(path.read_text())["controller"] == expected
+    run_native.write_incomplete_report(path, "claude-channels", "setup")
+    assert "controller" not in json.loads(path.read_text())
+    run_native.write_incomplete_report(path, "claude-channels", "call", controller=raw)
+    run_native.write_incomplete_report(path, "claude-imported", "call")
+    run_native.write_incomplete_report(path, "claude-channels", "teardown")
+    assert "controller" not in json.loads(path.read_text())
+    run_native.write_incomplete_report(path, "claude-channels", "call", controller=raw)
+    run_native.write_incomplete_report(path, "claude-channels", "call")
+    assert "controller" not in json.loads(path.read_text())
+    assert "SECRET" not in path.read_text()
 
 
 @pytest.mark.parametrize("platform", ["linux", "darwin"])
@@ -832,7 +918,21 @@ def test_outer_failure_keeps_current_pytest_progress(
                         result="incomplete",
                         case=case,
                         phase=phase,
-                        controller={"counts": {"commands": 2}, "PRIVATE": "SECRET"},
+                        controller=(
+                            {
+                                "failure_observation": {
+                                    "wait_call_line": 321,
+                                    "cli_check_available": "true",
+                                    "cli_check_status": "unknown",
+                                    "PRIVATE": "SECRET",
+                                },
+                                "result": "failed",
+                                "error_type": "RuntimeError",
+                                "error_line": 543,
+                            }
+                            if case == "claude-channels"
+                            else {"counts": {"commands": 2}, "PRIVATE": "SECRET"}
+                        ),
                         private="SECRET",
                         **metadata,
                     )
@@ -870,6 +970,15 @@ def test_outer_failure_keeps_current_pytest_progress(
         )
         if case in {"codex-managed", "codex-ordinary"}:
             assert progress["controller"] == {"counts": {"commands": 2}}
+        elif case == "claude-channels":
+            assert progress["controller"] == dict(
+                result="failed",
+                error_type="RuntimeError",
+                error_line=543,
+                observation=dict(
+                    wait_call_line=321, cli_check_available="true", cli_check_status="unknown"
+                ),
+            )
         else:
             assert set(progress) == {"result", "case", "phase"}
     assert "SECRET" not in path.read_text()

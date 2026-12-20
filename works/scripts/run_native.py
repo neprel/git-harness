@@ -348,6 +348,22 @@ def write_incomplete_report(
                     controller = prior.get("controller")
         if details := closed_controller_details(controller):
             value["controller"] = details
+    if case == "claude-channels":
+        from tests.native.claude.failure_projection import closed_channel_wait
+
+        if controller is None and phase == "teardown":
+            with suppress(OSError, ValueError, TypeError):
+                prior = json.loads(Path(path).read_text())
+                if (
+                    type(prior) is dict
+                    and prior.get("result") == "incomplete"
+                    and prior.get("case") == case
+                    and type(prior.get("phase")) is str
+                    and prior["phase"] in progress_phases(case)
+                ):
+                    controller = prior.get("controller")
+        if details := closed_channel_wait(controller):
+            value["controller"] = details
     if type(counts) is dict:
         limits = {
             "phase_index": 5,
@@ -924,6 +940,11 @@ def main(argv=None):
                             from tests.support.codex_progress import closed_controller_details
 
                             if details := closed_controller_details(prior.get("controller")):
+                                failure["inner_progress"]["controller"] = details
+                        elif prior["case"] == "claude-channels":
+                            from tests.native.claude.failure_projection import closed_channel_wait
+
+                            if details := closed_channel_wait(prior.get("controller")):
                                 failure["inner_progress"]["controller"] = details
                     if (
                         type(prior) is dict

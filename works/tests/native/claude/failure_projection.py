@@ -344,6 +344,74 @@ def closed_owned_startup_warning(line):
     return line
 
 
+def closed_channel_wait(state):
+    """Existing controller observations only; never a live-stack or success claim."""
+    if type(state) is not dict:
+        return {}
+    facts = state.get("failure_observation", state.get("observation", {}))
+    value = {}
+    if type(facts) is dict:
+        text = closed_text_facts(facts)
+        observation = {
+            key: text[key]
+            for key in (
+                "cli_check_available",
+                "cli_check_status",
+                "cli_status",
+                "cli_transport",
+                "cli_reason",
+                "cli_error_code",
+                "channel_capture_status",
+            )
+            if key in text
+        }
+        for key, maximum in (
+            ("wait_call_line", 1_000_000),
+            ("selection_error_at_call", 4),
+            ("selection_reject_predicate", 7),
+            ("selection_error_group", 4),
+            ("channel_failure_phase", 6),
+            ("channel_failure_site", 10),
+            ("channel_failure_type", 8),
+        ):
+            if type(number := facts.get(key)) is int and 1 <= number <= maximum:
+                observation[key] = number
+        for key in ("cli_expected_exit", "cli_actual_exit"):
+            if type(number := facts.get(key)) is int and -255 <= number <= 255:
+                observation[key] = number
+        for key in (
+            "selection_observed",
+            "selection_missing_file_cause",
+            *(
+                "controller_" + name + "_step_done"
+                for name in ("theme", "key", "security", "trust", "mcp", "dev")
+            ),
+            *(
+                "onboard_" + name + "_visible"
+                for name in ("theme", "key", "security", "trust", "mcp", "dev_warning", "shortcuts")
+            ),
+        ):
+            if type(flag := facts.get(key)) is bool:
+                observation[key] = flag
+        if observation:
+            value["observation"] = observation
+    if type(state.get("result")) is str and state["result"] in {"failed", "observation-complete"}:
+        value["result"] = state["result"]
+    if type(state.get("error_type")) is str and state["error_type"] in {
+        "AssertionError",
+        "RuntimeError",
+        "TimeoutError",
+        "OSError",
+        "ValueError",
+        "KeyError",
+        "TypeError",
+    }:
+        value["error_type"] = state["error_type"]
+    if type(number := state.get("error_line")) is int and 1 <= number <= 1_000_000:
+        value["error_line"] = number
+    return value
+
+
 def closed_text_facts(observation):
     """Same privacy contract for the artifact and duplicate stdout projection."""
     values = {}

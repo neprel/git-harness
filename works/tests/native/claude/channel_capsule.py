@@ -257,6 +257,16 @@ def exercise(
                         ),
                         str(output),
                         str(client),
+                        *(
+                            ["--progress-report", str(progress)]
+                            if not comparison_plain
+                            and (
+                                progress := request.config.getoption(
+                                    "--native-progress-report", default=None
+                                )
+                            )
+                            else []
+                        ),
                     ],
                     environment=environment,
                     cwd=workspace.work,
