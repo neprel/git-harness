@@ -18,13 +18,15 @@ Install [uv](https://docs.astral.sh/uv/) and a supported native client. From you
 
 ```sh
 uv tool install git-harness
-git-harness config --harness codex
 git-harness run --harness codex
 ```
 
 You can pass a downloaded release wheel to `uv tool install` instead of the
 package name. Grant the client's normal project/hook trust when prompted;
-configuration does not bypass it. `git harness` works as an alternative command.
+`run` ensures the chosen integration without granting trust. Preview setup with
+`git-harness config --harness codex --dry-run`. For one-off CLI use,
+`uvx git-harness prime` works without a permanent tool installation.
+`git harness` works as an alternative command.
 Run `git-harness prime` for examples or `git-harness COMMAND --help` for options.
 The [CLI reference](https://github.com/neprel/git-harness/blob/main/works/docs/cli.md)
 explains parameters, defaults, results, errors and an agent operation sequence.
@@ -57,7 +59,7 @@ local. Review conversation content before sharing it through Git.
 
 | Harness | Required configured mode |
 |---|---|
-| Codex | Owned backend and embedded remote TUI |
+| Codex | Scoped backend/remote TUI for managed run; ordinary shared-daemon registration/live queue separately |
 | Claude Code | Explicit Channels opt-in; verified idle tmux fallback |
 | OpenCode | Native TUI plugin and captured service/API |
 | Pi | Native extension and captured package entry |
@@ -77,6 +79,34 @@ for test environments, actual evidence and release gates.
 Admission can be uncertain; do not retry blindly. History transfer has explicit
 losses: for example, displayed Antigravity trigger replies can be absent from
 persisted Native and portable history. The guides explain the exact boundaries.
+
+## Commands and local identity
+
+```sh
+git-harness check --json
+git-harness watcher --path 'src/**/*.py' --message 'Review changes' --background
+git-harness timer --every 5m --message 'Check unfinished tasks' --background
+git-harness stop                 # owned triggers; keeps the TUI/history
+git-harness sync --json          # explicit checkpoint
+```
+
+Default registration is `.harness/agent.json`; `GIT_HARNESS_DIR` and
+`GIT_HARNESS_FILE` change its names. `--target` accepts the launch directory or
+registration file; `--from` supplies the reply registration. Keep one registration
+per agent launch directory, including nested layouts such as `agents/developer/1`.
+The descriptor retains `agent_id`, the selected `harness` and per-harness
+`session_id`; availability comes from a fresh `check`, not the saved ID.
+Ignored runtime, watcher/timer records and native account files stay local.
+
+Normal managed run enables history and checkpoints after exit. Direct-native
+hooks register/stop original workers without bulk history export; use explicit
+`sync` or the next managed run. Direct ordinary Codex keeps its shared daemon and
+can retain loaded threads/writer state after TUI exit; that is not proof of an
+attached TUI or a safe post-exit checkpoint. See the context and delivery guides.
+
+Adapters implement the common Command/Harness interfaces; extend the explicit
+registry and functional tests, preserving native parsing inside the adapter.
+See the [developer interfaces](https://github.com/neprel/git-harness/blob/main/works/docs/interfaces.md).
 
 ## Go further
 

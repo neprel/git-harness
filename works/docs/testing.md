@@ -493,7 +493,7 @@ diagnostic selector or new verification matrix.
 
 Each job builds/installs the current wheel and provisions the exact combined
 manifest. Linux uses six sequential private offline containers with loopback DNS,
-private canonical Claude hosts, audited descendants, no mounts, finite resource
+private canonical Claude hosts, owned descendants, a reports-only bind, finite resource
 limits, inner exit checking and export/removal/absence checks. Mac uses six
 sequential existing confined runner calls, fresh per-case state, the existing
 cat-only renderer, and canonical Claude hosts mapped to127.0.0.1 only on the
@@ -525,8 +525,8 @@ records all thirteen effective successes, Linux ARM64/macOS Intel configured
 modes, actual client artifacts and both full Git cycles. The original attempt1
 preparation timeout remains a failure; its deeper network cause is unknown.
 Historical component/cycle records below retain their separate scopes.
-Final release gates must pass at their exact commit; TASK-016 remains responsible
-for that final release verification.
+Final release gates must pass at their exact commit; TASK-071 integrates that
+release verification. Historical attempts do not replace current required gates.
 
 ### Hosted macOS native verification
 

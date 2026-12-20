@@ -25,7 +25,7 @@ Only the explicitly repeatable options below accumulate values.
 |---|---|---|
 | `--help`, `-h` | All | Print command help, exit 0 |
 | `--verbose`, `-v` | All | Extra worker/check diagnostics; mutually exclusive with quiet |
-| `--quiet`, `-q` | All | Suppress supported routine output; diagnostics still appear |
+| `--quiet`, `-q` | All | Suppress supported routine output; actual errors remain |
 | `--target PATH` | All except config, prime | Registration directory/file, default `.`; GC exception below |
 | `--timeout DURATION` | All except config, prime | Bounded operation/transport budget, default `15s`; stop `5s`. Does not limit interactive/worker lifetime |
 
@@ -62,6 +62,16 @@ These are snapshotted at process startup; invalid/empty values cause
 `invalid_environment`/2. Explicit file targets bypass naming conventions.
 Native identity/profile environment is adapter input, not another set of public
 package settings. Running workers keep their startup environment.
+
+### Local operational state
+
+The descriptor/history are separate from ignored `.FILENAME.runtime/` state.
+`owners.json` keeps the current committed process/session and former source locators;
+`launch.json` is the current captured managed child handoff. These local records,
+worker leases and history checkpoints are not portable live ownership. Config,
+check and print/dry-run do not enroll/poll agents in the background. Do not edit,
+copy or delete runtime files to bypass an unknown owner or pending import.
+See [registration](registration.md) and [history](history.md).
 
 ## Results and safe decisions
 
@@ -142,8 +152,17 @@ environment return 2; correct them and rerun.
 
 ## init
 
-Register a verified current or explicitly identified native session, without
-launching it. Usually the configured native integration performs registration.
+Register a native session without launching it. Configured integrations supply
+verified process/session identity. Manual `--harness H --session ID` also supports
+a descriptor-only registration without inventing a PID or native authority:
+
+```sh
+git-harness init --harness codex --session THREAD_ID --no-tmux
+```
+
+An initial SID-only success does not imply availability or permission to replace
+a live/unknown previous owner. `check` can remain unknown; configure/start the
+verified native mode for delivery. Saved IDs cannot authorize callbacks or cleanup.
 
 | Option | Meaning/default |
 |---|---|
@@ -159,7 +178,7 @@ launching it. Usually the configured native integration performs registration.
 URL syntax is HTTP(S), with hostname and valid port, without credentials/fragment.
 Endpoint flags are init-only adapter inputs, not transport overrides or arbitrary
 attachment support. Explicit other-session identity never borrows caller environment
-endpoints. In particular, manual OpenCode SID/URL cannot reconstruct enrollment.
+endpoints. In particular, manual OpenCode SID/URL cannot reconstruct a live plugin receipt.
 Ordinary Pi caller-supplied endpoints are not verified attachments.
 
 ```sh
@@ -171,10 +190,10 @@ Creation requires an existing target directory or a new explicit `.json` file
 with an existing parent. Init atomically updates the descriptor/local proof,
 retains previous harness IDs/history, and prints `TARGET: AGENT_ID` unless quiet.
 The same verified runtime keeps its label; a new runtime gets a new label only
-after replacement guards pass. Integration enrollment can instead emit JSON with
-`committed`, `invocation_id`, `enrollment`, `descriptor` even with quiet.
+after replacement guards pass. Manual descriptor-only init writes no fabricated
+process owner or callback receipt.
 Registration success does not establish later reachability.
-Missing/ambiguous discovery or manual unverified attachment returns unsupported
+Missing/ambiguous automatic discovery or unsupported attachment returns unsupported
 or uncertain; configure the verified native startup mode. Live previous owners
 or changed proof conflict; finish the old runtime and inspect check, rather than
 deleting proof files or forcing replacement. Bad target/descriptor returns 2.
@@ -265,7 +284,11 @@ empty common storage permits the same exception; canonical conversation or a
 previously verified native source does not. Synchronization prepares the context
 before launch or switching. Actual launch uses
 argument arrays and preserves user configuration/trust.
-Owned integrations attempt enabled-history final sync and original-worker cleanup.
+Core attempts enabled-history final sync and original-worker cleanup after managed
+exit, retaining the original owner. Direct-native End hooks stop original workers
+without bulk export; explicit sync or the next managed run checkpoints retained
+Native history. Ordinary shared-daemon Codex can retain a loaded thread/writer
+after TUI exit; do not infer offline/checkpoint safety from the visible exit.
 
 Interactive runs append Git Harness Python warnings and diagnostics to
 `<registration-parent>/.<registration-filename>.runtime/diagnostics.log`.
@@ -472,7 +495,7 @@ The default `5s` is a shared graceful GC budget. See [cleanup](workers.md).
 ## Integration-owned options
 
 Init/sync/stop also accept hidden `--hook H` for managed native lifecycle JSON
-on stdin; init accepts hidden `--enrollment-json` for integration replies. They
+on stdin. They
 require verified native provenance/ownership and are **not manual registration or
 cleanup shortcuts**. Let installed integrations supply them. Private worker or
 native bootstrap flags are implementation details, not an agent operation API.
@@ -489,6 +512,8 @@ native bootstrap flags are implementation details, not an agent operation API.
    do not automatically retry. Reply to the received absolute from path.
 4. Start named background watcher/timer only when needed; save the returned ID.
    Inspect check/logs; stop that ID/name when finished.
-5. Before transferring context, review history privacy/losses, explicitly sync,
-   exit the source TUI, inspect the destination preview, then run the selected
-   harness. Preserve recovery evidence on any conflict or uncertain outcome.
+5. Before transferring context, review privacy/losses and exit the source TUI
+   normally. Managed exit checkpoints automatically; after a direct-native exit
+   use explicit sync or the next managed run, subject to native writer checks.
+   Inspect the destination preview, then run the selected harness. Preserve
+   recovery evidence on any conflict or uncertain outcome.

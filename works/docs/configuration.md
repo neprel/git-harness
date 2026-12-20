@@ -48,8 +48,8 @@ feature and grant normal native trust yourself. Where Codex asks to review new o
 changed hooks, use its normal Review hooks dialog or `/hooks` for the exact
 definitions. Config does not grant that trust. In an owned run, managed hooks
 acknowledge the verified foreground context without registering or cleaning up;
-Core retains its original startup/finalization receipt. Direct hook registration is verified
-for the explicit embedded TUI; a manual shell's CODEX_THREAD_ID alone
+Core retains its original startup/finalization receipt. Direct ordinary shared-daemon registration and live queue delivery are verified
+separately from scoped managed run/resume/finalization. A manual shell's CODEX_THREAD_ID alone
 is insufficient discovery. Same-location package upgrades keep configured callback
 commands valid. If the executable moves, rerun config for its new location;
 do not edit live registration
@@ -61,8 +61,9 @@ contracts. Each run starts an owned native backend and remote
 TUI, then attempts
 final history checkpoint and original-session trigger cleanup on exit. It preserves
 the selected native home, settings and trust. It accepts only the directly provisioned
-native executable on PATH; npm launchers, other builds/platforms and direct managed
-native-session association are unsupported. It does not stop a global daemon or
+native executable on PATH; unverified wrappers and direct managed
+shared-daemon association are unsupported. This is a native interface/identity
+requirement, not a release-number or CPU allowlist. It does not stop a global daemon or
 start a backend during check/message. Native queue receipts mean admission, not
 model processing. No terminal fallback is enabled from visible composer text.
 
@@ -79,7 +80,7 @@ Startup resolves the target through the installed Python helper using the native
 process's `GIT_HARNESS_DIR`/`GIT_HARNESS_FILE` snapshot. No registration names are
 baked into the installed plugin. For a Core `run`, the helper instead consumes
 the exact canonical file selected by Core, separately from the native cwd; this
-private startup selection grants no ownership authority. The helper pins the installed package bytes.
+private startup selection grants no ownership authority. The helper invokes the installed package directly.
 Default and overridden names, a regular project and two nested role directories
 were tested with one root plugin and no nested copies. Configure the shared
 project root; outside that project's discovery, run `git-harness config --harness opencode`
@@ -92,7 +93,7 @@ The client must provide the required TUI plugin/API contract and retain its norm
 plugin trust requirements.
 
 Public checks verify the captured native view and independent backend activity.
-Shell `init` cannot reconstruct the plugin's owned enrollment channel from a
+Shell `init` cannot reconstruct the plugin's live local receipt from a
 manual session ID. Native queued send is also verified on Linux ARM64, including
 idle/busy admission and uncertainty when the view retires after the actual receipt.
 Installed Linux first-start `run` is verified for two explicit files with one cwd,

@@ -14,7 +14,9 @@ claims, existing project ownership and the intended `works/pyproject.toml` versi
 Do not reuse a published version. Preserve the existing publisher and
 release settings; account changes require owner authorization.
 
-Run CI and the manual build-only `release.yml` workflow. Manual dispatch cannot publish, even with tag-like refs, and does not require
+Run CI and the manual build-only `release.yml` workflow. Under the standing owner
+stability instruction, obtain three successful normal CI executions of the same
+final source before publication (no ignored failure or unchanged blind retry). Manual dispatch cannot publish, even with tag-like refs, and does not require
 a PyPI publisher or `pypi` environment setup. PRs use CI; Release has only manual
 and version-tag triggers. Before building it verifies the latest trusted default-branch
 CI run (push or manual) for the exact release commit, including its current attempt

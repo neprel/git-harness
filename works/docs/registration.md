@@ -1,16 +1,14 @@
 # Registration and check
 
-`init` registers a verified native session without launching it. Explicit
-`--harness codex --session ID` selects an identity; it does not supply ownership
-proof. Supply endpoints explicitly for another session; caller environment
-endpoints are never used to enrich that identity. Native
-adapters require their verified configured startup modes; a manual shell SID
-does not supply missing native provenance. OpenCode's configured TUI plugin
-registers its owned context and supports probe; shell discovery without that
-owned channel remains unsupported. See the [CLI reference](cli.md#init) for all
-init options and the [configured modes](../README.md#five-harnesses-explicit-boundaries)
-for the required configured modes and their actual verification scope. Registration is an observation, not
-a continuing claim that the session is live.
+`init` registers a session without launching it. Configured integrations supply
+verified native process/session identity. Manual `--harness H --session ID`
+supports descriptor-only registration without inventing a native PID; it does not
+supply live ownership, delivery or callback authority. A fresh SID-only init can
+succeed while `check` reports unknown. Live/unknown previous-owner replacement
+checks still apply. Caller environment endpoints never enrich an explicit other
+session. Adapters require their verified configured startup modes for native
+operations; OpenCode's TUI plugin supplies the live local receipt.
+See the [CLI reference](cli.md#init) and [configured modes](../README.md#five-harnesses-explicit-boundaries).
 
 Target lookup resolves relative to the command launch directory, in order:
 the explicit file, `TARGET/agent.json`, `TARGET/.harness/agent.json`. An invalid
@@ -30,8 +28,7 @@ an explicit configured filename or `.json` path stays unchanged. Completion
 creates nothing. Commands that need a registration reject a missing file.
 The launch rules above apply to new discovery or launch. Existing runtimes keep
 their exact descriptor-bound captured launch context across directory, file and
-symlink references. Missing ownership proof stays unknown; retained enrollment
-identities do not repair it.
+symlink references. Missing ownership proof stays unknown; a retained SID does not repair it.
 
 `agent.json` contains the current harness, its native ID, all previously used
 native IDs and an animal name with a four-character alphanumeric suffix from
@@ -56,9 +53,11 @@ inactivity proof. Active, unknown, unsupported and failed probes refuse replacem
 ordinary unrelated cross-harness init retains its conservative rejection. See
 [history and launch](history.md) for the launch lease and recovery behavior.
 
-The local proof is stored beside the descriptor in `.FILENAME.runtime/`, with
-owner-only permissions on newly created runtime directories and files. It binds
-the descriptor digest to runtime identity and a versioned OS boot digest.
+The local state is stored beside the descriptor in `.FILENAME.runtime/`, with
+owner-only permissions on newly created runtime directories and files. Its `owners.json` current record binds
+the descriptor digest to runtime identity and a versioned OS boot digest; former
+source locators do not confer live authority. `launch.json` holds only the active
+managed foreground handoff. There is no enrollment registry or polling service.
 Linux uses `/proc/sys/kernel/random/boot_id`; macOS uses a bounded absolute
 `/usr/sbin/sysctl -n kern.bootsessionuuid` query. The digest is cached only in the
 current process. A PID match alone is insufficient. Valid foreign-boot proof is

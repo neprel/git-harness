@@ -7,7 +7,7 @@ Works with existing TUIs. No LLM calls by Git Harness.
 
 | Function | Example |
 |---|---|
-| Transfer context through common history | `git-harness sync` → `git-harness run --harness claude` |
+| Transfer context through common history | Exit source → `git-harness run --harness claude` |
 | Message a running agent; provide a reply target | `git-harness message --target agents/developer/1 --from agents/manager/1 "Run tests"` |
 | Watch files or logs | `git-harness watcher --target agents/reviewer/1 --path "src/**/*.py" --message "Review changes" --background` |
 | Send interval or cron reminders | `git-harness timer --target agents/developer/1 --every 5m --message "Check tasks" --background` |
@@ -21,19 +21,19 @@ Requires [uv](https://docs.astral.sh/uv/), Python 3.11+ and a supported native c
 
 ```sh
 uv tool install git-harness
-git-harness config --harness codex
 git-harness run --harness codex
 ```
 
-Version 1.0.0 is published on PyPI. Grant normal client
-trust. `sync` enables history; exit the source harness before switching.
-`config` installs integrations; `init` registers sessions; `prime` prints examples.
+`run` ensures the chosen integration and enables common history. Grant normal
+client trust; exit the source harness before switching. `config --dry-run` previews
+setup, `init` registers a session and `prime` prints examples. Direct-native
+launches checkpoint lazily on explicit `sync` or the next managed run.
 
 ## Supported harnesses
 
 | Harness | `message` | Registration / status | History / resume |
 |---|---|---|---|
-| Codex | `thread/queue/add` RPC | Owned `app-server` + `--remote` TUI; `thread/read` | Rollout JSONL; `resume ID` |
+| Codex | `thread/queue/add` RPC | Scoped `app-server` + remote TUI for `run`; ordinary shared-daemon hooks/queue separately | Rollout JSONL; `resume ID` |
 | Claude Code | MCP `notifications/claude/channel` (opt-in) | Hooks, owned metadata; MCP when enabled | Session JSONL; `--resume ID` |
 | OpenCode | HTTP `POST /api/session/ID/prompt`, `delivery: queue` | Plugin + session/activity API | Session export/import; `--session ID` |
 | Pi | Extension: `pi.sendUserMessage(text, {deliverAs: "followUp"})` | Extension events + local socket | Session JSONL/branches; `--session FILE` |
@@ -65,25 +65,13 @@ Native integration maintains it:
 }
 ```
 
-- `agent_id`: runtime label; changes on a new runtime or harness.
+- `agent_id`: registration label; verified runtime changes produce a new label.
 - `harness`: current/last-used harness; nested objects retain native session IDs.
 - Optional fields: transport endpoints and tmux pane. Availability comes from `check`.
 
 `--target` / `--from` accept a directory or registration file. `--target` defaults
 to `.`; watcher `--path` resolves from the command’s working directory. History
 is stored separately in adjacent `history/` when enabled.
-
-## Flow
-
-```mermaid
-flowchart TD
-    sender["CLI callers / watchers / timers"] --> target["Target → registration JSON"]
-    target --> adapter["Harness adapter"]
-    adapter -->|Native transport| tui["Existing TUI"]
-    adapter -->|Definite non-delivery + safe input| tmux["tmux: paste + Enter"]
-    tmux --> tui
-    adapter <-->|sync / run| history["Common history"]
-```
 
 ## Agent development
 
@@ -101,4 +89,4 @@ Product source: [`works/`](works/).
 [CLI reference](works/docs/cli.md) · [Setup](works/docs/configuration.md) · [Delivery](works/docs/delivery.md) ·
 [Watchers](works/docs/watchers.md) · [Timers](works/docs/timers.md) · [Publishing](works/PUBLISHING.md)
 
-MIT licensed.
+MIT licensed; see [third-party notices](works/THIRD_PARTY_NOTICES.md).
