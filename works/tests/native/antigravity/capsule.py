@@ -6,6 +6,7 @@ import platform
 import shutil
 import sys
 import tempfile
+from contextlib import suppress
 from pathlib import Path
 
 import git_harness
@@ -80,6 +81,30 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
     with tempfile.TemporaryDirectory(prefix="gh-agy-native-", dir="/tmp") as temporary:
         progress = request.config.getoption("--native-progress-report", default=None)
         root = Path(temporary) / "native"
+        capture_facts = {}
+
+        def checkpoint(stage, pid=None, code=None):
+            if not checkpoint_only:
+                return
+            from scripts.run_native import write_incomplete_report
+
+            with suppress(OSError, ValueError, TypeError):
+                path = root / "evidence/controller.json"
+                if path.stat().st_size <= 2 * 1024**2:
+                    state = json.loads(path.read_text())
+                    if type(state) is dict and state.get("result") in ("passed", "failed"):
+                        capture_facts["result"] = state["result"]
+            if pid is not None:
+                capture_facts["root_pid"] = pid
+            if code is not None:
+                capture_facts["root_exit"] = code
+            write_incomplete_report(
+                progress,
+                "antigravity-checkpoint",
+                "capture-" + stage if stage != "evidence-copied" else stage,
+                controller=capture_facts,
+            )
+
         result = run_audited_client(
             [
                 sys.executable,
@@ -94,9 +119,12 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
             ],
             environment={"HOME": temporary, "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin"},
             cwd=Path(temporary),
+            **({"progress": checkpoint} if checkpoint_only else {}),
         )
+        checkpoint("return")
         if (root / "evidence").exists():
             shutil.copytree(root / "evidence", out / "observations")
+        checkpoint("evidence-copied")
         report["controller_exit"] = result.returncode
         report["os_confinement_passed"] = True  # Actual child denials recorded above.
         report["current_runtime_unchanged"] = current_runtime() == report["current_runtime"]

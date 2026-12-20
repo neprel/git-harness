@@ -1260,7 +1260,12 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                 "rejected": provider.rejected,
             }
     (root / "evidence/controller.json").write_text(json.dumps(report, indent=2))
-    write_incomplete_report(progress_report, "antigravity-checkpoint", "controller-return")
+    write_incomplete_report(
+        progress_report,
+        "antigravity-checkpoint",
+        "controller-return",
+        controller={"result": report["result"], "root_pid": os.getpid()},
+    )
     return 0 if report["result"] == "passed" else 1
 
 

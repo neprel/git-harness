@@ -247,7 +247,7 @@ def test_family_cleanup_projection_typed_unknowns_and_signed_bounds(tmp_path, va
     [
         ("opencode-family", "cleanup"),
         ("opencode", "pytest"),
-        ("antigravity-checkpoint", "controller-return"),
+        ("antigravity-checkpoint", "configure-primary"),
     ],
 )
 def test_cleanup_facts_are_confined_to_existing_family_final_marker(tmp_path, case, phase):
@@ -809,3 +809,40 @@ def test_incomplete_codex_manifest_identity_is_closed(tmp_path, change):
         assert pin["lock_sha256"] == "b" * 64 and pin["architecture"] == "x86_64"
         assert ("platform" in pin) == (change != "private-platform")
     assert "PRIVATE" not in path.read_text()
+
+
+@pytest.mark.parametrize("result,code", [("passed", 0), ("failed", 1), ("failed", -15)])
+def test_antigravity_capture_keeps_reported_result_separate_from_observed_exit(
+    tmp_path, result, code
+):
+    path = tmp_path / "public.json"
+    run_native.write_incomplete_report(
+        path,
+        "antigravity-checkpoint",
+        "capture-root-exited",
+        controller={"result": result, "root_pid": 123, "root_exit": code, "payload": "PRIVATE"},
+    )
+    value = json.loads(path.read_text())
+    assert value["result"] == "incomplete"
+    assert value["controller"] == {"result": result, "root_pid": 123, "root_exit": code}
+    assert "PRIVATE" not in path.read_text()
+
+
+@pytest.mark.parametrize(
+    "facts",
+    [
+        {"result": "PRIVATE", "root_pid": True, "root_exit": False},
+        {"result": [], "root_pid": -1, "root_exit": 10000},
+        {"result": {}, "root_pid": 2**31, "root_exit": "PRIVATE"},
+    ],
+)
+def test_antigravity_capture_rejects_invalid_or_private_result_facts(tmp_path, facts):
+    path = tmp_path / "public.json"
+    run_native.write_incomplete_report(
+        path, "antigravity-checkpoint", "controller-return", controller=facts
+    )
+    assert json.loads(path.read_text()) == {
+        "result": "incomplete",
+        "case": "antigravity-checkpoint",
+        "phase": "controller-return",
+    }

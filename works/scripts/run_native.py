@@ -189,6 +189,12 @@ def write_incomplete_report(
             "prepare-receiver",
             "receiving-checkpoint",
             "controller-return",
+            "capture-root-started",
+            "capture-root-exited",
+            "capture-cleanup-started",
+            "capture-cleanup-complete",
+            "capture-return",
+            "evidence-copied",
         },
         "opencode-family": {
             "configure",
@@ -276,6 +282,24 @@ def write_incomplete_report(
         ):
             return
         value.update(client=client, suite=suite)
+    if (
+        case == "antigravity-checkpoint"
+        and (
+            phase == "controller-return"
+            or phase.startswith("capture-")
+            or phase == "evidence-copied"
+        )
+        and type(controller) is dict
+    ):
+        facts = {}
+        if controller.get("result") in ("passed", "failed"):
+            facts["result"] = controller["result"]
+        if type(pid := controller.get("root_pid")) is int and 0 < pid < 2**31:
+            facts["root_pid"] = pid
+        if type(code := controller.get("root_exit")) is int and -255 <= code <= 255:
+            facts["root_exit"] = code
+        if facts:
+            value["controller"] = facts
     if case == "opencode-family" and phase == "controller-return" and controller is not None:
         facts = controller if type(controller) is dict else {}
         value["controller"] = {

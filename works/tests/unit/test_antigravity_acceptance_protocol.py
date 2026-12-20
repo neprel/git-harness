@@ -1393,3 +1393,71 @@ def test_native_capsule_requires_recorded_integrity_before_client_or_confinement
     request = SimpleNamespace(config=SimpleNamespace(getoption=lambda name: manifest))
     with pytest.raises(ValueError):
         capsule.exercise(request, tmp_path / "out", delivery_only=True)
+
+
+@pytest.mark.parametrize("checkpoint_only", [False, True])
+def test_capsule_capture_observations_are_scoped_to_checkpoint_and_keep_real_exit(
+    tmp_path, monkeypatch, checkpoint_only
+):
+    import subprocess
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import capsule
+
+    executable = tmp_path / "never-executed.data"
+    executable.touch()
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {"schema_version": 1, "clients": {"antigravity": {"executable": str(executable)}}}
+        )
+    )
+    public = tmp_path / "public.json"
+    monkeypatch.setattr(
+        capsule, "sys", SimpleNamespace(platform="darwin", executable="/unused-python")
+    )
+    monkeypatch.setattr(capsule, "platform", SimpleNamespace(machine=lambda: "x86_64"))
+    monkeypatch.setattr(capsule, "current_runtime", lambda: {})
+    monkeypatch.setattr(capsule, "verify_client", lambda record: None)
+    monkeypatch.setattr(capsule, "enable_loopback", lambda: None)
+    monkeypatch.setattr(capsule, "verify_isolation", lambda: {"loopback": "connected"})
+    observations = []
+
+    def controlled_capture(argv, **kwargs):
+        assert ("progress" in kwargs) == checkpoint_only
+        root = Path(argv[4])
+        evidence = root / "evidence"
+        evidence.mkdir(parents=True)
+        for stage, code in [
+            ("root-started", None),
+            ("root-exited", 7),
+            ("cleanup-started", 7),
+            ("cleanup-complete", 7),
+        ]:
+            if stage == "root-exited":
+                (evidence / "controller.json").write_text(
+                    json.dumps({"result": "failed", "payload": "PRIVATE"})
+                )
+            if checkpoint_only:
+                kwargs["progress"](stage, 321, code)
+                observations.append(json.loads(public.read_text()))
+        return subprocess.CompletedProcess(argv, 7, b"", b"")
+
+    monkeypatch.setattr(capsule, "run_audited_client", controlled_capture)
+    request = SimpleNamespace(
+        config=SimpleNamespace(
+            getoption=lambda name, default=None: (
+                public if name == "--native-progress-report" else manifest
+            )
+        )
+    )
+    report = capsule.exercise(request, tmp_path / "out", checkpoint_only=checkpoint_only)
+    assert report["result"] == "failed" and report["controller_exit"] == 7
+    if checkpoint_only:
+        final = json.loads(public.read_text())
+        assert final["result"] == "incomplete" and final["phase"] == "evidence-copied"
+        assert final["controller"] == {"result": "failed", "root_pid": 321, "root_exit": 7}
+        assert all("PRIVATE" not in json.dumps(row) for row in observations)
+    else:
+        assert not public.exists()

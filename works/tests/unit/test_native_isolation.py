@@ -659,11 +659,23 @@ def test_owned_runner_preserves_actual_arguments_output_and_nonzero_exit(
         "import sys;print(sys.argv[1]);print('failure',file=sys.stderr);sys.exit(7)",
         "literal -s value",
     ]
+    stages = []
     result = native_isolation.run_audited_client(
-        argv, environment=workspace.environment, cwd=workspace.work
+        argv,
+        environment=workspace.environment,
+        cwd=workspace.work,
+        progress=lambda stage, pid, code: stages.append((stage, pid, code)),
     )
     assert result.args == argv and result.returncode == 7
     assert result.stdout == b"literal -s value\n" and result.stderr == b"failure\n"
+    assert [stage for stage, _, _ in stages] == [
+        "root-started",
+        "root-exited",
+        "cleanup-started",
+        "cleanup-complete",
+    ]
+    assert len({pid for _, pid, _ in stages}) == 1
+    assert [code for _, _, code in stages] == [None, 7, 7, 7]
 
 
 @pytest.mark.parametrize(

@@ -5,6 +5,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+from contextlib import suppress
 from pathlib import Path
 
 
@@ -67,7 +68,7 @@ class Processes:
         return process
 
     def capture(
-        self, argv: list[str], *, timeout: float | None = None
+        self, argv: list[str], *, timeout: float | None = None, progress=None
     ) -> subprocess.CompletedProcess:
         """Bound root wait independently of descendant stdio; not a cleanup receipt."""
         failure = None
@@ -77,12 +78,23 @@ class Processes:
                 tempfile.TemporaryFile(dir=self.workspace.work) as errors,
             ):
                 process = self.spawn(argv, stdout=output, stderr=errors)
+
+                def checkpoint(stage):
+                    if progress is not None:
+                        # Optional observation cannot replace the owned result.
+                        with suppress(Exception):
+                            progress(stage, process.pid, process.returncode)
+
                 try:
+                    checkpoint("root-started")
                     process.wait(timeout=timeout)
+                    checkpoint("root-exited")
                 except BaseException as error:
                     failure = error
                 try:
+                    checkpoint("cleanup-started")
                     self.close()
+                    checkpoint("cleanup-complete")
                 except Exception as error:
                     if failure is None:
                         failure = error

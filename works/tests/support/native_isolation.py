@@ -359,6 +359,7 @@ def run_audited_client(
     trace: Path | None = None,
     strace: str | None = None,
     timeout=None,
+    progress=None,
 ) -> subprocess.CompletedProcess:
     """Verify inherited confinement, then own the complete client process lifetime.
 
@@ -392,7 +393,9 @@ def run_audited_client(
         workspace = Workspace(Path(temporary))
         workspace.work, workspace.environment = cwd, environment
         owned = Processes(workspace)
-        result = owned.capture(command, timeout=timeout)
+        result = owned.capture(
+            command, timeout=timeout, **({"progress": progress} if progress else {})
+        )
         if strace is not None and not trace.is_file():
             raise IsolationUnavailable("native lifecycle trace was not produced")
     return subprocess.CompletedProcess(argv, result.returncode, result.stdout, result.stderr)

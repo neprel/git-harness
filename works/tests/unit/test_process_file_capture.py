@@ -310,3 +310,77 @@ raise SystemExit(result)
                     process.wait()
             except psutil.NoSuchProcess:
                 pass
+
+
+def test_main_return_marker_is_not_root_exit_and_capture_reports_actual_cleanup(workspace):
+    """Real Python shutdown can follow a controller marker; no native client."""
+    import socket
+    from concurrent.futures import ThreadPoolExecutor
+
+    from scripts.run_native import write_incomplete_report
+
+    marker = workspace.work / "controller.json"
+    public = workspace.work / "progress.json"
+    owned = module.Processes(workspace)
+    observed = []
+
+    def progress(stage, pid, code):
+        facts = {"root_pid": pid, "root_exit": code}
+        if marker.exists():
+            facts.update(json.loads(marker.read_text()))
+        write_incomplete_report(
+            public, "antigravity-checkpoint", "capture-" + stage, controller=facts
+        )
+        observed.append((stage, code))
+
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(1)
+        program = (
+            "import json,socket,sys,threading;from pathlib import Path;"
+            "s=socket.create_connection(('127.0.0.1',int(sys.argv[1])));"
+            "Path(sys.argv[2]).write_text(json.dumps({'result':'failed'}));"
+            "t=threading.Thread(target=lambda:(s.sendall(b'ready'),s.recv(1)));"
+            "t.start();raise SystemExit(7)"
+        )
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            future = executor.submit(
+                owned.capture,
+                [sys.executable, "-I", "-c", program, str(listener.getsockname()[1]), str(marker)],
+                progress=progress,
+            )
+            connection, _ = listener.accept()
+            with connection:
+                try:
+                    assert connection.recv(5) == b"ready"
+                    assert json.loads(marker.read_text()) == {"result": "failed"}
+                    assert owned.children[0].poll() is None and not future.done()
+                finally:
+                    connection.sendall(b"x")
+            result = future.result()
+    assert result.returncode == 7
+    assert observed == [
+        ("root-started", None),
+        ("root-exited", 7),
+        ("cleanup-started", 7),
+        ("cleanup-complete", 7),
+    ]
+    report = json.loads(public.read_text())
+    assert report["result"] == "incomplete" and report["phase"] == "capture-cleanup-complete"
+    assert report["controller"] == {
+        "result": "failed",
+        "root_pid": owned.children[0].pid,
+        "root_exit": 7,
+    }
+
+
+def test_optional_capture_observation_error_preserves_real_result(workspace):
+    owned = module.Processes(workspace)
+
+    def unavailable(*_):
+        raise OSError("unavailable optional report")
+
+    result = owned.capture(
+        [sys.executable, "-I", "-c", "raise SystemExit(9)"], progress=unavailable
+    )
+    assert result.returncode == 9 and owned.children[0].poll() == 9
