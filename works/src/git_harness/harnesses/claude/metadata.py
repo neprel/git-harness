@@ -95,9 +95,17 @@ def failure_details(error):
         name = "unknown"
     number = getattr(cause, "errno", None)
     number = number if type(number) is int and -4096 <= number <= 4096 else "unknown"
+    entry = "unknown"
+    for exception in (error, cause):
+        for note in getattr(exception, "__notes__", ()):
+            if type(note) is str and note in {
+                "metadata_entry=owner-publication",
+                "metadata_entry=owner-recheck",
+            }:
+                entry = note.removeprefix("metadata_entry=")
     return (
         f" (metadata_site={site[0]}:{site[1]}, metadata_fields={','.join(fields) or 'unknown'}, "
-        f"metadata_cause={name}, metadata_errno={number})"
+        f"metadata_cause={name}, metadata_errno={number}, metadata_entry={entry})"
     )
 
 
@@ -199,8 +207,13 @@ def _read(directory, name):
     return _read_snapshot(directory, name)[0]
 
 
-def _read_snapshot(directory, name):
-    descriptor = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+def _read_snapshot(directory, name, *, role=None):
+    try:
+        descriptor = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+    except OSError as error:
+        if type(role) is str and role in {"owner-publication", "owner-recheck"}:
+            error.add_note("metadata_entry=" + role)
+        raise
     try:
         before = os.fstat(descriptor)
         if (
@@ -282,7 +295,7 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
             sessions_fd = _directory("sessions", parent=home_fd)
             try:
                 name = f"{pid}.json"
-                raw, stamp = _read_snapshot(sessions_fd, name)
+                raw, stamp = _read_snapshot(sessions_fd, name, role="owner-publication")
                 record = _json(raw)
                 process = _process(pid, deadline)
                 if not isinstance(record, dict):
@@ -304,7 +317,7 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
                     error = _unknown()
                     error.add_note("metadata_fields=" + ",".join(failed))
                     raise error
-                current_raw, current_stamp = _read_snapshot(sessions_fd, name)
+                current_raw, current_stamp = _read_snapshot(sessions_fd, name, role="owner-recheck")
                 if current_raw != raw or current_stamp != stamp:
                     raise _unknown()
                 if _process(pid, deadline) != process:

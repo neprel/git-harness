@@ -444,3 +444,26 @@ def test_final_budget_refusal_preserves_prior_meaningful_failure_without_extendi
         assert "metadata_site=_entry:" in warning and "metadata_site=_budget:" not in warning
     else:
         assert len(attempts) == 1 and "metadata_site=_budget:" in warning
+
+
+@pytest.mark.parametrize("stage", ["metadata", "registration"])
+def test_actual_metadata_refusal_records_owning_helper_call_stage(
+    owned, monkeypatch, capsys, stage
+):
+    from pathlib import Path
+
+    def refused(*args, **kwargs):
+        supervisor.metadata._entry(
+            SimpleNamespace(cmdline=lambda: []), Path("/unused"), owned.target.launch_directory
+        )
+
+    monkeypatch.setattr(
+        supervisor.metadata if stage == "metadata" else supervisor,
+        "observe" if stage == "metadata" else "register",
+        refused,
+    )
+    assert run(owned) == 1 and owned.child.returncode == 0
+    assert [call[0] for call in owned.calls] == ["spawn"]
+    warning = capsys.readouterr().err
+    assert "metadata_site=_entry:" in warning and f"init_stage={stage}" in warning
+    assert str(owned.target.path) not in warning

@@ -151,6 +151,7 @@ def supervise(
             try:
                 if receipt is None and not failed and time.monotonic() < budget.deadline:
                     try:
+                        metadata_stage = "metadata"
                         observed = metadata.observe(
                             home, identity.pid, sid, cwd, budget.remaining()
                         )
@@ -185,6 +186,7 @@ def supervise(
                             native, environment, budget.remaining()
                         )
                         native = replace(native, endpoints=endpoints)
+                        metadata_stage = "registration"
                         committed = register(
                             target,
                             native,
@@ -208,7 +210,8 @@ def supervise(
                     except metadata.MetadataUnknown as error:
                         details = metadata.failure_details(error)
                         if not failure or not details.startswith(" (metadata_site=_budget:"):
-                            failure = f": {error}{details}"
+                            stage = f" (init_stage={metadata_stage})" if details else ""
+                            failure = f": {error}{details}{stage}"
                     except (OSError, ValueError, GitHarnessError, OwnedUnknown) as error:
                         if isinstance(error, GitHarnessError):
                             failure = f": {error.code}: {error}"

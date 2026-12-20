@@ -281,3 +281,27 @@ def test_malformed_native_json_keeps_closed_decode_error_without_document(publis
     details = metadata.failure_details(caught.value)
     assert "metadata_cause=JSONDecodeError" in details
     assert "PRIVATE" not in details and str(published[2]) not in details
+
+
+@pytest.mark.parametrize("role", ["owner-publication", "owner-recheck"])
+def test_missing_owner_entry_identifies_initial_or_stability_read_without_filename(
+    published, monkeypatch, role
+):
+    _, cwd, path, _ = published
+    if role == "owner-publication":
+        path.unlink()
+    else:
+
+        def process(pid, deadline):
+            path.unlink()
+            return 123.45, "linux::pid:[42]", EXECUTABLE, cwd
+
+        monkeypatch.setattr(metadata, "_process", process)
+    with pytest.raises(metadata.MetadataUnknown) as caught:
+        observe(published)
+    caught.value.__cause__.add_note("metadata_entry=/PRIVATE")
+    details = metadata.failure_details(caught.value)
+    assert "metadata_site=_read_snapshot:" in details
+    assert "metadata_cause=FileNotFoundError" in details
+    assert f"metadata_entry={role}" in details
+    assert str(path) not in details and "PRIVATE" not in details
