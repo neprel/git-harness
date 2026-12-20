@@ -342,7 +342,7 @@ def test_registered_unknown_then_busy_then_idle(tmp_path, monkeypatch):
         (False, "offline", 0),
         (True, "idle", 5),
         (None, "unknown", 3),
-        (True, "unknown", 0),
+        (True, "unsupported-state", 0),
         (1, "idle", 0),
         (True, "idle", 1),
     ],
@@ -352,7 +352,9 @@ def test_invalid_check_combinations_fail_immediately(
     tmp_path, monkeypatch, available, status, code, expected_status
 ):
     case, native, result = fixture(tmp_path, monkeypatch)
-    case.core = Mock(return_value=result(available, status, code))
+    case.core = Mock(
+        side_effect=[result(available, status, code), AssertionError("unexpected second check")]
+    )
     with pytest.raises((AssertionError, ValueError)):
         case.wait_ready(native, expected_status=expected_status)
     assert case.core.call_count == 1
@@ -494,6 +496,7 @@ def test_existing_wait_requires_exact_available_target_before_next_action(
         side_effect=[
             result(None, "unknown", 5),
             result(False, "offline", 3),
+            result(True, "unknown", 0),
             result(True, other),
             result(True, "waiting"),
             result(True, expected_status),
@@ -502,10 +505,10 @@ def test_existing_wait_requires_exact_available_target_before_next_action(
     actions = []
     case.wait_ready(native, expected_status=expected_status)
     actions.append("next original action")
-    assert actions == ["next original action"] and case.core.call_count == 5
+    assert actions == ["next original action"] and case.core.call_count == 6
     assert all(
         call.args == ("check", "--json") and call.kwargs == {"expected": None}
         for call in case.core.call_args_list
     )
-    assert case.view.pump.call_count == 5
-    assert case.selected.call_count == 10
+    assert case.view.pump.call_count == 6
+    assert case.selected.call_count == 12
