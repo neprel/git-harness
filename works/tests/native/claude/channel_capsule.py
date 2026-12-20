@@ -156,6 +156,8 @@ def exercise(
         settings.write_text(
             json.dumps(
                 {
+                    "enabledMcpjsonServers": ["git-harness"],
+                    "disabledMcpjsonServers": ["unrelated-server"],
                     "env": {"TASK027_USER_SETTING": "preserve"},
                     "hooks": {
                         "SessionEnd": [
@@ -174,9 +176,17 @@ def exercise(
         )
         HARNESSES["claude"].configure(configuration)
         configured = json.loads(settings.read_text())
+        assert configured["enabledMcpjsonServers"] == ["git-harness"]
+        assert configured["disabledMcpjsonServers"] == ["unrelated-server"]
+        assert "enableAllProjectMcpServers" not in configured
         assert configured["env"]["TASK027_USER_SETTING"] == "preserve"
         assert configured["hooks"]["SessionEnd"][0]["hooks"][0]["command"] == "/usr/bin/true"
         report["configuration_preserved"] = True
+        report["fixture_mcp_approval"] = {
+            "file": ".claude/settings.json",
+            "enabledMcpjsonServers": ["git-harness"],
+            "consent_menu_coverage": False,
+        }
         if comparison_capture:
             environment["GIT_HARNESS_TASK059_CURRENT_EVIDENCE"] = str(output)
         if mac or comparison_plain or comparison_capture:
