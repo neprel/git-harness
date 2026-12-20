@@ -700,6 +700,7 @@ def test_real_claude_pytest_cases_publish_blocked_body_without_outer_recovery(
         sys.path.insert(0,{str(run_native.ROOT)!r})
         import pytest
         from scripts import run_native
+        from tests.native.claude.channel_controller import Scenario
         sys.platform={platform!r}
         class Observer:
             @pytest.hookimpl(trylast=True)
@@ -718,11 +719,13 @@ def test_real_claude_pytest_cases_publish_blocked_body_without_outer_recovery(
     )
     workspace.work = run_native.ROOT
     child = processes.spawn([sys.executable, "-I", str(driver)], stdin=subprocess.PIPE)
+    captured = bytearray()
     try:
         for case in cases.values():
             while True:
                 line = child.stdout.readline()
-                assert line, child.stderr.read().decode("utf-8", "replace")
+                captured.extend(line)
+                assert line, (captured + child.stderr.read()).decode("utf-8", "replace")
                 if b"CLAUDE_CASE:" in line:
                     assert line.split(b"CLAUDE_CASE:", 1)[1].strip().decode() == case
                     break
