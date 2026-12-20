@@ -1032,6 +1032,8 @@ def ordinary_gate():
                 readiness=state,
             )
             raise
+        current.state.pop("startup_failure", None)
+        current.state.pop("endpoint_state", None)
 
         # Updater publication is cleanup inventory, never a readiness oracle.
         try:

@@ -2007,3 +2007,81 @@ def test_actual_view_failed_connect_retains_captured_tui_and_pin_on_outer_interr
         os.write(master, b"release\n")
         child.wait()
         os.close(master)
+
+
+@pytest.mark.parametrize("backend_fails", [False, True])
+def test_actual_backend_wait_retires_only_successful_preconnect_snapshot(tmp_path, backend_fails):
+    from tests.support import codex_progress as progress
+    from tests.support.native_isolation import record_failure
+
+    tree = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    gate = next(
+        n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "ordinary_gate"
+    )
+    view = next(n for n in gate.body if isinstance(n, ast.FunctionDef) and n.name == "view")
+    index = next(
+        i
+        for i, n in enumerate(view.body)
+        if isinstance(n, ast.Try)
+        and n.body
+        and isinstance(n.body[0], ast.Expr)
+        and ast.unparse(n.body[0]).startswith("current.wait(private_backend)")
+    )
+    block = view.body[index : index + 3]
+    assert all(isinstance(n, ast.Expr) for n in block[1:])
+    snapshot = progress.ordinary_startup_details(
+        "ordinary-fresh",
+        {"pid": 123, "created_at": 4.0},
+        tmp_path / "socket",
+        None,
+        None,
+        b"Error: pre-connect snapshot",
+    )
+    current = SimpleNamespace(
+        name="ordinary-fresh",
+        core=ProcessIdentity(123, 4.0),
+        state={"startup_failure": snapshot, "endpoint_state": {"alias_exists": False}},
+        status=None,
+        master=7,
+        transcript=bytearray(b"Error: real failed wait"),
+    )
+
+    def wait(predicate):
+        if backend_fails:
+            raise AssertionError("backend failed")
+        current.state["readiness"] = dict(stage="server_check", attempts=2, connect_succeeded=True)
+
+    current.wait = wait
+    scope = dict(
+        current=current,
+        private_backend=object(),
+        select=SimpleNamespace(select=lambda *a: ([], [], [])),
+        os=SimpleNamespace(waitstatus_to_exitcode=lambda status: None),
+        ordinary_startup_details=progress.ordinary_startup_details,
+        asdict=asdict,
+        endpoint=tmp_path / "socket",
+        sid=None,
+    )
+    code = compile(ast.Module(body=block, type_ignores=[]), "<actual wait and lifetime>", "exec")
+    if backend_fails:
+        with pytest.raises(AssertionError, match="backend failed"):
+            exec(code, scope)
+        assert current.state["startup_failure"]["output_bytes"] == len(current.transcript)
+        assert "endpoint_state" in current.state
+    else:
+        exec(code, scope)
+        assert "startup_failure" not in current.state and "endpoint_state" not in current.state
+        assert current.state["readiness"]["connect_succeeded"] is True
+    later = dict(
+        result="failed",
+        error="AssertionError",
+        views=[current.state],
+        first_provider_failure=dict(
+            sequence=1, stage="recognition", error="ValueError('missing client metadata')"
+        ),
+    )
+    facts = record_failure(tmp_path / "case", "codex", {"result": "failed", "controller": later})
+    closed = facts["controller_details"]
+    assert closed["first_provider_failure"]["reason"] == "missing_metadata"
+    assert ("startup_failure" in closed["last_view"]) is backend_fails
+    assert ("endpoint_state" in closed["last_view"]) is backend_fails
