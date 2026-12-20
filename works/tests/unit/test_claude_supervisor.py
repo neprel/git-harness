@@ -393,3 +393,54 @@ def test_actual_metadata_refusal_detail_preserves_init_failure_and_native_exit(
     )
     assert "metadata_site=_budget:" in warning and "metadata_fields=unknown" in warning
     assert str(owned.target.path) not in warning
+
+
+@pytest.mark.parametrize("prior_refusal", [False, True])
+def test_final_budget_refusal_preserves_prior_meaningful_failure_without_extending_init(
+    owned, monkeypatch, capsys, prior_refusal
+):
+    from pathlib import Path
+
+    clock = [0.0]
+    attempts = []
+    original_wait = owned.child.wait
+    monkeypatch.setattr(supervisor.time, "monotonic", lambda: clock[0])
+    owned.child.steps = 4
+
+    def observe(*args):
+        attempts.append(args[-1])
+        if prior_refusal and len(attempts) == 1:
+            supervisor.metadata._entry(
+                SimpleNamespace(cmdline=lambda: []), Path("/unused"), owned.target.launch_directory
+            )
+        clock[0] = 1.01
+        supervisor.metadata._budget(1.0)
+
+    def wait(timeout=None):
+        try:
+            return original_wait(timeout)
+        finally:
+            if timeout is not None:
+                clock[0] = 0.99
+
+    monkeypatch.setattr(supervisor.metadata, "observe", observe)
+    monkeypatch.setattr(owned.child, "wait", wait)
+    result = supervisor.supervise(
+        owned.target,
+        owned.target.launch_directory,
+        owned.env,
+        owned.client,
+        SID,
+        False,
+        owned.adapter,
+        owned.adapters,
+        init_timeout=1.0,
+    )
+    assert result == 1 and owned.child.returncode == 0 and clock[0] == 1.01
+    assert [call[0] for call in owned.calls] == ["spawn"]
+    warning = capsys.readouterr().err
+    if prior_refusal:
+        assert len(attempts) == 2 and 0 < attempts[-1] < 0.02
+        assert "metadata_site=_entry:" in warning and "metadata_site=_budget:" not in warning
+    else:
+        assert len(attempts) == 1 and "metadata_site=_budget:" in warning

@@ -82,6 +82,7 @@ def failure_details(error):
         "PermissionError",
         "NotADirectoryError",
         "ValueError",
+        "JSONDecodeError",
         "TypeError",
         "IndexError",
         "RecursionError",

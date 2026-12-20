@@ -272,3 +272,12 @@ def test_unattributed_error_does_not_invent_a_metadata_site():
     error = metadata.MetadataUnknown("PRIVATE")
     error.__cause__ = OSError(13, "/PRIVATE")
     assert metadata.failure_details(error) == ""
+
+
+def test_malformed_native_json_keeps_closed_decode_error_without_document(published):
+    published[2].write_bytes(b'{"PRIVATE":')
+    with pytest.raises(metadata.MetadataUnknown) as caught:
+        observe(published)
+    details = metadata.failure_details(caught.value)
+    assert "metadata_cause=JSONDecodeError" in details
+    assert "PRIVATE" not in details and str(published[2]) not in details

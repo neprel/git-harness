@@ -206,7 +206,9 @@ def supervise(
                             fresh=not resumed,
                         )
                     except metadata.MetadataUnknown as error:
-                        failure = f": {error}{metadata.failure_details(error)}"
+                        details = metadata.failure_details(error)
+                        if not failure or not details.startswith(" (metadata_site=_budget:"):
+                            failure = f": {error}{details}"
                     except (OSError, ValueError, GitHarnessError, OwnedUnknown) as error:
                         if isinstance(error, GitHarnessError):
                             failure = f": {error.code}: {error}"
