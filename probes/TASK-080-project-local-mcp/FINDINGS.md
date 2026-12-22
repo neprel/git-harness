@@ -1,6 +1,6 @@
 # TASK-080 local MCP configuration findings
 
-Developer/1,2026-12-22; source1853c3d77befd915ba0eaf581d3d5e99280bf7b4 (parent2cf77584, accepted079f20fb273). Scope is project-local configuration/actual MCP calls, not historical owner failure attribution or final release qualification.
+Developer/1,2026-12-22; candidate7015b8c24f733ef49fb93b3fdfbd67b93a2903b5 (runtime1853c3d7 plus invalid-config guards; accepted079f20fb273). Scope is project-local configuration/actual MCP calls, not historical owner failure attribution or final release qualification.
 
 ## Current local configuration
 
@@ -18,12 +18,16 @@ Antigravity1.6.2 rejected the advertised config-tool schema before any provider 
 
 Early test recipe corrections were TEST issues, not product causes: Codex Responses uses a namespace plus config function; OpenCode's optional automatic title used an auxiliary request (explicit fixture title avoids it); Antigravity requires its native-added toolSummary argument. The Antigravity fixture approval belongs under permissions.allow, not a top-level allow. No product consent, native input, runtime guard or timeout was changed to accommodate these fixtures. The initial schema failure is distinct from those recipe errors.
 
-## Remaining
+## Current qualification and remaining work
 
-Turn the sufficient native controls into the existing maintained test route, qualify Mac through approved prepared isolation, finish affected configuration/package checks and submit independent review. TASK083 owns final README/docs refresh after successful implementation CI;081 owns integrated source/CI/build/release gates. No extra proof packet or full Native freshness matrix is required here.
+Exact-source portable7037 PASS/27 native deselections (195.71s), branch5373/6304=85.2316%, Ruff372/format/requirements and native acceptance completeness PASS. A preceding full run's four failures were stale test assumptions: setup text position, Antigravity's pre-MCP file set, and Codex config byte equality. The corrected owning85 tests preserve the existing PTY/trust/hook oracles. Fresh offline distribution29/29 PASS;115 runtime files match final Git/wheel/sdist. No runtime change followed that build.
+
+Existing maintained run_native controls qualified all five Linux MCP cases (one real config dry-run each, native exit0/2mock requests/0rejections); the final strict fixture parser adds malformed/foreign-path/noninteger negatives without a Native behavior change. Initial four-client maintained positives were reused; Codex's one focused normal rerun passed after the bounded correction below. Current tests label fixture approval as disposable owned project/profile scope rather than implying native user policy was changed.
+
+The existing acceptance map now REQUIRES the MCP node per client while retaining all prior lifecycle nodes. Normal jobs select17 adapter nodes plus the unchanged global cycle; the focused Linux result is not a claim those full cohorts ran. Actual Mac MCP/normal CI proof remains required; manager dispatches existing prepared jobs/branch, no new workflow/job/PR or qualification-branch machinery. Task083 owns post-CI final docs;081 owns release gates. No Native freshness replay is requested.
 
 ## Maintained-route checkpoint and effort disposition
 
 Sourcec5ceaec3 adds the maintained native control and required mcp_tools acceptance case to the existing map (all previous lifecycle nodes retained; no workflow change). Standard run_native inside isolation with PYTEST_ADDOPTS selecting test_project_local_tools qualified Claude/OpenCode/Pi/Antigravity, one PASS each. Confinement reports loopback connected/external IPv4,IPv6,DNS denied errno101. Codex itself completed the real MCP config call with structured exit0, but the stronger mock-result parser rejected its native string envelope: `Wall time: <duration> seconds` then `Output:` then the JSON result. The earlier prototype's bounded result-path check had passed; this maintained matcher is a TEST defect, not a product regression.
 
-After three unsuccessful local matcher diagnostic iterations, the final failure-only existing provider request retained the exact envelope (synthetic fixture only; no owner data). PLANNING escalation proposed a prefix-specific parser correction plus deterministic regression and one affected Codex run. Raw requests stay in temporary standard failure retention, not committed/copied here. A separate failure-export call signature mistake was corrected to use the existing bytes/default API and preserve the original AssertionError. No new hosted run or runtime fix was inferred. Independent packaging remains eligible while disposition is pending.
+After three unsuccessful local matcher diagnostic iterations, the final failure-only existing provider request retained the exact envelope (synthetic fixture only; no owner data). Manager disposition authorized the prefix-specific parser correction, deterministic RED/GREEN/invalid-envelope controls and one affected Codex run; that run passed1/0 with actual tool-result0 and normal native exit0. Raw requests stay in temporary standard failure retention, not committed/copied here. A separate failure-export call signature mistake was corrected to use the existing bytes/default API and preserve the original AssertionError. No new hosted run or runtime fix was inferred. The disposition is complete; no remaining local investigation hold. Mac/normal CI remains unqualified until actual results.
