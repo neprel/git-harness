@@ -14,7 +14,8 @@
         "check": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
         "run_resume": "tests/native/test_opencode.py::test_cold_history_and_core_resume",
         "safe_cleanup": "tests/native/test_opencode.py::test_send_queue_and_retirement",
-        "nested_layout": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets"
+        "nested_layout": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "mcp_tools": "tests/native/test_mcp_tools.py::test_project_local_tools[opencode]"
       }
     },
     "codex": {
@@ -30,7 +31,8 @@
         "check": "tests/native/test_codex.py::test_owned_core_composition",
         "run_resume": "tests/native/test_codex.py::test_owned_core_composition",
         "safe_cleanup": "tests/native/test_codex.py::test_owned_core_composition",
-        "nested_layout": "tests/native/test_codex.py::test_owned_core_composition"
+        "nested_layout": "tests/native/test_codex.py::test_owned_core_composition",
+        "mcp_tools": "tests/native/test_mcp_tools.py::test_project_local_tools[codex]"
       }
     },
     "claude": {
@@ -46,7 +48,8 @@
         "safe_cleanup": "tests/native/test_claude.py::test_owned_core_ordinary",
         "native_delivery": "tests/native/test_claude.py::test_channels_existing_tui",
         "busy_queue": "tests/native/test_claude.py::test_channels_existing_tui",
-        "nested_layout": "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+        "nested_layout": "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch",
+        "mcp_tools": "tests/native/test_mcp_tools.py::test_project_local_tools[claude]"
       }
     },
     "pi": {
@@ -62,7 +65,8 @@
         "check": "tests/native/test_pi.py::test_owned_core_composition",
         "run_resume": "tests/native/test_pi.py::test_owned_core_composition",
         "safe_cleanup": "tests/native/test_pi.py::test_owned_core_composition",
-        "nested_layout": "tests/native/test_pi.py::test_owned_core_composition"
+        "nested_layout": "tests/native/test_pi.py::test_owned_core_composition",
+        "mcp_tools": "tests/native/test_mcp_tools.py::test_project_local_tools[pi]"
       }
     },
     "antigravity": {
@@ -78,7 +82,8 @@
         "check": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
         "run_resume": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
         "safe_cleanup": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
-        "nested_layout": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns"
+        "nested_layout": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+        "mcp_tools": "tests/native/test_mcp_tools.py::test_project_local_tools[antigravity]"
       }
     }
   },

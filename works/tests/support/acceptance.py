@@ -17,6 +17,7 @@ CASES = (
     "run_resume",
     "safe_cleanup",
     "nested_layout",
+    "mcp_tools",
 )
 ROOT = Path(__file__).resolve().parents[2]
 

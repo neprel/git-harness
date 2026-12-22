@@ -1,0 +1,39 @@
+"""Native-only fixture parsers reject model claims and require real structured results."""
+
+import json
+
+import pytest
+
+from tests.native.mcp_tools import result_matches
+
+pytestmark = pytest.mark.unit
+
+
+@pytest.mark.parametrize("wrapper", ["text", "array", "content", "output"])
+def test_real_tool_result_survives_native_transport_wrapping(tmp_path, wrapper):
+    value = {
+        "exit_code": 0,
+        "stdout": "create: " + str(tmp_path / "tool-preview/file"),
+        "stderr": "",
+    }
+    text = json.dumps(value)
+    value = {
+        "text": text,
+        "array": json.dumps([{"type": "text", "text": text}]),
+        "content": [{"type": "text", "text": text}],
+        "output": {"functionResponse": {"response": {"output": text}}},
+    }[wrapper]
+    assert result_matches(value, tmp_path)
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "TASK080_TOOL_DONE",
+        {"exit_code": 1, "stdout": "create: tool-preview"},
+        {"exit_code": 0, "stdout": "not the selected directory"},
+        "{invalid}",
+    ],
+)
+def test_model_claims_and_failed_or_foreign_results_do_not_qualify(tmp_path, value):
+    assert not result_matches(value, tmp_path)

@@ -212,12 +212,17 @@ def test_lifecycle_cases_and_shared_integration_are_independent_gates():
         "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
         "tests/native/test_opencode.py::test_send_queue_and_retirement",
         "tests/native/test_opencode.py::test_cold_history_and_core_resume",
+        "tests/native/test_mcp_tools.py::test_project_local_tools[opencode]",
     }
     assert acceptance_nodes("codex") == [
         "tests/native/test_codex.py::test_owned_core_composition",
         "tests/native/test_codex.py::test_ordinary_shared_daemon_gate",
+        "tests/native/test_mcp_tools.py::test_project_local_tools[codex]",
     ]
-    assert acceptance_nodes("pi") == ["tests/native/test_pi.py::test_owned_core_composition"]
+    assert acceptance_nodes("pi") == [
+        "tests/native/test_pi.py::test_owned_core_composition",
+        "tests/native/test_mcp_tools.py::test_project_local_tools[pi]",
+    ]
     assert CLIENTS == ("codex", "claude", "opencode", "pi", "antigravity")
     assert integration_nodes() == [
         "tests/integration/test_cross_harness_routes.py::test_real_core_source_codec_to_destination_codec",
@@ -227,10 +232,12 @@ def test_lifecycle_cases_and_shared_integration_are_independent_gates():
         "tests/native/test_claude.py::test_owned_core_ordinary",
         "tests/native/test_claude.py::test_channels_existing_tui",
         "tests/native/test_claude.py::test_imported_core_context",
+        "tests/native/test_mcp_tools.py::test_project_local_tools[claude]",
     ]
     assert acceptance_nodes("antigravity") == [
         "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
         "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers",
+        "tests/native/test_mcp_tools.py::test_project_local_tools[antigravity]",
     ]
     shared = integration_nodes()[1]
     assert all(shared not in acceptance_nodes(client) for client in CLIENTS)
@@ -514,7 +521,7 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
     assert prepare["env"] == {"GITHUB_TOKEN": "${{ github.token }}"}
     assert all("env" not in step for step in mac["steps"] if step is not prepare)
     assert "--inside" not in runs[1]  # Runner applies macOS confinement first.
-    assert len(acceptance_nodes("claude")) == 3
+    assert len(acceptance_nodes("claude")) == 4
     assert 'test "$GITHUB_ACTIONS" = true' in runs[0]
     assert 'test "$RUNNER_OS" = macOS' in runs[0]
     assert "127.0.0.1 api.anthropic.com platform.claude.com" in runs[0]
