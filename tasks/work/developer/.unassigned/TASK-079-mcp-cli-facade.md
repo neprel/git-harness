@@ -2,7 +2,7 @@
 id: TASK-079
 title: Project-local MCP server and complete CLI tool facade
 priority: 1
-estimate_status: pending
+estimate_status: proposed
 points: 8
 worker: developer/1
 reviewer: reviewer/2
@@ -37,4 +37,6 @@ Pending.
 Owner approved exact independent-PASS CHANGE018 packet ddf6436f4e5755f1ea7c51f94f5cb44974529618 on2026-12-22, including SDK/dependency and36-point plan. This assignment grants routine implementation, relevant isolated tests/local task-owned commits and corrections without intermediate approvals. Do not stage peer work, mutate owner profiles, use real inference, install an additional dependency/framework, push/tag/publish or create PRs. Escalate material scope/risk/effort changes under PLANNING; stop after sufficient acceptance. Manager owns remote integration/release. Preserve confirmed source/uncertainty/history/cleanup boundaries.
 
 ## Estimation
-Pending developer/reviewer batch under owner-required task-estimate policy. Initial planning points retained above; current active077 work preserved at safe checkpoint. No claim of historical estimation agreement.
+Developer/1 proposes **8 points**; initial planning **8 points** preserved. Named reviewer: reviewer/2. This is a current remaining-release prerequisite, not product acceptance or retrospective agreement.
+Official SDK reuse and isolated installed-CLI children avoid implementing a protocol engine or duplicating Core. Ten typed tools still need faithful result/exit mapping, exact stdin, cancellation/EOF semantics and owned new-window run, plus fresh dependency/package controls. This is one complete API/lifetime boundary; no exact completed general-MCP analogue exists. Partial comparables: TASK-069 (3, narrow stdio handshake/EOF) and TASK-066 (8, ownership/lifecycle across shared Core). Integration breadth justifies8 rather than treating this as ten trivial wrappers.
+Mind(developer estimation): recalled NORM001, saved-config-runtime-identity, worker-termination-cleanup and native-oracle-contract using focused rg/semtools retrieval; capture none (sizing approved scope, no new reusable technical finding).

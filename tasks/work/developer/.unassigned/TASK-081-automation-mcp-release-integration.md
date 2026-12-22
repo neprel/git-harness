@@ -2,7 +2,7 @@
 id: TASK-081
 title: Human documentation and integrated automation/MCP release
 priority: 1
-estimate_status: pending
+estimate_status: proposed
 points: 5
 worker: developer/1
 reviewer: reviewer/2
@@ -39,4 +39,6 @@ Owner approved exact independent-PASS CHANGE018 packet ddf6436f4e5755f1ea7c51f94
 Owner-approved CHANGE019 adds TASK-082 (3 points) as required integration scope: corrected artifact ignores/history default and explicit Git inclusion docs. Apply approved018 before019 at closure to preserve composed FEATURE006. Total initiative estimate49 points (prior46+0823); existing081 estimate/gates unchanged.
 
 ## Estimation
-Pending developer/reviewer batch under owner-required task-estimate policy. Initial planning points retained above; current active077 work preserved at safe checkpoint. No claim of historical estimation agreement.
+Developer/1 proposes **5 points**; initial planning **5 points** preserved. Named reviewer: reviewer/2. This is a current remaining-release prerequisite, not product acceptance or retrospective agreement.
+Reuse reviewed nine-job CI, provisioning, offline distribution checks and manager-owned exact-main/publication route. Work is coherent docs/version/package integration plus representative new automation/MCP proof and honest source/mode/OS mapping; component defects remain direct owning corrections, not new infrastructure here. Comparables: TASK-071 (5, same documentation/package/release boundary) and TASK-070 (5, proportional shared native/cycle integration). Assumes those established mechanisms remain applicable; material new platform/protocol gaps require scope disposition, not silent expansion.
+Mind(developer estimation): recalled NORM001, saved-config-runtime-identity, worker-termination-cleanup and native-oracle-contract using focused rg/semtools retrieval; capture none (sizing approved scope, no new reusable technical finding).
