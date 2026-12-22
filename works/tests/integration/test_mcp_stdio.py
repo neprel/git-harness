@@ -1,0 +1,283 @@
+"""Real official-SDK stdio, isolated CLI children and target-owned workers."""
+
+import asyncio
+import json
+import os
+import sys
+from pathlib import Path
+
+import psutil
+import pytest
+from mcp import Client, StdioServerParameters
+
+from git_harness.processes import read_workers, stop_workers
+from git_harness.session import Target, atomic_json, read_registration, registered_owner
+
+pytestmark = pytest.mark.integration
+PROGRAM = Path(__file__).parents[1] / "support/mcp_program.py"
+
+
+@pytest.fixture
+def context(workspace, processes):
+    owner = processes.spawn(
+        [sys.executable, "-I", "-c", "import signal;print('ready',flush=True);signal.pause()"]
+    )
+    assert owner.stdout.readline() == b"ready\n"
+    root = workspace.root / "mcp-control"
+    root.mkdir()
+    atomic_json(
+        root / "owner.json",
+        {"pid": owner.pid, "created_at": psutil.Process(owner.pid).create_time()},
+    )
+    environment = dict(os.environ, GIT_HARNESS_MCP_TEST_ROOT=str(root))
+    target = Target(workspace.work / ".harness/agent.json", workspace.work)
+    params = StdioServerParameters(
+        command=sys.executable, args=[str(PROGRAM), "mcp"], cwd=str(workspace.work), env=environment
+    )
+    yield params, target, root
+    if target.path.exists():
+        stop_workers(target, 5)
+
+
+@pytest.mark.parametrize("mode", ["2026-07-28", "legacy"])
+def test_real_protocol_and_cli_tools_preserve_data_then_workers_survive_eof(
+    context, processes, mode
+):
+    params, target, root = context
+
+    async def exercise():
+        async with Client(params, mode=mode) as client:
+            tools = await client.list_tools()
+            assert {t.name for t in tools.tools} == {
+                "config",
+                "prime",
+                "init",
+                "check",
+                "message",
+                "run",
+                "sync",
+                "watcher",
+                "timer",
+                "stop",
+            }
+            assert not {"hook", "worker_bootstrap"} & {
+                k for t in tools.tools for k in t.input_schema["properties"]
+            }
+            prime = await client.call_tool("prime", {})
+            assert prime.structured_content["exit_code"] == 0 and prime.structured_content[
+                "stdout"
+            ].startswith("# Git Harness")
+            config = await client.call_tool("config", {"harness": ["fake"], "dry_run": True})
+            assert config.structured_content["exit_code"] == 0 and not target.path.exists()
+            init = await client.call_tool("init", {"harness": "fake"})
+            assert init.structured_content["exit_code"] == 0
+            check = await client.call_tool("check", {"json": True})
+            assert check.structured_content["metadata"]["available"] is True
+            text = "--background\n日本語 Ω\nexact trailing newline\n"
+            message = await client.call_tool("message", {"message": text})
+            assert message.structured_content["exit_code"] == 0
+            assert json.loads((root / "messages.jsonl").read_text())["message"] == text
+            sync = await client.call_tool("sync", {"dry_run": True, "json": True})
+            assert sync.structured_content["exit_code"] == 0
+            assert sync.structured_content["metadata"]["dry_run"] is True
+            assert not (target.path.parent / "history/index.json").exists()
+            preview = await client.call_tool("run", {"print_only": True, "harness": "fake"})
+            assert (
+                preview.structured_content["exit_code"] == 6
+            )  # No window; same active owner guard.
+            watcher = await client.call_tool(
+                "watcher", {"path": ["."], "inactive_for": "1h", "name": "files", "save": True}
+            )
+            assert watcher.structured_content["exit_code"] == 0
+            timer = await client.call_tool("timer", {"every": "1h", "name": "hourly", "save": True})
+            assert timer.structured_content["exit_code"] == 0
+            stopped = await client.call_tool("stop", {"watcher": "files"})
+            assert stopped.structured_content["exit_code"] == 0
+            assert (
+                read_workers(target, "watchers") == [] and len(read_workers(target, "timers")) == 1
+            )
+        records = read_workers(target, "timers")
+        assert len(records) == 1 and records[0]["status"] == "running"
+        assert registered_owner(target, read_registration(target))[1] is True
+        assert set(read_registration(target)["triggers"]["timers"]) == {"hourly"}
+
+    asyncio.run(exercise())
+
+
+def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
+    import fcntl
+    import shutil
+    import subprocess
+
+    from git_harness.session import process_alive
+
+    params, _, root = context
+    binary = shutil.which("tmux", path="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
+    assert binary is not None
+    params.env["PATH"] = str(Path(binary).parent) + os.pathsep + params.env.get("PATH", "")
+    release = root / "release"
+    release.touch()
+    socket = None
+    owners = []
+    windows = []
+
+    async def exercise():
+        nonlocal socket
+        results = []
+        async with Client(params, mode="2026-07-28") as client:
+            for name in ("recipient $(touch injected)", "another recipient"):
+                directory = Path(params.cwd) / name
+                directory.mkdir()
+                reply = await client.call_tool("run", {"target": str(directory), "harness": "fake"})
+                result = reply.structured_content
+                assert result["exit_code"] in (0, 5) and result["status"] in (
+                    "starting",
+                    "registered",
+                ), result
+                socket = result["socket"]
+                windows.append(result["window"])
+                subprocess.run(
+                    [
+                        binary,
+                        "-S",
+                        socket,
+                        "set-window-option",
+                        "-t",
+                        result["window"],
+                        "remain-on-exit",
+                        "on",
+                    ],
+                    check=True,
+                    capture_output=True,
+                )
+                results.append(result)
+                target = Target(directory / ".harness/agent.json", directory)
+                async with asyncio.timeout(10):
+                    while not target.path.exists():
+                        await asyncio.sleep(0.01)
+                owner, alive = registered_owner(target, read_registration(target))
+                assert owner is not None and alive is True
+                owners.append(owner)
+            assert (
+                results[0]["session"] == results[1]["session"]
+                and results[0]["window"] != results[1]["window"]
+            )
+            assert results[0]["pane"] != results[1]["pane"]
+            assert not (Path(params.cwd) / "injected").exists()
+        assert all(process_alive(owner.process) is True for owner in owners)
+
+    with release.open("rb") as gate:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+        try:
+            asyncio.run(exercise())
+            fcntl.flock(gate, fcntl.LOCK_UN)
+
+            async def completed():
+                async with asyncio.timeout(10):
+                    while True:
+                        states = [
+                            subprocess.check_output(
+                                [
+                                    binary,
+                                    "-S",
+                                    socket,
+                                    "display-message",
+                                    "-p",
+                                    "-t",
+                                    window,
+                                    "#{pane_dead}:#{pane_dead_status}",
+                                ],
+                                text=True,
+                            ).strip()
+                            for window in windows
+                        ]
+                        if all(state == "1:0" for state in states):
+                            return
+                        await asyncio.sleep(0.01)
+
+            asyncio.run(completed())
+        finally:
+            fcntl.flock(gate, fcntl.LOCK_UN)
+            if socket is not None:
+                subprocess.run(
+                    [binary, "-S", socket, "kill-server"], capture_output=True, check=False
+                )
+
+
+@pytest.mark.parametrize("bad_version", [False, True])
+def test_protocol_refusals_never_reach_cli(context, bad_version):
+    params, _, root = context
+
+    async def exchange():
+        child = await asyncio.create_subprocess_exec(
+            params.command,
+            *params.args,
+            cwd=params.cwd,
+            env=params.env,
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+        try:
+            meta = {
+                "io.modelcontextprotocol/protocolVersion": "2099-01-01"
+                if bad_version
+                else "2026-07-28",
+                "io.modelcontextprotocol/clientCapabilities": {},
+            }
+            request = {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/call",
+                "params": {
+                    "_meta": meta,
+                    "name": "prime",
+                    "arguments": {} if bad_version else {"raw_exec": "private marker"},
+                },
+            }
+            child.stdin.write((json.dumps(request) + "\n").encode())
+            await child.stdin.drain()
+            response = json.loads(await asyncio.wait_for(child.stdout.readline(), 10))
+            assert response["id"] == 1 and "error" in response
+            assert "private marker" not in json.dumps(response)
+            assert not (root / "calls.jsonl").exists()
+        finally:
+            child.stdin.close()
+            try:
+                await asyncio.wait_for(child.wait(), 10)
+            except TimeoutError:
+                child.kill()
+                await child.wait()
+
+    asyncio.run(exchange())
+
+
+@pytest.mark.parametrize("mode", ["2026-07-28", "legacy"])
+def test_sdk_cancellation_stops_only_inflight_cli_not_target_worker(context, mode):
+    params, target, root = context
+    params.env["GIT_HARNESS_MCP_TEST_WAIT"] = "prime"
+
+    async def exercise():
+        async with Client(params, mode=mode) as client:
+            assert (await client.call_tool("init", {"harness": "fake"})).structured_content[
+                "exit_code"
+            ] == 0
+            assert (await client.call_tool("timer", {"every": "1h"})).structured_content[
+                "exit_code"
+            ] == 0
+            task = asyncio.create_task(client.call_tool("prime", {}))
+            async with asyncio.timeout(10):
+                while not (root / "inflight.json").exists():
+                    await asyncio.sleep(0.01)
+            process = psutil.Process(json.loads((root / "inflight.json").read_text())["pid"])
+            task.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await task
+            async with asyncio.timeout(10):
+                while process.is_running():
+                    await asyncio.sleep(0.01)
+            records = read_workers(target, "timers")
+            assert len(records) == 1 and records[0]["status"] == "running"
+        assert read_workers(target, "timers")[0]["status"] == "running"
+
+    asyncio.run(exercise())

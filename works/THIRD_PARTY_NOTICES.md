@@ -79,3 +79,10 @@ from OpenAI Codex revision `360319d8dee62d87e2d59fc0c21805d79519cfed` under MIT.
 Copyright and license are retained in `tests/native/codex/LICENSE.openai`.
 The fixture protocol supplies deterministic local responses; no native runtime
 code or model service is included by this test resource.
+
+## Official MCP Python SDK
+
+The runtime dependency `mcp` is the official Model Context Protocol Python SDK,
+licensed under MIT: https://github.com/modelcontextprotocol/python-sdk/blob/main/LICENSE.
+It and its required transitive packages are installed from the locked dependency
+metadata; Git Harness does not vendor or copy their protocol implementation.

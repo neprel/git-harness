@@ -1,0 +1,202 @@
+"""External CLI boundary and typed schema controls; no native clients."""
+
+import asyncio
+import json
+import os
+import sys
+
+import pytest
+from mcp.shared.exceptions import MCPError
+
+from git_harness.mcp_server import OPERATIONS, Facade
+
+
+@pytest.fixture
+def facade(workspace):
+    return Facade(workspace.work, "agents/recipient", dict(os.environ))
+
+
+@pytest.mark.parametrize(
+    "name,values",
+    [
+        ("config", {"harness": ["codex", "pi"], "dry_run": True}),
+        ("prime", {}),
+        ("init", {"harness": "codex", "session": "native"}),
+        ("check", {"json": True}),
+        ("message", {"message": "-b\n日本語 Ω\n", "sender": "."}),
+        ("run", {"harness": "claude", "print_only": True}),
+        ("sync", {"harness": "pi", "json": True, "dry_run": True}),
+        (
+            "watcher",
+            {
+                "path": ["--save", "dir a/**"],
+                "ignore": ["**/secret"],
+                "inactive_for": "1h",
+                "name": "files",
+                "save": True,
+            },
+        ),
+        ("timer", {"every": "1h", "name": "tick", "save": True}),
+        ("stop", {"timer": "tick", "agent_id": "expected"}),
+    ],
+)
+def test_all_operational_tools_preserve_cli_arguments_and_private_input(facade, name, values):
+    calls = []
+
+    async def execute(arguments, incoming=b"", **kwargs):
+        calls.append((arguments, incoming))
+        return {"exit_code": 3, "stdout": '{"available": false}', "stderr": "unavailable"}
+
+    facade.execute = execute
+    result = asyncio.run(facade.call(name, values))
+    assert result["exit_code"] == 3 and result["stderr"] == "unavailable"
+    arguments, incoming = calls[0]
+    assert arguments[: len(facade.invocation)] == facade.invocation
+    assert arguments[len(facade.invocation)] == name
+    if name == "message":
+        assert incoming == values["message"].encode() and values["message"] not in arguments
+        assert "--sender" not in arguments and "--from=." in arguments
+    else:
+        assert incoming == b""
+    if name in {"watcher", "timer"}:
+        assert "--background" in arguments
+    if name not in {"config", "prime"}:
+        assert "--target=" + facade.target in arguments
+    if name in {"check", "sync"}:
+        assert result["metadata"] == {"available": False}
+
+
+@pytest.mark.parametrize(
+    "name,values",
+    [
+        ("mcp", {}),
+        ("message", {}),
+        ("message", {"message": None}),
+        ("message", {"message": "ok", "hook": "claude"}),
+        ("check", {"timeout": True}),
+        ("check", {"unexpected": "secret"}),
+        ("timer", {}),
+        ("timer", {"every": "1h", "cron": "* * * * *"}),
+        ("watcher", {"path": []}),
+        ("watcher", {"path": ["a"], "save": True}),
+        ("watcher", {"remove": "saved", "path": ["a"]}),
+        ("init", {"harness": "unknown"}),
+        ("init", {"worker_bootstrap": "arbitrary"}),
+    ],
+)
+def test_bad_protocol_arguments_never_invoke_an_operation(facade, name, values):
+    async def forbidden(*args, **kwargs):
+        pytest.fail("invalid schema invoked command")
+
+    facade.execute = forbidden
+    with pytest.raises(MCPError) as caught:
+        asyncio.run(facade.call(name, values))
+    assert "secret" not in str(caught.value)
+
+
+def test_worker_removal_and_global_gc_keep_existing_scope_exceptions(facade):
+    assert "--background" not in facade.arguments("timer", {"remove": "tick"})
+    assert not any(a.startswith("--target") for a in facade.arguments("stop", {"gc": True}))
+    assert "--target=explicit" in facade.arguments("stop", {"gc": True, "target": "explicit"})
+    assert asyncio.run(facade.call("timer", {"every": "1h", "background": False}))["exit_code"] == 4
+    assert all(
+        a.help != "==SUPPRESS=="
+        for _, _, actions in facade.interfaces.values()
+        for a in actions.values()
+    )
+    assert set(facade.interfaces) == set(OPERATIONS) and "mcp" not in facade.interfaces
+
+
+@pytest.mark.parametrize("code", range(7))
+def test_owned_child_exit_output_and_unicode_stdin_are_faithful(facade, code):
+    text = "exact\n日本語 Ω\n"
+    script = (
+        "import sys;data=sys.stdin.buffer.read();sys.stdout.buffer.write(data);\n"
+        "sys.stderr.write('named_error');raise SystemExit(" + str(code) + ")"
+    )
+    result = asyncio.run(facade.execute((sys.executable, "-I", "-c", script), text.encode()))
+    assert result == {"exit_code": code, "stdout": text, "stderr": "named_error"}
+
+
+def test_large_output_is_drained_and_explicitly_truncated(facade, monkeypatch):
+    from git_harness import mcp_server
+
+    monkeypatch.setattr(mcp_server, "OUTPUT_LIMIT", 32)
+    result = asyncio.run(
+        facade.execute(
+            (
+                sys.executable,
+                "-I",
+                "-c",
+                "import sys;sys.stdout.write('x'*100000);sys.stderr.write('y'*100000)",
+            )
+        )
+    )
+    assert result["exit_code"] == 0 and result["output_truncated"] is True
+    assert result["stdout"] == "x" * 32 and result["stderr"] == "y" * 32
+
+
+def test_context_environment_and_default_target_are_captured_once(facade, monkeypatch):
+    captured = facade.environment.copy()
+    directory = facade.directory
+    monkeypatch.setenv("GIT_HARNESS_DIR", "later")
+    monkeypatch.chdir(directory.parent)
+    script = (
+        "import os,json;print(json.dumps({'cwd':os.getcwd(),"
+        "'directory':os.environ.get('GIT_HARNESS_DIR')}))"
+    )
+    result = asyncio.run(facade.execute((sys.executable, "-I", "-c", script)))
+    value = json.loads(result["stdout"])
+    assert value["cwd"] == str(directory) and value["directory"] == captured.get("GIT_HARNESS_DIR")
+
+
+def test_help_and_nonserver_imports_do_not_start_or_import_sdk(workspace, processes):
+    script = (
+        "import sys;from git_harness.cli import main;"
+        "assert 'mcp' not in sys.modules;assert main(['mcp','--help'])==0;"
+        "assert 'mcp' not in sys.modules"
+    )
+    result = processes.capture([sys.executable, "-I", "-c", script], timeout=10)
+    assert result.returncode == 0 and b"--target" in result.stdout
+
+
+def test_cancel_reaps_only_the_actual_inflight_cli_group(facade, tmp_path):
+    import psutil
+
+    ready = tmp_path / "child.json"
+    script = (
+        "import os,json,time,signal;from pathlib import Path;"
+        "signal.signal(signal.SIGTERM,signal.SIG_IGN);Path("
+        + repr(str(ready))
+        + ").write_text(json.dumps({'pid':os.getpid()}));time.sleep(60)"
+    )
+
+    async def exercise():
+        task = asyncio.create_task(facade.execute((sys.executable, "-I", "-c", script)))
+        async with asyncio.timeout(10):
+            while not ready.exists():
+                await asyncio.sleep(0.01)
+        child = psutil.Process(json.loads(ready.read_text())["pid"])
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+        assert not child.is_running()
+
+    asyncio.run(exercise())
+
+
+def test_missing_tmux_is_scoped_to_nonpreview_run(facade, monkeypatch):
+    from git_harness import mcp_server
+
+    monkeypatch.setattr(mcp_server.shutil, "which", lambda *a, **kw: None)
+    assert asyncio.run(facade.call("run", {}))["exit_code"] == 4
+    assert asyncio.run(facade.call("prime", {}))["exit_code"] == 0
+    seen = []
+
+    async def execute(args, *a, **kw):
+        seen.append(args)
+        return {"exit_code": 0, "stdout": "read-only preview", "stderr": ""}
+
+    facade.execute = execute
+    assert asyncio.run(facade.call("run", {"print_only": True}))["exit_code"] == 0
+    assert seen and "--print" in seen[0]

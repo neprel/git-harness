@@ -567,3 +567,28 @@ adds `saved_triggers` groups with `name`, `status` (`running`, `not-running` or
 `unknown`) and verified associated `worker_ids`; ordinary check prints the saved
 status separately from native availability. See [registration](registration.md)
 for lifecycle and uncertainty limits.
+
+
+## MCP stdio tools
+
+`git-harness mcp [--target PATH]` serves the ten operational commands over stdio;
+use it as a local MCP server, not an interactive shell. Its stdout is protocol
+only. The startup cwd, environment and default target are captured once. Relative
+tool paths use that cwd; explicit targets keep normal CLI resolution. Config and
+prime retain their cwd-based scope. Explicit `stop` GC without a tool target
+retains its documented system-wide scope, even if the server has a default target.
+
+Tools expose the public CLI options through typed schemas: repeatable options
+are arrays, duration values retain units, and boolean flags remain booleans.
+Hidden hook/bootstrap arguments and arbitrary execution/environment inputs are
+not tools. `message` requires a JSON string; exact Unicode/newlines go to its CLI
+child's stdin, never the RPC input. Results contain `exit_code`, `stdout`, `stderr`
+and parsed `metadata` for requested check/sync JSON. A nonzero CLI result is a tool
+execution error; an unsupported protocol or invalid schema is a protocol error.
+
+Watcher/timer starts detach and return after verified initialization; an explicit
+foreground request is unsupported. Remove remains a finite stop-and-delete call.
+Non-preview run creates a new private owned tmux window; preview creates none.
+The result reports `registered` or explicitly unconfirmed `starting`, with window
+and attach locators. It is not the eventual native exit or inference completion.
+See [MCP operation and lifetime](mcp.md) for examples, output limits and cancellation.
