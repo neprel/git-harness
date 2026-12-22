@@ -38,8 +38,13 @@ def result_matches(value, directory):
         except ValueError:
             return False
     if isinstance(value, dict):
-        if value.get("exit_code") == 0 and isinstance(value.get("stdout"), str):
-            return "create: " + str(directory / "tool-preview") in value["stdout"]
+        if (
+            type(value.get("exit_code")) is int
+            and value["exit_code"] == 0
+            and isinstance(value.get("stdout"), str)
+        ):
+            prefix = "create: " + str(directory / "tool-preview") + "/"
+            return any(line.startswith(prefix) for line in value["stdout"].splitlines())
         return any(result_matches(item, directory) for item in value.values())
     if isinstance(value, list):
         return any(result_matches(item, directory) for item in value)
@@ -408,7 +413,7 @@ def exercise(request, monkeypatch, out, client):
             report.update(
                 result="passed",
                 nested_local_discovery=True,
-                fixture_approval="named-server/tool-only",
+                fixture_approval="disposable owned project/profile",
                 consent_menu_coverage=False,
                 preview_wrote_files=False,
             )

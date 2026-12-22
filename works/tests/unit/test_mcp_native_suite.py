@@ -52,3 +52,18 @@ def test_model_claims_and_failed_or_foreign_results_do_not_qualify(tmp_path, val
 def test_unobserved_or_non_json_envelopes_do_not_qualify(tmp_path, prefix, suffix):
     result = {"exit_code": 0, "stdout": "create: " + str(tmp_path / "tool-preview/file")}
     assert not result_matches(prefix + json.dumps(result) + suffix, tmp_path)
+
+
+@pytest.mark.parametrize("code", [False, 0.0])
+def test_non_integer_exit_does_not_qualify(tmp_path, code):
+    assert not result_matches(
+        {"exit_code": code, "stdout": "create: " + str(tmp_path / "tool-preview/file")}, tmp_path
+    )
+
+
+def test_lookalike_folder_or_embedded_claim_does_not_qualify(tmp_path):
+    for text in (
+        "create: " + str(tmp_path / "tool-preview-other/file"),
+        "claimed create: " + str(tmp_path / "tool-preview/file"),
+    ):
+        assert not result_matches({"exit_code": 0, "stdout": text}, tmp_path)

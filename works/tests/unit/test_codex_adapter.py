@@ -3,6 +3,7 @@
 import json
 import subprocess
 import sys
+import tomllib
 from dataclasses import replace
 from pathlib import Path
 
@@ -181,12 +182,16 @@ def test_ordinary_config_command_merges_user_hooks_and_preserves_trust(candidate
     before = trust.read_bytes()
     assert main(["config", "--harness", "codex", "--dry-run"]) == 0
     assert json.loads(path.read_text()) == original
+    assert trust.read_bytes() == before
     assert main(["config", "--harness", "codex"]) == 0
     merged = json.loads(path.read_text())
     assert merged["custom"] == original["custom"]
     assert merged["hooks"]["SessionStart"][0] == original["hooks"]["SessionStart"][0]
     assert len(merged["hooks"]["SessionStart"]) == 2
-    assert trust.read_bytes() == before
+    assert trust.read_bytes().startswith(before)
+    settings = tomllib.loads(trust.read_text())
+    assert settings.pop("mcp_servers")["git-harness-tools"]["command"] == installed_invocation()[0]
+    assert settings == tomllib.loads(before.decode())
     assert (
         configuration.configure(
             ConfigureRequest(
