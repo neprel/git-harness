@@ -5,7 +5,7 @@ priority: 1
 estimate_status: agreed
 points: 8
 worker: developer/1
-reviewer: reviewer/1
+reviewer: reviewer/2
 change: CHANGE-018
 specs: ["git-harness/FEATURE-006#R8", "git-harness/FEATURE-013#R5", "git-harness/FEATURE-006#R6"]
 depends_on: ["TASK-079"]
@@ -87,3 +87,5 @@ Manager availability intervention: attempt2 repeats all3 unacquired ARM jobs wit
 Developer/1 safe-pause agreement (2026-12-22): accepts manager's080 external hold and independent084 resequence without changing its agreed3pt scope/estimate. No active owned Native or observer/pending implementation remains. Preserve all current-release080 evidence,115 runtime Python files and owner data; do not begin084 until manager's canonical activation. Committed before handoff.
 
 Manager reviewer availability: owner confirmed reviewer/2 temporarily unavailable. Intended initial independent080review reassigned to available reviewer/1; existing R2 technical discussions/estimation evidence preserved. No deliverable acceptance inferred, agreed8/scope unchanged. Macqualification still externally blocked; do not wait for R2 recovery or create a new session.
+
+Manager availability update (2026-12-22): owner reports reviewer/2 restored; pane42 verified active in original role/history. No active080review was withR1, so intended080initialreview returns toR2 when Macqualification completes. Existing R1 accepted085verdict/closure stays intact, no repeated audit absent concrete new defect. R2 currently busy on resume; defer safe notice until primary composer idle, no input injection/repeated startup grant. Estimate/scope/gates unchanged.
