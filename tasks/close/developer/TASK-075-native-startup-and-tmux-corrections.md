@@ -1,0 +1,50 @@
+---
+id: TASK-075
+title: Correct startup diagnostics and verified tmux registration
+priority: 1
+points: 5
+worker: developer/1
+reviewer: reviewer/2
+change:
+specs: ["git-harness/FEATURE-003#R1", "git-harness/FEATURE-003#R2", "git-harness/FEATURE-003#R3", "git-harness/FEATURE-003#R4", "git-harness/FEATURE-006#R3", "git-harness/FEATURE-007", "git-harness/FEATURE-008", "git-harness/FEATURE-009", "git-harness/FEATURE-010", "git-harness/FEATURE-012"]
+depends_on: []
+---
+# Objective
+Correct independently reproducible integration defects identified during TASK074 discovery against the existing released contract, without adding new automation/MCP behavior.
+
+## Scope
+Use TASK074 [source findings](../../../probes/TASK-074-manual-feedback-discovery/FINDINGS.md), released1.0.6bf266 and main2fb27620. Remove Claude eager-entry import warning by correcting imports, not blanket warning suppression. Preserve informative named adapter preflight/setup failures through Core for AG history write and Pi launch; distinguish actual unsupported capability from invalid/missing setup or uncertain origin. Keep Claude deferred output informative about observed busy/unknown input without claiming the unretained owner cause.
+Restore common verified tmux discovery/registration for actual visible native TUIs where safely provable across adapters, including Codex/OpenCode. Clear stale associations on owner/session changes; rediscover rather than blindly retaining old panes. A backend PID is not a foreground TUI association. Keep native-first routing, no fallback after possible admission, exact input/idle checks, separate verified Enter and non-tmux native operation.
+
+Non-goals: initialize unused native profiles automatically, bypass native consent/ownership/activity/receipt guards, promise busy native queue for Claude, invent panes from environment only, new daemon/attachment registry/dependencies, owner-profile mutations, live owner session tests, paid inference, inactivity/persistent trigger/MCP feature implementation or publication.
+
+## Acceptance criteria
+- [x] Released Claude module entry no longer emits the reproduced runpy warning; normal native module launch, shared identity environment and diagnostics remain correct.
+- [x] Existing safe preflight refusals retain actionable nonprivate named reasons through CLI/Core; supported adapters are not mislabeled universally unsupported. Real owner AG/Pi cause remains unknown unless actually established.
+- [x] Current verified visible TUI tmux pane/socket association is retained/reacquired on applicable adapter registration and reload; stale/foreign/reused/unverifiable panes never become safe delivery authority. Codex managed backend versus remote TUI distinction is verified with owning tests/isolated actual observations where needed.
+- [x] Delivery refusal explains the observed state/limitation without injecting into drafts/permissions, retrying uncertain admission or weakening exact-input/identity checks. Existing mode limits are documented.
+- [x] Affected owning/Core/integration tests pass, required native observations use approved isolated mocks/latest clients, and reviewer/2 independently accepts exact source. Full integrated release remains manager-owned; no new PRs.
+
+## Progress
+- Exact local source `8fad202da7fe533f435fd3df2128f930340db4e3` (`verification/task-075-native-startup`),24 task-owned product/test/doc paths atop main2fb27620. No version/dependency/license/workflow/owner-profile changes, real index mutation, push, Native client execution or new PR. Actual owner AG/Pi/Claude causes remain UNKNOWN; [TASK074 findings](../../../probes/TASK-074-manual-feedback-discovery/FINDINGS.md) retain source research.
+- Claude identity names moved to existing lightweight package; fresh direct installed module-entry subprocess has its normal invalid-arguments refusal without runpy warning. Core retains trusted adapter reason; AG reports static failed executable/profile/target/inactivity/selection preflight, Pi retains named setup/origin HistoryConflict. Definite preflight failure remains distinct from post-publication uncertainty and no-retry.
+- Embedded Codex/OpenCode/Pi freshly discover against verified current native TUI; reload can remove unverified oldpane. Managed Codex discovers against its captured spawned remote TUI, retaining backend owner/socket. Actual owned-Python headless-backend+privatePTY control verifies this distinction with real kernel terminal/foreground facts and mocked tmux metadata. Shared-daemon hook without actual TUI identity still omits pane; no environment-only/stale association, new registry, safe_terminal authority or input-policy change. Existing tmux exact-input/paste/separateEnter/ownership tests retained.
+- Full portable gate6838PASS/21 established native deselections/178.68s; branch5024/5888=85.3261% (combined90.823%). Ruff lint/format357files, requirement map and diffcheckPASS. Fresh rebuilt1.0.6 wheel+sdist verifier29/29PASS. Owning source controls are committed and covered by fullgate; no actual Native compatibility or future release qualification is inferred. Manager owns affected isolated Native/CI and integrated release route.
+- Mind(developer): reused NORM001/current contracts, native-binding-retention/oracle/helper-consumer and shared-role preflight finding. Captured [module-entry-import-closure.md](../../../agents/developer/.notes/module-entry-import-closure.md). No new snapshots, manifests or duplicate logs.
+
+## Review request
+Initial independent review of `8fad202da7fe533f435fd3df2128f930340db4e3` atop2fb27620: verify the four scoped corrections, committed regression controls, full portable/85%branch gate and fresh distribution29 results above. No automatic native setup, native protocol/consent/queue changes or historical owner-cause claim. Review the backend/TUI metadata-only boundary and unprovable shared-daemon-pane omission explicitly. Full affected Native/remote/release gates stay source-scoped and manager-owned. Corrections return directly to original reviewer/2; no per-file approval or extra process packet.
+
+## Review
+ACCEPTED by `reviewer/2` on exact revision `8fad202da7fe533f435fd3df2128f930340db4e3` (`verification/task-075-native-startup`, 24 paths atop `2fb27620`, `works/` working tree byte-identical, `git diff --check` clean).
+
+- **Independent verification**: Audited all 24 changed paths against `FEATURE-003`, `FEATURE-006..010`, `FEATURE-012` and `NORM-001`. Ran 1,000 affected unit/core/adapter/tmux/delivery/release tests (574 + 284 + 142, all PASS), Ruff lint + format check (357 files clean), direct `uv run python -I -B -m git_harness.harnesses.claude.launch` smoke (exact stderr without `RuntimeWarning`, rc=1), and verified byte-for-byte parity of all 12 changed source files inside rebuilt `works/dist/git_harness-1.0.6-py3-none-any.whl` and `git_harness-1.0.6.tar.gz` against `8fad202d`. Reused developer's full portable gate (`6,838 PASS`, `85.3261%` branch) and fresh `verify_distribution` (`29/29 PASS`) proportionally without redundant Native replay.
+- **Verified boundaries**: Claude `IDENTITY_ENVIRONMENT`/`REGISTRATION` move removes eager `claude.launch` import without warning suppression. `history.py:2495` and `launch.py:315` retain static non-private adapter `Unsupported.reason` (AG 7 static preflight stages; Pi `HistoryConflict` strings audited path/content-free) while keeping `definite_failure=True` import abort and no profile auto-init. `delivery.py:104-107` includes `Activity` (`StrEnum`) + probe reason without weakening idle/input/fallback guards. Embedded Codex, OpenCode, Pi and managed Codex (`_visible_endpoints` against captured remote TUI with exit/birth recheck, retaining backend owner/socket; real owned-Python PTY control passes) rediscover fresh panes and drop unverified old panes on reload; shared-daemon Codex hook (`shared=True`) omits unprovable pane; `tmux` metadata grants no `safe_terminal` authority.
+- **Findings**: Zero `BLOCKER`, zero `DEBT`. Two non-blocking `SUGGESTION`s (manager disposition): (1) `opencode/registration.py:188-196` invokes `TmuxTransport().discover_current` inside `_native()`, which is also called on alive `cleanup` callbacks (line 241) where endpoints are not published — limiting discovery to `operation == "init"` avoids an unnecessary tmux query on cleanup; (2) `test_codex_registration.py:761-795` verifies `shared=True` omits `tmux` without setting `TMUX_PANE` — adding `TMUX_PANE` + a fail-if-called `discover_current` stub would explicitly pin the `if not shared:` guard.
+- **Limits**: Original owner AG/Pi/Claude failure causes remain `UNKNOWN`. Affected isolated Native/CI and integrated release gates remain manager-owned; no Native client execution or publication performed.
+- **Mind(reviewer/2)**: Recalled `NORM-001` and existing binding/oracle/precondition notes; no new note needed (covered by existing lessons).
+
+## Decisions
+Owner requested investigation/specs/tasks/implementation/release from manual notes. This task restores existing approved observable behavior; no substantial new feature approval is inferred. TASK074 feature discovery continues independently, no false dependency on unanswered inactivity/MCP choices. Manager owns remote integration/release; worker routine authority covers implementation/isolated tests/local task commits and corrections, no intermediate approvals.
+
+Manager closure (2026-12-22): completed after R2 ACCEPT exact8fad202d. Both suggestions discarded as unselected optional improvements, not a promised backlog: narrowing the bounded cleanup tmux query has no demonstrated correctness defect; the additional fail-if-called test is strengthening beyond the accepted source audit/observable shared-mode and real-PTY controls. No blocker/debt remains. Current user AG/Pi/deferred causes stay UNKNOWN. Affected native/integrated release qualification remains manager-owned in the combined next release, not claimed from these Python controls. No additional implementation/testing under075.
