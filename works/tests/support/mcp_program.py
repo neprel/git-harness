@@ -88,6 +88,8 @@ if len(sys.argv) > 1 and sys.argv[1] != "mcp":
 if len(sys.argv) > 1 and os.environ.get("GIT_HARNESS_MCP_TEST_WAIT") == sys.argv[1]:
     import signal
 
-    (root / "inflight.json").write_text(json.dumps({"pid": os.getpid()}))
+    from git_harness.session import atomic_json
+
+    atomic_json(root / "inflight.json", {"pid": os.getpid()})
     signal.pause()
 raise SystemExit(main())

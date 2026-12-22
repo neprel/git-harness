@@ -23,20 +23,19 @@ uvx git-harness prime
 uvx git-harness --help
 ```
 
-Workers are foreground unless `-b`. Save with `--name NAME --save`; ordinary stop
-keeps definitions, `--remove NAME` deletes after verified stop. Managed run restores
-missing saved triggers once. Inactivity is generic quiet time, not task status.
+Workers are foreground unless `--background` (`-b`). Save with `--name NAME --save`;
+stop keeps definitions; `--remove NAME` deletes after verified stop. Managed run
+restores missing triggers once. Inactivity is quiet time, not task status.
 
-MCP exposes tools over stdio. Worker tools detach; interactive
-run opens a new owned tmux window. Normal CLI run remains interactive. Use
-`--from .` when a reply is needed; reply using received `from` as `--target`.
-Transport acceptance is not inference completion. Unknown/admitted operations
-must not be retried blindly.
+MCP exposes tools over stdio. Worker tools detach; run opens a new owned tmux
+window. CLI run stays interactive. Use `--from .` when a reply is needed; reply
+with the received `from` value as `--target`. Transport acceptance is not inference
+completion. Unknown/admitted operations must not be retried blindly.
 
-Normal run and explicit sync enable history. Exit normally before deliberately
-including portable history files in Git; generated rules ignore them by default.
-Keep private runtime/account files local. Receiving run uses its own profile/model.
-See the CLI, watcher, timer and history guides for options and limits.
+Run and explicit sync enable history. Exit normally before deliberately including
+portable history files in Git; generated rules ignore them by default. Keep private
+runtime/account files local. Receiving run uses its own profile/model. See the CLI,
+watcher, timer and history guides for options and limits.
 
 """
 

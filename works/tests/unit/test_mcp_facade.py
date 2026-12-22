@@ -72,6 +72,7 @@ def test_all_operational_tools_preserve_cli_arguments_and_private_input(facade, 
         ("mcp", {}),
         ("message", {}),
         ("message", {"message": None}),
+        ("message", {"message": "bad\x00message"}),
         ("message", {"message": "ok", "hook": "claude"}),
         ("check", {"timeout": True}),
         ("check", {"unexpected": "secret"}),
@@ -97,6 +98,8 @@ def test_bad_protocol_arguments_never_invoke_an_operation(facade, name, values):
 def test_worker_removal_and_global_gc_keep_existing_scope_exceptions(facade):
     assert "--background" not in facade.arguments("timer", {"remove": "tick"})
     assert not any(a.startswith("--target") for a in facade.arguments("stop", {"gc": True}))
+    assert facade.interfaces["message"][1]["properties"]["target"]["default"] == facade.target
+    assert "default" not in facade.interfaces["stop"][1]["properties"]["target"]
     assert "--target=explicit" in facade.arguments("stop", {"gc": True, "target": "explicit"})
     assert asyncio.run(facade.call("timer", {"every": "1h", "background": False}))["exit_code"] == 4
     assert all(

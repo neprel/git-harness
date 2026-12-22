@@ -59,7 +59,7 @@ def command_interfaces():
             value = (
                 {"type": "boolean"}
                 if isinstance(action, (argparse._StoreTrueAction, argparse._StoreFalseAction))
-                else {"type": "string", "minLength": 1}
+                else {"type": "string", "minLength": 1, "pattern": r"^[^\u0000]*$"}
             )
             if action.choices is not None:
                 value["enum"] = list(action.choices)
@@ -140,6 +140,15 @@ class Facade:
         Environment.from_environ(self.environment)  # Invalid setup never starts serving.
         self.invocation = installed_invocation()
         self.interfaces = command_interfaces()
+        for name, (_, schema, _) in self.interfaces.items():
+            if "target" in schema["properties"]:
+                if name == "stop":
+                    schema["properties"]["target"].pop("default", None)
+                    schema["properties"]["target"]["description"] += (
+                        "; ordinary stop uses server default, unqualified gc is system-wide"
+                    )
+                else:
+                    schema["properties"]["target"]["default"] = self.target
         self.tmux_name = "git-harness-mcp-" + uuid.uuid4().hex
         self.tmux_session = "run"
         self.tmux_used = False

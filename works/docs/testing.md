@@ -586,3 +586,21 @@ FEATURE-004 R6 / FEATURE-002 R7) map to `unit/test_trigger_definitions.py`,
 `integration/test_watcher.py`. Controls preserve earlier identity/context guards,
 cover concurrent writes, partial start failure and reused/unknown worker refusal,
 and exercise saved watcher/timer execution through owned Python adapters.
+
+## General MCP facade
+
+Generic SDK modern/legacy stdio, ten-tool/schema/CLI fidelity, missing-tmux errors,
+private input and cancellation/EOF worker ownership controls remain portable.
+The real external tmux control uses the existing native opt-in marker. Run the
+exact node in a prepared isolated environment on each supported OS:
+
+```sh
+uv run --locked --no-sync pytest -m native --no-cov -q tests/integration/test_mcp_stdio.py::test_explicit_run_owns_new_windows_and_continues_after_mcp_eof
+```
+
+This node uses owned Python adapters and a private tmux context, never credentials,
+owner profiles or model calls. It verifies literal argv, distinct owned windows,
+registration, continued native-window lifetime after MCP EOF and normal Core exit.
+A missing tmux prerequisite is an environment failure, not a passing functional
+gate. Integrated verification must explicitly select this same node in both
+prepared native jobs and retain its result separately from coding-client cases.

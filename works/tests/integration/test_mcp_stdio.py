@@ -104,6 +104,7 @@ def test_real_protocol_and_cli_tools_preserve_data_then_workers_survive_eof(
     asyncio.run(exercise())
 
 
+@pytest.mark.native
 def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
     import fcntl
     import shutil
