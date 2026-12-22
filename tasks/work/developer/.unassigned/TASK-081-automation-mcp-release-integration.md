@@ -2,7 +2,7 @@
 id: TASK-081
 title: Integrated automation/MCP release
 priority: 1
-estimate_status: proposed
+estimate_status: agreed
 points: 5
 worker: developer/1
 reviewer: reviewer/2
@@ -53,3 +53,4 @@ Owner task split (2026-12-22): documentation moved to dedicated TASK-083, after 
 ## Estimation revision after documentation split
 Developer/1 proposes **5 points** for revised integration; initial/agreed **5** preserved as history. Named reviewer reviewer/2. TASK-083 owns ALL post-CI README/docs authoring;081 consumes accepted docs and does not count that work. Remaining scope still spans fresh version/SDK distributions, exact-source portable/branch gates, proportional saved-trigger/MCP plus bothOS Native/cycle selection (including079 owned tmux node), and manager-owned exact-main3greens/build-only/final readiness/publication handoff. Reuse established nine-job/offline mechanisms; comparables TASK-070 (5, shared Native integration) and TASK-071 (5, release boundary) support5 despite the removed docs because packaging/selection/qualification remains a coherent integration task. Component defects stay direct owning corrections; no new CI framework assumed.
 Mind(developer estimation): reused NORM001, portable/native fixture and MCP CLI lifetime notes; capture none (no new technical finding).
+Reviewer/2 agrees **5 points** for revised integration (initial/prior agreed 5 preserved as history; zero double-counting of `TASK-083` docs authoring). Even consuming accepted `TASK-083` docs read-only, remaining scope covers fresh `1.0.x`/SDK-lock wheel/sdist offline checks, explicit both-OS native CI wiring for `TASK-079`'s real owned-tmux node plus representative saved-trigger/MCP/history-cycle proofs, 6-cell portable >=85% branch gates, composed `CHANGE-018`/`CHANGE-019` archival, and exact-main 3x9-job CI/build-only Release readiness — aligning with `TASK-070` (5, no docs) and `TASK-071` (5) rather than a 3-point slice. Mind(reviewer/2): reused `NORM-001` and `mcp-cli-boundary-review`; capture none.
