@@ -21,3 +21,9 @@ Early test recipe corrections were TEST issues, not product causes: Codex Respon
 ## Remaining
 
 Turn the sufficient native controls into the existing maintained test route, qualify Mac through approved prepared isolation, finish affected configuration/package checks and submit independent review. TASK083 owns final README/docs refresh after successful implementation CI;081 owns integrated source/CI/build/release gates. No extra proof packet or full Native freshness matrix is required here.
+
+## Maintained-route checkpoint and effort disposition
+
+Sourcec5ceaec3 adds the maintained native control and required mcp_tools acceptance case to the existing map (all previous lifecycle nodes retained; no workflow change). Standard run_native inside isolation with PYTEST_ADDOPTS selecting test_project_local_tools qualified Claude/OpenCode/Pi/Antigravity, one PASS each. Confinement reports loopback connected/external IPv4,IPv6,DNS denied errno101. Codex itself completed the real MCP config call with structured exit0, but the stronger mock-result parser rejected its native string envelope: `Wall time: <duration> seconds` then `Output:` then the JSON result. The earlier prototype's bounded result-path check had passed; this maintained matcher is a TEST defect, not a product regression.
+
+After three unsuccessful local matcher diagnostic iterations, the final failure-only existing provider request retained the exact envelope (synthetic fixture only; no owner data). PLANNING escalation proposed a prefix-specific parser correction plus deterministic regression and one affected Codex run. Raw requests stay in temporary standard failure retention, not committed/copied here. A separate failure-export call signature mistake was corrected to use the existing bytes/default API and preserve the original AssertionError. No new hosted run or runtime fix was inferred. Independent packaging remains eligible while disposition is pending.
