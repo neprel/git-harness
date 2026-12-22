@@ -105,3 +105,39 @@ def test_captured_owner_and_adapter_registry_reach_worker_gate(workspace, regist
     assert watcher.WatcherCommand().execute(arguments(workspace, registered)) == 0
     assert observed[0][0].owner == expected
     assert observed[0][1]["adapters"] is watcher.HARNESSES
+
+
+@pytest.mark.parametrize("mode", ["directory-alias", "explicit-file-alias"])
+def test_custom_target_alias_sets_output_base_without_changing_command_path_resolution(
+    workspace, fake_harness, monkeypatch, mode
+):
+    launch = workspace.work / "agents/assistant/1"
+    launch.mkdir(parents=True)
+    target = Target(launch / "selected/recipient.json", launch)
+    process = psutil.Process()
+    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), "native-runtime")
+    register(target, NativeSession("fake", "native-A", launch, owner=owner), fake_harness, 1)
+    alias = workspace.work / "recipient-alias"
+    alias.symlink_to(launch, target_is_directory=True)
+    args = arguments(workspace, target)
+    args.target = str(alias if mode == "directory-alias" else alias / "selected/recipient.json")
+    args.environment = Environment.from_environ(
+        {
+            **workspace.environment,
+            "GIT_HARNESS_DIR": "selected",
+            "GIT_HARNESS_FILE": "recipient.json",
+        }
+    )
+    captured = []
+    monkeypatch.setattr(
+        watcher,
+        "run_foreground",
+        lambda spec, initialize, run, **kw: captured.append(
+            (spec, initialize.__self__.settings.paths)
+        ),
+    )
+    assert watcher.WatcherCommand().execute(args) == 0
+    spec, paths = captured[0]
+    assert spec.target.path == target.path and paths.directory == workspace.work
+    assert paths.output_directory == launch and paths.patterns == ("../../../tasks/**",)
+    assert paths.change("modified", "tasks/世界.md")["path"] == "../../../tasks/世界.md"

@@ -118,20 +118,25 @@ def test_foreground_actual_hidden_moves_exclusions_and_ctrl_c(watcher):
     assert watcher.captured() == []
     hidden = watcher.tasks / ".hidden/世界.md"
     hidden.write_text("new")
-    until(lambda: any(value.get("path") == "tasks/.hidden/世界.md" for value in changes(watcher)))
+    until(
+        lambda: any(
+            value.get("path") == "../../../tasks/.hidden/世界.md" for value in changes(watcher)
+        )
+    )
     (watcher.tasks / "private/ignored.md").write_text("excluded")
     moved = watcher.tasks / "done.md"
     hidden.rename(moved)
     until(
         lambda: any(
-            value.get("type") == "moved" and value.get("to") == "tasks/done.md"
+            value.get("type") == "moved" and value.get("to") == "../../../tasks/done.md"
             for value in changes(watcher)
         )
     )
     moved.unlink()
     until(
         lambda: any(
-            value == {"type": "deleted", "path": "tasks/done.md"} for value in changes(watcher)
+            value == {"type": "deleted", "path": "../../../tasks/done.md"}
+            for value in changes(watcher)
         )
     )
     process.send_signal(signal.SIGINT)
@@ -140,7 +145,7 @@ def test_foreground_actual_hidden_moves_exclusions_and_ctrl_c(watcher):
     assert "Inspect 世界" not in stdout.decode() + stderr.decode()
     assert all(entry["message"].get("message") == "Inspect 世界" for entry in watcher.captured())
     assert not any(
-        "private" in str(value) or value.get("path") == "tasks/existing.md"
+        "private" in str(value) or value.get("path") == "../../../tasks/existing.md"
         for value in changes(watcher)
     )
 
@@ -157,7 +162,9 @@ def test_background_preserves_original_cwd_and_returns_existing_equivalent_worke
     assert duplicate.returncode == 0, duplicate_err.decode()
     assert len(watcher.records()) == 1 and record["id"] in duplicate_out.decode()
     (watcher.tasks / "relative.md").write_text("observed from caller cwd")
-    until(lambda: any(value.get("path") == "tasks/relative.md" for value in changes(watcher)))
+    until(
+        lambda: any(value.get("path") == "../../../tasks/relative.md" for value in changes(watcher))
+    )
     assert stop_workers(watcher.target, 2) == [record["id"]]
     assert watcher.records() == []
 
@@ -175,7 +182,7 @@ def test_busy_defers_one_pending_batch_until_same_owner_reconnects(watcher):
     assert watcher.captured()[0]["message"] == {
         "event": "fs.changed",
         "rescan": True,
-        "paths": ["tasks/**/*.md"],
+        "paths": ["../../../tasks/**/*.md"],
     }
 
 
@@ -239,7 +246,7 @@ def test_root_recreation_recovers_native_watch_and_requests_rescan(watcher):
         lambda: any(
             entry["message"].get("rescan")
             or any(
-                value.get("path") == "tasks/after.md"
+                value.get("path") == "../../../tasks/after.md"
                 for value in entry["message"].get("changes", [])
             )
             for entry in watcher.captured()[recreation_boundary:]
@@ -291,7 +298,7 @@ def test_explicitly_ignored_log_inside_watch_does_not_feed_back(watcher):
     (watcher.tasks / "source.md").write_text("source")
     until(watcher.captured)
     time.sleep(0.15)
-    assert not any(value.get("path") == "tasks/own.md" for value in changes(watcher))
+    assert not any(value.get("path") == "../../../tasks/own.md" for value in changes(watcher))
     assert process.poll() is None
 
 
@@ -312,11 +319,15 @@ def test_only_own_log_is_automatically_excluded_and_reported(watcher, background
         assert stderr.decode().count("excluding own log:") == 1
     until(watcher.records)
     other_log.write_text("another log follows ordinary patterns")
-    until(lambda: any(value.get("path") == "tasks/other.log" for value in changes(watcher)))
+    until(
+        lambda: any(value.get("path") == "../../../tasks/other.log" for value in changes(watcher))
+    )
     (watcher.tasks / "source.md").write_text("watched source")
-    until(lambda: any(value.get("path") == "tasks/source.md" for value in changes(watcher)))
+    until(
+        lambda: any(value.get("path") == "../../../tasks/source.md" for value in changes(watcher))
+    )
     time.sleep(0.3)
-    assert not any(value.get("path") == "tasks/own.log" for value in changes(watcher))
+    assert not any(value.get("path") == "../../../tasks/own.log" for value in changes(watcher))
     stop_workers(watcher.target, 2)
     if not background:
         _, stderr = process.communicate()
@@ -331,12 +342,14 @@ def test_own_open_log_remains_excluded_after_move(watcher):
     until(watcher.records)
     own_log.rename(moved_log)
     (watcher.tasks / "source.md").write_text("source event writes to the open moved log")
-    until(lambda: any(value.get("path") == "tasks/source.md" for value in changes(watcher)))
+    until(
+        lambda: any(value.get("path") == "../../../tasks/source.md" for value in changes(watcher))
+    )
     time.sleep(0.3)
     assert not any(
-        value.get("path") in {"tasks/own.log", "tasks/moved.log"}
-        or value.get("from") in {"tasks/own.log", "tasks/moved.log"}
-        or value.get("to") in {"tasks/own.log", "tasks/moved.log"}
+        value.get("path") in {"../../../tasks/own.log", "../../../tasks/moved.log"}
+        or value.get("from") in {"../../../tasks/own.log", "../../../tasks/moved.log"}
+        or value.get("to") in {"../../../tasks/own.log", "../../../tasks/moved.log"}
         for value in changes(watcher)
     )
     assert process.poll() is None
@@ -351,3 +364,22 @@ def test_quiet_still_reports_own_log_exclusion_once(watcher):
     assert process.returncode == 0 and stdout == b""
     assert stderr.decode().count("excluding own log:") == 1
     assert log.read_text().count("excluding own log:") == 1
+
+
+def test_actual_inactivity_worker_notifies_once_then_matching_activity_rearms(watcher):
+    process = watcher.start(
+        "--inactive-for", "200ms", "--events", "modified", "--message", "status?"
+    )
+    until(watcher.records)
+    first = until(watcher.captured)[0]["message"]
+    assert first["event"] == "fs.inactive" and first["quiet_for"] == 0.2
+    assert first["paths"] == ["../../../tasks/**/*.md"] and first["message"] == "status?"
+    (watcher.tasks / "activity.md").write_text("matching physical activity")
+    until(lambda: len(watcher.captured()) >= 2)
+    second = watcher.captured()[1]["message"]
+    assert second["event"] == "fs.inactive" and second["timestamp"] != first["timestamp"]
+    assert all(x["message"]["event"] == "fs.inactive" for x in watcher.captured())
+    process.send_signal(signal.SIGINT)
+    _, stderr = process.communicate()
+    assert process.returncode == 0, stderr
+    assert watcher.records() == []

@@ -572,3 +572,10 @@ OpenCode retains distinct XDG roots and Antigravity its separate HOME. Ordinary
 controls verify the fixture protocol and command defaults; actual combined Native
 qualification remains required at the exact revised source. Historical accepted
 five-Main evidence above does not qualify these revised paths.
+
+Watcher recipient-relative path and one-shot inactivity contracts (CHANGE-018,
+FEATURE-004 R1/R5) map to `unit/test_watcher_batches.py`,
+`unit/test_watcher_runtime.py`, `unit/test_watcher_options.py`,
+`unit/test_watcher_command.py` and `integration/test_watcher.py`. Controlled
+monotonic clocks verify quiet boundaries, filtering/rearm, stale pending refusal
+and uncertainty; existing owned workers exercise physical filesystem delivery.

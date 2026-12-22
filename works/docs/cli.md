@@ -422,6 +422,7 @@ Bad durations/messages/paths return 2. See [worker lifecycle](workers.md).
 | `--events TYPES` | Comma-separated created,modified,deleted,moved; default all, duplicates deduplicated |
 | `--debounce DURATION` | Quiet delay after latest change, `10s` |
 | `--max-wait DURATION` | Deadline after first change, `60s` |
+| `--inactive-for DURATION` | Absent by default; positive duration selects one-shot inactivity-only mode |
 
 ```sh
 git-harness watcher --target agents/reviewer/1 --path 'src/**/*.py' --ignore '**/__pycache__/**' --message 'Review changes' --name review-files -b --log-file watcher.log
@@ -432,6 +433,12 @@ component, `**` spans zero or more directories; literal directories include thei
 descendants. No initial-enumeration events. Sends one `fs.changed` JSON text with
 `changes` (type/path, or moved from/to), optional message. More than 50 distinct
 changes, event loss or root reconciliation sends `rescan: true` and paths instead.
+Event/move/rescan paths use the recipient launch directory as their output base,
+including `..`; inclusion/ignore arguments still resolve from the command cwd.
+With `--inactive-for`, send only one `fs.inactive` per quiet period with UTC
+scheduled-boundary timestamp, seconds `quiet_for`, watched `paths` and optional
+message. Matching activity rearms; event loss/root replacement starts a fresh
+interval, not an inactivity claim. Debounce/max-wait do not schedule this mode.
 Only this worker's own log is automatically excluded, with a stderr notice even
 in quiet mode. Routine output lists changes/batches/send outcomes. Invalid event
 lists, empty/non-UTF-8 path input or inaccessible watch roots require fixing arguments/permissions;

@@ -11,6 +11,7 @@ import time
 from argparse import ArgumentParser, Namespace
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
 from watchdog.events import EventsLostEvent, FileSystemEventHandler
@@ -28,7 +29,7 @@ from ..processes import (
     run_foreground,
     start_background,
 )
-from ..session import invalid, read_registration, registered_owner, resolve_target
+from ..session import invalid, native_session, read_registration, registered_owner, resolve_target
 from ..validation import duration, event_types, nonempty
 
 
@@ -65,6 +66,8 @@ class WatchPaths:
         paths: tuple[str, ...],
         ignores: tuple[str, ...] = (),
         own_log: Path | None = None,
+        *,
+        output_directory: Path | None = None,
     ):
         if not paths:
             raise invalid("at least one watched path is required")
@@ -74,6 +77,7 @@ class WatchPaths:
         except (UnicodeError, ValueError) as error:
             raise invalid("watch patterns must be nonempty valid UTF-8 paths") from error
         self.directory = directory.resolve()
+        self.output_directory = (output_directory or directory).resolve()
         self.paths = tuple(sorted({normalized_path(value, self.directory) for value in paths}))
         self.ignores = tuple(sorted({normalized_path(value, self.directory) for value in ignores}))
         self.own_log = own_log
@@ -97,8 +101,8 @@ class WatchPaths:
 
     def display(self, path: Path) -> str:
         try:
-            return path.relative_to(self.directory).as_posix()
-        except ValueError:
+            return Path(os.path.relpath(path, self.output_directory)).as_posix()
+        except (ValueError, OSError):
             return path.as_posix()
 
     def includes(self, path: Path) -> bool:
@@ -242,6 +246,69 @@ class PendingBatch:
                     self._rescan = True
 
 
+@dataclass(frozen=True)
+class InactivityData:
+    generation: int
+    timestamp: float
+    quiet_for: float
+
+    def payload(self, paths: tuple[str, ...], message: str | None = None) -> dict:
+        result = {
+            "event": "fs.inactive",
+            "timestamp": datetime.fromtimestamp(self.timestamp, UTC)
+            .isoformat()
+            .replace("+00:00", "Z"),
+            "quiet_for": self.quiet_for,
+            "paths": list(paths),
+        }
+        if message is not None:
+            result["message"] = message
+        return result
+
+
+class QuietPeriod:
+    """One notification per observed quiet period; callbacks rearm under the same lock."""
+
+    def __init__(self, interval: float, wall_clock: Callable[[], float]):
+        self.interval, self.wall_clock = interval, wall_clock
+        self._lock = threading.Lock()
+        self._generation = 0
+        self._deadline = None
+        self._timestamp = None
+        self._taken = False
+
+    def rescan(self, now: float) -> None:
+        with self._lock:
+            self._generation += 1
+            self._deadline = now + self.interval
+            self._timestamp = self.wall_clock() + self.interval
+            self._taken = False
+
+    def add(self, change: dict, now: float) -> None:
+        self.rescan(now)
+
+    @property
+    def deadline(self) -> float | None:
+        with self._lock:
+            return None if self._taken else self._deadline
+
+    def take(self, now: float) -> InactivityData | None:
+        with self._lock:
+            if self._taken or self._deadline is None or now < self._deadline:
+                return None
+            self._taken = True
+            return InactivityData(self._generation, self._timestamp, self.interval)
+
+    def current(self, notification: InactivityData) -> bool:
+        with self._lock:
+            return self._generation == notification.generation
+
+    def restore(self, notification: InactivityData) -> None:
+        with self._lock:
+            if self._generation == notification.generation:
+                self._taken = False
+
+
 class RootChangedEvent(EventsLostEvent):
     """An FSEvents watch root changed and its stream must be rebound."""
 
@@ -288,9 +355,10 @@ class WatchSettings:
     unavailable_timeout: float | None
     timeout: float
     message: str | None = None
+    inactive_for: float | None = None
 
     def configuration(self) -> dict:
-        return {
+        result = {
             "cwd": str(self.paths.directory),
             "path": [str(path) for path in self.paths.paths],
             "ignore": [str(path) for path in self.paths.ignores],
@@ -301,7 +369,11 @@ class WatchSettings:
             "unavailable_timeout": self.unavailable_timeout,
             "timeout": self.timeout,
             "message": self.message,
+            "inactive_for": self.inactive_for,
         }
+        if self.inactive_for is not None:
+            del result["debounce"], result["max_wait"]
+        return result
 
 
 class WatchEvents(FileSystemEventHandler):
@@ -315,7 +387,7 @@ class WatchEvents(FileSystemEventHandler):
         now = runtime.clock()
         if isinstance(event, EventsLostEvent):
             runtime.pending.rescan(now)
-            if isinstance(event, RootChangedEvent):
+            if isinstance(event, RootChangedEvent) or runtime.settings.inactive_for is not None:
                 runtime.rebind.set()
             runtime.wakeup.set()
             return
@@ -365,13 +437,18 @@ class WatchRuntime:
         *,
         observer_factory: Callable = create_observer,
         clock: Callable[[], float] = time.monotonic,
+        wall_clock: Callable[[], float] = time.time,
         verbose: bool = False,
         quiet: bool = False,
     ):
         self.settings, self.session = settings, session
         self.observer_factory, self.clock = observer_factory, clock
         self.verbose, self.quiet = verbose, quiet
-        self.pending = PendingBatch(settings.debounce, settings.max_wait)
+        self.pending = (
+            PendingBatch(settings.debounce, settings.max_wait)
+            if settings.inactive_for is None
+            else QuietPeriod(settings.inactive_for, wall_clock)
+        )
         self.wakeup, self.rebind = threading.Event(), threading.Event()
         self.handler = WatchEvents(self)
         self.observer = None
@@ -423,6 +500,8 @@ class WatchRuntime:
         # initialization. Keep excluding that same open file after a rename.
         self.settings.paths.capture_log()
         self._start_observer(self._signature())
+        if isinstance(self.pending, QuietPeriod):
+            self.pending.rescan(self.clock())
         self.next_check = self.clock() + self.settings.check_interval
         if self.verbose:
             print(
@@ -447,7 +526,12 @@ class WatchRuntime:
             self._start_observer(signature)
             self.pending.rescan(self.clock())
             if not self.quiet:
-                print("filesystem watch reconciled; rescan pending", flush=True)
+                print(
+                    "filesystem watch reconciled; fresh quiet baseline"
+                    if isinstance(self.pending, QuietPeriod)
+                    else "filesystem watch reconciled; rescan pending",
+                    flush=True,
+                )
 
     def tick(self) -> None:
         if self.stopped:
@@ -473,12 +557,16 @@ class WatchRuntime:
         if self.verbose:
             print(payload, flush=True)
         if not self.quiet:
-            if batch.rescan:
+            if isinstance(batch, InactivityData):
+                print(f"inactivity: {batch.quiet_for:g} seconds", flush=True)
+            elif batch.rescan:
                 print("batch: rescan", flush=True)
             else:
                 for change in batch.changes:
                     print("change: " + json.dumps(change, ensure_ascii=False), flush=True)
                 print(f"batch: {len(batch.changes)} changes", flush=True)
+        if isinstance(batch, InactivityData) and not self.pending.current(batch):
+            return
         result = self.session.send(payload)
         if result.status == DeliveryStatus.ACCEPTED:
             self.retry_at = 0
@@ -544,13 +632,17 @@ class WatcherCommand:
             default=DEFAULTS.max_wait,
             help="maximum delay after first change",
         )
+        parser.add_argument(
+            "--inactive-for",
+            type=duration,
+            default=DEFAULTS.automatic,
+            help="quiet duration; omitted: change events, otherwise one-shot inactivity only",
+        )
         add_worker_options(parser)
 
     def execute(self, args: Namespace) -> int:
         if args.worker_bootstrap is not None and args.background:
             raise invalid("a worker bootstrap cannot start another background worker")
-        settings = settings_from_args(args)
-        log_file = normalized_path(args.log_file, args.launch_directory) if args.log_file else None
         target = resolve_target(args.target, args.launch_directory, args.environment)
         data = read_registration(target)
         owner, alive = registered_owner(target, data)
@@ -558,6 +650,9 @@ class WatcherCommand:
             raise GitHarnessError(
                 "owner_changed", "watcher runtime ownership is unverified", ExitCode.CONFLICT
             )
+        recipient = native_session(target, data, owner).launch_directory
+        settings = settings_from_args(args, output_directory=recipient)
+        log_file = normalized_path(args.log_file, args.launch_directory) if args.log_file else None
         invocation = tuple(sys.orig_argv)
         spec = WorkerSpec(
             target,
@@ -602,7 +697,7 @@ class WatcherCommand:
         return ExitCode.SUCCESS
 
 
-def settings_from_args(args: Namespace) -> WatchSettings:
+def settings_from_args(args: Namespace, *, output_directory: Path | None = None) -> WatchSettings:
     if args.message is not None:
         try:
             args.message.encode("utf-8")
@@ -614,6 +709,7 @@ def settings_from_args(args: Namespace) -> WatchSettings:
             tuple(args.path),
             tuple(args.ignore),
             normalized_path(args.log_file, args.launch_directory) if args.log_file else None,
+            output_directory=output_directory,
         ),
         tuple(args.events),
         args.debounce,
@@ -622,4 +718,5 @@ def settings_from_args(args: Namespace) -> WatchSettings:
         args.unavailable_timeout,
         args.timeout,
         args.message,
+        args.inactive_for,
     )

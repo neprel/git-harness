@@ -27,7 +27,10 @@ durations. Identical changes are deduplicated while distinct changes keep their
 order. The limit is 50 distinct changes; overflow replaces the list with
 `rescan: true` and the watched patterns. Native event loss and watch-root
 replacement/recreation also request reconciliation and a rescan. Paths are
-normalized relative to the startup directory when possible, absolute otherwise.
+normalized relative to the recipient's resolved launch directory, including `..`
+for paths outside it. Only use an absolute path when a relative representation
+is unavailable. The `.harness` directory is not the output base. Includes and
+ignores still resolve from the command's startup directory.
 
 Each notification is one UTF-8 JSON object, without reading file contents:
 
@@ -66,3 +69,28 @@ Stop preserves the harness and history; see [worker ownership and cleanup](worke
 Filesystem behavior is verified with isolated watchdog processes on macOS and
 Linux, using a synthetic recording adapter. This does not establish compatibility
 for an unverified native harness or Windows filesystem backend.
+
+## Quiet-period notifications
+
+Use `--inactive-for 30m` to select inactivity-only mode, for example:
+
+```sh
+git-harness watcher --target agents/supervisor/1 --path 'tasks/**' --ignore 'tasks/private/**' --inactive-for 30m --message 'status?'
+```
+
+After a full interval without matching activity, one notification is sent:
+
+```json
+{"event":"fs.inactive","timestamp":"2026-12-22T12:30:00Z","quiet_for":1800,"paths":["../../../tasks/**"],"message":"status?"}
+```
+
+The monotonic quiet clock starts after initialization. The UTC timestamp names
+the scheduled quiet boundary; it is not the later delivery time. Matching
+activity rearms the clock and drops a stale reminder that was definitely not
+admitted. Ignored events, unselected event types and the own log do not rearm it.
+No `fs.changed` messages are sent in this mode. Debounce/max-wait do not alter the
+quiet deadline. Busy/unavailable delivery retains one pending reminder; uncertain
+admission is never retried. Another reminder requires new matching activity.
+Event loss or root recreation establishes a fresh interval. Restarted workers do
+not backfill offline time. These notifications do not interpret tasks or infer
+whether an agent is working.

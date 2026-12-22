@@ -52,7 +52,7 @@ def test_unknown_move_and_absolute_paths(
     assert paths.change("moved", "tasks/T.md") == {"type": "deleted", "path": "tasks/T.md"}
     assert paths.change("moved", "", "tasks/T.md") == {"type": "created", "path": "tasks/T.md"}
     outside = workspace.root / "outside/T.md"
-    assert paths.change("modified", str(outside))["path"] == outside.as_posix()
+    assert paths.change("modified", str(outside))["path"] == "../outside/T.md"
     assert paths.change("opened", "tasks/T.md") is None
     assert paths.change("moved", "", "") is None
 
@@ -165,3 +165,28 @@ def test_empty_restore_keeps_original_deadline():
     pending.restore(batch)
     assert pending.deadline == 1
     assert pending.take(1) == batch
+
+
+def test_output_base_is_recipient_while_multiple_patterns_resolve_from_command_cwd(
+    workspace, monkeypatch
+):
+    recipient = workspace.work / "agents/assistant/1"
+    paths = WatchPaths(
+        workspace.work,
+        ("tasks/**/*.md", "specs/**"),
+        ("tasks/private/**", "specs/private/**"),
+        output_directory=recipient,
+    )
+    assert paths.patterns == ("../../../specs/**", "../../../tasks/**/*.md")
+    assert paths.change("moved", "tasks/世界.md", "specs/后.md") == {
+        "type": "moved",
+        "from": "../../../tasks/世界.md",
+        "to": "../../../specs/后.md",
+    }
+    assert paths.change("modified", "tasks/private/T.md") is None
+    import os
+
+    monkeypatch.setattr(
+        os.path, "relpath", lambda *a: (_ for _ in ()).throw(ValueError("other volume"))
+    )
+    assert paths.display(workspace.work / "tasks/T.md") == str(workspace.work / "tasks/T.md")
