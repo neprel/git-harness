@@ -123,7 +123,10 @@ def tools_edit(request):
         mcp = value.get("mcp", {})
         if not isinstance(mcp, dict) or not isinstance(mcp.get("servers", {}), dict):
             raise invalid("OpenCode mcp.servers must be an object (V2 configuration)")
-        current = mcp.get("servers", {}).get(NAME)
+        servers = mcp.get("servers", {})
+        if NAME in servers and not isinstance(servers[NAME], dict):
+            raise invalid("OpenCode MCP name git-harness-tools must contain an object")
+        current = servers.get(NAME)
         desired = merge_server(current, request, local=True)
         if current == desired:
             return text

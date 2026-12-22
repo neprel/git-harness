@@ -195,3 +195,23 @@ def test_codex_relocation_preserves_toml_comments_and_native_tool_policy(configu
         == "prompt"
     )
     assert tools_edit(configuration_request).action == "unchanged"
+
+
+@pytest.mark.parametrize("name", ["claude", "pi", "antigravity", "opencode"])
+def test_null_owned_name_is_not_silently_replaced(configuration_request, name):
+    path = configuration_request.config_directory / PATHS[name]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    value = {"servers": {NAME: None}} if name == "opencode" else {NAME: None}
+    value = {"mcp" if name == "opencode" else "mcpServers": value}
+    text = json.dumps(value)
+    path.write_text(text)
+    with pytest.raises(GitHarnessError, match="must contain an object"):
+        HARNESSES[name].configure(configuration_request)
+    assert path.read_text() == text
+
+
+def test_invalid_existing_native_environment_is_not_copied(configuration_request):
+    current = merge_server(None, configuration_request)
+    current["env"]["USER_VALUE"] = 42
+    with pytest.raises(GitHarnessError, match="string values"):
+        merge_server(current, configuration_request)

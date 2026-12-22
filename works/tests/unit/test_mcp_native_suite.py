@@ -9,7 +9,7 @@ from tests.native.mcp_tools import result_matches
 pytestmark = pytest.mark.unit
 
 
-@pytest.mark.parametrize("wrapper", ["text", "array", "content", "output"])
+@pytest.mark.parametrize("wrapper", ["text", "array", "content", "output", "codex"])
 def test_real_tool_result_survives_native_transport_wrapping(tmp_path, wrapper):
     value = {
         "exit_code": 0,
@@ -19,6 +19,7 @@ def test_real_tool_result_survives_native_transport_wrapping(tmp_path, wrapper):
     text = json.dumps(value)
     value = {
         "text": text,
+        "codex": "Wall time: 0.4059 seconds\nOutput:\n" + text,
         "array": json.dumps([{"type": "text", "text": text}]),
         "content": [{"type": "text", "text": text}],
         "output": {"functionResponse": {"response": {"output": text}}},
@@ -37,3 +38,17 @@ def test_real_tool_result_survives_native_transport_wrapping(tmp_path, wrapper):
 )
 def test_model_claims_and_failed_or_foreign_results_do_not_qualify(tmp_path, value):
     assert not result_matches(value, tmp_path)
+
+
+@pytest.mark.parametrize(
+    "prefix,suffix",
+    [
+        ("Output:\n", ""),
+        ("claimed Wall time: 0.1 seconds\nOutput:\n", ""),
+        ("Wall time: NaN seconds\nOutput:\n", ""),
+        ("Wall time: 0.1 seconds\nOutput:\n", "garbage"),
+    ],
+)
+def test_unobserved_or_non_json_envelopes_do_not_qualify(tmp_path, prefix, suffix):
+    result = {"exit_code": 0, "stdout": "create: " + str(tmp_path / "tool-preview/file")}
+    assert not result_matches(prefix + json.dumps(result) + suffix, tmp_path)

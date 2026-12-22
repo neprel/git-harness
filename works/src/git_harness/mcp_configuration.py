@@ -56,8 +56,10 @@ def merge_server(existing, request, *, local=False, stdio=False):
     # Native policies, other environment values and unrelated server options stay native-owned.
     key = "environment" if local else "env"
     values = result.get(key, {})
-    if not isinstance(values, dict):
-        raise invalid("git-harness-tools MCP environment must be an object")
+    if not isinstance(values, dict) or any(
+        not isinstance(key, str) or not isinstance(value, str) for key, value in values.items()
+    ):
+        raise invalid("git-harness-tools MCP environment must contain string values")
     result[key] = {**values, **environment(request)}
     if not stdio:
         result["cwd"] = str(request.launch_directory.resolve())
@@ -68,6 +70,8 @@ def merge_json(value, request, *, stdio=False):
     servers = value.setdefault("mcpServers", {})
     if not isinstance(servers, dict):
         raise invalid("native MCP servers must contain an object")
+    if NAME in servers and not isinstance(servers[NAME], dict):
+        raise invalid("MCP name git-harness-tools must contain an object")
     servers[NAME] = merge_server(servers.get(NAME), request, stdio=stdio)
     return value
 

@@ -2,6 +2,7 @@
 
 import json
 import platform
+import re
 import subprocess
 import sys
 import tempfile
@@ -26,7 +27,12 @@ ARGUMENTS = {"harness": ["pi"], "config_dir": "tool-preview", "dry_run": True}
 
 def result_matches(value, directory):
     """Read the actual native-returned tool result, never its claimed model answer."""
-    if isinstance(value, str) and value.startswith(("{", "[")):
+    if isinstance(value, str):
+        envelope = re.match(r"Wall time: \d+(?:\.\d+)? seconds\nOutput:\n", value)
+        if envelope:
+            value = value[envelope.end() :]
+        if not value.startswith(("{", "[")):
+            return False
         try:
             return result_matches(json.loads(value), directory)
         except ValueError:
