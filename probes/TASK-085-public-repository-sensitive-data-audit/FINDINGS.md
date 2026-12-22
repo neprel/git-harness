@@ -33,6 +33,14 @@ Closed PR heads 1–4: `9f54116aa285fd106b9965880c5db9ddf311bfd2`, `a6463f9b0871
 - Current local intended product/source/test/docs/scripts and probes also checked for common credential/JWT shapes. One broader short provider-key match is upstream `bun-types@1.4.2` documentation (`probes/TASK-013/bun-types-1.4.2/bun.d.ts:4095`); both local and public blob bytes equal the official npm archive. It is not owner-added content. The earlier stricter full-length provider patterns had no matches.
 - Nine committed tar.gz paths match published PyPI file digests. Eight unique PNGs are bundled vendor skill icons / upstream npm documentation images, not captured owner UI. Other binary `.bin`/`.pb` records remain bounded by format/provenance and readable credential checks; no exhaustive OCR, arbitrary encoding decoding, or deleted-page forensic recovery is claimed.
 
+## Existing-work locator clarification for independent review
+
+All locators below are relative to public main `8d78540966e2e81f54a410a84a3c0bdf7585a33a`; no new retrieval or owner-profile comparison was used for this clarification.
+
+- Permission narratives: `probes/TASK-057-portable-history-continuation/postpublish-clean-install-1.0.5/intent.json`, `progress.json`, `receipt.json` (each `authorization` field; 111 characters), and `probes/TASK-057-portable-history-continuation/reviewer-1/ci-50148134761/attempt2-WATCH-STATE.json` (`authorization`; 103 characters). Basis: release/observer operational authorization context; multiword owner/manager permission provenance, not a Bearer/Basic header, credential or native conversation record. This classifies those fields, not all surrounding prose or any private conversation by assumption.
+- Combined native instruction/environment wrapper: `probes/TASK-011/owned-core-diagnostic-native/after-cleanup/native/sessions/2026/11/29/rollout-2026-11-29T08-34-08-01a22670-ae4f-7603-a944-44da649ca527.jsonl`. Basis from existing structured review: native user wrapper combines AGENTS instructions and environment context; temporary test cwd, six non-tag body lines, five exact public producer-source line matches. The user-wrapper text is 890 characters; the earlier 460-character classification concerned its instruction component. No private owner instructions/profile were loaded to compare.
+- Other environment wrappers: `probes/TASK-011/native-api2/rollout-0.jsonl` (881 characters) and `probes/TASK-011/native-import-media/import-after.jsonl` (425 characters), both native environment context with temporary test cwd. Safe classification is generated environment/fixture context; no raw content is reproduced.
+
 ## Public CI surfaces
 
 Selected relevant runs: `51097438972`, `51089159972`, `51074517829` (current implementation); `50672888669` (final 1.0.6 CI), `50674099286` (build-only), `50674970278` (tag publication); `50239318238` (portable history), `50471441598` (ordinary TUI history integration).
