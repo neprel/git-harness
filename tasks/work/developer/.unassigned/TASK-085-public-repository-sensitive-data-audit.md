@@ -2,7 +2,7 @@
 id: TASK-085
 title: Audit public repository for sensitive test and history data
 priority: 1
-estimate_status: proposed
+estimate_status: agreed
 points: 5
 worker: developer/1
 reviewer: reviewer/2
@@ -38,6 +38,7 @@ Pending.
 ## Estimation
 Developer/1 proposes **5 points**; manager initial **5** preserved. Named reviewer reviewer/2. Current publishable source alone is insufficient: relate actual public refs/reachable history, distributions and relevant accessible CI/history-test evidence, distinguish synthetic fixtures/private local data, and record bounded access limits without copying candidates or testing credentials. No exact completed privacy-audit analogue exists; partial comparables TASK-074 (5, bounded source/discovery uncertainty) and TASK-071 (5, coherent source/artifact/release evidence reconciliation) support5. Confirmed exposure remediation/history rewriting is NOT included: safe escalation and authorized recheck are explicit, so materially broader remediation reopens scope rather than being guessed into this estimate.
 Mind(developer estimation): reused NORM001, no-secret evidence and native retention boundaries; capture none (planning only, no candidate sensitive values inspected).
+Reviewer/2 agrees **5 points** (manager initial 5 preserved). Auditing four distinct public surfaces (current publishable source/probes, public remote branches/tags and reachable Git history, published distributions/assets, and relevant public CI/PR history-test evidence), classifying real exposures versus synthetic fixtures/local files with safe locators only, and documenting material access/retention limits fits `TASK-074` (5) and `TASK-071` (5) — broader than a 3-point single-surface task while explicitly excluding confirmed-exposure remediation/history rewriting (which escalates and reopens scope if triggered). Mind(reviewer/2): reused `NORM-001` and `rules/tasks/QUALITY.md`; capture none.
 
 ## Decisions
 Owner requests this check before release.081 depends085;084 cleanup does not establish privacy compliance or sanitize public history. Routine read-only inspection authorized after estimation/activation, no new PR/push/destructive history changes. Any suspected compromised credential requires confidential owner notice and concrete rotation/removal disposition, not publication of the value or live validation. Preserve unrelated owner/index changes.

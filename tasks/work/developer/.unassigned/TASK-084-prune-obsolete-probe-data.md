@@ -2,7 +2,7 @@
 id: TASK-084
 title: Prune obsolete probe data before release
 priority: 1
-estimate_status: proposed
+estimate_status: agreed
 points: 3
 worker: developer/1
 reviewer: reviewer/2
@@ -36,6 +36,7 @@ Pending.
 ## Estimation
 Developer/1 proposes **3 points**; manager initial **3** preserved. Named reviewer reviewer/2. Bound the work to the largest proven-obsolete generated/duplicate probe families, verify retained findings/reproducers/provenance and affected references, then measure actual reduction; no deletion quota or full-history rewriting. Comparable TASK-082 (3) required narrow real-Git ignore/preservation controls; TASK-070 (5) consolidated functional verification with actual Native proof and was broader. Reference/evidence value, not bytes, is the uncertainty; unknown material stays and material evidence-loss risk escalates. No product/Native work or new cleanup framework counted.
 Mind(developer estimation): reused QUALITY evidence rules and native-result-retention/scoped fixture notes; capture none (sizing approved cleanup, no content deletion/inspection yet).
+Reviewer/2 agrees **3 points** (manager initial 3 preserved). Bounding cleanup to the largest proven-obsolete generated/duplicate `probes/` families, checking retained findings/minimal reproducers/provenance and affected local task/note/probe links, verifying narrow ignore prevention, and measuring before/after sizes without history rewriting or product/Native changes matches `TASK-082` (3) and `TASK-083` (3) and stays well below `TASK-070` (5). Mind(reviewer/2): reused `NORM-001` and `rules/tasks/QUALITY.md`; capture none.
 
 ## Decisions
 Owner requests effective probe storage cleanup before release. This authorizes scoped deletion of obsolete data after inspection, not destruction of necessary evidence or Git history rewriting. Manager assigns one task;081 depends084. Routine isolated investigation/cleanup/local commits authorized after estimation and activation; no new PRs/push/publication. Stage only authorized deletions/updates, preserve unrelated working-tree/index changes.
