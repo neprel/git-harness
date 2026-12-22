@@ -110,6 +110,7 @@ def test_real_case_timeout_preserves_prior_result_output_and_reaps_detached_chil
     if interruption == "timeout":
         expected["timeout_seconds"] = 0.05
     assert report["case_watchdog"] == expected
+    assert args.report.stat().st_mode & 0o777 == 0o644
     assert not psutil.pid_exists(int(args.report.with_suffix(".pid").read_text()))
     if interruption == "timeout":
         assert "owned partial output" in capsys.readouterr().out
@@ -165,6 +166,7 @@ def test_capture_error_before_spawn_reports_closed_incomplete_without_masking_er
         "case_watchdog": {"exit": 4, "error_type": "OSError", "captured_cleanup_complete": True},
     }
     assert "PRIVATE" not in json.dumps(report) + capsys.readouterr().err
+    assert args.report.stat().st_mode & 0o777 == 0o644
 
 
 def test_real_pytest_stack_dump_is_diagnostic_and_released_test_still_passes(tmp_path, processes):
