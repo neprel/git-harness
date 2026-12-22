@@ -396,6 +396,7 @@ def exercise(request, monkeypatch, out, client):
                 (out / "stderr").write_bytes(result.stderr)
                 report.update(
                     native_exit=result.returncode,
+                    audited_exit=result.returncode,
                     mock_requests=len(provider.requests),
                     provider_rejections=len(provider.rejections),
                     observed_tool_result=observed == ["config-dry-run-result"],

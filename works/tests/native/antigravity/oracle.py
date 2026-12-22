@@ -9,17 +9,17 @@ MODE_HINT = "> Accept-edits mode: file edits auto-approved (shift+tab to cycle)"
 
 def consent(frame, actions, cwd):
     if "Terms of Service & Data Use" in frame:
-        checked = [
+        choices = [
             row
             for row in frame.splitlines()
-            if re.fullmatch(r"\s*(?:[>❯›]\s*)?\[[xX]\]\s*" + re.escape(DATA) + r"\s*", row)
+            if re.fullmatch(r"\s*(?:[>❯›]\s*)?\[[xX ]\]\s*" + re.escape(DATA) + r"\s*", row)
         ]
-        if len(checked) != 1:
+        if len(choices) != 1:
             return None
         if (
             "terms_focus" not in actions
             and "enter Toggle" in frame
-            and re.match(r"\s*[>❯›]", checked[0])
+            and re.match(r"\s*[>❯›]", choices[0])
         ):
             return "terms_focus", b"\x1b[B"
         if (

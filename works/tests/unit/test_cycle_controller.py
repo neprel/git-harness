@@ -575,7 +575,10 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
     for prepared in (workspace, selected[0]):
         settings_path = prepared.work / ".claude/settings.json"
         declared = json.loads(settings_path.read_text())
-        assert declared == {"disabledMcpjsonServers": ["git-harness"], "hooks": hooks}
+        assert declared == {
+            "disabledMcpjsonServers": ["git-harness", "git-harness-tools"],
+            "hooks": hooks,
+        }
         # Core's actual auto-configure preserves that declaration and hooks.
         configure_claude(
             ConfigureRequest(
@@ -915,15 +918,16 @@ def test_failed_cycle_cleanup_includes_native_child_in_separate_session(monkeypa
             os.kill(child.pid, signal.SIGKILL)
 
 
-def test_cycle_view_accepts_actual_known_gemini_consent_outputs(tmp_path):
+@pytest.mark.parametrize("checkbox", ["x", "X", " "])
+def test_cycle_view_accepts_actual_known_gemini_consent_outputs(tmp_path, checkbox):
     from tests.native.antigravity.oracle import DATA, consent
     from tests.native.cycle_controller import View
 
     terms = "Terms of Service & Data Use\n"
     frames = [
-        terms + "❯ [x] " + DATA + "\nenter Toggle",
-        terms + "[x] " + DATA + "\n❯ Previous [ Done ]\nenter Confirm",
-        terms + "[x] " + DATA + "\nPrevious ❯ Done\nenter Confirm",
+        terms + f"❯ [{checkbox}] " + DATA + "\nenter Toggle",
+        terms + f"[{checkbox}] " + DATA + "\n❯ Previous [ Done ]\nenter Confirm",
+        terms + f"[{checkbox}] " + DATA + "\nPrevious ❯ Done\nenter Confirm",
         "Choose your color scheme",
         str(tmp_path) + "\nTrust folder\n❯ Yes",
     ]

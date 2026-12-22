@@ -691,6 +691,8 @@ def bounded_case(args):
                 try:
                     args.report.parent.mkdir(parents=True, exist_ok=True)
                     atomic_json(args.report, report)
+                    # This sanitized report crosses the container/runner UID boundary.
+                    args.report.chmod(0o644)
                 except OSError:
                     print("native_runner_report_unavailable", file=sys.stderr)
             print("native_case_failed: " + json.dumps(facts), file=sys.stderr, flush=True)

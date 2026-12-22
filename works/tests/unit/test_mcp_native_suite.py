@@ -5,8 +5,28 @@ import json
 import pytest
 
 from tests.native.mcp_tools import result_matches
+from tests.support.native_isolation import record_failure
 
 pytestmark = pytest.mark.unit
+
+
+@pytest.mark.parametrize("exit_code", [1, 5, -15])
+def test_failed_host_exit_survives_closed_failure_export(tmp_path, exit_code):
+    facts = record_failure(
+        tmp_path,
+        "mcp-tools",
+        {
+            "result": "failed",
+            "error": "AssertionError",
+            "native_exit": exit_code,
+            "audited_exit": exit_code,
+            "stdout": "PRIVATE_BUFFER",
+            "stderr": "PRIVATE_BUFFER",
+        },
+    )
+    assert facts["audited_exit"] == exit_code
+    assert facts["error_type"] == "AssertionError"
+    assert "PRIVATE_BUFFER" not in json.dumps(facts)
 
 
 @pytest.mark.parametrize("wrapper", ["text", "array", "content", "output", "codex"])
