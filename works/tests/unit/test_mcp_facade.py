@@ -22,9 +22,11 @@ def test_all_advertised_schemas_and_property_defaults_are_valid(facade):
         Draft202012Validator.check_schema(schema)
         for key, property_schema in schema["properties"].items():
             if "default" in property_schema:
-                assert Draft202012Validator(property_schema).is_valid(
-                    property_schema["default"]
-                ), (name, key, property_schema)
+                assert Draft202012Validator(property_schema).is_valid(property_schema["default"]), (
+                    name,
+                    key,
+                    property_schema,
+                )
     assert facade.interfaces["watcher"][1]["properties"]["path"]["minItems"] == 1
     assert facade.interfaces["config"][1]["properties"]["harness"]["minItems"] == 1
 
