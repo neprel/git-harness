@@ -2,7 +2,7 @@
 id: TASK-085
 title: Audit public repository for sensitive test and history data
 priority: 1
-estimate_status: pending
+estimate_status: proposed
 points: 5
 worker: developer/1
 reviewer: reviewer/2
@@ -36,7 +36,8 @@ Initial submission review/.unassigned, intended reviewer2. Safe locators/surface
 Pending.
 
 ## Estimation
-Pending one bounded developer/reviewer exchange; initial manager5 for source/history plus public artifact evidence breadth. Judge reachable surface coverage/access uncertainty, not file/byte counts or a promised zero-risk guarantee; escalate materially broader remediation separately.
+Developer/1 proposes **5 points**; manager initial **5** preserved. Named reviewer reviewer/2. Current publishable source alone is insufficient: relate actual public refs/reachable history, distributions and relevant accessible CI/history-test evidence, distinguish synthetic fixtures/private local data, and record bounded access limits without copying candidates or testing credentials. No exact completed privacy-audit analogue exists; partial comparables TASK-074 (5, bounded source/discovery uncertainty) and TASK-071 (5, coherent source/artifact/release evidence reconciliation) support5. Confirmed exposure remediation/history rewriting is NOT included: safe escalation and authorized recheck are explicit, so materially broader remediation reopens scope rather than being guessed into this estimate.
+Mind(developer estimation): reused NORM001, no-secret evidence and native retention boundaries; capture none (planning only, no candidate sensitive values inspected).
 
 ## Decisions
 Owner requests this check before release.081 depends085;084 cleanup does not establish privacy compliance or sanitize public history. Routine read-only inspection authorized after estimation/activation, no new PR/push/destructive history changes. Any suspected compromised credential requires confidential owner notice and concrete rotation/removal disposition, not publication of the value or live validation. Preserve unrelated owner/index changes.

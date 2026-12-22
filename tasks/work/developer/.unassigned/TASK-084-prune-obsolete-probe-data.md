@@ -2,7 +2,7 @@
 id: TASK-084
 title: Prune obsolete probe data before release
 priority: 1
-estimate_status: pending
+estimate_status: proposed
 points: 3
 worker: developer/1
 reviewer: reviewer/2
@@ -34,7 +34,8 @@ Initial submission review/.unassigned, intended reviewer2. Exact deletion/refere
 Pending.
 
 ## Estimation
-Pending developer/reviewer exchange; initial manager3. Judge actual evidence/reference uncertainty and cleanup effort, not a bytes-per-point rate. Escalate material evidence-loss risk instead of guessing or deleting unknowns.
+Developer/1 proposes **3 points**; manager initial **3** preserved. Named reviewer reviewer/2. Bound the work to the largest proven-obsolete generated/duplicate probe families, verify retained findings/reproducers/provenance and affected references, then measure actual reduction; no deletion quota or full-history rewriting. Comparable TASK-082 (3) required narrow real-Git ignore/preservation controls; TASK-070 (5) consolidated functional verification with actual Native proof and was broader. Reference/evidence value, not bytes, is the uncertainty; unknown material stays and material evidence-loss risk escalates. No product/Native work or new cleanup framework counted.
+Mind(developer estimation): reused QUALITY evidence rules and native-result-retention/scoped fixture notes; capture none (sizing approved cleanup, no content deletion/inspection yet).
 
 ## Decisions
 Owner requests effective probe storage cleanup before release. This authorizes scoped deletion of obsolete data after inspection, not destruction of necessary evidence or Git history rewriting. Manager assigns one task;081 depends084. Routine isolated investigation/cleanup/local commits authorized after estimation and activation; no new PRs/push/publication. Stage only authorized deletions/updates, preserve unrelated working-tree/index changes.
