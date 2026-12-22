@@ -413,3 +413,55 @@ def test_malformed_definition_during_probe_is_not_reported_offline(current, monk
     with pytest.raises(GitHarnessError) as error:
         session.check_registration(target, {"fake": adapter}, 1)
     assert error.value.code == "invalid_trigger_config"
+
+
+@pytest.mark.parametrize(
+    "association", ["matching", "foreign-owner", "changed", "malformed", "other-name"]
+)
+def test_save_verifies_existing_worker_association_before_reusing_execution(
+    current, monkeypatch, association
+):
+    import os
+    from dataclasses import asdict
+
+    import psutil
+
+    from git_harness import processes
+
+    target, native, _, _ = current
+    definition = {"name": "hourly", "configuration": timer()}
+    state = {"owner": asdict(native.owner), "definition": definition}
+    if association == "foreign-owner":
+        state["owner"] = asdict(replace(native.owner, agent_id="foreign-ab12"))
+    elif association == "changed":
+        state["definition"] = {**definition, "configuration": timer(every=120)}
+    elif association == "malformed":
+        state["definition"] = {"name": "hourly"}
+    elif association == "other-name":
+        state["definition"] = {**definition, "name": "other"}
+    report = {
+        "id": "b" * 32,
+        "pid": os.getpid(),
+        "created_at": psutil.Process().create_time(),
+        "agent_id": native.owner.agent_id,
+        "cwd": str(target.launch_directory),
+        "command": ["synthetic"],
+        "name": "hourly",
+        "status": "running",
+    }
+    monkeypatch.setattr(processes, "read_workers", lambda *a: [report])
+    monkeypatch.setattr(processes, "_worker_state", lambda *a: state)
+    if association in {"foreign-owner", "changed", "malformed"}:
+        with pytest.raises(GitHarnessError, match="definition saved; worker startup not confirmed"):
+            triggers.save(target, "timers", "hourly", timer(), native.owner, 1)
+    else:
+        result = triggers.save(target, "timers", "hourly", timer(), native.owner, 1)
+        if association == "matching":
+            assert result["id"] == report["id"] and result["duplicate"] is True
+        else:
+            assert result is None  # An unrelated association cannot establish reuse.
+    assert session.read_registration(target)["triggers"]["timers"]["hourly"] == timer()
+    assert session.registered_owner(target, session.read_registration(target)) == (
+        native.owner,
+        True,
+    )
