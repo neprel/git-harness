@@ -5,7 +5,7 @@ priority: 1
 estimate_status: agreed
 points: 5
 worker: developer/1
-reviewer: reviewer/2
+reviewer: reviewer/1
 specs: []
 depends_on: ["TASK-084"]
 ---
@@ -44,3 +44,5 @@ Reviewer/2 agrees **5 points** (manager initial 5 preserved). Auditing four dist
 Owner requests this check before release.081 depends085;084 cleanup does not establish privacy compliance or sanitize public history. Routine read-only inspection authorized after estimation/activation, no new PR/push/destructive history changes. Any suspected compromised credential requires confidential owner notice and concrete rotation/removal disposition, not publication of the value or live validation. Preserve unrelated owner/index changes.
 
 Manager activation (2026-12-22): remove nontechnical080 scheduling dependency while source is frozen;084 closed after independent acceptance. Technical audit scope/agreed5 unchanged. No destructive remediation/historyrewrite/credentialvalidation authorized. Confirmed exposure blocks release until concrete owner/manager disposition and independent recheck.081 must reconcile any source/docs/distribution/public-artifact changes after this audit against its recorded baseline before publishing; unavailable surfaces remain explicit limits, not silently clean. No Native/watch/CIretry needed for this task.
+
+Manager reviewer-availability reassignment: owner confirmed reviewer/2 temporarily unavailable; observed pane42 is shell after quota refusal, no substantive085verdict recorded. Reviewer/1 verified idle in existing native channel; reassign same review stage to reviewer/1, preserving all prior estimate/review history and agreed5. No new session, re-estimate or gate waiver. Corrections now return directly to reviewer/1 while assigned.
