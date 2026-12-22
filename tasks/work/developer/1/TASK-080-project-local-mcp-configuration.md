@@ -24,7 +24,7 @@ Use current documented and actually verified native project configuration in eac
 - [ ] Affected configuration/packaging/native owning tests pass and independent R2 accepts exact source.
 
 ## Progress
-Queued; begin only after dependencies close and manager/worker activation under the existing assignment rules.
+Active:079 closed at acceptedf20fb273. Developer/1 assigned approved018 five-client local configuration/nested discovery, agreed8-point estimate settled (original5 retained). Next implement adapter-local setup/preservation and qualify representative real MCP roundtrips within approved isolation/mocks; preserve honest bothOS coverage and escalate concrete unavailable verification routes.
 Mind(manager): NORM001 and existing native-oracle/binding/lifecycle research notes reused; capture none (approved scope allocation).
 
 ## Review request
