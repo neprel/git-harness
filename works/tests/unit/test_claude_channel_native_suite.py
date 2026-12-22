@@ -62,11 +62,13 @@ def test_channel_project_approval_survives_real_configure_before_native_start(
     for name in ("ROOT", "TARGET", "PAYLOAD", "ENVELOPE"):
         monkeypatch.setattr(fixture, name, getattr(fixture, name))
     configured = HARNESSES["claude"].configure
+    settings_before = []
 
     def configure(actual):
         result = configured(actual)
         settings = actual.config_directory / ".claude/settings.json"
         data = json.loads(settings.read_text())
+        settings_before.append(data.copy())
         if change == "enabled":
             data["enabledMcpjsonServers"].append("unrelated-server")
         elif change == "disabled":
@@ -85,6 +87,7 @@ def test_channel_project_approval_survives_real_configure_before_native_start(
 
     monkeypatch.setattr(capsule, "ThreadingHTTPServer", stop_before_proxy)
     report = capsule.exercise(request, monkeypatch, output, root)
+    assert settings_before[0]["disabledMcpjsonServers"] == ["unrelated-server", "git-harness-tools"]
     if change:
         assert report["error_type"] == "AssertionError" and not reached
         assert "fixture_mcp_approval" not in report
