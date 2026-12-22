@@ -456,3 +456,25 @@ def test_saved_timer_uses_same_verified_worker_lifecycle(watcher):
     )
     assert result.returncode == 0, result.stderr
     assert read_workers(watcher.target, "timers") == []
+
+
+@pytest.mark.parametrize("saved_first", [False, True])
+def test_saved_and_transient_share_execution_outside_recipient_directory(watcher, saved_first):
+    first = watcher.start(
+        "--background", *(["--save"] if saved_first else []), "--name", "shared-watch"
+    )
+    _, stderr = first.communicate()
+    assert first.returncode == 0, stderr
+    original = until(watcher.records)[0]
+    second = watcher.start(
+        "--background", *([] if saved_first else ["--save"]), "--name", "shared-watch"
+    )
+    _, stderr = second.communicate()
+    assert second.returncode == 0, stderr
+    assert [record["id"] for record in watcher.records()] == [original["id"]]
+    assert original["cwd"] != str(watcher.target.launch_directory)
+    removed = watcher.command(
+        "watcher", "--target", str(watcher.target.path), "--remove", "shared-watch"
+    )
+    assert removed.returncode == 0, removed.stderr
+    assert watcher.records() == []

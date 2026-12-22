@@ -359,7 +359,7 @@ class WatchSettings:
 
     def configuration(self) -> dict:
         result = {
-            "cwd": str(self.paths.directory),
+            "cwd": str(self.paths.output_directory),
             "path": [str(path) for path in self.paths.paths],
             "ignore": [str(path) for path in self.paths.ignores],
             "events": sorted(set(self.events)),

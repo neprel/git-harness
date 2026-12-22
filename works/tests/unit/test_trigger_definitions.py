@@ -465,3 +465,68 @@ def test_save_verifies_existing_worker_association_before_reusing_execution(
         native.owner,
         True,
     )
+
+
+def stale_saved_worker(current, reason):
+    import os
+    import uuid
+    from dataclasses import asdict
+
+    import psutil
+
+    from git_harness import processes
+
+    target, native, _, _ = current
+    record = processes.WorkerRecord(
+        uuid.uuid4().hex,
+        "timers",
+        os.getpid(),
+        psutil.Process().create_time(),
+        "prior-owner-ab12",
+        str(target.launch_directory),
+        ("synthetic",),
+        "hourly",
+    )
+    if reason == "absent":
+        record = replace(record, pid=2147483646)
+    state = {
+        "boot": "os-boot-v1:" + "0" * 64 if reason == "reboot" else session.local_boot(),
+        "state": "closed" if reason == "closed" else "running",
+        "owner": asdict(replace(native.owner, agent_id="prior-owner-ab12")),
+        "definition": {"name": "hourly", "configuration": timer()},
+    }
+    path = processes._record_path(target, record)
+    path.parent.mkdir(exist_ok=True)
+    session.atomic_json(path, {**record.public(), "runtime": state})
+    assert processes.read_workers(target, "timers")[0]["status"] == "stale"
+    return path
+
+
+@pytest.mark.parametrize("reason", ["reboot", "closed", "absent"])
+def test_remove_positively_absent_prior_owner_saved_record_without_signalling(
+    current, monkeypatch, reason
+):
+    from git_harness import processes
+
+    target, native, _, _ = current
+    triggers.save(target, "timers", "hourly", timer(), native.owner, 1)
+    path = stale_saved_worker(current, reason)
+    if reason == "reboot":
+        monkeypatch.setattr(session, "registered_owner", lambda *a: (None, False))
+    monkeypatch.setattr(
+        processes, "stop_workers", lambda *a, **kw: pytest.fail("absent worker signalled")
+    )
+    assert triggers.remove(target, "timers", "hourly", 1)
+    assert not path.exists() and session.read_registration(target)["triggers"]["timers"] == {}
+
+
+@pytest.mark.parametrize("reason", ["reboot", "closed", "absent"])
+def test_save_ignores_stale_prior_owner_for_active_reuse_checks(current, reason):
+    target, native, _, _ = current
+    triggers.save(target, "timers", "hourly", timer(), native.owner, 1)
+    stale_saved_worker(current, reason)
+    assert triggers.save(target, "timers", "hourly", timer(), native.owner, 1) is None
+    assert session.registered_owner(target, session.read_registration(target)) == (
+        native.owner,
+        True,
+    )

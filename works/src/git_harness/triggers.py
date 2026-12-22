@@ -181,6 +181,8 @@ def save(target, kind, name, configuration, owner, timeout):
                         "worker identity is unknown; saved configuration retained",
                         ExitCode.UNCERTAIN,
                     )
+                if report["status"] == "stale":
+                    continue  # No active execution to reuse; worker() cleans stale records.
                 record = _record(report, kind)
                 try:
                     state = _worker_state(target, record)
@@ -235,9 +237,9 @@ def remove(target, kind, name, timeout):
     import psutil
 
     from .local_state import owner as captured_owner
-    from .processes import _record, _worker_state, read_workers, stop_workers
+    from .processes import _record, _remove, _worker_state, read_workers, stop_workers
     from .runtime import Budget
-    from .session import atomic_json, mutation_lock, read_registration, registered_owner
+    from .session import atomic_json, local_boot, mutation_lock, read_registration, registered_owner
 
     nonempty(name)
     budget = Budget(timeout)
@@ -274,6 +276,26 @@ def remove(target, kind, name, timeout):
                 )
             if association["name"] != name:
                 continue
+            if report["status"] == "stale":
+                # Boot/closed proof is authoritative before any PID lookup. A
+                # reused live PID on this boot is not absence and grants no signal.
+                if state.get("boot") not in {None, local_boot()} or state.get("state") == "closed":
+                    _remove(target, record)
+                    continue
+                try:
+                    if psutil.Process(record.pid).create_time() != record.created_at:
+                        raise GitHarnessError(
+                            "uncertain_worker",
+                            "saved worker PID was reused; retained",
+                            ExitCode.UNCERTAIN,
+                        )
+                except psutil.NoSuchProcess:
+                    _remove(target, record)
+                    continue
+                except psutil.Error as error:
+                    raise GitHarnessError(
+                        "uncertain_worker", "saved worker process is unknown", ExitCode.UNCERTAIN
+                    ) from error
             if (
                 not same_definition(kind, state["definition"]["configuration"], definitions[name])
                 or captured_owner(state["owner"]) != current_owner
