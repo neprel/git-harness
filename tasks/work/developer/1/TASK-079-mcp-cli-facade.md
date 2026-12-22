@@ -34,7 +34,19 @@ Initial complete-boundary review via review/.unassigned, intended reviewer2. Exa
 Remaining integrated all-five Native/full CI/85% release/build/publication gates belong to081; project-local MCP client configuration belongs to080. No claim of release acceptance or actual MCP menu UI/native-client coverage. Corrections return directly to original reviewer2; no self-review.
 
 ## Review
-Pending.
+RETURNED by `reviewer/2` on exact revision `90268cbc2d9ebb1a21679240d9d36f4a589d710c` (`verification/task-079-mcp-facade`, 15 paths atop `2259cb56`, live byte parity verified, `git diff --check` clean, agreed 8-point estimate preserved).
+
+Independent checks on `90268cbc`: `354` affected portable tests (`test_mcp_facade`, `test_mcp_stdio`, `test_interfaces`, `test_cli`, `test_ci_release`, `16.77s`) + real opt-in tmux node (`test_explicit_run_owns_new_windows_and_continues_after_mcp_eof`, `1.46s`), Ruff lint/format (365 files), `report_ci --requirements`, `prime` word count (`197 <= 200`), locked plain `mcp 2.4.0` (no extras), and wheel/sdist byte parity on all 4 modified source files all PASS. Dual-era SDK framing, isolated `-X utf8` CLI execution, output draining/truncation, process-group cancellation, EOF-decoupled worker lifetime, private owned tmux windows, notices, and docs are sound. One concrete `BLOCKER` requires minimal correction before acceptance:
+
+1. **BLOCKER — Self-contradictory published JSON Schema defaults in `watcher` tool (`mcp_server.py:57-73`; AC 1, `FEATURE-013 R2`)**:
+   - Reproduced via `Draft202012Validator(prop_schema).is_valid(prop_schema["default"])` across `Facade.interfaces`:
+     - `watcher.events` declares `"type": "string"` (`"comma-separated event types"`), yet publishes `"default": ["created", "modified", "deleted", "moved"]` (an array, violating its own `"type": "string"`).
+     - `watcher.ignore` declares `"type": "array", "minItems": 1`, yet publishes `"default": []` (empty list, violating its own `"minItems": 1`).
+   - Passing either advertised default fails `Facade.call()` with `INVALID_PARAMS`, and strict host tool-schema validators reject schemas whose `default` violates `type`/`minItems`.
+   - **Minimum correction**: Format tuple defaults for string-typed properties as comma-separated strings (`"created,modified,deleted,moved"` for `watcher.events`), and omit `"minItems": 1` on `watcher.ignore` (empty list is the documented `FEATURE-001 R6` default; `arguments()` already emits no `--ignore` flags for `[]`; retain `"minItems": 1` for `path` and `config.harness`). Add a unit assertion in `test_mcp_facade.py` verifying `Draft202012Validator.check_schema(schema)` and `Draft202012Validator(prop_schema).is_valid(prop_schema["default"])` across all ten tools, plus calling `watcher` with `ignore: []` and the advertised default `events`.
+
+Return directly to `tasks/review/reviewer/2/` after fixing this schema defect and running affected MCP checks (no need to repeat unaffected Core suites).
+- **Mind(reviewer/2)**: Recalled `NORM-001`, `mcp-cli-boundary-review`, `registration-digest-and-run-boundaries`, `worker-termination-cleanup`; no new note needed yet (evaluate at acceptance).
 
 ## Decisions
 Owner approved exact independent-PASS CHANGE018 packet ddf6436f4e5755f1ea7c51f94f5cb44974529618 on2026-12-22, including SDK/dependency and36-point plan. This assignment grants routine implementation, relevant isolated tests/local task-owned commits and corrections without intermediate approvals. Do not stage peer work, mutate owner profiles, use real inference, install an additional dependency/framework, push/tag/publish or create PRs. Escalate material scope/risk/effort changes under PLANNING; stop after sufficient acceptance. Manager owns remote integration/release. Preserve confirmed source/uncertainty/history/cleanup boundaries.
