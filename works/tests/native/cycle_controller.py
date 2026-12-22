@@ -990,7 +990,7 @@ class Cycle:
         for workspace in (source, receiving):
             path = workspace.work / ".claude/settings.json"
             settings = json.loads(path.read_text())
-            settings["disabledMcpjsonServers"] = ["git-harness"]
+            settings["disabledMcpjsonServers"] = ["git-harness", "git-harness-tools"]
             path.write_text(json.dumps(settings))
         self.select_workspace(receiving)
         self.initialize_antigravity()

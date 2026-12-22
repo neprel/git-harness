@@ -1200,7 +1200,9 @@ class Scenario:
             "approval_scope": "generated_project_settings_owned_server_only",
             "consent_menu_coverage": False,
             "native_status_row": next(
-                line.strip() for line in row["text"].splitlines() if "git-harness" in line
+                line.strip()
+                for line in row["text"].splitlines()
+                if re.search(r"(?<![\w-])git-harness(?![\w-])", line)
             ),
         }
         self.keys("close-observed-idle-mcp-status", "Escape")

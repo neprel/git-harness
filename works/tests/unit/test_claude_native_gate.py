@@ -231,7 +231,10 @@ def idle_mcp_case(tmp_path, monkeypatch):
     case.native_command = lambda text: actions.append(("command", text))
     case.keys = lambda *args: actions.append(args)
     case.wait_empty = lambda: native
-    frame = {"text": "MCP servers\ngit-harness · Connected · 0 tools\nEsc to close"}
+    frame = {
+        "text": "MCP servers\ngit-harness-tools · project · disabled\n"
+        "git-harness · Connected · 0 tools\nEsc to close"
+    }
 
     def observe(predicate):
         assert predicate(frame)
@@ -258,6 +261,9 @@ def test_idle_mcp_observation_keeps_actual_owner_and_composer_without_a_model_tu
     assert fixture.case.state["ordinary_idle_mcp"]["connected"]
     assert fixture.case.state["ordinary_idle_mcp"]["channels_opt_in"] is False
     assert fixture.case.state["ordinary_idle_mcp"]["consent_menu_coverage"] is False
+    assert fixture.case.state["ordinary_idle_mcp"]["native_status_row"] == (
+        "git-harness · Connected · 0 tools"
+    )
 
 
 @pytest.mark.parametrize(

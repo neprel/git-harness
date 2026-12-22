@@ -575,7 +575,10 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
     for prepared in (workspace, selected[0]):
         settings_path = prepared.work / ".claude/settings.json"
         declared = json.loads(settings_path.read_text())
-        assert declared == {"disabledMcpjsonServers": ["git-harness"], "hooks": hooks}
+        assert declared == {
+            "disabledMcpjsonServers": ["git-harness", "git-harness-tools"],
+            "hooks": hooks,
+        }
         # Core's actual auto-configure preserves that declaration and hooks.
         configure_claude(
             ConfigureRequest(
