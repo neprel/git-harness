@@ -452,6 +452,49 @@ def initialized(target, before, prepared, child) -> bool:
     return _associated(owner, child)
 
 
+def wait_registration(target, before, prepared, child, identity, intent):
+    """Observe only until a fresh committed receipt/current owner or child exit."""
+    from . import local_state
+
+    while child.poll() is None:
+        try:
+            captured = local_state.launch_record(target)
+            if (
+                captured is not None
+                and captured["parent"] == intent["parent"]
+                and captured.get("child") == intent.get("child")
+                and captured["boot"] == local_boot()
+                and captured.get("receipt") is not None
+                and initialized(target, before, prepared, identity)
+            ):
+                receipt = local_state.native(target, captured["receipt"])
+                data = read_registration(target)
+                owner, alive = registered_owner(target, data)
+                if (
+                    owner is not None
+                    and alive is True
+                    and owner == receipt.owner
+                    and owner.agent_id
+                    != local_state.pending_label(target, local_state.load(target))
+                    and data["harness"] == receipt.harness
+                    and data[receipt.harness]["session_id"] == receipt.session_id
+                ):
+                    native = native_session(target, data, owner)
+                    if native.launch_directory == receipt.launch_directory:
+                        return native
+        except (OSError, ValueError, GitHarnessError):
+            pass  # An in-progress publication is not a completed registration.
+        except KeyboardInterrupt:
+            continue
+        try:
+            child.wait(timeout=0.05)
+        except subprocess.TimeoutExpired:
+            pass
+        except KeyboardInterrupt:
+            continue  # The native foreground group also received the signal.
+    return None
+
+
 def checkpoint_exit(
     target, store, adapters, environment, native, timeout, *, warning, fresh, normal
 ):
@@ -580,6 +623,21 @@ def interactive(
                 # Spawn succeeded: preserve its native exit status even if proof
                 # publication failed. Unknown intent blocks an unsafe later retry.
                 warning("launched process ownership could not be recorded")
+        restoration_native = None
+        if data is not None and any(data.get("triggers", {}).values()):
+            restoration_native = wait_registration(target, data, prepared, child, identity, intent)
+            if restoration_native is not None:
+                from .triggers import restore
+
+                try:
+                    restore(target, restoration_native, child, warning=warning)
+                except (OSError, ValueError, GitHarnessError) as error:
+                    code = (
+                        error.code if isinstance(error, GitHarnessError) else type(error).__name__
+                    )
+                    warning(f"saved triggers restore failed ({code})")
+                except KeyboardInterrupt:
+                    pass  # No retry of an interrupted restoration.
         while True:
             try:
                 code = child.wait()
@@ -589,6 +647,23 @@ def interactive(
                 # for the real child exit, rather than treating input cancel as exit.
                 continue
         clean = True
+        # A self-finalizing wrapper can exit while detached initialization is
+        # completing. Once starts are settled, stop only this captured owner.
+        if restoration_native is not None and prepared.plan.finalizes_history:
+            from .processes import stop_workers
+
+            try:
+                stop_workers(
+                    target,
+                    timeout,
+                    expected_owner=restoration_native.owner,
+                    agent_id=restoration_native.owner.agent_id,
+                    session_id=restoration_native.session_id,
+                    adapters=adapters,
+                )
+            except (OSError, ValueError, GitHarnessError):
+                clean = False
+                warning("original restored worker cleanup failed")
         try:
             if not prepared.plan.finalizes_history:
                 from . import local_state

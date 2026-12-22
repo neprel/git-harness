@@ -530,3 +530,296 @@ def test_save_ignores_stale_prior_owner_for_active_reuse_checks(current, reason)
         native.owner,
         True,
     )
+
+
+@pytest.mark.parametrize(
+    "configuration",
+    [
+        timer(every=0.000001),
+        timer(cron="0 * * * *", every=None, timezone="UTC"),
+        timer(unavailable_timeout=None, message="--save\nUnicode Ω", log_file="../log name.txt"),
+    ],
+)
+def test_restoration_serializes_typed_options_through_installed_parser(current, configuration):
+    from git_harness.cli import build_parser
+    from git_harness.options import trigger_definition
+
+    target, native, _, _ = current
+    spec, arguments, log_file = triggers.definition_start(
+        target, native, "timers", "--name Ω", configuration
+    )
+    parsed = build_parser().parse_args(list(spec.command[5:]))
+    parsed.launch_directory = native.launch_directory
+    assert parsed.save and parsed.name == "--name Ω" and not parsed.background
+    assert trigger_definition(parsed, "timers", native.launch_directory) == configuration
+    assert arguments == spec.command[1:] and "--worker-bootstrap" not in arguments
+    assert log_file == (
+        native.launch_directory / configuration["log_file"] if configuration["log_file"] else None
+    )
+
+
+def test_restore_continues_independent_definitions_after_named_failure(current, monkeypatch):
+    from types import SimpleNamespace
+
+    from git_harness import processes
+
+    target, native, _, first = current
+    publish(target, first, {"timers": {"bad": timer(), "good": timer(every=120)}})
+    starts, warnings = [], []
+
+    def start(spec, *args, **kwargs):
+        starts.append(spec)
+        if spec.name == "bad":
+            raise GitHarnessError("worker_start_failed", "controlled error")
+
+    monkeypatch.setattr(processes, "start_background", start)
+    triggers.restore(target, native, SimpleNamespace(poll=lambda: None), warning=warnings.append)
+    assert [s.name for s in starts] == ["bad", "good"]
+    assert all(s.owner == native.owner and s.definition["name"] == s.name for s in starts)
+    assert len(warnings) == 1 and "bad" in warnings[0] and "worker_start_failed" in warnings[0]
+    assert set(session.read_registration(target)["triggers"]["timers"]) == {"bad", "good"}
+
+
+@pytest.mark.parametrize("interrupted", [False, True])
+def test_restore_does_not_start_more_after_native_exit_or_interrupt(
+    current, monkeypatch, interrupted
+):
+    from types import SimpleNamespace
+
+    from git_harness import processes
+
+    target, native, _, first = current
+    publish(target, first, {"timers": {"one": timer(), "two": timer(every=120)}})
+    child = SimpleNamespace(returncode=None)
+    child.poll = lambda: child.returncode
+    starts = []
+
+    def start(spec, *args, **kwargs):
+        starts.append(spec.name)
+        child.returncode = 0
+        if interrupted:
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(processes, "start_background", start)
+    triggers.restore(target, native, child, warning=lambda _: pytest.fail("unexpected failure"))
+    assert starts == ["one"]
+
+
+def test_saved_status_distinguishes_missing_running_unknown_and_skips_running_restore(
+    current, monkeypatch
+):
+    import os
+    from dataclasses import asdict
+    from types import SimpleNamespace
+
+    import psutil
+
+    from git_harness import processes
+
+    target, native, _, first = current
+    data = publish(target, first, {"timers": {"hourly": timer()}})
+    assert triggers.summaries(target, data, {"timers": []})["timers"][0]["status"] == "not-running"
+    report = {
+        "id": "a" * 32,
+        "pid": os.getpid(),
+        "created_at": psutil.Process().create_time(),
+        "agent_id": native.owner.agent_id,
+        "cwd": str(native.launch_directory),
+        "command": ["synthetic"],
+        "name": "hourly",
+        "status": "running",
+    }
+    monkeypatch.setattr(
+        processes,
+        "_worker_state",
+        lambda *a: {
+            "owner": asdict(native.owner),
+            "definition": {"name": "hourly", "configuration": timer()},
+        },
+    )
+    monkeypatch.setattr(processes, "read_workers", lambda *a: [report])
+    monkeypatch.setattr(
+        processes, "start_background", lambda *a, **kw: pytest.fail("already running")
+    )
+    value = triggers.summaries(target, data, {"timers": [report]})["timers"][0]
+    assert value == {"name": "hourly", "status": "running", "worker_ids": [report["id"]]}
+    triggers.restore(
+        target,
+        native,
+        SimpleNamespace(poll=lambda: None),
+        warning=lambda _: pytest.fail("running rejected"),
+    )
+    warnings = []
+    monkeypatch.setattr(processes, "read_workers", lambda *a: [{"id": None, "status": "unknown"}])
+    triggers.restore(target, native, SimpleNamespace(poll=lambda: None), warning=warnings.append)
+    assert len(warnings) == 1 and "uncertain_worker" in warnings[0]
+    assert (
+        triggers.summaries(target, data, {"timers": [{"status": "unknown"}]})["timers"][0]["status"]
+        == "unknown"
+    )
+
+
+@pytest.mark.parametrize(
+    "wrong",
+    [None, "parent", "child", "boot", "sid", "same-registration", "process", "pending", "dead"],
+)
+def test_managed_restore_confirmation_requires_fresh_published_original_receipt(
+    current, monkeypatch, wrong
+):
+    from dataclasses import asdict
+    from types import SimpleNamespace
+
+    from git_harness import launch, local_state
+    from git_harness.processes import ProcessIdentity
+
+    target, native, _, data = current
+    identity = native.owner.process
+    intent = {"parent": asdict(identity), "child": asdict(identity), "boot": session.local_boot()}
+    receipt = {
+        "harness": native.harness,
+        "session_id": native.session_id,
+        "launch_directory": str(native.launch_directory),
+        "owner": asdict(native.owner),
+    }
+    captured = {**intent, "receipt": receipt}
+    before = None
+    if wrong in {"parent", "child"}:
+        captured[wrong] = {**captured[wrong], "pid": 999999}
+    elif wrong == "boot":
+        captured["boot"] = "os-boot-v1:" + "0" * 64
+    elif wrong == "sid":
+        receipt["session_id"] = "foreign"
+    elif wrong == "same-registration":
+        before = data
+    elif wrong == "process":
+        identity = ProcessIdentity(identity.pid, identity.created_at + 1)
+    elif wrong == "pending":
+        monkeypatch.setattr(local_state, "pending_label", lambda *a: native.owner.agent_id)
+    elif wrong == "dead":
+        monkeypatch.setattr(launch, "registered_owner", lambda *a: (native.owner, False))
+    monkeypatch.setattr(local_state, "launch_record", lambda *a: captured)
+    child = SimpleNamespace(returncode=None)
+    child.poll = lambda: child.returncode
+
+    def wait(timeout=None):
+        child.returncode = 0
+        return 0
+
+    child.wait = wait
+    result = launch.wait_registration(
+        target,
+        before,
+        SimpleNamespace(harness=native.harness, session_id=None),
+        child,
+        identity,
+        intent,
+    )
+    assert result == (native if wrong is None else None)
+    assert child.returncode == (None if wrong is None else 0)
+
+
+def test_restore_rechecks_captured_owner_before_each_start(current, monkeypatch):
+    from types import SimpleNamespace
+
+    from git_harness import processes
+
+    target, native, _, first = current
+    publish(target, first, {"timers": {"one": timer(), "two": timer(every=120)}})
+    observed_owner = [native.owner]
+    monkeypatch.setattr(session, "registered_owner", lambda *a: (observed_owner[0], True))
+    starts = []
+
+    def start(spec, *args, **kwargs):
+        starts.append(spec.name)
+        observed_owner[0] = replace(native.owner, agent_id="successor-ab12")
+
+    monkeypatch.setattr(processes, "start_background", start)
+    triggers.restore(
+        target,
+        native,
+        SimpleNamespace(poll=lambda: None),
+        warning=lambda _: pytest.fail("unexpected diagnostic"),
+    )
+    assert starts == ["one"]
+    assert observed_owner[0].agent_id == "successor-ab12"
+    assert set(session.read_registration(target)["triggers"]["timers"]) == {"one", "two"}
+
+
+@pytest.mark.parametrize("interrupt", [False, True])
+def test_managed_confirmation_waits_for_publication_and_survives_terminal_interrupt(
+    current, monkeypatch, interrupt
+):
+    from dataclasses import asdict
+    from types import SimpleNamespace
+
+    from git_harness import launch, local_state
+
+    target, native, _, _ = current
+    identity = native.owner.process
+    intent = {"parent": asdict(identity), "child": asdict(identity), "boot": session.local_boot()}
+    captured = {
+        **intent,
+        "receipt": {
+            "harness": native.harness,
+            "session_id": native.session_id,
+            "launch_directory": str(native.launch_directory),
+            "owner": asdict(native.owner),
+        },
+    }
+    calls = []
+
+    def record(*a):
+        calls.append("read")
+        if len(calls) == 1:
+            if interrupt:
+                raise KeyboardInterrupt
+            return None
+        return captured
+
+    waits = []
+    monkeypatch.setattr(local_state, "launch_record", record)
+    child = SimpleNamespace(poll=lambda: None, wait=lambda timeout: waits.append(timeout))
+    assert (
+        launch.wait_registration(
+            target,
+            None,
+            SimpleNamespace(harness=native.harness, session_id=None),
+            child,
+            identity,
+            intent,
+        )
+        == native
+    )
+    assert calls == ["read", "read"] and waits == ([] if interrupt else [0.05])
+
+
+def test_check_exposes_saved_status_separately_without_writing_or_changing_availability(
+    current, monkeypatch, capsys
+):
+    import json
+
+    from git_harness.cli import main
+    from git_harness.harnesses import HARNESSES
+
+    target, native, adapter, first = current
+    publish(target, first, {"timers": {"hourly": timer()}})
+    monkeypatch.setitem(HARNESSES, native.harness, adapter)
+    before = {
+        p: (p.stat().st_mtime_ns, p.read_bytes())
+        for p in target.path.parent.rglob("*")
+        if p.is_file()
+    }
+    assert main(["check", "--target", str(target.path), "--json"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["available"] is True and report["status"] == "idle"
+    assert report["saved_triggers"]["timers"] == [
+        {"name": "hourly", "status": "not-running", "worker_ids": []}
+    ]
+    assert main(["check", "--target", str(target.path)]) == 0
+    assert "saved timers: hourly not-running" in capsys.readouterr().out
+    after = {
+        p: (p.stat().st_mtime_ns, p.read_bytes())
+        for p in target.path.parent.rglob("*")
+        if p.is_file()
+    }
+    assert after == before

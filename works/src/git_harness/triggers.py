@@ -342,3 +342,155 @@ def remove(target, kind, name, timeout):
         new_groups = {**groups, kind: updated}
         atomic_json(target.path, {**data, "triggers": new_groups})
     return True
+
+
+def definition_start(target, native, kind, name, configuration):
+    """Typed installed worker invocation, never a stored command or new save."""
+    from decimal import Decimal
+    from types import SimpleNamespace
+
+    from .invocation import installed_invocation
+    from .processes import WorkerSpec
+
+    def seconds(value):
+        return format(Decimal(str(value)), "f") + "s"
+
+    validate_definition(kind, configuration)
+    invocation = installed_invocation()
+    # CLI duration parsing always produces floats; match its execution hash
+    # while retaining the original typed public definition unchanged.
+    execution = {
+        key: float(value) if type(value) in {int, float} else value
+        for key, value in configuration.items()
+    }
+    arguments = [kind[:-1], f"--target={target.path}", f"--name={name}", "--save", "--quiet"]
+    for key in ("timeout", "check_interval", "unavailable_timeout"):
+        value = configuration[key]
+        arguments.append(
+            f"--{key.replace('_', '-')}=" + ("never" if value is None else seconds(value))
+        )
+    for key in ("message", "log_file"):
+        if configuration[key] is not None:
+            arguments.append(f"--{key.replace('_', '-')}={configuration[key]}")
+    if kind == "watchers":
+        from .commands.watcher import settings_from_definition
+
+        settings = settings_from_definition(execution, native.launch_directory)
+        for key in ("path", "ignore"):
+            arguments.extend(f"--{key}={value}" for value in configuration[key])
+        arguments.append("--events=" + ",".join(configuration["events"]))
+        for key in ("debounce", "max_wait", "inactive_for"):
+            if configuration[key] is not None:
+                arguments.append(f"--{key.replace('_', '-')}=" + seconds(configuration[key]))
+    else:
+        from .timers import settings_from_args
+
+        settings = settings_from_args(SimpleNamespace(**execution))
+        if configuration["cron"] is not None:
+            arguments.append("--cron=" + configuration["cron"])
+        else:
+            arguments.append("--every=" + seconds(configuration["every"]))
+        if configuration["timezone"] is not None:
+            arguments.append("--timezone=" + configuration["timezone"])
+    definition = {"name": name, "configuration": configuration}
+    spec = WorkerSpec(
+        target,
+        kind,
+        native.owner,
+        settings.configuration(),
+        (*invocation, *arguments),
+        name,
+        definition,
+    )
+    log_file = (
+        native.launch_directory / configuration["log_file"] if configuration["log_file"] else None
+    )
+    return spec, (*invocation[1:], *arguments), log_file
+
+
+def restore(target, native, child, *, warning):
+    """Reconcile once; worker bootstrap rechecks definitions and original owner."""
+    from .processes import read_workers, start_background
+    from .session import read_registration, registered_owner
+
+    definitions = read_registration(target).get("triggers", {})
+    for kind, named in definitions.items():
+        for name, configuration in named.items():
+            if child.poll() is not None:
+                return
+            try:
+                current = read_registration(target)
+                if registered_owner(target, current) != (native.owner, True):
+                    return
+                association = {"name": name, "configuration": configuration}
+                require_definition(target, kind, association)
+                reports = {kind: read_workers(target, kind)}
+                state = summaries(
+                    target, {**current, "triggers": {kind: {name: configuration}}}, reports
+                )[kind][0]
+                if state["status"] == "running":
+                    continue
+                if state["status"] == "unknown":
+                    raise GitHarnessError(
+                        "uncertain_worker", "worker identity is unknown", ExitCode.UNCERTAIN
+                    )
+                spec, arguments, log_file = definition_start(
+                    target, native, kind, name, configuration
+                )
+                start_background(
+                    spec,
+                    arguments,
+                    configuration["timeout"],
+                    log_file=log_file,
+                    cwd=native.launch_directory,
+                )
+            except KeyboardInterrupt:
+                return  # Native also received the terminal signal; never repeat starts.
+            except (OSError, ValueError, GitHarnessError) as error:
+                code = error.code if isinstance(error, GitHarnessError) else type(error).__name__
+                warning(f"saved {kind} {name!r} restore failed ({code})")
+
+
+def summaries(target, data, reports):
+    """Read-only saved/execution association; no replay or liveness authority."""
+    from .local_state import owner as captured_owner
+    from .processes import _record, _worker_state
+    from .session import registered_owner
+
+    try:
+        current_owner, _ = registered_owner(target, data)
+    except (OSError, GitHarnessError):
+        current_owner = None
+    result = {}
+    for kind, named in data.get("triggers", {}).items():
+        result[kind] = []
+        for name, configuration in named.items():
+            unknown = any(report["status"] == "unknown" for report in reports[kind])
+            identifiers = []
+            for report in reports[kind]:
+                if report["status"] != "running":
+                    continue
+                try:
+                    state = _worker_state(target, _record(report, kind))
+                    association = state.get("definition")
+                    if association is None or association.get("name") != name:
+                        continue
+                    if (
+                        same_association(
+                            kind, association, {"name": name, "configuration": configuration}
+                        )
+                        and captured_owner(state["owner"]) == current_owner
+                    ):
+                        identifiers.append(report["id"])
+                    else:
+                        unknown = True
+                except (OSError, GitHarnessError, KeyError, ValueError, TypeError, AttributeError):
+                    unknown = True
+            result[kind].append(
+                {
+                    "name": name,
+                    "status": "unknown" if unknown else "running" if identifiers else "not-running",
+                    "worker_ids": identifiers,
+                }
+            )
+    return result

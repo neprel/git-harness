@@ -39,6 +39,9 @@ class CheckCommand:
                     )
                     if args.verbose:
                         print(json.dumps(worker, ensure_ascii=False, sort_keys=True))
+            for kind, saved in report.get("saved_triggers", {}).items():
+                for definition in saved:
+                    print(f"saved {kind}: {definition['name']} {definition['status']}")
         if report["available"] is None:
             return ExitCode.UNCERTAIN
         return ExitCode.SUCCESS if report["available"] else ExitCode.UNAVAILABLE

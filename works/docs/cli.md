@@ -555,3 +555,15 @@ contain no commands, PIDs, owner proofs, native credentials or background flag.
 A failed start after saving reports that configuration remains saved and startup
 was not confirmed, with the original named failure. No started claim precedes
 normal worker initialization proof. Runtime records stay local and ignored.
+
+
+Managed `run` reconciles missing saved triggers once after fresh verified native
+registration. Direct native hooks/reload do not restore them, and stopping a
+worker does not cause an in-run restart. Interval/inactivity clocks start fresh;
+cron starts at the next future occurrence. Invalid saved configuration refuses
+before launch; an operational start failure remains named in the target diagnostic
+log, preserves configuration and lets other definitions proceed. `check --json`
+adds `saved_triggers` groups with `name`, `status` (`running`, `not-running` or
+`unknown`) and verified associated `worker_ids`; ordinary check prints the saved
+status separately from native availability. See [registration](registration.md)
+for lifecycle and uncertainty limits.

@@ -207,10 +207,14 @@ def test_local_git_handoff_runs_in_new_home_model_and_appends_one_suffix(
     receiving = workspace.root / "receiving-checkout"
     git("init", "--bare", "--quiet", str(remote))
     git("init", "--quiet")
+    git("add", str(target.path.relative_to(workspace.work)))
+    # History is ignored by default; deliberately include portable files only.
     git(
         "add",
-        str(target.path.relative_to(workspace.work)),
-        str(source_store.root.relative_to(workspace.work)),
+        "-f",
+        "--",
+        str((source_store.root / "index.json").relative_to(workspace.work)),
+        *(str(path.relative_to(workspace.work)) for path in source_store.root.glob("*.jsonl")),
     )
     git("commit", "--quiet", "-m", "synthetic portable conversation")
     git("push", "--quiet", str(remote), "HEAD:refs/heads/main")
@@ -967,3 +971,209 @@ def test_no_index_print_describes_default_transfer_without_creating_history_or_n
     assert not source.writes and not destination.writes and not destination.requests
     assert not store.index_path.exists()
     assert not (target.runtime_directory / "diagnostics.log").exists()
+
+
+@pytest.fixture
+def restored_worker_entry(tmp_path, monkeypatch):
+    from git_harness import invocation
+
+    script = tmp_path / "restored-worker.py"
+    support = Path(__file__).parents[1] / "support"
+    script.write_text(
+        "import sys\n"
+        f"sys.path.insert(0, {str(support)!r})\n"
+        "from fake_harness import FakeHarness\n"
+        "from git_harness.harnesses import HARNESSES\n"
+        "from git_harness.harnesses.base import ProbeResult, Activity\n"
+        "from git_harness.cli import main\n"
+        "for name in ('alpha', 'beta'):\n"
+        "    adapter = FakeHarness()\n"
+        "    adapter.name = name\n"
+        "    adapter.probe = lambda request: ProbeResult(None, Activity.UNKNOWN, 'pending')\n"
+        "    HARNESSES[name] = adapter\n"
+        "raise SystemExit(main())\n"
+    )
+    monkeypatch.setattr(invocation, "installed_invocation", lambda: (sys.executable, str(script)))
+
+
+def saved_triggers(context, *, broken_log=False):
+    target, _, _ = context
+    saved(context)
+    from git_harness.defaults import DEFAULTS
+    from git_harness.validation import duration
+
+    common = {
+        "check_interval": 30,
+        "unavailable_timeout": 600,
+        "timeout": 5,
+        "message": "status",
+        "log_file": None,
+    }
+    (target.launch_directory / "watched").mkdir()
+    definitions = {
+        "watchers": {
+            "files": {
+                **common,
+                "path": ["watched"],
+                "ignore": [],
+                "events": ["modified"],
+                "debounce": duration(DEFAULTS.debounce),
+                "max_wait": duration(DEFAULTS.max_wait),
+                "inactive_for": 3600,
+                "log_file": "missing/log" if broken_log else "watcher.log",
+            }
+        },
+        "timers": {
+            "hourly": {
+                **common,
+                "cron": None,
+                "every": 3600,
+                "timezone": None,
+                "log_file": "timer.log",
+            }
+        },
+    }
+    atomic_json(target.path, {**read_registration(target), "triggers": definitions})
+    return definitions
+
+
+@pytest.mark.parametrize("broken_log", [False, True])
+def test_managed_run_restores_once_after_registration_without_endpoint_then_waits_normally(
+    context, restored_worker_entry, monkeypatch, broken_log
+):
+    import fcntl
+    import threading
+
+    from git_harness import launch
+    from git_harness.processes import read_workers, stop_workers
+    from git_harness.session import check_registration, registered_owner
+
+    target, adapter, _ = context
+    definitions = saved_triggers(context, broken_log=broken_log)
+    release = target.launch_directory / "native-release"
+    release.touch()
+    adapter.settings.update(release=str(release), duration=0)
+    ordinary_wait = threading.Event()
+    real_spawn = subprocess.Popen
+    observations = []
+
+    def spawn(*args, **kwargs):
+        child = real_spawn(*args, **kwargs)
+        original = child.wait
+
+        def wait(timeout=None):
+            if timeout is None:
+                observations.append("blocking")
+                ordinary_wait.set()
+            return original(timeout=timeout)
+
+        child.wait = wait
+        return child
+
+    native_spawn(monkeypatch, launch, spawn)
+    launch.subprocess.TimeoutExpired = subprocess.TimeoutExpired
+    with release.open("rb") as gate, ThreadPoolExecutor(1) as executor:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+        running = executor.submit(invoke, target, "--harness", "alpha")
+        try:
+            assert ordinary_wait.wait(10), "Core did not return to ordinary child waiting"
+            assert not running.done()
+            owner, alive = registered_owner(target, read_registration(target))
+            assert owner is not None and alive is True
+            assert len(read_workers(target, "watchers")) == (0 if broken_log else 1)
+            assert len(read_workers(target, "timers")) == 1
+            report = check_registration(target, HARNESSES, 1)
+            assert report["saved_triggers"]["timers"][0]["status"] == "running"
+            assert report["saved_triggers"]["watchers"][0]["status"] == (
+                "not-running" if broken_log else "running"
+            )
+            stop_workers(target, 2, expected_owner=owner)
+            assert read_workers(target, "timers") == read_workers(target, "watchers") == []
+            assert observations == ["blocking"]  # No registered-TUI restore polling.
+            assert read_registration(target)["triggers"] == definitions
+        finally:
+            fcntl.flock(gate, fcntl.LOCK_UN)
+        assert running.result(timeout=10) == 0
+    assert read_workers(target, "timers") == read_workers(target, "watchers") == []
+    assert read_registration(target)["triggers"] == definitions
+    if broken_log:
+        assert (
+            "saved watchers 'files' restore failed"
+            in (target.runtime_directory / "diagnostics.log").read_text()
+        )
+
+
+def test_managed_run_with_no_registration_never_restores_saved_definitions(
+    context, restored_worker_entry, monkeypatch
+):
+    from git_harness import processes
+
+    target, adapter, _ = context
+    definitions = saved_triggers(context)
+    adapter.settings.update(init=False, duration=0)
+    monkeypatch.setattr(
+        processes, "start_background", lambda *a, **kw: pytest.fail("unconfirmed launch restored")
+    )
+    assert invoke(target, "--harness", "alpha") == 0
+    assert read_registration(target)["triggers"] == definitions
+
+
+def test_invalid_saved_setup_refuses_before_native_spawn(context, monkeypatch):
+    from git_harness import launch
+
+    target, _, _ = context
+    saved_triggers(context)
+    data = read_registration(target)
+    data["triggers"]["timers"]["hourly"]["every"] = -1
+    atomic_json(target.path, data)
+    native_spawn(monkeypatch, launch, lambda *a, **kw: pytest.fail("invalid config spawned"))
+    assert invoke(target, "--harness", "alpha") == 2
+
+
+def test_self_finalizing_child_exit_during_restore_cleans_only_original_workers(
+    context, restored_worker_entry, monkeypatch
+):
+    import fcntl
+
+    from git_harness import launch, processes
+
+    target, adapter, _ = context
+    saved_triggers(context)
+    release = target.launch_directory / "native-release"
+    release.touch()
+    original_plan = adapter.launch
+    monkeypatch.setattr(
+        adapter, "launch", lambda request: replace(original_plan(request), finalizes_history=True)
+    )
+    adapter.settings.update(release=str(release), duration=0)
+    children = []
+    original_spawn = subprocess.Popen
+
+    def spawn(*args, **kwargs):
+        child = original_spawn(*args, **kwargs)
+        children.append(child)
+        return child
+
+    native_spawn(monkeypatch, launch, spawn)
+    launch.subprocess.TimeoutExpired = subprocess.TimeoutExpired
+    original_start = processes.start_background
+    started = []
+    with release.open("rb") as gate:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+
+        def start(*args, **kwargs):
+            report = original_start(*args, **kwargs)
+            started.append(report["id"])
+            fcntl.flock(gate, fcntl.LOCK_UN)
+            assert children[0].wait(timeout=5) == 0
+            return report
+
+        monkeypatch.setattr(processes, "start_background", start)
+        try:
+            assert invoke(target, "--harness", "alpha") == 0
+        finally:
+            fcntl.flock(gate, fcntl.LOCK_UN)
+    assert len(started) == 1  # Exit prevents the second definition from starting.
+    assert (
+        processes.read_workers(target, "watchers") == processes.read_workers(target, "timers") == []
+    )

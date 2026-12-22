@@ -1142,6 +1142,10 @@ def check_registration(
         "history": HistoryStore(target, environment).status(),
     }
 
+    if data.get("triggers"):
+        from .triggers import summaries
+
+        report["saved_triggers"] = summaries(target, data, report)
     if time.monotonic() > budget.deadline:
         report.update(available=None, status=str(Activity.UNKNOWN))
         report["transports"][0]["available"] = None

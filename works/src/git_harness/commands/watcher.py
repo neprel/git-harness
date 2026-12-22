@@ -376,6 +376,27 @@ class WatchSettings:
         return result
 
 
+def settings_from_definition(configuration, recipient):
+    return WatchSettings(
+        WatchPaths(
+            recipient,
+            tuple(configuration["path"]),
+            tuple(configuration["ignore"]),
+            normalized_path(configuration["log_file"], recipient)
+            if configuration["log_file"]
+            else None,
+        ),
+        tuple(configuration["events"]),
+        configuration["debounce"],
+        configuration["max_wait"],
+        configuration["check_interval"],
+        configuration["unavailable_timeout"],
+        configuration["timeout"],
+        configuration["message"],
+        configuration["inactive_for"],
+    )
+
+
 class WatchEvents(FileSystemEventHandler):
     def __init__(self, runtime):
         self.runtime = runtime
@@ -679,24 +700,7 @@ class WatcherCommand:
                 existing = save(target, "watchers", args.name, configuration, owner, args.timeout)
             else:
                 require_definition(target, "watchers", definition)
-            settings = WatchSettings(
-                WatchPaths(
-                    recipient,
-                    tuple(configuration["path"]),
-                    tuple(configuration["ignore"]),
-                    normalized_path(configuration["log_file"], recipient)
-                    if configuration["log_file"]
-                    else None,
-                ),
-                tuple(configuration["events"]),
-                configuration["debounce"],
-                configuration["max_wait"],
-                configuration["check_interval"],
-                configuration["unavailable_timeout"],
-                configuration["timeout"],
-                configuration["message"],
-                configuration["inactive_for"],
-            )
+            settings = settings_from_definition(configuration, recipient)
         if existing is not None:
             if not args.quiet:
                 print(
