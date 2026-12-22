@@ -352,8 +352,9 @@ init. Repeated unchanged sync is a no-op/reuse. No portable content yields
 historical content to their provider. Review privacy before transferring context;
 existing structured transfer warnings and available diagnostics retain the notice.
 
-After normal source exit/checkpoint, commit/push shared history and pull it on
-another computer. Normal run of the chosen receiving harness imports that snapshot
+After normal source exit/checkpoint, explicitly include the intended portable
+history files (ignored by default; `git add -f` for untracked files), commit/push
+and pull them on another computer. Normal run of the chosen receiving harness imports that snapshot
 into a verified new local session using the current target/profile/model, then
 reuses it on unchanged runs. No manual sync/export/import is needed for this
 handoff. Native origins/checkpoints and unresolved import receipts remain in

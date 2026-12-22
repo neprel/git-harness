@@ -60,6 +60,10 @@ def artifact_ignores(environment):
     # unrelated user ignore. Public components have no reserved artifact names.
     patterns = ["**/" + configuration_prefix(environment) + "*"]
     for prefix in ("", directory + "/"):
+        if prefix or raw_directory.casefold() != "history":
+            # /history/ can itself be the public registration directory.
+            # Omit that broad rule instead of overriding user rules by negation.
+            patterns.append(f"/{prefix}history/")
         for kind in ("watchers", "timers"):
             if (
                 not prefix

@@ -37,13 +37,28 @@ covers Linux ARM64 and hosted macOS Intel in the tested configured modes.
 Formal task acceptance and final release gates remain separate. Earlier Native
 evidence described below retains its recorded scope.
 
-The supported handoff is normal checkpoint/exit on A, commit/push the shared
-history, pull it on B, then run the chosen harness. Run imports the saved context
+### Git handoff
+
+The supported handoff is normal checkpoint/exit on A, deliberately include and
+commit/push the shared history, pull it on B, then run the chosen harness. Run imports the saved context
 into a new local session using B's current target, launch directory and selected
 default/custom profile and model. No separate sync/export/import or migration
 command is needed. No source-machine Native files, credentials, model settings or
 remote inactivity proof are used. This is an independent snapshot, not live shared
 storage or an automatic merge of divergent histories.
+
+Generated rules ignore history by default. For an untracked default-layout
+snapshot, add only the portable files you intend to share, for example:
+
+```sh
+git add -f -- .harness/history/index.json .harness/history/*.jsonl
+```
+
+Adjust the directory for a custom registration or direct-file layout. Do not
+force-add the whole history directory: its `.index.json.runtime/` contains private
+local state. Already tracked files stay tracked; config neither untracks nor
+deletes them. Review conversation content before sharing it. The existing Git
+commit/checkout handoff is unchanged; Git Harness performs no Git operation.
 
 ### Shared index version2 and unchanged events
 

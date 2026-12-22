@@ -212,21 +212,32 @@ the adapter must report exact tested local-link/explicit-config instructions;
 common code does not guess inheritance or native loading paths. Follow the
 adapter-specific nested setup below and in [Antigravity setup](antigravity.md).
 
-Ignore rules cover direct/conventional watcher/timer *.pid files, configured
-`.FILENAME.*` local runtime/temp namespaces and the helper's temporary config-file
-prefix. `GIT_HARNESS_DIR` and `GIT_HARNESS_FILE` are snapshotted at startup, with Git
-pattern characters escaped literally. Persistent agent.json and history/index.json
-or JSONL segments are not added to ignore rules. Existing user ignore choices are
-preserved; review them before opting in to tracked history. If a generated rule
-would also hide a valid configured descriptor or its directory/history, config
-omits that rule or narrows it to actual UUID worker names excluding the descriptor.
-It adds no negation that could override a user rule. Other safe artifact rules remain; in a colliding namespace review temporary artifacts before
-staging them. Configuration helpers choose an underscore-extended temporary
-prefix when the usual prefix collides with configured persistent names, and the
-ignore block covers their actual staging names. Line breaks in path components
-use single-character wildcards confined to artifact patterns; raw line breaks are
-never inserted into an ignore rule. Config never commits
-or pushes data.
+Ignore rules cover direct and nested watcher/timer `*.pid` files, configured
+`.FILENAME.*` runtime/temp namespaces, the configuration writer's temporary prefix
+and portable `history/` directories beside the registration. With defaults, the
+history rules are `/history/` and `/.harness/history/`, relative to the launch
+`.gitignore`. `GIT_HARNESS_DIR` and `GIT_HARNESS_FILE` are snapshotted at startup;
+Git pattern characters are escaped literally. The public descriptor (including
+saved triggers) remains visible unless an unrelated user rule ignores it.
+
+Reconfiguration replaces only the managed block, including obsolete managed
+rules. It never deletes history, untracks existing files or commits data. To
+transfer history deliberately, include the intended index and JSONL files
+explicitly; see [Git handoff](history.md#git-handoff). Existing user rules are
+preserved, with no generated negation overriding them. If a broad rule would hide
+the public descriptor or its directory, config omits or narrows that rule. For
+example, `GIT_HARNESS_DIR=history` omits `/history/` while retaining
+`/history/history/`; review other artifacts in that colliding namespace before
+staging them.
+
+Configuration writers still create temporary files beside each destination.
+The generated recursive prefix rule covers these within the launch directory,
+including integration subdirectories. A collision with configured public names
+selects an underscore-extended prefix. Line breaks in path components use
+single-character wildcards confined to artifact patterns, never raw rule lines.
+A launch-directory ignore file cannot cover external `--config-dir` destinations
+or external symlink referents. Config does not add ignore files in those unrelated
+directories; manage their ignore policy separately.
 
 Existing regular-file symlinks and directory links are preserved; edits atomically
 replace a validated referent with its existing mode. Dangling/looping aliases,

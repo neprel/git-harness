@@ -49,8 +49,10 @@ gives it a reply target; delivery does not launch a replacement agent. To change
 harnesses later, use `run` with the documented ownership checks. Normal managed
 run enables shared history automatically; explicit `sync` is also available. See the [context guide](https://github.com/neprel/git-harness/blob/main/works/docs/history.md).
 
-To continue on another computer, exit the source harness normally, commit/push
-the shared history, pull it on the receiving computer, and run the chosen harness.
+To continue on another computer, exit the source harness normally, explicitly
+include the intended shared history files (`git add -f` for untracked files),
+commit/push, pull on the receiving computer, and run the chosen harness. Generated
+rules ignore history by default; keep private runtime state out of Git.
 It receives the saved conversation using the receiving profile and model; no
 separate export/import is needed. Keep ignored runtime and native account files
 local. Review conversation content before sharing it through Git.

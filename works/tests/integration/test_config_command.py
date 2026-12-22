@@ -296,7 +296,7 @@ def test_adapter_exceptions_are_fixed_diagnostics_without_contents(
 @pytest.mark.parametrize(
     "directory,filename", [(".harness", "agent.json"), ("sessions[1]", "custom?.json")]
 )
-def test_git_ignore_rules_are_literal_and_leave_persistent_history_visible(
+def test_git_ignore_rules_are_literal_and_hide_history_not_public_configuration(
     adapter, workspace, monkeypatch, directory, filename
 ):
     import os
@@ -320,13 +320,13 @@ def test_git_ignore_rules_are_literal_and_leave_persistent_history_visible(
         "timers/b.pid",
         ".git-harness-config-partial",
         "nested/.git-harness-config-partial",
+        f"{directory}/history/index.json",
+        f"{directory}/history/2026-11-27.001.jsonl",
+        "history/index.json",
     ]
     visible = [
         f"{directory}/{filename}",
         filename,
-        f"{directory}/history/index.json",
-        f"{directory}/history/2026-11-27.001.jsonl",
-        "history/index.json",
         "watchers/user.md",
         ".fixture/settings.json",
         ".fixture/integration.ts",
@@ -435,6 +435,10 @@ def test_explicit_selection_cannot_enable_undeclared_configuration(adapter, work
 @pytest.mark.parametrize(
     "directory,filename",
     [
+        ("history", "agent.json"),
+        ("History", "index.json"),
+        (".harness", "history"),
+        ("history", "history"),
         (".harness", ".git-harness-config-agent.json"),
         (".git-harness-config-root", "agent.json"),
         (".git-harness-config-_root", ".git-harness-config-__descriptor"),
@@ -448,7 +452,7 @@ def test_explicit_selection_cannot_enable_undeclared_configuration(adapter, work
         ("root\rindex", "agent.json\rindex"),
     ],
 )
-def test_persistent_name_collisions_keep_history_visible_and_actual_helpers_ignored(
+def test_persistent_name_collisions_keep_descriptors_visible_and_actual_artifacts_ignored(
     adapter, workspace, monkeypatch, directory, filename
 ):
     import os
@@ -488,19 +492,21 @@ def test_persistent_name_collisions_keep_history_visible_and_actual_helpers_igno
         assert result.returncode in (0, 1)
         return result.returncode == 0
 
-    visible = [
-        filename,
-        f"{directory}/{filename}",
-        "history/index.json",
-        "history/2026-11-27.001.jsonl",
-        f"{directory}/history/index.json",
-        f"{directory}/history/2026-11-27.001.jsonl",
-    ]
+    visible = [f"{directory}/{filename}"]
+    if directory.casefold() != filename.casefold():
+        visible.append(filename)
     for relative in visible:
         path = workspace.work / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("persistent")
         assert not ignored(relative), relative
+    assert ignored(f"{directory}/history/index.json")
+    assert ignored(f"{directory}/history/2026-11-27.001.jsonl")
+    assert ignored(f"{directory}/history/.index.json.runtime/transaction.json")
+    if directory.casefold() != "history":
+        assert ignored("history/index.json")
+    else:
+        assert "/history/" not in text.splitlines()  # No broad rule hiding DIR/FILE.
     assert staged
     for path in staged:
         assert ignored(str(path.relative_to(workspace.work))), path
@@ -539,3 +545,110 @@ def test_ignore_collision_fix_does_not_override_existing_user_choices(
         text=True,
     )
     assert result.returncode == 0 and "*.json" in result.stdout
+
+
+def test_history_ignore_replaces_only_managed_rules_without_untracking_or_changing_data(
+    adapter, workspace, monkeypatch
+):
+    import os
+    import subprocess
+
+    git = "/usr/bin/git"
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    subprocess.run([git, "init", "-q", str(workspace.work)], check=True)
+    root = workspace.work / ".harness"
+    history = root / "history"
+    history.mkdir(parents=True)
+    descriptor = root / "agent.json"
+    descriptor.write_text(
+        json.dumps(
+            {
+                "triggers": {
+                    "timers": {
+                        "hourly": {
+                            "cron": None,
+                            "every": 60,
+                            "timezone": None,
+                            "check_interval": 30,
+                            "unavailable_timeout": 600,
+                            "timeout": 15,
+                            "message": "saved reminder",
+                            "log_file": None,
+                        }
+                    }
+                }
+            }
+        )
+        + "\n"
+    )
+    index = history / "index.json"
+    index.write_text('{"existing":"portable index"}\n')
+    subprocess.run([git, "add", "--", str(index)], cwd=workspace.work, check=True)
+    segment = history / "2026-12-22.001.jsonl"
+    segment.write_text('{"existing":"portable event"}\n')
+    private = history / ".index.json.runtime/transaction.json"
+    private.parent.mkdir()
+    private.write_text('{"private":"do not transfer"}\n')
+    expected = {p: p.read_bytes() for p in (descriptor, index, segment, private)}
+    old = (
+        "# user prefix\nuser-only/\n# git-harness:begin\n"
+        "/.harness/*\n/obsolete-artifact/\n# git-harness:end\n# user suffix\n"
+    )
+    ignore = workspace.work / ".gitignore"
+    ignore.write_text(old)
+    before = tree(workspace.root)
+    assert config("--dry-run") == 0 and tree(workspace.root) == before
+    assert config() == 0
+    result = ignore.read_text()
+    assert result.startswith("# user prefix\nuser-only/\n") and result.endswith("# user suffix\n")
+    assert "/obsolete-artifact/" not in result and "/.harness/*" not in result
+    assert all(p.read_bytes() == data for p, data in expected.items())
+    assert (
+        subprocess.run(
+            [git, "check-ignore", "--no-index", "-q", "--", str(descriptor)], cwd=workspace.work
+        ).returncode
+        == 1
+    )
+    assert (
+        subprocess.run(
+            [git, "check-ignore", "--no-index", "-q", "--", str(segment)], cwd=workspace.work
+        ).returncode
+        == 0
+    )
+    subprocess.run([git, "add", "-f", "--", str(segment)], cwd=workspace.work, check=True)
+    tracked = subprocess.check_output([git, "ls-files"], cwd=workspace.work, text=True).splitlines()
+    assert tracked == [".harness/history/2026-12-22.001.jsonl", ".harness/history/index.json"]
+    before = tree(workspace.root)
+    assert config() == 0 and tree(workspace.root) == before
+
+
+@pytest.mark.parametrize("alias", [False, True])
+def test_launch_ignore_does_not_claim_external_configuration_or_symlink_referent(
+    adapter, workspace, monkeypatch, alias
+):
+    import os
+    import subprocess
+
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    subprocess.run(["/usr/bin/git", "init", "-q", str(workspace.root)], check=True)
+    external = workspace.root / "external-config"
+    external.mkdir()
+    selected = external
+    if alias:
+        selected = workspace.work / "external-link"
+        selected.symlink_to(external, target_is_directory=True)
+    assert config("--config-dir", str(selected)) == 0
+    assert (workspace.work / ".gitignore").is_file() and not (external / ".gitignore").exists()
+    if alias:
+        assert selected.is_symlink()
+    for parent, ignored in ((workspace.work / "nested", True), (external / ".fixture", False)):
+        parent.mkdir(exist_ok=True)
+        temporary = parent / ".git-harness-config-interrupted"
+        temporary.write_text("interrupted temporary")
+        result = subprocess.run(
+            ["/usr/bin/git", "check-ignore", "--no-index", "-q", "--", str(temporary)],
+            cwd=workspace.root,
+        )
+        assert result.returncode == (0 if ignored else 1)
