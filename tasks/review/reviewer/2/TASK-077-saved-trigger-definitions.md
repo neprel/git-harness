@@ -2,6 +2,7 @@
 id: TASK-077
 title: Saved trigger definitions and identity-safe save/remove
 priority: 1
+estimate_status: pending
 points: 8
 worker: developer/1
 reviewer: reviewer/2
@@ -55,3 +56,6 @@ Return directly to `tasks/review/reviewer/2/` after fixing these affected claims
 
 ## Decisions
 Owner approved exact independent-PASS CHANGE018 packet ddf6436f4e5755f1ea7c51f94f5cb44974529618 on2026-12-22, including SDK/dependency and36-point plan. This assignment grants routine implementation, relevant isolated tests/local task-owned commits and corrections without intermediate approvals. Do not stage peer work, mutate owner profiles, use real inference, install an additional dependency/framework, push/tag/publish or create PRs. Escalate material scope/risk/effort changes under PLANNING; stop after sufficient acceptance. Manager owns remote integration/release. Preserve confirmed source/uncertainty/history/cleanup boundaries.
+
+## Estimation
+Pending developer/reviewer batch under owner-required task-estimate policy. Initial planning points retained above; current active077 work preserved at safe checkpoint. No claim of historical estimation agreement.

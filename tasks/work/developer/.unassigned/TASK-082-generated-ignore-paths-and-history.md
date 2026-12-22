@@ -2,6 +2,7 @@
 id: TASK-082
 title: Generated ignore paths and default local-history exclusion
 priority: 1
+estimate_status: pending
 points: 3
 worker: developer/1
 reviewer: reviewer/2
@@ -35,3 +36,6 @@ Pending.
 Owner explicitly approved019 and3-point task on2026-12-22. Routine implementation/investigation/isolated tests/local task-owned commits authorized; no intermediate grants, new PRs/push/publication or owner-profile mutation. Manager owns remote integration/release and applies018 before019. Do not interrupt077;082 is a mandatory081 dependency.
 
 Owner clarification: preserve existing working portable-history/Git handoff; this task changes default ignore and documentation only. Explicit user inclusion still works and existing tracked files stay tracked; do not reimplement portability.
+
+## Estimation
+Pending developer/reviewer batch under owner-required task-estimate policy. Initial planning points retained above; current active077 work preserved at safe checkpoint. No claim of historical estimation agreement.
