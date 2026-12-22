@@ -36,6 +36,9 @@ Prepared complete20-path source7015b8c2; initial submission remains review/.unas
 ## Review
 Pending.
 
+## CI observation
+Reviewer/1 verified normal [CI51074517829](https://github.com/neprel/git-harness/actions/runs/51074517829): push/main, exact7015b8c24f733ef49fb93b3fdfbd67b93a2903b5, nine jobs. One run-specific observer active; actual native/MCP results pending. Preserve the recorded push protection warning; this is implementation qualification, not release acceptance or final stability credit. Mind(reviewer/1): reused QUALITY/native-oracle-contract, scoped Native approval and MCP boundary notes; capture pending actual findings, no new proof artifact.
+
 ## Decisions
 Owner approved exact independent-PASS CHANGE018 packet ddf6436f4e5755f1ea7c51f94f5cb44974529618 on2026-12-22, including SDK/dependency and36-point plan. This assignment grants routine implementation, relevant isolated tests/local task-owned commits and corrections without intermediate approvals. Do not stage peer work, mutate owner profiles, use real inference, install an additional dependency/framework, push/tag/publish or create PRs. Escalate material scope/risk/effort changes under PLANNING; stop after sufficient acceptance. Manager owns remote integration/release. Preserve confirmed source/uncertainty/history/cleanup boundaries.
 2026-12-22 estimation revision: revised from initial 5 to 8 points (`developer/1` proposed, `reviewer/2` agreed) because AC 1 and AC 4 require both five distinct project-local config merges and actual nested-folder discovery plus deterministic MCP roundtrips across all five latest native clients.
