@@ -1,23 +1,23 @@
 ---
 id: TASK-081
-title: Human documentation and integrated automation/MCP release
+title: Integrated automation/MCP release
 priority: 1
-estimate_status: agreed
+estimate_status: pending
 points: 5
 worker: developer/1
 reviewer: reviewer/2
 change: CHANGE-018
 specs: ["git-harness/FEATURE-011#R2", "git-harness/FEATURE-011#R3", "git-harness/FEATURE-011#R10", "git-harness/FEATURE-011#R8", "git-harness/FEATURE-011#R9"]
-depends_on: ["TASK-074", "TASK-075", "TASK-076", "TASK-077", "TASK-078", "TASK-079", "TASK-080", "TASK-082"]
+depends_on: ["TASK-074", "TASK-075", "TASK-076", "TASK-077", "TASK-078", "TASK-079", "TASK-080", "TASK-082", "TASK-083"]
 ---
 # Objective
-Integrate the approved feature set into understandable documentation, fresh distributions, exact-source CI and independently accepted release readiness.
+Integrate the approved feature set and independently accepted TASK-083 documentation into fresh distributions, exact-source CI and accepted release readiness.
 
 ## Scope
-Update human-oriented README/value/use cases and verified CLI/manual examples for path bases, multiple patterns/ignores, one-shot inactivity, --save/--remove/stop/restart, project-local MCP/new tmux run and named setup/uncertainty limits. Include TASK075 corrections without claiming unretained original causes. Select next actually available1.0.x version and build fresh wheel/sdist/locked dependencies. Keep reviewed9-job Linux/macOSARM flow, six portable coverage cells >=85%, latest Native/mock-provider acceptance/history cycle and proportional new MCP/automation proofs. Manager owns main integration, three full exact-final-main greens, build-only Release, final independent verdict, authorized tag/Trusted Publishing and postrelease cleanup; no newPR/extra branch qualification by default.
+Documentation authoring now belongs to owner-requested TASK-083 after implementation CI success; consume its accepted result without duplicating that work. Select next actually available1.0.x version and build fresh wheel/sdist/locked dependencies. Keep reviewed9-job Linux/macOSARM flow, six portable coverage cells >=85%, latest Native/mock-provider acceptance/history cycle and proportional new MCP/automation proofs. Manager owns main integration, three full exact-final-main greens, build-only Release, final independent verdict, authorized tag/Trusted Publishing and postrelease cleanup; no newPR/extra branch qualification by default.
 
 ## Acceptance criteria
-- [ ] User docs explain value, setup, examples, lifecycle and actual mode/refusal boundaries without concrete native release pins or duplicated internal design; examples match implemented CLI.
+- [ ] TASK-083 is closed and the release source/packages include its accepted current README/docs; no publication before documentation completion.
 - [ ] Fresh wheel/sdist clean offline installations, resources/licenses/SDK dependencies/entrypoints and full affected requirements/branch coverage pass; no stale artifact claims.
 - [ ] All required implementation tasks successfully closed; bothOS Native integration/common history cycle and new representative MCP/automation behaviors verified with isolated latest clients and mocks, no owner profiles/paid inference.
 - [ ] Final exact main source has three complete nine-job CI greens and successful build-only Release; independent reviewer accepts publication readiness and scope. Manager executes remote steps without a fresh generic publication request.
@@ -47,3 +47,5 @@ Reviewer/2 agrees **5 points** (initial 5 preserved). Reuses `TASK-073` nine-job
 Verification placement (manager2026-12-22): TASK079 actual tmux integration node test_explicit_run_owns_new_windows_and_continues_after_mcp_eof may use existing native opt-in selection because portable cells lack that optional tool. TASK081 MUST explicitly execute it in both existing prepared Linux/macOS native jobs, retaining real new-window/EOF/normal-exit controls. All generic MCP protocol/process/ten-tool checks remain portable; missing-tmux operation-specific refusal stays portable. No new job or acceptance waiver; inspect/update existing selection/completeness controls as affected.079 must still pass the real owned tmux control on bothOS using approved isolated tooling before component acceptance.
 
 Owner delivery sequence (2026-12-22): after implementation and a successful CI run, update README and affected user documentation with the latest verified features and current setup/usage before release. Reconcile examples with implemented CLI/MCP behavior, saved trigger lifecycle and history-ignore default; remove obsolete claims without claiming unverified behavior. This is existing081 documentation scope, agreed5 unchanged. Final exact-source main CI/build/review/tag gates apply to the resulting documentation-inclusive release source; earlier implementation CI is not substituted for final source qualification. No publication before documentation completion.
+
+Owner task split (2026-12-22): documentation moved to dedicated TASK-083, after implementation CI success and before release.081 now depends083; earlier combined-docs wording/unchanged-estimate statements are historical and superseded by this split. Initial/agreed5 preserved; reopen ONLY081 estimate (pending) with new083 pending in one bounded developer/R2 batch.080 continues unaffected. Final exact-source CI/build/review/tag gates unchanged; do not double-count documentation effort.
