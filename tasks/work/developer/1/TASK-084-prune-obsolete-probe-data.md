@@ -7,7 +7,7 @@ points: 3
 worker: developer/1
 reviewer: reviewer/2
 specs: []
-depends_on: ["TASK-080"]
+depends_on: []
 ---
 # Objective
 Reduce probes/ storage to useful, necessary evidence before release, removing outdated generated and duplicate data without losing material findings.
@@ -24,7 +24,7 @@ Only probes/ and directly affected evidence references/ignore prevention belong 
 - [ ] Independent reviewer verifies the deletion scope, retained evidence/reference integrity and measured reduction. No product/Native test replay is required for evidence-only cleanup.081 cannot publish before084 closes.
 
 ## Progress
-Queued after080; initial manager3points is provisional and task-estimate must settle before implementation.080 continues unchanged. Next developer/reviewer perform one bounded estimate exchange; no deletion before estimate/activation.
+Active: agreed3-point estimate settled inb3777b40.080 safely paused by worker agreement at external ARM acquisition blocker. Manager removes nontechnical080 dependency so independent cleanup can proceed; all current-release080 evidence excluded. Next inspect largest provenobsolete prior probe data, remove only supported candidates and verify retained references/size benefit.
 Mind(manager): reused QUALITY minimal-evidence rules and existing native-result-retention/history boundaries; measured only directory totals/top sizes, no bulk transcript reading. No new reusable learning yet.
 
 ## Review request
@@ -40,3 +40,5 @@ Reviewer/2 agrees **3 points** (manager initial 3 preserved). Bounding cleanup t
 
 ## Decisions
 Owner requests effective probe storage cleanup before release. This authorizes scoped deletion of obsolete data after inspection, not destruction of necessary evidence or Git history rewriting. Manager assigns one task;081 depends084. Routine isolated investigation/cleanup/local commits authorized after estimation and activation; no new PRs/push/publication. Stage only authorized deletions/updates, preserve unrelated working-tree/index changes.
+
+Manager activation (2026-12-22): developer confirmed safe080pause/switch inbb988eea;084 technical scope/AC/agreed3 unchanged. Initial080 dependency removed as a scheduling constraint, not a product requirement; cleanup does not require Macqualification. Preserve all current-release evidence and material/unknown-value data, no owner/native-profile access or history rewrite.081 still requires084 closure;080Mac gates stay blocked/unwaived.
