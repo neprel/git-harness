@@ -92,7 +92,7 @@ def test_real_protocol_and_cli_tools_preserve_data_then_workers_survive_eof(
             timer = await client.call_tool("timer", {"every": "1h", "name": "hourly", "save": True})
             assert timer.structured_content["exit_code"] == 0
             stopped = await client.call_tool("stop", {"watcher": "files"})
-            assert stopped.structured_content["exit_code"] == 0
+            assert stopped.structured_content["exit_code"] == 0, stopped.structured_content
             assert (
                 read_workers(target, "watchers") == [] and len(read_workers(target, "timers")) == 1
             )
