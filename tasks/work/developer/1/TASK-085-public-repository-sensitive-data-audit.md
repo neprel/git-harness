@@ -7,7 +7,7 @@ points: 5
 worker: developer/1
 reviewer: reviewer/2
 specs: []
-depends_on: ["TASK-080", "TASK-084"]
+depends_on: ["TASK-084"]
 ---
 # Objective
 Before release, check that public repository content and testing/history evidence do not expose the owner's sensitive data, and resolve confirmed findings without spreading them.
@@ -26,7 +26,7 @@ A current-file deletion alone cannot establish removal from public history/tags/
 - [ ] Independent reviewer checks proportional scan/inspection coverage, findings classification and final release source/artifacts; safely documented residual limits are clear. No product/Native test replay or destructive public cleanup is implied.081 cannot publish until085 closes.
 
 ## Progress
-Queued after080 and084; manager proposal5points pending developer/R2 task-estimate before task execution.080 continues unaffected. Audit final cleaned source; public historical surfaces remain in scope despite084 deletions.
+Active after accepted084 cleanup; agreed5-point estimate settled.080 is frozen8d785409 and externally blocked on Macrunner availability. Audit current cleaned candidate and existing publicsource/history/releases/relevantCI surfaces independently of functionalqualification; no ownerprofiles/secretvalues in reports. Subsequent release-content changes require affected privacy delta review before publication, not an unsupported finalabsence claim now.
 Mind(manager): reused existing minimal-evidence/no-secrets and preserved-history boundaries, plus owner privacy direction; no candidate sensitive content read or copied at planning.
 
 ## Review request
@@ -42,3 +42,5 @@ Reviewer/2 agrees **5 points** (manager initial 5 preserved). Auditing four dist
 
 ## Decisions
 Owner requests this check before release.081 depends085;084 cleanup does not establish privacy compliance or sanitize public history. Routine read-only inspection authorized after estimation/activation, no new PR/push/destructive history changes. Any suspected compromised credential requires confidential owner notice and concrete rotation/removal disposition, not publication of the value or live validation. Preserve unrelated owner/index changes.
+
+Manager activation (2026-12-22): remove nontechnical080 scheduling dependency while source is frozen;084 closed after independent acceptance. Technical audit scope/agreed5 unchanged. No destructive remediation/historyrewrite/credentialvalidation authorized. Confirmed exposure blocks release until concrete owner/manager disposition and independent recheck.081 must reconcile any source/docs/distribution/public-artifact changes after this audit against its recorded baseline before publishing; unavailable surfaces remain explicit limits, not silently clean. No Native/watch/CIretry needed for this task.
