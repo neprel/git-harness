@@ -138,7 +138,8 @@ class Facade:
         self.target = str((source if source.is_absolute() else self.directory / source).resolve())
         self.environment = dict(environment)
         Environment.from_environ(self.environment)  # Invalid setup never starts serving.
-        self.invocation = installed_invocation()
+        invocation = installed_invocation()
+        self.invocation = (invocation[0], "-X", "utf8", *invocation[1:])
         self.interfaces = command_interfaces()
         for name, (_, schema, _) in self.interfaces.items():
             if "target" in schema["properties"]:

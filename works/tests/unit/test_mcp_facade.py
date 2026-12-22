@@ -203,3 +203,16 @@ def test_missing_tmux_is_scoped_to_nonpreview_run(facade, monkeypatch):
     facade.execute = execute
     assert asyncio.run(facade.call("run", {"print_only": True}))["exit_code"] == 0
     assert seen and "--print" in seen[0]
+
+
+def test_installed_interpreter_prefix_preserves_utf8_under_legacy_locale(facade):
+    facade.environment["LC_ALL"] = "en_US.ISO8859-1"
+    script = (
+        "import sys,json;print(json.dumps({'text':sys.stdin.read(),'encoding':sys.stdin.encoding}))"
+    )
+    # Keep the actual installed interpreter options, replacing only -m/module.
+    arguments = (*facade.invocation[:-2], "-c", script)
+    message = "日本語 Ω\n"
+    result = asyncio.run(facade.execute(arguments, message.encode()))
+    value = json.loads(result["stdout"])
+    assert value["text"] == message and value["encoding"].replace("-", "").lower() == "utf8"
