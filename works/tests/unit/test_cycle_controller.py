@@ -528,6 +528,12 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
         ]
     native_config = json.loads((workspace.work / "opencode.json").read_text())
     assert native_config["warming"] is False
+    agy_settings = json.loads(
+        (Path(workspace.environment["HOME"]) / ".gemini/antigravity-cli/settings.json").read_text()
+    )
+    assert agy_settings["model"] == "Gemini 3.1 Pro (Low)"
+    assert agy_settings["modelProvider"] == "gemini"
+    assert agy_settings["statusLine"]["stack_with_default"] is True
     assert native_config["providers"]["fixture"]["settings"] == {
         "apiKey": "local-dummy",
         "baseURL": "http://127.0.0.1:12345/v1",

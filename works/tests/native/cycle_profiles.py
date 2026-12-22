@@ -26,6 +26,7 @@ from git_harness.history import (
     SourceIdentity,
 )
 from git_harness.invocation import installed_invocation
+from tests.native.antigravity.protocol import MODEL_LABEL
 from tests.native.claude.capsule import configure_owned_hooks
 from tests.native.cycle_protocol import CLAUDE, REPLIES, USERS
 from tests.support.workspace import Workspace
@@ -149,6 +150,7 @@ def prepare(root, manifest, provider_url):
         json.dumps(
             {
                 "modelProvider": "gemini",
+                "model": MODEL_LABEL,
                 "statusLine": {
                     "type": "command",
                     "command": "printf TASK015_PRIVATE_STATUS",
