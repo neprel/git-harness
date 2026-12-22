@@ -17,10 +17,10 @@ Generate correct local-artifact ignore rules, including history by default, with
 Implement approved CHANGE019 replacements and producer-path findings. Retain actual configuration temporary-prefix, direct/nested worker/runtime coverage; add literal configured history rules with collision-safe omission/narrowing. Preserve descriptor/saved triggers and unrelated user rules, scope writes to existing generated launch-directory managed block. Document custom paths/external config limits and explicit Git inclusion for history transfer. No history deletion/untracking, arbitrary recursive profile edits, dependencies or Native matrix.
 
 ## Acceptance criteria
-- [ ] Real Git check-ignore checks default/direct/nested/custom layouts and history-name/file collisions: actual history and temporary artifacts ignored while descriptor/saved configuration remains visible under generated rules.
-- [ ] Reconfiguration updates only the managed block, is idempotent, respects dry-run/symlinks/escaping/user rules and supported external-directory limits; no unsupported blanket ignore or negation overriding user rules.
-- [ ] Actual temporary producers retain needed coverage; docs explain history default and deliberate Git inclusion without automatic Git actions/deletion.
-- [ ] Proportional config/Git/atomic-write/docs checks pass and independent reviewer accepts exact task-owned source. Integrated CI/build/release remains081.
+- [x] Real Git check-ignore checks default/direct/nested/custom layouts and history-name/file collisions: actual history and temporary artifacts ignored while descriptor/saved configuration remains visible under generated rules.
+- [x] Reconfiguration updates only the managed block, is idempotent, respects dry-run/symlinks/escaping/user rules and supported external-directory limits; no unsupported blanket ignore or negation overriding user rules.
+- [x] Actual temporary producers retain needed coverage; docs explain history default and deliberate Git inclusion without automatic Git actions/deletion.
+- [x] Proportional config/Git/atomic-write/docs checks pass and independent reviewer accepts exact task-owned source. Integrated CI/build/release remains081.
 
 ## Progress
 Ready for independent review on c4673735aa3369f8bebb97e49f94583051ff1946, local ref verification/task-082-artifact-ignores (6 task-owned paths atop acceptedb38e5a36, live parity). Generator adds anchored direct/nested history directory rules, omitting the broad root rule when configured DIR is history (case-insensitive collision handling). Existing literal escaping, runtime/worker/configuration-temporary rules and managed-block write scope remain. No history/store/lifecycle implementation changes or owner-profile edits.
@@ -32,7 +32,12 @@ Mind(developer): recalled NORM001 and approved019 producer/path findings; focuse
 Initial review of exactc4673735 against approved019 FEATURE006R1/FEATURE005R2 and four ACs. Source delta is4 generator lines plus affected realGit tests and human docs. Please verify default/direct/nested/custom/history-name collisions preserve public configuration, no generated negations override user rules, actual temporary producers remain covered, and explicit inclusion never adds private runtime or changes tracked history automatically. Initial normal inbox; R2 intended, corrections return directly to original reviewer. Agreed3-point estimate below is unchanged.
 
 ## Review
-Pending.
+ACCEPTED by `reviewer/2` on exact revision `c4673735aa3369f8bebb97e49f94583051ff1946` (`verification/task-082-artifact-ignores`, 6 paths atop accepted `b38e5a36`, live byte parity verified, `git diff --check` clean, agreed 3-point estimate preserved) against approved `CHANGE-019` (`e4c59c55`, `FEATURE-006#R1`, `FEATURE-005#R2`).
+
+- **Independent verification**: Audited all 6 changed paths. `commands/config.py:63-66` adds anchored `/history/` and `/<escaped DIR>/history/` while omitting `/history/` on case-insensitive `GIT_HARNESS_DIR=history` collision, preserving literal escaping, actual configuration temporary-prefix rules, direct/nested worker and runtime coverage, public descriptors/saved triggers, and zero generated negations. Docs (`README.md`, `docs/{cli,configuration,history}.md`) accurately document default history exclusion, explicit `git add -f` inclusion of portable files (excluding `.index.json.runtime/`), no automatic Git actions/untracking/deletion, and external `--config-dir`/symlink referent limits.
+- **Independent checks**: Ran `393` affected tests on Darwin ARM64 (`integration/test_config_command`, `unit/test_configuration`, `unit/test_cli`, `unit/test_ci_release` — all PASS in `18.14s`, 0 skips, using real `/usr/bin/git check-ignore --no-index` and `git add -f`/`ls-files`), Ruff lint + format on changed Python files, and `scripts/report_ci.py --requirements` (PASS). Reused developer's isolated network-none Linux ARM64 `90`-pass result proportionally without redundant container replay or Native matrix.
+- **Findings**: Zero `BLOCKER`, zero `DEBT`, zero `SUGGESTION`. Integrated CI/build/release remains `TASK-081`.
+- **Mind(reviewer/2)**: Reused `NORM-001` and `CHANGE-019` producer-path context; no new shared note needed.
 
 ## Decisions
 Owner explicitly approved019 and3-point task on2026-12-22. Routine implementation/investigation/isolated tests/local task-owned commits authorized; no intermediate grants, new PRs/push/publication or owner-profile mutation. Manager owns remote integration/release and applies018 before019. Do not interrupt077;082 is a mandatory081 dependency.
