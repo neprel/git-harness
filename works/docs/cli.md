@@ -417,7 +417,7 @@ Bad durations/messages/paths return 2. See [worker lifecycle](workers.md).
 
 | Option | Meaning/default |
 |---|---|
-| `--path PATH_OR_GLOB` | Required, repeatable inclusion; relative to command cwd |
+| `--path PATH_OR_GLOB` | Required except with `--remove`; repeatable inclusion relative to command cwd |
 | `--ignore GLOB` | Repeatable exclusion; default empty |
 | `--events TYPES` | Comma-separated created,modified,deleted,moved; default all, duplicates deduplicated |
 | `--debounce DURATION` | Quiet delay after latest change, `10s` |
@@ -524,3 +524,33 @@ native bootstrap flags are implementation details, not an agent operation API.
    use explicit sync or the next managed run, subject to native writer checks.
    Inspect the destination preview, then run the selected harness. Preserve
    recovery evidence on any conflict or uncertain outcome.
+
+## Saved watcher and timer definitions
+
+`watcher` and `timer` accept mutually exclusive `--save` and `--remove NAME`.
+Plain execution remains transient. `--save` requires `--name`, validates the
+current live registration, saves typed options in `agent.json` and starts using
+the selected foreground/background mode. A repeated equivalent save starts only
+a missing execution; changed configuration under that name conflicts until
+removed. Equivalent definitions cannot have different names. No `--add` alias.
+
+```sh
+git-harness watcher --target agents/assistant/1 --path 'tasks/**' --name work --save -b
+git-harness timer --target agents/assistant/1 --every 1h --name hourly --save -b
+git-harness watcher --target agents/assistant/1 --remove work
+```
+
+Remove requires no paths or schedule and rejects execution options, including
+explicit defaults. Target, timeout and verbosity still apply. It stops only the
+verified associated worker, then deletes the definition after confirmed stop or
+absence. Unknown identity, reused PID or failed stop retains configuration and
+records. Removing an absent definition does not stop a similarly named transient
+worker. `stop` and Ctrl+C retain definitions; neither restarts execution.
+
+Saved paths/log paths are relative to the registered agent launch directory;
+selection arguments still resolve from the invocation cwd. Definitions preserve
+explicit timezone and leave omitted timezone automatic for future starts. They
+contain no commands, PIDs, owner proofs, native credentials or background flag.
+A failed start after saving reports that configuration remains saved and startup
+was not confirmed, with the original named failure. No started claim precedes
+normal worker initialization proof. Runtime records stay local and ignored.

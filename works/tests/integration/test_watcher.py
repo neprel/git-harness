@@ -48,6 +48,20 @@ def watcher(workspace, fake_harness, processes):
     tasks.mkdir()
 
     class Watcher:
+        def command(self, *arguments):
+            return processes.capture(
+                [
+                    sys.executable,
+                    str(PROGRAM),
+                    "--capture",
+                    str(capture),
+                    "--control",
+                    str(control),
+                    *arguments,
+                ],
+                timeout=15,
+            )
+
         def start(self, *options):
             return processes.spawn(
                 [
@@ -383,3 +397,62 @@ def test_actual_inactivity_worker_notifies_once_then_matching_activity_rearms(wa
     _, stderr = process.communicate()
     assert process.returncode == 0, stderr
     assert watcher.records() == []
+
+
+def test_saved_background_watch_is_idempotent_stop_retains_and_remove_deletes_only_owned(watcher):
+    before = read_registration(watcher.target)
+    parent = watcher.start("--save", "--background", "--name", "saved-watch")
+    _, stderr = parent.communicate()
+    assert parent.returncode == 0, stderr
+    first = until(watcher.records)[0]
+    saved = read_registration(watcher.target)
+    definition = saved["triggers"]["watchers"]["saved-watch"]
+    assert definition["path"] == ["../../../tasks/**/*.md"]
+    assert not {"pid", "command", "agent_id", "cwd", "boot", "background"} & definition.keys()
+    assert saved["agent_id"] == before["agent_id"]
+    repeat = watcher.start("--save", "--background", "--name", "saved-watch")
+    stdout, stderr = repeat.communicate()
+    assert repeat.returncode == 0 and str(first["pid"]) in stdout.decode(), stderr
+    assert len(watcher.records()) == 1 and watcher.records()[0]["id"] == first["id"]
+    stop_workers(watcher.target, 2)
+    assert read_registration(watcher.target)["triggers"]["watchers"]["saved-watch"] == definition
+    assert watcher.records() == []
+    restarted = watcher.start("--save", "--background", "--name", "saved-watch")
+    _, stderr = restarted.communicate()
+    assert restarted.returncode == 0, stderr
+    assert watcher.records()[0]["id"] != first["id"]
+    removed = watcher.command(
+        "watcher", "--target", str(watcher.target.path), "--remove", "saved-watch"
+    )
+    assert removed.returncode == 0, removed.stderr
+    assert (
+        watcher.records() == [] and read_registration(watcher.target)["triggers"]["watchers"] == {}
+    )
+    again = watcher.command(
+        "watcher", "--target", str(watcher.target.path), "--remove", "saved-watch"
+    )
+    assert again.returncode == 0, again.stderr
+
+
+def test_saved_timer_uses_same_verified_worker_lifecycle(watcher):
+    command = [
+        "timer",
+        "--target",
+        str(watcher.target.path),
+        "--every",
+        "1h",
+        "--save",
+        "--background",
+        "--name",
+        "saved-timer",
+    ]
+    result = watcher.command(*command)
+    assert result.returncode == 0, result.stderr
+    records = read_workers(watcher.target, "timers")
+    assert len(records) == 1 and records[0]["status"] == "running"
+    assert read_registration(watcher.target)["triggers"]["timers"]["saved-timer"]["every"] == 3600
+    result = watcher.command(
+        "timer", "--target", str(watcher.target.path), "--remove", "saved-timer"
+    )
+    assert result.returncode == 0, result.stderr
+    assert read_workers(watcher.target, "timers") == []

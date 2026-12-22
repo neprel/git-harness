@@ -35,6 +35,7 @@ from .session import (
     read_registration,
     registered_owner,
     retained_native_sessions,
+    same_registration,
     valid_boot_proof,
 )
 
@@ -83,7 +84,7 @@ def guard(
     sources=(),
     expected_history=None,
 ) -> None:
-    if registration(target) != data:
+    if not same_registration(registration(target), data):
         raise failure("owner_changed", "target registration changed", ExitCode.CONFLICT)
     if expected_history is not None:
         store.check_pin(expected_history)
@@ -165,7 +166,7 @@ def guard(
         )
     if expected_history is not None:
         store.check_pin(expected_history)
-    if registration(target) != data:
+    if not same_registration(registration(target), data):
         raise failure("owner_changed", "target registration changed", ExitCode.CONFLICT)
 
 
@@ -338,7 +339,7 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         raise failure(
             "invalid_launch", "adapter launch environment is invalid", ExitCode.CONFLICT
         ) from error
-    if registration(target) != data:
+    if not same_registration(registration(target), data):
         raise failure("owner_changed", "target changed during launch planning", ExitCode.CONFLICT)
     store.check_pin(history_pin)
     if plan.fresh_session:
@@ -440,7 +441,7 @@ def _associated(owner, child: ProcessIdentity | None) -> bool:
 def initialized(target, before, prepared, child) -> bool:
     """Require fresh local runtime proof associated with this exact child."""
     data = registration(target)
-    if data is None or data == before or data["harness"] != prepared.harness:
+    if data is None or same_registration(data, before) or data["harness"] != prepared.harness:
         return False
     if (
         prepared.session_id is not None

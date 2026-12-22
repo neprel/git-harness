@@ -51,7 +51,7 @@ def identity(value):
 
 
 def load(target):
-    from .session import _read_json, validate_registration
+    from .session import _read_json, same_registration, validate_registration
 
     path = target.runtime_directory / "owners.json"
     try:
@@ -72,7 +72,7 @@ def load(target):
                     raise ValueError
                 published = entries.get(_digest(actual)) if actual is not None else None
                 committed = (
-                    actual == intent["descriptor"]
+                    same_registration(actual, intent["descriptor"])
                     and isinstance(published, dict)
                     and isinstance(published.get("owner"), dict)
                     and published["owner"].get("agent_id")
@@ -256,19 +256,19 @@ def _bindings(target, value):
 
 def pending_label(target, value):
     """An uncommitted candidate is not a published history/cleanup receipt."""
-    from .session import _read_json
+    from .session import _read_json, same_registration
 
     if value is None or value.get("version") != 2 or value.get("current") is None:
         return None
     actual = _read_json(target.path) if target.path.exists() else None
     current = value["current"]
-    if current["descriptor"] != actual:
+    if not same_registration(current["descriptor"], actual):
         return current["entry"]["owner"]["agent_id"]
     return None
 
 
 def publication(target, data, entry, previous, previous_entry, session):
-    from .session import local_boot, process_descends
+    from .session import local_boot, process_descends, registration_identity, same_registration
 
     loaded = load(target)
     saved = bindings(target, loaded)
@@ -337,9 +337,11 @@ def publication(target, data, entry, previous, previous_entry, session):
     return {
         "version": 2,
         "target": str(target.path.resolve()),
-        "current": {"descriptor": data, "entry": entry} if entry is not None else None,
+        "current": {"descriptor": registration_identity(data), "entry": entry}
+        if entry is not None
+        else None,
         "previous": {
-            "descriptor": previous,
+            "descriptor": registration_identity(previous),
             "entry": {
                 **{
                     key: previous_entry[key]
@@ -355,7 +357,9 @@ def publication(target, data, entry, previous, previous_entry, session):
                 ],
             },
         }
-        if previous is not None and previous_entry is not None and previous != data
+        if previous is not None
+        and previous_entry is not None
+        and not same_registration(previous, data)
         else None,
         "bindings": saved,
         "launch": launch,

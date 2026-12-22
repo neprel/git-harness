@@ -579,3 +579,10 @@ FEATURE-004 R1/R5) map to `unit/test_watcher_batches.py`,
 `unit/test_watcher_command.py` and `integration/test_watcher.py`. Controlled
 monotonic clocks verify quiet boundaries, filtering/rearm, stale pending refusal
 and uncertainty; existing owned workers exercise physical filesystem delivery.
+
+Saved definition/identity separation and stop-before-delete (CHANGE-018,
+FEATURE-004 R6 / FEATURE-002 R7) map to `unit/test_trigger_definitions.py`,
+`unit/test_saved_trigger_commands.py`, existing Core/adapter/worker suites and
+`integration/test_watcher.py`. Controls preserve earlier identity/context guards,
+cover concurrent writes, partial start failure and reused/unknown worker refusal,
+and exercise saved watcher/timer execution through owned Python adapters.

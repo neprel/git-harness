@@ -1963,10 +1963,10 @@ class SyncResult:
 def _sync_guard(
     store: HistoryStore, data: dict | None, request: SyncRequest, adapters=None
 ) -> None:
-    from .session import read_registration, registered_owner
+    from .session import read_registration, registered_owner, same_registration
 
     actual = read_registration(store.target) if store.target.path.exists() else None
-    if actual != data:
+    if not same_registration(actual, data):
         raise HistoryConflict("registration changed during synchronization")
     expected = request.expected_owner
     if request.require_owner and expected is None:

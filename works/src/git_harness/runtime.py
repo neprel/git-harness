@@ -114,4 +114,6 @@ def read_pair(target):
 
 
 def _pair_equal(left, right):
-    return left == right
+    from .session import same_registration
+
+    return same_registration(left[0], right[0]) and left[1] == right[1]

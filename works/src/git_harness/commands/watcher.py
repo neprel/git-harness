@@ -20,7 +20,7 @@ from ..defaults import DEFAULTS
 from ..delivery import DeliveryStatus
 from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES
-from ..options import add_worker_options
+from ..options import add_worker_options, saved_start, trigger_definition, validate_remove_options
 from ..processes import (
     WorkerSession,
     WorkerSpec,
@@ -607,7 +607,7 @@ class WatcherCommand:
             "--path",
             action="append",
             type=nonempty,
-            required=True,
+            default=DEFAULTS.automatic,
             help="path/glob to monitor; repeatable, no default",
         )
         parser.add_argument(
@@ -644,6 +644,21 @@ class WatcherCommand:
         if args.worker_bootstrap is not None and args.background:
             raise invalid("a worker bootstrap cannot start another background worker")
         target = resolve_target(args.target, args.launch_directory, args.environment)
+        if args.remove is not None:
+            from ..triggers import remove
+
+            try:
+                validate_remove_options(args)
+            except ValueError as error:
+                raise invalid(str(error)) from error
+            changed = remove(target, "watchers", args.remove, args.timeout)
+            if not args.quiet:
+                print(f"watchers: {args.remove} {'removed' if changed else 'not saved'}")
+            return ExitCode.SUCCESS
+        if not args.path:
+            raise invalid("at least one --path is required")
+        if args.save and args.name is None:
+            raise invalid("--save requires --name")
         data = read_registration(target)
         owner, alive = registered_owner(target, data)
         if owner is None or alive is not True:
@@ -653,6 +668,42 @@ class WatcherCommand:
         recipient = native_session(target, data, owner).launch_directory
         settings = settings_from_args(args, output_directory=recipient)
         log_file = normalized_path(args.log_file, args.launch_directory) if args.log_file else None
+        definition = None
+        existing = None
+        if args.save:
+            from ..triggers import require_definition, save
+
+            configuration = trigger_definition(args, "watchers", recipient)
+            definition = {"name": args.name, "configuration": configuration}
+            if args.worker_bootstrap is None:
+                existing = save(target, "watchers", args.name, configuration, owner, args.timeout)
+            else:
+                require_definition(target, "watchers", definition)
+            settings = WatchSettings(
+                WatchPaths(
+                    recipient,
+                    tuple(configuration["path"]),
+                    tuple(configuration["ignore"]),
+                    normalized_path(configuration["log_file"], recipient)
+                    if configuration["log_file"]
+                    else None,
+                ),
+                tuple(configuration["events"]),
+                configuration["debounce"],
+                configuration["max_wait"],
+                configuration["check_interval"],
+                configuration["unavailable_timeout"],
+                configuration["timeout"],
+                configuration["message"],
+                configuration["inactive_for"],
+            )
+        if existing is not None:
+            if not args.quiet:
+                print(
+                    f"watchers: {existing['id']} {args.name} "
+                    f"PID {existing['record']['pid']} already running"
+                )
+            return ExitCode.SUCCESS
         invocation = tuple(sys.orig_argv)
         spec = WorkerSpec(
             target,
@@ -661,12 +712,14 @@ class WatcherCommand:
             settings.configuration(),
             public_invocation(invocation),
             args.name,
+            definition,
         )
         if args.background:
             child = foreground_arguments(invocation, args.application_arguments)
-            report = start_background(
-                spec, child, args.timeout, log_file=log_file, cwd=args.launch_directory
-            )
+            with saved_start(definition):
+                report = start_background(
+                    spec, child, args.timeout, log_file=log_file, cwd=args.launch_directory
+                )
             if log_file is not None:
                 print(f"excluding own log: {log_file}", file=sys.stderr, flush=True)
             if not args.quiet:
@@ -678,17 +731,23 @@ class WatcherCommand:
         session = WorkerSession(spec, HARNESSES, args.timeout, args.unavailable_timeout)
         runtime = WatchRuntime(settings, session, verbose=args.verbose, quiet=args.quiet)
         try:
-            run_foreground(
-                spec,
-                runtime.initialize,
-                runtime.run,
-                timeout=args.timeout,
-                bootstrap=Path(args.worker_bootstrap) if args.worker_bootstrap else None,
-                quiet=args.quiet,
-                adapters=HARNESSES,
-                # Detached stdout/stderr already append to the parent's log FD.
-                log_file=log_file if args.worker_bootstrap is None else None,
-            )
+            with saved_start(definition) as mark_started:
+
+                def run(record):
+                    mark_started()
+                    runtime.run(record)
+
+                run_foreground(
+                    spec,
+                    runtime.initialize,
+                    runtime.run if definition is None else run,
+                    timeout=args.timeout,
+                    bootstrap=Path(args.worker_bootstrap) if args.worker_bootstrap else None,
+                    quiet=args.quiet,
+                    adapters=HARNESSES,
+                    # Detached stdout/stderr already append to the parent's log FD.
+                    log_file=log_file if args.worker_bootstrap is None else None,
+                )
         finally:
             try:
                 runtime.stop()

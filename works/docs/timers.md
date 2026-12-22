@@ -72,3 +72,9 @@ fixtures. Native compatibility has separate
 [configured-mode evidence](../README.md#five-harnesses-explicit-boundaries); these
 scheduler tests do not establish it or Windows integration. No model is called
 by the scheduler. See the [CLI reference](cli.md#timer) for parameters/errors.
+
+Use `--name NAME --save` for a typed saved timer definition and immediate
+foreground/background execution. Explicit timezone is saved; an omitted timezone
+remains automatic. `timer --remove NAME` needs no cron/interval and stops the
+verified saved worker before removing configuration. Ordinary stop retains it.
+See the [saved-definition reference](cli.md#saved-watcher-and-timer-definitions).

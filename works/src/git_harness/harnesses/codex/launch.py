@@ -36,6 +36,7 @@ from ...session import (
     register,
     registered_owner,
     retained_native_sessions,
+    same_registration,
 )
 from ...validation import duration
 from ..base import LaunchPlan
@@ -268,7 +269,7 @@ def _empty_final_sync(receipt, adapters, environment, budget):
             return False
         store.check_pin(pin)
         if (
-            read_registration(receipt.target) != data
+            not same_registration(read_registration(receipt.target), data)
             or registered_owner(receipt.target, data)[0] != receipt.owner
         ):
             raise HistoryConflict("Codex final sync owner changed during empty-source proof")

@@ -22,6 +22,7 @@ from ...session import (
     register,
     registered_owner,
     resolve_target,
+    same_registration,
 )
 from . import launch, metadata, read_context, storage, supervisor
 from .channel_wire import NAME
@@ -321,7 +322,7 @@ def ending(sid, cwd, timeout):
         or parent.uids().real != os.geteuid()
         or parent.environ() != environment
         or Path(parent.cwd()).resolve() != cwd
-        or read_registration(target) != data
+        or not same_registration(read_registration(target), data)
         or registered_owner(target, data)[0] != owner
     ):
         raise supervisor.OwnedUnknown("Claude End parent or original owner changed")

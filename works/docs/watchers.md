@@ -94,3 +94,10 @@ admission is never retried. Another reminder requires new matching activity.
 Event loss or root recreation establishes a fresh interval. Restarted workers do
 not backfill offline time. These notifications do not interpret tasks or infer
 whether an agent is working.
+
+Named definitions can be saved with `--name NAME --save`; see the
+[CLI reference](cli.md#saved-watcher-and-timer-definitions). Included, ignored and
+log paths are stored relative to the registered agent's launch directory after
+resolving the original shell selection. `--remove NAME` needs no `--path` and
+stops only that verified saved execution before deletion. Plain watchers remain
+transient, and ordinary stop keeps saved configuration.

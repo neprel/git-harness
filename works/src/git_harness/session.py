@@ -159,8 +159,12 @@ def validate_registration(data: dict) -> dict:
         if data["harness"] == "tmux" or not isinstance(data.get(data["harness"]), dict):
             raise ValueError("missing selected harness")
         nonempty(data[data["harness"]]["session_id"])
+        if "triggers" in data:
+            from .triggers import validate_definitions
+
+            validate_definitions(data["triggers"])
         for key, record in data.items():
-            if key in {"agent_id", "harness"}:
+            if key in {"agent_id", "harness", "triggers"}:
                 continue
             if not isinstance(record, dict):
                 raise ValueError("invalid harness record")
@@ -273,7 +277,7 @@ def _native_contexts(target, data, proof):
             else local_state.bindings(target, local_state.load(target))
         )
         for name, slot in data.items():
-            if not isinstance(slot, dict) or name == "tmux":
+            if not isinstance(slot, dict) or name in {"tmux", "triggers"}:
                 continue
             matches = [
                 item
@@ -348,7 +352,7 @@ def _native_contexts(target, data, proof):
             if not cwd.is_absolute() or str(cwd.resolve()) != context["launch_directory"]:
                 raise ValueError
             if harness == data["harness"] and (
-                saved != data
+                not same_registration(saved, data)
                 or context["owner"] != proof["owner"]
                 or context["boot"] != proof["boot"]
             ):
@@ -414,8 +418,19 @@ def _bytes(data: dict) -> bytes:
     return (json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
 
 
+def registration_identity(data: dict | None) -> dict | None:
+    """Exclude only mutable saved definitions, never native/endpoint/unknown fields."""
+    return (
+        None if data is None else {key: value for key, value in data.items() if key != "triggers"}
+    )
+
+
+def same_registration(left: dict | None, right: dict | None) -> bool:
+    return registration_identity(left) == registration_identity(right)
+
+
 def _digest(data: dict) -> str:
-    return hashlib.sha256(_bytes(data)).hexdigest()
+    return hashlib.sha256(_bytes(registration_identity(data))).hexdigest()
 
 
 def _proofs(target: Target) -> dict:
@@ -601,8 +616,11 @@ def _launch_handoff(target, previous, session, *, expected=None) -> bool:
         if (
             (expected is not None and value != expected)
             or value["boot"] != local_boot()
-            or value.get("previous")
-            not in (previous, _digest(previous) if previous is not None else None)
+            or not (
+                same_registration(value.get("previous"), previous)
+                if isinstance(value.get("previous"), dict)
+                else value.get("previous") == (_digest(previous) if previous is not None else None)
+            )
             or value["harness"] != session.harness
             or value.get("session_id") not in (None, session.session_id)
         ):
@@ -662,7 +680,7 @@ def _complete_launch_intent(target, previous, native, data, captured) -> bool:
         if (
             path.exists()
             and _read_json(path) == captured
-            and read_registration(target) == data
+            and same_registration(read_registration(target), data)
             and _launch_handoff(target, previous, native, expected=captured)
         ):
             path.unlink()
@@ -707,7 +725,7 @@ def register(
         state = local_state.load(target)
         if state is not None and state.get("version") == 2 and state.get("current") is not None:
             candidate = state["current"]
-            if candidate["descriptor"] != previous:
+            if not same_registration(candidate["descriptor"], previous):
                 proposed = local_state.owner(candidate["entry"]["owner"])
                 pending_alive = (
                     process_alive(proposed.process)
@@ -768,7 +786,7 @@ def register(
             )
             transition = isinstance(observed, ProbeResult) and observed.available is True
             if (
-                read_registration(target) != previous
+                not same_registration(read_registration(target), previous)
                 or process_alive(session.owner.process) is not True
             ):
                 raise local_state.unknown("native session changed during registration")
@@ -803,7 +821,9 @@ def register(
             if (
                 not isinstance(observed, ProbeResult)
                 or observed.available is not True
-                or (read_registration(target) if target.path.exists() else None) != previous
+                or not same_registration(
+                    read_registration(target) if target.path.exists() else None, previous
+                )
                 or process_alive(session.owner.process) is not True
             ):
                 raise local_state.unknown("native selection changed before publication")
@@ -916,7 +936,7 @@ def _prepare_registration(
                     raise GitHarnessError(
                         "live_owner", "target has a reachable native session", ExitCode.CONFLICT
                     )
-                if read_registration(target) != previous or (
+                if not same_registration(read_registration(target), previous) or (
                     handoff
                     and (
                         not _launch_handoff(target, previous, session)
@@ -936,6 +956,8 @@ def _prepare_registration(
     # All endpoint fields describe a runtime, unlike native session IDs.
     for key, record in tuple(data.items()):
         if isinstance(record, dict):
+            if key == "triggers":
+                continue
             if key == "tmux":
                 del data[key]
             else:
@@ -1090,7 +1112,9 @@ def check_registration(
     except FileNotFoundError:
         available, status = None, Activity.UNKNOWN
     except GitHarnessError as error:
-        if error.code == "invalid_registration" and not descriptor_captured:
+        if error.code == "invalid_trigger_config" or (
+            error.code == "invalid_registration" and not descriptor_captured
+        ):
             raise
         available, status = None, Activity.UNKNOWN
     except (OSError, ValueError, TypeError, subprocess.SubprocessError):

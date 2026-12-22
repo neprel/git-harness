@@ -83,6 +83,7 @@ class WorkerSpec:
     configuration: Mapping
     command: tuple[str, ...]
     name: str | None = None
+    definition: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -280,7 +281,7 @@ class WorkerSession:
 
     def check(self) -> ProbeResult:
         from .harnesses.base import Activity, ProbeRequest, ProbeResult, Unsupported
-        from .session import native_session, read_registration, registered_owner
+        from .session import native_session, read_registration, registered_owner, same_registration
 
         self._current()
         try:
@@ -318,7 +319,7 @@ class WorkerSession:
         if (
             self._receipt is None
             and state.available is True
-            and read_registration(self.spec.target) == data
+            and same_registration(read_registration(self.spec.target), data)
         ):
             self._receipt = (original, data)
         self.observe(state.available)
@@ -328,7 +329,7 @@ class WorkerSession:
         """After own lease closes, checkpoint only a positively ended original owner."""
         from .defaults import Environment
         from .history import HistoryStore, SourceIdentity, SyncRequest, synchronize
-        from .session import native_session, process_alive, read_registration
+        from .session import native_session, process_alive, read_registration, same_registration
 
         error = sys.exception()
         while error is not None:
@@ -345,7 +346,7 @@ class WorkerSession:
             if (
                 process_alive(self.spec.owner.process) is not False
                 or not self.spec.target.path.exists()
-                or read_registration(self.spec.target) != data
+                or not same_registration(read_registration(self.spec.target), data)
                 or native_session(self.spec.target, data, self.spec.owner) != original
             ):
                 return
@@ -570,7 +571,14 @@ def worker(
     not prevent process exit: close releases the lease and leaves stale metadata
     for stop to reconcile instead of waiting on a lock held by its waiter.
     """
-    from .session import atomic_json, local_boot, mutation_lock, read_registration, registered_owner
+    from .session import (
+        atomic_json,
+        local_boot,
+        mutation_lock,
+        read_registration,
+        registered_owner,
+        same_registration,
+    )
 
     if spec.kind not in {"watchers", "timers"}:
         raise GitHarnessError(
@@ -611,6 +619,10 @@ def worker(
                 raise GitHarnessError(
                     "invalid_worker", "the harness process cannot register as a trigger"
                 )
+            if spec.definition is not None:
+                from .triggers import require_definition
+
+                require_definition(spec.target, spec.kind, spec.definition)
             for report in read_workers(spec.target, spec.kind):
                 if report["status"] == "stale":
                     _remove(spec.target, _record(report, spec.kind))
@@ -639,12 +651,16 @@ def worker(
                     signal.signal(signal.SIGTERM, _terminate_worker)
                 initialize()
                 current = read_registration(spec.target)
-                if current != data or registered_owner(spec.target, current) != (owner, True):
+                if not same_registration(current, data) or registered_owner(
+                    spec.target, current
+                ) != (owner, True):
                     raise GitHarnessError(
                         "owner_changed",
                         "ownership changed during worker initialization",
                         ExitCode.CONFLICT,
                     )
+                if spec.definition is not None:
+                    require_definition(spec.target, spec.kind, spec.definition)
                 process = psutil.Process()
                 record = WorkerRecord(
                     _unique_identifier(spec.target, spec.kind),
@@ -676,10 +692,39 @@ def worker(
                             "argv": process.cmdline(),
                             "fingerprint": fingerprint,
                             "owner": asdict(owner),
+                            **(
+                                {"definition": spec.definition}
+                                if spec.definition is not None
+                                else {}
+                            ),
                         },
                     },
                 )
                 published = True
+            if spec.definition is not None and duplicate:
+                # The existing equivalence lease can have selected a transient
+                # worker. Associate only that exact verified record, not a name.
+                path = _record_path(spec.target, record)
+                stored = _load(path)
+                state = stored.get("runtime")
+                if state is None:
+                    raise GitHarnessError(
+                        "uncertain_worker",
+                        "saved worker record has no local state",
+                        ExitCode.UNCERTAIN,
+                    )
+                from .triggers import same_association
+
+                if state.get("definition") is not None and not same_association(
+                    spec.kind, state["definition"], spec.definition
+                ):
+                    raise GitHarnessError(
+                        "trigger_conflict",
+                        "worker already belongs to another saved definition",
+                        ExitCode.CONFLICT,
+                    )
+                require_definition(spec.target, spec.kind, spec.definition)
+                atomic_json(path, {**stored, "runtime": {**state, "definition": spec.definition}})
             if bootstrap is not None:
                 atomic_json(
                     bootstrap,
@@ -747,7 +792,7 @@ def stop_workers(
 ) -> list[str]:
     from .diagnostics import warn, warn_exception
     from .runtime import conflict
-    from .session import mutation_lock, read_registration, registered_owner
+    from .session import mutation_lock, read_registration, registered_owner, same_registration
 
     stopped = []
     failures = []
@@ -808,7 +853,7 @@ def stop_workers(
 
         def callback_proof():
             if expected_owner is not None and (
-                read_registration(target) != data
+                not same_registration(read_registration(target), data)
                 or registered_owner(target, data)[0] != expected_owner
             ):
                 raise conflict("callback session changed during cleanup")
@@ -856,7 +901,7 @@ def stop_workers(
                         else:
                             refused("cmdline_mismatch", kind, report, status)
                         continue
-                    if read_registration(target) != data:
+                    if not same_registration(read_registration(target), data):
                         refused("registration_changed", kind, report, status)
                         continue
                     if time.monotonic() >= deadline:

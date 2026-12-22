@@ -89,3 +89,19 @@ reports disabled, enabled, import_pending, recovery_required or conflict, with
 revision/event/segment counts for validated stores. It never emits transcript
 content or performs recovery; see [history](history.md). Native availability
 requires a fresh verified adapter observation; a saved descriptor alone is insufficient.
+
+## Saved configuration
+
+The optional `triggers` section contains name-keyed `watchers` and `timers`
+definitions. These are typed execution options, independent of the runtime's
+agent label, native IDs, endpoints and private process/boot/context bindings.
+Registration, reload and harness switches preserve definitions. Existing files
+without the section retain their behavior.
+
+Valid definition edits do not revoke a live runtime or its workers, messages,
+callbacks or final history checkpoint. Only this new top-level configuration is
+excluded from identity comparisons; every previous identity/endpoint/context
+field remains checked. Invalid/unknown definition fields are a named configuration
+error, never evidence that a native session is offline. The registration and
+relative definitions may be tracked by the user's own Git workflow; copied
+configuration grants no local runtime authority.
