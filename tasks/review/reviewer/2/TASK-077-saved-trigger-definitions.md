@@ -2,7 +2,7 @@
 id: TASK-077
 title: Saved trigger definitions and identity-safe save/remove
 priority: 1
-estimate_status: proposed
+estimate_status: agreed
 points: 8
 worker: developer/1
 reviewer: reviewer/2
@@ -61,3 +61,4 @@ Owner approved exact independent-PASS CHANGE018 packet ddf6436f4e5755f1ea7c51f94
 Developer/1 proposes **8 points**; initial planning **8 points** preserved. Named reviewer: reviewer/2. This is a current remaining-release prerequisite, not product acceptance or retrospective agreement.
 Typed configuration plus atomic save/start/remove spans registration identity, worker exclusion and callback/finalization boundaries. Concurrency, delayed startup, stale/reused PID and config persistence require one coherent correctness review; preserved implementation/correction evidence reduces uncertainty but does not invent historical agreement. Comparables: TASK-066 (8, shared identity/lifecycle races) and TASK-076 (5, watcher path/runtime semantics); CRUD plus identity-safe mutation is broader than076.
 Mind(developer estimation): recalled NORM001, saved-config-runtime-identity, worker-termination-cleanup and native-oracle-contract using focused rg/semtools retrieval; capture none (sizing approved scope, no new reusable technical finding).
+Reviewer/2 agrees **8 points** (initial 8 preserved; estimate agreement is not deliverable acceptance of `b38e5a36`). Scope spans closed typed schema, identity-only exclusion across Core/worker/delivery/finalization guards, and stale/reused/unknown PID safety, matching comparable `TASK-066` (8) and clearly exceeding `TASK-076` (5). Mind(reviewer/2): reused NORM-001, `registration-digest-and-run-boundaries`, `worker-termination-cleanup`, `native-binding-retention`; capture none.

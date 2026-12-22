@@ -2,7 +2,7 @@
 id: TASK-078
 title: Restore saved triggers after verified managed registration
 priority: 1
-estimate_status: proposed
+estimate_status: agreed
 points: 5
 worker: developer/1
 reviewer: reviewer/2
@@ -40,3 +40,4 @@ Owner approved exact independent-PASS CHANGE018 packet ddf6436f4e5755f1ea7c51f94
 Developer/1 proposes **5 points**; initial planning **5 points** preserved. Named reviewer: reviewer/2. This is a current remaining-release prerequisite, not product acceptance or retrospective agreement.
 Reuse the common Core launch receipt/current-owner boundary and077 typed definitions/worker starts. Main uncertainty is ordering registration, detached starts and fast native exit without hook locks or successor cleanup; controlled real-I/O lifecycle tests cover this without a new daemon or five separate restoration engines. Comparables: TASK-075 (5, verified process association across adapters) and TASK-066 (8, broader identity replacement); this extends the existing boundary rather than replacing it.
 Mind(developer estimation): recalled NORM001, saved-config-runtime-identity, worker-termination-cleanup and native-oracle-contract using focused rg/semtools retrieval; capture none (sizing approved scope, no new reusable technical finding).
+Reviewer/2 agrees **5 points** (initial 5 preserved). Single Core `launch.interactive()` receipt confirmation boundary covers all five managed adapters outside native hooks and locks, reusing `TASK-077` definitions and existing worker leases; risk is bounded to fast-exit/partial-failure ordering and `check` visibility, matching comparable `TASK-075` (5). Mind(reviewer/2): reused NORM-001, `registration-digest-and-run-boundaries`, `worker-termination-cleanup`; capture none.

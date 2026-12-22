@@ -2,7 +2,7 @@
 id: TASK-081
 title: Human documentation and integrated automation/MCP release
 priority: 1
-estimate_status: proposed
+estimate_status: agreed
 points: 5
 worker: developer/1
 reviewer: reviewer/2
@@ -42,3 +42,4 @@ Owner-approved CHANGE019 adds TASK-082 (3 points) as required integration scope:
 Developer/1 proposes **5 points**; initial planning **5 points** preserved. Named reviewer: reviewer/2. This is a current remaining-release prerequisite, not product acceptance or retrospective agreement.
 Reuse reviewed nine-job CI, provisioning, offline distribution checks and manager-owned exact-main/publication route. Work is coherent docs/version/package integration plus representative new automation/MCP proof and honest source/mode/OS mapping; component defects remain direct owning corrections, not new infrastructure here. Comparables: TASK-071 (5, same documentation/package/release boundary) and TASK-070 (5, proportional shared native/cycle integration). Assumes those established mechanisms remain applicable; material new platform/protocol gaps require scope disposition, not silent expansion.
 Mind(developer estimation): recalled NORM001, saved-config-runtime-identity, worker-termination-cleanup and native-oracle-contract using focused rg/semtools retrieval; capture none (sizing approved scope, no new reusable technical finding).
+Reviewer/2 agrees **5 points** (initial 5 preserved). Reuses `TASK-073` nine-job ARM CI and offline verifier while `TASK-080` absorbs five-client MCP discovery risk; remaining human docs, version/wheel/sdist/SDK-lock packaging, representative automation/MCP proofs, and exact-main release gates directly match comparable `TASK-071` (5) and `TASK-070` (5). Mind(reviewer/2): reused NORM-001, `portable-native-fixture-preconditions`; capture none.

@@ -2,7 +2,7 @@
 id: TASK-082
 title: Generated ignore paths and default local-history exclusion
 priority: 1
-estimate_status: proposed
+estimate_status: agreed
 points: 3
 worker: developer/1
 reviewer: reviewer/2
@@ -41,3 +41,4 @@ Owner clarification: preserve existing working portable-history/Git handoff; thi
 Developer/1 proposes **3 points**; initial planning **3 points** preserved. Named reviewer: reviewer/2. This is a current remaining-release prerequisite, not product acceptance or retrospective agreement.
 Narrow existing generated-block correction: literal configured paths, temp-producer coverage and history collisions need actual git check-ignore controls, idempotence/dry-run/symlink checks and user-facing explicit-inclusion docs. Existing history portability and tracked files remain unchanged. Comparables: TASK-065 (3, bounded selective/idempotent configuration preserving user files) and TASK-076 (5, wider path semantics plus a runtime state machine). No new lifecycle, Native matrix or portability mechanism is included.
 Mind(developer estimation): recalled NORM001, saved-config-runtime-identity, worker-termination-cleanup and native-oracle-contract using focused rg/semtools retrieval; capture none (sizing approved scope, no new reusable technical finding).
+Reviewer/2 agrees **3 points** (initial 3 preserved). Bounded `CHANGE-019` managed `.gitignore` update (anchored history rules, `DIR=history`/filename collision guards, retained temp-prefix rules, explicit-inclusion docs) verified via real `git check-ignore --no-index` tests without Native matrix or portability redesign directly matches comparable `TASK-065` (3). Mind(reviewer/2): reused NORM-001; capture none.
