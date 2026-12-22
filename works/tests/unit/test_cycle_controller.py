@@ -92,12 +92,21 @@ def git_cycle(tmp_path, monkeypatch):
     return case, source, receiving, native, local_config
 
 
+@pytest.mark.parametrize("generated_ignores", [False, True])
 def test_actual_git_handoff_whitelists_shared_files_and_archives_closed_source(
-    git_cycle, monkeypatch
+    git_cycle, monkeypatch, generated_ignores
 ):
     from git_harness.history import SourceIdentity
 
     case, source, receiving, native, local_config = git_cycle
+    if generated_ignores:
+        from git_harness.commands.config import artifact_ignores
+        from git_harness.defaults import Environment
+
+        settings = Environment.from_environ(
+            {"GIT_HARNESS_DIR": ".sessions", "GIT_HARNESS_FILE": "cycle.json"}
+        )
+        (case.cwd / ".gitignore").write_text(artifact_ignores(settings))
     old_native = native.read_bytes()
     inode = native.stat().st_ino
     configured = local_config.read_bytes()
