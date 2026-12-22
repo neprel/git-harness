@@ -5,6 +5,7 @@ from pathlib import Path
 
 from ...configuration import invalid, json_edit
 from ...invocation import module_invocation, python_interpreter_path, same_executable
+from ...mcp_configuration import merge_json, setup
 from ..base import ConfigurationChange, ConfigureResult
 from .runtime import _json
 
@@ -108,8 +109,13 @@ def configure(request):
         request.config_directory / LOCAL_HOOKS, lambda value: merge_hooks(value, request.executable)
     )
     hooks.validate()
+    tools = json_edit(
+        request.config_directory / ".agents/mcp_config.json", lambda v: merge_json(v, request)
+    )
+    tools.validate()
     result = ConfigureResult(
         (
+            ConfigurationChange(tools.path, tools.action, "Antigravity project-local MCP tools"),
             ConfigurationChange(
                 edit.path, edit.action, "Antigravity local session-only current-ID settings"
             ),
@@ -136,6 +142,7 @@ def configure(request):
             "Owned run and existing stop --gc cleanup remain available.",
         ),
         setup_actions=(
+            setup("Antigravity"),
             "Launch Antigravity with "
             + shlex.join(("agy", "--settings", str(path)))
             + "; use this absolute settings path for nested launches.",
@@ -147,6 +154,7 @@ def configure(request):
     if not request.dry_run:
         edit.apply()
         hooks.apply()
+        tools.apply()
     return result
 
 
