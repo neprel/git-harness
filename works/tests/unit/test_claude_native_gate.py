@@ -191,6 +191,17 @@ def test_failed_native_server_notice_is_visible_failure(status):
         idle_mcp_dialog(f"MCP servers\ngit-harness {status}\nEsc to close")
 
 
+def test_idle_channels_status_ignores_separate_general_tools_and_lookalike_names():
+    from tests.native.claude.controller import idle_mcp_dialog
+
+    suffix = "\ngit-harness-tools · project · disabled\nEsc to close"
+    assert idle_mcp_dialog("MCP servers\n✔ git-harness" + suffix)
+    assert not idle_mcp_dialog("MCP servers\n✔ foreign-git-harness" + suffix)
+    assert not idle_mcp_dialog("MCP servers\n✔ git-harness-tools\nEsc to close")
+    with pytest.raises(RuntimeError, match="not connected"):
+        idle_mcp_dialog("MCP servers\ngit-harness disconnected" + suffix)
+
+
 @pytest.fixture
 def idle_mcp_case(tmp_path, monkeypatch):
     import json

@@ -261,7 +261,9 @@ def idle_mcp_dialog(text):
     """Inspect the current native status dialog, never byte-history or a PID."""
     if not re.search(r"\bMCP servers\b", text, re.IGNORECASE):
         return False
-    rows = [line for line in text.splitlines() if re.search(r"\bgit-harness\b", line)]
+    rows = [
+        line for line in text.splitlines() if re.search(r"(?<![\w-])git-harness(?![\w-])", line)
+    ]
     if len(rows) != 1:
         return False
     row = rows[0]
