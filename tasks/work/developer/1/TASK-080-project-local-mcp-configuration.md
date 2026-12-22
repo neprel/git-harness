@@ -24,8 +24,9 @@ Use current documented and actually verified native project configuration in eac
 - [ ] Affected configuration/packaging/native owning tests pass and independent R2 accepts exact source.
 
 ## Progress
-Active:079 closed at acceptedf20fb273. Developer/1 assigned approved018 five-client local configuration/nested discovery, agreed8-point estimate settled (original5 retained). Next implement adapter-local setup/preservation and qualify representative real MCP roundtrips within approved isolation/mocks; preserve honest bothOS coverage and escalate concrete unavailable verification routes.
-Mind(manager): NORM001 and existing native-oracle/binding/lifecycle research notes reused; capture none (approved scope allocation).
+Active source checkpoint2cf775846c674d4beb4e9ef63ac63d6e5f08004c (verification/task-080-local-mcp,9paths atop accepted079f20fb273). Adapter-local five-format entries implemented with direct installed module/selected absolute customDIR/FILE target and existing environment fields; unrelated servers/native policy and separate Claude Channels retained. TOML comments and OpenCode JSONC comments are preserved by selective owned-value edits; malformed/foreign same-name setup fails locally. No global registration or approval.
+Initial owning configuration131 PASS; latest TOML/comment refinements18 MCP +39 Codex-owning PASS, affected Ruff9 PASS. Native latest-client acquisition uses existing provisioner in isolated Docker image build (no client execution with network); Codex/Claude/OC/Pi installed, Antigravity download pending. Actual nested host discovery/roundtrips and final packaging/docs remain unqualified; no Native PASS claim. At safe checkpoint, preparing requested083/revised081 estimate batch;080 remains active.
+Mind(developer): recalled NORM001, scoped native fixture approval and MCP CLI boundary via focused semtools; current official config docs confirm five local shapes, not actual compatibility. No new reusable actual-native finding to capture yet.
 
 ## Review request
 Initial submission to review/.unassigned with exact task-owned revision, affected checks and minimal evidence; manager routes reviewer2. Corrections return directly to original reviewer2. Final integrated gates remain in081, not repeated component-wide inventories.

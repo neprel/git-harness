@@ -2,7 +2,7 @@
 id: TASK-083
 title: Refresh README and user documentation after implementation CI
 priority: 1
-estimate_status: pending
+estimate_status: proposed
 points: 3
 worker: developer/1
 reviewer: reviewer/2
@@ -33,7 +33,8 @@ Initial submission review/.unassigned, intended reviewer2. Exact documentation r
 Pending.
 
 ## Estimation
-Pending bounded developer/reviewer batch for083 plus affected081. Initial manager proposal3; preserve original0815 and prevent double counting moved docs.
+Developer/1 proposes **3 points**; manager initial **3** preserved. Named reviewer reviewer/2. This is documentation-only after080closure and manager-identified successful implementation CI: reconcile README/use cases and affected guides/examples with accepted saved-trigger, MCP and history-ignore behavior; verify links/help and scope without product edits or new Native qualification. Comparable TASK-071 (5) included docs plus version/packages/CI/release, so this extracted prose/example slice is smaller; TASK-044 (13) also included latest-client contract/Native investigation, which083 explicitly excludes. Main uncertainty is editorial consistency across affected guides, not platform support.
+Mind(developer estimation): reused NORM001, task-split scope and MCP boundary/scoped-fixture notes; capture none (sizing known scope).
 
 ## Decisions
 Owner explicitly requested a dedicated task on2026-12-22 after directing post-implementation/post-successful-CI README/docs update before release. Scope extracted from081;081 now depends083. Task-estimate must settle before implementation; no product/spec expansion, new PRs/push/publication or owner-profile mutation. Manager owns CI scheduling and final release authority.

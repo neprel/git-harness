@@ -2,7 +2,7 @@
 id: TASK-081
 title: Integrated automation/MCP release
 priority: 1
-estimate_status: pending
+estimate_status: proposed
 points: 5
 worker: developer/1
 reviewer: reviewer/2
@@ -49,3 +49,7 @@ Verification placement (manager2026-12-22): TASK079 actual tmux integration node
 Owner delivery sequence (2026-12-22): after implementation and a successful CI run, update README and affected user documentation with the latest verified features and current setup/usage before release. Reconcile examples with implemented CLI/MCP behavior, saved trigger lifecycle and history-ignore default; remove obsolete claims without claiming unverified behavior. This is existing081 documentation scope, agreed5 unchanged. Final exact-source main CI/build/review/tag gates apply to the resulting documentation-inclusive release source; earlier implementation CI is not substituted for final source qualification. No publication before documentation completion.
 
 Owner task split (2026-12-22): documentation moved to dedicated TASK-083, after implementation CI success and before release.081 now depends083; earlier combined-docs wording/unchanged-estimate statements are historical and superseded by this split. Initial/agreed5 preserved; reopen ONLY081 estimate (pending) with new083 pending in one bounded developer/R2 batch.080 continues unaffected. Final exact-source CI/build/review/tag gates unchanged; do not double-count documentation effort.
+
+## Estimation revision after documentation split
+Developer/1 proposes **5 points** for revised integration; initial/agreed **5** preserved as history. Named reviewer reviewer/2. TASK-083 owns ALL post-CI README/docs authoring;081 consumes accepted docs and does not count that work. Remaining scope still spans fresh version/SDK distributions, exact-source portable/branch gates, proportional saved-trigger/MCP plus bothOS Native/cycle selection (including079 owned tmux node), and manager-owned exact-main3greens/build-only/final readiness/publication handoff. Reuse established nine-job/offline mechanisms; comparables TASK-070 (5, shared Native integration) and TASK-071 (5, release boundary) support5 despite the removed docs because packaging/selection/qualification remains a coherent integration task. Component defects stay direct owning corrections; no new CI framework assumed.
+Mind(developer estimation): reused NORM001, portable/native fixture and MCP CLI lifetime notes; capture none (no new technical finding).
