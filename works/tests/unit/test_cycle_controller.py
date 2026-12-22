@@ -92,12 +92,21 @@ def git_cycle(tmp_path, monkeypatch):
     return case, source, receiving, native, local_config
 
 
+@pytest.mark.parametrize("generated_ignores", [False, True])
 def test_actual_git_handoff_whitelists_shared_files_and_archives_closed_source(
-    git_cycle, monkeypatch
+    git_cycle, monkeypatch, generated_ignores
 ):
     from git_harness.history import SourceIdentity
 
     case, source, receiving, native, local_config = git_cycle
+    if generated_ignores:
+        from git_harness.commands.config import artifact_ignores
+        from git_harness.defaults import Environment
+
+        settings = Environment.from_environ(
+            {"GIT_HARNESS_DIR": ".sessions", "GIT_HARNESS_FILE": "cycle.json"}
+        )
+        (case.cwd / ".gitignore").write_text(artifact_ignores(settings))
     old_native = native.read_bytes()
     inode = native.stat().st_ino
     configured = local_config.read_bytes()
@@ -519,6 +528,12 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
         ]
     native_config = json.loads((workspace.work / "opencode.json").read_text())
     assert native_config["warming"] is False
+    agy_settings = json.loads(
+        (Path(workspace.environment["HOME"]) / ".gemini/antigravity-cli/settings.json").read_text()
+    )
+    assert agy_settings["model"] == "Gemini 3.1 Pro (Low)"
+    assert agy_settings["modelProvider"] == "gemini"
+    assert agy_settings["statusLine"]["stack_with_default"] is True
     assert native_config["providers"]["fixture"]["settings"] == {
         "apiKey": "local-dummy",
         "baseURL": "http://127.0.0.1:12345/v1",
