@@ -59,7 +59,7 @@ def command_interfaces():
             value = (
                 {"type": "boolean"}
                 if isinstance(action, (argparse._StoreTrueAction, argparse._StoreFalseAction))
-                else {"type": "string", "minLength": 1, "pattern": r"^[^\u0000]*$"}
+                else {"type": "string", "minLength": 1, "pattern": r"^[^\x00]*$"}
             )
             if action.choices is not None:
                 value["enum"] = list(action.choices)
