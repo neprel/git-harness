@@ -65,11 +65,14 @@ def command_interfaces():
                 value["enum"] = list(action.choices)
             if isinstance(action, (argparse._AppendAction, SelectHarness)):
                 value = {"type": "array", "items": value, "minItems": 1}
+                if name == "watcher" and dest == "ignore":
+                    value.pop("minItems")
             value["description"] = action.help or dest
             if action.default is not None:
-                value["default"] = (
-                    list(action.default) if isinstance(action.default, tuple) else action.default
-                )
+                default = action.default
+                if isinstance(default, tuple):
+                    default = ",".join(default) if value["type"] == "string" else list(default)
+                value["default"] = default
             properties[dest] = value
             if action.required:
                 required.append(dest)

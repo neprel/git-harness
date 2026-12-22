@@ -6,6 +6,7 @@ import os
 import sys
 
 import pytest
+from jsonschema import Draft202012Validator
 from mcp.shared.exceptions import MCPError
 
 from git_harness.mcp_server import OPERATIONS, Facade
@@ -14,6 +15,33 @@ from git_harness.mcp_server import OPERATIONS, Facade
 @pytest.fixture
 def facade(workspace):
     return Facade(workspace.work, "agents/recipient", dict(os.environ))
+
+
+def test_all_advertised_schemas_and_property_defaults_are_valid(facade):
+    for name, (_, schema, _) in facade.interfaces.items():
+        Draft202012Validator.check_schema(schema)
+        for key, property_schema in schema["properties"].items():
+            if "default" in property_schema:
+                assert Draft202012Validator(property_schema).is_valid(
+                    property_schema["default"]
+                ), (name, key, property_schema)
+    assert facade.interfaces["watcher"][1]["properties"]["path"]["minItems"] == 1
+    assert facade.interfaces["config"][1]["properties"]["harness"]["minItems"] == 1
+
+
+def test_watcher_accepts_empty_ignore_and_advertised_event_default(facade):
+    seen = []
+
+    async def execute(arguments, *args, **kwargs):
+        seen.append(arguments)
+        return {"exit_code": 0, "stdout": "", "stderr": ""}
+
+    facade.execute = execute
+    events = facade.interfaces["watcher"][1]["properties"]["events"]["default"]
+    result = asyncio.run(facade.call("watcher", {"path": ["."], "ignore": [], "events": events}))
+    assert result["exit_code"] == 0
+    assert "--events=created,modified,deleted,moved" in seen[0]
+    assert not any(argument.startswith("--ignore") for argument in seen[0])
 
 
 @pytest.mark.parametrize(
