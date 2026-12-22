@@ -24,7 +24,7 @@ Owner authorizes plain mcp>=2.4,<3/required locked transitives, no extras; use o
 - [ ] SDK/lock/package/licenses/entrypoints and affected real-stdio/owned-process/tmux controls pass without paid inference/owner profile mutation; independent review accepts coherent complete API/lifetime boundary (8points).
 
 ## Progress
-Queued; begin only after dependencies close and manager/worker activation under the existing assignment rules.
+Active:078 closed at accepted2259cb56; developer/1 assigned approved018 MCP CLI facade, agreed8-point estimate settled. SDK mcp>=2.4,<3 plus required locked transitives is expressly approved; no extras/framework expansion. Next implement coherent protocol/API/lifetime boundary and owning isolated checks.
 Mind(manager): NORM001 and existing native-oracle/binding/lifecycle research notes reused; capture none (approved scope allocation).
 
 ## Review request
