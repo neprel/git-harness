@@ -8,7 +8,7 @@ worker: developer/1
 reviewer: reviewer/2
 change: CHANGE-018
 specs: ["git-harness/FEATURE-011#R2", "git-harness/FEATURE-011#R3", "git-harness/FEATURE-011#R10", "git-harness/FEATURE-011#R8", "git-harness/FEATURE-011#R9"]
-depends_on: ["TASK-074", "TASK-075", "TASK-076", "TASK-077", "TASK-078", "TASK-079", "TASK-080", "TASK-082", "TASK-083", "TASK-084"]
+depends_on: ["TASK-074", "TASK-075", "TASK-076", "TASK-077", "TASK-078", "TASK-079", "TASK-080", "TASK-082", "TASK-083", "TASK-084", "TASK-085"]
 ---
 # Objective
 Integrate the approved feature set and independently accepted TASK-083 documentation into fresh distributions, exact-source CI and accepted release readiness.
@@ -56,3 +56,5 @@ Mind(developer estimation): reused NORM001, portable/native fixture and MCP CLI 
 Reviewer/2 agrees **5 points** for revised integration (initial/prior agreed 5 preserved as history; zero double-counting of `TASK-083` docs authoring). Even consuming accepted `TASK-083` docs read-only, remaining scope covers fresh `1.0.x`/SDK-lock wheel/sdist offline checks, explicit both-OS native CI wiring for `TASK-079`'s real owned-tmux node plus representative saved-trigger/MCP/history-cycle proofs, 6-cell portable >=85% branch gates, composed `CHANGE-018`/`CHANGE-019` archival, and exact-main 3x9-job CI/build-only Release readiness — aligning with `TASK-070` (5, no docs) and `TASK-071` (5) rather than a 3-point slice. Mind(reviewer/2): reused `NORM-001` and `mcp-cli-boundary-review`; capture none.
 
 Owner pre-release cleanup requirement (2026-12-22): dedicatedTASK084 must close before publication.081 consumes its accepted result; cleanup work/estimate is separate,081 implementation scope and agreed5 unchanged. No history rewrite or automatic deletion quota is authorized.
+
+Owner pre-release privacy requirement (2026-12-22): TASK085 must close before publication, checking history-testing data across public source/history and relevant public artifacts without exposing candidate values. Confirmed unresolved leaks block release; no automatic public history rewrite.085 execution/estimate is separate;081 agreed5 consumes its accepted result.
