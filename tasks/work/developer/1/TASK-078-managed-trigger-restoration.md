@@ -24,7 +24,7 @@ Reuse Core launch receipt/current-owner confirmation outside Native hooks and th
 - [ ] Controlled owned-process lifecycle/real I/O tests and affected integration checks pass; original R2 review accepts exact source.
 
 ## Progress
-Queued; begin only after dependencies close and manager/worker activation under the existing assignment rules.
+Active:077 closed at acceptedb38e5a36;082 closed at acceptedc4673735. Developer/1 assigned approved018 managed restoration, agreed5-point estimate settled. Next implement common verified-receipt boundary with owning controlled-process checks; no repeated grant or estimate needed.
 Mind(manager): NORM001 and existing native-oracle/binding/lifecycle research notes reused; capture none (approved scope allocation).
 
 ## Review request
