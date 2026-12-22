@@ -361,3 +361,11 @@ def test_late_fresh_plan_cannot_replace_source_established_by_sync(context):
     snapshot = HistoryStore(target).snapshot()
     assert snapshot.source is not None and snapshot.sessions
     assert target.path.read_bytes() == descriptor
+
+
+def test_supported_adapter_preflight_reason_is_preserved_through_core(context):
+    reason = "Pi explicit installed extension is missing; run config"
+    context[1]["alpha"].launch = lambda _: Unsupported(Capability.LAUNCH, reason)
+    with pytest.raises(GitHarnessError, match=reason) as error:
+        prepare(context)
+    assert error.value.exit_code == 4

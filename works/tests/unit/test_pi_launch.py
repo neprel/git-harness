@@ -141,3 +141,17 @@ def test_missing_verified_native_executable_is_unsupported(candidate, monkeypatc
     request, _, _, _ = candidate
     monkeypatch.setattr(launch.shutil, "which", lambda *_, **__: None)
     assert isinstance(managed.ManagedAdapter().launch(request), Unsupported)
+
+
+@pytest.mark.parametrize("missing", ["executable", "extension"])
+def test_preflight_preserves_named_setup_refusal(candidate, monkeypatch, missing):
+    request, _, _, _ = candidate
+    if missing == "executable":
+        monkeypatch.setattr(launch.shutil, "which", lambda *a, **kw: None)
+        expected = "Pi verified native entry or Node is missing"
+    else:
+        (request.launch_directory / ".pi/extensions/git-harness.ts").unlink()
+        expected = "Pi explicit installed extension is missing; run config"
+    result = managed.ManagedAdapter().launch(request)
+    assert isinstance(result, Unsupported) and result.reason == expected
+    assert not request.registration_path.exists()

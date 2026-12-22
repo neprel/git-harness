@@ -90,3 +90,10 @@ Storage readback does not prove model visibility. In the isolated receiving
 case, user and linked tool-result PNGs reached the model with exact MIME and
 bytes; the assistant PNG did not. This limitation concerns that verified default
 mode; it does not establish that every native format or serializer omits them.
+
+Before importing portable history into Antigravity, the selected native HOME must
+already contain the normally initialized native conversation index. Start `agy`
+normally and complete its own setup first, then close sessions using that profile
+before importing. Git Harness does not initialize an unused profile or overwrite
+an active writer. A preflight refusal names the unavailable executable, profile,
+selection or inactivity check; a post-publication uncertainty still forbids retry.

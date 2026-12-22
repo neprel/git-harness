@@ -185,7 +185,15 @@ def _native(context, target):
             history_context=saved
             or read_context.encode(selected, target.launch_directory, backend=identity),
         )
-    return native
+    from ...tmux import TmuxTransport
+
+    return replace(
+        native,
+        endpoints={
+            **native.endpoints,
+            **TmuxTransport().discover_current(native, parent.environ(), 5),
+        },
+    )
 
 
 def run(pipe):

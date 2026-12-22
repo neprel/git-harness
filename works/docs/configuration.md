@@ -375,3 +375,9 @@ import history as an upgrade shortcut. Verify actual registration and native
 communication before declaring managed-fleet readiness. A successful config or
 portable test is not native session verification. Publication, tags, trust and starting sessions remain owner
 operations, coordinated separately from the repair's isolated tests.
+
+Pi foreground launch requires both `pi` and `node` on the launch PATH and the
+managed project extension. A missing entry/Node or missing/changed extension
+reports its setup reason. Run configuration for the intended project and check
+those executables before retrying a definite preflight refusal. A saved-origin
+conflict remains a refusal; never replace it with a new session implicitly.

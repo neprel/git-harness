@@ -312,7 +312,7 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
     except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
         raise failure("launch_unavailable", "native launch plan could not be prepared") from error
     if isinstance(plan, Unsupported):
-        raise failure("unsupported", "native launch is unsupported", ExitCode.UNSUPPORTED)
+        raise failure("unsupported", plan.reason, ExitCode.UNSUPPORTED)
     if (
         not isinstance(plan, LaunchPlan)
         or type(plan.fresh_session) is not bool

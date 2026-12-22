@@ -101,7 +101,10 @@ def deliver(
         if state.available is False:
             return DeliveryResult(DeliveryStatus.UNAVAILABLE, "session is offline")
         if state.status != Activity.IDLE and not state.safe_queue:
-            return DeliveryResult(DeliveryStatus.DEFERRED, "session cannot safely accept input")
+            return DeliveryResult(
+                DeliveryStatus.DEFERRED,
+                f"session cannot safely accept input ({state.status}): {state.reason}",
+            )
         try:
             result = adapter.send(SendRequest(native, message, timeout, owner))
         except (OSError, subprocess.SubprocessError):

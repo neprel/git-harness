@@ -249,6 +249,7 @@ def test_native_context_binds_actual_owned_python_parent_without_starting_a_clie
 ):
     import sys
 
+    workspace.environment["TMUX_PANE"] = "%7"
     code = """
 import json,sys
 import psutil
@@ -263,6 +264,12 @@ context=json.loads(sys.argv[1])
 change=context.pop("saved_change","valid")
 selected=context.pop("selected",None)
 registration.origin.capture=lambda *args:selected
+from git_harness.tmux import TmuxTransport
+def tmux_discovery(self,native,environment,timeout):
+    assert native.owner.process.pid==context["pid"]
+    assert environment["TMUX_PANE"]=="%7"
+    return {"tmux_pane_id":"%7","tmux_socket":"/private/verified.sock"}
+TmuxTransport.discover_current=tmux_discovery
 try:
     target=registration._target(context)
     saved=None
@@ -280,7 +287,7 @@ try:
         with store.writer() as writer:
             writer.checkpoint(SourceIdentity("opencode",context["session_id"]),(),cursor,history_context=saved)
     native=registration._native(context,target)
-    print(json.dumps({"owner":asdict(native.owner),"session_id":native.session_id,"cwd":str(native.launch_directory),"history_context":native.history_context,"saved":saved}))
+    print(json.dumps({"owner":asdict(native.owner),"session_id":native.session_id,"cwd":str(native.launch_directory),"history_context":native.history_context,"saved":saved,"endpoints":dict(native.endpoints)}))
 except (ValueError,psutil.Error):
     print(json.dumps({"refused":True}))
 """
@@ -300,7 +307,8 @@ if change.startswith("imported"):
 if change=="parent-pid":context["pid"]+=1
 if change=="cwd":context["launch_directory"]={str(workspace.root)!r}
 if change=="backend-pid":context["backend_pid"]=999999999
-result=subprocess.run([sys.executable,"-I","-c",{code!r},json.dumps(context)],capture_output=True,text=True,check=True)
+result=subprocess.run([sys.executable,"-I","-c",{code!r},json.dumps(context)],capture_output=True,text=True)
+assert result.returncode==0,(result.stdout,result.stderr)
 assert not result.stderr,result.stderr
 print(json.dumps({{"parent_pid":os.getpid(),"result":json.loads(result.stdout)}}))
 """
@@ -313,6 +321,8 @@ print(json.dumps({{"parent_pid":os.getpid(),"result":json.loads(result.stdout)}}
         assert result["owner"]["process"]["created_at"] > 0
         assert result["session_id"] == "ses_parent" and result["cwd"] == str(workspace.work)
         assert result["history_context"] == result["saved"]
+        assert result["endpoints"]["tmux_pane_id"] == "%7"
+        assert result["endpoints"]["tmux_socket"] == "/private/verified.sock"
     else:
         assert result == {"refused": True}
     assert not (workspace.work / "selected.json").exists()

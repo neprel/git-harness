@@ -2100,3 +2100,93 @@ def test_alias_validation_precedes_missing_physical_endpoint(
         with pytest.raises(api.APIError, match="alias is unverified"):
             owned.endpoint_identity(alias)
     assert alias.exists() if alias_kind == "plain" else alias.is_symlink()
+
+
+@pytest.mark.parametrize("change", ["none", "exited", "birth", "unverified"])
+def test_remote_tui_discovery_never_uses_or_replaces_backend_owner(workspace, monkeypatch, change):
+    from git_harness.tmux import TmuxTransport
+
+    backend = ProcessIdentity(200, 10)
+    visible = ProcessIdentity(201, 20)
+    native = owned.native(
+        row(workspace.work), workspace.work / "control.sock", backend, workspace.root
+    )
+    tui = SimpleNamespace(pid=201, poll=lambda: 0 if change == "exited" else None)
+    identities = iter([visible, ProcessIdentity(201, 21) if change == "birth" else visible])
+    monkeypatch.setattr(launch, "_identity", lambda child: next(identities))
+    calls = []
+
+    def discover(self, candidate, environment, timeout):
+        assert (
+            candidate.owner.process == visible
+            and candidate.owner.runtime_id == native.owner.runtime_id
+        )
+        assert candidate.endpoints == native.endpoints
+        calls.append(candidate)
+        return (
+            {}
+            if change == "unverified"
+            else {"tmux_pane_id": "%8", "tmux_socket": "/private/new.sock"}
+        )
+
+    monkeypatch.setattr(TmuxTransport, "discover_current", discover)
+    result = launch._visible_endpoints(native, tui, {}, Budget(2))
+    assert bool(result) is (change == "none")
+    assert native.owner.process == backend and "tmux_pane_id" not in native.endpoints
+    assert len(calls) == (0 if change == "exited" else 1)
+
+
+def test_real_owned_pty_association_uses_visible_child_not_headless_backend(
+    workspace, processes, monkeypatch
+):
+    import pty
+    import select
+    from contextlib import suppress
+
+    from git_harness.tmux import TmuxTransport
+
+    backend = processes.spawn(
+        [sys.executable, "-I", "-c", "import signal;print('ready',flush=True);signal.pause()"],
+        stdin=subprocess.DEVNULL,
+    )
+    assert backend.stdout.readline() == b"ready\n"
+    backend_id = ProcessIdentity(backend.pid, psutil.Process(backend.pid).create_time())
+    native = owned.native(
+        row(workspace.work), workspace.work / "control.sock", backend_id, workspace.root
+    )
+    pid, master = pty.fork()
+    if pid == 0:
+        os.write(1, (os.ttyname(0) + "\n").encode())
+        os.read(0, 1024)
+        os._exit(0)
+    ended = False
+    try:
+        assert select.select([master], [], [], 10)[0]
+        tty = os.read(master, 1024).decode().strip()
+        tui = SimpleNamespace(pid=pid, poll=lambda: None)
+
+        def observed(self, socket, args, timeout, **kwargs):
+            if args[-1] == "#{socket_path}":
+                return "/private/owned-test.sock\n"
+            return f"%7\t{pid}\t0\t0\t0\t{tty}\t/private/owned-test.sock\n"
+
+        monkeypatch.setattr(TmuxTransport, "_run", observed)
+        environment = {"TMUX_PANE": "%7"}
+        assert TmuxTransport().discover_current(native, environment, 2) == {}
+        assert launch._visible_endpoints(native, tui, environment, Budget(2)) == {
+            "tmux_pane_id": "%7",
+            "tmux_socket": "/private/owned-test.sock",
+        }
+        assert native.owner.process == backend_id and native.endpoints == {
+            "socket": str(workspace.work / "control.sock")
+        }
+        os.write(master, b"done\n")
+        waited, status = os.waitpid(pid, 0)
+        ended = True
+        assert waited == pid and os.waitstatus_to_exitcode(status) == 0
+    finally:
+        if not ended:
+            with suppress(ProcessLookupError):
+                os.kill(pid, signal.SIGKILL)
+            os.waitpid(pid, 0)
+        os.close(master)

@@ -35,6 +35,7 @@ def write(request):
         request.events, sid, trajectory, request.launch_directory, stamp
     )
     snapshot = decode(data, sid)
+    reason = "Antigravity executable is unavailable; install agy and check PATH"
     try:
         executable = shutil.which("agy", path=request.environment.get("PATH", ""))
         if executable is None:
@@ -43,27 +44,37 @@ def write(request):
         if not executable.is_absolute():
             raise ValueError
         executable = native.selected_executable(executable)
+        reason = "Antigravity requires a canonical absolute native HOME"
         home = Path(request.environment["HOME"])
         if not home.is_absolute() or home.resolve() != home:
             raise ValueError
+        reason = "Antigravity selected target could not be verified"
         target = runtime.selected(request.launch_directory, request.environment)
+        reason = (
+            "Antigravity native profile is not initialized; "
+            "start agy normally before importing history"
+        )
         profile = home / ".gemini/antigravity-cli"
         if profile.resolve() != profile or not (profile / "conversation_summaries.db").is_file():
             raise ValueError
+        reason = "Antigravity destination import receipt already exists"
         if os.path.lexists(
             read_context.receipt_path(
                 NativeSession("antigravity", sid, request.launch_directory), home
             )
         ):
             raise ValueError
+        reason = (
+            "Antigravity destination profile inactivity could not be verified; "
+            "close its native sessions"
+        )
         runtime.require_inactive_profile(target, home, executable=executable, budget=budget)
         # Validate representable selection before any publication can start.
+        reason = "Antigravity destination history selection could not be represented"
         selection.render(data, sid, trajectory, request.launch_directory, stamp)
         budget.remaining()
     except (OSError, ValueError, TypeError, KeyError, GitHarnessError):
-        return Unsupported(
-            Capability.WRITE_HISTORY, "Antigravity initialized inactive destination is unverified"
-        )
+        return Unsupported(Capability.WRITE_HISTORY, reason)
     try:
         selection.publish_inactive(
             profile,

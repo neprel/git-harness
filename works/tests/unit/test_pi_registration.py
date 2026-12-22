@@ -528,3 +528,27 @@ def test_optional_diagnostic_closed_stderr_keeps_original_refusal(monkeypatch, c
     assert result == 1
     assert "".join(writes) == "git-harness Pi helper unverified: native_command\n"
     assert capsys.readouterr().out == ""
+
+
+def test_reload_rediscovers_tmux_and_drops_unverifiable_old_pane(runtime, tmp_path, monkeypatch):
+    from git_harness.tmux import TmuxTransport
+
+    context, identity, environment = runtime
+    environment["TMUX_PANE"] = "%7"
+    calls = []
+
+    def discover(self, session, env, timeout):
+        assert session.owner.process == identity and env is environment
+        assert session.endpoints.get("socket")
+        assert "tmux_pane_id" not in session.endpoints
+        calls.append(session)
+        return (
+            {"tmux_pane_id": "%7", "tmux_socket": "/private/fresh.sock"} if len(calls) == 1 else {}
+        )
+
+    monkeypatch.setattr(TmuxTransport, "discover_current", discover)
+    first = register_scope(runtime, tmp_path, "first")
+    target = Target(Path(environment[native.REGISTRATION]), Path(context["launch_directory"]))
+    assert read_registration(target)["tmux"]["pane_id"] == "%7"
+    second = register_scope(runtime, tmp_path, "second")
+    assert first["owner"] == second["owner"] and "tmux" not in read_registration(target)

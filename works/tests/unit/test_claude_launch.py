@@ -182,3 +182,16 @@ def test_custom_project_layout_and_target_directory_refuse(launch_request):
         )
     with pytest.raises(supervisor.OwnedUnknown):
         launch.selected_file(str(launch_request.launch_directory))
+
+
+def test_fresh_module_entry_has_no_eager_import_warning(workspace, processes):
+    import sys
+
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.claude import IDENTITY_ENVIRONMENT
+
+    assert HARNESSES["claude"].capabilities.identity_environment == IDENTITY_ENVIRONMENT
+    result = processes.capture([sys.executable, "-I", "-B", "-m", launch.ENTRY], timeout=10)
+    assert result.returncode != 0  # Ordinary invalid arguments, before any native launch.
+    assert result.stderr == b"git-harness: Claude owned launch is unverified\n"
+    assert b"RuntimeWarning" not in result.stderr and b"found in sys.modules" not in result.stderr

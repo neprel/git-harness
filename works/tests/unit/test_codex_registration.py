@@ -1029,3 +1029,26 @@ def test_ordinary_provider_alias_keeps_actual_main_with_auxiliary_ordering(
     assert rejected == [(422, "unrecognized_or_excess_fixture_request")]
     assert state["unknown"][0]["stage"] == "recognition"
     assert read_registration(Target(alias / ".harness/agent.json", alias)) == data
+
+
+def test_embedded_hook_rediscovers_tmux_on_each_current_registration(startup, monkeypatch):
+    from git_harness.tmux import TmuxTransport
+
+    calls = []
+
+    def discover(self, native, environment, timeout):
+        assert native.owner.process.pid == startup.parent.pid
+        assert environment["TMUX_PANE"] == "%7"
+        calls.append(native)
+        return (
+            {"tmux_pane_id": "%7", "tmux_socket": "/private/verified.sock"}
+            if len(calls) == 1
+            else {}
+        )
+
+    startup.environment["TMUX_PANE"] = "%7"
+    monkeypatch.setattr(TmuxTransport, "discover_current", discover)
+    first = bridge.register_start(startup.request)
+    second = bridge.register_start(startup.request)
+    assert first["tmux"]["pane_id"] == "%7" and "tmux" not in second
+    assert first["agent_id"] == second["agent_id"]

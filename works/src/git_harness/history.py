@@ -2492,9 +2492,7 @@ class _Synchronization:
             ) from error
         if isinstance(written, Unsupported):
             self.publish(self.writer.abort_import, intent["id"], definite_failure=True)
-            raise GitHarnessError(
-                "unsupported", "native history writing is unsupported", ExitCode.UNSUPPORTED
-            )
+            raise GitHarnessError("unsupported", written.reason, ExitCode.UNSUPPORTED)
         if not isinstance(written, WriteHistoryResult) or written.verified is not True:
             raise GitHarnessError(
                 "native_import_uncertain", "native import was not verified", ExitCode.UNCERTAIN

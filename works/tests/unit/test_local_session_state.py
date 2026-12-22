@@ -342,3 +342,29 @@ def test_transition_observations_and_publication_share_one_total_budget(current,
     assert seen == pytest.approx([1, 0.4])
     assert session.read_registration(target) == first
     assert (target.runtime_directory / "owners.json").read_bytes() == before
+
+
+@pytest.mark.parametrize("status", [Activity.BUSY, Activity.UNKNOWN, Activity.WAITING])
+def test_deferred_result_reports_observed_state_without_send_or_fallback(
+    current, monkeypatch, status
+):
+    from types import SimpleNamespace
+
+    from git_harness.delivery import DeliveryStatus, deliver
+
+    target, native, adapter, _ = current
+    monkeypatch.setattr(
+        adapter, "probe", lambda req: ProbeResult(True, status, "verified input limitation")
+    )
+    result = deliver(
+        target,
+        "do not type",
+        {"fake": adapter},
+        1,
+        fallback=SimpleNamespace(send=lambda *a: pytest.fail("fallback")),
+    )
+    assert result.status is DeliveryStatus.DEFERRED
+    assert (
+        result.reason == f"session cannot safely accept input ({status}): verified input limitation"
+    )
+    assert not adapter.sent
