@@ -1,0 +1,4 @@
+# Regenerable Python and pytest caches; retain probe evidence.
+__pycache__/
+*.py[cod]
+.pytest_cache/
