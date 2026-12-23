@@ -1,0 +1,184 @@
+"""Focused composition guards; Python/tmux controls are not native qualification."""
+
+import asyncio
+import os
+import shutil
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
+from git_harness.processes import ProcessIdentity
+from git_harness.session import NativeSession, RuntimeOwner, process_alive
+from git_harness.tmux import TmuxTransport
+from tests.native.tmux_switch import Pane, visible_owner
+
+pytestmark = pytest.mark.unit
+
+
+@pytest.mark.native
+def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, monkeypatch):
+    executable = shutil.which("tmux", path="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
+    assert executable, "real tmux prerequisite is required"
+    environment = dict(
+        workspace.environment, PATH=str(Path(executable).parent) + os.pathsep + os.defpath
+    )
+    monkeypatch.setenv("PATH", environment["PATH"])
+    monkeypatch.setenv("LC_ALL", "C")
+    pane = Pane(environment)
+    program = [sys.executable, "-I", "-c", "print('OWNED_READY',flush=True); input()"]
+
+    async def wait(predicate):
+        async with asyncio.timeout(10):
+            while True:
+                pane.pump()
+                if predicate():
+                    return
+                await asyncio.sleep(0.01)
+
+    try:
+        pane.start(program, workspace.work)
+        asyncio.run(wait(lambda: "OWNED_READY" in pane.capture()))
+        first = ProcessIdentity(pane.pid, pane.birth)
+        owner = RuntimeOwner("fixture", first, "owned-python")
+        native = NativeSession(
+            "claude",
+            "fixture",
+            workspace.work,
+            owner=owner,
+            endpoints={"tmux_pane_id": pane.pane, "tmux_socket": str(pane.socket)},
+        )
+        stale = replace(
+            native, owner=replace(owner, process=replace(first, created_at=first.created_at + 1))
+        )
+        assert TmuxTransport()._pane(stale, 5) is None
+        assert visible_owner(native, pane, sys.executable) == native
+        with pytest.raises(AssertionError):
+            visible_owner(
+                replace(native, endpoints={**native.endpoints, "tmux_pane_id": "%999999"}),
+                pane,
+                sys.executable,
+            )
+        with pytest.raises(ValueError):
+            pane.write(b"unapproved text")
+        with pytest.raises(AssertionError, match="previous foreground"):
+            pane.start(program, workspace.work)
+        pane.write(b"\r")
+        asyncio.run(wait(lambda: pane.status is not None))
+        assert pane.status == 0 and not pane.close()
+        pane.start(program, workspace.work)
+        asyncio.run(wait(lambda: "OWNED_READY" in pane.capture()))
+        assert ProcessIdentity(pane.pid, pane.birth) != first
+        assert process_alive(first) is False
+        assert TmuxTransport()._pane(native, 5) is None
+        pane.write(b"\r")
+        asyncio.run(wait(lambda: pane.status is not None))
+        assert pane.status == 0
+    finally:
+        pane.dispose()
+
+
+def switch_request(phase, directory, *, result=False):
+    import json
+
+    from tests.native.cycle_protocol import CLAUDE, REPLIES, USERS
+
+    tools = [{"name": "mcp__git-harness-tools__config"}]
+    body = {
+        "model": CLAUDE["model"],
+        "messages": [{"role": "user", "content": USERS[1]}],
+        "tools": tools,
+    }
+    if phase:
+        body = {
+            "model": "fixture-model",
+            "stream": True,
+            "tools": tools,
+            "input": [
+                {"role": "user", "content": USERS[1]},
+                {"role": "assistant", "content": REPLIES[1]},
+                {"role": "user", "content": USERS[0]},
+            ],
+            "client_metadata": {
+                "thread_id": "codex",
+                "session_id": "codex",
+                "turn_id": "turn",
+                "x-codex-turn-metadata": json.dumps(
+                    {
+                        "thread_id": "codex",
+                        "session_id": "codex",
+                        "turn_id": "turn",
+                        "request_kind": "turn",
+                    }
+                ),
+            },
+        }
+    if result:
+        output = json.dumps(
+            {"exit_code": 0, "stdout": "create: " + str(directory / "tool-preview/file")}
+        )
+        messages = body["input" if phase else "messages"]
+        messages.append({"role": "user", "content": [{"type": "tool_result", "content": output}]})
+    return body
+
+
+def test_actual_tool_result_and_receiving_context_required_for_each_side(tmp_path):
+    import json
+
+    from tests.native.mcp_switch import SwitchState
+    from tests.native.mcp_tools import ARGUMENTS
+
+    state = SwitchState(tmp_path)
+    for phase, protocol in enumerate(("messages", "responses")):
+        state.begin(phase, "codex" if phase else "claude")
+        step, _ = state.reply(switch_request(phase, tmp_path), protocol)
+        assert step.kind == "tool" and json.loads(step.arguments) == ARGUMENTS
+        step, _ = state.reply(switch_request(phase, tmp_path, result=True), protocol)
+        assert step.kind == "text"
+    assert state.exposed == state.results == [True, True]
+    assert state.main == [2, 2]
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "missing_catalog",
+        "wrong_role",
+        "missing_context",
+        "duplicate_context",
+        "wrong_model",
+        "missing_result",
+    ],
+)
+def test_switch_property_loss_is_refused_before_reply(tmp_path, damage):
+    from tests.native.mcp_switch import SwitchState
+
+    state = SwitchState(tmp_path)
+    state.begin(0, "claude")
+    state.reply(switch_request(0, tmp_path), "messages")
+    state.reply(switch_request(0, tmp_path, result=True), "messages")
+    state.begin(1, "codex")
+    body = switch_request(1, tmp_path)
+    if damage == "missing_catalog":
+        body["tools"] = []
+    elif damage == "wrong_role":
+        body["input"][0]["role"] = "assistant"
+    elif damage == "missing_context":
+        body["input"].pop(0)
+    elif damage == "duplicate_context":
+        body["input"].insert(0, body["input"][0])
+    elif damage == "wrong_model":
+        body["model"] = "other"
+    else:
+        state.reply(body, "responses")
+    with pytest.raises(ValueError):
+        state.reply(body, "responses")
+
+
+def test_missing_source_result_blocks_the_managed_switch(tmp_path):
+    from tests.native.mcp_switch import SwitchState
+
+    state = SwitchState(tmp_path)
+    with pytest.raises(ValueError, match="incomplete"):
+        state.begin(1, "codex")

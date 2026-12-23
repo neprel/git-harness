@@ -89,6 +89,7 @@
   },
   "integration": {
     "synthetic_routes": "tests/integration/test_cross_harness_routes.py::test_real_core_source_codec_to_destination_codec",
-    "native_cycle": "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+    "native_cycle": "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch",
+    "native_mcp_tmux": "tests/native/test_mcp_switch.py::test_generated_mcp_and_native_tmux_survive_managed_switch"
   }
 }

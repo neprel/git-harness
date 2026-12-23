@@ -805,7 +805,7 @@ def main(argv=None):
             nodes = (
                 acceptance_nodes(args.client)
                 if args.suite in {"adapter", "acceptance"}
-                else [integration_nodes()[1]]
+                else integration_nodes()[1:]
                 if args.suite == "cycle"
                 else [str(ROOT / "tests/native/test_pinned_version.py")]
             )

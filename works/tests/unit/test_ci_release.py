@@ -227,6 +227,7 @@ def test_lifecycle_cases_and_shared_integration_are_independent_gates():
     assert integration_nodes() == [
         "tests/integration/test_cross_harness_routes.py::test_real_core_source_codec_to_destination_codec",
         "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch",
+        "tests/native/test_mcp_switch.py::test_generated_mcp_and_native_tmux_survive_managed_switch",
     ]
     assert acceptance_nodes("claude") == [
         "tests/native/test_claude.py::test_owned_core_ordinary",
@@ -362,7 +363,11 @@ def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(
         return ["tests/native/test_opencode.py::test_root_family"]
 
     monkeypatch.setattr(acceptance, "acceptance_nodes", selected)
-    monkeypatch.setattr(acceptance, "integration_nodes", lambda: ["synthetic-node", "native-cycle"])
+    monkeypatch.setattr(
+        acceptance,
+        "integration_nodes",
+        lambda: ["synthetic-node", "native-cycle", "native-mcp-tmux"],
+    )
     assert (
         run_native.main(
             [
@@ -378,7 +383,7 @@ def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(
         == 0
     )
     if suite == "cycle":
-        assert not selections and calls[0][-1] == "native-cycle"
+        assert not selections and calls[0][-2:] == ["native-cycle", "native-mcp-tmux"]
         assert "synthetic-node" not in calls[0]
     else:
         assert selections == [("opencode", {})]

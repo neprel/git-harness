@@ -1,0 +1,145 @@
+"""Actual native pane support for the focused default-MCP managed switch."""
+
+import os
+import shlex
+import signal
+import tempfile
+import time
+from contextlib import suppress
+from dataclasses import replace
+from pathlib import Path
+
+import psutil
+
+from git_harness.processes import ProcessIdentity
+from git_harness.session import process_alive
+from git_harness.tmux import TmuxTransport
+from tests.native.claude.channel_controller import Renderer
+from tests.native.cycle_protocol import USERS
+
+
+class Pane(Renderer):
+    """Actual foreground program in private tmux, never the cat-only renderer."""
+
+    def __init__(self, environment):
+        self.temporary = tempfile.TemporaryDirectory(prefix="gh-switch-pane-", dir="/tmp")
+        directory = Path(self.temporary.name).resolve()
+        self.socket = directory / "socket"
+        self.environment = environment
+        self.config = directory / "tmux.conf"
+        self.config.write_text("set-option -g status off\nset-window-option -g remain-on-exit on\n")
+        self.started = False
+        self.status = None
+        self.output = bytearray()
+        self.renderer = self
+
+    def start(self, argv, cwd):
+        command = "exec " + shlex.join(argv)
+        if self.started:
+            self.pump()
+            assert self.status == 0, "previous foreground did not exit normally"
+            self.tmux("respawn-pane", "-t", self.pane, "-c", str(cwd), command)
+        else:
+            self.tmux(
+                "-f",
+                str(self.config),
+                "new-session",
+                "-d",
+                "-s",
+                "render",
+                "-x",
+                "120",
+                "-y",
+                "40",
+                "-c",
+                str(cwd),
+                command,
+                create=True,
+            )
+            self.started = True
+            self.pane = self.tmux("display-message", "-p", "-t", "render", "#{pane_id}").strip()
+        self.status, self.output = None, bytearray()
+        self.pid = int(self.tmux("display-message", "-p", "-t", self.pane, "#{pane_pid}"))
+        self.birth = psutil.Process(self.pid).create_time()
+
+    def pump(self):
+        dead, code = (
+            self.tmux("display-message", "-p", "-t", self.pane, "#{pane_dead}:#{pane_dead_status}")
+            .strip()
+            .split(":")
+        )
+        if dead == "1":
+            self.status = int(code)
+        self.output = bytearray(self.capture().encode())
+
+    def screen(self):
+        self.pump()
+        first = self.capture()
+        time.sleep(0.03)  # Existing screen sampling, not a readiness deadline.
+        self.pump()
+        second = self.capture()
+        return second if first == second else ""
+
+    def write(self, raw):
+        allowed = {
+            b"\r",
+            b"1",
+            b"2",
+            b"\x1b[A",
+            b"\x1b[B",
+            b"\x1b[A\x1b[A",
+            b"\x1b[B\x1b[B",
+            b"/quit",
+            b"/exit",
+        }
+        allowed.update(b"\x1b[200~" + USERS[i].encode() + b"\x1b[201~" for i in (1, 0))
+        if raw not in allowed or self.status is not None:
+            raise ValueError("unexpected or ended fixture input")
+        self.tmux("send-keys", "-t", self.pane, "-H", *(f"{byte:02x}" for byte in raw))
+
+    def close(self):
+        self.pump()
+        return self.status is None
+
+    def dispose(self):
+        try:
+            if self.started:
+                descendants = []
+                with suppress(psutil.Error):
+                    root = psutil.Process(self.pid)
+                    if root.create_time() == self.birth:
+                        descendants = [
+                            ProcessIdentity(p.pid, p.create_time())
+                            for p in root.children(recursive=True)
+                        ]
+                self.tmux("kill-server")
+                for child in reversed(descendants):
+                    if process_alive(child) is True:
+                        with suppress(ProcessLookupError):
+                            os.kill(child.pid, signal.SIGKILL)
+        finally:
+            self.temporary.cleanup()
+
+
+def visible_owner(native, pane, binary):
+    """Verify current ancestry/TTY against the real pane, never backend-as-TUI."""
+    assert native.endpoints.get("tmux_pane_id") == pane.pane
+    assert Path(native.endpoints.get("tmux_socket", "")).resolve() == pane.socket.resolve()
+    assert process_alive(ProcessIdentity(pane.pid, pane.birth)) is True
+    visible = native
+    if native.harness == "codex":
+        matches = []
+        for child in psutil.Process(pane.pid).children(recursive=True):
+            with suppress(psutil.Error):
+                argv = child.cmdline()
+                if (
+                    len(argv) == 3
+                    and Path(argv[0]).resolve() == Path(binary).resolve()
+                    and argv[1:] == ["--remote", "unix://" + native.endpoints["socket"]]
+                ):
+                    matches.append(ProcessIdentity(child.pid, child.create_time()))
+        assert len(matches) == 1, "no unique actual Codex remote TUI"
+        assert matches[0] != native.owner.process, "backend is not the visible TUI"
+        visible = replace(native, owner=replace(native.owner, process=matches[0]))
+    assert TmuxTransport()._pane(visible, 15) == (pane.pane, str(pane.socket))
+    return visible
