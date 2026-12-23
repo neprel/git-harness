@@ -27,12 +27,12 @@ READ-ONLY diagnosis/source/runtime observation and planning only; no code/config
 Manager owns identity/ignore/guidance requirement reconciliation and interviewer role; developer1 bounded Pi wrapper+history read-only feasibility; reviewer1 bounded OpenCode lifecycle/read-only check consistency. Contributions are research, not implementation assignments or acceptance. Produce minimal now/excluded scope and task/dependency/estimate proposal after source facts; task-estimate batch before release implementation. Existing-contract restorations need no artificial feature expansion; stablepublicidentity/ignore/guidance intent requires a reviewed approved contract delta where existing contracts differ. No new framework/centralregistry/arbitrary wrapperexecution/global-service shutdown or blind malformed-history tolerance.
 
 ## Acceptance criteria
-- [ ] Each issue has source/runtime evidence, classification (PRODUCT/TEST/ENVIRONMENT/UPSTREAM/SPEC/UNKNOWN as applicable), exact limits and minimum supported correction or material open decision.
-- [ ] Persistent public identity is separated from native SID/PID/birth/boot/worker-generation guards in a feasible bounded design; old callbacks/workers cannot act on successors.
-- [ ] Pi failure is traced to an exact structural precondition using private read-only validation; real history remains untouched and no content enters repository evidence.
-- [ ] OpenCode plan preserves shared server/other sessions, never imports while a writer remains active, and retains uncertainty/actionable recovery on failed shutdown.
-- [ ] Ignore/AGENTS behavior and Antigravity settings explanation accurately distinguish existing implementation from newly requested changes.
-- [ ] Concrete source-linked findings, proposed observable requirements/regressions and implementation task plan receive independent static review, then owner scope/approval as required before product edits.
+- [x] Each issue has source/runtime evidence, classification (PRODUCT/TEST/ENVIRONMENT/UPSTREAM/SPEC/UNKNOWN as applicable), exact limits and minimum supported correction or material open decision.
+- [x] Persistent public identity is separated from native SID/PID/birth/boot/worker-generation guards in a feasible bounded design; old callbacks/workers cannot act on successors.
+- [x] Pi failure is traced to an exact structural precondition using private read-only validation; real history remains untouched and no content enters repository evidence.
+- [x] OpenCode plan preserves shared server/other sessions, never imports while a writer remains active, and retains uncertainty/actionable recovery on failed shutdown.
+- [x] Ignore/AGENTS behavior and Antigravity settings explanation accurately distinguish existing implementation from newly requested changes.
+- [x] Concrete source-linked findings, proposed observable requirements/regressions and implementation task plan receive independent static review, then owner scope/approval as required before product edits.
 
 ## Progress
 Read-only discovery and approved corrective packet complete. CHANGE-021 full replacements at e7c64ae3 independently passed reviewer/1 static correction review (6fe1f785); owner approved on 2026-12-23. All six intents and exact Pi context-edit/wrapper, OpenCode SID-wide quit, persistent identity/private generation, ignore/AGENTS and Antigravity explanation boundaries are recorded in the linked packet/findings. No product or live owner-state changes.
@@ -43,13 +43,15 @@ Mind: recalled NORM-001/native binding and result-retention lessons; causal know
 ## Estimation
 Initial/current manager5 resolved for bounded read-only discovery/planning, comparable TASK074(5,multiple manual issues/contracts/research). No release implementation estimation is inferred; future implementation tasks remain subject to one scoped developer/reviewer task-estimate batch and owner-approved changed intent. No point/hour conversion or retrospective estimate.
 
-Draft [CHANGE-021](../../../../specs/changes/CHANGE-021-stable-agent-lifecycle-and-local-configuration/CHANGE.md) now contains complete proposed contract replacements, six scenarios and a bounded five-task implementation proposal (initial 26 points, not agreed). Independent static review is next. Owner cancellation is explicitly SID-wide pending work; generation proof does not establish invocation-only isolation. Activity restart/unknown around export prevents successful finalization. No product changes or implementation authority.
+Approved [CHANGE-021](../../../specs/changes/CHANGE-021-stable-agent-lifecycle-and-local-configuration/CHANGE.md) contains the reviewed complete replacements, six scenarios and bounded five-task implementation proposal. Static correction PASS and owner approval are complete; implementation estimates/assignments remain separate prerequisites. SID-wide cancellation does not claim invocation-only isolation; observed activity restart/unknown prevents successful finalization. No product changes were made in discovery.
 
 ## Review request
 Static independent review of manager-produced requirements/plan, supported causal controls and privacy/authority boundaries. No implementation approval, duplicated Native replay or extra questionnaire/gate.
 
 ## Review
-Independent CHANGE-021 static PASS recorded at 6fe1f785; owner approval recorded at d5a4fd43. Await normal TASK-090 discovery acceptance; no implementation verdict implied.
+Reviewer/1 **ACCEPT — discovery/planning only**, 2026-12-23. Reviewed submitted TASK-090 at committed claim checkpoint3144639d754d431131c06684b98debc574550038 against its six criteria; exact approved contract content e7c64ae3554f2a2016c5cb6b8f27f34d7ac4f558, independent static PASS6fe1f785 and owner approval d5a4fd43. All six criteria pass using existing task-linked Findings/Pi/identity/OpenCode contributions and the reviewed packet; no blocker/nonblocking finding remains. Pi launcher and no-content edit predicates are source-supported, owner data remains private/untouched, runtime generations and original-worker safeguards are explicit, OpenCode cancellation/drain preserves other SIDs and uncertainty, and ignore/AGENTS/Antigravity outcomes distinguish existing behavior from approved changes. Initial091–095 planning/DAG and actual pending estimation prerequisite are truthful, not implementation acceptance.
+
+Verification: reused adequate bounded structural/source evidence and prior independent full packet/correction review; checked recorded approval and completed081 dependency. No Native/API/research replay, product changes or new gate. Mind: reused native attribution, retained-writer and original-owner safety lessons; linked findings already capture the material knowledge, no duplicate note. Ready for manager closure; implementation/release deliverables remain unreviewed future work.
 
 ## Decisions
 Owner explicitly requested investigation/planning of four runtime/identity problems, then added simplifiedignore and MCP-based removal of generatedAGENTSguidance. Preserve all six now-intents; do not replace the primary investigation with the Antigravity explanatory follow-up. Existing manual fixes were user-executed; agent only read metadata/code/API and did not stop processes/change live state.
