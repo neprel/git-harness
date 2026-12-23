@@ -1104,7 +1104,8 @@ def test_partial_updater_pid_json_in_finally_preserves_the_primary_result(prior)
         ("acceptance", 0, False),
         ("foundation", 1, False),
         ("adapter", 1, False),
-        ("cycle", 1, False),
+        ("cycle", 1, True),
+        ("cycle", 0, False),
     ],
 )
 def test_actual_runner_retains_private_normal_acceptance_failure_before_temporary_cleanup(
