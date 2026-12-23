@@ -2,7 +2,7 @@
 id: TASK-081
 title: Integrated automation/MCP release
 priority: 1
-estimate_status: proposed
+estimate_status: agreed
 points: 5
 worker: developer/1
 reviewer: reviewer/2
@@ -66,3 +66,6 @@ Owner newCIpolicy scope (2026-12-23): requestedCHANGE020 reducesmatrix/requiredc
 ## Estimation proposal after owner matrix change (2026-12-23)
 Developer/1 proposes **5 points** for affected final integration; initial/prior agreed **5** preserved. Named estimation reviewer: reviewer/1. TASK-086 owns all matrix/verifier adaptation and manager owns exact-name protection migration; TASK-083 owns documentation authoring, with no double counting here. Consume their accepted outputs, rebuild/version clean wheel+sdist, retain SDK/resources/entrypoints and >=85% coverage, wire existing bothOS owned-tmux and proportional saved automation/MCP/history proofs, perform final privacy delta, and hand off exact-source three full CI greens/build-only/readiness to manager. Approved CHANGE-020 would change required count to seven, not remove any retained-job or release safeguard. TASK-071 (5, same packaging/release boundary) and TASK-070 (5, integrated Native/history checks) remain appropriate analogies. Fewer Mac allocations do not remove packaging/privacy/integration uncertainty; no elapsed-effort re-estimate.
 Mind(developer estimation): reused NORM001, accepted MCP lifetime and bounded privacy-audit limits; capture none (known scope allocation).
+
+Reviewer/1 agrees **5 points** for the affected final-integration estimate (initial/prior agreed5 retained). Excludes all086 matrix/verifier changes and083 documentation authoring; consumes their accepted results. Remaining fresh SDK/version/packages/resource/entrypoint work, bothOS owned-tmux and representative automation/MCP/history selection, privacy delta and exact docs-inclusive stability/build/readiness handoff remain a coherent integration slice comparable to TASK071 (5) and TASK070 (5). Removing two portable Mac allocations changes the gate set, not these integration uncertainties. No double counting, elapsed-effort adjustment, new proof gate or second estimation round. Required count becomes seven only under approved/implemented020; all retained gates remain. Estimation is not product/release acceptance or implementation authority while scope prerequisites are pending.
+Mind(reviewer/1 estimation): reused NORM001, task-estimate and established MCP/privacy/release boundaries; capture none (known scope allocation).

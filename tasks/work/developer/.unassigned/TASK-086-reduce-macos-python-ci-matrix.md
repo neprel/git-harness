@@ -2,7 +2,7 @@
 id: TASK-086
 title: Consolidate CI to Linux three-version and macOS Python 3.12 matrix
 priority: 1
-estimate_status: proposed
+estimate_status: agreed
 points: 3
 worker: developer/1
 reviewer: reviewer/1
@@ -43,3 +43,6 @@ Developer/1 proposes **3 points**; manager initial **3** preserved. Named estima
 Mind(developer estimation): reused NORM001 and existing CI/protection/availability boundaries; capture none (known mechanism sizing).
 
 Manager policy approval record (2026-12-23): CHANGE020approved under ownerexplicitmatrix instruction and independentR1PASS; exact0324286cFeature011 retained.083safecheckpoint d3920c6e/1f1b12ee and switchagreement received.086remainsqueued until proposed086/081estimatebatch settles and manageractivates; no product/source/protection edit yet.
+
+Reviewer/1 agrees **3 points** for this batch (initial manager/developer3 retained). The deliverable adapts an established matrix and exact release/protection-name coupling with preserved negative controls; it introduces no platform/provisioner/oracle/framework. TASK073 (8) included watchdog/offline cache/ARM migration and is materially broader; TASK082 (3) is a useful bounded configuration/preservation analogue. Existing seven-job qualification/protection migration remains manager-owned; availability is an external gate, not speculative new worker infrastructure. Agreement assumes exact owner-approved020 and does not grant implementation or accept the deliverable.
+Mind(reviewer/1 estimation): reused NORM001, PLANNING/task-estimate and existing CI availability/identity boundaries; capture none (bounded known-scope sizing).
