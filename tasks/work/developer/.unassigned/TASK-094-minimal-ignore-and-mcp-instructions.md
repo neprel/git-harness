@@ -3,7 +3,7 @@ id: TASK-094
 title: Simplify generated ignores and stop AGENTS communication injection
 priority: 1
 points: 3
-estimate_status: pending
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-021
@@ -28,7 +28,9 @@ Created after owner approval; queued for one TASK-091–095 developer/reviewer e
 Mind: recalled NORM-001, native binding/result retention lessons and TASK-090 causal/privacy boundaries; no new duplicate capture.
 
 ## Estimation
-Initial manager proposal: 3 points, pending. Developer proposes complexity/uncertainty/verification with completed analogies; reviewer agrees or counters once. Preserve initial points and rationale. No implementation authority from the provisional value.
+Developer/1 proposes **3 points**, initial manager **3** preserved. Replace only the owned ignore block, remove only recognized generated instructions and preserve user bytes/custom layout/dry-run behavior; explain the existing Antigravity settings overlay without changing it. Real Git pattern checks and exact-block/idempotence/malformed-content negatives bound the work; no Native matrix. Comparables: completed TASK-082 (3, generated ignores/custom paths/real Git preservation) and TASK-088 (1, two prose replacements). This adds conservative legacy-block recognition to the former configuration seam and remains materially more than a wording-only correction.
+
+One TASK-091–095 batch; named reviewer/1. This is a proposed estimate, not reviewer agreement, product acceptance or implementation activation. Mind: reused NORM-001, approved packet/research and completed comparison outcomes; capture none, planning application only.
 
 ## Review request
 Normal initial submission to review/.unassigned after applicable component checks; corrections return directly to reviewer/1. TASK-095 holds integrated/final release gates; component acceptance must state any explicitly integrated verification limits.

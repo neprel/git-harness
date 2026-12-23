@@ -3,7 +3,7 @@ id: TASK-095
 title: Integrate stable lifecycle fixes and prepare patch release readiness
 priority: 1
 points: 5
-estimate_status: pending
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-021
@@ -29,7 +29,9 @@ Created after owner approval; queued for one TASK-091–095 developer/reviewer e
 Mind: recalled NORM-001, native binding/result retention lessons and TASK-090 causal/privacy boundaries; no new duplicate capture.
 
 ## Estimation
-Initial manager proposal: 5 points, pending. Developer proposes complexity/uncertainty/verification with completed analogies; reviewer agrees or counters once. Preserve initial points and rationale. No implementation authority from the provisional value.
+Developer/1 proposes **5 points**, initial manager **5** preserved. Integrate accepted TASK-091–094 and their changed-property cases into existing isolated jobs, produce a current docs-inclusive patch candidate with fresh offline packages/privacy delta, and prepare the existing exact-source seven-job/readiness route. Component algorithms, their owning negatives and authoring are not counted again; no new matrix/CI policy/SDK work. Main uncertainty is coherence of real lifecycle compositions and final source/artifact/privacy identity. Comparables: completed TASK-081 (5, integrated automation/MCP packages/privacy/three-green readiness) and TASK-071 (5, previous full release integration). Keep manager publication/spec application/cleanup explicit future obligations rather than claiming completed delivery.
+
+One TASK-091–095 batch; named reviewer/1. This is a proposed estimate, not reviewer agreement, product acceptance or implementation activation. Mind: reused NORM-001, approved packet/research and completed comparison outcomes; capture none, planning application only.
 
 ## Review request
 Normal initial submission to review/.unassigned after applicable component checks; corrections return directly to reviewer/1. TASK-095 holds integrated/final release gates; component acceptance must state any explicitly integrated verification limits.
