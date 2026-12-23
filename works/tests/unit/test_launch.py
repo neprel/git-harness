@@ -178,7 +178,19 @@ def test_confirmed_local_owner_blocks_even_when_native_probe_claims_offline(cont
 
 
 @pytest.mark.parametrize(
-    "mode", ["empty", "argv-list", "nul", "cwd", "env", "other", "fresh-field", "final-field"]
+    "mode",
+    [
+        "empty",
+        "argv-list",
+        "nul",
+        "cwd",
+        "env",
+        "other",
+        "fresh-field",
+        "final-field",
+        "exit-field",
+        "conflicting-exit",
+    ],
 )
 def test_invalid_native_plan_is_rejected_without_launch(context, mode):
     target, adapters = context
@@ -191,6 +203,14 @@ def test_invalid_native_plan_is_rejected_without_launch(context, mode):
         "other": object(),
         "fresh-field": LaunchPlan(("native",), target.launch_directory, {}, fresh_session=1),
         "final-field": LaunchPlan(("native",), target.launch_directory, {}, finalizes_history=1),
+        "exit-field": LaunchPlan(("native",), target.launch_directory, {}, prepare_exit=1),
+        "conflicting-exit": LaunchPlan(
+            ("native",),
+            target.launch_directory,
+            {},
+            finalizes_history=True,
+            prepare_exit=lambda _: None,
+        ),
     }
     adapters["alpha"].launch = lambda _: plans[mode]
     with pytest.raises(GitHarnessError) as error:

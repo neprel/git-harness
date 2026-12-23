@@ -470,3 +470,38 @@ def test_positively_stale_finalization_record_cannot_block_a_fresh_owner(managed
     candidate = replace(state.native, owner=session.RuntimeOwner("", state.backend, "new"))
     result = session.register(state.target, candidate, state.adapter, 1, return_receipt=True)
     assert result.owner != state.native.owner and result.owner.generation
+
+
+def test_loopback_settlement_preserves_both_inboxes_and_other_session_execution(managed):
+    from tests.unit.test_opencode_api import server
+
+    state = managed
+    sid, other = state.native.session_id, "ses_other"
+    pending = {sid: ["synthetic pending original"], other: ["synthetic pending other"]}
+    before = {key: list(value) for key, value in pending.items()}
+    active = {sid: {"type": "running"}, other: {"type": "running"}}
+    with server() as (wire, client):
+        state.client = client
+        wire["overrides"][("GET", "/api/session/" + sid)] = (
+            200,
+            {"data": {"id": sid, "location": {"directory": str(state.native.launch_directory)}}},
+        )
+        wire["overrides"][("GET", "/api/session/active")] = (200, {"data": active})
+
+        def interrupt(handler):
+            active.pop(sid)
+            raw = json.dumps({"interrupted": True}).encode()
+            handler.send_response(200)
+            handler.send_header("Content-Length", str(len(raw)))
+            handler.end_headers()
+            handler.wfile.write(raw)
+
+        wire["overrides"][("POST", "/api/session/" + sid + "/interrupt?resume=false")] = interrupt
+        prepare(state)()
+        assert active == {other: {"type": "running"}} and pending == before
+        posts = [
+            (method, path, body)
+            for method, path, body, headers in wire["requests"]
+            if method == "POST"
+        ]
+        assert posts == [("POST", "/api/session/" + sid + "/interrupt?resume=false", None)]

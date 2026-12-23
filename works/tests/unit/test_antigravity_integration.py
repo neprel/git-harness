@@ -1121,6 +1121,8 @@ def test_status_shares_remaining_budget_after_mandatory_work_over_one_second(
 ):
     import io
 
+    from git_harness.session import RegistrationReceipt
+
     from git_harness import runtime as activation
     from git_harness.harnesses.antigravity import checkpoint, registration
 
@@ -1141,15 +1143,18 @@ def test_status_shares_remaining_budget_after_mandatory_work_over_one_second(
         assert observed is session
         remaining.append(timeout)
         clock[0] += 0.1
-        return {"original": True}
+        assert kwargs["return_receipt"] is True
+        return RegistrationReceipt({"original": True}, session.owner)
 
     def capture(observed, data, timeout):
-        assert observed is session and data == {"original": True}
+        assert (
+            observed == session and observed.owner == session.owner and data == {"original": True}
+        )
         remaining.append(timeout)
         clock[0] += 0.1
 
     def after_status(observed, timeout, *, origin=None):
-        assert observed is session
+        assert observed == session and observed.owner == session.owner
         remaining.append(timeout)
 
     monkeypatch.setattr(runtime, "_observe", observe)

@@ -291,7 +291,7 @@ def test_saved_session_resumes_with_clean_identity_and_preserved_user_config(con
         "AUTH_TOKEN": "synthetic-preserved-secret",
     }
     assert os.environ["ALPHA_SESSION"] == "unrelated-a"
-    assert read_registration(target)["agent_id"] != before
+    assert read_registration(target)["agent_id"] == before
     assert store.index_path.exists() and len(store.snapshot().events) == 1
     before_history = store.index_path.read_bytes()
     synchronize(store, HARNESSES, {}, SyncRequest(1))
