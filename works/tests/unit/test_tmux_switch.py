@@ -17,6 +17,24 @@ from tests.native.tmux_switch import Pane, visible_owner
 pytestmark = pytest.mark.unit
 
 
+def test_attached_client_is_closed_even_if_final_drain_fails():
+    from types import SimpleNamespace
+
+    calls = []
+
+    def fail():
+        calls.append("pump")
+        raise RuntimeError("drain failure")
+
+    pane = object.__new__(Pane)
+    pane.started = False
+    pane.client = SimpleNamespace(pump=fail, close=lambda: calls.append("client-close"))
+    pane.temporary = SimpleNamespace(cleanup=lambda: calls.append("temporary-cleanup"))
+    with pytest.raises(RuntimeError, match="drain failure"):
+        pane.dispose()
+    assert calls == ["pump", "client-close", "temporary-cleanup"]
+
+
 @pytest.mark.native
 def test_owned_attached_client_preserves_pane_foreground_and_logical_input(workspace):
     from types import SimpleNamespace

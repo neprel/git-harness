@@ -154,8 +154,10 @@ class Pane(Renderer):
         finally:
             try:
                 if self.client is not None:
-                    self.client.pump()
-                    self.client.close()
+                    try:
+                        self.client.pump()
+                    finally:
+                        self.client.close()
             finally:
                 self.temporary.cleanup()
 
