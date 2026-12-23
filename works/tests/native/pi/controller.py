@@ -500,13 +500,38 @@ try:
         name: hashlib.sha256((package / name).read_bytes()).hexdigest() for name in expected_files
     } == expected_files
     native.client_files(Path(node), Path(entry))
-    a = View("A", [node, entry, "--offline"])
+    a = View(
+        "A",
+        [
+            sys.executable,
+            "-I",
+            "-m",
+            "git_harness",
+            "run",
+            "--harness",
+            "pi",
+            "--target",
+            str(target.path),
+            "--timeout",
+            DEFAULTS.timeout,
+        ],
+    )
     views.append(a)
     initial, _ = a.wait(idle)
     checked = json.loads(core("check", "--json"))
     assert checked["available"] is True and checked["session_id"] == initial.session_id
     a.record["native_pid"] = initial.owner.process.pid
     report["initial"] = asdict(initial)
+    import psutil
+
+    actual_environment = psutil.Process(initial.owner.process.pid).environ()
+    agent = Path(env["PI_CODING_AGENT_DIR"])
+    assert actual_environment["PI_MANAGED_INSTALL_ROOT"] == str(agent / "install")
+    assert actual_environment["PATH"].startswith(
+        str(Path(env["XDG_DATA_HOME"]) / "pi-node/current/bin") + ":"
+    )
+    assert actual_environment["PI_CODING_AGENT_DIR"] == str(agent)
+    report["managed_wrapper_first_run"] = True
     original_endpoint = Path(initial.endpoints["socket"])
     wrong = replace(initial.owner, agent_id="different-owner")
     assert (
@@ -587,6 +612,25 @@ try:
     )
     prefix_path = read_context.decode(bare_b)["session_file"]
     prefix = prefix_path.read_bytes()
+    sdk = Path(entry).parent / "index.js"
+    produced = run_process(
+        [node, str(Path(__file__).with_name("context_edit.mjs")), str(sdk), str(prefix_path)],
+        env=env,
+        cwd=Path.cwd(),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert json.loads(produced.stdout) == {"native_context_edit": True}
+    assert prefix_path.read_bytes().startswith(prefix)
+    context_checkpoint = json.loads(core("sync", "--json"))
+    assert any(
+        loss["reason"] == "pi.empty_error_context_edit"
+        for loss in context_checkpoint["source_omissions"]
+    )
+    assert store.snapshot().events == snapshot.events
+    prefix = prefix_path.read_bytes()
+    report["native_sdk_context_edit"] = True
     native.client_files(Path(node), Path(entry))
     b = View(
         "B",
@@ -610,6 +654,12 @@ try:
     assert checked["available"] is True and checked["session_id"] == sid_b
     b.record["native_pid"] = receiving.owner.process.pid
     report["receiving"] = asdict(receiving)
+    actual_environment = psutil.Process(receiving.owner.process.pid).environ()
+    assert actual_environment["PI_MANAGED_INSTALL_ROOT"] == str(agent / "install")
+    assert receiving.owner.agent_id == initial.owner.agent_id
+    assert receiving.owner.generation and receiving.owner.generation != initial.owner.generation
+    report["managed_wrapper_resume"] = True
+    report["stable_id_new_generation"] = True
     assert receiving.session_id == sid_b
     assert read_context.decode(receiving)["session_file"] == prefix_path
     assert (OUT / "provider-count").read_text() == "2"

@@ -228,11 +228,40 @@ def launch_case(label, cwd, argument, selected, names):
     wait_for(lambda: texts() == [text, message])
     wait_for(lambda: not api.busy(sid, cwd, 3))
     assert env == before and not any("error" in row for row in rows()), rows()
+    other = None
+    if label == "first-explicit":
+        from git_harness.delivery import DeliveryStatus
+        from git_harness.harnesses.opencode.api import _deadline
+
+        created = api._request(
+            "/api/session",
+            _deadline(3),
+            {
+                "title": "isolated other-session preservation",
+                "location": {"directory": str(cwd)},
+            },
+        )
+        other = created["data"]["id"]
+        assert other != sid
+        assert api.queue(other, cwd, "LIFECYCLE_PENDING_OTHER", 3).status is DeliveryStatus.ACCEPTED
+        assert (
+            api.queue(sid, cwd, "LIFECYCLE_PENDING_ORIGINAL", 3).status is DeliveryStatus.ACCEPTED
+        )
+        wait_for(lambda: (out / "pending-other").exists() and (out / "pending-original").exists())
+        assert api.busy(sid, cwd, 3) and api.busy(other, cwd, 3)
     exit_tui()
     record["run_exit"] = os.waitstatus_to_exitcode(status)
     assert record["run_exit"] == 0
     record["backend_alive_after_view"] = psutil.Process(connection["pid"]).is_running()
     assert record["backend_alive_after_view"]
+    if other is not None:
+        assert not api.busy(sid, cwd, 3)
+        assert api.busy(other, cwd, 3), "managed quit interrupted another session"
+        record["pending_quit_settled_original_only"] = True
+        # Fixture cleanup only, after proving production preserved the other SID.
+        api.interrupt(other, cwd, 3)
+        wait_for(lambda: not api.busy(other, cwd, 3))
+        Path(env["TASK013_RELEASE"]).write_text("release fixture-only pending responses")
     assert b"native integration did not confirm init" not in transcript
     progress("cleanup-io")
     stop_io.set()
