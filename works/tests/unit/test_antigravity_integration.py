@@ -1121,10 +1121,9 @@ def test_status_shares_remaining_budget_after_mandatory_work_over_one_second(
 ):
     import io
 
-    from git_harness.session import RegistrationReceipt
-
     from git_harness import runtime as activation
     from git_harness.harnesses.antigravity import checkpoint, registration
+    from git_harness.session import RegistrationReceipt
 
     session = runtime.observe(source.payload).session
     clock, remaining = [100.0], []
