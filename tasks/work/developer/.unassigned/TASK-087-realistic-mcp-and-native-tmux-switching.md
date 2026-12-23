@@ -1,0 +1,42 @@
+---
+id: TASK-087
+title: Realistic MCP-enabled switching and native tmux composition regressions
+priority: 1
+estimate_status: pending
+points: 5
+worker: developer/1
+reviewer: reviewer/1
+change: CHANGE-018
+specs: ["git-harness/FEATURE-003", "git-harness/FEATURE-005", "git-harness/FEATURE-006#R3", "git-harness/FEATURE-011#R7", "git-harness/FEATURE-011#R10", "git-harness/FEATURE-013"]
+depends_on: ["TASK-080"]
+---
+# Objective
+Close the two owner-approved native coverage gaps before release: normal generated-MCP-enabled managed switching and actual native-client execution/binding inside private real tmux.
+
+## Scope
+Owner explicitly approved these focused regressions on2026-12-23 after the bounded081audit. Use existing installedCLI, Native/mock-provider isolation, owned process/profile/tmux helpers and existing nativejobs/shared-cycle routing. Choose the smallest representative affected-client path justified by074/075pane failures and current disabled-MCP-cycle/default-startup gaps; name chosen transitions/rationale in Estimation before code. One composed scenario may prove both concerns if each has genuine independent assertions; otherwise keep two focused cases. No allpairs/five-by-ten/soak matrix, newjob, workflowinput, daemon, framework, dependency or realownerdata.
+
+Use approved018 functional requirements; approved020 seven-job/four-cell policy overrides the old018matrix counts. Normal scoped fixture trust/model/provider setup stays disclosed, but do not disable the generated general MCP server or inject test-only required/readiness/exposure settings solely to hide default-workflow failures. Preserve product/native consent/network/input/identity/history/cleanup contracts. Existing required-server standalone control can remain honestly scoped; it does not satisfy this default-generated composition.
+
+## Acceptance criteria
+- [ ] At least one representative managed switch uses the installed publicCLI with the same selected target folder and generated generalMCP config enabled across actual Native transitions. A real exposed toolroundtrip/no-write preview is observed, not inferred from mcp-list/config or fabricated toolsearch/catalog. Fixture deviations/consent are explicit and justified; no test-only startup override substitutes for generated defaults.
+- [ ] An affected real Native runs in an owned private realtmux pane across registration and a managed switch/reload. Reported pane/socket association and currentNativeowner/creation identity match the actual visibleTUI; successor reassociation and stale/predecessor non-reuse are asserted. No mocked discovery metadata/fakeharness substitutes. Keep safeinput/draft/permission and separateEnter refusals; pane metadata alone never grants safe_terminal.
+- [ ] Known generated conversation content/history/provenance is preserved and actually consumable by receivingNative after the switch; normalexit/originalowner/worker cleanup remain. Include representative Unicode/multiline content using existing controls; no ownerprofile/transcript copying. Reuse20codec/richhistory and existingpreflight/deferred negatives rather than inventing a richNative matrix.
+- [ ] Meaningful failure controls detect the covered property loss (for example missing/disabled tool exposure, incorrect/stale pane or lost receivingcontext), reusing adequate existing guards where applicable. A default-workflow failure is classified and causally corrected only within approved behavior, or escalated for scope/contract decision; no permissive fixture/oracle change to manufacturePASS.
+- [ ] Execute the focused cases with latest actualclients/mocks on approvedLinux/macOS in existingnativejobs, preserving all existing functional/cycle cases and seven requiredjobs. Proportional owning/real-I/O checks and independent review pass; reports distinguish realNative/default composition from synthetic helper proofs and exclude rawprivatecontent.081 cannotpublish without087closure.
+
+## Progress
+Queued: owner scope confirmed; initialmanager5 requires developer/R1 task-estimate with affected081 before implementation.080closed;086source-readinessPASS/externalMacavailability pending,083docs preserved. No newtest/Native run yet.
+Mind(manager): reused independent081coverageaudit, native-oracle/scoped-approval/result-retention and074/075recorded escapes. This is an observable-coverage correction, not a proven new productbug or arbitrary extra gate.
+
+## Review request
+Initialreview normalinbox/R1, correctionsdirectsame. Exactsource, chosenrepresentative transitions/default-versus-fixture boundaries, actualbothOS evidence and meaningful negatives; reuse adequate source-scoped results. No newproofmanifest/fullNativepairmatrix or rawbuffers uploaded. Manager externalCI/protection/publication authority unchanged.
+
+## Review
+Pending.
+
+## Estimation
+Pending oneboundeddeveloper/R1 batch087+affected081. Initialmanager5; preserve081initial/prior5. Compare0755(actualbinding but Pythonmockedtmux),0808(five-client integration) and0798(ownedtmux/APIlifetime); judge realcomposition/context uncertainty, notLOC/elapsedtime. Select boundedclient path and any requiredfixture reuse before proposing points; materialarchitecture/scope questions go manager, no codingwhilepending.
+
+## Decisions
+Owner answeredyes to current-release inclusion of both focusedregressions. Existing functionalcontract applies; no newproductfeature/consent policy is authorized.087 owns newcase implementation;081 consumesacceptedresults with no double-counting and remainsfinalreleaseintegration. Runtimebug discovered by realisticcases may need bounded existing-contract repair; materialbehavior/scope/effort change escalates beforeimplementation. No realcredentials/ownerprofilemutation/paidinference/newPR/push/platform/protectionchange byworker. Commit taskhistory/local source beforehandoff; scope-estimate prerequisites apply.

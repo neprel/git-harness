@@ -2,13 +2,13 @@
 id: TASK-081
 title: Integrated automation/MCP release
 priority: 1
-estimate_status: agreed
+estimate_status: pending
 points: 5
 worker: developer/1
 reviewer: reviewer/2
 change: CHANGE-018
 specs: ["git-harness/FEATURE-011#R2", "git-harness/FEATURE-011#R3", "git-harness/FEATURE-011#R10", "git-harness/FEATURE-011#R8", "git-harness/FEATURE-011#R9"]
-depends_on: ["TASK-074", "TASK-075", "TASK-076", "TASK-077", "TASK-078", "TASK-079", "TASK-080", "TASK-082", "TASK-083", "TASK-084", "TASK-085", "TASK-086"]
+depends_on: ["TASK-074", "TASK-075", "TASK-076", "TASK-077", "TASK-078", "TASK-079", "TASK-080", "TASK-082", "TASK-083", "TASK-084", "TASK-085", "TASK-086", "TASK-087"]
 ---
 # Objective
 Integrate the approved feature set and independently accepted TASK-083 documentation into fresh distributions, exact-source CI and accepted release readiness.
@@ -88,3 +88,5 @@ Read-only at reviewed086cda59559/public5a832f80 (runtime unchanged from accepted
 Mind: reused NORM001/QUALITY, native-oracle/scoped-approval/result-retention and074/075/MCP boundary findings. This section records the concrete coverage mapping/limits; no duplicate proof inventory or speculative historical-cause note. Current086AC4 outcomes remain separately mandatory and unaccepted.
 
 Manager audit disposition: R1 source audit confirms useful realCLI/history/Git/normalexit assertions but currentgate doesnotprove defaultMCP-enabled managedswitching, actualNative-in-private-tmux composition or persistedrichNativehistory. Alreadyplanned081 realtmux-node CIwiring remains required; its fakeharness ownership control is not actualNative composition. Do not claim these omissions are proven productdefects, or broaden fullNativepairmatrix. Present owner the minimum current-release option: one default-generated-MCP managedswitch scenario plus affected realNative/private-tmux composition, reusing existingCore/rich20codec/negativecontrols and existingNativejobs. Need owner scope/priority decision and affectedestimate before newtests; no code/newgate silently added. Current086seven-jobqualification/protection work continues.
+
+Owner coverage decision (2026-12-23):YESinclude both focuseddefaultMCPswitch/actualNative-tmux regressions thisrelease. NewTASK087 owns implementation/qualification;081depends087 andconsumesacceptedresult, no duplicate newcase authoring. Reopenonly affected081estimate with087batch, preserveinitial/prior5 andalreadyclosedestimates. No newCIjobs/matrix or relaxedexistinggate; confirmeddefaultworkflow defects require supportedcorrection/disposition beforepublication.
