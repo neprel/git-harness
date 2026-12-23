@@ -1,7 +1,7 @@
 ---
 id: CHANGE-020
 title: Reduce macOS Python matrix and required runner allocations
-status: draft
+status: approved
 base_revision: d3b21cc7a8070b92a7c48080dd97e1401c9d36e1
 ---
 # Confirmed intent
@@ -28,3 +28,6 @@ Application after018 coordinates the sole overlapping FEATURE011 path;019 affect
 
 Mind: recalled NORM001, spec REQUIREMENTS/LIFECYCLE and QUALITY plus established CI availability/retention scope. Existing originalCI evidence is sufficient context; no new reusable lesson or proof artifact to capture. No implementation, Native execution or external settings mutation performed.
 
+
+# Owner authorization and verified policy
+Owner explicitly directed "consolidate jobs and test only Python 3.12 on macOS while retaining all three on Linux" on2026-12-23, selecting the exact coverage reduction proposed immediately before it. Record that direction as approval of this matrix/count delta, independently PASSed by reviewer/1 at0324286c (fullFEATURE011 bytes unchanged). No new behavior beyond that instruction is added: seven retained checks, four portable combinations and twoMac allocations; no native/coverage/package/safeguard waiver on retained jobs. No additional generic confirmation is needed for the already directed policy. Implementation still awaits agreed086/081estimates and canonical activation; current physicalworkflow/protection transition remains explicit.
