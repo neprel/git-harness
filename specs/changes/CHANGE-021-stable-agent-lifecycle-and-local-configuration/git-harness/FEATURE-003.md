@@ -178,4 +178,3 @@ Native verification uses latest clients only in isolated Linux Docker or hosted
 macOS, private generated state and local mocks under FEATURE-011. Never invoke
 the owner's installed clients, including help/version, or access their real
 profiles, transcripts or credentials for tests. No paid inference.
-
