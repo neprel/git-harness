@@ -23,8 +23,8 @@ Use approved020 only after its verification/approval. PortableLinux3.11/3.12/3.1
 - [ ] Coherent seven-job qualification and exact7-check branchprotection migration are completed bymanager beforefinalrelease; actualENV failures remain explicit, no waivedretainedjob.081consumes this result andfinaldocs-inclusive gates remain.
 
 ## Progress
-Queued pending020independentreview/ownerapproval, task-estimate andmanageractivation after083safecheckpoint. Noimplementationauthority fromdraft; ownermatrixchoice recorded. No source/job/protection change yet.
-Mind(manager): reused approvedCIarchitecture and verifiedcapacity/stdlib compatibility context; no newgeneral lesson.
+Active: approved020(ownerexactmatrixdirective+R1staticPASS0324286), settled0863/0815 batch179ccbfaverified committed/liveparity.083safecheckpointd3920c6e and worker switchagreement1f1b preserved;083queueduntil086closure. Implement minimalfour-cell/seven-job workflow+exactreleasegates/owningnegativechecks, no Native/provisioner/product/dependency/oracle changes. Managerowns actualqualification/protectionmigration; no remote mutation byworker.
+Mind(manager): reused approved020/sourceCIguard and releasehistory; no new reusablelearning atactivation.
 
 ## Review request
 Initialsubmission normalreviewinbox/reviewer1, correctionsdirectsame reviewer. Exactsource/affected checks; manager externalqualification/protection results remain explicit, no duplicateNative matrix/proofartifacts.
@@ -46,3 +46,5 @@ Manager policy approval record (2026-12-23): CHANGE020approved under ownerexplic
 
 Reviewer/1 agrees **3 points** for this batch (initial manager/developer3 retained). The deliverable adapts an established matrix and exact release/protection-name coupling with preserved negative controls; it introduces no platform/provisioner/oracle/framework. TASK073 (8) included watchdog/offline cache/ARM migration and is materially broader; TASK082 (3) is a useful bounded configuration/preservation analogue. Existing seven-job qualification/protection migration remains manager-owned; availability is an external gate, not speculative new worker infrastructure. Agreement assumes exact owner-approved020 and does not grant implementation or accept the deliverable.
 Mind(reviewer/1 estimation): reused NORM001, PLANNING/task-estimate and existing CI availability/identity boundaries; capture none (bounded known-scope sizing).
+
+Manager activation (2026-12-23): estimateprerequisite VERIFIED179ccbf0863/0815agreed;020approved and083safe switch agreed. Assignmentauthorizes routine scopedimplementation/isolatedowningchecks/localcommits/corrections, no intermediategrants. Initialreview normalinbox/R1; preserveall existing docs/source/owner/indexchanges, no newPR/push/protection/platform/paidresources withoutmanagerroute. Do not wait for another genericownerapproval.

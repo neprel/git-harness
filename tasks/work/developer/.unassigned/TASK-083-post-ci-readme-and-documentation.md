@@ -8,7 +8,7 @@ worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-018
 specs: ["git-harness/FEATURE-011#R2", "git-harness/FEATURE-001", "git-harness/FEATURE-004", "git-harness/FEATURE-006", "git-harness/FEATURE-013"]
-depends_on: ["TASK-080", "TASK-082"]
+depends_on: ["TASK-080", "TASK-082", "TASK-086"]
 ---
 # Objective
 After implementation and successful CI, explain the latest verified features and setup in README and user docs before release.
@@ -54,3 +54,5 @@ Manager availability disposition: correctedCI51272043179d3 attempt1 has8P/1unacq
 Manager disposition after actual attempt2: soleMac3.12 reacquisition againcancelled beforesteps; STOPauthorizedroute/no thirdautomaticretry. Actual8P includingbothOSnative remain; full9CI unresolved solelyunexecutedENVcell. Existing owner sequence "after implementation and successful CI ... update docs" keeps083blocked. Seek only a narrow owner sequencing decision: permit alreadyestimated083docs now whileMac3.12availabilitypending, OR retainstrictsequence/wait. This would not waive any finalsame-sourceCI/build/privacy/review/publication requirement; no docsimplementation beforeanswer. Proposed work remains acceptedfeature README/guide reconciliation perexistingAC, no newtask/estimate.
 
 Owner sequencing decision (2026-12-23): owner explicitly answered "yes" to starting083 before the lastunacquiredMac3.12cell succeeds. This overrides only earlier post-fullCI documentation-start condition; preserves all release verification/approval/privacy gates. Initial/agreed3 and actualscope unchanged, no re-estimate/newtask. Examples must match acceptedimplementedrelease behavior, state operational/trust/lifecycle limits honestly and avoid claiming forthcoming features are already available from published1.0.6. Manager activates existingdeveloper1 assignment; final independentreviewR1 before081 consumesdocs.
+
+Manager agreed safe pause/resequence (2026-12-23): preserve completed13-doc checkpointd3920c6e and developer1f1b12ee switchagreement; queue083 temporarily while active086implements approved020. Add086dependency so finaldocumentationmatrix reconciles to actualseven-job workflow/qualifiedLinux3versions+Mac3.12 before initialdocsreview. Scope/agreed3 and ownerdocs-start exception unchanged, no productchanges/redo completedwriting. Resume083after086closed, checkonlyaffectedmatrix/help/link changes asneeded.
