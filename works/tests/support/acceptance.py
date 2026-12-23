@@ -64,6 +64,7 @@ def integration_nodes(*, root: Path = ROOT) -> list[str]:
         ("synthetic_routes", "integration"),
         ("native_cycle", "native"),
         ("native_mcp_tmux", "native"),
+        ("mcp_owned_windows", "integration"),
     ):
         node = value.get("integration", {}).get(case, "")
         filename, separator, test = node.partition("::")

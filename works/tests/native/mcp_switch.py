@@ -14,8 +14,9 @@ import psutil
 from git_harness.harnesses.claude.storage import native_home
 from git_harness.history import EventKind, SourceIdentity
 from git_harness.processes import ProcessIdentity, read_workers
-from git_harness.session import process_alive
+from git_harness.session import process_alive, read_registration, registered_owner
 from git_harness.tmux import TmuxTransport
+from git_harness.triggers import summaries as saved_summaries
 from tests.native.claude.capsule import TITLE_TOOLS_PREFIX
 from tests.native.claude.controller import Scenario, owned_startup_failed
 from tests.native.cycle_controller import Cycle
@@ -26,6 +27,7 @@ from tests.support.offline_provider import Handler, OfflineProvider, Step, runni
 
 ORDER = ("claude", "codex")
 INDICES = (1, 0)
+SAVED_TIMER = "release-saved"
 
 
 def controlled_messages(body, protocol):
@@ -206,6 +208,23 @@ def known_pairs(events):
     return [(event.role, event.content.text) for event in events if event.kind == EventKind.MESSAGE]
 
 
+def saved_timer_execution(target, native, definition):
+    data = read_registration(target)
+    if (
+        registered_owner(target, data) != (native.owner, True)
+        or data.get("triggers", {}).get("timers", {}).get(SAVED_TIMER) != definition
+    ):
+        return None
+    reports = {kind: read_workers(target, kind) for kind in ("timers", "watchers")}
+    workers = reports["timers"]
+    if len(workers) != 1 or workers[0].get("status") != "running":
+        return None
+    expected = {"name": SAVED_TIMER, "status": "running", "worker_ids": [workers[0]["id"]]}
+    if saved_summaries(target, data, reports).get("timers") != [expected]:
+        return None
+    return ProcessIdentity(workers[0]["pid"], workers[0]["created_at"])
+
+
 class Switch(Cycle):
     def __init__(self, root, out, manifest, server):
         super().__init__(root, out, manifest, server)
@@ -264,6 +283,7 @@ class Switch(Cycle):
         )
         self.trust_disposable_project()
         prior, predecessor = (), None
+        timer_definition = previous_worker = None
         for phase, client in enumerate(ORDER):
             row = {"harness": client, "stage": "starting"}
             self.report["phases"].append(row)
@@ -308,19 +328,31 @@ class Switch(Cycle):
                     snapshot.sessions[SourceIdentity(client, native.session_id).key].boundary
                     == snapshot.boundary
                 )
-            self.cli(
-                "timer",
-                "--target",
-                str(self.cwd),
-                "--every",
-                "1h",
-                "--check-interval",
-                "1h",
-                "--background",
+            if phase == 0:
+                self.cli(
+                    "timer",
+                    "--target",
+                    str(self.cwd),
+                    "--every",
+                    "1h",
+                    "--check-interval",
+                    "1h",
+                    "--name",
+                    SAVED_TIMER,
+                    "--save",
+                    "--background",
+                )
+                timer_definition = read_registration(self.target)["triggers"]["timers"][SAVED_TIMER]
+            worker = self.wait(
+                client,
+                actions,
+                seen,
+                lambda frame, native=native, definition=timer_definition: saved_timer_execution(
+                    self.target, native, definition
+                ),
             )
-            workers = read_workers(self.target, "timers")
-            assert len(workers) == 1 and workers[0]["status"] == "running"
-            worker = ProcessIdentity(workers[0]["pid"], workers[0]["created_at"])
+            if previous_worker is not None:
+                assert worker != previous_worker and process_alive(previous_worker) is False
             self.enter(client, actions, seen, USERS[INDICES[phase]])
             self.progress("tool-and-history-wait")
             wanted = [("user", USERS[1]), ("assistant", REPLIES[1])]
@@ -341,6 +373,11 @@ class Switch(Cycle):
             assert process_alive(native.owner.process) is False
             assert process_alive(visible.owner.process) is False
             assert process_alive(worker) is False
+            assert read_workers(self.target, "timers") == []
+            assert (
+                read_registration(self.target)["triggers"]["timers"][SAVED_TIMER]
+                == timer_definition
+            )
             after = self.store.snapshot()
             # Normal managed exit checkpoints the Native AFTER its child exits.
             # Live last-prompt selection can lag a completed tool/reply chain.
@@ -360,6 +397,7 @@ class Switch(Cycle):
                 for event in after.events[len(prior) :]
             )
             prior, predecessor = after.events, visible
+            previous_worker = worker
             row.update(
                 stage="closed",
                 foreground_exit=0,
@@ -370,6 +408,9 @@ class Switch(Cycle):
                 actual_tool_preview=True,
             )
             self.progress("closed")
+        self.cli("timer", "--target", str(self.cwd), "--remove", SAVED_TIMER)
+        assert not read_registration(self.target).get("triggers", {}).get("timers")
+        assert read_workers(self.target, "timers") == []
         self.server.assert_clean()
         self.report.update(
             result="passed",
@@ -381,6 +422,8 @@ class Switch(Cycle):
             consent_menu_coverage=False,
             generated_startup_defaults=True,
             real_native_tmux=True,
+            saved_timer_restored=True,
+            saved_timer_removed=True,
         )
 
 

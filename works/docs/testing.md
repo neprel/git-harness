@@ -462,6 +462,11 @@ The receiver must consume the known Unicode/multiline context. After normal
 managed exit, the gate checks durable canonical conversation, current linked tool
 pairs, prefix/provenance and original Native/worker cleanup. It does not replace
 these checks with a full pre-exit read or a synthetic native checkpoint.
+The first owner saves a named one-hour timer. Normal exit must stop its worker
+without removing the definition; the receiving owner must restore a different
+verified worker without another timer-start command. Final exit and explicit
+removal must leave no worker or saved timer. The timer does not fire during this
+case; portable tests cover tick and inactivity behavior.
 Named tool approvals and trust for only the exact disposable project are explicit
 fixture prerequisites; consent-menu UI coverage is false. The older five-client
 ring uses short fresh text and disables both Claude MCP servers, `git-harness`
@@ -506,10 +511,12 @@ OS, on Python 3.12, with fresh artifacts and offline verification after cache
 preparation. All four portable coverage cells remain required.
 
 Native jobs use `ubuntu-24.04-arm` and `macos-15`. Standard selection runs each
-client's acceptance nodes once, then both integration cases; adapter nodes are
+client's acceptance nodes once, then the two Native integration cases and the
+existing owned-Python MCP window/EOF control; adapter nodes are
 deduplicated. There are 17 adapter nodes, including one real MCP tool roundtrip in
 each of the five hosts, plus the shared six-phase cycle and the representative
-default-MCP/real-native-tmux switch. The twenty synthetic
+default-MCP/real-native-tmux switch. The separate window/EOF control uses owned
+Python adapters rather than coding clients. The twenty synthetic
 Core/codec routes remain in the portable matrix. CI dispatch has the same required
 selection; there is no permanent diagnostic selector or additional test matrix.
 
@@ -662,11 +669,7 @@ This node uses owned Python adapters and a private tmux context, never credentia
 owner profiles or model calls. It verifies literal argv, distinct owned windows,
 registration, continued native-window lifetime after MCP EOF and normal Core exit.
 A missing tmux prerequisite is an environment failure, not a passing functional
-gate. Integrated verification must explicitly select this same node in both
-prepared native jobs and retain its result separately from coding-client cases.
-
-Required release coverage also includes the same owned-tmux-window node in both
-prepared native environments. Native-host MCP config-preview success is a separate
-claim from generic MCP window/EOF lifetime. Final integration must select and
-verify this existing node on each OS; it is not certified merely by the examples
-or the earlier native-host summaries.
+gate. The standard integration selection now includes this exact node in both
+prepared native jobs. Native-host MCP config-preview success is a separate claim
+from generic MCP window/EOF lifetime; final-source qualification must verify
+both. Earlier native-host summaries do not certify the newly wired control.
