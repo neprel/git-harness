@@ -201,9 +201,16 @@ def test_remove_stops_only_exact_associated_uuid_before_config_delete(current, m
             and kwargs["_locked"]
         )
         calls.append(kwargs)
-        reports.clear()
 
-    monkeypatch.setattr(processes, "stop_workers", stop)
+        def complete():
+            with session.mutation_lock(target, 0):
+                pass  # Completion is outside the definition caller's lock too.
+            reports.clear()
+            return [identifier]
+
+        return complete
+
+    monkeypatch.setattr(processes, "_prepare_worker_stop", stop)
     assert triggers.remove(target, "timers", "hourly", 1)
     assert len(calls) == 1 and session.read_registration(target)["triggers"]["timers"] == {}
 
@@ -243,7 +250,7 @@ def test_stop_failure_keeps_definition_and_primary_error(current, monkeypatch):
     def stop(*a, **kw):
         raise original
 
-    monkeypatch.setattr(processes, "stop_workers", stop)
+    monkeypatch.setattr(processes, "_prepare_worker_stop", stop)
     with pytest.raises(GitHarnessError) as caught:
         triggers.remove(target, "timers", "hourly", 1)
     assert caught.value is original and target.path.read_bytes() == before
@@ -321,7 +328,7 @@ def test_reused_saved_worker_pid_preserves_record_and_definition(current, monkey
         },
     )
     monkeypatch.setattr(
-        processes, "stop_workers", lambda *a, **kw: pytest.fail("reused PID signalled")
+        processes, "_prepare_worker_stop", lambda *a, **kw: pytest.fail("reused PID signalled")
     )
     with pytest.raises(GitHarnessError, match="PID was reused"):
         triggers.remove(target, "timers", "hourly", 1)
@@ -519,7 +526,7 @@ def test_remove_positively_absent_prior_owner_saved_record_without_signalling(
     if reason == "reboot":
         monkeypatch.setattr(session, "registered_owner", lambda *a: (None, False))
     monkeypatch.setattr(
-        processes, "stop_workers", lambda *a, **kw: pytest.fail("absent worker signalled")
+        processes, "_prepare_worker_stop", lambda *a, **kw: pytest.fail("absent worker signalled")
     )
     assert triggers.remove(target, "timers", "hourly", 1)
     assert not path.exists() and session.read_registration(target)["triggers"]["timers"] == {}
@@ -842,7 +849,9 @@ def test_closed_saved_record_does_not_prove_old_process_absent(
     target, native, _, _ = current
     triggers.save(target, "timers", "hourly", timer(), native.owner, 1)
     path = stale_saved_worker(current, reason)
-    monkeypatch.setattr(processes, "stop_workers", lambda *a, **k: pytest.fail("uncertain signal"))
+    monkeypatch.setattr(
+        processes, "_prepare_worker_stop", lambda *a, **k: pytest.fail("uncertain signal")
+    )
     if operation == "save" and reason == "closed-reused":
         assert triggers.save(target, "timers", "hourly", timer(), native.owner, 1) is None
     else:

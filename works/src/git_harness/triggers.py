@@ -234,16 +234,26 @@ def save(target, kind, name, configuration, owner, timeout):
 
 def remove(target, kind, name, timeout):
     """Stop exact associated UUIDs before deleting; never use a display-name selector."""
+    from contextlib import ExitStack
+
     import psutil
 
     from .local_state import owner as captured_owner
-    from .processes import _record, _remove, _worker_state, read_workers, stop_workers
+    from .processes import _prepare_worker_stop, _record, _remove, _worker_state, read_workers
     from .runtime import Budget
-    from .session import atomic_json, local_boot, mutation_lock, read_registration, registered_owner
+    from .session import (
+        atomic_json,
+        local_boot,
+        mutation_lock,
+        read_registration,
+        registered_owner,
+        same_registration,
+    )
 
     nonempty(name)
     budget = Budget(timeout)
-    with mutation_lock(target, budget.remaining()):
+    with ExitStack() as locks:
+        locks.enter_context(mutation_lock(target, budget.remaining()))
         data = read_registration(target)
         groups = data.get("triggers", {})
         definitions = groups.get(kind, {})
@@ -323,14 +333,22 @@ def remove(target, kind, name, timeout):
                     "uncertain_worker", "saved worker process is unknown", ExitCode.UNCERTAIN
                 ) from error
             selected.append(record.identifier)
+        completions = []
         for identifier in selected:
-            stop_workers(
-                target,
-                budget.remaining(),
-                **{"watcher" if kind == "watchers" else "timer": identifier},
-                expected_owner=current_owner,
-                _locked=True,
+            completions.append(
+                _prepare_worker_stop(
+                    target,
+                    budget.remaining(),
+                    **{"watcher" if kind == "watchers" else "timer": identifier},
+                    expected_owner=current_owner,
+                    _locked=True,
+                )
             )
+        if completions:
+            locks.close()
+            for complete in completions:
+                complete()
+            locks.enter_context(mutation_lock(target, budget.remaining()))
         # Existing stop preserves records on uncertainty; never delete through it.
         remaining = read_workers(target, kind)
         if any(report["id"] in selected for report in remaining):
@@ -338,13 +356,21 @@ def remove(target, kind, name, timeout):
                 "uncertain_worker", "saved worker stop was not confirmed", ExitCode.UNCERTAIN
             )
         latest = read_registration(target)
-        if latest != data:
+        latest_groups = latest.get("triggers", {})
+        latest_definitions = latest_groups.get(kind, {})
+        if (
+            not same_registration(latest, data)
+            or registered_owner(target, latest)[0] != current_owner
+            or latest_definitions.get(name) != definitions[name]
+        ):
             raise GitHarnessError(
-                "trigger_changed", "configuration changed during removal", ExitCode.CONFLICT
+                "trigger_changed",
+                "configuration or owner changed during removal",
+                ExitCode.CONFLICT,
             )
-        updated = {key: value for key, value in definitions.items() if key != name}
-        new_groups = {**groups, kind: updated}
-        atomic_json(target.path, {**data, "triggers": new_groups})
+        updated = {key: value for key, value in latest_definitions.items() if key != name}
+        new_groups = {**latest_groups, kind: updated}
+        atomic_json(target.path, {**latest, "triggers": new_groups})
     return True
 
 

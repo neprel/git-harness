@@ -57,8 +57,12 @@ exit proof. A closed worker keeps its record through process return. Its existin
 parent reaper can then remove the exact captured record; otherwise guarded stop
 or GC reconciles it. Stop waits for a verified closed process without another
 signal. Unknown inspection preserves records. Default-main-thread workers install
-a graceful SIGTERM exit, preserving custom signal handlers. Cleanup releases the
-lease before returning, so a stop holding the target lock cannot deadlock it.
+a graceful SIGTERM exit, preserving custom signal handlers. Stop and GC validate
+under the target lock, release it while waiting for process exit, then reacquire
+it and revalidate before removing records. Registration and saved-definition
+removal also wait outside that lock, so the original worker can finish its history
+checkpoint. Changed owner or worker proof refuses cleanup rather than adopting a
+successor.
 
 `check` reads IDs, optional names, PID and running/stale/unknown state without
 creating or rewriting records. JSON/verbose output includes metadata. It does not

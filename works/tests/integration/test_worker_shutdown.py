@@ -176,9 +176,10 @@ def test_failed_final_sync_leaves_own_lease_closed_and_does_not_stop_other_worke
     assert "sensitive marker" not in diagnostic
 
 
+@pytest.mark.parametrize("operation", ["stop", "gc", "register", "remove", "claude-start"])
 @pytest.mark.parametrize("stop_before_finish", [False, True])
 def test_closed_worker_final_checkpoint_is_not_blocked_by_stop_wait(
-    context, processes, monkeypatch, stop_before_finish
+    context, processes, monkeypatch, stop_before_finish, operation
 ):
     import json
     import select
@@ -186,6 +187,11 @@ def test_closed_worker_final_checkpoint_is_not_blocked_by_stop_wait(
     from pathlib import Path
 
     native, adapter, monitor, store, environment = context
+    if operation == "remove":
+        from git_harness import triggers
+        from tests.unit.test_trigger_definitions import timer
+
+        triggers.save(monitor.spec.target, "timers", "closing", timer(), monitor.spec.owner, 1)
     synchronize(store, monitor.adapters, environment, SyncRequest(1))
     script = """import json,sys
 from pathlib import Path
@@ -198,7 +204,10 @@ target=Target(Path(sys.argv[2]),Path.cwd())
 owner,_=registered_owner(target,read_registration(target))
 adapter=HistoryHarness('fake',Path(sys.argv[3]))
 adapter.active.add('A')
-spec=service.WorkerSpec(target,'timers',owner,{},('fixture-worker',))
+configuration=read_registration(target).get('triggers',{}).get('timers',{}).get('closing')
+definition={'name':'closing','configuration':configuration} if configuration else None
+spec=service.WorkerSpec(target,'timers',owner,configuration or {},
+ ('fixture-worker',),definition=definition)
 monitor=service.WorkerSession(spec,{'fake':adapter},0.2,600)
 monitor.check()
 import git_harness.history as history
@@ -251,15 +260,81 @@ monitor.finish()
             child.stdin.flush()
         return original_wait(process, timeout=timeout)
 
+    def complete_operation():
+        target = monitor.spec.target
+        if operation == "stop":
+            assert service.stop_workers(target, 2, expected_owner=monitor.spec.owner) == [
+                record["id"]
+            ]
+        elif operation == "gc":
+            from git_harness import worker_gc
+
+            with monkeypatch.context() as patch:
+                patch.setattr(worker_gc.psutil, "process_iter", lambda attrs: iter(()))
+                # This synthetic worker's parser is outside the lock-order concern.
+                patch.setattr(worker_gc, "worker_arguments", lambda argv: ["timer"])
+                result = worker_gc.collect(2, target)
+            assert result.cleaned == [record["id"]] and not result.failed and not result.skipped
+        elif operation == "remove":
+            assert triggers.remove(target, "timers", "closing", 2)
+        else:
+            from git_harness.session import native_session
+
+            with monkeypatch.context() as patch:
+                patch.setitem(
+                    processes.workspace.environment, "GIT_HARNESS_DIR", target.path.parent.name
+                )
+                successor = processes.spawn(
+                    [sys.executable, "-I", "-c", "import threading;threading.Event().wait()"]
+                )
+            identity = service.ProcessIdentity(
+                successor.pid, psutil.Process(successor.pid).create_time()
+            )
+            if operation == "register":
+                adapter.create("B")
+                register(
+                    target,
+                    NativeSession(
+                        "fake",
+                        "B",
+                        target.launch_directory,
+                        owner=RuntimeOwner("", identity, "next"),
+                    ),
+                    adapter,
+                    2,
+                    adapters=monitor.adapters,
+                )
+            else:
+                import uuid
+                from types import SimpleNamespace
+
+                from git_harness.harnesses.claude import channel_binding
+
+                with monkeypatch.context() as patch:
+                    patch.setattr(
+                        channel_binding, "_process", lambda pid: psutil.Process(successor.pid)
+                    )
+                    patch.setattr(channel_binding.os, "getppid", lambda: successor.pid)
+                    patch.setattr(
+                        channel_binding.metadata,
+                        "observe",
+                        lambda *a: SimpleNamespace(created_at=identity.created_at),
+                    )
+                    channel_binding.starting(str(uuid.uuid4()), target.launch_directory, 2)
+            current = native_session(target, read_registration(target))
+            assert current.owner.process == identity
+            assert current.owner.generation != monitor.spec.owner.generation
+            assert current.owner.agent_id == monitor.spec.owner.agent_id
+
     if stop_before_finish:
         with monkeypatch.context() as patch:
             patch.setattr(psutil.Process, "wait", wait)
-            assert service.stop_workers(
-                monitor.spec.target, 2, expected_owner=monitor.spec.owner
-            ) == [record["id"]]
+            complete_operation()
     else:
         child.stdin.write(b"x")
         child.stdin.flush()
+        child.wait(timeout=2)
+        complete_operation()
     assert child.wait(timeout=2) == 0
     stdout, stderr = child.communicate()
     if stop_before_finish and stdout:

@@ -18,7 +18,7 @@ import tempfile
 import time
 import uuid
 from collections.abc import Iterator, Mapping
-from contextlib import contextmanager, nullcontext
+from contextlib import ExitStack, contextmanager
 from dataclasses import asdict, dataclass, field
 from dataclasses import replace as dataclass_replace
 from functools import lru_cache
@@ -716,12 +716,12 @@ def register(
     return_receipt: bool = False,
     retired_owner: RuntimeOwner | None = None,
     descriptor_only: bool = False,
-    _locked: bool = False,
+    _prepare_session=None,
 ) -> dict | RegistrationReceipt:
-    """Publish a coherent pair; an internal caller may already hold the target lock."""
+    """Retire outside the target lock, then publish the revalidated original handoff."""
     from . import local_state
     from .harnesses.base import ProbeRequest, ProbeResult
-    from .processes import stop_workers
+    from .processes import _prepare_worker_stop, read_workers
     from .runtime import Budget
 
     budget = Budget(timeout)
@@ -732,7 +732,10 @@ def register(
         session.owner is not None and process_alive(session.owner.process) is not True
     ):
         raise local_state.unknown("new native process cannot be verified")
-    with nullcontext() if _locked else mutation_lock(target, budget.remaining()):
+    with ExitStack() as locks:
+        locks.enter_context(mutation_lock(target, budget.remaining()))
+        if _prepare_session is not None:
+            session = _prepare_session(session)
         previous = read_registration(target) if target.path.exists() else None
         pending_generation = None
         state = local_state.load(target)
@@ -853,8 +856,12 @@ def register(
             if session.owner is not None
             else None
         )
-        if old_owner is not None and admitted_owner != old_owner:
-            stop_workers(
+        if (
+            old_owner is not None
+            and admitted_owner != old_owner
+            and any(read_workers(target, kind) for kind in ("watchers", "timers"))
+        ):
+            complete_stop = _prepare_worker_stop(
                 target,
                 budget.remaining(),
                 expected_owner=old_owner,
@@ -863,6 +870,38 @@ def register(
                 adapters=adapters,
                 _locked=True,
             )
+            locks.close()
+            complete_stop()
+            locks.enter_context(mutation_lock(target, budget.remaining()))
+            latest = read_registration(target) if target.path.exists() else None
+            if (
+                not same_registration(latest, previous)
+                or registered_owner(target, latest)[0] != old_owner
+                or _proofs(target).get(_digest(latest)) != old_entry
+            ):
+                raise local_state.unknown("original registration changed during worker retirement")
+            closing = local_state.launch_record(target)
+            if (
+                closing is not None
+                and closing.get("finalizing") is True
+                and closing["boot"] == local_boot()
+                and process_alive(local_state.identity(closing["parent"])) is not False
+            ):
+                raise GitHarnessError(
+                    "owner_finalizing",
+                    "managed original owner is still finalizing",
+                    ExitCode.CONFLICT,
+                )
+            # Rebuild from the latest configuration, without adopting a successor.
+            data, previous = _prepare_registration(
+                target,
+                session,
+                adapter,
+                budget.remaining(),
+                adapters=adapters,
+                revoked_replacement=transition,
+            )
+            captured_launch = _capture_launch_intent(target, previous, session)
         if transition or pending_generation is not None:
             observed = adapter.probe(
                 ProbeRequest(session, budget.remaining(), registration_path=target.path)

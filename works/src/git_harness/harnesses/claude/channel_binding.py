@@ -16,7 +16,6 @@ from ...session import (
     RuntimeOwner,
     Target,
     local_boot,
-    mutation_lock,
     native_session,
     read_registration,
     register,
@@ -220,9 +219,11 @@ def starting(sid, cwd, timeout):
         owner=RuntimeOwner("", identity, _runtime(target, cwd, home, sid, identity)),
     )
     native = replace(native, history_context=read_context.encode(native, home))
-    # The hook and MCP publish the same owner concurrently. Read and preserve
-    # endpoint state inside the same mutation boundary as the hook commit.
-    with mutation_lock(target, budget.remaining()):
+
+    # The hook and MCP merge only while register owns the target mutation lock.
+    def preserve_current(selected):
+        native = selected
+
         if target.path.exists():
             data = read_registration(target)
             owner, alive = registered_owner(target, data)
@@ -245,14 +246,16 @@ def starting(sid, cwd, timeout):
                         endpoints=current.endpoints,
                         history_context=current.history_context,
                     )
-        register(
-            target,
-            native,
-            HARNESSES["claude"],
-            budget.remaining(),
-            adapters=HARNESSES,
-            _locked=True,
-        )
+        return native
+
+    register(
+        target,
+        native,
+        HARNESSES["claude"],
+        budget.remaining(),
+        adapters=HARNESSES,
+        _prepare_session=preserve_current,
+    )
     return None
 
 
