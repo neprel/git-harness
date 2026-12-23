@@ -480,3 +480,96 @@ def test_old_captured_session_cannot_refresh_identical_successor(current):
         (target.runtime_directory / "owners.json").read_bytes(),
         target.path.read_bytes(),
     ) == before
+
+
+@pytest.mark.parametrize("changed", [None, "history_context", "runtime_context", "endpoints"])
+def test_new_generation_preserves_prior_binding_for_aba_refusal(current, changed):
+    target, native, adapter, first = current
+    old = session.registered_owner(target, first)[0]
+    candidate = native
+    if changed == "history_context":
+        candidate = replace(native, history_context="different native profile")
+    elif changed == "runtime_context":
+        candidate = replace(native, runtime_context="different native backend")
+    elif changed == "endpoints":
+        candidate = replace(native, endpoints={"socket": "/different/native/view"})
+    result = session.register(target, candidate, adapter, 1, retired_owner=old, return_receipt=True)
+    assert result.owner.agent_id == old.agent_id and result.owner.generation != old.generation
+    retained = session.retained_native_sessions(target, "fake", native.session_id)
+    assert len(retained) == 2
+    assert any(item.owner == result.owner for item in retained)
+    assert any(item.owner == old for item in retained)
+
+
+@pytest.mark.parametrize(
+    "mode",
+    ["ended", "live", "unknown", "other-profile", "other-endpoint", "absent-owner", "foreign-boot"],
+)
+def test_former_source_selection_coalesces_only_identical_positively_ended_owners(
+    workspace, fake_harness, processes, monkeypatch, mode
+):
+    import sys
+    from types import SimpleNamespace
+
+    import psutil
+
+    from git_harness.history import SourceIdentity, _Synchronization
+    from git_harness.processes import ProcessIdentity
+
+    child = processes.spawn([sys.executable, "-I", "-c", "import time;time.sleep(60)"])
+    process = psutil.Process(child.pid)
+    target = session.Target(workspace.work / "former.json", workspace.work)
+    native = session.NativeSession(
+        "fake",
+        "A",
+        workspace.work,
+        owner=session.RuntimeOwner("", ProcessIdentity(child.pid, process.create_time()), "scope"),
+        history_context="same verified profile",
+        endpoints={"socket": "/synthetic/original"},
+    )
+    first = session.register(target, native, fake_harness, 1, return_receipt=True)
+    changed = (
+        replace(native, history_context="different profile")
+        if mode == "other-profile"
+        else replace(native, endpoints={"socket": "/synthetic/other"})
+        if mode == "other-endpoint"
+        else native
+    )
+    session.register(target, changed, fake_harness, 1, retired_owner=first.owner)
+    if mode in {"absent-owner", "foreign-boot"}:
+        saved = local_state.load(target)
+        for binding in saved["bindings"]:
+            if mode == "absent-owner":
+                binding["owner"] = None
+            else:
+                binding["boot"] = "previous-boot"
+        session.atomic_json(target.runtime_directory / "owners.json", saved)
+    before = (target.runtime_directory / "owners.json").read_bytes()
+    context = SimpleNamespace(
+        data=None,
+        current=None,
+        store=SimpleNamespace(target=target),
+        writer=SimpleNamespace(snapshot=SimpleNamespace(sessions={})),
+    )
+    if mode not in {"live", "foreign-boot"}:
+        child.terminate()
+        child.wait(timeout=2)
+    if mode == "unknown":
+        monkeypatch.setattr(session, "process_alive", lambda _: None)
+    if mode in {"ended", "absent-owner", "foreign-boot"}:
+        selected = _Synchronization.native(context, SourceIdentity("fake", "A"))
+        assert selected.owner is None and selected.history_context == native.history_context
+        assert (
+            selected.endpoints == native.endpoints
+            and selected.launch_directory == native.launch_directory
+        )
+        from git_harness.launch import inactive
+
+        fake_harness.probe = lambda _: ProbeResult(True, Activity.BUSY, "retained backend is busy")
+        with pytest.raises(GitHarnessError, match="active"):
+            inactive(selected, {"fake": fake_harness}, 1, registration_path=target.path)
+    else:
+        with pytest.raises(GitHarnessError, match="ambiguous"):
+            _Synchronization.native(context, SourceIdentity("fake", "A"))
+    assert (target.runtime_directory / "owners.json").read_bytes() == before
+    assert len(local_state.bindings(target, local_state.load(target))) == 2

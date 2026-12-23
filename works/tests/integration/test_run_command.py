@@ -207,7 +207,7 @@ def test_local_git_handoff_runs_in_new_home_model_and_appends_one_suffix(
     receiving = workspace.root / "receiving-checkout"
     git("init", "--bare", "--quiet", str(remote))
     git("init", "--quiet")
-    git("add", str(target.path.relative_to(workspace.work)))
+    git("add", "-f", str(target.path.relative_to(workspace.work)))
     # History is ignored by default; deliberately include portable files only.
     git(
         "add",

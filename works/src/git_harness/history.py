@@ -2057,6 +2057,7 @@ class _Synchronization:
         from .session import (
             NativeSession,
             native_session,
+            process_alive,
             registered_owner,
             retained_native_sessions,
         )
@@ -2080,7 +2081,6 @@ class _Synchronization:
                     native.launch_directory,
                     native.history_context,
                     native.runtime_context,
-                    native.owner,
                     tuple(sorted(native.endpoints.items())),
                 )
                 for native in retained
@@ -2091,6 +2091,20 @@ class _Synchronization:
                     "former native history context is ambiguous",
                     ExitCode.UNCERTAIN,
                 )
+            owners = {native.owner for native in retained}
+            if len(owners) > 1:
+                if any(
+                    owner is not None and process_alive(owner.process) is not False
+                    for owner in owners
+                ):
+                    raise GitHarnessError(
+                        "uncertain_native_context",
+                        "former native history context is ambiguous",
+                        ExitCode.UNCERTAIN,
+                    )
+                # Read only the identical source locator after positive process end.
+                # Keep every binding: old generations remain callback refusal evidence.
+                return captured(replace(retained[0], owner=None))
             return captured(retained[0])
         return captured(
             NativeSession(source.harness, source.session_id, self.store.target.launch_directory)
