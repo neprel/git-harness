@@ -2,7 +2,7 @@
 id: TASK-081
 title: Integrated automation/MCP release
 priority: 1
-estimate_status: proposed
+estimate_status: agreed
 points: 5
 worker: developer/1
 reviewer: reviewer/2
@@ -94,3 +94,6 @@ Owner coverage decision (2026-12-23):YESinclude both focuseddefaultMCPswitch/act
 ## Developer affected estimate proposal after087 (2026-12-23)
 Developer/1 proposes **5 points**, preserving initial/prior agreed **5**. Named reviewer: reviewer/1. TASK-087 owns new realistic default-MCP/native-tmux composition implementation, owning negatives and bothOS qualification;081 consumes its accepted result without redoing or double-counting that work.083 still authors docs,086 owns the matrix/name adaptation and manager owns protection migration. Remaining081 work is fresh version/SDK wheel+sdist/resources/entrypoints/offline checks, proportional integrated selection (including existing079 owned-window node), coverage, final source/docs/artifact privacy delta and exact-main three full seven-job greens/build-only/readiness/publication handoff. TASK-071 (5, packaging/release boundary) and TASK-070 (5, combined Native/history integration) remain suitable analogies. No elapsed-effort adjustment, larger pair matrix or new infrastructure is assumed; material discovered defects return to owning scope/disposition.
 Mind(developer estimation): reused the MCP/native binding/oracle lessons and accepted bounded085 privacy limits; capture none (known integration allocation).
+
+Reviewer/1 agrees **5 points** for the affected087 batch; initial/prior agreed5 retained. TASK087 owns all new default-MCP/actualNative-tmux case work and qualification, TASK086 matrix/name adaptation and TASK083 docs authoring remain excluded from081 effort. Fresh version/SDK wheel+sdist/resources/entrypoints/offline checks, integrated existing owned-window/automation/history selection, final privacy delta and manager handoff of exact docs-inclusive three seven-job greens/build-only/readiness remain a coherent integration deliverable comparable to TASK071 (5) and TASK070 (5). Consume accepted087 without duplicating its implementation/Native diagnosis. No elapsed-effort re-estimate, additional gate or closed-work re-estimation follows; product/release acceptance remains separate.
+Mind(reviewer/1 estimation): reused NORM001, task-estimate, accepted MCP/tmux and privacy/release boundaries; capture none (known integration allocation).

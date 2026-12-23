@@ -2,7 +2,7 @@
 id: TASK-087
 title: Realistic MCP-enabled switching and native tmux composition regressions
 priority: 1
-estimate_status: proposed
+estimate_status: agreed
 points: 8
 worker: developer/1
 reviewer: reviewer/1
@@ -26,7 +26,7 @@ Use approved018 functional requirements; approved020 seven-job/four-cell policy 
 - [ ] Execute the focused cases with latest actualclients/mocks on approvedLinux/macOS in existingnativejobs, preserving all existing functional/cycle cases and seven requiredjobs. Proportional owning/real-I/O checks and independent review pass; reports distinguish realNative/default composition from synthetic helper proofs and exclude rawprivatecontent.081 cannotpublish without087closure.
 
 ## Progress
-Queued: owner scope confirmed; initialmanager5 requires developer/R1 task-estimate with affected081 before implementation.080closed;086source-readinessPASS/externalMacavailability pending,083docs preserved. No newtest/Native run yet.
+Queued: owner scope confirmed; developer/R1 agreed8(initialmanager5 preserved), affected081agreed5; manager prerequisite verification/activation remains before implementation.080closed;086source-readinessPASS/externalMacavailability pending,083docs preserved. No newtest/Native run yet.
 Mind(manager): reused independent081coverageaudit, native-oracle/scoped-approval/result-retention and074/075recorded escapes. This is an observable-coverage correction, not a proven new productbug or arbitrary extra gate.
 
 ## Review request
@@ -49,3 +49,6 @@ Keep generated `git-harness-tools` enabled and its startup/exposure defaults int
 Eight reflects two coupled real-I/O boundaries not previously composed: managed native startup/tool exposure under generated defaults, and verified actual native tmux ownership across history conversion on both OSes. TASK-075 (5) only used real Python PTY plus mocked tmux discovery; TASK-079 (8) proved real tmux with fake adapters, while TASK-080 (8) qualified five standalone hosts without this managed switch. Existing helpers reduce breadth, but none removes this composition/normal-default uncertainty. A discovered runtime contract defect or materially different architecture still requires manager disposition; this estimate authorizes neither guessed fixes nor additional Native attempts.
 
 Mind(developer estimation): recalled NORM001, `notes/native-oracle-contract.md`, `notes/native-binding-retention.md` and shared MCP CLI lifetime/startup note; capture none (scope sizing and existing evidence limits, no new runtime finding). No code or Native execution performed.
+
+Reviewer/1 agrees **8 points**, revised from initial manager5 (preserved). The named Claude→Codex path is a bounded single composition: normal generated-MCP tool exposure plus real private-tmux native-owner reassociation across context conversion on both OSes. Claude exercises the disabled-MCP gap; Codex exercises the actual backend/visible-TUI and default-startup boundary. Existing helpers reduce breadth but neither TASK075 (5, PythonPTY/mocked tmux) nor TASK079 (8, realtmux/fake adapters) independently proves this composition; TASK080 (8, standalone host discovery) is a useful integration-uncertainty analogue. Eight reflects these coupled observable boundaries, not waiting time/capacity or permission for unbounded diagnosis. No OpenCode/all-pairs/long-history qualification claim or new framework/job is added. A concrete product defect/material scope change still needs the stated manager disposition. One composed outcome is preferable to artificial fixture/assertion subtasks. Estimation is not deliverable acceptance, code/Native activation or a waiver of existing gates.
+Mind(reviewer/1 estimation): reused NORM001, task-estimate and the bounded081 coverage audit/MCP/tmux evidence limits; capture none (known scope sizing).
