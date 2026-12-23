@@ -1,0 +1,13 @@
+# TASK-087 bounded composition findings
+
+## Non-UTF-8 tmux query boundary — PRODUCT
+Source checkpoint `c946be89689507538b2911019bcfe9e435e3883d` adds the real owned-pane control in `works/tests/unit/test_tmux_switch.py::test_real_pane_replaces_owned_python_and_refuses_stale_identity`. Under a disposable HOME/private tmux3.8 and explicit C locale, independent known-process foreground/TTY verification returned true while the original public transport's `_pane()` returned None: query output escaped separators rather than returning the tabs expected by its parser. Python's format literal itself already contains actual tabs; this is not a literal-string encoding defect.
+
+`TmuxTransport._run()` now requests tmux UTF-8 mode (`-u`), consistent with its existing explicit UTF-8 subprocess decoding. The same real control then PASSed, including wrong pane, wrong process birth, live predecessor refusal, normal zero exit, same-pane respawn and dead-predecessor non-reuse. Parser, PID/birth/ancestry/foreground/TTY/socket/input and separate-Enter guards are unchanged. The original shell/PATH-only fixture failure was corrected in the owning test; it is separate from the reproduced query boundary. No owner Native or owner tmux server was accessed.
+
+Official source corroboration: [tmux3.8 server-client.c](https://github.com/tmux/tmux/blob/3.8/server-client.c#L3060-L3073) sanitizes command output for non-UTF-8 clients. This finding is scoped to the real C-locale control, not proof of the unretained074/075 owner cause or real Native switching success.
+
+## Composition checkpoint — not yet Native-qualified
+One Claude→Codex same-folder managed switch reuses current installed public CLI, existing cycle profile/onboarding/input/history/normal-close logic, strict provider tool/result wrappers and the owned real pane. General tools remain enabled; only named fixture trust/tool approval is added. No test-only required/startup-readiness/tool-search/exposure override. Source helper/runner map selects the new node alongside the unchanged five-switch cycle in the existing cycle suite, with no new job or workflow input.
+
+228 portable owning tests PASS; separate real Python/tmux node1PASS. Runtime/Native result remains unverified until the focused installed-wheel composition executes. Next: fresh coherent wheel and ONE existing approved isolated Linux composition; retain the actual first failure if any, preserve original guards and escalate material scope or repeated unsupported diagnosis. Actual bothOS Native proof and independent review remain required;083 checkpointd392 and086 pending external qualification are preserved.
