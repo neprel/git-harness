@@ -126,7 +126,7 @@ Use explicit command and harness registries. Keep cli.py limited to parser setup
 
 ## Common rules
 
-The package MUST NOT make LLM calls. The receiving harness can use inference to process a message. The CLI MUST work without AGENTS.md or skills. Keep configuration local. Use atomic publication, per-target locking and simple current-session checks under FEATURE-002/FEATURE-003. Do not modify a native session that is active. Do not remove conversation history. Do not bypass harness trust or approval. Keep stdout machine-readable when JSON output is requested; send diagnostics to stderr. Do not print transcript contents or secrets in diagnostics. Fail safely when session identity or delivery is uncertain.
+The package MUST NOT make LLM calls. The receiving harness can use inference to process a message. The CLI MUST work without AGENTS.md or skills. Keep configuration local. Use atomic publication, per-target locking and simple current-session checks under FEATURE-002/FEATURE-003. Do not modify a native session that is active except the narrowly authorized captured-session OpenCode interruption during normal managed exit under FEATURE-003 R5. That exception does not authorize active-history import/rewrites, unrelated-session changes or takeover of retained writers in later operations. Do not remove conversation history. Do not bypass harness trust or approval. Keep stdout machine-readable when JSON output is requested; send diagnostics to stderr. Do not print transcript contents or secrets in diagnostics. Fail safely when session identity or delivery is uncertain.
 
 ## Status
 

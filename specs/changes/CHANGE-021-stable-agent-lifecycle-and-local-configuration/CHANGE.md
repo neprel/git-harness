@@ -28,6 +28,8 @@ Implement the six confirmed outcomes with the minimum existing Core/adapter/conf
 | specs/current/git-harness/FEATURE-004.md | modify |
 | specs/current/git-harness/FEATURE-005.md | modify |
 | specs/current/git-harness/FEATURE-006.md | modify |
+| specs/current/git-harness/FEATURE-009.md | modify |
+| specs/current/git-harness/FEATURE-012.md | modify |
 | specs/current/git-harness/scenarios/FEATURE-002-stable-agent-lifecycle.feature | add |
 
 All replacements are complete files under git-harness/. Preserve existing requirement IDs and all unaffected clauses. Scenario is absent at the recorded base. Current specs remain unchanged until required successful task closures/application; no implementation authority follows from this draft.
