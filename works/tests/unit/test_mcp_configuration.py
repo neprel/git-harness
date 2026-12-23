@@ -215,3 +215,57 @@ def test_invalid_existing_native_environment_is_not_copied(configuration_request
     current["env"]["USER_VALUE"] = 42
     with pytest.raises(GitHarnessError, match="string values"):
         merge_server(current, configuration_request)
+
+
+@pytest.mark.parametrize("reconfigure", [False, True])
+@pytest.mark.parametrize("marker", ["🚀", "\x7f🚀"])
+def test_codex_supplementary_unicode_roundtrips_and_preserves_user_settings(
+    configuration_request, reconfigure, marker
+):
+    from git_harness.harnesses.codex.configuration import tools_edit
+
+    launch = configuration_request.launch_directory / ("agent-" + marker + ' # "quoted"')
+    launch.mkdir()
+    request = replace(
+        configuration_request,
+        launch_directory=launch,
+        config_directory=configuration_request.config_directory if reconfigure else launch,
+        executable=(str(launch / "python-🐍/python3"), *configuration_request.executable[1:]),
+        environment={
+            **configuration_request.environment,
+            "GIT_HARNESS_DIR": "public-📁",
+            "GIT_HARNESS_FILE": "state-🎯.json",
+        },
+    )
+    if reconfigure:
+        initial = tools_edit(configuration_request)
+        initial.apply()
+        text = initial.path.read_text()
+        text = text.replace("command = ", "# retained command comment\ncommand = ")
+        text = text.replace("env = { ", 'env = { "USER_🔑" = "literal-🌱", ')
+        text = text.replace(
+            "# git-harness-tools:end",
+            'default_tools_approval_mode = "prompt"\n# git-harness-tools:end',
+        )
+        text += '\n# unrelated user table\n[mcp_servers.other]\ncommand="user-tool"\n'
+        initial.path.write_text(text)
+    edit = tools_edit(request)
+    assert edit.action == ("update" if reconfigure else "create")
+    parsed = tomllib.loads(edit.after.decode())
+    server = parsed["mcp_servers"][NAME]
+    assert [server["command"], *server["args"]] == list(command(request))
+    assert server["cwd"] == str(launch.resolve())
+    assert server["env"]["GIT_HARNESS_DIR"] == "public-📁"
+    assert server["env"]["GIT_HARNESS_FILE"] == "state-🎯.json"
+    if reconfigure:
+        assert server["env"]["USER_🔑"] == "literal-🌱"
+        assert server["default_tools_approval_mode"] == "prompt"
+        assert parsed["mcp_servers"]["other"]["command"] == "user-tool"
+        assert "# retained command comment" in edit.after.decode()
+        assert "# unrelated user table" in edit.after.decode()
+    else:
+        assert not edit.path.exists()  # Planning/preview does not write.
+    edit.apply()
+    before = (edit.path.read_bytes(), edit.path.stat().st_mtime_ns)
+    assert tools_edit(request).action == "unchanged"
+    assert (edit.path.read_bytes(), edit.path.stat().st_mtime_ns) == before

@@ -75,6 +75,10 @@ def hook_edit(request):
 def tools_edit(request):
     begin, end = "# git-harness-tools:begin", "# git-harness-tools:end"
 
+    def encode(value):
+        # TOML rejects escaped surrogate pairs and literal DEL.
+        return json.dumps(value, ensure_ascii=False).replace("\x7f", r"\u007f")
+
     def merge(text):
         try:
             data = tomllib.loads(text)
@@ -89,15 +93,13 @@ def tools_edit(request):
             raise invalid("Codex git-harness-tools requires its managed local table block")
         encoded_environment = (
             "{ "
-            + ", ".join(
-                json.dumps(key) + " = " + json.dumps(value) for key, value in owned["env"].items()
-            )
+            + ", ".join(encode(key) + " = " + encode(value) for key, value in owned["env"].items())
             + " }"
         )
         fields = {
-            "command": json.dumps(owned["command"]),
-            "args": json.dumps(owned["args"]),
-            "cwd": json.dumps(owned["cwd"]),
+            "command": encode(owned["command"]),
+            "args": encode(owned["args"]),
+            "cwd": encode(owned["cwd"]),
             "env": encoded_environment,
         }
         if current is None:
