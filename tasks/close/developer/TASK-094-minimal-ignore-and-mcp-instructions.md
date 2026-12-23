@@ -56,3 +56,6 @@ Reused adequate312 affected passes plus explicit real-Git force-add1P, Ruff4/req
 Owner approved CHANGE-021 on 2026-12-23; no product changes preceded approval. Research TASK-090 is separate from the implementation estimate. Existing seven-job policy/three-final-source-green/build-only/privacy/review gates remain.
 
 A directory name containing CR/LF cannot be expressed literally in a single .gitignore pattern. Configuration gives a scoped named error before adapter calls/writes rather than substituting a wildcard or extra pattern; general environment/path validation is unchanged. Existing FILE names with line breaks need no new ignore pattern. Explicit configured-name controls and guides bound this refusal.
+
+## Closure
+Manager closed successfully on 2026-12-24 after reviewer/1 independent ACCEPT204b7a0d of exact source7e9eaa0d. All five component criteria pass; no findings/debt. One escaped directory ignore and conservative owned AGENTS-block removal accepted; original callbacks/MCP/trust/user content preserved. Integrated Native/coverage/fresh packages/privacy/final release remains TASK-095, not claimed by component acceptance.
