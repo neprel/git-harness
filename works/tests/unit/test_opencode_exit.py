@@ -505,3 +505,76 @@ def test_loopback_settlement_preserves_both_inboxes_and_other_session_execution(
             if method == "POST"
         ]
         assert posts == [("POST", "/api/session/" + sid + "/interrupt?resume=false", None)]
+
+
+@pytest.mark.parametrize("mode", ["busy", "unknown", "changed", "error"])
+def test_check_reports_fresh_adapter_reason_and_preserves_json_quiet_and_exit(
+    managed, monkeypatch, capsys, mode
+):
+    from git_harness.cli import main
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import Activity, Capabilities, Capability, ProbeResult
+    from git_harness.harnesses.opencode.witness import BACKEND_ACTIVE_REASON
+
+    state = managed
+    state.adapter.capabilities = Capabilities(frozenset(Capability), probe_after_exit=True)
+    unknown = "native root or backend is unknown"
+
+    def probe(request):
+        if mode == "error":
+            raise OSError("PRIVATE_API_PAYLOAD")
+        if mode == "changed":
+            data = session.read_registration(state.target)
+            session.atomic_json(state.target.path, {**data, "agent_id": "new-logical-target"})
+        return (
+            ProbeResult(None, Activity.UNKNOWN, unknown)
+            if mode == "unknown"
+            else ProbeResult(True, Activity.BUSY, BACKEND_ACTIVE_REASON)
+        )
+
+    state.adapter.probe = probe
+    monkeypatch.setitem(HARNESSES, "opencode", state.adapter)
+    expected = BACKEND_ACTIVE_REASON if mode == "busy" else unknown if mode == "unknown" else None
+    status = main(["check", "--target", str(state.target.path), "--json", "--quiet"])
+    report = json.loads(capsys.readouterr().out)
+    assert status == (0 if mode == "busy" else 5)
+    assert report["reason"] == expected
+    if mode != "changed":
+        status = main(["check", "--target", str(state.target.path)])
+        output = capsys.readouterr()
+        assert not output.err and "PRIVATE_API_PAYLOAD" not in output.out
+        assert (expected in output.out) if expected else (BACKEND_ACTIVE_REASON not in output.out)
+        assert main(["check", "--target", str(state.target.path), "--quiet"]) == status
+        assert capsys.readouterr().out == ""
+    assert state.interrupts == 0
+
+
+@pytest.mark.parametrize("reason", ["x" * 321, "PRIVATE\nAPI", "PRIVATE\x1b[31m", None])
+def test_nonpresentable_adapter_reason_is_not_exported_or_used_by_launch(managed, reason):
+    from git_harness.harnesses.base import Activity, Capabilities, Capability, ProbeResult
+
+    state = managed
+    state.adapter.capabilities = Capabilities(frozenset(Capability), probe_after_exit=True)
+    state.adapter.probe = lambda _: ProbeResult(True, Activity.BUSY, reason)
+    assert (
+        session.check_registration(state.target, {"opencode": state.adapter}, 1)["reason"] is None
+    )
+    with pytest.raises(GitHarnessError, match="native session is active") as caught:
+        launch.inactive(state.native, {"opencode": state.adapter}, 1)
+    assert str(caught.value) == "native session is active" and state.interrupts == 0
+
+
+def test_blocked_launch_reports_selected_native_session_recovery_without_interrupt(managed):
+    from git_harness.harnesses.base import Activity, ProbeResult
+    from git_harness.harnesses.opencode.witness import BACKEND_ACTIVE_REASON
+
+    state = managed
+    state.adapter.probe = lambda _: ProbeResult(True, Activity.BUSY, BACKEND_ACTIVE_REASON)
+    with pytest.raises(GitHarnessError) as caught:
+        launch.inactive(
+            state.native, {"opencode": state.adapter}, 1, registration_path=state.target.path
+        )
+    assert caught.value.code == "live_owner" and caught.value.exit_code == 6
+    assert BACKEND_ACTIVE_REASON in str(caught.value)
+    assert "selected session" in str(caught.value) and "native client" in str(caught.value)
+    assert state.interrupts == 0 and state.other_active

@@ -82,6 +82,16 @@ class ProbeResult:
     safe_terminal: bool = False
 
 
+def probe_reason(result: ProbeResult) -> str | None:
+    """Adapters provide static diagnoses, never native values or exception text."""
+    reason = result.reason
+    return (
+        reason
+        if isinstance(reason, str) and 0 < len(reason) <= 320 and reason.isprintable()
+        else None
+    )
+
+
 @dataclass(frozen=True)
 class LaunchRequest:
     launch_directory: Path

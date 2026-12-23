@@ -216,12 +216,13 @@ git-harness check --target agents/developer/1 --json
 ```
 
 `--json` selects machine output; otherwise prints target/agent/harness/session/status
+and a current adapter diagnosis when available
 and worker summaries. Verbose adds saved worker metadata. Read-only: creates no
 registration, lock, history or service, performs no recovery and calls no model.
 
 JSON fields: `target` (absolute registration file), `agent_id`, `harness`,
 `session_id`, `available` (true/false/null), `status` (`idle`, `busy`, `waiting`,
-`offline`, `unknown`), `transports` (name/available observations), `watchers`,
+`offline`, `unknown`), `reason` (bounded adapter diagnosis or null), `transports` (name/available observations), `watchers`,
 `timers` (IDs, optional names, PID, running/stale/unknown and metadata), `history`.
 History `status` is disabled/enabled/import_pending/recovery_required/conflict;
 validated stores include `revision`, `events`, `segments` counts.

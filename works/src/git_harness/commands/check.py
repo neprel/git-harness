@@ -31,6 +31,8 @@ class CheckCommand:
                 f"{report['target']}: {report['agent_id']} {report['harness']} "
                 f"{report['session_id']} {report['status']}"
             )
+            if report.get("reason"):
+                print(report["reason"])
             for kind in ("watchers", "timers"):
                 for worker in report[kind]:
                     print(

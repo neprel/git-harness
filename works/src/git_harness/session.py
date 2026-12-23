@@ -1121,13 +1121,14 @@ def check_registration(
     environment: Environment | None = None,
 ) -> dict:
     """Read only. Neither a saved descriptor nor OS proof establishes reachability."""
-    from .harnesses.base import Activity, ProbeRequest, ProbeResult
+    from .harnesses.base import Activity, ProbeRequest, ProbeResult, probe_reason
     from .history import HistoryStore
     from .processes import read_workers
     from .runtime import Budget, _pair_equal, read_pair
 
     budget = Budget(timeout)
     last = None
+    reason = None
     available, status = None, Activity.UNKNOWN
     descriptor_captured = False
     try:
@@ -1155,22 +1156,23 @@ def check_registration(
                 and (result.available is None or type(result.available) is bool)
             ):
                 available, status = result.available, result.status
+                reason = probe_reason(result)
         budget.remaining()
         after = read_pair(target)
         if after[0] is not None:
             last = after[0]
         if not _pair_equal((data, entry), after):
-            available, status = None, Activity.UNKNOWN
+            available, status, reason = None, Activity.UNKNOWN, None
     except FileNotFoundError:
-        available, status = None, Activity.UNKNOWN
+        available, status, reason = None, Activity.UNKNOWN, None
     except GitHarnessError as error:
         if error.code == "invalid_trigger_config" or (
             error.code == "invalid_registration" and not descriptor_captured
         ):
             raise
-        available, status = None, Activity.UNKNOWN
+        available, status, reason = None, Activity.UNKNOWN, None
     except (OSError, ValueError, TypeError, subprocess.SubprocessError):
-        available, status = None, Activity.UNKNOWN
+        available, status, reason = None, Activity.UNKNOWN, None
     if last is None:
         raise GitHarnessError(
             "uncertain_snapshot", "no complete valid registration snapshot", ExitCode.UNCERTAIN
@@ -1182,6 +1184,7 @@ def check_registration(
     if "tmux" in data:
         transports.append({"name": "tmux", "available": None})
     report = {
+        "reason": reason,
         "target": str(target.path),
         "agent_id": data["agent_id"],
         "harness": data["harness"],

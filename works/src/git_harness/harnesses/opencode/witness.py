@@ -18,6 +18,10 @@ from .adapter import Adapter
 from .api import APIError, Client, Endpoint
 
 MAX_FRAME = 65536
+BACKEND_ACTIVE_REASON = (
+    "Native backend still has session work. Finish or interrupt the selected session "
+    "in the native client, then retry; Git Harness will not cancel it automatically."
+)
 
 
 def reference(native):
@@ -202,19 +206,17 @@ class WitnessAdapter(Adapter):
                 origin.recheck(selected, backend, client)
             view_alive = process_alive(native.owner.process) if native.owner is not None else False
             if view_alive is None:
-                return (
-                    ProbeResult(True, Activity.BUSY, "native backend active") if busy else unknown
-                )
+                return ProbeResult(True, Activity.BUSY, BACKEND_ACTIVE_REASON) if busy else unknown
             if native.owner is not None and view_alive is True:
                 try:
                     row = current(native, budget.remaining(), target=request.registration_path)
                 except (OSError, ValueError, APIError, psutil.Error):
                     if busy:
-                        return ProbeResult(True, Activity.BUSY, "native backend active")
+                        return ProbeResult(True, Activity.BUSY, BACKEND_ACTIVE_REASON)
                     return unknown
                 if row["state"] == "unknown":
                     if busy:
-                        return ProbeResult(True, Activity.BUSY, "native backend active")
+                        return ProbeResult(True, Activity.BUSY, BACKEND_ACTIVE_REASON)
                     return unknown
                 if row["state"] == "root" and row["session_id"] == native.session_id:
                     return ProbeResult(
@@ -227,7 +229,7 @@ class WitnessAdapter(Adapter):
             return ProbeResult(
                 busy,
                 Activity.BUSY if busy else Activity.OFFLINE,
-                "native backend active" if busy else "native backend inactive",
+                BACKEND_ACTIVE_REASON if busy else "native backend inactive",
             )
         except (
             OSError,

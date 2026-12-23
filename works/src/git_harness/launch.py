@@ -19,6 +19,7 @@ from .harnesses.base import (
     ProbeResult,
     Unsupported,
     clean_environment,
+    probe_reason,
 )
 from .history import HistoryPin, HistoryStore, SourceIdentity, SyncRequest, synchronize
 from .processes import ProcessIdentity
@@ -68,10 +69,12 @@ def inactive(
         raise failure("uncertain_owner", "native activity could not be verified") from error
     if isinstance(result, Unsupported) or not isinstance(result, ProbeResult):
         raise failure("uncertain_owner", "native activity is unverified")
+    reason = probe_reason(result)
+    detail = f": {reason}" if reason else ""
     if result.available is True:
-        raise failure("live_owner", "native session is active", ExitCode.CONFLICT)
+        raise failure("live_owner", "native session is active" + detail, ExitCode.CONFLICT)
     if result.available is not False:
-        raise failure("uncertain_owner", "native activity is unknown")
+        raise failure("uncertain_owner", "native activity is unknown" + detail)
 
 
 def guard(
