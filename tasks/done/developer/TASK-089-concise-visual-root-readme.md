@@ -18,13 +18,15 @@ Owner explicitly requests rootREADME revision: cases are useful, but the diagram
 This is presentation of alreadyapproved implemented behavior, not newrequirements/product/spec change. Keep rootoverview accurate; current native trust, history losses and real supported-mode limitations must not be contradicted. ProductREADME/otherguides remain unchanged unless a concrete dependency/conflict is reported first. No workflow/runtime/version/dependency/build/Native/package/tag/PyPI/newrelease/PR/branch change.
 
 ## Acceptance criteria
-- [ ] Opening gives immediate concrete purpose, supported fiveharnesses and a compact GitHub-compatible Mermaid overview near the top; no unsupported capability/safety/completion claims.
-- [ ] RootREADME is noticeably shorter and easier to scan than current version, using bullets/items, clear concise headings and a few readable examples. Preserve useful cases but remove dense duplication; no arbitrary word quota or comprehensive CLI reference.
-- [ ] Installation/start path and release statements match published1.0.7/current CLI. Existing guides carry advanced setup/history/trust/mode details with valid links; concise overview retains essential distinctions without long paragraphs.
-- [ ] Proportionate link/anchor/example/Mermaid consistency checks pass and independent reviewer accepts exact docs revision. No Native/fullmatrix/package release is required for this editorial task.
+- [x] Opening gives immediate concrete purpose, supported fiveharnesses and a compact GitHub-compatible Mermaid overview near the top; no unsupported capability/safety/completion claims.
+- [x] RootREADME is noticeably shorter and easier to scan than current version, using bullets/items, clear concise headings and a few readable examples. Preserve useful cases but remove dense duplication; no arbitrary word quota or comprehensive CLI reference.
+- [x] Installation/start path and release statements match published1.0.7/current CLI. Existing guides carry advanced setup/history/trust/mode details with valid links; concise overview retains essential distinctions without long paragraphs.
+- [x] Proportionate link/anchor/example/Mermaid consistency checks pass and independent reviewer accepts exact docs revision. No Native/fullmatrix/package release is required for this editorial task.
 
 ## Progress
-Ready for independent review. Exact source `e2a6686855cf60c0b06642887298abde195bb338`, parent published main `918abd3dcfc597c07e67368d5523ea3eca34f3e9`; only root [README.md](../../../../README.md) changed. The overview restores a compact Mermaid near the opening, names all five clients, uses published installation and three short examples, links advanced behavior, and removes the obsolete 1.0.6 warning. Lines 95→74 and words 695→325 describe the reduction, not an acceptance quota.
+Independent reviewer/1 ACCEPT exacte2a66868: all four ACs pass, no remaining findings. Await manager closure/Git-only integration; no new release or execution qualification.
+
+Ready for independent review. Exact source `e2a6686855cf60c0b06642887298abde195bb338`, parent published main `918abd3dcfc597c07e67368d5523ea3eca34f3e9`; only root [README.md](../../../README.md) changed. The overview restores a compact Mermaid near the opening, names all five clients, uses published installation and three short examples, links advanced behavior, and removes the obsolete 1.0.6 warning. Lines 95→74 and words 695→325 describe the reduction, not an acceptance quota.
 
 Checks PASS: all 16 local links/anchors; four shell blocks through `bash -n`; five CLI forms through the actual `build_parser().parse_args()` without execution; PyPI 1.0.7 page/release files/Python ≥3.11; source-only diff and whitespace. Existing `mmdc` rendered the Mermaid to SVG using installed Chrome with a disposable private browser profile. Its default bundled browser was absent (ENVIRONMENT); no download/dependency/profile change was needed. Temporary renderer output/profile removed. Trust, admission/completion, saved-definition removal, history losses/Git inclusion and supported-mode limits remain concise or linked. No product, workflow, package, Native, tag or release operations.
 
@@ -37,7 +39,14 @@ Initial/current manager2, resolved by manager within editorial planning authorit
 Initial submission through review/.unassigned, intended reviewer/1. Review exact `918abd3d..e2a66868` root-only diff for first-look readability, diagram meaning and truthful published quickstart. Reuse the adequate linked-guide/CLI and rendered Mermaid checks above; no Native or release replay. All other docs/product files are unchanged. Corrections go directly to original reviewer.
 
 ## Review
-Pending.
+ACCEPT, reviewer/1, exact `e2a6686855cf60c0b06642887298abde195bb338` atop public918abd3d. All four ACs PASS, zero BLOCKER/DEBT/SUGGESTION. Entire rootREADME and one-file source diff independently reviewed; live bytes equal exact revision, root-only scope/diffcheck PASS. Owner-authorized root exception and nonrelease2 manager-resolved estimate preserved; no fabricated reviewer estimation agreement.
+
+Opening now states a concrete purpose and all five clients, then a compact four-part Mermaid distinguishing caller/automation/CLI-MCP/history/session routing. Diagram claims match existing public behavior without promising inference/completion/universal support. Short headings and readable bullets preserve useful cases; normal published installation, same-project target defaults, saved reminder and exit-before-switch examples are accurate for1.0.7. Obsolete unpublished-feature warning removed. Admission/uncertainty, saved stop/removal, explicit Git history inclusion/losses/private accounts and configured support boundaries remain concise or linked. Deep details stay in existing guides; the editorial reduction is clear without using a word quota as a gate.
+
+All16 local targets/anchors independently checked. Reused adequate submitted four shell syntax blocks/five actual parser forms and actualexistingmmdcSVG rendering with disposable installedChrome; no repeated render/browser/profile mutation/Native/test/build/package/release verification justified. Current published1.0.7 availability/source context already independently verified during release; rootdocs change leaves product/workflows/version/tag/distributions untouched. Otherfiles unchanged. No publication/safety safeguard weakened or new product criterion introduced.
+
+Manager owns closure and authorized Git-only integration. Verdict/move committed before handoff with shared index/owner edits preserved; reviewer task work stops.
+Mind: reused NORM-001/QUALITY/task-verify and accepted CLI/history/MCP/scope context; capture none (routine concise visual documentation, no new reusable finding).
 
 ## Decisions
 Owner directsource (2026-12-23): rootREADME cases are good, but it lost Mermaid and has too much text; make short/concrete/visual/readable with bullets/items, understandable at first look. This authorizes the editorial correction without a new spec-change packet, release, questionnaire or generic approval. Manager owns Git-only integration after independentacceptance; preserve owner/framework/LICENSE/index/sourcehistory and current1.0.7tag/distributions. No publication or Native work follows from this assignment.
