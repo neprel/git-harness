@@ -226,6 +226,115 @@ def test_actual_tool_result_and_receiving_context_required_for_each_side(tmp_pat
     assert state.main == [2, 2]
 
 
+def test_default_claude_search_must_expose_actual_config_before_current_result(tmp_path):
+    import json
+
+    from tests.native.mcp_switch import SwitchState
+
+    search = {
+        "name": "ToolSearch",
+        "input_schema": {
+            "type": "object",
+            "required": ["query"],
+            "properties": {"query": {"type": "string"}, "max_results": {"type": "number"}},
+            "additionalProperties": False,
+        },
+    }
+    first = switch_request(0, tmp_path)
+    first["tools"] = [search]
+    state = SwitchState(tmp_path)
+    state.begin(0, "claude")
+    step, namespace = state.reply(first, "messages", 1)
+    assert namespace is None and step.tool_name == "ToolSearch"
+    assert json.loads(step.arguments) == {
+        "query": "select:mcp__git-harness-tools__config",
+        "max_results": 1,
+    }
+    assert state.searched == [True, False] and not any(state.exposed + state.results)
+    with pytest.raises(ValueError):
+        state.reply(first, "messages", 2)  # Search alone never qualifies actual exposure.
+    with pytest.raises(ValueError):
+        state.begin(1, "codex")
+    configured = switch_request(0, tmp_path)
+    configured["messages"].append(
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "tool_result",
+                    "tool_use_id": "call_1",
+                    "content": [
+                        {"type": "tool_reference", "tool_name": "mcp__git-harness-tools__config"}
+                    ],
+                }
+            ],
+        }
+    )
+    step, _ = state.reply(configured, "messages", 2)
+    assert step.tool_name == "mcp__git-harness-tools__config"
+    result = switch_request(0, tmp_path, result=True)
+    result["messages"][-1]["content"][0]["tool_use_id"] = "call_2"
+    state.reply(result, "messages", 3)
+    assert state.results == state.exposed == [True, False] and state.main == [3, 0]
+    state.begin(1, "codex")
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "duplicate_search",
+        "unknown_schema",
+        "missing_result",
+        "foreign_result",
+        "failed_result",
+        "duplicate_result",
+        "empty_result",
+        "missing_config",
+    ],
+)
+def test_default_search_cannot_substitute_for_real_catalog_or_current_result(tmp_path, damage):
+    from tests.native.mcp_switch import SwitchState
+
+    first = switch_request(0, tmp_path)
+    search = {
+        "name": "ToolSearch",
+        "input_schema": {
+            "type": "object",
+            "required": ["query"],
+            "properties": {"query": {"type": "string"}, "max_results": {"type": "number"}},
+        },
+    }
+    first["tools"] = [search]
+    state = SwitchState(tmp_path)
+    state.begin(0, "claude")
+    if damage == "duplicate_search":
+        first["tools"].append(search)
+    elif damage == "unknown_schema":
+        search["input_schema"]["required"].append("unavailable_argument")
+    if damage in {"duplicate_search", "unknown_schema"}:
+        with pytest.raises(ValueError):
+            state.reply(first, "messages", 1)
+        return
+    state.reply(first, "messages", 1)
+    body = switch_request(0, tmp_path)
+    result = {"type": "tool_result", "tool_use_id": "call_1", "content": "native search result"}
+    if damage == "foreign_result":
+        result["tool_use_id"] = "foreign"
+    elif damage == "failed_result":
+        result["is_error"] = True
+    elif damage == "empty_result":
+        result["content"] = []
+    results = [] if damage == "missing_result" else [result]
+    if damage == "duplicate_result":
+        results.append(result)
+    if damage == "missing_config":
+        body["tools"] = [search]
+    body["messages"].append({"role": "user", "content": results})
+    with pytest.raises(ValueError):
+        state.reply(body, "messages", 2)
+    assert not any(state.exposed + state.results)
+
+
 @pytest.mark.parametrize(
     "damage",
     [

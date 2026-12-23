@@ -70,6 +70,22 @@ def current_result(body, protocol, call_id, directory):
     )
 
 
+def current_search_result(body, call_id):
+    results = [
+        block
+        for message in body["messages"]
+        if message.get("role") == "user" and isinstance(message.get("content"), list)
+        for block in message["content"]
+        if block.get("type") == "tool_result" and block.get("tool_use_id") == call_id
+    ]
+    return (
+        len(results) == 1
+        and (results[0].get("is_error") is None or results[0].get("is_error") is False)
+        and type(results[0].get("content")) in {str, list}
+        and bool(results[0]["content"])
+    )
+
+
 class SwitchState:
     def __init__(self, directory):
         self.directory = directory
@@ -78,10 +94,12 @@ class SwitchState:
         self.exposed = [False, False]
         self.results = [False, False]
         self.call_ids = [None, None]
+        self.searched = [False, False]
+        self.search_call = None
         self.title = State()
 
     def begin(self, phase, sid):
-        if phase not in {0, 1} or phase == 1 and self.main[0] != 2:
+        if phase not in {0, 1} or phase == 1 and not self.results[0]:
             raise ValueError("preceding tool roundtrip is incomplete")
         self.phase = phase
         self.title.phase, self.title.sid = INDICES[phase], sid
@@ -115,13 +133,43 @@ class SwitchState:
             wanted += [("assistant", REPLIES[1]), ("user", USERS[0])]
         if controlled_messages(body, protocol) != wanted:
             raise ValueError("lost, duplicated or wrong-role receiving context")
-        count = self.main[phase]
-        if count == 0:
-            name, namespace = config_tool(body, client)
+        if self.call_ids[phase] is None:
+            if self.searched[phase] and not current_search_result(body, self.search_call):
+                raise ValueError("missing successful current native search result")
+            try:
+                name, namespace = config_tool(body, client)
+            except ValueError:
+                # Default Claude exposes MCP lazily. Call only the real offered
+                # search tool once; its result alone never qualifies config.
+                searches = [
+                    tool for tool in body.get("tools", []) if tool.get("name") == "ToolSearch"
+                ]
+                if client != "claude" or self.searched[phase] or len(searches) != 1:
+                    raise
+                schema = searches[0].get("input_schema", {})
+                properties = schema.get("properties", {})
+                if (
+                    schema.get("type") != "object"
+                    or schema.get("required") != ["query"]
+                    or properties.get("query", {}).get("type") != "string"
+                    or properties.get("max_results", {}).get("type") != "number"
+                ):
+                    raise ValueError("unknown native search schema") from None
+                self.searched[phase], self.search_call = True, f"call_{sequence}"
+                self.main[phase] += 1
+                return Step(
+                    kind="tool",
+                    tool_name="ToolSearch",
+                    arguments=json.dumps(
+                        {"query": "select:mcp__git-harness-tools__config", "max_results": 1}
+                    ),
+                ), None
             self.exposed[phase] = True
             self.call_ids[phase] = f"call_{sequence}"
             step = Step(kind="tool", tool_name=name, arguments=json.dumps(ARGUMENTS))
-        elif count == 1 and current_result(body, protocol, self.call_ids[phase], self.directory):
+        elif not self.results[phase] and current_result(
+            body, protocol, self.call_ids[phase], self.directory
+        ):
             namespace, step = None, Step(text=REPLIES[index])
             self.results[phase] = True
         else:
@@ -287,6 +335,7 @@ class Switch(Cycle):
             mock_main=self.server.state.main,
             tool_exposed=self.server.state.exposed,
             actual_results=self.server.state.results,
+            native_search=self.server.state.searched,
             fixture_approval="named tools in disposable project",
             consent_menu_coverage=False,
             generated_startup_defaults=True,
@@ -320,7 +369,7 @@ def capture_failure(case, error):
 def main():
     root, out, manifest = map(Path, sys.argv[1:4])
     out.mkdir(parents=True)
-    server = OfflineProvider((), 4 * 1024**2, 6)
+    server = OfflineProvider((), 4 * 1024**2, 7)  # One actual default-Claude search, at most.
     server.RequestHandlerClass = SwitchHandler
     case = None
     primary = None

@@ -72,7 +72,8 @@ def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path)
                 report["controller"] = state
                 assert result.returncode == 0
                 assert state["result"] == "passed" and not state.get("cleanup_failed")
-                assert state["mock_main"] == [2, 2]
+                assert state["native_search"] in ([False, False], [True, False])
+                assert state["mock_main"] == [2 + int(state["native_search"][0]), 2]
                 assert state["tool_exposed"] == state["actual_results"] == [True, True]
                 assert state["generated_startup_defaults"] and state["real_native_tmux"]
                 assert [row["harness"] for row in state["phases"]] == ["claude", "codex"]
