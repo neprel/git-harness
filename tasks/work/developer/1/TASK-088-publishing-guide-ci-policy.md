@@ -3,7 +3,7 @@ id: TASK-088
 title: Remove stale CI matrix duplication from publishing guide
 priority: 2
 points: 1
-estimate_status: pending
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-020
@@ -27,7 +27,10 @@ Assignment initially settles the existingpending1point estimate in ONE developer
 Mind(manager): reused D1/current publishing/testguide and task estimate/activation rules; capture none (bounded existing docs debt).
 
 ## Estimation
-Initial manager1 provisional, pending. Narrow documentation-only replacement comparable to the smaller prose slice of TASK083(3); settle task-estimate before any implementation activation. No hours conversion or retrospective release point change.
+Initial manager provisional **1 point** preserved. Developer/1 proposes **1 point**, reviewer/1. This is a narrow documentation correction: replace obsolete duplicated count/matrix text with the maintained test-guide policy reference, inspect the current-spec mirror and keep all existing publication safeguards intact. Scope and authoritative seven-job policy are known; verification is affected prose, relative links/anchor and agreement with the implemented workflow/verifier, with no runtime/CI execution or release.
+
+Comparables: closed TASK-083 (3 points) covered thirteen user guides and actual coverage/setup distinctions; this is its much smaller publishing-policy prose slice. Closed TASK-086 (3 points) changed executable matrix/verifier behavior and required hosted qualification/protection migration; those implementation risks are absent here. No elapsed-time or line-count conversion. Implementation waits for committed agreement and manager verification under the existing assignment.
+Mind(developer estimation): reused NORM-001, task-estimate and accepted seven-job/source-scoped verification lessons; capture none (known documentation scope).
 
 ## Review request
 On activation use ordinary initial review routing and proportionate affected documentation checks, not a Native freshness matrix.
