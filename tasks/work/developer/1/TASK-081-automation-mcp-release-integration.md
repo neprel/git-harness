@@ -5,10 +5,10 @@ priority: 1
 estimate_status: agreed
 points: 5
 worker: developer/1
-reviewer: reviewer/2
+reviewer: reviewer/1
 change: CHANGE-018
 specs: ["git-harness/FEATURE-011#R2", "git-harness/FEATURE-011#R3", "git-harness/FEATURE-011#R10", "git-harness/FEATURE-011#R8", "git-harness/FEATURE-011#R9"]
-depends_on: ["TASK-074", "TASK-075", "TASK-076", "TASK-077", "TASK-078", "TASK-079", "TASK-080", "TASK-082", "TASK-083", "TASK-084", "TASK-085", "TASK-086", "TASK-087"]
+depends_on: ["TASK-074", "TASK-075", "TASK-076", "TASK-077", "TASK-078", "TASK-079", "TASK-080", "TASK-082", "TASK-083", "TASK-084", "TASK-085", "TASK-087"]
 ---
 # Objective
 Integrate the approved feature set and independently accepted TASK-083 documentation into fresh distributions, exact-source CI and accepted release readiness.
@@ -19,16 +19,23 @@ Documentation authoring now belongs to owner-requested TASK-083 after implementa
 ## Acceptance criteria
 - [ ] TASK-083 is closed and the release source/packages include its accepted current README/docs; no publication before documentation completion.
 - [ ] Fresh wheel/sdist clean offline installations, resources/licenses/SDK dependencies/entrypoints and full affected requirements/branch coverage pass; no stale artifact claims.
-- [ ] All required implementation tasks successfully closed; bothOS Native integration/common history cycle and new representative MCP/automation behaviors verified with isolated latest clients and mocks, no owner profiles/paid inference.
+- [ ] All implementation dependencies successfully closed; pending TASK-086 must additionally close after actual coherent seven-job CI and exact-seven-check protection migration before081 final acceptance/publication. BothOS Native integration/common history cycle and representative MCP/automation behaviors verified with isolated latest clients/mocks, no owner profiles/paid inference.
 - [ ] Final exact main source has three complete seven-job CI greens and successful build-only Release; independent reviewer accepts publication readiness and scope. Manager executes remote steps without a fresh generic publication request.
 - [ ] After accepted gates, approved current-spec application/archive and authorized publication/cleanup are executed by manager with original evidence/history/unrelated edits preserved.
 
 ## Progress
-Queued; begin only after dependencies close and manager/worker activation under the existing assignment rules.
-Mind(manager): NORM001 and existing native-oracle/binding/lifecycle research notes reused; capture none (approved scope allocation).
+**Activated developer/1 by bounded safe agreement; final integration preparation active.** Initial/prior/current5/agreed estimate preserved (latest developer/R1 scoped exchanges); no documentation/086/087 reimplementation or double-counting. All implementation dependencies074–080/082–085/087 closed. Accepted083docs88cce950 and087c6/public1ad are source inputs; consume them unchanged except necessary version/release truth. No Native or CI replay merely for freshness.
+
+086 source-ready seven-job matrix is implemented, but actual coherent7green/exact-seven protection migration/086closure remain mandatory before081 final acceptance/publication. Remove scheduling dependency only to prepare the complete versioned/docs-inclusive candidate before another qualification run. Current51313079679 exact1ad has6PASS, soleMacportable unacquired twice; selectedroute STOP/no activewatch. BothOS new087 actual17adapter+2cycle results remain scoped evidence, not finalsource3greens.
+
+Routine authorized scope: select next actually available1.0.x, fresh coherent wheel/sdist/locked SDK/resources/licenses/entrypoints/clean offline checks; wire existing079 real owned-tmux/new-window/EOF node into both existing prepared Native jobs with affected completeness controls; integrate proportional saved-trigger/MCP proofs; perform final source/docs/artifact privacyDELTA versus accepted085, explicitly classify owner-home metadata follow-up and safely minimize new examples. No new dependency/framework/job/PR/platform/ownerprofile access, paid inference, destructive privacy/history rewrite or bulk probe collection. Concrete exposure/material uncertainty escalates before remediation.
+
+Manager owns coherent remote integration/CI, exact-seven check migration after first actual7green, three complete SAMEfinal-main seven-job greens, build-only Release, final independent readiness, approved018→019→020 spec application/archive, authorized tag/TrustedPublishing and safe postrelease consolidation. Final docs/package/privacy revisions must be included in tested release identity; no cancelled-job pass, stale artifacts or previous-source CI substitution. Initial submission normalinbox/reviewer1, direct corrections same; component-readiness review can explicitly hold final manager-owned gates as applicable. Commit source/task logical checkpoints beforehandoff and preserve sharedindex/owner overlays.
+
+Mind(manager): reused accepted native/default-MCP/retention and privacy audit bounds; capture none (known release integration and safe dependency resequencing).
 
 ## Review request
-Initial submission to review/.unassigned with exact task-owned revision, affected checks and minimal evidence; manager routes reviewer2. Corrections return directly to original reviewer2. Final integrated gates remain in081, not repeated component-wide inventories.
+Initial submission to review/.unassigned with exact task-owned revision, affected checks and minimal evidence; manager routes reviewer1 under the confirmed reviewer2 unavailability reassignment. Corrections return directly to original assigned reviewer1. Final integrated gates remain in081, not repeated component-wide inventories.
 
 ## Review
 Pending.
@@ -97,3 +104,5 @@ Mind(developer estimation): reused the MCP/native binding/oracle lessons and acc
 
 Reviewer/1 agrees **5 points** for the affected087 batch; initial/prior agreed5 retained. TASK087 owns all new default-MCP/actualNative-tmux case work and qualification, TASK086 matrix/name adaptation and TASK083 docs authoring remain excluded from081 effort. Fresh version/SDK wheel+sdist/resources/entrypoints/offline checks, integrated existing owned-window/automation/history selection, final privacy delta and manager handoff of exact docs-inclusive three seven-job greens/build-only/readiness remain a coherent integration deliverable comparable to TASK071 (5) and TASK070 (5). Consume accepted087 without duplicating its implementation/Native diagnosis. No elapsed-effort re-estimate, additional gate or closed-work re-estimation follows; product/release acceptance remains separate.
 Mind(reviewer/1 estimation): reused NORM001, task-estimate, accepted MCP/tmux and privacy/release boundaries; capture none (known integration allocation).
+
+Manager safe activation (2026-12-23): developer/1 explicitly agrees bounded081preparation under existing agreed5; all other implementation closures verified, accepted083docs/087 consumed read-only. Replace scheduling-only086 dependency with explicit mandatory finalacceptance/publication gate, not completed dependency or technical waiver. R1 is assigned independent reviewer while R2 confirmed unavailable; preserve originalR2 estimation history. No extra owner approval hop/new estimation or product scope. Current live queued record preserved as actual activation state; older task-lane ancestry remains intact, no invented/backdated moves.
