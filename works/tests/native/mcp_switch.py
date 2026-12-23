@@ -11,9 +11,6 @@ from pathlib import Path
 
 import psutil
 
-from git_harness.errors import GitHarnessError
-from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.base import ReadHistoryRequest
 from git_harness.harnesses.claude.storage import native_home
 from git_harness.history import EventKind, SourceIdentity
 from git_harness.processes import ProcessIdentity, read_workers
@@ -298,19 +295,15 @@ class Switch(Cycle):
             worker = ProcessIdentity(workers[0]["pid"], workers[0]["created_at"])
             self.enter(client, actions, seen, USERS[INDICES[phase]])
             self.progress("tool-and-history-wait")
+            wanted = [("user", USERS[1]), ("assistant", REPLIES[1])]
+            if phase:
+                wanted += [("user", USERS[0]), ("assistant", REPLIES[0])]
 
             def completed(frame, client=client, native=native, phase=phase):
-                try:
-                    readback = HARNESSES[client].read_history(ReadHistoryRequest(native, 15))
-                except (OSError, ValueError, GitHarnessError):
-                    return None
-                wanted = [("user", USERS[1]), ("assistant", REPLIES[1])]
-                if phase:
-                    wanted += [("user", USERS[0]), ("assistant", REPLIES[0])]
                 return (
-                    readback
-                    if known_pairs(readback.events) == wanted and self.receiving_idle(native)
-                    else None
+                    self.server.state.results[phase]
+                    and REPLIES[INDICES[phase]] in frame
+                    and self.receiving_idle(native)
                 )
 
             self.wait(client, actions, seen, completed)
@@ -321,7 +314,18 @@ class Switch(Cycle):
             assert process_alive(visible.owner.process) is False
             assert process_alive(worker) is False
             after = self.store.snapshot()
+            # Normal managed exit checkpoints the Native AFTER its child exits.
+            # Live last-prompt selection can lag a completed tool/reply chain.
+            assert known_pairs(after.events) == wanted, "postexit canonical conversation incomplete"
             assert after.events[: len(prior)] == prior
+            addition = after.events[len(prior) :]
+            call_id = self.server.state.call_ids[phase]
+            calls = [event for event in addition if event.kind == EventKind.TOOL_CALL]
+            results = [event for event in addition if event.kind == EventKind.TOOL_RESULT]
+            calls = [event for event in calls if event.content.call_id == call_id]
+            results = [event for event in results if event.content.call_id == call_id]
+            assert len(calls) == len(results) == 1, "postexit current config pair missing"
+            assert calls[0].content.arguments == ARGUMENTS and not results[0].content.is_error
             assert all(
                 event.provenance.harness == client
                 and event.provenance.session_id == native.session_id

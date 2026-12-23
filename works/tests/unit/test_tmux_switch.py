@@ -379,6 +379,129 @@ def test_missing_source_result_blocks_the_managed_switch(tmp_path):
         state.begin(1, "codex")
 
 
+@pytest.mark.parametrize(
+    "damage",
+    [
+        None,
+        "missing_history",
+        "divergent_history",
+        "missing_pair",
+        "exit_error",
+        "missing_tool",
+        "missing_reply",
+        "not_idle",
+    ],
+)
+def test_switch_checks_durable_history_after_normal_managed_exit(tmp_path, monkeypatch, damage):
+    from types import SimpleNamespace
+
+    from git_harness.harnesses import HARNESSES
+    from git_harness.history import EventKind, HistoryConflict, Role
+    from tests.native import mcp_switch
+    from tests.native.cycle_protocol import REPLIES, USERS
+    from tests.native.mcp_tools import ARGUMENTS
+
+    case = object.__new__(mcp_switch.Switch)
+    case.cwd, case.target, case.report = tmp_path, object(), {"phases": []}
+    for directory in (".claude", ".codex"):
+        (tmp_path / directory).mkdir()
+    (tmp_path / ".claude/settings.json").write_text("{}")
+    (tmp_path / ".codex/config.toml").write_text("[mcp_servers.git-harness-tools]\n")
+    native = SimpleNamespace(
+        session_id="owned", owner=SimpleNamespace(process=ProcessIdentity(101, 1))
+    )
+    state = SimpleNamespace(
+        begin=lambda *args: None,
+        results=[True, False],
+        exposed=[True, False],
+        searched=[False, False],
+        main=[2, 0],
+        call_ids=["call_1", None],
+    )
+    timeline = []
+    closed = False
+
+    def history():
+        timeline.append("postexit-history" if closed else "initial-history")
+        events = []
+        if closed:
+            pairs = [(Role.USER, USERS[1]), (Role.ASSISTANT, REPLIES[1])]
+            if damage == "divergent_history":
+                pairs[-1] = (Role.ASSISTANT, "wrong durable reply")
+            for role, text in pairs[: 1 if damage == "missing_history" else 2]:
+                events.append(
+                    SimpleNamespace(
+                        kind=EventKind.MESSAGE,
+                        role=role,
+                        content=SimpleNamespace(text=text),
+                        provenance=SimpleNamespace(harness="claude", session_id="owned"),
+                    )
+                )
+            for kind in (EventKind.TOOL_CALL, EventKind.TOOL_RESULT):
+                if damage == "missing_pair" and kind == EventKind.TOOL_RESULT:
+                    continue
+                events.append(
+                    SimpleNamespace(
+                        kind=kind,
+                        content=SimpleNamespace(
+                            call_id="call_1", arguments=ARGUMENTS, is_error=False
+                        ),
+                        provenance=SimpleNamespace(harness="claude", session_id="owned"),
+                    )
+                )
+        return SimpleNamespace(events=tuple(events))
+
+    def preexit_read(_request):
+        raise HistoryConflict("active tool branch is not durably checkpointed yet")
+
+    def close(*args):
+        nonlocal closed
+        timeline.append("normal-exit")
+        if damage == "exit_error":
+            raise RuntimeError("normal managed exit failed")
+        closed = True
+
+    def wait(_client, _actions, _seen, predicate):
+        value = predicate("" if damage == "missing_reply" else REPLIES[1])
+        assert value, "actual tool/reply/idle did not permit normal exit"
+        return value
+
+    monkeypatch.setattr(mcp_switch, "ORDER", ("claude",))
+    monkeypatch.setattr(mcp_switch, "visible_owner", lambda *args: native)
+    monkeypatch.setattr(mcp_switch, "process_alive", lambda *args: False)
+    monkeypatch.setattr(
+        mcp_switch,
+        "read_workers",
+        lambda *args: [{"status": "running", "pid": 102, "created_at": 1}],
+    )
+    monkeypatch.setitem(HARNESSES, "claude", SimpleNamespace(read_history=preexit_read))
+    case.server = SimpleNamespace(state=state, assert_clean=lambda: None)
+    case.manifest = {"clients": {"claude": {"executable": "owned-native"}}}
+    case.pane = SimpleNamespace(start=lambda *args: None)
+    case.store = SimpleNamespace(snapshot=history)
+    case.current = lambda *args: native
+    case.receiving_idle = lambda *args: damage != "not_idle"
+    if damage == "missing_tool":
+        state.results[0] = False
+    case.cli = case.progress = case.enter = lambda *args, **kwargs: None
+    case.close_normally, case.wait = close, wait
+    if damage == "exit_error":
+        with pytest.raises(RuntimeError, match="normal managed exit failed"):
+            case.run()
+        assert timeline == ["initial-history", "normal-exit"]
+    elif damage in {"missing_tool", "missing_reply", "not_idle"}:
+        with pytest.raises(AssertionError, match="did not permit normal exit"):
+            case.run()
+        assert timeline == ["initial-history"] and not closed
+    elif damage in {"missing_history", "divergent_history", "missing_pair"}:
+        with pytest.raises(AssertionError):
+            case.run()
+        assert closed
+    else:
+        case.run()
+        assert timeline == ["initial-history", "normal-exit", "postexit-history"]
+
+
 def test_existing_closed_startup_reason_is_captured_before_cleanup(tmp_path):
     import json
     from types import SimpleNamespace
