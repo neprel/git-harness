@@ -24,8 +24,8 @@ Use the approved packet at e7c64ae3554f2a2016c5cb6b8f27f34d7ac4f558, recorded ow
 - [ ] Real Git check-ignore, idempotence/dry-run/custom-name/direct-layout and instruction-preservation controls pass; no Native matrix needed for these configuration edits.
 
 ## Progress
-Created after owner approval; queued for one TASK-091–095 developer/reviewer estimate batch. Implementation is blocked until all scoped estimates settle, manager verifies and dependency/assignment prerequisites pass.
-Mind: recalled NORM-001, native binding/result retention lessons and TASK-090 causal/privacy boundaries; no new duplicate capture.
+ACTIVE: owner-approved CHANGE-021, settled full estimate batch (TASK-094 agreed3), successfully closed TASK-090 verified. Developer/1 assigned minimal generated-ignore/AGENTS cleanup and affected guides while TASK-093 is independently reviewed. Use only the escaped configured-directory rule, remove only recognized owned legacy instruction text, preserve user bytes/unknown blocks/native callbacks/MCP. Existing OpenCode review source remains frozen; handle direct concrete corrections when needed without editing reviewer-owned records. No owner-file mutation or new branch/PR/Native matrix. Product tests/docs and real Git synthetic controls are authorized; integrated release gates remain TASK-095.
+Mind: TASK-090 config intent, NORM-001 and TASK-082 Git preservation controls apply; no duplicate capture.
 
 ## Estimation
 Developer/1 proposes **3 points**, initial manager **3** preserved. Replace only the owned ignore block, remove only recognized generated instructions and preserve user bytes/custom layout/dry-run behavior; explain the existing Antigravity settings overlay without changing it. Real Git pattern checks and exact-block/idempotence/malformed-content negatives bound the work; no Native matrix. Comparables: completed TASK-082 (3, generated ignores/custom paths/real Git preservation) and TASK-088 (1, two prose replacements). This adds conservative legacy-block recognition to the former configuration seam and remains materially more than a wording-only correction.
