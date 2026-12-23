@@ -432,6 +432,7 @@ def capture_failure(case, error):
     case.report.update(
         result="failed", error_type=type(error).__name__, traceback=traceback.format_exc()
     )
+    case.report.pop("retained_target_diagnostics_unattributed", None)
     phases = case.report.get("phases", [])
     if phases and phases[-1]["harness"] == "claude":
         owned_startup_failed(case.target, case.report)
@@ -448,6 +449,15 @@ def capture_failure(case, error):
                 with suppress(psutil.NoSuchProcess):
                     snapshot.track(process.pid, process.create_time())
             snapshot.capture_metadata(time.monotonic() + 0.5, startup=True)
+    elif phases and phases[-1]["harness"] == "codex":
+        from tests.support.codex_progress import exported_close_details
+
+        with suppress(Exception):
+            case.report["retained_target_diagnostics_unattributed"] = {
+                "target_a": exported_close_details(
+                    case.target.runtime_directory / "diagnostics.log"
+                )
+            }
 
 
 def main():
