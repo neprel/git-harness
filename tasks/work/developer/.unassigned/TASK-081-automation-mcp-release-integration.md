@@ -2,7 +2,7 @@
 id: TASK-081
 title: Integrated automation/MCP release
 priority: 1
-estimate_status: pending
+estimate_status: proposed
 points: 5
 worker: developer/1
 reviewer: reviewer/2
@@ -62,3 +62,7 @@ Owner pre-release privacy requirement (2026-12-22): TASK085 must close before pu
 TASK085 post-closure classification follow-up (reviewer/2,2026-12-22): nonblocking DEBT is dispositioned into this existing081 final privacy-delta obligation, not a new audit/release gate or085reopening. Explicitly classify owner-home toolchain/cache/executable paths and the small set of profile-directory references outside the repo (safe sources: TASK053PROPOSAL/owner-profile-import-metadata/closedrecord and TASK052browser-live-observability-limitation). R2 reports1128publicfiles with home-prefix references; profile metadata has hashes/counts/booleans only, not transcript content, and username matches the public author handle. These are identifying environment/provenance metadata, not established credentials/transcript leaks; assess disclosure/minimization honestly in final source/docs/artifacts without copying raw values. Use generic placeholders for new user-facing examples where appropriate, preserve necessary provenance and generated absolute-invocation contract. No blanket historical redaction/historyrewrite or productbehavior change is authorized.081 agreed5/scope remains unchanged; source findingID TASK085 supplement is retained here as the concrete action/disposition. Mind(manager): reused accepted privacy boundaries and supplemental classification evidence; no new general knowledge beyond existing scoped audit lesson.
 
 Owner newCIpolicy scope (2026-12-23): requestedCHANGE020 reducesmatrix/requiredchecks9→7 withMac3.12only/Linux3versions.086addedrequireddependency; finalrequiredcount references become7 ONLYafter020approval/implementation/qualification, all otherreleasegates unchanged. Reopenonly081affectedestimate with086batch, preserveinitial/prioragreed5; no reestimate083/closedwork. No silent waiver undercurrent9-job policy while020draft.
+
+## Estimation proposal after owner matrix change (2026-12-23)
+Developer/1 proposes **5 points** for affected final integration; initial/prior agreed **5** preserved. Named estimation reviewer: reviewer/1. TASK-086 owns all matrix/verifier adaptation and manager owns exact-name protection migration; TASK-083 owns documentation authoring, with no double counting here. Consume their accepted outputs, rebuild/version clean wheel+sdist, retain SDK/resources/entrypoints and >=85% coverage, wire existing bothOS owned-tmux and proportional saved automation/MCP/history proofs, perform final privacy delta, and hand off exact-source three full CI greens/build-only/readiness to manager. Approved CHANGE-020 would change required count to seven, not remove any retained-job or release safeguard. TASK-071 (5, same packaging/release boundary) and TASK-070 (5, integrated Native/history checks) remain appropriate analogies. Fewer Mac allocations do not remove packaging/privacy/integration uncertainty; no elapsed-effort re-estimate.
+Mind(developer estimation): reused NORM001, accepted MCP lifetime and bounded privacy-audit limits; capture none (known scope allocation).

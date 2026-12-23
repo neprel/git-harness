@@ -23,11 +23,16 @@ Extract existing081 documentation scope, not a new feature. Update root/product 
 - [ ] Proportional documentation/link/help/example checks and independent reviewer acceptance pass on exact source.083 closes before081 final release qualification; final CI/package checks include the documentation revision.
 
 ## Progress
-Active under owner's2026-12-23 "yes" sequencing exception.080/082 closed, agreed3-point estimate settled, reviewer/1 assigned whileR2unavailable. Accepted080source2a770f2e/publicd3b21cc7 has actualCI51272043179eightpasses includingbothOS17adapter/all5MCP+cycle; soleMac3.12twiceunacquiredENV. Begin only the approved README/user-guide refresh now; no productimplementation/Native replay or extra scope. Final081same-source3greens/build/privacydelta/review/publication gates unchanged.
-Mind(manager): reused approved docs scope/currentimplementedCLI and owner sequence clarification; no new reusable technicalfinding.
+Documentation safe checkpoint: `d3920c6e5db4a4d6a7e02ae2607be70b2bc87f6d`, 13 documentation paths atop accepted080 `2a770f2e`; no product/workflow edits. Root/product README and affected guides cover recipient paths/inactivity, saved lifecycle/restoration, five-client local MCP/trust/new-window boundaries, startup limits, history ignores/explicit Git inclusion, and current verification/manual checks. Features are explicitly newer than published 1.0.6.
+
+Checks PASS: 99 local/published-target links and anchors, 36 shell blocks (`bash -n`), 59 CLI examples against current parser, 4 JSON blocks, 5 MCP examples against advertised schemas, all ten tool schemas; current MCP/watcher/timer help and `uv tool install` help inspected. No Native/client operations. Docs still describe the currently approved nine-job matrix; pending CHANGE-020 is not presented as implemented. Final081 must rebuild documentation-inclusive artifacts and complete all source/CI/privacy/release gates.
+
+Dependencies080/082 closed. Owner's2026-12-23 documentation-start exception applies to corrected implementationCI51272043179 public `d3b21cc7` (works=accepted2a), actual8P/bothOS Native17+MCP5+cycle, soleMac3.12 twice unacquired ENV. No full-nine success or release waiver claimed. On manager's new matrix request, developer agrees to pause safely and temporarily switch to086 ONLY after approved scope, settled estimate and canonical activation; preserve this committed docs revision for final matrix reconciliation. No switch/086 implementation yet.
+
+Mind(developer): reused NORM001 and MCP CLI/native fixture boundaries; capture none (documentation reconciliation, no new general technical finding).
 
 ## Review request
-Initial submission review/.unassigned, intended reviewer2. Exact documentation revision, implemented source/CI reference, affected docs checks; corrections directly original reviewer. No repeated full Native tests for doc-only edits;081 final gates remain mandatory.
+Initial submission review/.unassigned, intended reviewer1. Exact documentation revision, implemented source/CI reference, affected docs checks; corrections directly original reviewer. No repeated full Native tests for doc-only edits;081 final gates remain mandatory.
 
 ## Review
 Pending.

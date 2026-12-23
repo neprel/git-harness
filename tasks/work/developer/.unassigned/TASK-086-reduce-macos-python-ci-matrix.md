@@ -2,7 +2,7 @@
 id: TASK-086
 title: Consolidate CI to Linux three-version and macOS Python 3.12 matrix
 priority: 1
-estimate_status: pending
+estimate_status: proposed
 points: 3
 worker: developer/1
 reviewer: reviewer/1
@@ -37,3 +37,7 @@ Pending developer/reviewer batch086+affected081. Initialmanager3; prior0815 pres
 
 ## Decisions
 Owner explicit2026-12-23 matrixchoice: Mac3.12only, allthreeLinuxversions. Draft020coordinates overlap with018Feature011; no implementationuntilapproval+estimation. No newPR/push/Native/profilemutation byworker; managercontrolsremote/protection. No closing/skipping otherreleaseobligations.083edits mustbe preserved on any agreedsafe switch.
+
+## Estimation proposal after owner matrix change (2026-12-23)
+Developer/1 proposes **3 points**; manager initial **3** preserved. Named estimation reviewer: reviewer/1. Narrow established CI-matrix and exact required-name adaptation: retain all Linux versions, one macOS portable cell, both Native jobs, offline packages/85% branch/negative release gates, and verify collection/completeness without runtime changes. Main uncertainty is coupling between workflow names and release-verifier negative controls; manager owns external availability/protection migration, not a new worker framework. Comparable TASK-073 (8) introduced watchdog/offline/ARM architecture plus consolidation, substantially broader; TASK-082 (3) matches bounded configuration generation plus preservation/negative checks. Assumes approved CHANGE-020; estimation does not authorize draft implementation.
+Mind(developer estimation): reused NORM001 and existing CI/protection/availability boundaries; capture none (known mechanism sizing).
