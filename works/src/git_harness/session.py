@@ -1202,6 +1202,6 @@ def check_registration(
 
         report["saved_triggers"] = summaries(target, data, report)
     if time.monotonic() > budget.deadline:
-        report.update(available=None, status=str(Activity.UNKNOWN))
+        report.update(available=None, status=str(Activity.UNKNOWN), reason=None)
         report["transports"][0]["available"] = None
     return report

@@ -578,3 +578,30 @@ def test_blocked_launch_reports_selected_native_session_recovery_without_interru
     assert BACKEND_ACTIVE_REASON in str(caught.value)
     assert "selected session" in str(caught.value) and "native client" in str(caught.value)
     assert state.interrupts == 0 and state.other_active
+
+
+def test_expired_whole_observation_clears_earlier_backend_reason(managed, monkeypatch):
+    import time
+
+    from git_harness import processes
+    from git_harness.harnesses.base import Activity, Capabilities, Capability, ProbeResult
+    from git_harness.harnesses.opencode.witness import BACKEND_ACTIVE_REASON
+
+    state = managed
+    state.adapter.capabilities = Capabilities(frozenset(Capability), probe_after_exit=True)
+    state.adapter.probe = lambda _: ProbeResult(True, Activity.BUSY, BACKEND_ACTIVE_REASON)
+    elapsed = [0]
+    monotonic = time.monotonic
+    monkeypatch.setattr(
+        session, "time", SimpleNamespace(monotonic=lambda: monotonic() + elapsed[0])
+    )
+
+    def workers(*args):
+        elapsed[0] = 10
+        return []
+
+    monkeypatch.setattr(processes, "read_workers", workers)
+    report = session.check_registration(state.target, {"opencode": state.adapter}, 1)
+    assert report["available"] is None and report["status"] == "unknown"
+    assert report["transports"][0]["available"] is None
+    assert report["reason"] is None
