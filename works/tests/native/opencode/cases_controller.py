@@ -350,6 +350,7 @@ except Exception as error:
     report["error"] = repr(error)
     report["traceback"] = traceback.format_exc()
 finally:
+    Path(base["TASK013_RELEASE"]).touch()  # Release owned mocks on failure, too.
     progress("cleanup")
     if pid and status is None:
         try:

@@ -19,6 +19,8 @@ from contextlib import suppress
 from dataclasses import asdict, replace
 from pathlib import Path
 
+import psutil
+
 from git_harness.defaults import DEFAULTS, Environment
 from git_harness.delivery import DeliveryStatus, deliver
 from git_harness.errors import GitHarnessError
@@ -53,6 +55,16 @@ cleaning_up = False
 
 def budget(maximum):
     return maximum
+
+
+def runtime_environment(identity):
+    process = psutil.Process(identity.pid)
+    assert process.create_time() == identity.created_at
+    environment = (
+        native._darwin_environment(identity.pid) if sys.platform == "darwin" else process.environ()
+    )
+    assert process.create_time() == identity.created_at
+    return environment
 
 
 def ended_timer(identity):
@@ -522,9 +534,7 @@ try:
     assert checked["available"] is True and checked["session_id"] == initial.session_id
     a.record["native_pid"] = initial.owner.process.pid
     report["initial"] = asdict(initial)
-    import psutil
-
-    actual_environment = psutil.Process(initial.owner.process.pid).environ()
+    actual_environment = runtime_environment(initial.owner.process)
     agent = Path(env["PI_CODING_AGENT_DIR"])
     assert actual_environment["PI_MANAGED_INSTALL_ROOT"] == str(agent / "install")
     assert actual_environment["PATH"].startswith(
@@ -654,7 +664,7 @@ try:
     assert checked["available"] is True and checked["session_id"] == sid_b
     b.record["native_pid"] = receiving.owner.process.pid
     report["receiving"] = asdict(receiving)
-    actual_environment = psutil.Process(receiving.owner.process.pid).environ()
+    actual_environment = runtime_environment(receiving.owner.process)
     assert actual_environment["PI_MANAGED_INSTALL_ROOT"] == str(agent / "install")
     assert receiving.owner.agent_id == initial.owner.agent_id
     assert receiving.owner.generation and receiving.owner.generation != initial.owner.generation

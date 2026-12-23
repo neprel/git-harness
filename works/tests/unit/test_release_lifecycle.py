@@ -120,3 +120,39 @@ def test_locator_only_retired_in_memory_backend_cannot_reconnect(monkeypatch):
     )
     with pytest.raises(APIError, match="instance is unverified"):
         read_context.bound_client(native)
+
+
+@pytest.mark.parametrize("platform", ["darwin", "linux"])
+@pytest.mark.parametrize("birth", ["same", "changed-before", "changed-after"])
+def test_pi_native_environment_observation_uses_correct_os_and_exact_birth(platform, birth):
+    import ast
+    from types import SimpleNamespace
+
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    function = next(
+        node
+        for node in ast.parse(path.read_text()).body
+        if isinstance(node, ast.FunctionDef) and node.name == "runtime_environment"
+    )
+    calls = []
+    times = iter([2 if birth == "changed-before" else 1, 2 if birth == "changed-after" else 1])
+
+    def read(kind):
+        calls.append(kind)
+        return {"PI_MANAGED_INSTALL_ROOT": "/synthetic/managed"}
+
+    process = SimpleNamespace(create_time=lambda: next(times), environ=lambda: read("linux"))
+    namespace = {
+        "psutil": SimpleNamespace(Process=lambda pid: process),
+        "native": SimpleNamespace(_darwin_environment=lambda pid: read("darwin")),
+        "sys": SimpleNamespace(platform=platform),
+    }
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), "exec"), namespace)
+    if birth == "same":
+        assert namespace["runtime_environment"](ProcessIdentity(100, 1)) == {
+            "PI_MANAGED_INSTALL_ROOT": "/synthetic/managed"
+        }
+    else:
+        with pytest.raises(AssertionError):
+            namespace["runtime_environment"](ProcessIdentity(100, 1))
+    assert calls == ([] if birth == "changed-before" else [platform])
