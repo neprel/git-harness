@@ -24,8 +24,8 @@ Use the approved packet at e7c64ae3554f2a2016c5cb6b8f27f34d7ac4f558, recorded ow
 - [ ] Affected Core/adapter/worker/configuration controls pass, including realistic concurrency/crash/legacy negatives; update concise affected guides. Integrated Native/release gates belong to TASK-095.
 
 ## Progress
-Created after owner approval; queued for one TASK-091–095 developer/reviewer estimate batch. Implementation is blocked until all scoped estimates settle, manager verifies and dependency/assignment prerequisites pass.
-Mind: recalled NORM-001, native binding/result retention lessons and TASK-090 causal/privacy boundaries; no new duplicate capture.
+ACTIVE: manager verified all five TASK-091–095 estimates agreed at 0c365145 (8/5/8/3/5; total29), approved CHANGE-021 and successfully closed TASK-090. Developer/1 assigned TASK-091 as the first implementation component, with reviewer/1. Routine scoped implementation/owning controls and isolated verification are authorized; no per-step grants. TASK-092/093/094/095 remain queued, with dependencies preserved. Preserve owner files/history, shared index and existing source ancestry; no new PR/branch, owner-profile test or early publication.
+Mind: NORM-001/native binding-retention and TASK-090 private-generation feasibility apply; record material findings and reuse adequate scoped evidence.
 
 ## Estimation
 Developer/1 proposes **8 points**, initial manager **8** preserved. Approved CHANGE-021 requires one private generation through Core publication/recovery, native receipts, worker fingerprints/cleanup and legacy admission while public identity stays stable. Main uncertainty is same-process A–B–A and byte-identical descriptor commit/recovery, not generating an ID. Owning crash/concurrency/legacy controls span these existing boundaries without adding a registry; TASK-095 owns integrated qualification. Comparables: completed TASK-077 (8, identity-safe persistent definitions/worker association) and TASK-087 (8, coupled native owner/history/tmux boundaries). Both are broader compositions than a single adapter patch; this is similarly coupled but bounded by the approved mechanism.
