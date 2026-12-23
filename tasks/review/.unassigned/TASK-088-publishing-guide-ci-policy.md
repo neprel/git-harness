@@ -21,10 +21,12 @@ Retained engineering debt from reviewer/1 TASK-081 D1: works/PUBLISHING.md:23 st
 - [ ] Links and affected prose checks pass; independent review confirms no publication safeguard is weakened.
 
 ## Progress
-Owner explicitly activates this retained documentation correction on2026-12-23 and confirms no new package release is needed. Existing1.0.7 publication/081closure dependency verified; current requiredchecks/workflow/testguide alreadyuse7jobs/Linux3versions+Mac3.12. Both publishingguides inspected; concrete stale count/matrix is inworks/PUBLISHING.md, current-specguide has no matchingstale assertion. Preserve all publication safeguards and liveversion1.0.7/tag/artifacts.
+Documentation correction complete at `918abd3dcfc597c07e67368d5523ea3eca34f3e9`, one file atop published `a5e3190d`. Both stale count/matrix fragments in [works/PUBLISHING.md](../../../works/PUBLISHING.md) now reference the maintained [CI policy](../../../works/docs/testing.md#hosted-execution-selection); future matrix changes need no repeated publishing-guide list. All other guide bytes/publication safeguards are unchanged.
 
-Assignment initially settles the existingpending1point estimate in ONE developer/reviewer exchange, then routine authorized docimplementation/review proceeds aftermanager verifiesrecord. No new questionnaire/ownerapproval/task/CIselector/Native matrix or releasequalification. Affected prose/link/source consistency checks only; ordinary source integration may trigger existing CI automatically but is not a new release. Sharedindex/owner edits preserved.
-Mind(manager): reused D1/current publishing/testguide and task estimate/activation rules; capture none (bounded existing docs debt).
+Checks PASS: exact two authorized prose replacements, Git diff/whitespace, all3 local link targets/anchors, no obsolete thirteen/nine-job or shared old matrix assertion. Read-only workflow/verifier consistency confirms Linux3.11/3.12/3.13 +macOS ARM3.12/four cells/seven required jobs. [Current-spec publishing mirror](../../../specs/current/git-harness/PUBLISHING.md) inspected, no matching stale assertion, unchanged. No runtime/workflow/version/dependency/package/tag/PyPI/Native changes or new release/PR/branch/CI request. Released1.0.7 artifacts remain untouched.
+
+Estimate1 agreed in4dcf71b7 and verified bymanager before implementation; initial1 preserved. Shared index and unrelated owner/history edits preserved. Initial submission to normal review inbox, reviewer/1 intended; stop task work pending concrete review findings.
+Mind(developer): recalled NORM-001, task-estimate/task-solve and maintained-policy/source-scope lessons; capture none (routine documentation correction, no new reusable finding).
 
 ## Estimation
 Initial manager provisional **1 point** preserved. Developer/1 proposes **1 point**, reviewer/1. This is a narrow documentation correction: replace obsolete duplicated count/matrix text with the maintained test-guide policy reference, inspect the current-spec mirror and keep all existing publication safeguards intact. Scope and authoritative seven-job policy are known; verification is affected prose, relative links/anchor and agreement with the implemented workflow/verifier, with no runtime/CI execution or release.
@@ -36,10 +38,10 @@ Reviewer/1 agrees **1 point**; initial manager/developer1 preserved. The owner-a
 Mind(reviewer estimation): reused NORM-001, task-estimate and the original D1/seven-check review context; capture none (known bounded documentation scope).
 
 ## Review request
-On activation use ordinary initial review routing and proportionate affected documentation checks, not a Native freshness matrix.
+Independent review of exact `918abd3d` versus publisheda5: only works/PUBLISHING.md changes. Confirm the two policy references resolve to accurate seven-job/four-cell guidance and that latest exact-SHA/current-attempt/all-success, no-old-green fallback, three stable runs, build-only separation, tag identity, owner authorization, Trusted Publishing and exact tested-artifact safeguards remain unchanged. Reuse the scoped prose/link/policy checks; no Native, package build or new release qualification. Corrections return directly to original reviewer/1.
 
 ## Review
-Pending documentation review after estimate settlement.
+Pending independent documentation review; estimate prerequisite settled.
 
 ## Decisions
 Source: TASK081 reviewer/1 publication-readiness ACCEPT/D1 at3467a14f. Reason: unchanged publishing procedure duplicates superseded counts/matrix while actual verifier/protection and current testguide are accurate. Benefit: avoid misleading future publishers without unnecessary repeated CI work. Activation condition: after1.0.7 publication, at the next approved documentation maintenance opportunity; manager revalidates scope/current policy and settles estimate before assignment. No new release gate or promise of immediate implementation.
