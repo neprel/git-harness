@@ -156,3 +156,46 @@ def test_pi_native_environment_observation_uses_correct_os_and_exact_birth(platf
         with pytest.raises(AssertionError):
             namespace["runtime_environment"](ProcessIdentity(100, 1))
     assert calls == ([] if birth == "changed-before" else [platform])
+
+
+def test_pi_first_managed_argv_selects_directory_before_registration_parent_exists(
+    workspace, monkeypatch, capsys
+):
+    import ast
+    import sys
+
+    from git_harness.cli import main
+    from git_harness.defaults import DEFAULTS
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import LaunchPlan
+    from git_harness.session import Target
+    from tests.support.fake_harness import FakeHarness
+
+    target = Target(workspace.work / "selected/agent.json", workspace.work)
+    assert not target.path.parent.exists()
+    monkeypatch.setenv("GIT_HARNESS_DIR", "selected")
+    adapter = FakeHarness()
+    adapter.name = "pi"
+    adapter.launch = lambda request: LaunchPlan(
+        ("fake-executable",), request.launch_directory, request.environment
+    )
+    monkeypatch.setitem(HARNESSES, "pi", adapter)
+    source = Path(__file__).parents[1] / "native/pi/controller.py"
+    call = next(
+        node
+        for node in ast.walk(ast.parse(source.read_text()))
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "View"
+        and isinstance(node.args[0], ast.Constant)
+        and node.args[0].value == "A"
+    )
+    arguments = eval(
+        compile(ast.Expression(call.args[1]), str(source), "eval"),
+        {"sys": sys, "target": target, "DEFAULTS": DEFAULTS},
+    )
+    result = main([*arguments[4:], "--print"])
+    output = capsys.readouterr()
+    assert result == 0, "fresh managed invocation must plan before DIR exists"
+    assert "fake-executable" in output.out and not output.err
+    assert not target.path.parent.exists(), "read-only planning must not create registration state"

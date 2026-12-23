@@ -523,7 +523,7 @@ try:
             "--harness",
             "pi",
             "--target",
-            str(target.path),
+            str(target.launch_directory),
             "--timeout",
             DEFAULTS.timeout,
         ],
