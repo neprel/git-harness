@@ -124,6 +124,10 @@ def load(target):
             native(target, binding)
         launch = value.get("launch")
         if launch is not None:
+            if ("finalizing" in launch and type(launch["finalizing"]) is not bool) or (
+                launch.get("finalizing") is True and launch.get("receipt") is None
+            ):
+                raise ValueError
             identity(launch["parent"])
             if not isinstance(launch["boot"], str):
                 raise ValueError
@@ -424,6 +428,13 @@ def begin_helper(target, helper, harness, sid, timeout):
         launch = launch_record(target)
         if (
             launch is not None
+            and launch.get("finalizing") is True
+            and launch["boot"] == local_boot()
+            and process_alive(identity(launch["parent"])) is not False
+        ):
+            raise unknown("original managed owner is still finalizing")
+        if (
+            launch is not None
             and launch["boot"] == local_boot()
             and (launch.get("helper") == asdict(helper) or launch.get("child") == asdict(helper))
         ):
@@ -472,7 +483,11 @@ def helper_child(target, helper, child, timeout):
 
     with mutation_lock(target, timeout):
         launch = launch_record(target)
-        if launch is None or launch.get("helper") != asdict(helper):
+        if (
+            launch is None
+            or launch.get("helper") != asdict(helper)
+            or launch.get("finalizing") is True
+        ):
             raise unknown("owning helper association changed before child capture")
         write_launch(target, {**launch, "native_child": asdict(child)})
 
@@ -482,5 +497,9 @@ def finish_helper(target, helper, timeout):
 
     with mutation_lock(target, timeout):
         launch = launch_record(target)
-        if launch is not None and launch.get("helper") == asdict(helper):
+        if (
+            launch is not None
+            and launch.get("helper") == asdict(helper)
+            and launch.get("finalizing") is not True
+        ):
             write_launch(target, None)

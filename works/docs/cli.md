@@ -102,7 +102,11 @@ After actual launch, run returns the native child's exit status (signal exit
 maps to 128 + signal), so that status is not necessarily a CLI error above.
 `available: null` means unknown, not offline. A saved session ID, PID, transcript
 or pane alone does not prove availability. Check is an observation, not a promise
-that the next send will succeed.
+that the next send will succeed. For OpenCode, `check` can report verified
+backend activity after the foreground TUI has ended. This does not prove a
+current TUI or permit delivery; unknown backend state stays unknown. Normal
+managed quit settles only the original SID before checkpointing; see
+[OpenCode history boundaries](history.md).
 
 ## config
 

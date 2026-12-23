@@ -736,6 +736,16 @@ def register(
         previous = read_registration(target) if target.path.exists() else None
         pending_generation = None
         state = local_state.load(target)
+        closing = local_state.launch_record(target)
+        if (
+            closing is not None
+            and closing.get("finalizing") is True
+            and closing["boot"] == local_boot()
+            and process_alive(local_state.identity(closing["parent"])) is not False
+        ):
+            raise GitHarnessError(
+                "owner_finalizing", "managed original owner is still finalizing", ExitCode.CONFLICT
+            )
         if state is not None and state.get("version") == 2 and state.get("current") is not None:
             candidate = state["current"]
             if not same_registration(candidate["descriptor"], previous):
@@ -1129,9 +1139,13 @@ def check_registration(
         owner, alive = owner_from_entry(data, entry)
         native = native_session(target, data, owner)
         adapter = adapters.get(native.harness)
-        if owner is not None and alive is False:
+        if (
+            owner is not None
+            and alive is False
+            and not (adapter is not None and adapter.capabilities.probe_after_exit)
+        ):
             available, status = False, Activity.OFFLINE
-        elif owner is not None and alive is True and adapter is not None:
+        elif owner is not None and alive is not None and adapter is not None:
             result = adapter.probe(
                 ProbeRequest(native, budget.remaining(), registration_path=target.path)
             )

@@ -48,6 +48,7 @@ class Adapter:
         else frozenset(),
         ("2.0.23",) if supported_platform() else (),
         identity_environment=(REGISTRATION,),
+        probe_after_exit=True,
     )
 
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:

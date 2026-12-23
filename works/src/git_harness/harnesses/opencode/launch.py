@@ -69,4 +69,6 @@ def plan(request):
                     raise ValueError("native storage needs a verified actual history read")
                 cold.metadata(selected, request.session_id, captured_cwd, immutable=True)
             environment = {**routed, REGISTRATION: str(path)}
-    return LaunchPlan(argv, request.launch_directory, environment)
+    from .exit import prepare
+
+    return LaunchPlan(argv, request.launch_directory, environment, prepare_exit=prepare)

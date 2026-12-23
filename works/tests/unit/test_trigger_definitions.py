@@ -681,6 +681,7 @@ def test_managed_restore_confirmation_requires_fresh_published_original_receipt(
         "session_id": native.session_id,
         "launch_directory": str(native.launch_directory),
         "owner": asdict(native.owner),
+        "endpoints": dict(native.endpoints),
     }
     captured = {**intent, "receipt": receipt}
     before = None
@@ -765,6 +766,7 @@ def test_managed_confirmation_waits_for_publication_and_survives_terminal_interr
             "session_id": native.session_id,
             "launch_directory": str(native.launch_directory),
             "owner": asdict(native.owner),
+            "endpoints": dict(native.endpoints),
         },
     }
     calls = []
@@ -791,7 +793,7 @@ def test_managed_confirmation_waits_for_publication_and_survives_terminal_interr
         )
         == native
     )
-    assert calls == ["read", "read"] and waits == ([] if interrupt else [0.05])
+    assert calls == ["read", "read", "read"] and waits == ([] if interrupt else [0.05])
 
 
 def test_check_exposes_saved_status_separately_without_writing_or_changing_availability(

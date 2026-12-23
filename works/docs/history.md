@@ -303,6 +303,16 @@ have bounded installed-wheel evidence. Cross-harness verification combines twent
 synthetic Core/codec directions, per-adapter native proofs and one all-five native
 Core cycle; it does not claim twenty native pair executions.
 
+On normal managed OpenCode quit, Core settles the original session before its
+history checkpoint. It verifies the captured owner generation, backend birth and
+profile, and sends at most one SID-wide interrupt with `resume=false` if the
+session is active. It waits for inactivity and checks again around export and
+publication. An unknown state, changed association or observed restart fails the
+checkpoint; Core does not retry the interrupt or stop the shared server or other
+sessions. Original workers are still cleaned up. This stops current execution,
+not a durable pause or deletion of pending native work. Later activity can require
+manual recovery before another `run` or retained-history write.
+
 OpenCode imports prefer an already-running verified managed service in the
 requested profile. They create a fresh session through its official API, verify
 the actual native prefix and retain a noncredential origin/prefix/projection

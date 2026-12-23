@@ -1,6 +1,6 @@
 """Typed harness contract. No argparse, native formats or CLI exit codes."""
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -27,6 +27,8 @@ class Capabilities:
     tested_versions: tuple[str, ...] = ()
     # Verified session/runtime variables owned by this adapter, never auth/config.
     identity_environment: tuple[str, ...] = ()
+    # Adapter can observe a verified backend after the foreground owner ends.
+    probe_after_exit: bool = False
 
 
 @dataclass(frozen=True)
@@ -97,6 +99,8 @@ class LaunchPlan:
     fresh_session: bool = False
     # An owning foreground helper checkpoints after its captured native child exits.
     finalizes_history: bool = False
+    # One captured-session exit step; returns a read-only checkpoint guard.
+    prepare_exit: Callable[[ProbeRequest], Callable[[], None]] | None = None
 
 
 @dataclass(frozen=True)

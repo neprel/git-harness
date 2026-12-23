@@ -114,7 +114,10 @@ class Client:
         self.endpoint = endpoint
         self.expected_pid = expected_pid
 
-    def _request(self, path, deadline, body=None):
+    def _request(self, path, deadline, body=None, *, method=None):
+        if method not in {None, "POST"}:
+            raise APIError("OpenCode request method is unsupported")
+        mutation = body is not None or method == "POST"
         value = urlsplit(self.endpoint.url)
         connection = http.client.HTTPConnection(
             value.hostname, value.port, timeout=_remaining(deadline)
@@ -146,10 +149,10 @@ class Client:
             timer.daemon = True
             timer.start()
             started = True
-            connection.request("GET" if raw is None else "POST", path, body=raw, headers=headers)
+            connection.request("POST" if mutation else "GET", path, body=raw, headers=headers)
             response = connection.getresponse()
             # Only these read-only paths can attest the exact requested ID.
-            absence_route = body is None and (
+            absence_route = not mutation and (
                 path.startswith("/api/session/ses_")
                 or path.startswith("/api/experimental/session/ses_")
                 and path.endswith("/export")
@@ -187,7 +190,7 @@ class Client:
                 raise APIError("OpenCode API refused the request", status=404)
             return result
         except APIError as error:
-            error.ambiguous = error.ambiguous or (body is not None and started)
+            error.ambiguous = error.ambiguous or (mutation and started)
             raise
         except (
             OSError,
@@ -199,7 +202,7 @@ class Client:
         ) as error:
             raise APIError(
                 "OpenCode API transport or JSON response is unverified",
-                ambiguous=body is not None and started,
+                ambiguous=mutation and started,
             ) from error
         finally:
             if timer is not None:
@@ -248,6 +251,32 @@ class Client:
                 raise APIError("OpenCode active-session state is unsupported")
         self._info(deadline)
         return session_id in active
+
+    def interrupt(self, session_id, cwd: Path, timeout: float) -> bool:
+        """One SID-wide execution stop, never a retry, queue deletion or pause.
+
+        Protocol: OpenCode v2.6.7 packages/protocol/src/groups/session.ts:842–855.
+        No payload; resume=false is a query parameter. Acceptance is not idle.
+        """
+        deadline = _deadline(timeout)
+        self._info(deadline)
+        self._session(session_id, cwd, deadline)
+        submitted = False
+        try:
+            submitted = True
+            value = self._request(
+                "/api/session/" + session_id + "/interrupt?resume=false",
+                deadline,
+                method="POST",
+            )
+            if not isinstance(value, dict) or type(value.get("interrupted")) is not bool:
+                raise APIError("OpenCode interrupt acknowledgement is unverified")
+            _warn_fields(value, {"interrupted"}, operation="interrupt")
+            self._info(deadline)
+            return value["interrupted"]
+        except APIError as error:
+            error.ambiguous = error.ambiguous or submitted
+            raise
 
     def export(self, session_id, cwd: Path, timeout: float, *, cursor=None, imported_cursor=None):
         deadline = _deadline(timeout)
