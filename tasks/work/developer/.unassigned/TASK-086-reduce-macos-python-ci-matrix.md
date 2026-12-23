@@ -1,0 +1,39 @@
+---
+id: TASK-086
+title: Consolidate CI to Linux three-version and macOS Python 3.12 matrix
+priority: 1
+estimate_status: pending
+points: 3
+worker: developer/1
+reviewer: reviewer/1
+change: CHANGE-020
+specs: ["git-harness/FEATURE-011#R6", "git-harness/FEATURE-011#R8", "git-harness/FEATURE-011#R10"]
+depends_on: ["TASK-080"]
+---
+# Objective
+Reduce required CI from9 to7jobs andMacrunnerallocations from4 to2 while preserving the owner-selected coverage and release safeguards.
+
+## Scope
+Use approved020 only after its verification/approval. PortableLinux3.11/3.12/3.13 +portableMacARM3.12, lintonce, existingLinuxnative andMacnative separatelyon3.12. Update exact releaseCI requirednames andowningvalidation tests; keep platform/package/coverage/native/oracle/isolation/watchdog behavior unchanged. No paid/selfhostedfallback/runtimeversionban/newprovisioner/retryframework.083owns userdocs; managerowns external same-sourcequalification and exact7-name protectionmigration beforefinalpublication.
+
+## Acceptance criteria
+- [ ] Workflow collects exactly4portablecells and7requiredjobs; noMac3.11/3.13 allocations, all3Linuxversions remain. Existing85%branchgate andDarwin-only tests remain inMac3.12; packagechecks eachOS3.12/offlinecache preserved.
+- [ ] verify_release REQUIRED_CI_JOBS matches exact7 workflow names; missing/failed/cancelled/skipped/wrongSHA/wrongworkflow/latestfailedrun remain rejected. No oldgreen fallback ortemporary protectiondisable.
+- [ ] Both nativejobs/allfiveMCP/historycycle, actions/versions/watchdogs/isolation/cleanup remain; no productruntime ordependency change. Affected CI/release/matrix/negativechecks andworkflowlint/requirements pass, independentreview accepts exactsource.
+- [ ] Coherent seven-job qualification and exact7-check branchprotection migration are completed bymanager beforefinalrelease; actualENV failures remain explicit, no waivedretainedjob.081consumes this result andfinaldocs-inclusive gates remain.
+
+## Progress
+Queued pending020independentreview/ownerapproval, task-estimate andmanageractivation after083safecheckpoint. Noimplementationauthority fromdraft; ownermatrixchoice recorded. No source/job/protection change yet.
+Mind(manager): reused approvedCIarchitecture and verifiedcapacity/stdlib compatibility context; no newgeneral lesson.
+
+## Review request
+Initialsubmission normalreviewinbox/reviewer1, correctionsdirectsame reviewer. Exactsource/affected checks; manager externalqualification/protection results remain explicit, no duplicateNative matrix/proofartifacts.
+
+## Review
+Pending.
+
+## Estimation
+Pending developer/reviewer batch086+affected081. Initialmanager3; prior0815 preserved. Scope is narrow establishedworkflow/gate adaptation, not a newCIenvironment; judge actualverification/protection risk with analogies.
+
+## Decisions
+Owner explicit2026-12-23 matrixchoice: Mac3.12only, allthreeLinuxversions. Draft020coordinates overlap with018Feature011; no implementationuntilapproval+estimation. No newPR/push/Native/profilemutation byworker; managercontrolsremote/protection. No closing/skipping otherreleaseobligations.083edits mustbe preserved on any agreedsafe switch.

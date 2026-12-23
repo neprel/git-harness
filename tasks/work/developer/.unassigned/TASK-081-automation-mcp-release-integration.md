@@ -2,13 +2,13 @@
 id: TASK-081
 title: Integrated automation/MCP release
 priority: 1
-estimate_status: agreed
+estimate_status: pending
 points: 5
 worker: developer/1
 reviewer: reviewer/2
 change: CHANGE-018
 specs: ["git-harness/FEATURE-011#R2", "git-harness/FEATURE-011#R3", "git-harness/FEATURE-011#R10", "git-harness/FEATURE-011#R8", "git-harness/FEATURE-011#R9"]
-depends_on: ["TASK-074", "TASK-075", "TASK-076", "TASK-077", "TASK-078", "TASK-079", "TASK-080", "TASK-082", "TASK-083", "TASK-084", "TASK-085"]
+depends_on: ["TASK-074", "TASK-075", "TASK-076", "TASK-077", "TASK-078", "TASK-079", "TASK-080", "TASK-082", "TASK-083", "TASK-084", "TASK-085", "TASK-086"]
 ---
 # Objective
 Integrate the approved feature set and independently accepted TASK-083 documentation into fresh distributions, exact-source CI and accepted release readiness.
@@ -60,3 +60,5 @@ Owner pre-release cleanup requirement (2026-12-22): dedicatedTASK084 must close 
 Owner pre-release privacy requirement (2026-12-22): TASK085 must close before publication, checking history-testing data across public source/history and relevant public artifacts without exposing candidate values. Confirmed unresolved leaks block release; no automatic public history rewrite.085 execution/estimate is separate;081 agreed5 consumes its accepted result.
 
 TASK085 post-closure classification follow-up (reviewer/2,2026-12-22): nonblocking DEBT is dispositioned into this existing081 final privacy-delta obligation, not a new audit/release gate or085reopening. Explicitly classify owner-home toolchain/cache/executable paths and the small set of profile-directory references outside the repo (safe sources: TASK053PROPOSAL/owner-profile-import-metadata/closedrecord and TASK052browser-live-observability-limitation). R2 reports1128publicfiles with home-prefix references; profile metadata has hashes/counts/booleans only, not transcript content, and username matches the public author handle. These are identifying environment/provenance metadata, not established credentials/transcript leaks; assess disclosure/minimization honestly in final source/docs/artifacts without copying raw values. Use generic placeholders for new user-facing examples where appropriate, preserve necessary provenance and generated absolute-invocation contract. No blanket historical redaction/historyrewrite or productbehavior change is authorized.081 agreed5/scope remains unchanged; source findingID TASK085 supplement is retained here as the concrete action/disposition. Mind(manager): reused accepted privacy boundaries and supplemental classification evidence; no new general knowledge beyond existing scoped audit lesson.
+
+Owner newCIpolicy scope (2026-12-23): requestedCHANGE020 reducesmatrix/requiredchecks9→7 withMac3.12only/Linux3versions.086addedrequireddependency; finalrequiredcount references become7 ONLYafter020approval/implementation/qualification, all otherreleasegates unchanged. Reopenonly081affectedestimate with086batch, preserveinitial/prioragreed5; no reestimate083/closedwork. No silent waiver undercurrent9-job policy while020draft.
