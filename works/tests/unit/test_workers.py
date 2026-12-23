@@ -624,7 +624,7 @@ def test_empty_command_during_stop_never_signals_live_unknown_or_refuses_confirm
         "read_workers",
         lambda target, kind: (
             [{"id": record.identifier, **record.public(), "status": "running"}]
-            if kind == "timers"
+            if kind == "timers" and service._record_path(target, record).exists()
             else []
         ),
     )
@@ -863,3 +863,261 @@ def test_new_worker_startup_preserves_closed_live_predecessor(worker_spec, close
         assert path.exists() and process.is_running()
         assert len(service.read_workers(worker_spec.target, "timers")) == 2
     assert path.exists() and child.poll() is None
+
+
+@pytest.mark.parametrize("change", ["record", "owner", "definition", "unrelated"])
+def test_stop_revalidates_captured_scope_after_unlocked_wait(
+    worker_spec, closed_worker, monkeypatch, fake_harness, change
+):
+    from git_harness.session import mutation_lock, native_session
+    from tests.unit.test_trigger_definitions import timer
+
+    child, process, record, path = closed_worker
+    target = worker_spec.target
+    data = read_registration(target)
+    atomic_json(target.path, {**data, "triggers": {"timers": {"closing": timer()}}})
+    value = service._load(path)
+    value["runtime"]["definition"] = {"name": "closing", "configuration": timer()}
+    atomic_json(path, value)
+    original_wait = psutil.Process.wait
+    successors = []
+
+    def wait(selected, timeout=None):
+        if selected.pid != child.pid:
+            return original_wait(selected, timeout=timeout)
+        child.stdin.write(b"x")
+        child.stdin.flush()
+        result = original_wait(selected, timeout=timeout)
+        if change == "owner":
+            current = native_session(target, read_registration(target))
+            receipt = register(
+                target,
+                current,
+                fake_harness,
+                1,
+                retired_owner=worker_spec.owner,
+                return_receipt=True,
+            )
+            replacement = replace(worker_spec, owner=receipt.owner)
+            with service.worker(replacement, lambda: None) as (new_record, duplicate):
+                assert not duplicate
+                successors.append((receipt.owner, new_record))
+        else:
+            with mutation_lock(target, 0):
+                if change == "record":
+                    current = service._load(path)
+                    current["runtime"]["owner"]["generation"] = "f" * 32
+                    atomic_json(path, current)
+                else:
+                    current = read_registration(target)
+                    definitions = current["triggers"]["timers"]
+                    definitions["closing" if change == "definition" else "unrelated"] = timer(
+                        every=61
+                    )
+                    atomic_json(target.path, current)
+        return result
+
+    with monkeypatch.context() as patch:
+        patch.setattr(psutil.Process, "wait", wait)
+        if change == "unrelated":
+            assert service.stop_workers(target, 1, expected_owner=worker_spec.owner) == [
+                record.identifier
+            ]
+        else:
+            with pytest.raises(GitHarnessError, match="could not be verified or stopped"):
+                service.stop_workers(target, 1, expected_owner=worker_spec.owner)
+    assert not process.is_running() and child.wait(timeout=2) == 0
+    if successors:
+        owner, new_record = successors[0]
+        assert registered_owner(target, read_registration(target))[0] == owner != worker_spec.owner
+        assert service._record_path(target, new_record).exists()
+        assert service._worker_state(target, new_record)["owner"] == asdict(owner)
+    elif change == "unrelated":
+        assert not path.exists()
+        assert read_registration(target)["triggers"]["timers"]["unrelated"] == timer(every=61)
+    else:
+        assert path.exists()
+        if change == "definition":
+            assert read_registration(target)["triggers"]["timers"]["closing"] == timer(every=61)
+
+
+def test_split_stop_keeps_original_deadline_across_capture_and_wait(
+    worker_spec, closed_worker, monkeypatch, fake_clock
+):
+    child, _, record, path = closed_worker
+    original_wait = psutil.Process.wait
+    monkeypatch.setattr(service, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+    complete = service._prepare_worker_stop(worker_spec.target, 1, expected_owner=worker_spec.owner)
+    fake_clock.advance(0.6)
+
+    def wait(selected, timeout=None):
+        assert selected.pid == child.pid and timeout == pytest.approx(0.4)
+        child.stdin.write(b"x")
+        child.stdin.flush()
+        result = original_wait(selected, timeout=timeout)
+        fake_clock.advance(0.5)
+        return result
+
+    with monkeypatch.context() as patch:
+        patch.setattr(psutil.Process, "wait", wait)
+        with pytest.raises(GitHarnessError, match="could not be verified or stopped"):
+            complete()
+    assert path.exists() and service._worker_state(worker_spec.target, record)["state"] == "closed"
+    assert child.wait(timeout=2) == 0
+
+
+@pytest.mark.parametrize("operation", ["stop", "register", "remove"])
+def test_new_same_owner_worker_cannot_be_adopted_during_unlocked_completion(
+    worker_spec, closed_worker, monkeypatch, fake_harness, operation
+):
+    import os
+
+    from git_harness import triggers
+    from tests.unit.test_trigger_definitions import timer
+
+    child, _, previous, path = closed_worker
+    target = worker_spec.target
+    definition = None
+    if operation == "remove":
+        triggers.save(target, "timers", "closing", timer(), worker_spec.owner, 1)
+        definition = {"name": "closing", "configuration": timer()}
+        stored = service._load(path)
+        stored["runtime"]["definition"] = definition
+        atomic_json(path, stored)
+    created = []
+
+    def start_new():
+        spec = replace(
+            worker_spec,
+            configuration=timer() if definition else worker_spec.configuration,
+            definition=definition,
+        )
+        context = service.worker(spec, lambda: None)
+        record, duplicate = context.__enter__()
+        assert not duplicate and record.identifier != previous.identifier
+        created.append((context, record))
+
+    original_wait = psutil.Process.wait
+    original_prepare = service._prepare_worker_stop
+
+    def wait(selected, timeout=None):
+        child.stdin.write(b"x")
+        child.stdin.flush()
+        result = original_wait(selected, timeout=timeout)
+        if operation == "stop":
+            start_new()
+        return result
+
+    def prepare(*args, **kwargs):
+        complete = original_prepare(*args, **kwargs)
+
+        def finish():
+            result = complete()
+            start_new()  # Publication between inner completion and outer reacquisition.
+            return result
+
+        return finish
+
+    def signal(selected):
+        assert selected.pid != os.getpid(), "new worker must not be adopted or signalled"
+        pytest.fail("the original closed worker needs no extra signal")
+
+    try:
+        with monkeypatch.context() as patch:
+            patch.setattr(psutil.Process, "wait", wait)
+            patch.setattr(psutil.Process, "terminate", signal)
+            if operation != "stop":
+                patch.setattr(service, "_prepare_worker_stop", prepare)
+            with pytest.raises(GitHarnessError):
+                if operation == "stop":
+                    service.stop_workers(target, 1, expected_owner=worker_spec.owner)
+                elif operation == "register":
+                    register(
+                        target,
+                        NativeSession(
+                            "fake", "B", target.launch_directory, owner=worker_spec.owner
+                        ),
+                        fake_harness,
+                        1,
+                    )
+                else:
+                    triggers.remove(target, "timers", "closing", 1)
+        assert len(created) == 1
+        record = created[0][1]
+        assert service.worker_status(target, record) == "running"
+        assert service._worker_state(target, record)["owner"] == asdict(worker_spec.owner)
+        data = read_registration(target)
+        assert data["fake"]["session_id"] == "A"
+        if operation == "remove":
+            assert data["triggers"]["timers"]["closing"] == timer()
+        assert registered_owner(target, data)[0] == worker_spec.owner
+    finally:
+        for context, _ in created:
+            context.__exit__(None, None, None)
+    assert child.wait(timeout=2) == 0
+
+
+@pytest.mark.parametrize("change", ["configuration", "successor", "incoming-exit"])
+def test_registration_rebuilds_latest_state_but_never_adopts_a_changed_handoff(
+    worker_spec, closed_worker, monkeypatch, fake_harness, change
+):
+    from git_harness.session import mutation_lock
+    from tests.unit.test_trigger_definitions import timer
+
+    child, _, _, _ = closed_worker
+    target = worker_spec.target
+    original_wait = psutil.Process.wait
+    successors = []
+
+    def wait(selected, timeout=None):
+        child.stdin.write(b"x")
+        child.stdin.flush()
+        result = original_wait(selected, timeout=timeout)
+        if change == "successor":
+            successors.append(
+                register(
+                    target,
+                    NativeSession("fake", "C", target.launch_directory, owner=worker_spec.owner),
+                    fake_harness,
+                    1,
+                    return_receipt=True,
+                )
+            )
+        elif change == "incoming-exit":
+            process = psutil.Process(worker_spec.owner.process.pid)
+            assert process.create_time() == worker_spec.owner.process.created_at
+            process.terminate()
+            original_wait(process, timeout=2)
+        else:
+            with mutation_lock(target, 0):
+                data = read_registration(target)
+                atomic_json(target.path, {**data, "triggers": {"timers": {"unrelated": timer()}}})
+        return result
+
+    with monkeypatch.context() as patch:
+        patch.setattr(psutil.Process, "wait", wait)
+        if change == "configuration":
+            result = register(
+                target,
+                NativeSession("fake", "B", target.launch_directory, owner=worker_spec.owner),
+                fake_harness,
+                1,
+                return_receipt=True,
+            )
+            assert result.owner.generation != worker_spec.owner.generation
+            assert result.descriptor["triggers"]["timers"]["unrelated"] == timer()
+        else:
+            with pytest.raises(GitHarnessError):
+                register(
+                    target,
+                    NativeSession("fake", "B", target.launch_directory, owner=worker_spec.owner),
+                    fake_harness,
+                    1,
+                )
+    data = read_registration(target)
+    assert data["fake"]["session_id"] == (
+        "B" if change == "configuration" else "C" if change == "successor" else "A"
+    )
+    if successors:
+        assert registered_owner(target, data)[0] == successors[0].owner != worker_spec.owner
+    assert child.wait(timeout=2) == 0

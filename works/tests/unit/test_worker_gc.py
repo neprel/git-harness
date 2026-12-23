@@ -399,25 +399,56 @@ def test_framework_python_argv_is_a_candidate_only_for_our_worker_entrypoint(ope
     assert gc.worker_arguments(args) == expected
 
 
+@pytest.mark.parametrize("change", [None, "generation", "public", "definition"])
 def test_gc_waits_for_closed_orphan_without_signalling_or_removing_live_tail(
-    live_workers, monkeypatch
+    live_workers, monkeypatch, change
 ):
     target, native, child, record = live_workers("closed", closed=True)
     changed(target)
+    if change == "definition":
+        from tests.unit.test_trigger_definitions import timer
+
+        data = read_registration(target)
+        atomic_json(target.path, {**data, "triggers": {"timers": {"closing": timer()}}})
+        data = workers._load(workers._record_path(target, record))
+        data["runtime"]["definition"] = {"name": "closing", "configuration": timer()}
+        atomic_json(workers._record_path(target, record), data)
     original_wait = psutil.Process.wait
     waited = []
 
     def wait(process, timeout=None):
-        if process.pid == child.pid:
+        if process.pid == child.pid and not waited:
             assert workers._record_path(target, record).exists() and child.poll() is None
             waited.append(timeout)
             (target.launch_directory / "release-tail").write_text("release")
-        return original_wait(process, timeout=timeout)
+        result = original_wait(process, timeout=timeout)
+        if process.pid == child.pid and change:
+            from git_harness.session import mutation_lock
+
+            with mutation_lock(target, 0):
+                if change == "definition":
+                    data = read_registration(target)
+                    data["triggers"]["timers"]["closing"] = timer(every=61)
+                    atomic_json(target.path, data)
+                else:
+                    path = workers._record_path(target, record)
+                    data = workers._load(path)
+                    if change == "generation":
+                        data["runtime"]["owner"]["generation"] = "f" * 32
+                    else:
+                        data["pid"] += 1
+                    atomic_json(path, data)
+        return result
 
     with monkeypatch.context() as patch:
         patch.setattr(psutil.Process, "wait", wait)
         patch.setattr(psutil.Process, "terminate", lambda *a: pytest.fail("closed orphan signal"))
         result = gc.collect(2, target)
-    assert result.cleaned == [record.identifier] and not result.skipped and not result.failed
+    if change:
+        assert not result.cleaned and not result.skipped
+        assert [identifier for identifier, _ in result.failed] == [record.identifier]
+    else:
+        assert result.cleaned == [record.identifier] and not result.skipped and not result.failed
     assert waited and child.wait(timeout=2) == 0
-    assert not workers._record_path(target, record).exists() and native.poll() is None
+    assert workers._record_path(target, record).exists() is (change is not None)
+    assert native.poll() is None

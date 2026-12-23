@@ -351,10 +351,19 @@ def remove(target, kind, name, timeout):
             locks.enter_context(mutation_lock(target, budget.remaining()))
         # Existing stop preserves records on uncertainty; never delete through it.
         remaining = read_workers(target, kind)
-        if any(report["id"] in selected for report in remaining):
-            raise GitHarnessError(
-                "uncertain_worker", "saved worker stop was not confirmed", ExitCode.UNCERTAIN
-            )
+        for report in remaining:
+            if report["status"] == "unknown":
+                raise GitHarnessError(
+                    "uncertain_worker", "saved worker set is unknown", ExitCode.UNCERTAIN
+                )
+            record = _record(report, kind)
+            association = _worker_state(target, record).get("definition")
+            if report["id"] in selected or (
+                isinstance(association, dict) and association.get("name") == name
+            ):
+                raise GitHarnessError(
+                    "uncertain_worker", "saved worker appeared during removal", ExitCode.UNCERTAIN
+                )
         latest = read_registration(target)
         latest_groups = latest.get("triggers", {})
         latest_definitions = latest_groups.get(kind, {})

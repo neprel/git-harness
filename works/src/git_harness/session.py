@@ -721,7 +721,7 @@ def register(
     """Retire outside the target lock, then publish the revalidated original handoff."""
     from . import local_state
     from .harnesses.base import ProbeRequest, ProbeResult
-    from .processes import _prepare_worker_stop, read_workers
+    from .processes import _prepare_worker_stop, _record, _worker_state, read_workers
     from .runtime import Budget
 
     budget = Budget(timeout)
@@ -892,6 +892,15 @@ def register(
                     "managed original owner is still finalizing",
                     ExitCode.CONFLICT,
                 )
+            for kind in ("watchers", "timers"):
+                for report in read_workers(target, kind):
+                    if report["status"] == "unknown":
+                        raise local_state.unknown("worker set changed during retirement")
+                    record = _record(report, kind)
+                    if local_state.owner(_worker_state(target, record)["owner"]) == old_owner:
+                        raise local_state.unknown(
+                            "original runtime started another worker during retirement"
+                        )
             # Rebuild from the latest configuration, without adopting a successor.
             data, previous = _prepare_registration(
                 target,

@@ -160,7 +160,10 @@ def test_remove_unknown_worker_preserves_definition(current, monkeypatch):
     assert target.path.read_bytes() == before
 
 
-def test_remove_stops_only_exact_associated_uuid_before_config_delete(current, monkeypatch):
+@pytest.mark.parametrize("mutation", [None, "selected", "unrelated", "owner", "deadline"])
+def test_remove_stops_only_exact_associated_uuid_before_config_delete(
+    current, monkeypatch, fake_clock, mutation
+):
     import os
     from dataclasses import asdict
 
@@ -168,7 +171,7 @@ def test_remove_stops_only_exact_associated_uuid_before_config_delete(current, m
 
     from git_harness import processes
 
-    target, native, _, _ = current
+    target, native, adapter, _ = current
     triggers.save(target, "timers", "hourly", timer(), native.owner, 1)
     identifier = "a" * 32
     report = {
@@ -206,13 +209,40 @@ def test_remove_stops_only_exact_associated_uuid_before_config_delete(current, m
             with session.mutation_lock(target, 0):
                 pass  # Completion is outside the definition caller's lock too.
             reports.clear()
+            if mutation == "owner":
+                session.register(target, native, adapter, 1, retired_owner=native.owner)
+            elif mutation == "deadline":
+                fake_clock.advance(2)
+            elif mutation is not None:
+                with session.mutation_lock(target, 0):
+                    latest = session.read_registration(target)
+                    latest["triggers"]["timers"][
+                        "hourly" if mutation == "selected" else "other"
+                    ] = timer(every=61)
+                    session.atomic_json(target.path, latest)
             return [identifier]
 
         return complete
 
     monkeypatch.setattr(processes, "_prepare_worker_stop", stop)
-    assert triggers.remove(target, "timers", "hourly", 1)
-    assert len(calls) == 1 and session.read_registration(target)["triggers"]["timers"] == {}
+    if mutation == "deadline":
+        from types import SimpleNamespace
+
+        monkeypatch.setattr(runtime, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+    if mutation in {"selected", "owner", "deadline"}:
+        with pytest.raises(GitHarnessError):
+            triggers.remove(target, "timers", "hourly", 1)
+        expected = timer(every=61) if mutation == "selected" else timer()
+        assert session.read_registration(target)["triggers"]["timers"]["hourly"] == expected
+    else:
+        assert triggers.remove(target, "timers", "hourly", 1)
+        expected = {"other": timer(every=61)} if mutation == "unrelated" else {}
+        assert session.read_registration(target)["triggers"]["timers"] == expected
+    assert len(calls) == 1
+    if mutation == "owner":
+        assert (
+            session.registered_owner(target, session.read_registration(target))[0] != native.owner
+        )
 
 
 def test_stop_failure_keeps_definition_and_primary_error(current, monkeypatch):

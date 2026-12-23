@@ -993,6 +993,43 @@ def _prepare_worker_stop(
                 ValueError,
             ) as error:
                 refused("process_exception", kind, report, "running", error)
+        if not failures:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise GitHarnessError(
+                    "worker_stop_failed", "worker cleanup exceeded its time budget"
+                )
+            with mutation_lock(target, remaining):
+                callback_proof()
+                from .local_state import owner as captured_owner
+
+                for kind, selector in (("watchers", watcher), ("timers", timer)):
+                    if (watcher is not None or timer is not None) and selector is None:
+                        continue
+                    for report in select_workers(read_workers(target, kind), selector):
+                        if report["status"] == "unknown":
+                            refused("inspection_unknown", kind, report)
+                            continue
+                        record = _record(report, kind)
+                        if agent_id is not None and record.agent_id != agent_id:
+                            continue
+                        try:
+                            if (
+                                expected_owner is not None
+                                and captured_owner(_worker_state(target, record)["owner"])
+                                != expected_owner
+                            ):
+                                continue
+                        except (OSError, GitHarnessError, KeyError, TypeError, ValueError):
+                            refused("inspection_unknown", kind, report)
+                            continue
+                        refused(
+                            "process_exception",
+                            kind,
+                            report,
+                            "unknown",
+                            conflict("worker set changed during cleanup"),
+                        )
         if failures:
             raise GitHarnessError(
                 "worker_stop_failed",
