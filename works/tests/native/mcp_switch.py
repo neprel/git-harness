@@ -45,6 +45,31 @@ def controlled_messages(body, protocol):
     return controlled(normalized)
 
 
+def current_result(body, protocol, call_id, directory):
+    if not isinstance(call_id, str) or not call_id:
+        return False
+    if protocol == "responses":
+        results = [
+            item
+            for item in body["input"]
+            if item.get("type") == "function_call_output" and item.get("call_id") == call_id
+        ]
+        return len(results) == 1 and result_matches(results[0].get("output"), directory)
+    results = [
+        block
+        for item in body["messages"]
+        if item.get("role") == "user" and isinstance(item.get("content"), list)
+        for block in item["content"]
+        if block.get("type") == "tool_result" and block.get("tool_use_id") == call_id
+    ]
+    if len(results) != 1:
+        return False
+    failed = results[0].get("is_error")
+    return (failed is None or failed is False) and result_matches(
+        results[0].get("content"), directory
+    )
+
+
 class SwitchState:
     def __init__(self, directory):
         self.directory = directory
@@ -52,6 +77,7 @@ class SwitchState:
         self.main = [0, 0]
         self.exposed = [False, False]
         self.results = [False, False]
+        self.call_ids = [None, None]
         self.title = State()
 
     def begin(self, phase, sid):
@@ -60,7 +86,7 @@ class SwitchState:
         self.phase = phase
         self.title.phase, self.title.sid = INDICES[phase], sid
 
-    def reply(self, body, protocol):
+    def reply(self, body, protocol, sequence):
         phase, index = self.phase, INDICES[self.phase]
         client = ORDER[phase]
         if protocol != ("messages" if client == "claude" else "responses"):
@@ -93,8 +119,9 @@ class SwitchState:
         if count == 0:
             name, namespace = config_tool(body, client)
             self.exposed[phase] = True
+            self.call_ids[phase] = f"call_{sequence}"
             step = Step(kind="tool", tool_name=name, arguments=json.dumps(ARGUMENTS))
-        elif count == 1 and result_matches(body, self.directory):
+        elif count == 1 and current_result(body, protocol, self.call_ids[phase], self.directory):
             namespace, step = None, Step(text=REPLIES[index])
             self.results[phase] = True
         else:
@@ -107,7 +134,7 @@ class SwitchHandler(Handler):
     def reply(self, body, protocol, sequence):
         try:
             with self.server.lock:
-                step, namespace = self.server.state.reply(body, protocol)
+                step, namespace = self.server.state.reply(body, protocol, sequence)
         except (ValueError, KeyError, TypeError):
             return self.reject(400, "switch_tool_or_context_refused")
         return standard_reply(

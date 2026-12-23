@@ -119,7 +119,17 @@ def switch_request(phase, directory, *, result=False):
             {"exit_code": 0, "stdout": "create: " + str(directory / "tool-preview/file")}
         )
         messages = body["input" if phase else "messages"]
-        messages.append({"role": "user", "content": [{"type": "tool_result", "content": output}]})
+        if phase:
+            messages.append({"type": "function_call_output", "call_id": "call_3", "output": output})
+        else:
+            messages.append(
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "tool_result", "tool_use_id": "call_1", "content": output}
+                    ],
+                }
+            )
     return body
 
 
@@ -132,9 +142,9 @@ def test_actual_tool_result_and_receiving_context_required_for_each_side(tmp_pat
     state = SwitchState(tmp_path)
     for phase, protocol in enumerate(("messages", "responses")):
         state.begin(phase, "codex" if phase else "claude")
-        step, _ = state.reply(switch_request(phase, tmp_path), protocol)
+        step, _ = state.reply(switch_request(phase, tmp_path), protocol, 2 * phase + 1)
         assert step.kind == "tool" and json.loads(step.arguments) == ARGUMENTS
-        step, _ = state.reply(switch_request(phase, tmp_path, result=True), protocol)
+        step, _ = state.reply(switch_request(phase, tmp_path, result=True), protocol, 2 * phase + 2)
         assert step.kind == "text"
     assert state.exposed == state.results == [True, True]
     assert state.main == [2, 2]
@@ -156,8 +166,8 @@ def test_switch_property_loss_is_refused_before_reply(tmp_path, damage):
 
     state = SwitchState(tmp_path)
     state.begin(0, "claude")
-    state.reply(switch_request(0, tmp_path), "messages")
-    state.reply(switch_request(0, tmp_path, result=True), "messages")
+    state.reply(switch_request(0, tmp_path), "messages", 1)
+    state.reply(switch_request(0, tmp_path, result=True), "messages", 2)
     state.begin(1, "codex")
     body = switch_request(1, tmp_path)
     if damage == "missing_catalog":
@@ -171,9 +181,9 @@ def test_switch_property_loss_is_refused_before_reply(tmp_path, damage):
     elif damage == "wrong_model":
         body["model"] = "other"
     else:
-        state.reply(body, "responses")
+        state.reply(body, "responses", 3)
     with pytest.raises(ValueError):
-        state.reply(body, "responses")
+        state.reply(body, "responses", 3)
 
 
 def test_missing_source_result_blocks_the_managed_switch(tmp_path):
@@ -289,3 +299,72 @@ def test_refusal_reuses_selected_owner_metadata_observer(workspace, processes, m
     exported = record_failure(output, "native-mcp-tmux", {"controller": case.report})
     assert exported["observation"]["startup_association"] == facts
     assert workspace.environment["HOME"] not in json.dumps(exported)
+
+
+@pytest.mark.native
+@pytest.mark.parametrize("application_cursor,expected", [(False, "1b5b42"), (True, "1b4f42")])
+def test_real_pane_sends_logical_arrow_in_current_terminal_mode(
+    workspace, application_cursor, expected
+):
+    executable = shutil.which("tmux", path="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
+    assert executable
+    environment = dict(
+        workspace.environment, PATH=str(Path(executable).parent) + os.pathsep + os.defpath
+    )
+    mode = "h" if application_cursor else "l"
+    program = (
+        "import os,tty;tty.setraw(0);"
+        f"os.write(1,b'\\x1b[?1{mode}READY');"
+        "value=b''\nwhile len(value)<3:value+=os.read(0,3-len(value))\n"
+        "os.write(1,b'\\r\\nGOT:'+value.hex().encode()+b'\\r\\n')"
+    )
+    pane = Pane(environment)
+
+    async def wait(predicate):
+        async with asyncio.timeout(10):
+            while True:
+                pane.pump()
+                if predicate():
+                    return
+                await asyncio.sleep(0.01)
+
+    try:
+        pane.start([sys.executable, "-I", "-c", program], workspace.work)
+        asyncio.run(wait(lambda: "READY" in pane.capture()))
+        pane.write(b"\x1b[B")
+        asyncio.run(wait(lambda: pane.status is not None))
+        assert pane.status == 0 and "GOT:" + expected in pane.capture()
+    finally:
+        pane.dispose()
+
+
+def test_imported_source_tool_success_cannot_mask_receiving_tool_failure(tmp_path):
+    import json
+
+    from tests.native.mcp_switch import SwitchState
+
+    state = SwitchState(tmp_path)
+    state.begin(0, "claude")
+    state.reply(switch_request(0, tmp_path), "messages", 1)
+    state.reply(switch_request(0, tmp_path, result=True), "messages", 2)
+    state.begin(1, "codex")
+    body = switch_request(1, tmp_path)
+    body["input"].append(
+        {
+            "type": "function_call_output",
+            "call_id": "call_1",
+            "output": json.dumps(
+                {"exit_code": 0, "stdout": "create: " + str(tmp_path / "tool-preview/file")}
+            ),
+        }
+    )
+    state.reply(body, "responses", 3)
+    body["input"].append(
+        {
+            "type": "function_call_output",
+            "call_id": "call_3",
+            "output": json.dumps({"exit_code": 1, "stdout": ""}),
+        }
+    )
+    with pytest.raises(ValueError, match="missing actual"):
+        state.reply(body, "responses", 3)

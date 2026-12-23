@@ -95,7 +95,18 @@ class Pane(Renderer):
         allowed.update(b"\x1b[200~" + USERS[i].encode() + b"\x1b[201~" for i in (1, 0))
         if raw not in allowed or self.status is not None:
             raise ValueError("unexpected or ended fixture input")
-        self.tmux("send-keys", "-t", self.pane, "-H", *(f"{byte:02x}" for byte in raw))
+        keys = {
+            b"\r": ("Enter",),
+            b"\x1b[A": ("Up",),
+            b"\x1b[B": ("Down",),
+            b"\x1b[A\x1b[A": ("Up", "Up"),
+            b"\x1b[B\x1b[B": ("Down", "Down"),
+        }
+        if raw in keys:
+            # tmux encodes logical keys for the Native's actual terminal mode.
+            self.tmux("send-keys", "-t", self.pane, *keys[raw])
+        else:
+            self.tmux("send-keys", "-t", self.pane, "-H", *(f"{byte:02x}" for byte in raw))
 
     def close(self):
         self.pump()
