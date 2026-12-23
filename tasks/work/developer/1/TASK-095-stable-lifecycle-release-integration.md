@@ -2,8 +2,8 @@
 id: TASK-095
 title: Integrate stable lifecycle fixes and prepare patch release readiness
 priority: 1
-points: 5
-estimate_status: proposed
+points: 8
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-021
@@ -77,6 +77,8 @@ Manager's bounded design uses existing capture/validate/signal under the target 
 Verification needs the existing deterministic two-process RED/GREEN, changed owner/record/definition and deadline negatives, ordinary parent reaping and exact captured cleanup, plus the already required coherent portable/packages/privacy/affected Native/seven-job readiness route. Reuse adequate unchanged component and isolated observations; do not recount accepted algorithms, completed wrappers/codecs/configuration, prior investigation or documentation work. Existing AG/Claude observation limits stay separate and require bounded outcomes, not a new matrix.
 
 Completed comparables: **TASK-093 (8)** coupled original-generation exit preparation, checkpoint reservation, concurrent publication/status and refusal controls across Core/adapter boundaries; **TASK-081 (5)** integrated already accepted components with packages/privacy/Native/final release gates. TASK-095 now includes a bounded concurrency correction in addition to that integration, with existing mechanisms and established controls, so 8 is proportionate without summing prior completed work. Manager retains final external dispatch/publication authority and verifies the settled affected estimate before product resumption. Mind: apply NORM-001 and the captured generation-versus-label lesson; no new capture or implementation in this estimation step.
+
+Reviewer/1 agrees with the affected proposal: **8 points**, 2026-12-24; proposal71458ae066f2534a1865de6e151f410093121f59. Initial manager/prior agreed5 and original batch remain historical above. The confirmed6f55 cross-process checkpoint/stop cycle materially changes the original integration assumption: atomic capture/wait/revalidate now spans stop/GC, registration retirement, saved-definition commit and Claude outer publication. TASK093(8) is a useful coupled-concurrency comparison; TASK081(5) represents the narrower integration-only baseline. Eight is proportionate for this one coherent lifetime invariant with established mechanisms, not an elapsed-time adjustment or sum of accepted091–094 work. No counter/new requirement, matrix, registry or gate. Unchanged adequate evidence remains reusable; AG/Claude causes and actual corrected qualification stay separate. Manager verifies this committed agreement before lifting the existing product/Native/CI hold; estimate agreement is not patch/readiness acceptance. Mind: reused original-generation and lock-order findings already captured in the linked note; no duplicate capture.
 
 ## Review request
 Normal initial submission to review/.unassigned after applicable component checks; corrections return directly to reviewer/1. TASK-095 holds integrated/final release gates; component acceptance must state any explicitly integrated verification limits.
