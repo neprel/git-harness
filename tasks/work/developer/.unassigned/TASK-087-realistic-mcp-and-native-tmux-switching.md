@@ -2,8 +2,8 @@
 id: TASK-087
 title: Realistic MCP-enabled switching and native tmux composition regressions
 priority: 1
-estimate_status: pending
-points: 5
+estimate_status: proposed
+points: 8
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-018
@@ -40,3 +40,12 @@ Pending oneboundeddeveloper/R1 batch087+affected081. Initialmanager5; preserve08
 
 ## Decisions
 Owner answeredyes to current-release inclusion of both focusedregressions. Existing functionalcontract applies; no newproductfeature/consent policy is authorized.087 owns newcase implementation;081 consumesacceptedresults with no double-counting and remainsfinalreleaseintegration. Runtimebug discovered by realisticcases may need bounded existing-contract repair; materialbehavior/scope/effort change escalates beforeimplementation. No realcredentials/ownerprofilemutation/paidinference/newPR/push/platform/protectionchange byworker. Commit taskhistory/local source beforehandoff; scope-estimate prerequisites apply.
+
+## Developer estimate proposal (2026-12-23)
+Developer/1 proposes **8 points**; initial manager **5** preserved. Named reviewer: reviewer/1. Choose ONE focused **Claude → Codex** managed switch in the same selected launch folder, through the installed public CLI in an owned private real tmux pane. Claude directly covers the currently MCP-disabled cycle gap; Codex covers the075 backend-versus-visible-remote-TUI association boundary and the standalone required-startup override gap. These two clients are the minimum representative composition, not an OpenCode/all-client qualification claim.
+
+Keep generated `git-harness-tools` enabled and its startup/exposure defaults intact on both sides. Observe actual exposed tool/no-write preview results rather than config/list success. Normal isolated model/provider and explicit named fixture trust remain disclosed. The real native TUI's pane/socket and current creation identity must be checked before and after the switch, with predecessor non-reuse, Unicode/multiline context actually consumed by Codex, canonical prefix/provenance and normal original-owner/worker exits. Reuse existing profile/provider/onboarding/history, owned tmux/process and case/report mechanisms; no all-pairs matrix, new job, collector or framework. Reuse existing unsafe-input/preflight/deferred/rich-codec negatives and add only missing/disabled exposure, wrong/stale pane or lost-context controls required to detect this composition's property loss.
+
+Eight reflects two coupled real-I/O boundaries not previously composed: managed native startup/tool exposure under generated defaults, and verified actual native tmux ownership across history conversion on both OSes. TASK-075 (5) only used real Python PTY plus mocked tmux discovery; TASK-079 (8) proved real tmux with fake adapters, while TASK-080 (8) qualified five standalone hosts without this managed switch. Existing helpers reduce breadth, but none removes this composition/normal-default uncertainty. A discovered runtime contract defect or materially different architecture still requires manager disposition; this estimate authorizes neither guessed fixes nor additional Native attempts.
+
+Mind(developer estimation): recalled NORM001, `notes/native-oracle-contract.md`, `notes/native-binding-retention.md` and shared MCP CLI lifetime/startup note; capture none (scope sizing and existing evidence limits, no new runtime finding). No code or Native execution performed.

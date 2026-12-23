@@ -2,7 +2,7 @@
 id: TASK-081
 title: Integrated automation/MCP release
 priority: 1
-estimate_status: pending
+estimate_status: proposed
 points: 5
 worker: developer/1
 reviewer: reviewer/2
@@ -90,3 +90,7 @@ Mind: reused NORM001/QUALITY, native-oracle/scoped-approval/result-retention and
 Manager audit disposition: R1 source audit confirms useful realCLI/history/Git/normalexit assertions but currentgate doesnotprove defaultMCP-enabled managedswitching, actualNative-in-private-tmux composition or persistedrichNativehistory. Alreadyplanned081 realtmux-node CIwiring remains required; its fakeharness ownership control is not actualNative composition. Do not claim these omissions are proven productdefects, or broaden fullNativepairmatrix. Present owner the minimum current-release option: one default-generated-MCP managedswitch scenario plus affected realNative/private-tmux composition, reusing existingCore/rich20codec/negativecontrols and existingNativejobs. Need owner scope/priority decision and affectedestimate before newtests; no code/newgate silently added. Current086seven-jobqualification/protection work continues.
 
 Owner coverage decision (2026-12-23):YESinclude both focuseddefaultMCPswitch/actualNative-tmux regressions thisrelease. NewTASK087 owns implementation/qualification;081depends087 andconsumesacceptedresult, no duplicate newcase authoring. Reopenonly affected081estimate with087batch, preserveinitial/prior5 andalreadyclosedestimates. No newCIjobs/matrix or relaxedexistinggate; confirmeddefaultworkflow defects require supportedcorrection/disposition beforepublication.
+
+## Developer affected estimate proposal after087 (2026-12-23)
+Developer/1 proposes **5 points**, preserving initial/prior agreed **5**. Named reviewer: reviewer/1. TASK-087 owns new realistic default-MCP/native-tmux composition implementation, owning negatives and bothOS qualification;081 consumes its accepted result without redoing or double-counting that work.083 still authors docs,086 owns the matrix/name adaptation and manager owns protection migration. Remaining081 work is fresh version/SDK wheel+sdist/resources/entrypoints/offline checks, proportional integrated selection (including existing079 owned-window node), coverage, final source/docs/artifact privacy delta and exact-main three full seven-job greens/build-only/readiness/publication handoff. TASK-071 (5, packaging/release boundary) and TASK-070 (5, combined Native/history integration) remain suitable analogies. No elapsed-effort adjustment, larger pair matrix or new infrastructure is assumed; material discovered defects return to owning scope/disposition.
+Mind(developer estimation): reused the MCP/native binding/oracle lessons and accepted bounded085 privacy limits; capture none (known integration allocation).
