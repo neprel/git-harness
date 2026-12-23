@@ -277,18 +277,22 @@ def remove(target, kind, name, timeout):
             if association["name"] != name:
                 continue
             if report["status"] == "stale":
-                # Boot/closed proof is authoritative before any PID lookup. A
-                # reused live PID on this boot is not absence and grants no signal.
-                if state.get("boot") not in {None, local_boot()} or state.get("state") == "closed":
+                # Only a different boot proves absence before PID lookup.
+                # Closed publication alone is not process exit or stale identity.
+                if state.get("boot") not in {None, local_boot()}:
                     _remove(target, record)
                     continue
                 try:
-                    if psutil.Process(record.pid).create_time() != record.created_at:
+                    process = psutil.Process(record.pid)
+                    if process.create_time() != record.created_at:
                         raise GitHarnessError(
                             "uncertain_worker",
                             "saved worker PID was reused; retained",
                             ExitCode.UNCERTAIN,
                         )
+                    if process.status() in {psutil.STATUS_ZOMBIE, psutil.STATUS_DEAD}:
+                        _remove(target, record)
+                        continue
                 except psutil.NoSuchProcess:
                     _remove(target, record)
                     continue

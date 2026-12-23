@@ -223,10 +223,16 @@ def test_background_parent_reaps_worker_while_separate_owner_callback_stops_it(t
             pass
 
 
-def test_record_removed_or_owner_changed_ends_worker(target, processes):
+def test_record_removed_or_owner_changed_ends_worker(target, processes, monkeypatch):
     process, _ = spawn(processes, target)
     target.path.unlink()
     process.wait()
+    records = read_workers(target, "watchers")
+    assert records[0]["status"] == "stale"
+    from git_harness import worker_gc
+
+    monkeypatch.setattr(worker_gc.psutil, "process_iter", lambda attrs: iter(()))
+    assert worker_gc.collect(1, target).cleaned == [records[0]["id"]]
     assert read_workers(target, "watchers") == []
 
 

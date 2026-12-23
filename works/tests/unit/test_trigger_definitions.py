@@ -488,18 +488,22 @@ def stale_saved_worker(current, reason):
         ("synthetic",),
         "hourly",
     )
-    if reason == "absent":
+    if reason in {"absent", "closed"}:
         record = replace(record, pid=2147483646)
+    elif reason == "closed-reused":
+        record = replace(record, created_at=record.created_at - 10)
     state = {
         "boot": "os-boot-v1:" + "0" * 64 if reason == "reboot" else session.local_boot(),
-        "state": "closed" if reason == "closed" else "running",
+        "state": "closed" if reason.startswith("closed") else "running",
         "owner": asdict(replace(native.owner, agent_id="prior-owner-ab12")),
         "definition": {"name": "hourly", "configuration": timer()},
     }
     path = processes._record_path(target, record)
     path.parent.mkdir(exist_ok=True)
     session.atomic_json(path, {**record.public(), "runtime": state})
-    assert processes.read_workers(target, "timers")[0]["status"] == "stale"
+    assert processes.read_workers(target, "timers")[0]["status"] == (
+        "unknown" if reason == "closed-live" else "stale"
+    )
     return path
 
 
@@ -826,3 +830,26 @@ def test_check_exposes_saved_status_separately_without_writing_or_changing_avail
         if p.is_file()
     }
     assert after == before
+
+
+@pytest.mark.parametrize("reason", ["closed-live", "closed-reused"])
+@pytest.mark.parametrize("operation", ["save", "remove"])
+def test_closed_saved_record_does_not_prove_old_process_absent(
+    current, monkeypatch, reason, operation
+):
+    from git_harness import processes
+
+    target, native, _, _ = current
+    triggers.save(target, "timers", "hourly", timer(), native.owner, 1)
+    path = stale_saved_worker(current, reason)
+    monkeypatch.setattr(processes, "stop_workers", lambda *a, **k: pytest.fail("uncertain signal"))
+    if operation == "save" and reason == "closed-reused":
+        assert triggers.save(target, "timers", "hourly", timer(), native.owner, 1) is None
+    else:
+        with pytest.raises(GitHarnessError):
+            if operation == "save":
+                triggers.save(target, "timers", "hourly", timer(), native.owner, 1)
+            else:
+                triggers.remove(target, "timers", "hourly", 1)
+    assert path.exists()
+    assert session.read_registration(target)["triggers"]["timers"]["hourly"] == timer()

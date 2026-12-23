@@ -1,5 +1,6 @@
 """Worker leases, validation, selectors and ownership under private OS roots."""
 
+import json
 import sys
 import uuid
 from dataclasses import asdict, replace
@@ -53,7 +54,8 @@ def test_foreground_lease_private_record_and_ctrl_c_cleanup(worker_spec, tmp_pat
 
     service.run_foreground(worker_spec, lambda: None, run, log_file=log)
     assert len(observed) == 1
-    assert service.read_workers(worker_spec.target, "timers") == []
+    assert service.read_workers(worker_spec.target, "timers")[0]["status"] == "running"
+    assert service._worker_state(worker_spec.target, observed[0])["state"] == "closed"
     assert log.read_text().startswith("previous\n") and "event count 1" in log.read_text()
     assert "event count 1" in capsys.readouterr().out
 
@@ -166,15 +168,15 @@ def test_reaped_test_group_permission_error_does_not_hide_live_failure(workspace
     assert process.stdout.closed and process.stderr.closed
 
 
-def test_closing_worker_leaves_stale_metadata_if_stop_holds_target_lock(worker_spec):
+def test_closing_worker_retains_live_process_proof_if_stop_holds_target_lock(worker_spec):
     from git_harness.session import mutation_lock
 
     context = service.worker(worker_spec, lambda: None)
     record, _ = context.__enter__()
     with mutation_lock(worker_spec.target, 0):
         context.__exit__(None, None, None)
-        assert service.worker_status(worker_spec.target, record) == "stale"
-        assert service.read_workers(worker_spec.target, "timers")[0]["status"] == "stale"
+        assert service.worker_status(worker_spec.target, record) == "running"
+        assert service.read_workers(worker_spec.target, "timers")[0]["status"] == "running"
     with pytest.raises(GitHarnessError, match="could not be verified or stopped"):
         service.stop_workers(worker_spec.target, 0.01)
     assert service._record_path(worker_spec.target, record).exists()
@@ -365,8 +367,9 @@ def background_parent(worker_spec, fake_clock, monkeypatch):
         return Child()
 
     class Reaper:
-        def __init__(self, *, target, daemon):
-            assert target.__self__.pid == 42
+        def __init__(self, *, target, args, daemon):
+            assert target is service._reap_background and args[0].pid == 42
+            assert args[1] == worker_spec.target and args[2].pid == 42
             self.daemon = daemon
 
         def start(self):
@@ -575,7 +578,7 @@ def empty_command_worker(worker_spec):
 
 @pytest.mark.parametrize("held", [False, True])
 @pytest.mark.parametrize("liveness", ["live", "gone", "zombie"])
-def test_empty_command_requires_process_or_lease_inactivity_before_stale(
+def test_empty_command_requires_positive_process_inactivity_before_stale(
     empty_command_worker, monkeypatch, held, liveness
 ):
     from contextlib import nullcontext
@@ -606,7 +609,7 @@ def test_empty_command_requires_process_or_lease_inactivity_before_stale(
     )
     with service._lease(path) if held else nullcontext():
         assert service.worker_status(target, record) == (
-            "unknown" if held and liveness == "live" else "stale"
+            "unknown" if liveness == "live" else "stale"
         )
 
 
@@ -684,8 +687,10 @@ def test_sigterm_during_closed_publication_always_releases_lease_and_handler(
     path = worker_spec.target.runtime_directory / ("worker-" + proof["fingerprint"] + ".lock")
     with service._lease(path):
         pass
-    assert service.worker_status(worker_spec.target, record) == "stale"
-    assert service.stop_workers(worker_spec.target, 1) == [record.identifier]
+    assert service.worker_status(worker_spec.target, record) == "unknown"
+    with pytest.raises(GitHarnessError, match="could not be verified or stopped"):
+        service.stop_workers(worker_spec.target, 0.01)
+    assert service._record_path(worker_spec.target, record).exists()
     assert psutil.Process().is_running()
 
 
@@ -700,26 +705,45 @@ def test_equivalence_fingerprint_includes_private_generation(worker_spec):
 
 @pytest.fixture
 def closed_worker(worker_spec, processes):
+    import select
     import subprocess
+    from pathlib import Path
 
-    from git_harness.session import mutation_lock
-
+    script = """import json,sys
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+from git_harness.processes import WorkerSpec,worker
+from git_harness.session import Target,read_registration,registered_owner
+target=Target(Path(sys.argv[2]),Path.cwd())
+owner,_=registered_owner(target,read_registration(target))
+spec=WorkerSpec(target,'timers',owner,{'every':60},('fixture-worker',))
+with worker(spec,lambda:None) as (record,duplicate):
+ print(json.dumps(record.public()),flush=True)
+print('closed-context',flush=True)
+sys.stdin.buffer.read(1)
+"""
     child = processes.spawn(
-        [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read(1)"],
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            script,
+            str(Path(service.__file__).resolve().parents[1]),
+            str(worker_spec.target.path),
+        ],
         stdin=subprocess.PIPE,
     )
-    process = psutil.Process(child.pid)
-    context = service.worker(worker_spec, lambda: None)
-    record, _ = context.__enter__()
-    with mutation_lock(worker_spec.target, 0):
-        context.__exit__(None, None, None)
+    assert select.select([child.stdout], [], [], 3)[0]
+    public = json.loads(child.stdout.readline())
+    assert select.select([child.stdout], [], [], 3)[0]
+    assert child.stdout.readline() == b"closed-context\n" and child.poll() is None
+    reports = service.read_workers(worker_spec.target, "timers")
+    assert len(reports) == 1 and reports[0]["pid"] == child.pid
+    record = service._record(reports[0], "timers")
+    assert record.public() == public
     path = service._record_path(worker_spec.target, record)
-    data = service._load(path)
-    data.update(pid=child.pid, created_at=process.create_time())
-    data["runtime"]["argv"] = process.cmdline()
-    atomic_json(path, data)
-    assert data["runtime"]["state"] == "closed"
-    return child, process, record, path
+    assert service._worker_state(worker_spec.target, record)["state"] == "closed"
+    return child, psutil.Process(child.pid), record, path
 
 
 @pytest.mark.parametrize("complete", [False, True])
@@ -740,8 +764,18 @@ def test_closed_worker_with_same_live_pid_cannot_be_removed_before_exit(
 
     monkeypatch.setattr(psutil.Process, "wait", wait)
     if not complete:
+        from git_harness.diagnostics import run_with_diagnostics
+        from tests.support.codex_progress import exported_close_details
+
         with pytest.raises(GitHarnessError, match="could not be verified or stopped"):
-            service.stop_workers(worker_spec.target, 0.01, expected_owner=worker_spec.owner)
+            run_with_diagnostics(
+                worker_spec.target,
+                lambda: service.stop_workers(
+                    worker_spec.target, 0.01, expected_owner=worker_spec.owner
+                ),
+            )
+        facts = exported_close_details(worker_spec.target.runtime_directory / "diagnostics.log")
+        assert "state=running" in facts["last_retained_worker_stop_refusal"]
         assert waited and path.exists() and process.is_running()
         child.terminate()
         child.wait(timeout=2)
@@ -785,3 +819,47 @@ def test_closed_worker_preserves_identity_boundaries(
             ) == [record.identifier]
             assert not path.exists()
     assert process.is_running()
+
+
+@pytest.mark.parametrize(
+    "replacement", [None, "pid", "created_at", "boot", "generation", "unknown"]
+)
+def test_background_reaper_removes_only_exact_record_after_actual_exit(
+    worker_spec, closed_worker, monkeypatch, replacement
+):
+    child, process, record, path = closed_worker
+    proof = {**service._worker_state(worker_spec.target, record), "state": "running"}
+    original_wait = child.wait
+
+    def wait():
+        assert path.exists() and process.is_running()
+        child.stdin.write(b"x")
+        child.stdin.flush()
+        result = original_wait(timeout=2)
+        assert result == 0
+        if replacement:
+            data = service._load(path)
+            if replacement in {"pid", "created_at"}:
+                data[replacement] += 1
+            elif replacement == "boot":
+                data["runtime"]["boot"] = "os-boot-v1:" + "0" * 64
+            elif replacement == "generation":
+                data["runtime"]["owner"]["generation"] = "f" * 32
+            else:
+                data["runtime"]["state"] = "unknown"
+            atomic_json(path, data)
+        return result
+
+    with monkeypatch.context() as patch:
+        patch.setattr(child, "wait", wait)
+        service._reap_background(child, worker_spec.target, record, proof)
+    assert path.exists() is (replacement is not None)
+
+
+def test_new_worker_startup_preserves_closed_live_predecessor(worker_spec, closed_worker):
+    child, process, previous, path = closed_worker
+    with service.worker(worker_spec, lambda: None) as (current, duplicate):
+        assert not duplicate and current.identifier != previous.identifier
+        assert path.exists() and process.is_running()
+        assert len(service.read_workers(worker_spec.target, "timers")) == 2
+    assert path.exists() and child.poll() is None

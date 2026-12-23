@@ -463,9 +463,7 @@ def worker_status(target: Target, record: WorkerRecord) -> str:
             return "unknown"
         if proof["boot"] != local_boot():
             return "stale"
-        if proof.get("state") == "closed":
-            return "stale"
-        if proof.get("state") != "running":
+        if proof.get("state") not in {"running", "closed"}:
             return "unknown"
         process = psutil.Process(record.pid)
         if process.create_time() != record.created_at or process.status() in {
@@ -494,10 +492,13 @@ def worker_status(target: Target, record: WorkerRecord) -> str:
             or any(c not in "0123456789abcdef" for c in fingerprint)
         ):
             return "unknown"
+        if proof["state"] == "closed":
+            # Closed is a publication state, not positive process exit.
+            return "unknown" if empty else "running"
         path = target.runtime_directory / f"worker-{fingerprint}.lock"
         # Read-only inspection: do not create a missing lock.
         if not path.is_file():
-            return "stale"
+            return "unknown"
         descriptor = os.open(path, os.O_RDWR)
         try:
             try:
@@ -509,7 +510,7 @@ def worker_status(target: Target, record: WorkerRecord) -> str:
                     import fcntl
 
                     fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                return "stale"
+                return "unknown"
             except BlockingIOError:
                 return "unknown" if empty else "running"
             except PermissionError:
@@ -756,12 +757,8 @@ def worker(
             finally:
                 if previous_term is not None:
                     signal.signal(signal.SIGTERM, previous_term)
-        if published:
-            try:
-                with mutation_lock(spec.target, 0):
-                    _remove(spec.target, record)
-            except GitHarnessError:
-                pass
+        # Only an external waiter can positively observe this process returning.
+        # Preserve its closed proof for the parent reaper or guarded stop/GC.
 
 
 def select_workers(reports: list[dict], selector: str | None) -> list[dict]:
@@ -796,13 +793,7 @@ def stop_workers(
 ) -> list[str]:
     from .diagnostics import warn, warn_exception
     from .runtime import conflict
-    from .session import (
-        local_boot,
-        mutation_lock,
-        read_registration,
-        registered_owner,
-        same_registration,
-    )
+    from .session import mutation_lock, read_registration, registered_owner, same_registration
 
     stopped = []
     failures = []
@@ -899,26 +890,6 @@ def stop_workers(
             if status == "unknown":
                 refused("status_unknown", kind, report)
                 continue
-            if status == "stale":
-                try:
-                    proof = _worker_state(target, record)
-                    if proof.get("state") == "closed" and proof["boot"] == local_boot():
-                        process = psutil.Process(record.pid)
-                        if process.create_time() == record.created_at and process.status() not in {
-                            psutil.STATUS_ZOMBIE,
-                            psutil.STATUS_DEAD,
-                        }:
-                            # Closed publication precedes the worker's final cleanup.
-                            # Observe this exact process; closed state is not exit proof
-                            # and never authorizes another signal.
-                            callback_proof()
-                            process.wait(timeout=max(0, deadline - time.monotonic()))
-                            callback_proof()
-                except psutil.NoSuchProcess:
-                    pass
-                except (psutil.Error, OSError, GitHarnessError, KeyError) as error:
-                    refused("process_exception", kind, report, status, error)
-                    continue
             if status == "running":
                 if record.pid == (owner.process.pid if owner else None):
                     refused("owner_pid", kind, report, status)
@@ -955,8 +926,10 @@ def stop_workers(
                         and captured_owner(proof["owner"]) != expected_owner
                     ):
                         raise conflict("callback worker is not owned by its captured runtime")
-                    process.terminate()  # psutil rechecks PID reuse before signaling.
+                    if proof.get("state") != "closed":
+                        process.terminate()  # psutil rechecks PID reuse before signaling.
                     process.wait(timeout=max(0, deadline - time.monotonic()))
+                    callback_proof()
                 except psutil.NoSuchProcess:
                     pass
                 except (psutil.Error, OSError, GitHarnessError, KeyError) as error:
@@ -969,6 +942,24 @@ def stop_workers(
             "worker_stop_failed", "some workers could not be verified or stopped; records preserved"
         )
     return stopped
+
+
+def _reap_background(process, target, record, proof):
+    from .session import mutation_lock
+
+    try:
+        process.wait()
+        with mutation_lock(target, 0):
+            data = _load(_record_path(target, record))
+            state = _worker_state(target, record)
+            if (
+                {key: value for key, value in data.items() if key != "runtime"} == record.public()
+                and state.get("state") in {"running", "closed"}
+                and {**state, "state": proof.get("state")} == proof
+            ):
+                _remove(target, record)
+    except (OSError, GitHarnessError, KeyError, TypeError, ValueError):
+        pass  # Another cleanup or an uncertain/replaced record is never adopted.
 
 
 def start_background(
@@ -1036,7 +1027,17 @@ def start_background(
                         else:
                             # A managed parent can outlive its worker while a
                             # separate helper waits for that worker to disappear.
-                            threading.Thread(target=process.wait, daemon=True).start()
+                            record = _record(matching[0], spec.kind)
+                            threading.Thread(
+                                target=_reap_background,
+                                args=(
+                                    process,
+                                    spec.target,
+                                    record,
+                                    _worker_state(spec.target, record),
+                                ),
+                                daemon=True,
+                            ).start()
                         return report
                     if time.monotonic() >= deadline:
                         break

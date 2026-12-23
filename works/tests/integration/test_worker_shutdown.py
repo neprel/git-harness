@@ -32,6 +32,17 @@ from tests.support.history_harness import HistoryHarness
 pytestmark = pytest.mark.integration
 
 
+def assert_closed_worker(monitor):
+    records = service.read_workers(monitor.spec.target, "timers")
+    assert len(records) == 1
+    record = service._record(records[0], "timers")
+    proof = service._worker_state(monitor.spec.target, record)
+    assert proof["state"] == "closed"
+    path = monitor.spec.target.runtime_directory / f"worker-{proof['fingerprint']}.lock"
+    with service._lease(path):
+        pass  # Context/resource completion is distinct from this test process's exit.
+
+
 def message(index):
     return PortableEvent(
         "fixture",
@@ -76,7 +87,7 @@ def test_owner_death_closes_own_lease_before_original_sync_and_keeps_history_opt
     read = adapter.read_history
 
     def after_own_lease(request):
-        assert service.read_workers(monitor.spec.target, "timers") == []
+        assert_closed_worker(monitor)
         observed.append(request.session.session_id)
         return read(request)
 
@@ -96,7 +107,7 @@ def test_owner_death_closes_own_lease_before_original_sync_and_keeps_history_opt
             service.run_foreground(monitor.spec, monitor.check, run, adapters=monitor.adapters)
     finally:
         monitor.finish()
-    assert service.read_workers(monitor.spec.target, "timers") == []
+    assert_closed_worker(monitor)
     if enabled:
         assert [e.content.text for e in store.snapshot().events] == ["message 0", "message 1"]
         assert observed == ["A"]
@@ -138,7 +149,7 @@ def test_removed_successor_unknown_and_manual_stop_do_not_checkpoint(context, mo
             monkeypatch.setattr("git_harness.session.process_alive", lambda _: None)
         monitor.finish()
     assert store.index_path.read_bytes() == before
-    assert service.read_workers(monitor.spec.target, "timers") == []
+    assert_closed_worker(monitor)
 
 
 def test_failed_final_sync_leaves_own_lease_closed_and_does_not_stop_other_workers(context, capsys):
@@ -159,7 +170,7 @@ def test_failed_final_sync_leaves_own_lease_closed_and_does_not_stop_other_worke
     finally:
         monitor.finish()
     assert store.index_path.read_bytes() == before
-    assert service.read_workers(monitor.spec.target, "timers") == []
+    assert_closed_worker(monitor)
     diagnostic = capsys.readouterr().err
     assert "original worker history checkpoint failed" in diagnostic
     assert "sensitive marker" not in diagnostic

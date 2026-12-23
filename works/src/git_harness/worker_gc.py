@@ -242,7 +242,8 @@ def collect(timeout, target=None):
                         if remaining <= 0:
                             result.failed.append((identifier, "cleanup budget expired"))
                             continue
-                        process.terminate()
+                        if proof.get("state") != "closed":
+                            process.terminate()
                         wait_exit(process, deadline)
                         _remove(selected, record)
                         result.cleaned.append(identifier)

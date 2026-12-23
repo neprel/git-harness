@@ -51,11 +51,14 @@ are published. Failure does not overwrite a pre-existing record. Stop rechecks
 identity, process creation time, arguments and target ownership before signaling.
 psutil's terminate also checks PID reuse. Stop uses SIGTERM and a bounded total
 wait; it does not force-kill a trigger that exceeds the budget. Such a failure
-preserves its record. Records are removed only after confirmed exit, closed lease,
-or stale process/boot identity; unknown inspection preserves them. Default-main-
-thread workers install a graceful SIGTERM exit, preserving custom signal handlers.
-Normal cleanup releases the lease before attempting target metadata cleanup, so
-a stop waiting with that lock cannot deadlock with the exiting worker.
+preserves its record. Records are removed only after confirmed process exit or
+stale process/boot identity; closing a context or releasing a lease alone is not
+exit proof. A closed worker keeps its record through process return. Its existing
+parent reaper can then remove the exact captured record; otherwise guarded stop
+or GC reconciles it. Stop waits for a verified closed process without another
+signal. Unknown inspection preserves records. Default-main-thread workers install
+a graceful SIGTERM exit, preserving custom signal handlers. Cleanup releases the
+lease before returning, so a stop holding the target lock cannot deadlock it.
 
 `check` reads IDs, optional names, PID and running/stale/unknown state without
 creating or rewriting records. JSON/verbose output includes metadata. It does not

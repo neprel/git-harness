@@ -42,12 +42,15 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
         "{'every':60},public_invocation(tuple(sys.orig_argv)))\n"
         "with worker(spec,lambda:None) as (record,duplicate):\n"
         " Path('ready.json').write_text(json.dumps({'id':record.identifier,'kind':record.kind}))\n"
-        " import threading;threading.Event().wait()\n"
+        " if '--closed-tail' not in sys.argv:\n"
+        "  import threading;threading.Event().wait()\n"
+        "Path('closed-tail').write_text('ready')\n"
+        "while not Path('release-tail').exists():time.sleep(0.001)\n"
     )
     script.chmod(0o700)
     created = []
 
-    def spawn(name, kind="timer", via_uv=False):
+    def spawn(name, kind="timer", via_uv=False, closed=False):
         directory = tmp_path / name
         directory.mkdir()
         target = Target(directory / "agent.json", directory)
@@ -61,6 +64,8 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
         )
         register(target, NativeSession("fake", "A", directory, owner=owner), fake_harness, 1)
         command = [sys.executable, str(script), kind, "--target", str(target.path)]
+        if closed:
+            command.append("--closed-tail")
         if via_uv:
             assert UV_EXECUTABLE, "locked test execution requires uv"
             processes.workspace.environment.update(
@@ -71,6 +76,10 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
         while not (directory / "ready.json").exists() and child.poll() is None:
             time.sleep(0.01)
         assert (directory / "ready.json").exists(), child.communicate()
+        if closed:
+            while not (directory / "closed-tail").exists() and child.poll() is None:
+                time.sleep(0.001)
+            assert (directory / "closed-tail").exists()
         ready = json.loads((directory / "ready.json").read_text())
         record = workers._record(workers.read_workers(target, ready["kind"])[0], ready["kind"])
         assert workers.worker_status(target, record) == "running"
@@ -388,3 +397,27 @@ def test_framework_python_argv_is_a_candidate_only_for_our_worker_entrypoint(ope
         else None
     )
     assert gc.worker_arguments(args) == expected
+
+
+def test_gc_waits_for_closed_orphan_without_signalling_or_removing_live_tail(
+    live_workers, monkeypatch
+):
+    target, native, child, record = live_workers("closed", closed=True)
+    changed(target)
+    original_wait = psutil.Process.wait
+    waited = []
+
+    def wait(process, timeout=None):
+        if process.pid == child.pid:
+            assert workers._record_path(target, record).exists() and child.poll() is None
+            waited.append(timeout)
+            (target.launch_directory / "release-tail").write_text("release")
+        return original_wait(process, timeout=timeout)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(psutil.Process, "wait", wait)
+        patch.setattr(psutil.Process, "terminate", lambda *a: pytest.fail("closed orphan signal"))
+        result = gc.collect(2, target)
+    assert result.cleaned == [record.identifier] and not result.skipped and not result.failed
+    assert waited and child.wait(timeout=2) == 0
+    assert not workers._record_path(target, record).exists() and native.poll() is None
