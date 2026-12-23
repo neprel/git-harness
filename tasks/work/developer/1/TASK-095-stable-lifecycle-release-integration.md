@@ -3,7 +3,7 @@ id: TASK-095
 title: Integrate stable lifecycle fixes and prepare patch release readiness
 priority: 1
 points: 5
-estimate_status: agreed
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-021
@@ -25,6 +25,8 @@ Use the approved packet at e7c64ae3554f2a2016c5cb6b8f27f34d7ac4f558, recorded ow
 - [ ] Accepted readiness hands off explicit manager post-closure obligations: apply/archive CHANGE-021 with base checks, authorized tag/Trusted Publishing, verify actual published bytes/provenance, then safe branch/PR cleanup preserving history/owner changes. Do not mark future delivery actions already complete.
 
 ## Progress
+Affected estimate reopened for the manager-selected phased design: developer proposes8, prior agreed5 preserved; status proposed. Product/Native/whole-CI remains paused until one R1 response/resolution and manager verification.
+
 **STOP: material worker wait/final-checkpoint lock-order boundary.** Current local **known-RED control source 6f55f331386d8a753db4fa2b522ffb74f59f6dd9**, runtime f9ebbdff, is not a qualifying candidate. Real two-process control:1 PASS without concurrent stop /1 RED with original-owner stop waiting under target lock. The child's actual synchronize reports lock_timeout and loses the final canonical event while stop reports success. [Control, actual lock map and minimum design comparison](../../../../probes/TASK-095-stable-lifecycle-release-integration/worker-lock-order.md). Manager disposition authorizes this control/read-only proposal only; no further product expansion/Native/full CI pending coherent choice. No actual hosted Mac cause inferred.
 
 R1 source discussion established that closed publication and lease release do not prove process exit. Partial9894 waited only present closed records; f9 retains proof through real context return, guards stale sweeps, and uses the existing exact-Popen reaper.222 affectedP/Ruff8P and fresh offline1.0.8dist29P are scoped to f9. Its full portable stopped403P/1 obsolete foreground self-removal test expectation; corrected timer/watcher owning modules36P are included in6f55. Earlier7333P on9894 does not qualify the complete invariant. Both partial pins remain incomplete due the newly proven lock cycle.
@@ -65,6 +67,16 @@ Developer/1 proposes **5 points**, initial manager **5** preserved. Integrate ac
 Original developer proposal belongs to one TASK-091–095 batch; reviewer agreement is recorded below. This is not product acceptance or implementation activation. Mind: reused NORM-001, approved packet/research and completed comparison outcomes; capture none, planning application only.
 
 Reviewer/1 agrees, 2026-12-23: **5 points**. 5 matches081/071 integration using accepted components and existing jobs/packages/privacy/readiness, without recounting component algorithms or adding a matrix/framework. Proposal4b81a4e2 and approved021 scope reviewed in one response; initial manager points retained. No counter, added obligation or implementation approval. Manager verifies the full committed batch before continuation.
+
+### Affected estimate revision — developer proposal
+
+Developer/1 proposes **8 points** for the materially changed TASK-095; preserve initial manager/prior agreed **5** and the original batch above. The new requirement is the proven cross-process stop/final-checkpoint lock boundary (known-RED6f55, [source/order map](../../../../probes/TASK-095-stable-lifecycle-release-integration/worker-lock-order.md)), not elapsed time or a re-estimate of completed TASK-091–094.
+
+Manager's bounded design uses existing capture/validate/signal under the target lock, wait outside it under the original deadline, then exact generation/full-record/definition revalidation before removal or a commit rebuilt from latest state. The coupling includes stop, GC, predecessor retirement in register, saved-definition removal and the Claude hook's outer publication lock. Uncertainty is the atomic handoff across those outer callers: preserving concurrent configuration/endpoint publication and successor refusal while allowing the original worker's real final checkpoint. No registry, framework, new observer or checkpoint/default/budget relaxation is counted or authorized.
+
+Verification needs the existing deterministic two-process RED/GREEN, changed owner/record/definition and deadline negatives, ordinary parent reaping and exact captured cleanup, plus the already required coherent portable/packages/privacy/affected Native/seven-job readiness route. Reuse adequate unchanged component and isolated observations; do not recount accepted algorithms, completed wrappers/codecs/configuration, prior investigation or documentation work. Existing AG/Claude observation limits stay separate and require bounded outcomes, not a new matrix.
+
+Completed comparables: **TASK-093 (8)** coupled original-generation exit preparation, checkpoint reservation, concurrent publication/status and refusal controls across Core/adapter boundaries; **TASK-081 (5)** integrated already accepted components with packages/privacy/Native/final release gates. TASK-095 now includes a bounded concurrency correction in addition to that integration, with existing mechanisms and established controls, so 8 is proportionate without summing prior completed work. Manager retains final external dispatch/publication authority and verifies the settled affected estimate before product resumption. Mind: apply NORM-001 and the captured generation-versus-label lesson; no new capture or implementation in this estimation step.
 
 ## Review request
 Normal initial submission to review/.unassigned after applicable component checks; corrections return directly to reviewer/1. TASK-095 holds integrated/final release gates; component acceptance must state any explicitly integrated verification limits.
