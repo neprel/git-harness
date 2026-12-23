@@ -23,17 +23,24 @@ Use approved020 only after its verification/approval. PortableLinux3.11/3.12/3.1
 - [ ] Coherent seven-job qualification and exact7-check branchprotection migration are completed bymanager beforefinalrelease; actualENV failures remain explicit, no waivedretainedjob.081consumes this result andfinaldocs-inclusive gates remain.
 
 ## Progress
-Active: approved020(ownerexactmatrixdirective+R1staticPASS0324286), settled0863/0815 batch179ccbfaverified committed/liveparity.083safecheckpointd3920c6e and worker switchagreement1f1b preserved;083queueduntil086closure. Implement minimalfour-cell/seven-job workflow+exactreleasegates/owningnegativechecks, no Native/provisioner/product/dependency/oracle changes. Managerowns actualqualification/protectionmigration; no remote mutation byworker.
-Mind(manager): reused approved020/sourceCIguard and releasehistory; no new reusablelearning atactivation.
+Ready for initial independent review on exact `cda59559d44ad24dd019d16727a35c775e65082f`, four task-owned paths atop accepted080 `2a770f2e`: portable matrix, exact release required-name set, and two owning test modules. Four explicit portable cells are Linux3.11/3.12/3.13 and macOS ARM3.12; the three existing lint/Native names yield seven retained jobs. No source branch, PR, push, protection mutation or Native execution was created.
+
+Checks PASS: full unmodified `test_ci_release.py` + `test_release_ci_result.py`, **198 passed in7.23s** (`--no-cov`); Ruff lint/format on three Python paths; checksum-pinned actionlint via `scripts/lint_workflows.py`; `report_ci.py --requirements`; isolated-index diff check. Two updated matrix tests first failed against the original six-cell matrix, then passed. Negative controls include missing, duplicate, failed, skipped, cancelled, pending, wrong SHA/run/workflow/latest-failed and retired Mac3.11 job substitution; carried successful attempts remain usable only under existing latest-result rules.
+
+Parsed workflow comparison proves all content outside the portable matrix unchanged from2a, including both Native job steps/actions/Python3.12, version checks, latest-client/all-five MCP/history-cycle selection, isolation/cleanup/upload and watchdogs. Release workflow, package metadata/lockfile, runtime and coverage/Darwin selection are unchanged. Existing distribution steps still run only on Python3.12, now once per retained OS.
+
+**External gates pending:** manager must qualify the coherent seven-job source and migrate branch protection to the exact retained names/app identity. No prior eight/nine-job cohort certifies this candidate. Current old checks were not disabled; no release waiver.081 still requires final docs-inclusive exact-main three complete seven-job greens, fresh packages/build-only Release/privacy delta/independent readiness/tag.083 remains queued with its committed `d3920c6e` docs checkpoint preserved for matrix reconciliation after086.
+
+Mind(developer): reused NORM001, approved020 and existing latest-CI/retention boundaries (`notes/native-result-retention.md`); capture none (bounded policy/name adaptation using established mechanisms).
 
 ## Review request
-Initialsubmission normalreviewinbox/reviewer1, correctionsdirectsame reviewer. Exactsource/affected checks; manager externalqualification/protection results remain explicit, no duplicateNative matrix/proofartifacts.
+Initial submission to review/.unassigned, intended reviewer/1. Review exact `cda59559` and four changed paths with the affected controls above; return concrete corrections directly. Manager qualification/protection results remain pending and explicit, not worker-claimed acceptance. No repeated Native matrix, package rebuild or proof artifact is needed for unchanged runtime/build logic; final081 owns the integrated release gates.
 
 ## Review
 Pending.
 
 ## Estimation
-Pending developer/reviewer batch086+affected081. Initialmanager3; prior0815 preserved. Scope is narrow establishedworkflow/gate adaptation, not a newCIenvironment; judge actualverification/protection risk with analogies.
+Agreed **3 points**, initial manager3 preserved; affected081 agreed5 settled in179ccbfa. The proposal and reviewer rationale remain below; no estimate reopening.
 
 ## Decisions
 Owner explicit2026-12-23 matrixchoice: Mac3.12only, allthreeLinuxversions. Draft020coordinates overlap with018Feature011; no implementationuntilapproval+estimation. No newPR/push/Native/profilemutation byworker; managercontrolsremote/protection. No closing/skipping otherreleaseobligations.083edits mustbe preserved on any agreedsafe switch.
