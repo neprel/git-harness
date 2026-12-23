@@ -24,7 +24,7 @@ Feature: Stable logical agent identity and bounded managed exit
     And retained history locators and successor workers are preserved
 
   @R4
-  Scenario: Managed OpenCode quit stops only its pending execution
+  Scenario: Managed OpenCode quit stops pending work in its captured session
     Given the managed target owns a running OpenCode session on a shared server
     And another session is also running
     When the managed foreground quits normally
@@ -39,3 +39,10 @@ Feature: Stable logical agent identity and bounded managed exit
     When that generation changes or the native interrupt outcome is uncertain
     Then no successor or unrelated session is interrupted
     And no false final checkpoint or automatic mutating retry is published
+
+  @R4
+  Scenario: Same-session work restarts during final export
+    Given managed OpenCode exit confirmed the captured session inactive
+    When activity restarts during final export or an observation is unknown
+    Then finalization reports non-success
+    And it does not repeat the interrupt or publish a false final checkpoint
