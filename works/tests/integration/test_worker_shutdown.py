@@ -174,3 +174,97 @@ def test_failed_final_sync_leaves_own_lease_closed_and_does_not_stop_other_worke
     diagnostic = capsys.readouterr().err
     assert "original worker history checkpoint failed" in diagnostic
     assert "sensitive marker" not in diagnostic
+
+
+@pytest.mark.parametrize("stop_before_finish", [False, True])
+def test_closed_worker_final_checkpoint_is_not_blocked_by_stop_wait(
+    context, processes, monkeypatch, stop_before_finish
+):
+    import json
+    import select
+    import subprocess
+    from pathlib import Path
+
+    native, adapter, monitor, store, environment = context
+    synchronize(store, monitor.adapters, environment, SyncRequest(1))
+    script = """import json,sys
+from pathlib import Path
+sys.path[:0]=[sys.argv[1],str(Path(sys.argv[1])/'src')]
+from git_harness import processes as service
+from git_harness.errors import GitHarnessError
+from git_harness.session import Target,read_registration,registered_owner
+from tests.support.history_harness import HistoryHarness
+target=Target(Path(sys.argv[2]),Path.cwd())
+owner,_=registered_owner(target,read_registration(target))
+adapter=HistoryHarness('fake',Path(sys.argv[3]))
+adapter.active.add('A')
+spec=service.WorkerSpec(target,'timers',owner,{},('fixture-worker',))
+monitor=service.WorkerSession(spec,{'fake':adapter},0.2,600)
+monitor.check()
+import git_harness.history as history
+original_sync=history.synchronize
+def synchronize(*args,**kwargs):
+ try:
+  return original_sync(*args,**kwargs)
+ except GitHarnessError as error:
+  print('checkpoint-'+error.code,flush=True)
+  raise
+history.synchronize=synchronize
+try:
+ with service.worker(spec,lambda:None) as (record,duplicate):
+  print(json.dumps({'id':record.identifier}),flush=True)
+  sys.stdin.buffer.read(1)
+  adapter.active.remove('A')
+  monitor.check_owner()
+except GitHarnessError:
+ pass
+print('closed-context',flush=True)
+sys.stdin.buffer.read(1)
+monitor.finish()
+"""
+    child = processes.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            script,
+            str(Path(__file__).resolve().parents[2]),
+            str(monitor.spec.target.path),
+            str(adapter.root.parent),
+        ],
+        stdin=subprocess.PIPE,
+    )
+    assert select.select([child.stdout], [], [], 3)[0]
+    record = json.loads(child.stdout.readline())
+    adapter.append("A", message(1))
+    native.terminate()
+    native.wait(timeout=2)
+    child.stdin.write(b"x")
+    child.stdin.flush()
+    assert select.select([child.stdout], [], [], 3)[0]
+    assert child.stdout.readline() == b"closed-context\n"
+    original_wait = psutil.Process.wait
+
+    def wait(process, timeout=None):
+        if process.pid == child.pid:
+            child.stdin.write(b"x")
+            child.stdin.flush()
+        return original_wait(process, timeout=timeout)
+
+    if stop_before_finish:
+        with monkeypatch.context() as patch:
+            patch.setattr(psutil.Process, "wait", wait)
+            assert service.stop_workers(
+                monitor.spec.target, 2, expected_owner=monitor.spec.owner
+            ) == [record["id"]]
+    else:
+        child.stdin.write(b"x")
+        child.stdin.flush()
+    assert child.wait(timeout=2) == 0
+    stdout, stderr = child.communicate()
+    if stop_before_finish and stdout:
+        assert stdout == b"checkpoint-lock_timeout\n"
+        assert b"original worker history checkpoint failed" in stderr
+    else:
+        assert stdout == stderr == b""
+    assert [event.content.text for event in store.snapshot().events] == ["message 0", "message 1"]
