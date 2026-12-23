@@ -128,7 +128,8 @@ def test_missing_ci_is_refused(api):
 
 
 @pytest.mark.parametrize(
-    "kind", ["missing", "duplicate", "skipped", "failed", "pending", "sha", "run"]
+    "kind",
+    ["missing", "duplicate", "skipped", "failed", "cancelled", "pending", "sha", "run", "retired"],
 )
 def test_successful_run_cannot_hide_missing_or_invalid_required_job(api, kind):
     if kind == "missing":
@@ -139,6 +140,8 @@ def test_successful_run_cannot_hide_missing_or_invalid_required_job(api, kind):
         field, value = {
             "skipped": ("conclusion", "skipped"),
             "failed": ("conclusion", "failure"),
+            "cancelled": ("conclusion", "cancelled"),
+            "retired": ("name", "Portable macos-15 Python 3.11"),
             "pending": ("status", "queued"),
             "sha": ("head_sha", "b" * 40),
             "run": ("run_id", 24),
@@ -222,7 +225,7 @@ def test_ci_run_pagination_cannot_hide_newest_failure(monkeypatch):
     assert len(reads) == 3
 
 
-def test_partial_rerun_reuses_carried_successes_without_reexecuting_all_thirteen(api):
+def test_partial_rerun_reuses_carried_successes_without_reexecuting_all_jobs(api):
     for job in api["jobs"][:-1]:
         job["run_attempt"] = 1
     api["jobs"].append({**api["jobs"][-1], "run_attempt": 1, "conclusion": "failure"})

@@ -390,8 +390,12 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     assert set(workflows) == {"ci", "release"}
     portable = workflows["ci"]["jobs"]["portable"]
     assert portable["strategy"]["matrix"] == {
-        "os": ["ubuntu-latest", "macos-15"],
-        "python": ["3.11", "3.12", "3.13"],
+        "include": [
+            {"os": "ubuntu-latest", "python": "3.11"},
+            {"os": "ubuntu-latest", "python": "3.12"},
+            {"os": "ubuntu-latest", "python": "3.13"},
+            {"os": "macos-15", "python": "3.12"},
+        ],
     }
     for name, workflow in workflows.items():
         assert "pull_request_target" not in workflow["on"]
@@ -467,18 +471,17 @@ def test_native_foundation_never_executes_clients_outside_offline_docker():
     assert "scripts/run_native.py" not in dockerfile and "pytest" not in dockerfile
 
 
-def test_nine_required_jobs_keep_six_coverage_cells_and_single_shared_checks():
+def test_seven_required_jobs_keep_four_coverage_cells_and_single_shared_checks():
     from scripts.verify_release import REQUIRED_CI_JOBS
 
     workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
     jobs = workflow["jobs"]
     expected = {jobs[key]["name"] for key in ("workflow-lint", "native-linux", "native-macos")}
     expected |= {
-        f"Portable {system} Python {python}"
-        for system in jobs["portable"]["strategy"]["matrix"]["os"]
-        for python in jobs["portable"]["strategy"]["matrix"]["python"]
+        f"Portable {cell['os']} Python {cell['python']}"
+        for cell in jobs["portable"]["strategy"]["matrix"]["include"]
     }
-    assert len(expected) == 9 and expected == REQUIRED_CI_JOBS
+    assert len(expected) == 7 and expected == REQUIRED_CI_JOBS
     assert workflow["env"]["PYTHONFAULTHANDLER"] == "1"
     runs = [step.get("run", "") for job in jobs.values() for step in job["steps"]]
     for command in (
