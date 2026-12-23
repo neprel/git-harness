@@ -5,7 +5,7 @@ priority: 1
 estimate_status: agreed
 points: 8
 worker: developer/1
-reviewer: reviewer/2
+reviewer: reviewer/1
 change: CHANGE-018
 specs: ["git-harness/FEATURE-006#R8", "git-harness/FEATURE-013#R5", "git-harness/FEATURE-006#R6"]
 depends_on: ["TASK-079"]
@@ -98,3 +98,5 @@ Manager availability update (2026-12-22): owner reports reviewer/2 restored; pan
 Actual priority acquisition: CI51097438972 attempt3 API confirms ONLY NativeMac158322903358 queued on unchanged8d785409. Other6passes carried/notreexecuted and2portableMaccancellations carried/notretried. One job-specific rerun request accepted; delayed attempt-number propagation was not a second request. R1 assigned sole observer; retain capacity/normal-test distinction, no further automatic retries.
 
 Manager PLANNING intervention (2026-12-23): continue ONE bounded new approach for Codex0.180 missing_unique_config_tool afterCI+2localfailures. First identify existing isolated owned backend/MCPstartup diagnostic locations from source/retained environment; retain those existing files/streams before temporary cleanup in one affected synthetic MCPcase. Limit to captured fixture workspace and verified owned process/profile context, no global/profile census, owner data, input/model/schema/consent changes, watchdog extension or whole-CI retry. No public field/label ladder; inspect raw diagnostics locally, commit only safe minimal causal classification/reproducer if justified. Distinguish selected config, actual child spawn/handshake/catalog/exit facts; do not infer initialized success from mcp-list0. Require decisive new evidence/normalgate before further action; if absent, stop and return concrete limitation instead of another unchanged attempt. Scope/agreed8 unchanged; other adequate positives reused, mandatory Mac/allfive/fullCI remain. DirectR2 review applies only affected implementation/correction claims, not a new approval hop.
+
+Manager intervention after c264286d: approved one private startup-retention attempt yielded no logfiles/0DBlogrows and no decisive MCPspawn/handshake/catalogcause. STOP further Codex Native attempts. Available reviewer/1 performs ONE bounded read-only source/fixture comparison of official Codex0.179 vs0.180 and existing captured synthetic request structure: project config/trust/load context, server startup/tool exposure, lazy/deferred catalog/schema and strict mock assumptions. No newrun/collector or guessedimplementation. Return supported minimal defect with evidence or concrete unresolved contract/options; manager dispositions next. Reviewer/2 observed quota-unavailable prompt again, so current080 technical review/research intendedR1; preserve all R2history, no unsafe prompt input/restart/newsession. Scope/agreed8/gates unchanged.
