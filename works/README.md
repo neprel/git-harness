@@ -105,7 +105,8 @@ Normal managed runs checkpoint supported history after exit and before resume or
 switch. Exit the source TUI before changing harnesses. To continue on another
 computer, review and explicitly include intended portable index/JSONL files
 (`git add -f` when untracked), commit/push, pull and run the chosen harness.
-Generated rules ignore history by default; Git Harness does no Git operation.
+Generated `.harness/` rules ignore the whole local state directory by default;
+Git Harness does no Git operation.
 Do not force-add an entire runtime/history tree or copy native account files.
 [Git handoff and losses](https://github.com/neprel/git-harness/blob/main/works/docs/history.md#git-handoff).
 

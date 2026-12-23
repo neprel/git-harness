@@ -3,12 +3,12 @@
 import os
 import subprocess
 from argparse import ArgumentParser, Namespace
+from dataclasses import replace
 from pathlib import Path
 
 from .. import __version__
 from ..configuration import (
     FileEdit,
-    configuration_prefix,
     configuration_temporaries,
     conflict,
     invalid,
@@ -30,6 +30,8 @@ from ..options import SelectHarness
 from ..validation import nonempty
 
 BEGIN, END = "<!-- git-harness:begin -->", "<!-- git-harness:end -->"
+
+# Cleanup input only: never emit this obsolete guidance.
 MANAGED = """<!-- git-harness:begin -->
 ## Agent communication
 Use `uvx git-harness message --target PATH "TEXT"` to contact a running agent.
@@ -42,62 +44,39 @@ IGNORE_BEGIN, IGNORE_END = "# git-harness:begin", "# git-harness:end"
 
 
 def artifact_ignores(environment):
-    def literal(value):
-        return "".join(
-            (
-                "?"
-                if character in "\r\n"
-                else "\\" + character
-                if character in "\\*?[]!# "
-                else character
-            )
-            for character in value
-        )
+    directory = environment.session_dir
+    if any(character in directory for character in "\r\n"):
+        raise invalid("registration directory cannot be represented literally in .gitignore")
+    literal = "".join("\\" + c if c in "\\*?[]!# " else c for c in directory)
+    return "\n".join((IGNORE_BEGIN, literal + "/", IGNORE_END)) + "\n"
 
-    raw_directory, raw_filename = environment.session_dir, environment.session_file
-    directory, filename = literal(raw_directory), literal(raw_filename)
-    # Omit colliding rules instead of negating them: a negation can override an
-    # unrelated user ignore. Public components have no reserved artifact names.
-    patterns = ["**/" + configuration_prefix(environment) + "*"]
-    for prefix in ("", directory + "/"):
-        if prefix or raw_directory.casefold() != "history":
-            # /history/ can itself be the public registration directory.
-            # Omit that broad rule instead of overriding user rules by negation.
-            patterns.append(f"/{prefix}history/")
-        for kind in ("watchers", "timers"):
-            if (
-                not prefix
-                and raw_directory.casefold() == kind
-                and raw_filename.casefold().endswith(".pid")
-            ):
-                # Preserve coverage of real worker UUID record names while
-                # excluding the configured descriptor without a Git negation.
-                alphabet = "0123456789abcdef"
-                atom = "[0-9a-f]"
-                stem = raw_filename.casefold()[:-4]
-                if len(stem) == 32 and all(character in alphabet for character in stem):
-                    for index, character in enumerate(stem):
-                        other = alphabet.replace(character, "")
-                        patterns.append(
-                            f"/{kind}/{stem[:index]}[{other}]" + atom * (31 - index) + ".pid"
-                        )
-                else:
-                    patterns.append(f"/{kind}/" + atom * 32 + ".pid")
-                continue
-            patterns.append(f"/{prefix}{kind}/*.pid")
-        runtime_prefix = "." + raw_filename.casefold() + "."
-        candidate = raw_directory.casefold()
-        if (
-            not prefix
-            and len(candidate) >= len(runtime_prefix)
-            and all(
-                expected in "\r\n" or expected == actual
-                for expected, actual in zip(runtime_prefix, candidate, strict=False)
+
+def instruction_cleanup(path):
+    """Recognize only our exact old text; preserve unknown bytes and all surroundings."""
+    edit = FileEdit.bytes(path, b"")
+    if edit.before is None:
+        return None, ()
+    before = edit.before
+    begin, end = BEGIN.encode(), END.encode()
+    after = before
+    if begin in before or end in before:
+        if before.count(begin) == before.count(end) == 1:
+            for newline in (b"\n", b"\r\n"):
+                block = MANAGED.rstrip("\n").encode().replace(b"\n", newline)
+                start = before.find(block)
+                finish = start + len(block)
+                if (
+                    start >= 0
+                    and (start == 0 or before[start - 1 : start] == b"\n")
+                    and (finish == len(before) or before[finish:].startswith((b"\n", b"\r\n")))
+                ):
+                    after = before[:start] + before[finish:]
+                    break
+        if after == before:
+            return replace(edit, after=before), (
+                "AGENTS.md has unrecognized Git Harness markers; review and remove them manually.",
             )
-        ):
-            continue
-        patterns.append(f"/{prefix}.{filename}.*")
-    return "\n".join((IGNORE_BEGIN, *patterns, IGNORE_END)) + "\n"
+    return replace(edit, after=after), ()
 
 
 def _result(result, reserved, claimed, directory):
@@ -161,18 +140,14 @@ def configure_selected(
             raise invalid("configuration directory has a dangling symlink")
         if parent.exists() and not parent.is_dir():
             raise invalid("configuration directory must be a directory")
-    edits = (
-        FileEdit.text(
-            launch_directory / "AGENTS.md",
-            lambda text: managed_block(text, MANAGED, BEGIN, END),
-        ),
-        FileEdit.text(
-            launch_directory / ".gitignore",
-            lambda text: managed_block(text, artifact_ignores(settings), IGNORE_BEGIN, IGNORE_END),
-        ),
+    instructions, instruction_warnings = instruction_cleanup(launch_directory / "AGENTS.md")
+    ignore = FileEdit.text(
+        launch_directory / ".gitignore",
+        lambda text: managed_block(text, artifact_ignores(settings), IGNORE_BEGIN, IGNORE_END),
     )
-    reserved = {edit.destination for edit in edits}
-    if len(reserved) != len(edits):
+    edits = ((instructions,) if instructions is not None else ()) + (ignore,)
+    reserved = {ignore.destination, (launch_directory / "AGENTS.md").resolve()}
+    if len(reserved) != 2:
         raise conflict("managed instruction and ignore paths overlap")
     executable = installed_invocation(module="git_harness")
     environment, planned, claimed = dict(environment), [], set()
@@ -219,10 +194,16 @@ def configure_selected(
     warnings = (
         f"Hooks use installed git-harness {__version__} via {executable[0]}; "
         "same-location upgrades preserve callback commands. Native trust/approval remains manual.",
+        *instruction_warnings,
         *(warning for _, result in planned for warning in result.warnings),
     )
     actions = tuple(
-        dict.fromkeys(action for _, result in planned for action in result.setup_actions)
+        dict.fromkeys(
+            (
+                *instruction_warnings,
+                *(action for _, result in planned for action in result.setup_actions),
+            )
+        )
     )
     return ConfigureResult(changes, warnings, actions)
 
@@ -245,7 +226,7 @@ class ConfigCommand:
             "--config-dir",
             type=nonempty,
             default=DEFAULTS.config_dir,
-            help="integration directory; AGENTS.md uses the launch directory",
+            help="native integration directory; common cleanup/ignore use the launch directory",
         )
         parser.add_argument(
             "--harness",

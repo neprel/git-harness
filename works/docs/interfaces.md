@@ -159,7 +159,7 @@ validates the pinned state without enable/recovery. Launch nests the target lock
 inside that lease only for final proof/spawn, then releases both before waiting.
 
 
-ConfigureRequest separates the fixed launch directory (where AGENTS.md is managed)
+ConfigureRequest separates the fixed launch directory (for legacy instruction cleanup and ignores)
 from the selected integration directory. Its executable tuple is an installed,
 isolated, version/origin/code-bound public invocation; adapters own native quoting,
 paths, dictionaries, resources and native timeout budgeting. Runtime guard failure

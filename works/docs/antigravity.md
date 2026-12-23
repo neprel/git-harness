@@ -13,7 +13,8 @@ status command for current conversation identity. It captures the native
 process, workspace and HOME independently of later callers. Configuration merges
 only the statusLine definition in local `.agents/git-harness-antigravity-settings.json`,
 preserves other settings and the user's original status command/output, and leaves
-native HOME settings unchanged. It selectively adds a managed completed-turn
+native HOME settings unchanged. Native `--settings` is a session-only JSON overlay,
+not a saved change or replacement of the HOME configuration. It selectively adds a managed completed-turn
 Stop command in the launch directory's `.agents/hooks.json`, preserving user hooks. Launch Native with the exact absolute
 `agy --settings PATH` command printed by configuration; use that same path from
 nested directories. Run configuration in each actual Native launch directory

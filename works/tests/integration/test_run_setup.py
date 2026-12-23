@@ -66,7 +66,8 @@ def test_saved_noop_and_explicit_switch_configure_only_the_chosen_adapter(contex
 
         monkeypatch.setattr(item, "configure", configure)
     assert invoke(target, "--harness", "alpha") == 0
-    resources = [target.launch_directory / name for name in ("AGENTS.md", ".gitignore")]
+    assert not (target.launch_directory / "AGENTS.md").exists()
+    resources = [target.launch_directory / ".gitignore"]
     before = [(path.read_bytes(), path.stat().st_mtime_ns) for path in resources]
     assert invoke(target) == 0
     assert [(path.read_bytes(), path.stat().st_mtime_ns) for path in resources] == before
@@ -114,7 +115,7 @@ def test_external_selected_target_configures_canonical_cwd_and_preserves_caller(
     assert all(
         request.launch_directory == directory == request.config_directory for request in calls
     )
-    assert (directory / "AGENTS.md").exists() and (directory / ".gitignore").exists()
+    assert not (directory / "AGENTS.md").exists() and (directory / ".gitignore").exists()
     assert not (workspace.work / "AGENTS.md").exists()
     assert not (workspace.work / ".gitignore").exists()
     assert json.loads(a.capture.read_text())["cwd"] == str(directory)

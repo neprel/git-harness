@@ -4,7 +4,6 @@ import json
 import shlex
 import stat
 from dataclasses import replace
-from pathlib import Path
 
 import pytest
 
@@ -46,7 +45,7 @@ def test_first_install_repeated_noop_and_default_supported_selection(adapter, wo
     assert [request.dry_run for request in adapter.requests] == [True, False]
     assert all(request.launch_directory == workspace.work for request in adapter.requests)
     assert all(request.config_directory == workspace.work for request in adapter.requests)
-    assert (workspace.work / "AGENTS.md").read_text() == MANAGED
+    assert not (workspace.work / "AGENTS.md").exists()
     settings = workspace.work / ".fixture/settings.json"
     resource = workspace.work / ".fixture/integration.ts"
     data = json.loads(settings.read_text())
@@ -189,7 +188,7 @@ def test_custom_config_root_and_two_nested_launches_remain_independent(
     two.mkdir()
     monkeypatch.chdir(one)
     assert config("--config-dir", str(shared)) == 0
-    assert (one / "AGENTS.md").is_file() and not (two / "AGENTS.md").exists()
+    assert (one / ".gitignore").is_file() and not (two / "AGENTS.md").exists()
     assert (shared / ".fixture/settings.json").is_file()
     assert adapter.requests[0].launch_directory == one
     assert adapter.requests[0].config_directory == shared
@@ -198,7 +197,7 @@ def test_custom_config_root_and_two_nested_launches_remain_independent(
     assert config("--config-dir", str(shared)) == 0
     assert adapter.requests[-1].launch_directory == two
     assert (shared / ".fixture/settings.json").read_bytes() == before
-    assert (two / "AGENTS.md").is_file()
+    assert (two / ".gitignore").is_file()
     assert not (workspace.work / "AGENTS.md").exists()
     assert not (shared / "AGENTS.md").exists()
     assert not (one / ".fixture").exists() and not (two / ".fixture").exists()
@@ -247,6 +246,7 @@ def test_config_directory_symlink_is_kept(adapter, workspace):
 
 def test_common_file_changed_during_native_install_is_not_overwritten(adapter, workspace):
     instructions = workspace.work / "AGENTS.md"
+    instructions.write_text(MANAGED)
     adapter.before_apply = lambda: instructions.write_text("external user edit\n")
     assert config() == 6
     assert instructions.read_text() == "external user edit\n"
@@ -312,24 +312,20 @@ def test_git_ignore_rules_are_literal_and_hide_history_not_public_configuration(
     subprocess.run([git, "init", "--quiet", str(workspace.work)], check=True, capture_output=True)
     assert config() == 0
     ignored = [
+        f"{directory}/agent.json",
         f"{directory}/watchers/a.pid",
-        f"{directory}/timers/b.pid",
-        f"{directory}/.{filename}.runtime/owners.json",
-        f".{filename}.runtime/owners.json",
-        "watchers/a.pid",
-        "timers/b.pid",
-        ".git-harness-config-partial",
-        "nested/.git-harness-config-partial",
+        f"nested/{directory}/any/descendant",
         f"{directory}/history/index.json",
-        f"{directory}/history/2026-11-27.001.jsonl",
-        "history/index.json",
     ]
     visible = [
-        f"{directory}/{filename}",
         filename,
-        "watchers/user.md",
+        "watchers/a.pid",
+        "timers/b.pid",
+        "history/index.json",
+        ".git-harness-config-partial",
+        "nested/.git-harness-config-partial",
+        f".{filename}.runtime/owners.json",
         ".fixture/settings.json",
-        ".fixture/integration.ts",
     ]
     if directory != ".harness":
         visible.extend(["sessions1/watchers/a.pid", "sessions1/.customx.json.runtime/owners.json"])
@@ -358,9 +354,7 @@ def test_missing_configured_executable_preflight_installs_nothing(adapter, works
     assert tree(workspace.root) == before
 
 
-@pytest.mark.parametrize(
-    "file,contents", [("AGENTS.md", b"<!-- git-harness:begin -->"), (".gitignore", b"\xff")]
-)
+@pytest.mark.parametrize("file,contents", [(".gitignore", b"\xff")])
 def test_invalid_common_files_refuse_before_native_preflight(adapter, workspace, file, contents):
     (workspace.work / file).write_bytes(contents)
     before = tree(workspace.root)
@@ -433,92 +427,62 @@ def test_explicit_selection_cannot_enable_undeclared_configuration(adapter, work
 
 
 @pytest.mark.parametrize(
-    "directory,filename",
+    "directory",
     [
-        ("history", "agent.json"),
-        ("History", "index.json"),
-        (".harness", "history"),
-        ("history", "history"),
-        (".harness", ".git-harness-config-agent.json"),
-        (".git-harness-config-root", "agent.json"),
-        (".git-harness-config-_root", ".git-harness-config-__descriptor"),
-        ("watchers", "session.pid"),
-        ("timers", "session.pid"),
-        ("watchers", "0123456789abcdef0123456789abcdef.pid"),
-        ("timers", "0123456789abcdef0123456789abcdef.pid"),
-        (".agent.json.runtime", "agent.json"),
-        (".harness", "agent.json\nindex"),
-        ("root\nindex", "agent.json"),
-        ("root\rindex", "agent.json\rindex"),
+        "history",
+        "watchers",
+        ".agent.json.runtime",
+        ".git-harness-config-root",
+        "literal[1]*?!# ",
+        "space end ",
     ],
 )
-def test_persistent_name_collisions_keep_descriptors_visible_and_actual_artifacts_ignored(
-    adapter, workspace, monkeypatch, directory, filename
+def test_minimal_literal_directory_rule_hides_all_descendants_only(
+    adapter, workspace, monkeypatch, directory
 ):
     import os
-    import shutil
     import subprocess
 
-    from git_harness import configuration
-
-    git = shutil.which("git", path=os.defpath)
-    assert git is not None
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
     monkeypatch.setenv("GIT_HARNESS_DIR", directory)
-    monkeypatch.setenv("GIT_HARNESS_FILE", filename)
-    subprocess.run([git, "init", "-q", str(workspace.work)], check=True)
-    user = "# user first\nuser-only/\n"
-    (workspace.work / ".gitignore").write_text(user)
-    staged = []
-    original = configuration.os.replace
-
-    def replace(source, destination):
-        staged.append(Path(source))
-        original(source, destination)
-
-    monkeypatch.setattr(configuration.os, "replace", replace)
+    subprocess.run(["/usr/bin/git", "init", "-q", str(workspace.work)], check=True)
+    (workspace.work / ".gitignore").write_text("# user\nuser-only/\n")
     assert config() == 0
     text = (workspace.work / ".gitignore").read_text()
-    assert text.startswith(user) and "\n!" not in text
+    managed = text.split("# git-harness:begin\n", 1)[1].split("# git-harness:end", 1)[0]
+    assert (
+        len(managed.splitlines()) == 1 and managed.endswith("/\n") and not managed.startswith("/")
+    )
+    for relative, expected in [
+        (f"{directory}/agent.json", 0),
+        (f"nested/{directory}/history/index.json", 0),
+        ("agent.json", 1),
+        (f"{directory}other/agent.json", 1),
+        ("user-only/keep.json", 0),
+        (".git-harness-config-partial", 1),
+    ]:
+        path = workspace.work / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("synthetic")
+        assert (
+            subprocess.run(
+                ["/usr/bin/git", "check-ignore", "--no-index", "-q", "--", relative],
+                cwd=workspace.work,
+            ).returncode
+            == expected
+        )
     before = tree(workspace.root)
     assert config() == 0 and tree(workspace.root) == before
 
-    def ignored(relative):
-        result = subprocess.run(
-            [git, "check-ignore", "--no-index", "-q", "--", relative],
-            cwd=workspace.work,
-        )
-        assert result.returncode in (0, 1)
-        return result.returncode == 0
 
-    visible = [f"{directory}/{filename}"]
-    if directory.casefold() != filename.casefold():
-        visible.append(filename)
-    for relative in visible:
-        path = workspace.work / relative
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("persistent")
-        assert not ignored(relative), relative
-    assert ignored(f"{directory}/history/index.json")
-    assert ignored(f"{directory}/history/2026-11-27.001.jsonl")
-    assert ignored(f"{directory}/history/.index.json.runtime/transaction.json")
-    if directory.casefold() != "history":
-        assert ignored("history/index.json")
-    else:
-        assert "/history/" not in text.splitlines()  # No broad rule hiding DIR/FILE.
-    assert staged
-    for path in staged:
-        assert ignored(str(path.relative_to(workspace.work))), path
-    for kind in ("watchers", "timers"):
-        assert ignored(f"{directory}/{kind}/a.pid")
-    assert ignored(f"{directory}/.{filename}.runtime/owners.json")
-    if directory in {"watchers", "timers"}:
-        for index in range(32):
-            stem = "0123456789abcdef0123456789abcdef"
-            changed = stem[:index] + ("1" if stem[index] == "0" else "0") + stem[index + 1 :]
-            assert ignored(f"{directory}/{changed}.pid")
-    assert ignored("user-only/keep.json")
+@pytest.mark.parametrize("directory", ["root\nindex", "root\rindex"])
+def test_unrepresentable_literal_ignore_refuses_before_writes(
+    adapter, workspace, monkeypatch, directory
+):
+    monkeypatch.setenv("GIT_HARNESS_DIR", directory)
+    before = tree(workspace.root)
+    assert config() == 2 and not adapter.requests and tree(workspace.root) == before
 
 
 def test_ignore_collision_fix_does_not_override_existing_user_choices(
@@ -544,7 +508,7 @@ def test_ignore_collision_fix_does_not_override_existing_user_choices(
         capture_output=True,
         text=True,
     )
-    assert result.returncode == 0 and "*.json" in result.stdout
+    assert result.returncode == 0 and ".harness/" in result.stdout
 
 
 def test_history_ignore_replaces_only_managed_rules_without_untracking_or_changing_data(
@@ -608,7 +572,7 @@ def test_history_ignore_replaces_only_managed_rules_without_untracking_or_changi
         subprocess.run(
             [git, "check-ignore", "--no-index", "-q", "--", str(descriptor)], cwd=workspace.work
         ).returncode
-        == 1
+        == 0
     )
     assert (
         subprocess.run(
@@ -617,8 +581,13 @@ def test_history_ignore_replaces_only_managed_rules_without_untracking_or_changi
         == 0
     )
     subprocess.run([git, "add", "-f", "--", str(segment)], cwd=workspace.work, check=True)
+    subprocess.run([git, "add", "-f", "--", str(descriptor)], cwd=workspace.work, check=True)
     tracked = subprocess.check_output([git, "ls-files"], cwd=workspace.work, text=True).splitlines()
-    assert tracked == [".harness/history/2026-12-22.001.jsonl", ".harness/history/index.json"]
+    assert tracked == [
+        ".harness/agent.json",
+        ".harness/history/2026-12-22.001.jsonl",
+        ".harness/history/index.json",
+    ]
     before = tree(workspace.root)
     assert config() == 0 and tree(workspace.root) == before
 
@@ -643,7 +612,7 @@ def test_launch_ignore_does_not_claim_external_configuration_or_symlink_referent
     assert (workspace.work / ".gitignore").is_file() and not (external / ".gitignore").exists()
     if alias:
         assert selected.is_symlink()
-    for parent, ignored in ((workspace.work / "nested", True), (external / ".fixture", False)):
+    for parent, ignored in ((workspace.work / "nested", False), (external / ".fixture", False)):
         parent.mkdir(exist_ok=True)
         temporary = parent / ".git-harness-config-interrupted"
         temporary.write_text("interrupted temporary")
@@ -652,3 +621,56 @@ def test_launch_ignore_does_not_claim_external_configuration_or_symlink_referent
             cwd=workspace.root,
         )
         assert result.returncode == (0 if ignored else 1)
+
+
+@pytest.mark.parametrize("newline", [b"\n", b"\r\n"])
+@pytest.mark.parametrize("ending", [b"", b"\n", b"\r\n"])
+def test_exact_legacy_instructions_removed_only_between_markers(
+    adapter, workspace, newline, ending
+):
+    path = workspace.work / "AGENTS.md"
+    prefix, suffix = b"User-owned prefix \xf0\x9f\x9a\x80\n", ending + b"User-owned suffix"
+    block = MANAGED.rstrip("\n").encode().replace(b"\n", newline)
+    # Marker EOF is independently covered by an empty suffix.
+    if not ending:
+        suffix = b""
+    original = prefix + block + suffix
+    path.write_bytes(original)
+    path.chmod(0o640)
+    before = tree(workspace.root)
+    assert config("--dry-run") == 0 and tree(workspace.root) == before
+    assert config() == 0
+    assert path.read_bytes() == prefix + suffix and stat.S_IMODE(path.stat().st_mode) == 0o640
+    before = tree(workspace.root)
+    assert config() == 0 and tree(workspace.root) == before
+
+
+@pytest.mark.parametrize(
+    "contents",
+    [
+        MANAGED.replace("Agent communication", "My customized instructions").encode(),
+        b"<!-- git-harness:begin -->",
+        b"<!-- git-harness:end -->",
+        MANAGED.encode() * 2,
+        b"inline " + MANAGED.encode(),
+        b"<!-- git-harness:begin -->\n\xff\n<!-- git-harness:end -->",
+    ],
+)
+def test_unknown_instruction_blocks_remain_nonblocking_and_actionable(
+    adapter, workspace, capsys, contents
+):
+    path = workspace.work / "AGENTS.md"
+    path.write_bytes(contents)
+    before = path.read_bytes(), path.stat().st_mtime_ns
+    assert config() == 0 and [request.dry_run for request in adapter.requests] == [True, False]
+    assert (path.read_bytes(), path.stat().st_mtime_ns) == before
+    assert "review and remove them manually" in capsys.readouterr().out
+    assert (workspace.work / ".fixture/settings.json").exists()
+    assert config() == 0 and (path.read_bytes(), path.stat().st_mtime_ns) == before
+
+
+def test_instruction_file_without_markers_is_byte_preserved(adapter, workspace):
+    path = workspace.work / "AGENTS.md"
+    path.write_bytes(b"User instructions\r\n\xff\x00 unchanged")
+    before = path.read_bytes(), path.stat().st_mtime_ns
+    assert config() == 0 and (path.read_bytes(), path.stat().st_mtime_ns) == before

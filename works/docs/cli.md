@@ -115,7 +115,7 @@ trust yourself. This command does not grant trust or launch an agent.
 
 | Option | Meaning/default |
 |---|---|
-| `--config-dir PATH` | Native integration root, default `.`; AGENTS.md and .gitignore always use the command cwd |
+| `--config-dir PATH` | Native integration root, default `.`; legacy instruction cleanup and .gitignore use the command cwd |
 | `--harness H` | Repeatable selection, deduplicated in order; omitted selects all adapters with configuration support |
 | `--dry-run` | Show planned create/update/unchanged paths/actions without writes |
 
