@@ -198,8 +198,10 @@ Outcome: COMPLETED RELEASE READINESS, not yet published. Manager closes after in
 Administrative ordering correction (supervisor/1 bounded process interpretation,2026-12-23): approved018 defines081 as RELEASE READINESS and requires relatedtaskclosures beforecurrent-specapplication. OriginalAC5 mistakenly put later managerexecution before thisclosure: "After accepted gates, approved current-spec application/archive and authorized publication/cleanup are executed by manager with original evidence/history/unrelated edits preserved." Preserve this obligation as the explicit checklist below; revise only acceptance handoff ordering, no product/spec requirement or newtask/approvalgate. R1's actualAC1–4 readinessverdict remains unchanged; manager accepts its deliveryhandoff and does not claim futureactions happened.
 
 ### Post-closure manager delivery obligations
-- [ ] Apply and archive exactapproved018→019→020 after all related taskclosures and baseline/conflict checks; preserve currentunaffectedcontracts/norms/history.
+- [x] Apply and archive exactapproved018→019→020 after all related taskclosures and baseline/conflict checks; preserve currentunaffectedcontracts/norms/history.
 - [ ] Recheck version/tag availability, publish authorized annotatedv1.0.7 on exacta5 through TrustedPublishing, independently verify actualPyPI/source artifact identity and publicprivacy delta.
 - [ ] Complete safe authorized postrelease main/branch/PR consolidation and record actual outcomes, preserving owner/framework/LICENSE changes, taskhistory/notes/evidence and meaningfulrefs.
 
 No final release-complete claim until these actual delivery steps finish. No furtherdeveloperimplementation/reviewercomponentwork absentconcretenewfinding. Mind: reused supervisorinterpretation ofapprovedreadiness/lifecycleordering plus independentfinalCI/artifact/privacy evidence; no newduplicatenote.
+
+Manager actualdelivery outcome1: all related074–087requiredtasks successfullyclosed (081readiness), approved0188artifacts/base/additionabsence plus019/020coordinatedoverlaps verified; appliedONLY9unique currentcontract/scenario paths and archivedsameIDs018→019→020 outcomeapplied. Current011exact020/current006exact019/current005exact019; unaffectednorms/contracts untouched. Approvedrevision/sourcehistory retained, no publicsource/version/artifact/protectionchange or publicationclaim.

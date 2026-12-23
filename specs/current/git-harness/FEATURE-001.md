@@ -2,7 +2,7 @@
 
 ## R1 - Runtime
 
-Use Python >=3.11, uv, `works/pyproject.toml` and a `works/src/` layout. Distribution and executable: `git-harness`; import package: `git_harness`. Provide a console entry point and `python -m git_harness`. Use watchdog, croniter, unique-namer and psutil. Use the standard library for other operations unless a new dependency is approved. Use session-migrate source as a reference, not a required runtime dependency by default. Keep `works/uv.lock` for reproducible development. Use a standard PEP 517 build backend. Build a wheel and source distribution.
+Use Python >=3.11, uv, `works/pyproject.toml` and a `works/src/` layout. Distribution and executable: `git-harness`; import package: `git_harness`. Provide a console entry point and `python -m git_harness`. Use watchdog, croniter, unique-namer and psutil. Use the standard library for other operations except the owner-approved official MCP Python SDK for FEATURE-013. Proposed dependency authorization is plain mcp>=2.4,<3 with its required locked transitive dependencies, without optional extras or another MCP framework; do not install it before this change is approved. Use session-migrate source as a reference, not a required runtime dependency by default. Keep `works/uv.lock` for reproducible development. Use a standard PEP 517 build backend. Build a wheel and source distribution.
 
 Release numbering uses the 1.0.x series. Prepare the first release as 1.0.0;
 subsequent patch releases use 1.0.1, 1.0.2 and so on. Keep package metadata,
@@ -31,8 +31,9 @@ All target commands accept `--target PATH` (default `.`, except system-wide `sto
 | stop | --gc, --agent-id ID, --session ID, --watcher SELECTOR, --timer SELECTOR, --timeout DURATION (5s), internal --hook H | Stop target triggers or collect system-wide orphan workers with --gc; preserve history |
 | sync | --harness H (current), --session ID, --dry-run, --json, internal --hook H | Checkpoint history and prepare requested native session |
 | message | optional positional MESSAGE (stdin if absent), --from PATH (absent) | Submit one message and exit |
-| watcher | --path GLOB (repeatable, required), --ignore GLOB (repeatable), --events TYPES (all), --debounce 10s, --max-wait 60s, --message TEXT | Monitor and send filesystem batches |
-| timer | exactly one of --cron EXPR or --every DURATION, --timezone ZONE (local), --message TEXT | Send scheduled ticks |
+| watcher | --path GLOB (repeatable; required except remove), --ignore GLOB (repeatable), --events TYPES (all), --debounce 10s, --max-wait 60s, --inactive-for DURATION (absent), --message TEXT, --save, --remove NAME | Monitor changes or inactivity; optionally save/remove a named definition |
+| timer | exactly one of --cron EXPR or --every DURATION except remove, --timezone ZONE (local), --message TEXT, --save, --remove NAME | Send scheduled ticks; optionally save/remove a named definition |
+| mcp | --target PATH (.), standard help/verbosity; operation budgets apply to calls, not server lifetime | Serve project-local MCP tools over stdio; no interactive output on protocol streams |
 
 Watcher and timer also accept `--name NAME` (optional), `--background/-b` (off), `--log-file PATH` (none), `--check-interval 30s`, `--unavailable-timeout 10m` (0 or never also valid). Config and prime do not accept target options. Config uses current directory for AGENTS.md. H is codex, claude, opencode, pi or antigravity. Do not expose a generic transport override. See respective features for semantics.
 
@@ -45,7 +46,7 @@ Exit 0: operation succeeded, no change necessary, or identical trigger already r
 From `works/`, `uv sync --dev`, `uv run pytest`, `uv build` MUST work. Test install from the built wheel in an isolated environment. Verify `uvx` invocation from a local wheel or test index. Do not publish until the owner approves. Verify distribution name availability before release; do not silently rename.
 ## R5 - Command interface
 
-Each of the ten commands MUST implement the same typed Command protocol in commands/base.py. Use these members:
+Each of the eleven commands MUST implement the same typed Command protocol in commands/base.py. Use these members:
 
 ```python
 class Command(Protocol):
@@ -98,6 +99,10 @@ Use the following defaults when the user omits an option. An absent value is not
 | watcher | --events | created,modified,deleted,moved |
 | watcher | --debounce | `10s` |
 | watcher | --max-wait | `60s` |
+| watcher | --inactive-for | absent: change-event mode; positive duration selects inactivity-only mode |
+| watcher, timer | --save | false; true requires --name, validates/saves and starts |
+| watcher, timer | --remove | absent; explicit saved name removes configuration and stops its matching verified worker |
+| mcp | --target | `.`; fixes the default target and relative-path context for tool calls |
 | watcher, timer | --message | absent; omit field from event |
 | watcher, timer | --name | absent; omit field from PID record |
 | watcher, timer | --background, -b | false; foreground |
@@ -137,3 +142,7 @@ Reject empty or invalid values. Explicit file targets bypass the directory and f
 | Agent identifier | unique-namer animal category, four alphanumeric suffix characters |
 
 Define shared defaults once in code. Test actual behavior with omitted arguments, explicit overrides and invalid values. Test help output against the same defaults. Do not require the user to set an environment variable or pass an optional parameter to obtain the documented default behavior.
+
+## R7 - Saved-trigger and MCP CLI forms
+
+`--save` and `--remove NAME` are mutually exclusive. `--save` requires a nonempty --name; foreground/background still selects immediate execution, while later managed restoration is always background. Plain watcher/timer commands remain transient. Remove requires no watcher paths or timer schedule and rejects simultaneous execution options; it accepts target and normal operational/verbosity options. No --add alias is introduced. FEATURE-004 R5/R6 and FEATURE-013 define the new behavior. Config/prime retain their existing target-option exceptions; mcp uses its explicit launch context.

@@ -20,7 +20,7 @@ session-file or database paths, local sockets, PIDs, boot identity, native profi
 configuration or model selection. Prefer omitting redundant location hints; any
 necessary project location hint MUST be relative to a verified project anchor.
 Do not rewrite paths inside user/tool conversation content or old Git commits.
-Persistent history remains trackable; no automatic Git operation is introduced.
+Persistent history remains trackable through explicit inclusion despite the default generated ignore rules (FEATURE-006 R1); no automatic Git operation, untracking or deletion is introduced.
 
 ## R3 - Portable event model
 

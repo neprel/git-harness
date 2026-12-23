@@ -34,6 +34,8 @@ model call. Native delivery is primary; tmux is a verified fallback only.
 Record actual configured-mode and terminal limitations separately. A tmux-only or
 owned-run test does not prove every standalone-window attachment mode.
 
+Saved named watcher/timer definitions, generic filesystem inactivity notifications and project-local MCP tools extend the same local operations. MCP run explicitly creates a NEW tmux window for the ordinary managed interactive command; message/check never launch a replacement. MCP is stdio, not a remote daemon or another agent registry.
+
 ## Operating environment
 
 Git Harness is a local, single-user engineering tool used in a trusted environment.
@@ -72,6 +74,7 @@ works/src/git_harness/
         message.py
         watcher.py
         timer.py
+        mcp.py
     harnesses/
         __init__.py
         base.py
@@ -101,7 +104,7 @@ works/src/git_harness/
 
 Keep the common portable event model and history storage in history.py. Keep native history read/write in the harness packages. Do not create a common directory of native history converters. Additional private modules inside a harness package are permitted when necessary (for example, history.py for a large native converter). Keep adapter.py as the public implementation of the common interface. Additional harness-specific resources belong in the same package. Use package resource APIs to load these files. Install resources at the native paths required by each harness; source filenames do not define native installation paths.
 
-Use explicit command and harness registries. Keep cli.py limited to parser setup, shared options, dispatch and common error handling. Use shared functions for operations used by more than one command. Do not invoke another command parser or spawn this CLI to reuse an internal operation. Native hooks and plugins can invoke the public CLI. Do not add a generic plugin framework, service container or dynamic discovery system.
+Use explicit command and harness registries. Keep cli.py limited to parser setup, shared options, dispatch and common error handling. Use shared functions for operations used by more than one command. Internal operations continue to share services rather than invoke another parser or spawn this CLI. At the external FEATURE-013 MCP boundary, isolated installed CLI subprocess calls are permitted where needed to preserve stdin/stdout, public invocation and global-state isolation; do not call cli.main on MCP streams or reuse this exception for trigger delivery/internal adapter operations. Native hooks and plugins can invoke the public CLI. Do not add a generic plugin framework, service container or dynamic discovery system.
 
 ## Features
 
@@ -119,6 +122,7 @@ Use explicit command and harness registries. Keep cli.py limited to parser setup
 | FEATURE-010.md | Pi |
 | FEATURE-011.md | Verification and release |
 | FEATURE-012.md | Antigravity CLI |
+| FEATURE-013.md | Project-local MCP access to the CLI |
 
 ## Common rules
 
