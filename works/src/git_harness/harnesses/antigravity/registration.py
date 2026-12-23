@@ -5,6 +5,7 @@ import os
 import sys
 import tempfile
 import time
+from dataclasses import replace
 from pathlib import Path
 
 import psutil
@@ -80,19 +81,21 @@ def main(arguments=None):
             # No current descriptor/owner is adopted by a delayed callback.
             stage = "register"
             adapter = Adapter()
-            data = register(
+            committed = register(
                 target,
                 result.session,
                 adapter,
                 budget.remaining(),
                 adapters={**HARNESSES, adapter.name: adapter},
+                return_receipt=True,
             )
             from .checkpoint import after_status, capture
 
             stage = "capture"
-            capture(result.session, data, budget.remaining())
+            observed = replace(result.session, owner=committed.owner)
+            capture(observed, committed.descriptor, budget.remaining())
             stage = "after_status"
-            report_checkpoint(after_status(result.session, budget.remaining(), origin=origin))
+            report_checkpoint(after_status(observed, budget.remaining(), origin=origin))
         print(
             "git-harness: Antigravity status callback: "
             + json.dumps({"pid": os.getpid(), "stage": stage, "result": "complete"}),

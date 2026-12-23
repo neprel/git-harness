@@ -355,3 +355,26 @@ def test_closed_cleanup_reply_preserves_original_stop_once_without_bulk_sync(bri
     assert calls == ["stop", "result", "error"]
     target = service._target(bridge.context)
     assert service.read_registration(target) == receipt["descriptor"]
+
+
+def test_original_registration_refuses_identical_descriptor_successor_receipt(bridge, monkeypatch):
+    from git_harness import session
+
+    real = service.register
+    captured = {}
+
+    def interleave(target, native, adapter, timeout, **kwargs):
+        result = real(target, native, adapter, timeout, **kwargs)
+        data = result.descriptor if isinstance(result, session.RegistrationReceipt) else result
+        original = session.registered_owner(target, data)[0]
+        captured["original"] = original
+        real(target, native, adapter, timeout, **{**kwargs, "retired_owner": original})
+        assert session.read_registration(target) == data
+        captured["successor"] = session.registered_owner(target, data)[0]
+        return result
+
+    monkeypatch.setattr(service, "register", interleave)
+    with pytest.raises(ValueError, match="changed during registration"):
+        bridge.execute()
+    assert captured["original"].process == captured["successor"].process
+    assert captured["original"].generation != captured["successor"].generation

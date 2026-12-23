@@ -116,6 +116,8 @@ def test_status_handoff_uses_previous_adapter_and_keeps_refusals(
         assert descriptor["previous"]["session_id"] == "old-session"
         assert descriptor["antigravity"]["session_id"] == native.session_id
         assert len(captures) == 1 and failures == []
+        assert captures[0][0].owner == core.registered_owner(target, descriptor)[0]
+        assert captures[0][0].owner.generation
         assert '"result": "complete"' in capsys.readouterr().err
     else:
         assert target.path.read_bytes() == before

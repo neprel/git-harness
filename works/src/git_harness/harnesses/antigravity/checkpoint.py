@@ -39,6 +39,7 @@ def capture(observed, data, timeout):
         or saved.owner is None
         or saved.owner.process != observed.owner.process
         or saved.owner.runtime_id != observed.owner.runtime_id
+        or saved.owner != observed.owner
     ):
         raise HistoryConflict("Antigravity original checkpoint binding differs")
     callback = runtime._process(os.getpid())

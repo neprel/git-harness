@@ -41,8 +41,9 @@ def paired(request, monkeypatch):
     monkeypatch.setattr(sessions, "process_alive", lambda identity: True)
     observed = runtime.observe(source.payload).session
     target = Target(source.work / ".sessions/chosen.json", source.work)
-    data = register(target, observed, Adapter(), 1)
-    checkpoint.capture(observed, data, 1)
+    committed = register(target, observed, Adapter(), 1, return_receipt=True)
+    data = committed.descriptor
+    checkpoint.capture(replace(observed, owner=committed.owner), data, 1)
     saved = native_session(target, data)
     source.callback[0] += 1
     payload = {
@@ -697,3 +698,19 @@ def test_same_callback_allows_compatible_in_place_build_change(paired):
     source.executable.write_bytes(b"compatible replacement bytes and a different size")
     result = checkpoint.after_status(observed.session, 1, origin=origin)
     assert result.added_count == 2 and len(store.snapshot().events) == 2
+
+
+def test_original_capture_cannot_adopt_identical_descriptor_successor(paired):
+    _, target, original, _, _ = paired
+    data = sessions.read_registration(target)
+    sessions.register(
+        target,
+        replace(original, owner=replace(original.owner, generation="")),
+        Adapter(),
+        1,
+        retired_owner=original.owner,
+    )
+    assert sessions.read_registration(target) == data
+    assert sessions.registered_owner(target, data)[0] != original.owner
+    with pytest.raises(HistoryConflict, match="original checkpoint binding differs"):
+        checkpoint.capture(original, data, 1)

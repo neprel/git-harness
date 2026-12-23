@@ -380,9 +380,11 @@ def publish(binding, url, adapter, adapters, timeout):
             ):
                 raise supervisor.OwnedUnknown("Claude target belongs to another current owner")
             native = current
-    expected_owner = native.owner
     native = replace(native, endpoints={**native.endpoints, "url": url})
-    register(target, native, adapter, budget.remaining(), adapters=adapters)
+    committed = register(
+        target, native, adapter, budget.remaining(), adapters=adapters, return_receipt=True
+    )
+    expected_owner = committed.owner
     data = read_registration(target)
     owner, alive = registered_owner(target, data)
     current = native_session(target, data, owner)
@@ -392,7 +394,7 @@ def publish(binding, url, adapter, adapters, timeout):
         or expected_owner is None
         or owner.process != expected_owner.process
         or owner.runtime_id != expected_owner.runtime_id
-        or (expected_owner.agent_id and owner != expected_owner)
+        or owner != expected_owner
         or current.session_id != binding.sid
         or current.endpoints.get("url") != url
         or current.history_context != native.history_context
