@@ -24,7 +24,7 @@ This is presentation of alreadyapproved implemented behavior, not newrequirement
 - [ ] Proportionate link/anchor/example/Mermaid consistency checks pass and independent reviewer accepts exact docs revision. No Native/fullmatrix/package release is required for this editorial task.
 
 ## Progress
-Owner-authorized postrelease editorial work queued for developer/1; dependency081closed. Existingroot is about100lines and still has obsolete1.0.6warning. Previousdiagram found atd17546fb (How it connects); currentbehavior includes generalMCP and savedautomation. Manager scoped this to one README, no product change/newdiscoveryquestion. Worker claims canonical work/developer/1 path and commits before implementation/handoff per taskrules.
+Claimed by developer/1 for owner-authorized postrelease editorial work; dependency081closed and manager-resolved2point prerequisite verified. Existingroot is about100lines and still has obsolete1.0.6warning. Previousdiagram found atd17546fb (How it connects); currentbehavior includes generalMCP and savedautomation. Manager scoped this to one README, no product change/newdiscoveryquestion. Worker claims canonical work/developer/1 path and commits before implementation/handoff per taskrules.
 Mind(manager): recalled NORM001 minimum complexity, existing root history and accepted docs/CLI/currentrelease; capture none (direct owner editorial correction).
 
 ## Estimation
