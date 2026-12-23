@@ -10,3 +10,10 @@
 
 ## Antigravity explanation under research
 Generated localsettings currently contains only managedstatusLine. Configuration reads nativeHOME statusdefinition to preserve/delegate originalstatus output, leaves HOMEsettings unchanged, and creates separate projectStop/MCP configuration. Managedrun selects closest generatedlocalsettings and passes it to native. Exact native --settings layering semantics still toverify; do not claim globalsettings are copied/replaced without evidence.
+
+## Research outcomes and confirmed decision
+[Pi](pi.md) establishes firstrejectedlegitimatecontext_edit, wrapperdispatchcontract andstrictminimalno-contentmapping. [Identity](identity-feasibility.md) establishespubliclabel/privateepochcoupling andsame-publicbytescommit/ABA/migrationrisks. [OpenCode](opencode.md) establishessurvivingwriter/status/finalizergap; nativeexitcausebeyondcurrentactivity remainsunattributed.
+
+Ownerconfirmed managedOpenCodequit cancelsunfinishedsame-sessionwork beforehistorysave, withsharedserver/otherSIDsuntouched. ManagerreadonlyactualOpenAPIobservation verified POST/api/session/{sessionID}/interrupt (session.interrupt), resume=false, no requestbody; exactsessionmanualinterrupthelpedowner. This is not an unconditionalhistoricalwriter-cancellation grant or newprocesskillpolicy.
+
+Antigravitynativehelpverifies--settings sessionscopedJSONkeys/neversaved; generatedfilecontainsstatusLineonly and preserves/delegatesoriginalcommand. NormalHOMEsettingsremainnative; projectStop andMCPdefinitionsseparate. RequirementupdateswilldocumentthiswithoutnewAGbehavior.

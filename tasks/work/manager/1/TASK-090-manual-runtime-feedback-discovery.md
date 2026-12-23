@@ -35,8 +35,15 @@ Manager owns identity/ignore/guidance requirement reconciliation and interviewer
 - [ ] Concrete source-linked findings, proposed observable requirements/regressions and implementation task plan receive independent static review, then owner scope/approval as required before product edits.
 
 ## Progress
-Owner manually tested installed1.0.7 in assistant1 and confirmed narrow manual recovery for OpenCode and Pi launcher. Currentreadonlyfacts in linkedFINDINGS. NewPi resume error and policy changes are not yet fixed. No implementation or Native execution authorized by this discovery record.
-Mind: recalled NORM001/currentregistration/nativeguard/codec/configuration contracts plus accepted binding/retention notes; capture after supported findings, no rawhistory copies.
+READ-ONLY research contributions complete; drafting one corrective contract/implementation plan. Pi launcher package-check cause and exactcontext_edit compatibility predicate supported in [Pi findings](../../../../probes/TASK-090-manual-runtime-feedback/pi.md). PublicID currently actsasruntimeepoch; samePID/SIDreturn andsame-publicbytespublication requireoneprivategeneration insideexistingproof/receipts, not a publicfield/registry ([identity feasibility](../../../../probes/TASK-090-manual-runtime-feedback/identity-feasibility.md)). OpenCode foreground/backend/status/finalizer gap supported in [OpenCode findings](../../../../probes/TASK-090-manual-runtime-feedback/opencode.md).
+
+OwneranswerednormalmanagedOpenCodequit: cancelunfinishedwork in thatsame session, then savehistory; sharedservice/otherSIDsremain. Earlier readonlyboundnativeOpenAPIverified session.interrupt, POST/api/session/{sessionID}/interrupt, resume=false/no body, userexecutedmanualrecovery. No agentmutation/Nativequalification or generalizedper-executionauthorityclaim. Planmustrevalidateoriginalmanagedreceipt/privategeneration/target/backend/SID andserializesuccessor handoff; later-runhistoricalwritersremainactionable refusal, notautoabort.
+
+Confirmedconfigintent: defaultmanagedignoreONLY.harness/, configuredDIRequivalent, allnestedcontentsignored incldescriptor/savedsettings; noleadingrootanchor/temp-prefix/multifilepattern, unrelatedrulespreserved/explicitGitincludepossible. StopAGENTScommunicationinjectionbecauseMCP; knownmarkedlegacyblockcleanup preservesuserinstructions, noautomaticcreation. Currentcontracts002/003/004/005/006 explicitlyneedcoordinatedupdates, not just codepatches. Wrapper/history/OpenCodedetails remainexistingcontractcorrectness withinownerbounds.
+
+Antigravityanswerverifiedinstalled--settings help: settingskeysapplytosessiononly/neversaved. Generatedlocalfile currentlyonlystatusLine bridge/delegatedoriginalstatus; nativeHOMEsettings unchanged, separateprojectStop/MCP files. Managedrun choosesclosestconfiguredfile/passesabsolute--settings; MCPdoesnotreplace lifecyclecallbacks. No newAGbehavior requested.
+
+No product/livehistory/registration/config/processchanges. Ownerdata parsedonlyinmemory; safecontributionfilescontainstructure/sourcefacts/syntheticcontrol, no transcript/privatepaths/IDs. Next: exactproposedfullreplacements+boundedtaskDAG/verification, independentstaticreview, ownerapproval beforeanyimplementation/releaseestimationgateactivation. Mind: reused NORM001/currentcontracts+binding/retention; source causalfindings capturedexistingtask-linkednotes, no duplicatecapture.
 
 ## Estimation
 Initial/current manager5 resolved for bounded read-only discovery/planning, comparable TASK074(5,multiple manual issues/contracts/research). No release implementation estimation is inferred; future implementation tasks remain subject to one scoped developer/reviewer task-estimate batch and owner-approved changed intent. No point/hour conversion or retrospective estimate.
@@ -49,3 +56,5 @@ Pending discovery completion.
 
 ## Decisions
 Owner explicitly requested investigation/planning of four runtime/identity problems, then added simplifiedignore and MCP-based removal of generatedAGENTSguidance. Preserve all six now-intents; do not replace the primary investigation with the Antigravity explanatory follow-up. Existing manual fixes were user-executed; agent only read metadata/code/API and did not stop processes/change live state.
+
+OwnerOpenCodepolicyconfirmed2026-12-23: "Cancel that session’s unfinished work, then save history"; othernativeSIDs/sharedservice remainuntouched. This settlesnormalmanagedexit intent, notauthoritytoabortanunrelated/newgeneration/historicalretainedwriter. No furtherquestionnaire orrepeatapprovaloftheanswer.
