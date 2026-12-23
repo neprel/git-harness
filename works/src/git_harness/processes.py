@@ -152,7 +152,11 @@ def _fingerprint(spec: WorkerSpec) -> str:
     }
     value = {
         "target": str(spec.target.path),
-        "owner": {"agent_id": spec.owner.agent_id, "process": asdict(spec.owner.process)},
+        "owner": {
+            "agent_id": spec.owner.agent_id,
+            "process": asdict(spec.owner.process),
+            "generation": spec.owner.generation,
+        },
         "kind": spec.kind,
         "configuration": configuration,
     }
@@ -875,6 +879,16 @@ def stop_workers(
                 expected_owner is not None and record.agent_id != expected_owner.agent_id
             ):
                 continue
+            if expected_owner is not None:
+                from .local_state import owner as captured_owner
+
+                try:
+                    associated = captured_owner(_worker_state(target, record)["owner"])
+                except (OSError, KeyError, TypeError, ValueError, GitHarnessError):
+                    refused("inspection_unknown", kind, report)
+                    continue
+                if associated != expected_owner:
+                    continue
             status = worker_status(target, record)
             if status == "unknown":
                 refused("status_unknown", kind, report)

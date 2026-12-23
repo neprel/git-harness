@@ -30,12 +30,13 @@ def current(workspace, fake_harness):
 
 def test_same_process_sid_reload_preserves_label_and_refreshes_endpoints(current):
     target, native, adapter, first = current
+    original = session.registered_owner(target, first)[0]
     updated = session.register(
         target, replace(native, endpoints={"socket": "/private/new.sock"}), adapter, 1
     )
     assert updated["agent_id"] == first["agent_id"]
     assert updated["fake"]["socket"] == "/private/new.sock"
-    assert session.registered_owner(target, updated)[1] is True
+    assert session.registered_owner(target, updated) == (original, True)
     raw = json.loads((target.runtime_directory / "owners.json").read_bytes())
     assert raw["version"] == 2 and "enrollments" not in raw
     assert session.native_session(target, updated).history_context == "original source"
@@ -96,7 +97,7 @@ def test_manual_descriptor_preserves_ended_source_and_interrupted_old_pair(
         assert session.registered_owner(target, first)[0].process == native.owner.process
     else:
         data = session.register(target, manual, adapter, 1, descriptor_only=True)
-        assert data["agent_id"] != first["agent_id"]
+        assert data["agent_id"] == first["agent_id"]
         assert session.registered_owner(target, data) == (None, None)
         assert session.native_session(target, data).history_context is None
     assert session.retained_native_sessions(target) == saved
@@ -111,13 +112,19 @@ def test_manual_descriptor_does_not_complete_managed_launch(current):
     assert local_state.launch_record(other)["receipt"] is None
 
 
-def test_observed_same_process_sid_switch_gets_fresh_label_and_keeps_former_locator(current):
+def test_observed_same_process_sid_switch_preserves_label_and_rotates_generation(current):
     target, native, adapter, first = current
+    a1 = session.registered_owner(target, first)[0]
     second = session.register(
         target, replace(native, session_id="B", history_context="second source"), adapter, 1
     )
+    b = session.registered_owner(target, second)[0]
     third = session.register(target, native, adapter, 1)
-    assert len({first["agent_id"], second["agent_id"], third["agent_id"]}) == 3
+    a2 = session.registered_owner(target, third)[0]
+    assert {first["agent_id"], second["agent_id"], third["agent_id"]} == {first["agent_id"]}
+    assert len({a1.generation, b.generation, a2.generation}) == 3
+    assert a1 != a2 and a1.process == a2.process
+    assert len(session.retained_native_sessions(target, "fake", "A")) == 2
     assert (
         session.retained_native_sessions(target, "fake", "B")[0].history_context == "second source"
     )
@@ -152,9 +159,11 @@ def test_failed_descriptor_replace_keeps_old_pair_and_reconciles_same_native_can
     assert session.read_registration(target) == first
     assert session.native_session(target, first).session_id == "A"
     staged = local_state.load(target)["current"]["descriptor"]
+    staged_generation = local_state.load(target)["current"]["entry"]["owner"]["generation"]
     monkeypatch.setattr(session, "atomic_json", original)
     result = session.register(target, candidate, adapter, 1)
     assert result["agent_id"] == staged["agent_id"] and result["fake"]["session_id"] == "B"
+    assert session.registered_owner(target, result)[0].generation == staged_generation
 
 
 def test_active_incomplete_publication_is_not_overwritten_by_unrelated_claim(current, monkeypatch):
@@ -201,13 +210,14 @@ def test_malformed_potentially_active_record_is_reported_without_reset(current):
     assert error.value.code == "uncertain_owner" and path.read_bytes() == before
 
 
-def test_observed_return_to_same_sid_gets_fresh_label_and_rejects_stale_callback(current):
+def test_observed_return_to_same_sid_rotates_generation_and_rejects_stale_callback(current):
     target, native, adapter, first = current
     old_owner, _ = session.registered_owner(target, first)
     second = session.register(target, native, adapter, 1, retired_owner=old_owner)
-    assert second["agent_id"] != first["agent_id"]
+    assert second["agent_id"] == first["agent_id"]
+    assert session.registered_owner(target, second)[0].generation != old_owner.generation
     before = (target.runtime_directory / "owners.json").read_bytes()
-    with pytest.raises(GitHarnessError, match="older owner label"):
+    with pytest.raises(GitHarnessError, match="older owner generation"):
         session.register(target, native, adapter, 1, retired_owner=old_owner)
     assert session.read_registration(target) == second
     assert (target.runtime_directory / "owners.json").read_bytes() == before
@@ -246,18 +256,24 @@ def test_concurrent_same_native_init_serializes_to_one_label(current):
     from threading import Barrier
 
     target, native, adapter, first = current
+    original = session.registered_owner(target, first)[0]
     ready = Barrier(2)
 
     def initialize(index):
         ready.wait()
         return session.register(
-            target, replace(native, endpoints={"socket": f"/fixture/{index}"}), adapter, 2
+            target,
+            replace(native, endpoints={"socket": f"/fixture/{index}"}),
+            adapter,
+            2,
+            return_receipt=True,
         )
 
     with ThreadPoolExecutor(max_workers=2) as workers:
         values = list(workers.map(initialize, range(2)))
-    assert {value["agent_id"] for value in values} == {first["agent_id"]}
-    assert session.read_registration(target) in values
+    assert {value.descriptor["agent_id"] for value in values} == {first["agent_id"]}
+    assert {value.owner for value in values} == {original}
+    assert session.read_registration(target) in [value.descriptor for value in values]
     assert session.registered_owner(target, session.read_registration(target))[1] is True
 
 
@@ -270,7 +286,8 @@ def test_original_launch_receipt_survives_later_root_and_only_own_helper_clears(
     second = session.register(other, replace(native, session_id="B"), adapter, 1)
     captured = local_state.helper_receipt(other, helper)
     assert captured.session_id == "A" and captured.owner.agent_id == first["agent_id"]
-    assert captured.owner.agent_id != second["agent_id"]
+    assert captured.owner.agent_id == second["agent_id"]
+    assert captured.owner.generation != session.registered_owner(other, second)[0].generation
     local_state.finish_helper(other, replace(helper, created_at=helper.created_at + 1), 1)
     assert local_state.helper_receipt(other, helper) == captured
     local_state.finish_helper(other, helper, 1)
@@ -368,3 +385,98 @@ def test_deferred_result_reports_observed_state_without_send_or_fallback(
         result.reason == f"session cannot safely accept input ({status}): verified input limitation"
     )
     assert not adapter.sent
+
+
+@pytest.mark.parametrize("after_commit", [False, True])
+def test_same_public_bytes_have_atomic_private_generation_commit(
+    current, monkeypatch, after_commit
+):
+    target, native, adapter, first = current
+    public = target.path.read_bytes()
+    previous = session.registered_owner(target, first)[0]
+    atomic = session.atomic_json
+
+    def interrupt(path, value):
+        assert path != target.path, "unchanged descriptor is not the generation commit"
+        if after_commit:
+            atomic(path, value)
+        raise OSError("synthetic private publication interruption")
+
+    monkeypatch.setattr(session, "atomic_json", interrupt)
+    with pytest.raises(OSError):
+        session.register(target, native, adapter, 1, retired_owner=previous)
+    assert target.path.read_bytes() == public
+    selected = session.registered_owner(target, first)[0]
+    assert (selected.generation != previous.generation) is after_commit
+    monkeypatch.setattr(session, "atomic_json", atomic)
+    if after_commit:
+        with pytest.raises(GitHarnessError, match="older owner generation"):
+            session.register(target, native, adapter, 1, retired_owner=previous)
+        repeated = session.register(target, native, adapter, 1, return_receipt=True)
+        assert repeated.owner == selected
+    else:
+        result = session.register(
+            target, native, adapter, 1, retired_owner=previous, return_receipt=True
+        )
+        assert result.owner != previous
+    assert session.read_registration(target) == first
+
+
+def test_verified_legacy_same_runtime_migrates_once_without_reviving_receipt(current):
+    from git_harness.processes import stop_workers
+
+    target, native, adapter, first = current
+    path = target.runtime_directory / "owners.json"
+    state = json.loads(path.read_bytes())
+    state["current"]["entry"]["owner"].pop("generation")
+    for binding in state["bindings"]:
+        binding["owner"].pop("generation")
+    session.atomic_json(path, state)
+    legacy = session.registered_owner(target, first)[0]
+    assert legacy.generation == ""
+    result = session.register(target, native, adapter, 1, return_receipt=True)
+    assert result.descriptor == first and result.owner.generation
+    assert session.register(target, native, adapter, 1, return_receipt=True).owner == result.owner
+    with pytest.raises(GitHarnessError, match="expected runtime"):
+        stop_workers(target, 1, expected_owner=legacy)
+
+
+@pytest.mark.parametrize("generation", [None, 1, "bad", "g" * 32])
+def test_malformed_generation_is_not_adopted_or_repaired(current, generation):
+    target, native, adapter, _ = current
+    path = target.runtime_directory / "owners.json"
+    state = json.loads(path.read_bytes())
+    state["current"]["entry"]["owner"]["generation"] = generation
+    session.atomic_json(path, state)
+    before = path.read_bytes(), target.path.read_bytes()
+    with pytest.raises(GitHarnessError, match="local session state"):
+        session.register(target, native, adapter, 1)
+    assert (path.read_bytes(), target.path.read_bytes()) == before
+
+
+def test_copied_descriptor_keeps_logical_id_without_importing_owner_authority(current, monkeypatch):
+    target, native, adapter, first = current
+    original_owner = session.registered_owner(target, first)[0]
+    other = Target(target.path.with_name("copy.json"), target.launch_directory)
+    session.atomic_json(other.path, first)
+    assert session.registered_owner(other, first) == (None, None)
+    monkeypatch.setattr(
+        adapter, "probe", lambda request: ProbeResult(False, Activity.OFFLINE, "ended")
+    )
+    result = session.register(other, native, adapter, 1, return_receipt=True)
+    assert result.descriptor == first
+    assert result.owner.generation != original_owner.generation
+    assert session.registered_owner(target, first)[0] == original_owner
+
+
+def test_old_captured_session_cannot_refresh_identical_successor(current):
+    target, native, adapter, data = current
+    original = session.native_session(target, data)
+    session.register(target, native, adapter, 1, retired_owner=original.owner)
+    before = (target.runtime_directory / "owners.json").read_bytes(), target.path.read_bytes()
+    with pytest.raises(GitHarnessError, match="older owner generation"):
+        session.register(target, original, adapter, 1)
+    assert (
+        (target.runtime_directory / "owners.json").read_bytes(),
+        target.path.read_bytes(),
+    ) == before

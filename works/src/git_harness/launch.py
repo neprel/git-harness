@@ -474,8 +474,8 @@ def wait_registration(target, before, prepared, child, identity, intent):
                     owner is not None
                     and alive is True
                     and owner == receipt.owner
-                    and owner.agent_id
-                    != local_state.pending_label(target, local_state.load(target))
+                    and local_state.generation(asdict(owner))
+                    != local_state.pending_generation(target, local_state.load(target))
                     and data["harness"] == receipt.harness
                     and data[receipt.harness]["session_id"] == receipt.session_id
                 ):
@@ -677,9 +677,9 @@ def interactive(
                     and captured.get("receipt") is not None
                 ):
                     receipt = captured["receipt"]
-                    if receipt.get("owner", {}).get("agent_id") == local_state.pending_label(
-                        target, local_state.load(target)
-                    ):
+                    if local_state.generation(
+                        receipt.get("owner")
+                    ) == local_state.pending_generation(target, local_state.load(target)):
                         raise failure("uncertain_owner", "launch receipt is unpublished")
                     native = local_state.native(target, receipt)
                     if native.owner is None:

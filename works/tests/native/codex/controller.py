@@ -1344,7 +1344,9 @@ try:
         )
         assert (b.native.session_id != first_b.session_id) is absent_b
         assert (
-            b.owner.agent_id != first_b_owner.agent_id and b.owner.process != first_b_owner.process
+            b.owner.agent_id == first_b_owner.agent_id
+            and b.owner.generation != first_b_owner.generation
+            and b.owner.process != first_b_owner.process
         )
         warning = "codex has no saved native history; starting a new empty session"
         assert (warning in (target_b.runtime_directory / "diagnostics.log").read_text()) is absent_b
@@ -1389,7 +1391,9 @@ try:
         checkpoint(OUT, "controller", "view_resume_a")
         resumed = View(target_a, "resume-a", expected_sid=a.native.session_id, environment=wrong)
         assert (
-            resumed.owner.agent_id != a.owner.agent_id and resumed.owner.process != a.owner.process
+            resumed.owner.agent_id == a.owner.agent_id
+            and resumed.owner.generation != a.owner.generation
+            and resumed.owner.process != a.owner.process
         )
         resumed.timer_start()
         canonical_before_stale = HistoryStore(target_a).snapshot()

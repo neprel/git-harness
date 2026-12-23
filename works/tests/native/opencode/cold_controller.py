@@ -529,10 +529,12 @@ try:
     replacement = json.loads(service_file.read_text())
     assert replacement["pid"] != info["pid"] and psutil.Process(replacement["pid"]).is_running()
     api = Client(Endpoint(replacement["url"], password=replacement["password"]), replacement["pid"])
-    wait_for(lambda: read_registration(target)["agent_id"] != old_data["agent_id"])
+    wait_for(lambda: native_session(target, read_registration(target)).owner != old.owner)
     current = read_registration(target)
     new = native_session(target, current)
+    assert current["agent_id"] == old_data["agent_id"]
     assert current["opencode"]["session_id"] == sid and new.owner != old.owner
+    assert new.owner.generation != old.owner.generation
     assert new.owner.process.pid == second["pid"] and second["pid"] != first["pid"]
     assert text.encode() in transcript, "old native context was not rendered by resumed TUI"
     appended = "COLD_SCOPE_NEW_TURN"

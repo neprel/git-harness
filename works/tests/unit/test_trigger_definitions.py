@@ -367,7 +367,8 @@ def test_definitions_survive_ended_owner_harness_switch(workspace, fake_harness,
         target, new, successor, 1, adapters={"fake": fake_harness, "other": successor}
     )
     assert changed["triggers"] == {"timers": {"hourly": timer()}}
-    assert changed["agent_id"] != data["agent_id"] and changed["fake"]["session_id"] == "A"
+    assert session.registered_owner(target, changed)[0].generation != owner.generation
+    assert changed["agent_id"] == data["agent_id"] and changed["fake"]["session_id"] == "A"
 
 
 def test_existing_endpoint_change_during_read_only_probe_is_still_unknown(current, monkeypatch):
@@ -694,7 +695,7 @@ def test_managed_restore_confirmation_requires_fresh_published_original_receipt(
     elif wrong == "process":
         identity = ProcessIdentity(identity.pid, identity.created_at + 1)
     elif wrong == "pending":
-        monkeypatch.setattr(local_state, "pending_label", lambda *a: native.owner.agent_id)
+        monkeypatch.setattr(local_state, "pending_generation", lambda *a: native.owner.generation)
     elif wrong == "dead":
         monkeypatch.setattr(launch, "registered_owner", lambda *a: (native.owner, False))
     monkeypatch.setattr(local_state, "launch_record", lambda *a: captured)

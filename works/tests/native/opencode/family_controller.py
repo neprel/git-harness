@@ -230,8 +230,9 @@ def exercise(url, ids, target, environment):
     assert current["opencode"]["session_id"] == b, current
     second = native_session(target, current)
     assert (
-        current["agent_id"] != first_label
+        current["agent_id"] == first_label
         and second.owner != captured.owner
+        and second.owner.generation != captured.owner.generation
         and second.owner.process == captured.owner.process
     )
     second_reference, second_backend = reference(second)
@@ -251,8 +252,9 @@ def exercise(url, ids, target, environment):
     assert current["opencode"]["session_id"] == a, current
     last = native_session(target, current)
     assert (
-        current["agent_id"] != first_label
+        current["agent_id"] == first_label
         and last.owner != captured.owner
+        and last.owner.generation not in {captured.owner.generation, second.owner.generation}
         and last.owner.process == captured.owner.process
     )
     check(target, a, caller)

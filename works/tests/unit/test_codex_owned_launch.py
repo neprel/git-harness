@@ -279,7 +279,10 @@ def supervisor(workspace, monkeypatch):
         assert kwargs["return_receipt"] is True
         assert native.owner.process == identity()
         assert native.endpoints["socket"] == str(endpoint_holder[0])
-        return SimpleNamespace(descriptor={"agent_id": "captured-original"}, enrollment=None)
+        return SimpleNamespace(
+            descriptor={"agent_id": "captured-original"},
+            owner=replace(native.owner, agent_id="captured-original", generation="1" * 32),
+        )
 
     monkeypatch.setattr(launch, "register", enroll)
     receipts = []
@@ -726,7 +729,7 @@ def test_empty_exit_fresh_plan_core_handoff_preserves_canonical_target_and_old_p
 
     incoming = RegistrationAdapter(target, candidate, Budget(2))
     result = register(target, candidate, incoming, 2, adapters={"codex": adapter})
-    assert result["codex"]["session_id"] == OTHER and result["agent_id"] != data["agent_id"]
+    assert result["codex"]["session_id"] == OTHER and result["agent_id"] == data["agent_id"]
     assert core_launch.initialized(target, data, prepared, child_identity)
     assert session._digest(data) in session._proofs(target)
     assert session._proofs(target)[session._digest(data)]["owner"]["runtime_id"] == "codex:" + SID

@@ -304,7 +304,8 @@ def ending(sid, cwd, timeout):
         item.get("boot") == local_boot()
         and item.get("owner") is not None
         and item["owner"].get("process") == asdict(identity)
-        and item["owner"].get("agent_id") != owner.agent_id
+        and local_state.generation(item["owner"])
+        != (owner.generation or "legacy:" + owner.agent_id)
         for item in saved
     ):
         return None

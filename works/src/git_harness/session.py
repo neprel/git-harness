@@ -42,6 +42,13 @@ class RuntimeOwner:
     agent_id: str
     process: ProcessIdentity
     runtime_id: str = field(default="", compare=False, repr=False)
+    generation: str = field(default="", repr=False)
+
+    def __post_init__(self):
+        if not isinstance(self.generation, str) or (
+            self.generation and not re.fullmatch(r"[0-9a-f]{32}", self.generation)
+        ):
+            raise ValueError("invalid private owner generation")
 
 
 @dataclass(frozen=True)
@@ -59,6 +66,7 @@ class NativeSession:
 @dataclass(frozen=True)
 class RegistrationReceipt:
     descriptor: dict
+    owner: RuntimeOwner | None = None
 
 
 @dataclass(frozen=True)
@@ -194,7 +202,10 @@ def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None
         if (value["harness"], value["session_id"]) == (data["harness"], record["session_id"])
     ]
     owned = [
-        value for value in matches if value.get("owner", {}).get("agent_id") == data["agent_id"]
+        value
+        for value in matches
+        if entry is not None
+        and local_state.generation(value.get("owner")) == local_state.generation(entry["owner"])
     ]
     if owned:
         matches = owned
@@ -290,7 +301,8 @@ def _native_contexts(target, data, proof):
                 matches = [
                     item
                     for item in matches
-                    if item.get("owner", {}).get("agent_id") == data["agent_id"]
+                    if local_state.generation(item.get("owner"))
+                    == local_state.generation(proof["owner"])
                 ]
                 if any(
                     local_state.owner(item["owner"]) != local_state.owner(proof["owner"])
@@ -495,6 +507,7 @@ def owner_from_entry(data, proof):
         if (
             owner.agent_id != data["agent_id"]
             or not isinstance(owner.runtime_id, str)
+            or not isinstance(owner.generation, str)
             or type(owner.process.pid) is not int
             or owner.process.pid <= 0
             or not math.isfinite(owner.process.created_at)
@@ -721,7 +734,7 @@ def register(
         raise local_state.unknown("new native process cannot be verified")
     with nullcontext() if _locked else mutation_lock(target, budget.remaining()):
         previous = read_registration(target) if target.path.exists() else None
-        pending_label = None
+        pending_generation = None
         state = local_state.load(target)
         if state is not None and state.get("version") == 2 and state.get("current") is not None:
             candidate = state["current"]
@@ -749,9 +762,16 @@ def register(
                     )
                     if not isinstance(observed, ProbeResult) or observed.available is not True:
                         raise local_state.unknown("unfinished native selection is unknown")
-                    pending_label = proposed.agent_id
+                    pending_generation = proposed.generation
         old_entry = _proofs(target).get(_digest(previous)) if previous else None
         old_owner, alive = registered_owner(target, previous) if previous else (None, False)
+        if (
+            session.owner is not None
+            and session.owner.generation
+            and old_owner is not None
+            and session.owner.generation != old_owner.generation
+        ):
+            raise local_state.unknown("captured registration belongs to an older owner generation")
         if (
             retired_owner is not None
             and previous is not None
@@ -766,7 +786,7 @@ def register(
         if retired_owner is not None and (
             old_owner != retired_owner or retired_owner.process != session.owner.process
         ):
-            raise local_state.unknown("observed transition belongs to an older owner label")
+            raise local_state.unknown("observed transition belongs to an older owner generation")
         transition = False
         if (
             old_owner is not None
@@ -794,7 +814,7 @@ def register(
         if retired_owner is not None:
             if not transition:
                 raise local_state.unknown("native root transition is not verified")
-            pending_label = pending_label or _new_id(retired_owner.agent_id)
+            pending_generation = pending_generation or uuid.uuid4().hex
         data, _ = _prepare_registration(
             target,
             session,
@@ -802,9 +822,28 @@ def register(
             budget.remaining(),
             adapters=adapters,
             revoked_replacement=transition,
-            agent_id=pending_label,
         )
-        if previous and data["agent_id"] != previous["agent_id"] and old_owner is not None:
+        same_owner = (
+            old_owner is not None
+            and session.owner is not None
+            and alive is True
+            and old_owner.process == session.owner.process
+            and previous["harness"] == session.harness
+            and previous[session.harness]["session_id"] == session.session_id
+            and retired_owner is None
+        )
+        admitted_owner = (
+            dataclass_replace(
+                session.owner,
+                agent_id=data["agent_id"],
+                generation=pending_generation
+                or (old_owner.generation if same_owner else "")
+                or uuid.uuid4().hex,
+            )
+            if session.owner is not None
+            else None
+        )
+        if old_owner is not None and admitted_owner != old_owner:
             stop_workers(
                 target,
                 budget.remaining(),
@@ -814,7 +853,7 @@ def register(
                 adapters=adapters,
                 _locked=True,
             )
-        if transition or pending_label is not None:
+        if transition or pending_generation is not None:
             observed = adapter.probe(
                 ProbeRequest(session, budget.remaining(), registration_path=target.path)
             )
@@ -830,26 +869,27 @@ def register(
         entry = (
             {
                 "boot": local_boot(),
-                "owner": asdict(dataclass_replace(session.owner, agent_id=data["agent_id"])),
+                "owner": asdict(admitted_owner),
                 "launch_directory": str(session.launch_directory.resolve()),
             }
             if session.owner is not None
             else None
         )
         state = local_state.publication(target, data, entry, previous, old_entry, session)
-        # A failed descriptor replace leaves the prior pair readable. If it
-        # succeeds, the candidate pair is already durable and needs no receipt.
+        # For identical public bytes the atomic private replacement IS the
+        # generation commit. Changed descriptors retain the prior-pair recovery.
         budget.remaining()
         atomic_json(target.runtime_directory / "owners.json", state)
-        target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        atomic_json(target.path, data)
+        if not same_registration(previous, data):
+            target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            atomic_json(target.path, data)
         if session.owner is not None:
             _complete_launch_intent(target, previous, session, data, captured_launch)
-        return RegistrationReceipt(data) if return_receipt else data
+        return RegistrationReceipt(data, admitted_owner) if return_receipt else data
 
 
 def _prepare_registration(
-    target, session, adapter, timeout, *, adapters=None, revoked_replacement=False, agent_id=None
+    target, session, adapter, timeout, *, adapters=None, revoked_replacement=False
 ):
     from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
 
@@ -949,9 +989,7 @@ def _prepare_registration(
                         ExitCode.CONFLICT,
                     )
     data = dict(previous or {})
-    data["agent_id"] = agent_id or (
-        previous["agent_id"] if same else _new_id(previous["agent_id"] if previous else None)
-    )
+    data["agent_id"] = previous["agent_id"] if previous else _new_id(None)
     data["harness"] = session.harness
     # All endpoint fields describe a runtime, unlike native session IDs.
     for key, record in tuple(data.items()):

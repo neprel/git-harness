@@ -181,7 +181,7 @@ def test_start_keeps_endpoint_published_before_hook_lock_acquisition(native, mon
     assert current.endpoints.get("url") == url
 
 
-def test_actual_metadata_sid_change_registers_new_label_and_old_end_cannot_borrow_it(native):
+def test_actual_metadata_sid_change_keeps_label_and_old_end_cannot_borrow_generation(native):
     hooks.handle(json.dumps(native.payload).encode())
     current = native_session(native.target, read_registration(native.target))
     current = replace(
@@ -198,10 +198,11 @@ def test_actual_metadata_sid_change_registers_new_label_and_old_end_cannot_borro
     native.publish(NEXT)
     hooks.handle(json.dumps({**native.payload, "session_id": NEXT}).encode())
     second = read_registration(native.target)
-    assert second["claude"]["session_id"] == NEXT and second["agent_id"] != first["agent_id"]
+    assert second["claude"]["session_id"] == NEXT and second["agent_id"] == first["agent_id"]
     assert "url" not in second["claude"]
     refreshed = native_session(native.target, second)
     assert refreshed.history_context != current.history_context
+    assert refreshed.owner.generation != current.owner.generation
     assert json.loads(refreshed.history_context)["session_id"] == NEXT
     assert (
         hooks.handle(json.dumps({**native.payload, "hook_event_name": "SessionEnd"}).encode())
@@ -265,7 +266,8 @@ def test_sid_only_end_after_same_process_aba_cannot_stop_successor(native, proce
     if reload:
         hooks.handle(json.dumps(native.payload).encode())
     current = registered_owner(native.target, read_registration(native.target))[0]
-    assert current.agent_id != original.owner.agent_id
+    assert current.agent_id == original.owner.agent_id
+    assert current.generation != original.owner.generation
     program = Path(__file__).resolve().parents[1] / "support/worker_program.py"
     child = processes.spawn([sys.executable, str(program), "--target", str(native.target.path)])
     assert select.select([child.stdout], [], [], 2)[0]

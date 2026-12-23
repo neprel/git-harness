@@ -19,8 +19,10 @@ matches or different ID/name matches are conflicts (exit 6); there is no silent
 ID-over-name precedence. Unknown metadata prevents reliable selector resolution
 (exit 5). Missing matches are safe no-ops. Manual `--agent-id`/`--session` filters
 must match the current target. Hooks additionally require both IDs and verified
-adapter runtime process evidence, so a delayed hook cannot stop a resumed runtime
-that reused the same native session ID.
+adapter runtime process evidence and an original private-generation receipt.
+An unpaired legacy hook cannot borrow today's generation using those IDs. Use
+ordinary explicit stop for manual recovery; delayed cleanup cannot stop a resumed
+runtime that reused the same native session ID.
 
 Records are `watchers/UUID4HEX.pid` or `timers/UUID4HEX.pid` beside agent.json.
 They contain the actual worker PID, psutil creation timestamp, agent ID, startup
@@ -31,7 +33,10 @@ proof files are private. PID records are ignored through an appended `.gitignore
 rule; existing rules are preserved. Do not force-add runtime records to Git.
 
 Private proof binds the worker to this OS boot, actual process arguments and
-runtime owner. An OS equivalence lease covers canonical target, owner, worker
+runtime owner, including its private generation. A stable logical agent ID alone
+never associates a worker with a successor. Original callbacks capture the
+generation; stale cleanup cannot stop a newer generation's workers. An OS
+equivalence lease covers canonical target, owner, worker
 kind and normalized execution configuration. Name, log file and background mode
 are excluded. The owning command must provide normalized scheduling/path values;
 no harness parsing belongs in this service. Equivalent active workers return the

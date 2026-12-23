@@ -2,7 +2,7 @@
 
 import sys
 import uuid
-from dataclasses import replace
+from dataclasses import asdict, replace
 from types import SimpleNamespace
 
 import psutil
@@ -93,6 +93,7 @@ def test_invalid_worker_owner_and_kind_rejected(worker_spec):
         replace(worker_spec, kind="other"),
         replace(worker_spec, command=()),
         replace(worker_spec, owner=replace(worker_spec.owner, agent_id="stale")),
+        replace(worker_spec, owner=replace(worker_spec.owner, generation="0" * 32)),
     ):
         with pytest.raises(GitHarnessError), service.worker(changed, lambda: None):
             pytest.fail("invalid worker entered run phase")
@@ -494,7 +495,9 @@ def test_stop_refusal_retains_closed_actual_boundary_without_changing_failure(
         lambda *args: "unknown" if reason == "status_unknown" else "running",
     )
 
-    monkeypatch.setattr(service, "_worker_state", lambda *args: {"argv": []})
+    monkeypatch.setattr(
+        service, "_worker_state", lambda *args: {"argv": [], "owner": asdict(owner)}
+    )
 
     class Process:
         def create_time(self):
@@ -682,3 +685,12 @@ def test_sigterm_during_closed_publication_always_releases_lease_and_handler(
     assert service.worker_status(worker_spec.target, record) == "stale"
     assert service.stop_workers(worker_spec.target, 1) == [record.identifier]
     assert psutil.Process().is_running()
+
+
+def test_equivalence_fingerprint_includes_private_generation(worker_spec):
+    successor = replace(worker_spec, owner=replace(worker_spec.owner, generation="0" * 32))
+    assert successor.owner.agent_id == worker_spec.owner.agent_id
+    assert successor.owner.process == worker_spec.owner.process
+    assert service._fingerprint(successor) != service._fingerprint(worker_spec)
+    assert service.worker_is_current(worker_spec)
+    assert not service.worker_is_current(successor)

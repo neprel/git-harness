@@ -3,6 +3,7 @@
 import json
 import os
 import subprocess
+from dataclasses import replace
 from types import SimpleNamespace
 
 import psutil
@@ -77,7 +78,9 @@ def owned(workspace, monkeypatch):
         calls.append(("register", native))
         assert kwargs["return_receipt"] and timeout > 0
         assert read_context.home(native) == supervisor.native_home(env)
-        return RegistrationReceipt(descriptor)
+        return RegistrationReceipt(
+            descriptor, replace(native.owner, agent_id=descriptor["agent_id"], generation="1" * 32)
+        )
 
     monkeypatch.setattr(supervisor, "register", register)
     checkpoint = SimpleNamespace(value=None)

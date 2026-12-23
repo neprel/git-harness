@@ -162,7 +162,10 @@ def on_stop(payload, timeout, *, expected_pending=None, origin=None):
         return _skip("older_callback")
     owner = captured["owner"]
     original = RuntimeOwner(
-        owner["agent_id"], ProcessIdentity(**owner["process"]), owner["runtime_id"]
+        owner["agent_id"],
+        ProcessIdentity(**owner["process"]),
+        owner["runtime_id"],
+        owner.get("generation", ""),
     )
     session = NativeSession(
         "antigravity",

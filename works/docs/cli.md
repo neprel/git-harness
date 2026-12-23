@@ -195,8 +195,9 @@ git-harness check --json
 Creation requires an existing target directory or a new explicit `.json` file
 with an existing parent. Init atomically updates the descriptor/local proof,
 retains previous harness IDs/history, and prints `TARGET: AGENT_ID` unless quiet.
-The same verified runtime keeps its label; a new runtime gets a new label only
-after replacement guards pass. Manual descriptor-only init writes no fabricated
+The logical agent ID stays unchanged across runtime/harness changes. After
+replacement guards pass, a true transition gets a new private owner generation;
+idempotent repeats keep it. Manual descriptor-only init writes no fabricated
 process owner or callback receipt.
 Registration success does not establish later reachability.
 Missing/ambiguous automatic discovery or unsupported attachment returns unsupported

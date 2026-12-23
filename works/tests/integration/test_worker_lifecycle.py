@@ -417,3 +417,37 @@ def test_verified_stop_hook_stops_only_trigger(target, processes, fake_harness, 
     worker.wait()
     assert target.path.read_bytes() == original and psutil.Process(owner.process.pid).is_running()
     assert read_workers(target, "watchers") == []
+
+
+def test_same_process_same_sid_generation_handoff_stops_only_original_workers(
+    target, processes, fake_harness
+):
+    """Real worker processes/leases, synthetic native owner, no client or model."""
+    before = target.path.read_bytes()
+    original = spec(target).owner
+    predecessor, old_report = spawn(processes, target)
+    raw_native = NativeSession(
+        "fake",
+        "native-A",
+        target.launch_directory,
+        owner=RuntimeOwner("", original.process, original.runtime_id),
+    )
+    receipt = register(
+        target, raw_native, fake_harness, 3, retired_owner=original, return_receipt=True
+    )
+    predecessor.wait(timeout=3)
+    assert read_workers(target, "watchers") == []
+    assert receipt.owner.agent_id == original.agent_id
+    assert receipt.owner.generation != original.generation
+    assert target.path.read_bytes() == before
+    successor, new_report = spawn(processes, target)
+    assert new_report["id"] != old_report["id"]
+    assert "generation" not in read_workers(target, "watchers")[0]
+    with pytest.raises(GitHarnessError, match="expected runtime"):
+        stop_workers(target, 1, expected_owner=original)
+    assert successor.poll() is None
+    assert register(target, raw_native, fake_harness, 2, return_receipt=True).owner == receipt.owner
+    assert read_workers(target, "watchers")[0]["id"] == new_report["id"]
+    assert stop_workers(target, 3, expected_owner=receipt.owner) == [new_report["id"]]
+    successor.wait(timeout=3)
+    assert psutil.Process(original.process.pid).create_time() == original.process.created_at

@@ -282,7 +282,8 @@ child's OS exit it checkpoints history, then attempts original-worker cleanup ev
 if sync fails. Direct `SessionStart` separately observes the actual native
 PID/birth, SID, cwd and selected profile once and registers that Claude identity;
 it does not wait for MCP or a model turn. Same-SID reload retains the current
-label and endpoint. A verified native SID change uses the existing Core transition.
+logical ID, private generation and endpoint. A verified native SID change retires
+the private generation while preserving the logical ID.
 Missing essential PID publication reports an integration error, never a made-up
 registration. Actual publication/hook ordering remains a native acceptance gate.
 Owned foreground startup retains the existing supervisor handoff and original
@@ -294,7 +295,7 @@ PID/birth/UID, target, SID and profile before capturing an owner for bounded wor
 stop; owned runs retain their foreground finalizer. An unpaired callback does
 nothing. Changes after capture cannot transfer cleanup to a successor. A delayed
 SID-only event entering after A→B→A in the same process does not identify the
-original generation. Existing saved source locators that show another label for
+original generation. Existing saved source locators that show another private generation for
 that process make direct End refuse cleanup, including after reload. These
 locators only refuse ambiguous pairing; they never grant cleanup authority.
 No callback nonce or enrollment registry is added. Native qualification must

@@ -15,6 +15,7 @@ from ...defaults import DEFAULTS, Environment
 from ...diagnostics import warning_scope
 from ...errors import GitHarnessError
 from ...history import HistoryStore, SourceIdentity
+from ...local_state import owner as captured_owner
 from ...processes import ProcessIdentity, stop_workers
 from ...runtime import Budget
 from ...session import NativeSession, RuntimeOwner, Target, local_boot, register, resolve_target
@@ -127,7 +128,7 @@ def registration(context, endpoint, target, identity, budget, adapters, environm
         adapters=adapters,
         return_receipt=True,
     )
-    owner = replace(session.owner, agent_id=committed.descriptor["agent_id"])
+    owner = committed.owner
     return {
         "version": 1,
         "target": str(target.path),
@@ -157,7 +158,11 @@ def original_receipt(value, identity, environment):
     if str(target.path) != value["target"] or context["session_id"] != value["session_id"]:
         raise ValueError("Pi original receipt target/session differs")
     record = value["owner"]
-    if not isinstance(record, dict) or set(record) != {"agent_id", "process", "runtime_id"}:
+    if not isinstance(record, dict) or set(record) - {"generation"} != {
+        "agent_id",
+        "process",
+        "runtime_id",
+    }:
         raise ValueError("Pi original receipt owner differs")
     process = record["process"]
     if not isinstance(process, dict) or set(process) != {"pid", "created_at"}:
@@ -172,7 +177,7 @@ def original_receipt(value, identity, environment):
     return (
         target,
         value["session_id"],
-        RuntimeOwner(record["agent_id"], captured, record["runtime_id"]),
+        captured_owner(record),
     )
 
 
