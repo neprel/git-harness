@@ -182,3 +182,32 @@ def test_missing_source_result_blocks_the_managed_switch(tmp_path):
     state = SwitchState(tmp_path)
     with pytest.raises(ValueError, match="incomplete"):
         state.begin(1, "codex")
+
+
+def test_existing_closed_startup_reason_is_captured_before_cleanup(tmp_path):
+    import json
+    from types import SimpleNamespace
+
+    from git_harness.session import Target
+    from tests.native.mcp_switch import capture_failure
+    from tests.support.native_isolation import record_failure
+    from tests.unit.test_claude_failure_evidence import OWNED_METADATA_WARNING
+
+    target = Target(tmp_path / "agent.json", tmp_path)
+    target.runtime_directory.mkdir()
+    log = target.runtime_directory / "diagnostics.log"
+    log.write_text(OWNED_METADATA_WARNING + "\nPRIVATE_BUFFER\n")
+    case = SimpleNamespace(target=target, report={"phases": [{"harness": "claude"}]})
+    primary = AssertionError("primary refusal must remain")
+    capture_failure(case, primary)
+    log.unlink()  # Projection after cleanup must use the already captured receipt.
+    out = tmp_path / "out"
+    out.mkdir()
+    result = record_failure(out, "native-mcp-tmux", {"controller": case.report})
+    assert result["error_type"] == "AssertionError"
+    warning = result["observation"]["retained_owned_startup_warning"]
+    assert "metadata_cause=FileNotFoundError" in warning
+    assert "metadata_entry=owner-publication" in warning
+    assert "PRIVATE_BUFFER" not in json.dumps(result)
+    capture_failure(case, primary)
+    assert "retained_owned_startup_warning" not in case.report["failure_observation"]

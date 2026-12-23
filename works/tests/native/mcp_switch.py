@@ -14,6 +14,7 @@ from git_harness.processes import ProcessIdentity, read_workers
 from git_harness.session import process_alive
 from git_harness.tmux import TmuxTransport
 from tests.native.claude.capsule import TITLE_TOOLS_PREFIX
+from tests.native.claude.controller import owned_startup_failed
 from tests.native.cycle_controller import Cycle
 from tests.native.cycle_protocol import CLAUDE, REPLIES, TITLE_FORMAT, USERS, State, controlled
 from tests.native.mcp_tools import ARGUMENTS, NAME, config_tool, result_matches, standard_reply
@@ -261,6 +262,16 @@ class Switch(Cycle):
         )
 
 
+def capture_failure(case, error):
+    """Reuse the existing closed helper receipt before pane/profile cleanup."""
+    case.report.update(
+        result="failed", error_type=type(error).__name__, traceback=traceback.format_exc()
+    )
+    phases = case.report.get("phases", [])
+    if phases and phases[-1]["harness"] == "claude":
+        owned_startup_failed(case.target, case.report)
+
+
 def main():
     root, out, manifest = map(Path, sys.argv[1:4])
     out.mkdir(parents=True)
@@ -275,7 +286,7 @@ def main():
                 case.run()
             except BaseException as error:
                 primary = error
-                case.report.update(result="failed", traceback=traceback.format_exc())
+                capture_failure(case, error)
                 (out / "provider-requests.json").write_text(json.dumps(server.requests))
                 raise
     finally:
