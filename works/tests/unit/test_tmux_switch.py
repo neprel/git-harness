@@ -211,3 +211,40 @@ def test_existing_closed_startup_reason_is_captured_before_cleanup(tmp_path):
     assert "PRIVATE_BUFFER" not in json.dumps(result)
     capture_failure(case, primary)
     assert "retained_owned_startup_warning" not in case.report["failure_observation"]
+
+
+def test_controller_captures_primary_receipt_before_pane_cleanup(tmp_path, monkeypatch):
+    import json
+    from types import SimpleNamespace
+
+    from git_harness.session import Target
+    from tests.native import mcp_switch
+    from tests.unit.test_claude_failure_evidence import OWNED_METADATA_WARNING
+
+    target = Target(tmp_path / "agent.json", tmp_path)
+    target.runtime_directory.mkdir()
+    log = target.runtime_directory / "diagnostics.log"
+    log.write_text(OWNED_METADATA_WARNING + "\n")
+    primary = AssertionError("keep original refusal")
+    report = {"phases": [{"harness": "claude"}]}
+
+    def refuse():
+        raise primary
+
+    case = SimpleNamespace(
+        target=target, report=report, run=refuse, pane=SimpleNamespace(dispose=log.unlink)
+    )
+    monkeypatch.setattr(mcp_switch, "Switch", lambda *args: case)
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text("{}")
+    output = tmp_path / "out"
+    monkeypatch.setattr(sys, "argv", ["controller", str(tmp_path), str(output), str(manifest)])
+    with pytest.raises(AssertionError) as caught:
+        mcp_switch.main()
+    assert caught.value is primary and not log.exists()
+    captured = json.loads((output / "controller.json").read_text())
+    assert captured["error_type"] == "AssertionError"
+    assert (
+        "metadata_entry=owner-publication"
+        in captured["failure_observation"]["retained_owned_startup_warning"]
+    )

@@ -230,7 +230,7 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
                 with suppress(Exception):
                     projected["cli_later_snapshot"] = later_message_snapshot(state)
             facts["observation"].update(closed_text_facts(projected))
-    if case == "shared-cycle":
+    if case in {"shared-cycle", "native-mcp-tmux"}:
         with suppress(Exception):
             from tests.native.cycle_observation import closed_cycle_details
 
