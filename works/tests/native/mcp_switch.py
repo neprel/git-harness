@@ -1,0 +1,440 @@
+"""Focused Claude→Codex default-server/tool/context composition, no extra matrix."""
+
+import json
+import re
+import sys
+import time
+import tomllib
+import traceback
+from contextlib import suppress
+from pathlib import Path
+
+import psutil
+
+from git_harness.harnesses.claude.storage import native_home
+from git_harness.history import EventKind, SourceIdentity
+from git_harness.processes import ProcessIdentity, read_workers
+from git_harness.session import process_alive
+from git_harness.tmux import TmuxTransport
+from tests.native.claude.capsule import TITLE_TOOLS_PREFIX
+from tests.native.claude.controller import Scenario, owned_startup_failed
+from tests.native.cycle_controller import Cycle
+from tests.native.cycle_protocol import CLAUDE, REPLIES, TITLE_FORMAT, USERS, State, controlled
+from tests.native.mcp_tools import ARGUMENTS, NAME, config_tool, result_matches, standard_reply
+from tests.native.tmux_switch import Pane, visible_owner
+from tests.support.offline_provider import Handler, OfflineProvider, Step, running_provider
+
+ORDER = ("claude", "codex")
+INDICES = (1, 0)
+
+
+def controlled_messages(body, protocol):
+    messages = body["messages" if protocol == "messages" else "input"]
+    normalized = []
+    for message in messages:
+        content = message.get("content", "")
+        if isinstance(content, list):
+            content = [
+                block
+                for block in content
+                if block.get("type") in {"text", "input_text", "output_text"}
+            ]
+        normalized.append({"role": message.get("role"), "content": content})
+    return controlled(normalized)
+
+
+def current_result(body, protocol, call_id, directory):
+    if not isinstance(call_id, str) or not call_id:
+        return False
+    if protocol == "responses":
+        results = [
+            item
+            for item in body["input"]
+            if item.get("type") == "function_call_output" and item.get("call_id") == call_id
+        ]
+        return len(results) == 1 and result_matches(results[0].get("output"), directory)
+    results = [
+        block
+        for item in body["messages"]
+        if item.get("role") == "user" and isinstance(item.get("content"), list)
+        for block in item["content"]
+        if block.get("type") == "tool_result" and block.get("tool_use_id") == call_id
+    ]
+    if len(results) != 1:
+        return False
+    failed = results[0].get("is_error")
+    content = results[0].get("content")
+    if isinstance(content, str):
+        # Claude's actual current tool result may append its token-budget
+        # metadata. Remove only this observed envelope, never arbitrary prose.
+        content = re.sub(
+            r"\n\n<system-reminder>\n<total_tokens>[0-9]+ tokens left</total_tokens>"
+            r"\n</system-reminder>\Z",
+            "",
+            content,
+        )
+    return (failed is None or failed is False) and result_matches(content, directory)
+
+
+def current_search_result(body, call_id):
+    results = [
+        block
+        for message in body["messages"]
+        if message.get("role") == "user" and isinstance(message.get("content"), list)
+        for block in message["content"]
+        if block.get("type") == "tool_result" and block.get("tool_use_id") == call_id
+    ]
+    return (
+        len(results) == 1
+        and (results[0].get("is_error") is None or results[0].get("is_error") is False)
+        and type(results[0].get("content")) in {str, list}
+        and bool(results[0]["content"])
+    )
+
+
+class SwitchState:
+    def __init__(self, directory):
+        self.directory = directory
+        self.phase = 0
+        self.main = [0, 0]
+        self.exposed = [False, False]
+        self.results = [False, False]
+        self.call_ids = [None, None]
+        self.searched = [False, False]
+        self.search_call = None
+        self.title = State()
+
+    def begin(self, phase, sid):
+        if phase not in {0, 1} or phase == 1 and not self.results[0]:
+            raise ValueError("preceding tool roundtrip is incomplete")
+        self.phase = phase
+        self.title.phase, self.title.sid = INDICES[phase], sid
+
+    def reply(self, body, protocol, sequence):
+        phase, index = self.phase, INDICES[self.phase]
+        client = ORDER[phase]
+        if protocol != ("messages" if client == "claude" else "responses"):
+            raise ValueError("wrong current native protocol")
+        title_inputs = (
+            CLAUDE["title_template"].format(payload=USERS[index]),
+            TITLE_TOOLS_PREFIX
+            + "\n"
+            + CLAUDE["title_template"].format(payload=USERS[index].replace("\n", " ")),
+        )
+        if (client == "codex" and body.get("text") == TITLE_FORMAT) or (
+            client == "claude"
+            and any(
+                body.get("messages")
+                == [{"role": "user", "content": [{"type": "text", "text": value}]}]
+                for value in title_inputs
+            )
+        ):
+            return Step(text=self.title.admit(body, protocol)), None
+        if body.get("model") != (CLAUDE["model"] if client == "claude" else "fixture-model"):
+            raise ValueError("wrong fixture model")
+        if client == "codex":
+            self.title._codex_identity(body)
+        wanted = [("user", USERS[1])]
+        if phase:
+            wanted += [("assistant", REPLIES[1]), ("user", USERS[0])]
+        if controlled_messages(body, protocol) != wanted:
+            raise ValueError("lost, duplicated or wrong-role receiving context")
+        if self.call_ids[phase] is None:
+            if self.searched[phase] and not current_search_result(body, self.search_call):
+                raise ValueError("missing successful current native search result")
+            try:
+                name, namespace = config_tool(body, client)
+            except ValueError:
+                # Default Claude exposes MCP lazily. Call only the real offered
+                # search tool once; its result alone never qualifies config.
+                searches = [
+                    tool for tool in body.get("tools", []) if tool.get("name") == "ToolSearch"
+                ]
+                if client != "claude" or self.searched[phase] or len(searches) != 1:
+                    raise
+                schema = searches[0].get("input_schema", {})
+                properties = schema.get("properties", {})
+                if (
+                    schema.get("type") != "object"
+                    or schema.get("required") != ["query"]
+                    or properties.get("query", {}).get("type") != "string"
+                    or properties.get("max_results", {}).get("type") != "number"
+                ):
+                    raise ValueError("unknown native search schema") from None
+                self.searched[phase], self.search_call = True, f"call_{sequence}"
+                self.main[phase] += 1
+                return Step(
+                    kind="tool",
+                    tool_name="ToolSearch",
+                    arguments=json.dumps(
+                        {"query": "select:mcp__git-harness-tools__config", "max_results": 1}
+                    ),
+                ), None
+            self.exposed[phase] = True
+            self.call_ids[phase] = f"call_{sequence}"
+            step = Step(kind="tool", tool_name=name, arguments=json.dumps(ARGUMENTS))
+        elif not self.results[phase] and current_result(
+            body, protocol, self.call_ids[phase], self.directory
+        ):
+            namespace, step = None, Step(text=REPLIES[index])
+            self.results[phase] = True
+        else:
+            raise ValueError("missing actual config result or extra model request")
+        self.main[phase] += 1
+        return step, namespace
+
+
+class SwitchHandler(Handler):
+    def reply(self, body, protocol, sequence):
+        try:
+            with self.server.lock:
+                step, namespace = self.server.state.reply(body, protocol, sequence)
+        except (ValueError, KeyError, TypeError):
+            return self.reject(400, "switch_tool_or_context_refused")
+        return standard_reply(
+            self, getattr(super(), "_" + protocol), body, step, sequence, namespace
+        )
+
+    def _messages(self, body, step, sequence):
+        self.reply(body, "messages", sequence)
+
+    def _responses(self, body, step, sequence):
+        self.reply(body, "responses", sequence)
+
+
+def known_pairs(events):
+    return [(event.role, event.content.text) for event in events if event.kind == EventKind.MESSAGE]
+
+
+class Switch(Cycle):
+    def __init__(self, root, out, manifest, server):
+        super().__init__(root, out, manifest, server)
+        self.pane = Pane(self.env)
+        self.server.state = SwitchState(self.cwd)
+        self.report = {"scope": "Claude→Codex default MCP in real native tmux", "phases": []}
+
+    def progress(self, phase):
+        self.report["stage"] = phase
+        (self.out / "controller.json").write_text(json.dumps(self.report))
+
+    def trust_disposable_project(self):
+        """Same exact-project prerequisite as the accepted Codex fixture."""
+        root, cwd = self.workspace.root.resolve(), self.cwd.resolve()
+        home = Path(self.env["HOME"]).resolve()
+        assert cwd == self.workspace.work.resolve() and cwd.is_relative_to(root)
+        assert home == (root / "home").resolve() and home.is_relative_to(root)
+        assert "CODEX_HOME" not in self.env, "unexpected fixture profile override"
+        path = home / ".codex/config.toml"
+        assert path.resolve().is_relative_to(root) and not path.is_symlink()
+        original = path.read_text()
+        data = tomllib.loads(original)
+        projects = data.get("projects", {})
+        assert isinstance(projects, dict)
+        selected = projects.get(str(cwd))
+        if selected is not None:
+            assert isinstance(selected, dict) and selected.get("trust_level") == "trusted", (
+                "explicit project decision must remain"
+            )
+        else:
+            path.write_text(
+                original
+                + "\n[projects."
+                + json.dumps(str(cwd), ensure_ascii=False)
+                + ']\ntrust_level = "trusted"\n'
+            )
+        self.report["fixture_exact_project_trust"] = True
+
+    def run(self):
+        for client in ORDER:
+            self.cli("config", "--harness", client)
+        path = self.cwd / ".claude/settings.json"
+        settings = json.loads(path.read_text())
+        settings.update(enabledMcpjsonServers=[NAME], disabledMcpjsonServers=["git-harness"])
+        settings["permissions"] = {"allow": ["mcp__git-harness-tools__config"]}
+        path.write_text(json.dumps(settings))
+        path = self.cwd / ".codex/config.toml"
+        path.write_text(
+            path.read_text()
+            + '\n[mcp_servers.git-harness-tools.tools.config]\napproval_mode="approve"\n'
+        )
+        selected = tomllib.loads(path.read_text())["mcp_servers"][NAME]
+        assert (
+            not {"required", "startup_readiness", "enabled", "disabled_tools", "enabled_tools"}
+            & selected.keys()
+        )
+        self.trust_disposable_project()
+        prior, predecessor = (), None
+        for phase, client in enumerate(ORDER):
+            row = {"harness": client, "stage": "starting"}
+            self.report["phases"].append(row)
+            self.view, self.responses = self.pane, set()
+            self.pane.start(
+                [
+                    sys.executable,
+                    "-I",
+                    "-B",
+                    "-m",
+                    "git_harness",
+                    "run",
+                    "--target",
+                    str(self.cwd),
+                    "--harness",
+                    client,
+                ],
+                self.cwd,
+            )
+            actions, seen = [], {}
+            self.progress("registration-wait")
+            native = self.wait(
+                client, actions, seen, lambda frame, client=client: self.current(client)
+            )
+            visible = visible_owner(
+                native, self.pane, self.manifest["clients"][client]["executable"]
+            )
+            if predecessor:
+                assert process_alive(predecessor.owner.process) is False
+                assert TmuxTransport()._pane(predecessor, 15) is None
+                assert visible.owner.process != predecessor.owner.process
+            row.update(
+                actual_visible_owner=True,
+                backend_is_distinct=visible.owner != native.owner,
+                predecessor_not_reused=True,
+            )
+            self.server.state.begin(phase, native.session_id)
+            snapshot = self.store.snapshot()
+            assert snapshot.events == prior
+            if phase:
+                assert (
+                    snapshot.sessions[SourceIdentity(client, native.session_id).key].boundary
+                    == snapshot.boundary
+                )
+            self.cli(
+                "timer",
+                "--target",
+                str(self.cwd),
+                "--every",
+                "1h",
+                "--check-interval",
+                "1h",
+                "--background",
+            )
+            workers = read_workers(self.target, "timers")
+            assert len(workers) == 1 and workers[0]["status"] == "running"
+            worker = ProcessIdentity(workers[0]["pid"], workers[0]["created_at"])
+            self.enter(client, actions, seen, USERS[INDICES[phase]])
+            self.progress("tool-and-history-wait")
+            wanted = [("user", USERS[1]), ("assistant", REPLIES[1])]
+            if phase:
+                wanted += [("user", USERS[0]), ("assistant", REPLIES[0])]
+
+            def completed(frame, client=client, native=native, phase=phase):
+                return (
+                    self.server.state.results[phase]
+                    and REPLIES[INDICES[phase]] in frame
+                    and self.receiving_idle(native)
+                )
+
+            self.wait(client, actions, seen, completed)
+            assert self.server.state.results[phase] and not (self.cwd / "tool-preview").exists()
+            self.progress("normal-close")
+            self.close_normally(client, actions, seen)
+            assert process_alive(native.owner.process) is False
+            assert process_alive(visible.owner.process) is False
+            assert process_alive(worker) is False
+            after = self.store.snapshot()
+            # Normal managed exit checkpoints the Native AFTER its child exits.
+            # Live last-prompt selection can lag a completed tool/reply chain.
+            assert known_pairs(after.events) == wanted, "postexit canonical conversation incomplete"
+            assert after.events[: len(prior)] == prior
+            addition = after.events[len(prior) :]
+            call_id = self.server.state.call_ids[phase]
+            calls = [event for event in addition if event.kind == EventKind.TOOL_CALL]
+            results = [event for event in addition if event.kind == EventKind.TOOL_RESULT]
+            calls = [event for event in calls if event.content.call_id == call_id]
+            results = [event for event in results if event.content.call_id == call_id]
+            assert len(calls) == len(results) == 1, "postexit current config pair missing"
+            assert calls[0].content.arguments == ARGUMENTS and not results[0].content.is_error
+            assert all(
+                event.provenance.harness == client
+                and event.provenance.session_id == native.session_id
+                for event in after.events[len(prior) :]
+            )
+            prior, predecessor = after.events, visible
+            row.update(
+                stage="closed",
+                foreground_exit=0,
+                native_owner_gone=True,
+                visible_owner_gone=True,
+                worker_gone=True,
+                canonical_prefix_preserved=True,
+                actual_tool_preview=True,
+            )
+            self.progress("closed")
+        self.server.assert_clean()
+        self.report.update(
+            result="passed",
+            mock_main=self.server.state.main,
+            tool_exposed=self.server.state.exposed,
+            actual_results=self.server.state.results,
+            native_search=self.server.state.searched,
+            fixture_approval="named tools in disposable project",
+            consent_menu_coverage=False,
+            generated_startup_defaults=True,
+            real_native_tmux=True,
+        )
+
+
+def capture_failure(case, error):
+    """Reuse the existing closed helper receipt before pane/profile cleanup."""
+    case.report.update(
+        result="failed", error_type=type(error).__name__, traceback=traceback.format_exc()
+    )
+    phases = case.report.get("phases", [])
+    if phases and phases[-1]["harness"] == "claude":
+        owned_startup_failed(case.target, case.report)
+        # Existing selected-owner metadata observer; no system-wide enumeration.
+        with suppress(Exception):
+            snapshot = object.__new__(Scenario)
+            snapshot.target, snapshot.output = case.target, case.out
+            snapshot.home, snapshot.state = native_home(case.env), case.report
+            snapshot.started, snapshot.known = time.monotonic(), {}
+            root = psutil.Process(case.pane.pid)
+            if root.create_time() != case.pane.birth:
+                raise ValueError("owned pane foreground identity changed")
+            for process in [root, *root.children(recursive=True)]:
+                with suppress(psutil.NoSuchProcess):
+                    snapshot.track(process.pid, process.create_time())
+            snapshot.capture_metadata(time.monotonic() + 0.5, startup=True)
+
+
+def main():
+    root, out, manifest = map(Path, sys.argv[1:4])
+    out.mkdir(parents=True)
+    server = OfflineProvider((), 4 * 1024**2, 7)  # One actual default-Claude search, at most.
+    server.RequestHandlerClass = SwitchHandler
+    case = None
+    primary = None
+    try:
+        with running_provider(server):
+            case = Switch(root, out, json.loads(manifest.read_text()), server)
+            try:
+                case.run()
+            except BaseException as error:
+                primary = error
+                capture_failure(case, error)
+                (out / "provider-requests.json").write_text(json.dumps(server.requests))
+                raise
+    finally:
+        if case is not None:
+            try:
+                case.pane.dispose()
+            except Exception as error:
+                case.report["cleanup_failed"] = type(error).__name__
+                if primary is None:
+                    raise
+            finally:
+                (out / "controller.json").write_text(json.dumps(case.report))
+
+
+if __name__ == "__main__":
+    main()

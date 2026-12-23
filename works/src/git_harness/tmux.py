@@ -131,7 +131,7 @@ class TmuxTransport:
         data: str | None = None,
         environment: Mapping[str, str] | None = None,
     ) -> str:
-        prefix = ["tmux", "-N", "-S", socket] if socket else ["tmux", "-N"]
+        prefix = ["tmux", "-u", "-N", "-S", socket] if socket else ["tmux", "-u", "-N"]
         result = subprocess.run(
             [*prefix, *arguments],
             input=data,

@@ -227,6 +227,7 @@ def test_lifecycle_cases_and_shared_integration_are_independent_gates():
     assert integration_nodes() == [
         "tests/integration/test_cross_harness_routes.py::test_real_core_source_codec_to_destination_codec",
         "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch",
+        "tests/native/test_mcp_switch.py::test_generated_mcp_and_native_tmux_survive_managed_switch",
     ]
     assert acceptance_nodes("claude") == [
         "tests/native/test_claude.py::test_owned_core_ordinary",
@@ -362,7 +363,11 @@ def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(
         return ["tests/native/test_opencode.py::test_root_family"]
 
     monkeypatch.setattr(acceptance, "acceptance_nodes", selected)
-    monkeypatch.setattr(acceptance, "integration_nodes", lambda: ["synthetic-node", "native-cycle"])
+    monkeypatch.setattr(
+        acceptance,
+        "integration_nodes",
+        lambda: ["synthetic-node", "native-cycle", "native-mcp-tmux"],
+    )
     assert (
         run_native.main(
             [
@@ -378,7 +383,7 @@ def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(
         == 0
     )
     if suite == "cycle":
-        assert not selections and calls[0][-1] == "native-cycle"
+        assert not selections and calls[0][-2:] == ["native-cycle", "native-mcp-tmux"]
         assert "synthetic-node" not in calls[0]
     else:
         assert selections == [("opencode", {})]
@@ -891,8 +896,9 @@ def test_report_cli_enforces_actual_branch_floor_at_boundary(
 
 @pytest.mark.parametrize("exit_code", [0, 1])
 @pytest.mark.parametrize("log_kind", ["text", "empty", "missing", "unavailable", "overbound"])
+@pytest.mark.parametrize("retention_error", [False, True])
 def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
-    monkeypatch, tmp_path, exit_code, log_kind
+    monkeypatch, tmp_path, capsys, exit_code, log_kind, retention_error
 ):
     import shutil
     from types import SimpleNamespace
@@ -906,6 +912,17 @@ def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
     monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
     monkeypatch.setattr(run_native.sys, "platform", "linux")
     roots = []
+    copies = []
+    copytree = shutil.copytree
+
+    def retain_copy(source, destination, *args, **kwargs):
+        if roots and Path(source) == roots[0]:
+            copies.append(Path(destination))
+            if retention_error:
+                raise PermissionError("controlled retention failure")
+        return copytree(source, destination, *args, **kwargs)
+
+    monkeypatch.setattr(shutil, "copytree", retain_copy)
 
     def pytest_main(arguments):
         root = Path(arguments[arguments.index("--basetemp") + 1])
@@ -980,6 +997,15 @@ def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
         assert diagnostic == {"status": log_kind}
     assert "PRIVATE" not in output.read_text()
     assert not roots[0].exists()
+    private = output.with_suffix(".private")
+    assert copies == ([private] if exit_code else [])
+    assert private.exists() is bool(exit_code and not retention_error)
+    if private.exists():
+        controller = private / "case/cycle-evidence/observations/private-controller.json"
+        assert controller.read_text() == '{"secret":"PRIVATE_BODY"}'
+    assert ("native evidence retention incomplete: PermissionError" in capsys.readouterr().err) is (
+        bool(exit_code and retention_error)
+    )
 
 
 @pytest.mark.parametrize("kind", ["missing", "duplicate", "malformed", "extra", "hash", "oversize"])

@@ -212,6 +212,48 @@ def native_command(client, record, node, workspace, directory, environment, url)
     ]
 
 
+def config_tool(request, client):
+    """Require the actual host catalog; never fabricate a missing tool/search."""
+    tools = request.get("tools", [])
+    names = [tool.get("name", tool.get("function", {}).get("name")) for tool in tools]
+    selected = [name for name in names if name and "harness" in name and name.endswith("config")]
+    namespace = None
+    if client == "codex":
+        groups = [
+            tool
+            for tool in tools
+            if tool.get("type") == "namespace"
+            and "harness" in tool.get("name", "")
+            and any(function.get("name") == "config" for function in tool.get("tools", []))
+        ]
+        if len(groups) == 1:
+            selected, namespace = ["config"], groups[0]["name"]
+    if len(selected) != 1:
+        raise ValueError("missing_unique_config_tool")
+    return selected[0], namespace
+
+
+def standard_reply(handler, original, request, step, sequence, namespace=None):
+    """Preserve the observed Codex namespace on the existing fixed wire reply."""
+    send = handler.sse
+
+    def namespaced(events, **kwargs):
+        for event in events:
+            if event.get("item", {}).get("type") == "function_call":
+                event["item"]["namespace"] = namespace
+            for item in event.get("response", {}).get("output", []):
+                if item.get("type") == "function_call":
+                    item["namespace"] = namespace
+        return send(events, **kwargs)
+
+    if namespace:
+        handler.sse = namespaced
+    try:
+        return original(request, step, sequence)
+    finally:
+        handler.sse = send
+
+
 def install_standard_reply(monkeypatch, client, directory, observed):
     method = {"claude": "_messages", "codex": "_responses"}.get(client, "_chat")
     original = getattr(Handler, method)
@@ -219,45 +261,18 @@ def install_standard_reply(monkeypatch, client, directory, observed):
     def reply(handler, request, step, sequence):
         namespace = None
         if sequence == 1:
-            tools = request.get("tools", [])
-            names = [tool.get("name", tool.get("function", {}).get("name")) for tool in tools]
-            selected = [
-                name for name in names if name and "harness" in name and name.endswith("config")
-            ]
-            if client == "codex":
-                groups = [
-                    tool
-                    for tool in tools
-                    if tool.get("type") == "namespace"
-                    and "harness" in tool.get("name", "")
-                    and any(function.get("name") == "config" for function in tool.get("tools", []))
-                ]
-                if len(groups) == 1:
-                    selected, namespace = ["config"], groups[0]["name"]
-            if len(selected) != 1:
+            try:
+                name, namespace = config_tool(request, client)
+            except ValueError:
                 return handler.reject(400, "missing_unique_config_tool")
-            step = replace(step, tool_name=selected[0], arguments=json.dumps(ARGUMENTS))
+            step = replace(step, tool_name=name, arguments=json.dumps(ARGUMENTS))
         elif sequence == 2 and result_matches(request, directory):
             observed.append("config-dry-run-result")
         else:
             return handler.reject(400, "missing_actual_config_result")
-        send = handler.sse
-
-        def namespaced(events, **kwargs):
-            for event in events:
-                if event.get("item", {}).get("type") == "function_call":
-                    event["item"]["namespace"] = namespace
-                for item in event.get("response", {}).get("output", []):
-                    if item.get("type") == "function_call":
-                        item["namespace"] = namespace
-            return send(events, **kwargs)
-
-        if namespace:
-            handler.sse = namespaced
-        try:
-            return original(handler, request, step, sequence)
-        finally:
-            handler.sse = send
+        return standard_reply(
+            handler, lambda *args: original(handler, *args), request, step, sequence, namespace
+        )
 
     monkeypatch.setattr(Handler, method, reply)
 

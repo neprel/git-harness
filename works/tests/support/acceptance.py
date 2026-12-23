@@ -60,7 +60,11 @@ def integration_nodes(*, root: Path = ROOT) -> list[str]:
     """
     value = json.loads((root / "tests/native/acceptance.json").read_text())
     nodes = []
-    for case, group in (("synthetic_routes", "integration"), ("native_cycle", "native")):
+    for case, group in (
+        ("synthetic_routes", "integration"),
+        ("native_cycle", "native"),
+        ("native_mcp_tmux", "native"),
+    ):
         node = value.get("integration", {}).get(case, "")
         filename, separator, test = node.partition("::")
         path = root / filename
