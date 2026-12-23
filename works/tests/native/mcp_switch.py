@@ -2,19 +2,24 @@
 
 import json
 import sys
+import time
 import tomllib
 import traceback
+from contextlib import suppress
 from pathlib import Path
+
+import psutil
 
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ReadHistoryRequest
+from git_harness.harnesses.claude.storage import native_home
 from git_harness.history import EventKind, SourceIdentity
 from git_harness.processes import ProcessIdentity, read_workers
 from git_harness.session import process_alive
 from git_harness.tmux import TmuxTransport
 from tests.native.claude.capsule import TITLE_TOOLS_PREFIX
-from tests.native.claude.controller import owned_startup_failed
+from tests.native.claude.controller import Scenario, owned_startup_failed
 from tests.native.cycle_controller import Cycle
 from tests.native.cycle_protocol import CLAUDE, REPLIES, TITLE_FORMAT, USERS, State, controlled
 from tests.native.mcp_tools import ARGUMENTS, NAME, config_tool, result_matches, standard_reply
@@ -270,6 +275,19 @@ def capture_failure(case, error):
     phases = case.report.get("phases", [])
     if phases and phases[-1]["harness"] == "claude":
         owned_startup_failed(case.target, case.report)
+        # Existing selected-owner metadata observer; no system-wide enumeration.
+        with suppress(Exception):
+            snapshot = object.__new__(Scenario)
+            snapshot.target, snapshot.output = case.target, case.out
+            snapshot.home, snapshot.state = native_home(case.env), case.report
+            snapshot.started, snapshot.known = time.monotonic(), {}
+            root = psutil.Process(case.pane.pid)
+            if root.create_time() != case.pane.birth:
+                raise ValueError("owned pane foreground identity changed")
+            for process in [root, *root.children(recursive=True)]:
+                with suppress(psutil.NoSuchProcess):
+                    snapshot.track(process.pid, process.create_time())
+            snapshot.capture_metadata(time.monotonic() + 0.5, startup=True)
 
 
 def main():

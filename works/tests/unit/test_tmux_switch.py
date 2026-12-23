@@ -248,3 +248,44 @@ def test_controller_captures_primary_receipt_before_pane_cleanup(tmp_path, monke
         "metadata_entry=owner-publication"
         in captured["failure_observation"]["retained_owned_startup_warning"]
     )
+
+
+def test_refusal_reuses_selected_owner_metadata_observer(workspace, processes, monkeypatch):
+    import json
+    from types import SimpleNamespace
+
+    import psutil
+
+    from git_harness.session import Target
+    from tests.native.mcp_switch import capture_failure
+    from tests.support.native_isolation import record_failure
+    from tests.unit.test_claude_failure_evidence import OWNED_METADATA_WARNING
+
+    child = processes.spawn(
+        [sys.executable, "-I", "-c", "import signal; print('ready',flush=True); signal.pause()"]
+    )
+    assert child.stdout.readline() == b"ready\n"
+    process = psutil.Process(child.pid)
+    # Model the selected Native binary with our owned Python; this is not Native proof.
+    (workspace.bin / "claude").symlink_to(process.exe())
+    target = Target(workspace.work / "agent.json", workspace.work)
+    target.runtime_directory.mkdir()
+    (target.runtime_directory / "diagnostics.log").write_text(OWNED_METADATA_WARNING + "\n")
+    output = workspace.root / "observations"
+    output.mkdir()
+    case = SimpleNamespace(
+        target=target,
+        out=output,
+        env=workspace.environment,
+        pane=SimpleNamespace(pid=child.pid, birth=process.create_time()),
+        report={"phases": [{"harness": "claude"}]},
+    )
+    capture_failure(case, AssertionError("primary"))
+    facts = case.report["failure_observation"]["startup_association"]
+    assert facts["complete"] is True and facts["native_count"] == 1
+    assert facts["home_match_count"] == facts["cwd_match_count"] == 1
+    assert facts["publication_present_count"] == 0
+    assert (output / "owned-metadata.jsonl").is_file()
+    exported = record_failure(output, "native-mcp-tmux", {"controller": case.report})
+    assert exported["observation"]["startup_association"] == facts
+    assert workspace.environment["HOME"] not in json.dumps(exported)
