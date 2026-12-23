@@ -17,6 +17,67 @@ from tests.native.tmux_switch import Pane, visible_owner
 pytestmark = pytest.mark.unit
 
 
+@pytest.mark.parametrize(
+    "form", ["fresh", "resume", "wrong_sid", "wrong_endpoint", "wrong_binary", "extra", "duplicate"]
+)
+def test_visible_codex_tui_requires_exact_fresh_or_current_resume_argv(monkeypatch, form):
+    from types import SimpleNamespace
+
+    from tests.native import tmux_switch
+
+    backend = ProcessIdentity(101, 1)
+    remote = ProcessIdentity(102, 2)
+    sid = "10000000-0000-4000-8000-000000000000"
+    socket = "/tmp/owned-fixture/control.sock"
+    native = NativeSession(
+        "codex",
+        sid,
+        Path("/fixture"),
+        owner=RuntimeOwner("fixture", backend, "owned-backend"),
+        endpoints={
+            "tmux_pane_id": "%0",
+            "tmux_socket": "/tmp/owned-fixture/tmux",
+            "socket": socket,
+        },
+    )
+    pane = SimpleNamespace(pid=100, birth=1, pane="%0", socket=Path("/tmp/owned-fixture/tmux"))
+    argv = [sys.executable, "--remote", "unix://" + socket]
+    if form != "fresh":
+        argv += ["resume", sid if form != "wrong_sid" else "20000000-0000-4000-8000-000000000000"]
+    if form == "wrong_endpoint":
+        argv[2] += "-foreign"
+    elif form == "wrong_binary":
+        argv[0] = "/wrong/binary"
+    elif form == "extra":
+        argv.append("--unverified")
+    children = [
+        SimpleNamespace(pid=remote.pid, create_time=lambda: remote.created_at, cmdline=lambda: argv)
+    ]
+    if form == "duplicate":
+        children.append(SimpleNamespace(pid=103, create_time=lambda: 3, cmdline=lambda: argv))
+    monkeypatch.setattr(
+        tmux_switch.psutil,
+        "Process",
+        lambda pid: SimpleNamespace(children=lambda **kwargs: children),
+    )
+    monkeypatch.setattr(tmux_switch, "process_alive", lambda identity: True)
+    verified = []
+
+    def foreground(_self, current, timeout):
+        verified.append(current.owner.process)
+        return pane.pane, str(pane.socket)
+
+    monkeypatch.setattr(TmuxTransport, "_pane", foreground)
+    if form in {"fresh", "resume"}:
+        visible = visible_owner(native, pane, sys.executable)
+        assert visible.owner.process == remote and native.owner.process == backend
+        assert verified == [remote]
+    else:
+        with pytest.raises(AssertionError, match="no unique actual Codex remote TUI"):
+            visible_owner(native, pane, sys.executable)
+        assert not verified
+
+
 def test_attached_client_is_closed_even_if_final_drain_fails():
     from types import SimpleNamespace
 

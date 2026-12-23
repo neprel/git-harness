@@ -170,13 +170,14 @@ def visible_owner(native, pane, binary):
     visible = native
     if native.harness == "codex":
         matches = []
+        remote = ["--remote", "unix://" + native.endpoints["socket"]]
         for child in psutil.Process(pane.pid).children(recursive=True):
             with suppress(psutil.Error):
                 argv = child.cmdline()
                 if (
-                    len(argv) == 3
+                    len(argv) in {3, 5}
                     and Path(argv[0]).resolve() == Path(binary).resolve()
-                    and argv[1:] == ["--remote", "unix://" + native.endpoints["socket"]]
+                    and argv[1:] in (remote, [*remote, "resume", native.session_id])
                 ):
                     matches.append(ProcessIdentity(child.pid, child.create_time()))
         assert len(matches) == 1, "no unique actual Codex remote TUI"
