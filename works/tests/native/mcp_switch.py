@@ -1,6 +1,7 @@
 """Focused Claude→Codex default-server/tool/context composition, no extra matrix."""
 
 import json
+import re
 import sys
 import time
 import tomllib
@@ -65,9 +66,17 @@ def current_result(body, protocol, call_id, directory):
     if len(results) != 1:
         return False
     failed = results[0].get("is_error")
-    return (failed is None or failed is False) and result_matches(
-        results[0].get("content"), directory
-    )
+    content = results[0].get("content")
+    if isinstance(content, str):
+        # Claude's actual current tool result may append its token-budget
+        # metadata. Remove only this observed envelope, never arbitrary prose.
+        content = re.sub(
+            r"\n\n<system-reminder>\n<total_tokens>[0-9]+ tokens left</total_tokens>"
+            r"\n</system-reminder>\Z",
+            "",
+            content,
+        )
+    return (failed is None or failed is False) and result_matches(content, directory)
 
 
 def current_search_result(body, call_id):

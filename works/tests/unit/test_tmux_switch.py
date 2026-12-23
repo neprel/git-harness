@@ -555,3 +555,39 @@ def test_imported_source_tool_success_cannot_mask_receiving_tool_failure(tmp_pat
     )
     with pytest.raises(ValueError, match="missing actual"):
         state.reply(body, "responses", 3)
+
+
+@pytest.mark.parametrize(
+    "suffix,accepted",
+    [
+        (
+            "\n\n<system-reminder>\n<total_tokens>123 tokens left</total_tokens>"
+            "\n</system-reminder>",
+            True,
+        ),
+        (
+            "\n\n<system-reminder>\n<total_tokens>-1 tokens left</total_tokens>"
+            "\n</system-reminder>",
+            False,
+        ),
+        ("\n\n<system-reminder>\n<other>123 tokens left</other>\n</system-reminder>", False),
+        (
+            "\n\n<system-reminder>\n<total_tokens>123 tokens left</total_tokens>"
+            "\n</system-reminder>EXTRA",
+            False,
+        ),
+        ("\nPRIVATE_TRAILING_DATA", False),
+    ],
+)
+def test_current_claude_result_accepts_only_observed_native_token_envelope(
+    tmp_path, suffix, accepted
+):
+    from tests.native.mcp_switch import current_result
+
+    body = switch_request(0, tmp_path, result=True)
+    block = body["messages"][-1]["content"][0]
+    block["content"] += suffix
+    assert current_result(body, "messages", "call_1", tmp_path) is accepted
+    assert current_result(body, "messages", "foreign", tmp_path) is False
+    block["is_error"] = True
+    assert current_result(body, "messages", "call_1", tmp_path) is False
