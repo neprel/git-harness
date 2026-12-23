@@ -1,0 +1,62 @@
+---
+id: CHANGE-021
+title: Stable logical identity, ordinary native lifecycle and minimal local configuration
+status: draft
+base_revision: 2ba579dbacdd59fc8aff85a71629595ed372c10d
+---
+# Purpose and confirmed intent
+Owner manual1.0.7 feedback identifies Pi managed-wrapper refusal, a legitimate Pi v3 context-edit rejected as malformed, OpenCode backend work surviving TUI exit, and agent_id rotating on every start. Owner additionally requires only .harness/ in generated ignores and removal of automatic AGENTS communication guidance because MCP is available. This is one bounded corrective packet, not a new framework or permissive history parser.
+
+Owner confirmed normal managed OpenCode quit MUST cancel unfinished work in that same session, then save history; shared service and other sessions remain running. Persistent identity means existing valid descriptor agent_id survives restart/harness/root changes; private runtime authority remains distinct. Default ignore intentionally includes descriptor/saved definitions as well as history/runtime; explicit Git inclusion stays possible. Native status/Stop integration is not replaced by MCP; Antigravity settings explanation belongs in affected guides, no new AG behavior is proposed.
+
+# Discovery sources and classifications
+See [TASK090 findings](../../../probes/TASK-090-manual-runtime-feedback/FINDINGS.md), [Pi](../../../probes/TASK-090-manual-runtime-feedback/pi.md), [identity](../../../probes/TASK-090-manual-runtime-feedback/identity-feasibility.md), [OpenCode](../../../probes/TASK-090-manual-runtime-feedback/opencode.md). Findings contain source/structural facts and independent synthetic controls, no owner transcript copies/IDs/private paths.
+
+- Pi wrapper/history and OpenCode exit/status are supported PRODUCT compatibility/lifecycle gaps; exact old native execution continuation cause remains UNKNOWN.
+- Agent-ID rotation is intentional under the old contract; persistent logical identity is a confirmed SPEC change with existing safety obligations retained.
+- Ignore/AGENTS requirements explicitly replace old configuration policy, not a claim its previous implementation violated that policy.
+
+# Scope and exclusions
+Implement the six confirmed outcomes with the minimum existing Core/adapter/configuration mechanisms. No new CLI flags, registry/daemon/challenge framework, global service kill, arbitrary shell interpreter/resolver, automatic takeover of retained writers, history rewrite/cursor reset, owner-profile test, real inference or package-origin/version/hash allowlist. No migration of unrelated user hooks/settings. The Pi edit support is the observed validated no-content case; semantic nonempty edits remain a clear refusal pending a separately approved mapping.
+
+# Changes
+| Artifact | Operation |
+|---|---|
+| specs/current/git-harness/SPEC.md | modify |
+| specs/current/git-harness/FEATURE-002.md | modify |
+| specs/current/git-harness/FEATURE-003.md | modify |
+| specs/current/git-harness/FEATURE-004.md | modify |
+| specs/current/git-harness/FEATURE-005.md | modify |
+| specs/current/git-harness/FEATURE-006.md | modify |
+| specs/current/git-harness/scenarios/FEATURE-002-stable-agent-lifecycle.feature | add |
+
+All replacements are complete files under git-harness/. Preserve existing requirement IDs and all unaffected clauses. Scenario is absent at the recorded base. Current specs remain unchanged until required successful task closures/application; no implementation authority follows from this draft.
+
+# Design and examples
+- Public logical agent_id stays; one private generation in the existing owner proof/receipts rotates on true transitions. Worker associations, callback cleanup, retained bindings and byte-identical descriptor publication use that generation plus current native proof. No label-only successor adoption. Preserve legacy descriptors/history and fail closed for unprovable legacy ownership.
+- Pi launch retains direct npm installs and the narrowly verified managed installer wrapper with its native Node/PATH/install-root/extension/resume semantics. Validate actual resulting native identity independently. Changed recipe/pointer/package gives a precise refusal.
+- Pi history indexes legitimate context_edit tree records. Only null edits of empty assistant error content are initially mapped without canonical rewrites, with explicit omission/loss accounting; bad ancestry/semantic rewrites remain named errors. No edits to the owner's source file.
+- Managed OpenCode exit uses one optional adapter-owned LaunchPlan exit step before Core checkpoint, scoped to original receipt/generation/backend/SID/cwd. Prevent successor admission during bounded cancellation/drain using existing local finalization ownership, not a held callback lock. One verified interrupt resume=false at most; confirm actual inactivity, checkpoint, original-worker cleanup. Ordinary check reports surviving backend activity truthfully without implying safe TUI delivery.
+- Generated ignore is one configured-directory pattern (.harness/ by default); existing tracked files remain tracked, other user rules untouched. Stop instruction injection; clean only the recognized old block, preserve customized content and native hooks/MCP.
+
+# Proposed implementation plan (not active)
+IDs091–095 are reserved for this packet; points are initial manager proposals, not settled estimates.
+| Task | Outcome | Initial points | Dependencies |
+|---|---|---:|---|
+| TASK-091 | Persistent logical ID plus private-generation publication, callback/worker/legacy safety and affected docs | 8 | approved021 |
+| TASK-092 | Ordinary managed Pi wrapper launch and supported v3 context-edit resume, precise diagnostics and docs | 5 | approved021 |
+| TASK-093 | Exact-session OpenCode normal-exit cancellation/drain/checkpoint and truthful status | 5 | TASK091 |
+| TASK-094 | Single-directory ignore and MCP-only instruction policy/owned legacy-block cleanup/docs | 3 | approved021 |
+| TASK-095 | Integrate accepted fixes/docs, fresh next available patch packages/privacy and required exact-source release readiness | 5 | TASK091–094 |
+
+Total initial implementation proposal26points; research TASK090(5) is separate, not retroactive release work. One scoped developer/reviewer task-estimate batch before implementation. Manager may sequence independent tasks with one assignment per worker; no second estimation vote/new owner hop for routine execution after approval.
+
+# Verification and delivery
+Use owning synthetic process/codec/configuration controls first, including same-PID/SID A-B-A, stale callbacks/worker shutdown, unchanged-public-bytes crash recovery, conservative legacy migration, direct/managed Pi install choices, exact no-content edits/branch/cursor/idempotence, Git ignore/custom directory/direct file scope and user AGENTS preservation/dry-run. No tests on the owner's live session; retained source data stays private and untouched.
+
+Qualify changed native properties through existing isolated latest-client/mock jobs, reusing and extending existing adapter/cycle cases where sufficient: Pi managed installation with first-run/resume; OpenCode quit during controlled pending work with another session preserved; stable ID and successor private-generation/worker association across representative switches. No new job/matrix/qualification branch or all-pairs replay. Keep accurate setup/trust/history-loss/support limits in affected guides; keep root README concise.
+
+TASK095 prepares a current docs-inclusive next available1.0.x candidate (1.0.7 remains immutable), fresh offline wheel/sdist/resources/licenses/SDK/entrypoints/privacy delta and existing seven-job Linux3.11/3.12/3.13+Mac3.12 policy. Standing three complete same-final-main greens, build-only Release, independent final readiness, approved-spec application after related readiness closures, authorized tag/TrustedPublishing and safe cleanup remain. Manager delivery actions are explicit post-readiness closure obligations, not falsely completed future acceptance criteria. No extra repeated qualification beyond applicable changed behavior/release gates.
+
+# Approval boundary
+Owner's six functional intents and the managed-quit cancellation choice are confirmed; independent static review and exact packet approval are still pending. This packet proposes their concrete bounded design/verification. No product/runtime/config/history changes, new version/dependency or Native reproduction may begin until approval and required implementation estimates settle.
