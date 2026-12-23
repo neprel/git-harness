@@ -1,5 +1,11 @@
 # CLI reference
 
+This reference describes the current checkout. Saved definitions and general MCP
+tools require a build that includes them; published 1.0.6 predates those features.
+See [installation](../README.md#install-and-run) and the matching tagged docs for
+a published version.
+
+
 Git Harness manages local, configured interactive sessions. Install with
 `uv tool install git-harness`. Use `git-harness`, `git harness`,
 `uvx git-harness`, or `python -m git_harness` in an installed environment.
@@ -11,7 +17,7 @@ See [setup](configuration.md) and [verified versions and modes](../README.md#fiv
 ```sh
 git-harness --version
 git-harness --help
-git-harness COMMAND --help
+git-harness watcher --help
 ```
 
 Invoking without COMMAND prints root help and exits 0. Root accepts only `--help`/`-h` and
@@ -49,8 +55,8 @@ For **new** discovery/launch, directory lookup of PROJECT/DIR/FILE uses PROJECT
 as native cwd. Direct file targeting uses the file's parent, even inside DIR.
 Existing runtime operations retain their validated captured launch context across
 canonical file/symlink aliases. Ambiguous layouts or missing context fail safely;
-do not edit runtime proofs to force them. Watcher patterns and log paths instead
-use the command's cwd. See [registration](registration.md).
+do not edit runtime proofs to force them. Watcher patterns and log paths use the command's startup cwd; notification paths
+use the recipient launch directory, and saved paths retain that recipient-relative meaning. See [registration](registration.md).
 
 | Public environment variable | Default | Values/purpose |
 |---|---|---|
@@ -146,7 +152,7 @@ See [adapter setup and nested discovery](configuration.md).
 git-harness prime
 ```
 
-No additional options. Prints concise Markdown examples for all ten commands,
+No additional options. Prints concise Markdown examples for operational commands and the MCP entry,
 including with quiet. No file changes or native invocation. Invalid options or
 environment return 2; correct them and rerun.
 

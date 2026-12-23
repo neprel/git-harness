@@ -78,7 +78,7 @@ failed descriptor publication therefore leaves the prior descriptor and its
 proof usable. A subsequent mutation reconciles obsolete proof entries.
 
 `check --json` reports `agent_id`, `harness`, `session_id`, `available`, `status`,
-`transports`, `watchers`, `timers`, `history` and the resolved `target`. Check
+`transports`, `watchers`, `timers`, `saved_triggers`, `history` and the resolved `target`. Check
 creates no directories, lock files, or records and does not launch services or inference.
 Availability is true/false/null; exits are 0/3/5 respectively. A saved descriptor,
 transcript or pane alone never proves reachability. Worker inspection reports IDs, optional names, PID and running/stale/unknown

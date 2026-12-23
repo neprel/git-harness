@@ -60,6 +60,12 @@ local state. Already tracked files stay tracked; config neither untracks nor
 deletes them. Review conversation content before sharing it. The existing Git
 commit/checkout handoff is unchanged; Git Harness performs no Git operation.
 
+Saved watcher/timer definitions live in the public descriptor, separately from
+history. Include that descriptor only if you intend to carry its configuration.
+Receiving managed run restores missing definitions after its own fresh verified
+registration; copied settings/history do not grant live process authority.
+Never carry PID/lease records or native account/profile files as portable state.
+
 ### Shared index version2 and unchanged events
 
 Keep the existing history directory beside the resolved registration file and
@@ -325,8 +331,9 @@ is separate from the verified stopped-backend path: ordinary Core run resumes th
 same saved SID and context after bounded cold verification, then the native
 foreground command starts its normal replacement service. Cold import candidate
 recovery is verified once with a synthetic source. That individual import proof
-is separate from the cross-harness verification above. Current native support
-also includes the separately accepted configured macOS Intel modes; see the
+is separate from the cross-harness verification above. Historical configured
+macOS Intel results retain their recorded scope; current hosted macOS ARM64 modes
+are listed in testing. See the
 [configured modes](../README.md#five-harnesses-explicit-boundaries).
 
 Normal managed `run` enables common history automatically, including an existing
