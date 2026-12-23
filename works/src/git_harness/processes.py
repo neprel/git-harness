@@ -796,7 +796,13 @@ def stop_workers(
 ) -> list[str]:
     from .diagnostics import warn, warn_exception
     from .runtime import conflict
-    from .session import mutation_lock, read_registration, registered_owner, same_registration
+    from .session import (
+        local_boot,
+        mutation_lock,
+        read_registration,
+        registered_owner,
+        same_registration,
+    )
 
     stopped = []
     failures = []
@@ -893,6 +899,26 @@ def stop_workers(
             if status == "unknown":
                 refused("status_unknown", kind, report)
                 continue
+            if status == "stale":
+                try:
+                    proof = _worker_state(target, record)
+                    if proof.get("state") == "closed" and proof["boot"] == local_boot():
+                        process = psutil.Process(record.pid)
+                        if process.create_time() == record.created_at and process.status() not in {
+                            psutil.STATUS_ZOMBIE,
+                            psutil.STATUS_DEAD,
+                        }:
+                            # Closed publication precedes the worker's final cleanup.
+                            # Observe this exact process; closed state is not exit proof
+                            # and never authorizes another signal.
+                            callback_proof()
+                            process.wait(timeout=max(0, deadline - time.monotonic()))
+                            callback_proof()
+                except psutil.NoSuchProcess:
+                    pass
+                except (psutil.Error, OSError, GitHarnessError, KeyError) as error:
+                    refused("process_exception", kind, report, status, error)
+                    continue
             if status == "running":
                 if record.pid == (owner.process.pid if owner else None):
                     refused("owner_pid", kind, report, status)

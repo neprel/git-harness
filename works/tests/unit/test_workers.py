@@ -175,8 +175,10 @@ def test_closing_worker_leaves_stale_metadata_if_stop_holds_target_lock(worker_s
         context.__exit__(None, None, None)
         assert service.worker_status(worker_spec.target, record) == "stale"
         assert service.read_workers(worker_spec.target, "timers")[0]["status"] == "stale"
-    assert service.stop_workers(worker_spec.target, 1) == [record.identifier]
-    assert psutil.Process().is_running()  # closed worker context's PID is not signaled
+    with pytest.raises(GitHarnessError, match="could not be verified or stopped"):
+        service.stop_workers(worker_spec.target, 0.01)
+    assert service._record_path(worker_spec.target, record).exists()
+    assert psutil.Process().is_running()  # closed publication is not process exit
 
 
 def test_owner_death_during_initialization_is_not_published(worker_spec):
@@ -694,3 +696,92 @@ def test_equivalence_fingerprint_includes_private_generation(worker_spec):
     assert service._fingerprint(successor) != service._fingerprint(worker_spec)
     assert service.worker_is_current(worker_spec)
     assert not service.worker_is_current(successor)
+
+
+@pytest.fixture
+def closed_worker(worker_spec, processes):
+    import subprocess
+
+    from git_harness.session import mutation_lock
+
+    child = processes.spawn(
+        [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read(1)"],
+        stdin=subprocess.PIPE,
+    )
+    process = psutil.Process(child.pid)
+    context = service.worker(worker_spec, lambda: None)
+    record, _ = context.__enter__()
+    with mutation_lock(worker_spec.target, 0):
+        context.__exit__(None, None, None)
+    path = service._record_path(worker_spec.target, record)
+    data = service._load(path)
+    data.update(pid=child.pid, created_at=process.create_time())
+    data["runtime"]["argv"] = process.cmdline()
+    atomic_json(path, data)
+    assert data["runtime"]["state"] == "closed"
+    return child, process, record, path
+
+
+@pytest.mark.parametrize("complete", [False, True])
+def test_closed_worker_with_same_live_pid_cannot_be_removed_before_exit(
+    worker_spec, closed_worker, monkeypatch, complete
+):
+    child, process, record, path = closed_worker
+    original_wait = psutil.Process.wait
+    waited = []
+
+    def wait(selected, timeout=None):
+        if selected.pid == child.pid:
+            waited.append(timeout)
+            if complete:
+                child.stdin.write(b"x")
+                child.stdin.flush()
+        return original_wait(selected, timeout=timeout)
+
+    monkeypatch.setattr(psutil.Process, "wait", wait)
+    if not complete:
+        with pytest.raises(GitHarnessError, match="could not be verified or stopped"):
+            service.stop_workers(worker_spec.target, 0.01, expected_owner=worker_spec.owner)
+        assert waited and path.exists() and process.is_running()
+        child.terminate()
+        child.wait(timeout=2)
+    assert service.stop_workers(worker_spec.target, 1, expected_owner=worker_spec.owner) == [
+        record.identifier
+    ]
+    assert waited and not path.exists()
+    if complete:
+        assert not process.is_running() and child.wait(timeout=2) == 0
+
+
+@pytest.mark.parametrize("boundary", ["foreign-boot", "reused-pid", "unknown"])
+def test_closed_worker_preserves_identity_boundaries(
+    worker_spec, closed_worker, monkeypatch, boundary
+):
+    child, process, record, path = closed_worker
+    data = service._load(path)
+    if boundary == "foreign-boot":
+        data["runtime"]["boot"] = "os-boot-v1:" + "0" * 64
+    elif boundary == "reused-pid":
+        data["created_at"] -= 10
+    atomic_json(path, data)
+    original_birth = psutil.Process.create_time
+
+    def birth(selected):
+        if boundary == "unknown" and selected.pid == child.pid:
+            raise psutil.AccessDenied(child.pid)
+        return original_birth(selected)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(psutil.Process, "create_time", birth)
+        patch.setattr(psutil.Process, "wait", lambda *a, **k: pytest.fail("foreign/unknown wait"))
+        patch.setattr(psutil.Process, "terminate", lambda *a: pytest.fail("closed worker signal"))
+        if boundary == "unknown":
+            with pytest.raises(GitHarnessError, match="could not be verified or stopped"):
+                service.stop_workers(worker_spec.target, 0.01, expected_owner=worker_spec.owner)
+            assert path.exists()
+        else:
+            assert service.stop_workers(
+                worker_spec.target, 1, expected_owner=worker_spec.owner
+            ) == [record.identifier]
+            assert not path.exists()
+    assert process.is_running()
