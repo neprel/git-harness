@@ -1,7 +1,7 @@
 ---
 id: CHANGE-021
 title: Stable logical identity, ordinary native lifecycle and minimal local configuration
-status: draft
+status: approved
 base_revision: 2ba579dbacdd59fc8aff85a71629595ed372c10d
 ---
 # Purpose and confirmed intent
@@ -32,7 +32,7 @@ Implement the six confirmed outcomes with the minimum existing Core/adapter/conf
 | specs/current/git-harness/FEATURE-012.md | modify |
 | specs/current/git-harness/scenarios/FEATURE-002-stable-agent-lifecycle.feature | add |
 
-All replacements are complete files under git-harness/. Preserve existing requirement IDs and all unaffected clauses. Scenario is absent at the recorded base. Current specs remain unchanged until required successful task closures/application; no implementation authority follows from this draft.
+All replacements are complete files under git-harness/. Preserve existing requirement IDs and all unaffected clauses. Scenario is absent at the recorded base. Current specs remain unchanged until required successful task closures/application. Owner approved the independently reviewed packet at e7c64ae3554f2a2016c5cb6b8f27f34d7ac4f558 on 2026-12-23; implementation follows the required settled task-estimate batch and assignment.
 
 # Design and examples
 - Public logical agent_id stays; one private generation in the existing owner proof/receipts rotates on true transitions. Worker associations, callback cleanup, retained bindings and byte-identical descriptor publication use that generation plus current native proof. No label-only successor adoption. Preserve legacy descriptors/history and fail closed for unprovable legacy ownership.
@@ -61,7 +61,7 @@ Qualify changed native properties through existing isolated latest-client/mock j
 TASK095 prepares a current docs-inclusive next available1.0.x candidate (1.0.7 remains immutable), fresh offline wheel/sdist/resources/licenses/SDK/entrypoints/privacy delta and existing seven-job Linux3.11/3.12/3.13+Mac3.12 policy. Standing three complete same-final-main greens, build-only Release, independent final readiness, approved-spec application after related readiness closures, authorized tag/TrustedPublishing and safe cleanup remain. Manager delivery actions are explicit post-readiness closure obligations, not falsely completed future acceptance criteria. No extra repeated qualification beyond applicable changed behavior/release gates.
 
 # Approval boundary
-Owner's six functional intents and the managed-quit cancellation choice are confirmed; independent static review and exact packet approval are still pending. This packet proposes their concrete bounded design/verification. No product/runtime/config/history changes, new version/dependency or Native reproduction may begin until approval and required implementation estimates settle.
+Owner approved this exact independently reviewed correction packet on 2026-12-23 (reply: approve), after reviewer/1 PASS of e7c64ae3554f2a2016c5cb6b8f27f34d7ac4f558 recorded at 6fe1f785. The nine proposed contract/scenario artifacts are frozen at that reviewed revision; this approval record does not change them. TASK-091–095 are now created with provisional estimates. Required estimate agreement/resolution and manager verification precede implementation. No product or live-state changes have been made.
 
 # Review
 

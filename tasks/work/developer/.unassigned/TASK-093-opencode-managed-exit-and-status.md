@@ -1,0 +1,41 @@
+---
+id: TASK-093
+title: End managed OpenCode session work before history checkpoint
+priority: 1
+points: 5
+estimate_status: pending
+worker: developer/1
+reviewer: reviewer/1
+change: CHANGE-021
+specs: ["git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-009"]
+depends_on: ["TASK-090", "TASK-091"]
+---
+# Objective
+End managed OpenCode session work before history checkpoint under approved CHANGE-021.
+
+## Scope
+Use the approved packet at e7c64ae3554f2a2016c5cb6b8f27f34d7ac4f558, recorded owner approval and linked TASK-090 findings. Preserve all unaffected contracts and use existing mechanisms. No new framework/daemon/registry, owner-profile mutation, live owner history copies, paid inference, PR or qualification branch. Native verification uses approved isolated profiles/mocks.
+
+## Acceptance criteria
+- [ ] Generic Core invokes the narrow optional adapter-owned exit preparation after managed foreground exit; OpenCode API logic stays inside its adapter.
+- [ ] Capture/revalidate original target/generation/backend PID-birth-origin/SID/cwd/profile and serialize legal successor admission without holding a mutation lock during API/callback waits.
+- [ ] Normal managed quit cancels SID-wide pending work with at most one verified interrupt resume=false when active; shared server and other SIDs remain running. Inactive sessions are not interrupted.
+- [ ] Confirm inactivity and revalidate association/activity around guarded export/checkpoint; restart, unknown, changed owner/backend or ambiguous mutation returns non-success without blind retry. Clean only original workers and preserve recovery history/primary errors.
+- [ ] Check observes a verified surviving backend rather than reporting offline solely from dead foreground; backend activity never proves safe delivery. Later retained writers remain refusal/manual recovery, not automatic takeover.
+- [ ] Owning lifecycle/status/concurrency/failure controls and isolated pending-work/other-session preservation evidence pass; affected guides describe exact boundaries. No global server kill or owner-profile test.
+
+## Progress
+Created after owner approval; queued for one TASK-091–095 developer/reviewer estimate batch. Implementation is blocked until all scoped estimates settle, manager verifies and dependency/assignment prerequisites pass.
+Mind: recalled NORM-001, native binding/result retention lessons and TASK-090 causal/privacy boundaries; no new duplicate capture.
+
+## Estimation
+Initial manager proposal: 5 points, pending. Developer proposes complexity/uncertainty/verification with completed analogies; reviewer agrees or counters once. Preserve initial points and rationale. No implementation authority from the provisional value.
+
+## Review request
+Normal initial submission to review/.unassigned after applicable component checks; corrections return directly to reviewer/1. TASK-095 holds integrated/final release gates; component acceptance must state any explicitly integrated verification limits.
+
+## Review
+Pending deliverable.
+
+## Decisions
+Owner approved CHANGE-021 on 2026-12-23; no product changes preceded approval. Research TASK-090 is separate from the implementation estimate. Existing seven-job policy/three-final-source-green/build-only/privacy/review gates remain.

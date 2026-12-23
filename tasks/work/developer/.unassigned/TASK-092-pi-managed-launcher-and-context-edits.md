@@ -1,0 +1,40 @@
+---
+id: TASK-092
+title: Support managed Pi launch and valid no-content context edits
+priority: 1
+points: 5
+estimate_status: pending
+worker: developer/1
+reviewer: reviewer/1
+change: CHANGE-021
+specs: ["git-harness/FEATURE-003", "git-harness/FEATURE-005"]
+depends_on: ["TASK-090"]
+---
+# Objective
+Support managed Pi launch and valid no-content context edits under approved CHANGE-021.
+
+## Scope
+Use the approved packet at e7c64ae3554f2a2016c5cb6b8f27f34d7ac4f558, recorded owner approval and linked TASK-090 findings. Preserve all unaffected contracts and use existing mechanisms. No new framework/daemon/registry, owner-profile mutation, live owner history copies, paid inference, PR or qualification branch. Native verification uses approved isolated profiles/mocks.
+
+## Acceptance criteria
+- [ ] Ordinary run supports direct declared npm entry and the verified managed installer wrapper without user PATH/env workarounds; preserve wrapper Node/PATH/install-root/extension/resume choices.
+- [ ] Validate the bounded wrapper recipe/layout/pointer/package and actual resulting runtime independently; unknown inputs get precise refusal, no arbitrary shell resolver, install/version allowlist or preflight execution.
+- [ ] Decode valid context_edit records for null edits of earlier empty assistant error content; preserve physical prefix, selected branch, canonical content, provenance and idempotent cursors with explicit omission/loss accounting.
+- [ ] Invalid links/targets/replacements or semantic nonempty edits produce precise refusal without private content, Native file rewrites, cursor resets or invented SIDs.
+- [ ] Synthetic owning launcher/history controls and adequate isolated changed-property verification pass; document support/limits. Never copy owner history into tests/probes or run against the owner profile.
+
+## Progress
+Created after owner approval; queued for one TASK-091–095 developer/reviewer estimate batch. Implementation is blocked until all scoped estimates settle, manager verifies and dependency/assignment prerequisites pass.
+Mind: recalled NORM-001, native binding/result retention lessons and TASK-090 causal/privacy boundaries; no new duplicate capture.
+
+## Estimation
+Initial manager proposal: 5 points, pending. Developer proposes complexity/uncertainty/verification with completed analogies; reviewer agrees or counters once. Preserve initial points and rationale. No implementation authority from the provisional value.
+
+## Review request
+Normal initial submission to review/.unassigned after applicable component checks; corrections return directly to reviewer/1. TASK-095 holds integrated/final release gates; component acceptance must state any explicitly integrated verification limits.
+
+## Review
+Pending deliverable.
+
+## Decisions
+Owner approved CHANGE-021 on 2026-12-23; no product changes preceded approval. Research TASK-090 is separate from the implementation estimate. Existing seven-job policy/three-final-source-green/build-only/privacy/review gates remain.
