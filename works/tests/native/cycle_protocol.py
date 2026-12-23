@@ -211,8 +211,7 @@ class State:
         with self.lock:
             if (
                 self.phase != 4
-                or len(raw) != 847
-                or hashlib.sha256(raw).hexdigest() != gemini.AUX_SHA
+                or hashlib.sha256(raw).hexdigest() != gemini.AUX_SHA256_BY_LENGTH.get(len(raw))
                 or self.aux[4]
             ):
                 raise ValueError("unknown Gemini auxiliary request")

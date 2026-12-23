@@ -149,6 +149,8 @@ def native_command(client, record, node, workspace, directory, environment, url)
             "never",
             "--sandbox",
             "read-only",
+            "-c",
+            "mcp_servers.git-harness-tools.required=true",
             "exec",
             "--json",
             PROMPT,

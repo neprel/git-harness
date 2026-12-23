@@ -87,3 +87,66 @@ def test_lookalike_folder_or_embedded_claim_does_not_qualify(tmp_path):
         "claimed create: " + str(tmp_path / "tool-preview/file"),
     ):
         assert not result_matches({"exit_code": 0, "stdout": text}, tmp_path)
+
+
+def test_codex_fixture_requires_selected_server_without_changing_product_config(tmp_path):
+    import tomllib
+
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import ConfigureRequest
+    from git_harness.invocation import installed_invocation
+    from tests.native import mcp_tools
+    from tests.support.workspace import Workspace
+
+    workspace = Workspace(tmp_path / "fixture")
+    directory = workspace.work / "agents/assistant/1"
+    directory.mkdir(parents=True)
+    environment = dict(workspace.environment)
+    HARNESSES["codex"].configure(
+        ConfigureRequest(directory, directory, environment, installed_invocation())
+    )
+    path = directory / ".codex/config.toml"
+    configured = tomllib.loads(path.read_text())
+    assert "required" not in configured["mcp_servers"][mcp_tools.NAME]
+    command = mcp_tools.native_command(
+        "codex",
+        {"executable": "/owned/codex"},
+        None,
+        workspace,
+        directory,
+        environment,
+        "http://127.0.0.1:12345",
+    )
+    assert command == [
+        "/owned/codex",
+        "--ask-for-approval",
+        "never",
+        "--sandbox",
+        "read-only",
+        "-c",
+        "mcp_servers.git-harness-tools.required=true",
+        "exec",
+        "--json",
+        mcp_tools.PROMPT,
+    ]
+    overrides = tomllib.loads(command[command.index("-c") + 1])
+    assert overrides == {"mcp_servers": {mcp_tools.NAME: {"required": True}}}
+    # No generated global/default requirement or weakened request/result guard.
+    project = tomllib.loads(path.read_text())
+    assert "required" not in project["mcp_servers"][mcp_tools.NAME]
+    assert "required" not in project
+    assert (
+        project["mcp_servers"][mcp_tools.NAME]["command"]
+        == configured["mcp_servers"][mcp_tools.NAME]["command"]
+    )
+    assert (
+        project["mcp_servers"][mcp_tools.NAME]["args"]
+        == configured["mcp_servers"][mcp_tools.NAME]["args"]
+    )
+    profile = tomllib.loads((workspace.root / "home/.codex/config.toml").read_text())
+    assert "mcp_servers" not in profile
+    assert profile["model"] == "fixture-model"
+    assert profile["model_provider"] == "fixture"
+    assert not mcp_tools.result_matches(
+        {"exit_code": 1, "stdout": "create: " + str(directory / "tool-preview/file")}, directory
+    )
