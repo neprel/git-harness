@@ -1,92 +1,95 @@
 # Git Harness
 
-CLI for local coding-agent sessions: messages, watchers, timers and portable history.
-Works with existing TUIs. No LLM calls by Git Harness.
+One deterministic CLI for local Codex, Claude Code, OpenCode, Pi and Antigravity
+sessions. Send work to a registered conversation, automate follow-ups and carry
+supported history between harnesses. Git Harness makes no model calls itself.
 
-## Features
+This README describes the current checkout. Saved automation and general MCP
+tools are newer than published 1.0.6; use a build from this checkout for those
+features. Published releases have their own tagged documentation.
 
-| Function | Example |
+## What you can do
+
+| Need | Command or guide |
 |---|---|
-| Transfer context through common history | Exit source → `git-harness run --harness claude` |
-| Message a running agent; provide a reply target | `git-harness message --target agents/developer/1 --from agents/manager/1 "Run tests"` |
-| Watch files or logs | `git-harness watcher --target agents/reviewer/1 --path "src/**/*.py" --message "Review changes" --background` |
-| Send interval or cron reminders | `git-harness timer --target agents/developer/1 --every 5m --message "Check tasks" --background` |
-| Check availability and state | `git-harness check --target agents/developer/1 --json` |
-| Start or resume an interactive session | `git-harness run --harness codex` |
-| Stop workers; collect orphaned watchers/timers | `git-harness stop` / `git-harness stop --gc` |
+| Send work and provide a reply address | `git-harness message --target agents/developer/1 --from agents/manager/1 "Run tests"` |
+| Watch a worktree | `git-harness watcher --target agents/reviewer/1 --path 'src/**' --message 'Review changes' -b` |
+| Ask once after a quiet period | `git-harness watcher --path 'tasks/**' --inactive-for 30m --message 'status?' -b` |
+| Keep a named schedule across managed runs | `git-harness timer --every 1h --name hourly --save -b` |
+| Use the same operations as native MCP tools | [Project-local MCP setup](works/docs/mcp.md) |
+| Continue supported conversation history | [Exit, commit selected history, pull and run](works/docs/history.md#git-handoff) |
+| Inspect or stop automation | `git-harness check --json` / `git-harness stop` |
 
-## Get started
+Examples run in your own project with an already registered target unless stated
+otherwise. A delivery receipt is admission, not model completion; an uncertain
+result must not be retried blindly.
 
-Requires [uv](https://docs.astral.sh/uv/), Python 3.11+ and a supported native client.
+## Install and start
+
+Requires [uv](https://docs.astral.sh/uv/), Python 3.11+ and the selected native client
+installed and normally initialized. For the current checkout:
 
 ```sh
-uv tool install git-harness
+cd works
+uv tool install --force .
+cd /path/to/your-project
 git-harness run --harness codex
 ```
 
-`run` ensures the chosen integration and enables common history. Grant normal
-client trust; exit the source harness before switching. `config --dry-run` previews
-setup, `init` registers a session and `prime` prints examples. Direct-native
-launches checkpoint lazily on explicit `sync` or the next managed run.
+For a published release, use `uv tool install git-harness` and its matching tagged
+docs. `run` ensures the selected local integration and enables common history;
+normal native project, hook and tool trust still belongs to you. It does not
+initialize an unused native profile or grant approvals. Preview with
+`git-harness config --harness codex --dry-run`; `git-harness prime` prints examples.
 
-## Supported harnesses
+## Automation that stays under your control
 
-| Harness | `message` | Registration / status | History / resume |
-|---|---|---|---|
-| Codex | `thread/queue/add` RPC | Scoped `app-server` + remote TUI for `run`; ordinary shared-daemon hooks/queue separately | Rollout JSONL; `resume ID` |
-| Claude Code | MCP `notifications/claude/channel` (opt-in) | Hooks, owned metadata; MCP when enabled | Session JSONL; `--resume ID` |
-| OpenCode | HTTP `POST /api/session/ID/prompt`, `delivery: queue` | Plugin + session/activity API | Session export/import; `--session ID` |
-| Pi | Extension: `pi.sendUserMessage(text, {deliverAs: "followUp"})` | Extension events + local socket | Session JSONL/branches; `--session FILE` |
-| Antigravity | Local API `SendUserCascadeMessage` | `statusLine` + completed-turn `Stop` hook | SQLite history; `--conversation ID` |
+A transient watcher/timer ends with its worker. Add `--name NAME --save` to persist
+its typed definition in the target descriptor and start it now. Stop keeps the
+definition; `watcher --remove NAME` or `timer --remove NAME` stops its verified
+saved execution before deletion. A later managed `run` restores missing saved
+triggers once after fresh registration, without restarting a manually stopped
+worker during that run. See [saved automation](works/docs/cli.md#saved-watcher-and-timer-definitions).
 
-Watchers/timers use the same delivery. Native first; tmux fallback requires
-definite non-delivery and verified safe input: paste, then Enter. Uncertain
-admission is not retried. Other harnesses require an adapter.
+Watcher include/ignore paths resolve from the command's startup directory.
+Notification paths are relative to the recipient's launch directory, including
+`..`; saved paths retain that recipient-relative meaning. Inactivity sends one
+reminder, then needs new matching activity to rearm. It does not infer task status.
 
-[History losses](works/docs/history.md) apply, including Antigravity replies absent
-from native storage. [Tested platforms/modes](works/docs/testing.md): portable
-Linux/macOS interfaces. Existing isolated native jobs use Linux ARM64 and hosted
-macOS Intel; their CPU selection is not a runtime allowlist. Actual client
-versions and artifacts belong in technical reports. Windows integration remains
-unverified.
+## Identity, history and supported modes
 
-## Agent identity
+Keep one registration per agent launch directory, normally `.harness/agent.json`.
+`GIT_HARNESS_DIR` and `GIT_HARNESS_FILE` change those names. The descriptor keeps
+`agent_id`, selected `harness`, native session IDs and optional saved `triggers`;
+`check` obtains current availability rather than trusting saved IDs or a pane.
+Prefer directory targets for the normal layout; explicit files and nested/custom
+layouts follow the [CLI path rules](works/docs/cli.md#paths-registration-and-environment).
 
-One registration per directory. Default: `.harness/agent.json`.
-Override names with `GIT_HARNESS_DIR` / `GIT_HARNESS_FILE`.
-Native integration maintains it:
+Native delivery comes first. Safe tmux fallback requires fresh verified visible
+TUI ownership and input; it is not enabled by a pane label alone. The MCP `run`
+tool instead creates a new owned tmux window; other tools do not require tmux.
 
-```json
-{
-  "agent_id": "curious-fox-a82f",
-  "harness": "claude",
-  "codex": {"session_id": "thread-A"},
-  "claude": {"session_id": "session-B"}
-}
-```
+Normal managed exit checkpoints supported history and cleans original workers.
+Direct-native sessions have narrower checkpoint/cleanup rules. History is ignored
+by default; explicitly include only intended portable files when sharing through
+Git. Never include private runtime or native account files. [Losses and Git handoff](works/docs/history.md)
+remain explicit, including displayed Antigravity replies absent from native storage.
 
-- `agent_id`: registration label; verified runtime changes produce a new label.
-- `harness`: current/last-used harness; nested objects retain native session IDs.
-- Optional fields: transport endpoints and tmux pane. Availability comes from `check`.
+Current configured native tests use isolated Linux ARM64 and hosted macOS ARM64;
+older Intel evidence retains its own scope. These are test environments, not CPU
+or native-version admission lists. Windows and arbitrary attachment modes remain
+unverified. See [verification and manual checks](works/docs/testing.md).
 
-`--target` / `--from` accept a directory or registration file. `--target` defaults
-to `.`; watcher `--path` resolves from the command’s working directory. History
-is stored separately in adjacent `history/` when enabled.
+## Development and guides
 
-## Agent development
+Product source, tests, docs and builds live in [`works/`](works/).
+[Specs](specs/current/git-harness/SPEC.md) and approved changes define behavior;
+[tasks](tasks/) authorize work. An independent reviewer accepts; the manager closes:
+**work → review → done → close**. Substantial changes require owner approval.
+Git/task reviews and [probes](probes/) retain material evidence.
 
-Each agent has a launch directory, e.g. `agents/developer/1`.
-[Specs](specs/current/git-harness/SPEC.md) define behavior; the manager assigns
-[tasks](tasks/), the developer implements, an independent reviewer accepts:
-**work → review → done → close**. The manager closes accepted tasks.
-
-Substantial changes need owner approval. Accepted changes update current specs
-and enter the archive. [Probes](probes/) hold evidence; Git/task reviews preserve history.
-Product source: [`works/`](works/).
-
-## Guides
-
-[CLI reference](works/docs/cli.md) · [Setup](works/docs/configuration.md) · [Delivery](works/docs/delivery.md) ·
-[Watchers](works/docs/watchers.md) · [Timers](works/docs/timers.md) · [Publishing](works/PUBLISHING.md)
+[Product overview](works/README.md) · [CLI](works/docs/cli.md) · [Setup](works/docs/configuration.md) ·
+[MCP](works/docs/mcp.md) · [Delivery](works/docs/delivery.md) · [Watchers](works/docs/watchers.md) ·
+[Timers](works/docs/timers.md) · [Publishing](works/PUBLISHING.md)
 
 MIT licensed; see [third-party notices](works/THIRD_PARTY_NOTICES.md).

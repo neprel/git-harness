@@ -22,6 +22,12 @@ The local session-settings path is verified from regular and nested Native launc
 directories. Disabled status-line
 configuration stays disabled and cannot attest an active conversation.
 
+General CLI tools have a separate project-local `git-harness-tools` entry in
+`.agents/mcp_config.json`. Configuration preserves unrelated servers and requires
+normal native server/tool approval; it does not change global trust or credentials.
+See [MCP setup and lifetime](mcp.md). This entry does not replace the status/Stop
+integration or initialize an unused history profile.
+
 Primary native API delivery requires the normal native variables
 `ANTIGRAVITY_SERVER_CSRF_TOKEN` and `ANTIGRAVITY_CSRF_TOKEN` to contain the same
 nonempty local value before `agy` starts. Values are read from the target process

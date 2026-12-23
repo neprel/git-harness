@@ -6,20 +6,61 @@ Start an installed server from the intended agent folder:
 git-harness mcp --target .
 ```
 
-Configure your client's project-local stdio command and startup directory using
-its normal workspace/server/tool approval. Starting or discovering this server
+Or use `git-harness config --harness H` from that agent folder to generate the
+selected client's local `git-harness-tools` entry; see the setup table below.
+Use the client's normal workspace/server/tool approval. Starting or discovering this server
 does not initialize a native client, start a trigger or call a model. This general
 CLI facade is separate from Claude Channels. The official SDK supplies modern
 MCP discovery and compatible legacy initialization; no HTTP listener is started.
 
+## Five-client local setup
+
+These features require a build containing the current MCP facade; published 1.0.6
+predates it. See the [checkout installation](../README.md#install-and-run).
+
+```sh
+cd agents/developer/1
+git-harness config --harness codex --dry-run
+git-harness config --harness codex
+```
+
+Choose only the client you use. Configuration preserves unrelated servers/settings;
+repeat setup is unchanged, and dry-run writes nothing. Follow the printed native
+trust/loading instructions, then use the native host's tools discovery. A server
+listed in config is not proof that it initialized or exposed its tools.
+
+| `--harness` | Local general-tool entry |
+|---|---|
+| `codex` | `.codex/config.toml`, named MCP table |
+| `claude` | `.mcp.json`; separate from the `git-harness` Channels key |
+| `opencode` | `.opencode/opencode.json` by default; compatible existing local/project JSONC or JSON is preserved |
+| `pi` | `.pi/mcp.json` |
+| `antigravity` | `.agents/mcp_config.json` |
+
+Configure from the intended agent folder even inside a larger project. The
+installed command binds its selected canonical target, including custom DIR/FILE;
+normal native project discovery must still load that local entry. No global
+fallback or user-wide config/auth copying is installed. Native trust, tool exposure
+and approvals stay under the client's controls. Reconfigure if the installed
+interpreter or selected target moves. See [nested setup](configuration.md#nested-directories-and-files).
+
+Tools without an explicit target use the captured default target. Relative tool
+paths use the server's startup cwd; config/prime remain cwd-based even with a
+default target. Prefer starting the server in the intended agent folder so these
+bases coincide. Explicit `target`/`from` retain the normal CLI path rules.
+
+## Tool arguments and results
+
 Use tools/list for the exact argument schemas. Examples of tool arguments:
 
 ```json
-{"tool":"message","arguments":{"target":"../reviewer/1","message":"Review this change.\nKeep this newline.\n"}}
-{"tool":"timer","arguments":{"every":"1h","name":"hourly","save":true}}
-{"tool":"check","arguments":{"json":true}}
-{"tool":"timer","arguments":{"remove":"hourly"}}
-{"tool":"run","arguments":{"harness":"codex","print_only":true}}
+[
+  {"tool":"message","arguments":{"target":"../../reviewer/1","message":"Review this change.\nKeep this newline.\n"}},
+  {"tool":"timer","arguments":{"every":"1h","name":"hourly","save":true}},
+  {"tool":"check","arguments":{"json":true}},
+  {"tool":"timer","arguments":{"remove":"hourly"}},
+  {"tool":"run","arguments":{"harness":"codex","print_only":true}}
+]
 ```
 
 These illustrate tool names/arguments, not raw JSON-RPC envelopes. The tools are

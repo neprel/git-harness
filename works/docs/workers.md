@@ -57,6 +57,19 @@ creating or rewriting records. JSON/verbose output includes metadata. It does no
 assume that a saved PID, native transcript or pane is live. Trigger state does not
 change the native session's separate availability/exit code.
 
+## Saved definitions versus running workers
+
+`--name NAME --save` stores typed configuration in the public descriptor and
+starts it now. PID/lease/owner records remain private runtime state. `stop` keeps
+saved definitions; `watcher --remove NAME` or `timer --remove NAME` stops the
+associated verified execution before deleting one definition. A later managed
+run reconciles missing saved workers once after fresh registration; there is no
+continuous supervisor restarting a manually stopped worker. See
+[saved configuration](registration.md#saved-configuration) for partial failures,
+new clocks and copied-configuration limits.
+
+## Shared worker API
+
 The shared API in processes.py supports timer and watcher commands:
 
 - `WorkerSpec` holds the fixed target, verified RuntimeOwner, kind, normalized

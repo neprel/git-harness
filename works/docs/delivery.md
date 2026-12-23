@@ -71,8 +71,8 @@ Success reports target, transport and admission result without printing message
 content. Failures report a short status/reason on stderr. Exit codes are 0
 accepted, 3 unavailable/deferred, 4 unsupported, and 5 uncertain. Admission is
 not proof of wake, processing, or task completion. Configured native support is
-verified for the [listed versions and modes](../README.md#five-harnesses-explicit-boundaries)
-on Linux ARM64 and macOS Intel; synthetic common-transport tests alone do not
+verified for the [configured modes](../README.md#five-harnesses-explicit-boundaries)
+on Linux ARM64 and hosted macOS ARM64; synthetic common-transport tests alone do not
 establish it. See the [CLI reference](cli.md#message) for syntax and next actions.
 
 
