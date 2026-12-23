@@ -3,7 +3,7 @@ id: TASK-088
 title: Remove stale CI matrix duplication from publishing guide
 priority: 2
 points: 1
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-020
@@ -31,6 +31,9 @@ Initial manager provisional **1 point** preserved. Developer/1 proposes **1 poin
 
 Comparables: closed TASK-083 (3 points) covered thirteen user guides and actual coverage/setup distinctions; this is its much smaller publishing-policy prose slice. Closed TASK-086 (3 points) changed executable matrix/verifier behavior and required hosted qualification/protection migration; those implementation risks are absent here. No elapsed-time or line-count conversion. Implementation waits for committed agreement and manager verification under the existing assignment.
 Mind(developer estimation): reused NORM-001, task-estimate and accepted seven-job/source-scoped verification lessons; capture none (known documentation scope).
+
+Reviewer/1 agrees **1 point**; initial manager/developer1 preserved. The owner-authorized correction has one known outcome and an established authoritative policy: remove stale publishing-guide duplication while preserving existing release safeguards. TASK-083 (3) covered thirteen guides and wider setup/coverage reconciliation; TASK-086 (3) changed executable policy plus hosted/protection qualification. Neither risk is present in this bounded prose/reference change. Proportional link/anchor and workflow/verifier consistency checks suffice; no Native/package/release work or new obligations. Agreement settles estimation only, not deliverable acceptance; manager verifies this committed record before routine continuation.
+Mind(reviewer estimation): reused NORM-001, task-estimate and the original D1/seven-check review context; capture none (known bounded documentation scope).
 
 ## Review request
 On activation use ordinary initial review routing and proportionate affected documentation checks, not a Native freshness matrix.
