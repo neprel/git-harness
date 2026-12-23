@@ -602,9 +602,30 @@ try:
     assert ended_timer(timer_identity), "captured timer PID/birth has not positively ended"
     report["timer_process_ended"] = True
     snapshot = store.snapshot()
+    file_a = read_context.decode(initial)["session_file"]
+    raw_a = file_a.read_bytes()
+    assert initial.owner is not None and process_alive(initial.owner.process) is False
+    sdk = Path(entry).parent / "index.js"
+    produced = run_process(
+        [node, str(Path(__file__).with_name("context_edit.mjs")), str(sdk), str(file_a)],
+        env=env,
+        cwd=Path.cwd(),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert json.loads(produced.stdout) == {"native_context_edit": True}
+    assert file_a.read_bytes().startswith(raw_a)
+    context_checkpoint = json.loads(core("sync", "--json"))
+    assert any(
+        loss["reason"] == "pi.empty_error_context_edit"
+        for loss in context_checkpoint["source_omissions"]
+    )
+    assert store.snapshot().events == snapshot.events
+    report["native_sdk_context_edit"] = True
+    snapshot = store.snapshot()
     (OUT / "canonical-A.json").write_text(json.dumps(asdict(snapshot), default=str, indent=2))
     checkpoint_a = snapshot.sessions[SourceIdentity("pi", initial.session_id).key]
-    file_a = read_context.decode(initial)["session_file"]
     raw_a = file_a.read_bytes()
     (OUT / "A-native.jsonl").write_bytes(raw_a)
     file_a.rename(file_a.with_suffix(".preserved"))
@@ -622,25 +643,6 @@ try:
     )
     prefix_path = read_context.decode(bare_b)["session_file"]
     prefix = prefix_path.read_bytes()
-    sdk = Path(entry).parent / "index.js"
-    produced = run_process(
-        [node, str(Path(__file__).with_name("context_edit.mjs")), str(sdk), str(prefix_path)],
-        env=env,
-        cwd=Path.cwd(),
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    assert json.loads(produced.stdout) == {"native_context_edit": True}
-    assert prefix_path.read_bytes().startswith(prefix)
-    context_checkpoint = json.loads(core("sync", "--json"))
-    assert any(
-        loss["reason"] == "pi.empty_error_context_edit"
-        for loss in context_checkpoint["source_omissions"]
-    )
-    assert store.snapshot().events == snapshot.events
-    prefix = prefix_path.read_bytes()
-    report["native_sdk_context_edit"] = True
     native.client_files(Path(node), Path(entry))
     b = View(
         "B",

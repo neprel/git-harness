@@ -227,3 +227,85 @@ def test_ended_import_empty_error_edit_checkpoints_without_rewriting_or_duplicat
     again = storage.read_checkpoint(ReadHistoryRequest(written.session, 2, delta.cursor))
     assert again.events == () and again.losses == () and again.cursor == delta.cursor
     assert path.read_bytes() == retained and retained.startswith(original)
+
+
+@pytest.mark.parametrize("owner_state", ["unowned-import", "live", "unknown", "ended"])
+def test_sdk_empty_edit_needs_original_ended_owner_before_cold_checkpoint(
+    incoming, processes, monkeypatch, owner_state
+):
+    import sys
+
+    import psutil
+
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import RuntimeOwner
+
+    written = storage.materialize(incoming)
+    selected = written.session
+    original = storage.read_import(ReadHistoryRequest(selected, 2))
+    path = selected.history_path
+    prefix = path.read_bytes()
+    stamp = "2026-12-24T00:00:00Z"
+    rows = [
+        dict(
+            type="message",
+            id="1234abc0",
+            parentId=original.cursor.branch_head,
+            timestamp=stamp,
+            message=dict(
+                role="assistant",
+                content=[],
+                stopReason="error",
+                api="openai-completions",
+                provider="fixture",
+                model="test",
+                timestamp=1798070400000,
+            ),
+        ),
+        dict(
+            type="context_edit",
+            id="1234abc1",
+            parentId="1234abc0",
+            timestamp=stamp,
+            targetId="1234abc0",
+            replacement=None,
+        ),
+    ]
+    with path.open("ab") as stream:
+        stream.write(b"".join((json.dumps(row) + "\n").encode() for row in rows))
+    assert path.read_bytes().startswith(prefix)
+    if owner_state != "unowned-import":
+        child = processes.spawn([sys.executable, "-I", "-c", "import time;time.sleep(60)"])
+        process = psutil.Process(child.pid)
+        selected = replace(
+            selected,
+            owner=RuntimeOwner(
+                "original-fixture",
+                ProcessIdentity(child.pid, process.create_time()),
+                "owned",
+                "a" * 32,
+            ),
+        )
+        if owner_state == "ended":
+            child.terminate()
+            child.wait(timeout=2)
+        if owner_state == "unknown":
+            monkeypatch.setattr(storage, "process_alive", lambda _: None)
+    request = ReadHistoryRequest(selected, 2, original.cursor)
+    if owner_state == "unowned-import":
+        with pytest.raises(
+            HistoryConflict, match="extended native file needs a verified SDK branch"
+        ):
+            storage.read_import(request)
+    elif owner_state != "ended":
+        with pytest.raises(HistoryConflict, match="ended owner"):
+            storage.read_checkpoint(request)
+    else:
+        result = storage.read_checkpoint(request)
+        assert (
+            result.events == () and result.cursor.record_count == original.cursor.record_count + 2
+        )
+        assert any(loss.reason == "pi.empty_error_context_edit" for loss in result.losses)
+        repeated = storage.read_checkpoint(replace(request, cursor=result.cursor))
+        assert repeated.events == repeated.losses == ()
+    assert path.read_bytes().startswith(prefix)

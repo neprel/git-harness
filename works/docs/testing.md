@@ -360,9 +360,11 @@ historical.
 
 The required first-run and resume now both select the supported managed shell
 recipe in a private installation tree, retaining its selected Node/profile and
-install-root environment. Before resume, the actual Native SDK appends a synthetic
-empty assistant error and its null context edit; Core must checkpoint the explicit
-loss, preserve the physical/canonical prefix and resume the same captured file.
+install-root environment. After the original managed owner exits normally and is
+positively ended, the actual Native SDK appends a synthetic empty assistant error
+and its null context edit to that captured file. Core must checkpoint the explicit
+loss and preserve the physical/canonical prefix before the existing missing-source
+restore and managed resume checks. An extended ownerless import is still refused.
 This is a controlled SDK-producer case, not an owner transcript or a claim that a
 natural provider failure occurred. The three fixed MAIN requests remain unchanged.
 
