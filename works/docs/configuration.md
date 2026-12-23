@@ -360,6 +360,14 @@ explicit verified extension and the exact selected registration file. Native
 project trust stays manual. Symlink attachment and Windows socket integration
 remain unverified; see current hosted macOS qualification in [testing](testing.md).
 
+Managed `run` accepts a direct npm-declared entry or the known managed installer
+launcher. It verifies that launcher's recipe, local version pointer and selected
+package without executing preflight. The wrapper remains the executable, so its
+Node/PATH/install-root choices and the captured profile, explicit extension and
+resume file stay effective. No user PATH workaround is required for this layout.
+Unknown or modified launch recipes fail with a named diagnostic; no other install
+is searched as fallback. This does not initialize an unused native profile.
+
 The installed helper binds the actual Node executable, package-declared Pi entry,
 managed extension, native process and selected owner before registration. Ordinary configured
 interactive Pi and Core foreground run are supported; RPC/headless sessions and

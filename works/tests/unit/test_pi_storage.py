@@ -180,3 +180,50 @@ def test_cold_suffix_never_bypasses_branch_completeness_or_actual_owner(
     with pytest.raises(HistoryConflict):
         storage.read_checkpoint(ReadHistoryRequest(written.session, 2, before.cursor))
     assert path.read_bytes() == retained
+
+
+def test_ended_import_empty_error_edit_checkpoints_without_rewriting_or_duplication(
+    incoming, monkeypatch
+):
+    written = storage.materialize(incoming)
+    before = storage.read_import(ReadHistoryRequest(written.session, 2))
+    path = written.session.history_path
+    original = path.read_bytes()
+    seen = {json.loads(line).get("id") for line in original.splitlines()}
+    error_id, edit_id = [f"{i:08x}" for i in range(16) if f"{i:08x}" not in seen][:2]
+    stamp = "2026-12-23T00:00:00Z"
+    appended = [
+        {
+            "type": "message",
+            "id": error_id,
+            "parentId": before.cursor.branch_head,
+            "timestamp": stamp,
+            "message": {
+                "role": "assistant",
+                "content": [],
+                "stopReason": "error",
+                "api": "openai-completions",
+                "provider": "synthetic",
+                "model": "synthetic",
+                "timestamp": 1797984000000,
+            },
+        },
+        {
+            "type": "context_edit",
+            "id": edit_id,
+            "parentId": error_id,
+            "timestamp": stamp,
+            "targetId": error_id,
+            "replacement": None,
+        },
+    ]
+    path.write_bytes(original + b"".join((json.dumps(row) + "\n").encode() for row in appended))
+    retained = path.read_bytes()
+    monkeypatch.setattr(storage, "ended", lambda native: True)
+    delta = storage.read_checkpoint(ReadHistoryRequest(written.session, 2, before.cursor))
+    assert delta.events == () and delta.cursor.branch_head == edit_id
+    assert delta.cursor.byte_offset == len(retained)
+    assert any(loss.reason == "pi.empty_error_context_edit" for loss in delta.losses)
+    again = storage.read_checkpoint(ReadHistoryRequest(written.session, 2, delta.cursor))
+    assert again.events == () and again.losses == () and again.cursor == delta.cursor
+    assert path.read_bytes() == retained and retained.startswith(original)

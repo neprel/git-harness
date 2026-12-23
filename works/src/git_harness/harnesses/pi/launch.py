@@ -1,5 +1,7 @@
-"""Direct owned Node launch with explicit generated extension and captured resume."""
+"""Verified npm/managed-wrapper launch with explicit extension and captured resume."""
 
+import os
+import re
 import shutil
 from pathlib import Path
 
@@ -92,18 +94,126 @@ def route(request):
     )
 
 
+# One supported installer recipe, not a shell parser or executable preflight.
+# Ignore comments/indentation only; all executable lines must still agree.
+_MANAGED_RECIPE = r"""#!/bin/sh
+case "$0" in
+*/*) pi_launcher="$0" ;;
+*) pi_launcher=$(command -v "$0") || exit 127 ;;
+esac
+while [ -L "$pi_launcher" ]; do
+pi_link=$(readlink "$pi_launcher") || exit 1
+case "$pi_link" in
+/*) pi_launcher="$pi_link" ;;
+*) pi_launcher=${pi_launcher%/*}/$pi_link ;;
+esac
+done
+pi_bin_dir=${pi_launcher%/*}
+pi_agent_dir=${pi_bin_dir%/*}
+pi_current_file=$pi_agent_dir/install/current-version
+if ! IFS= read -r pi_current_version < "$pi_current_file"; then
+printf 'Could not read managed Pi version from %s.\n' "$pi_current_file" >&2
+exit 1
+fi
+case "$pi_current_version" in
+""|.|..|*[!0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._+-]*)
+printf 'Managed Pi version file is invalid: %s\n' "$pi_current_file" >&2
+exit 1
+;;
+esac
+pi_release_dir=$pi_agent_dir/install/releases/$pi_current_version
+pi_release_bin=$pi_release_dir/node_modules/.bin/pi
+if [ ! -x "$pi_release_bin" ]; then
+printf 'Managed Pi executable is missing: %s\n' "$pi_release_bin" >&2
+exit 1
+fi
+pi_node_bin=${XDG_DATA_HOME:-$HOME/.local/share}/pi-node/current/bin
+if [ -x "$pi_node_bin/node" ]; then
+PATH=$pi_node_bin:$PATH
+export PATH
+fi
+PI_MANAGED_INSTALL_ROOT=$pi_agent_dir/install
+export PI_MANAGED_INSTALL_ROOT
+exec "$pi_release_bin" "$@"
+"""
+
+
+def _recipe(raw):
+    return tuple(
+        line.strip()
+        for line in raw.splitlines()
+        if line.strip() and (not line.lstrip().startswith("#") or line == "#!/bin/sh")
+    )
+
+
+def _which(name, environment, cwd):
+    search = os.pathsep.join(
+        str(cwd / part) for part in environment.get("PATH", "").split(os.pathsep)
+    )
+    return shutil.which(name, path=search)
+
+
+def _managed_command(entry, environment, cwd):
+    raw = native.raw_file(entry, 65536).decode("utf-8")
+    if not raw.startswith("#!/bin/sh\n") or _recipe(raw) != _recipe(_MANAGED_RECIPE):
+        raise HistoryConflict("Pi managed launcher recipe is unverified")
+    install = entry.parent.parent / "install"
+    pointer = native.raw_file(install / "current-version", 256)
+    if not re.fullmatch(rb"[0-9A-Za-z._+-]+\n", pointer) or pointer[:-1] in {b".", b".."}:
+        raise HistoryConflict("Pi managed launcher version pointer is invalid")
+    releases = (install / "releases").resolve(strict=True)
+    release = (releases / pointer[:-1].decode("ascii")).resolve(strict=True)
+    if release.parent != releases:
+        raise HistoryConflict("Pi managed launcher release escapes its installation")
+    binary = release / "node_modules/.bin/pi"
+    selected = binary.resolve(strict=True)
+    if not os.access(binary, os.X_OK) or not selected.is_relative_to(release):
+        raise HistoryConflict("Pi managed launcher package entry is unverified")
+    data_home = environment.get("XDG_DATA_HOME") or str(Path(environment["HOME"]) / ".local/share")
+    managed_node = cwd / data_home / "pi-node/current/bin/node"
+    node = managed_node if os.access(managed_node, os.X_OK) else _which("node", environment, cwd)
+    if node is None:
+        raise HistoryConflict("Pi managed launcher Node is missing")
+    try:
+        native.client_files(Path(node).resolve(strict=True), selected)
+    except (OSError, ValueError) as error:
+        raise HistoryConflict("Pi managed launcher package or Node is unverified") from error
+    return (str(entry),)
+
+
+def _command(environment, cwd):
+    entry_name = _which("pi", environment, cwd)
+    node_name = _which("node", environment, cwd)
+    if entry_name is None:
+        raise HistoryConflict("Pi verified native entry or Node is missing")
+    entry = Path(entry_name).resolve(strict=True)
+    if node_name is not None:
+        node = Path(node_name).resolve(strict=True)
+        try:
+            native.client_files(node, entry)
+        except (OSError, ValueError):
+            pass
+        else:
+            return str(node), str(entry)
+    if entry.name != "pi" or entry.parent.name != "bin":
+        if node_name is None:
+            raise HistoryConflict("Pi verified native entry or Node is missing")
+        raise HistoryConflict("Pi native package or declared entry is unverified")
+    try:
+        return _managed_command(entry, environment, cwd)
+    except HistoryConflict:
+        raise
+    except (OSError, ValueError, KeyError) as error:
+        raise HistoryConflict("Pi managed launcher inputs are missing or changed") from error
+
+
 def plan(request):
     if not native.supported_platform():
-        raise HistoryConflict("Pi owned launch is verified on Linux ARM only")
+        raise HistoryConflict("Pi managed launch requires verified Linux or macOS interfaces")
     cwd, environment, file = route(request)
-    entry_name = shutil.which("pi", path=environment.get("PATH", ""))
-    node_name = shutil.which("node", path=environment.get("PATH", ""))
-    if entry_name is None or node_name is None:
-        raise HistoryConflict("Pi verified native entry or Node is missing")
-    node, entry = Path(node_name).resolve(strict=True), Path(entry_name).resolve(strict=True)
-    native.client_files(node, entry)
+    command = _command(environment, cwd)
     extension = extension_for(cwd)
-    arguments = (str(node), str(entry), "--extension", str(extension))
+    arguments = (*command, "--extension", str(extension))
     if file is not None:
         arguments += ("--session", str(file))
     return LaunchPlan(arguments, cwd, environment)

@@ -541,6 +541,15 @@ their omission as `pi.native_context_message`; they do not become portable
 conversation or configure the receiving harness. Their physical records still
 participate in prefix and cursor validation.
 
+Pi `context_edit` tree records have one supported no-content mapping: a null edit
+of an earlier empty assistant error on the verified branch, with its target still
+in the selected model context. The control contributes no conversation event;
+`pi.empty_error_context_edit` counts its omission. Its physical bytes and tree ID
+still advance the validated cursor, so repeated checkpoint/resume does not repeat
+content or losses. Nonempty semantic edits, replacements, unverified targets or
+links, and unknown tree kinds fail by named precondition. The source file and
+previous canonical events are never rewritten to make an edit pass.
+
 Fresh imports create a new native session, preserve canonical originals and
 report native metadata/content transformations. Validated canonical history can
 restore an absent ended source to a fresh Pi SID; repeat sync reuses it. Receiving

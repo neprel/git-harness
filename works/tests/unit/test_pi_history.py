@@ -751,3 +751,172 @@ def test_literal_tool_id_cannot_collide_with_generated_scoped_id(records, litera
     assert [e.content.text for e in decoded.events if e.kind == EventKind.TOOL_RESULT] == [
         e.content.text for e in events if e.kind == EventKind.TOOL_RESULT
     ]
+
+
+@pytest.fixture
+def empty_error_edit(records):
+    rows = copy.deepcopy(records)
+    stamp = "2026-12-23T00:00:00Z"
+    rows += [
+        {
+            "type": "message",
+            "id": "00000006",
+            "parentId": "00000005",
+            "timestamp": stamp,
+            "message": {
+                "role": "assistant",
+                "content": [],
+                "stopReason": "error",
+                "api": "openai-completions",
+                "provider": "synthetic",
+                "model": "synthetic",
+                "timestamp": 1797984000000,
+            },
+        },
+        {
+            "type": "context_edit",
+            "id": "00000007",
+            "parentId": "00000006",
+            "timestamp": stamp,
+            "targetId": "00000006",
+            "replacement": None,
+        },
+    ]
+    return rows
+
+
+@pytest.mark.parametrize("version", [None, "1.10.0", "1.11.0"])
+def test_empty_error_null_edit_keeps_canonical_prefix_and_idempotent_cursor(
+    empty_error_edit, version
+):
+    rows = empty_error_edit
+    original = read(rows[:-2])
+    result = decode(
+        raw(rows), SID, Path(rows[0]["cwd"]), native_version=version, leaf_id="00000007"
+    )
+    assert result.events == original.events
+    assert result.cursor.byte_offset == len(raw(rows)) and result.cursor.record_count == len(rows)
+    assert result.cursor.branch_head == result.cursor.last_record_id == "00000007"
+    assert any(
+        loss.reason == "pi.empty_error_context_edit" and loss.count == 1 for loss in result.losses
+    )
+    assert raw(rows).startswith(raw(rows[:-2]))
+    delta = read(rows, "00000007", cursor=original.cursor)
+    assert delta.events == () and delta.cursor == result.cursor
+    again = read(rows, "00000007", cursor=result.cursor)
+    assert again.events == () and again.losses == () and again.cursor == result.cursor
+    changed = copy.deepcopy(rows)
+    changed[-1]["timestamp"] = "2026-12-24T00:00:00Z"
+    with pytest.raises(HistoryConflict, match="prefix"):
+        read(changed, "00000007", cursor=result.cursor)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "replacement-missing",
+        "replacement-content",
+        "replacement-false",
+        "target-missing",
+        "target-future",
+        "target-self",
+        "target-invalid",
+        "target-nonempty",
+        "target-tool",
+        "target-user",
+        "target-complete",
+        "timestamp-missing",
+        "timestamp-null",
+        "parent-missing",
+        "parent-unknown",
+        "parent-other-branch",
+        "duplicate",
+    ],
+)
+def test_context_edit_refuses_unverified_or_semantic_changes(empty_error_edit, change):
+    rows = empty_error_edit
+    edit, target = rows[-1], rows[-2]
+    if change == "replacement-missing":
+        edit.pop("replacement")
+    elif change == "replacement-content":
+        edit["replacement"] = {"content": "PRIVATE_SYNTHETIC"}
+    elif change == "replacement-false":
+        edit["replacement"] = False
+    elif change == "target-missing":
+        edit.pop("targetId")
+    elif change == "target-future":
+        edit["targetId"] = "00000008"
+    elif change == "target-self":
+        edit["targetId"] = edit["id"]
+    elif change == "target-invalid":
+        edit["targetId"] = []
+    elif change == "target-nonempty":
+        target["message"]["content"] = [{"type": "text", "text": "PRIVATE_SYNTHETIC"}]
+    elif change == "target-tool":
+        target["message"]["content"] = [
+            {"type": "toolCall", "id": "fake", "name": "fake", "arguments": {}}
+        ]
+    elif change == "target-user":
+        target["message"]["role"] = "user"
+    elif change == "target-complete":
+        target["message"]["stopReason"] = "stop"
+    elif change == "timestamp-missing":
+        edit.pop("timestamp")
+    elif change == "timestamp-null":
+        edit["timestamp"] = None
+    elif change == "parent-missing":
+        edit.pop("parentId")
+    elif change == "parent-unknown":
+        edit["parentId"] = "ffffffff"
+    elif change == "parent-other-branch":
+        edit["parentId"] = "00000005"
+    elif change == "duplicate":
+        edit["id"] = target["id"]
+    with pytest.raises(HistoryConflict, match="Pi context edit") as error:
+        read(rows, edit["id"])
+    assert "PRIVATE_SYNTHETIC" not in str(error.value)
+
+
+@pytest.mark.parametrize("kept", ["00000006", "00000007"])
+def test_context_edit_respects_selected_compaction_retention(empty_error_edit, kept):
+    rows = empty_error_edit
+    rows[-1].update(id="00000008", parentId="00000007")
+    rows.insert(
+        -1,
+        {
+            "type": "compaction",
+            "id": "00000007",
+            "parentId": "00000006",
+            "timestamp": "2026-12-23T00:00:00Z",
+            "firstKeptEntryId": kept,
+            "summary": "Synthetic summary",
+            "tokensBefore": 0,
+        },
+    )
+    if kept == "00000007":
+        with pytest.raises(HistoryConflict, match="outside selected model context"):
+            read(rows, "00000008")
+    else:
+        original = read(rows[:-1], "00000007")
+        result = read(rows, "00000008")
+        assert original.events == result.events
+        assert read(rows, "00000008", cursor=original.cursor).events == ()
+
+
+def test_context_edit_never_selects_inactive_physical_tail(empty_error_edit):
+    original = read(empty_error_edit[:-2])
+    result = read(empty_error_edit)
+    assert result.events == original.events
+    assert result.cursor.branch_head == "00000005"
+    assert result.cursor.last_record_id == "00000007"
+    assert not any(loss.reason == "pi.empty_error_context_edit" for loss in result.losses)
+    assert any(
+        loss.reason == "pi.inactive_branch_entry" and loss.count == 2 for loss in result.losses
+    )
+
+
+def test_unknown_tree_type_has_content_free_named_refusal(empty_error_edit):
+    empty_error_edit[-1]["type"] = "PRIVATE_SYNTHETIC_UNKNOWN"
+    with pytest.raises(HistoryConflict, match="tree record type is unsupported") as error:
+        read(empty_error_edit, "00000007")
+    assert "PRIVATE_SYNTHETIC" not in str(error.value)
