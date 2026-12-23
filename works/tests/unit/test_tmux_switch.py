@@ -759,6 +759,110 @@ def test_controller_captures_primary_receipt_before_pane_cleanup(tmp_path, monke
     )
 
 
+@pytest.mark.parametrize(
+    "mode", ["reason", "unknown", "unavailable", "collection_error", "success"]
+)
+def test_codex_failure_reuses_closed_diagnostics_before_cleanup(tmp_path, monkeypatch, mode):
+    import json
+    from types import SimpleNamespace
+
+    from git_harness.session import Target
+    from tests.native import mcp_switch
+    from tests.support import codex_progress
+    from tests.support.native_isolation import record_failure
+
+    target = Target(tmp_path / "agent.json", tmp_path)
+    target.runtime_directory.mkdir()
+    log = target.runtime_directory / "diagnostics.log"
+    log.write_text(
+        "PRIVATE_TRANSCRIPT /private/foreign\n"
+        + (
+            "git-harness: Codex shutdown is uncertain (tui_stop=True, backend_stop=True, "
+            "final_sync=False, backend_reaped=True, backend_returncode=0)\n"
+            if mode == "reason"
+            else "foreign: git-harness: Codex shutdown is uncertain (SECRET)\n"
+        )
+    )
+    if mode == "unavailable":
+        log.unlink()
+    exported = []
+    original = codex_progress.exported_close_details
+
+    def collect(path):
+        exported.append(path)
+        if mode == "collection_error":
+            raise OSError("collection must not replace primary")
+        return original(path)
+
+    monkeypatch.setattr(codex_progress, "exported_close_details", collect)
+    primary = AssertionError("normal foreground/native exit missing")
+    report = {
+        "phases": [{"harness": "codex"}],
+        "closing_foreground": {
+            "harness": "codex",
+            "pid": 101,
+            "created_at": 1,
+            "expected_exit": 0,
+            "exit": 5,
+        },
+    }
+
+    def run():
+        if mode == "success":
+            report.update(result="passed")
+        else:
+            raise primary
+
+    case = SimpleNamespace(
+        target=target,
+        report=report,
+        run=run,
+        pane=SimpleNamespace(dispose=lambda: log.unlink(missing_ok=True)),
+    )
+    monkeypatch.setattr(mcp_switch, "Switch", lambda *args: case)
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text("{}")
+    output = tmp_path / "out"
+    monkeypatch.setattr(sys, "argv", ["controller", str(tmp_path), str(output), str(manifest)])
+    if mode == "success":
+        mcp_switch.main()
+        assert not exported
+        assert "retained_target_diagnostics_unattributed" not in report
+    else:
+        with pytest.raises(AssertionError) as caught:
+            mcp_switch.main()
+        assert caught.value is primary
+        assert exported == [log]
+    assert not log.exists()
+    captured = json.loads((output / "controller.json").read_text())
+    facts = record_failure(
+        output, "native-mcp-tmux", {"result": captured["result"], "controller": captured}
+    )
+    if mode == "success":
+        assert facts == {}
+        return
+    assert facts["error_type"] == "AssertionError"
+    assert facts["cycle_details"]["closing_foreground"]["exit"] == 5
+    retained = facts.get("retained_target_diagnostics_unattributed", {})
+    if mode == "collection_error":
+        assert retained == {}
+    else:
+        detail = retained["target_a"]
+        assert detail["status"] == ("unavailable" if mode == "unavailable" else "present")
+        if mode == "reason":
+            assert detail["last_retained_shutdown"] == {
+                "tui_stop": True,
+                "backend_stop": True,
+                "final_sync": False,
+                "backend_reaped": True,
+                "backend_returncode": 0,
+            }
+        else:
+            assert "last_retained_shutdown" not in detail
+    assert "PRIVATE_TRANSCRIPT" not in json.dumps(facts)
+    assert "SECRET" not in json.dumps(facts) and "/private/foreign" not in json.dumps(facts)
+
+
 def test_refusal_reuses_selected_owner_metadata_observer(workspace, processes, monkeypatch):
     import json
     from types import SimpleNamespace
