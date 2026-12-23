@@ -343,6 +343,58 @@ def test_default_claude_search_must_expose_actual_config_before_current_result(t
 @pytest.mark.parametrize(
     "damage",
     [
+        None,
+        "owner",
+        "unknown_owner",
+        "definition",
+        "missing",
+        "duplicate",
+        "unknown",
+        "association",
+        "worker_id",
+    ],
+)
+def test_saved_timer_requires_current_owner_definition_and_verified_execution(monkeypatch, damage):
+    from types import SimpleNamespace
+
+    from tests.native import mcp_switch
+
+    owner = RuntimeOwner("fixture", ProcessIdentity(101, 1), "owned")
+    definition = {"every": 3600.0}
+    data = {"triggers": {"timers": {mcp_switch.SAVED_TIMER: dict(definition)}}}
+    worker = {"id": "worker", "pid": 102, "created_at": 2, "status": "running"}
+    reports = [worker]
+    current = (owner, True)
+    summary = {"name": mcp_switch.SAVED_TIMER, "status": "running", "worker_ids": ["worker"]}
+    if damage == "owner":
+        current = (replace(owner, process=ProcessIdentity(103, 3)), True)
+    elif damage == "unknown_owner":
+        current = (owner, None)
+    elif damage == "definition":
+        data["triggers"]["timers"][mcp_switch.SAVED_TIMER]["every"] = 7200.0
+    elif damage == "missing":
+        reports = []
+    elif damage == "duplicate":
+        reports = [worker, dict(worker)]
+    elif damage == "unknown":
+        worker["status"] = "unknown"
+    elif damage == "association":
+        summary["status"] = "unknown"
+    elif damage == "worker_id":
+        summary["worker_ids"] = ["foreign"]
+    monkeypatch.setattr(mcp_switch, "read_registration", lambda target: data)
+    monkeypatch.setattr(mcp_switch, "registered_owner", lambda *args: current)
+    monkeypatch.setattr(
+        mcp_switch, "read_workers", lambda target, kind: reports if kind == "timers" else []
+    )
+    monkeypatch.setattr(mcp_switch, "saved_summaries", lambda *args: {"timers": [summary]})
+    result = mcp_switch.saved_timer_execution(object(), SimpleNamespace(owner=owner), definition)
+    assert result == (ProcessIdentity(102, 2) if damage is None else None)
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
         "duplicate_search",
         "unknown_schema",
         "missing_result",
@@ -538,6 +590,15 @@ def test_switch_checks_durable_history_after_normal_managed_exit(tmp_path, monke
     )
     timeline = []
     closed = False
+    definition = {"every": 3600.0}
+    registration = {"triggers": {"timers": {mcp_switch.SAVED_TIMER: definition}}}
+
+    def cli(*args):
+        if args[0] == "timer":
+            if "--remove" in args:
+                registration["triggers"]["timers"].clear()
+            else:
+                assert "--save" in args and mcp_switch.SAVED_TIMER in args
 
     def history():
         timeline.append("postexit-history" if closed else "initial-history")
@@ -587,10 +648,12 @@ def test_switch_checks_durable_history_after_normal_managed_exit(tmp_path, monke
     monkeypatch.setattr(mcp_switch, "ORDER", ("claude",))
     monkeypatch.setattr(mcp_switch, "visible_owner", lambda *args: native)
     monkeypatch.setattr(mcp_switch, "process_alive", lambda *args: False)
+    monkeypatch.setattr(mcp_switch, "read_registration", lambda *args: registration)
+    monkeypatch.setattr(mcp_switch, "saved_timer_execution", lambda *args: ProcessIdentity(102, 1))
     monkeypatch.setattr(
         mcp_switch,
         "read_workers",
-        lambda *args: [{"status": "running", "pid": 102, "created_at": 1}],
+        lambda *args: [] if closed else [{"status": "running", "pid": 102, "created_at": 1}],
     )
     monkeypatch.setitem(HARNESSES, "claude", SimpleNamespace(read_history=preexit_read))
     case.server = SimpleNamespace(state=state, assert_clean=lambda: None)
@@ -610,7 +673,8 @@ def test_switch_checks_durable_history_after_normal_managed_exit(tmp_path, monke
     case.receiving_idle = lambda *args: damage != "not_idle"
     if damage == "missing_tool":
         state.results[0] = False
-    case.cli = case.progress = case.enter = lambda *args, **kwargs: None
+    case.cli = cli
+    case.progress = case.enter = lambda *args, **kwargs: None
     case.close_normally, case.wait = close, wait
     if damage == "exit_error":
         with pytest.raises(RuntimeError, match="normal managed exit failed"):

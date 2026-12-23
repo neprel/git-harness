@@ -228,6 +228,7 @@ def test_lifecycle_cases_and_shared_integration_are_independent_gates():
         "tests/integration/test_cross_harness_routes.py::test_real_core_source_codec_to_destination_codec",
         "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch",
         "tests/native/test_mcp_switch.py::test_generated_mcp_and_native_tmux_survive_managed_switch",
+        "tests/integration/test_mcp_stdio.py::test_explicit_run_owns_new_windows_and_continues_after_mcp_eof",
     ]
     assert acceptance_nodes("claude") == [
         "tests/native/test_claude.py::test_owned_core_ordinary",
@@ -245,26 +246,38 @@ def test_lifecycle_cases_and_shared_integration_are_independent_gates():
 
 
 @pytest.mark.parametrize("change", ["missing", "version", "wrong_group", "outside"])
-def test_integration_map_cannot_substitute_missing_or_unrelated_nodes(tmp_path, change):
+@pytest.mark.parametrize(
+    "case,group",
+    [
+        ("native_cycle", "native"),
+        ("native_mcp_tmux", "native"),
+        ("mcp_owned_windows", "integration"),
+    ],
+)
+def test_integration_map_cannot_substitute_missing_or_unrelated_nodes(
+    tmp_path, change, case, group
+):
     value = json.loads((PRODUCT / "tests/native/acceptance.json").read_text())
     for node in value["integration"].values():
         path = tmp_path / node.split("::")[0]
         path.parent.mkdir(parents=True, exist_ok=True)
         path.touch()
     if change == "missing":
-        value["integration"].pop("native_cycle")
+        value["integration"].pop(case)
     elif change == "version":
         node = "tests/native/test_pinned_version.py::test_version"
         (tmp_path / node.split("::")[0]).touch()
-        value["integration"]["native_cycle"] = node
+        value["integration"][case] = node
     elif change == "wrong_group":
-        value["integration"]["native_cycle"] = value["integration"]["synthetic_routes"]
+        value["integration"][case] = value["integration"][
+            "synthetic_routes" if group == "native" else "native_cycle"
+        ]
     else:
         outside = tmp_path / "elsewhere.py"
         outside.touch()
-        value["integration"]["native_cycle"] = "tests/native/../../elsewhere.py::test_other"
+        value["integration"][case] = f"tests/{group}/../../elsewhere.py::test_other"
     (tmp_path / "tests/native/acceptance.json").write_text(json.dumps(value))
-    with pytest.raises(ValueError, match="native_cycle"):
+    with pytest.raises(ValueError, match=case):
         integration_nodes(root=tmp_path)
 
 
@@ -897,8 +910,9 @@ def test_report_cli_enforces_actual_branch_floor_at_boundary(
 @pytest.mark.parametrize("exit_code", [0, 1])
 @pytest.mark.parametrize("log_kind", ["text", "empty", "missing", "unavailable", "overbound"])
 @pytest.mark.parametrize("retention_error", [False, True])
+@pytest.mark.parametrize("os_name", ["linux", "darwin"])
 def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
-    monkeypatch, tmp_path, capsys, exit_code, log_kind, retention_error
+    monkeypatch, tmp_path, capsys, exit_code, log_kind, retention_error, os_name
 ):
     import shutil
     from types import SimpleNamespace
@@ -910,7 +924,7 @@ def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
     monkeypatch.chdir(PRODUCT)
     monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
     monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
-    monkeypatch.setattr(run_native.sys, "platform", "linux")
+    monkeypatch.setattr(run_native.sys, "platform", os_name)
     roots = []
     copies = []
     copytree = shutil.copytree
@@ -925,6 +939,7 @@ def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
     monkeypatch.setattr(shutil, "copytree", retain_copy)
 
     def pytest_main(arguments):
+        assert [arg for arg in arguments if "::" in arg] == integration_nodes()[1:]
         root = Path(arguments[arguments.index("--basetemp") + 1])
         roots.append(root)
         # The existing wrapper copies controlled evidence before its private runtime ends.

@@ -2,8 +2,8 @@
 
 See the [CLI reference](cli.md#watcher) for parameters, defaults and error actions.
 
-Start a watcher from the directory that contains the paths to monitor. The
-registered target can be elsewhere:
+Start from the directory that supplies the include/ignore paths. The registered
+recipient can be elsewhere; notification paths use its launch directory:
 
 ```sh
 git-harness watcher --target agents/manager/1 --path "tasks/**/*.md" --path "specs/**" --ignore "tasks/private/**" --message "Inspect changes"
@@ -35,11 +35,12 @@ ignores still resolve from the command's startup directory.
 Each notification is one UTF-8 JSON object, without reading file contents:
 
 ```json
-{"event":"fs.changed","changes":[{"type":"modified","path":"tasks/T.md"}],"message":"Inspect changes"}
+{"event":"fs.changed","changes":[{"type":"modified","path":"../../../tasks/T.md"}],"message":"Inspect changes"}
 ```
 
+This example is for `agents/manager/1` receiving a project-root task change.
 `message` is omitted without `--message`. Overflow uses
-`{"event":"fs.changed","rescan":true,"paths":["tasks/**/*.md"]}`.
+`{"event":"fs.changed","rescan":true,"paths":["../../../tasks/**/*.md"]}`.
 
 Foreground is the default; Ctrl+C stops and cleans up this watcher. `-b` aliases
 `--background`, which returns only after successful initialization and prints the
@@ -95,9 +96,21 @@ Event loss or root recreation establishes a fresh interval. Restarted workers do
 not backfill offline time. These notifications do not interpret tasks or infer
 whether an agent is working.
 
-Named definitions can be saved with `--name NAME --save`; see the
-[CLI reference](cli.md#saved-watcher-and-timer-definitions). Included, ignored and
-log paths are stored relative to the registered agent's launch directory after
-resolving the original shell selection. `--remove NAME` needs no `--path` and
-stops only that verified saved execution before deletion. Plain watchers remain
-transient, and ordinary stop keeps saved configuration.
+## Save, stop and restore
+
+After the target is registered, save and start a named definition from the project root:
+
+```sh
+git-harness watcher --target agents/reviewer/1 --path 'src/**/*.py' \
+  --name source-review --message 'Review changes' --save --background
+git-harness stop --target agents/reviewer/1 --watcher source-review
+git-harness watcher --target agents/reviewer/1 --remove source-review
+```
+
+Included, ignored and log paths are saved relative to the registered agent's
+launch directory after resolving the original shell selection. Ordinary stop
+keeps that typed definition; remove needs no paths and stops only its verified
+associated execution before deletion. Unknown identity or failed stop keeps it.
+A new managed run restores missing definitions once after fresh registration;
+stop during the run does not cause an automatic restart. Plain watchers remain
+transient. See the [saved lifecycle](cli.md#saved-watcher-and-timer-definitions).

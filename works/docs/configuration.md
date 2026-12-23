@@ -25,7 +25,7 @@ requested command fails with an error. The native session and unrelated workers
 remain running. Existing history-prefix, delivery and callback-authority checks
 still apply; an uncertain admission never permits an automatic retry.
 
-`git-harness prime` prints Markdown with all ten commands, default target `.`,
+`git-harness prime` prints Markdown with operational commands and the MCP entry, default target `.`,
 foreground/background workers and sender/reply examples. It is under 200 words
 and makes no model calls or filesystem changes. Its primary Markdown remains on
 stdout with `--quiet`.
@@ -115,9 +115,8 @@ uses bounded native standalone CLI helpers for the exact saved persistent databa
 only after known backends and named replacements are positively absent or ended.
 The ordinary foreground client starts its normal replacement managed service.
 Cold import and interrupted candidate recovery are verified with a synthetic
-source; it does not itself prove native cross-harness routes. Current release
-evidence separately covers the all-five native cycle and configured macOS Intel
-mode; see the configured modes above.
+source; it does not itself prove native cross-harness routes. Current configured-mode
+evidence also covers the all-five native cycle on hosted macOS ARM64; see the configured modes above.
 On the verified running backend, the exact native session-not-found response
 can attest missing history after health/origin checks. Public sync restores a
 validated canonical copy to a fresh SID, and repeat sync reuses it. Core same-harness
@@ -144,6 +143,26 @@ original owner's triggers before a successor init. Cleanup callbacks capture
 the original receipt; helpers keep the native startup environment snapshot.
 A surviving backend does not establish
 that an exited view is still current; such checks remain unknown.
+
+## Project-local MCP tools
+
+Every selected adapter also installs the separate `git-harness-tools` stdio entry
+for the ten operational CLI tools. Run configuration in the intended agent folder:
+
+```sh
+cd agents/developer/1
+git-harness config --harness codex --dry-run
+git-harness config --harness codex
+```
+
+Use the selected client's normal project/server/tool trust. General tools do not
+enable Claude Channels or replace its `git-harness` server. Existing user servers,
+comments where supported, native policies and settings remain; invalid/conflicting
+config fails locally rather than selecting global settings. Repeating setup is
+unchanged; preview does not write. The installed command binds the selected agent
+target, including nested layouts/custom DIR/FILE. Native discovery must still load
+the entry. See the [five-client map and MCP lifecycle](mcp.md#five-client-local-setup)
+for paths, captured cwd/target bases and new-window `run` behavior.
 
 ## Selection, plans and ownership
 
@@ -322,7 +341,7 @@ with fixed local mocks and normal native consent. Existing graph-v2 canonical
 history continues ordinary reads/appends but conflicts on selected channel
 history; no automatic cursor migration or canonical rewrite is performed. The
 Linux evidence alone does not establish other platforms/builds; the
-configured macOS Intel mode has separate acceptance. Neither establishes
+current hosted macOS qualification has separate recorded scope. Neither establishes
 real-account eligibility, clear/resume re-enrollment or arbitrary native settings
 discovery. Captured original callbacks cannot acquire a replacement owner's authority;
 pre-entry SID-only replay has the ordering limitation described above.
@@ -338,7 +357,7 @@ role directory, use native explicit loading, for example
 `pi -e /absolute/project/.pi/extensions/git-harness.ts`. Core `run` supplies an
 explicit verified extension and the exact selected registration file. Native
 project trust stays manual. Symlink attachment and Windows socket integration
-remain unverified; configured macOS Intel support has separate accepted evidence.
+remain unverified; see current hosted macOS qualification in [testing](testing.md).
 
 The installed helper binds the actual Node executable, package-declared Pi entry,
 managed extension, native process and selected owner before registration. Ordinary configured

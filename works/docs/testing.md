@@ -1,18 +1,19 @@
 # Portable verification
 
-Hosted portable checks run the same Python 3.11/3.12/3.13 matrix on `ubuntu-latest`
-and the standard free `macos-15-intel` runner. Native compatibility requires the
+Hosted portable checks run Python 3.11/3.12/3.13 on `ubuntu-latest` and Python 3.12
+on the standard `macos-15` ARM64 runner. Native compatibility requires the
 separate real-client scenarios; the portable matrix alone does not establish it.
 
 Run from `works/`:
 
 ```sh
 uv sync --locked --dev
-uv run --locked pytest
+uv run --locked pytest -o faulthandler_timeout=120
 uv run --locked ruff check src tests scripts
 uv run --locked ruff format --check src tests scripts
 uv build
-uv run --locked python scripts/verify_distribution.py
+uv run --locked --no-sync python scripts/verify_distribution.py --prepare-cache
+uv run --locked --offline --no-sync python scripts/verify_distribution.py
 ```
 
 The default pytest selection runs `unit` and synthetic `integration` tests and
@@ -22,13 +23,12 @@ native prerequisites fail instead of skipping. Both runtime and collection
 skips fail the session; deliberate deselection of native tests in the default
 suite is not a skip. No synthetic test result certifies native compatibility.
 
-Five ordinary-Python tests of actual Darwin kernel primitives (six parameterized
-cases) carry `darwin_kernel`. They run on Darwin and are explicitly deselected
+Ordinary-Python tests of actual Darwin kernel primitives carry `darwin_kernel`. They run on Darwin and are explicitly deselected
 elsewhere. Simulated platform/metadata checks and common functional tests remain
 on both OSes. This does not exempt any executed or collected skip from the
 existing failed-session policy, including required Native cases.
 
-Every current test runs in a temporary working directory with a newly built
+Every portable test runs in a temporary working directory with a newly built
 environment, temporary HOME/XDG roots, and an empty controlled PATH. No harness,
 tmux, credentials, external endpoint, GPU or model is required. The tests start
 their own deterministic loopback provider. Subprocess checks
@@ -40,7 +40,7 @@ that subprocess coverage is not merged into the parent coverage report.
 | Approved requirement | Current tests | Scope and later evidence |
 | --- | --- | --- |
 | FEATURE-001 R1/R4 distribution | `integration/test_entrypoints.py`; `scripts/verify_distribution.py` | Clean wheel/sdist installs, installed fake interface tests, local-wheel uvx, resources/licenses and repository-only test exclusion; release workflow is later. |
-| FEATURE-001 R2/R5 command modules/dispatch | `unit/test_cli.py`, `integration/test_interfaces.py` | All ten help/parser/explicit-unsupported paths, fake command without dispatcher edits. |
+| FEATURE-001 R2/R5 command modules/dispatch | `unit/test_cli.py`, `integration/test_interfaces.py` | Operational help/parser/explicit-unsupported paths and the MCP entry, fake command without dispatcher edits. |
 | FEATURE-001 R3 errors | `unit/test_cli.py::test_common_error_mapping`, `unit/test_values.py::test_delivery_results_preserve_uncertain_and_deferred_outcomes` | Exit codes and stderr mapping; real transport policy follows TASK-004. |
 | FEATURE-001 R6 defaults | `unit/test_cli.py`, `unit/test_values.py` | Every current parser default, explicit overrides, required/conflicting options, durations, cron/zone validation, help, environment snapshots/empty/invalid values and fixed policy values. Automatic discovery remains absent until verified. |
 | FEATURE-003 R1 adapter extension | `integration/test_interfaces.py` | Complete typed fake harness flow, native unsupported results and parser options from an adapter. No concrete native imports in core. |
@@ -51,7 +51,7 @@ that subprocess coverage is not merged into the parent coverage report.
 | FEATURE-002 R6; FEATURE-005 R2/R4/R5/R6/R7 portable Git continuation (CHANGE-015) | `unit/test_history_store.py`, `integration/test_history_recovery.py`, `integration/test_synchronization.py`, `integration/test_run_command.py`, `unit/test_launch.py`, `unit/test_local_session_state.py`, `unit/test_native_contexts.py`, `integration/test_launch_handoff.py`, `integration/test_cross_harness_routes.py` | Shared index2/local checkpoint1 with retained older refs; legacy reading and metadata-only normal conversion; paired crash/recovery before publication; exact-prefix pull with independent metadata generations; local-only pin races/orphan state; same/different receiving selection with/without copied descriptor, unchanged reuse/new provenance, preview immutability, active/unknown local writer and known/unknown import refusal/recovery. Python fake foreground run/process publication is ordinary evidence, not actual Native handoff. |
 | FEATURE-005 R4/R5/R7 sync | `integration/test_synchronization.py`, `integration/test_sync_command.py`, `unit/test_history_preview.py`, `unit/test_import_candidate.py` | Shared checkpoint/materialization, repeated-text and prefix identity, source/target loss accounting, missing histories, divergence, corrupt/failed readback, known/unknown import recovery, hook ownership and memory-only dry-run. |
 | FEATURE-002 R4 launch | `integration/test_run_command.py`, `integration/test_launch_handoff.py`, `unit/test_launch.py`, `unit/test_identity_environment.py` | Real owned Python foreground children, new/same/cross-harness resume through synthetic adapters, read-only print, separate duplicate lease, init registration without deadlock, fresh restored-owner handoff probe, stale/PID-reuse rejection, inherited cwd/config and stripped identity, native exit/signal status and missing-init warning without child lifetime bound. No real harness or inference. |
-| FEATURE-006 R1/R2/R4-R6 config/prime | `unit/test_configuration.py`, `unit/test_invocation.py`, `integration/test_config_command.py`, `integration/test_prime.py` | Managed text/ignore blocks, literal custom names and persistent history visibility, selective owned-hook/resource upgrade with unrelated matcher/order preservation, invalid JSON/structures/paths and collision refusal, symlinks/modes and file races, dry-run/repeated installs, supported/default/explicit selection, custom shared config plus independent nested launch instructions, isolated runtime version/origin/code guard, <=200-word parser-checked prime, clean-wheel installed fixture/resources/guard checks. Native trust/timeouts/inheritance remain per-adapter verification. |
+| FEATURE-006 R1/R2/R4-R6 config/prime | `unit/test_configuration.py`, `unit/test_invocation.py`, `integration/test_config_command.py`, `integration/test_prime.py` | Managed text/ignore blocks, literal custom names, default history ignores and explicit Git inclusion, selective owned-hook/resource upgrade with unrelated matcher/order preservation, invalid JSON/structures/paths and collision refusal, symlinks/modes and file races, dry-run/repeated installs, supported/default/explicit selection, custom shared config plus independent nested launch instructions, isolated runtime version/origin/code guard, <=200-word parser-checked prime, clean-wheel installed fixture/resources/guard checks. Native trust/timeouts/inheritance remain per-adapter verification. |
 | FEATURE-004 R2/R3 and FEATURE-001 R6 timer | `unit/test_timers.py`, `unit/test_worker_session.py`, `integration/test_timer.py` | Cron/interval defaults and validation, first tick, monotonic phase and clock jumps, scheduled UTC/DST gaps and folds, full timezone-rule alias identity, bounded coalescing/latest pending tick, busy/unknown/offline/reconnect/uncertain/owner checks, actual foreground/background/dedup/stop/Ctrl+C and explicit logs with synthetic adapters. No native/inference claim. |
 | FEATURE-006 R5 resources | `integration/test_interfaces.py`, per-adapter configuration tests and `scripts/verify_distribution.py` | Installed harness-local hooks/plugins/extensions, selective installation and packaged resource/notice checks. Native compatibility retains the per-adapter boundaries below. |
 | FEATURE-011 R4/R6 layout/test foundation | `integration/test_interfaces.py`, `tests/conftest.py`, pyproject marker/coverage config | Explicit interfaces, isolated default tests, dev-only pytest/coverage/ruff and locked uv environment. Full requirement-to-test map grows with implemented tasks. |
@@ -63,14 +63,12 @@ that subprocess coverage is not merged into the parent coverage report.
 
 Do not weaken coverage or skip a required test to hide a missing native client.
 
-TASK-057's actual Git-handoff qualification is pending. The proposed extension
-uses the ONE existing `native/test_cross_harness_cycle.py` cycle, with independent
-roots and a Git boundary before receiving context/new turn/re-export; it adds no
-all-pairs Native matrix or separate runner. Its current mapped node is not evidence
-that this extension has executed. Keep the existing tests/native/acceptance.json
-selection and its source-reference checks; completed evidence must identify the
-exact reviewed fixture/runtime and newly built installed payload. Older1.0.5
-archives and the cancelled qualification do not qualify the new runtime.
+The shared native cycle includes a Git boundary before receiving context, a new
+turn and re-export. It uses independent roots rather than an all-pairs Native
+matrix. The existing `tests/native/acceptance.json` selection and source-reference
+checks remain authoritative; each result identifies its fixture, runtime and
+installed payload. Historical archives and cancelled runs do not qualify a new
+source revision. See [portable handoff evidence](history.md#git-handoff).
 
 Both wheel and source distribution exclude repository-only `tests/` and
 `scripts/`, including provider, fixtures, native locks and provisioning code.
@@ -158,7 +156,7 @@ import with context, prefix and normal finalization. Direct native hook limitati
 remain documented in configuration.md.
 
 Codex execution requires private Linux ARM64 Docker or the disposable hosted
-macOS Intel environment described below. Other native test environments refuse
+macOS ARM64 environment described below. Other native test environments refuse
 before client lookup. Invoke the existing adapter suite under that confinement
 with `--suite adapter --client codex` and its provisioned manifest.
 The current-environment suite retains PTY/controller/trace diagnostics but does not
@@ -184,7 +182,7 @@ CI and build-only release gates. A map reference alone is not execution evidence
 Adapter cases alone do not close
 release acceptance. Shell discovery without the owned native
 plugin channel stays unsupported. macOS evidence is limited to the configured
-hosted Intel modes below; no owner-installed local client is used.
+current hosted macOS modes below; no owner-installed local client is used.
 
 Before any native client, the shared runner verifies inherited confinement in an
 ordinary Python child: loopback connects, and external IPv4/IPv6/DNS calls fail
@@ -202,15 +200,14 @@ oracle; that lifecycle observation is separate from the network boundary.
 Local owner clients, including version/help, remain excluded. Local preflight
 alone proves no native support.
 
-Future adapter/integration tasks add native hook/ownership/delivery/resume and
-all 12 cross-harness gates to this entry point. The current version check cannot
-satisfy those release requirements. A fixed provider response alone does not
+Adapter/integration cases check native hook ownership, delivery and resume.
+Version checks alone cannot satisfy those release requirements. A fixed provider response alone does not
 prove imported context, same-session append or safe lifecycle cleanup.
 
 Claude's ordinary owned Core case is `tests/native/test_claude.py`, using the
 current package and the finite controller/provider in `tests/native/claude/`.
 The existing Claude verification uses a checked Node prerequisite on Linux ARM64 in
-private unmounted Docker, and on disposable hosted macOS Intel with its native
+private unmounted Docker, and on disposable hosted macOS ARM64 with its native
 artifact and inherited sandbox. The respective egress/ownership controls apply.
 The case checks exact Unicode/multiline safe tmux submission, unsent/busy refusal,
 history checkpoint, original timer cleanup, cold resume, clear identity refusal
@@ -242,18 +239,17 @@ and repeat sync admit/read back/reuse it. One imported TUI receives ordered prio
 user/assistant context plus one new turn, preserves the native/canonical prefix,
 finalizes normally and reuses the same candidate afterward. The fixed provider
 allows one main request and at most one known title auxiliary. It runs the current
-package, with the same private-container boundary and85+<=5TOTAL90/audit103 budgets;
-installed-wheel provenance is separate. It does not load archived product bytes
+package with the same private-container boundary; installed-wheel provenance
+is separate. The whole-case watchdog below does not replace functional oracles. It does not load archived product bytes
 or passing reports. No native API queue, all-route or hosted pass is implied.
 
-The ordinary owned-supervisor fixture applies the existing guarded lifecycle
-hook edit in a fresh private workspace and verifies that no MCP configuration
-exists before or after. It keeps actual workspace consent, owner, empty composer,
-tmux delivery, history and cleanup checks. This is private test preparation;
-public configure still installs both hooks and Channels resources. The separate
-Channels case exercises full public configuration, explicitly accepts THIS managed
-server and verifies startup, delivery and busy handling. Unit tests retain full
-configuration merge, conflict, idempotence and installed helper checks.
+The disposable ordinary/Channels fixtures use named project MCP approval for
+`git-harness` and disable unrelated/general-tool servers. Imported context keeps
+Channels disabled. These test-only settings do not grant user approvals or change
+public configure. The Channels case retains folder trust, explicit development
+opt-in/warning confirmation, real transport, delivery, busy, history and worker/exit
+oracles. Reports disclose no actual MCP consent-menu coverage; manual-menu logic
+and its negative/slow/stuck controls remain independently unit tested.
 
 | Claude requirement | Executable checks | Verified boundary |
 | --- | --- | --- |
@@ -271,12 +267,12 @@ with `tests/native/claude/channel_*.py`. It uses the current Python package and
 fresh workspace, never a frozen product/wheel or prior report as an execution
 source. It combines accepted r7 idle/busy/no-extra-MAIN and r8 graph/finalization
 oracles. One ordinary explicit-opt-in TUI, one held fixed MAIN/at most one known
-TITLE, one never-firing1h timer/check1h, controller180s/audit200s. Native tests are
+TITLE and one never-firing one-hour timer. Native tests are
 explicit opt-in and excluded from portable runs. This promoted composition was
-source/portable checked; its actual evidence is the qualified r7/r8 executions,
-not a new native run during promotion.
+source/portable checked during promotion; later combined Native qualification
+is recorded separately below. Historical r7/r8 results retain their own scope.
 
-The case permits private Linux ARM64 Docker or disposable hosted macOS Intel
+The case permits private Linux ARM64 Docker or disposable hosted macOS ARM64
 under the respective confinement before client lookup. The
 private container must have canonical `api.anthropic.com` and
 `platform.claude.com` mapped to127.0.0.1 (Docker `--add-host`), capability to bind
@@ -342,7 +338,7 @@ oracles to the current Python package. They do not execute a frozen product,
 old wheel or passing report. Runtime path and current packaged Python/TypeScript
 resources are checked again in the controller. Installed-wheel/sdist parity is a
 separate distribution gate. The suite permits private Linux ARM64 Docker or
-disposable hosted macOS Intel before native lookup, then uses existing provisioning,
+disposable hosted macOS ARM64 before native lookup, then uses existing provisioning,
 OS-appropriate confinement, private profiles and dummy local credentials.
 
 Invoke `scripts/run_native.py --manifest /path/manifest.json --client pi --suite adapter`
@@ -356,7 +352,7 @@ B resume with ordered prior context, exact canonical suffix/source/no-op/finaliz
 PTY input waits for new actual echo; unknown input gets no Enter/retyping. Owned
 limits come from `pi_timing` in `tests/support/acceptance.py`; partial reports,
 TTY, native/canonical files and provider/audit diagnostics stay in private failure
-evidence. The current outer Pi runner bound is643s; original timing records remain
+evidence. The shared whole-case watchdog below applies; original timing records remain
 historical.
 
 The current-runtime port was source/fake and collection checked without repeating
@@ -379,14 +375,14 @@ selects its two maintained cases. See the
 [test instructions](../tests/native/antigravity/README.md) for explicit invocation.
 
 Functional Antigravity observations wait for the required state and release events.
-They have no per-step, CLI-wrapper, controller or capsule watchdog. The containing
-CI job has the hang watchdog. Product deadlines, hook/status budgets, the timer
+They have no per-step readiness quota. The whole-case and containing CI-job
+watchdogs below bound hangs. Product deadlines, hook/status budgets, the timer
 interval, request quotas, identity checks and functional outcomes stay unchanged.
 Deadline tests use controlled time or explicit I/O boundaries.
 
 
 Run only in private provisioned Linux ARM64 Docker with network `none` and syscall
-audit, or disposable hosted macOS Intel with inherited sandbox confinement. Both
+audit, or disposable hosted macOS ARM64 with inherited sandbox confinement. Both
 use fresh state and fixed loopback responses.
 The finite composition uses two sequential ordinary-terminal TUIs, four fixed Main
 responses and at most two exact title requests. A tmux cat pane renders output;
@@ -453,7 +449,33 @@ new Native replies, owning readback/canonical suffix, original prefix/event IDs,
 repeat sync no-op, normal exits and original owner cleanup. Startup wrappers and
 known title requests never substitute for a Main turn or history proof.
 
-Existing native jobs use Linux ARM64 and macOS Intel with the latest official
+`tests/native/test_mcp_switch.py::test_generated_mcp_and_native_tmux_survive_managed_switch`
+adds one representative Claude→Codex switch in the same selected folder. Actual
+native clients run inside a private real tmux pane with an owned attached client;
+the gate verifies current visible-TUI identity, its distinction from the Codex
+backend, successor association and predecessor refusal. Generated general MCP
+stays enabled with native startup/exposure defaults. Each side must perform an
+actual config preview/no-write roundtrip; genuine advertised discovery may precede
+the config tool, but an emitted search or configured server alone cannot pass.
+
+The receiver must consume the known Unicode/multiline context. After normal
+managed exit, the gate checks durable canonical conversation, current linked tool
+pairs, prefix/provenance and original Native/worker cleanup. It does not replace
+these checks with a full pre-exit read or a synthetic native checkpoint.
+The first owner saves a named one-hour timer. Normal exit must stop its worker
+without removing the definition; the receiving owner must restore a different
+verified worker without another timer-start command. Final exit and explicit
+removal must leave no worker or saved timer. The timer does not fire during this
+case; portable tests cover tick and inactivity behavior.
+Named tool approvals and trust for only the exact disposable project are explicit
+fixture prerequisites; consent-menu UI coverage is false. The older five-client
+ring uses short fresh text and disables both Claude MCP servers, `git-harness`
+(Channels) and `git-harness-tools` (general tools), in its source and receiver
+profiles. The separate composition above checks default general MCP. These cases
+complement the twenty synthetic codec routes; they do not certify all client
+pairs, long-lived owner profiles or arbitrary attachment modes.
+
+Existing native jobs use Linux ARM64 and macOS ARM64 with the latest official
 clients. Actual release/artifact observations are stored in technical reports.
 Provisioning is separate from
 execution. Both use controlled HOME/cwd/credentials, fixed loopback responses,
@@ -478,67 +500,78 @@ separately. Publication remains an owner action.
 
 ### Hosted execution selection
 
-The `CI` workflow has five clearly named job groups: portable, workflow lint,
-latest resolved native versions, native Linux and native macOS. `Release` verifies the
-latest trusted exact-commit CI result in its identity job before build/publication;
-it does not execute the CI jobs again. These are the
-only two workflow files; there are no helper workflows or duplicate Release PR
-checks. The two functional native jobs use standard public runners:
-`ubuntu-24.04-arm` and `macos-15-intel`. Normal CI selects
-codex, claude, opencode, pi, antigravity and then the shared cycle, once each.
-Adapter nodes are deduplicated; the cycle is excluded from per-client dispatch.
-The twenty synthetic routes stay in the unchanged portable Python3.11/3.12/3.13
-Linux/macOS matrix. Direct CI workflow dispatch uses the same required selection; there is no retained
-diagnostic selector or new verification matrix.
+The implemented `CI` workflow defines seven jobs required by release verification:
+three Ubuntu portable cells for
+Python 3.11/3.12/3.13, one macOS ARM64 portable cell for Python 3.12, one lint job,
+one Native Linux job and one Native macOS job. Lint/format/requirements/workflow
+checks run once. Linux's existing native
+job also executes the four actual client-version foundation checks; they are not
+four separate Docker jobs. Both distributions are built/clean-installed once per
+OS, on Python 3.12, with fresh artifacts and offline verification after cache
+preparation. All four portable coverage cells remain required.
 
-Each job builds/installs the current wheel and provisions the exact combined
-manifest. Linux uses six sequential private offline containers with loopback DNS,
-private canonical Claude hosts, owned descendants, a reports-only bind, finite resource
-limits, inner exit checking and export/removal/absence checks. Mac uses six
-sequential existing confined runner calls, fresh per-case state, the existing
-cat-only renderer, and canonical Claude hosts mapped to127.0.0.1 only on the
-throwaway runner. Each required case has its own summary artifact; a failure is
-retained while remaining cases run, and the job fails overall. Missing required
-prerequisites/skips fail. Private Native state/raw transcripts are not uploaded;
-optional bounded diagnostics contain only controlled synthetic fixture views.
+Native jobs use `ubuntu-24.04-arm` and `macos-15`. Standard selection runs each
+client's acceptance nodes once, then the two Native integration cases and the
+existing owned-Python MCP window/EOF control; adapter nodes are
+deduplicated. There are 17 adapter nodes, including one real MCP tool roundtrip in
+each of the five hosts, plus the shared six-phase cycle and the representative
+default-MCP/real-native-tmux switch. The separate window/EOF control uses owned
+Python adapters rather than coding clients. The twenty synthetic
+Core/codec routes remain in the portable matrix. CI dispatch has the same required
+selection; there is no permanent diagnostic selector or additional test matrix.
 
-CI jobs use the standard GitHub Actions job execution limit without shorter
-project-specific caps. Functional
-fixtures await required readiness, input echo, completion and normal lifecycle
-states without additional per-step, CLI-wrapper or aggregate expiry layers.
-Polling intervals only yield between observations. Product CLI/runtime deadlines
-and exact ownership, delivery, history and cleanup assertions remain in force.
-Finite TERM-to-KILL grace is reserved for emergency cleanup after failure.
+Each native job installs the current wheel and provisions latest official clients
+as data before confinement. Linux uses separate private network-none containers
+with loopback mocks, finite resources, owned-child checks and reports-only binds.
+Mac uses the inherited OS confinement and fresh private fixture state. A failed
+whole client/cycle case is retained while remaining cases continue; missing
+prerequisites or skips fail. Private Native trees/raw transcripts are not uploaded.
+Only the existing bounded synthetic summaries cross the public report boundary.
 
-CI owns checks on PRs, main pushes and manual CI dispatch. Release verifies the
-latest trusted default-branch CI result for its exact commit (push or manual),
-including the current attempt and all thirteen required successful jobs. Missing,
-incomplete, failed or skipped gates block; an older green run cannot bypass a
-newer failure. Release records that run identity, then builds and tests the exact
-artifacts without executing the CI jobs again. Manual Release never publishes.
-The first1.0.0 automatic publication guard is preserved. The standard two-OS
-aggregate qualification passed at commit
-`7f04057b65bc7162ecaa55a976bcd476487cfcd8` in CI run `50148134761`, attempt2.
-Only the failed macOS Native job reran; the other twelve successful jobs retain
-their original attempt1 execution. The [independent qualification report](../../probes/TASK-057-portable-history-continuation/reviewer-1/ci-50148134761/ATTEMPT2-ASSESSMENT.md)
-records all thirteen effective successes, Linux ARM64/macOS Intel configured
-modes, actual client artifacts and both full Git cycles. The original attempt1
-preparation timeout remains a failure; its deeper network cause is unknown.
-Historical component/cycle records below retain their separate scopes.
-Final release gates must pass at their exact commit; TASK-071 integrates that
-release verification. Historical attempts do not replace current required gates.
+Explicit generous job watchdogs bound the CI jobs. Each whole client/cycle call
+has a 900-second watchdog, including normal cleanup; expiry is incomplete/exit124,
+not a functional PASS. Captured cleanup/report attempts do not guarantee every
+possible descendant or hard-kill path. Portable pytest prints diagnostic stacks
+after 120 seconds without imposing a test deadline. No extra per-startup/per-turn
+speed quota is used; readiness, input, history, admission and normal-exit predicates
+remain intact. Product operation deadlines still apply.
+
+Only `CI` and `Release` workflows are used. Release requires the latest trusted
+exact-default-branch commit's CI result, including the current attempt and all
+seven successful jobs; failed, missing, incomplete or skipped checks block it.
+An older green run does not bypass a newer failure. Build-only manual Release
+validates the exact artifacts and never publishes; tag publication remains a
+separate authorized step. The documentation-inclusive final source must pass the
+release gates. Historical attempts do not replace them.
+
+The accepted implementation baseline `c6a93db3` / public `1ad16284` has actual
+both-OS passes for all 17 adapter nodes (including five MCP hosts) and both
+integration cases in [CI 51313079679](https://github.com/neprel/git-harness/actions/runs/51313079679).
+That cohort had six passed jobs and an unacquired macOS Python 3.12 cell with
+explicit ARM capacity annotations; the selected acquisition retry also did not
+execute. These are scoped native results, not all-seven CI, branch-protection or
+release success. Final documentation-inclusive CI/distribution/privacy checks
+remain required before publication.
 
 ### Hosted macOS native verification
 
-Mac evidence is for Intel/Darwin24.6.0 and its recorded client artifacts, with
-Node22.19.0. It verifies the recorded configured interactive modes: Codex owned
-embedded TUI; Claude explicit Channels opt-in and guarded idle tmux; configured
-OpenCode TUI/service, Pi extension and Antigravity TUI commands. This does not
-establish every standalone window/attachment mode, Windows, other architectures,
-arbitrary client versions or universal safe tmux delivery. Busy Claude deferral
-is not queue admission; the nested shared cycle proves receiving/registration,
-not nested Channels delivery. History losses and uncertain admission remain
-explicit; never retry an uncertain send blindly.
+Current hosted native qualification is macOS ARM64, alongside Linux ARM64 Docker.
+It exercises the configured Codex owned/ordinary TUI, Claude ordinary/explicit
+Channels/imported modes, OpenCode service/plugin, Pi extension and Antigravity
+checkpoint/delivery, plus all five project-local MCP roundtrips, the shared cycle
+and the representative default-MCP/private-tmux switch. The actual native
+artifacts and environment belong in CI reports. This
+does not certify arbitrary window/attachment modes, client interfaces, Windows
+or universal safe terminal delivery. Fixture approval has no consent-menu coverage;
+normal user trust/approval remains required.
+
+### Historical Intel evidence
+
+The following older Intel records remain useful within their exact recorded
+artifacts, modes and sources. They are not relabeled ARM results or current release
+gates. Busy Claude deferral is not queue admission; older nested receiving-cycle
+proof does not establish nested Channels delivery. Keep history loss and uncertain
+admission limits explicit.
 
 Accepted component records are [Codex](../../probes/TASK-028/codex-existing-progress-actual-review.md),
 [Antigravity](../../probes/TASK-028/agy-owned-fixture-actual-review.md),
@@ -563,15 +596,14 @@ unknown causes; later success does not explain them. No accepted case was replay
 solely for this documentation reconciliation.
 
 
-The TASK053/TASK054 source correction changes the existing shared-cycle fixture to
+The later TASK053/TASK054 source correction changed the shared-cycle fixture to
 start without an index and with native profile/XDG selectors unset. It uses one
 actual initial turn and five switches (six fixed Main responses), then checks
 lifecycle-captured canonical context after normal exit before explicit sync.
-Existing Codex/Claude/Pi per-adapter capsules use distinct private custom roots;
-OpenCode retains distinct XDG roots and Antigravity its separate HOME. Ordinary
-controls verify the fixture protocol and command defaults; actual combined Native
-qualification remains required at the exact revised source. Historical accepted
-five-Main evidence above does not qualify these revised paths.
+The Codex/Claude/Pi capsules use distinct private custom roots; OpenCode retains
+distinct XDG roots and Antigravity its separate HOME. The older five-Main record
+above did not qualify that revision. The current implementation baseline above
+supplies separate combined Native evidence; each record keeps its own source scope.
 
 Watcher recipient-relative path and one-shot inactivity contracts (CHANGE-018,
 FEATURE-004 R1/R5) map to `unit/test_watcher_batches.py`,
@@ -586,6 +618,41 @@ FEATURE-004 R6 / FEATURE-002 R7) map to `unit/test_trigger_definitions.py`,
 `integration/test_watcher.py`. Controls preserve earlier identity/context guards,
 cover concurrent writes, partial start failure and reused/unknown worker refusal,
 and exercise saved watcher/timer execution through owned Python adapters.
+
+## Manual checks in a disposable project
+
+Use a build containing the documented features and your selected client's normal
+setup/trust. For automated qualification, use the isolated mocked environments
+above, never an owner profile. Manual observations do not replace CI, and receipt
+of a message is not proof of model completion.
+
+1. Preview `config --harness codex --dry-run` in a disposable agent folder; confirm
+   no file changed. Apply setup, inspect only the selected local entries and follow
+   the printed native trust/loading actions. Repeat config and check it is unchanged.
+2. Start two normally configured test sessions in separate launch folders. Check
+   each target, send one distinctive synthetic message with a reply target and
+   observe the receiving turn. On unknown/uncertain state, inspect rather than retry.
+3. From the project root, watch a synthetic file with a recipient in a nested agent
+   folder. Check that include/ignore patterns use the command cwd but emitted paths
+   are relative to the recipient (for example `../../../sample/file.txt`). Try a
+   move and an ignored change. With `--inactive-for`, observe one quiet notification,
+   no periodic repeat, then rearm with a new matching change.
+4. Save one named watcher and timer with `--save -b`. Inspect `check --json`, stop
+   one and confirm its definition remains. After normal TUI exit, a new managed
+   run should restore missing definitions once. Stop during that run and confirm
+   it stays stopped; remove should stop the associated execution then delete only
+   that saved definition. Do not bypass an unknown worker identity.
+5. In each selected native host, approve the local `git-harness-tools` entry and
+   discover its ten tool schemas. Use a config dry-run to a synthetic destination
+   and verify a real result/no writes. General Claude MCP tools are separate from
+   Channels opt-in. Preview `run` for a separate target: it creates no window.
+   An intentional actual MCP run needs tmux and returns a new owned window/attach
+   locator; it never pastes into the current pane. Check worker/window lifetime
+   after MCP disconnect according to the [MCP guide](mcp.md).
+6. Inspect history in the disposable project. Verify default ignore rules, then
+   explicitly select only synthetic portable index/JSONL data for a Git handoff.
+   Keep private runtime/native profile files out. See [handoff](history.md#git-handoff)
+   for receiving behavior and loss/recovery limits.
 
 ## General MCP facade
 
@@ -602,5 +669,7 @@ This node uses owned Python adapters and a private tmux context, never credentia
 owner profiles or model calls. It verifies literal argv, distinct owned windows,
 registration, continued native-window lifetime after MCP EOF and normal Core exit.
 A missing tmux prerequisite is an environment failure, not a passing functional
-gate. Integrated verification must explicitly select this same node in both
-prepared native jobs and retain its result separately from coding-client cases.
+gate. The standard integration selection now includes this exact node in both
+prepared native jobs. Native-host MCP config-preview success is a separate claim
+from generic MCP window/EOF lifetime; final-source qualification must verify
+both. Earlier native-host summaries do not certify the newly wired control.

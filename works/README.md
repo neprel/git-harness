@@ -1,122 +1,147 @@
 # Git Harness
 
-**One CLI for your coding-agent sessions. Keep agents connected and context portable.**
+**Keep local coding agents connected and supported context portable.**
 
-Git Harness connects local Codex, Claude Code, OpenCode, Pi and Antigravity
-sessions. Address a running agent by its directory, send work from another
-terminal, and carry supported conversation history when you switch harnesses.
-The CLI is deterministic; it does not call a model to coordinate agents.
+Git Harness addresses existing Codex, Claude Code, OpenCode, Pi and Antigravity
+conversations by directory. Message another agent, watch a worktree, schedule a
+follow-up, or resume supported history in another harness. The CLI is deterministic;
+it does not call a model to coordinate agents.
 
-- **Reach the right conversation.** Check availability and message an existing TUI.
-- **Automate routine follow-ups.** Watch files or schedule messages with timers.
-- **Keep your work moving.** Checkpoint context and resume it in another supported harness.
-- **Stay in control.** Stop owned watchers/timers without killing the harness or deleting history.
+This guide describes the current checkout. Published 1.0.6 predates saved triggers
+and general MCP tools. Use the checkout installation below or a release whose
+matching tagged documentation includes them.
 
-## Quickstart
+## Install and run
 
-Install [uv](https://docs.astral.sh/uv/) and a supported native client. From your project:
+Install [uv](https://docs.astral.sh/uv/) and Python 3.11+. Install and normally
+initialize your chosen native client separately. From this checkout's `works/`:
 
 ```sh
-uv tool install git-harness
+uv tool install --force .
+cd /path/to/your-project
 git-harness run --harness codex
 ```
 
-You can pass a downloaded release wheel to `uv tool install` instead of the
-package name. Grant the client's normal project/hook trust when prompted;
-`run` ensures the chosen integration without granting trust. Preview setup with
-`git-harness config --harness codex --dry-run`. For one-off CLI use,
-`uvx git-harness prime` works without a permanent tool installation.
-`git harness` works as an alternative command.
-Run `git-harness prime` for examples or `git-harness COMMAND --help` for options.
-The [CLI reference](https://github.com/neprel/git-harness/blob/main/works/docs/cli.md)
-explains parameters, defaults, results, errors and an agent operation sequence.
+For a published package, use `uv tool install git-harness`; a downloaded release
+wheel can also be passed to that command. Keep the installed environment in place:
+generated integrations use its direct Python/module entry. If it moves, rerun
+configuration. `git harness` is an alternative command spelling.
 
-## One project, two agents
+`run` configures only the selected integration, enables common history and starts
+or resumes the native TUI. Normal project/hook/tool trust is still required;
+configuration grants no approvals and does not initialize an unused profile.
+Preview setup with `git-harness config --harness codex --dry-run`.
+Use `git-harness prime` for examples and `git-harness COMMAND --help` for options.
 
-Keep a manager in `agents/manager/1` and a developer in `agents/developer/1`.
-After configuring and starting both sessions in their launch directories,
-send work from the project root:
+## Work with two agents
+
+Create separate launch folders. Start a session in each, in separate terminals:
 
 ```sh
-git-harness message \
-  --target agents/developer/1 \
-  --from agents/manager/1 \
-  "Fix the failing parser tests and report the result."
+mkdir -p agents/manager/1 agents/developer/1
+git-harness run --target agents/manager/1 --harness codex
+# In another terminal, from the same project root:
+git-harness run --target agents/developer/1 --harness opencode
 ```
 
-The message addresses the developer's registered conversation. The `from` value
-gives it a reply target; delivery does not launch a replacement agent. To change
-harnesses later, use `run` with the documented ownership checks. Normal managed
-run enables shared history automatically; explicit `sync` is also available. See the [context guide](https://github.com/neprel/git-harness/blob/main/works/docs/history.md).
+Then address the developer from the project root:
 
-To continue on another computer, exit the source harness normally, explicitly
-include the intended shared history files (`git add -f` for untracked files),
-commit/push, pull on the receiving computer, and run the chosen harness. Generated
-rules ignore history by default; keep private runtime state out of Git.
-It receives the saved conversation using the receiving profile and model; no
-separate export/import is needed. Keep ignored runtime and native account files
-local. Review conversation content before sharing it through Git.
+```sh
+git-harness message --target agents/developer/1 --from agents/manager/1   'Fix the failing parser tests and report the result.'
+```
+
+`from` supplies a reply target; it is routing information, not authentication.
+Delivery uses the registered conversation and does not launch a replacement.
+Check availability with `git-harness check --target agents/developer/1 --json`.
+Accepted means admitted, not processed; uncertain delivery is never a reason to
+retry automatically. See [delivery](https://github.com/neprel/git-harness/blob/main/works/docs/delivery.md).
+
+## Save routine automation
+
+From the project root, after the target is registered:
+
+```sh
+git-harness watcher --target agents/developer/1 --path 'src/**/*.py'   --message 'Review the changes' --name source-review --save --background
+git-harness timer --target agents/developer/1 --every 1h   --message 'Check unfinished tasks' --name hourly --save --background
+git-harness stop --target agents/developer/1 --timer hourly
+git-harness timer --target agents/developer/1 --remove hourly
+```
+
+Plain starts are transient. `--save` persists typed named options and starts now;
+ordinary stop keeps them, while `--remove` stops the associated verified execution
+before deleting its definition. Missing saved triggers return once after fresh
+registration on the next managed run. Stop during that run does not cause a restart.
+New runs start fresh interval/quiet clocks and do not replay offline events.
+A failed start keeps its saved definition; inspect check and target diagnostics
+instead of assuming it is running.
+
+For one reminder after quiet activity, use
+`watcher --path 'tasks/**' --inactive-for 30m --message 'status?'`.
+It sends once, then rearms only after new matching activity. It does not infer
+whether an agent is working. Include/ignore paths use the command cwd;
+notification paths use the recipient launch folder, including `..`.
+[Watchers](https://github.com/neprel/git-harness/blob/main/works/docs/watchers.md) ·
+[Timers](https://github.com/neprel/git-harness/blob/main/works/docs/timers.md) ·
+[Saved lifecycle](https://github.com/neprel/git-harness/blob/main/works/docs/cli.md#saved-watcher-and-timer-definitions).
+
+## Operate through MCP
+
+Run `git-harness config --harness H` from the intended agent folder, choosing
+codex, claude, opencode, pi or antigravity, then approve the named
+`git-harness-tools` server/tools in that native client's normal project scope.
+Claude's `git-harness` Channels server remains separate; general MCP setup does
+not enable busy Channels delivery.
+
+The stdio server exposes ten typed tools: config, prime, init, check, message,
+run, sync, watcher, timer and stop. Worker tools detach; MCP disconnect does not
+stop workers owned by the target. Interactive `run` requires tmux and opens a new
+owned window. `run` preview opens none, and other tools do not require tmux.
+Use returned check/attach information rather than relaunching a starting window.
+[Five-client setup, examples and limits](https://github.com/neprel/git-harness/blob/main/works/docs/mcp.md).
+
+## Continue context and keep state local
+
+Normal managed runs checkpoint supported history after exit and before resume or
+switch. Exit the source TUI before changing harnesses. To continue on another
+computer, review and explicitly include intended portable index/JSONL files
+(`git add -f` when untracked), commit/push, pull and run the chosen harness.
+Generated rules ignore history by default; Git Harness does no Git operation.
+Do not force-add an entire runtime/history tree or copy native account files.
+[Git handoff and losses](https://github.com/neprel/git-harness/blob/main/works/docs/history.md#git-handoff).
+
+The descriptor, normally `.harness/agent.json`, retains native IDs and optional
+saved definitions. `GIT_HARNESS_DIR`/`GIT_HARNESS_FILE` support custom names;
+prefer directory targets for conventional layouts. Copied configuration/history
+does not confer live process ownership. Direct-native checkpoints are narrower
+than managed-run finalization; a closed Codex TUI can leave its daemon/writer alive.
+Read [registration](https://github.com/neprel/git-harness/blob/main/works/docs/registration.md)
+and [history](https://github.com/neprel/git-harness/blob/main/works/docs/history.md).
 
 ## Five harnesses, explicit boundaries
 
-| Harness | Required configured mode |
+| Harness | Configured mode / important limit |
 |---|---|
-| Codex | Scoped backend/remote TUI for managed run; ordinary shared-daemon registration/live queue separately |
-| Claude Code | Explicit Channels opt-in; verified idle tmux fallback |
+| Codex | Scoped backend/remote TUI for managed run; ordinary shared-daemon registration/queue separately |
+| Claude Code | Explicit Channels opt-in for native delivery; separately guarded idle tmux fallback |
 | OpenCode | Native TUI plugin and captured service/API |
-| Pi | Native extension and captured package entry |
-| Antigravity | Native TUI status/Stop hooks and local API |
+| Pi | Native extension; follow-up send can remain uncertain even when a reply appears |
+| Antigravity | Native status/Stop hooks and local API; history has explicit persistence losses |
 
-Adapters use Linux/macOS process and Unix interfaces. Compatible application
-releases are not selected by version, executable hash or CI CPU allowlists.
-Unknown ownership, changed required interfaces and unsafe input still refuse.
-Verification provisions the latest official clients and records actual versions
-and artifacts in technical reports. Existing native jobs use private Linux ARM64
-Docker and disposable hosted macOS Intel; this does not establish every terminal,
-attachment mode or architecture. Python 3.11+ is required; portable CI covers
-Linux/macOS on 3.11–3.13. Windows integration remains unverified. See the
-[verification scope](https://github.com/neprel/git-harness/blob/main/works/docs/testing.md#hosted-macos-native-verification)
-for test environments, actual evidence and release gates.
+Current native qualification uses private Linux ARM64 Docker and disposable
+hosted macOS ARM64. Historical Intel results retain their recorded scope.
+CI architectures and native artifact versions are not runtime admission lists.
+Unknown ownership/interfaces or unsafe input still refuse; Windows and arbitrary
+attachment modes remain unverified. Read the named startup/preflight reason when
+a launch refuses. Deferred input reports its observed limitation; unknown input
+is not proof of a busy turn or missing MCP consent.
+[Verification scope and manual checks](https://github.com/neprel/git-harness/blob/main/works/docs/testing.md).
 
-Admission can be uncertain; do not retry blindly. History transfer has explicit
-losses: for example, displayed Antigravity trigger replies can be absent from
-persisted Native and portable history. The guides explain the exact boundaries.
+## Reference
 
-## Commands and local identity
-
-```sh
-git-harness check --json
-git-harness watcher --path 'src/**/*.py' --message 'Review changes' --background
-git-harness timer --every 5m --message 'Check unfinished tasks' --background
-git-harness stop                 # owned triggers; keeps the TUI/history
-git-harness sync --json          # explicit checkpoint
-```
-
-Default registration is `.harness/agent.json`; `GIT_HARNESS_DIR` and
-`GIT_HARNESS_FILE` change its names. `--target` accepts the launch directory or
-registration file; `--from` supplies the reply registration. Keep one registration
-per agent launch directory, including nested layouts such as `agents/developer/1`.
-The descriptor retains `agent_id`, the selected `harness` and per-harness
-`session_id`; availability comes from a fresh `check`, not the saved ID.
-Ignored runtime, watcher/timer records and native account files stay local.
-
-Normal managed run enables history and checkpoints after exit. Direct-native
-hooks register/stop original workers without bulk history export; use explicit
-`sync` or the next managed run. Direct ordinary Codex keeps its shared daemon and
-can retain loaded threads/writer state after TUI exit; that is not proof of an
-attached TUI or a safe post-exit checkpoint. See the context and delivery guides.
-
-Adapters implement the common Command/Harness interfaces; extend the explicit
-registry and functional tests, preserving native parsing inside the adapter.
-See the [developer interfaces](https://github.com/neprel/git-harness/blob/main/works/docs/interfaces.md).
-
-## Go further
-
-- [Setup and nested projects](https://github.com/neprel/git-harness/blob/main/works/docs/configuration.md)
-- [Delivery and uncertainty](https://github.com/neprel/git-harness/blob/main/works/docs/delivery.md)
-- [Watchers](https://github.com/neprel/git-harness/blob/main/works/docs/watchers.md) · [Timers](https://github.com/neprel/git-harness/blob/main/works/docs/timers.md)
-- [Compatibility tests](https://github.com/neprel/git-harness/blob/main/works/docs/testing.md) · [Owner publishing guide](https://github.com/neprel/git-harness/blob/main/works/PUBLISHING.md)
-- [Developer interfaces and adding an adapter](https://github.com/neprel/git-harness/blob/main/works/docs/interfaces.md)
+[CLI](https://github.com/neprel/git-harness/blob/main/works/docs/cli.md) ·
+[Setup and nested projects](https://github.com/neprel/git-harness/blob/main/works/docs/configuration.md) ·
+[Developer interfaces](https://github.com/neprel/git-harness/blob/main/works/docs/interfaces.md) ·
+[Owner publishing guide](https://github.com/neprel/git-harness/blob/main/works/PUBLISHING.md).
 
 MIT licensed. Portable history adaptation retains the upstream
 [session-migrate notice](https://github.com/neprel/git-harness/blob/main/works/THIRD_PARTY_NOTICES.md).

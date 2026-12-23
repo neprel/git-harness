@@ -77,6 +77,7 @@ def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path)
                 assert state["tool_exposed"] == state["actual_results"] == [True, True]
                 assert state["generated_startup_defaults"] and state["real_native_tmux"]
                 assert state["fixture_exact_project_trust"] is True
+                assert state["saved_timer_restored"] is state["saved_timer_removed"] is True
                 assert [row["harness"] for row in state["phases"]] == ["claude", "codex"]
                 assert all(
                     row["foreground_exit"] == 0
@@ -111,6 +112,8 @@ def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path)
                             "canonical_prefix_preserved": True,
                             "fixture_named_tool_approval": True,
                             "fixture_exact_project_trust": True,
+                            "saved_timer_restored": True,
+                            "saved_timer_removed": True,
                             "consent_menu_coverage": False,
                         }
                     )
