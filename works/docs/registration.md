@@ -78,7 +78,7 @@ failed descriptor publication therefore leaves the prior descriptor and its
 proof usable. A subsequent mutation reconciles obsolete proof entries.
 
 `check --json` reports `agent_id`, `harness`, `session_id`, `available`, `status`,
-`transports`, `watchers`, `timers`, `history` and the resolved `target`. Check
+`transports`, `watchers`, `timers`, `saved_triggers`, `history` and the resolved `target`. Check
 creates no directories, lock files, or records and does not launch services or inference.
 Availability is true/false/null; exits are 0/3/5 respectively. A saved descriptor,
 transcript or pane alone never proves reachability. Worker inspection reports IDs, optional names, PID and running/stale/unknown
@@ -89,3 +89,34 @@ reports disabled, enabled, import_pending, recovery_required or conflict, with
 revision/event/segment counts for validated stores. It never emits transcript
 content or performs recovery; see [history](history.md). Native availability
 requires a fresh verified adapter observation; a saved descriptor alone is insufficient.
+
+## Saved configuration
+
+The optional `triggers` section contains name-keyed `watchers` and `timers`
+definitions. These are typed execution options, independent of the runtime's
+agent label, native IDs, endpoints and private process/boot/context bindings.
+Registration, reload and harness switches preserve definitions. Existing files
+without the section retain their behavior.
+
+Valid definition edits do not revoke a live runtime or its workers, messages,
+callbacks or final history checkpoint. Only this new top-level configuration is
+excluded from identity comparisons; every previous identity/endpoint/context
+field remains checked. Invalid/unknown definition fields are a named configuration
+error, never evidence that a native session is offline. The registration and
+relative definitions may be tracked by the user's own Git workflow; copied
+configuration grants no local runtime authority.
+
+Only an explicit managed `run` restores missing saved triggers, once after its
+fresh native registration is committed. It does not wait for a model turn or
+endpoint handshake. With no saved definitions, child waiting is unchanged.
+After reconciliation, Core waits normally; manual stop in that run does not
+restart a worker. Ordinary native hooks, reload and same-process session changes
+do not restore. The next managed run starts fresh interval/inactivity clocks and
+uses the next future cron instant, without replaying offline activity.
+
+An operational restore failure leaves its definition saved, logs its name and
+failure in the existing target diagnostics, and does not block independent valid
+definitions or kill the TUI. `check` reports each saved definition as `running`,
+`not-running` or `unknown`, separately from native availability. Unknown worker
+identity grants no restart or cleanup authority. Normal exit keeps captured-owner
+cleanup and history semantics, including if exit races a detached start.

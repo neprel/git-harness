@@ -183,6 +183,46 @@ def test_background_readiness_and_failure_are_bounded(target):
     assert error.value.exit_code == 5
 
 
+def test_background_parent_reaps_worker_while_separate_owner_callback_stops_it(target, processes):
+    """A managed parent can wait for the helper that is stopping its worker."""
+    report = start_background(spec(target, kind="timers"), arguments(target, "--kind", "timers"), 3)
+    identity = ProcessIdentity(report["record"]["pid"], report["record"]["created_at"])
+    observer = processes.spawn(
+        [
+            sys.executable,
+            "-c",
+            "import json,sys; from pathlib import Path; "
+            "from git_harness.processes import stop_workers; "
+            "from git_harness.session import Target,read_registration,registered_owner; "
+            "from git_harness.errors import GitHarnessError; "
+            "target=Target(Path(sys.argv[1]),Path.cwd()); "
+            "owner=registered_owner(target,read_registration(target))[0]\n"
+            "try: stopped=stop_workers(target,2,expected_owner=owner)\n"
+            "except GitHarnessError as error:\n"
+            " print(json.dumps({'error':error.code}),flush=True);raise SystemExit(1)\n"
+            "print(json.dumps({'stopped':stopped}),flush=True)",
+            str(target.path),
+        ]
+    )
+    try:
+        output, _ = observer.communicate(timeout=10)
+        try:
+            state = psutil.Process(identity.pid).status()
+        except psutil.NoSuchProcess:
+            state = "gone"
+        assert observer.returncode == 0, (json.loads(output), state)
+        assert json.loads(output) == {"stopped": [report["id"]]}
+        assert read_workers(target, "timers") == []
+    finally:
+        stop_workers(target, 2)
+        try:
+            process = psutil.Process(identity.pid)
+            assert process.create_time() == identity.created_at
+            process.wait(timeout=2)
+        except psutil.NoSuchProcess:
+            pass
+
+
 def test_record_removed_or_owner_changed_ends_worker(target, processes):
     process, _ = spawn(processes, target)
     target.path.unlink()

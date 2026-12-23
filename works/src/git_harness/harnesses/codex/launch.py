@@ -36,6 +36,7 @@ from ...session import (
     register,
     registered_owner,
     retained_native_sessions,
+    same_registration,
 )
 from ...validation import duration
 from ..base import LaunchPlan
@@ -160,6 +161,25 @@ def _bootstrap(client, tui, backend, cwd, requested, budget):
         time.sleep(min(0.02, budget.remaining()))
 
 
+def _visible_endpoints(native, tui, environment, budget):
+    """Discover against our actual remote TUI, never its headless server owner.
+
+    Only endpoint metadata is returned. The registered backend identity and
+    existing lack of safe-terminal attestation remain unchanged.
+    """
+    from ...tmux import TmuxTransport
+
+    if tui.poll() is not None:
+        return {}
+    try:
+        identity = _identity(tui)
+        visible = replace(native, owner=replace(native.owner, process=identity))
+        endpoints = TmuxTransport().discover_current(visible, environment, budget.remaining())
+        return endpoints if tui.poll() is None and _identity(tui) == identity else {}
+    except (OSError, psutil.Error):
+        return {}
+
+
 def _stop(child, timeout):
     """Signal only our unreaped child. Forced exit is not a flushed checkpoint."""
     if child is None:
@@ -249,7 +269,7 @@ def _empty_final_sync(receipt, adapters, environment, budget):
             return False
         store.check_pin(pin)
         if (
-            read_registration(receipt.target) != data
+            not same_registration(read_registration(receipt.target), data)
             or registered_owner(receipt.target, data)[0] != receipt.owner
         ):
             raise HistoryConflict("Codex final sync owner changed during empty-source proof")
@@ -451,6 +471,13 @@ def run(target, cwd, environment, requested, adapters):
             if fresh_request is not None and not _fresh_session(fresh_request):
                 raise api.APIError("Codex empty-session source changed during startup")
             native = owned.native(row, endpoint, identity, home)
+            native = replace(
+                native,
+                endpoints={
+                    **native.endpoints,
+                    **_visible_endpoints(native, tui, environment, budget),
+                },
+            )
             from .handoff import RegistrationAdapter
 
             registration_adapter = RegistrationAdapter(target, native, budget)

@@ -78,7 +78,7 @@ def captured_origin(target, session, budget):
     return session
 
 
-def registration(context, endpoint, target, identity, budget, adapters):
+def registration(context, endpoint, target, identity, budget, adapters, environment):
     path = read_context.path(endpoint)
     captured = protocol._endpoint(path)
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
@@ -110,6 +110,15 @@ def registration(context, endpoint, target, identity, budget, adapters):
         session, history_context=read_context.with_backend(session, identity, local_boot())
     )
     session = captured_origin(target, session, budget)
+    from ...tmux import TmuxTransport
+
+    session = replace(
+        session,
+        endpoints={
+            **session.endpoints,
+            **TmuxTransport().discover_current(session, environment, budget.remaining()),
+        },
+    )
     committed = register(
         target,
         session,
@@ -203,7 +212,9 @@ def handle(mode, value, budget, adapters):
     if mode == "register":
         if value["target"] != str(target.path) or context["closing"]:
             raise ValueError("Pi native registration target/state changed")
-        return registration(context, value["socket"], target, identity, budget, adapters)
+        return registration(
+            context, value["socket"], target, identity, budget, adapters, environment
+        )
     return finalize(value["receipt"], identity, environment, budget, adapters)
 
 

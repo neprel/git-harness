@@ -1,5 +1,11 @@
 # CLI reference
 
+This reference describes the current checkout. Saved definitions and general MCP
+tools require a build that includes them; published 1.0.6 predates those features.
+See [installation](../README.md#install-and-run) and the matching tagged docs for
+a published version.
+
+
 Git Harness manages local, configured interactive sessions. Install with
 `uv tool install git-harness`. Use `git-harness`, `git harness`,
 `uvx git-harness`, or `python -m git_harness` in an installed environment.
@@ -11,7 +17,7 @@ See [setup](configuration.md) and [verified versions and modes](../README.md#fiv
 ```sh
 git-harness --version
 git-harness --help
-git-harness COMMAND --help
+git-harness watcher --help
 ```
 
 Invoking without COMMAND prints root help and exits 0. Root accepts only `--help`/`-h` and
@@ -49,8 +55,8 @@ For **new** discovery/launch, directory lookup of PROJECT/DIR/FILE uses PROJECT
 as native cwd. Direct file targeting uses the file's parent, even inside DIR.
 Existing runtime operations retain their validated captured launch context across
 canonical file/symlink aliases. Ambiguous layouts or missing context fail safely;
-do not edit runtime proofs to force them. Watcher patterns and log paths instead
-use the command's cwd. See [registration](registration.md).
+do not edit runtime proofs to force them. Watcher patterns and log paths use the command's startup cwd; notification paths
+use the recipient launch directory, and saved paths retain that recipient-relative meaning. See [registration](registration.md).
 
 | Public environment variable | Default | Values/purpose |
 |---|---|---|
@@ -146,7 +152,7 @@ See [adapter setup and nested discovery](configuration.md).
 git-harness prime
 ```
 
-No additional options. Prints concise Markdown examples for all ten commands,
+No additional options. Prints concise Markdown examples for operational commands and the MCP entry,
 including with quiet. No file changes or native invocation. Invalid options or
 environment return 2; correct them and rerun.
 
@@ -352,8 +358,9 @@ init. Repeated unchanged sync is a no-op/reuse. No portable content yields
 historical content to their provider. Review privacy before transferring context;
 existing structured transfer warnings and available diagnostics retain the notice.
 
-After normal source exit/checkpoint, commit/push shared history and pull it on
-another computer. Normal run of the chosen receiving harness imports that snapshot
+After normal source exit/checkpoint, explicitly include the intended portable
+history files (ignored by default; `git add -f` for untracked files), commit/push
+and pull them on another computer. Normal run of the chosen receiving harness imports that snapshot
 into a verified new local session using the current target/profile/model, then
 reuses it on unchanged runs. No manual sync/export/import is needed for this
 handoff. Native origins/checkpoints and unresolved import receipts remain in
@@ -417,11 +424,12 @@ Bad durations/messages/paths return 2. See [worker lifecycle](workers.md).
 
 | Option | Meaning/default |
 |---|---|
-| `--path PATH_OR_GLOB` | Required, repeatable inclusion; relative to command cwd |
+| `--path PATH_OR_GLOB` | Required except with `--remove`; repeatable inclusion relative to command cwd |
 | `--ignore GLOB` | Repeatable exclusion; default empty |
 | `--events TYPES` | Comma-separated created,modified,deleted,moved; default all, duplicates deduplicated |
 | `--debounce DURATION` | Quiet delay after latest change, `10s` |
 | `--max-wait DURATION` | Deadline after first change, `60s` |
+| `--inactive-for DURATION` | Absent by default; positive duration selects one-shot inactivity-only mode |
 
 ```sh
 git-harness watcher --target agents/reviewer/1 --path 'src/**/*.py' --ignore '**/__pycache__/**' --message 'Review changes' --name review-files -b --log-file watcher.log
@@ -432,6 +440,12 @@ component, `**` spans zero or more directories; literal directories include thei
 descendants. No initial-enumeration events. Sends one `fs.changed` JSON text with
 `changes` (type/path, or moved from/to), optional message. More than 50 distinct
 changes, event loss or root reconciliation sends `rescan: true` and paths instead.
+Event/move/rescan paths use the recipient launch directory as their output base,
+including `..`; inclusion/ignore arguments still resolve from the command cwd.
+With `--inactive-for`, send only one `fs.inactive` per quiet period with UTC
+scheduled-boundary timestamp, seconds `quiet_for`, watched `paths` and optional
+message. Matching activity rearms; event loss/root replacement starts a fresh
+interval, not an inactivity claim. Debounce/max-wait do not schedule this mode.
 Only this worker's own log is automatically excluded, with a stderr notice even
 in quiet mode. Routine output lists changes/batches/send outcomes. Invalid event
 lists, empty/non-UTF-8 path input or inaccessible watch roots require fixing arguments/permissions;
@@ -517,3 +531,70 @@ native bootstrap flags are implementation details, not an agent operation API.
    use explicit sync or the next managed run, subject to native writer checks.
    Inspect the destination preview, then run the selected harness. Preserve
    recovery evidence on any conflict or uncertain outcome.
+
+## Saved watcher and timer definitions
+
+`watcher` and `timer` accept mutually exclusive `--save` and `--remove NAME`.
+Plain execution remains transient. `--save` requires `--name`, validates the
+current live registration, saves typed options in `agent.json` and starts using
+the selected foreground/background mode. A repeated equivalent save starts only
+a missing execution; changed configuration under that name conflicts until
+removed. Equivalent definitions cannot have different names. No `--add` alias.
+
+```sh
+git-harness watcher --target agents/assistant/1 --path 'tasks/**' --name work --save -b
+git-harness timer --target agents/assistant/1 --every 1h --name hourly --save -b
+git-harness watcher --target agents/assistant/1 --remove work
+```
+
+Remove requires no paths or schedule and rejects execution options, including
+explicit defaults. Target, timeout and verbosity still apply. It stops only the
+verified associated worker, then deletes the definition after confirmed stop or
+absence. Unknown identity, reused PID or failed stop retains configuration and
+records. Removing an absent definition does not stop a similarly named transient
+worker. `stop` and Ctrl+C retain definitions; neither restarts execution.
+
+Saved paths/log paths are relative to the registered agent launch directory;
+selection arguments still resolve from the invocation cwd. Definitions preserve
+explicit timezone and leave omitted timezone automatic for future starts. They
+contain no commands, PIDs, owner proofs, native credentials or background flag.
+A failed start after saving reports that configuration remains saved and startup
+was not confirmed, with the original named failure. No started claim precedes
+normal worker initialization proof. Runtime records stay local and ignored.
+
+
+Managed `run` reconciles missing saved triggers once after fresh verified native
+registration. Direct native hooks/reload do not restore them, and stopping a
+worker does not cause an in-run restart. Interval/inactivity clocks start fresh;
+cron starts at the next future occurrence. Invalid saved configuration refuses
+before launch; an operational start failure remains named in the target diagnostic
+log, preserves configuration and lets other definitions proceed. `check --json`
+adds `saved_triggers` groups with `name`, `status` (`running`, `not-running` or
+`unknown`) and verified associated `worker_ids`; ordinary check prints the saved
+status separately from native availability. See [registration](registration.md)
+for lifecycle and uncertainty limits.
+
+
+## MCP stdio tools
+
+`git-harness mcp [--target PATH]` serves the ten operational commands over stdio;
+use it as a local MCP server, not an interactive shell. Its stdout is protocol
+only. The startup cwd, environment and default target are captured once. Relative
+tool paths use that cwd; explicit targets keep normal CLI resolution. Config and
+prime retain their cwd-based scope. Explicit `stop` GC without a tool target
+retains its documented system-wide scope, even if the server has a default target.
+
+Tools expose the public CLI options through typed schemas: repeatable options
+are arrays, duration values retain units, and boolean flags remain booleans.
+Hidden hook/bootstrap arguments and arbitrary execution/environment inputs are
+not tools. `message` requires a JSON string; exact Unicode/newlines go to its CLI
+child's stdin, never the RPC input. Results contain `exit_code`, `stdout`, `stderr`
+and parsed `metadata` for requested check/sync JSON. A nonzero CLI result is a tool
+execution error; an unsupported protocol or invalid schema is a protocol error.
+
+Watcher/timer starts detach and return after verified initialization; an explicit
+foreground request is unsupported. Remove remains a finite stop-and-delete call.
+Non-preview run creates a new private owned tmux window; preview creates none.
+The result reports `registered` or explicitly unconfirmed `starting`, with window
+and attach locators. It is not the eventual native exit or inference completion.
+See [MCP operation and lifetime](mcp.md) for examples, output limits and cancellation.

@@ -1104,7 +1104,8 @@ def test_partial_updater_pid_json_in_finally_preserves_the_primary_result(prior)
         ("acceptance", 0, False),
         ("foundation", 1, False),
         ("adapter", 1, False),
-        ("cycle", 1, False),
+        ("cycle", 1, True),
+        ("cycle", 0, False),
     ],
 )
 def test_actual_runner_retains_private_normal_acceptance_failure_before_temporary_cleanup(
@@ -2085,3 +2086,60 @@ def test_actual_backend_wait_retires_only_successful_preconnect_snapshot(tmp_pat
     assert closed["first_provider_failure"]["reason"] == "missing_metadata"
     assert ("startup_failure" in closed["last_view"]) is backend_fails
     assert ("endpoint_state" in closed["last_view"]) is backend_fails
+
+
+@pytest.mark.parametrize(
+    "destination, expected",
+    [
+        ("raw.githubusercontent.com:443", True),
+        ("ab.chatgpt.com:443", True),
+        ("unrelated.invalid:443", False),
+        ("ab.chatgpt.com.attacker.invalid:443", False),
+        ("ab.chatgpt.com:80", False),
+    ],
+)
+def test_offline_proxy_denies_every_connect_and_keeps_exact_observed_hosts(destination, expected):
+    import http.client
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    tree = ast.parse(Path(capsule.__file__).read_text())
+    handler = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.ClassDef) and node.name == "RejectProxy"
+    )
+    assertion = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Assert)
+        and isinstance(node.test, ast.Call)
+        and any(
+            isinstance(part, ast.Name) and part.id == "proxy_requests" for part in ast.walk(node)
+        )
+    )
+    rows = []
+    scope = {"BaseHTTPRequestHandler": BaseHTTPRequestHandler, "proxy_requests": rows}
+    exec(compile(ast.Module(body=[handler], type_ignores=[]), capsule.__file__, "exec"), scope)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), scope["RejectProxy"])
+    thread = threading.Thread(target=server.serve_forever)
+    thread.start()
+    try:
+        connection = http.client.HTTPConnection("127.0.0.1", server.server_port)
+        try:
+            connection.request("CONNECT", destination)
+            response = connection.getresponse()
+            assert response.status == 503
+            response.read()
+        finally:
+            connection.close()
+        assert rows == [{"destination": destination, "action": "rejected_without_tunnel"}]
+        code = compile(ast.Module(body=[assertion], type_ignores=[]), capsule.__file__, "exec")
+        if expected:
+            exec(code, scope)
+        else:
+            with pytest.raises(AssertionError):
+                exec(code, scope)
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()

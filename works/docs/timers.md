@@ -13,7 +13,8 @@ git-harness stop --timer hourly
 Exactly one positive `--every` duration or five-field `--cron` expression is
 required. Foreground is the default; Ctrl+C cleans up this worker. `-b` aliases
 `--background`; it returns only after verified initialization and prints the
-worker ID, optional name and actual PID. Names may repeat. Stop preserves the
+worker ID, optional name and actual PID. Transient display names may repeat; a
+saved name identifies one typed definition. Stop preserves the
 harness and history. Equivalent configurations share a lease: display name,
 log path and foreground/background mode do not create another timer. Different
 schedules/messages are independent. Cron fields and full timezone-rule bytes are
@@ -72,3 +73,21 @@ fixtures. Native compatibility has separate
 [configured-mode evidence](../README.md#five-harnesses-explicit-boundaries); these
 scheduler tests do not establish it or Windows integration. No model is called
 by the scheduler. See the [CLI reference](cli.md#timer) for parameters/errors.
+
+## Save a schedule
+
+```sh
+git-harness timer --target agents/developer/1 --every 1h \
+  --name hourly --message 'Check unfinished tasks' --save --background
+git-harness stop --target agents/developer/1 --timer hourly
+git-harness timer --target agents/developer/1 --remove hourly
+```
+
+Save persists typed options and starts now, in the selected foreground/background
+mode. Explicit timezone is saved; omitted timezone remains automatic. Stop keeps
+the definition. Remove needs no cron/interval and stops its verified saved worker
+before deleting configuration; unknown identity or failed stop keeps it. A later
+managed run restores missing triggers once after registration, with a new interval
+clock or next future cron instant. It does not restart a manually stopped timer
+during that run or backfill offline ticks. See the
+[saved-definition reference](cli.md#saved-watcher-and-timer-definitions).

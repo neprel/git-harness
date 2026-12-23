@@ -1,1 +1,4 @@
-"""claude integration package; native implementation follows in its adapter task."""
+"""Claude integration and shared startup selection names."""
+
+REGISTRATION = "_GIT_HARNESS_CLAUDE_REGISTRATION"
+IDENTITY_ENVIRONMENT = (REGISTRATION, "CLAUDE_CODE_SESSION_ID")

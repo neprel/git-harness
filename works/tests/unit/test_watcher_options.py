@@ -94,3 +94,25 @@ def test_log_exclusion_is_exact_and_not_part_of_duplicate_execution_identity(wor
     assert (
         with_log.configuration() == settings(workspace, "--log-file", "another.log").configuration()
     )
+
+
+def test_inactivity_is_optional_positive_and_normalized_in_configuration(workspace):
+    assert settings(workspace).inactive_for is None
+    one = settings(workspace, "--inactive-for", "1m")
+    two = settings(workspace, "--inactive-for", "60000ms")
+    assert one.inactive_for == 60 and one.configuration() == two.configuration()
+    assert one.configuration()["inactive_for"] == 60
+    assert (
+        one.configuration()
+        == settings(
+            workspace, "--inactive-for", "1m", "--debounce", "2s", "--max-wait", "9s"
+        ).configuration()
+    )
+    assert one.configuration() != settings(workspace).configuration()
+
+
+@pytest.mark.parametrize("value", ["0", "-1s", "never", "nan", ""])
+def test_invalid_inactivity_duration_fails_at_parser(workspace, value):
+    with pytest.raises(SystemExit) as error:
+        settings(workspace, "--inactive-for", value)
+    assert error.value.code == 2

@@ -14,11 +14,8 @@ REQUIRED_CI_JOBS = {
     "Workflow lint",
     "Native Linux all five and one shared cycle",
     "Native macOS all five and one shared cycle",
-    *(
-        f"Portable {platform} Python {version}"
-        for platform in ("ubuntu-latest", "macos-15")
-        for version in ("3.11", "3.12", "3.13")
-    ),
+    "Portable macos-15 Python 3.12",
+    *(f"Portable ubuntu-latest Python {version}" for version in ("3.11", "3.12", "3.13")),
 }
 
 

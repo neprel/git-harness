@@ -213,6 +213,7 @@ def test_source_layout_and_no_concrete_imports_in_core():
 
     root = Path(git_harness.__file__).parent
     assert set(COMMANDS) == {
+        "mcp",
         "config",
         "prime",
         "init",

@@ -512,7 +512,7 @@ def test_delivery_prefix_allows_exact_five_turns_and_refuses_a_receiver_turn():
         assert server.last_refusal["main"] == server.last_refusal["limit"] == 5
 
 
-@pytest.mark.parametrize("data", [b"{}", b"x" * 847])
+@pytest.mark.parametrize("data", [b"{}", b"x" * 847, b"x" * 2468])
 def test_refused_aux_reports_only_fixed_structural_facts(data):
     with p.fixture(SENDER, delivery_only=True) as server:
         request = urllib.request.Request(
@@ -526,7 +526,9 @@ def test_refused_aux_reports_only_fixed_structural_facts(data):
         refusal.value.close()
         facts = server.last_refusal
         assert facts["route"] == facts["guard"] == 2
-        assert facts["bytes"] == len(data) and facts["aux_length_match"] == (len(data) == 847)
+        assert facts["bytes"] == len(data) and facts["aux_length_match"] == (
+            len(data) in p.AUX_SHA256_BY_LENGTH
+        )
         assert facts["aux_hash_match"] is False
         assert facts["main"] == facts["aux"] == 0
         assert all(type(value) in (int, bool) or value is None for value in facts.values())
@@ -535,10 +537,11 @@ def test_refused_aux_reports_only_fixed_structural_facts(data):
 @pytest.mark.parametrize(
     "model", ["gemini-3.1-flash-lite-preview", "gemini-3.1-flash-lite", "gemini-valid_model.2"]
 )
-def test_aux_model_name_keeps_actual_http_hash_length_and_quota_guards(monkeypatch, model):
-    # Controlled unit recipe; actual Native validation must retain the original AUX_SHA.
-    raw = b"x" * 847
-    monkeypatch.setattr(p, "AUX_SHA", hashlib.sha256(raw).hexdigest())
+@pytest.mark.parametrize("length", [847, 2468])
+def test_aux_model_name_keeps_actual_http_hash_length_and_quota_guards(monkeypatch, model, length):
+    # Controlled unit bodies; actual Native validation keeps the captured exact pairs.
+    raw = b"x" * length
+    monkeypatch.setattr(p, "AUX_SHA256_BY_LENGTH", {length: hashlib.sha256(raw).hexdigest()})
     route = "/v1beta/models/" + model + ":streamGenerateContent?alt=sse"
     with p.fixture(SENDER, delivery_only=True) as server:
         for _ in range(2):
@@ -561,13 +564,14 @@ def test_aux_model_name_keeps_actual_http_hash_length_and_quota_guards(monkeypat
     "change",
     ["hash", "length", "authority", "query", "operation", "model-slash", "model-empty", "primary"],
 )
-def test_aux_model_template_never_bypasses_other_http_checks(monkeypatch, change):
-    raw = b"x" * 847
-    monkeypatch.setattr(p, "AUX_SHA", hashlib.sha256(raw).hexdigest())
+@pytest.mark.parametrize("length", [847, 2468])
+def test_aux_model_template_never_bypasses_other_http_checks(monkeypatch, change, length):
+    raw = b"x" * length
+    monkeypatch.setattr(p, "AUX_SHA256_BY_LENGTH", {length: hashlib.sha256(raw).hexdigest()})
     route = "/v1beta/models/gemini-valid-model:streamGenerateContent?alt=sse"
     key = p.KEY
     if change == "hash":
-        raw = b"y" * 847
+        raw = b"y" * length
     elif change == "length":
         raw = raw[:-1]
     elif change == "authority":
@@ -1568,3 +1572,22 @@ def test_capsule_capture_observations_identify_each_mode_and_keep_real_exit(
         assert all("PRIVATE" not in json.dumps(row) for row in observations)
     else:
         assert not public.exists()
+
+
+def test_auxiliary_body_pairs_remain_finite_and_length_specific(monkeypatch):
+    assert set(p.AUX_SHA256_BY_LENGTH) == {847, 2468}
+    raw = b"x" * 847
+    # A known digest attached to another length is not a matching request pair.
+    monkeypatch.setattr(p, "AUX_SHA256_BY_LENGTH", {2468: hashlib.sha256(raw).hexdigest()})
+    with p.fixture(SENDER, delivery_only=True) as server:
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{server.server_port}" + p.AUX + "?alt=sse",
+            data=raw,
+            headers={"x-goog-api-key": p.KEY},
+        )
+        with pytest.raises(urllib.error.HTTPError) as refusal:
+            urllib.request.urlopen(request)
+        assert refusal.value.code == 400
+        refusal.value.close()
+        assert server.last_refusal["guard"] == 2
+        assert server.main == server.aux == 0

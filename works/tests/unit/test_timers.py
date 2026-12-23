@@ -156,7 +156,6 @@ def test_settings_defaults_ignored_interval_zone_and_equivalent_cron_normalizati
 @pytest.mark.parametrize(
     "options",
     [
-        [],
         ["--every", "0s"],
         ["--cron", "R * * * *"],
         ["--cron", "* * * * * *"],
@@ -409,3 +408,11 @@ def test_original_owner_health_is_checked_during_one_hour_idle_wait_without_earl
         timer.run()
     assert calls == [0, 1, 2]
     assert session.checks == 1 and session.sent == [] and timer.next_check == 3600
+
+
+def test_timer_requires_schedule_at_execution_except_remove():
+    from git_harness.cli import main
+
+    assert main(["timer"]) == 2
+    parsed = build_parser().parse_args(["timer", "--remove", "saved"])
+    assert parsed.remove == "saved" and parsed.cron is None and parsed.every is None

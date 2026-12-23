@@ -31,7 +31,7 @@ def test_project_resources_dry_run_repeat_preserve_and_conflict(workspace):
         True,
     )
     result = adapter.configure(request)
-    assert len(result.changes) == 2 and all(change.action == "create" for change in result.changes)
+    assert len(result.changes) == 3 and all(change.action == "create" for change in result.changes)
     assert list(workspace.work.iterdir()) == []
     from dataclasses import replace
 

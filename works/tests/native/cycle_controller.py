@@ -287,7 +287,8 @@ class Cycle:
         assert not remote.exists() and not archive.exists()
         self.git(self.cwd, "init", "--bare", "--initial-branch=main", str(remote))
         self.git(self.cwd, "init", "--initial-branch=main")
-        self.git(self.cwd, "add", "--", *names)
+        # Portable history is ignored by default; this handoff explicitly opts in.
+        self.git(self.cwd, "add", "--force", "--", *names)
         assert set(filter(None, self.git(self.cwd, "ls-files", "-z").split("\0"))) == set(names)
         self.git(
             self.cwd,
@@ -990,7 +991,7 @@ class Cycle:
         for workspace in (source, receiving):
             path = workspace.work / ".claude/settings.json"
             settings = json.loads(path.read_text())
-            settings["disabledMcpjsonServers"] = ["git-harness"]
+            settings["disabledMcpjsonServers"] = ["git-harness", "git-harness-tools"]
             path.write_text(json.dumps(settings))
         self.select_workspace(receiving)
         self.initialize_antigravity()

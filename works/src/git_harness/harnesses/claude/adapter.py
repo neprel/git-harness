@@ -21,7 +21,7 @@ from ..base import (
     WriteHistoryRequest,
     WriteHistoryResult,
 )
-from .launch import IDENTITY_ENVIRONMENT
+from . import IDENTITY_ENVIRONMENT
 from .metadata import VERSION
 from .supervisor import supported_platform
 

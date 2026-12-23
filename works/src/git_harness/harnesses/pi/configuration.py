@@ -4,8 +4,9 @@ import json
 import shlex
 from importlib import resources
 
-from ...configuration import resource_edit
+from ...configuration import json_edit, resource_edit
 from ...invocation import module_invocation
+from ...mcp_configuration import merge_json, setup
 from ..base import ConfigurationChange, ConfigureResult
 
 SIGNATURE = b"// git-harness:managed-pi:v1\n"
@@ -28,15 +29,21 @@ def configure(request):
         render(request.executable),
         SIGNATURE,
     )
-    edit.validate()
+    tools = json_edit(request.config_directory / ".pi/mcp.json", lambda v: merge_json(v, request))
+    for item in (edit, tools):
+        item.validate()
     result = ConfigureResult(
-        (ConfigurationChange(edit.path, edit.action, "Pi installed/Core integration"),),
+        tuple(
+            ConfigurationChange(item.path, item.action, "Pi installed/Core and MCP integration")
+            for item in (edit, tools)
+        ),
         (
             "Pi requires the installed native package/entry and extension; sends remain uncertain.",
             "Native project trust remains manual; no native settings or trust flags are changed.",
             "Nested launches require explicit -e loading or an exact cwd-local extension link.",
         ),
         setup_actions=(
+            setup("Pi"),
             "Pi: grant normal native project trust; no trust was granted.",
             "For a nested launch without extension discovery, run "
             "git-harness config --harness pi in that launch directory, or load "
@@ -45,5 +52,6 @@ def configure(request):
         ),
     )
     if not request.dry_run:
-        edit.apply()
+        for item in (edit, tools):
+            item.apply()
     return result

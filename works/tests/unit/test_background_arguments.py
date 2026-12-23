@@ -8,7 +8,7 @@ from git_harness.cli import build_parser, main
 from git_harness.commands import timer, watcher
 from git_harness.errors import GitHarnessError
 from git_harness.processes import ProcessIdentity, foreground_arguments
-from git_harness.session import RuntimeOwner, Target
+from git_harness.session import NativeSession, RuntimeOwner, Target
 
 
 @pytest.mark.parametrize("name,module", [("timer", timer), ("watcher", watcher)])
@@ -48,6 +48,9 @@ def test_commands_preserve_interpreter_boundary_values_and_verbosity(
     monkeypatch.setattr(module, "resolve_target", lambda *a: target)
     monkeypatch.setattr(module, "read_registration", lambda *a: {})
     monkeypatch.setattr(module, "registered_owner", lambda *a: (owner, True))
+    monkeypatch.setattr(
+        module, "native_session", lambda *a: NativeSession("fake", "current", tmp_path, owner=owner)
+    )
     observed = []
 
     def start(spec, child, timeout, **kwargs):

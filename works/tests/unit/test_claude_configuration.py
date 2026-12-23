@@ -26,6 +26,29 @@ def request(workspace):
     )
 
 
+@pytest.mark.parametrize("imported", [False, True])
+def test_lifecycle_fixture_excludes_general_tools_without_granting_consent(workspace, imported):
+    req = request(workspace)
+    settings = workspace.work / ".claude/settings.json"
+    settings.parent.mkdir()
+    disabled = (
+        ["git-harness", "git-harness-tools"]
+        if imported
+        else ["unrelated-server", "git-harness-tools"]
+    )
+    initial = {"disabledMcpjsonServers": disabled}
+    if not imported:
+        initial["enabledMcpjsonServers"] = ["git-harness"]
+    settings.write_text(json.dumps(initial))
+    configuration.configure(req)
+    configured = json.loads(settings.read_text())
+    assert {key: configured[key] for key in initial} == initial
+    assert "enableAllProjectMcpServers" not in configured
+    servers = json.loads((workspace.work / ".mcp.json").read_text())["mcpServers"]
+    assert set(servers) == {"git-harness", "git-harness-tools"}
+    assert set(servers) <= set(disabled) | set(initial.get("enabledMcpjsonServers", []))
+
+
 def test_private_owned_hooks_preserve_user_settings_without_mcp(workspace):
     from tests.native.claude.capsule import configure_owned_hooks
 

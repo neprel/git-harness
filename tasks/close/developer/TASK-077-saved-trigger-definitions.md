@@ -2,7 +2,7 @@
 id: TASK-077
 title: Saved trigger definitions and identity-safe save/remove
 priority: 1
-estimate_status: pending
+estimate_status: agreed
 points: 8
 worker: developer/1
 reviewer: reviewer/2
@@ -17,14 +17,14 @@ Persist named watcher/timer definitions in agent.json and provide --save/--remov
 Use the approved triggers.watchers/timers name-keyed typed configuration and existing target lock/atomic JSON. --save requires --name/live registration, saves and starts with current fg/bg choice; unchanged save is idempotent, different config under existing name conflicts, equivalent differently named definitions conflict. --remove NAME stops only matching verified owned execution then deletes after confirmed stop/absence; unknown preserves records/config. Ordinary stop/Ctrl+C keeps definitions. Normalize saved filesystem options relative to target.launch_directory; no raw command/PID/owner credentials. Separate ONLY the new mutable config from identity/equality while retaining all existing identity/endpoint/context checks; preserve definitions on native re-registration/switch.
 
 ## Acceptance criteria
-- [ ] CLI forms/defaults/validation, no --add alias, save-and-start, explicit partial start failure and remove stop-and-delete match FEATURE004R6; transient behavior remains unchanged.
-- [ ] Live --save/--remove does not invalidate check, message, existing workers, native callbacks or history/finalization; concurrency tests retain all original owner/session/endpoint/context protections.
-- [ ] Configuration survives normal registration/reload/harness switch and remains portable relative to agent home; runtime PID records stay local/ignored and are never replayed as commands.
-- [ ] No duplicate equivalent execution; unknown/stale/reused/foreign workers are handled safely; conflicting edits/failed stop preserve appropriate configuration and primary errors.
-- [ ] Affected shared/Core/worker/adapter tests and fresh package checks pass, with independent acceptance. Eight points retain the coherent config+identity/CRUD correctness boundary rather than splitting an unsafe partial mutation.
+- [x] CLI forms/defaults/validation, no --add alias, save-and-start, explicit partial start failure and remove stop-and-delete match FEATURE004R6; transient behavior remains unchanged.
+- [x] Live --save/--remove does not invalidate check, message, existing workers, native callbacks or history/finalization; concurrency tests retain all original owner/session/endpoint/context protections.
+- [x] Configuration survives normal registration/reload/harness switch and remains portable relative to agent home; runtime PID records stay local/ignored and are never replayed as commands.
+- [x] No duplicate equivalent execution; unknown/stale/reused/foreign workers are handled safely; conflicting edits/failed stop preserve appropriate configuration and primary errors.
+- [x] Affected shared/Core/worker/adapter tests and fresh package checks pass, with independent acceptance. Eight points retain the coherent config+identity/CRUD correctness boundary rather than splitting an unsafe partial mutation.
 
 ## Progress
-Correction complete; technical handoff paused at the manager-requested safe checkpoint pending the remaining-release estimate batch. The task had already moved to its corrected review path before the policy notice; reviewer notification has not been sent. This baseline records its actual current state, not an invented historical transition.
+Correction complete and ready for direct original-reviewer re-verification. Manager verified the full077–082 agreed estimate batch e2b0ba92 and released the existing assignment; agreed8-point077 record is preserved. No source/test changes since the corrected checkpoint.
 Corrected both returned BLOCKERs in b38e5a363b80940c8b65babd711f33aa74d534a6 atop04cbc699 (4 affected paths; total23 atop230f98f3; live parity). Watcher fingerprints use captured output_directory instead of invocation cwd; actual transient/save both orders from cwd!=recipient retain one execution UUID. Save ignores positively stale records for active association checks. Remove retires matching prior-boot/closed/absent records without signal or historical-owner requirement; same-boot reused PID remains uncertain, running association/owner guards unchanged.
 RED:2 actual duplicate-execution regressions and6 stale-prior-owner regressions failed on04cbc699. GREEN:332 affected watcher/timer/worker unit+real-process integrations PASS on Darwin;65 definition/watcher controls PASS in existing network-none Linux ARM64 environment (container removed). Ruff360 files and requirements map PASS. Fresh wheel+sdist verify_distribution29/29 PASS; all111 Python source files match both artifacts. No Native coding-client/owner-profile execution or source push.
 Prior source-scoped full gate64314b10:6902 PASS/21 native deselected; final TEST addendum on04cbc699 reached85.1057% branches/90.63% combined. This correction uses focused affected checks rather than claiming that prior full result reran onb38e5a36. Full integrated Native/CI/coverage/release remains081. No restore/MCP/082 changes. Reviewer nonblocking inactivity-equivalence suggestion remains for manager disposition, not an added correction requirement.
@@ -54,8 +54,22 @@ Independent checks on `04cbc699`: all 23 files on disk match `04cbc699` byte-for
 Return directly to `tasks/review/reviewer/2/` after fixing these affected claims and running affected regressions.
 - **Mind(reviewer/2)**: Recalled `NORM-001`, `registration-digest-and-run-boundaries`, `worker-termination-cleanup`, `native-binding-retention`.
 
+**Correction re-verification — ACCEPTED** by `reviewer/2` on exact revision `b38e5a363b80940c8b65babd711f33aa74d534a6` (`4` affected paths atop `04cbc699`, `23` total atop `230f98f3`; all 23 files on disk match `b38e5a36` byte-for-byte; `git diff --check` clean; agreed 8-point estimate preserved).
+
+- **Verified corrections**:
+  1. `commands/watcher.py:362` normalizes `WatchSettings.configuration()["cwd"]` to `str(self.paths.output_directory)`, so transient and `--save` watchers from `cwd != recipient` share one equivalence fingerprint (`processes.py:704-727`) and execute a single associated worker in both orders (`test_saved_and_transient_share_execution_outside_recipient_directory`).
+  2. `triggers.py:184-185` (`save()`) skips `status == "stale"` records for active reuse/conflict checks while keeping `unknown` refusal. `triggers.py:279-298` (`remove()`) safely retires positively absent prior-boot/closed/`NoSuchProcess` stale records without signaling, while preserving `uncertain_worker` refusal for same-boot live reused PIDs and exact owner/definition verification for `running` workers.
+- **Independent checks**: Reused accepted initial `04cbc699` identity/CLI/docs review (`699` tests); independently ran `230` affected unit + real-process integration tests (`9.71s`, all PASS), Ruff lint + format on all 4 modified files, `scripts/report_ci.py --requirements` (PASS), and verified both modified source files byte-identical inside rebuilt `works/dist/git_harness-1.0.6-py3-none-any.whl` and `git_harness-1.0.6.tar.gz` against `b38e5a36`. Reused developer's isolated Linux ARM64 `65`-pass and `29/29` `verify_distribution` checks proportionally.
+- **Findings**: Zero `BLOCKER`, zero `DEBT`. Prior non-blocking `SUGGESTION` (popping `debounce`/`max_wait` in `triggers.equivalent()` for hand-edited inactivity definitions) remains for manager closure disposition. Full integrated CI/coverage/Native/release gates remain `TASK-081`.
+- **Mind(reviewer/2)**: Reused `NORM-001` and existing shared notes; no new note needed.
+
 ## Decisions
 Owner approved exact independent-PASS CHANGE018 packet ddf6436f4e5755f1ea7c51f94f5cb44974529618 on2026-12-22, including SDK/dependency and36-point plan. This assignment grants routine implementation, relevant isolated tests/local task-owned commits and corrections without intermediate approvals. Do not stage peer work, mutate owner profiles, use real inference, install an additional dependency/framework, push/tag/publish or create PRs. Escalate material scope/risk/effort changes under PLANNING; stop after sufficient acceptance. Manager owns remote integration/release. Preserve confirmed source/uncertainty/history/cleanup boundaries.
 
 ## Estimation
-Pending developer/reviewer batch under owner-required task-estimate policy. Initial planning points retained above; current active077 work preserved at safe checkpoint. No claim of historical estimation agreement.
+Developer/1 proposes **8 points**; initial planning **8 points** preserved. Named reviewer: reviewer/2. This is a current remaining-release prerequisite, not product acceptance or retrospective agreement.
+Typed configuration plus atomic save/start/remove spans registration identity, worker exclusion and callback/finalization boundaries. Concurrency, delayed startup, stale/reused PID and config persistence require one coherent correctness review; preserved implementation/correction evidence reduces uncertainty but does not invent historical agreement. Comparables: TASK-066 (8, shared identity/lifecycle races) and TASK-076 (5, watcher path/runtime semantics); CRUD plus identity-safe mutation is broader than076.
+Mind(developer estimation): recalled NORM001, saved-config-runtime-identity, worker-termination-cleanup and native-oracle-contract using focused rg/semtools retrieval; capture none (sizing approved scope, no new reusable technical finding).
+Reviewer/2 agrees **8 points** (initial 8 preserved; estimate agreement is not deliverable acceptance of `b38e5a36`). Scope spans closed typed schema, identity-only exclusion across Core/worker/delivery/finalization guards, and stale/reused/unknown PID safety, matching comparable `TASK-066` (8) and clearly exceeding `TASK-076` (5). Mind(reviewer/2): reused NORM-001, `registration-digest-and-run-boundaries`, `worker-termination-cleanup`, `native-binding-retention`; capture none.
+
+Manager closure (2026-12-22): accepted b38e5a36; required review and all component AC satisfied, agreed8 preserved. Nonblocking equivalent() suggestion discarded: it is an optional normalization refinement for hand-edited inactivity options; the review identifies no remaining required failure, and CLI/runtime equivalence is verified. No debt retained. Integrated gates remain081. Dependencies078/082 satisfied;082 assigned next. Mind(manager): reused accepted correction/identity findings, no new reusable learning.

@@ -199,6 +199,7 @@ def test_hook_configuration_preserves_other_events_and_is_idempotent(tmp_path):
     assert {change.path for change in preview.changes} == {
         path,
         work / configuration.LOCAL_SETTINGS,
+        work / ".agents/mcp_config.json",
     }
     configuration.configure(request)
     value = json.loads(path.read_text())

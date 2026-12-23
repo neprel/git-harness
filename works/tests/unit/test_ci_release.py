@@ -212,51 +212,72 @@ def test_lifecycle_cases_and_shared_integration_are_independent_gates():
         "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
         "tests/native/test_opencode.py::test_send_queue_and_retirement",
         "tests/native/test_opencode.py::test_cold_history_and_core_resume",
+        "tests/native/test_mcp_tools.py::test_project_local_tools[opencode]",
     }
     assert acceptance_nodes("codex") == [
         "tests/native/test_codex.py::test_owned_core_composition",
         "tests/native/test_codex.py::test_ordinary_shared_daemon_gate",
+        "tests/native/test_mcp_tools.py::test_project_local_tools[codex]",
     ]
-    assert acceptance_nodes("pi") == ["tests/native/test_pi.py::test_owned_core_composition"]
+    assert acceptance_nodes("pi") == [
+        "tests/native/test_pi.py::test_owned_core_composition",
+        "tests/native/test_mcp_tools.py::test_project_local_tools[pi]",
+    ]
     assert CLIENTS == ("codex", "claude", "opencode", "pi", "antigravity")
     assert integration_nodes() == [
         "tests/integration/test_cross_harness_routes.py::test_real_core_source_codec_to_destination_codec",
         "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch",
+        "tests/native/test_mcp_switch.py::test_generated_mcp_and_native_tmux_survive_managed_switch",
+        "tests/integration/test_mcp_stdio.py::test_explicit_run_owns_new_windows_and_continues_after_mcp_eof",
     ]
     assert acceptance_nodes("claude") == [
         "tests/native/test_claude.py::test_owned_core_ordinary",
         "tests/native/test_claude.py::test_channels_existing_tui",
         "tests/native/test_claude.py::test_imported_core_context",
+        "tests/native/test_mcp_tools.py::test_project_local_tools[claude]",
     ]
     assert acceptance_nodes("antigravity") == [
         "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
         "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers",
+        "tests/native/test_mcp_tools.py::test_project_local_tools[antigravity]",
     ]
     shared = integration_nodes()[1]
     assert all(shared not in acceptance_nodes(client) for client in CLIENTS)
 
 
 @pytest.mark.parametrize("change", ["missing", "version", "wrong_group", "outside"])
-def test_integration_map_cannot_substitute_missing_or_unrelated_nodes(tmp_path, change):
+@pytest.mark.parametrize(
+    "case,group",
+    [
+        ("native_cycle", "native"),
+        ("native_mcp_tmux", "native"),
+        ("mcp_owned_windows", "integration"),
+    ],
+)
+def test_integration_map_cannot_substitute_missing_or_unrelated_nodes(
+    tmp_path, change, case, group
+):
     value = json.loads((PRODUCT / "tests/native/acceptance.json").read_text())
     for node in value["integration"].values():
         path = tmp_path / node.split("::")[0]
         path.parent.mkdir(parents=True, exist_ok=True)
         path.touch()
     if change == "missing":
-        value["integration"].pop("native_cycle")
+        value["integration"].pop(case)
     elif change == "version":
         node = "tests/native/test_pinned_version.py::test_version"
         (tmp_path / node.split("::")[0]).touch()
-        value["integration"]["native_cycle"] = node
+        value["integration"][case] = node
     elif change == "wrong_group":
-        value["integration"]["native_cycle"] = value["integration"]["synthetic_routes"]
+        value["integration"][case] = value["integration"][
+            "synthetic_routes" if group == "native" else "native_cycle"
+        ]
     else:
         outside = tmp_path / "elsewhere.py"
         outside.touch()
-        value["integration"]["native_cycle"] = "tests/native/../../elsewhere.py::test_other"
+        value["integration"][case] = f"tests/{group}/../../elsewhere.py::test_other"
     (tmp_path / "tests/native/acceptance.json").write_text(json.dumps(value))
-    with pytest.raises(ValueError, match="native_cycle"):
+    with pytest.raises(ValueError, match=case):
         integration_nodes(root=tmp_path)
 
 
@@ -355,7 +376,11 @@ def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(
         return ["tests/native/test_opencode.py::test_root_family"]
 
     monkeypatch.setattr(acceptance, "acceptance_nodes", selected)
-    monkeypatch.setattr(acceptance, "integration_nodes", lambda: ["synthetic-node", "native-cycle"])
+    monkeypatch.setattr(
+        acceptance,
+        "integration_nodes",
+        lambda: ["synthetic-node", "native-cycle", "native-mcp-tmux"],
+    )
     assert (
         run_native.main(
             [
@@ -371,7 +396,7 @@ def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(
         == 0
     )
     if suite == "cycle":
-        assert not selections and calls[0][-1] == "native-cycle"
+        assert not selections and calls[0][-2:] == ["native-cycle", "native-mcp-tmux"]
         assert "synthetic-node" not in calls[0]
     else:
         assert selections == [("opencode", {})]
@@ -383,8 +408,12 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     assert set(workflows) == {"ci", "release"}
     portable = workflows["ci"]["jobs"]["portable"]
     assert portable["strategy"]["matrix"] == {
-        "os": ["ubuntu-latest", "macos-15"],
-        "python": ["3.11", "3.12", "3.13"],
+        "include": [
+            {"os": "ubuntu-latest", "python": "3.11"},
+            {"os": "ubuntu-latest", "python": "3.12"},
+            {"os": "ubuntu-latest", "python": "3.13"},
+            {"os": "macos-15", "python": "3.12"},
+        ],
     }
     for name, workflow in workflows.items():
         assert "pull_request_target" not in workflow["on"]
@@ -460,18 +489,17 @@ def test_native_foundation_never_executes_clients_outside_offline_docker():
     assert "scripts/run_native.py" not in dockerfile and "pytest" not in dockerfile
 
 
-def test_nine_required_jobs_keep_six_coverage_cells_and_single_shared_checks():
+def test_seven_required_jobs_keep_four_coverage_cells_and_single_shared_checks():
     from scripts.verify_release import REQUIRED_CI_JOBS
 
     workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
     jobs = workflow["jobs"]
     expected = {jobs[key]["name"] for key in ("workflow-lint", "native-linux", "native-macos")}
     expected |= {
-        f"Portable {system} Python {python}"
-        for system in jobs["portable"]["strategy"]["matrix"]["os"]
-        for python in jobs["portable"]["strategy"]["matrix"]["python"]
+        f"Portable {cell['os']} Python {cell['python']}"
+        for cell in jobs["portable"]["strategy"]["matrix"]["include"]
     }
-    assert len(expected) == 9 and expected == REQUIRED_CI_JOBS
+    assert len(expected) == 7 and expected == REQUIRED_CI_JOBS
     assert workflow["env"]["PYTHONFAULTHANDLER"] == "1"
     runs = [step.get("run", "") for job in jobs.values() for step in job["steps"]]
     for command in (
@@ -514,7 +542,7 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
     assert prepare["env"] == {"GITHUB_TOKEN": "${{ github.token }}"}
     assert all("env" not in step for step in mac["steps"] if step is not prepare)
     assert "--inside" not in runs[1]  # Runner applies macOS confinement first.
-    assert len(acceptance_nodes("claude")) == 3
+    assert len(acceptance_nodes("claude")) == 4
     assert 'test "$GITHUB_ACTIONS" = true' in runs[0]
     assert 'test "$RUNNER_OS" = macOS' in runs[0]
     assert "127.0.0.1 api.anthropic.com platform.claude.com" in runs[0]
@@ -881,8 +909,10 @@ def test_report_cli_enforces_actual_branch_floor_at_boundary(
 
 @pytest.mark.parametrize("exit_code", [0, 1])
 @pytest.mark.parametrize("log_kind", ["text", "empty", "missing", "unavailable", "overbound"])
+@pytest.mark.parametrize("retention_error", [False, True])
+@pytest.mark.parametrize("os_name", ["linux", "darwin"])
 def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
-    monkeypatch, tmp_path, exit_code, log_kind
+    monkeypatch, tmp_path, capsys, exit_code, log_kind, retention_error, os_name
 ):
     import shutil
     from types import SimpleNamespace
@@ -894,10 +924,22 @@ def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
     monkeypatch.chdir(PRODUCT)
     monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
     monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
-    monkeypatch.setattr(run_native.sys, "platform", "linux")
+    monkeypatch.setattr(run_native.sys, "platform", os_name)
     roots = []
+    copies = []
+    copytree = shutil.copytree
+
+    def retain_copy(source, destination, *args, **kwargs):
+        if roots and Path(source) == roots[0]:
+            copies.append(Path(destination))
+            if retention_error:
+                raise PermissionError("controlled retention failure")
+        return copytree(source, destination, *args, **kwargs)
+
+    monkeypatch.setattr(shutil, "copytree", retain_copy)
 
     def pytest_main(arguments):
+        assert [arg for arg in arguments if "::" in arg] == integration_nodes()[1:]
         root = Path(arguments[arguments.index("--basetemp") + 1])
         roots.append(root)
         # The existing wrapper copies controlled evidence before its private runtime ends.
@@ -970,6 +1012,15 @@ def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
         assert diagnostic == {"status": log_kind}
     assert "PRIVATE" not in output.read_text()
     assert not roots[0].exists()
+    private = output.with_suffix(".private")
+    assert copies == ([private] if exit_code else [])
+    assert private.exists() is bool(exit_code and not retention_error)
+    if private.exists():
+        controller = private / "case/cycle-evidence/observations/private-controller.json"
+        assert controller.read_text() == '{"secret":"PRIVATE_BODY"}'
+    assert ("native evidence retention incomplete: PermissionError" in capsys.readouterr().err) is (
+        bool(exit_code and retention_error)
+    )
 
 
 @pytest.mark.parametrize("kind", ["missing", "duplicate", "malformed", "extra", "hash", "oversize"])

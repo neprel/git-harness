@@ -37,13 +37,34 @@ covers Linux ARM64 and hosted macOS Intel in the tested configured modes.
 Formal task acceptance and final release gates remain separate. Earlier Native
 evidence described below retains its recorded scope.
 
-The supported handoff is normal checkpoint/exit on A, commit/push the shared
-history, pull it on B, then run the chosen harness. Run imports the saved context
+### Git handoff
+
+The supported handoff is normal checkpoint/exit on A, deliberately include and
+commit/push the shared history, pull it on B, then run the chosen harness. Run imports the saved context
 into a new local session using B's current target, launch directory and selected
 default/custom profile and model. No separate sync/export/import or migration
 command is needed. No source-machine Native files, credentials, model settings or
 remote inactivity proof are used. This is an independent snapshot, not live shared
 storage or an automatic merge of divergent histories.
+
+Generated rules ignore history by default. For an untracked default-layout
+snapshot, add only the portable files you intend to share, for example:
+
+```sh
+git add -f -- .harness/history/index.json .harness/history/*.jsonl
+```
+
+Adjust the directory for a custom registration or direct-file layout. Do not
+force-add the whole history directory: its `.index.json.runtime/` contains private
+local state. Already tracked files stay tracked; config neither untracks nor
+deletes them. Review conversation content before sharing it. The existing Git
+commit/checkout handoff is unchanged; Git Harness performs no Git operation.
+
+Saved watcher/timer definitions live in the public descriptor, separately from
+history. Include that descriptor only if you intend to carry its configuration.
+Receiving managed run restores missing definitions after its own fresh verified
+registration; copied settings/history do not grant live process authority.
+Never carry PID/lease records or native account/profile files as portable state.
 
 ### Shared index version2 and unchanged events
 
@@ -310,8 +331,9 @@ is separate from the verified stopped-backend path: ordinary Core run resumes th
 same saved SID and context after bounded cold verification, then the native
 foreground command starts its normal replacement service. Cold import candidate
 recovery is verified once with a synthetic source. That individual import proof
-is separate from the cross-harness verification above. Current native support
-also includes the separately accepted configured macOS Intel modes; see the
+is separate from the cross-harness verification above. Historical configured
+macOS Intel results retain their recorded scope; current hosted macOS ARM64 modes
+are listed in testing. See the
 [configured modes](../README.md#five-harnesses-explicit-boundaries).
 
 Normal managed `run` enables common history automatically, including an existing

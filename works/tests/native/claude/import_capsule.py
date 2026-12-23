@@ -310,7 +310,7 @@ def exercise(request, monkeypatch, output, root):
             project.joinpath("settings.json").write_text(
                 json.dumps(
                     {
-                        "disabledMcpjsonServers": ["git-harness"],
+                        "disabledMcpjsonServers": ["git-harness", "git-harness-tools"],
                         "env": {"TASK012_USER_SETTING": "preserve"},
                         "hooks": {
                             "SessionStart": [
@@ -329,7 +329,7 @@ def exercise(request, monkeypatch, output, root):
                 )
             )
             configured = json.loads(project.joinpath("settings.json").read_text())
-            assert configured["disabledMcpjsonServers"] == ["git-harness"]
+            assert configured["disabledMcpjsonServers"] == ["git-harness", "git-harness-tools"]
             assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
             assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
             report["configuration_preserved_user_entries"] = True

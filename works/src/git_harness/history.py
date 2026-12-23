@@ -1963,10 +1963,10 @@ class SyncResult:
 def _sync_guard(
     store: HistoryStore, data: dict | None, request: SyncRequest, adapters=None
 ) -> None:
-    from .session import read_registration, registered_owner
+    from .session import read_registration, registered_owner, same_registration
 
     actual = read_registration(store.target) if store.target.path.exists() else None
-    if actual != data:
+    if not same_registration(actual, data):
         raise HistoryConflict("registration changed during synchronization")
     expected = request.expected_owner
     if request.require_owner and expected is None:
@@ -2492,9 +2492,7 @@ class _Synchronization:
             ) from error
         if isinstance(written, Unsupported):
             self.publish(self.writer.abort_import, intent["id"], definite_failure=True)
-            raise GitHarnessError(
-                "unsupported", "native history writing is unsupported", ExitCode.UNSUPPORTED
-            )
+            raise GitHarnessError("unsupported", written.reason, ExitCode.UNSUPPORTED)
         if not isinstance(written, WriteHistoryResult) or written.verified is not True:
             raise GitHarnessError(
                 "native_import_uncertain", "native import was not verified", ExitCode.UNCERTAIN

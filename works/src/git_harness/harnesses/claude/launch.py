@@ -12,11 +12,9 @@ from ...history import HistoryConflict, HistoryStore, SourceIdentity
 from ...invocation import installed_invocation
 from ...session import NativeSession, Target, retained_native_sessions
 from ..base import LaunchPlan
-from . import read_context, supervisor
+from . import IDENTITY_ENVIRONMENT, REGISTRATION, read_context, supervisor
 from .history import _json, session_id
 
-REGISTRATION = "_GIT_HARNESS_CLAUDE_REGISTRATION"
-IDENTITY_ENVIRONMENT = (REGISTRATION, "CLAUDE_CODE_SESSION_ID")
 ENTRY = "git_harness.harnesses.claude.launch"
 
 

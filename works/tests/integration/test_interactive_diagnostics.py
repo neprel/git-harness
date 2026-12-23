@@ -96,7 +96,8 @@ raise SystemExit(main(["run","--target",project,"--harness","claude"]))
         assert result.stdout == b""
         path = tmp_path / "selected/.worker.json.runtime/diagnostics.log"
         setup, separator, helper_log = path.read_text().partition("CORE_PY_WARNING\n")
-        assert separator and setup.startswith("Claude: grant normal project trust")
+        assert separator and "Claude: grant normal project trust" in setup
+        assert "approve the project-local git-harness-tools" in setup
         assert "warning: Hooks use installed git-harness" in setup
         if harness == "claude":
             assert helper_log == "HELPER_PY_WARNING\n"

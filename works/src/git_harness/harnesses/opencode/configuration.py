@@ -6,6 +6,8 @@ from importlib import resources
 from ...configuration import invalid, resource_edit
 from ...harnesses.base import ConfigurationChange, ConfigureResult
 from ...invocation import module_invocation
+from ...mcp_configuration import setup
+from .mcp_config import tools_edit
 
 SIGNATURE = b"// git-harness:managed-opencode:v1\n"
 
@@ -28,6 +30,7 @@ def configure(request):
         plugin = plugin.replace(marker, json.dumps(helper_invocation(request.executable, entry)))
     directory = request.config_directory / ".opencode/plugins/git-harness"
     edits = (
+        tools_edit(request),
         resource_edit(directory / "tui.ts", plugin.encode(), SIGNATURE),
         resource_edit(
             directory / "registration.ts",
@@ -51,6 +54,7 @@ def configure(request):
             "TUI quit cleanup is not guaranteed; use git-harness stop to reconcile triggers.",
         ),
         setup_actions=(
+            setup("OpenCode"),
             "OpenCode: grant native project/plugin trust; no trust was granted.",
             "If the plugin is outside native Git/Hg project discovery, run "
             "git-harness config --harness opencode in the actual launch directory.",

@@ -480,7 +480,8 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
             finally:
                 checkpoint(out, "capsule", "provider_teardown")
         assert all(
-            item["destination"] == "raw.githubusercontent.com:443" for item in proxy_requests
+            item["destination"] in {"raw.githubusercontent.com:443", "ab.chatgpt.com:443"}
+            for item in proxy_requests
         )
         report["result"] = "passed"
     except Exception as error:

@@ -4,13 +4,19 @@ build-backend = "hatchling.build"
 
 [project]
 name = "git-harness"
-version = "1.0.6"
+version = "1.0.7"
 description = "Deterministic CLI for local coding agent sessions"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
-dependencies = ["watchdog>=7.1.1", "croniter>=7.0.0", "unique-namer>=1", "psutil>=7"]
+dependencies = [
+    "watchdog>=7.1.1",
+    "croniter>=7.0.0",
+    "unique-namer>=1",
+    "psutil>=7",
+    "mcp>=2.4,<3",
+]
 
 [project.scripts]
 git-harness = "git_harness.cli:main"

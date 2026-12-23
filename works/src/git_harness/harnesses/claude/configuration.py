@@ -5,6 +5,7 @@ import shlex
 from ...configuration import invalid, json_edit, owned_entries
 from ...defaults import DEFAULTS
 from ...invocation import module_invocation, python_interpreter_path
+from ...mcp_configuration import merge_json, setup
 from ...validation import duration
 from ..base import ConfigurationChange, ConfigureResult
 
@@ -96,7 +97,7 @@ def channel_edit(request):
         if NAME in servers and not managed(servers[NAME]):
             raise invalid("Claude MCP name git-harness contains user-owned configuration")
         servers[NAME] = owned
-        return data
+        return merge_json(data, request, stdio=True)
 
     return json_edit(request.config_directory / ".mcp.json", merge)
 
@@ -124,6 +125,7 @@ def configure(request):
             "sync history explicitly or use run.",
         ),
         setup_actions=(
+            setup("Claude"),
             "Claude: grant normal project trust and native MCP consent; no trust was granted.",
             "For direct Channels delivery, launch "
             "claude --dangerously-load-development-channels server:git-harness "

@@ -65,7 +65,13 @@ def deliver(
     import subprocess
 
     from .harnesses.base import Activity, ProbeRequest, SendRequest, Unsupported
-    from .session import mutation_lock, native_session, read_registration, registered_owner
+    from .session import (
+        mutation_lock,
+        native_session,
+        read_registration,
+        registered_owner,
+        same_registration,
+    )
     from .tmux import TmuxTransport
 
     with mutation_lock(target, timeout):
@@ -85,7 +91,7 @@ def deliver(
         def verify(expected_input: str | None = None):
             current = read_registration(target)
             actual, live = registered_owner(target, current)
-            if current != data or actual != owner or live is not True:
+            if not same_registration(current, data) or actual != owner or live is not True:
                 return None
             result = adapter.probe(
                 ProbeRequest(native, timeout, expected_input, registration_path=target.path)
@@ -101,7 +107,10 @@ def deliver(
         if state.available is False:
             return DeliveryResult(DeliveryStatus.UNAVAILABLE, "session is offline")
         if state.status != Activity.IDLE and not state.safe_queue:
-            return DeliveryResult(DeliveryStatus.DEFERRED, "session cannot safely accept input")
+            return DeliveryResult(
+                DeliveryStatus.DEFERRED,
+                f"session cannot safely accept input ({state.status}): {state.reason}",
+            )
         try:
             result = adapter.send(SendRequest(native, message, timeout, owner))
         except (OSError, subprocess.SubprocessError):

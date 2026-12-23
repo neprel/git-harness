@@ -9,6 +9,7 @@ No native clients, models, credentials or user session stores are used.
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -82,11 +83,12 @@ def main(argv=None):
             archive.read(next(n for n in names if n.endswith("/METADATA"))).decode()
         )
         requirements = metadata.get_all("Requires-Dist")
-        assert {r.split(">=")[0] for r in requirements} == {
+        assert {re.match(r"[A-Za-z0-9_.-]+", r).group() for r in requirements} == {
             "croniter",
             "psutil",
             "unique-namer",
             "watchdog",
+            "mcp",
         }
         assert all(
             "pytest" not in r and "coverage" not in r and "ruff" not in r for r in requirements
@@ -94,9 +96,9 @@ def main(argv=None):
         runtime_versions = {
             package["name"]: package["version"]
             for package in tomllib.loads((product / "uv.lock").read_text())["package"]
-            if package["name"] in {"croniter", "psutil", "unique-namer", "watchdog"}
+            if package["name"] in {"croniter", "psutil", "unique-namer", "watchdog", "mcp"}
         }
-        assert len(runtime_versions) == 4
+        assert len(runtime_versions) == 5
         for resource in ("opencode/plugin.ts", "pi/extension.ts"):
             assert f"git_harness/harnesses/{resource}" in names
         assert not any(n.endswith(("hooks.json", "settings.json")) for n in names)
@@ -224,6 +226,18 @@ def main(argv=None):
                             " def execute(self, args): return args.answer",
                             "COMMANDS['installed-fake']=FakeCommand()",
                             "assert main(['installed-fake']) == 0",
+                            "import asyncio, sys",
+                            "from mcp import Client, StdioServerParameters",
+                            "async def verify_mcp():",
+                            " for mode in ('2026-07-28', 'legacy'):",
+                            "  params=StdioServerParameters(command=sys.executable, "
+                            "args=['-I','-B','-m','git_harness','mcp'])",
+                            "  async with Client(params,mode=mode) as client:",
+                            "   tools=await client.list_tools()",
+                            "   assert len(tools.tools)==10",
+                            "   result=await client.call_tool('prime',{})",
+                            "   assert result.structured_content['exit_code']==0",
+                            "asyncio.run(verify_mcp())",
                         ]
                     ),
                 ]

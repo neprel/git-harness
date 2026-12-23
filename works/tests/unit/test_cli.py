@@ -270,7 +270,7 @@ def test_watcher_and_timer_specific_defaults_overrides(capsys):
     p = build_parser()
     watcher = p.parse_args(["watcher", "--path", "x"])
     assert watcher.path == ["x"] and watcher.ignore == [] and watcher.events == DEFAULTS.events
-    assert watcher.debounce == 10 and watcher.max_wait == 60
+    assert watcher.debounce == 10 and watcher.max_wait == 60 and watcher.inactive_for is None
     watcher = p.parse_args(
         [
             "watcher",

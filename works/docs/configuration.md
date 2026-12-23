@@ -25,7 +25,7 @@ requested command fails with an error. The native session and unrelated workers
 remain running. Existing history-prefix, delivery and callback-authority checks
 still apply; an uncertain admission never permits an automatic retry.
 
-`git-harness prime` prints Markdown with all ten commands, default target `.`,
+`git-harness prime` prints Markdown with operational commands and the MCP entry, default target `.`,
 foreground/background workers and sender/reply examples. It is under 200 words
 and makes no model calls or filesystem changes. Its primary Markdown remains on
 stdout with `--quiet`.
@@ -115,9 +115,8 @@ uses bounded native standalone CLI helpers for the exact saved persistent databa
 only after known backends and named replacements are positively absent or ended.
 The ordinary foreground client starts its normal replacement managed service.
 Cold import and interrupted candidate recovery are verified with a synthetic
-source; it does not itself prove native cross-harness routes. Current release
-evidence separately covers the all-five native cycle and configured macOS Intel
-mode; see the configured modes above.
+source; it does not itself prove native cross-harness routes. Current configured-mode
+evidence also covers the all-five native cycle on hosted macOS ARM64; see the configured modes above.
 On the verified running backend, the exact native session-not-found response
 can attest missing history after health/origin checks. Public sync restores a
 validated canonical copy to a fresh SID, and repeat sync reuses it. Core same-harness
@@ -144,6 +143,26 @@ original owner's triggers before a successor init. Cleanup callbacks capture
 the original receipt; helpers keep the native startup environment snapshot.
 A surviving backend does not establish
 that an exited view is still current; such checks remain unknown.
+
+## Project-local MCP tools
+
+Every selected adapter also installs the separate `git-harness-tools` stdio entry
+for the ten operational CLI tools. Run configuration in the intended agent folder:
+
+```sh
+cd agents/developer/1
+git-harness config --harness codex --dry-run
+git-harness config --harness codex
+```
+
+Use the selected client's normal project/server/tool trust. General tools do not
+enable Claude Channels or replace its `git-harness` server. Existing user servers,
+comments where supported, native policies and settings remain; invalid/conflicting
+config fails locally rather than selecting global settings. Repeating setup is
+unchanged; preview does not write. The installed command binds the selected agent
+target, including nested layouts/custom DIR/FILE. Native discovery must still load
+the entry. See the [five-client map and MCP lifecycle](mcp.md#five-client-local-setup)
+for paths, captured cwd/target bases and new-window `run` behavior.
 
 ## Selection, plans and ownership
 
@@ -212,21 +231,32 @@ the adapter must report exact tested local-link/explicit-config instructions;
 common code does not guess inheritance or native loading paths. Follow the
 adapter-specific nested setup below and in [Antigravity setup](antigravity.md).
 
-Ignore rules cover direct/conventional watcher/timer *.pid files, configured
-`.FILENAME.*` local runtime/temp namespaces and the helper's temporary config-file
-prefix. `GIT_HARNESS_DIR` and `GIT_HARNESS_FILE` are snapshotted at startup, with Git
-pattern characters escaped literally. Persistent agent.json and history/index.json
-or JSONL segments are not added to ignore rules. Existing user ignore choices are
-preserved; review them before opting in to tracked history. If a generated rule
-would also hide a valid configured descriptor or its directory/history, config
-omits that rule or narrows it to actual UUID worker names excluding the descriptor.
-It adds no negation that could override a user rule. Other safe artifact rules remain; in a colliding namespace review temporary artifacts before
-staging them. Configuration helpers choose an underscore-extended temporary
-prefix when the usual prefix collides with configured persistent names, and the
-ignore block covers their actual staging names. Line breaks in path components
-use single-character wildcards confined to artifact patterns; raw line breaks are
-never inserted into an ignore rule. Config never commits
-or pushes data.
+Ignore rules cover direct and nested watcher/timer `*.pid` files, configured
+`.FILENAME.*` runtime/temp namespaces, the configuration writer's temporary prefix
+and portable `history/` directories beside the registration. With defaults, the
+history rules are `/history/` and `/.harness/history/`, relative to the launch
+`.gitignore`. `GIT_HARNESS_DIR` and `GIT_HARNESS_FILE` are snapshotted at startup;
+Git pattern characters are escaped literally. The public descriptor (including
+saved triggers) remains visible unless an unrelated user rule ignores it.
+
+Reconfiguration replaces only the managed block, including obsolete managed
+rules. It never deletes history, untracks existing files or commits data. To
+transfer history deliberately, include the intended index and JSONL files
+explicitly; see [Git handoff](history.md#git-handoff). Existing user rules are
+preserved, with no generated negation overriding them. If a broad rule would hide
+the public descriptor or its directory, config omits or narrows that rule. For
+example, `GIT_HARNESS_DIR=history` omits `/history/` while retaining
+`/history/history/`; review other artifacts in that colliding namespace before
+staging them.
+
+Configuration writers still create temporary files beside each destination.
+The generated recursive prefix rule covers these within the launch directory,
+including integration subdirectories. A collision with configured public names
+selects an underscore-extended prefix. Line breaks in path components use
+single-character wildcards confined to artifact patterns, never raw rule lines.
+A launch-directory ignore file cannot cover external `--config-dir` destinations
+or external symlink referents. Config does not add ignore files in those unrelated
+directories; manage their ignore policy separately.
 
 Existing regular-file symlinks and directory links are preserved; edits atomically
 replace a validated referent with its existing mode. Dangling/looping aliases,
@@ -311,7 +341,7 @@ with fixed local mocks and normal native consent. Existing graph-v2 canonical
 history continues ordinary reads/appends but conflicts on selected channel
 history; no automatic cursor migration or canonical rewrite is performed. The
 Linux evidence alone does not establish other platforms/builds; the
-configured macOS Intel mode has separate acceptance. Neither establishes
+current hosted macOS qualification has separate recorded scope. Neither establishes
 real-account eligibility, clear/resume re-enrollment or arbitrary native settings
 discovery. Captured original callbacks cannot acquire a replacement owner's authority;
 pre-entry SID-only replay has the ordering limitation described above.
@@ -327,7 +357,7 @@ role directory, use native explicit loading, for example
 `pi -e /absolute/project/.pi/extensions/git-harness.ts`. Core `run` supplies an
 explicit verified extension and the exact selected registration file. Native
 project trust stays manual. Symlink attachment and Windows socket integration
-remain unverified; configured macOS Intel support has separate accepted evidence.
+remain unverified; see current hosted macOS qualification in [testing](testing.md).
 
 The installed helper binds the actual Node executable, package-declared Pi entry,
 managed extension, native process and selected owner before registration. Ordinary configured
@@ -375,3 +405,9 @@ import history as an upgrade shortcut. Verify actual registration and native
 communication before declaring managed-fleet readiness. A successful config or
 portable test is not native session verification. Publication, tags, trust and starting sessions remain owner
 operations, coordinated separately from the repair's isolated tests.
+
+Pi foreground launch requires both `pi` and `node` on the launch PATH and the
+managed project extension. A missing entry/Node or missing/changed extension
+reports its setup reason. Run configuration for the intended project and check
+those executables before retrying a definite preflight refusal. A saved-origin
+conflict remains a refusal; never replace it with a new session implicitly.

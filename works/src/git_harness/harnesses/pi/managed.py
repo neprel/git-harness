@@ -245,8 +245,12 @@ class ManagedAdapter(Adapter):
 
         try:
             return plan(request)
+        except HistoryConflict as error:
+            return Unsupported(Capability.LAUNCH, str(error))
         except (OSError, ValueError, TypeError, KeyError, RuntimeError, GitHarnessError):
-            return Unsupported(Capability.LAUNCH, "Pi owned launch could not be verified")
+            return Unsupported(
+                Capability.LAUNCH, "Pi native entry or saved origin could not be verified"
+            )
 
     def configure(self, request):
         return configuration.configure(request)

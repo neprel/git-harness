@@ -197,17 +197,23 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
         "timer",
     }:
         facts["observation"]["failed_command"] = observation["failed_command"]
+    if case in {"codex", "native-mcp-tmux"}:
+        from tests.support.codex_progress import closed_retained_diagnostics
+
+        retained = closed_retained_diagnostics(
+            report.get(
+                "retained_target_diagnostics_unattributed",
+                state.get("retained_target_diagnostics_unattributed"),
+            )
+        )
+        if retained:
+            facts["retained_target_diagnostics_unattributed"] = retained
     if case == "codex":
-        from tests.support.codex_progress import closed_retained_diagnostics, controller_details
+        from tests.support.codex_progress import controller_details
 
         details = controller_details(state)
         if details:
             facts["controller_details"] = details
-        retained = closed_retained_diagnostics(
-            report.get("retained_target_diagnostics_unattributed")
-        )
-        if retained:
-            facts["retained_target_diagnostics_unattributed"] = retained
         hook_error = closed_codex_hook_error(state.get("hook_error"))
         if hook_error is not None:
             facts["hook_error"] = hook_error
@@ -216,7 +222,7 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
         )
         if hook_commands is not None:
             facts["hook_commands"] = hook_commands
-    if case in {"claude-ordinary", "claude-imported", "claude-channels"}:
+    if case in {"claude-ordinary", "claude-imported", "claude-channels", "native-mcp-tmux"}:
         with suppress(Exception):
             from tests.native.claude.failure_projection import (
                 closed_text_facts,
@@ -230,7 +236,7 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
                 with suppress(Exception):
                     projected["cli_later_snapshot"] = later_message_snapshot(state)
             facts["observation"].update(closed_text_facts(projected))
-    if case == "shared-cycle":
+    if case in {"shared-cycle", "native-mcp-tmux"}:
         with suppress(Exception):
             from tests.native.cycle_observation import closed_cycle_details
 

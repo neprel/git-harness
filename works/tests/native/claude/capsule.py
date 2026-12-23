@@ -300,7 +300,7 @@ def exercise(request, monkeypatch, output, root):
             project.joinpath("settings.json").write_text(
                 json.dumps(
                     {
-                        "disabledMcpjsonServers": ["unrelated-server"],
+                        "disabledMcpjsonServers": ["unrelated-server", "git-harness-tools"],
                         "enabledMcpjsonServers": ["git-harness"],
                         "env": {"TASK012_USER_SETTING": "preserve"},
                         "hooks": {
@@ -320,7 +320,7 @@ def exercise(request, monkeypatch, output, root):
                 )
             )
             configured = json.loads(project.joinpath("settings.json").read_text())
-            assert configured["disabledMcpjsonServers"] == ["unrelated-server"]
+            assert configured["disabledMcpjsonServers"] == ["unrelated-server", "git-harness-tools"]
             assert configured["enabledMcpjsonServers"] == ["git-harness"]
             assert "enableAllProjectMcpServers" not in configured
             assert configured["env"]["TASK012_USER_SETTING"] == "preserve"

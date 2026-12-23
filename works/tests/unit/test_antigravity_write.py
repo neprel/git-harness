@@ -522,3 +522,44 @@ def test_imported_destination_probe_refuses_another_selected_core_target(destina
         ProbeRequest(written.session, 1, registration_path=request.launch_directory / "other.json")
     )
     assert state.available is None and state.status.value == "unknown"
+
+
+@pytest.mark.parametrize("missing", ["executable", "profile"])
+def test_preflight_names_setup_without_initializing_profile(destination, monkeypatch, missing):
+    request, profile, client = destination
+    if missing == "executable":
+        client.unlink()
+        expected = "executable is unavailable"
+    else:
+        (profile / "conversation_summaries.db").unlink()
+        expected = "native profile is not initialized"
+    before = {p.relative_to(profile): p.read_bytes() for p in profile.rglob("*") if p.is_file()}
+    result = Adapter().write_history(request)
+    assert isinstance(result, Unsupported) and expected in result.reason
+    assert str(profile) not in result.reason
+    assert before == {
+        p.relative_to(profile): p.read_bytes() for p in profile.rglob("*") if p.is_file()
+    }
+
+
+def test_core_keeps_named_preflight_reason_and_aborts_import_intent(destination):
+    request, profile, client = destination
+    source = HistoryHarness("source", profile.parent / "synthetic-source")
+    source.create("original", request.events)
+    target = runtime.selected(request.launch_directory, request.environment)
+    target.path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_json(
+        target.path,
+        {"agent_id": "fixture-source", "harness": "source", "source": {"session_id": "original"}},
+    )
+    client.unlink()
+    store = HistoryStore(target)
+    with pytest.raises(GitHarnessError, match="Antigravity executable is unavailable") as caught:
+        synchronize(
+            store,
+            {"source": source, "antigravity": Adapter()},
+            request.environment,
+            SyncRequest(2, harness="antigravity"),
+        )
+    assert caught.value.code == "unsupported" and caught.value.exit_code == 4
+    assert store._pending() is None

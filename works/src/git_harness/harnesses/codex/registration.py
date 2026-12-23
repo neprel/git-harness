@@ -165,7 +165,16 @@ def _mode(arguments, sid, source):
 def _snapshot(parent):
     environment = parent.environ()
     # Retain only routing values, never native auth/config or the full environment.
-    keys = ("HOME", "CODEX_HOME", "PATH", REGISTRATION, "GIT_HARNESS_DIR", "GIT_HARNESS_FILE")
+    keys = (
+        "HOME",
+        "CODEX_HOME",
+        "PATH",
+        REGISTRATION,
+        "GIT_HARNESS_DIR",
+        "GIT_HARNESS_FILE",
+        "TMUX",
+        "TMUX_PANE",
+    )
     return (
         ProcessIdentity(parent.pid, parent.create_time()),
         parent.uids().real,
@@ -261,6 +270,16 @@ def _discover(request):
         history_path=path,
         owner=RuntimeOwner("", identity, "codex:" + sid),
     )
+    if not shared:
+        from ...tmux import TmuxTransport
+
+        native = replace(
+            native,
+            endpoints={
+                **native.endpoints,
+                **TmuxTransport().discover_current(native, environment, duration(DEFAULTS.timeout)),
+            },
+        )
     return DiscoverResult(
         replace(native, history_context=read_context.encode(native, home, meta.get("cli_version"))),
         ("verified native hook parent", "native rollout root", "fixed process/SID owner"),

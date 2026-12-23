@@ -31,11 +31,16 @@ SUMMARY = "TASK026_CURRENT_IMPORTED_SUMMARY"
 RECEIVE = "TASK026_CURRENT_RECEIVING_NEW_TURN"
 RECEIVE_REPLY = "TASK026_CURRENT_RECEIVING_REPLY"
 SELECTOR = "gemini-3.1-pro-low"
+MODEL_LABEL = "Gemini 3.1 Pro (Low)"
 MODEL = "gemini-3.1-pro-preview"
 KEY = "task026-local-dummy"
 PREFIX = "/v1beta/models/" + MODEL
 AUX = "/v1beta/models/gemini-3.1-flash-lite-preview:streamGenerateContent"
-AUX_SHA = "410ed28cd2579c45e888c43fd9def54c96ea7e28bb48ce3ececd6b219a826417"
+# Exact fixed title-request bodies observed through the owned mock provider.
+AUX_SHA256_BY_LENGTH = {
+    847: "410ed28cd2579c45e888c43fd9def54c96ea7e28bb48ce3ececd6b219a826417",
+    2468: "b174163a21237c7da179f411939b8537e6a46a4d3c264cf7bdf2f7796a41b35b",
+}
 
 
 def auxiliary_route(path):
@@ -202,7 +207,9 @@ class Handler(BaseHTTPRequestHandler):
             "allowed": self.server.allowed,
             "limit": self.server.main_limit,
             "aux_length_match": (
-                self.request_bytes == 847 if route == 2 and hasattr(self, "request_bytes") else None
+                self.request_bytes in AUX_SHA256_BY_LENGTH
+                if route == 2 and hasattr(self, "request_bytes")
+                else None
             ),
             "aux_hash_match": getattr(self, "aux_hash_match", None) if route == 2 else None,
         }
@@ -252,10 +259,10 @@ class Handler(BaseHTTPRequestHandler):
             if len(raw) != length:
                 raise ValueError
             sha = hashlib.sha256(raw).hexdigest()
-            self.aux_hash_match = sha == AUX_SHA
+            self.aux_hash_match = sha == AUX_SHA256_BY_LENGTH.get(length)
             if auxiliary_route(self.path):
                 self.refusal_guard = 2  # Existing auxiliary shape/hash/budget check.
-                if length != 847 or sha != AUX_SHA or self.server.aux >= 2:
+                if not self.aux_hash_match or self.server.aux >= 2:
                     raise ValueError
                 self.server.aux += 1
                 reply = candidate("TASK026 local title")

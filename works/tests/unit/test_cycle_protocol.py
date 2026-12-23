@@ -379,28 +379,40 @@ def test_claude_cycle_unknown_title_or_schema_refuses_without_consuming_quota(ch
     assert not state.main[1] and not state.aux[1]
 
 
-@pytest.mark.parametrize("change", [None, "hash", "length", "query", "primary", "auth"])
-def test_cycle_aux_model_route_retains_phase_digest_body_query_and_quota(monkeypatch, change):
+@pytest.mark.parametrize(
+    "change", [None, "hash", "length", "pair", "phase", "query", "primary", "auth"]
+)
+@pytest.mark.parametrize("length", [847, 2468])
+def test_cycle_aux_model_route_retains_phase_digest_body_query_and_quota(
+    monkeypatch, change, length
+):
     import hashlib
 
     from tests.native.antigravity import protocol as gemini
     from tests.native.cycle_provider import provider
 
-    # Controlled unit recipe: actual Native original digest stays unchanged.
-    raw = b'{"unit":"' + b"x" * 836 + b'"}'
-    assert len(raw) == 847
-    monkeypatch.setattr(gemini, "AUX_SHA", hashlib.sha256(raw).hexdigest())
+    # Controlled bodies; actual Native uses only the two captured exact body pairs.
+    raw = b'{"unit":"' + b"x" * (length - 11) + b'"}'
+    assert len(raw) == length
+    digest = hashlib.sha256(raw).hexdigest()
+    monkeypatch.setattr(gemini, "AUX_SHA256_BY_LENGTH", {length: digest})
     path = "/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent?alt=sse"
     if change == "hash":
         raw = raw.replace(b"x", b"y")
     elif change == "length":
         raw += b" "
+    elif change == "pair":
+        monkeypatch.setattr(
+            gemini, "AUX_SHA256_BY_LENGTH", {2468 if length == 847 else 847: digest}
+        )
     elif change == "query":
         path += "&unknown=true"
     elif change == "primary":
         path = gemini.PREFIX + ":streamGenerateContent?alt=sse"
     with provider() as server:
         server.state = state_for(4)
+        if change == "phase":
+            server.state.phase = 3
         request = urllib.request.Request(
             server.url + path,
             data=raw,

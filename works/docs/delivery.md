@@ -71,8 +71,8 @@ Success reports target, transport and admission result without printing message
 content. Failures report a short status/reason on stderr. Exit codes are 0
 accepted, 3 unavailable/deferred, 4 unsupported, and 5 uncertain. Admission is
 not proof of wake, processing, or task completion. Configured native support is
-verified for the [listed versions and modes](../README.md#five-harnesses-explicit-boundaries)
-on Linux ARM64 and macOS Intel; synthetic common-transport tests alone do not
+verified for the [configured modes](../README.md#five-harnesses-explicit-boundaries)
+on Linux ARM64 and hosted macOS ARM64; synthetic common-transport tests alone do not
 establish it. See the [CLI reference](cli.md#message) for syntax and next actions.
 
 
@@ -87,3 +87,17 @@ even when a reply later appears. Do not retry or use tmux after this possible
 submission. This is not a positive admission acknowledgement. No safe-terminal
 attestation is provided, and other platforms or unverified native views fail
 closed. `check` observes the current native identity/activity without inference.
+
+Deferred output includes the observed activity and probe limitation. For example,
+`unknown` input means the current prompt could not be verified; it is not proof
+of a busy turn or failed MCP consent. No message is typed in that state. Claude
+busy delivery needs its explicitly enabled native Channels mode; ordinary MCP
+configuration does not enable Channels.
+
+Registration rediscovers a tmux pane for a verified visible native TUI instead
+of carrying the previous runtime's pane through a switch. Codex managed run
+checks its remote TUI separately from the headless backend. Native-only operation
+remains valid when no pane can be verified. Pane metadata alone does not enable
+terminal submission: the original owner, current input and safe-terminal checks
+still govern fallback. Codex/OpenCode native delivery does not acquire a terminal
+submission capability merely by recording a pane.

@@ -7,7 +7,7 @@ from pathlib import Path
 from ..defaults import DEFAULTS
 from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES
-from ..options import add_worker_options
+from ..options import add_worker_options, saved_start, trigger_definition, validate_remove_options
 from ..processes import (
     WorkerSession,
     WorkerSpec,
@@ -16,7 +16,7 @@ from ..processes import (
     run_foreground,
     start_background,
 )
-from ..session import invalid, read_registration, registered_owner, resolve_target
+from ..session import invalid, native_session, read_registration, registered_owner, resolve_target
 from ..timers import TimerRuntime, settings_from_args
 from ..validation import cron_expression, duration, timezone
 
@@ -26,7 +26,7 @@ class TimerCommand:
     description = "Send scheduled notifications to a target."
 
     def configure(self, parser: ArgumentParser) -> None:
-        schedule = parser.add_mutually_exclusive_group(required=True)
+        schedule = parser.add_mutually_exclusive_group()
         schedule.add_argument(
             "--cron",
             type=cron_expression,
@@ -50,15 +50,49 @@ class TimerCommand:
     def execute(self, args: Namespace) -> int:
         if args.worker_bootstrap is not None and args.background:
             raise invalid("a worker bootstrap cannot start another background worker")
+        target = resolve_target(args.target, args.launch_directory, args.environment)
+        if args.remove is not None:
+            from ..triggers import remove
+
+            try:
+                validate_remove_options(args)
+            except ValueError as error:
+                raise invalid(str(error)) from error
+            changed = remove(target, "timers", args.remove, args.timeout)
+            if not args.quiet:
+                print(f"timers: {args.remove} {'removed' if changed else 'not saved'}")
+            return ExitCode.SUCCESS
+        if args.cron is None and args.every is None:
+            raise invalid("exactly one of --cron and --every is required")
+        if args.save and args.name is None:
+            raise invalid("--save requires --name")
         settings = settings_from_args(args)
         log_file = (args.launch_directory / args.log_file).absolute() if args.log_file else None
-        target = resolve_target(args.target, args.launch_directory, args.environment)
         data = read_registration(target)
         owner, alive = registered_owner(target, data)
         if owner is None or alive is not True:
             raise GitHarnessError(
                 "owner_changed", "timer runtime ownership is unverified", ExitCode.CONFLICT
             )
+        definition = None
+        existing = None
+        if args.save:
+            from ..triggers import require_definition, save
+
+            recipient = native_session(target, data, owner).launch_directory
+            configuration = trigger_definition(args, "timers", recipient)
+            definition = {"name": args.name, "configuration": configuration}
+            if args.worker_bootstrap is None:
+                existing = save(target, "timers", args.name, configuration, owner, args.timeout)
+            else:
+                require_definition(target, "timers", definition)
+        if existing is not None:
+            if not args.quiet:
+                print(
+                    f"timers: {existing['id']} {args.name} "
+                    f"PID {existing['record']['pid']} already running"
+                )
+            return ExitCode.SUCCESS
         invocation = tuple(sys.orig_argv)
         spec = WorkerSpec(
             target,
@@ -67,12 +101,14 @@ class TimerCommand:
             settings.configuration(),
             public_invocation(invocation),
             args.name,
+            definition,
         )
         if args.background:
             child = foreground_arguments(invocation, args.application_arguments)
-            report = start_background(
-                spec, child, args.timeout, log_file=log_file, cwd=args.launch_directory
-            )
+            with saved_start(definition):
+                report = start_background(
+                    spec, child, args.timeout, log_file=log_file, cwd=args.launch_directory
+                )
             if not args.quiet:
                 print(
                     f"timers: {report['id']} {report['record'].get('name', '')} "
@@ -82,16 +118,22 @@ class TimerCommand:
         session = WorkerSession(spec, HARNESSES, args.timeout, args.unavailable_timeout)
         runtime = TimerRuntime(settings, session, verbose=args.verbose, quiet=args.quiet)
         try:
-            run_foreground(
-                spec,
-                runtime.initialize,
-                runtime.run,
-                timeout=args.timeout,
-                bootstrap=Path(args.worker_bootstrap) if args.worker_bootstrap else None,
-                quiet=args.quiet,
-                adapters=HARNESSES,
-                log_file=log_file if args.worker_bootstrap is None else None,
-            )
+            with saved_start(definition) as mark_started:
+
+                def run(record):
+                    mark_started()
+                    runtime.run(record)
+
+                run_foreground(
+                    spec,
+                    runtime.initialize,
+                    runtime.run if definition is None else run,
+                    timeout=args.timeout,
+                    bootstrap=Path(args.worker_bootstrap) if args.worker_bootstrap else None,
+                    quiet=args.quiet,
+                    adapters=HARNESSES,
+                    log_file=log_file if args.worker_bootstrap is None else None,
+                )
         finally:
             session.finish()
         return ExitCode.SUCCESS
