@@ -289,6 +289,7 @@ def background_parent(worker_spec, fake_clock, monkeypatch):
         polls=0,
         sleeps=[],
         waits=[],
+        reapers=[],
         reads=[],
         path=None,
     )
@@ -360,11 +361,28 @@ def background_parent(worker_spec, fake_clock, monkeypatch):
         state["path"] = Path(arguments[-1])
         return Child()
 
+    class Reaper:
+        def __init__(self, *, target, daemon):
+            assert target.__self__.pid == 42
+            self.daemon = daemon
+
+        def start(self):
+            state["reapers"].append(self.daemon)
+
     current = service.worker_is_current
     monkeypatch.setattr(
         service, "time", SimpleNamespace(monotonic=fake_clock.monotonic, sleep=sleep)
     )
     monkeypatch.setattr(service.subprocess, "Popen", popen)
+    monkeypatch.setattr(
+        service,
+        "threading",
+        SimpleNamespace(
+            Thread=Reaper,
+            current_thread=service.threading.current_thread,
+            main_thread=service.threading.main_thread,
+        ),
+    )
     monkeypatch.setattr(service, "_load", load)
     monkeypatch.setattr(service, "read_workers", rows)
     monkeypatch.setattr(
@@ -385,6 +403,7 @@ def test_final_read_accepts_valid_ready_without_another_wait(
     assert state["reads"][1][1] == "ready" and state["woke_at"] >= 15
     assert (state["published_at"] < 15) is (publication == "timely")
     assert len(state["sleeps"]) == state["polls"] == 1 and state["waits"] == []
+    assert state["reapers"] == [True]  # An owned daemon waits; the parent does not.
     assert not state["path"].parent.exists()
 
 

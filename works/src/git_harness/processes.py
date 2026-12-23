@@ -993,6 +993,10 @@ def start_background(
                             )
                         if report.get("duplicate"):
                             process.wait(timeout=1)
+                        else:
+                            # A managed parent can outlive its worker while a
+                            # separate helper waits for that worker to disappear.
+                            threading.Thread(target=process.wait, daemon=True).start()
                         return report
                     if time.monotonic() >= deadline:
                         break
