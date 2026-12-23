@@ -17,12 +17,14 @@ Reduce required CI from9 to7jobs andMacrunnerallocations from4 to2 while preserv
 Use approved020 only after its verification/approval. PortableLinux3.11/3.12/3.13 +portableMacARM3.12, lintonce, existingLinuxnative andMacnative separatelyon3.12. Update exact releaseCI requirednames andowningvalidation tests; keep platform/package/coverage/native/oracle/isolation/watchdog behavior unchanged. No paid/selfhostedfallback/runtimeversionban/newprovisioner/retryframework.083owns userdocs; managerowns external same-sourcequalification and exact7-name protectionmigration beforefinalpublication.
 
 ## Acceptance criteria
-- [ ] Workflow collects exactly4portablecells and7requiredjobs; noMac3.11/3.13 allocations, all3Linuxversions remain. Existing85%branchgate andDarwin-only tests remain inMac3.12; packagechecks eachOS3.12/offlinecache preserved.
-- [ ] verify_release REQUIRED_CI_JOBS matches exact7 workflow names; missing/failed/cancelled/skipped/wrongSHA/wrongworkflow/latestfailedrun remain rejected. No oldgreen fallback ortemporary protectiondisable.
-- [ ] Both nativejobs/allfiveMCP/historycycle, actions/versions/watchdogs/isolation/cleanup remain; no productruntime ordependency change. Affected CI/release/matrix/negativechecks andworkflowlint/requirements pass, independentreview accepts exactsource.
+- [x] Workflow collects exactly4portablecells and7requiredjobs; noMac3.11/3.13 allocations, all3Linuxversions remain. Existing85%branchgate andDarwin-only tests remain inMac3.12; packagechecks eachOS3.12/offlinecache preserved.
+- [x] verify_release REQUIRED_CI_JOBS matches exact7 workflow names; missing/failed/cancelled/skipped/wrongSHA/wrongworkflow/latestfailedrun remain rejected. No oldgreen fallback ortemporary protectiondisable.
+- [x] Both nativejobs/allfiveMCP/historycycle, actions/versions/watchdogs/isolation/cleanup remain; no productruntime ordependency change. Affected CI/release/matrix/negativechecks andworkflowlint/requirements pass, independentreview accepts exactsource.
 - [ ] Coherent seven-job qualification and exact7-check branchprotection migration are completed bymanager beforefinalrelease; actualENV failures remain explicit, no waivedretainedjob.081consumes this result andfinaldocs-inclusive gates remain.
 
 ## Progress
+Reviewer/1 source-readiness PASS at exactcda59559:AC1–3 verified; AC4 external coherent7-jobqualification/exactprotectionmigration remains pending. Task stays in assigned review, no final ACCEPT/move or gatewaiver.
+
 Ready for initial independent review on exact `cda59559d44ad24dd019d16727a35c775e65082f`, four task-owned paths atop accepted080 `2a770f2e`: portable matrix, exact release required-name set, and two owning test modules. Four explicit portable cells are Linux3.11/3.12/3.13 and macOS ARM3.12; the three existing lint/Native names yield seven retained jobs. No source branch, PR, push, protection mutation or Native execution was created.
 
 Checks PASS: full unmodified `test_ci_release.py` + `test_release_ci_result.py`, **198 passed in7.23s** (`--no-cov`); Ruff lint/format on three Python paths; checksum-pinned actionlint via `scripts/lint_workflows.py`; `report_ci.py --requirements`; isolated-index diff check. Two updated matrix tests first failed against the original six-cell matrix, then passed. Negative controls include missing, duplicate, failed, skipped, cancelled, pending, wrong SHA/run/workflow/latest-failed and retired Mac3.11 job substitution; carried successful attempts remain usable only under existing latest-result rules.
@@ -37,7 +39,14 @@ Mind(developer): reused NORM001, approved020 and existing latest-CI/retention bo
 Initial submission to review/.unassigned, intended reviewer/1. Review exact `cda59559` and four changed paths with the affected controls above; return concrete corrections directly. Manager qualification/protection results remain pending and explicit, not worker-claimed acceptance. No repeated Native matrix, package rebuild or proof artifact is needed for unchanged runtime/build logic; final081 owns the integrated release gates.
 
 ## Review
-Pending.
+SOURCE REVIEW PASS, reviewer/1, exact cda59559d44ad24dd019d16727a35c775e65082f; final task verdict pending AC4. All four task-owned paths inspected against accepted0802a770f2e and approved020. Workflow uses only four explicit include cells (Linux3.11/3.12/3.13,MacARM3.12); direct independent parsed comparison confirms every other workflow field unchanged. Seven generated job names exactly equal REQUIRED_CI_JOBS. Both native3.12 jobs, allfive MCP/history selection, actions/uv/platform/isolation/cleanup/watchdogs, per-cell85% coverage/Darwin tests and eachOS3.12 offline wheel/sdist steps remain. All four live files match submitted source; no runtime/dependency or release workflow delta.
+
+The release validator changes only its required-name set; existing exact workflow/SHA/latest-run/attempt/completeness/duplicate/non-success rejection logic remains. The two owning modules preserve prior failure controls and add explicit cancelled and retiredMacname substitution refusal; matrix collection tests now assert exactly four cells/seven names. Adequate submitted198P/Ruff/actionlint/requirements evidence reused in scope; independent static Python check of full parsed workflow/name set/live parity PASS. No new Native, full suite/package replay or proof artifact justified.
+
+AC1–3 pass. AC4 is a real pending manager-owned obligation: qualify this coherent seven-job candidate and then migrate protection by removing only obsolete Mac3.11/3.13 required names, preserving remaining names/app15368/enforcement and strictfalse. Current nine-name protection is manager-reported existing state, not claimed as migrated. Final acceptance will inspect actual original CI/protection results; unit/static checks do not establish it. Final docs-inclusive sameSHA3x7greens/build-only/privacy/independent readiness/tag obligations remain in081. No source/protection edits or new approval gate introduced by reviewer.
+
+Mind: reused NORM001, QUALITY, approved020 static review and existing latest-CI/availability/retention lessons; no new reusable finding or duplicate capture. Continue only the assigned pending evidence assessment when available; no watcher or Native launch from this source review.
+
 
 ## Estimation
 Agreed **3 points**, initial manager3 preserved; affected081 agreed5 settled in179ccbfa. The proposal and reviewer rationale remain below; no estimate reopening.
