@@ -20,7 +20,8 @@ final source before publication (no ignored failure or unchanged blind retry). M
 a PyPI publisher or `pypi` environment setup. PRs use CI; Release has only manual
 and version-tag triggers. Before building it verifies the latest trusted default-branch
 CI run (push or manual) for the exact release commit, including its current attempt
-and all thirteen required successful jobs. Missing, pending, failed or skipped gates
+and successful results for every required job in the
+[CI policy](docs/testing.md#hosted-execution-selection). Missing, pending, failed or skipped gates
 block the release; an older green run cannot bypass a newer failure. Release records
 the CI run identity and does not run those test jobs again. Manual dispatch stays
 build-only for every version. Its exact tested wheel and sdist
@@ -70,8 +71,8 @@ the protected default branch. Existing PyPI versions are refused, never replaced
 or silently skipped. Inspect partial-upload failures before choosing a new version;
 do not automatically overwrite/delete distributions or enable skip-existing.
 
-The two workflows are `ci.yml` (portable Linux/macOS Python3.11/3.12/3.13,
-workflow lint, latest resolved native versions and both-OS functional gates) and
+The two workflows are `ci.yml` (the portable and native gates in the
+[CI policy](docs/testing.md#hosted-execution-selection)) and
 `release.yml` (completed exact-commit CI result verification, identity, build and guarded publish).
 The portable Linux/macOS jobs, latest-client native foundation,
 actual adapter acceptance and shared integration gates remain required for the
