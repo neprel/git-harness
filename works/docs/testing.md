@@ -464,7 +464,9 @@ pairs, prefix/provenance and original Native/worker cleanup. It does not replace
 these checks with a full pre-exit read or a synthetic native checkpoint.
 Named tool approvals and trust for only the exact disposable project are explicit
 fixture prerequisites; consent-menu UI coverage is false. The older five-client
-ring uses short fresh text and disables unused Claude Channels MCP. These cases
+ring uses short fresh text and disables both Claude MCP servers, `git-harness`
+(Channels) and `git-harness-tools` (general tools), in its source and receiver
+profiles. The separate composition above checks default general MCP. These cases
 complement the twenty synthetic codec routes; they do not certify all client
 pairs, long-lived owner profiles or arbitrary attachment modes.
 
