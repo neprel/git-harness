@@ -18,11 +18,69 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.mark.native
+def test_owned_attached_client_preserves_pane_foreground_and_logical_input(workspace):
+    from types import SimpleNamespace
+
+    import psutil
+
+    executable = shutil.which("tmux", path="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
+    assert executable
+    environment = dict(
+        workspace.environment,
+        PATH=str(Path(executable).parent) + os.pathsep + os.defpath,
+        TERM="xterm-256color",
+    )
+    program = (
+        "import os,tty;tty.setraw(0);os.write(1,b'\\x1b[?1hREADY');"
+        "value=b''\nwhile len(value)<3:value+=os.read(0,3-len(value))\n"
+        "os.write(1,b'\\r\\nGOT:'+value.hex().encode()+b'\\r\\n')"
+    )
+    pane = Pane(environment)
+
+    async def wait(predicate):
+        async with asyncio.timeout(10):
+            while True:
+                pane.pump()
+                if predicate():
+                    return
+                await asyncio.sleep(0.01)
+
+    try:
+        pane.start([sys.executable, "-I", "-c", program], workspace.work)
+        asyncio.run(wait(lambda: "READY" in pane.capture()))
+        clients = pane.tmux("list-clients", "-F", "#{client_pid}").splitlines()
+        assert len(clients) == 1
+        assert int(clients[0]) == pane.client.pid
+        assert process_alive(ProcessIdentity(pane.client.pid, pane.client.birth)) is True
+        client_tty = pane.tmux("list-clients", "-F", "#{client_tty}").strip()
+        assert client_tty == psutil.Process(pane.client.pid).terminal()
+        tty = pane.tmux("display-message", "-p", "-t", pane.pane, "#{pane_tty}").strip()
+        assert psutil.Process(pane.pid).terminal() == tty
+        owner = SimpleNamespace(process=ProcessIdentity(pane.pid, pane.birth))
+        assert TmuxTransport()._foreground(SimpleNamespace(owner=owner), pane.pid, tty)
+        modes = pane.tmux(
+            "display-message",
+            "-p",
+            "-t",
+            pane.pane,
+            "#{session_attached}:#{pane_input_off}:#{pane_in_mode}:#{keypad_cursor_flag}",
+        ).strip()
+        assert modes == "1:0:0:1"
+        pane.write(b"\x1b[B")
+        asyncio.run(wait(lambda: pane.status is not None))
+        assert pane.status == 0 and "GOT:1b4f42" in pane.capture()
+    finally:
+        pane.dispose()
+
+
+@pytest.mark.native
 def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, monkeypatch):
     executable = shutil.which("tmux", path="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
     assert executable, "real tmux prerequisite is required"
     environment = dict(
-        workspace.environment, PATH=str(Path(executable).parent) + os.pathsep + os.defpath
+        workspace.environment,
+        PATH=str(Path(executable).parent) + os.pathsep + os.defpath,
+        TERM="xterm-256color",
     )
     monkeypatch.setenv("PATH", environment["PATH"])
     monkeypatch.setenv("LC_ALL", "C")
@@ -309,7 +367,9 @@ def test_real_pane_sends_logical_arrow_in_current_terminal_mode(
     executable = shutil.which("tmux", path="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
     assert executable
     environment = dict(
-        workspace.environment, PATH=str(Path(executable).parent) + os.pathsep + os.defpath
+        workspace.environment,
+        PATH=str(Path(executable).parent) + os.pathsep + os.defpath,
+        TERM="xterm-256color",
     )
     mode = "h" if application_cursor else "l"
     program = (

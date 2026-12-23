@@ -2,6 +2,7 @@
 
 import os
 import shlex
+import shutil
 import signal
 import tempfile
 import time
@@ -14,7 +15,7 @@ import psutil
 from git_harness.processes import ProcessIdentity
 from git_harness.session import process_alive
 from git_harness.tmux import TmuxTransport
-from tests.native.claude.channel_controller import Renderer
+from tests.native.claude.channel_controller import Renderer, View
 from tests.native.cycle_protocol import USERS
 
 
@@ -29,6 +30,7 @@ class Pane(Renderer):
         self.config = directory / "tmux.conf"
         self.config.write_text("set-option -g status off\nset-window-option -g remain-on-exit on\n")
         self.started = False
+        self.client = None
         self.status = None
         self.output = bytearray()
         self.renderer = self
@@ -58,11 +60,32 @@ class Pane(Renderer):
             )
             self.started = True
             self.pane = self.tmux("display-message", "-p", "-t", "render", "#{pane_id}").strip()
+            self.pid = int(self.tmux("display-message", "-p", "-t", self.pane, "#{pane_pid}"))
+            self.birth = psutil.Process(self.pid).create_time()
+            # A user-like terminal owns the attached client, separate from the
+            # actual Native pane. Reuse the qualified owned-PTY lifecycle.
+            executable = shutil.which("tmux", path=self.environment["PATH"])
+            assert executable
+            self.client = View(
+                [executable, "-u", "-N", "-S", str(self.socket), "attach-session", "-t", "render"],
+                self.environment,
+                cwd,
+            )
+            while True:
+                self.client.pump()
+                assert self.client.status is None, "owned tmux client exited during attachment"
+                clients = self.tmux("list-clients", "-F", "#{client_pid}").splitlines()
+                if clients == [str(self.client.pid)]:
+                    break
+                time.sleep(0.01)
         self.status, self.output = None, bytearray()
         self.pid = int(self.tmux("display-message", "-p", "-t", self.pane, "#{pane_pid}"))
         self.birth = psutil.Process(self.pid).create_time()
 
     def pump(self):
+        if self.client is not None:
+            self.client.pump()
+            assert self.client.status is None, "owned tmux client exited before pane cleanup"
         dead, code = (
             self.tmux("display-message", "-p", "-t", self.pane, "#{pane_dead}:#{pane_dead_status}")
             .strip()
@@ -129,7 +152,12 @@ class Pane(Renderer):
                         with suppress(ProcessLookupError):
                             os.kill(child.pid, signal.SIGKILL)
         finally:
-            self.temporary.cleanup()
+            try:
+                if self.client is not None:
+                    self.client.pump()
+                    self.client.close()
+            finally:
+                self.temporary.cleanup()
 
 
 def visible_owner(native, pane, binary):
