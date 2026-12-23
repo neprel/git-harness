@@ -941,7 +941,11 @@ def main(argv=None):
                     }
                     args.report.parent.mkdir(parents=True, exist_ok=True)
                     args.report.write_text(json.dumps(report, indent=2) + "\n")
-                    if result != 0 and args.client in CLIENTS and args.suite == "acceptance":
+                    if (
+                        result != 0
+                        and args.client in CLIENTS
+                        and args.suite in {"acceptance", "cycle"}
+                    ):
                         # Retain existing private controller/PTY/provider evidence
                         # before TemporaryDirectory removes the original cases.
                         # CI uploads only top-level JSON, not this private tree.

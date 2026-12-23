@@ -896,8 +896,9 @@ def test_report_cli_enforces_actual_branch_floor_at_boundary(
 
 @pytest.mark.parametrize("exit_code", [0, 1])
 @pytest.mark.parametrize("log_kind", ["text", "empty", "missing", "unavailable", "overbound"])
+@pytest.mark.parametrize("retention_error", [False, True])
 def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
-    monkeypatch, tmp_path, exit_code, log_kind
+    monkeypatch, tmp_path, capsys, exit_code, log_kind, retention_error
 ):
     import shutil
     from types import SimpleNamespace
@@ -911,6 +912,17 @@ def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
     monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
     monkeypatch.setattr(run_native.sys, "platform", "linux")
     roots = []
+    copies = []
+    copytree = shutil.copytree
+
+    def retain_copy(source, destination, *args, **kwargs):
+        if roots and Path(source) == roots[0]:
+            copies.append(Path(destination))
+            if retention_error:
+                raise PermissionError("controlled retention failure")
+        return copytree(source, destination, *args, **kwargs)
+
+    monkeypatch.setattr(shutil, "copytree", retain_copy)
 
     def pytest_main(arguments):
         root = Path(arguments[arguments.index("--basetemp") + 1])
@@ -985,6 +997,15 @@ def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
         assert diagnostic == {"status": log_kind}
     assert "PRIVATE" not in output.read_text()
     assert not roots[0].exists()
+    private = output.with_suffix(".private")
+    assert copies == ([private] if exit_code else [])
+    assert private.exists() is bool(exit_code and not retention_error)
+    if private.exists():
+        controller = private / "case/cycle-evidence/observations/private-controller.json"
+        assert controller.read_text() == '{"secret":"PRIVATE_BODY"}'
+    assert ("native evidence retention incomplete: PermissionError" in capsys.readouterr().err) is (
+        bool(exit_code and retention_error)
+    )
 
 
 @pytest.mark.parametrize("kind", ["missing", "duplicate", "malformed", "extra", "hash", "oversize"])
