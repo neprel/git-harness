@@ -43,13 +43,13 @@ Mind: recalled NORM-001/native binding and result-retention lessons; causal know
 ## Estimation
 Initial/current manager5 resolved for bounded read-only discovery/planning, comparable TASK074(5,multiple manual issues/contracts/research). No release implementation estimation is inferred; future implementation tasks remain subject to one scoped developer/reviewer task-estimate batch and owner-approved changed intent. No point/hour conversion or retrospective estimate.
 
-Draft [CHANGE-021](../../../../specs/changes/CHANGE-021-stable-agent-lifecycle-and-local-configuration/CHANGE.md) now contains complete proposed contract replacements, six scenarios and a bounded five-task implementation proposal (initial 26 points, not agreed). Independent static review is next. Owner cancellation is explicitly SID-wide pending work; generation proof does not establish invocation-only isolation. Activity restart/unknown around export prevents successful finalization. No product changes or implementation authority.
+Draft [CHANGE-021](../../../specs/changes/CHANGE-021-stable-agent-lifecycle-and-local-configuration/CHANGE.md) now contains complete proposed contract replacements, six scenarios and a bounded five-task implementation proposal (initial 26 points, not agreed). Independent static review is next. Owner cancellation is explicitly SID-wide pending work; generation proof does not establish invocation-only isolation. Activity restart/unknown around export prevents successful finalization. No product changes or implementation authority.
 
 ## Review request
 Static independent review of manager-produced requirements/plan, supported causal controls and privacy/authority boundaries. No implementation approval, duplicated Native replay or extra questionnaire/gate.
 
 ## Review
-Pending discovery completion.
+Independent CHANGE-021 static PASS recorded at 6fe1f785; owner approval recorded at d5a4fd43. Await normal TASK-090 discovery acceptance; no implementation verdict implied.
 
 ## Decisions
 Owner explicitly requested investigation/planning of four runtime/identity problems, then added simplifiedignore and MCP-based removal of generatedAGENTSguidance. Preserve all six now-intents; do not replace the primary investigation with the Antigravity explanatory follow-up. Existing manual fixes were user-executed; agent only read metadata/code/API and did not stop processes/change live state.
