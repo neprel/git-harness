@@ -3,7 +3,7 @@ id: TASK-092
 title: Support managed Pi launch and valid no-content context edits
 priority: 1
 points: 5
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-021
@@ -30,7 +30,9 @@ Mind: recalled NORM-001, native binding/result retention lessons and TASK-090 ca
 ## Estimation
 Developer/1 proposes **5 points**, initial manager **5** preserved. Two reproduced Pi compatibility predicates have a narrow approved mapping: exact managed-wrapper dispatch preserving actual Node/profile/environment, and null context edits of empty error content preserving tree/cursor/provenance. Uncertainty is bounded recipe drift and prefix/branch validation; arbitrary shell resolution and semantic content edits remain excluded. Verify with synthetic launcher/codec positives and refusal controls, with changed real Native properties integrated in TASK-095. Comparables: completed TASK-075 (5, native startup/preflight and verified process association) and TASK-078 (5, captured-origin lifecycle ordering). This reuses existing adapter/codec mechanisms rather than introducing general history editing.
 
-One TASK-091–095 batch; named reviewer/1. This is a proposed estimate, not reviewer agreement, product acceptance or implementation activation. Mind: reused NORM-001, approved packet/research and completed comparison outcomes; capture none, planning application only.
+Original developer proposal belongs to one TASK-091–095 batch; reviewer agreement is recorded below. This is not product acceptance or implementation activation. Mind: reused NORM-001, approved packet/research and completed comparison outcomes; capture none, planning application only.
+
+Reviewer/1 agrees, 2026-12-23: **5 points**. 5 matches two bounded adapter compatibility predicates with established source causes and owning branch/cursor/launcher controls, comparable to075/078; arbitrary shell interpretation and semantic edits remain excluded. Proposal4b81a4e2 and approved021 scope reviewed in one response; initial manager points retained. No counter, added obligation or implementation approval. Manager verifies the full committed batch before continuation.
 
 ## Review request
 Normal initial submission to review/.unassigned after applicable component checks; corrections return directly to reviewer/1. TASK-095 holds integrated/final release gates; component acceptance must state any explicitly integrated verification limits.

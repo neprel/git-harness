@@ -3,7 +3,7 @@ id: TASK-091
 title: Preserve logical agent identity across runtime transitions
 priority: 1
 points: 8
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-021
@@ -30,7 +30,9 @@ Mind: recalled NORM-001, native binding/result retention lessons and TASK-090 ca
 ## Estimation
 Developer/1 proposes **8 points**, initial manager **8** preserved. Approved CHANGE-021 requires one private generation through Core publication/recovery, native receipts, worker fingerprints/cleanup and legacy admission while public identity stays stable. Main uncertainty is same-process A–B–A and byte-identical descriptor commit/recovery, not generating an ID. Owning crash/concurrency/legacy controls span these existing boundaries without adding a registry; TASK-095 owns integrated qualification. Comparables: completed TASK-077 (8, identity-safe persistent definitions/worker association) and TASK-087 (8, coupled native owner/history/tmux boundaries). Both are broader compositions than a single adapter patch; this is similarly coupled but bounded by the approved mechanism.
 
-One TASK-091–095 batch; named reviewer/1. This is a proposed estimate, not reviewer agreement, product acceptance or implementation activation. Mind: reused NORM-001, approved packet/research and completed comparison outcomes; capture none, planning application only.
+Original developer proposal belongs to one TASK-091–095 batch; reviewer agreement is recorded below. This is not product acceptance or implementation activation. Mind: reused NORM-001, approved packet/research and completed comparison outcomes; capture none, planning application only.
+
+Reviewer/1 agrees, 2026-12-23: **8 points**. 8 matches the coupled generation/publication/receipt/worker migration and ABA/crash uncertainty, comparable to077/087; no registry or extra verification scope is assumed. Proposal4b81a4e2 and approved021 scope reviewed in one response; initial manager points retained. No counter, added obligation or implementation approval. Manager verifies the full committed batch before continuation.
 
 ## Review request
 Normal initial submission to review/.unassigned after applicable component checks; corrections return directly to reviewer/1. TASK-095 holds integrated/final release gates; component acceptance must state any explicitly integrated verification limits.
