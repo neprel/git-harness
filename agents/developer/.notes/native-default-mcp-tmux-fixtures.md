@@ -4,7 +4,7 @@ title: Verify default MCP and real tmux at actual lifecycle boundaries
 description: Real native switching fixtures must separate discovery, visible ownership and post-exit durability without replacing native defaults.
 generated:
   by: developer/1
-  at: "2026-12-23T10:29:56.160628+00:00"
+  at: "2026-12-23T11:08:59.658695+00:00"
 x-workspace-sources:
   - {task: TASK-087, revision: 3a4dd5e4b9438575b566c3df94a1870102b40139, path: works/tests/native/mcp_switch.py}
   - {task: TASK-087, path: probes/TASK-087-realistic-mcp-and-native-tmux-switching/FINDINGS.md}
@@ -18,4 +18,4 @@ An attached owned tmux client/privatePTY is a different physical terminal precon
 
 Fixture trust is only the exact disposable project/private Native profile; preserve unrelated/untrusted decisions and generated optional startup/exposure defaults. It is not production auto-trust or prior catalog-absence cause proof. Required-server standalone controls do not substitute for default workflow proof.
 
-Applicability: named Linux composition passed strict actual tool/history/exit/worker gates. No macOS/all-pairs/universal readiness or historical-owner-cause claim. Raw synthetic buffers remain local; Git holds safe findings/controls.
+Applicability: named Linux and Darwin ARM64 composition passed strict actual tool/history/exit/worker gates in CI51313079679 (public1ad/works=c6). No all-pairs/universal readiness or historical-owner-cause claim. Raw synthetic buffers remain local; Git holds safe findings/controls.
