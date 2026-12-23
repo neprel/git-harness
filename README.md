@@ -1,95 +1,74 @@
 # Git Harness
 
-One deterministic CLI for local Codex, Claude Code, OpenCode, Pi and Antigravity
-sessions. Send work to a registered conversation, automate follow-ups and carry
-supported history between harnesses. Git Harness makes no model calls itself.
+**Message coding agents, save follow-ups and carry supported context between tools.**
 
-This README describes the current checkout. Published 1.0.6 predates saved
-automation and general MCP tools. Use this checkout or a later release whose
-tagged documentation includes those features.
+One CLI and local MCP tools for **Codex, Claude Code, OpenCode, Pi and Antigravity**.
+Git Harness routes work; it makes no model calls itself.
 
-## What you can do
+```mermaid
+flowchart TD
+    sender["You, scripts or agents"] --> core["Git Harness CLI / MCP"]
+    automation["Watchers and timers"] --> core
+    core -->|message / run| native["Coding sessions"]
+    core <-->|sync / resume| history["Portable history"]
+```
 
-| Need | Command or guide |
-|---|---|
-| Send work and provide a reply address | `git-harness message --target agents/developer/1 --from agents/manager/1 "Run tests"` |
-| Watch a worktree | `git-harness watcher --target agents/reviewer/1 --path 'src/**' --message 'Review changes' -b` |
-| Ask once after a quiet period | `git-harness watcher --path 'tasks/**' --inactive-for 30m --message 'status?' -b` |
-| Keep a named schedule across managed runs | `git-harness timer --every 1h --name hourly --save -b` |
-| Use the same operations as native MCP tools | [Project-local MCP setup](works/docs/mcp.md) |
-| Continue supported conversation history | [Exit, commit selected history, pull and run](works/docs/history.md#git-handoff) |
-| Inspect or stop automation | `git-harness check --json` / `git-harness stop` |
+## Start
 
-Examples run in your own project with an already registered target unless stated
-otherwise. A delivery receipt is admission, not model completion; an uncertain
-result must not be retried blindly.
-
-## Install and start
-
-Requires [uv](https://docs.astral.sh/uv/), Python 3.11+ and the selected native client
-installed and normally initialized. For the current checkout:
+Requires [uv](https://docs.astral.sh/uv/), Python 3.11+ and an installed, normally
+initialized native client. Install the [published package](https://pypi.org/project/git-harness/1.0.7/):
 
 ```sh
-cd works
-uv tool install --force .
+uv tool install git-harness
 cd /path/to/your-project
 git-harness run --harness codex
 ```
 
-For a published release, use `uv tool install git-harness` and its matching tagged
-docs. `run` ensures the selected local integration and enables common history;
-normal native project, hook and tool trust still belongs to you. It does not
-initialize an unused native profile or grant approvals. Preview with
-`git-harness config --harness codex --dry-run`; `git-harness prime` prints examples.
+Approve the client's normal project, hook and tool trust when prompted.
+See [setup](works/docs/configuration.md) for other clients and custom layouts.
 
-## Automation that stays under your control
+## Put it to work
 
-A transient watcher/timer ends with its worker. Add `--name NAME --save` to persist
-its typed definition in the target descriptor and start it now. Stop keeps the
-definition; `watcher --remove NAME` or `timer --remove NAME` stops its verified
-saved execution before deletion. A later managed `run` restores missing saved
-triggers once after fresh registration, without restarting a manually stopped
-worker during that run. See [saved automation](works/docs/cli.md#saved-watcher-and-timer-definitions).
+Use another terminal in the same project while the session is running:
 
-Watcher include/ignore paths resolve from the command's startup directory.
-Notification paths are relative to the recipient's launch directory, including
-`..`; saved paths retain that recipient-relative meaning. Inactivity sends one
-reminder, then needs new matching activity to rearm. It does not infer task status.
+- **Send work to that conversation.**
 
-## Identity, history and supported modes
+  ```sh
+  git-harness message --target . "Run the tests and report the result"
+  ```
 
-Keep one registration per agent launch directory, normally `.harness/agent.json`.
-`GIT_HARNESS_DIR` and `GIT_HARNESS_FILE` change those names. The descriptor keeps
-`agent_id`, selected `harness`, native session IDs and optional saved `triggers`;
-`check` obtains current availability rather than trusting saved IDs or a pane.
-Prefer directory targets for the normal layout; explicit files and nested/custom
-layouts follow the [CLI path rules](works/docs/cli.md#paths-registration-and-environment).
+- **React to source changes.**
 
-Native delivery comes first. Safe tmux fallback requires fresh verified visible
-TUI ownership and input; it is not enabled by a pane label alone. The MCP `run`
-tool instead creates a new owned tmux window; other tools do not require tmux.
+  ```sh
+  git-harness watcher --path 'src/**' --message 'Review changed code' -b
+  ```
 
-Normal managed exit checkpoints supported history and cleans original workers.
-Direct-native sessions have narrower checkpoint/cleanup rules. History is ignored
-by default; explicitly include only intended portable files when sharing through
-Git. Never include private runtime or native account files. [Losses and Git handoff](works/docs/history.md)
-remain explicit, including displayed Antigravity replies absent from native storage.
+- **Save an hourly reminder across managed runs.**
 
-Current configured native tests use isolated Linux ARM64 and hosted macOS ARM64;
-older Intel evidence retains its own scope. These are test environments, not CPU
-or native-version admission lists. Windows and arbitrary attachment modes remain
-unverified. See [verification and manual checks](works/docs/testing.md).
+  ```sh
+  git-harness timer --every 1h --name hourly --save -b
+  ```
 
-## Development and guides
+- **Ask after a quiet period:** [one-shot inactivity reminders](works/docs/watchers.md).
+- **Switch clients:** exit the source, then `git-harness run --harness claude`.
+  Read the [history and Git handoff guide](works/docs/history.md#git-handoff).
+- **Use these operations inside a native client:** [project-local MCP tools](works/docs/mcp.md).
 
-Product source, tests, docs and builds live in [`works/`](works/).
-[Specs](specs/current/git-harness/SPEC.md) and approved changes define behavior;
-[tasks](tasks/) authorize work. An independent reviewer accepts; the manager closes:
-**work → review → done → close**. Substantial changes require owner approval.
-Git/task reviews and [probes](probes/) retain material evidence.
+## Know the boundaries
 
-[Product overview](works/README.md) · [CLI](works/docs/cli.md) · [Setup](works/docs/configuration.md) ·
-[MCP](works/docs/mcp.md) · [Delivery](works/docs/delivery.md) · [Watchers](works/docs/watchers.md) ·
-[Timers](works/docs/timers.md) · [Publishing](works/PUBLISHING.md)
+- A receipt means admission, not model completion. Do not blindly retry an
+  uncertain delivery. [Delivery rules](works/docs/delivery.md).
+- Saved definitions survive `stop`; removal stops their verified execution before
+  deletion. [Automation lifecycle](works/docs/cli.md#saved-watcher-and-timer-definitions).
+- History has [documented losses](works/docs/history.md) and is ignored by Git
+  by default. Share selected portable files explicitly; keep private account files local.
+- Native support depends on the configured mode. [Verified platforms and limits](works/docs/testing.md).
 
+## Guides and development
+
+[Product overview](works/README.md) · [CLI](works/docs/cli.md) ·
+[Watchers](works/docs/watchers.md) · [Timers](works/docs/timers.md) · [Publishing](works/PUBLISHING.md)
+
+Source, tests, docs and development commands live in [`works/`](works/).
+[Specifications](specs/current/git-harness/SPEC.md) define behavior.
 MIT licensed; see [third-party notices](works/THIRD_PARTY_NOTICES.md).
