@@ -441,6 +441,59 @@ def test_missing_source_result_blocks_the_managed_switch(tmp_path):
 
 
 @pytest.mark.parametrize(
+    "damage", [None, "wrong_target", "foreign_home", "profile_override", "untrusted"]
+)
+def test_fixture_trust_is_exact_private_project_and_preserves_other_decisions(tmp_path, damage):
+    import json
+    import tomllib
+    from types import SimpleNamespace
+
+    from tests.native.mcp_switch import Switch
+
+    root = tmp_path / "private"
+    cwd, home = root / "work/agents/developer/1", root / "home"
+    cwd.mkdir(parents=True)
+    (home / ".codex").mkdir(parents=True)
+    profile = home / ".codex/config.toml"
+    other = str(root / "unrelated")
+    original = '# preserve profile comments\nmodel="fixture"\n'
+    original += "[projects." + json.dumps(other) + ']\ntrust_level="untrusted"\n'
+    if damage == "untrusted":
+        original += "[projects." + json.dumps(str(cwd.resolve())) + ']\ntrust_level="untrusted"\n'
+    profile.write_text(original)
+    local = cwd / ".codex/config.toml"
+    local.parent.mkdir()
+    local.write_text('[mcp_servers.git-harness-tools]\ncommand="unchanged"\n')
+    before = local.read_bytes()
+    case = object.__new__(Switch)
+    case.workspace, case.cwd = SimpleNamespace(root=root, work=cwd), cwd
+    case.env, case.report = {"HOME": str(home)}, {}
+    if damage == "wrong_target":
+        case.cwd = root / "other-target"
+    elif damage == "foreign_home":
+        case.env["HOME"] = str(tmp_path / "different-private-home")
+    elif damage == "profile_override":
+        case.env["CODEX_HOME"] = str(home / ".codex")
+    if damage:
+        with pytest.raises(AssertionError):
+            case.trust_disposable_project()
+        assert profile.read_text() == original and not case.report
+    else:
+        case.trust_disposable_project()
+        first = profile.read_bytes()
+        case.trust_disposable_project()
+        assert profile.read_bytes() == first and profile.read_text().startswith(original)
+        parsed = tomllib.loads(profile.read_text())
+        assert parsed["model"] == "fixture" and set(parsed) == {"model", "projects"}
+        assert parsed["projects"] == {
+            other: {"trust_level": "untrusted"},
+            str(cwd.resolve()): {"trust_level": "trusted"},
+        }
+        assert case.report["fixture_exact_project_trust"] is True
+    assert local.read_bytes() == before
+
+
+@pytest.mark.parametrize(
     "damage",
     [
         None,
@@ -464,6 +517,10 @@ def test_switch_checks_durable_history_after_normal_managed_exit(tmp_path, monke
 
     case = object.__new__(mcp_switch.Switch)
     case.cwd, case.target, case.report = tmp_path, object(), {"phases": []}
+    case.workspace = SimpleNamespace(root=tmp_path, work=tmp_path)
+    case.env = {"HOME": str(tmp_path / "home")}
+    (tmp_path / "home/.codex").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "home/.codex/config.toml").write_text('model="fixture"\n')
     for directory in (".claude", ".codex"):
         (tmp_path / directory).mkdir()
     (tmp_path / ".claude/settings.json").write_text("{}")
@@ -538,7 +595,16 @@ def test_switch_checks_durable_history_after_normal_managed_exit(tmp_path, monke
     monkeypatch.setitem(HARNESSES, "claude", SimpleNamespace(read_history=preexit_read))
     case.server = SimpleNamespace(state=state, assert_clean=lambda: None)
     case.manifest = {"clients": {"claude": {"executable": "owned-native"}}}
-    case.pane = SimpleNamespace(start=lambda *args: None)
+
+    def start(*args):
+        import tomllib
+
+        profile = tomllib.loads((tmp_path / "home/.codex/config.toml").read_text())
+        assert profile.get("projects", {}).get(str(tmp_path.resolve()), {}).get("trust_level") == (
+            "trusted"
+        ), "selected private project must be trusted before Native launch"
+
+    case.pane = SimpleNamespace(start=start)
     case.store = SimpleNamespace(snapshot=history)
     case.current = lambda *args: native
     case.receiving_idle = lambda *args: damage != "not_idle"

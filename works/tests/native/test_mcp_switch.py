@@ -76,6 +76,7 @@ def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path)
                 assert state["mock_main"] == [2 + int(state["native_search"][0]), 2]
                 assert state["tool_exposed"] == state["actual_results"] == [True, True]
                 assert state["generated_startup_defaults"] and state["real_native_tmux"]
+                assert state["fixture_exact_project_trust"] is True
                 assert [row["harness"] for row in state["phases"]] == ["claude", "codex"]
                 assert all(
                     row["foreground_exit"] == 0
@@ -109,6 +110,7 @@ def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path)
                             "native_and_worker_exits": [0, 0],
                             "canonical_prefix_preserved": True,
                             "fixture_named_tool_approval": True,
+                            "fixture_exact_project_trust": True,
                             "consent_menu_coverage": False,
                         }
                     )

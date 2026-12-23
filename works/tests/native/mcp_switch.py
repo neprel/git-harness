@@ -217,6 +217,33 @@ class Switch(Cycle):
         self.report["stage"] = phase
         (self.out / "controller.json").write_text(json.dumps(self.report))
 
+    def trust_disposable_project(self):
+        """Same exact-project prerequisite as the accepted Codex fixture."""
+        root, cwd = self.workspace.root.resolve(), self.cwd.resolve()
+        home = Path(self.env["HOME"]).resolve()
+        assert cwd == self.workspace.work.resolve() and cwd.is_relative_to(root)
+        assert home == (root / "home").resolve() and home.is_relative_to(root)
+        assert "CODEX_HOME" not in self.env, "unexpected fixture profile override"
+        path = home / ".codex/config.toml"
+        assert path.resolve().is_relative_to(root) and not path.is_symlink()
+        original = path.read_text()
+        data = tomllib.loads(original)
+        projects = data.get("projects", {})
+        assert isinstance(projects, dict)
+        selected = projects.get(str(cwd))
+        if selected is not None:
+            assert isinstance(selected, dict) and selected.get("trust_level") == "trusted", (
+                "explicit project decision must remain"
+            )
+        else:
+            path.write_text(
+                original
+                + "\n[projects."
+                + json.dumps(str(cwd), ensure_ascii=False)
+                + ']\ntrust_level = "trusted"\n'
+            )
+        self.report["fixture_exact_project_trust"] = True
+
     def run(self):
         for client in ORDER:
             self.cli("config", "--harness", client)
@@ -235,6 +262,7 @@ class Switch(Cycle):
             not {"required", "startup_readiness", "enabled", "disabled_tools", "enabled_tools"}
             & selected.keys()
         )
+        self.trust_disposable_project()
         prior, predecessor = (), None
         for phase, client in enumerate(ORDER):
             row = {"harness": client, "stage": "starting"}
