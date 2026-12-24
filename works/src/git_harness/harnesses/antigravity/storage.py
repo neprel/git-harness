@@ -79,7 +79,12 @@ def read(request):
                 projection = imported.projection
         snapshot = decode(raw, request.session.session_id, request.cursor)
         return ReadHistoryResult(
-            request.session, snapshot.events, snapshot.cursor, snapshot.losses, projection
+            request.session,
+            snapshot.events,
+            snapshot.cursor,
+            snapshot.losses,
+            projection,
+            losses_cumulative=True,
         )
     except sqlite3.Error as error:
         name = getattr(error, "sqlite_errorname", "SQLITE_ERROR")

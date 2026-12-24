@@ -612,6 +612,8 @@ def _project_rows(rows, native_id, trajectory):
 def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> Snapshot:
     """Decode a complete immutable SQLite backup; never open a native profile.
 
+    Events follow the supplied step cursor; losses cover the full validated prefix
+    and current omitted auxiliary records, including when no new step exists.
     A live WAL main file without its committed WAL pages is NOT such a backup.
     The caller must first make a coherent SQLite backup, including committed WAL.
     """
@@ -686,10 +688,10 @@ def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> S
             raise HistoryConflict("Antigravity native prefix changed")
         start = cursor.record_count
     events, losses = [], Counter()
-    if cursor is None:
-        losses["antigravity.omitted_auxiliary_records"] += auxiliary_records
-    for additions, omitted in projected[start:end]:
-        events.extend(additions)
+    losses["antigravity.omitted_auxiliary_records"] += auxiliary_records
+    for index, (additions, omitted) in enumerate(projected[:end]):
+        if index >= start:
+            events.extend(additions)
         losses.update(omitted)
     return Snapshot(
         tuple(events),

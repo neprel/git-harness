@@ -1629,6 +1629,7 @@ class HistoryWriter:
         *,
         validated_from: NativeCursor | None = None,
         losses: tuple[LossCounter, ...] = (),
+        losses_cumulative: bool = False,
         initialize_source: bool = False,
         history_context: str | None = None,
     ) -> HistorySnapshot:
@@ -1639,6 +1640,8 @@ class HistoryWriter:
         It never bypasses pending imports, cursor validation or divergence guards.
         """
         self._no_import()
+        if type(losses_cumulative) is not bool:
+            raise _invalid("loss counter mode must be an explicit boolean")
         if type(initialize_source) is not bool:
             raise _invalid("first-source initialization must be an explicit boolean")
         if initialize_source and self._snapshot.events:
@@ -1653,6 +1656,13 @@ class HistoryWriter:
             _text(history_context)
             if previous and previous.history_context not in (None, history_context):
                 raise HistoryConflict("native checkpoint changed its saved read context")
+        if (
+            previous is not None
+            and losses_cumulative
+            and previous.history_context is not None
+            and history_context != previous.history_context
+        ):
+            raise HistoryConflict("cumulative losses require the exact saved read context")
         stale_boundary = False
         if previous is None:
             if validated_from is not None or (
@@ -1711,8 +1721,21 @@ class HistoryWriter:
                 raise HistoryConflict("native identity was reused after its checkpoint")
             observed.add(event.event_id)
             additions.append(event)
+        incremental_losses = losses if not previous or cursor != previous.cursor else ()
+        if losses_cumulative:
+            recorded = (
+                {item.reason: item.count for item in previous.source_losses} if previous else {}
+            )
+            current = {item.reason: item.count for item in losses}
+            if any(current.get(reason, 0) < count for reason, count in recorded.items()):
+                raise HistoryConflict("native cumulative loss count decreased")
+            incremental_losses = tuple(
+                LossCounter(reason, count - recorded.get(reason, 0))
+                for reason, count in sorted(current.items())
+                if count > recorded.get(reason, 0)
+            )
         if stale_boundary:
-            if cursor == previous.cursor and not additions:
+            if cursor == previous.cursor and not additions and not incremental_losses:
                 return self.snapshot
             raise HistoryConflict(
                 "native histories independently extended an older canonical boundary"
@@ -1722,6 +1745,7 @@ class HistoryWriter:
             previous
             and cursor == previous.cursor
             and not additions
+            and not incremental_losses
             and not initialize_source
             and history_context in (None, previous.history_context)
         ):
@@ -1734,14 +1758,12 @@ class HistoryWriter:
             index["event_count"],
             additions[-1].event_id if additions else self._snapshot.boundary.last_event_id,
         )
-        incremental_losses = losses if not previous or cursor != previous.cursor else ()
         source_losses = _merge_losses(
             previous.source_losses if previous else (), incremental_losses
         )
-        index["losses"] = _merge_losses(
-            self._snapshot.losses, losses if not previous or cursor != previous.cursor else ()
-        )
-        index["source"] = asdict(source)
+        index["losses"] = _merge_losses(self._snapshot.losses, incremental_losses)
+        if not losses_cumulative or previous is None or additions or initialize_source:
+            index["source"] = asdict(source)
         entry = copy.deepcopy(
             index["sessions"].get(
                 source.key,
@@ -2202,7 +2224,11 @@ class _Synchronization:
             )
             return result
         try:
-            if not isinstance(result.cursor, NativeCursor) or not isinstance(result.events, tuple):
+            if (
+                not isinstance(result.cursor, NativeCursor)
+                or not isinstance(result.events, tuple)
+                or type(result.losses_cumulative) is not bool
+            ):
                 raise ValueError
             _cursor_record(result.cursor)
             if (result.cursor.harness, result.cursor.session_id) != (
@@ -2271,6 +2297,7 @@ class _Synchronization:
             result.cursor,
             validated_from=previous.cursor if previous else None,
             losses=result.losses,
+            losses_cumulative=result.losses_cumulative,
             initialize_source=bool(
                 deliberate and previous is None and not self.writer.snapshot.events
             ),

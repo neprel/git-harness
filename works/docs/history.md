@@ -362,6 +362,10 @@ Unicode/base64 and incomplete records. It omits reasoning, credentials, pending
 approvals, raw runtime data and arbitrary native payloads. Adapters must filter
 unsupported/private content before constructing events and supply content-free
 loss counters. The storage layer cannot infer whether supplied text is private.
+Antigravity auxiliary omissions can grow without a new conversation step. `sync`
+can update those counts while adding zero events; repeating the same read does not
+count them twice. A decreased cumulative count conflicts instead of resetting the
+recorded history or omitting an earlier loss.
 
 Files use deterministic UTF-8 JSONL with LF endings. Publication uses UTC dates
 and numeric sequences: `YYYY-MM-DD.001.jsonl`, `.002.jsonl`, and so on. The startup

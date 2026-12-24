@@ -175,7 +175,10 @@ def test_reader_uses_captured_history_not_later_home_and_returns_exact_events(so
     session.history_path.write_bytes(raw)
     result = storage.read(ReadHistoryRequest(session, 1))
     assert [event.content.text for event in result.events] == ["known"]
-    assert storage.read(ReadHistoryRequest(session, 1, result.cursor)).events == ()
+    assert result.losses_cumulative is True
+    continued = storage.read(ReadHistoryRequest(session, 1, result.cursor))
+    assert continued.events == () and continued.losses == result.losses
+    assert continued.losses_cumulative is True
     assert isinstance(storage.read(ReadHistoryRequest(session, 1, dry_run=True)), Unsupported)
     with pytest.raises(HistoryConflict, match="path differs"):
         storage.read(ReadHistoryRequest(replace(session, history_path=Path("/unrelated")), 1))

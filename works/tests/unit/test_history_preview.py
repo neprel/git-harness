@@ -144,3 +144,35 @@ def test_preview_never_performs_recovery_of_pending_publication(store, monkeypat
     with pytest.raises(HistoryConflict), store.preview():
         pytest.fail("read-only planning recovered a transaction")
     assert tree(workspace.root) == before and store.journal.exists()
+
+
+def test_cumulative_loss_only_preview_predicts_real_commit_without_writing(store, workspace):
+    with store.writer(create=True) as writer:
+        first = writer.checkpoint(
+            A, (event(),), cursor(), losses=(LossCounter("aux", 4),), history_context="profile"
+        )
+    before = tree(workspace.root)
+    with store.preview() as writer:
+        expected = writer.checkpoint(
+            A,
+            (),
+            cursor(),
+            validated_from=cursor(),
+            losses=(LossCounter("aux", 8),),
+            losses_cumulative=True,
+            history_context="profile",
+        )
+        assert expected.events == first.events and expected.revision == first.revision
+        assert expected.losses == (LossCounter("aux", 8),)
+    assert tree(workspace.root) == before and store.snapshot() == first
+    with store.writer() as writer:
+        actual = writer.checkpoint(
+            A,
+            (),
+            cursor(),
+            validated_from=cursor(),
+            losses=(LossCounter("aux", 8),),
+            losses_cumulative=True,
+            history_context="profile",
+        )
+    assert actual == expected

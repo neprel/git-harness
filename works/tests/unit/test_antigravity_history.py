@@ -340,7 +340,7 @@ def test_external_input_text_preserves_unicode_envelope_and_native_provenance():
     counts = {loss.reason: loss.count for loss in snapshot.losses}
     assert counts["antigravity.omitted_system_message_fields"] == 1
     assert counts["antigravity.omitted_agent_message_fields"] == 2
-    assert history.decode(raw, SID, snapshot.cursor).losses == ()
+    assert history.decode(raw, SID, snapshot.cursor).losses == snapshot.losses
     # Identical content at another native index remains a distinct portable event.
     repeated = external_input(system, index=1, raw=raw)
     events = history.decode(repeated, SID).events
@@ -489,3 +489,18 @@ def test_only_hidden_system_runtime_note_is_omitted_with_loss_and_validated_pref
     changed = external_input(wire.bytes_field(4, agent + wire.text_field(6, "changed")), raw=raw)
     with pytest.raises(HistoryConflict, match="prefix changed"):
         history.decode(changed, SID, result.cursor)
+
+
+def test_incremental_events_retain_full_validated_prefix_loss_totals_on_auxiliary_growth():
+    raw = candidate()
+    before = history.decode(raw, SID)
+    changed = edited(
+        raw, "INSERT INTO gen_metadata(idx,data,size) VALUES(?,?,?)", (37, b"synthetic", 9)
+    )
+    full = history.decode(changed, SID)
+    incremental = history.decode(changed, SID, before.cursor)
+    assert incremental.events == () and incremental.cursor == before.cursor == full.cursor
+    assert incremental.losses == full.losses
+    assert {value.reason: value.count for value in full.losses}[
+        "antigravity.omitted_auxiliary_records"
+    ] == 2

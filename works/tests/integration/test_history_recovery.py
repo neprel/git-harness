@@ -353,3 +353,73 @@ with store.writer():
     with store.writer() as writer:
         updated = writer.checkpoint(SOURCE, (event(1),), cursor(2), validated_from=cursor(1))
     assert len(updated.events) == 2
+
+
+@pytest.mark.parametrize("phase", ["after_journal", "after_local", "after_index"])
+def test_loss_only_publication_recovers_exact_delta_once(store, monkeypatch, phase):
+    from git_harness import history
+    from git_harness.history import LossCounter
+
+    with store.writer() as writer:
+        first = writer.checkpoint(
+            SOURCE,
+            (),
+            cursor(1),
+            validated_from=cursor(1),
+            losses=(LossCounter("aux", 4),),
+            losses_cumulative=True,
+        )
+    segments = {part.name: (store.root / part.name).read_bytes() for part in first.segments}
+    original = history._private_write
+    crashed = False
+
+    def write(path, raw, **kwargs):
+        nonlocal crashed
+        original(path, raw, **kwargs)
+        selected = {
+            "after_journal": store.journal,
+            "after_local": store.local_path,
+            "after_index": store.index_path,
+        }[phase]
+        if path == selected and not crashed:
+            crashed = True
+            raise OSError("controlled loss-only publication interruption")
+
+    monkeypatch.setattr(history, "_private_write", write)
+    with store.writer() as writer, pytest.raises(OSError):
+        writer.checkpoint(
+            SOURCE,
+            (),
+            cursor(1),
+            validated_from=cursor(1),
+            losses=(LossCounter("aux", 8),),
+            losses_cumulative=True,
+        )
+    assert store.journal.exists()
+    before = {p: p.read_bytes() for p in store.root.rglob("*") if p.is_file()}
+    with pytest.raises(HistoryConflict), store.preview():
+        pytest.fail("preview recovered transaction")
+    assert {p: p.read_bytes() for p in store.root.rglob("*") if p.is_file()} == before
+    monkeypatch.setattr(history, "_private_write", original)
+    with store.writer() as writer:
+        recovered = writer.snapshot
+        assert recovered.events == first.events and recovered.revision == first.revision
+        assert recovered.losses == (LossCounter("aux", 8),)
+        assert recovered.sessions[SOURCE.key].source_losses == (LossCounter("aux", 8),)
+        committed = store.index_path.read_bytes(), store.local_path.read_bytes()
+        assert (
+            writer.checkpoint(
+                SOURCE,
+                (),
+                cursor(1),
+                validated_from=cursor(1),
+                losses=(LossCounter("aux", 8),),
+                losses_cumulative=True,
+            )
+            == recovered
+        )
+        assert (store.index_path.read_bytes(), store.local_path.read_bytes()) == committed
+    assert not store.journal.exists()
+    assert {
+        part.name: (store.root / part.name).read_bytes() for part in recovered.segments
+    } == segments

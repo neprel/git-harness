@@ -133,11 +133,14 @@ class ReadHistoryRequest:
 
 @dataclass(frozen=True)
 class ReadHistoryResult:
+    """New events plus suffix losses, or explicit full-prefix cumulative losses."""
+
     session: NativeSession
     events: tuple[PortableEvent, ...]
     cursor: NativeCursor
     losses: tuple[LossCounter, ...] = ()
     projection: ProjectionBoundary | None = None
+    losses_cumulative: bool = False
 
 
 @dataclass(frozen=True)
