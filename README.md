@@ -1,22 +1,22 @@
 # Git Harness
 
-**Message coding agents, save follow-ups and carry supported context between tools.**
+**Send work to coding agents, automate follow-ups and continue supported context across tools.**
 
 One CLI and local MCP tools for **Codex, Claude Code, OpenCode, Pi and Antigravity**.
-Git Harness routes work; it makes no model calls itself.
+Address a conversation by its directory, even from another terminal or agent.
+Git Harness coordinates your installed clients; it makes no model calls itself.
 
 ```mermaid
-flowchart TD
-    sender["You, scripts or agents"] --> core["Git Harness CLI / MCP"]
-    automation["Watchers and timers"] --> core
-    core -->|message / run| native["Coding sessions"]
-    core <-->|sync / resume| history["Portable history"]
+flowchart LR
+    caller["You, scripts or agents"] --> address["CLI / MCP: target directory"]
+    automation["Watchers and timers"] --> address
+    address --> session["Running agent conversation"]
 ```
 
 ## Start
 
 Requires [uv](https://docs.astral.sh/uv/), Python 3.11+ and an installed, normally
-initialized native client. Install the [published package](https://pypi.org/project/git-harness/1.0.7/):
+initialized client. Install [published 1.0.8](https://pypi.org/project/git-harness/1.0.8/):
 
 ```sh
 uv tool install git-harness
@@ -24,50 +24,92 @@ cd /path/to/your-project
 git-harness run --harness codex
 ```
 
-Approve the client's normal project, hook and tool trust when prompted.
-See [setup](works/docs/configuration.md) for other clients and custom layouts.
+Approve the client's normal project and tool permissions. For other clients or
+custom directories, follow [setup](works/docs/configuration.md).
+Use [project-local MCP tools](works/docs/mcp.md) for the same operations inside a client.
 
-## Put it to work
+**Upcoming patch:** all five clients use native messaging only; managed Claude
+runs select Channels automatically. With 1.0.8, Claude messaging needs the
+[explicit Channels launch](works/docs/configuration.md#installed-invocation-and-trust).
+Native trust, development confirmation and organization policy still apply.
 
-Use another terminal in the same project while the session is running:
+## Message a conversation
 
-- **Send work to that conversation.**
+From another terminal in the same project:
 
-  ```sh
-  git-harness message --target . "Run the tests and report the result"
-  ```
+```sh
+git-harness message --target . "Run the tests and report the result"
+```
 
-- **React to source changes.**
+```mermaid
+flowchart LR
+    text["message --target DIR"] --> conversation["Current native conversation"]
+    conversation --> outcome["Check delivery outcome"]
+```
 
-  ```sh
-  git-harness watcher --path 'src/**' --message 'Review changed code' -b
-  ```
+A successful submission is not completed work. Claude and Pi can report delivery
+unconfirmed even when a reply appears; check the conversation before retrying.
+[Delivery outcomes and reply routing](works/docs/delivery.md).
 
-- **Save an hourly reminder across managed runs.**
+## React to files or quiet time
 
-  ```sh
-  git-harness timer --every 1h --name hourly --save -b
-  ```
+```sh
+git-harness watcher --path 'src/**' --message 'Review changed code' -b
+```
 
-- **Ask after a quiet period:** [one-shot inactivity reminders](works/docs/watchers.md).
-- **Switch clients:** exit the source, then `git-harness run --harness claude`.
-  Read the [history and Git handoff guide](works/docs/history.md#git-handoff).
-- **Use these operations inside a native client:** [project-local MCP tools](works/docs/mcp.md).
+```mermaid
+flowchart LR
+    files["Matching changes"] --> batch["Debounce a batch"] --> notify["Notify conversation"]
+    files -. "inactivity: rearm" .-> quiet["Quiet period: one reminder"] --> notify
+```
 
-## Know the boundaries
+Changes are batched, with paths relative to the recipient. Alternatively choose
+`--inactive-for 10m`: one reminder after quiet, rearmed by a matching change.
+These are separate modes. [Watcher options](works/docs/watchers.md).
 
-- A receipt means admission, not model completion. Do not blindly retry an
-  uncertain delivery. [Delivery rules](works/docs/delivery.md).
-- Saved definitions survive `stop`; removal stops their verified execution before
-  deletion. [Automation lifecycle](works/docs/cli.md#saved-watcher-and-timer-definitions).
-- History has [documented losses](works/docs/history.md) and is ignored by Git
-  by default. Share selected portable files explicitly; keep private account files local.
-- Native support depends on the configured mode. [Verified platforms and limits](works/docs/testing.md).
+## Save scheduled follow-ups
 
-## Guides and development
+```sh
+git-harness timer --every 1h --name hourly --save --message 'Check progress' -b
+```
 
-[Product overview](works/README.md) · [CLI](works/docs/cli.md) ·
-[Watchers](works/docs/watchers.md) · [Timers](works/docs/timers.md) · [Publishing](works/PUBLISHING.md)
+```mermaid
+flowchart LR
+    saved["Saved definition"] -->|"next run restores"| due["Due interval / cron tick"]
+    due --> notify["Notify conversation"]
+```
+
+The first hourly tick is due after an hour. Ticks waiting for readiness coalesce;
+missing saved timers restore once on the next managed run. `stop` keeps its definition; `--remove hourly`
+stops its verified execution before deleting it. [Timers](works/docs/timers.md).
+
+## Continue in another client
+
+Exit the source normally, then run:
+
+```sh
+git-harness run --harness claude
+```
+
+```mermaid
+flowchart LR
+    exit["Normal source exit"] --> checkpoint["Checkpoint"]
+    checkpoint --> destination["Continue in destination"]
+    checkpoint -. "explicit Git handoff" .-> checkout["Commit / checkout files"]
+    checkout --> destination
+```
+
+History has [documented losses](works/docs/history.md) and is ignored by Git by
+default. Sharing requires explicit Git inclusion/checkout; it does not transfer
+live sessions or account files. [Git handoff](works/docs/history.md#git-handoff).
+
+## Limits and guides
+
+- Native setup and policy control availability. [Verified modes and limits](works/docs/testing.md).
+- Upcoming native-only messaging has no terminal fallback for these five clients;
+  shared guarded terminal delivery is reserved for future clients without native messaging.
+- [CLI](works/docs/cli.md) · [Saved automation](works/docs/cli.md#saved-watcher-and-timer-definitions) ·
+  [Product overview](works/README.md) · [Publishing](works/PUBLISHING.md)
 
 Source, tests, docs and development commands live in [`works/`](works/).
 [Specifications](specs/current/git-harness/SPEC.md) define behavior.
