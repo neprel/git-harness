@@ -28,9 +28,15 @@ valid inert stdio MCP server: complete the ordinary MCP handshake and standard
 discovery with no experimental claude/channel capability, expose no active Git
 Harness delivery ingress, send no channel notification and create no registration/
 cleanup authority. Exit cleanly on stdin EOF. This prevents an
-expected no-opt-in mode from appearing as a broken server. Do not auto-enable
-Channels or bypass native organization policy/consent. When explicitly selected,
-use the official experimental Channels notification path as primary delivery to
+expected no-opt-in mode from appearing as a broken server. Direct native launches without selection remain inert; do not silently enable
+their Channels. Managed git-harness run for fresh/resumed Claude MUST select
+the existing native development channel server:git-harness in its native argv,
+with the supported selection preceding other options. Preserve the native
+development warning, project/MCP trust, account eligibility and organization policy;
+never answer consent or edit approval/policy settings automatically. Missing or
+denied Channels does not prevent truthful registration/history/lifecycle of an
+otherwise running native TUI and never authorizes terminal fallback. When selected,
+use the official experimental Channels notification path as the sole delivery to
 the actual current TUI, with its selected session/process association. Preserve
 unambiguously recognized native opt-in when known ordinary flags precede it;
 do not silently select standby merely because the old parser expected an option
@@ -40,10 +46,12 @@ keep the development-channel selection first in concise setup examples.
 
 Native channel writes do not provide a delivery admission acknowledgement:
 possible submission remains UNCERTAIN (exit5), with no retry/fallback. Verified
-busy refusal remains DEFERRED (exit3). With no active native channel, use only
-safe shared tmux fallback after definite native non-delivery. Never launch a
+busy refusal remains DEFERRED (exit3). With no active native channel, return a
+short not-enabled/unavailable message and safe setup/restart action without sending.
+Never use composer/screen/geometry matching, terminal emulation, paste/Enter or
+shared tmux as Claude message readiness or delivery fallback. Never launch a
 headless Claude or replacement MCP agent to deliver a message. Preserve exact
-text/from routing and approval/partial-input refusal.
+text/from routing, native consent/organization policy and native busy/unavailable refusal. Channels delivery does not inspect or emulate terminal draft content and does not claim empty-composer or partial-input detection that the native interface does not provide. Exact terminal-input/post-paste safeguards apply only to the future shared tmux transport under FEATURE-003 R3.
 
 Hooks perform lightweight registration/owned-worker stop, not bulk history work.
 The managed foreground helper waits for the native child, then checkpoints with
@@ -72,9 +80,13 @@ reports; no release allowlist in product code/docs. Preserve archived evidence.
 Cover ordinary configured launch without Channels: valid idle MCP handshake,
 no failed-server notice, current Claude registration, first/later user turns,
 normal/zero-turn exit, relaunch and a subsequent different-harness continuation.
-With explicit Channels selection verify exact notification text, actual receiving
-turn, idle wake, truthful busy/uncertain outcomes and no automatic retry. Include
-safe tmux fallback and unsupported ordinary-window paths without false claims.
+With the managed default Channels selection on fresh and resumed runs, verify
+exact native notification text, actual receiving turn, idle wake, truthful busy/
+uncertain outcomes and no automatic retry. Test direct-native explicit selection
+and inert no-selection behavior separately. A recording terminal transport MUST
+prove no capture/paste/Enter for missing, denied, busy, disconnected or post-write
+uncertain Channels. Preserve current owner/SID/generation, policy/consent and
+original history/finalization negatives; no synthetic test proves actual native consent.
 
 Verify native export/import through the portable model, prior-context loading,
 new completed mocked turn, appended suffix, no duplicates, normal wrapper exit
@@ -87,4 +99,3 @@ unknown predicates remain evidence, not a declaration these defects were fixed.
 ## R3 - Package boundary
 
 Implement the common Harness interface in harnesses/claude/adapter.py. Keep native discovery, probe, launch, delivery, history read/write and configuration inside this package. Construct managed hook entries as Python dictionaries in the adapter. Merge them into the user's settings.json; do not package a JSON template. Keep any necessary executable helper resources in the same package. Use the common portable event model. Do not modify the common services to handle this harness. Test the configure method from an installed wheel. Verify that it preserves unrelated user settings and hooks at the native path specified above.
-

@@ -1,7 +1,7 @@
 ---
 id: CHANGE-022
 title: Native-only built-in messaging, clear common CLI results and feature diagrams
-status: approved
+status: applied
 base_revision: 66d3af16e5e6959b1b328b6d3f986df845703ac2
 ---
 # Confirmed owner intent
@@ -92,7 +92,7 @@ flowchart LR
 These are user flows, not promised unconditional outcomes: messaging admission≠completion; watcher quiet reminder fires once/rearms on activity; busy timers coalesce; saved definitions restore once, no offline backfill; history has losses/explicit Git inclusion and source must exit. Keep quickstart near top, short bullets, current PyPI reference and detailed guide links. Render Mermaid with existing tooling/browser, check links/examples, no new dependency. Reuse accurate existing text, do not reintroduce stale version/platform/runtime-label claims from older README.
 
 
-# Proposed tasks and proportional verification (not active)
+# Original proposed tasks and proportional verification (historical)
 | Reserved task | Outcome | Initial points | Dependency |
 |---|---|---:|---|
 | TASK-097 | Claude managed Channels startup/native-only probe-send and capability-based built-in fallback exclusion; owning/Native tests and docs | 5 | approved revised022 |
@@ -107,7 +107,7 @@ Use existing isolated latest-client/mock Claude Channels cases onLinux/macOS for
 Integration retains existingsevenjobs/fourportablecells/bothNative17adapter+3integration proofs with updated native-only expectations; no required functioning tmux fallback for current built-ins. Three complete same-final-main greens, exact build-only/offline29/source/resources/licenses/SDK/finalprivacy and independent readiness remain. After accepted readiness closes, manager applies/archives approved022 then authorized tag/TrustedPublishing/actualPyPIbytes+provenance/safehistorycleanup. No future action markedcomplete early or generic new approval hop forroutineexecution.
 
 # Review and approval
-Corrected packet is DRAFT pending affected independent review and exact owner approval; no product/current implementation or settled estimates. Prior geometry review is historical and superseded. Owner's native-Channels/future-only-tmux direction is confirmed; the earlier optional screen-state question is irrelevant to this design.
+At the original drafting checkpoint, the corrected packet was DRAFT pending affected independent review and exact owner approval; no product/current implementation or settled estimates. Prior geometry review is historical and superseded. Owner's native-Channels/future-only-tmux direction is confirmed; the earlier optional screen-state question is irrelevant to this design.
 
 ## Independent corrected static review — reviewer/1
 
@@ -127,3 +127,10 @@ Mind: applied owner NORM001 correction and07363875 native-fallback policy map; r
 
 # Owner approval
 Owner approved the corrected native-only/Channels packet on2026-12-24 (reply: approve), after independent PASS97beeb0c6af75a32199d5620de148e2e9711bd26 of bc7779e7e1e556162e9d3dd0f0e23064dfc46932. The nine proposed contract/scenario artifacts are frozen at that reviewed revision; this approval does not restore geometry scope. Earlier static geometry approval is superseded. TASK-097–100 created with initial pending estimates; one required scoped estimate batch and manager verification precede implementation. Existing1.0.8/product/current specs remain unchanged until authorized execution/application.
+
+# Applied outcome
+Applied2026-12-24 after successful closures096–101 (100 readiness closed67d14d67), independent final100 ACCEPT28325971 and owner approval of exactbc7779e7/PASS97beeb0c. All eight affected current files matched base66d3 immediately before application, the new scenario was absent, and all NINE full artifacts matched the owner-approved bytes. Copied only the listed eight replacements/one added scenario; archived this sameID without altering their approved content. Geometry remains discarded; no new contract/gate/Native/source implementation or owner-state change.
+
+Qualified product source is5d080849c24ea7538041864480dfc102893e66ad/version1.0.9: three complete seven-job greens516033a4/516266a1/516311a4 and exact build-only51644839086/fresh29/artifact17791804476/independent source-artifact/privacy readiness accepted. Case/version/carry/consent/privacy limits remain in closed tasks/FINDINGS; no lossless/receipt or future compatibility claim. Code fixes for AG loss/schema and Claude latest-history restore existing005 obligations without changing this frozen nine-artifact packet.
+
+This records specification application and accepted release readiness only. Authorized annotatedtag/publication, actual PyPI bytes/provenance verification and safe local history cleanup remain FUTURE in closedTASK100 until executed; no future operation is claimed complete here. Existing1.0.8 tag/files stay immutable.

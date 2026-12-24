@@ -6,7 +6,7 @@ Use one local CLI to register, start, resume, contact and monitor coding-agent s
 
 ## Scope
 
-Support Codex, Claude Code, OpenCode, Pi and Antigravity CLI interactive local sessions. Prefer native message delivery. Use tmux only when delivery is safe. Support Linux and macOS first. Keep Windows-compatible core code; do not claim Windows integration support until tests pass. Support regular projects and nested agent role/instance directories. One active registered session per target directory. The descriptor agent_id identifies that logical target across ordinary restarts and harness/session switches; private ownership generations distinguish its successive runtimes.
+Support Codex, Claude Code, OpenCode, Pi and Antigravity CLI interactive local sessions. Use native messaging for all five built-in integrations, including Claude Channels. Retain shared tmux only for future adapters without native-send capability, never as a fallback for a disabled/unavailable built-in native path. Support Linux and macOS first. Keep Windows-compatible core code; do not claim Windows integration support until tests pass. Support regular projects and nested agent role/instance directories. One active registered session per target directory. The descriptor agent_id identifies that logical target across ordinary restarts and harness/session switches; private ownership generations distinguish its successive runtimes.
 
 ## Compatibility
 
@@ -30,7 +30,7 @@ in a pane or terminal window, after normal integration configuration. Native
 user launch and optional Git Harness run/resume are interactive workflows.
 Check, message, watcher and timer address that registered existing conversation;
 they do not replace it with an ACP/headless agent, new session or sender-side
-model call. Native delivery is primary; tmux is a verified fallback only.
+model call. All five built-in integrations deliver through their native APIs; Claude uses Channels. Shared tmux fallback is reserved for future adapters declaring no native SEND capability, with the existing verified literal paste and separate Enter contract. A built-in native failure or missing configuration never grants fallback eligibility.
 Record actual configured-mode and terminal limitations separately. A tmux-only or
 owned-run test does not prove every standalone-window attachment mode.
 

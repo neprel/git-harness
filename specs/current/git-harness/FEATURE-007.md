@@ -22,16 +22,16 @@ TUI or an inactive native writer. Direct-native history uses its supported
 checkpoint/manual-sync limits; explicit stop/GC remains available for trigger
 cleanup. Do not promise automatic managed-run finalization for a direct launch.
 
-For definite native non-delivery, use shared safe tmux fallback only in its
-verified layout; otherwise report unsupported/unknown without launching a
-replacement. Preserve native uncertainty and existing required identity/source
+For definite native non-delivery, report the supported unavailable/unsupported
+result without terminal fallback or a replacement conversation. Codex is a
+native-SEND built-in; shared tmux is reserved for future no-native-SEND adapters. Preserve native uncertainty and existing required identity/source
 checks. Add no attachment registry, broker or process census to bridge the
 shared-daemon lifecycle gaps.
 
 Do not start, stop or reconfigure the user's shared daemon during probe/message.
 No sender-side model invocation or replacement conversation is introduced.
 Ordinary no-daemon/custom-profile modes retain their native behavior and explicit
-native/fallback limitations; never turn offline queue storage into a live-TUI claim.
+native-delivery limitations; never turn offline queue storage into a live-TUI claim.
 
 Discover SID, native process, launch directory/profile and actual existing
 conversation through hooks/native session metadata. Do not send an initialization/model prompt to register; use the actual native
@@ -84,4 +84,3 @@ capability gates. Unsupported attachment/terminal modes remain explicit limits.
 ## R3 - Package boundary
 
 Implement the common Harness interface in harnesses/codex/adapter.py. Keep native discovery, probe, launch, delivery, history read/write and configuration inside this package. Construct managed hook entries as Python dictionaries in the adapter. Merge them into the user's hooks.json; do not package a JSON template. Keep any necessary executable helper resources in the same package. Use the common portable event model. Do not modify the common services to handle this harness. Test the configure method from an installed wheel. Verify that it preserves unrelated user settings and hooks at the native path specified above.
-

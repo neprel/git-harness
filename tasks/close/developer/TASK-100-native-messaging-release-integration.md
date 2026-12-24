@@ -65,7 +65,7 @@ All AC checkboxes remain unchanged. At the initial technical review, current5d N
 This accepts the ready release HANDOFF, not future manager operations. Task moves normally to done/developer; manager alone closes, applies/archives approved022 with base checks, performs authorized exact-source tag/publication, verifies actualPyPI bytes/provenance and cleans up. Earlier staged HELD/source PASS records remain historical; no future action is marked complete.
 
 ## Post-readiness manager delivery
-- [ ] After readiness closure, apply/archive approvedCHANGE022 with exact base/content checks.
+- [x] After readiness closure, apply/archive approvedCHANGE022 with exact base/content checks.
 - [ ] Push authorized annotatedv1.0.9 bound to exact5d and verify actual tagRelease identity/build/TrustedPublishing success.
 - [ ] Verify actualPyPI1.0.9 filenames/version/non-yanked bytes/digests/sizes/provenance against the accepted tag artifact and approved source.
 - [ ] Complete authorized history/branch/PR cleanup while preserving owner edits/index/private evidence and qualified tag/source.
@@ -137,3 +137,5 @@ Actualbuild-onlydispatch51644839086 verifiedbeforehandoff; reviewer1 ownsreview-
 
 ## Manager closure
 Manager closes readiness2026-12-24 after independent28325971 ACCEPT/all7ACs, zero blocker/debt, three exact5d full7greens and exactbuild-only51644839086/fresh29/artifact17791804476/finalboundedprivacy PASS. Scope/initial5→agreed8 and allcausal/ENV/carry/nativeconsent/privacylimits preserved; no addedtest/Native/replay orreviewoverride. Remainingfour managerdeliveryboxes stayUNCHECKED untilactualspecapplication/tag/publishedbytes+provenance/cleanup. Closure is accepted readiness, NOT completedpublication.
+
+Post-delivery actual2026-12-24: manager applied/archived approved022 after readiness closure, exact8-base/9-approved/current-content checks PASS. This satisfies only the first delivery checkbox; tag/publication/actualPyPI/cleanup remain unchecked. Product-qualified source5d is unchanged; application is in the local process/history lane.

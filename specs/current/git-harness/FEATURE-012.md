@@ -63,13 +63,11 @@ admission, idle wake and busy behavior. An accepted response is not proof of
 inference; possible admission followed by lost confirmation remains uncertain
 without retry or fallback.
 
-Use the shared safe tmux transport ONLY as fallback after definite native
-non-delivery, when the actual recipient is in tmux and the
-existing prompt/owner/exact-input checks are satisfied. Paste must be followed
-by a separate verified Enter. Tmux is not a prerequisite for the whole adapter:
-the ordinary-terminal case needs a verified local existing-session delivery
-mechanism. If that mechanism is absent, report the concrete gap before changing
-the requested workflow; do not claim full support from tmux evidence alone.
+Use the verified native existing-session mechanism only. Antigravity is a built-in
+native-SEND integration and MUST NOT fall back to tmux or terminal injection when
+that mechanism is missing, unavailable or uncertain. Report the concrete safe
+action/gap. Shared tmux remains reserved for future no-native-SEND adapters under
+FEATURE-003 R3; ordinary-terminal and tmux-hosted Antigravity both use native delivery.
 
 ACP mode, a headless invocation, an SDK-created replacement agent or a newly
 launched conversation does not satisfy this existing-TUI requirement. No sender
@@ -103,15 +101,15 @@ selection must not be overwritten by imported source configuration.
 ## R5 - Package and verification
 
 Keep native configuration, history, process observation and transport code in
-harnesses/antigravity. Use common interfaces, registry, local state and shared
-tmux fallback; no special Antigravity branches in Core or new dependency without
+harnesses/antigravity. Use common interfaces, registry, local state and native
+delivery; no special Antigravity branches in Core or new dependency without
 owner approval. Package native resources, not JSON hook/settings templates.
 
 Verify latest official CLI in isolated Linux Docker and hosted macOS with private
 profiles, normal consent and fixed local provider responses. No host native
 invocation, real credentials or paid inference. Test configured ordinary TUI and
 managed run, current registration, actual native-primary delivery and separately
-safe tmux fallback, exact-ID resume, pending empty-ID behavior, stale callbacks,
+native-only/no-terminal-fallback refusal, exact-ID resume, pending empty-ID behavior, stale callbacks,
 normal/abrupt exit cleanup, nested names/profiles and installed CLI composition.
 
 Verify portable/native import/export, actual receiving prior context/new turn,
@@ -127,8 +125,8 @@ TASK-026/028 and archived CHANGE-010 retain original historical evidence. Their
 native version/platform/prompt captures are observations, not runtime gates.
 Acceptance for this release must cover changed code/modes through FEATURE-011.
 A known historical composer layout does not establish safe input for all models
-or terminal sizes. Native primary delivery and tmux fallback remain separate
-claims. Preserve actual assistant-image/summary/tool persistence limitations and
+or terminal sizes. Historical terminal captures do not authorize message fallback
+for this built-in; native delivery remains required regardless of hosting terminal. Preserve actual assistant-image/summary/tool persistence limitations and
 loss accounting rather than advertising lossless transfer.
 
 Clear/fork/resume/rewind/compaction must use actual supported native identity and
@@ -137,4 +135,3 @@ requested operation; do not assign current identity from an unrelated cache or
 use an old whole-file import seal as current-process liveness. No regression in
 same-session worker cleanup or ordinary configured TUI behavior is implied by
 simplifying the internal proof model.
-

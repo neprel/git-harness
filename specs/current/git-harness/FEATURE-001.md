@@ -25,7 +25,7 @@ All target commands accept `--target PATH` (default `.`, except system-wide `sto
 |---|---|---|
 | config | --config-dir PATH (.), --harness H (repeatable, default all), --dry-run | Install integration files and managed instructions |
 | prime | none | Short Markdown usage on stdout |
-| init | --harness H, --session ID, --claude-socket PATH, --opencode-url URL, --pi-socket PATH, --tmux-pane ID, --tmux-socket PATH, --no-tmux, internal --hook H | Register current or explicitly identified session; print target and agent ID |
+| init | --harness H, --session ID, --claude-socket PATH, --opencode-url URL, --pi-socket PATH, --tmux-pane ID, --tmux-socket PATH, --no-tmux, internal --hook H | Register current or explicitly identified session; report registration without claiming live availability |
 | check | --json | Read-only session, transport, trigger and history report |
 | run | --harness H (saved if absent), --print | Ensure selected harness configuration, then start or resume; print mode plans setup/launch without writes |
 | stop | --gc, --agent-id ID, --session ID, --watcher SELECTOR, --timer SELECTOR, --timeout DURATION (5s), internal --hook H | Stop target triggers or collect system-wide orphan workers with --gc; preserve history |
@@ -39,7 +39,15 @@ Watcher and timer also accept `--name NAME` (optional), `--background/-b` (off),
 
 ## R3 - Results
 
-Exit 0: operation succeeded, no change necessary, or identical trigger already running. Exit 1: other failure. Exit 2: invalid arguments/configuration. Exit 3: confirmed unavailable. Exit 4: unsupported capability. Exit 5: timeout or uncertain delivery (do not retry blindly). Exit 6: conflict. A `check` returns 3 for confirmed offline, 5 for unknown availability, and 0 for confirmed reachable. JSON results use stable named fields; errors include a short code and message on stderr. `run` returns the harness exit status if launched. A successful background command means the worker acquired its lock and published its record. Nonfatal Git Harness warnings MUST NOT be printed in normal human command output or diagnostic stderr. Retain existing diagnostic logging where available and existing structured JSON warning/result fields. Actual command errors and exit statuses remain visible. Read-only commands MUST NOT create or update files merely to log a warning. Existing verbose diagnostics may remain; add no new option or logging service. Native TUI output is not filtered. Acceptance by a transport is not proof of inference or task completion.
+Exit 0: operation succeeded, no change necessary, or identical trigger already running. Exit 1: other failure. Exit 2: invalid arguments/configuration. Exit 3: confirmed unavailable. Exit 4: unsupported capability. Exit 5: timeout or uncertain delivery (do not retry blindly). Exit 6: conflict. A `check` returns 3 for confirmed offline, 5 for unknown availability, and 0 for confirmed reachable. JSON results use stable named fields. Normal human errors use a short common message and a useful next action on stderr; existing internal error codes/details belong to --verbose, not the default presentation. Preserve actual exit codes and structured fields; never convert uncertainty into success. `run` returns the harness exit status if launched. A successful background command means the worker acquired its lock and published its record. Nonfatal Git Harness warnings MUST NOT be printed in normal human command output or diagnostic stderr. Retain existing diagnostic logging where available and existing structured JSON warning/result fields. Actual command errors and exit statuses remain visible. Read-only commands MUST NOT create or update files merely to log a warning. Existing verbose diagnostics may remain; add no new option or logging service. Native TUI output is not filtered. Acceptance by a transport is not proof of inference or task completion.
+
+### Common human presentation
+
+Apply a small common presentation at existing command/result/error boundaries for Git Harness-generated operational output. Default human text states the result and needed next action, not selected adapter/backend name, transport, native API/proof terminology, absolute descriptor path or redundant status prefixes. Preserve useful user-facing agent labels, worker names/selectors/counts, event paths and requested options where relevant. Do not regex-strip arbitrary adapter prose, filter native UI streams or build a new error/logging framework.
+
+Use existing --verbose for safe underlying reason/code/target/transport details without printing payloads, secrets or raw profiles. Existing --quiet suppresses routine successes, not failures. Existing check/sync JSON, hook outputs, MCP structured result fields and all exit/status meanings remain compatible; no message --json or new flag is introduced. Explicit config/sync --dry-run and run --print keep their useful selected edit/launch/history plans, including intentionally requested paths/argv. Normal required setup/trust/recovery instructions remain actionable; identify a client only when essential to a user-requested setup action, not as routine backend disclosure.
+
+Unknown readiness is not confirmed offline, uncertain delivery may already have arrived, and successful submission is not completed work. Map known outcomes to concise truthful text, retaining a safe specific action where established rather than only saying operation failed. For destination history import, distinguish observed profile use from inability to verify profile inactivity in safe diagnostics; both retain existing protective refusal. Do not stop other sessions, bypass import inactivity, manufacture Pi admission or silently retry.
 
 ## R4 - Distribution checks
 
@@ -138,7 +146,7 @@ Reject empty or invalid values. Explicit file targets bypass the directory and f
 | History retention | Unlimited; no automatic deletion |
 | History compression | None |
 | History synchronization | Enabled automatically by normal managed run; explicit sync also enables it |
-| Transport priority | Native, then verified safe tmux fallback |
+| Transport priority | Native only for all built-ins; shared safe tmux fallback only for future no-native-SEND adapters |
 | Agent identifier | unique-namer animal category, four alphanumeric suffix characters |
 
 Define shared defaults once in code. Test actual behavior with omitted arguments, explicit overrides and invalid values. Test help output against the same defaults. Do not require the user to set an environment variable or pass an optional parameter to obtain the documented default behavior.
@@ -146,3 +154,7 @@ Define shared defaults once in code. Test actual behavior with omitted arguments
 ## R7 - Saved-trigger and MCP CLI forms
 
 `--save` and `--remove NAME` are mutually exclusive. `--save` requires a nonempty --name; foreground/background still selects immediate execution, while later managed restoration is always background. Plain watcher/timer commands remain transient. Remove requires no watcher paths or timer schedule and rejects simultaneous execution options; it accepts target and normal operational/verbosity options. No --add alias is introduced. FEATURE-004 R5/R6 and FEATURE-013 define the new behavior. Config/prime retain their existing target-option exceptions; mcp uses its explicit launch context.
+
+## R8 - Readable public overview
+
+Keep root README concise and scannable with quickstart near the top, accurate five-client/setup references and links to detailed guides. Provide one informative overview diagram plus a compact Mermaid flow for each messaging, watcher, timer and history feature; each feature has one working command and a concrete outcome/important limit. Show directory-addressed existing conversations, change/inactivity behavior, interval/cron with saved restoration, and source-exit/checkpoint/destination continuation respectively. Do not imply universal delivery, completed work from admission, lossless history or Git auto-commit. Reuse available Mermaid rendering/link/CLI checks, add no dependency/site/framework. Native/internal implementation tables do not replace readable user flows. Use current published-release references and distinguish unreleased behavior truthfully.

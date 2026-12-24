@@ -115,8 +115,11 @@ cleanup failure or missing native outcomes fail the relevant case.
 For each adapter, demonstrate ordinary configured TUI registration, first/later
 user turn, native delivery to the same actual conversation, truthful idle/busy/
 uncertain behavior, run/resume, normal/empty exit and original-worker cleanup.
-Test safe tmux fallback separately in verified layouts, including paste then
-separate Enter and refusal for busy/partial input/approval; no automatic retry.
+For all five built-ins, verify native-only routing and no terminal capture/paste/
+Enter on disabled, missing or failed native delivery. Test the retained shared tmux
+transport separately with a future/no-native-SEND test adapter in verified layouts,
+including literal paste then separate Enter and existing refusal checks; do not
+implement a real future adapter or multiply Native cohorts. No automatic retry.
 Native UI Working is observed while a mock response is deliberately pending,
 without an Enter-to-paint timing threshold. Unknown mode/layout support remains
 explicit; no headless/new-conversation substitution or silent required skip.
