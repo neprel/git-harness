@@ -476,6 +476,21 @@ def retain_closed_native_history(native, snapshot, baseline, home, output):
     write("basis.json", json.dumps(details).encode())
 
 
+def native_project_config(home, environment):
+    """Native's documented default/custom decision location, never a write target."""
+    selected = native_home(environment)
+    assert home.is_absolute() and home.resolve() == home and selected == home
+    parent = Path(environment["HOME"])
+    assert parent.is_absolute() and parent.resolve() == parent and parent.is_dir()
+    assert parent.stat().st_uid == os.geteuid() and home.stat().st_uid == os.geteuid()
+    if "CLAUDE_CONFIG_DIR" in environment:
+        explicit = Path(environment["CLAUDE_CONFIG_DIR"])
+        assert explicit == home and explicit.resolve() == explicit
+        return home / ".claude.json"
+    assert home == parent / ".claude"
+    return parent / ".claude.json"
+
+
 def prepare_native_project(target, home, output):
     """Native owns fresh project trust before product configuration or messages."""
     from git_harness.harnesses.claude import metadata
@@ -483,10 +498,11 @@ def prepare_native_project(target, home, output):
     from tests.native.claude.channel_controller import View, process_alive
 
     cwd = target.launch_directory
+    native_config = native_project_config(home, os.environ)
     for folder in (cwd, home, Path(os.environ["HOME"])):
         assert folder.is_dir() and folder.resolve() == folder
         assert folder.stat().st_uid == os.geteuid()
-    for path in (target.path, cwd / ".mcp.json", cwd / ".claude", home / ".claude.json"):
+    for path in (target.path, cwd / ".mcp.json", cwd / ".claude", native_config):
         assert not path.exists() and not path.is_symlink()
     wire = json.loads(Path(__file__).with_name("wire.json").read_text())
     assert os.environ["ANTHROPIC_MODEL"] == wire["model"]
@@ -556,7 +572,6 @@ def prepare_native_project(target, home, output):
             case.view.pump()
         assert case.view.status == 0 and not process_alive(case.view.pid, case.view.birth)
         assert not target.path.exists()
-        native_config = home / ".claude.json"
         assert native_config.is_file() and not native_config.is_symlink()
         decision = native_config.read_bytes()
         assert json.loads(decision)["projects"][str(cwd)]["hasTrustDialogAccepted"] is True
@@ -1581,7 +1596,7 @@ class Scenario:
             "descriptor_absent": True,
         }
         configure_managed_project(self.target.launch_directory, dict(os.environ))
-        assert (self.home / ".claude.json").read_bytes() == native_decision
+        assert native_project_config(self.home, os.environ).read_bytes() == native_decision
         first = self.launch("fresh")
         assert first.session_id != preparation_sid
         self.state["native_preparation"]["managed_sid_distinct"] = True

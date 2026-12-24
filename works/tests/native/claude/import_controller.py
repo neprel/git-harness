@@ -102,10 +102,27 @@ class ImportedScenario(base.Scenario):
 
     def run(self):
         self.state["scope"] = "one imported TUI, common pending import admission/reuse and one turn"
+        from tests.native.claude.import_capsule import configure_imported_project
+
+        assert "CLAUDE_CONFIG_DIR" not in os.environ
+        preparation_sid, decision = base.prepare_native_project(
+            self.target, self.home, self.output / "native-preparation"
+        )
+        self.state["configuration_preserved_user_entries"] = configure_imported_project(
+            self.target.launch_directory, dict(os.environ)
+        )
+        assert base.native_project_config(self.home, os.environ).read_bytes() == decision
+        self.state["native_preparation"] = {
+            "normal_exit": 0,
+            "forced_cleanup": False,
+            "descriptor_absent": True,
+        }
         seed, written, initial = seed_pending_import(
             self.target, dict(os.environ), self.remaining(base.DEFAULT_TIMEOUT)
         )
         native = written.session
+        assert seed.session_id != preparation_sid and native.session_id != preparation_sid
+        self.state["native_preparation"]["import_sid_distinct"] = True
         original = native.history_path.read_bytes()
         assert len(original) <= 1024**2
         (self.output / "imported-before.jsonl").write_bytes(original)
@@ -142,6 +159,8 @@ class ImportedScenario(base.Scenario):
         assert "CLAUDE_CONFIG_DIR" not in os.environ
         owned = self.launch("import")
         assert owned.session_id == native.session_id and owned.owner is not None
+        assert owned.session_id != preparation_sid
+        self.state["native_preparation"]["managed_sid_distinct"] = True
         assert read_context.home(owned) == self.home == storage.native_home(os.environ)
         assert "CLAUDE_CONFIG_DIR" not in base.psutil.Process(owned.owner.process.pid).environ()
         self.state["imported_default_selector_unset"] = True

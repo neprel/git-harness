@@ -702,8 +702,9 @@ def test_managed_channels_development_choice_requires_fresh_departure_once(tmp_p
         "gateway",
     ],
 )
+@pytest.mark.parametrize("default_profile", [False, True])
 def test_fresh_preparation_requires_native_decision_normal_exit_and_no_product_config(
-    workspace, tmp_path, monkeypatch, failure
+    workspace, tmp_path, monkeypatch, failure, default_profile
 ):
     import json
     import os
@@ -712,8 +713,21 @@ def test_fresh_preparation_requires_native_decision_normal_exit_and_no_product_c
     from git_harness.session import Target
     from tests.native.claude import channel_controller, controller
 
-    home = workspace.root / "custom-native-claude"
-    home.mkdir()
+    home = (
+        Path(workspace.environment["HOME"]) / ".claude"
+        if default_profile
+        else workspace.root / "custom-native-claude"
+    )
+    home.mkdir(exist_ok=True)
+    if default_profile:
+        monkeypatch.delenv("CLAUDE_CONFIG_DIR", raising=False)
+    else:
+        monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(home))
+    decision_path = (
+        Path(workspace.environment["HOME"]) / ".claude.json"
+        if default_profile
+        else home / ".claude.json"
+    )
     target = Target(workspace.work / "owned-recipient.json", workspace.work)
     binary = workspace.bin / "claude"
     binary.write_text("never executed")
@@ -743,7 +757,7 @@ def test_fresh_preparation_requires_native_decision_normal_exit_and_no_product_c
         def __init__(self, argv, environment, cwd):
             assert argv == [str(binary)] and cwd == workspace.work
             assert not target.path.exists() and not (cwd / ".claude").exists()
-            (home / ".claude.json").write_text(
+            decision_path.write_text(
                 json.dumps(
                     {
                         "unknown": {"preserve": True},
@@ -828,7 +842,7 @@ def test_fresh_preparation_requires_native_decision_normal_exit_and_no_product_c
     preparation_sid, decision = controller.prepare_native_project(
         target, home, tmp_path / "evidence"
     )
-    assert preparation_sid == sid and decision == (home / ".claude.json").read_bytes()
+    assert preparation_sid == sid and decision == decision_path.read_bytes()
     assert json.loads(decision)["unknown"] == {"preserve": True}
     assert not target.path.exists() and not (workspace.work / ".mcp.json").exists()
     assert actions == [
@@ -850,6 +864,8 @@ def test_standard_case_prepares_before_product_config_and_requires_distinct_fres
 
     home = workspace.root / "custom-native-claude"
     home.mkdir()
+    monkeypatch.setenv("HOME", workspace.environment["HOME"])
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(home))
     native = home / ".claude.json"
     target = Target(workspace.work / "owned-recipient.json", workspace.work)
     calls = []

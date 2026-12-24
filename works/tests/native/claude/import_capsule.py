@@ -112,6 +112,42 @@ def admit(request, fixture, classes):
     return kind
 
 
+def configure_imported_project(directory, environment):
+    """Keep the original imported user-entry merge after Native-owned preparation."""
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import ConfigureRequest
+    from git_harness.invocation import installed_invocation
+
+    project = directory / ".claude"
+    project.mkdir()
+    project.joinpath("settings.json").write_text(
+        json.dumps(
+            {
+                "disabledMcpjsonServers": ["git-harness-tools"],
+                "enabledMcpjsonServers": ["git-harness"],
+                "env": {"TASK012_USER_SETTING": "preserve"},
+                "hooks": {
+                    "SessionStart": [{"hooks": [{"type": "command", "command": "/usr/bin/true"}]}]
+                },
+            }
+        )
+    )
+    HARNESSES["claude"].configure(
+        ConfigureRequest(
+            directory,
+            directory,
+            environment,
+            installed_invocation(module="git_harness"),
+        )
+    )
+    configured = json.loads(project.joinpath("settings.json").read_text())
+    assert configured["disabledMcpjsonServers"] == ["git-harness-tools"]
+    assert configured["enabledMcpjsonServers"] == ["git-harness"]
+    assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
+    assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
+    return True
+
+
 def exercise(request, monkeypatch, output, root):
     mac = sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
     assert mac or (
@@ -120,10 +156,7 @@ def exercise(request, monkeypatch, output, root):
         and Path("/.dockerenv").is_file()
     ), "Claude native acceptance requires private Linux ARM Docker or macOS before client lookup"
     import git_harness
-    from git_harness.harnesses import HARNESSES
-    from git_harness.harnesses.base import ConfigureRequest
     from git_harness.harnesses.claude.storage import native_home
-    from git_harness.invocation import installed_invocation
     from tests.support.native_isolation import (
         enable_loopback,
         run_audited_client,
@@ -140,7 +173,7 @@ def exercise(request, monkeypatch, output, root):
             "common admission/reuse and normal finalization"
         ),
         "audited_root_invocations": 0,
-        "native_foreground_limit": 1,
+        "native_foreground_limit": 2,
     }
     proxy = proxy_thread = None
     proxy_requests = []
@@ -324,36 +357,6 @@ def exercise(request, monkeypatch, output, root):
             home.joinpath("settings.json").write_text(
                 json.dumps({"forceLoginMethod": "gateway", "forceLoginGatewayUrl": provider.url})
             )
-            project = workspace.work / ".claude"
-            project.mkdir()
-            project.joinpath("settings.json").write_text(
-                json.dumps(
-                    {
-                        "disabledMcpjsonServers": ["git-harness-tools"],
-                        "enabledMcpjsonServers": ["git-harness"],
-                        "env": {"TASK012_USER_SETTING": "preserve"},
-                        "hooks": {
-                            "SessionStart": [
-                                {"hooks": [{"type": "command", "command": "/usr/bin/true"}]}
-                            ]
-                        },
-                    }
-                )
-            )
-            HARNESSES["claude"].configure(
-                ConfigureRequest(
-                    workspace.work,
-                    workspace.work,
-                    environment,
-                    installed_invocation(module="git_harness"),
-                )
-            )
-            configured = json.loads(project.joinpath("settings.json").read_text())
-            assert configured["disabledMcpjsonServers"] == ["git-harness-tools"]
-            assert configured["enabledMcpjsonServers"] == ["git-harness"]
-            assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
-            assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
-            report["configuration_preserved_user_entries"] = True
             try:
                 report["audited_root_invocations"] += 1
                 try:
@@ -390,6 +393,8 @@ def exercise(request, monkeypatch, output, root):
             if state is not None:
                 report["controller"] = state
             assert result.returncode == 0
+            assert state["configuration_preserved_user_entries"] is True
+            report["configuration_preserved_user_entries"] = True
             assert (
                 state["result"] == "passed"
                 and not state["forced_cleanup"]
