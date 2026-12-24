@@ -1,7 +1,7 @@
 ---
 id: CHANGE-022
 title: Native-only built-in messaging, clear common CLI results and feature diagrams
-status: draft
+status: approved
 base_revision: 66d3af16e5e6959b1b328b6d3f986df845703ac2
 ---
 # Confirmed owner intent
@@ -124,3 +124,6 @@ Coordinated001/002/003 common human wording preserves accepted/deferred/unavaila
 Reserved097–100/initial18points are planning only pending exact owner packet approval and the ONE bounded estimate batch. Existing seven jobs/fourportablecells, affected native properties and final same-SHA three-green/build-only/source-package/privacy/independent readiness remain required; accepted readiness precedes manager spec/tag/publication/cleanup. Release1.0.8/history remain immutable. No unresolved blocker/debt or extra questionnaire, approval layer, replay/proof artifact is added by this review.
 
 Mind: applied owner NORM001 correction and07363875 native-fallback policy map; reused source/structural Channels and truthful-outcome findings. Geometry design is discarded, not a future item; historical refusal remainsUNKNOWN. B1/resolution captured here, no duplicate notes/private evidence. Static PASS is not implementation or release acceptance.
+
+# Owner approval
+Owner approved the corrected native-only/Channels packet on2026-12-24 (reply: approve), after independent PASS97beeb0c6af75a32199d5620de148e2e9711bd26 of bc7779e7e1e556162e9d3dd0f0e23064dfc46932. The nine proposed contract/scenario artifacts are frozen at that reviewed revision; this approval does not restore geometry scope. Earlier static geometry approval is superseded. TASK-097–100 created with initial pending estimates; one required scoped estimate batch and manager verification precede implementation. Existing1.0.8/product/current specs remain unchanged until authorized execution/application.
