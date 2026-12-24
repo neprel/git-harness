@@ -17,10 +17,10 @@ Make README informative with five concise user-flow diagrams under corrected own
 Use exact corrected packet after PASS97beeb0c and ownerapproval2026-12-24. Geometry work is discarded, not future scope. Existing Native APIs and shared mechanisms only; no owner state/profile mutation or transcript copies, real credentials/paid inference, new dependency/framework/registry/logger/matrix/branch/PR. No terminal delivery for built-ins and no fake receipt. Product commands run in works/.
 
 ## Acceptance criteria
-- [ ] Root README has an informative directory-addressed caller/CLI-MCP/running-conversation overview and one compact Mermaid diagram for EACH messaging, watcher, timer and history feature.
-- [ ] Each feature has one runnable command and short expected result/important limit. Show matching/debounce or one-shot inactivity/rearm, interval/cron/saved restoration, source exit/checkpoint/destination continuation; admission is not completion, no automatic Git/lossless portability claims.
-- [ ] Keep quickstart near top, five supported client names, concise bullets/linked guides, current release reference and accurate native-only/Claude Channels/future-only fallback scope. No guide wall or stale version/platform/runtime-ID table.
-- [ ] Render all diagrams with existing available tooling/browser, validate local links/anchors and actual CLI examples; no new dependencies/site/framework or Native runs. Coordinate unreleased versus published wording with TASK-100; do not duplicate detailed implementation in rootREADME.
+- [x] Root README has an informative directory-addressed caller/CLI-MCP/running-conversation overview and one compact Mermaid diagram for EACH messaging, watcher, timer and history feature.
+- [x] Each feature has one runnable command and short expected result/important limit. Show matching/debounce or one-shot inactivity/rearm, interval/cron/saved restoration, source exit/checkpoint/destination continuation; admission is not completion, no automatic Git/lossless portability claims.
+- [x] Keep quickstart near top, five supported client names, concise bullets/linked guides, current release reference and accurate native-only/Claude Channels/future-only fallback scope. No guide wall or stale version/platform/runtime-ID table.
+- [x] Render all diagrams with existing available tooling/browser, validate local links/anchors and actual CLI examples; no new dependencies/site/framework or Native runs. Coordinate unreleased versus published wording with TASK-100; do not duplicate detailed implementation in rootREADME.
 
 ## Progress
 SUBMITTED exact `34c42ef101f8b75917d2c72f7eea2125de66e238` atop accepted098 correction `f8edb838`: ONLY rootREADME changed; every works/ byte remains parent-identical. Overview connects callers and automation through CLI/localMCP and target directory to its running conversation. Four separate compact Mermaid flows accompany one command/result/limit each for messaging, change/inactivity watching, saved interval/cron ticks and normal-exit/checkpoint/destination continuation with explicit optional Git handoff.
@@ -38,7 +38,11 @@ Initial manager proposal3 preserved; developer proposes3. One root README needs 
 Initial normal-inbox reviewer/1 review exact `34c42ef101f8b75917d2c72f7eea2125de66e238`: rootREADME only against approved022. Verify first-look value/directory addressing, five diagrams/actual examples, concise quickstart and truthful current/upcoming/native trust/admission/history limits. Reuse rendered five-diagram/parser/link evidence, no duplicate Native/runtime/package work needed for this editorial task.100 integration gates unchanged; shared index/owner/peer files preserved. Corrections directly original reviewer.
 
 ## Review
-Pending.
+ACCEPT — AC1–4 pass at exact34c42ef101f8b75917d2c72f7eea2125de66e238 atopaccepted098f8. Independent complete README inspection confirms root-only delta and live pin parity; works/runtime/workflow remain unchanged. Reused adequate five rendered SVGs, five shell blocks, seven actual parser forms and sixteen link/anchor checks; no duplicate renderer, Native or package execution.
+
+Overview explains directory-addressed CLI/MCP and running conversations; four separate compact feature diagrams pair with usable command examples and concrete outcome/limit prose. Quickstart is near the top, all five clients are named, and native consent/policy, admission-versus-completion, inactivity rearm, readiness coalescing/saved restoration, normal-exit checkpoint/history losses and explicit Git handoff are truthful. Published1.0.8 is explicitly distinguished from upcoming managed Channels/native-only behavior. No universal/lossless/automatic-Git or fake-receipt promise found.
+
+No blocker/debt. This accepts editorial scope only; TASK100 owns actual bothOS default Claude/AG qualification, integrated packages/privacy and final release gates. Mind: reused NORM-001 and089 concise existing-renderer approach; no novel general capture required.
 
 ## Decisions
 Owner approved revised022 on2026-12-24 after explicitly rejecting geometry/native-terminal emulation. All five built-ins native-only/Claude Channels, future unsupported/noSEND adapter only may use shared guarded tmux paste then separate Enter. Prior geometry packet is superseded;1.0.8 immutable.
