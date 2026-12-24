@@ -25,6 +25,8 @@ Use the approved packet at e7c64ae3554f2a2016c5cb6b8f27f34d7ac4f558, recorded ow
 - [x] Accepted readiness hands off explicit manager post-closure obligations: apply/archive CHANGE-021 with base checks, authorized tag/Trusted Publishing, verify actual published bytes/provenance, then safe branch/PR cleanup preserving history/owner changes. Do not mark future delivery actions already complete.
 
 ## Progress
+POST-READINESS DELIVERY: manager closed accepted readiness397e5221 and applied/archived exact approved CHANGE-021 with nine base/approved-content checks at baf2ab69. Tag/PyPI1.0.8 absent before operation; annotated v1.0.8 created and verified exact0b22, normal tag push succeeded. Actual tag Release51486267652 is now in progress (tag-push/Trusted Publishing path), not yet verified published. Build-only51485120128/source/three full7 greens/final acceptance remain immutable. No private task/spec/probe/owner overlays pushed. Reviewer/1 assigned sole publication/artifact/PyPI provenance verification, no replay/tag mutation; cleanup remains future.
+
 **FINAL independent readiness ACCEPT — reviewer/1**, exact0b22fb707515f769b3c4f7117c021aa4f286fb2c/publicmain, version1.0.8, approved021/e7c64ae3;30-path delta atop accepted0947e9. All six criteria pass as readiness/handoff, not future publication. Source/dependencies and revised agreed8(initial/prior5) unchanged. Accepted091–094 and all historical source findings/observations retained through Git and material probes; no old incident-cause inference.
 
 Three complete same-SHA normal seven-job greens: [MAIN151468045320a2](https://github.com/neprel/git-harness/actions/runs/51468045320/attempts/2), [MAIN251474457662a3](https://github.com/neprel/git-harness/actions/runs/51474457662/attempts/3), [MAIN351481495776a1](https://github.com/neprel/git-harness/actions/runs/51481495776). Earlier unacquired Mac cancellations are ENV history; selectively rerun cells actually passed and carried executions were independently distinguished by runner/steps/timestamps. BothOS17adapter+3integration, Linux4foundation, currentPi/OC/defaultMCP/real-tmux/stableID-privategen/savedworker assertions PASS with explicit fixture and producer limits below. Linuxportable7359/85.3941267%branch each311/312/313, Mac3127373/85.4404946%, noF-E-skip. Both312freshwheel/sdist29P. Original run ZIPs retained once locally, no raw private upload.
@@ -80,7 +82,7 @@ Move to done/developer for manager readiness closure. This accepts the future ma
 
 ## Post-closure manager delivery — FUTURE, not yet performed
 - [x] Apply/archive approved CHANGE-021 with base checks after readiness closure.
-- [ ] Recheck version/tag availability and perform already authorized exact-source tag/Trusted Publishing.
+- [x] Recheck version/tag availability and push the already authorized exact-source annotated tag; Trusted Publishing outcome still pending verification.
 - [ ] Verify actual publication/provenance and downloaded wheel/sdist bytes against that tag run's original artifact.
 - [ ] Complete authorized safe consolidation/cleanup preserving source/task ancestry, owner files/index/private evidence.
 
