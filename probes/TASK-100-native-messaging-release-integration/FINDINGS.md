@@ -1,4 +1,10 @@
-# TASK100 current qualification boundary
+# Current initialized-schema evidence and compatibility proposal
+
+ONE authorized initialize-only producer reference completed2026-12-24: research6d0920f9/runtime5fba/exactAG1.6.4, source+installed120-byte parity, existing900/audited isolation/prefix/Native initialization. Actual normalNative0/audit0/positiveownerGone/no descriptor/modelturn0; stopped before cycle phases/import. Private selected-schema vectors/hash/context retained before innercleanup; no rows/database/profile copy. Actual26 versus template21: every shared PRAGMA tuple and order matches; five trailing NOTNULL/nonPK additions, four numeric/defaultfalse (non_top_level,pinned,coordinator,has_waiting_steps), one TEXT/defaultempty (spawner_conversation_id). Original failed database vector was lost: this is a distinct producer reference, not its reconstructed schema.
+
+Minimum proposed correction, NOT implemented: accept only existing exact21 or exact observed26 schema, insert explicit21 known column names so Native supplies its own observed defaults; no generic extra-column ignore/DDL/cache replacement/relaxed unknown schema. Preserve Native index/table/rows/unknown data, inactivity/identity/budget/atomicrollback/readback. Owning26-column insertion/default-preservation and altered-type/default/nullability/order/unknownextra refusal controls before any runtime qualification. R1 independent vector/compatibility check requested; manager disposition required before code/newNative. Eight Python research stop/privacy controls/Ruff2 passed; no additional observation needed for vector collection.
+
+## Prior decisive failure boundary
 
 Developer/1,2026-12-24. Candidate5fba212c, diagnostic runtime3d3 atop325/e969.
 
