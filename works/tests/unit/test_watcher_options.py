@@ -73,7 +73,7 @@ def test_invalid_patterns_fail_before_native_monitoring(workspace, paths):
 
 
 def test_missing_registration_is_not_reported_as_a_running_watcher(capsys):
-    assert main(["watcher", "--path", "tasks/**"]) == 2
+    assert main(["watcher", "--path", "tasks/**", "--verbose"]) == 2
     assert "invalid_registration" in capsys.readouterr().err
 
 
