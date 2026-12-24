@@ -348,3 +348,164 @@ def test_channel_first_inventory_refuses_other_context_or_payload(change):
         content.insert(-1, {"type": "text", "text": "unknown retry feedback"})
     with pytest.raises(ValueError):
         capsule.classify(body, wire)
+
+
+def test_channel_history_oracle_preserves_actual_decoder_envelope_and_source(tmp_path):
+    from types import SimpleNamespace
+
+    from git_harness.harnesses.claude import history as codec
+    from tests.native.claude import controller
+    from tests.unit.test_claude_channel_history import SID, raw, records
+
+    rows = records(tmp_path)
+    rows[0]["message"]["content"] = capsule.channel_payload(capsule.PAYLOAD)
+    rows[1]["message"]["content"][0]["text"] = capsule.FIXED
+    decoded = codec.decode(raw(rows), SID, tmp_path)
+    native = SimpleNamespace(harness="claude", session_id=SID)
+    controller.require_channel_pair(
+        decoded.events, native, capsule.PAYLOAD, capsule.FIXED, source=native
+    )
+    assert all(event.content.text != capsule.PAYLOAD for event in decoded.events)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "bare",
+        "foreign-envelope",
+        "payload",
+        "reply",
+        "order",
+        "role",
+        "kind",
+        "sid",
+        "harness",
+        "extra",
+        "prefix",
+        "missing",
+        "source",
+    ],
+)
+def test_channel_history_oracle_refuses_nonliteral_or_foreign_pairs(tmp_path, change):
+    from dataclasses import replace
+    from types import SimpleNamespace
+
+    from git_harness.harnesses.claude import history as codec
+    from git_harness.history import EventKind, MessageContent, Role
+    from tests.native.claude import controller
+    from tests.unit.test_claude_channel_history import SID, raw, records
+
+    rows = records(tmp_path)
+    rows[0]["message"]["content"] = capsule.channel_payload(capsule.PAYLOAD)
+    rows[1]["message"]["content"][0]["text"] = capsule.FIXED
+    events = list(codec.decode(raw(rows), SID, tmp_path).events)
+    if change in {"bare", "foreign-envelope", "payload"}:
+        text = {
+            "bare": capsule.PAYLOAD,
+            "foreign-envelope": capsule.channel_payload(capsule.PAYLOAD).replace(
+                'source="git-harness"', 'source="foreign"'
+            ),
+            "payload": capsule.channel_payload("another message"),
+        }[change]
+        events[0] = replace(events[0], content=MessageContent(text))
+    elif change == "reply":
+        events[1] = replace(events[1], content=MessageContent("another reply"))
+    elif change == "order":
+        events.reverse()
+    elif change == "role":
+        events[0] = replace(events[0], role=Role.ASSISTANT)
+    elif change == "kind":
+        events[0] = replace(events[0], kind=EventKind.TOOL_CALL)
+    elif change in {"sid", "harness"}:
+        field = "session_id" if change == "sid" else "harness"
+        events[0] = replace(
+            events[0], provenance=replace(events[0].provenance, **{field: "foreign"})
+        )
+    elif change == "extra":
+        events.append(events[1])
+    elif change == "missing":
+        events = []
+    with pytest.raises(AssertionError):
+        controller.require_channel_pair(
+            events,
+            SimpleNamespace(harness="claude", session_id=SID),
+            capsule.PAYLOAD,
+            capsule.FIXED,
+            source=None
+            if change == "source"
+            else SimpleNamespace(harness="claude", session_id=SID),
+            prefix_matches=change != "prefix",
+        )
+
+
+def test_private_canonical_comparison_survives_existing_retainer_cleanup_and_stays_private(
+    tmp_path,
+):
+    import tempfile
+    from types import SimpleNamespace
+
+    from git_harness.harnesses.claude import history as codec
+    from scripts.run_native import retain_private_evidence
+    from tests.native.claude import controller
+    from tests.support.native_isolation import record_failure
+    from tests.unit.test_claude_channel_history import SID, raw, records
+
+    with tempfile.TemporaryDirectory(dir=tmp_path) as folder:
+        output = Path(folder) / "claude-evidence"
+        output.mkdir()
+        rows = records(tmp_path)
+        rows[0]["message"]["content"] = capsule.channel_payload(capsule.PAYLOAD)
+        rows[1]["message"]["content"][0]["text"] = capsule.FIXED
+        events = codec.decode(raw(rows), SID, tmp_path).events
+        native = SimpleNamespace(harness="claude", session_id=SID)
+        controller.require_channel_pair(
+            events, native, capsule.PAYLOAD, capsule.FIXED, source=native, output=output
+        )
+        assert not (output / "canonical-comparison.private.json").exists()
+        with pytest.raises(AssertionError):
+            controller.require_channel_pair(
+                events,
+                native,
+                capsule.PAYLOAD,
+                capsule.FIXED,
+                source=SimpleNamespace(harness="claude", session_id="foreign"),
+                output=output,
+            )
+        private = (output / "canonical-comparison.private.json").read_bytes()
+        vector = json.loads(private)
+        assert vector["actual_count"] == vector["expected_count"] == 2
+        assert vector["source_matches"] is False
+        assert SID.encode() not in private and capsule.PAYLOAD.encode() not in private
+        assert capsule.FIXED.encode() not in private
+        public = record_failure(output, "claude-ordinary", {"error_type": "AssertionError"})
+        assert "canonical-comparison" not in json.dumps(public)
+        retained = tmp_path / "retained.private"
+        retain_private_evidence(Path(folder), retained)
+    assert (retained / "claude-evidence/canonical-comparison.private.json").read_bytes() == private
+
+
+def test_private_comparison_write_error_preserves_exact_primary_assertion(tmp_path, monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    from git_harness.harnesses.claude import history as codec
+    from tests.native.claude import controller
+    from tests.unit.test_claude_channel_history import SID, raw, records
+
+    rows = records(tmp_path)
+    rows[0]["message"]["content"] = capsule.channel_payload(capsule.PAYLOAD)
+    rows[1]["message"]["content"][0]["text"] = capsule.FIXED
+    events = codec.decode(raw(rows), SID, tmp_path).events
+    native = SimpleNamespace(harness="claude", session_id=SID)
+    observed = []
+
+    def refuse_write(*args, **kwargs):
+        observed.append(sys.exc_info()[1])
+        raise PermissionError("synthetic private observer error")
+
+    monkeypatch.setattr(Path, "write_text", refuse_write)
+    with pytest.raises(AssertionError) as captured:
+        controller.require_channel_pair(
+            events, native, "wrong payload", capsule.FIXED, source=native, output=tmp_path
+        )
+    assert observed == [captured.value]

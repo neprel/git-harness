@@ -100,7 +100,7 @@ def test_oversize_selected_rows_unavailable_without_truncation():
     assert projection.closed_text_facts({"resume_history": history})["resume_history"] == history
 
 
-def test_same_one_existing_capture_and_assertion_survive_optional_diagnostic_failure():
+def test_optional_legacy_ui_projection_cannot_gate_native_channel_resume():
     tree = ast.parse(Path(controller.__file__).read_text())
     scenario = next(
         node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "Scenario"
@@ -114,7 +114,7 @@ def test_same_one_existing_capture_and_assertion_survive_optional_diagnostic_fai
         if isinstance(node, ast.Assign) and ast.unparse(node.targets[0]) == "resume_screen"
     )
     wrapper = ast.parse("def check(self): pass").body[0]
-    wrapper.body = copy.deepcopy(run.body[index : index + 3])
+    wrapper.body = copy.deepcopy(run.body[index : index + 2])
     row = {
         "text": "\n".join(
             [

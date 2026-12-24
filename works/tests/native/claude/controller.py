@@ -27,7 +27,7 @@ from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ProbeRequest
 from git_harness.harnesses.claude.storage import _regular_file, native_home
-from git_harness.history import HistoryStore
+from git_harness.history import EventKind, HistoryStore, MessageContent, Role
 from git_harness.local_state import launch_record
 from git_harness.processes import ProcessIdentity, read_workers
 from git_harness.session import (
@@ -336,6 +336,71 @@ def owned_startup_failed(target, state=None):
                         ] = warning
                 return marker in raw
     return False
+
+
+def require_channel_pair(
+    events, native, payload, reply, *, source, output=None, prefix_matches=True
+):
+    from tests.native.claude.capsule import channel_payload
+
+    expected = tuple(
+        (EventKind.MESSAGE, role, MessageContent(text), "claude", native.session_id)
+        for role, text in ((Role.USER, channel_payload(payload)), (Role.ASSISTANT, reply))
+    )
+    actual = tuple(
+        (
+            event.kind,
+            event.role,
+            event.content,
+            event.provenance.harness,
+            event.provenance.session_id,
+        )
+        for event in events
+    )
+    source_matches = (
+        source is not None and source.harness == "claude" and source.session_id == native.session_id
+    )
+    try:
+        assert (
+            native.harness == "claude"
+            and source_matches
+            and prefix_matches is True
+            and actual == expected
+        )
+    except AssertionError:
+        if output is not None:
+            # Existing failed-case private retention only; never copy event text or IDs.
+            with suppress(Exception):
+                rows = []
+                for observed, wanted in zip(actual, expected, strict=False):
+                    text = observed[2].text if isinstance(observed[2], MessageContent) else None
+                    rows.append(
+                        {
+                            "matches": [
+                                left == right for left, right in zip(observed, wanted, strict=True)
+                            ],
+                            "actual_text_length": len(text) if text is not None else None,
+                            "actual_text_sha256": hashlib.sha256(text.encode()).hexdigest()
+                            if text is not None
+                            else None,
+                            "expected_text_length": len(wanted[2].text),
+                            "expected_text_sha256": hashlib.sha256(
+                                wanted[2].text.encode()
+                            ).hexdigest(),
+                        }
+                    )
+                (output / "canonical-comparison.private.json").write_text(
+                    json.dumps(
+                        {
+                            "expected_count": len(expected),
+                            "actual_count": len(actual),
+                            "source_matches": source_matches,
+                            "prefix_matches": prefix_matches is True,
+                            "rows": rows,
+                        }
+                    )
+                )
+        raise
 
 
 def prepare_native_project(target, home, output):
@@ -1380,8 +1445,13 @@ class Scenario:
         self.wait_empty()
         self.cli("sync", "--json")
         prefix = HistoryStore(self.target).snapshot()
-        assert prefix and any(
-            e.content.text == PAYLOAD for e in prefix.events if hasattr(e.content, "text")
+        require_channel_pair(
+            prefix.events if prefix else (),
+            first,
+            PAYLOAD,
+            FIXED,
+            source=prefix.source if prefix else None,
+            output=self.output,
         )
         self.state["canonical_event_count"] = len(prefix.events)
         self.exit()
@@ -1404,7 +1474,8 @@ class Scenario:
         resume_screen = self.screen()
         with suppress(Exception):
             self.state["resume_history"] = resume_history_facts(resume_screen["text"])
-        assert resumed_content_visible(resume_screen["text"])
+        # Legacy USER-row projection is diagnostic only. Actual resumed provider
+        # context below must contain the exact prior Channel pair and new payload.
         assert HistoryStore(self.target).snapshot().events == prefix.events
         self.verify_managed_channel(resumed)
         self.message_when_ready(resumed, RESUME_PAYLOAD)
@@ -1417,11 +1488,17 @@ class Scenario:
         self.wait_empty()
         self.cli("sync", "--json")
         completed = HistoryStore(self.target).snapshot()
-        assert completed.events[: len(prefix.events)] == prefix.events
-        assert [event.content.text for event in completed.events[len(prefix.events) :]] == [
+        require_channel_pair(
+            completed.events[len(prefix.events) :] if completed else (),
+            resumed,
             RESUME_PAYLOAD,
             RESUME_FIXED,
-        ]
+            source=completed.source if completed else None,
+            output=self.output,
+            prefix_matches=bool(
+                completed and completed.events[: len(prefix.events)] == prefix.events
+            ),
+        )
         self.state["managed_resume_channel_turn"] = True
         self.native_command("/clear")
         changed = None
