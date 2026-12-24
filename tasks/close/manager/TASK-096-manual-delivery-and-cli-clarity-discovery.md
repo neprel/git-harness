@@ -56,3 +56,6 @@ Mind: reused NORM-001 and native-API-before-terminal-workarounds lesson; materia
 
 ## Decisions
 Owner retained state and requested investigation/proposal/implementation plus visual README on2026-12-24. Preserve all intents; no state cleanup or guessed success rewrite. Existing1.0.8 remains immutable.
+
+## Closure
+Manager closed successful discovery/planning on2026-12-24 after reviewer/1 ACCEPT355199e1/AC1–5 and corrected022 staticPASS97beeb0c plus ownerapprovaleebec752. No blocker/debt. Geometry scope discarded; nativeChannels/allbuiltinnative-only/futuretmux policy, shortoutput/README diagrams confirmed. Research historical causes/privacy limits retained; no owner state or product code changed. TASK-097–100 carry authorized implementation after one settled estimate batch/manager activation; closure claims no code or Native qualification.
