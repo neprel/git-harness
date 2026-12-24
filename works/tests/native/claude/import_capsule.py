@@ -37,6 +37,7 @@ def classify(request, fixture):
     from tests.native.claude.capsule import (
         TITLE_TOOLS_PREFIX,
         channel_payload,
+        complete_system_reminder,
         deferred_tools_reminder,
         without_channel_context,
         without_project_instructions,
@@ -78,16 +79,25 @@ def classify(request, fixture):
         if isinstance(content, list)
         else []
     )
+    full = tuple(range(8))
+    context_matches = any(
+        len(context) == len(indices)
+        and all(
+            isinstance(block, dict)
+            and block.get("type") == "text"
+            and isinstance(block.get("text"), str)
+            and complete_system_reminder(block["text"])
+            and block["text"].startswith(fixture["main_context_prefixes"][index])
+            for block, index in zip(context, indices, strict=True)
+        )
+        and (indices != full or deferred_tools_reminder(context[2], fixture))
+        for indices in (full, (6, 7))
+    )
     if (
         not isinstance(content, list)
         or not content
-        or len(context) != len(fixture["main_context_prefixes"])
-        or not deferred_tools_reminder(context[2], fixture)
+        or not context_matches
         or any(not isinstance(block, dict) or block.get("type") != "text" for block in content)
-        or not all(
-            block.get("text", "").startswith(prefix)
-            for block, prefix in zip(context, fixture["main_context_prefixes"], strict=True)
-        )
         or content[-1].get("text") != channel_payload(PAYLOAD)
     ):
         raise ValueError("unrecognized imported new-turn shape")

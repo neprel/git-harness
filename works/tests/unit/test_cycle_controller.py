@@ -14,6 +14,132 @@ from tests.native.cycle_controller import Cycle, claude_consent
 from tests.native.cycle_profiles import prepare
 
 
+def ended_cycle(tmp_path, *, status=4, output=b"SYNTHETIC_PRIVATE_CORE_REASON"):
+    case = object.__new__(Cycle)
+    case.out = tmp_path / "evidence"
+    case.out.mkdir()
+    case.server = SimpleNamespace(rejections=[])
+    case.view = SimpleNamespace(status=status, output=bytearray(output))
+    case.frame = lambda *_: ""
+    case.report = {
+        "phases": [{"stage": "starting", "harness": "antigravity"}],
+        "last_frame": {
+            "harness": "antigravity",
+            "sha256": "a" * 64,
+            "rows": [output.decode(errors="replace")],
+            "consent_actions": [],
+            "known_labels": [],
+        },
+    }
+    return case
+
+
+def test_premature_core_bytes_survive_cleanup_privately_and_not_public(tmp_path):
+    import json
+    import stat
+    import tempfile
+
+    from scripts.run_native import retain_private_evidence
+    from tests.native.test_cross_harness_cycle import record_cycle_failure
+
+    token = b"SYNTHETIC_PRIVATE_CORE_REASON"
+    retained = tmp_path / "retained.private"
+    with tempfile.TemporaryDirectory(dir=tmp_path) as directory:
+        root = Path(directory)
+        case = ended_cycle(root, output=token)
+        with pytest.raises(AssertionError, match="Core/native exited before required evidence"):
+            case.wait("antigravity", [], {}, lambda _: False)
+        private = case.out / "premature-core.private.txt"
+        assert private.read_bytes() == token and stat.S_IMODE(private.stat().st_mode) == 0o600
+        retain_private_evidence(root, retained)
+        public = tmp_path / "public"
+        public.mkdir()
+        report = {}
+        record_cycle_failure(public, report, case.report)
+        assert token.decode() not in json.dumps(report)
+        assert token not in (tmp_path / "native-failure.json").read_bytes()
+    assert (retained / "evidence/premature-core.private.txt").read_bytes() == token
+
+
+@pytest.mark.parametrize("status", [None, 0])
+def test_successful_wait_does_not_capture_core_output(tmp_path, status):
+    case = ended_cycle(tmp_path, status=status)
+    assert case.wait("antigravity", [], {}, lambda _: True)
+    assert not (case.out / "premature-core.private.txt").exists()
+
+
+def test_core_capture_error_preserves_primary_failure(tmp_path, monkeypatch):
+    case = ended_cycle(tmp_path)
+    original = os.open
+
+    def failed(path, *args, **kwargs):
+        if str(path).endswith("premature-core.private.txt"):
+            raise PermissionError("synthetic observer failure")
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(os, "open", failed)
+    with pytest.raises(AssertionError, match="Core/native exited before required evidence"):
+        case.wait("antigravity", [], {}, lambda _: False)
+    assert not (case.out / "premature-core.private.txt").exists()
+
+
+def test_core_capture_refuses_oversize_and_existing_destination(tmp_path):
+    from tests.native.claude.controller import DIAGNOSTIC_LIMIT
+
+    case = ended_cycle(tmp_path, output=b"x" * (DIAGNOSTIC_LIMIT + 1))
+    with pytest.raises(AssertionError):
+        case.wait("antigravity", [], {}, lambda _: False)
+    destination = case.out / "premature-core.private.txt"
+    assert not destination.exists()
+    destination.write_bytes(b"existing private evidence")
+    case.view.output = bytearray(b"replacement must not overwrite")
+    with pytest.raises(AssertionError):
+        case.wait("antigravity", [], {}, lambda _: False)
+    assert destination.read_bytes() == b"existing private evidence"
+
+
+def test_ring_uses_existing_core_verbose_not_native_override(tmp_path):
+    import ast
+
+    from git_harness.cli import build_parser
+
+    path = Path(__file__).parents[1] / "native/cycle_controller.py"
+    tree = ast.parse(path.read_text())
+    method = next(
+        node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef) and node.name == "run"
+    )
+    statement = next(
+        node
+        for node in ast.walk(method)
+        if isinstance(node, ast.Assign) and ast.unparse(node.targets[0]) == "self.view"
+    )
+    calls = []
+    namespace = {
+        "self": SimpleNamespace(cwd=tmp_path, env={}),
+        "name": "antigravity",
+        "sys": SimpleNamespace(executable="synthetic-python"),
+        "View": lambda *args: calls.append(args),
+    }
+    exec(compile(ast.Module(body=[statement], type_ignores=[]), str(path), "exec"), namespace)
+    ((argv, environment, cwd),) = calls
+    assert argv == [
+        "synthetic-python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness",
+        "run",
+        "--verbose",
+        "--target",
+        str(tmp_path),
+        "--harness",
+        "antigravity",
+    ]
+    parsed = build_parser().parse_args(argv[5:])
+    assert parsed.verbose is True and parsed.harness == "antigravity"
+    assert cwd == tmp_path and environment == {}
+
+
 @pytest.fixture
 def git_cycle(tmp_path, monkeypatch):
     import hashlib

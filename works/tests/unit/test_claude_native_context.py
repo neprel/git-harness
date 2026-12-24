@@ -33,6 +33,51 @@ def test_specific_complete_native_reminder_keeps_fixed_main_turn(request_case):
     assert module.classify(body, wire) == "main"
 
 
+def test_exact_ordered_date_attribution_variant_preserves_one_admission(request_case):
+    module, wire, body = request_case
+    content = body["messages"][-1]["content"]
+    body["messages"][-1]["content"] = [content[6], content[7], content[-1]]
+    before = copy.deepcopy(body)
+    classes = []
+    assert module.admit(body, wire, classes) == "main"
+    assert body == before and classes == ["main"]
+    with pytest.raises(ValueError, match="duplicate"):
+        module.admit(body, wire, classes)
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["subset", "order", "duplicate", "unclosed", "unknown", "model", "payload", "prior", "type"],
+)
+def test_short_inventory_cannot_relax_other_context_or_payload(request_case, change):
+    module, wire, body = request_case
+    content = body["messages"][-1]["content"]
+    content[:] = [content[6], content[7], content[-1]]
+    if change == "subset":
+        del content[0]
+    elif change == "order":
+        content[0], content[1] = content[1], content[0]
+    elif change == "duplicate":
+        content.insert(0, copy.deepcopy(content[0]))
+    elif change == "unclosed":
+        content[0]["text"] = content[0]["text"].removesuffix("</system-reminder>")
+    elif change == "unknown":
+        content[0]["text"] = "<system-reminder>unknown</system-reminder>"
+    elif change == "model":
+        body["model"] = "unknown-model"
+    elif change == "payload":
+        content[-1]["text"] += " changed"
+    elif change == "prior":
+        if module is import_capsule:
+            body["messages"][0]["content"] += " changed"
+        else:
+            body["messages"].insert(0, {"role": "user", "content": "foreign prior"})
+    else:
+        content[0]["type"] = "image"
+    with pytest.raises(ValueError):
+        module.classify(body, wire)
+
+
 @pytest.mark.parametrize("slot", range(9))
 def test_optional_project_envelope_preserves_every_required_context_position(request_case, slot):
     module, wire, body = request_case
