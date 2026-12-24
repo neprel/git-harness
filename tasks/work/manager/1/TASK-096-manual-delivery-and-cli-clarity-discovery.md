@@ -32,10 +32,11 @@ Manager interviewer/aggregate/README/output contracts; developer/1 bounded Antig
 - [ ] Findings/proposed contract delta/task DAG receive independent static review and owner confirmation where required before implementation; no private data copied or live state changed.
 
 ## Progress
-OWNER CORRECTION2026-12-24: geometry proposal rejected/discarded as overengineering. Claude messaging uses native Channels; no screen/geometry/terminal-emulation delivery. Shared tmux literal paste/send plus separate Enter remains fallback only for future unsupported harnesses. Current001/002/003 packet and owning008/current baseline must be reconciled before corrected review/approval. Old staticPASSd4a09ad2 is historical/superseded, no implementation authority. Human-facing output and README five-diagram intents remain unchanged.
+CORRECTED PACKET READY: owner rejected geometry scope; it is discarded, not future work. Read-only source research found managed Claude fresh/resume argv never selects the configured development channel. Revised CHANGE-022 at bc7779e7 aligns all built-ins native-only/Claude Channels and existing native SEND capability, preserving native consent/account/org policy, direct-native inert mode, original lifecycle/identity and truthful uncertainty. Shared tmux literal paste/exact guarded check/separate Enter remains ONLY future no-native-SEND fallback. No built-in screen/composer/geometry delivery or native-failure fallback.
 
-Manager is revising CHANGE-022; developer/1 assigned bounded existing Channels configuration/startup/delivery read-only feasibility, reviewer/1 contract fallback reconciliation. No Native/client/message/owner-state/profile/config/code changes. Prior safe findings remain factual, geometry implementation is discarded rather than retained future work. Optional earlier visible-state question no longer needed for the chosen Channels direction. Next concrete corrected packet/review, no repeated questionnaire.
-Mind: owner NORM001/parsimony correction applied; preserve real delivery/identity/uncertainty/consent guarantees with native APIs instead of extending terminal parsing.
+Independent corrected static PASS97beeb0c6af75a32199d5620de148e2e9711bd26, no remaining findings: residual native-vs-partial-input clause removed from008 and scenario; ten full artifacts/eightcurrentbase/links checked. Human common output/verbose/stableJSON-exits and overview+four feature diagrams remain. Historical geometry finding/oldPASS retained in Git only as superseded evidence, no old incident cause claimed. No product/owner-state changes or Native execution.
+
+Next exact owner packet approval, normal discovery acceptance/closure and ONE097–100 estimate batch before implementation. Initial18points remain unagreed proposals. Earlier optional visible-state question is irrelevant to chosen Channels design and requires no answer. Mind: applied NORM001 and captured owner correction in shared manager note native-api-before-terminal-workarounds.md; use native mechanism first, do not turn an incidental fallback limitation into unrequested scope.
 
 ## Estimation
 Manager resolved5 for bounded multi-issue discovery/planning, comparable TASK-0905/TASK-0745. Not a release implementation estimate or retroactive change to completed1.0.8. New scoped implementation batch settles separately.
@@ -44,7 +45,7 @@ Manager resolved5 for bounded multi-issue discovery/planning, comparable TASK-09
 Independent discovery/static packet review after evidence and concrete proposal; no Native replay or extra approval gate.
 
 ## Review
-Prior CHANGE-022 staticPASSd4a09ad2/aaa6f131 superseded by owner correction rejecting geometry and choosing native Channels/future-only tmux fallback. Corrected packet review/approval pending; no implementation or settled estimates.
+Corrected CHANGE-022 static PASS97beeb0c on bc7779e7, no remaining blocker/debt; previous geometry packet review superseded. Exact owner approval and normal discovery acceptance remain pending; no code/estimate agreement inferred.
 
 ## Decisions
 Owner retained state and requested investigation/proposal/implementation plus visual README on2026-12-24. Preserve all intents; no state cleanup or guessed success rewrite. Existing1.0.8 remains immutable.
