@@ -134,3 +134,5 @@ This establishes persistence AT capture and a recognized family. _all's existing
 
 ## Bounded branch design and split proposal
 Manager's read-only follow-up is recorded in [claude-branch-design.md](claude-branch-design.md), with pinned official pure-reader comparison, exact authority/mapping limit, minimum conditional option, cursor/API constraints, prospective negatives and proposed separate101 versus remaining100. [claude_branch_boundaries.py](claude_branch_boundaries.py) passes against unchanged157 and never reads/writes Native data;89 owning selector tests/Ruff also pass. No approved selector, implementation/estimate/newtask or Native follows. Await direct R1 assessment and manager scope/contract disposition.
+
+R1 independently assessed02ed4cb9: stated limit/control scope is correct; ended+unique candidate is not a Native selection discriminator. Separate101 codec/closure/compatibility scope is warranted only after explicit mapping decision;100 retains mandatory durability/agreed8. A truthful closed-export conflict alone does not satisfy the checkpoint guarantee. No further Native/source audit requested; product/source hold remains.
