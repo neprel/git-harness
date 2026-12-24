@@ -1407,6 +1407,21 @@ class Scenario:
         assert read_workers(self.target, "timers") == []
         self.state["fresh_timer_stopped_by_normal_finalizer"] = True
 
+    def checkpoint_closed_channel(self, native, payload, reply, *, prefix=()):
+        code = self.state.get("normal_core_exit", {}).get(self.phase)
+        assert type(code) is int and code == 0, "durable check requires actual normal Core exit"
+        snapshot = HistoryStore(self.target).snapshot()
+        require_channel_pair(
+            snapshot.events[len(prefix) :] if snapshot else (),
+            native,
+            payload,
+            reply,
+            source=snapshot.source if snapshot else None,
+            output=self.output,
+            prefix_matches=bool(snapshot and snapshot.events[: len(prefix)] == prefix),
+        )
+        return snapshot
+
     def run(self):
         from tests.native.claude.capsule import configure_managed_project
 
@@ -1444,21 +1459,10 @@ class Scenario:
         assert FIXED in self.screen()["text"]
         self.wait_empty()
         self.cli("sync", "--json")
-        prefix = HistoryStore(self.target).snapshot()
-        require_channel_pair(
-            prefix.events if prefix else (),
-            first,
-            PAYLOAD,
-            FIXED,
-            source=prefix.source if prefix else None,
-            output=self.output,
-        )
-        self.state["canonical_event_count"] = len(prefix.events)
         self.exit()
         self.verify_timer_stopped(timer)
-        after = HistoryStore(self.target).snapshot()
-        assert after.events[: len(prefix.events)] == prefix.events
-        prefix = after
+        prefix = self.checkpoint_closed_channel(first, PAYLOAD, FIXED)
+        self.state["canonical_event_count"] = len(prefix.events)
         assert launch_record(self.target) is None
         # Resume must use captured native home, not this deliberately wrong ambient home.
         os.environ["CLAUDE_CONFIG_DIR"] = str(self.output / "unused-resume-home")
@@ -1487,19 +1491,8 @@ class Scenario:
         self.wait_screen(lambda row: RESUME_FIXED in row["text"])
         self.wait_empty()
         self.cli("sync", "--json")
-        completed = HistoryStore(self.target).snapshot()
-        require_channel_pair(
-            completed.events[len(prefix.events) :] if completed else (),
-            resumed,
-            RESUME_PAYLOAD,
-            RESUME_FIXED,
-            source=completed.source if completed else None,
-            output=self.output,
-            prefix_matches=bool(
-                completed and completed.events[: len(prefix.events)] == prefix.events
-            ),
-        )
-        self.state["managed_resume_channel_turn"] = True
+        partial = HistoryStore(self.target).snapshot()
+        assert partial and partial.events[: len(prefix.events)] == prefix.events
         self.native_command("/clear")
         changed = None
         while True:
@@ -1534,8 +1527,10 @@ class Scenario:
                 break
             time.sleep(0.15)
         self.close_attached_client()
-        final = HistoryStore(self.target).snapshot()
-        assert final.events[: len(prefix.events)] == prefix.events
+        final = self.checkpoint_closed_channel(
+            resumed, RESUME_PAYLOAD, RESUME_FIXED, prefix=prefix.events
+        )
+        self.state["managed_resume_channel_turn"] = True
         assert final.source.session_id == first.session_id
         assert read_registration(self.target)["agent_id"] == resumed.owner.agent_id
         self.state["result"] = "passed"

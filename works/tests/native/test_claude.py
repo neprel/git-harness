@@ -20,7 +20,7 @@ def test_owned_core_ordinary(request, monkeypatch, tmp_path):
     assert report["controller"]["fresh_timer_stopped_by_normal_finalizer"]
     assert report["controller"]["clear_sid"] != report["controller"]["first_sid"]
     assert report["controller"]["known_remaining"] == []
-    assert 3 <= report["provider_requests"] <= 4
+    assert 2 <= report["provider_requests"] <= 4
     assert report["controller"]["managed_resume_channel_turn"]
     assert report["controller"]["managed_channels_selected"] == ["fresh", "resume"]
     assert set(report["controller"].get("managed_channels_consent", [])) <= {"fresh", "resume"}

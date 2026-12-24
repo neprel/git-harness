@@ -166,6 +166,14 @@ def admit(request, fixture, classes):
     return kind
 
 
+def require_channel_requests(classes, count):
+    allowed = {"main", "resume-main", "title", "resume-title"}
+    assert type(count) is int and 2 <= count <= 4 and len(classes) == count
+    assert all(type(kind) is str and kind in allowed for kind in classes)
+    assert len(set(classes)) == len(classes) and {"main", "resume-main"} <= set(classes)
+    assert classes.index("main") < classes.index("resume-main")
+
+
 def merge_fixture_settings(path, changes):
     """Merge normal fixture settings; never write the native project-decision file."""
     assert path.name == "settings.json" and not path.is_symlink()
@@ -234,8 +242,8 @@ def exercise(request, monkeypatch, output, root):
     output.mkdir()
     report = {
         "scope": (
-            "actual installed public Core; fresh one user turn/title auxiliary, "
-            "cold resume/clear/finalization"
+            "actual installed public Core; native-owned zero-turn preparation, "
+            "fresh/resumed Channel receiving turns and clear/finalization"
         ),
         "audited_root_invocations": 0,
         "native_foreground_limit": 3,
@@ -466,10 +474,7 @@ def exercise(request, monkeypatch, output, root):
             report["no_mcp_failure_notice_in_sampled_frames"] = True
             assert state["normal_core_exit"] == {"fresh": 0, "resume": 0}
             assert state["fresh_timer_stopped_by_normal_finalizer"] is True
-            assert 3 <= len(provider.requests) <= 4
-            assert (
-                classes.count("main") == classes.count("resume-main") == classes.count("title") == 1
-            )
+            require_channel_requests(classes, len(provider.requests))
             assert not (output / "unexpected-request").exists()
         report["result"] = "passed"
     except Exception as error:

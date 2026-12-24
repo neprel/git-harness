@@ -161,20 +161,11 @@ class ImportedScenario(base.Scenario):
         assert FIXED in self.screen()["text"]
         self.wait_empty()
         self.cli("sync", "--json")
-        after = store.snapshot()
-        base.require_channel_pair(
-            after.events[len(initial.events) :] if after else (),
-            owned,
-            PAYLOAD,
-            FIXED,
-            source=after.source if after else None,
-            output=self.output,
-            prefix_matches=bool(after and after.events[: len(initial.events)] == initial.events),
-        )
+        self.exit()
+        after = self.checkpoint_closed_channel(owned, PAYLOAD, FIXED, prefix=initial.events)
         assert native.history_path.read_bytes().startswith(original)
         self.state["canonical_prefix_preserved_with_two_new_events"] = True
         self.state["native_prefix_preserved"] = True
-        self.exit()
         final = store.snapshot()
         assert final.events == after.events and final.source.session_id == native.session_id
         with native.history_path.open("rb") as stream:

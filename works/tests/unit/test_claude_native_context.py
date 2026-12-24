@@ -515,3 +515,110 @@ def test_private_comparison_write_error_preserves_exact_primary_assertion(tmp_pa
             events, native, "wrong payload", capsule.FIXED, source=native, output=tmp_path
         )
     assert observed == [captured.value]
+
+
+@pytest.mark.parametrize(
+    "mode", ["none", "early", "nonzero", "false-zero", "missing", "prefix", "sid", "cleared-sid"]
+)
+def test_closed_checkpoint_requires_normal_exit_and_captured_original_sid(
+    tmp_path, monkeypatch, mode
+):
+    from dataclasses import replace
+    from types import SimpleNamespace
+
+    from git_harness.harnesses.claude import history as codec
+    from tests.native.claude import controller
+    from tests.unit.test_claude_channel_history import ASSISTANT, SID, raw, records
+
+    rows = records(tmp_path)
+    rows[0]["message"]["content"] = capsule.channel_payload(capsule.PAYLOAD)
+    rows[1]["message"]["content"][0]["text"] = capsule.FIXED
+    resumed = copy.deepcopy(rows)
+    resumed[0].update(uuid="37000000-0000-4000-8000-000000000003", parentUuid=ASSISTANT)
+    resumed[0]["message"]["content"] = capsule.channel_payload(capsule.RESUME_PAYLOAD)
+    resumed[1].update(uuid="37000000-0000-4000-8000-000000000004", parentUuid=resumed[0]["uuid"])
+    resumed[1]["message"]["content"][0]["text"] = capsule.RESUME_FIXED
+    events = codec.decode(raw(rows + resumed), SID, tmp_path).events
+    prefix = events[:2]
+    source = SimpleNamespace(harness="claude", session_id="foreign" if mode == "sid" else SID)
+    snapshot = SimpleNamespace(events=events, source=source)
+    if mode == "missing":
+        snapshot.events = prefix
+    elif mode == "prefix":
+        snapshot.events = (
+            replace(events[0], content=replace(events[0].content, text="changed")),
+            *events[1:],
+        )
+    code = (
+        None
+        if mode == "early"
+        else 5
+        if mode == "nonzero"
+        else False
+        if mode == "false-zero"
+        else 0
+    )
+    case = SimpleNamespace(
+        phase="resume",
+        state={"normal_core_exit": {"resume": code}},
+        target=object(),
+        output=tmp_path,
+    )
+    reads = []
+    monkeypatch.setattr(
+        controller,
+        "HistoryStore",
+        lambda target: SimpleNamespace(snapshot=lambda: reads.append(target) or snapshot),
+    )
+    monkeypatch.setattr(
+        controller,
+        "native_session",
+        lambda *args: pytest.fail("must not borrow current cleared SID"),
+    )
+    captured = SimpleNamespace(
+        harness="claude", session_id="current-after-clear" if mode == "cleared-sid" else SID
+    )
+    if mode == "none":
+        assert (
+            controller.Scenario.checkpoint_closed_channel(
+                case, captured, capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED, prefix=prefix
+            )
+            is snapshot
+        )
+    else:
+        with pytest.raises(AssertionError):
+            controller.Scenario.checkpoint_closed_channel(
+                case, captured, capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED, prefix=prefix
+            )
+    assert reads == ([] if mode in {"early", "nonzero", "false-zero"} else [case.target])
+
+
+@pytest.mark.parametrize("title", [False, True])
+@pytest.mark.parametrize("resume_title", [False, True])
+def test_two_required_channel_turns_allow_only_finite_optional_title_calls(title, resume_title):
+    classes = [
+        "main",
+        *(["title"] if title else []),
+        "resume-main",
+        *(["resume-title"] if resume_title else []),
+    ]
+    capsule.require_channel_requests(classes, len(classes))
+
+
+@pytest.mark.parametrize(
+    "classes,count",
+    [
+        (["main"], 1),
+        (["resume-main", "title"], 2),
+        (["main", "title"], 2),
+        (["main", "resume-main", "main"], 3),
+        (["main", "resume-main", "title", "title"], 4),
+        (["main", "resume-main", "unknown"], 3),
+        (["resume-main", "main"], 2),
+        (["main", "resume-main"], 3),
+        (["main", "resume-main"], False),
+    ],
+)
+def test_request_inventory_refuses_missing_foreign_duplicate_or_unrecorded_calls(classes, count):
+    with pytest.raises(AssertionError):
+        capsule.require_channel_requests(classes, count)
