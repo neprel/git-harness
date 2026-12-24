@@ -25,6 +25,14 @@ Use the approved packet at e7c64ae3554f2a2016c5cb6b8f27f34d7ac4f558, recorded ow
 - [x] Accepted readiness hands off explicit manager post-closure obligations: apply/archive CHANGE-021 with base checks, authorized tag/Trusted Publishing, verify actual published bytes/provenance, then safe branch/PR cleanup preserving history/owner changes. Do not mark future delivery actions already complete.
 
 ## Progress
+POST-DELIVERY VERIFIED — reviewer/1: [TagRelease51486267652](https://github.com/neprel/git-harness/actions/runs/51486267652) actualpush/v1.0.8/exact0b22 completed identity/build/publish SUCCESS via existing Trusted Publishing/attestation workflow. Actual identity names latestMAIN351481495776attempt1/version1.0.8/modetag-release; fresh29distribution checks PASS. API readback confirms annotatedtag→exact0b22. Solewatch98499 exited0/retired/no activewatch; no reviewer install/profile/Native/publish/retry/tag/settings mutation.
+
+Originaltag[artifact17728021382](https://github.com/neprel/git-harness/actions/runs/51486267652/artifacts/17728021382), retained once at reviewer095-tag51486267652-719_dhs3, contains exactly wheel+sdist and BOTH bytes equal accepted build-only17727101053. Actual [PyPI1.0.8](https://pypi.org/project/git-harness/1.0.8/) metadata and separately downloaded files confirm version/name/filenames/non-yank/sizes/SHA256 and bytes equal that tagartifact. Wheel358695bytes/SHA2564528fa764db88ad2d17ab66cd03a49582218c69b859b0beb59d13792d1f2a304; sdist435189bytes/SHA256ca2a46153743a211188fef1bd835fb134e856d36a582b5108953309b2c865e89. Uploaded01:54:16Z/01:54:17Z2026-12-24. Exact source/docs/resources/licenses/SDK/entrypoint parity inherited from byte-identical approved119/138 inspection; no local install needed.
+
+Public PyPI provenance endpoint for EACH filename reports publisher GitHub/neprel/git-harness/release.yml/environmentpypi, publish-v1 Statement subject exactfilename+matchingSHA256, with certificate/transparency material present. This verifies the public reported publisher/subject and actual file match; no independent certificate-chain/signature verification claim. Bounded newtag-log privacy delta26UTF8textmembers: no private-key/credential-shape/literalownerhome/conversation-payload signal;174 runner-path occurrences are CI environment/provenance metadata. Artifactbytes unchanged, so accepted bounded artifactprivacy reused. Public attestations/signatures are intended provenance, not private keys; finite formats/access/no blanket historical absence limits retained. No raw privatebuffers/newproofartifact.
+
+Publication verification checkbox is now complete; readiness remains CLOSED and no product/task reopening follows. Manager's safe consolidation/cleanup checkbox remains UNCHECKED until actual action. Preserve ownerLICENSE/framework/index/private evidence and all historical estimates/failures/source ancestry.
+
 POST-READINESS DELIVERY: manager closed accepted readiness397e5221 and applied/archived exact approved CHANGE-021 with nine base/approved-content checks at baf2ab69. Tag/PyPI1.0.8 absent before operation; annotated v1.0.8 created and verified exact0b22, normal tag push succeeded. Actual tag Release51486267652 is now in progress (tag-push/Trusted Publishing path), not yet verified published. Build-only51485120128/source/three full7 greens/final acceptance remain immutable. No private task/spec/probe/owner overlays pushed. Reviewer/1 assigned sole publication/artifact/PyPI provenance verification, no replay/tag mutation; cleanup remains future.
 
 **FINAL independent readiness ACCEPT — reviewer/1**, exact0b22fb707515f769b3c4f7117c021aa4f286fb2c/publicmain, version1.0.8, approved021/e7c64ae3;30-path delta atop accepted0947e9. All six criteria pass as readiness/handoff, not future publication. Source/dependencies and revised agreed8(initial/prior5) unchanged. Accepted091–094 and all historical source findings/observations retained through Git and material probes; no old incident-cause inference.
@@ -82,8 +90,8 @@ Move to done/developer for manager readiness closure. This accepts the future ma
 
 ## Post-closure manager delivery — FUTURE, not yet performed
 - [x] Apply/archive approved CHANGE-021 with base checks after readiness closure.
-- [x] Recheck version/tag availability and push the already authorized exact-source annotated tag; Trusted Publishing outcome still pending verification.
-- [ ] Verify actual publication/provenance and downloaded wheel/sdist bytes against that tag run's original artifact.
+- [x] Recheck version/tag availability and push the already authorized exact-source annotated tag; actual Trusted Publishing outcome verified above.
+- [x] Verify actual publication/provenance and downloaded wheel/sdist bytes against that tag run's original artifact.
 - [ ] Complete authorized safe consolidation/cleanup preserving source/task ancestry, owner files/index/private evidence.
 
 ## Decisions
