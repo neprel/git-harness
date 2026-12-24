@@ -531,7 +531,9 @@ In graph-v3, an older `last-prompt` leaf anchors the selected parent chain; it
 need not be the final completed Channel turn. The reader can extend that anchor
 through one unambiguous appended chain beginning with a recognized Channel user
 and reaching a completed assistant (`stop_reason=end_turn`). Required parent
-links, complete tool pairs and supported metadata remain validated. A newer
+links, complete tool pairs and supported metadata remain validated. Ordinary
+USER turns still require their existing selection; this rule does not generalize
+bookmark inference beyond recognized Channel turns and their tool results. A newer
 explicit selection, competing continuation, compaction or unsupported ancestry
 cannot be replaced by a file-tail guess. Pending suffixes remain outside the
 stable cursor. Full, incremental and later live reads use the same rule; process
