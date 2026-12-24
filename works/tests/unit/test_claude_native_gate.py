@@ -685,3 +685,115 @@ def test_managed_channels_development_choice_requires_fresh_departure_once(tmp_p
             case.development_consent(frame)
         assert not case.state.get("managed_channels_consent")
     assert actions == [("normal-local-development-consent-once", "1")]
+
+
+def prepared_ordinary_workspace(tmp_path, monkeypatch):
+    import json
+
+    from tests.support.workspace import Workspace
+
+    root = tmp_path / "prepared"
+    root.mkdir()
+    workspace = Workspace(root)
+    profile = root / "custom-native-claude"
+    profile.mkdir()
+    sessions = profile / "sessions"
+    sessions.mkdir()
+    sid = "37000000-0000-4000-8000-000000000001"
+    (sessions / "900001.json").write_text(
+        json.dumps(
+            {"pid": 900001, "cwd": str(workspace.work), "sessionId": sid, "version": "2.1.358"}
+        )
+    )
+    native_config = profile / ".claude.json"
+    native_config.write_bytes(b'{"native_unknown":{"keep":true},"projects":{}}\n')
+    import psutil
+
+    monkeypatch.setattr(psutil, "pid_exists", lambda _: False)
+    return workspace, native_config, sid
+
+
+def test_prepared_ordinary_reuses_exact_owned_directories_without_copy_or_native_write(
+    tmp_path, monkeypatch
+):
+    workspace, native, sid = prepared_ordinary_workspace(tmp_path, monkeypatch)
+    before = {p: p.read_bytes() for p in workspace.root.rglob("*") if p.is_file()}
+    reopened, preparation_sid = capsule.reuse_owned_workspace(workspace.root)
+    assert reopened.root == workspace.root and reopened.work == workspace.work
+    assert reopened.environment["HOME"] == workspace.environment["HOME"]
+    assert reopened.environment["CLAUDE_CONFIG_DIR"] == str(native.parent)
+    assert preparation_sid == sid
+    assert before == {p: p.read_bytes() for p in workspace.root.rglob("*") if p.is_file()}
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["cwd", "sid", "version", "pid", "live", "descriptor", "mcp", "alias", "profile", "uid"],
+)
+def test_prepared_ordinary_refuses_foreign_scope_live_or_unattributed_preparation(
+    tmp_path, monkeypatch, change
+):
+    import json
+
+    import psutil
+
+    workspace, native, _ = prepared_ordinary_workspace(tmp_path, monkeypatch)
+    record_path = native.parent / "sessions/900001.json"
+    record = json.loads(record_path.read_text())
+    root = workspace.root
+    if change == "cwd":
+        record["cwd"] = str(tmp_path / "unrelated")
+    elif change == "sid":
+        record["sessionId"] = "unknown"
+    elif change == "version":
+        record["version"] = "unverified"
+    elif change == "pid":
+        record["pid"] = True
+    elif change == "live":
+        monkeypatch.setattr(psutil, "pid_exists", lambda _: True)
+    elif change == "descriptor":
+        (workspace.work / "owned-recipient.json").write_text("{}")
+    elif change == "mcp":
+        (workspace.work / ".mcp.json").write_text("{}")
+    elif change == "uid":
+        import os
+
+        original_uid = os.geteuid()
+        monkeypatch.setattr(os, "geteuid", lambda: original_uid + 1)
+    elif change == "alias":
+        root = tmp_path / "alias"
+        root.symlink_to(workspace.root, target_is_directory=True)
+    else:
+        original = native.parent.with_name("original-profile")
+        native.parent.rename(original)
+        native.parent.symlink_to(original, target_is_directory=True)
+    if change != "profile":
+        record_path.write_text(json.dumps(record))
+    before = {p: p.read_bytes() for p in workspace.root.rglob("*") if p.is_file()}
+    with pytest.raises((AssertionError, ValueError)):
+        capsule.reuse_owned_workspace(root)
+    assert before == {p: p.read_bytes() for p in workspace.root.rglob("*") if p.is_file()}
+
+
+def test_normal_fixture_settings_merge_preserves_native_and_unrelated_profile_bytes(
+    tmp_path, monkeypatch
+):
+    import json
+
+    _, native, _ = prepared_ordinary_workspace(tmp_path, monkeypatch)
+    settings = native.parent / "settings.json"
+    settings.write_text(json.dumps({"native_unknown": {"preserve": [1, 2]}, "other": True}))
+    before = native.read_bytes()
+    capsule.merge_fixture_settings(
+        settings, {"forceLoginMethod": "gateway", "forceLoginGatewayUrl": "http://127.0.0.1:4321"}
+    )
+    assert native.read_bytes() == before
+    assert json.loads(settings.read_text()) == {
+        "native_unknown": {"preserve": [1, 2]},
+        "other": True,
+        "forceLoginMethod": "gateway",
+        "forceLoginGatewayUrl": "http://127.0.0.1:4321",
+    }
+    with pytest.raises(AssertionError):
+        capsule.merge_fixture_settings(native, {"never": "write_native_decision"})
+    assert native.read_bytes() == before

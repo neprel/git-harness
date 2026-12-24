@@ -165,7 +165,78 @@ def admit(request, fixture, classes):
     return kind
 
 
-def exercise(request, monkeypatch, output, root):
+def reuse_owned_workspace(root):
+    """Reopen only the exact ended preparation's owned fixture, without copying it.
+
+    The caller must first establish the original owned process namespace ended.
+    This narrower local route is not fresh-workspace CI qualification.
+    """
+    import os
+    from types import SimpleNamespace
+    from uuid import UUID
+
+    import psutil
+
+    assert root.is_absolute() and root.resolve() == root
+    folders = {
+        key: root / key.lower()
+        for key in (
+            "HOME",
+            "XDG_CONFIG_HOME",
+            "XDG_DATA_HOME",
+            "XDG_STATE_HOME",
+            "XDG_CACHE_HOME",
+            "XDG_RUNTIME_DIR",
+            "TMPDIR",
+        )
+    }
+    profile = root / "custom-native-claude"
+    for folder in (root, root / "work", root / "bin", profile, *folders.values()):
+        assert folder.is_dir() and folder.resolve() == folder
+        assert folder.stat().st_uid == os.geteuid()
+    work = root / "work"
+    for name in ("owned-recipient.json", ".mcp.json", ".claude"):
+        path = work / name
+        assert not path.exists() and not path.is_symlink()
+    native_config = profile / ".claude.json"
+    assert native_config.is_file() and not native_config.is_symlink()
+    assert native_config.stat().st_uid == os.geteuid()
+    assert isinstance(json.loads(native_config.read_text()), dict)
+    sessions = profile / "sessions"
+    assert sessions.is_dir() and sessions.resolve() == sessions
+    assert sessions.stat().st_uid == os.geteuid()
+    records = list(sessions.glob("*.json"))
+    assert len(records) == 1
+    path = records[0]
+    assert path.is_file() and not path.is_symlink() and path.stat().st_uid == os.geteuid()
+    record = json.loads(path.read_text())
+    assert record["cwd"] == str(work) and record["version"] == "2.1.358"
+    assert type(record["pid"]) is int and record["pid"] > 0
+    assert path.name == str(record["pid"]) + ".json"
+    assert not psutil.pid_exists(record["pid"]), "preparation PID is live or reused; refuse"
+    sid = record["sessionId"]
+    assert isinstance(sid, str) and str(UUID(sid)) == sid
+    environment = {key: str(value) for key, value in folders.items()}
+    environment.update(
+        PATH=str(root / "bin"),
+        TERM="dumb",
+        NO_COLOR="1",
+        CODEX_HOME=str(folders["HOME"] / ".codex"),
+        CLAUDE_CONFIG_DIR=str(profile),
+        PI_CODING_AGENT_DIR=str(folders["HOME"] / ".pi/agent"),
+    )
+    return SimpleNamespace(root=root, work=work, bin=root / "bin", environment=environment), sid
+
+
+def merge_fixture_settings(path, changes):
+    """Merge normal fixture settings; never write the native project-decision file."""
+    assert path.name == "settings.json" and not path.is_symlink()
+    current = json.loads(path.read_text()) if path.exists() else {}
+    assert isinstance(current, dict)
+    path.write_text(json.dumps({**current, **changes}))
+
+
+def exercise(request, monkeypatch, output, root, *, prepared=False):
     mac = sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
     assert mac or (
         sys.platform == "linux"
@@ -228,12 +299,23 @@ def exercise(request, monkeypatch, output, root):
             )
         }
         root = Path(root).resolve() if mac else Path(root)
-        root.mkdir()
-        workspace = Workspace(root)
-        (workspace.bin / "claude").symlink_to(client)
+        if prepared:
+            workspace, preparation_sid = reuse_owned_workspace(root)
+        else:
+            root.mkdir()
+            workspace = Workspace(root)
+            preparation_sid = None
+        launcher = workspace.bin / "claude"
+        if launcher.exists() or launcher.is_symlink():
+            assert launcher.is_symlink() and launcher.resolve() == client.resolve()
+        else:
+            launcher.symlink_to(client)
         environment = workspace.environment
         custom_profile = workspace.root / "custom-native-claude"
-        custom_profile.mkdir()
+        if not prepared:
+            custom_profile.mkdir()
+        native_decision = custom_profile / ".claude.json"
+        decision_before = native_decision.read_bytes() if prepared else None
         environment["CLAUDE_CONFIG_DIR"] = str(custom_profile)
         environment.update(
             PATH=str(workspace.bin)
@@ -343,8 +425,9 @@ def exercise(request, monkeypatch, output, root):
         ):
             environment["ANTHROPIC_BASE_URL"] = provider.url
             home = Path(environment["CLAUDE_CONFIG_DIR"])
-            home.joinpath("settings.json").write_text(
-                json.dumps({"forceLoginMethod": "gateway", "forceLoginGatewayUrl": provider.url})
+            merge_fixture_settings(
+                home / "settings.json",
+                {"forceLoginMethod": "gateway", "forceLoginGatewayUrl": provider.url},
             )
             project = workspace.work / ".claude"
             project.mkdir()
@@ -376,6 +459,11 @@ def exercise(request, monkeypatch, output, root):
             assert "enableAllProjectMcpServers" not in configured
             assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
             assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
+            if prepared:
+                assert native_decision.read_bytes() == decision_before
+                report["preparation_scope"] = (
+                    "same owned private profile/cwd; native decision untouched"
+                )
             report["configuration_preserved_user_entries"] = True
             report["configuration_scope"] = (
                 "ordinary Core auto-config with scoped project MCP approval; "
@@ -415,6 +503,9 @@ def exercise(request, monkeypatch, output, root):
                 provider.assert_clean()
             state = json.loads((output / "owned-controller.json").read_text())
             report["controller"] = state
+            if preparation_sid is not None:
+                assert state["first_sid"] != preparation_sid
+                report["managed_fresh_differs_from_preparation"] = True
             assert result.returncode == 0
             assert (
                 state["result"] == "passed"
