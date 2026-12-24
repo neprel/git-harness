@@ -162,7 +162,7 @@ class ImportedScenario(base.Scenario):
         self.wait_empty()
         self.cli("sync", "--json")
         self.exit()
-        after = self.checkpoint_closed_channel(owned, PAYLOAD, FIXED, prefix=initial.events)
+        after = self.closed_channel_history(owned, PAYLOAD, FIXED, prefix=initial.events)
         assert native.history_path.read_bytes().startswith(original)
         self.state["canonical_prefix_preserved_with_two_new_events"] = True
         self.state["native_prefix_preserved"] = True

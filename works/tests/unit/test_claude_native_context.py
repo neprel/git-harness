@@ -580,14 +580,14 @@ def test_closed_checkpoint_requires_normal_exit_and_captured_original_sid(
     )
     if mode == "none":
         assert (
-            controller.Scenario.checkpoint_closed_channel(
+            controller.Scenario.closed_channel_history(
                 case, captured, capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED, prefix=prefix
             )
             is snapshot
         )
     else:
         with pytest.raises(AssertionError):
-            controller.Scenario.checkpoint_closed_channel(
+            controller.Scenario.closed_channel_history(
                 case, captured, capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED, prefix=prefix
             )
     assert reads == ([] if mode in {"early", "nonzero", "false-zero"} else [case.target])

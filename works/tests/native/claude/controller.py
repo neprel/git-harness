@@ -1407,7 +1407,7 @@ class Scenario:
         assert read_workers(self.target, "timers") == []
         self.state["fresh_timer_stopped_by_normal_finalizer"] = True
 
-    def checkpoint_closed_channel(self, native, payload, reply, *, prefix=()):
+    def closed_channel_history(self, native, payload, reply, *, prefix=()):
         code = self.state.get("normal_core_exit", {}).get(self.phase)
         assert type(code) is int and code == 0, "durable check requires actual normal Core exit"
         snapshot = HistoryStore(self.target).snapshot()
@@ -1461,7 +1461,7 @@ class Scenario:
         self.cli("sync", "--json")
         self.exit()
         self.verify_timer_stopped(timer)
-        prefix = self.checkpoint_closed_channel(first, PAYLOAD, FIXED)
+        prefix = self.closed_channel_history(first, PAYLOAD, FIXED)
         self.state["canonical_event_count"] = len(prefix.events)
         assert launch_record(self.target) is None
         # Resume must use captured native home, not this deliberately wrong ambient home.
@@ -1527,7 +1527,7 @@ class Scenario:
                 break
             time.sleep(0.15)
         self.close_attached_client()
-        final = self.checkpoint_closed_channel(
+        final = self.closed_channel_history(
             resumed, RESUME_PAYLOAD, RESUME_FIXED, prefix=prefix.events
         )
         self.state["managed_resume_channel_turn"] = True
