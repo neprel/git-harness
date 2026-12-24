@@ -421,7 +421,8 @@ with no automatic compression, pruning or deletion.
 
 Foreground stays running until Ctrl+C, stop, owner removal/change, unavailable
 deadline or failure. Background success means a verified initialized worker and
-record, not a delivered event; stdout identifies kind, UUID, optional name and PID.
+record, not a delivered event; stdout identifies kind, UUID and optional name.
+`--verbose` also shows the actual PID.
 Without a log, detached stdout/stderr go to the null device. Logs may contain
 event paths and diagnostic details. Operational output omits message payloads,
 including in verbose mode; private native diagnostic logs can still be sensitive.

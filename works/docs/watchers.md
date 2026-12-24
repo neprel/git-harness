@@ -44,7 +44,8 @@ This example is for `agents/manager/1` receiving a project-root task change.
 
 Foreground is the default; Ctrl+C stops and cleans up this watcher. `-b` aliases
 `--background`, which returns only after successful initialization and prints the
-worker ID, optional name and actual PID. Equivalent configurations reuse an
+worker ID and optional name; `--verbose` also shows the actual PID. Equivalent
+configurations reuse an
 existing worker; display name, log path and foreground/background mode do not
 create another trigger. Different paths or schedules can run independently.
 
