@@ -228,6 +228,14 @@ def reuse_owned_workspace(root):
     return SimpleNamespace(root=root, work=work, bin=root / "bin", environment=environment), sid
 
 
+def startup_directory(root, output, *, prepared):
+    if not prepared:
+        return root
+    support = output / "startup-support"
+    support.mkdir(mode=0o700)
+    return support
+
+
 def merge_fixture_settings(path, changes):
     """Merge normal fixture settings; never write the native project-decision file."""
     assert path.name == "settings.json" and not path.is_symlink()
@@ -421,7 +429,13 @@ def exercise(request, monkeypatch, output, root, *, prepared=False):
         monkeypatch.setattr(Handler, "_messages", messages)
         with (
             offline_provider(steps=(Step(),) * 4, max_requests=4) as provider,
-            startup(output, root, environment, monkeypatch, mac_confined=mac),
+            startup(
+                output,
+                startup_directory(root, output, prepared=prepared),
+                environment,
+                monkeypatch,
+                mac_confined=mac,
+            ),
         ):
             environment["ANTHROPIC_BASE_URL"] = provider.url
             home = Path(environment["CLAUDE_CONFIG_DIR"])

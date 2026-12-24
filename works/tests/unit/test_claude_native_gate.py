@@ -797,3 +797,45 @@ def test_normal_fixture_settings_merge_preserves_native_and_unrelated_profile_by
     with pytest.raises(AssertionError):
         capsule.merge_fixture_settings(native, {"never": "write_native_decision"})
     assert native.read_bytes() == before
+
+
+def test_prepared_startup_preserves_retained_tls_using_fresh_owned_mock_support(
+    tmp_path, monkeypatch
+):
+    from contextlib import contextmanager
+
+    from tests.native.claude import channel_fixture, channel_tls
+
+    workspace, native, _ = prepared_ordinary_workspace(tmp_path, monkeypatch)
+    retained = workspace.root / "tls"
+    retained.mkdir()
+    old = retained / "native-preparation-certificate"
+    old.write_bytes(b"retained preparation material")
+    output = tmp_path / "new-evidence"
+    output.mkdir()
+    support = capsule.startup_directory(workspace.root, output, prepared=True)
+    assert support.is_relative_to(output) and support != workspace.root
+    before = native.read_bytes(), old.read_bytes()
+    observed = []
+
+    def certificates(folder, *, hostnames):
+        observed.append(folder)
+        assert folder == support / "tls" and folder.is_dir()
+        return folder / "ca", folder / "certificate", folder / "key"
+
+    @contextmanager
+    def fixture(*args, **kwargs):
+        yield SimpleNamespace(counts=dict.fromkeys(channel_fixture.LIMITS, 0), rejections=[])
+
+    monkeypatch.setattr(channel_fixture.socket, "gethostbyname", lambda _: "127.0.0.1")
+    monkeypatch.setattr(channel_tls, "certificates", certificates)
+    monkeypatch.setattr(channel_tls, "verify_mock", lambda *args, **kwargs: None)
+    monkeypatch.setattr(channel_fixture, "fixture", fixture)
+    with pytest.raises(FileExistsError):
+        with channel_fixture.startup(output, workspace.root, {}, monkeypatch, mac_confined=False):
+            pytest.fail("old same-root route must refuse retained TLS before overwrite")
+    with channel_fixture.startup(output, support, {}, monkeypatch, mac_confined=False):
+        pass
+    assert observed == [support / "tls"]
+    assert (native.read_bytes(), old.read_bytes()) == before
+    assert capsule.startup_directory(workspace.root, output, prepared=False) == workspace.root
