@@ -56,6 +56,8 @@ Developer preparation handoff to manager for the existing external bothOS/seven-
 Pending.
 
 ## Decisions
+
+Manager bounded diagnosis disposition2026-12-24: ONE existing isolated Linux Claude imported acceptance node via established inner filter/exact collection/standard900 private retainer at coherent19d202fd TEST correction; actual private request is a new observation, no parser change before its shape. Separately authorize minimum TEST failure-only bounded owned AG ring view.output capture before cleanup and existing Core --verbose for actionable cause, preserving primary error/success privacy/public schema. Developer owning controls and direct R1 affected source discussion precede ONE existing isolated Linux RING node via existing filter, not all three nodes or whole CI. No new selector/framework/runtime guess/model/policy change/raw public field, no blind second case. Current original51588477093 observation continues unchanged; prior cohort outcomes remain scoped.
 Owner approved revised022 on2026-12-24 after explicitly rejecting geometry/native-terminal emulation. All five built-ins native-only/Claude Channels, future unsupported/noSEND adapter only may use shared guarded tmux paste then separate Enter. Prior geometry packet is superseded;1.0.8 immutable.
 
 Owner reinforced2026-12-24 that Antigravity must use native messaging by default. This clarifies already-approved built-in native-only scope, not a new feature/task/estimate: reuse the existing AG delivery case, no new matrix or special delivery flag/terminal substitute. Live owner sessions/profiles remain untouched.
