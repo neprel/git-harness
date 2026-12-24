@@ -19,6 +19,7 @@ from croniter import CroniterError, croniter
 
 from .delivery import DeliveryStatus
 from .errors import GitHarnessError
+from .presentation import delivery_message
 from .session import invalid
 
 
@@ -212,8 +213,6 @@ class TimerRuntime:
             else IntervalSchedule(self.settings.every, elapsed, wall)
         )
         self.next_check = self.clock() + self.settings.check_interval
-        if self.verbose:
-            print("warning: verbose timer output includes message payloads", file=sys.stderr)
 
     def tick(self) -> None:
         self.session.check_owner()
@@ -235,16 +234,21 @@ class TimerRuntime:
         if self.settings.message is not None:
             event["message"] = self.settings.message
         payload = json.dumps(event, ensure_ascii=False)
-        if self.verbose:
-            print(payload, flush=True)
         result = self.session.send(payload)
         if result.status == DeliveryStatus.ACCEPTED:
             self.pending = None
             self.retry_at = 0
         else:
             self.retry_at = self.clock() + self.settings.check_interval
-        if not self.quiet:
-            print(f"send: {result.status} via {result.transport or 'none'}", flush=True)
+        if not self.quiet or result.status != DeliveryStatus.ACCEPTED:
+            stream = sys.stdout if result.status == DeliveryStatus.ACCEPTED else sys.stderr
+            print(delivery_message(result), file=stream, flush=True)
+            if self.verbose:
+                print(
+                    f"send: {result.status} via {result.transport or 'none'}: {result.reason}",
+                    file=stream,
+                    flush=True,
+                )
 
     def run(self, record=None) -> None:
         while True:

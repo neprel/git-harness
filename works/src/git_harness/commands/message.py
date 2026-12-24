@@ -6,6 +6,7 @@ from argparse import ArgumentParser, Namespace
 from ..defaults import DEFAULTS
 from ..delivery import DeliveryStatus, deliver, delivery_exit, message_payload
 from ..harnesses import HARNESSES
+from ..presentation import delivery_message
 from ..session import invalid, resolve_target
 from ..validation import nonempty
 
@@ -43,11 +44,13 @@ class MessageCommand:
         payload = message_payload(text, sender)
         target = resolve_target(args.target, args.launch_directory, args.environment)
         result = deliver(target, payload, HARNESSES, args.timeout)
-        if result.status != DeliveryStatus.ACCEPTED:
-            print(
-                f"{result.status}: {target.path} via {result.transport or 'none'}: {result.reason}",
-                file=sys.stderr,
-            )
-        elif not args.quiet:
-            print(f"{target.path}: {result.transport or 'native'} {result.status}: {result.reason}")
+        if result.status != DeliveryStatus.ACCEPTED or not args.quiet:
+            stream = sys.stdout if result.status == DeliveryStatus.ACCEPTED else sys.stderr
+            print(delivery_message(result), file=stream)
+            if args.verbose:
+                print(
+                    f"{result.status}: {target.path} via {result.transport or 'none'}: "
+                    f"{result.reason}",
+                    file=stream,
+                )
         return delivery_exit(result.status)

@@ -176,7 +176,7 @@ def test_human_and_quiet_output_preserve_common_defaults(context, capsys):
     target, a, _ = context
     assert main(["sync", "--target", str(target.path)]) == 0
     output = capsys.readouterr()
-    assert "checkpoint" in output.out and "revision 1, added 1" in output.out
+    assert output.out == "History synchronized. Added 1 event(s).\n"
     assert a.reads[0].timeout == 15
     assert main(["sync", "--target", str(target.path), "--quiet"]) == 0
     assert capsys.readouterr().out == ""

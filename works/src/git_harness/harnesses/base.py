@@ -35,6 +35,7 @@ class Capabilities:
 class Unsupported:
     capability: Capability
     reason: str
+    user_message: str | None = None
 
 
 @dataclass(frozen=True)

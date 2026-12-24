@@ -63,10 +63,14 @@ per-operation timeout defaults to 15s. Registration removal/owner changes stop
 the timer. Uncertain admission exits without automatic resend.
 
 Routine output includes pending counts, sends and errors; `--quiet` suppresses
-routine output. `--verbose` warns before printing full message payloads. There is
+routine success but not failures. Verbose adds safe diagnostics without printing
+message payloads. There is
 no persistent default log. `--log-file PATH` appends existing content in either
 mode; detached output uses that same file without duplicate tee writes. See
 [worker records and stop](workers.md) for ownership and bounded shutdown.
+Accepted sends say `Message sent.`; uncertainty says
+`Delivery not confirmed. Check the conversation before retrying.`
+Failures remain visible on stderr with quiet.
 
 Timer verification uses real disposable workers and synthetic adapters on private
 fixtures. Native compatibility has separate

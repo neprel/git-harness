@@ -35,6 +35,7 @@ def write(request):
         request.events, sid, trajectory, request.launch_directory, stamp
     )
     snapshot = decode(data, sid)
+    user_message = "Cannot start: install agy and check PATH."
     reason = "Antigravity executable is unavailable; install agy and check PATH"
     try:
         executable = shutil.which("agy", path=request.environment.get("PATH", ""))
@@ -44,6 +45,7 @@ def write(request):
         if not executable.is_absolute():
             raise ValueError
         executable = native.selected_executable(executable)
+        user_message = "Cannot switch: the selected profile could not be verified. Check its setup."
         reason = "Antigravity requires a canonical absolute native HOME"
         home = Path(request.environment["HOME"])
         if not home.is_absolute() or home.resolve() != home:
@@ -54,9 +56,11 @@ def write(request):
             "Antigravity native profile is not initialized; "
             "start agy normally before importing history"
         )
+        user_message = "Before switching, open Antigravity once to initialize its profile."
         profile = home / ".gemini/antigravity-cli"
         if profile.resolve() != profile or not (profile / "conversation_summaries.db").is_file():
             raise ValueError
+        user_message = "Cannot switch: the destination changed. Check its history before retrying."
         reason = "Antigravity destination import receipt already exists"
         if os.path.lexists(
             read_context.receipt_path(
@@ -68,13 +72,21 @@ def write(request):
             "Antigravity destination profile inactivity could not be verified; "
             "close its native sessions"
         )
+        user_message = (
+            "Cannot switch: profile use could not be verified. "
+            "Check other sessions before retrying."
+        )
         runtime.require_inactive_profile(target, home, executable=executable, budget=budget)
         # Validate representable selection before any publication can start.
+        user_message = "Cannot switch: this history cannot be imported. Use --verbose for details."
         reason = "Antigravity destination history selection could not be represented"
         selection.render(data, sid, trajectory, request.launch_directory, stamp)
         budget.remaining()
-    except (OSError, ValueError, TypeError, KeyError, GitHarnessError):
-        return Unsupported(Capability.WRITE_HISTORY, reason)
+    except (OSError, ValueError, TypeError, KeyError, GitHarnessError) as error:
+        if isinstance(error, GitHarnessError) and error.user_message:
+            user_message = error.user_message
+            reason += ": " + str(error)
+        return Unsupported(Capability.WRITE_HISTORY, reason, user_message)
     try:
         selection.publish_inactive(
             profile,

@@ -78,8 +78,11 @@ or a state change return uncertain; do not retry blindly. The private buffer is
 removed after the attempt, including failure paths. All tmux commands use `-N` to prevent server startup. Subprocess calls use
 argument arrays, stdin bytes encoded as UTF-8 text, and bounded timeouts.
 
-Success reports target, transport and admission result without printing message
-content. Failures report a short status/reason on stderr. Exit codes are 0
+Accepted prints `Message sent.` without payloads. Possible admission prints
+`Delivery not confirmed. Check the conversation before retrying.`; definite
+refusals give a short readiness/offline/setup action on stderr, even with quiet.
+Verbose adds safe selected target/transport/reason details; structured meanings
+and machine fields remain unchanged. Exit codes are 0
 accepted, 3 unavailable/deferred, 4 unsupported, and 5 uncertain. Admission is
 not proof of wake, processing, or task completion. Configured native support is
 verified for the [configured modes](../README.md#five-harnesses-explicit-boundaries)

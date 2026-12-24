@@ -81,7 +81,11 @@ See [registration](registration.md) and [history](history.md).
 
 ## Results and safe decisions
 
-Normal text/results go to stdout; actual errors go to stderr. Nonfatal warnings
+Normal results are short and common; actual failures go to stderr even with
+`--quiet`. Quiet suppresses routine success. `--verbose` retains safe error codes,
+reasons, selected target and transport details without message payloads. Default
+output omits routine client/native IDs, protocol details and descriptor paths;
+required setup and manual recovery actions remain visible. Nonfatal warnings
 remain in existing structured fields and available diagnostic logging, without
 ordinary warning lines or creating a log for read-only commands. `--json` exists
 only on check/sync, prints one metadata object even with quiet, and contains no
@@ -198,7 +202,7 @@ git-harness check --json
 
 Creation requires an existing target directory or a new explicit `.json` file
 with an existing parent. Init atomically updates the descriptor/local proof,
-retains previous harness IDs/history, and prints `TARGET: AGENT_ID` unless quiet.
+retains previous harness IDs/history, and prints `Agent registered: AGENT_ID.` unless quiet; verbose also shows the target.
 The logical agent ID stays unchanged across runtime/harness changes. After
 replacement guards pass, a true transition gets a new private owner generation;
 idempotent repeats keep it. Manual descriptor-only init writes no fabricated
@@ -215,9 +219,10 @@ deleting proof files or forcing replacement. Bad target/descriptor returns 2.
 git-harness check --target agents/developer/1 --json
 ```
 
-`--json` selects machine output; otherwise prints target/agent/harness/session/status
-and a current adapter diagnosis when available
-and worker summaries. Verbose adds saved worker metadata. Read-only: creates no
+`--json` selects the unchanged machine report. Human output shows the agent label,
+observed status and worker names/selectors/counts, with readiness or manual recovery
+guidance where needed. Verbose adds the selected target, client/session, bounded
+current diagnosis and worker PID; it does not print saved message payloads. Read-only: creates no
 registration, lock, history or service, performs no recovery and calls no model.
 
 JSON fields: `target` (absolute registration file), `agent_id`, `harness`,
@@ -262,8 +267,10 @@ selection. A missing connection refuses messaging, without screen/input parsing.
 Only future adapters without declared native SEND capability may use the shared
 guarded literal-paste plus separate-Enter transport. No fallback follows possible
 admission. Delivery never starts, resumes or switches a conversation.
-Success prints target/transport/accepted reason without text; other delivery
-statuses print to stderr: unavailable/deferred 3, unsupported 4, uncertain 5.
+Accepted prints `Message sent.` on stdout. Uncertain prints
+`Delivery not confirmed. Check the conversation before retrying.` on stderr.
+Definite refusals give a short readiness/offline/setup action. Other delivery
+statuses also use stderr: unavailable/deferred 3, unsupported 4, uncertain 5.
 Busy without safe queue defers: wait for readiness. Unknown proof or possible
 write requires investigation, not resend. Claude Channels and Pi can return 5
 even when the native TUI later responds, because there is no positive native
@@ -416,7 +423,8 @@ Foreground stays running until Ctrl+C, stop, owner removal/change, unavailable
 deadline or failure. Background success means a verified initialized worker and
 record, not a delivered event; stdout identifies kind, UUID, optional name and PID.
 Without a log, detached stdout/stderr go to the null device. Logs may contain
-paths/message text, particularly with verbose (which warns before payloads).
+event paths and diagnostic details. Operational output omits message payloads,
+including in verbose mode; private native diagnostic logs can still be sensitive.
 Equivalent owner/target/kind/configuration reuses a worker; name/log/background
 do not change equivalence. Distinct schedules/paths/messages can run independently.
 Records live in watchers/ or timers/ beside the registration. Do not execute saved
@@ -502,7 +510,7 @@ Without selectors, targeted stop selects all owned triggers. With one selector,
 the other kind is untouched; both can be supplied. Exact names select all matches;
 multiple ID matches or conflicting ID/name matches cause `ambiguous_worker`/6.
 Unknown metadata causes `uncertain_worker`/5; inspect check/records first. Missing
-matches are successful no-ops. Stop prints target and stopped count unless quiet.
+matches are successful no-ops. Stop prints the stopped count unless quiet; verbose also shows the selected target.
 It gracefully terminates only verified workers, preserves uncertain records, and
 does not kill the harness or delete registration/history. No force-kill on timeout;
 `worker_stop_failed`/1 means some workers remain unverified/unstopped. Inspect the

@@ -480,9 +480,20 @@ def require_inactive_profile(target, home, owners=(), *, executable=None, budget
     """
     from ...session import read_registration, registered_owner
 
+    active_message = (
+        "Cannot switch while another session is using this profile. Close it normally, then retry."
+    )
+    unknown_message = (
+        "Cannot switch: profile use could not be verified. Check other sessions before retrying."
+    )
+
     def inactive(identity):
-        if process_alive(identity) is not False:
-            raise HistoryConflict("Antigravity known native writer is active or unknown")
+        alive = process_alive(identity)
+        if alive is not False:
+            raise HistoryConflict(
+                "Antigravity known native writer is active or unknown",
+                user_message=active_message if alive is True else unknown_message,
+            )
 
     for identity in owners:
         inactive(identity)
@@ -499,7 +510,12 @@ def require_inactive_profile(target, home, owners=(), *, executable=None, budget
         if data["harness"] == "antigravity":
             owner, alive = registered_owner(target, data)
             if owner is None or alive is not False:
-                raise HistoryConflict("Antigravity registered writer is active or unknown")
+                raise HistoryConflict(
+                    "Antigravity registered writer is active or unknown",
+                    user_message=active_message
+                    if owner is not None and alive is True
+                    else unknown_message,
+                )
 
     if executable is not None:
         # Another workspace can share the same Native profile/index/cache.
@@ -524,8 +540,13 @@ def require_inactive_profile(target, home, owners=(), *, executable=None, budget
                     if not selected_home or not Path(selected_home).is_absolute():
                         raise HistoryConflict("Antigravity native writer profile is unknown")
                     if Path(selected_home).resolve() == home.resolve():
-                        raise HistoryConflict("Antigravity native destination profile is active")
+                        raise HistoryConflict(
+                            "Antigravity native destination profile is active",
+                            user_message=active_message,
+                        )
                 except (psutil.NoSuchProcess, psutil.ZombieProcess):
                     continue
         except psutil.Error as error:
-            raise HistoryConflict("Antigravity native profile inactivity is unknown") from error
+            raise HistoryConflict(
+                "Antigravity native profile inactivity is unknown", user_message=unknown_message
+            ) from error

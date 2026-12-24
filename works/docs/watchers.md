@@ -53,9 +53,12 @@ errors, preserving existing contents. Only this watcher's own log is automatical
 excluded; the same open file remains excluded after a move. Other logs follow
 the ordinary path/ignore rules. One startup notice on stderr reports the exclusion,
 including with `--quiet`; detached startup also records it once in the selected
-log. Normal output shows changes, batch counts and send outcomes. `--verbose`
-warns before showing notification payloads; those can contain sensitive paths or
-your supplied message.
+log. Normal output shows changes, batch counts and send outcomes. Verbose adds
+safe result diagnostics and process details without printing notification message
+payloads. Event paths and diagnostics may still be sensitive.
+Accepted sends say `Message sent.`; uncertainty says
+`Delivery not confirmed. Check the conversation before retrying.`
+Failures remain visible on stderr with quiet.
 
 The shared worker service checks availability during initialization, every
 30 seconds by default (`--check-interval`), and immediately before delivery. Only

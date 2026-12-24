@@ -12,6 +12,7 @@ from .defaults import DEFAULTS, Environment
 from .diagnostics import warning_scope
 from .errors import ExitCode, GitHarnessError
 from .harnesses import HARNESSES
+from .presentation import error_message
 from .validation import duration, endpoint_url, nonempty
 
 TARGET_COMMANDS = frozenset({"init", "check", "run", "stop", "sync", "message", "watcher", "timer"})
@@ -85,6 +86,7 @@ def build_parser() -> argparse.ArgumentParser:
 @warning_scope(new=True)
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
+    args = None
     try:
         args = parser.parse_args(argv)
         args.application_arguments = tuple(sys.argv[1:] if argv is None else argv)
@@ -99,8 +101,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     except SystemExit as exc:
         return int(exc.code)
     except GitHarnessError as exc:
-        print(f"{exc.code}: {exc}", file=sys.stderr)
+        if args is not None and (
+            args.verbose or getattr(args, "json", False) or getattr(args, "hook", None)
+        ):
+            print(f"{exc.code}: {exc}", file=sys.stderr)
+        else:
+            print(error_message(exc), file=sys.stderr)
         return exc.exit_code
     except OSError:
-        print("operation_failed: operating system operation failed", file=sys.stderr)
+        print(
+            "operation_failed: operating system operation failed"
+            if args is not None
+            and (args.verbose or getattr(args, "json", False) or getattr(args, "hook", None))
+            else (
+                "Operation failed. Check file access and available resources; "
+                "use --verbose for details."
+            ),
+            file=sys.stderr,
+        )
         return ExitCode.FAILURE

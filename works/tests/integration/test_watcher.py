@@ -173,7 +173,7 @@ def test_background_preserves_original_cwd_and_returns_existing_equivalent_worke
     assert parent.returncode == 0, stderr.decode()
     record = watcher.records()[0]
     assert record["pid"] != parent.pid and record["cwd"] == str(watcher.tasks.parent)
-    assert str(record["pid"]) in stdout.decode() and record["id"] in stdout.decode()
+    assert "Watcher first started" in stdout.decode() and record["id"] in stdout.decode()
     duplicate = watcher.start("-b", "--name", "other")
     duplicate_out, duplicate_err = duplicate.communicate()
     assert duplicate.returncode == 0, duplicate_err.decode()
@@ -287,7 +287,7 @@ def test_explicit_log_appends_once_and_does_not_record_default_message(
     if background:
         stdout, stderr = process.communicate()
         assert process.returncode == 0, stderr.decode()
-        assert "PID" in stdout.decode()
+        assert "Watcher" in stdout.decode() and "started" in stdout.decode()
     until(watcher.records)
     (watcher.tasks / "logged.md").write_text("filesystem content must not be logged")
     until(watcher.captured)
@@ -297,7 +297,7 @@ def test_explicit_log_appends_once_and_does_not_record_default_message(
         assert process.returncode == 0
     content = log.read_text()
     assert content.startswith("preserved prefix\n")
-    assert content.count("watching 1 patterns") == 1 and "send: accepted" in content
+    assert content.count("watching 1 patterns") == 1 and "Message sent." in content
     assert "filesystem content must not be logged" not in content
 
 
@@ -310,7 +310,7 @@ def test_foreground_failure_is_logged_once_and_never_retried(watcher, workspace)
     _, stderr = process.communicate()
     assert process.returncode == 5 and len(watcher.captured()) == 1
     assert log.read_text().count("delivery_uncertain:") == 1
-    assert stderr.decode().count("delivery_uncertain:") == 1
+    assert stderr.decode().count("Delivery not confirmed.") == 1
 
 
 def test_explicitly_ignored_log_inside_watch_does_not_feed_back(watcher):
@@ -422,7 +422,8 @@ def test_saved_background_watch_is_idempotent_stop_retains_and_remove_deletes_on
     assert saved["agent_id"] == before["agent_id"]
     repeat = watcher.start("--save", "--background", "--name", "saved-watch")
     stdout, stderr = repeat.communicate()
-    assert repeat.returncode == 0 and str(first["pid"]) in stdout.decode(), stderr
+    assert repeat.returncode == 0 and first["id"] in stdout.decode(), stderr
+    assert "already running" in stdout.decode()
     assert len(watcher.records()) == 1 and watcher.records()[0]["id"] == first["id"]
     stop_workers(watcher.target, 2)
     assert read_registration(watcher.target)["triggers"]["watchers"]["saved-watch"] == definition

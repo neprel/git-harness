@@ -65,7 +65,8 @@ def test_detached_invocation_preserves_cwd_and_only_removes_background_flag(
     output = capsys.readouterr().out
     assert (output == "") is quiet
     if not quiet:
-        assert "42" in output and "observed" in output and "a" * 32 in output
+        assert "started" in output and "observed" in output and "a" * 32 in output
+        assert "PID" not in output
 
 
 def test_foreground_bootstrap_and_quiet_reach_shared_lease(workspace, registered, monkeypatch):

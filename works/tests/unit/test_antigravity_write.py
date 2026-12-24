@@ -562,4 +562,36 @@ def test_core_keeps_named_preflight_reason_and_aborts_import_intent(destination)
             SyncRequest(2, harness="antigravity"),
         )
     assert caught.value.code == "unsupported" and caught.value.exit_code == 4
+    assert caught.value.user_message == "Cannot start: install agy and check PATH."
     assert store._pending() is None
+
+
+@pytest.mark.parametrize("state", ["active", "unknown"])
+def test_profile_refusal_retains_bounded_diagnosis_and_human_action(
+    destination, monkeypatch, state
+):
+    import psutil
+
+    request, profile, client = destination
+    before = {p.name: p.read_bytes() for p in profile.iterdir() if p.is_file()}
+
+    def environment():
+        if state == "unknown":
+            raise psutil.AccessDenied(123)
+        return {"HOME": request.environment["HOME"]}
+
+    process = SimpleNamespace(
+        info={"exe": str(client), "name": "agy", "uids": SimpleNamespace(real=os.geteuid())},
+        environ=environment,
+    )
+    monkeypatch.setattr(runtime.psutil, "process_iter", lambda *a: iter([process]))
+    result = Adapter().write_history(request)
+    assert isinstance(result, Unsupported)
+    if state == "active":
+        assert "profile is active" in result.reason
+        assert "another session is using" in result.user_message
+    else:
+        assert "inactivity is unknown" in result.reason
+        assert "could not be verified" in result.user_message
+    assert "Antigravity" not in result.user_message and str(profile) not in result.reason
+    assert before == {p.name: p.read_bytes() for p in profile.iterdir() if p.is_file()}

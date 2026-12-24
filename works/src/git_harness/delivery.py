@@ -26,6 +26,7 @@ class DeliveryResult:
     status: DeliveryStatus
     reason: str
     transport: str | None = None
+    user_message: str | None = None
 
 
 def delivery_exit(status: DeliveryStatus) -> ExitCode:
@@ -78,7 +79,13 @@ def deliver(
         data = read_registration(target)
         owner, alive = registered_owner(target, data)
         if alive is False:
-            return DeliveryResult(DeliveryStatus.UNAVAILABLE, "registered runtime is obsolete")
+            return DeliveryResult(
+                DeliveryStatus.UNAVAILABLE,
+                "registered runtime is obsolete",
+                user_message=(
+                    "Message not sent: the agent is offline. Start it in the target directory."
+                ),
+            )
         if owner is None or alive is not True:
             return DeliveryResult(DeliveryStatus.UNCERTAIN, "runtime ownership is unverified")
         if expected_owner is not None and owner != expected_owner:
@@ -103,13 +110,35 @@ def deliver(
         except (OSError, subprocess.SubprocessError):
             state = None
         if state is None or state.available is None:
-            return DeliveryResult(DeliveryStatus.UNCERTAIN, "session availability is unknown")
+            return DeliveryResult(
+                DeliveryStatus.UNCERTAIN,
+                "session availability is unknown",
+            )
         if state.available is False:
-            return DeliveryResult(DeliveryStatus.UNAVAILABLE, "session is offline")
+            return DeliveryResult(
+                DeliveryStatus.UNAVAILABLE,
+                "session is offline",
+                user_message=(
+                    "Message not sent: the agent is offline. Start it in the target directory."
+                ),
+            )
         if state.status != Activity.IDLE and not state.safe_queue:
             return DeliveryResult(
                 DeliveryStatus.DEFERRED,
                 f"session cannot safely accept input ({state.status}): {state.reason}",
+                user_message=(
+                    "Message not sent: the agent is busy. Wait for it to finish."
+                    if state.status == Activity.BUSY
+                    else (
+                        "Message not sent: the agent connection could not be verified. "
+                        "Check the conversation."
+                    )
+                    if state.status == Activity.UNKNOWN
+                    else (
+                        "Message not sent: the agent is not ready for input. "
+                        "Check the conversation."
+                    )
+                ),
             )
         if Capability.SEND in adapter.capabilities.supported:
             try:
@@ -119,7 +148,9 @@ def deliver(
                     DeliveryStatus.UNCERTAIN, "native admission is uncertain", "native"
                 )
             if isinstance(result, Unsupported):
-                return DeliveryResult(DeliveryStatus.UNSUPPORTED, result.reason, "native")
+                return DeliveryResult(
+                    DeliveryStatus.UNSUPPORTED, result.reason, "native", result.user_message
+                )
             return result
         result = DeliveryResult(
             DeliveryStatus.UNSUPPORTED, "selected harness has no native send capability"

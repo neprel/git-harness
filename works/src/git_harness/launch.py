@@ -72,7 +72,15 @@ def inactive(
     reason = probe_reason(result)
     detail = f": {reason}" if reason else ""
     if result.available is True:
-        raise failure("live_owner", "native session is active" + detail, ExitCode.CONFLICT)
+        raise GitHarnessError(
+            "live_owner",
+            "native session is active" + detail,
+            ExitCode.CONFLICT,
+            user_message=(
+                "Cannot switch: the session is still active. "
+                "Finish or interrupt its work in the client, then retry."
+            ),
+        )
     if result.available is not False:
         raise failure("uncertain_owner", "native activity is unknown" + detail)
 

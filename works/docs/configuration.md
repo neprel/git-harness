@@ -3,7 +3,9 @@
 See the [CLI reference](cli.md#config) for complete options, outputs and errors.
 `config` prints required native trust/consent and non-inherited nested setup
 actions on stdout unless quiet; success stderr is empty. These are setup results,
-separate from suppressed nonfatal warnings. Dry-run reports them without writes.
+separate from suppressed nonfatal warnings. Normal config gives a short file-count
+summary; verbose and dry-run retain selected edit paths/descriptions. Dry-run
+reports required actions without writes.
 Normal `run` uses the same selective setup operation for its explicit or saved
 harness at the resolved target launch directory. Other adapters remain untouched;
 native trust is never granted automatically. Run previews plan setup without

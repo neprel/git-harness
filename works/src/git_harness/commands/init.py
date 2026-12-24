@@ -100,5 +100,8 @@ class InitCommand:
         )
         data = receipt.descriptor
         if not args.quiet:
-            print(f"{target.path}: {data['agent_id']}")
+            if not args.hook:
+                print(f"Agent registered: {data['agent_id']}.")
+            if args.verbose or args.hook:
+                print(f"{target.path}: {data['agent_id']}")
         return ExitCode.SUCCESS

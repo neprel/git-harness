@@ -42,7 +42,10 @@ class RunCommand:
         selected = args.harness or (data["harness"] if data else None)
         if selected is None:
             raise GitHarnessError(
-                "harness_required", "a harness is required for a new target", ExitCode.INVALID
+                "harness_required",
+                "a harness is required for a new target",
+                ExitCode.INVALID,
+                user_message="Choose an agent with --harness for this new target.",
             )
         if selected not in HARNESSES:
             raise GitHarnessError(

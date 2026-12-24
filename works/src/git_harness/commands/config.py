@@ -263,7 +263,12 @@ class ConfigCommand:
             dry_run=args.dry_run,
         )
         if not args.quiet:
-            print_setup(result)
+            if args.dry_run or args.verbose:
+                print_setup(result)
+            else:
+                print(f"Configuration ready: {len(result.changes)} file(s) checked.")
+                for action in result.setup_actions:
+                    print(action)
         for warning in result.warnings:
             warn(f"warning: {warning}")
         return ExitCode.SUCCESS

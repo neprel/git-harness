@@ -133,8 +133,8 @@ class ProjectionBoundary:
 
 
 class HistoryConflict(GitHarnessError):
-    def __init__(self, message: str):
-        super().__init__("history_conflict", message, ExitCode.CONFLICT)
+    def __init__(self, message: str, *, user_message: str | None = None):
+        super().__init__("history_conflict", message, ExitCode.CONFLICT, user_message=user_message)
 
 
 def _invalid(message: str) -> GitHarnessError:
@@ -2515,7 +2515,12 @@ class _Synchronization:
             ) from error
         if isinstance(written, Unsupported):
             self.publish(self.writer.abort_import, intent["id"], definite_failure=True)
-            raise GitHarnessError("unsupported", written.reason, ExitCode.UNSUPPORTED)
+            raise GitHarnessError(
+                "unsupported",
+                written.reason,
+                ExitCode.UNSUPPORTED,
+                user_message=written.user_message,
+            )
         if not isinstance(written, WriteHistoryResult) or written.verified is not True:
             raise GitHarnessError(
                 "native_import_uncertain", "native import was not verified", ExitCode.UNCERTAIN

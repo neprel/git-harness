@@ -94,12 +94,12 @@ def test_actual_foreground_timer_delivers_utf8_scheduled_instant_and_ctrl_c_clea
     scheduled = datetime.fromisoformat(payload["timestamp"]).timestamp()
     assert scheduled >= record["created_at"] + 0.25
     assert datetime.fromisoformat(delivered[0]["observed_at"]).timestamp() >= scheduled
-    completed = wait_output(process, b"send: accepted")
+    completed = wait_output(process, b"Message sent.")
     os.kill(process.pid, signal.SIGINT)
     remaining, stderr = process.communicate()
     stdout = completed + remaining
     assert process.returncode == 0 and not stderr
-    assert b"tick: 1 pending" in stdout and b"send: accepted" in stdout
+    assert b"tick: 1 pending" in stdout and b"Message sent." in stdout
     assert read_workers(target, "timers")[0]["status"] == "stale"
     assert stop_workers(target, 1) == [record["id"]]
     assert read_workers(target, "timers") == []
@@ -124,7 +124,7 @@ def test_background_ready_actual_pid_original_cwd_duplicate_and_stop(target, wor
     assert process.returncode == 0 and not stderr
     record = read_workers(target, "timers")[0]
     assert record["status"] == "running" and record["pid"] != process.pid
-    assert str(record["pid"]).encode() in stdout and record["id"].encode() in stdout
+    assert b"Timer clock started" in stdout and record["id"].encode() in stdout
     assert record["cwd"] == str(workspace.work)
     assert record["created_at"] == psutil.Process(record["pid"]).create_time()
     assert record["command"][0] == psutil.Process(record["pid"]).cmdline()[0]
@@ -156,7 +156,7 @@ def test_confirmed_offline_or_uncertain_admission_exits_without_retry(
         assert stop_workers(target, 1) == [record["id"] for record in records]
     assert read_workers(target, "timers") == []
     assert len(admissions(workspace)) == (1 if code == 5 else 0)
-    assert b"uncertain" in err if code == 5 else b"unavailable" in err
+    assert b"Delivery not confirmed" in err if code == 5 else b"unavailable" in err
 
 
 def test_busy_unknown_and_offline_recover_same_owner_without_native_queue_flood(
@@ -186,7 +186,7 @@ def test_owner_removal_exits_and_releases_resources(target, workspace, processes
     wait_for(lambda: read_workers(target, "timers"))
     target.path.unlink()
     out, err = process.communicate()
-    assert process.returncode == 6 and b"owner_changed" in err
+    assert process.returncode == 6 and b"agent changed" in err
     records = read_workers(target, "timers")
     assert records[0]["status"] == "stale"
     from git_harness import worker_gc
@@ -204,7 +204,7 @@ def test_background_initialization_failure_preserves_typed_offline_exit_and_no_r
         processes, target, "--every", "1h", "--background", "--unavailable-timeout", "0"
     )
     out, err = process.communicate()
-    assert process.returncode == 3 and not out and b"worker_start_failed" in err
+    assert process.returncode == 3 and not out and b"unavailable" in err
     assert read_workers(target, "timers") == [] and admissions(workspace) == []
 
 

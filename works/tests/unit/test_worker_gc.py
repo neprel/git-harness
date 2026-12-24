@@ -336,7 +336,10 @@ def test_gc_cli_counts_quiet_unknown_and_scope(monkeypatch, capsys, tmp_path):
     monkeypatch.setattr(
         gc, "collect", lambda *args: gc.Collection(skipped=[("id", "owner is unknown")])
     )
-    assert main(["stop", "--gc"]) == 5 and "worker_gc_incomplete" in capsys.readouterr().err
+    assert main(["stop", "--gc"]) == 5
+    assert "Some workers could not be stopped" in capsys.readouterr().err
+    assert main(["stop", "--gc", "--verbose"]) == 5
+    assert "worker_gc_incomplete" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize(
