@@ -1,10 +1,12 @@
 ---
 id: CHANGE-022
-title: Clear common CLI results, geometry-aware messaging and informative feature diagrams
+title: Native messaging, clear common CLI results and informative feature diagrams
 status: draft
 base_revision: 66d3af16e5e6959b1b328b6d3f986df845703ac2
 ---
 # Confirmed goal and scope
+OWNER CORRECTION2026-12-24: geometry-aware Claude terminal matching is REJECTED/DISCARDED as overengineering and not requested. Claude messaging MUST use native Channels, not terminal emulation/screen or geometry matching. Shared tmux paste/literal send plus separate Enter is retained only as fallback for future unsupported harnesses, not the existing Claude path. Preserve normal native channel trust/consent and no retry/fallback after uncertain submission. Current historical contracts permitting Claude safe-tmux fallback must be reconciled; released1.0.8 remains unchanged. Prior static PASS applies only to the superseded packet and is NOT approval of this revision. Read-only feasibility of existing Channels launch/setup and affected contracts is next; no implementation authorized.
+
 Owner on2026-12-24 requests investigation of preserved assistant/1 AG refusal, Claude deferred delivery and Pi visible receipt with confusing uncertainty; propose/implement meaningful short common CLI success/error text without routine adapter/internal disclosure, and a more informative root README overview plus EACH messaging/watcher/timer/history diagram. Goal: understand outcomes at first glance while preserving actual safety and truth. This packet changes presentation policy and a bounded already-supported input-layout capability, not native trust or receipt guarantees.
 
 # Sources and findings
@@ -15,7 +17,7 @@ Owner on2026-12-24 requests investigation of preserved assistant/1 AG refusal, C
 - Presentation: current003R4 explicitly mandates target/transport output;001 error/init and002check need coordinated replacement. Existing code is not violating its old formatting contract.
 
 # Now / excluded / decisions
-Now: the bounded geometry matcher, common human operational results and clear diagnosis, accurate guide limits, visual README. Existing --verbose details and existing JSON/check/sync/hook/MCP structured fields/exit codes stay; native TUI output, explicit plans/dry-runs and needed trust instructions are not filtered. No new flags, error catalog framework, logging service, native session/approval bypass, Pi receipt invention, profile auto-close, concurrent-profile import mechanism, ordinary-terminal injection, redraw optimization, new job/matrix or real owner-profile test. Exclusions are not future commitments.
+Superseded scope below is retained for Git-review context only; the owner correction above controls. Now under revision: native Claude Channels setup/delivery instead of a geometry matcher, common human operational results and clear diagnosis, accurate guide limits, visual README. Existing --verbose details and existing JSON/check/sync/hook/MCP structured fields/exit codes stay; native TUI output, explicit plans/dry-runs and needed trust instructions are not filtered. No new flags, error catalog framework, logging service, native session/approval bypass, Pi receipt invention, profile auto-close, concurrent-profile import mechanism, ordinary-terminal injection, redraw optimization, new job/matrix or real owner-profile test. Exclusions are not future commitments.
 
 # Full proposed artifacts
 | Artifact | Operation |
@@ -82,7 +84,7 @@ These are user flows, not promised unconditional outcomes: messaging admission�
 # Proposed tasks and verification (not active)
 | Reserved task | Outcome | Initial points | Dependency |
 |---|---|---:|---|
-| TASK-097 | Claude actual-geometry exact matcher/owning negatives/changed-mode Native evidence and guide bounds | 5 | approved022 |
+| TASK-097 | UNDER REVISION: Claude native Channels configuration/startup/delivery and clear unavailable path; no terminal matcher | provisional5 | approved revised022 |
 | TASK-098 | Common human CLI results and precise protected-profile/uncertainty diagnostics; verbose/JSON/exit/quiet compatibility | 5 | approved022 |
 | TASK-099 | Root README informative overview + four feature diagrams/commands/results/render/link checks | 3 | approved022 |
 | TASK-100 | Integrate accepted work/docs, fresh next available patch/packages/privacy, existing exact-source release readiness | 5 | TASK097–099 |
@@ -107,3 +109,6 @@ README design requires an informative overview plus EACH of four concrete user f
 Reserved097–100 DAG and initial18points are planning only: scoped owner approval followed by the single developer/reviewer estimate batch precedes implementation;100 integrates accepted components/docs and existing seven-job/final same-SHA three-green/build-only/artifactprivacy/readiness gates. Current1.0.8 remains immutable and future spec/tag/publication/cleanup actions follow accepted readiness, never claimed early. No extra questionnaire, approval layer, diagnostic replay or blocker/debt is added by this review. No concrete blocking correction found.
 
 Mind: reused NORM001, applicable spec lifecycle/requirements and existing096 source/structural/synthetic findings; historical-layout/UNKNOWN and delivery-attribution limits remain explicit. No novel lesson needs duplicate capture. Exact owner packet approval remains pending; static PASS is not implementation or release authority.
+
+## Revision status after owner correction
+The prior geometry implementation/qualification proposal is discarded, not deferred/backlog. Remove it from the final packet and replace old built-in fallback policy consistently after bounded Channels source review. Human-output and README intents remain. No product code or owner state has been changed. New exact static review/approval applies to the corrected packet only, without re-estimating completed work or adding a runtime framework.

@@ -32,9 +32,10 @@ Manager interviewer/aggregate/README/output contracts; developer/1 bounded Antig
 - [ ] Findings/proposed contract delta/task DAG receive independent static review and owner confirmation where required before implementation; no private data copied or live state changed.
 
 ## Progress
-Read-only contributions complete: AG currently has a same-profile live native writer, so refusal is protective; Pi deliberately lacks confirmed admission; historical exact causes are not reconstructed. Claude synthetic known frame120x40 accepted/110x66 rejected supports bounded geometry improvement, but retained owners ended/no original frame means incident subpredicate UNKNOWN. No owner data/state changed or copied. All evidence/limits in linked096 findings/contributions.
+OWNER CORRECTION2026-12-24: geometry proposal rejected/discarded as overengineering. Claude messaging uses native Channels; no screen/geometry/terminal-emulation delivery. Shared tmux literal paste/send plus separate Enter remains fallback only for future unsupported harnesses. Current001/002/003 packet and owning008/current baseline must be reconciled before corrected review/approval. Old staticPASSd4a09ad2 is historical/superseded, no implementation authority. Human-facing output and README five-diagram intents remain unchanged.
 
-Concrete full [CHANGE-022 packet](../../../../specs/changes/CHANGE-022-clear-results-and-visible-messaging/CHANGE.md) now proposes coordinated001/002/003 human-output contracts, geometry safety and four feature diagrams plus overview, examples and reserved097–100 task DAG/initial18points (not settled). Independent static review PASS at d4a09ad2f238d887cbcb4fcfc8f00638e84f1fe0 of exact packet aaa6f131, no findings. Next exact owner packet approval, then normal discovery acceptance/closure, required implementation estimates and assignment. Optional owner visible-state question pending; no repeated scope questionnaire. Mind: NORM001/target-attribution/helper-equivalence recalled; findings capture new scoped facts, no duplicate knowledge receipt.
+Manager is revising CHANGE-022; developer/1 assigned bounded existing Channels configuration/startup/delivery read-only feasibility, reviewer/1 contract fallback reconciliation. No Native/client/message/owner-state/profile/config/code changes. Prior safe findings remain factual, geometry implementation is discarded rather than retained future work. Optional earlier visible-state question no longer needed for the chosen Channels direction. Next concrete corrected packet/review, no repeated questionnaire.
+Mind: owner NORM001/parsimony correction applied; preserve real delivery/identity/uncertainty/consent guarantees with native APIs instead of extending terminal parsing.
 
 ## Estimation
 Manager resolved5 for bounded multi-issue discovery/planning, comparable TASK-0905/TASK-0745. Not a release implementation estimate or retroactive change to completed1.0.8. New scoped implementation batch settles separately.
@@ -43,7 +44,7 @@ Manager resolved5 for bounded multi-issue discovery/planning, comparable TASK-09
 Independent discovery/static packet review after evidence and concrete proposal; no Native replay or extra approval gate.
 
 ## Review
-CHANGE-022 independent static PASS d4a09ad2 on packet aaa6f131, no findings. Owner exact-packet approval and normal discovery acceptance remain pending; no implementation authority or settled estimates inferred.
+Prior CHANGE-022 staticPASSd4a09ad2/aaa6f131 superseded by owner correction rejecting geometry and choosing native Channels/future-only tmux fallback. Corrected packet review/approval pending; no implementation or settled estimates.
 
 ## Decisions
 Owner retained state and requested investigation/proposal/implementation plus visual README on2026-12-24. Preserve all intents; no state cleanup or guessed success rewrite. Existing1.0.8 remains immutable.
