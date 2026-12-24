@@ -57,3 +57,6 @@ Mind: NORM-001 and096 result-versus-admission findings reused; no duplicate capt
 
 ## Decisions
 Owner approved revised022 on2026-12-24 after explicitly rejecting geometry/native-terminal emulation. All five built-ins native-only/Claude Channels, future unsupported/noSEND adapter only may use shared guarded tmux paste then separate Enter. Prior geometry packet is superseded;1.0.8 immutable.
+
+## Closure
+Manager closed successful component on2026-12-24 after independent ACCEPTe030287a of correctedf8edb838 atop9e5b1ac9. All six criteria pass; B1 PID-visible wording resolved in cli/watchers guides, no remaining findings/debt. Short common human results, safe verbose details, stable JSON/hook/exit/quiet/explicit-plan behavior and truthful AG/Pi/recovery actions accepted within928+70 scoped checks. Actual Native parser/fixture alignment, bothOS/defaultAG/Channels delivery, coverage/packages/privacy/release remain mandatory100.099 remains current implementation; no ownerstate change or publication claimed.
