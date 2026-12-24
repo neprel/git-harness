@@ -128,8 +128,8 @@ def test_failed_publication_keeps_original_origin_and_does_not_promote_candidate
     atomic = session.atomic_json
 
     def fail(path, value):
-        if path == sources.target.path:
-            raise OSError("synthetic publication failure")
+        if path == sources.target.runtime_directory / "owners.json":
+            raise OSError("synthetic private generation publication failure")
         atomic(path, value)
 
     monkeypatch.setattr(session, "atomic_json", fail)

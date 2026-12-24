@@ -16,7 +16,6 @@ from ...session import (
     RuntimeOwner,
     Target,
     local_boot,
-    mutation_lock,
     native_session,
     read_registration,
     register,
@@ -220,9 +219,11 @@ def starting(sid, cwd, timeout):
         owner=RuntimeOwner("", identity, _runtime(target, cwd, home, sid, identity)),
     )
     native = replace(native, history_context=read_context.encode(native, home))
-    # The hook and MCP publish the same owner concurrently. Read and preserve
-    # endpoint state inside the same mutation boundary as the hook commit.
-    with mutation_lock(target, budget.remaining()):
+
+    # The hook and MCP merge only while register owns the target mutation lock.
+    def preserve_current(selected):
+        native = selected
+
         if target.path.exists():
             data = read_registration(target)
             owner, alive = registered_owner(target, data)
@@ -245,14 +246,16 @@ def starting(sid, cwd, timeout):
                         endpoints=current.endpoints,
                         history_context=current.history_context,
                     )
-        register(
-            target,
-            native,
-            HARNESSES["claude"],
-            budget.remaining(),
-            adapters=HARNESSES,
-            _locked=True,
-        )
+        return native
+
+    register(
+        target,
+        native,
+        HARNESSES["claude"],
+        budget.remaining(),
+        adapters=HARNESSES,
+        _prepare_session=preserve_current,
+    )
     return None
 
 
@@ -304,7 +307,8 @@ def ending(sid, cwd, timeout):
         item.get("boot") == local_boot()
         and item.get("owner") is not None
         and item["owner"].get("process") == asdict(identity)
-        and item["owner"].get("agent_id") != owner.agent_id
+        and local_state.generation(item["owner"])
+        != (owner.generation or "legacy:" + owner.agent_id)
         for item in saved
     ):
         return None
@@ -379,9 +383,11 @@ def publish(binding, url, adapter, adapters, timeout):
             ):
                 raise supervisor.OwnedUnknown("Claude target belongs to another current owner")
             native = current
-    expected_owner = native.owner
     native = replace(native, endpoints={**native.endpoints, "url": url})
-    register(target, native, adapter, budget.remaining(), adapters=adapters)
+    committed = register(
+        target, native, adapter, budget.remaining(), adapters=adapters, return_receipt=True
+    )
+    expected_owner = committed.owner
     data = read_registration(target)
     owner, alive = registered_owner(target, data)
     current = native_session(target, data, owner)
@@ -391,7 +397,7 @@ def publish(binding, url, adapter, adapters, timeout):
         or expected_owner is None
         or owner.process != expected_owner.process
         or owner.runtime_id != expected_owner.runtime_id
-        or (expected_owner.agent_id and owner != expected_owner)
+        or owner != expected_owner
         or current.session_id != binding.sid
         or current.endpoints.get("url") != url
         or current.history_context != native.history_context

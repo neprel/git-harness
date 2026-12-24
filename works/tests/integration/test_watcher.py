@@ -155,7 +155,10 @@ def test_foreground_actual_hidden_moves_exclusions_and_ctrl_c(watcher):
     )
     process.send_signal(signal.SIGINT)
     stdout, stderr = process.communicate()
-    assert process.returncode == 0 and watcher.records() == []
+    assert process.returncode == 0
+    assert watcher.records()[0]["status"] == "stale"
+    stop_workers(watcher.target, 2)
+    assert watcher.records() == []
     assert "Inspect 世界" not in stdout.decode() + stderr.decode()
     assert all(entry["message"].get("message") == "Inspect 世界" for entry in watcher.captured())
     assert not any(
@@ -207,6 +210,8 @@ def test_uncertain_actual_admission_exits_once_without_retry(watcher):
     (watcher.tasks / "one.md").write_text("one uncertain payload")
     process.communicate()
     assert process.returncode == 5 and len(watcher.captured()) == 1
+    assert watcher.records()[0]["status"] == "stale"
+    stop_workers(watcher.target, 2)
     assert watcher.records() == []
 
 
@@ -240,7 +245,10 @@ def test_owner_change_ends_worker_without_admitting_pending_batch(watcher):
     data["agent_id"] = "new-owner"
     atomic_json(watcher.target.path, data)
     process.communicate()
-    assert process.returncode == 6 and watcher.captured() == [] and watcher.records() == []
+    assert process.returncode == 6 and watcher.captured() == []
+    assert watcher.records()[0]["status"] == "stale"
+    stop_workers(watcher.target, 2)
+    assert watcher.records() == []
 
 
 def test_root_recreation_recovers_native_watch_and_requests_rescan(watcher):
@@ -396,6 +404,8 @@ def test_actual_inactivity_worker_notifies_once_then_matching_activity_rearms(wa
     process.send_signal(signal.SIGINT)
     _, stderr = process.communicate()
     assert process.returncode == 0, stderr
+    assert watcher.records()[0]["status"] == "stale"
+    stop_workers(watcher.target, 2)
     assert watcher.records() == []
 
 

@@ -19,8 +19,10 @@ matches or different ID/name matches are conflicts (exit 6); there is no silent
 ID-over-name precedence. Unknown metadata prevents reliable selector resolution
 (exit 5). Missing matches are safe no-ops. Manual `--agent-id`/`--session` filters
 must match the current target. Hooks additionally require both IDs and verified
-adapter runtime process evidence, so a delayed hook cannot stop a resumed runtime
-that reused the same native session ID.
+adapter runtime process evidence and an original private-generation receipt.
+An unpaired legacy hook cannot borrow today's generation using those IDs. Use
+ordinary explicit stop for manual recovery; delayed cleanup cannot stop a resumed
+runtime that reused the same native session ID.
 
 Records are `watchers/UUID4HEX.pid` or `timers/UUID4HEX.pid` beside agent.json.
 They contain the actual worker PID, psutil creation timestamp, agent ID, startup
@@ -31,7 +33,10 @@ proof files are private. PID records are ignored through an appended `.gitignore
 rule; existing rules are preserved. Do not force-add runtime records to Git.
 
 Private proof binds the worker to this OS boot, actual process arguments and
-runtime owner. An OS equivalence lease covers canonical target, owner, worker
+runtime owner, including its private generation. A stable logical agent ID alone
+never associates a worker with a successor. Original callbacks capture the
+generation; stale cleanup cannot stop a newer generation's workers. An OS
+equivalence lease covers canonical target, owner, worker
 kind and normalized execution configuration. Name, log file and background mode
 are excluded. The owning command must provide normalized scheduling/path values;
 no harness parsing belongs in this service. Equivalent active workers return the
@@ -46,11 +51,18 @@ are published. Failure does not overwrite a pre-existing record. Stop rechecks
 identity, process creation time, arguments and target ownership before signaling.
 psutil's terminate also checks PID reuse. Stop uses SIGTERM and a bounded total
 wait; it does not force-kill a trigger that exceeds the budget. Such a failure
-preserves its record. Records are removed only after confirmed exit, closed lease,
-or stale process/boot identity; unknown inspection preserves them. Default-main-
-thread workers install a graceful SIGTERM exit, preserving custom signal handlers.
-Normal cleanup releases the lease before attempting target metadata cleanup, so
-a stop waiting with that lock cannot deadlock with the exiting worker.
+preserves its record. Records are removed only after confirmed process exit or
+stale process/boot identity; closing a context or releasing a lease alone is not
+exit proof. A closed worker keeps its record through process return. Its existing
+parent reaper can then remove the exact captured record; otherwise guarded stop
+or GC reconciles it. Stop waits for a verified closed process without another
+signal. Unknown inspection preserves records. Default-main-thread workers install
+a graceful SIGTERM exit, preserving custom signal handlers. Stop and GC validate
+under the target lock, release it while waiting for process exit, then reacquire
+it and revalidate before removing records. Registration and saved-definition
+removal also wait outside that lock, so the original worker can finish its history
+checkpoint. Changed owner or worker proof refuses cleanup rather than adopting a
+successor.
 
 `check` reads IDs, optional names, PID and running/stale/unknown state without
 creating or rewriting records. JSON/verbose output includes metadata. It does not

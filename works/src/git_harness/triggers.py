@@ -234,16 +234,26 @@ def save(target, kind, name, configuration, owner, timeout):
 
 def remove(target, kind, name, timeout):
     """Stop exact associated UUIDs before deleting; never use a display-name selector."""
+    from contextlib import ExitStack
+
     import psutil
 
     from .local_state import owner as captured_owner
-    from .processes import _record, _remove, _worker_state, read_workers, stop_workers
+    from .processes import _prepare_worker_stop, _record, _remove, _worker_state, read_workers
     from .runtime import Budget
-    from .session import atomic_json, local_boot, mutation_lock, read_registration, registered_owner
+    from .session import (
+        atomic_json,
+        local_boot,
+        mutation_lock,
+        read_registration,
+        registered_owner,
+        same_registration,
+    )
 
     nonempty(name)
     budget = Budget(timeout)
-    with mutation_lock(target, budget.remaining()):
+    with ExitStack() as locks:
+        locks.enter_context(mutation_lock(target, budget.remaining()))
         data = read_registration(target)
         groups = data.get("triggers", {})
         definitions = groups.get(kind, {})
@@ -277,18 +287,22 @@ def remove(target, kind, name, timeout):
             if association["name"] != name:
                 continue
             if report["status"] == "stale":
-                # Boot/closed proof is authoritative before any PID lookup. A
-                # reused live PID on this boot is not absence and grants no signal.
-                if state.get("boot") not in {None, local_boot()} or state.get("state") == "closed":
+                # Only a different boot proves absence before PID lookup.
+                # Closed publication alone is not process exit or stale identity.
+                if state.get("boot") not in {None, local_boot()}:
                     _remove(target, record)
                     continue
                 try:
-                    if psutil.Process(record.pid).create_time() != record.created_at:
+                    process = psutil.Process(record.pid)
+                    if process.create_time() != record.created_at:
                         raise GitHarnessError(
                             "uncertain_worker",
                             "saved worker PID was reused; retained",
                             ExitCode.UNCERTAIN,
                         )
+                    if process.status() in {psutil.STATUS_ZOMBIE, psutil.STATUS_DEAD}:
+                        _remove(target, record)
+                        continue
                 except psutil.NoSuchProcess:
                     _remove(target, record)
                     continue
@@ -319,28 +333,53 @@ def remove(target, kind, name, timeout):
                     "uncertain_worker", "saved worker process is unknown", ExitCode.UNCERTAIN
                 ) from error
             selected.append(record.identifier)
+        completions = []
         for identifier in selected:
-            stop_workers(
-                target,
-                budget.remaining(),
-                **{"watcher" if kind == "watchers" else "timer": identifier},
-                expected_owner=current_owner,
-                _locked=True,
+            completions.append(
+                _prepare_worker_stop(
+                    target,
+                    budget.remaining(),
+                    **{"watcher" if kind == "watchers" else "timer": identifier},
+                    expected_owner=current_owner,
+                    _locked=True,
+                )
             )
+        if completions:
+            locks.close()
+            for complete in completions:
+                complete()
+            locks.enter_context(mutation_lock(target, budget.remaining()))
         # Existing stop preserves records on uncertainty; never delete through it.
         remaining = read_workers(target, kind)
-        if any(report["id"] in selected for report in remaining):
-            raise GitHarnessError(
-                "uncertain_worker", "saved worker stop was not confirmed", ExitCode.UNCERTAIN
-            )
+        for report in remaining:
+            if report["status"] == "unknown":
+                raise GitHarnessError(
+                    "uncertain_worker", "saved worker set is unknown", ExitCode.UNCERTAIN
+                )
+            record = _record(report, kind)
+            association = _worker_state(target, record).get("definition")
+            if report["id"] in selected or (
+                isinstance(association, dict) and association.get("name") == name
+            ):
+                raise GitHarnessError(
+                    "uncertain_worker", "saved worker appeared during removal", ExitCode.UNCERTAIN
+                )
         latest = read_registration(target)
-        if latest != data:
+        latest_groups = latest.get("triggers", {})
+        latest_definitions = latest_groups.get(kind, {})
+        if (
+            not same_registration(latest, data)
+            or registered_owner(target, latest)[0] != current_owner
+            or latest_definitions.get(name) != definitions[name]
+        ):
             raise GitHarnessError(
-                "trigger_changed", "configuration changed during removal", ExitCode.CONFLICT
+                "trigger_changed",
+                "configuration or owner changed during removal",
+                ExitCode.CONFLICT,
             )
-        updated = {key: value for key, value in definitions.items() if key != name}
-        new_groups = {**groups, kind: updated}
-        atomic_json(target.path, {**data, "triggers": new_groups})
+        updated = {key: value for key, value in latest_definitions.items() if key != name}
+        new_groups = {**latest_groups, kind: updated}
+        atomic_json(target.path, {**latest, "triggers": new_groups})
     return True
 
 

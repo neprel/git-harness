@@ -1996,6 +1996,7 @@ class _Synchronization:
         was_enabled,
         before_materialize,
         read_dry_run=None,
+        checkpoint_guard=None,
     ):
         from .harnesses.base import clean_environment
 
@@ -2005,6 +2006,7 @@ class _Synchronization:
         self.warnings, self.reads, self.processed, self.missing = [], {}, set(), set()
         self.recovered = False
         self.before_materialize = before_materialize
+        self.checkpoint_guard = checkpoint_guard
         self.initial = writer.snapshot
         self.was_enabled = was_enabled
         try:
@@ -2037,6 +2039,10 @@ class _Synchronization:
     def guard(self) -> None:
         _sync_guard(self.store, self.data, self.request, self.adapters)
 
+    def observe_checkpoint(self):
+        if self.checkpoint_guard is not None:
+            self.checkpoint_guard()
+
     def adapter(self, harness: str):
         adapter = self.adapters.get(harness)
         if adapter is None:
@@ -2051,6 +2057,7 @@ class _Synchronization:
         from .session import (
             NativeSession,
             native_session,
+            process_alive,
             registered_owner,
             retained_native_sessions,
         )
@@ -2074,7 +2081,6 @@ class _Synchronization:
                     native.launch_directory,
                     native.history_context,
                     native.runtime_context,
-                    native.owner,
                     tuple(sorted(native.endpoints.items())),
                 )
                 for native in retained
@@ -2085,6 +2091,20 @@ class _Synchronization:
                     "former native history context is ambiguous",
                     ExitCode.UNCERTAIN,
                 )
+            owners = {native.owner for native in retained}
+            if len(owners) > 1:
+                if any(
+                    owner is not None and process_alive(owner.process) is not False
+                    for owner in owners
+                ):
+                    raise GitHarnessError(
+                        "uncertain_native_context",
+                        "former native history context is ambiguous",
+                        ExitCode.UNCERTAIN,
+                    )
+                # Read only the identical source locator after positive process end.
+                # Keep every binding: old generations remain callback refusal evidence.
+                return captured(replace(retained[0], owner=None))
             return captured(retained[0])
         return captured(
             NativeSession(source.harness, source.session_id, self.store.target.launch_directory)
@@ -2118,6 +2138,7 @@ class _Synchronization:
         if source.key in self.reads:
             return self.reads[source.key]
         self.guard()
+        self.observe_checkpoint()
         expected = native or self.native(source)
         entry = self.writer.snapshot.sessions.get(source.key)
         captured_directory = (
@@ -2148,6 +2169,7 @@ class _Synchronization:
             ) from error
         except (ValueError, TypeError) as error:
             raise HistoryConflict("native history could not be validated") from error
+        self.observe_checkpoint()
         self.guard()
         if isinstance(result, Unsupported):
             raise GitHarnessError(
@@ -2260,6 +2282,7 @@ class _Synchronization:
         # runs here: init stays free to register while native I/O is in progress.
         from .session import mutation_lock
 
+        self.observe_checkpoint()
         if self.request.dry_run:
             self.guard()
             return method(*args, **kwargs)
@@ -2611,6 +2634,7 @@ def synchronize(
     before_materialize: Callable[[SourceIdentity | None, SourceIdentity | None], None]
     | None = None,
     _read_dry_run: bool | None = None,
+    _checkpoint_guard: Callable[[], None] | None = None,
 ) -> SyncResult:
     """Shared command/run synchronization, with exact read-only preview semantics."""
     from .session import read_registration
@@ -2670,4 +2694,5 @@ def synchronize(
             was_enabled,
             before_materialize,
             request.dry_run if _read_dry_run is None else _read_dry_run,
+            _checkpoint_guard,
         ).execute()

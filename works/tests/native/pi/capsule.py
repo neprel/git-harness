@@ -81,6 +81,28 @@ def current_runtime():
     return {"package": str(package), "files": files}
 
 
+def managed_layout(workspace, record, entry, node):
+    """Use the actual provisioned package tree beneath the supported private wrapper."""
+    prefix = Path(record["lock_file"]).parent.resolve()
+    assert entry.is_relative_to(prefix / "node_modules")
+    agent = Path(workspace.environment["PI_CODING_AGENT_DIR"])
+    release = agent / "install/releases" / record["version"]
+    release.mkdir(parents=True)
+    shutil.copytree(prefix / "node_modules", release / "node_modules", symlinks=True)
+    selected = release / entry.relative_to(prefix)
+    assert digest(selected) == record["sha256"]
+    wrapper = agent / "bin/pi"
+    wrapper.parent.mkdir()
+    wrapper.write_bytes((ROOT / "tests/fixtures/pi-managed-launcher.sh").read_bytes())
+    wrapper.chmod(0o700)
+    (agent / "install/current-version").write_text(record["version"] + "\n")
+    managed_node = Path(workspace.environment["XDG_DATA_HOME"]) / "pi-node/current/bin/node"
+    managed_node.parent.mkdir(parents=True)
+    managed_node.symlink_to(node)
+    (workspace.bin / "pi").symlink_to(wrapper)
+    return selected
+
+
 def exercise(request, monkeypatch, out, workspace_root):
     mac = sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
     assert mac or (
@@ -116,7 +138,7 @@ def exercise(request, monkeypatch, out, workspace_root):
         custom_profile = workspace.root / "custom-native-pi"
         custom_profile.mkdir()
         env["PI_CODING_AGENT_DIR"] = str(custom_profile)
-        (workspace.bin / "pi").symlink_to(entry)
+        entry = managed_layout(workspace, record, entry, node)
         env.update(
             PATH=f"{workspace.bin}:{node.parent}:/usr/local/bin:/usr/bin:/bin",
             PI_OFFLINE="1",
@@ -218,6 +240,15 @@ def exercise(request, monkeypatch, out, workspace_root):
                 report["controller"] = controller
                 assert result.returncode == 0
                 assert controller["result"] == "passed" and not controller["forced_kill"]
+                assert all(
+                    controller[name]
+                    for name in (
+                        "managed_wrapper_first_run",
+                        "managed_wrapper_resume",
+                        "stable_id_new_generation",
+                        "native_sdk_context_edit",
+                    )
+                )
                 assert len(controller["views"]) == 2 and all(
                     v["normal_exit"] for v in controller["views"]
                 )

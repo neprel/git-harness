@@ -32,9 +32,10 @@ symlink references. Missing ownership proof stays unknown; a retained SID does n
 
 `agent.json` contains the current harness, its native ID, all previously used
 native IDs and an animal name with a four-character alphanumeric suffix from
-unique-namer. The same verified runtime retains its agent ID. A new runtime
-or harness gets a new label after the previous owner is proved obsolete.
-Current endpoints replace stale endpoints; history is preserved.
+unique-namer. This logical agent ID stays unchanged across starts, resumes,
+harness switches and verified native root changes. A copied descriptor retains
+its ID but supplies no local runtime authority. Current endpoints replace stale
+endpoints; history is preserved. A new descriptor gets a new ID once.
 
 Adapters must provide stable runtime evidence: native identity, fixed launch
 directory, a runtime identifier, and the native owner process PID and OS process
@@ -55,8 +56,11 @@ ordinary unrelated cross-harness init retains its conservative rejection. See
 
 The local state is stored beside the descriptor in `.FILENAME.runtime/`, with
 owner-only permissions on newly created runtime directories and files. Its `owners.json` current record binds
-the descriptor digest to runtime identity and a versioned OS boot digest; former
-source locators do not confer live authority. `launch.json` holds only the active
+the descriptor to runtime identity, a private generation and a versioned OS boot
+digest. A true runtime/root transition rotates that generation; an idempotent
+repeat keeps it. Same-process A→B→A has distinct generations even though its logical
+ID, PID/birth and native SID can match again. Former source locators do not confer
+live authority. `launch.json` holds only the active
 managed foreground handoff. There is no enrollment registry or polling service.
 Linux uses `/proc/sys/kernel/random/boot_id`; macOS uses a bounded absolute
 `/usr/sbin/sysctl -n kern.bootsessionuuid` query. The digest is cached only in the
@@ -75,7 +79,11 @@ process exit. Aliases lock the canonical file. Publication writes and fsyncs a
 private temporary file, then replaces the descriptor atomically. Ownership proof
 is published first and retains the previous descriptor digest. An interrupted or
 failed descriptor publication therefore leaves the prior descriptor and its
-proof usable. A subsequent mutation reconciles obsolete proof entries.
+proof usable. If public bytes are unchanged, atomic replacement of the private
+record itself commits the generation, without rewriting the public descriptor.
+A subsequent mutation reconciles obsolete proof entries. Legacy receipts remain
+readable; a verified same-runtime registration acquires a generation once. A
+legacy callback cannot act on that newer generation by matching the logical ID.
 
 `check --json` reports `agent_id`, `harness`, `session_id`, `available`, `status`,
 `transports`, `watchers`, `timers`, `saved_triggers`, `history` and the resolved `target`. Check

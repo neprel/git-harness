@@ -228,9 +228,7 @@ def test_different_process_even_same_native_id_cannot_replace_live_owner(
     assert service.read_registration(target) == first
 
 
-def test_stale_process_resume_replaces_label_and_preserves_all_ids(
-    workspace, fake_harness, processes
-):
+def test_stale_process_resume_preserves_label_and_all_ids(workspace, fake_harness, processes):
     process = processes.spawn(
         [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
     )
@@ -251,7 +249,7 @@ def test_stale_process_resume_replaces_label_and_preserves_all_ids(
     process.terminate()
     process.wait()
     new = service.register(target, native(workspace), fake_harness, 1)
-    assert new["agent_id"] != first["agent_id"]
+    assert new["agent_id"] == first["agent_id"]
     assert new["fake"]["session_id"] == first["fake"]["session_id"]
     assert new["claude"] == {"session_id": "claude-B"}
     assert new["codex"] == {"session_id": "codex-C"}
@@ -310,7 +308,7 @@ def test_unowned_descriptor_live_unknown_and_offline(workspace, fake_harness, mo
     monkeypatch.setattr(
         fake_harness, "probe", lambda r: ProbeResult(False, Activity.OFFLINE, "dead")
     )
-    assert service.register(target, native(workspace), fake_harness, 1)["agent_id"] != "old-agent"
+    assert service.register(target, native(workspace), fake_harness, 1)["agent_id"] == "old-agent"
 
 
 def test_lock_timeout_and_os_release(workspace):
@@ -358,7 +356,7 @@ def test_changed_harness_after_verified_stale_owner(workspace, fake_harness, mon
     monkeypatch.setattr(service, "registered_owner", lambda t, d: (None, False))
     monkeypatch.setattr(fake_harness, "name", "second")
     second = service.register(target, replace(current, harness="second"), fake_harness, 1)
-    assert second["agent_id"] != first["agent_id"]
+    assert second["agent_id"] == first["agent_id"]
     assert second["harness"] == "second"
     assert second["fake"] == first["fake"]
 

@@ -143,7 +143,10 @@ the TASK-013 controllers for root/child lifecycle, idle/busy delivery and cleanu
 nested target/configuration/launch checks, and cold history import/recovery/Core
 resume. They run the current Python environment's product, with the existing
 fixed loopback provider and per-test private paths. Historical frozen probe
-archives and passing reports are not their execution source.
+archives and passing reports are not their execution source. One existing managed-launch
+subcase holds work in two fixture SIDs on the same backend. Normal Core quit must
+settle only the selected SID while the other remains active and the shared
+backend survives, before explicit fixture cleanup. No new job or pair is added.
 
 Codex's reusable acceptance test is `tests/native/test_codex.py`, with the reviewed
 controller, protocol and export helpers in `tests/native/codex/`. It runs the
@@ -355,6 +358,16 @@ TTY, native/canonical files and provider/audit diagnostics stay in private failu
 evidence. The shared whole-case watchdog below applies; original timing records remain
 historical.
 
+The required first-run and resume now both select the supported managed shell
+recipe in a private installation tree, retaining its selected Node/profile and
+install-root environment. After the original managed owner exits normally and is
+positively ended, the actual Native SDK appends a synthetic empty assistant error
+and its null context edit to that captured file. Core must checkpoint the explicit
+loss and preserve the physical/canonical prefix before the existing missing-source
+restore and managed resume checks. An extended ownerless import is still refused.
+This is a controlled SDK-producer case, not an owner transcript or a claim that a
+natural provider failure occurred. The three fixed MAIN requests remain unchanged.
+
 The current-runtime port was source/fake and collection checked without repeating
 accepted native/model runs solely for promotion. Original qualified evidence is
 tracked at [TASK-014](../../probes/TASK-014/final-acceptance-map.md), including the
@@ -466,7 +479,10 @@ The first owner saves a named one-hour timer. Normal exit must stop its worker
 without removing the definition; the receiving owner must restore a different
 verified worker without another timer-start command. Final exit and explicit
 removal must leave no worker or saved timer. The timer does not fire during this
-case; portable tests cover tick and inactivity behavior.
+case; portable tests cover tick and inactivity behavior. The same representative
+switch requires a stable public logical ID, a fresh private generation, and an
+old-generation cleanup attempt that leaves the successor worker running. These
+checks do not broaden the two-client/default-MCP/real-tmux scope.
 Named tool approvals and trust for only the exact disposable project are explicit
 fixture prerequisites; consent-menu UI coverage is false. The older five-client
 ring uses short fresh text and disables both Claude MCP servers, `git-harness`

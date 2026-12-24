@@ -86,9 +86,7 @@ def bridge(workspace, monkeypatch):
         yield SimpleNamespace(**locals())
 
 
-def test_repeat_root_switch_return_and_delayed_callback_keep_exact_original_labels(
-    bridge, monkeypatch
-):
+def test_repeat_root_switch_return_and_delayed_callback_keep_exact_generations(bridge, monkeypatch):
     state = bridge
     first = state.execute()["receipt"]
     repeated = state.execute()["receipt"]
@@ -96,7 +94,8 @@ def test_repeat_root_switch_return_and_delayed_callback_keep_exact_original_labe
     state.view["value"] = "other-root"
     state.context["session_id"] = "ses_other"
     second = state.execute()["receipt"]
-    assert second["descriptor"]["agent_id"] != first["descriptor"]["agent_id"]
+    assert second["descriptor"]["agent_id"] == first["descriptor"]["agent_id"]
+    assert second["owner"]["generation"] != first["owner"]["generation"]
     stopped = []
     monkeypatch.setattr(service, "stop_workers", lambda *args, **kwargs: stopped.append(kwargs))
     state.context["session_id"] = state.native.session_id
@@ -105,18 +104,20 @@ def test_repeat_root_switch_return_and_delayed_callback_keep_exact_original_labe
     assert stopped == []
     state.view["value"] = "current"
     third = state.execute()["receipt"]
-    assert len({item["descriptor"]["agent_id"] for item in (first, second, third)}) == 3
+    assert len({item["descriptor"]["agent_id"] for item in (first, second, third)}) == 1
+    assert len({item["owner"]["generation"] for item in (first, second, third)}) == 3
     with pytest.raises(ValueError, match="older session label"):
         state.execute("cleanup", first)
     assert state.execute("cleanup", third)["removed"] == []
     assert stopped == []
 
 
-def test_missed_middle_init_can_retire_only_its_captured_old_label(bridge):
+def test_missed_middle_init_can_retire_only_its_captured_generation(bridge):
     first = bridge.execute()["receipt"]
     returned = bridge.execute(retired_owner=first["owner"])["receipt"]
-    assert returned["descriptor"]["agent_id"] != first["descriptor"]["agent_id"]
-    with pytest.raises(GitHarnessError, match="older owner label"):
+    assert returned["descriptor"]["agent_id"] == first["descriptor"]["agent_id"]
+    assert returned["owner"]["generation"] != first["owner"]["generation"]
+    with pytest.raises(GitHarnessError, match="older owner generation"):
         bridge.execute(retired_owner=first["owner"])
 
 
@@ -354,3 +355,26 @@ def test_closed_cleanup_reply_preserves_original_stop_once_without_bulk_sync(bri
     assert calls == ["stop", "result", "error"]
     target = service._target(bridge.context)
     assert service.read_registration(target) == receipt["descriptor"]
+
+
+def test_original_registration_refuses_identical_descriptor_successor_receipt(bridge, monkeypatch):
+    from git_harness import session
+
+    real = service.register
+    captured = {}
+
+    def interleave(target, native, adapter, timeout, **kwargs):
+        result = real(target, native, adapter, timeout, **kwargs)
+        data = result.descriptor if isinstance(result, session.RegistrationReceipt) else result
+        original = session.registered_owner(target, data)[0]
+        captured["original"] = original
+        real(target, native, adapter, timeout, **{**kwargs, "retired_owner": original})
+        assert session.read_registration(target) == data
+        captured["successor"] = session.registered_owner(target, data)[0]
+        return result
+
+    monkeypatch.setattr(service, "register", interleave)
+    with pytest.raises(ValueError, match="changed during registration"):
+        bridge.execute()
+    assert captured["original"].process == captured["successor"].process
+    assert captured["original"].generation != captured["successor"].generation

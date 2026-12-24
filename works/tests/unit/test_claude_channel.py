@@ -1008,3 +1008,42 @@ def test_release_refresh_does_not_accept_wrong_or_malformed_captured_origin(
     with pytest.raises((GitHarnessError, supervisor.OwnedUnknown)):
         binding.publish(changed, r.server.url, r.adapter, {"claude": r.adapter}, 2)
     assert r.binding.target.path.read_bytes() == before
+
+
+def test_initial_channel_publication_cannot_capture_later_identical_generation(
+    workspace, fake_harness, monkeypatch
+):
+    import psutil
+
+    from git_harness import session
+
+    process = psutil.Process()
+    captured = SimpleNamespace(
+        target=Target(workspace.work / "receipt.json", workspace.work),
+        cwd=workspace.work,
+        home=Path(workspace.environment["HOME"]),
+        sid=SID,
+        owned=False,
+        parent=ProcessIdentity(process.pid, process.create_time()),
+        client_version="synthetic",
+    )
+    fake_harness.name = "claude"
+    monkeypatch.setattr(binding, "revalidate", lambda *args: None)
+    real = binding.register
+    owners = []
+
+    def interleave(target, native, adapter, timeout, **kwargs):
+        result = real(target, native, adapter, timeout, **kwargs)
+        data = result.descriptor if isinstance(result, session.RegistrationReceipt) else result
+        original = session.registered_owner(target, data)[0]
+        real(target, native, adapter, timeout, **{**kwargs, "retired_owner": original})
+        owners.extend([original, session.registered_owner(target, data)[0]])
+        assert session.read_registration(target) == data
+        return result
+
+    monkeypatch.setattr(binding, "register", interleave)
+    with pytest.raises(supervisor.OwnedUnknown, match="publication readback differs"):
+        binding.publish(
+            captured, "http://127.0.0.1:1234/fixture", fake_harness, {"claude": fake_harness}, 2
+        )
+    assert owners[0].process == owners[1].process and owners[0].generation != owners[1].generation

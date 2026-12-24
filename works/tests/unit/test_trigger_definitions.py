@@ -160,7 +160,10 @@ def test_remove_unknown_worker_preserves_definition(current, monkeypatch):
     assert target.path.read_bytes() == before
 
 
-def test_remove_stops_only_exact_associated_uuid_before_config_delete(current, monkeypatch):
+@pytest.mark.parametrize("mutation", [None, "selected", "unrelated", "owner", "deadline"])
+def test_remove_stops_only_exact_associated_uuid_before_config_delete(
+    current, monkeypatch, fake_clock, mutation
+):
     import os
     from dataclasses import asdict
 
@@ -168,7 +171,7 @@ def test_remove_stops_only_exact_associated_uuid_before_config_delete(current, m
 
     from git_harness import processes
 
-    target, native, _, _ = current
+    target, native, adapter, _ = current
     triggers.save(target, "timers", "hourly", timer(), native.owner, 1)
     identifier = "a" * 32
     report = {
@@ -201,11 +204,45 @@ def test_remove_stops_only_exact_associated_uuid_before_config_delete(current, m
             and kwargs["_locked"]
         )
         calls.append(kwargs)
-        reports.clear()
 
-    monkeypatch.setattr(processes, "stop_workers", stop)
-    assert triggers.remove(target, "timers", "hourly", 1)
-    assert len(calls) == 1 and session.read_registration(target)["triggers"]["timers"] == {}
+        def complete():
+            with session.mutation_lock(target, 0):
+                pass  # Completion is outside the definition caller's lock too.
+            reports.clear()
+            if mutation == "owner":
+                session.register(target, native, adapter, 1, retired_owner=native.owner)
+            elif mutation == "deadline":
+                fake_clock.advance(2)
+            elif mutation is not None:
+                with session.mutation_lock(target, 0):
+                    latest = session.read_registration(target)
+                    latest["triggers"]["timers"][
+                        "hourly" if mutation == "selected" else "other"
+                    ] = timer(every=61)
+                    session.atomic_json(target.path, latest)
+            return [identifier]
+
+        return complete
+
+    monkeypatch.setattr(processes, "_prepare_worker_stop", stop)
+    if mutation == "deadline":
+        from types import SimpleNamespace
+
+        monkeypatch.setattr(runtime, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+    if mutation in {"selected", "owner", "deadline"}:
+        with pytest.raises(GitHarnessError):
+            triggers.remove(target, "timers", "hourly", 1)
+        expected = timer(every=61) if mutation == "selected" else timer()
+        assert session.read_registration(target)["triggers"]["timers"]["hourly"] == expected
+    else:
+        assert triggers.remove(target, "timers", "hourly", 1)
+        expected = {"other": timer(every=61)} if mutation == "unrelated" else {}
+        assert session.read_registration(target)["triggers"]["timers"] == expected
+    assert len(calls) == 1
+    if mutation == "owner":
+        assert (
+            session.registered_owner(target, session.read_registration(target))[0] != native.owner
+        )
 
 
 def test_stop_failure_keeps_definition_and_primary_error(current, monkeypatch):
@@ -243,7 +280,7 @@ def test_stop_failure_keeps_definition_and_primary_error(current, monkeypatch):
     def stop(*a, **kw):
         raise original
 
-    monkeypatch.setattr(processes, "stop_workers", stop)
+    monkeypatch.setattr(processes, "_prepare_worker_stop", stop)
     with pytest.raises(GitHarnessError) as caught:
         triggers.remove(target, "timers", "hourly", 1)
     assert caught.value is original and target.path.read_bytes() == before
@@ -321,7 +358,7 @@ def test_reused_saved_worker_pid_preserves_record_and_definition(current, monkey
         },
     )
     monkeypatch.setattr(
-        processes, "stop_workers", lambda *a, **kw: pytest.fail("reused PID signalled")
+        processes, "_prepare_worker_stop", lambda *a, **kw: pytest.fail("reused PID signalled")
     )
     with pytest.raises(GitHarnessError, match="PID was reused"):
         triggers.remove(target, "timers", "hourly", 1)
@@ -367,7 +404,8 @@ def test_definitions_survive_ended_owner_harness_switch(workspace, fake_harness,
         target, new, successor, 1, adapters={"fake": fake_harness, "other": successor}
     )
     assert changed["triggers"] == {"timers": {"hourly": timer()}}
-    assert changed["agent_id"] != data["agent_id"] and changed["fake"]["session_id"] == "A"
+    assert session.registered_owner(target, changed)[0].generation != owner.generation
+    assert changed["agent_id"] == data["agent_id"] and changed["fake"]["session_id"] == "A"
 
 
 def test_existing_endpoint_change_during_read_only_probe_is_still_unknown(current, monkeypatch):
@@ -487,18 +525,22 @@ def stale_saved_worker(current, reason):
         ("synthetic",),
         "hourly",
     )
-    if reason == "absent":
+    if reason in {"absent", "closed"}:
         record = replace(record, pid=2147483646)
+    elif reason == "closed-reused":
+        record = replace(record, created_at=record.created_at - 10)
     state = {
         "boot": "os-boot-v1:" + "0" * 64 if reason == "reboot" else session.local_boot(),
-        "state": "closed" if reason == "closed" else "running",
+        "state": "closed" if reason.startswith("closed") else "running",
         "owner": asdict(replace(native.owner, agent_id="prior-owner-ab12")),
         "definition": {"name": "hourly", "configuration": timer()},
     }
     path = processes._record_path(target, record)
     path.parent.mkdir(exist_ok=True)
     session.atomic_json(path, {**record.public(), "runtime": state})
-    assert processes.read_workers(target, "timers")[0]["status"] == "stale"
+    assert processes.read_workers(target, "timers")[0]["status"] == (
+        "unknown" if reason == "closed-live" else "stale"
+    )
     return path
 
 
@@ -514,7 +556,7 @@ def test_remove_positively_absent_prior_owner_saved_record_without_signalling(
     if reason == "reboot":
         monkeypatch.setattr(session, "registered_owner", lambda *a: (None, False))
     monkeypatch.setattr(
-        processes, "stop_workers", lambda *a, **kw: pytest.fail("absent worker signalled")
+        processes, "_prepare_worker_stop", lambda *a, **kw: pytest.fail("absent worker signalled")
     )
     assert triggers.remove(target, "timers", "hourly", 1)
     assert not path.exists() and session.read_registration(target)["triggers"]["timers"] == {}
@@ -680,6 +722,7 @@ def test_managed_restore_confirmation_requires_fresh_published_original_receipt(
         "session_id": native.session_id,
         "launch_directory": str(native.launch_directory),
         "owner": asdict(native.owner),
+        "endpoints": dict(native.endpoints),
     }
     captured = {**intent, "receipt": receipt}
     before = None
@@ -694,7 +737,7 @@ def test_managed_restore_confirmation_requires_fresh_published_original_receipt(
     elif wrong == "process":
         identity = ProcessIdentity(identity.pid, identity.created_at + 1)
     elif wrong == "pending":
-        monkeypatch.setattr(local_state, "pending_label", lambda *a: native.owner.agent_id)
+        monkeypatch.setattr(local_state, "pending_generation", lambda *a: native.owner.generation)
     elif wrong == "dead":
         monkeypatch.setattr(launch, "registered_owner", lambda *a: (native.owner, False))
     monkeypatch.setattr(local_state, "launch_record", lambda *a: captured)
@@ -764,6 +807,7 @@ def test_managed_confirmation_waits_for_publication_and_survives_terminal_interr
             "session_id": native.session_id,
             "launch_directory": str(native.launch_directory),
             "owner": asdict(native.owner),
+            "endpoints": dict(native.endpoints),
         },
     }
     calls = []
@@ -790,7 +834,7 @@ def test_managed_confirmation_waits_for_publication_and_survives_terminal_interr
         )
         == native
     )
-    assert calls == ["read", "read"] and waits == ([] if interrupt else [0.05])
+    assert calls == ["read", "read", "read"] and waits == ([] if interrupt else [0.05])
 
 
 def test_check_exposes_saved_status_separately_without_writing_or_changing_availability(
@@ -823,3 +867,28 @@ def test_check_exposes_saved_status_separately_without_writing_or_changing_avail
         if p.is_file()
     }
     assert after == before
+
+
+@pytest.mark.parametrize("reason", ["closed-live", "closed-reused"])
+@pytest.mark.parametrize("operation", ["save", "remove"])
+def test_closed_saved_record_does_not_prove_old_process_absent(
+    current, monkeypatch, reason, operation
+):
+    from git_harness import processes
+
+    target, native, _, _ = current
+    triggers.save(target, "timers", "hourly", timer(), native.owner, 1)
+    path = stale_saved_worker(current, reason)
+    monkeypatch.setattr(
+        processes, "_prepare_worker_stop", lambda *a, **k: pytest.fail("uncertain signal")
+    )
+    if operation == "save" and reason == "closed-reused":
+        assert triggers.save(target, "timers", "hourly", timer(), native.owner, 1) is None
+    else:
+        with pytest.raises(GitHarnessError):
+            if operation == "save":
+                triggers.save(target, "timers", "hourly", timer(), native.owner, 1)
+            else:
+                triggers.remove(target, "timers", "hourly", 1)
+    assert path.exists()
+    assert session.read_registration(target)["triggers"]["timers"]["hourly"] == timer()

@@ -107,7 +107,7 @@ def test_new_command_and_harness_need_only_explicit_registry_entries(monkeypatch
     assert main(["fakeflow", "--harness", "fake", "--fake-label", "hello"]) == 0
     assert main(["fakeflow", "--harness", "fake", "--fake-label", "bad"]) == 2
     assert main(["config", "--harness", "fake"]) == 0
-    assert (Path.cwd() / "AGENTS.md").is_file()
+    assert not (Path.cwd() / "AGENTS.md").exists()
     assert (Path.cwd() / ".gitignore").is_file()
 
 

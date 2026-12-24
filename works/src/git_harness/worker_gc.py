@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 import time
+from contextlib import suppress
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -13,7 +14,15 @@ import psutil
 from .defaults import DEFAULTS, Environment
 from .errors import GitHarnessError
 from .invocation import COMMAND_MARKER
-from .processes import _record, _remove, _worker_state, read_workers, worker_status
+from .processes import (
+    _record,
+    _record_path,
+    _remove,
+    _same_worker_record,
+    _worker_state,
+    read_workers,
+    worker_status,
+)
 from .session import (
     Target,
     mutation_lock,
@@ -186,30 +195,31 @@ def collect(timeout, target=None):
             result.skipped.append((f"pid:{pid}", "worker record is missing or unreadable"))
         if not reports:
             continue
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            result.failed.extend(
-                (row.get("id") or "unknown", "cleanup budget expired") for _, row in reports
-            )
-            continue
-        try:
-            with mutation_lock(selected, remaining):
-                for kind, report in reports:
-                    identifier = report.get("id") or "unknown"
+        for kind, report in reports:
+            identifier = report.get("id") or "unknown"
+            try:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    result.failed.append((identifier, "cleanup budget expired"))
+                    continue
+                with mutation_lock(selected, remaining):
+                    if report["status"] == "unknown":
+                        result.skipped.append((identifier, "worker proof is unknown"))
+                        continue
+                    record = _record(report, kind)
+                    proof = _worker_state(selected, record)
+                    if not _same_worker_record(selected, record, proof):
+                        result.skipped.append((identifier, "worker changed during cleanup"))
+                        continue
+                    status = worker_status(selected, record)
+                    if status == "stale":
+                        _remove(selected, record)
+                        result.cleaned.append(identifier)
+                        continue
+                    if status != "running":
+                        result.skipped.append((identifier, "worker identity is unknown"))
+                        continue
                     try:
-                        if report["status"] == "unknown":
-                            result.skipped.append((identifier, "worker proof is unknown"))
-                            continue
-                        record = _record(report, kind)
-                        status = worker_status(selected, record)
-                        if status == "stale":
-                            _remove(selected, record)
-                            result.cleaned.append(identifier)
-                            continue
-                        if status != "running":
-                            result.skipped.append((identifier, "worker identity is unknown"))
-                            continue
-                        proof = _worker_state(selected, record)
                         process = psutil.Process(record.pid)
                         if (
                             process.uids().real != os.getuid()
@@ -228,41 +238,58 @@ def collect(timeout, target=None):
                                 )
                             )
                             continue
-                        # Recheck after classification and immediately before signaling.
                         if (
                             worker_status(selected, record) != "running"
                             or process.create_time() != record.created_at
                             or process.cmdline() != proof["argv"]
-                            or _worker_state(selected, record) != proof
+                            or not _same_worker_record(selected, record, proof)
                             or orphan(selected, record, proof) is not True
                         ):
                             result.skipped.append((identifier, "worker changed during cleanup"))
                             continue
-                        remaining = deadline - time.monotonic()
-                        if remaining <= 0:
+                        proof = _worker_state(selected, record)
+                        association = proof.get("definition")
+                        configuration = None
+                        if association is not None and selected.path.exists():
+                            configuration = (
+                                read_registration(selected)
+                                .get("triggers", {})
+                                .get(kind, {})
+                                .get(association["name"])
+                            )
+                        if time.monotonic() >= deadline:
                             result.failed.append((identifier, "cleanup budget expired"))
                             continue
-                        process.terminate()
-                        wait_exit(process, deadline)
-                        _remove(selected, record)
-                        result.cleaned.append(identifier)
+                        if proof.get("state") != "closed":
+                            process.terminate()
                     except psutil.NoSuchProcess:
-                        # Exit is positive; the process can no longer own this record.
                         _remove(selected, record)
                         result.cleaned.append(identifier)
-                    except (
-                        OSError,
-                        psutil.Error,
-                        GitHarnessError,
-                        KeyError,
-                        TypeError,
-                        ValueError,
-                    ):
-                        result.failed.append(
-                            (identifier, "worker could not be verified or stopped")
-                        )
-        except (OSError, GitHarnessError):
-            result.failed.extend(
-                (row.get("id") or "unknown", "target lock is unavailable") for _, row in reports
-            )
+                        continue
+                # No target lock is held while the worker's final checkpoint completes.
+                with suppress(psutil.NoSuchProcess):
+                    wait_exit(process, deadline)
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise psutil.TimeoutExpired(0, pid=record.pid)
+                with mutation_lock(selected, remaining):
+                    if association is not None:
+                        latest = read_registration(selected) if selected.path.exists() else {}
+                        if (
+                            latest.get("triggers", {}).get(kind, {}).get(association["name"])
+                            != configuration
+                        ):
+                            raise GitHarnessError(
+                                "owner_changed", "saved definition changed during cleanup"
+                            )
+                    if _record_path(selected, record).exists():
+                        if (
+                            not _same_worker_record(selected, record, proof)
+                            or orphan(selected, record, proof) is not True
+                        ):
+                            raise GitHarnessError("owner_changed", "worker changed during cleanup")
+                        _remove(selected, record)
+                    result.cleaned.append(identifier)
+            except (OSError, psutil.Error, GitHarnessError, KeyError, TypeError, ValueError):
+                result.failed.append((identifier, "worker could not be verified or stopped"))
     return result

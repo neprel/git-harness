@@ -152,7 +152,11 @@ def _fingerprint(spec: WorkerSpec) -> str:
     }
     value = {
         "target": str(spec.target.path),
-        "owner": {"agent_id": spec.owner.agent_id, "process": asdict(spec.owner.process)},
+        "owner": {
+            "agent_id": spec.owner.agent_id,
+            "process": asdict(spec.owner.process),
+            "generation": spec.owner.generation,
+        },
         "kind": spec.kind,
         "configuration": configuration,
     }
@@ -459,9 +463,7 @@ def worker_status(target: Target, record: WorkerRecord) -> str:
             return "unknown"
         if proof["boot"] != local_boot():
             return "stale"
-        if proof.get("state") == "closed":
-            return "stale"
-        if proof.get("state") != "running":
+        if proof.get("state") not in {"running", "closed"}:
             return "unknown"
         process = psutil.Process(record.pid)
         if process.create_time() != record.created_at or process.status() in {
@@ -490,10 +492,13 @@ def worker_status(target: Target, record: WorkerRecord) -> str:
             or any(c not in "0123456789abcdef" for c in fingerprint)
         ):
             return "unknown"
+        if proof["state"] == "closed":
+            # Closed is a publication state, not positive process exit.
+            return "unknown" if empty else "running"
         path = target.runtime_directory / f"worker-{fingerprint}.lock"
         # Read-only inspection: do not create a missing lock.
         if not path.is_file():
-            return "stale"
+            return "unknown"
         descriptor = os.open(path, os.O_RDWR)
         try:
             try:
@@ -505,7 +510,7 @@ def worker_status(target: Target, record: WorkerRecord) -> str:
                     import fcntl
 
                     fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                return "stale"
+                return "unknown"
             except BlockingIOError:
                 return "unknown" if empty else "running"
             except PermissionError:
@@ -752,12 +757,8 @@ def worker(
             finally:
                 if previous_term is not None:
                     signal.signal(signal.SIGTERM, previous_term)
-        if published:
-            try:
-                with mutation_lock(spec.target, 0):
-                    _remove(spec.target, record)
-            except GitHarnessError:
-                pass
+        # Only an external waiter can positively observe this process returning.
+        # Preserve its closed proof for the parent reaper or guarded stop/GC.
 
 
 def select_workers(reports: list[dict], selector: str | None) -> list[dict]:
@@ -788,8 +789,32 @@ def stop_workers(
     session_id: str | None = None,
     expected_owner: RuntimeOwner | None = None,
     adapters: Mapping[str, Harness] | None = None,
-    _locked: bool = False,
 ) -> list[str]:
+    complete = _prepare_worker_stop(
+        target,
+        timeout,
+        watcher=watcher,
+        timer=timer,
+        agent_id=agent_id,
+        session_id=session_id,
+        expected_owner=expected_owner,
+        adapters=adapters,
+    )
+    return complete()
+
+
+def _prepare_worker_stop(
+    target: Target,
+    timeout: float,
+    *,
+    watcher: str | None = None,
+    timer: str | None = None,
+    agent_id: str | None = None,
+    session_id: str | None = None,
+    expected_owner: RuntimeOwner | None = None,
+    adapters: Mapping[str, Harness] | None = None,
+    _locked: bool = False,
+) -> Callable[[], list[str]]:
     from .diagnostics import warn, warn_exception
     from .runtime import conflict
     from .session import mutation_lock, read_registration, registered_owner, same_registration
@@ -832,6 +857,7 @@ def stop_workers(
             warn_exception("git-harness: worker stop exception", error)
 
     deadline = time.monotonic() + timeout
+    pending = []
     with nullcontext() if _locked else mutation_lock(target, timeout):
         data = read_registration(target)
         try:
@@ -839,24 +865,25 @@ def stop_workers(
         except (OSError, GitHarnessError):
             if expected_owner is not None:
                 raise
-            # Explicit user stop is authorized by verified worker records, not
-            # the availability or integrity of native activation proof.
-            owner = None
+            owner = None  # Explicit manual stop still requires each full worker proof.
         if (
             (agent_id is not None and agent_id != data["agent_id"])
             or (session_id is not None and session_id != data[data["harness"]]["session_id"])
             or (expected_owner is not None and owner != expected_owner)
         ):
-            raise GitHarnessError(
-                "owner_changed", "expected runtime no longer owns target", ExitCode.CONFLICT
-            )
+            raise conflict("expected runtime no longer owns target")
 
         def callback_proof():
-            if expected_owner is not None and (
-                not same_registration(read_registration(target), data)
-                or registered_owner(target, data)[0] != expected_owner
-            ):
+            latest = read_registration(target)
+            try:
+                current, _ = registered_owner(target, latest)
+            except (OSError, GitHarnessError):
+                if owner is not None or expected_owner is not None:
+                    raise
+                current = None
+            if not same_registration(latest, data) or current != owner:
                 raise conflict("callback session changed during cleanup")
+            return latest
 
         callback_proof()
         selection = []
@@ -875,60 +902,165 @@ def stop_workers(
                 expected_owner is not None and record.agent_id != expected_owner.agent_id
             ):
                 continue
-            status = worker_status(target, record)
-            if status == "unknown":
-                refused("status_unknown", kind, report)
-                continue
-            if status == "running":
+            try:
+                proof = _worker_state(target, record)
+                if expected_owner is not None:
+                    from .local_state import owner as captured_owner
+
+                    if captured_owner(proof["owner"]) != expected_owner:
+                        continue
+                status = worker_status(target, record)
+                if status == "unknown":
+                    refused("status_unknown", kind, report)
+                    continue
+                if status == "stale":
+                    _remove(target, record)
+                    stopped.append(record.identifier)
+                    continue
                 if record.pid == (owner.process.pid if owner else None):
                     refused("owner_pid", kind, report, status)
                     continue
-                try:
-                    process = psutil.Process(record.pid)
-                    proof = _worker_state(target, record)
-                    if process.create_time() != record.created_at:
-                        refused("create_time_mismatch", kind, report, status)
-                        continue
-                    arguments = process.cmdline()
-                    if not arguments or arguments != proof["argv"]:
-                        if not arguments:
-                            current_status = worker_status(target, record)
-                            if current_status == "stale":
-                                _remove(target, record)
-                                stopped.append(record.identifier)
-                                continue
-                            refused("cmdline_empty", kind, report, current_status)
-                        else:
-                            refused("cmdline_mismatch", kind, report, status)
-                        continue
-                    if not same_registration(read_registration(target), data):
-                        refused("registration_changed", kind, report, status)
-                        continue
-                    if time.monotonic() >= deadline:
-                        refused("deadline_expired", kind, report, status)
-                        continue
-                    callback_proof()
-                    from .local_state import owner as captured_owner
-
-                    if (
-                        expected_owner is not None
-                        and captured_owner(proof["owner"]) != expected_owner
-                    ):
-                        raise conflict("callback worker is not owned by its captured runtime")
-                    process.terminate()  # psutil rechecks PID reuse before signaling.
-                    process.wait(timeout=max(0, deadline - time.monotonic()))
-                except psutil.NoSuchProcess:
-                    pass
-                except (psutil.Error, OSError, GitHarnessError, KeyError) as error:
-                    refused("process_exception", kind, report, status, error)
+                process = psutil.Process(record.pid)
+                if process.create_time() != record.created_at:
+                    refused("create_time_mismatch", kind, report, status)
                     continue
-            _remove(target, record)
-            stopped.append(record.identifier)
-    if failures:
-        raise GitHarnessError(
-            "worker_stop_failed", "some workers could not be verified or stopped; records preserved"
-        )
-    return stopped
+                arguments = process.cmdline()
+                if not arguments or arguments != proof["argv"]:
+                    current_status = worker_status(target, record)
+                    if not arguments and current_status == "stale":
+                        _remove(target, record)
+                        stopped.append(record.identifier)
+                    else:
+                        refused(
+                            "cmdline_empty" if not arguments else "cmdline_mismatch",
+                            kind,
+                            report,
+                            current_status,
+                        )
+                    continue
+                if time.monotonic() >= deadline:
+                    refused("deadline_expired", kind, report, status)
+                    continue
+                callback_proof()
+                if not _same_worker_record(target, record, proof):
+                    refused("inspection_unknown", kind, report)
+                    continue
+                proof = _worker_state(target, record)
+                if proof.get("state") != "closed":
+                    process.terminate()  # psutil rechecks PID reuse before signaling.
+                pending.append((kind, report, record, proof, process))
+            except psutil.NoSuchProcess:
+                _remove(target, record)
+                stopped.append(record.identifier)
+            except (
+                psutil.Error,
+                OSError,
+                GitHarnessError,
+                KeyError,
+                TypeError,
+                ValueError,
+            ) as error:
+                refused("process_exception", kind, report, "unknown", error)
+
+    def complete():
+        """Invoke once, outside every target mutation lock."""
+        # A worker's original-owner checkpoint may need the target lock before exit.
+        for kind, report, record, proof, process in pending:
+            try:
+                process.wait(timeout=max(0, deadline - time.monotonic()))
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise psutil.TimeoutExpired(0, pid=record.pid)
+                with mutation_lock(target, remaining):
+                    latest = callback_proof()
+                    definition = proof.get("definition")
+                    if definition is not None and (
+                        latest.get("triggers", {}).get(kind, {}).get(definition["name"])
+                        != data.get("triggers", {}).get(kind, {}).get(definition["name"])
+                    ):
+                        raise conflict("saved definition changed during cleanup")
+                    if _record_path(target, record).exists():
+                        if not _same_worker_record(target, record, proof):
+                            raise conflict("worker record changed during cleanup")
+                        _remove(target, record)
+                    stopped.append(record.identifier)
+            except (
+                psutil.Error,
+                OSError,
+                GitHarnessError,
+                KeyError,
+                TypeError,
+                ValueError,
+            ) as error:
+                refused("process_exception", kind, report, "running", error)
+        if not failures:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise GitHarnessError(
+                    "worker_stop_failed", "worker cleanup exceeded its time budget"
+                )
+            with mutation_lock(target, remaining):
+                callback_proof()
+                from .local_state import owner as captured_owner
+
+                for kind, selector in (("watchers", watcher), ("timers", timer)):
+                    if (watcher is not None or timer is not None) and selector is None:
+                        continue
+                    for report in select_workers(read_workers(target, kind), selector):
+                        if report["status"] == "unknown":
+                            refused("inspection_unknown", kind, report)
+                            continue
+                        record = _record(report, kind)
+                        if agent_id is not None and record.agent_id != agent_id:
+                            continue
+                        try:
+                            if (
+                                expected_owner is not None
+                                and captured_owner(_worker_state(target, record)["owner"])
+                                != expected_owner
+                            ):
+                                continue
+                        except (OSError, GitHarnessError, KeyError, TypeError, ValueError):
+                            refused("inspection_unknown", kind, report)
+                            continue
+                        refused(
+                            "process_exception",
+                            kind,
+                            report,
+                            "unknown",
+                            conflict("worker set changed during cleanup"),
+                        )
+        if failures:
+            raise GitHarnessError(
+                "worker_stop_failed",
+                "some workers could not be verified or stopped; records preserved",
+            )
+        return stopped
+
+    return complete
+
+
+def _same_worker_record(target, record, proof):
+    data = _load(_record_path(target, record))
+    state = _worker_state(target, record)
+    allowed = {"closed"} if proof.get("state") == "closed" else {"running", "closed"}
+    return (
+        {key: value for key, value in data.items() if key != "runtime"} == record.public()
+        and state.get("state") in allowed
+        and {**state, "state": proof.get("state")} == proof
+    )
+
+
+def _reap_background(process, target, record, proof):
+    from .session import mutation_lock
+
+    try:
+        process.wait()
+        with mutation_lock(target, 0):
+            if _same_worker_record(target, record, proof):
+                _remove(target, record)
+    except (OSError, GitHarnessError, KeyError, TypeError, ValueError):
+        pass  # Another cleanup or an uncertain/replaced record is never adopted.
 
 
 def start_background(
@@ -996,7 +1128,17 @@ def start_background(
                         else:
                             # A managed parent can outlive its worker while a
                             # separate helper waits for that worker to disappear.
-                            threading.Thread(target=process.wait, daemon=True).start()
+                            record = _record(matching[0], spec.kind)
+                            threading.Thread(
+                                target=_reap_background,
+                                args=(
+                                    process,
+                                    spec.target,
+                                    record,
+                                    _worker_state(spec.target, record),
+                                ),
+                                daemon=True,
+                            ).start()
                         return report
                     if time.monotonic() >= deadline:
                         break

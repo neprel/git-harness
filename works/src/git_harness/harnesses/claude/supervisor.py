@@ -204,7 +204,7 @@ def supervise(
                         receipt = Receipt(
                             target,
                             sid,
-                            replace(owner, agent_id=committed.descriptor["agent_id"]),
+                            committed.owner,
                             fresh=not resumed,
                         )
                     except metadata.MetadataUnknown as error:

@@ -578,7 +578,10 @@ def test_switch_checks_durable_history_after_normal_managed_exit(tmp_path, monke
     (tmp_path / ".claude/settings.json").write_text("{}")
     (tmp_path / ".codex/config.toml").write_text("[mcp_servers.git-harness-tools]\n")
     native = SimpleNamespace(
-        session_id="owned", owner=SimpleNamespace(process=ProcessIdentity(101, 1))
+        session_id="owned",
+        owner=SimpleNamespace(
+            process=ProcessIdentity(101, 1), agent_id="fixture-label", generation="a" * 32
+        ),
     )
     state = SimpleNamespace(
         begin=lambda *args: None,

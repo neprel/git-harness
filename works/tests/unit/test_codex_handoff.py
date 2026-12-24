@@ -243,7 +243,7 @@ def test_generic_successor_self_conflict_then_registration_only_exact_core_hando
             adapters={"codex": scoped},
             return_receipt=True,
         )
-    assert receipt.descriptor["agent_id"] != state.previous["agent_id"]
+    assert receipt.descriptor["agent_id"] == state.previous["agent_id"]
     assert receipt.descriptor["codex"]["session_id"] == state.candidate.session_id
     assert not (state.target.runtime_directory / "launch.json").exists()
     selected = native_session(state.target, read_registration(state.target))
@@ -490,7 +490,7 @@ def test_different_boot_resumes_without_reviving_or_inspecting_historical_pid(st
     assert state.old.owner is None
     assert registered_owner(state.target, state.previous) == (None, False)
     result = register(state.target, state.candidate, scoped, 1, adapters={"codex": scoped})
-    assert result["agent_id"] != state.previous["agent_id"]
+    assert result["agent_id"] == state.previous["agent_id"]
     assert native_session(state.target, result).owner.process == state.process
     assert state.old.owner is None
 

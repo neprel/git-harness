@@ -705,3 +705,42 @@ def test_future_or_unknown_release_keeps_required_api_and_single_admission(relea
         assert client.export(SID, CWD, 1).events
         assert client.queue(SID, CWD, "hello", 1).status == DeliveryStatus.ACCEPTED
         assert len([row for row in state["requests"] if row[0] == "POST"]) == 1
+
+
+@pytest.mark.parametrize("interrupted", [False, True])
+def test_interrupt_is_one_bodyless_post_with_resume_false_and_bare_boolean_ack(interrupted):
+    with server() as (state, client):
+        route = "/api/session/" + SID + "/interrupt?resume=false"
+        state["overrides"][("POST", route)] = (200, {"interrupted": interrupted})
+        assert client.interrupt(SID, CWD, 2) is interrupted
+        posts = [row for row in state["requests"] if row[0] == "POST"]
+        assert len(posts) == 1 and posts[0][1] == route and posts[0][2] is None
+        assert state["requests"][0][1] == state["requests"][-1][1] == "/api/info"
+        assert not any("/remove" in row[1] or "/abort" in row[1] for row in state["requests"])
+
+
+@pytest.mark.parametrize(
+    "ack", [{}, {"data": {"interrupted": True}}, {"interrupted": 1}, [], "PRIVATE_SYNTHETIC"]
+)
+def test_interrupt_unverified_ack_is_ambiguous_and_never_retried(ack):
+    with server() as (state, client):
+        route = "/api/session/" + SID + "/interrupt?resume=false"
+        state["overrides"][("POST", route)] = (200, ack)
+        with pytest.raises(APIError, match="acknowledgement") as found:
+            client.interrupt(SID, CWD, 2)
+        assert found.value.ambiguous
+        assert sum(row[0] == "POST" for row in state["requests"]) == 1
+        assert "PRIVATE_SYNTHETIC" not in str(found.value)
+
+
+def test_interrupt_missing_session_or_wrong_peer_never_sends_mutation():
+    for before in ["session", "peer"]:
+        with server() as (state, client):
+            if before == "session":
+                state["overrides"][("GET", "/api/session/" + SID)] = (404, {})
+            else:
+                state["overrides"][("GET", "/api/info")] = (200, {"pid": 999999})
+            with pytest.raises(APIError) as found:
+                client.interrupt(SID, CWD, 2)
+            assert not found.value.ambiguous
+            assert all(row[0] == "GET" for row in state["requests"])

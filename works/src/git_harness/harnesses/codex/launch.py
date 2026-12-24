@@ -492,7 +492,7 @@ def run(target, cwd, environment, requested, adapters):
             receipt = Receipt(
                 target,
                 row.session_id,
-                replace(native.owner, agent_id=registered.descriptor["agent_id"]),
+                registered.owner,
             )
         code = _wait_native(tui, backend)
         code = code if code >= 0 else 128 - code

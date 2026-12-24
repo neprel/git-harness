@@ -11,9 +11,10 @@ from pathlib import Path
 
 import psutil
 
+from git_harness.errors import GitHarnessError
 from git_harness.harnesses.claude.storage import native_home
 from git_harness.history import EventKind, SourceIdentity
-from git_harness.processes import ProcessIdentity, read_workers
+from git_harness.processes import ProcessIdentity, read_workers, stop_workers
 from git_harness.session import process_alive, read_registration, registered_owner
 from git_harness.tmux import TmuxTransport
 from git_harness.triggers import summaries as saved_summaries
@@ -28,6 +29,14 @@ from tests.support.offline_provider import Handler, OfflineProvider, Step, runni
 ORDER = ("claude", "codex")
 INDICES = (1, 0)
 SAVED_TIMER = "release-saved"
+
+
+def stable_runtime(previous, current):
+    """A real replacement keeps the label and cannot inherit runtime authority."""
+    assert current.owner.agent_id and current.owner.generation
+    if previous is not None:
+        assert current.owner.agent_id == previous.owner.agent_id
+        assert current.owner.generation != previous.owner.generation
 
 
 def controlled_messages(body, protocol):
@@ -283,7 +292,7 @@ class Switch(Cycle):
         )
         self.trust_disposable_project()
         prior, predecessor = (), None
-        timer_definition = previous_worker = None
+        timer_definition = previous_worker = previous_native = None
         for phase, client in enumerate(ORDER):
             row = {"harness": client, "stage": "starting"}
             self.report["phases"].append(row)
@@ -308,6 +317,7 @@ class Switch(Cycle):
             native = self.wait(
                 client, actions, seen, lambda frame, client=client: self.current(client)
             )
+            stable_runtime(previous_native, native)
             visible = visible_owner(
                 native, self.pane, self.manifest["clients"][client]["executable"]
             )
@@ -353,6 +363,15 @@ class Switch(Cycle):
             )
             if previous_worker is not None:
                 assert worker != previous_worker and process_alive(previous_worker) is False
+                with suppress(GitHarnessError):
+                    stop_workers(
+                        self.target,
+                        15,
+                        expected_owner=previous_native.owner,
+                        session_id=previous_native.session_id,
+                    )
+                assert process_alive(worker) is True
+                assert saved_timer_execution(self.target, native, timer_definition) == worker
             self.enter(client, actions, seen, USERS[INDICES[phase]])
             self.progress("tool-and-history-wait")
             wanted = [("user", USERS[1]), ("assistant", REPLIES[1])]
@@ -397,7 +416,7 @@ class Switch(Cycle):
                 for event in after.events[len(prior) :]
             )
             prior, predecessor = after.events, visible
-            previous_worker = worker
+            previous_worker, previous_native = worker, native
             row.update(
                 stage="closed",
                 foreground_exit=0,
@@ -424,6 +443,9 @@ class Switch(Cycle):
             real_native_tmux=True,
             saved_timer_restored=True,
             saved_timer_removed=True,
+            stable_logical_id=True,
+            private_generation_changed=True,
+            stale_worker_cleanup_refused=True,
         )
 
 

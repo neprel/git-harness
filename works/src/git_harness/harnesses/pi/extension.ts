@@ -25,7 +25,7 @@ const explicitExtension = process.argv.some((arg, index) => {
   catch { return false }
 })
 
-type Owner = { agent_id: string; process: { pid: number; created_at: number }; runtime_id: string }
+type Owner = { agent_id: string; process: { pid: number; created_at: number }; runtime_id: string; generation?: string }
 type Native = {
   client_entry: string; client_executable: string; explicit_extension: boolean; mode: "tui";
   client_version: string | null; pid: number; session_id: string; launch_directory: string;

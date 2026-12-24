@@ -18,7 +18,7 @@ import tempfile
 import time
 import uuid
 from collections.abc import Iterator, Mapping
-from contextlib import contextmanager, nullcontext
+from contextlib import ExitStack, contextmanager
 from dataclasses import asdict, dataclass, field
 from dataclasses import replace as dataclass_replace
 from functools import lru_cache
@@ -42,6 +42,13 @@ class RuntimeOwner:
     agent_id: str
     process: ProcessIdentity
     runtime_id: str = field(default="", compare=False, repr=False)
+    generation: str = field(default="", repr=False)
+
+    def __post_init__(self):
+        if not isinstance(self.generation, str) or (
+            self.generation and not re.fullmatch(r"[0-9a-f]{32}", self.generation)
+        ):
+            raise ValueError("invalid private owner generation")
 
 
 @dataclass(frozen=True)
@@ -59,6 +66,7 @@ class NativeSession:
 @dataclass(frozen=True)
 class RegistrationReceipt:
     descriptor: dict
+    owner: RuntimeOwner | None = None
 
 
 @dataclass(frozen=True)
@@ -194,7 +202,10 @@ def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None
         if (value["harness"], value["session_id"]) == (data["harness"], record["session_id"])
     ]
     owned = [
-        value for value in matches if value.get("owner", {}).get("agent_id") == data["agent_id"]
+        value
+        for value in matches
+        if entry is not None
+        and local_state.generation(value.get("owner")) == local_state.generation(entry["owner"])
     ]
     if owned:
         matches = owned
@@ -290,7 +301,8 @@ def _native_contexts(target, data, proof):
                 matches = [
                     item
                     for item in matches
-                    if item.get("owner", {}).get("agent_id") == data["agent_id"]
+                    if local_state.generation(item.get("owner"))
+                    == local_state.generation(proof["owner"])
                 ]
                 if any(
                     local_state.owner(item["owner"]) != local_state.owner(proof["owner"])
@@ -495,6 +507,7 @@ def owner_from_entry(data, proof):
         if (
             owner.agent_id != data["agent_id"]
             or not isinstance(owner.runtime_id, str)
+            or not isinstance(owner.generation, str)
             or type(owner.process.pid) is not int
             or owner.process.pid <= 0
             or not math.isfinite(owner.process.created_at)
@@ -703,12 +716,12 @@ def register(
     return_receipt: bool = False,
     retired_owner: RuntimeOwner | None = None,
     descriptor_only: bool = False,
-    _locked: bool = False,
+    _prepare_session=None,
 ) -> dict | RegistrationReceipt:
-    """Publish a coherent pair; an internal caller may already hold the target lock."""
+    """Retire outside the target lock, then publish the revalidated original handoff."""
     from . import local_state
     from .harnesses.base import ProbeRequest, ProbeResult
-    from .processes import stop_workers
+    from .processes import _prepare_worker_stop, _record, _worker_state, read_workers
     from .runtime import Budget
 
     budget = Budget(timeout)
@@ -719,10 +732,23 @@ def register(
         session.owner is not None and process_alive(session.owner.process) is not True
     ):
         raise local_state.unknown("new native process cannot be verified")
-    with nullcontext() if _locked else mutation_lock(target, budget.remaining()):
+    with ExitStack() as locks:
+        locks.enter_context(mutation_lock(target, budget.remaining()))
+        if _prepare_session is not None:
+            session = _prepare_session(session)
         previous = read_registration(target) if target.path.exists() else None
-        pending_label = None
+        pending_generation = None
         state = local_state.load(target)
+        closing = local_state.launch_record(target)
+        if (
+            closing is not None
+            and closing.get("finalizing") is True
+            and closing["boot"] == local_boot()
+            and process_alive(local_state.identity(closing["parent"])) is not False
+        ):
+            raise GitHarnessError(
+                "owner_finalizing", "managed original owner is still finalizing", ExitCode.CONFLICT
+            )
         if state is not None and state.get("version") == 2 and state.get("current") is not None:
             candidate = state["current"]
             if not same_registration(candidate["descriptor"], previous):
@@ -749,9 +775,16 @@ def register(
                     )
                     if not isinstance(observed, ProbeResult) or observed.available is not True:
                         raise local_state.unknown("unfinished native selection is unknown")
-                    pending_label = proposed.agent_id
+                    pending_generation = proposed.generation
         old_entry = _proofs(target).get(_digest(previous)) if previous else None
         old_owner, alive = registered_owner(target, previous) if previous else (None, False)
+        if (
+            session.owner is not None
+            and session.owner.generation
+            and old_owner is not None
+            and session.owner.generation != old_owner.generation
+        ):
+            raise local_state.unknown("captured registration belongs to an older owner generation")
         if (
             retired_owner is not None
             and previous is not None
@@ -766,7 +799,7 @@ def register(
         if retired_owner is not None and (
             old_owner != retired_owner or retired_owner.process != session.owner.process
         ):
-            raise local_state.unknown("observed transition belongs to an older owner label")
+            raise local_state.unknown("observed transition belongs to an older owner generation")
         transition = False
         if (
             old_owner is not None
@@ -794,7 +827,7 @@ def register(
         if retired_owner is not None:
             if not transition:
                 raise local_state.unknown("native root transition is not verified")
-            pending_label = pending_label or _new_id(retired_owner.agent_id)
+            pending_generation = pending_generation or uuid.uuid4().hex
         data, _ = _prepare_registration(
             target,
             session,
@@ -802,10 +835,33 @@ def register(
             budget.remaining(),
             adapters=adapters,
             revoked_replacement=transition,
-            agent_id=pending_label,
         )
-        if previous and data["agent_id"] != previous["agent_id"] and old_owner is not None:
-            stop_workers(
+        same_owner = (
+            old_owner is not None
+            and session.owner is not None
+            and alive is True
+            and old_owner.process == session.owner.process
+            and previous["harness"] == session.harness
+            and previous[session.harness]["session_id"] == session.session_id
+            and retired_owner is None
+        )
+        admitted_owner = (
+            dataclass_replace(
+                session.owner,
+                agent_id=data["agent_id"],
+                generation=pending_generation
+                or (old_owner.generation if same_owner else "")
+                or uuid.uuid4().hex,
+            )
+            if session.owner is not None
+            else None
+        )
+        if (
+            old_owner is not None
+            and admitted_owner != old_owner
+            and any(read_workers(target, kind) for kind in ("watchers", "timers"))
+        ):
+            complete_stop = _prepare_worker_stop(
                 target,
                 budget.remaining(),
                 expected_owner=old_owner,
@@ -814,7 +870,48 @@ def register(
                 adapters=adapters,
                 _locked=True,
             )
-        if transition or pending_label is not None:
+            locks.close()
+            complete_stop()
+            locks.enter_context(mutation_lock(target, budget.remaining()))
+            latest = read_registration(target) if target.path.exists() else None
+            if (
+                not same_registration(latest, previous)
+                or registered_owner(target, latest)[0] != old_owner
+                or _proofs(target).get(_digest(latest)) != old_entry
+            ):
+                raise local_state.unknown("original registration changed during worker retirement")
+            closing = local_state.launch_record(target)
+            if (
+                closing is not None
+                and closing.get("finalizing") is True
+                and closing["boot"] == local_boot()
+                and process_alive(local_state.identity(closing["parent"])) is not False
+            ):
+                raise GitHarnessError(
+                    "owner_finalizing",
+                    "managed original owner is still finalizing",
+                    ExitCode.CONFLICT,
+                )
+            for kind in ("watchers", "timers"):
+                for report in read_workers(target, kind):
+                    if report["status"] == "unknown":
+                        raise local_state.unknown("worker set changed during retirement")
+                    record = _record(report, kind)
+                    if local_state.owner(_worker_state(target, record)["owner"]) == old_owner:
+                        raise local_state.unknown(
+                            "original runtime started another worker during retirement"
+                        )
+            # Rebuild from the latest configuration, without adopting a successor.
+            data, previous = _prepare_registration(
+                target,
+                session,
+                adapter,
+                budget.remaining(),
+                adapters=adapters,
+                revoked_replacement=transition,
+            )
+            captured_launch = _capture_launch_intent(target, previous, session)
+        if transition or pending_generation is not None:
             observed = adapter.probe(
                 ProbeRequest(session, budget.remaining(), registration_path=target.path)
             )
@@ -830,26 +927,27 @@ def register(
         entry = (
             {
                 "boot": local_boot(),
-                "owner": asdict(dataclass_replace(session.owner, agent_id=data["agent_id"])),
+                "owner": asdict(admitted_owner),
                 "launch_directory": str(session.launch_directory.resolve()),
             }
             if session.owner is not None
             else None
         )
         state = local_state.publication(target, data, entry, previous, old_entry, session)
-        # A failed descriptor replace leaves the prior pair readable. If it
-        # succeeds, the candidate pair is already durable and needs no receipt.
+        # For identical public bytes the atomic private replacement IS the
+        # generation commit. Changed descriptors retain the prior-pair recovery.
         budget.remaining()
         atomic_json(target.runtime_directory / "owners.json", state)
-        target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        atomic_json(target.path, data)
+        if not same_registration(previous, data):
+            target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            atomic_json(target.path, data)
         if session.owner is not None:
             _complete_launch_intent(target, previous, session, data, captured_launch)
-        return RegistrationReceipt(data) if return_receipt else data
+        return RegistrationReceipt(data, admitted_owner) if return_receipt else data
 
 
 def _prepare_registration(
-    target, session, adapter, timeout, *, adapters=None, revoked_replacement=False, agent_id=None
+    target, session, adapter, timeout, *, adapters=None, revoked_replacement=False
 ):
     from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
 
@@ -949,9 +1047,7 @@ def _prepare_registration(
                         ExitCode.CONFLICT,
                     )
     data = dict(previous or {})
-    data["agent_id"] = agent_id or (
-        previous["agent_id"] if same else _new_id(previous["agent_id"] if previous else None)
-    )
+    data["agent_id"] = previous["agent_id"] if previous else _new_id(None)
     data["harness"] = session.harness
     # All endpoint fields describe a runtime, unlike native session IDs.
     for key, record in tuple(data.items()):
@@ -1073,13 +1169,14 @@ def check_registration(
     environment: Environment | None = None,
 ) -> dict:
     """Read only. Neither a saved descriptor nor OS proof establishes reachability."""
-    from .harnesses.base import Activity, ProbeRequest, ProbeResult
+    from .harnesses.base import Activity, ProbeRequest, ProbeResult, probe_reason
     from .history import HistoryStore
     from .processes import read_workers
     from .runtime import Budget, _pair_equal, read_pair
 
     budget = Budget(timeout)
     last = None
+    reason = None
     available, status = None, Activity.UNKNOWN
     descriptor_captured = False
     try:
@@ -1091,9 +1188,13 @@ def check_registration(
         owner, alive = owner_from_entry(data, entry)
         native = native_session(target, data, owner)
         adapter = adapters.get(native.harness)
-        if owner is not None and alive is False:
+        if (
+            owner is not None
+            and alive is False
+            and not (adapter is not None and adapter.capabilities.probe_after_exit)
+        ):
             available, status = False, Activity.OFFLINE
-        elif owner is not None and alive is True and adapter is not None:
+        elif owner is not None and alive is not None and adapter is not None:
             result = adapter.probe(
                 ProbeRequest(native, budget.remaining(), registration_path=target.path)
             )
@@ -1103,22 +1204,23 @@ def check_registration(
                 and (result.available is None or type(result.available) is bool)
             ):
                 available, status = result.available, result.status
+                reason = probe_reason(result)
         budget.remaining()
         after = read_pair(target)
         if after[0] is not None:
             last = after[0]
         if not _pair_equal((data, entry), after):
-            available, status = None, Activity.UNKNOWN
+            available, status, reason = None, Activity.UNKNOWN, None
     except FileNotFoundError:
-        available, status = None, Activity.UNKNOWN
+        available, status, reason = None, Activity.UNKNOWN, None
     except GitHarnessError as error:
         if error.code == "invalid_trigger_config" or (
             error.code == "invalid_registration" and not descriptor_captured
         ):
             raise
-        available, status = None, Activity.UNKNOWN
+        available, status, reason = None, Activity.UNKNOWN, None
     except (OSError, ValueError, TypeError, subprocess.SubprocessError):
-        available, status = None, Activity.UNKNOWN
+        available, status, reason = None, Activity.UNKNOWN, None
     if last is None:
         raise GitHarnessError(
             "uncertain_snapshot", "no complete valid registration snapshot", ExitCode.UNCERTAIN
@@ -1130,6 +1232,7 @@ def check_registration(
     if "tmux" in data:
         transports.append({"name": "tmux", "available": None})
     report = {
+        "reason": reason,
         "target": str(target.path),
         "agent_id": data["agent_id"],
         "harness": data["harness"],
@@ -1147,6 +1250,6 @@ def check_registration(
 
         report["saved_triggers"] = summaries(target, data, report)
     if time.monotonic() > budget.deadline:
-        report.update(available=None, status=str(Activity.UNKNOWN))
+        report.update(available=None, status=str(Activity.UNKNOWN), reason=None)
         report["transports"][0]["available"] = None
     return report

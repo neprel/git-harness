@@ -17,7 +17,9 @@ def owner(value):
 
     try:
         process = ProcessIdentity(**value["process"])
-        result = RuntimeOwner(value["agent_id"], process, value.get("runtime_id", ""))
+        result = RuntimeOwner(
+            value["agent_id"], process, value.get("runtime_id", ""), value.get("generation", "")
+        )
         if (
             not isinstance(result.agent_id, str)
             or not result.agent_id
@@ -122,6 +124,10 @@ def load(target):
             native(target, binding)
         launch = value.get("launch")
         if launch is not None:
+            if ("finalizing" in launch and type(launch["finalizing"]) is not bool) or (
+                launch.get("finalizing") is True and launch.get("receipt") is None
+            ):
+                raise ValueError
             identity(launch["parent"])
             if not isinstance(launch["boot"], str):
                 raise ValueError
@@ -195,9 +201,11 @@ def _bindings(target, value):
     if value is None:
         return []
     if value.get("version") == 2:
-        pending = pending_label(target, value)
+        pending = pending_generation(target, value)
         result = [
-            item for item in value["bindings"] if item.get("owner", {}).get("agent_id") != pending
+            item
+            for item in value["bindings"]
+            if pending is None or generation(item.get("owner")) != pending
         ]
         if pending is not None and value.get("previous") is not None:
             for item in value["previous"]["entry"].get("bindings", []):
@@ -254,7 +262,14 @@ def _bindings(target, value):
     return result
 
 
-def pending_label(target, value):
+def generation(value):
+    """Legacy ephemeral labels distinguish only old local receipts, never successors."""
+    if value is None:
+        return None
+    return value.get("generation") or "legacy:" + value["agent_id"]
+
+
+def pending_generation(target, value):
     """An uncommitted candidate is not a published history/cleanup receipt."""
     from .session import _read_json, same_registration
 
@@ -263,7 +278,7 @@ def pending_label(target, value):
     actual = _read_json(target.path) if target.path.exists() else None
     current = value["current"]
     if not same_registration(current["descriptor"], actual):
-        return current["entry"]["owner"]["agent_id"]
+        return generation(current["entry"]["owner"])
     return None
 
 
@@ -303,13 +318,7 @@ def publication(target, data, entry, previous, previous_entry, session):
             for item in saved
             if not (
                 (item["harness"], item["session_id"]) == (session.harness, session.session_id)
-                and (
-                    item.get("owner", {}).get("agent_id") == data["agent_id"]
-                    or (
-                        item["launch_directory"] == binding["launch_directory"]
-                        and item.get("history_context") == binding["history_context"]
-                    )
-                )
+                and generation(item.get("owner")) == generation(entry["owner"])
             )
         ]
         saved.append(binding)
@@ -317,7 +326,7 @@ def publication(target, data, entry, previous, previous_entry, session):
     if (
         launch is not None
         and launch.get("receipt") is not None
-        and launch["receipt"].get("owner", {}).get("agent_id") == pending_label(target, loaded)
+        and generation(launch["receipt"].get("owner")) == pending_generation(target, loaded)
     ):
         launch = {**launch, "receipt": None}
     if (
@@ -353,7 +362,7 @@ def publication(target, data, entry, previous, previous_entry, session):
                 "bindings": [
                     item
                     for item in previous_entry.get("bindings", [])
-                    if item.get("owner", {}).get("agent_id") == previous["agent_id"]
+                    if generation(item.get("owner")) == generation(previous_entry.get("owner"))
                 ],
             },
         }
@@ -419,6 +428,13 @@ def begin_helper(target, helper, harness, sid, timeout):
         launch = launch_record(target)
         if (
             launch is not None
+            and launch.get("finalizing") is True
+            and launch["boot"] == local_boot()
+            and process_alive(identity(launch["parent"])) is not False
+        ):
+            raise unknown("original managed owner is still finalizing")
+        if (
+            launch is not None
             and launch["boot"] == local_boot()
             and (launch.get("helper") == asdict(helper) or launch.get("child") == asdict(helper))
         ):
@@ -455,7 +471,7 @@ def helper_receipt(target, helper):
     if launch is None or launch["boot"] != local_boot() or launch.get("helper") != asdict(helper):
         raise unknown("owning helper association changed")
     captured = launch.get("receipt")
-    if captured is None or captured.get("owner", {}).get("agent_id") == pending_label(
+    if captured is None or generation(captured.get("owner")) == pending_generation(
         target, load(target)
     ):
         return None
@@ -467,7 +483,11 @@ def helper_child(target, helper, child, timeout):
 
     with mutation_lock(target, timeout):
         launch = launch_record(target)
-        if launch is None or launch.get("helper") != asdict(helper):
+        if (
+            launch is None
+            or launch.get("helper") != asdict(helper)
+            or launch.get("finalizing") is True
+        ):
             raise unknown("owning helper association changed before child capture")
         write_launch(target, {**launch, "native_child": asdict(child)})
 
@@ -477,5 +497,9 @@ def finish_helper(target, helper, timeout):
 
     with mutation_lock(target, timeout):
         launch = launch_record(target)
-        if launch is not None and launch.get("helper") == asdict(helper):
+        if (
+            launch is not None
+            and launch.get("helper") == asdict(helper)
+            and launch.get("finalizing") is not True
+        ):
             write_launch(target, None)

@@ -25,6 +25,7 @@ from ...session import (
     read_registration,
     register,
     registered_owner,
+    same_registration,
 )
 from . import origin, read_context
 from .api import Endpoint
@@ -208,20 +209,26 @@ def run(pipe):
             row = current(native, 5, target=target.path)
             if row["state"] != "root" or row["session_id"] != native.session_id:
                 raise ValueError("OpenCode selected root changed before registration")
-            data = register(
+            committed = register(
                 target,
                 native,
                 HARNESSES["opencode"],
                 5,
                 adapters=HARNESSES,
+                return_receipt=True,
                 retired_owner=captured_owner(start["retired_owner"])
                 if start.get("retired_owner") is not None
                 else None,
             )
-            owner, alive = registered_owner(target, data)
+            data = committed.descriptor
             row = current(native, 5, target=target.path)
+            observed = read_registration(target)
+            owner, alive = registered_owner(target, observed)
             if (
                 alive is not True
+                or owner is None
+                or owner != committed.owner
+                or not same_registration(observed, data)
                 or owner.process != native.owner.process
                 or row["state"] != "root"
                 or row["session_id"] != native.session_id

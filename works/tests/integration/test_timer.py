@@ -100,6 +100,8 @@ def test_actual_foreground_timer_delivers_utf8_scheduled_instant_and_ctrl_c_clea
     stdout = completed + remaining
     assert process.returncode == 0 and not stderr
     assert b"tick: 1 pending" in stdout and b"send: accepted" in stdout
+    assert read_workers(target, "timers")[0]["status"] == "stale"
+    assert stop_workers(target, 1) == [record["id"]]
     assert read_workers(target, "timers") == []
     assert not list(workspace.work.glob("*.log"))
 
@@ -149,6 +151,9 @@ def test_confirmed_offline_or_uncertain_admission_exits_without_retry(
     process = spawn(processes, target, "--every", "50ms", "--unavailable-timeout", "0")
     out, err = process.communicate()
     assert process.returncode == code
+    if records := read_workers(target, "timers"):
+        assert all(record["status"] == "stale" for record in records)
+        assert stop_workers(target, 1) == [record["id"] for record in records]
     assert read_workers(target, "timers") == []
     assert len(admissions(workspace)) == (1 if code == 5 else 0)
     assert b"uncertain" in err if code == 5 else b"unavailable" in err
@@ -176,12 +181,18 @@ def test_busy_unknown_and_offline_recover_same_owner_without_native_queue_flood(
     assert process.returncode == 0
 
 
-def test_owner_removal_exits_and_releases_resources(target, workspace, processes):
+def test_owner_removal_exits_and_releases_resources(target, workspace, processes, monkeypatch):
     process = spawn(processes, target, "--every", "1h")
     wait_for(lambda: read_workers(target, "timers"))
     target.path.unlink()
     out, err = process.communicate()
     assert process.returncode == 6 and b"owner_changed" in err
+    records = read_workers(target, "timers")
+    assert records[0]["status"] == "stale"
+    from git_harness import worker_gc
+
+    monkeypatch.setattr(worker_gc.psutil, "process_iter", lambda attrs: iter(()))
+    assert worker_gc.collect(1, target).cleaned == [records[0]["id"]]
     assert read_workers(target, "timers") == [] and admissions(workspace) == []
 
 

@@ -30,8 +30,12 @@ foreground/background workers and sender/reply examples. It is under 200 words
 and makes no model calls or filesystem changes. Its primary Markdown remains on
 stdout with `--quiet`.
 
-`config` manages one marked block in AGENTS.md and one artifact-ignore block in
-.gitignore in the command launch directory. Other text stays unchanged. It calls
+`config` manages one directory-ignore block in `.gitignore` in the command
+launch directory. It does not create AGENTS.md or inject communication guidance;
+project-local MCP supplies tools, and CLI help/prime remain available. An exact
+previous generated communication block is removed on explicit setup, preserving
+all surrounding bytes. Customized, unknown or malformed markers remain untouched
+with a manual-review message; they do not block native setup. It calls
 Harness.configure for native integrations under `--config-dir` (default `.`).
 The adapter owns its native file paths, schema, Python-built hook dictionaries
 and package resources. The shared command has no native installation branches.
@@ -219,7 +223,7 @@ adapter acceptance tests before support can be advertised.
 
 ## Nested directories and files
 
-AGENTS.md always uses the command launch directory; integrations use the separately
+Legacy AGENTS.md cleanup and .gitignore use the command launch directory; integrations use the separately
 selected config root. For a shared project config, invoke config from each intended
 launch directory with the same explicit `--config-dir` path. No arbitrary nested
 directory is modified recursively. Each launch still registers independently in
@@ -231,32 +235,25 @@ the adapter must report exact tested local-link/explicit-config instructions;
 common code does not guess inheritance or native loading paths. Follow the
 adapter-specific nested setup below and in [Antigravity setup](antigravity.md).
 
-Ignore rules cover direct and nested watcher/timer `*.pid` files, configured
-`.FILENAME.*` runtime/temp namespaces, the configuration writer's temporary prefix
-and portable `history/` directories beside the registration. With defaults, the
-history rules are `/history/` and `/.harness/history/`, relative to the launch
-`.gitignore`. `GIT_HARNESS_DIR` and `GIT_HARNESS_FILE` are snapshotted at startup;
-Git pattern characters are escaped literally. The public descriptor (including
-saved triggers) remains visible unless an unrelated user rule ignores it.
+The managed ignore block contains only `.harness/` by default: no leading slash,
+temporary prefix or individual file patterns. A custom `GIT_HARNESS_DIR` produces
+its literal escaped directory name followed by `/`. The unanchored rule covers
+that directory at any depth and all its descendants: public descriptor, saved
+triggers, history and private runtime. `GIT_HARNESS_FILE` does not add a rule.
+Names containing line breaks cannot be represented literally and configuration
+refuses before writing rather than broadening the rule.
 
-Reconfiguration replaces only the managed block, including obsolete managed
-rules. It never deletes history, untracks existing files or commits data. To
-transfer history deliberately, include the intended index and JSONL files
-explicitly; see [Git handoff](history.md#git-handoff). Existing user rules are
-preserved, with no generated negation overriding them. If a broad rule would hide
-the public descriptor or its directory, config omits or narrows that rule. For
-example, `GIT_HARNESS_DIR=history` omits `/history/` while retaining
-`/history/history/`; review other artifacts in that colliding namespace before
-staging them.
+Reconfiguration replaces only the old managed block. Unrelated user rules and
+tracked files remain unchanged; config never deletes data, untracks files or
+performs a Git operation. Deliberately include selected descriptor/saved-config
+or portable history files with `git add -f` when untracked; see
+[Git handoff](history.md#git-handoff). Do not include the entire private runtime.
 
-Configuration writers still create temporary files beside each destination.
-The generated recursive prefix rule covers these within the launch directory,
-including integration subdirectories. A collision with configured public names
-selects an underscore-extended prefix. Line breaks in path components use
-single-character wildcards confined to artifact patterns, never raw rule lines.
-A launch-directory ignore file cannot cover external `--config-dir` destinations
-or external symlink referents. Config does not add ignore files in those unrelated
-directories; manage their ignore policy separately.
+Direct FILE layouts outside the configured directory, atomic temporary files
+beside other configuration destinations, external `--config-dir` destinations
+and external symlink referents are outside this rule. Manage their ignore policy
+explicitly if needed; config adds no extra patterns or external ignore files.
+Atomic writers retain their existing cleanup behavior.
 
 Existing regular-file symlinks and directory links are preserved; edits atomically
 replace a validated referent with its existing mode. Dangling/looping aliases,
@@ -282,7 +279,8 @@ child's OS exit it checkpoints history, then attempts original-worker cleanup ev
 if sync fails. Direct `SessionStart` separately observes the actual native
 PID/birth, SID, cwd and selected profile once and registers that Claude identity;
 it does not wait for MCP or a model turn. Same-SID reload retains the current
-label and endpoint. A verified native SID change uses the existing Core transition.
+logical ID, private generation and endpoint. A verified native SID change retires
+the private generation while preserving the logical ID.
 Missing essential PID publication reports an integration error, never a made-up
 registration. Actual publication/hook ordering remains a native acceptance gate.
 Owned foreground startup retains the existing supervisor handoff and original
@@ -294,7 +292,7 @@ PID/birth/UID, target, SID and profile before capturing an owner for bounded wor
 stop; owned runs retain their foreground finalizer. An unpaired callback does
 nothing. Changes after capture cannot transfer cleanup to a successor. A delayed
 SID-only event entering after A→B→A in the same process does not identify the
-original generation. Existing saved source locators that show another label for
+original generation. Existing saved source locators that show another private generation for
 that process make direct End refuse cleanup, including after reload. These
 locators only refuse ambiguous pairing; they never grant cleanup authority.
 No callback nonce or enrollment registry is added. Native qualification must
@@ -358,6 +356,14 @@ role directory, use native explicit loading, for example
 explicit verified extension and the exact selected registration file. Native
 project trust stays manual. Symlink attachment and Windows socket integration
 remain unverified; see current hosted macOS qualification in [testing](testing.md).
+
+Managed `run` accepts a direct npm-declared entry or the known managed installer
+launcher. It verifies that launcher's recipe, local version pointer and selected
+package without executing preflight. The wrapper remains the executable, so its
+Node/PATH/install-root choices and the captured profile, explicit extension and
+resume file stay effective. No user PATH workaround is required for this layout.
+Unknown or modified launch recipes fail with a named diagnostic; no other install
+is searched as fallback. This does not initialize an unused native profile.
 
 The installed helper binds the actual Node executable, package-declared Pi entry,
 managed extension, native process and selected owner before registration. Ordinary configured

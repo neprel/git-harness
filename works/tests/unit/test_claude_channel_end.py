@@ -290,7 +290,8 @@ def test_delayed_end_and_captured_receipt_preserve_newer_owner_worker(
     native = replace(native, history_context=read_context.encode(native, home))
     register(direct.target, native, direct.adapter, 2)
     current = registered_owner(direct.target, read_registration(direct.target))[0]
-    assert current.agent_id != receipt.owner.agent_id
+    assert current.agent_id == receipt.owner.agent_id
+    assert current.generation != receipt.owner.generation
     child = spawn_worker(direct, processes)
     before = direct.store.snapshot(), direct.target.path.read_bytes(), direct.path.read_bytes()
     assert hooks.handle(json.dumps(direct.payload).encode()) is None

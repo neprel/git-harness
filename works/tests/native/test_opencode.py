@@ -86,6 +86,11 @@ def _exercise(request, monkeypatch, scenario):
                 temporary = out / ".provider-count.json"
                 temporary.write_text(json.dumps(counter))
                 os.replace(temporary, out / "provider-count.json")
+            if scenario == "cases" and "LIFECYCLE_PENDING_" in encoded:
+                kind = "other" if "LIFECYCLE_PENDING_OTHER" in encoded else "original"
+                (out / ("pending-" + kind)).write_text("fixed pending request held")
+                while not Path(environment["TASK013_RELEASE"]).exists():
+                    time.sleep(0.02)
             if (
                 scenario == "send"
                 and value.get("tools")
@@ -162,6 +167,8 @@ def _exercise(request, monkeypatch, scenario):
                 checkpoint("oracles")
                 report = json.loads((out / "controller.json").read_text())
                 assert report["result"] == "passed" and not report["forced_tui"]
+                if scenario == "cases":
+                    assert report["cases"][0]["pending_quit_settled_original_only"] is True
                 if scenario in {"family", "send"}:
                     assert not report["forced_server"] and report["server_exit"] == 0
                 else:

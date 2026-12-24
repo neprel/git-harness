@@ -92,7 +92,7 @@ Move to done/developer for manager readiness closure. This accepts the future ma
 - [x] Apply/archive approved CHANGE-021 with base checks after readiness closure.
 - [x] Recheck version/tag availability and push the already authorized exact-source annotated tag; actual Trusted Publishing outcome verified above.
 - [x] Verify actual publication/provenance and downloaded wheel/sdist bytes against that tag run's original artifact.
-- [ ] Complete authorized safe consolidation/cleanup preserving source/task ancestry, owner files/index/private evidence.
+- [x] Complete authorized safe consolidation/cleanup preserving source/task ancestry, owner files/index/private evidence.
 
 ## Decisions
 Owner approved CHANGE-021 on 2026-12-23; no product changes preceded approval. Research TASK-090 is separate from the implementation estimate. Existing seven-job policy/three-final-source-green/build-only/privacy/review gates remain.
@@ -101,3 +101,8 @@ Owner approved CHANGE-021 on 2026-12-23; no product changes preceded approval. R
 Manager closed successful readiness on 2026-12-24 after independent FINAL ACCEPTf6d5f3d5 of exact0b22/source1.0.8. All six readiness criteria pass; no blocker/debt. Three exact-main full seven-job greens, build-only51485120128/artifact17727101053/fresh29/source parity/final bounded privacy and exact protection verified. Initial5/revised agreed8 preserved. Post-closure delivery checklist remains explicitly unchecked until manager actually applies specs, publishes/verifies and cleans up; no future action claimed complete by this closure.
 
 Manager applied/archived CHANGE-021 on 2026-12-24: all nine base/approved-byte checks passed after successful readiness closure. Version1.0.8 tag/PyPI availability rechecked absent; publication and cleanup still not performed.
+
+## Final delivery outcome
+RELEASED1.0.8 on2026-12-24: tagRelease51486267652 SUCCESS, original17728021382 byte-equal build-only17727101053 and actual PyPI wheel358695B/sdist435189B; both non-yanked with matching GitHubrelease.yml/pypi provenance. Reviewer publication verification and bounded new-log privacy pass, finite limits retained.
+
+Manager consolidated exact published works tree and source ancestry into private local main with both original histories preserved; public main remains exact tested0b22 and v1.0.8. Only main exists locally/remotely, no open PRs or disposable branches to remove. All090–095 closed; current specs equal applied approved021. No owner overlays, shared real index, native profiles, private evidence or old release artifacts removed/published. Cleanup complete; no pending delivery gate.

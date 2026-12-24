@@ -207,7 +207,7 @@ def test_local_git_handoff_runs_in_new_home_model_and_appends_one_suffix(
     receiving = workspace.root / "receiving-checkout"
     git("init", "--bare", "--quiet", str(remote))
     git("init", "--quiet")
-    git("add", str(target.path.relative_to(workspace.work)))
+    git("add", "-f", str(target.path.relative_to(workspace.work)))
     # History is ignored by default; deliberately include portable files only.
     git(
         "add",
@@ -291,7 +291,7 @@ def test_saved_session_resumes_with_clean_identity_and_preserved_user_config(con
         "AUTH_TOKEN": "synthetic-preserved-secret",
     }
     assert os.environ["ALPHA_SESSION"] == "unrelated-a"
-    assert read_registration(target)["agent_id"] != before
+    assert read_registration(target)["agent_id"] == before
     assert store.index_path.exists() and len(store.snapshot().events) == 1
     before_history = store.index_path.read_bytes()
     synchronize(store, HARNESSES, {}, SyncRequest(1))

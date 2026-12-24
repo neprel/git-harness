@@ -39,6 +39,7 @@ def capture(observed, data, timeout):
         or saved.owner is None
         or saved.owner.process != observed.owner.process
         or saved.owner.runtime_id != observed.owner.runtime_id
+        or saved.owner != observed.owner
     ):
         raise HistoryConflict("Antigravity original checkpoint binding differs")
     callback = runtime._process(os.getpid())
@@ -162,7 +163,10 @@ def on_stop(payload, timeout, *, expected_pending=None, origin=None):
         return _skip("older_callback")
     owner = captured["owner"]
     original = RuntimeOwner(
-        owner["agent_id"], ProcessIdentity(**owner["process"]), owner["runtime_id"]
+        owner["agent_id"],
+        ProcessIdentity(**owner["process"]),
+        owner["runtime_id"],
+        owner.get("generation", ""),
     )
     session = NativeSession(
         "antigravity",

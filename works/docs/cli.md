@@ -102,7 +102,11 @@ After actual launch, run returns the native child's exit status (signal exit
 maps to 128 + signal), so that status is not necessarily a CLI error above.
 `available: null` means unknown, not offline. A saved session ID, PID, transcript
 or pane alone does not prove availability. Check is an observation, not a promise
-that the next send will succeed.
+that the next send will succeed. For OpenCode, `check` can report verified
+backend activity after the foreground TUI has ended. This does not prove a
+current TUI or permit delivery; unknown backend state stays unknown. Normal
+managed quit settles only the original SID before checkpointing; see
+[OpenCode history boundaries](history.md).
 
 ## config
 
@@ -111,7 +115,7 @@ trust yourself. This command does not grant trust or launch an agent.
 
 | Option | Meaning/default |
 |---|---|
-| `--config-dir PATH` | Native integration root, default `.`; AGENTS.md and .gitignore always use the command cwd |
+| `--config-dir PATH` | Native integration root, default `.`; legacy instruction cleanup and .gitignore use the command cwd |
 | `--harness H` | Repeatable selection, deduplicated in order; omitted selects all adapters with configuration support |
 | `--dry-run` | Show planned create/update/unchanged paths/actions without writes |
 
@@ -195,8 +199,9 @@ git-harness check --json
 Creation requires an existing target directory or a new explicit `.json` file
 with an existing parent. Init atomically updates the descriptor/local proof,
 retains previous harness IDs/history, and prints `TARGET: AGENT_ID` unless quiet.
-The same verified runtime keeps its label; a new runtime gets a new label only
-after replacement guards pass. Manual descriptor-only init writes no fabricated
+The logical agent ID stays unchanged across runtime/harness changes. After
+replacement guards pass, a true transition gets a new private owner generation;
+idempotent repeats keep it. Manual descriptor-only init writes no fabricated
 process owner or callback receipt.
 Registration success does not establish later reachability.
 Missing/ambiguous automatic discovery or unsupported attachment returns unsupported
@@ -211,12 +216,13 @@ git-harness check --target agents/developer/1 --json
 ```
 
 `--json` selects machine output; otherwise prints target/agent/harness/session/status
+and a current adapter diagnosis when available
 and worker summaries. Verbose adds saved worker metadata. Read-only: creates no
 registration, lock, history or service, performs no recovery and calls no model.
 
 JSON fields: `target` (absolute registration file), `agent_id`, `harness`,
 `session_id`, `available` (true/false/null), `status` (`idle`, `busy`, `waiting`,
-`offline`, `unknown`), `transports` (name/available observations), `watchers`,
+`offline`, `unknown`), `reason` (bounded adapter diagnosis or null), `transports` (name/available observations), `watchers`,
 `timers` (IDs, optional names, PID, running/stale/unknown and metadata), `history`.
 History `status` is disabled/enabled/import_pending/recovery_required/conflict;
 validated stores include `revision`, `events`, `segments` counts.

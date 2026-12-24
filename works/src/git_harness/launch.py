@@ -19,12 +19,14 @@ from .harnesses.base import (
     ProbeResult,
     Unsupported,
     clean_environment,
+    probe_reason,
 )
 from .history import HistoryPin, HistoryStore, SourceIdentity, SyncRequest, synchronize
 from .processes import ProcessIdentity
 from .session import (
     NativeSession,
     Target,
+    _digest,
     _read_json,
     _remove_launch_intent,
     local_boot,
@@ -67,10 +69,12 @@ def inactive(
         raise failure("uncertain_owner", "native activity could not be verified") from error
     if isinstance(result, Unsupported) or not isinstance(result, ProbeResult):
         raise failure("uncertain_owner", "native activity is unverified")
+    reason = probe_reason(result)
+    detail = f": {reason}" if reason else ""
     if result.available is True:
-        raise failure("live_owner", "native session is active", ExitCode.CONFLICT)
+        raise failure("live_owner", "native session is active" + detail, ExitCode.CONFLICT)
     if result.available is not False:
-        raise failure("uncertain_owner", "native activity is unknown")
+        raise failure("uncertain_owner", "native activity is unknown" + detail)
 
 
 def guard(
@@ -318,6 +322,10 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         not isinstance(plan, LaunchPlan)
         or type(plan.fresh_session) is not bool
         or type(plan.finalizes_history) is not bool
+        or (
+            plan.prepare_exit is not None
+            and (not callable(plan.prepare_exit) or plan.finalizes_history)
+        )
         or not isinstance(plan.argv, tuple)
         or not plan.argv
         or any(not isinstance(v, str) or "\0" in v for v in plan.argv)
@@ -440,16 +448,34 @@ def _associated(owner, child: ProcessIdentity | None) -> bool:
 
 def initialized(target, before, prepared, child) -> bool:
     """Require fresh local runtime proof associated with this exact child."""
+    from . import local_state
+
     data = registration(target)
-    if data is None or same_registration(data, before) or data["harness"] != prepared.harness:
+    if data is None or data["harness"] != prepared.harness or child is None:
         return False
     if (
         prepared.session_id is not None
         and data[prepared.harness]["session_id"] != prepared.session_id
     ):
         return False
-    owner, _ = registered_owner(target, data)
-    return _associated(owner, child)
+    owner, alive = registered_owner(target, data)
+    captured = local_state.launch_record(target)
+    return bool(
+        owner is not None
+        and owner.generation
+        and alive is True
+        and _associated(owner, child)
+        and captured is not None
+        and captured["boot"] == local_boot()
+        and captured.get("child") == asdict(child)
+        and (
+            same_registration(captured.get("previous"), before)
+            if isinstance(captured.get("previous"), dict) or before is None
+            else captured.get("previous") == _digest(before)
+        )
+        and captured.get("receipt") is not None
+        and local_state.native(target, captured["receipt"]) == native_session(target, data, owner)
+    )
 
 
 def wait_registration(target, before, prepared, child, identity, intent):
@@ -474,8 +500,8 @@ def wait_registration(target, before, prepared, child, identity, intent):
                     owner is not None
                     and alive is True
                     and owner == receipt.owner
-                    and owner.agent_id
-                    != local_state.pending_label(target, local_state.load(target))
+                    and local_state.generation(asdict(owner))
+                    != local_state.pending_generation(target, local_state.load(target))
                     and data["harness"] == receipt.harness
                     and data[receipt.harness]["session_id"] == receipt.session_id
                 ):
@@ -495,8 +521,44 @@ def wait_registration(target, before, prepared, child, identity, intent):
     return None
 
 
+def reserve_exit(target, native, timeout):
+    """Reserve the existing managed receipt; never hold its lock during native I/O."""
+    from . import local_state
+
+    with mutation_lock(target, timeout):
+        captured = local_state.launch_record(target)
+        process = psutil.Process()
+        identity = ProcessIdentity(process.pid, process.create_time())
+        data = read_registration(target)
+        if (
+            native.owner is None
+            or not native.owner.generation
+            or captured is None
+            or captured["boot"] != local_boot()
+            or captured["parent"] != asdict(identity)
+            or captured.get("receipt") is None
+            or local_state.native(target, captured["receipt"]) != native
+            or registered_owner(target, data)[0] != native.owner
+            or native_session(target, data, native.owner) != native
+        ):
+            raise failure(
+                "owner_changed", "original managed exit receipt changed", ExitCode.CONFLICT
+            )
+        local_state.write_launch(target, {**captured, "finalizing": True})
+
+
 def checkpoint_exit(
-    target, store, adapters, environment, native, timeout, *, warning, fresh, normal
+    target,
+    store,
+    adapters,
+    environment,
+    native,
+    timeout,
+    *,
+    warning,
+    fresh,
+    normal,
+    prepare_exit=None,
 ):
     """Checkpoint only the captured original source after foreground child exit."""
     from .processes import stop_workers
@@ -504,19 +566,36 @@ def checkpoint_exit(
     clean = True
     try:
         if normal:
+            checkpoint_guard = None
+            remaining = timeout
+            if prepare_exit is not None:
+                from .runtime import Budget
+
+                budget = Budget(timeout)
+                reserve_exit(target, native, budget.remaining())
+                checkpoint_guard = prepare_exit(
+                    ProbeRequest(native, budget.remaining(), registration_path=target.path)
+                )
+                if not callable(checkpoint_guard):
+                    raise failure("invalid_launch", "adapter exit guard is unverified")
+                checkpoint_guard()
+                remaining = budget.remaining()
             synchronize(
                 store,
                 adapters,
                 environment,
                 SyncRequest(
-                    timeout,
+                    remaining,
                     enable=False,
                     require_owner=True,
                     expected_owner=native.owner,
                     expected_source=SourceIdentity(native.harness, native.session_id),
                     allow_empty=fresh,
                 ),
+                _checkpoint_guard=checkpoint_guard,
             )
+            if checkpoint_guard is not None:
+                checkpoint_guard()
     except (OSError, ValueError, GitHarnessError) as error:
         from .diagnostics import warn_exception
 
@@ -677,9 +756,9 @@ def interactive(
                     and captured.get("receipt") is not None
                 ):
                     receipt = captured["receipt"]
-                    if receipt.get("owner", {}).get("agent_id") == local_state.pending_label(
-                        target, local_state.load(target)
-                    ):
+                    if local_state.generation(
+                        receipt.get("owner")
+                    ) == local_state.pending_generation(target, local_state.load(target)):
                         raise failure("uncertain_owner", "launch receipt is unpublished")
                     native = local_state.native(target, receipt)
                     if native.owner is None:
@@ -694,6 +773,7 @@ def interactive(
                         warning=warning,
                         fresh=prepared.session_id is None and not prepared.migration,
                         normal=code == 0,
+                        prepare_exit=prepared.plan.prepare_exit,
                     )
         except (OSError, ValueError, GitHarnessError):
             clean = False

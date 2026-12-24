@@ -12,7 +12,7 @@ function frozen<T>(value: T): T {
 }
 
 type RootView = { kind: "ended" } | { kind: "unknown" } | { kind: "root"; sessionID: string }
-type Receipt = { descriptor: any; owner: { agent_id: string; process: { pid: number; created_at: number } } }
+type Receipt = { descriptor: any; owner: { agent_id: string; generation?: string; process: { pid: number; created_at: number } } }
 type View = { session_id: string; transitioned: boolean; receipt?: Receipt }
 type Options = {
   target: string

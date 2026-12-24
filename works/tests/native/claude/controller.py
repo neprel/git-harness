@@ -1293,7 +1293,8 @@ class Scenario:
         resumed = self.launch("resume", resume=True)
         assert (
             resumed.session_id == first.session_id
-            and resumed.owner.agent_id != first.owner.agent_id
+            and resumed.owner.agent_id == first.owner.agent_id
+            and resumed.owner.generation != first.owner.generation
         )
         assert resumed.launch_directory == first.launch_directory
         self.state["resume_label"] = resumed.owner.agent_id

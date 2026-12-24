@@ -303,6 +303,16 @@ have bounded installed-wheel evidence. Cross-harness verification combines twent
 synthetic Core/codec directions, per-adapter native proofs and one all-five native
 Core cycle; it does not claim twenty native pair executions.
 
+On normal managed OpenCode quit, Core settles the original session before its
+history checkpoint. It verifies the captured owner generation, backend birth and
+profile, and sends at most one SID-wide interrupt with `resume=false` if the
+session is active. It waits for inactivity and checks again around export and
+publication. An unknown state, changed association or observed restart fails the
+checkpoint; Core does not retry the interrupt or stop the shared server or other
+sessions. Original workers are still cleaned up. This stops current execution,
+not a durable pause or deletion of pending native work. Later activity can require
+manual recovery before another `run` or retained-history write.
+
 OpenCode imports prefer an already-running verified managed service in the
 requested profile. They create a fresh session through its official API, verify
 the actual native prefix and retain a noncredential origin/prefix/projection
@@ -540,6 +550,15 @@ Native system instructions and tool declarations are runtime context. Pi reports
 their omission as `pi.native_context_message`; they do not become portable
 conversation or configure the receiving harness. Their physical records still
 participate in prefix and cursor validation.
+
+Pi `context_edit` tree records have one supported no-content mapping: a null edit
+of an earlier empty assistant error on the verified branch, with its target still
+in the selected model context. The control contributes no conversation event;
+`pi.empty_error_context_edit` counts its omission. Its physical bytes and tree ID
+still advance the validated cursor, so repeated checkpoint/resume does not repeat
+content or losses. Nonempty semantic edits, replacements, unverified targets or
+links, and unknown tree kinds fail by named precondition. The source file and
+previous canonical events are never rewritten to make an edit pass.
 
 Fresh imports create a new native session, preserve canonical originals and
 report native metadata/content transformations. Validated canonical history can

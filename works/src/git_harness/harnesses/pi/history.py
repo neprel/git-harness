@@ -49,6 +49,7 @@ _CONTROLS = frozenset(
         "custom_message",
         "label",
         "session_info",
+        "context_edit",
     }
 )
 _CONTEXT_ROLES = ("bashExecution", "custom", "branchSummary", "compactionSummary", "system")
@@ -237,6 +238,54 @@ class Serialized:
     losses: tuple[LossCounter, ...]
 
 
+def _context_edit(entry, indexed):
+    if "targetId" not in entry or "replacement" not in entry:
+        raise HistoryConflict("Pi context edit requires targetId and replacement")
+    try:
+        target_id = _entry_id(entry["targetId"])
+        _time(entry.get("timestamp"))
+    except HistoryConflict as error:
+        raise HistoryConflict("Pi context edit target ID or timestamp is invalid") from error
+    if entry["replacement"] is not None:
+        raise HistoryConflict("Pi context edit semantic replacement is unsupported")
+    target = indexed.get(target_id)
+    if target is None:
+        raise HistoryConflict("Pi context edit target must be an earlier tree entry")
+    message = target.get("message")
+    if (
+        target["type"] != "message"
+        or not isinstance(message, dict)
+        or message.get("role") != "assistant"
+        or message.get("stopReason") != "error"
+        or message.get("content") != []
+    ):
+        raise HistoryConflict("Pi context edit target must be an empty assistant error")
+    parent = entry["parentId"]
+    while parent is not None and parent != target_id:
+        parent = indexed[parent]["parentId"]
+    if parent is None:
+        raise HistoryConflict("Pi context edit target is outside its branch")
+
+
+def _selected_edits(path, indexed):
+    edits = [key for key in path if indexed[key]["type"] == "context_edit"]
+    if not edits:
+        return
+    # Native model projection uses the newest compaction's kept suffix. Never
+    # treat an edit of a discarded target as a supported selected-context edit.
+    compaction = next((key for key in reversed(path) if indexed[key]["type"] == "compaction"), None)
+    context = path
+    if compaction is not None:
+        position = path.index(compaction)
+        kept = indexed[compaction].get("firstKeptEntryId")
+        if kept not in path[: position + 1]:
+            raise HistoryConflict("Pi compaction boundary is malformed")
+        context = [compaction, *path[path.index(kept) : position], *path[position + 1 :]]
+    for key in edits:
+        if key in context and indexed[key]["targetId"] not in context:
+            raise HistoryConflict("Pi context edit target is outside selected model context")
+
+
 def decode(
     raw: bytes,
     native_session_id: str,
@@ -288,7 +337,7 @@ def decode(
                 "message",
                 "compaction",
             }:
-                raise ValueError
+                raise HistoryConflict("Pi native tree record type is unsupported")
             _warn_fields(
                 entry,
                 {
@@ -312,14 +361,22 @@ def decode(
                     "name",
                     "text",
                     "info",
+                    "targetId",
+                    "replacement",
                 },
             )
             key = _entry_id(entry.get("id"))
             if key in indexed or "parentId" not in entry:
+                if entry["type"] == "context_edit":
+                    raise HistoryConflict("Pi context edit has a duplicate ID or missing parent")
                 raise ValueError
             parent = entry["parentId"]
             if parent is not None and (not isinstance(parent, str) or parent not in indexed):
+                if entry["type"] == "context_edit":
+                    raise HistoryConflict("Pi context edit parent is unverified")
                 raise ValueError
+            if entry["type"] == "context_edit":
+                _context_edit(entry, indexed)
             if "timestamp" not in entry:
                 warn_native(
                     "Pi",
@@ -350,6 +407,7 @@ def decode(
         path.append(current)
         current = indexed[current]["parentId"]
     path.reverse()
+    _selected_edits(path, indexed)
     previous_count = 0
     if cursor is not None:
         if (
@@ -469,7 +527,11 @@ def decode(
         entry = indexed[key]
         kind = entry["type"]
         if kind in _CONTROLS:
-            loss("pi.native_context_entry")
+            loss(
+                "pi.empty_error_context_edit"
+                if kind == "context_edit"
+                else "pi.native_context_entry"
+            )
             continue
         if kind == "compaction":
             kept = entry.get("firstKeptEntryId")
