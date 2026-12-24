@@ -25,14 +25,14 @@ READ-ONLY discovery/source/private selected-state observation only. Owner explic
 Manager interviewer/aggregate/README/output contracts; developer/1 bounded Antigravity inactivity +Pi correlated-admission research; reviewer/1 bounded Claude input-compare +existing CLI result-contract feasibility. Separate contribution files, manager owns canonical task and root finding. Synthetic independent Python-only controls permitted; no product implementation or Native qualification inferred. Existing real runtime guarantees stay mandatory. Release implementation estimates before code after approved scope as applicable.
 
 ## Acceptance criteria
-- [ ] Each observation traced to exact supported predicate/structural state or explicit missing evidence; classify PRODUCT/ENVIRONMENT/UPSTREAM/SPEC/UNKNOWN and distinguish receipt from actual processing.
-- [ ] Minimal fixes/actionable recovery and proportional verification preserve other sessions, exact input/owner guards, no blind retries and no invented acknowledgements.
-- [ ] Human-output examples for success/deferred/uncertain/offline/error and verbose/JSON/exit-code boundaries are concrete, common and short; affected commands identified.
-- [ ] README overview plus four feature diagrams show real flows and useful boundaries without misleading success/portability claims or excessive prose.
-- [ ] Findings/proposed contract delta/task DAG receive independent static review and owner confirmation where required before implementation; no private data copied or live state changed.
+- [x] Each observation traced to exact supported predicate/structural state or explicit missing evidence; classify PRODUCT/ENVIRONMENT/UPSTREAM/SPEC/UNKNOWN and distinguish receipt from actual processing.
+- [x] Minimal fixes/actionable recovery and proportional verification preserve other sessions, exact input/owner guards, no blind retries and no invented acknowledgements.
+- [x] Human-output examples for success/deferred/uncertain/offline/error and verbose/JSON/exit-code boundaries are concrete, common and short; affected commands identified.
+- [x] README overview plus four feature diagrams show real flows and useful boundaries without misleading success/portability claims or excessive prose.
+- [x] Findings/proposed contract delta/task DAG receive independent static review and owner confirmation where required before implementation; no private data copied or live state changed.
 
 ## Progress
-Reviewer/1 claimed the normal discovery review; reuse existing096 findings, corrected022 staticPASS97beeb0c and ownereebec752 approval. No product/Native/research replay or implementation acceptance.
+Independent discovery ACCEPT recorded; moved to done/manager for closure. Implementation prerequisites remain separate; no product acceptance.
 
 OWNER APPROVED corrected022/bc7779e7 after PASS97beeb0c on2026-12-24. Read-only discovery/contract plan complete: AG protective profile refusal/Pi lack of native receipt retained truthfully; Claude managed argv omission repaired by planned native Channels selection and built-in native-only policy. Geometry proposal rejected/discarded. Human default output/verbose-machine compatibility and informative overview+four feature diagrams are concrete. No product/owner-state changes.
 
@@ -46,7 +46,13 @@ Manager resolved5 for bounded multi-issue discovery/planning, comparable TASK-09
 Independent discovery/static packet review after evidence and concrete proposal; no Native replay or extra approval gate.
 
 ## Review
-Corrected CHANGE-022 static PASS97beeb0c on bc7779e7, ownerapproval recorded eebec752. Normal TASK-096 discovery acceptance pending; previous geometry packet superseded, no product acceptance or settled estimates inferred.
+ACCEPT — discovery AC1–5 pass. Exact approved packet bc7779e7e1e556162e9d3dd0f0e23064dfc46932, independent static PASS97beeb0c and owner approval eebec752; existing096 contribution findings provide sufficient scoped evidence.
+
+AG's currently observed active-profile refusal is protective; the historical subpredicate remains UNKNOWN. Pi's one-shot native invocation has no correlated admission receipt, so visible receipt is compatible with UNCERTAIN and proves no processing. Claude's managed Channels selection is an owner-approved capability/policy change; historical input-comparison cause remains UNKNOWN, not a retrospective defect claim against the old contract. Geometry implementation is discarded. No relaxed owner/input/consent guard, fabricated acknowledgement or blind retry is proposed.
+
+The corrected full contracts and scenario define concise common outcomes, existing verbose/JSON/quiet/exit compatibility, useful setup/plan exceptions, and overview plus four bounded feature diagrams. Native-only built-ins and future declared terminal-only fallback are consistent after B1 correction. Adequate source/synthetic findings and static review are reused; no new Native, private-data copy or live-state change. No blocking or nonblocking findings remain in this discovery scope. Product implementation, estimates and later qualification are separate.
+
+Mind: reused NORM-001 and native-API-before-terminal-workarounds lesson; material owner correction already retained in096/022, no duplicate capture.
 
 ## Decisions
 Owner retained state and requested investigation/proposal/implementation plus visual README on2026-12-24. Preserve all intents; no state cleanup or guessed success rewrite. Existing1.0.8 remains immutable.
