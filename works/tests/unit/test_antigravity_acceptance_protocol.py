@@ -1649,6 +1649,7 @@ def test_managed_actor_uses_public_launch_and_exact_default_native_child(
     view.pump = pump
     monkeypatch.setattr(controller, "View", lambda *args: (launches.append(args), view)[1])
     environment = {} if invalid != "fixture_token" else {"ANTIGRAVITY_CSRF_TOKEN": "forbidden"}
+    environment.update(GIT_HARNESS_DIR=".sessions", GIT_HARNESS_FILE="chosen.json")
     if invalid is not None:
         with pytest.raises((AssertionError, RuntimeError)):
             controller.Actor(tmp_path, binary, environment, cwd, managed=True)
@@ -1666,7 +1667,18 @@ def test_managed_actor_uses_public_launch_and_exact_default_native_child(
             "--harness",
             "antigravity",
             "--target",
-            str(target),
+            str(cwd),
         ]
-        assert launches[0][1] == {} and launches[0][2] == cwd
+        assert (
+            not {"ANTIGRAVITY_CSRF_TOKEN", "ANTIGRAVITY_SERVER_CSRF_TOKEN"} & launches[0][1].keys()
+        )
+        assert launches[0][2] == cwd
+        from git_harness.defaults import Environment
+        from git_harness.session import resolve_target
+
+        resolved = resolve_target(
+            launches[0][0][-1], cwd, Environment.from_environ(environment), create=True
+        )
+        assert resolved.path == target and resolved.launch_directory == cwd
+        assert not target.parent.exists()
         assert json.loads((tmp_path / "owner.json").read_text())["pid"] == 22

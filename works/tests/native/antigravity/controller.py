@@ -212,7 +212,7 @@ class Actor:
                 "--harness",
                 "antigravity",
                 "--target",
-                str(self.target.path),
+                str(cwd),
             ]
             if managed
             else [
