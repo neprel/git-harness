@@ -27,8 +27,12 @@ Use actual private capture for local replay and independently synthetic controls
 - [ ] Independent component review passes; actual corrected fresh/resume/clear/normalexit/originalSID history on Linux/macOS remains mandatory TASK-100 in existing suites. No new job/matrix/allpairs/owner-profile test or full-readiness claim from Python replay alone.
 
 ## Progress
-Queued for ONE affected101/100 estimate batch. Initial5 pending; no runtime edits/Native execution.100 source/evidence safely paused, known captured record family remains private and immutable; manager will activate101 after estimates settle. Read-only design may proceed under existing bounded discovery; no selected-branch rule is yet authorized.
-Mind: NORM001, native target-attribution/branch invariants and Native-api-before-terminal-workaround lessons apply. Real source persistence and branch authority are separate; keep UNKNOWN until resolved.
+ACTIVE INVESTIGATION2026-12-24. Owner explicitly directed: investigate and find a solution so shared history includes the latest message. Manager verified settled18ffe250 estimate1018/1008 (initial/prior history retained), and activates101 first;100 stays safely paused as its dependent. This confirms the required outcome, not approval of the previously proposed ended-unique branch heuristic.
+
+Next bounded approach: determine what Claude itself resumes from the captured completed continuation, and reconcile that evidence with the official reader and existing graph/rewind controls. Prefer an existing isolated Native resume/context observation over another unchanged source-string search. Preserve the original diagnostic capture immutably; use only a disposable copy of generated test data/profile, exact captured source SID/cwd/native version, established mocks/confinement/audited retention and one controlled fixed-model context observation. No owner profile, paid inference, native transcript/marker edits or product cursor reset. Developer records the exact existing route/provenance and discusses it directly with R1 before any Native observation; an unsupported route or unavailable prerequisites stops only that observation. No blind repeated case or whole CI.
+
+Produce the minimum concrete adapter mapping/authority design and compatibility controls. Native context evidence is version/case scoped, not proof every unique descendant is selected. Manager will disposition the independently assessed design before runtime edits; any necessary material contract amendment is drafted/reviewed before implementation. No repeated outcome questionnaire, new framework/dependency/public flag or relaxed durability gate. Source157 runtime remains frozen during this investigation; other adequate100 positives remain scoped, not release readiness.
+Mind: recalled native-api-before-terminal-workarounds and02ed selected-branch authority limits. Distinguish observed completed content, native-selected context and general mapping; capture a novel conclusion once in existing probe rather than repeat LIMIT reports.
 
 ## Estimation
 Manager initial5 preserved. Developer/1 proposes **8 points** in ONE affected101/100 batch, conditional on a manager-resolved, independently assessed Native-supported branch mapping before runtime edits. This is not an estimate of unlimited research or permission to invent semantics. If the mapping cannot meet the current fork/rewind guarantees, or needs new public schema/dependency/proof registry, stop and escalate the contract/scope rather than implement within this number.
@@ -43,7 +47,9 @@ Reviewer/1 agrees1018 on2026-12-24, initial manager5 preserved: coupled adapter 
 Normal initial submission after approved design/owning criteria, exact tested revision/adequate proof/limits; original reviewer1 direct corrections. Do not accept a heuristic merely because it makes one fixture green.100 final gates unchanged.
 
 ## Review
-Pending design/estimate/component.
+Estimate agreed; design/investigation active, component verdict pending.
 
 ## Decisions
 Manager split the newly confirmed post-exit selection compatibility obligation from integration100 on2026-12-24. Existing005/008 correctness obligations authorize investigation/planning, not a new unproven selected-branch rule. No product/Native/owner data changes preceded design/estimate disposition. Geometry and terminal fallback remain discarded for built-ins.
+
+Owner follow-up2026-12-24 confirms that the issue must be solved and latest messages retained; manager activates bounded Native-context/design investigation after verified estimates. This is not acceptance of the earlier unsupported selector. Existing100 safe pause and final gates remain.
