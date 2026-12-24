@@ -573,7 +573,7 @@ class View:
     def message(self, marker):
         checkpoint(OUT, "controller", "message")
         result = cli("message", "--target", str(self.target.path), marker)
-        assert "accepted" in result.stdout and "native" in result.stdout
+        assert result.stdout == "Message sent.\n"
 
     def timer_start(self):
         checkpoint(OUT, "controller", "timer_start")
@@ -1121,7 +1121,7 @@ def ordinary_gate():
                 str(target.path),
                 protocol["ORDINARY_TEXT"],
             )
-            assert "native accepted" in result.stdout
+            assert result.stdout == "Message sent.\n"
             stamp("native_queue_admission", sid=current.native.session_id, text=text)
         else:
             # Native advertises bracketed paste. An unframed fast character

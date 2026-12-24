@@ -570,7 +570,10 @@ try:
         capture_output=True,
     )
     report["actions"].append({"busy-send-exit": result.returncode, "stderr": result.stderr})
-    assert result.returncode == 5 and "uncertain" in result.stderr
+    assert (
+        result.returncode == 5
+        and "Delivery not confirmed. Check the conversation before retrying." in result.stderr
+    )
     (OUT / "release-main-1").write_text("release fixed first response")
     a.wait(
         lambda: (
