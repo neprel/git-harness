@@ -54,3 +54,6 @@ Mind: reused NORM-001 and096 native-API-before-terminal lesson; no novel general
 
 ## Decisions
 Owner approved revised022 on2026-12-24 after explicitly rejecting geometry/native-terminal emulation. All five built-ins native-only/Claude Channels, future unsupported/noSEND adapter only may use shared guarded tmux paste then separate Enter. Prior geometry packet is superseded;1.0.8 immutable.
+
+## Closure
+Manager closed successful component on2026-12-24 after independent ACCEPTa70f8ce2 of exact34274615/AC1–6. No blocker/debt. Claude managed Channels selection, native metadata/probe and declared-SEND native-only routing accepted, including AG default native path inspection; no geometry work or built-in terminal fallback.1996+148 checks remain scoped. Actual bothOS managed Channels/defaultAG delivery, Native oracle alignment/coverage/packages/privacy/release remain mandatory100, not claimed here.098 is current implementation; owner state/files/index preserved, no publication.
