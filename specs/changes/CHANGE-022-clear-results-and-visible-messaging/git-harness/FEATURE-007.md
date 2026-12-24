@@ -84,4 +84,3 @@ capability gates. Unsupported attachment/terminal modes remain explicit limits.
 ## R3 - Package boundary
 
 Implement the common Harness interface in harnesses/codex/adapter.py. Keep native discovery, probe, launch, delivery, history read/write and configuration inside this package. Construct managed hook entries as Python dictionaries in the adapter. Merge them into the user's hooks.json; do not package a JSON template. Keep any necessary executable helper resources in the same package. Use the common portable event model. Do not modify the common services to handle this harness. Test the configure method from an installed wheel. Verify that it preserves unrelated user settings and hooks at the native path specified above.
-

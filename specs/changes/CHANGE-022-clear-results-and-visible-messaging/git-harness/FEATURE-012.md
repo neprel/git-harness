@@ -135,4 +135,3 @@ requested operation; do not assign current identity from an unrelated cache or
 use an old whole-file import seal as current-process liveness. No regression in
 same-session worker cleanup or ordinary configured TUI behavior is implied by
 simplifying the internal proof model.
-
