@@ -130,7 +130,16 @@ def supervise(
     executable = verify_client(client, budget.remaining())
     helper_process = _process()
     helper = ProcessIdentity(helper_process.pid, helper_process.create_time())
-    arguments = [str(executable), "--resume" if resumed else "--session-id", sid]
+    from .channel_binding import DEVELOPMENT_FLAG
+    from .channel_wire import NAME
+
+    arguments = [
+        str(executable),
+        DEVELOPMENT_FLAG,
+        "server:" + NAME,
+        "--resume" if resumed else "--session-id",
+        sid,
+    ]
     child = subprocess.Popen(arguments, cwd=cwd, env=environment, close_fds=True)
     receipt = None
     warned = failed = False

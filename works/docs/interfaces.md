@@ -125,6 +125,11 @@ MissingHistory(session, reason). MissingHistory attests absence of that requeste
 native history. Transport errors and empty event tuples are not missing evidence.
 Readers must bind events to exact session/cursor/provenance, validate the entire
 consumed prefix and return new portable events with incremental source omissions.
+An adapter can explicitly set internal `losses_cumulative=True` for full validated
+prefix totals. Core compares those totals with the exact same-source loss ledger,
+adds only nonnegative differences and refuses a decreased or missing prior count.
+Loss-only updates preserve conversation events and do not select another source;
+other readers retain incremental behavior. This flag is not a CLI or JSON field.
 An imported prefix must carry the verified canonical ProjectionBoundary needed to
 resolve an interrupted import; never infer lineage from text equality.
 

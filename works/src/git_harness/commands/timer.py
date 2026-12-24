@@ -88,10 +88,7 @@ class TimerCommand:
                 require_definition(target, "timers", definition)
         if existing is not None:
             if not args.quiet:
-                print(
-                    f"timers: {existing['id']} {args.name} "
-                    f"PID {existing['record']['pid']} already running"
-                )
+                print(f"Timer {args.name} already running ({existing['id']}).")
             return ExitCode.SUCCESS
         invocation = tuple(sys.orig_argv)
         spec = WorkerSpec(
@@ -111,9 +108,11 @@ class TimerCommand:
                 )
             if not args.quiet:
                 print(
-                    f"timers: {report['id']} {report['record'].get('name', '')} "
-                    f"PID {report['record']['pid']}"
+                    f"Timer {report['record'].get('name') or report['id']} "
+                    f"started ({report['id']})."
                 )
+            if args.verbose:
+                print(f"worker {report['id']} PID {report['record']['pid']}")
             return ExitCode.SUCCESS
         session = WorkerSession(spec, HARNESSES, args.timeout, args.unavailable_timeout)
         runtime = TimerRuntime(settings, session, verbose=args.verbose, quiet=args.quiet)
@@ -131,6 +130,7 @@ class TimerCommand:
                     timeout=args.timeout,
                     bootstrap=Path(args.worker_bootstrap) if args.worker_bootstrap else None,
                     quiet=args.quiet,
+                    verbose=args.verbose,
                     adapters=HARNESSES,
                     log_file=log_file if args.worker_bootstrap is None else None,
                 )

@@ -262,7 +262,8 @@ def tls_request(
             headers={"Host": request_host, "x-api-key": auth, "Content-Type": "application/json"},
         )
         response = client.getresponse()
-        return response.status, json.loads(response.read())
+        raw = response.read()
+        return response.status, raw if method == "HEAD" else json.loads(raw)
     finally:
         client.close()
 
@@ -1649,3 +1650,109 @@ def test_complete_graph_retains_nonconversation_parent_and_redacts_other_text():
 def test_graph_capture_rejects_incomplete_oversize_or_nonobject(raw):
     with pytest.raises(ValueError):
         controller.graph_rows(raw)
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_managed_gateway_reuses_normal_policy_fixture_without_replacing_primary(
+    tmp_path, monkeypatch, fails
+):
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+
+    root = tmp_path / "managed-root"
+    root.mkdir()
+    output = tmp_path / "managed-output"
+    output.mkdir()
+    ca, cert, key = (root / name for name in ("ca", "cert", "key"))
+    monkeypatch.setattr(fixture.socket, "gethostbyname", lambda host: "127.0.0.1")
+    monkeypatch.setattr(tls, "certificates", lambda *a, **kw: (ca, cert, key))
+    checked = []
+    monkeypatch.setattr(tls, "verify_mock", lambda *a, **kw: checked.append((a, kw)))
+    server = SimpleNamespace(counts={"main": 0, "title": 0}, rejections=[])
+    monkeypatch.setattr(fixture, "failure_facts", lambda _: {})
+
+    @contextmanager
+    def normal(*args, **kwargs):
+        assert args == (output, WIRE, cert, key)
+        assert kwargs == {"mac_confined": False}
+        yield server
+
+    monkeypatch.setattr(fixture, "fixture", normal)
+    environment = {
+        "ANTHROPIC_BASE_URL": "http://127.0.0.1:1234",
+        "DISABLE_TELEMETRY": "1",
+        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    }
+    original = RuntimeError("original controlled failure")
+
+    def exercise():
+        with fixture.startup(output, root, environment, monkeypatch, mac_confined=False):
+            assert environment["ANTHROPIC_BASE_URL"] == "http://127.0.0.1:1234"
+            assert environment["NODE_EXTRA_CA_CERTS"] == str(ca)
+            assert all(
+                host in environment["NO_PROXY"] for host in (fixture.HOST, fixture.AUTH_HOST)
+            )
+            assert "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC" not in environment
+            assert "DISABLE_TELEMETRY" not in environment
+            if fails:
+                server.rejections.append("controlled rejection")
+                raise original
+
+    if fails:
+        with pytest.raises(RuntimeError) as caught:
+            exercise()
+        assert caught.value is original
+    else:
+        exercise()
+    assert len(checked) == 1
+    assert (output / "channel-startup.json").is_file()
+
+
+def test_managed_policy_fixture_refuses_nonprivate_canonical_mapping_before_setup(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(fixture.socket, "gethostbyname", lambda _: "192.0.2.1")
+    monkeypatch.setattr(tls, "certificates", lambda *a, **kw: pytest.fail("not isolated"))
+    with (
+        pytest.raises(AssertionError, match="private canonical-host"),
+        fixture.startup(tmp_path, tmp_path, {}, monkeypatch, mac_confined=False),
+    ):
+        pytest.fail("Native must not start")
+
+
+def test_observed_native_health_head_is_bodyless_and_scoped(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "HEAD", "/api/hello") == (200, b"")
+        assert server.counts["api_hello"] == 1
+        assert not server.requests and not server.rejections
+        assert server.counts["main"] == server.counts["title"] == 0
+
+
+@pytest.mark.parametrize(
+    "method,host,path",
+    [
+        ("HEAD", fixture.AUTH_HOST, "/api/hello"),
+        ("HEAD", "other.invalid", "/api/hello"),
+        ("HEAD", tls.HOST, "/api/hello?extra=true"),
+        ("HEAD", tls.HOST, "/api/hello/"),
+        ("HEAD", tls.HOST, "/v1/oauth/hello"),
+        ("POST", tls.HOST, "/api/hello"),
+    ],
+)
+def test_health_head_preserves_unknown_host_path_method_refusal(tmp_path, method, host, path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, method, path, request_host=host)[0] == 404
+        assert server.counts["api_hello"] == server.counts["head"] == 0
+        assert not server.requests and server.counts["main"] == server.counts["title"] == 0
+
+
+def test_health_head_reuses_existing_counter_bound_without_model_allowance(tmp_path, monkeypatch):
+    ca, cert, key = tls.certificates(tmp_path)
+    monkeypatch.setitem(fixture.LIMITS, "api_hello", 1)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "HEAD", "/api/hello") == (200, b"")
+        assert tls_request(server, ca, "HEAD", "/api/hello") == (429, b"")
+        assert server.counts["api_hello"] == 1
+        assert not server.requests and server.counts["main"] == server.counts["title"] == 0

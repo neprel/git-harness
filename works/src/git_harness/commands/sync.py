@@ -100,10 +100,13 @@ class SyncCommand:
                 "new session required" if result.would_materialize else "none"
             )
             destination = f"{result.target_harness}/{destination_id}"
-            print(
-                f"{target.path}: {result.direction} {source} -> {destination}; "
-                f"revision {result.revision}, added {result.added_count}"
-            )
+            if args.dry_run or args.verbose or args.hook:
+                print(
+                    f"{target.path}: {result.direction} {source} -> {destination}; "
+                    f"revision {result.revision}, added {result.added_count}"
+                )
+            else:
+                print(f"History synchronized. Added {result.added_count} event(s).")
             for label, counters in (
                 ("source", result.source_losses),
                 ("projection", result.projection_losses),
@@ -111,6 +114,10 @@ class SyncCommand:
                 if counters:
                     print(
                         f"{label} omissions/transformations: "
-                        + ", ".join(f"{value.reason}={value.count}" for value in counters)
+                        + (
+                            ", ".join(f"{value.reason}={value.count}" for value in counters)
+                            if args.verbose or args.dry_run or args.hook
+                            else str(sum(value.count for value in counters))
+                        )
                     )
         return ExitCode.SUCCESS

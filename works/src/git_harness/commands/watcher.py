@@ -21,6 +21,7 @@ from ..delivery import DeliveryStatus
 from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES
 from ..options import add_worker_options, saved_start, trigger_definition, validate_remove_options
+from ..presentation import delivery_message
 from ..processes import (
     WorkerSession,
     WorkerSpec,
@@ -524,11 +525,6 @@ class WatchRuntime:
         if isinstance(self.pending, QuietPeriod):
             self.pending.rescan(self.clock())
         self.next_check = self.clock() + self.settings.check_interval
-        if self.verbose:
-            print(
-                "Verbose payload output can contain sensitive data.",
-                flush=True,
-            )
         if self.settings.paths.own_log is not None:
             print(f"excluding own log: {self.settings.paths.own_log}", file=sys.stderr, flush=True)
         if not self.quiet:
@@ -575,8 +571,6 @@ class WatchRuntime:
             ensure_ascii=False,
             separators=(",", ":"),
         )
-        if self.verbose:
-            print(payload, flush=True)
         if not self.quiet:
             if isinstance(batch, InactivityData):
                 print(f"inactivity: {batch.quiet_for:g} seconds", flush=True)
@@ -594,8 +588,15 @@ class WatchRuntime:
         else:
             self.pending.restore(batch)
             self.retry_at = self.clock() + self.settings.check_interval
-        if not self.quiet:
-            print(f"send: {result.status} via {result.transport or 'none'}", flush=True)
+        if not self.quiet or result.status != DeliveryStatus.ACCEPTED:
+            stream = sys.stdout if result.status == DeliveryStatus.ACCEPTED else sys.stderr
+            print(delivery_message(result), file=stream, flush=True)
+            if self.verbose:
+                print(
+                    f"send: {result.status} via {result.transport or 'none'}: {result.reason}",
+                    file=stream,
+                    flush=True,
+                )
 
     def wait_duration(self) -> float:
         now = self.clock()
@@ -703,10 +704,7 @@ class WatcherCommand:
             settings = settings_from_definition(configuration, recipient)
         if existing is not None:
             if not args.quiet:
-                print(
-                    f"watchers: {existing['id']} {args.name} "
-                    f"PID {existing['record']['pid']} already running"
-                )
+                print(f"Watcher {args.name} already running ({existing['id']}).")
             return ExitCode.SUCCESS
         invocation = tuple(sys.orig_argv)
         spec = WorkerSpec(
@@ -728,9 +726,11 @@ class WatcherCommand:
                 print(f"excluding own log: {log_file}", file=sys.stderr, flush=True)
             if not args.quiet:
                 print(
-                    f"watchers: {report['id']} {report['record'].get('name', '')} "
-                    f"PID {report['record']['pid']}"
+                    f"Watcher {report['record'].get('name') or report['id']} "
+                    f"started ({report['id']})."
                 )
+            if args.verbose:
+                print(f"worker {report['id']} PID {report['record']['pid']}")
             return ExitCode.SUCCESS
         session = WorkerSession(spec, HARNESSES, args.timeout, args.unavailable_timeout)
         runtime = WatchRuntime(settings, session, verbose=args.verbose, quiet=args.quiet)
@@ -748,6 +748,7 @@ class WatcherCommand:
                     timeout=args.timeout,
                     bootstrap=Path(args.worker_bootstrap) if args.worker_bootstrap else None,
                     quiet=args.quiet,
+                    verbose=args.verbose,
                     adapters=HARNESSES,
                     # Detached stdout/stderr already append to the parent's log FD.
                     log_file=log_file if args.worker_bootstrap is None else None,

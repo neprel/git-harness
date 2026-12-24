@@ -65,7 +65,8 @@ checkpoint. Changed owner or worker proof refuses cleanup rather than adopting a
 successor.
 
 `check` reads IDs, optional names, PID and running/stale/unknown state without
-creating or rewriting records. JSON/verbose output includes metadata. It does not
+creating or rewriting records. JSON keeps the existing metadata; human output
+shows names/selectors/status and verbose adds PID and safe diagnostics. It does not
 assume that a saved PID, native transcript or pane is live. Trigger state does not
 change the native session's separate availability/exit code.
 

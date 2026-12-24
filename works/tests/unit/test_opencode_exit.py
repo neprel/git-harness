@@ -540,10 +540,12 @@ def test_check_reports_fresh_adapter_reason_and_preserves_json_quiet_and_exit(
     assert status == (0 if mode == "busy" else 5)
     assert report["reason"] == expected
     if mode != "changed":
-        status = main(["check", "--target", str(state.target.path)])
+        status = main(["check", "--target", str(state.target.path), "--verbose"])
         output = capsys.readouterr()
-        assert not output.err and "PRIVATE_API_PAYLOAD" not in output.out
-        assert (expected in output.out) if expected else (BACKEND_ACTIVE_REASON not in output.out)
+        detail = output.out if mode == "busy" else output.err
+        assert not (output.err if mode == "busy" else output.out)
+        assert "PRIVATE_API_PAYLOAD" not in detail
+        assert (expected in detail) if expected else (BACKEND_ACTIVE_REASON not in detail)
         assert main(["check", "--target", str(state.target.path), "--quiet"]) == status
         assert capsys.readouterr().out == ""
     assert state.interrupts == 0

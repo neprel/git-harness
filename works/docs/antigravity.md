@@ -42,13 +42,10 @@ Native history until explicit `sync` or a later paired completed turn, including
 when the TUI exits normally first. Registration alone does not backfill it.
 
 The TUI also runs with only the server token, but the native sender then has no
-client credential and returns definite non-delivery. An owning tmux pane can be
-bound through the existing shared discovery checks. Narrow terminal fallback is independently verified on the captured supported layout: it requires the exact current composer, end cursor, normal footer
-and stable original Native identity, not only an idle backend report. The current
-matcher recognizes the captured 120x40 blue-prompt Gemini 3.1 Pro (Low) layout
-(default/accept-edits); unknown themes, wrapping or layouts remain unverified.
-An existing draft or permission popup must not receive terminal input. Native
-admission uncertainty never permits fallback or an automatic retry.
+client credential and returns definite non-delivery. Messaging remains native-only;
+a saved pane never permits terminal injection or composer parsing. Keep the native
+client configured for its supported send interface. Native admission uncertainty
+never permits fallback or an automatic retry.
 
 Legacy registration remains conservative on same-process clear/fork/switch:
 changed/empty identity withdraws the old view; an unpaired callback cannot adopt

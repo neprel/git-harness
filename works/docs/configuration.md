@@ -3,7 +3,9 @@
 See the [CLI reference](cli.md#config) for complete options, outputs and errors.
 `config` prints required native trust/consent and non-inherited nested setup
 actions on stdout unless quiet; success stderr is empty. These are setup results,
-separate from suppressed nonfatal warnings. Dry-run reports them without writes.
+separate from suppressed nonfatal warnings. Normal config gives a short file-count
+summary; verbose and dry-run retain selected edit paths/descriptions. Dry-run
+reports required actions without writes.
 Normal `run` uses the same selective setup operation for its explicit or saved
 harness at the resolved target launch directory. Other adapters remain untouched;
 native trust is never granted automatically. Run previews plan setup without
@@ -266,7 +268,8 @@ rollback may overwrite newly edited user data. Only explicitly selected local
 paths are written; do not use tests or config to modify a user's real home/global
 native settings implicitly.
 
-Claude uses the documented native process interfaces; Channels is explicit opt-in. Use
+Claude uses native process interfaces and Channels. Managed run selects the existing
+Channels server for fresh and resumed sessions. Use
 `git-harness config --harness claude`, then `git-harness run --harness claude`.
 Configuration selectively merges Python-generated `SessionStart`/`SessionEnd`
 entries in the selected local `.claude/settings.json`; unrelated hooks/settings
@@ -321,18 +324,16 @@ Normal project trust, MCP
 consent, local-development confirmation and native Channels eligibility/policy
 still apply. Configuration preserves unrelated entries and installs no permission
 or entitlement override. An MCP connection without verified native selection is
-insufficient. Existing `git-harness run` argv stays unchanged; automatic native
-opt-in is deferred.
+insufficient. Managed `git-harness run` includes this selection for fresh and resumed sessions;
+it does not answer the native warning, grant consent or override organization policy.
 
-For the explicitly opted-in Claude TUI, Core selects
-Channels first. Exact Unicode/multiline text and `--from` survive native receipt
-and portable history. A possible write returns `uncertain`/exit5 because the
-native protocol has no admission receipt. Busy input returns deferred/exit3;
-native busy queuing is unsupported. No retry or fallback follows a possible
-write. Definite pre-write unavailability can use the accepted safe tmux fallback
-at an ordinary idle manual-mode120x40 composer. Unsent/busy/unverified input,
-changed ownership or uncertain submission refuses or defers. Approval prompts
-remain native; no headless session or second Claude is launched by delivery.
+Claude delivery uses only its current native Channels connection. Exact
+Unicode/multiline text and `--from` routing are preserved. A possible write returns
+`uncertain`/exit5 because the native protocol has no admission receipt. Busy input
+returns deferred/exit3; native busy queuing is unsupported. Missing or unavailable
+Channels refuses delivery with setup guidance, without reading the composer or
+pasting into a terminal. No retry follows a possible write. Approval prompts
+remain native; delivery never starts a second Claude or a headless session.
 
 Direct normal-exit lifecycle and fresh graph-v3 channel history were verified
 with fixed local mocks and normal native consent. Existing graph-v2 canonical

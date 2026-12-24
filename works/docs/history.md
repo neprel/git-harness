@@ -362,6 +362,10 @@ Unicode/base64 and incomplete records. It omits reasoning, credentials, pending
 approvals, raw runtime data and arbitrary native payloads. Adapters must filter
 unsupported/private content before constructing events and supply content-free
 loss counters. The storage layer cannot infer whether supplied text is private.
+Antigravity auxiliary omissions can grow without a new conversation step. `sync`
+can update those counts while adding zero events; repeating the same read does not
+count them twice. A decreased cumulative count conflicts instead of resetting the
+recorded history or omitting an earlier loss.
 
 Files use deterministic UTF-8 JSONL with LF endings. Publication uses UTC dates
 and numeric sequences: `YYYY-MM-DD.001.jsonl`, `.002.jsonl`, and so on. The startup
@@ -523,6 +527,19 @@ metadata omissions and projection transformations remain explicit loss counters.
 The Claude reader recognizes the required user/isMeta channel envelope
 from the managed git-harness server as literal user text. It keeps the normal
 active graph, sidechain and metadata rules. Fresh cursors use graph-v3.
+In graph-v3, an older `last-prompt` leaf anchors the selected parent chain; it
+need not be the final completed Channel turn. The reader can extend that anchor
+through one unambiguous appended chain beginning with a recognized Channel user
+and reaching a completed assistant (`stop_reason=end_turn`). Required parent
+links, complete tool pairs and supported metadata remain validated. Ordinary
+USER turns still require their existing selection; this rule does not generalize
+bookmark inference beyond recognized Channel turns and their tool results. A newer
+explicit selection, competing continuation, compaction or unsupported ancestry
+cannot be replaced by a file-tail guess. Pending suffixes remain outside the
+stable cursor. Full, incremental and later live reads use the same rule; process
+exit is not branch-selection authority. Existing physical-prefix hashes, graph
+heads, canonical event identities and provenance must still agree before a new
+suffix is published. No Native transcript, bookmark or saved cursor is repaired.
 Existing graph-v2 history keeps its original selection and v2 lineage for ordinary no-ops and
 appends. It cannot automatically become v3. A selected channel user in either an
 old prefix or new suffix reports a history conflict before canonical publication;

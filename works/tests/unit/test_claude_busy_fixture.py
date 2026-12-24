@@ -279,3 +279,48 @@ def test_obsolete_fixture_expiry_does_not_refuse_ready_busy(tmp_path, monkeypatc
     case.view = Mock(return_value=(native, ProbeResult(True, Activity.BUSY, "ready")))
     assert case.wait_busy(native)[0] is native
     case.view.assert_called_once()
+
+
+@pytest.mark.parametrize("capsule", ["capsule.py", "import_capsule.py"])
+def test_gateway_request_observer_does_not_reclassify_normal_policy_routes(tmp_path, capsule):
+    source = Path(__file__).resolve().parents[1] / "native/claude" / capsule
+    tree = ast.parse(source.read_text())
+    parse = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef) and node.name == "parse"
+    )
+
+    class Gateway:
+        command = "POST"
+        path = "/v1/messages"
+
+    class Normal(Gateway):
+        command = "GET"
+        path = "/api/hello"
+
+    rows = []
+    namespace = dict(
+        original_parse=lambda _: True,
+        Handler=Gateway,
+        all_http=rows,
+        output=tmp_path,
+        json=json,
+        fixture={"path": "/v1/messages"},
+    )
+    exec(
+        compile(
+            ast.fix_missing_locations(ast.Module(body=[parse], type_ignores=[])),
+            str(source),
+            "exec",
+        ),
+        namespace,
+    )
+    assert namespace["parse"](Gateway())
+    assert namespace["parse"](Normal())
+    assert rows == [{"method": "POST", "path": "/v1/messages"}]
+    assert not (tmp_path / "unexpected-request").exists()
+    gateway = Gateway()
+    gateway.path = "/unknown-model-route"
+    assert namespace["parse"](gateway)
+    assert (tmp_path / "unexpected-request").exists()

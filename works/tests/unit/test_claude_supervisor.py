@@ -139,7 +139,16 @@ def test_unverified_custom_project_layout_refuses_before_spawning(owned):
 def test_one_child_original_receipt_only_at_child_exit(owned, resumed, option):
     assert run(owned, resumed) == 0
     assert [call[0] for call in owned.calls] == ["spawn", "register", "sync", "stop"]
-    assert owned.calls[0][1] == [str(owned.client), option, SID]
+    assert owned.calls[0][1] == [
+        str(owned.client),
+        "--dangerously-load-development-channels",
+        "server:git-harness",
+        option,
+        SID,
+    ]
+    from git_harness.harnesses.claude.channel_binding import opted_in
+
+    assert opted_in(owned.calls[0][1])
     assert owned.calls[0][2]["close_fds"] is True and "shell" not in owned.calls[0][2]
     request = owned.calls[2][1]
     stopped = owned.calls[3][1]

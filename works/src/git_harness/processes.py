@@ -263,6 +263,7 @@ class WorkerSession:
                 "owner_changed",
                 "trigger registration was removed or its owner changed",
                 ExitCode.CONFLICT,
+                user_message="The agent changed. Restart this worker for the current session.",
             )
 
     def observe(self, available: bool | None) -> None:
@@ -388,6 +389,7 @@ class WorkerSession:
                 "delivery_uncertain",
                 "trigger delivery is uncertain; no automatic retry",
                 ExitCode.UNCERTAIN,
+                user_message="Delivery not confirmed. Check the conversation before retrying.",
             )
         if result.status == DeliveryStatus.UNSUPPORTED:
             raise GitHarnessError(
@@ -1190,13 +1192,14 @@ def run_foreground(
     log_file: Path | None = None,
     bootstrap: Path | None = None,
     quiet: bool = False,
+    verbose: bool = False,
     adapters: Mapping[str, Harness] | None = None,
 ) -> WorkerRecord:
     """Run one initialized worker; Ctrl+C and caller exceptions release its lease.
 
     The owning watcher/timer loop emits events and owns resource cleanup. Names,
-    IDs, PID, sends and errors can be printed normally; a selected log appends to
-    the same terminal output. No file is created when logging is omitted.
+    IDs, sends and errors can be printed normally; verbose adds process details.
+    A selected log appends to the same terminal output. No file is created when logging is omitted.
     """
     with ExitStack() as stack:
         if log_file is not None:
@@ -1211,10 +1214,13 @@ def run_foreground(
             ):
                 if not quiet:
                     print(
-                        f"{spec.kind}: {record.identifier} {record.name or ''} PID {record.pid} "
-                        f"{'already running' if duplicate else 'started'}",
+                        f"{spec.kind.removesuffix('s').capitalize()} "
+                        f"{record.name or record.identifier} "
+                        f"{'already running' if duplicate else 'started'} ({record.identifier}).",
                         flush=True,
                     )
+                    if verbose:
+                        print(f"worker {record.identifier} PID {record.pid}", flush=True)
                 if not duplicate:
                     with suppress(KeyboardInterrupt):
                         run(record)

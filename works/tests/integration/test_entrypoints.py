@@ -23,7 +23,7 @@ def test_real_entrypoints_have_same_version_and_help(invocation):
 
 def test_entrypoint_preserves_cli_error_exit():
     result = subprocess.run(
-        [sys.executable, "-m", "git_harness", "timer"],
+        [sys.executable, "-m", "git_harness", "timer", "--verbose"],
         env=dict(os.environ),
         capture_output=True,
         text=True,

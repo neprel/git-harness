@@ -562,4 +562,123 @@ def test_core_keeps_named_preflight_reason_and_aborts_import_intent(destination)
             SyncRequest(2, harness="antigravity"),
         )
     assert caught.value.code == "unsupported" and caught.value.exit_code == 4
+    assert caught.value.user_message == "Cannot start: install agy and check PATH."
     assert store._pending() is None
+
+
+@pytest.mark.parametrize("state", ["active", "unknown"])
+def test_profile_refusal_retains_bounded_diagnosis_and_human_action(
+    destination, monkeypatch, state
+):
+    import psutil
+
+    request, profile, client = destination
+    before = {p.name: p.read_bytes() for p in profile.iterdir() if p.is_file()}
+
+    def environment():
+        if state == "unknown":
+            raise psutil.AccessDenied(123)
+        return {"HOME": request.environment["HOME"]}
+
+    process = SimpleNamespace(
+        info={"exe": str(client), "name": "agy", "uids": SimpleNamespace(real=os.geteuid())},
+        environ=environment,
+    )
+    monkeypatch.setattr(runtime.psutil, "process_iter", lambda *a: iter([process]))
+    result = Adapter().write_history(request)
+    assert isinstance(result, Unsupported)
+    if state == "active":
+        assert "profile is active" in result.reason
+        assert "another session is using" in result.user_message
+    else:
+        assert "inactivity is unknown" in result.reason
+        assert "could not be verified" in result.user_message
+    assert "Antigravity" not in result.user_message and str(profile) not in result.reason
+    assert before == {p.name: p.read_bytes() for p in profile.iterdir() if p.is_file()}
+
+
+@pytest.mark.parametrize("active", [False, True])
+@pytest.mark.parametrize("kind", ["os", "conflict"])
+def test_import_failure_closed_diagnostic_preserves_cause_and_existing_export(
+    destination, monkeypatch, capsys, tmp_path, active, kind
+):
+    from git_harness import diagnostics
+    from tests.native.cycle_controller import export_diagnostics
+
+    request, profile, _ = destination
+    target = runtime.selected(request.launch_directory, request.environment)
+    error = (
+        PermissionError(13, "PRIVATE BODY /private/profile")
+        if kind == "os"
+        else HistoryConflict("PRIVATE BODY")
+    )
+
+    def fail(*args):
+        raise error
+
+    monkeypatch.setattr(storage, "read", fail)
+
+    def operation():
+        return Adapter().write_history(request)
+
+    with pytest.raises(GitHarnessError) as caught:
+        if active:
+            diagnostics.run_with_diagnostics(target, operation)
+        else:
+            operation()
+    assert caught.value.code == "native_import_uncertain"
+    assert int(caught.value.exit_code) == 5
+    assert caught.value.__cause__ is error
+    log = target.runtime_directory / "diagnostics.log"
+    if active:
+        text = log.read_text()
+        assert f"exception_class={type(error).__name__}" in text
+        assert "exception_file=write.py" in text and "exception_function=write" in text
+        assert f"exception_errno={13 if kind == 'os' else 'unknown'}" in text
+        assert "PRIVATE" not in text and str(profile) not in text
+        out = tmp_path / "export"
+        out.mkdir()
+        case = SimpleNamespace(target=target, env={}, report={"result": "failed"})
+        export_diagnostics(case, out)
+        import shutil
+
+        shutil.rmtree(target.runtime_directory)
+        retained = json.loads((out / "diagnostics.json").read_text())
+        assert retained["text"] == text
+    else:
+        assert not log.exists()
+    captured = capsys.readouterr()
+    assert not captured.out and not captured.err
+
+
+def test_import_diagnostic_observer_error_preserves_original_failure(destination, monkeypatch):
+    from git_harness import diagnostics
+
+    request, _, _ = destination
+    original = ValueError("PRIVATE BODY")
+
+    def fail(*args):
+        raise original
+
+    def observer(*args):
+        raise OSError("observer unavailable")
+
+    monkeypatch.setattr(storage, "read", fail)
+    monkeypatch.setattr(diagnostics, "warn_exception", observer)
+    with pytest.raises(GitHarnessError) as caught:
+        Adapter().write_history(request)
+    assert caught.value.code == "native_import_uncertain"
+    assert caught.value.__cause__ is original and int(caught.value.exit_code) == 5
+
+
+def test_successful_import_has_no_failure_diagnostic(destination):
+    from git_harness import diagnostics
+
+    request, _, _ = destination
+    target = runtime.selected(request.launch_directory, request.environment)
+    result = diagnostics.run_with_diagnostics(target, lambda: Adapter().write_history(request))
+    assert result.verified
+    assert (
+        "Antigravity native import unverified"
+        not in (target.runtime_directory / "diagnostics.log").read_text()
+    )

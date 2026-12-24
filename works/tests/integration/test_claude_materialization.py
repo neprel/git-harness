@@ -52,7 +52,7 @@ def incoming(workspace, monkeypatch):
 
 def test_public_sync_nonexecutable_candidate_aborts_import_without_native_write(incoming, capsys):
     target, home = incoming
-    assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 4
+    assert main(["sync", "--target", str(target.path), "--harness", "claude", "--verbose"]) == 4
     output = capsys.readouterr()
     assert "unsupported" in output.err and "Traceback" not in output.err
     store = HistoryStore(target)
@@ -83,7 +83,7 @@ def test_common_import_stays_unresolved_when_native_inactivity_is_unknown(
     target, home, calls = uncertain_import
     # Inject a malformed native record after real materialization. No client runs.
     monkeypatch.setattr(supervisor, "verify_client", lambda value, timeout: Path(value))
-    assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 5
+    assert main(["sync", "--target", str(target.path), "--harness", "claude", "--verbose"]) == 5
     assert "native import activity is unknown" in capsys.readouterr().err
     store = HistoryStore(target)
     assert store.import_path.exists() and store.snapshot().pending_import
@@ -99,14 +99,14 @@ def test_common_import_stays_unresolved_when_native_inactivity_is_unknown(
 def test_fresh_common_import_promotes_and_reuses_verified_projection(incoming, monkeypatch, capsys):
     target, home = incoming
     monkeypatch.setattr(supervisor, "verify_client", lambda value, timeout: Path(value))
-    assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 0
+    assert main(["sync", "--target", str(target.path), "--harness", "claude", "--verbose"]) == 0
     capsys.readouterr()
     store = HistoryStore(target)
     assert not store.import_path.exists() and not store.snapshot().pending_import
     files = list((home / "projects").glob("*/*.jsonl"))
     assert len(files) == 1
     original = files[0].read_bytes()
-    assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 0
+    assert main(["sync", "--target", str(target.path), "--harness", "claude", "--verbose"]) == 0
     assert list((home / "projects").glob("*/*.jsonl")) == files
     assert files[0].read_bytes() == original
 
@@ -117,13 +117,13 @@ def test_unknown_import_recovers_same_candidate_after_known_absence(
     target, home, calls = uncertain_import
     monkeypatch.setattr(supervisor, "verify_client", lambda value, timeout: Path(value))
     bad = home / "sessions/123.json"
-    assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 5
+    assert main(["sync", "--target", str(target.path), "--harness", "claude", "--verbose"]) == 5
     capsys.readouterr()
     files = list((home / "projects").glob("*/*.jsonl"))
     assert len(files) == 1
     before = files[0].read_bytes()
     bad.unlink()
-    assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 0
+    assert main(["sync", "--target", str(target.path), "--harness", "claude", "--verbose"]) == 0
     store = HistoryStore(target)
     assert not store.import_path.exists() and not store.snapshot().pending_import
     assert list((home / "projects").glob("*/*.jsonl")) == files

@@ -142,7 +142,7 @@ def test_core_open_failure_returns_one_before_native(tmp_path, monkeypatch, caps
     path = target.runtime_directory / "diagnostics.log"
     path.mkdir(parents=True)
     monkeypatch.setattr(run, "interactive", lambda *args, **kwargs: pytest.fail("Native spawn"))
-    assert main(["run", "--target", str(tmp_path), "--harness", "claude"]) == 1
+    assert main(["run", "--target", str(tmp_path), "--harness", "claude", "--verbose"]) == 1
     assert str(path) in capsys.readouterr().err
 
 

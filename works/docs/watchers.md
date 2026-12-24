@@ -44,7 +44,8 @@ This example is for `agents/manager/1` receiving a project-root task change.
 
 Foreground is the default; Ctrl+C stops and cleans up this watcher. `-b` aliases
 `--background`, which returns only after successful initialization and prints the
-worker ID, optional name and actual PID. Equivalent configurations reuse an
+worker ID and optional name; `--verbose` also shows the actual PID. Equivalent
+configurations reuse an
 existing worker; display name, log path and foreground/background mode do not
 create another trigger. Different paths or schedules can run independently.
 
@@ -53,9 +54,12 @@ errors, preserving existing contents. Only this watcher's own log is automatical
 excluded; the same open file remains excluded after a move. Other logs follow
 the ordinary path/ignore rules. One startup notice on stderr reports the exclusion,
 including with `--quiet`; detached startup also records it once in the selected
-log. Normal output shows changes, batch counts and send outcomes. `--verbose`
-warns before showing notification payloads; those can contain sensitive paths or
-your supplied message.
+log. Normal output shows changes, batch counts and send outcomes. Verbose adds
+safe result diagnostics and process details without printing notification message
+payloads. Event paths and diagnostics may still be sensitive.
+Accepted sends say `Message sent.`; uncertainty says
+`Delivery not confirmed. Check the conversation before retrying.`
+Failures remain visible on stderr with quiet.
 
 The shared worker service checks availability during initialization, every
 30 seconds by default (`--check-interval`), and immediately before delivery. Only

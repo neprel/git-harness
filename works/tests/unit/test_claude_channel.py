@@ -792,7 +792,7 @@ def test_same_parent_endpoint_refresh_preserves_label_and_history_context(regist
     assert read_context.home(refreshed) == r.binding.home
 
 
-def test_owned_endpoint_publication_keeps_original_receipt_and_safe_fallback(
+def test_owned_endpoint_publication_keeps_original_receipt_without_terminal_fallback(
     workspace, monkeypatch
 ):
     """Real Core/owned scope; native helper/metadata/presentation facts are fake."""
@@ -850,14 +850,6 @@ def test_owned_endpoint_publication_keeps_original_receipt_and_safe_fallback(
     monkeypatch.setattr(
         channel, "_process", lambda pid: parent_process if pid == parent.pid else child_process
     )
-    from git_harness.harnesses.claude.composer import VisibleInput
-    from git_harness.harnesses.claude.observation import NativeView
-
-    monkeypatch.setattr(
-        managed.observation,
-        "capture_visible",
-        lambda *args: NativeView(receipt.owner, state, VisibleInput("")),
-    )
     fallback = []
     result = deliver(
         target,
@@ -871,7 +863,7 @@ def test_owned_endpoint_publication_keeps_original_receipt_and_safe_fallback(
             )[1]
         ),
     )
-    assert result.status is DeliveryStatus.ACCEPTED and len(fallback) == 1
+    assert result.status is DeliveryStatus.DEFERRED and fallback == []
     assert read_registration(target)["agent_id"] == receipt.owner.agent_id
 
 

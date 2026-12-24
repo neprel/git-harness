@@ -182,6 +182,106 @@ class _Decoded:
     omissions: tuple[tuple[int, str, int], ...]
 
 
+def _turn_metadata(record, native_id, cwd):
+    return (
+        record.get("type") == "system"
+        and record.get("subtype") == "turn_duration"
+        and record.get("sessionId") == native_id
+        and _same_cwd(record.get("cwd"), cwd)
+        and not any(
+            record.get(flag) is True
+            for flag in ("isMeta", "isSidechain", "isCompactSummary", "isVisibleInTranscriptOnly")
+        )
+    )
+
+
+def _channel_continuation(records, by_uuid, candidates, anchor, marker, native_id, cwd):
+    """A preceding bookmark does not veto an unambiguous completed Channel turn."""
+    paths = []
+    for candidate in candidates:
+        path, seen, key = [], set(), candidate
+        while key in by_uuid and key not in seen:
+            if key == anchor:
+                path.reverse()
+                if path and all(by_uuid[node] > marker for node in path):
+                    paths.append(path)
+                break
+            seen.add(key)
+            record = records[by_uuid[key]]
+            if record.get("isSidechain") is True:
+                break
+            path.append(key)
+            key = record.get("parentUuid")
+            if key is None and record.get("subtype") == "compact_boundary":
+                key = record.get("logicalParentUuid")
+    if not any(any(_channel_user(records[by_uuid[node]]) for node in path) for path in paths):
+        return ()
+    longest = max(paths, key=len)
+    if any(path != longest[: len(path)] for path in paths):
+        raise HistoryConflict("Claude Channel continuation has competing branches")
+    if any(records[by_uuid[node]].get("subtype") == "compact_boundary" for node in longest):
+        raise HistoryConflict("Claude Channel continuation crosses a compaction boundary")
+    if not _channel_user(records[by_uuid[longest[0]]]):
+        return ()
+    previous = by_uuid[anchor]
+    completed = None
+    for position, node in enumerate(longest):
+        index = by_uuid[node]
+        record = records[index]
+        if index <= previous:
+            raise HistoryConflict("Claude Channel continuation has reordered parents")
+        previous = index
+        if (
+            record.get("isCompactSummary") is True
+            or record.get("isVisibleInTranscriptOnly") is True
+            or record.get("type") not in {"user", "assistant", "attachment", "system"}
+            or record.get("type") == "system"
+            and not _turn_metadata(record, native_id, cwd)
+            or record.get("type") == "user"
+            and not _conversation(record)
+        ):
+            raise HistoryConflict("Claude Channel continuation has unsupported ancestry")
+        if record.get("type") == "user" and not _channel_user(record):
+            blocks = record["message"].get("content")
+            if not (
+                isinstance(blocks, list)
+                and blocks
+                and all(
+                    isinstance(block, dict) and block.get("type") == "tool_result"
+                    for block in blocks
+                )
+            ):
+                break  # Ordinary USER turns still need their existing selection.
+        if (
+            record.get("type") == "assistant"
+            and _conversation(record)
+            and record["message"].get("stop_reason") == "end_turn"
+            and record["message"].get("model") != "<synthetic>"
+        ):
+            completed = position
+    if completed is None:
+        return ()
+    path = longest[: completed + 1]
+    # Native's turn-duration child is a known terminal metadata node, not a
+    # second completion claim. Retaining it avoids reclassifying it on resume.
+    terminal = [
+        node
+        for node, index in by_uuid.items()
+        if records[index].get("parentUuid") == path[-1]
+        and records[index].get("type") == "system"
+        and records[index].get("subtype") == "turn_duration"
+        and records[index].get("isSidechain") is not True
+    ]
+    if len(terminal) > 1:
+        raise HistoryConflict("Claude Channel continuation has ambiguous terminal metadata")
+    if terminal:
+        record = records[by_uuid[terminal[0]]]
+        if by_uuid[terminal[0]] <= by_uuid[path[-1]] or not _turn_metadata(record, native_id, cwd):
+            raise HistoryConflict("Claude Channel terminal metadata is unverified")
+        path.append(terminal[0])
+    return tuple(path)
+
+
 def _all(raw, native_id, cwd, *, legacy=False):
     if not raw:
         return _Decoded((), (), (), None, ())
@@ -226,13 +326,13 @@ def _all(raw, native_id, cwd, *, legacy=False):
             candidates.append(record["uuid"])
     if not candidates:
         raise HistoryConflict("Claude history has no supported root conversation")
-    leaf = next(
+    marker, leaf = next(
         (
-            record.get("leafUuid")
-            for record in reversed(records)
+            (index, record.get("leafUuid"))
+            for index, record in reversed(list(enumerate(records)))
             if record.get("type") == "last-prompt" and record.get("leafUuid")
         ),
-        candidates[-1],
+        (None, candidates[-1]),
     )
     path = []
     seen = set()
@@ -254,9 +354,14 @@ def _all(raw, native_id, cwd, *, legacy=False):
             parent = record.get("logicalParentUuid")
         key = session_id(parent) if parent is not None else None
     path.reverse()
-    # A saved last-prompt leaf can lag an in-flight append. Do not account a
-    # newly written descendant as lost or advance past it before selection is
-    # durable. Never change branch choice by deduplicating or comparing text.
+    if marker is not None and not legacy:
+        continuation = _channel_continuation(
+            records, by_uuid, candidates, path[-1], marker, native_id, cwd
+        )
+        path.extend(continuation)
+        seen.update(continuation)
+    # Any still-pending descendant remains outside the stable physical prefix.
+    # Never account it as lost or choose a branch by deduplicating/comparing text.
     deferred = []
     for candidate in candidates:
         if candidate in seen:
@@ -461,7 +566,7 @@ def _all(raw, native_id, cwd, *, legacy=False):
     if pending:
         # No call becomes canonical before its matching completed result. A late
         # parent/tool record can change logical ordering, so hold the whole prefix.
-        return _all(b"".join(lines[: min(pending.values())]), native_id, cwd)
+        return _all(b"".join(lines[: min(pending.values())]), native_id, cwd, legacy=legacy)
     selected = {by_uuid[key] for key in path}
     for index, record in enumerate(records):
         if index not in selected:

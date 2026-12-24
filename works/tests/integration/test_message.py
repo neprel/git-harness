@@ -71,7 +71,7 @@ def test_no_sender_preserves_exact_text(recipient, fake_harness, capsys):
     assert main(["message", "--target", str(recipient.path), text]) == 0
     assert fake_harness.sent == [text]
     output = capsys.readouterr().out
-    assert str(recipient.path) in output and "fake-native accepted" in output and text not in output
+    assert output == "Message sent.\n" and text not in output
 
 
 def test_invalid_sender_and_ambiguous_input_prevent_send(recipient, fake_harness, monkeypatch):
@@ -94,9 +94,8 @@ def test_native_result_routing_no_duplicate(recipient, fake_harness, monkeypatch
             return DeliveryResult(DeliveryStatus.ACCEPTED, "test", "tmux")
 
     result = deliver(recipient, "literal", HARNESSES, 1, fallback=Fallback())
-    fallback_allowed = status in {DeliveryStatus.UNAVAILABLE, DeliveryStatus.UNSUPPORTED}
-    assert sent == (["literal"] if fallback_allowed else [])
-    assert result.status == (DeliveryStatus.ACCEPTED if fallback_allowed else status)
+    assert sent == []
+    assert result.status == status
 
 
 @pytest.mark.parametrize(
@@ -160,6 +159,14 @@ def test_envelope_is_identical_for_native_and_tmux(recipient, fake_harness, monk
     assert deliver(recipient, payload, HARNESSES, 1).status == DeliveryStatus.ACCEPTED
     monkeypatch.setattr(
         fake_harness, "send", lambda r: Unsupported(Capability.SEND, "not delivered")
+    )
+    monkeypatch.setattr(
+        fake_harness,
+        "capabilities",
+        replace(
+            fake_harness.capabilities,
+            supported=fake_harness.capabilities.supported - {Capability.SEND},
+        ),
     )
     seen = []
 
@@ -241,6 +248,14 @@ def test_stateful_tmux_prompt_verifies_expected_pasted_input(
 
     monkeypatch.setattr(fake_harness, "probe", probe)
     monkeypatch.setattr(
+        fake_harness,
+        "capabilities",
+        replace(
+            fake_harness.capabilities,
+            supported=fake_harness.capabilities.supported - {Capability.SEND},
+        ),
+    )
+    monkeypatch.setattr(
         fake_harness, "send", lambda r: Unsupported(Capability.SEND, "definite non-delivery")
     )
     monkeypatch.setattr(TmuxTransport, "_pane", lambda *args: ("%7", "/private/tmux"))
@@ -263,6 +278,14 @@ def test_config_error_before_paste_remains_invalid(recipient, fake_harness, monk
     from git_harness.tmux import TmuxTransport
 
     operations = []
+    monkeypatch.setattr(
+        fake_harness,
+        "capabilities",
+        replace(
+            fake_harness.capabilities,
+            supported=fake_harness.capabilities.supported - {Capability.SEND},
+        ),
+    )
     monkeypatch.setattr(
         fake_harness,
         "probe",
@@ -288,3 +311,117 @@ def test_config_error_before_paste_remains_invalid(recipient, fake_harness, monk
         deliver(recipient, "hello", HARNESSES, 1)
     assert error.value.exit_code == 2
     assert operations == ["list-commands", "load-buffer", "delete-buffer"]
+
+
+def test_native_capability_refusal_cannot_enable_fallback(recipient, fake_harness, monkeypatch):
+    monkeypatch.setattr(fake_harness, "send", lambda r: Unsupported(Capability.SEND, "denied"))
+    fallback = type("NoTerminal", (), {"send": lambda *a: pytest.fail("terminal fallback")})()
+    result = deliver(recipient, "literal", HARNESSES, 1, fallback=fallback)
+    assert result.status is DeliveryStatus.UNSUPPORTED and result.reason == "denied"
+
+
+def test_no_send_adapter_skips_native_mutator(recipient, fake_harness, monkeypatch):
+    monkeypatch.setattr(
+        fake_harness,
+        "capabilities",
+        replace(
+            fake_harness.capabilities,
+            supported=fake_harness.capabilities.supported - {Capability.SEND},
+        ),
+    )
+    monkeypatch.setattr(fake_harness, "send", lambda r: pytest.fail("undeclared native mutator"))
+    calls = []
+    fallback = type(
+        "Terminal",
+        (),
+        {
+            "send": lambda *a: (
+                calls.append(a[2]),
+                DeliveryResult(DeliveryStatus.ACCEPTED, "submitted", "tmux"),
+            )[1]
+        },
+    )()
+    assert (
+        deliver(recipient, "literal", HARNESSES, 1, fallback=fallback).status
+        is DeliveryStatus.ACCEPTED
+    )
+    assert calls == ["literal"]
+
+
+def test_all_builtins_declare_native_send():
+    for name in ("codex", "claude", "opencode", "pi", "antigravity"):
+        assert Capability.SEND in HARNESSES[name].capabilities.supported
+
+
+@pytest.mark.parametrize("mode", [[], ["--quiet"], ["--verbose"]])
+@pytest.mark.parametrize("status", list(DeliveryStatus))
+def test_common_delivery_output_streams_and_safe_details(
+    recipient, fake_harness, monkeypatch, capsys, status, mode
+):
+    from git_harness.delivery import delivery_exit
+
+    detail = "synthetic adapter protocol at /private/synthetic/registration"
+    payload = "PRIVATE_SYNTHETIC_MESSAGE"
+    monkeypatch.setattr(fake_harness, "send", lambda r: DeliveryResult(status, detail, "native"))
+    assert main(["message", "--target", str(recipient.path), *mode, payload]) == delivery_exit(
+        status
+    )
+    captured = capsys.readouterr()
+    stream = captured.out if status is DeliveryStatus.ACCEPTED else captured.err
+    assert not (captured.err if status is DeliveryStatus.ACCEPTED else captured.out)
+    assert payload not in captured.out + captured.err
+    if status is DeliveryStatus.ACCEPTED and mode == ["--quiet"]:
+        assert stream == ""
+    elif status is DeliveryStatus.ACCEPTED:
+        assert stream.startswith("Message sent.\n")
+    elif status is DeliveryStatus.UNCERTAIN:
+        assert stream.startswith(
+            "Delivery not confirmed. Check the conversation before retrying.\n"
+        )
+    else:
+        assert stream.startswith("Message not sent:")
+    if mode == ["--verbose"]:
+        assert detail in stream and str(recipient.path) in stream and "native" in stream
+    else:
+        assert detail not in stream and str(recipient.path) not in stream
+
+
+def test_busy_offline_and_missing_agent_have_distinct_actions(
+    recipient, fake_harness, monkeypatch, capsys
+):
+    monkeypatch.setattr(
+        fake_harness, "probe", lambda r: ProbeResult(True, Activity.BUSY, "diagnosis")
+    )
+    assert main(["message", "--target", str(recipient.path), "text", "--quiet"]) == 3
+    assert "busy" in capsys.readouterr().err
+    monkeypatch.setattr(
+        fake_harness, "probe", lambda r: ProbeResult(False, Activity.OFFLINE, "diagnosis")
+    )
+    assert main(["message", "--target", str(recipient.path), "text"]) == 3
+    assert "offline" in capsys.readouterr().err
+    recipient.path.unlink()
+    assert main(["message", "--target", str(recipient.path), "text"]) == 2
+    assert capsys.readouterr().err == "Agent not found. Start it in the target directory.\n"
+    assert fake_harness.sent == []
+
+
+def test_check_human_readiness_is_short_and_json_keeps_diagnostics(
+    recipient, fake_harness, monkeypatch, capsys
+):
+    monkeypatch.setattr(
+        fake_harness, "probe", lambda r: ProbeResult(True, Activity.BUSY, "bounded diagnosis")
+    )
+    assert main(["check", "--target", str(recipient.path)]) == 0
+    output = capsys.readouterr().out
+    assert "busy" in output and "Finish or interrupt" in output
+    assert str(recipient.path) not in output and "bounded diagnosis" not in output
+    assert main(["check", "--target", str(recipient.path), "--json"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["target"] == str(recipient.path) and report["reason"] == "bounded diagnosis"
+    assert report["harness"] == "fake" and report["session_id"] == "A"
+    monkeypatch.setattr(
+        fake_harness, "probe", lambda r: ProbeResult(None, Activity.UNKNOWN, "unverified")
+    )
+    assert main(["check", "--target", str(recipient.path), "--quiet"]) == 5
+    output = capsys.readouterr()
+    assert not output.out and "unknown" in output.err and "running and connected" in output.err

@@ -479,6 +479,24 @@ class Cycle:
         )
         return "" if blocked else frame
 
+    def _retain_failed_core(self):
+        """Existing owned PTY bytes, private and failure-only; never affect failure."""
+        with suppress(Exception):
+            if self.view is None or type(self.view.status) is not int:
+                return
+            if not isinstance(self.view.output, bytes | bytearray):
+                return
+            raw = bytes(self.view.output)
+            if len(raw) > DIAGNOSTIC_LIMIT:
+                return
+            descriptor = os.open(
+                self.out / "premature-core.private.txt",
+                os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+                0o600,
+            )
+            with os.fdopen(descriptor, "wb") as stream:
+                stream.write(raw)
+
     def wait(self, name, actions, seen, predicate):
         self.report["wait_call_line"] = sys._getframe(1).f_lineno
         while True:
@@ -501,6 +519,11 @@ class Cycle:
                 self.report["premature_output_sha256"] = hashlib.sha256(
                     self.view.output
                 ).hexdigest()
+                # Verbose Core diagnostics stay in the private retainer, not
+                # in the existing public controlled-frame projection.
+                if isinstance(self.report.get("last_frame"), dict):
+                    self.report["last_frame"].update(rows=None, rows_status="unavailable")
+                self._retain_failed_core()
                 raise AssertionError("Core/native exited before required evidence")
 
     def current(self, name):
@@ -1034,6 +1057,7 @@ class Cycle:
                     "-m",
                     "git_harness",
                     "run",
+                    "--verbose",
                     "--target",
                     str(self.cwd),
                     "--harness",

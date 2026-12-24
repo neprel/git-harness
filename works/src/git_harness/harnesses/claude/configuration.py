@@ -117,7 +117,8 @@ def configure(request):
             "existing original direct registration; unpaired callbacks do nothing.",
             "Hooks require normal native project trust; no trust setting is changed.",
             "Nested launches need native settings discovery or a local settings link.",
-            "Channels requires native MCP consent. For ordinary native launch use "
+            "Managed run selects Channels; native development confirmation, project trust and "
+            "MCP consent remain required. For direct native launch use "
             "claude --dangerously-load-development-channels server:git-harness; "
             "put this selection before other native options.",
             "Channels writes have no admission receipt; busy input is deferred. "

@@ -176,7 +176,7 @@ def test_human_and_quiet_output_preserve_common_defaults(context, capsys):
     target, a, _ = context
     assert main(["sync", "--target", str(target.path)]) == 0
     output = capsys.readouterr()
-    assert "checkpoint" in output.out and "revision 1, added 1" in output.out
+    assert output.out == "History synchronized. Added 1 event(s).\n"
     assert a.reads[0].timeout == 15
     assert main(["sync", "--target", str(target.path), "--quiet"]) == 0
     assert capsys.readouterr().out == ""
@@ -277,3 +277,60 @@ def test_required_hook_owner_is_rechecked_after_history_lease_acquisition(contex
             ),
         )
     assert error.value.exit_code == 6 and called == []
+
+
+def test_cumulative_adapter_loss_only_sync_preview_and_repeat_preserve_public_json(
+    context, workspace, monkeypatch, capsys
+):
+    from git_harness.history import LossCounter
+
+    target, adapter, _ = context
+    original = adapter.read_history
+    count = [4]
+
+    def read(request):
+        return replace(
+            original(request),
+            losses=(LossCounter("fixture.aux", count[0]),),
+            losses_cumulative=True,
+        )
+
+    monkeypatch.setattr(adapter, "read_history", read)
+    argv = ["sync", "--target", str(target.path), "--json"]
+    assert main(argv) == 0
+    first = json.loads(capsys.readouterr().out)
+    assert first["source_omissions"] == [{"reason": "fixture.aux", "count": 4}]
+    count[0] = 8
+    before = files(workspace.root)
+    assert main([*argv, "--dry-run"]) == 0
+    preview = json.loads(capsys.readouterr().out)
+    assert preview["changed"] and preview["added_count"] == 0
+    assert preview["source_omissions"] == [{"reason": "fixture.aux", "count": 8}]
+    assert files(workspace.root) == before
+    assert main(argv) == 0
+    actual = json.loads(capsys.readouterr().out)
+    assert actual["added_count"] == 0 and actual["changed"]
+    assert set(actual) == set(first) and "losses_cumulative" not in actual
+    assert actual["source_omissions"] == preview["source_omissions"]
+    before = files(workspace.root)
+    assert main(argv) == 0
+    repeated = json.loads(capsys.readouterr().out)
+    assert not repeated["changed"] and repeated["added_count"] == 0
+    assert files(workspace.root) == before
+
+
+@pytest.mark.parametrize("mode", [None, 1, "cumulative"])
+def test_invalid_adapter_loss_mode_refuses_without_changing_history(
+    context, workspace, monkeypatch, capsys, mode
+):
+    target, adapter, _ = context
+    argv = ["sync", "--target", str(target.path), "--json"]
+    assert main(argv) == 0
+    capsys.readouterr()
+    before = files(workspace.root)
+    original = adapter.read_history
+    monkeypatch.setattr(
+        adapter, "read_history", lambda request: replace(original(request), losses_cumulative=mode)
+    )
+    assert main(argv) == 6
+    assert capsys.readouterr().out == "" and files(workspace.root) == before

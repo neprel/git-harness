@@ -89,7 +89,10 @@ class StopCommand:
             adapters=HARNESSES,
         )
         if not args.quiet:
-            print(f"{target.path}: stopped {len(stopped)} trigger(s)")
+            if not args.hook:
+                print(f"Stopped {len(stopped)} trigger(s).")
+            if args.verbose or args.hook:
+                print(f"{target.path}: stopped {len(stopped)} trigger(s)")
         return ExitCode.SUCCESS
 
     def collect(self, args: Namespace) -> int:
@@ -99,7 +102,12 @@ class StopCommand:
             getattr(args, name) is not None
             for name in ("hook", "agent_id", "session", "watcher", "timer")
         ):
-            raise invalid("--gc cannot be combined with hook or worker/owner selectors")
+            raise invalid(
+                "--gc cannot be combined with hook or worker/owner selectors",
+                user_message=(
+                    "--gc cannot be combined with worker selectors. Remove them and retry."
+                ),
+            )
         target = (
             target_without_registration(args.target, args.launch_directory, args.environment)
             if args.target_explicit
@@ -108,18 +116,21 @@ class StopCommand:
         result = collect(args.timeout, target)
         if not args.quiet:
             print(
-                f"gc: cleaned {len(result.cleaned)}, skipped {len(result.skipped)}, "
+                f"Worker cleanup: cleaned {len(result.cleaned)}, skipped {len(result.skipped)}, "
                 f"failed {len(result.failed)}"
             )
             for identifier in result.cleaned:
                 print(f"cleaned {identifier}")
-            for identifier, reason in result.skipped + result.failed:
-                if args.verbose or reason != "current worker":
+            if args.verbose:
+                for identifier, reason in result.skipped + result.failed:
                     print(f"{identifier}: {reason}")
         if result.failed or any(reason != "current worker" for _, reason in result.skipped):
             raise GitHarnessError(
                 "worker_gc_incomplete",
                 "some workers remain unverified or unstopped",
                 ExitCode.FAILURE if result.failed else ExitCode.UNCERTAIN,
+                user_message=(
+                    "Some workers could not be stopped. Check their sessions before retrying."
+                ),
             )
         return ExitCode.SUCCESS

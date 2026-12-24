@@ -11,10 +11,13 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from tests.native.claude.channel_fixture import startup
 from tests.support.provisioning import verify_client, verify_node
 
 PAYLOAD = "TASK012_CORE_世界\nexact second line"
 FIXED = "TASK012_FIXED_REPLY"
+RESUME_PAYLOAD = "TASK100_RESUMED_CHANNEL_世界\nexact resumed line"
+RESUME_FIXED = "TASK100_RESUMED_CHANNEL_REPLY"
 TITLE_TOOLS_PREFIX = (
     "<tools-used-before-summary>unreadable-tools-used-before-summary</tools-used-before-summary>"
 )
@@ -82,40 +85,77 @@ def without_project_instructions(blocks, fixture):
     return remaining
 
 
+def channel_payload(text):
+    return '<channel source="git-harness">\n' + text + "\n</channel>"
+
+
+def without_channel_context(blocks, fixture):
+    remaining, seen = [], False
+    for block in blocks:
+        text = block.get("text", "") if isinstance(block, dict) else ""
+        if isinstance(text, str) and text.startswith(fixture["channel_tool_context_prefix"]):
+            if seen or block.get("type") != "text" or not complete_system_reminder(text):
+                raise ValueError("unrecognized channel context")
+            seen = True
+        else:
+            remaining.append(block)
+    return remaining
+
+
 def classify(request, fixture):
     if request.get("model") != fixture["model"]:
         raise ValueError("unrecognized fixture model")
     messages = request.get("messages")
-    if not isinstance(messages, list) or len(messages) != 1 or messages[0].get("role") != "user":
+    if not isinstance(messages, list) or not messages:
+        raise ValueError("unrecognized message shape")
+    for payload, kind in ((PAYLOAD, "title"), (RESUME_PAYLOAD, "resume-title")):
+        titles = {
+            fixture["title_template"].format(payload=value)
+            for value in (payload, channel_payload(payload))
+        } | {
+            TITLE_TOOLS_PREFIX
+            + "\n"
+            + fixture["title_template"].format(payload=payload.replace("\n", " "))
+        }
+        if len(messages) == 1 and messages[0].get("role") == "user":
+            content = messages[0].get("content")
+            if isinstance(content, list) and len(content) == 1 and content[0].get("text") in titles:
+                title_reply(request)
+                return kind
+    resumed = len(messages) == 3
+    if resumed:
+        if (
+            classify({**request, "messages": messages[:1]}, fixture) != "main"
+            or messages[1].get("role") != "assistant"
+            or messages[1].get("content") not in (FIXED, [{"type": "text", "text": FIXED}])
+        ):
+            raise ValueError("resumed prior context differs")
+    elif len(messages) != 1:
         raise ValueError("unrecognized first-turn message shape")
-    content = messages[0].get("content")
+    current = messages[-1]
+    content = current.get("content")
     if (
-        not isinstance(content, list)
+        current.get("role") != "user"
+        or not isinstance(content, list)
         or not content
-        or any(b.get("type") != "text" for b in content)
+        or any(not isinstance(block, dict) or block.get("type") != "text" for block in content)
     ):
-        raise ValueError("unrecognized first-turn content")
-    titles = (
-        fixture["title_template"].format(payload=PAYLOAD),
-        TITLE_TOOLS_PREFIX
-        + "\n"
-        + fixture["title_template"].format(payload=PAYLOAD.replace("\n", " ")),
-    )
-    if len(content) == 1 and content[0].get("text") in titles:
-        title_reply(request)
-        return "title"
-    context = without_project_instructions(content[:-1], fixture)
-    if (
-        len(context) == len(fixture["main_context_prefixes"])
-        and deferred_tools_reminder(context[2], fixture)
+        raise ValueError("unrecognized message content")
+    context = without_channel_context(without_project_instructions(content[:-1], fixture), fixture)
+    # A resumed turn may retain startup context in its original first user message.
+    inventories = (fixture["main_context_prefixes"], fixture["main_context_prefixes"][6:8])
+    if (context or not resumed) and not any(
+        len(context) == len(prefixes)
         and all(
-            block.get("text", "").startswith(prefix)
-            for block, prefix in zip(context, fixture["main_context_prefixes"], strict=True)
+            block.get("text", "").startswith(prefix) and complete_system_reminder(block["text"])
+            for block, prefix in zip(context, prefixes, strict=True)
         )
-        and content[-1].get("text") == PAYLOAD
+        for prefixes in inventories
     ):
-        return "main"
-    raise ValueError("unrecognized fixed first-turn request")
+        raise ValueError("unrecognized fixed request context")
+    if content[-1].get("text") != channel_payload(RESUME_PAYLOAD if resumed else PAYLOAD):
+        raise ValueError("unrecognized fixed channel request")
+    return "resume-main" if resumed else "main"
 
 
 def admit(request, fixture, classes):
@@ -126,6 +166,62 @@ def admit(request, fixture, classes):
     return kind
 
 
+def require_channel_requests(classes, count):
+    allowed = {"main", "resume-main", "title", "resume-title"}
+    assert type(count) is int and 2 <= count <= 4 and len(classes) == count
+    assert all(type(kind) is str and kind in allowed for kind in classes)
+    assert len(set(classes)) == len(classes) and {"main", "resume-main"} <= set(classes)
+    assert classes.index("main") < classes.index("resume-main")
+
+
+def merge_fixture_settings(path, changes):
+    """Merge normal fixture settings; never write the native project-decision file."""
+    assert path.name == "settings.json" and not path.is_symlink()
+    current = json.loads(path.read_text()) if path.exists() else {}
+    assert isinstance(current, dict)
+    path.write_text(json.dumps({**current, **changes}))
+
+
+def native_preparation_finished(output):
+    try:
+        state = json.loads((output / "owned-controller.json").read_text())
+        prepared = state["native_preparation"]
+        return (
+            type(prepared["normal_exit"]) is int
+            and prepared["normal_exit"] == 0
+            and prepared["forced_cleanup"] is False
+            and prepared["descriptor_absent"] is True
+            and prepared["managed_sid_distinct"] is True
+        )
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
+def configure_managed_project(directory, environment):
+    """Existing scoped project setup, only after native-owned preparation exits."""
+    from git_harness.harnesses.base import ConfigureRequest
+    from git_harness.invocation import installed_invocation
+
+    project = directory / ".claude"
+    project.mkdir()
+    merge_fixture_settings(
+        project / "settings.json",
+        {
+            "disabledMcpjsonServers": ["unrelated-server", "git-harness-tools"],
+            "enabledMcpjsonServers": ["git-harness"],
+            "env": {"TASK012_USER_SETTING": "preserve"},
+            "hooks": {
+                "SessionStart": [{"hooks": [{"type": "command", "command": "/usr/bin/true"}]}]
+            },
+        },
+    )
+    configure_owned_hooks(
+        ConfigureRequest(
+            directory, directory, environment, installed_invocation(module="git_harness")
+        )
+    )
+
+
 def exercise(request, monkeypatch, output, root):
     mac = sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
     assert mac or (
@@ -134,8 +230,6 @@ def exercise(request, monkeypatch, output, root):
         and Path("/.dockerenv").is_file()
     ), "Claude native acceptance requires private Linux ARM Docker or macOS before client lookup"
     import git_harness
-    from git_harness.harnesses.base import ConfigureRequest
-    from git_harness.invocation import installed_invocation
     from tests.support.native_isolation import (
         enable_loopback,
         run_audited_client,
@@ -148,11 +242,11 @@ def exercise(request, monkeypatch, output, root):
     output.mkdir()
     report = {
         "scope": (
-            "actual installed public Core; fresh one user turn/title auxiliary, "
-            "cold resume/clear/finalization"
+            "actual installed public Core; native-owned zero-turn preparation, "
+            "fresh/resumed Channel receiving turns and clear/finalization"
         ),
         "audited_root_invocations": 0,
-        "native_foreground_limit": 2,
+        "native_foreground_limit": 3,
     }
     proxy = proxy_thread = None
     proxy_requests = []
@@ -253,7 +347,8 @@ def exercise(request, monkeypatch, output, root):
 
         def parse(self):
             valid = original_parse(self)
-            if valid:
+            if valid and type(self) is Handler:
+                # Normal's canonical-host routes keep their own finite validation.
                 all_http.append({"method": self.command, "path": self.path})
                 (output / "all-http.json").write_text(json.dumps(all_http, indent=2) + "\n")
                 if (self.command, self.path) not in {("HEAD", "/"), ("POST", fixture["path"])}:
@@ -266,22 +361,32 @@ def exercise(request, monkeypatch, output, root):
             self.body(b"", "application/json", 200)
 
         def messages(self, request, step, sequence):
+            if not native_preparation_finished(output):
+                return reject(self, 400, "model_request_before_prepared_managed_session")
             try:
                 with self.server.lock:
                     kind = admit(request, fixture, classes)
                 (output / "classified-requests.json").write_text(json.dumps(classes) + "\n")
             except (ValueError, TypeError, KeyError, AttributeError):
                 return reject(self, 400, "unknown_fixed_request_shape")
-            if kind == "main":
-                (output / "main-seen").touch()
-                while not (output / "allow-response").exists():
+            if kind in {"main", "resume-main"}:
+                seen = "resume-main-seen" if kind == "resume-main" else "main-seen"
+                release = "allow-resume-response" if kind == "resume-main" else "allow-response"
+                (output / seen).touch()
+                while not (output / release).exists():
                     time.sleep(0.05)
-                if not (output / "allow-response").exists():
+                if not (output / release).exists():
                     return reject(self, 504, "finite_busy_check_gate_expired")
             return original_messages(
                 self,
                 request,
-                Step(text=title_reply(request) if kind == "title" else FIXED),
+                Step(
+                    text=title_reply(request)
+                    if kind in {"title", "resume-title"}
+                    else RESUME_FIXED
+                    if kind == "resume-main"
+                    else FIXED
+                ),
                 sequence,
             )
 
@@ -289,52 +394,16 @@ def exercise(request, monkeypatch, output, root):
         monkeypatch.setattr(Handler, "parse_request", parse)
         monkeypatch.setattr(Handler, "do_HEAD", head, raising=False)
         monkeypatch.setattr(Handler, "_messages", messages)
-        with offline_provider(steps=(Step(), Step()), max_requests=2) as provider:
+        with (
+            offline_provider(steps=(Step(),) * 4, max_requests=4) as provider,
+            startup(output, root, environment, monkeypatch, mac_confined=mac),
+        ):
             environment["ANTHROPIC_BASE_URL"] = provider.url
             home = Path(environment["CLAUDE_CONFIG_DIR"])
-            home.joinpath("settings.json").write_text(
-                json.dumps({"forceLoginMethod": "gateway", "forceLoginGatewayUrl": provider.url})
+            merge_fixture_settings(
+                home / "settings.json",
+                {"forceLoginMethod": "gateway", "forceLoginGatewayUrl": provider.url},
             )
-            project = workspace.work / ".claude"
-            project.mkdir()
-            project.joinpath("settings.json").write_text(
-                json.dumps(
-                    {
-                        "disabledMcpjsonServers": ["unrelated-server", "git-harness-tools"],
-                        "enabledMcpjsonServers": ["git-harness"],
-                        "env": {"TASK012_USER_SETTING": "preserve"},
-                        "hooks": {
-                            "SessionStart": [
-                                {"hooks": [{"type": "command", "command": "/usr/bin/true"}]}
-                            ]
-                        },
-                    }
-                )
-            )
-            configure_owned_hooks(
-                ConfigureRequest(
-                    workspace.work,
-                    workspace.work,
-                    environment,
-                    installed_invocation(module="git_harness"),
-                )
-            )
-            configured = json.loads(project.joinpath("settings.json").read_text())
-            assert configured["disabledMcpjsonServers"] == ["unrelated-server", "git-harness-tools"]
-            assert configured["enabledMcpjsonServers"] == ["git-harness"]
-            assert "enableAllProjectMcpServers" not in configured
-            assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
-            assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
-            report["configuration_preserved_user_entries"] = True
-            report["configuration_scope"] = (
-                "ordinary Core auto-config with scoped project MCP approval; "
-                "Channels verified separately"
-            )
-            report["fixture_mcp_approval"] = {
-                "file": ".claude/settings.json",
-                "enabledMcpjsonServers": ["git-harness"],
-                "consent_menu_coverage": False,
-            }
             try:
                 report["audited_root_invocations"] += 1
                 try:
@@ -354,6 +423,7 @@ def exercise(request, monkeypatch, output, root):
                 report["audited_exit"] = result.returncode
             finally:
                 (output / "allow-response").touch()
+                (output / "allow-resume-response").touch()
                 (output / "provider-requests.json").write_text(
                     json.dumps(provider.requests, indent=2) + "\n"
                 )
@@ -364,12 +434,37 @@ def exercise(request, monkeypatch, output, root):
             state = json.loads((output / "owned-controller.json").read_text())
             report["controller"] = state
             assert result.returncode == 0
+            assert state["native_preparation"] == {
+                "normal_exit": 0,
+                "forced_cleanup": False,
+                "descriptor_absent": True,
+                "managed_sid_distinct": True,
+            }
+            configured = json.loads((workspace.work / ".claude/settings.json").read_text())
+            assert configured["disabledMcpjsonServers"] == ["unrelated-server", "git-harness-tools"]
+            assert configured["enabledMcpjsonServers"] == ["git-harness"]
+            assert "enableAllProjectMcpServers" not in configured
+            assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
+            assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
+            report["configuration_preserved_user_entries"] = True
+            report["configuration_scope"] = (
+                "native-owned project trust preparation then scoped MCP approval; "
+                "managed fresh/resume Channels"
+            )
+            report["fixture_mcp_approval"] = {
+                "file": ".claude/settings.json",
+                "enabledMcpjsonServers": ["git-harness"],
+                "consent_menu_coverage": False,
+            }
             assert (
                 state["result"] == "passed"
                 and not state["forced_cleanup"]
                 and state["known_remaining"] == []
             )
-            assert state["ordinary_idle_mcp"]["connected"] is True
+            assert all(
+                state["managed_channel"][phase]["native_probe_idle"]
+                for phase in ("fresh", "resume")
+            )
             for line in (output / "owned-screens.jsonl").read_text().splitlines():
                 text = json.loads(line)["text"].casefold()
                 assert not any(
@@ -379,7 +474,7 @@ def exercise(request, monkeypatch, output, root):
             report["no_mcp_failure_notice_in_sampled_frames"] = True
             assert state["normal_core_exit"] == {"fresh": 0, "resume": 0}
             assert state["fresh_timer_stopped_by_normal_finalizer"] is True
-            assert len(provider.requests) == 2 and sorted(classes) == ["main", "title"]
+            require_channel_requests(classes, len(provider.requests))
             assert not (output / "unexpected-request").exists()
         report["result"] = "passed"
     except Exception as error:

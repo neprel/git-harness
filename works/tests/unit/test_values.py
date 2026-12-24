@@ -110,7 +110,7 @@ def test_environment_empty_and_invalid_fail_before_execution(key, value, monkeyp
             Environment.from_environ({key: value})
     else:
         monkeypatch.setenv(key, value)
-        assert main(["check"]) == 2
+        assert main(["check", "--verbose"]) == 2
         result = capsys.readouterr()
         assert result.out == "" and "invalid_environment" in result.err
 

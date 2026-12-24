@@ -79,8 +79,10 @@ class Target:
         return self.path.parent / f".{self.path.name}.runtime"
 
 
-def invalid(message: str) -> GitHarnessError:
-    return GitHarnessError("invalid_registration", message, ExitCode.INVALID)
+def invalid(message: str, *, user_message: str | None = None) -> GitHarnessError:
+    return GitHarnessError(
+        "invalid_registration", message, ExitCode.INVALID, user_message=user_message
+    )
 
 
 def resolve_target(
@@ -155,7 +157,12 @@ def read_registration(target: Target) -> dict:
     try:
         return validate_registration(_read_json(target.path))
     except FileNotFoundError as error:
-        raise invalid("target has no registration file") from error
+        raise GitHarnessError(
+            "invalid_registration",
+            "target has no registration file",
+            ExitCode.INVALID,
+            user_message="Agent not found. Start it in the target directory.",
+        ) from error
 
 
 def validate_registration(data: dict) -> dict:

@@ -238,12 +238,14 @@ def test_pending_tick_is_one_latest_instant_and_retries_only_at_check_interval(f
     assert session.sent[-1] == {"event": "timer.tick", "timestamp": "2026-01-01T01:02:00Z"}
 
 
-def test_verbose_warns_and_quiet_suppresses_routine_output(fake_clock, capsys):
+def test_verbose_omits_payload_and_quiet_suppresses_routine_output(fake_clock, capsys):
     timer, session = runtime(fake_clock, verbose=True, message="test payload")
-    assert "warning:" in capsys.readouterr().err
+    assert capsys.readouterr().err == ""
     fake_clock.advance(60)
     timer.tick()
-    assert "test payload" in capsys.readouterr().out
+    output = capsys.readouterr()
+    assert "test payload" not in output.out + output.err
+    assert "Message sent." in output.out and "send: accepted" in output.out
     timer, session = runtime(fake_clock, quiet=True)
     fake_clock.advance(60)
     timer.tick()

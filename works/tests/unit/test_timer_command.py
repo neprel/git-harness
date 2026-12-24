@@ -58,6 +58,7 @@ def test_foreground_defaults_and_explicit_worker_options(command_target, workspa
         "timeout": 15,
         "bootstrap": None,
         "quiet": False,
+        "verbose": False,
         "log_file": None,
         "adapters": HARNESSES,
     }

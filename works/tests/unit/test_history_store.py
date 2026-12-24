@@ -802,3 +802,308 @@ def test_first_source_initialization_requires_an_explicit_boolean(store, explici
         with pytest.raises(GitHarnessError):
             writer.checkpoint(B, (), cursor(B, 0), initialize_source=explicit)
         assert store.index_path.read_bytes() == before
+
+
+def test_cumulative_losses_catch_up_same_cursor_without_event_rewrite_or_duplicate(store):
+    store.enable()
+    with store.writer() as writer:
+        initial = writer.checkpoint(
+            A,
+            (event(),),
+            cursor(),
+            losses=(LossCounter("omitted_auxiliary", 4), LossCounter("other", 2)),
+            history_context="exact-profile",
+        )
+        segments = {part.name: (store.root / part.name).read_bytes() for part in initial.segments}
+        updated = writer.checkpoint(
+            A,
+            (),
+            cursor(),
+            validated_from=cursor(),
+            losses=(LossCounter("omitted_auxiliary", 8), LossCounter("other", 2)),
+            losses_cumulative=True,
+            history_context="exact-profile",
+        )
+        assert updated.events == initial.events and updated.revision == initial.revision
+        assert updated.generation == initial.generation + 1
+        assert updated.sessions[A.key].cursor == initial.sessions[A.key].cursor
+        assert {v.reason: v.count for v in updated.losses} == {"omitted_auxiliary": 8, "other": 2}
+        assert updated.sessions[A.key].source_losses == updated.losses
+        assert {
+            part.name: (store.root / part.name).read_bytes() for part in updated.segments
+        } == segments
+        original = store.index_path.read_bytes(), store.local_path.read_bytes()
+        repeated = writer.checkpoint(
+            A,
+            (),
+            cursor(),
+            validated_from=cursor(),
+            losses=updated.sessions[A.key].source_losses,
+            losses_cumulative=True,
+            history_context="exact-profile",
+        )
+        assert repeated == updated
+        assert (store.index_path.read_bytes(), store.local_path.read_bytes()) == original
+
+
+@pytest.mark.parametrize(
+    "losses", [(), (LossCounter("omitted_auxiliary", 3),), (LossCounter("different", 8),)]
+)
+def test_cumulative_counter_decrease_or_disappearance_refuses_without_write(store, losses):
+    with store.writer(create=True) as writer:
+        first = writer.checkpoint(
+            A, (event(),), cursor(), losses=(LossCounter("omitted_auxiliary", 4),)
+        )
+    before = store.index_path.read_bytes(), store.local_path.read_bytes()
+    with store.writer() as writer, pytest.raises(HistoryConflict, match="loss count decreased"):
+        writer.checkpoint(
+            A, (), cursor(), validated_from=cursor(), losses=losses, losses_cumulative=True
+        )
+    assert (store.index_path.read_bytes(), store.local_path.read_bytes()) == before
+    assert store.snapshot() == first
+
+
+@pytest.mark.parametrize("context", [None, "other-profile"])
+def test_cumulative_mode_requires_exact_remembered_context(store, context):
+    with store.writer(create=True) as writer:
+        writer.checkpoint(
+            A,
+            (event(),),
+            cursor(),
+            losses=(LossCounter("lost", 1),),
+            history_context="selected-profile",
+        )
+    before = store.index_path.read_bytes(), store.local_path.read_bytes()
+    with store.writer() as writer, pytest.raises(HistoryConflict):
+        writer.checkpoint(
+            A,
+            (),
+            cursor(),
+            validated_from=cursor(),
+            losses=(LossCounter("lost", 2),),
+            losses_cumulative=True,
+            history_context=context,
+        )
+    assert (store.index_path.read_bytes(), store.local_path.read_bytes()) == before
+
+
+def test_imported_source_loss_delta_preserves_other_sources_and_canonical_authority(store):
+    with store.writer(create=True) as writer:
+        first = writer.checkpoint(A, (event(),), cursor(), losses=(LossCounter("aux", 4),))
+        intent = writer.begin_import(B.harness)
+        imported = writer.complete_import(
+            intent["id"],
+            B,
+            cursor(B),
+            first.boundary,
+            verified=True,
+            native_losses=(LossCounter("aux", 7),),
+            history_context="profile-B",
+        )
+        assert imported.source == A
+        updated = writer.checkpoint(
+            B,
+            (),
+            cursor(B),
+            validated_from=cursor(B),
+            losses=(LossCounter("aux", 9),),
+            losses_cumulative=True,
+            history_context="profile-B",
+        )
+        assert updated.losses == (LossCounter("aux", 13),)
+        assert updated.sessions[A.key].source_losses == (LossCounter("aux", 4),)
+        assert updated.sessions[B.key].source_losses == (LossCounter("aux", 9),)
+        assert (
+            updated.sessions[B.key].projection == first.boundary and updated.events == first.events
+        )
+        assert updated.source == A
+        extended = writer.checkpoint(
+            B,
+            (event(1, source=B),),
+            cursor(B, 2),
+            validated_from=cursor(B),
+            losses=(LossCounter("aux", 10),),
+            losses_cumulative=True,
+            history_context="profile-B",
+        )
+        assert extended.source == B and len(extended.events) == 2
+        assert extended.losses == (LossCounter("aux", 14),)
+        before = store.index_path.read_bytes()
+        with pytest.raises(HistoryConflict, match="older canonical boundary"):
+            writer.checkpoint(
+                A,
+                (),
+                cursor(),
+                validated_from=cursor(),
+                losses=(LossCounter("aux", 5),),
+                losses_cumulative=True,
+            )
+        assert store.index_path.read_bytes() == before and writer.snapshot == extended
+
+
+def test_valid_legacy_loss_ledger_catches_up_without_cursor_or_event_migration(store):
+    with store.writer(create=True) as writer:
+        first = writer.checkpoint(A, (event(),), cursor(), losses=(LossCounter("lost", 4),))
+    legacy = json.loads(store.index_path.read_bytes())
+    legacy["version"] = 1
+    legacy["sessions"] = json.loads(store.local_path.read_bytes())["sessions"]
+    store.index_path.write_text(json.dumps(legacy))
+    store.local_path.unlink()
+    before = {s.name: (store.root / s.name).read_bytes() for s in first.segments}
+    with store.writer() as writer:
+        result = writer.checkpoint(
+            A,
+            (),
+            cursor(),
+            validated_from=cursor(),
+            losses=(LossCounter("lost", 8),),
+            losses_cumulative=True,
+            history_context="verified-legacy-origin",
+        )
+    assert (
+        result.version == 2 and result.events == first.events and result.revision == first.revision
+    )
+    assert result.sessions[A.key].cursor == first.sessions[A.key].cursor
+    assert result.losses == (LossCounter("lost", 8),)
+    assert {s.name: (store.root / s.name).read_bytes() for s in result.segments} == before
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_missing_recorded_loss_basis_is_not_guessed_zero(store, legacy):
+    with store.writer(create=True) as writer:
+        writer.checkpoint(A, (event(),), cursor())
+    shared = json.loads(store.index_path.read_bytes())
+    if legacy:
+        shared["version"] = 1
+        shared["sessions"] = json.loads(store.local_path.read_bytes())["sessions"]
+        store.local_path.unlink()
+    del shared["sessions"][A.key]["source_losses"]
+    store.index_path.write_text(json.dumps(shared))
+    before = store.index_path.read_bytes()
+    with pytest.raises(HistoryConflict), store.writer():
+        pytest.fail("invalid missing basis accepted")
+    assert store.index_path.read_bytes() == before
+
+
+@pytest.mark.parametrize("bad", ["rewind", "prefix", "format", "source", "unvalidated"])
+def test_cumulative_mode_does_not_bypass_existing_lineage_guards(store, bad):
+    with store.writer(create=True) as writer:
+        first = writer.checkpoint(A, (event(),), cursor(), losses=(LossCounter("aux", 1),))
+    source = A
+    future = cursor()
+    validated = cursor()
+    if bad == "rewind":
+        future = cursor(count=0)
+    elif bad == "prefix":
+        future = replace(future, prefix_sha256="0" * 64)
+    elif bad == "format":
+        future = replace(future, format_version="unsupported")
+    elif bad == "source":
+        source, future, validated = B, cursor(B), None
+    else:
+        validated = None
+    before = store.index_path.read_bytes(), store.local_path.read_bytes()
+    with store.writer() as writer, pytest.raises(HistoryConflict):
+        writer.checkpoint(
+            source,
+            (),
+            future,
+            validated_from=validated,
+            losses=(LossCounter("aux", 2),),
+            losses_cumulative=True,
+        )
+    assert (store.index_path.read_bytes(), store.local_path.read_bytes()) == before
+    assert store.snapshot() == first
+
+
+def test_valid_recorded_zero_basis_and_mixed_new_reason_totals_are_not_double_counted(store):
+    with store.writer(create=True) as writer:
+        first = writer.checkpoint(A, (event(),), cursor())
+        totals = (LossCounter("first", 3), LossCounter("second", 2))
+        next_snapshot = writer.checkpoint(
+            A, (), cursor(), validated_from=cursor(), losses=totals, losses_cumulative=True
+        )
+        assert next_snapshot.losses == totals and next_snapshot.events == first.events
+        updated = writer.checkpoint(
+            A,
+            (),
+            cursor(),
+            validated_from=cursor(),
+            losses=(LossCounter("first", 4), LossCounter("second", 2), LossCounter("third", 1)),
+            losses_cumulative=True,
+        )
+        assert {loss.reason: loss.count for loss in updated.losses} == {
+            "first": 4,
+            "second": 2,
+            "third": 1,
+        }
+        assert updated.events == first.events and updated.revision == first.revision
+
+
+def test_actual_sqlite_auxiliary_growth_updates_existing_ledger_and_shrink_refuses(store):
+    from git_harness.harnesses.antigravity import history as adapter_history
+    from tests.unit.test_antigravity_history import SID, candidate, edited
+
+    raw = candidate()
+    initial = adapter_history.decode(raw, SID)
+    source = SourceIdentity("antigravity", SID)
+    # Existing incremental checkpoints are a valid old basis; no cursor/index migration.
+    with store.writer(create=True) as writer:
+        first = writer.checkpoint(
+            source,
+            initial.events,
+            initial.cursor,
+            losses=initial.losses,
+            history_context="captured-native-profile",
+        )
+    changed = edited(
+        raw, "INSERT INTO gen_metadata(idx,data,size) VALUES(?,?,?)", (37, b"synthetic", 9)
+    )
+    result = adapter_history.decode(changed, SID, initial.cursor)
+    assert result.events == () and result.cursor == initial.cursor
+    with store.writer() as writer:
+        updated = writer.checkpoint(
+            source,
+            result.events,
+            result.cursor,
+            validated_from=initial.cursor,
+            losses=result.losses,
+            losses_cumulative=True,
+            history_context="captured-native-profile",
+        )
+        assert (
+            updated.events == first.events and updated.sessions[source.key].cursor == initial.cursor
+        )
+        assert {v.reason: v.count for v in updated.losses}[
+            "antigravity.omitted_auxiliary_records"
+        ] == 2
+        assert (
+            updated.sessions[source.key].source_losses
+            == adapter_history.decode(changed, SID).losses
+        )
+        assert (
+            writer.checkpoint(
+                source,
+                (),
+                result.cursor,
+                validated_from=result.cursor,
+                losses=result.losses,
+                losses_cumulative=True,
+                history_context="captured-native-profile",
+            )
+            == updated
+        )
+    shrunk = edited(changed, "DELETE FROM gen_metadata")
+    shortened = adapter_history.decode(shrunk, SID, result.cursor)
+    before = store.index_path.read_bytes(), store.local_path.read_bytes()
+    with store.writer() as writer, pytest.raises(HistoryConflict, match="decreased"):
+        writer.checkpoint(
+            source,
+            shortened.events,
+            shortened.cursor,
+            validated_from=result.cursor,
+            losses=shortened.losses,
+            losses_cumulative=True,
+            history_context="captured-native-profile",
+        )
+    assert (store.index_path.read_bytes(), store.local_path.read_bytes()) == before

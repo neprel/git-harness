@@ -198,10 +198,10 @@ class Normal(Handler):
     def do_HEAD(self):
         if self.headers.get("Host") != HOST:
             return self.reject(404, "unexpected_head_host")
-        if self.path != "/":
+        if self.path not in {"/", "/api/hello"}:
             return self.reject(404, "unexpected_head")
         try:
-            self.record("head")
+            self.record("head" if self.path == "/" else HEALTH[(HOST, self.path)])
             self.body(b"", "application/json")
         except ValueError:
             self.reject(429, "head_bound")
@@ -388,3 +388,42 @@ def fixture(output, wire, certificate, key, *, port=443, mac_confined=False):
         server.server_close()
         thread.join()
         assert not thread.is_alive(), "fixture server was not joined"
+
+
+@contextmanager
+def startup(output, root, environment, monkeypatch, *, mac_confined):
+    """Reuse the ordinary canonical-host policy/feature mock beside a gateway model."""
+    from tests.native.claude.channel_tls import certificates, verify_mock
+
+    assert all(socket.gethostbyname(host) == "127.0.0.1" for host in (HOST, AUTH_HOST)), (
+        "private canonical-host mappings required before Native execution"
+    )
+    tls = root / "tls"
+    tls.mkdir(mode=0o700)
+    with monkeypatch.context() as tools:
+        tools.setenv("PATH", "/usr/bin:/bin")
+        ca, cert, key = certificates(tls, hostnames=(HOST, AUTH_HOST))
+    environment["NODE_EXTRA_CA_CERTS"] = str(ca)
+    local = HOST + "," + AUTH_HOST + ",127.0.0.1,localhost,::1"
+    environment.update(NO_PROXY=local, no_proxy=local)
+    for name in ("DISABLE_TELEMETRY", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"):
+        environment.pop(name, None)
+    wire = json.loads(Path(__file__).with_name("wire.json").read_text())
+    with fixture(output, wire, cert, key, mac_confined=mac_confined) as server:
+        verify_mock(ca, environment, root, hostnames=(HOST, AUTH_HOST))
+        try:
+            yield server
+        finally:
+            output.joinpath("channel-startup.json").write_text(
+                json.dumps(
+                    {
+                        "counts": server.counts,
+                        "rejections": server.rejections,
+                        "failure_facts": failure_facts(server),
+                    }
+                )
+            )
+        assert not server.rejections, "normal Channels startup mock refused a request"
+        assert server.counts["main"] == server.counts["title"] == 0, (
+            "model traffic must use the separately verified fixed gateway"
+        )

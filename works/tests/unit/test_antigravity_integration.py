@@ -175,7 +175,10 @@ def test_reader_uses_captured_history_not_later_home_and_returns_exact_events(so
     session.history_path.write_bytes(raw)
     result = storage.read(ReadHistoryRequest(session, 1))
     assert [event.content.text for event in result.events] == ["known"]
-    assert storage.read(ReadHistoryRequest(session, 1, result.cursor)).events == ()
+    assert result.losses_cumulative is True
+    continued = storage.read(ReadHistoryRequest(session, 1, result.cursor))
+    assert continued.events == () and continued.losses == result.losses
+    assert continued.losses_cumulative is True
     assert isinstance(storage.read(ReadHistoryRequest(session, 1, dry_run=True)), Unsupported)
     with pytest.raises(HistoryConflict, match="path differs"):
         storage.read(ReadHistoryRequest(replace(session, history_path=Path("/unrelated")), 1))
@@ -937,21 +940,16 @@ def test_changed_expected_owner_refuses_before_observation_or_send(source, monke
     assert result.status == DeliveryStatus.UNAVAILABLE
 
 
-def test_terminal_preview_cannot_publish_stale_idle_after_native_activity_changes(
-    source, monkeypatch
-):
+def test_native_probe_never_reads_bound_terminal(source, monkeypatch):
     from git_harness.harnesses.antigravity import terminal
     from git_harness.harnesses.base import ProbeResult
 
     session = runtime.observe(source.payload).session
     session = replace(session, endpoints={"tmux_pane_id": "%controlled"})
-    states = iter(
-        [ProbeResult(True, Activity.IDLE, "before"), ProbeResult(True, Activity.BUSY, "after")]
-    )
-    monkeypatch.setattr(runtime, "current", lambda *a: next(states))
-    monkeypatch.setattr(terminal, "safe_input", lambda *a: True)
-    result = Adapter().probe(ProbeRequest(session, 1))
-    assert result.available is True and result.status == Activity.BUSY and not result.safe_terminal
+    expected = ProbeResult(True, Activity.IDLE, "native", safe_queue=True)
+    monkeypatch.setattr(runtime, "current", lambda *a: expected)
+    monkeypatch.setattr(terminal, "safe_input", lambda *a: pytest.fail("terminal inspected"))
+    assert Adapter().probe(ProbeRequest(session, 1)) == expected
 
 
 @pytest.mark.parametrize(

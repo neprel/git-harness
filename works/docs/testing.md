@@ -212,7 +212,10 @@ current package and the finite controller/provider in `tests/native/claude/`.
 The existing Claude verification uses a checked Node prerequisite on Linux ARM64 in
 private unmounted Docker, and on disposable hosted macOS ARM64 with its native
 artifact and inherited sandbox. The respective egress/ownership controls apply.
-The case checks exact Unicode/multiline safe tmux submission, unsent/busy refusal,
+The historical ordinary case checked Unicode/multiline tmux submission and unsent/busy refusal.
+That terminal-messaging oracle is superseded by native-only Channels; TASK-100
+must reconcile the existing managed fresh/resume case before release qualification.
+Its remaining lifecycle boundaries include
 history checkpoint, original timer cleanup, cold resume, clear identity refusal
 and normal original-owner finalization. Exactly one user turn plus one title
 auxiliary uses two fixed mock responses. Current finite controller/capsule/runner
@@ -257,7 +260,7 @@ and its negative/slow/stuck controls remain independently unit tested.
 | Claude requirement | Executable checks | Verified boundary |
 | --- | --- | --- |
 | FEATURE-008 lifecycle; FEATURE-003 runtime | `unit/test_claude_supervisor.py`, `unit/test_claude_managed.py`, `native/test_claude.py::test_owned_core_ordinary` | Requested SID, exact process/profile, cold resume/clear refusal, original receipt and normal exit; unpaired callbacks have no cleanup authority |
-| FEATURE-003 R3 delivery | `unit/test_claude_observation.py`, `unit/test_claude_composer.py`, `native/test_claude.py::test_owned_core_ordinary` | Exact idle120x40 input, Unicode/multiline paste plus separate Enter, unsent/busy refusal; no native queue claim |
+| FEATURE-003 R3 delivery | `unit/test_claude_managed.py`, `unit/test_claude_channel.py`, `integration/test_message.py` | Native metadata/Channels readiness; no terminal capture/paste/Enter for built-ins; native refusal cannot enable fallback; future no-SEND guarded paste/separate-Enter only. Changed managed fresh/resume Native qualification remains TASK-100. |
 | FEATURE-008 Channels; FEATURE-003 routing | `unit/test_claude_channel.py`, `unit/test_claude_configuration.py` | Portable MCP framing, parent/scope predicates, Core publication/routing and bounded IO. `native/test_claude.py::test_channels_existing_tui` runs the current package. TASK-027 r7 verifies ordinary exact delivery/UNCERTAIN5/busyDEFERRED3; no admission/queue claim |
 | FEATURE-008 channel transcript; FEATURE-005 prefix safety | `unit/test_claude_channel_history.py`, `unit/test_claude_history.py` | Actual r8 graph fixture retains all22row edges, USER5/attachment6..9/assistant10 and original cursor rules. Known channel USER survives sync; other metadata/branches stay excluded and legacy v2 ordinary no-op/append retains v2; selected channel history conflicts before publication without rewrite |
 | FEATURE-006 direct End; FEATURE-008 original owner | `unit/test_claude_channel_end.py`, `unit/test_claude_supervisor.py` | Fake Native OS boundary with real Core sync/disposable workers, captured environment, failed-sync stop, duplicate/delayed callbacks and same-SID newer owner protection. MCP publication can be gone. r8 verifies real automatic unsynced suffix/cursor and original timer stop after MCPdeath, before manualsync, within3s |

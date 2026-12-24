@@ -27,7 +27,7 @@ from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ProbeRequest
 from git_harness.harnesses.claude.storage import _regular_file, native_home
-from git_harness.history import HistoryStore
+from git_harness.history import EventKind, HistoryStore, MessageContent, Role
 from git_harness.local_state import launch_record
 from git_harness.processes import ProcessIdentity, read_workers
 from git_harness.session import (
@@ -67,6 +67,8 @@ _spec.loader.exec_module(_probe_observer)
 PAYLOAD = "TASK012_CORE_世界\nexact second line"
 UNSENT = "TASK012_UNSENT"
 FIXED = "TASK012_FIXED_REPLY"
+RESUME_PAYLOAD = "TASK100_RESUMED_CHANNEL_世界\nexact resumed line"
+RESUME_FIXED = "TASK100_RESUMED_CHANNEL_REPLY"
 _MANAGED_MCP_OPTIONS = (
     "Use this MCP server",
     "Use this and all future MCP servers in this project",
@@ -257,31 +259,6 @@ def managed_mcp_consent(text, case):
     return decline_managed_mcp(text, case.state, case.keys)
 
 
-def idle_mcp_dialog(text):
-    """Inspect the current native status dialog, never byte-history or a PID."""
-    if not re.search(r"\bMCP servers\b", text, re.IGNORECASE):
-        return False
-    rows = [
-        line for line in text.splitlines() if re.search(r"(?<![\w-])git-harness(?![\w-])", line)
-    ]
-    if len(rows) != 1:
-        return False
-    row = rows[0]
-    if re.search(
-        r"\b(?:failed|error|disconnected)\b|\bnot\s+connected\b|✘\s+git-harness",
-        row,
-        re.IGNORECASE,
-    ):
-        raise RuntimeError("configured idle MCP server is not connected")
-    return bool(
-        (
-            re.search(r"\bconnected\b", row, re.IGNORECASE)
-            or re.fullmatch(r"(?:❯\s+)?✔\s+git-harness", row.strip())
-        )
-        and re.search(r"\bEsc(?:ape)? to (?:close|cancel)\b", text, re.IGNORECASE)
-    )
-
-
 def composer_facts(row):
     """Only geometry and literal structural predicates, never screen text."""
     from git_harness.harnesses.claude.composer import _FOOTERS
@@ -359,6 +336,264 @@ def owned_startup_failed(target, state=None):
                         ] = warning
                 return marker in raw
     return False
+
+
+def require_channel_pair(
+    events, native, payload, reply, *, source, output=None, prefix_matches=True
+):
+    from tests.native.claude.capsule import channel_payload
+
+    expected = tuple(
+        (EventKind.MESSAGE, role, MessageContent(text), "claude", native.session_id)
+        for role, text in ((Role.USER, channel_payload(payload)), (Role.ASSISTANT, reply))
+    )
+    actual = tuple(
+        (
+            event.kind,
+            event.role,
+            event.content,
+            event.provenance.harness,
+            event.provenance.session_id,
+        )
+        for event in events
+    )
+    source_matches = (
+        source is not None and source.harness == "claude" and source.session_id == native.session_id
+    )
+    try:
+        assert (
+            native.harness == "claude"
+            and source_matches
+            and prefix_matches is True
+            and actual == expected
+        )
+    except AssertionError:
+        if output is not None:
+            # Existing failed-case private retention only; never copy event text or IDs.
+            with suppress(Exception):
+                rows = []
+                for observed, wanted in zip(actual, expected, strict=False):
+                    text = observed[2].text if isinstance(observed[2], MessageContent) else None
+                    rows.append(
+                        {
+                            "matches": [
+                                left == right for left, right in zip(observed, wanted, strict=True)
+                            ],
+                            "actual_text_length": len(text) if text is not None else None,
+                            "actual_text_sha256": hashlib.sha256(text.encode()).hexdigest()
+                            if text is not None
+                            else None,
+                            "expected_text_length": len(wanted[2].text),
+                            "expected_text_sha256": hashlib.sha256(
+                                wanted[2].text.encode()
+                            ).hexdigest(),
+                        }
+                    )
+                (output / "canonical-comparison.private.json").write_text(
+                    json.dumps(
+                        {
+                            "expected_count": len(expected),
+                            "actual_count": len(actual),
+                            "source_matches": source_matches,
+                            "prefix_matches": prefix_matches is True,
+                            "rows": rows,
+                        }
+                    )
+                )
+        raise
+
+
+def retain_closed_native_history(native, snapshot, baseline, home, output):
+    """One selected failed source only, before the existing private archive/cleanup."""
+    from dataclasses import asdict
+
+    from git_harness.harnesses.claude import read_context, storage
+    from git_harness.history import SourceIdentity
+
+    source = SourceIdentity(native.harness, native.session_id)
+
+    def basis(value):
+        if value is None:
+            return None
+        record = value.sessions.get(source.key)
+        return {
+            "source": asdict(value.source) if value.source else None,
+            "boundary": asdict(value.boundary),
+            "checkpoint": None
+            if record is None
+            else {
+                "cursor": asdict(record.cursor),
+                "boundary": asdict(record.boundary),
+                "history_context": record.history_context,
+            },
+        }
+
+    details = {
+        "native_source": asdict(source),
+        "launch_directory": str(native.launch_directory),
+        "history_context": native.history_context,
+        "current": basis(snapshot),
+        "baseline": basis(baseline),
+    }
+    raw = None
+    try:
+        assert native.harness == "claude" and native.owner is not None
+        assert process_alive(native.owner.process) is False
+        assert read_context.home(native) == home
+        assert home.stat().st_uid == os.geteuid()
+        relative = storage._relative({}, native.launch_directory, native.session_id)
+        path = storage._locate(native, home, relative)
+        details["selected_native_path"] = str(path)
+        with storage._regular_file(path) as stream:
+            before = os.fstat(stream.fileno())
+            assert before.st_uid == os.geteuid()
+            candidate = stream.read(4 * 1024 * 1024 + 1)
+            after = os.fstat(stream.fileno())
+        if len(candidate) > 4 * 1024 * 1024:
+            raise ValueError("selected native evidence exceeds existing transcript bound")
+        if len(candidate) != before.st_size:
+            raise ValueError("selected native evidence read was incomplete")
+        current = path.stat()
+
+        def identity(info):
+            return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+
+        if identity(before) != identity(after) or identity(after) != identity(current):
+            raise ValueError("selected native evidence changed during read")
+        raw = candidate
+    except Exception as error:
+        details["native_read_error_type"] = type(error).__name__
+    destination = output / "closed-native-history.private"
+    destination.mkdir(mode=0o700)
+
+    def write(name, value):
+        descriptor = os.open(destination / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(value)
+
+    if raw is not None:
+        write("native.jsonl", raw)
+    write("basis.json", json.dumps(details).encode())
+
+
+def native_project_config(home, environment):
+    """Native's documented default/custom decision location, never a write target."""
+    selected = native_home(environment)
+    assert home.is_absolute() and home.resolve() == home and selected == home
+    parent = Path(environment["HOME"])
+    assert parent.is_absolute() and parent.resolve() == parent and parent.is_dir()
+    assert parent.stat().st_uid == os.geteuid() and home.stat().st_uid == os.geteuid()
+    if "CLAUDE_CONFIG_DIR" in environment:
+        explicit = Path(environment["CLAUDE_CONFIG_DIR"])
+        assert explicit == home and explicit.resolve() == explicit
+        return home / ".claude.json"
+    assert home == parent / ".claude"
+    return parent / ".claude.json"
+
+
+def prepare_native_project(target, home, output):
+    """Native owns fresh project trust before product configuration or messages."""
+    from git_harness.harnesses.claude import metadata
+    from tests.native.claude.channel_controller import Scenario as Consent
+    from tests.native.claude.channel_controller import View, process_alive
+
+    cwd = target.launch_directory
+    native_config = native_project_config(home, os.environ)
+    for folder in (cwd, home, Path(os.environ["HOME"])):
+        assert folder.is_dir() and folder.resolve() == folder
+        assert folder.stat().st_uid == os.geteuid()
+    for path in (target.path, cwd / ".mcp.json", cwd / ".claude", native_config):
+        assert not path.exists() and not path.is_symlink()
+    wire = json.loads(Path(__file__).with_name("wire.json").read_text())
+    assert os.environ["ANTHROPIC_MODEL"] == wire["model"]
+    gateway = json.loads((home / "settings.json").read_text())
+    assert gateway["forceLoginMethod"] == "gateway"
+    assert gateway["forceLoginGatewayUrl"] == os.environ["ANTHROPIC_BASE_URL"]
+    output.mkdir(mode=0o700)
+    binary = Path(shutil.which("claude")).resolve()
+    case = Consent(output, str(binary))
+    case.target = target
+
+    class ExistingTrustStop(View):
+        def screen(self):
+            frame = super().screen()
+            selected = output / "screen-select-only-generated-workspace.txt"
+            if (
+                "trust" in getattr(case, "onboard_steps", set())
+                and selected.is_file()
+                and frame
+                and frame == selected.read_text()
+            ):
+                raise RuntimeError("same trust state after one confirmation; STOP")
+            return frame
+
+    deadline = time.monotonic() + DEFAULT_TIMEOUT
+    original_remaining = case.remaining
+
+    def remaining(*args):
+        if time.monotonic() >= deadline:
+            raise TimeoutError("native project preparation deadline expired")
+        return original_remaining(*args)
+
+    case.remaining = remaining
+    failure = None
+    try:
+        case.view = ExistingTrustStop([str(binary)], dict(os.environ), cwd)
+        assert case.onboard(ordinary=True) is True and "trust" in case.onboard_steps
+        process = psutil.Process(case.view.pid)
+        assert process.create_time() == case.view.birth
+        assert Path(process.exe()).resolve() == binary
+        assert process.cwd() == str(cwd) and process.uids().real == os.geteuid()
+        observation = None
+        while observation is None:
+            remaining()
+            case.view.pump()
+            assert case.view.status is None
+            try:
+                home_fd = metadata._directory(home)
+                try:
+                    sessions_fd = metadata._directory("sessions", parent=home_fd)
+                    try:
+                        raw, _ = metadata._read_snapshot(sessions_fd, f"{case.view.pid}.json")
+                    finally:
+                        os.close(sessions_fd)
+                finally:
+                    os.close(home_fd)
+                sid = json.loads(raw)["sessionId"]
+                observation = metadata.observe(home, case.view.pid, sid, cwd)
+            except (OSError, ValueError, KeyError, metadata.MetadataUnknown):
+                continue
+        assert observation.status == "idle"
+        case.action("type-native-exit", b"/exit")
+        case.wait(lambda: "❯/exit" in "".join(case.view.screen().split()))
+        case.action("submit-native-exit", b"\r")
+        while case.view.status is None:
+            remaining()
+            case.view.pump()
+        assert case.view.status == 0 and not process_alive(case.view.pid, case.view.birth)
+        assert not target.path.exists()
+        assert native_config.is_file() and not native_config.is_symlink()
+        decision = native_config.read_bytes()
+        assert json.loads(decision)["projects"][str(cwd)]["hasTrustDialogAccepted"] is True
+        case.report.update(result="passed", native_exit=0, descriptor_absent=True)
+        return sid, decision
+    except BaseException as error:
+        failure = error
+        case.report.update(result="failed", error_type=type(error).__name__)
+        raise
+    finally:
+        try:
+            if case.view is not None:
+                forced = case.view.close()
+                case.report["forced_cleanup"] = forced
+                if failure is None:
+                    assert not forced
+        except Exception as error:
+            if failure is None:
+                raise
+            failure.add_note("Native preparation cleanup also raised " + type(error).__name__)
+        finally:
+            case.save()
 
 
 class Scenario:
@@ -698,7 +933,7 @@ class Scenario:
             "--timeout",
             "5s" if expected is None else str(int(DEFAULT_TIMEOUT)) + "s",
         ]
-        if expected == 0 and args[:1] == ("message",):
+        if args[:1] == ("message",):
             result = _with_pty_pump(
                 getattr(self, "client", None),
                 _message_command,
@@ -964,6 +1199,38 @@ class Scenario:
         observe(self.state, owned_startup_pending=False)
         return False
 
+    def development_consent(self, row):
+        if "WARNING:Loadingdevelopmentchannels" not in "".join(row["text"].split()):
+            return False
+        from tests.native.cycle_controller import claude_consent
+
+        done = {"dev"} if getattr(self, "_development_done", False) else set()
+        action = claude_consent(row["text"], done, self.target.launch_directory)
+        if action is not None:
+            assert action == ("dev", b"1")
+            before = hashlib.sha256(row["text"].encode()).hexdigest()
+            self.keys("normal-local-development-consent-once", "1")
+            self.wait_screen(
+                lambda current: (
+                    hashlib.sha256(current["text"].encode()).hexdigest() != before
+                    and "WARNING:Loadingdevelopmentchannels" not in "".join(current["text"].split())
+                    and any(
+                        marker in "".join(current["text"].split())
+                        for marker in (
+                            "?forshortcuts",
+                            "NewMCPserverfoundinthisproject:",
+                            "Accessingworkspace:",
+                            "Trustthisfolder?",
+                            "Securitynotes:",
+                            "DoyouwanttousethisAPIkey?",
+                        )
+                    )
+                )
+            )
+            self._development_done = True
+            self.state.setdefault("managed_channels_consent", []).append(self.phase)
+        return True
+
     def wait_empty(self, *, startup=False):
         while True:
             self.remaining(1)
@@ -971,6 +1238,8 @@ class Scenario:
             self.state.setdefault("failure_observation", {}).update(composer_facts(row))
             if row["fields"][1] == "1":
                 raise RuntimeError("actual Core/helper exited before verified input")
+            if startup and self.development_consent(row):
+                continue
             if startup and "NewMCPserverfoundinthisproject:" in "".join(row["text"].split()):
                 managed_mcp_consent(row["text"], self)
                 time.sleep(0.15)
@@ -984,7 +1253,7 @@ class Scenario:
                 time.sleep(0.15)
                 continue
             native, state = self.view()
-            if state.available is True and state.safe_terminal:
+            if state.available is True and state.status == "idle" and "url" in native.endpoints:
                 with suppress(Exception):
                     self._failure_native = (
                         self.phase,
@@ -994,7 +1263,7 @@ class Scenario:
                     )
                 return native
             time.sleep(0.15)
-        raise TimeoutError("actual public probe did not confirm exact empty input")
+        raise TimeoutError("actual current Channels did not confirm native idle")
 
     def onboard(self):
         done = set()
@@ -1047,6 +1316,8 @@ class Scenario:
                 done.add("trust")
             elif "NewMCPserverfoundinthisproject:" in compact:
                 managed_mcp_consent(row["text"], self)
+            elif self.development_consent(row):
+                pass
             elif "?forshortcuts" in compact or "trust" in done:
                 # After normal generated-workspace consent, readiness is the
                 # existing exact-owner/actual-empty-input probe, not footer text.
@@ -1060,6 +1331,7 @@ class Scenario:
         self._failure_native = None
         self._failure_frame = None
         self.phase = phase
+        self._development_done = False
         self.launch_started = time.monotonic()
         try:
             self.previous = read_registration(self.target)
@@ -1120,54 +1392,28 @@ class Scenario:
     def message_when_ready(self, native, text):
         descriptor = read_registration(self.target)
         assert native.owner is not None and descriptor["agent_id"] == native.owner.agent_id
-        accepted = None
 
         def same_runtime():
             current = read_registration(self.target)
             owner, alive = registered_owner(self.target, current)
             assert current == descriptor and owner == native.owner and alive is True
+            assert owner.runtime_id == native.owner.runtime_id
             assert native_session(self.target, current, owner) == native
 
-        def attempt(_row):
-            nonlocal accepted
-            self.remaining(1)
+        def ready(_row):
             same_runtime()
             current, state = self.view()
             assert current == native
             same_runtime()
-            if not (state.available is True and state.status == "idle" and state.safe_terminal):
-                return False
-            count = len(self.state["cli"])
-            try:
-                result = self.cli("message", text)
-            except RuntimeError:
-                same_runtime()
-                if len(self.state["cli"]) == count + 1:
-                    event = self.state["cli"][-1]
-                    if (
-                        type(event) is dict
-                        and set(event) == {"argv", "exit", "stdout", "stderr"}
-                        and event["argv"] == ("message", text)
-                        and event["exit"] == 3
-                        and event["stdout"] == ""
-                        and event["stderr"]
-                        in (
-                            f"deferred: {self.target.path} via tmux: pane or input state changed\n",
-                            (
-                                f"deferred: {self.target.path} via tmux: "
-                                "safe foreground pane is unverified\n"
-                            ),
-                        )
-                    ):
-                        return False
-                raise
-            assert result.returncode == 0
-            same_runtime()
-            accepted = result
-            return True
+            return state.available is True and state.status == "idle" and "url" in current.endpoints
 
-        self.wait_screen(attempt)
-        return accepted
+        self.wait_screen(ready)
+        # One actual native notification; no retry on a possible write or a refused race.
+        result = self.cli("message", text, expected=5)
+        same_runtime()
+        assert result.stdout == ""
+        assert result.stderr == "Delivery not confirmed. Check the conversation before retrying.\n"
+        return result
 
     def native_command(self, text):
         self.wait_empty()
@@ -1175,7 +1421,7 @@ class Scenario:
         self.wait_screen(lambda row: ("❯\u00a0" + text) in row["text"])
         self.keys("submit-native-command", "Enter")
 
-    def verify_idle_mcp(self, native):
+    def verify_managed_channel(self, native):
         settings = json.loads((self.target.launch_directory / ".claude/settings.json").read_text())
         disabled = settings.get("disabledMcpjsonServers", [])
         assert isinstance(disabled, list) and "git-harness" not in disabled
@@ -1187,28 +1433,29 @@ class Scenario:
         assert Path(entry["command"]).resolve() == Path(sys.executable).resolve()
         assert entry["args"] == ["-I", "-B", "-m", "git_harness.harnesses.claude.channel_server"]
         assert native.owner.runtime_id.startswith("claude-owned-v1:")
+        from git_harness.harnesses.claude.channel_binding import opted_in
+
+        assert opted_in(psutil.Process(native.owner.process.pid).cmdline())
+        assert "url" in native.endpoints
         original = read_registration(self.target)
         owner, alive = registered_owner(self.target, original)
         assert owner == native.owner and alive is True
-        self.native_command("/mcp")
-        row = self.wait_screen(lambda row: idle_mcp_dialog(row["text"]))
-        self.state["ordinary_idle_mcp"] = {
+        assert owner.runtime_id == native.owner.runtime_id
+        current, state = self.view()
+        assert current == native and "url" in current.endpoints
+        assert state.available is True and state.status == "idle" and not state.safe_terminal
+        assert read_registration(self.target) == original
+        after_owner, alive = registered_owner(self.target, original)
+        assert after_owner == owner and alive is True
+        assert after_owner.runtime_id == owner.runtime_id
+        self.state.setdefault("managed_channels_selected", []).append(self.phase)
+        self.state.setdefault("managed_channel", {})[self.phase] = {
             "installed_declaration": True,
-            "connected": True,
-            "status_frame_sha256": hashlib.sha256(row["text"].encode()).hexdigest(),
-            "channels_opt_in": False,
+            "native_probe_idle": True,
+            "channels_opt_in": True,
             "approval_scope": "generated_project_settings_owned_server_only",
             "consent_menu_coverage": False,
-            "native_status_row": next(
-                line.strip()
-                for line in row["text"].splitlines()
-                if re.search(r"(?<![\w-])git-harness(?![\w-])", line)
-            ),
         }
-        self.keys("close-observed-idle-mcp-status", "Escape")
-        current = self.wait_empty()
-        assert read_registration(self.target) == original
-        assert current.owner == native.owner and current.session_id == native.session_id
 
     def exit(self):
         self.native_command("/exit")
@@ -1248,22 +1495,119 @@ class Scenario:
         assert read_workers(self.target, "timers") == []
         self.state["fresh_timer_stopped_by_normal_finalizer"] = True
 
+    def cleared_native_idle(self, original, changed_sid, *, timeout=DEFAULT_TIMEOUT):
+        """Fixture lifecycle proof only; never turn the old product scope positive."""
+        from git_harness.harnesses.claude import managed, metadata
+        from git_harness.runtime import Budget
+        from git_harness.tmux import TmuxTransport
+
+        budget = Budget(timeout)
+        assert isinstance(changed_sid, str) and changed_sid != original.session_id
+        value = managed.scope(original)
+        assert value["home"] == self.home
+        binary = Path(shutil.which("claude")).resolve()
+        transport = TmuxTransport()
+
+        def association():
+            managed._owned(original, value)
+            assert Path(psutil.Process(value["child"].pid).exe()).resolve() == binary
+            assert transport._pane(original, budget.remaining()) == ("%0", self.socket)
+
+        association()
+        observed = metadata.observe(
+            self.home,
+            value["child"].pid,
+            changed_sid,
+            original.launch_directory,
+            budget.remaining(),
+        )
+        assert observed.created_at == value["child"].created_at and observed.status == "idle"
+        association()
+        return True
+
+    def exit_cleared_native(self, original, changed_sid):
+        from git_harness.runtime import Budget
+        from tests.native.claude.channel_controller import onboarding_observation
+
+        budget = Budget(DEFAULT_TIMEOUT)
+
+        def ready(row, *, entered):
+            self.cleared_native_idle(original, changed_sid, timeout=budget.remaining())
+            facts = onboarding_observation(row["text"], set())
+            if any(
+                facts["onboard_" + name + "_visible"]
+                for name in ("theme", "key", "security", "trust", "mcp", "dev_warning")
+            ):
+                raise RuntimeError("consent/modal state cannot authorize fixture quit")
+            # Only this fixed lifecycle command/prompt, not arbitrary input,
+            # geometry, footer recognition or product message authority.
+            expected = "❯\u00a0/exit" if entered else "❯\u00a0"
+            prompts = [line for line in row["text"].splitlines() if line.startswith("❯")]
+            return (
+                row["fields"][1] == "0"
+                and (entered or "?forshortcuts" in "".join(row["text"].split()))
+                and prompts == [expected]
+            )
+
+        self.wait_screen(lambda row: ready(row, entered=False))
+        self.keys("type-native-exit-after-clear", "-l", "/exit")
+        self.wait_screen(lambda row: ready(row, entered=True))
+        self.cleared_native_idle(original, changed_sid, timeout=budget.remaining())
+        self.keys("submit-native-exit-after-clear", "Enter")
+        while True:
+            self.remaining(1)
+            row = self.screen(after_exit=True)
+            if normal_exit_ready(row["fields"]):
+                self.state.setdefault("normal_core_exit", {})[self.phase] = 0
+                break
+            time.sleep(0.15)
+        self.close_attached_client()
+
+    def closed_channel_history(self, native, payload, reply, *, baseline=None):
+        code = self.state.get("normal_core_exit", {}).get(self.phase)
+        assert type(code) is int and code == 0, "durable check requires actual normal Core exit"
+        prefix = baseline.events if baseline else ()
+        snapshot = HistoryStore(self.target).snapshot()
+        try:
+            require_channel_pair(
+                snapshot.events[len(prefix) :] if snapshot else (),
+                native,
+                payload,
+                reply,
+                source=snapshot.source if snapshot else None,
+                output=self.output,
+                prefix_matches=bool(snapshot and snapshot.events[: len(prefix)] == prefix),
+            )
+        except AssertionError:
+            with suppress(Exception):
+                retain_closed_native_history(native, snapshot, baseline, self.home, self.output)
+            raise
+        return snapshot
+
     def run(self):
+        from tests.native.claude.capsule import configure_managed_project
+
+        preparation_sid, native_decision = prepare_native_project(
+            self.target, self.home, self.output / "native-preparation"
+        )
+        self.state["native_preparation"] = {
+            "normal_exit": 0,
+            "forced_cleanup": False,
+            "descriptor_absent": True,
+        }
+        configure_managed_project(self.target.launch_directory, dict(os.environ))
+        assert native_project_config(self.home, os.environ).read_bytes() == native_decision
         first = self.launch("fresh")
+        assert first.session_id != preparation_sid
+        self.state["native_preparation"]["managed_sid_distinct"] = True
+        (self.output / "owned-controller.json").write_text(json.dumps(self.state))
         self.state["first_sid"] = first.session_id
         self.state["first_label"] = first.owner.agent_id
-        self.verify_idle_mcp(first)
+        self.verify_managed_channel(first)
         self.cli("check", "--json")
         timer = self.start_timer(first)
-        self.keys("type-unsent-marker", "-l", UNSENT)
-        self.wait_screen(lambda row: ("❯\u00a0" + UNSENT) in row["text"])
-        result = self.cli("message", "MUST_NOT_SUBMIT", expected=None)
-        assert result.returncode != 0 and not (self.output / "main-seen").exists()
-        assert UNSENT in self.screen()["text"]
-        self.keys("clear-observed-unsent-marker", "C-c")
-        self.wait_empty()
         result = self.message_when_ready(first, PAYLOAD)
-        assert "tmux" in result.stdout
+        assert result.returncode == 5
         while not (self.output / "main-seen").exists():
             self.remaining(1)
             time.sleep(0.05)
@@ -1277,16 +1621,10 @@ class Scenario:
         assert FIXED in self.screen()["text"]
         self.wait_empty()
         self.cli("sync", "--json")
-        prefix = HistoryStore(self.target).snapshot()
-        assert prefix and any(
-            e.content.text == PAYLOAD for e in prefix.events if hasattr(e.content, "text")
-        )
-        self.state["canonical_event_count"] = len(prefix.events)
         self.exit()
         self.verify_timer_stopped(timer)
-        after = HistoryStore(self.target).snapshot()
-        assert after.events[: len(prefix.events)] == prefix.events
-        prefix = after
+        prefix = self.closed_channel_history(first, PAYLOAD, FIXED)
+        self.state["canonical_event_count"] = len(prefix.events)
         assert launch_record(self.target) is None
         # Resume must use captured native home, not this deliberately wrong ambient home.
         os.environ["CLAUDE_CONFIG_DIR"] = str(self.output / "unused-resume-home")
@@ -1302,8 +1640,21 @@ class Scenario:
         resume_screen = self.screen()
         with suppress(Exception):
             self.state["resume_history"] = resume_history_facts(resume_screen["text"])
-        assert resumed_content_visible(resume_screen["text"])
+        # Legacy USER-row projection is diagnostic only. Actual resumed provider
+        # context below must contain the exact prior Channel pair and new payload.
         assert HistoryStore(self.target).snapshot().events == prefix.events
+        self.verify_managed_channel(resumed)
+        self.message_when_ready(resumed, RESUME_PAYLOAD)
+        while not (self.output / "resume-main-seen").exists():
+            self.remaining(1)
+            time.sleep(0.05)
+        self.wait_busy(resumed)
+        (self.output / "allow-resume-response").touch()
+        self.wait_screen(lambda row: RESUME_FIXED in row["text"])
+        self.wait_empty()
+        self.cli("sync", "--json")
+        partial = HistoryStore(self.target).snapshot()
+        assert partial and partial.events[: len(prefix.events)] == prefix.events
         self.native_command("/clear")
         changed = None
         while True:
@@ -1320,26 +1671,10 @@ class Scenario:
         assert self.cli("message", "DIFFERENT_SID_MUST_NOT_SUBMIT", expected=None).returncode != 0
         assert read_registration(self.target)["agent_id"] == resumed.owner.agent_id
         self.state["clear_sid"] = changed
-        # The original SID probe correctly refuses after clear. Exit uses the actual
-        # empty native composer captured here, not a forged positive product probe.
-        row = self.screen()
-        from git_harness.harnesses.claude.composer import match_visible
-
-        f = row["fields"]
-        assert match_visible(row["text"], int(f[5]), int(f[6]), int(f[3]), int(f[4])) is not None
-        self.keys("type-native-exit-after-clear", "-l", "/exit")
-        self.wait_screen(lambda row: "❯\u00a0/exit" in row["text"])
-        self.keys("submit-native-exit-after-clear", "Enter")
-        while True:
-            self.remaining(1)
-            row = self.screen(after_exit=True)
-            if normal_exit_ready(row["fields"]):
-                self.state.setdefault("normal_core_exit", {})["resume"] = 0
-                break
-            time.sleep(0.15)
-        self.close_attached_client()
-        final = HistoryStore(self.target).snapshot()
-        assert final.events[: len(prefix.events)] == prefix.events
+        # Fixture-owned lifecycle only: the product's original scope stays UNKNOWN.
+        self.exit_cleared_native(resumed, changed)
+        final = self.closed_channel_history(resumed, RESUME_PAYLOAD, RESUME_FIXED, baseline=prefix)
+        self.state["managed_resume_channel_turn"] = True
         assert final.source.session_id == first.session_id
         assert read_registration(self.target)["agent_id"] == resumed.owner.agent_id
         self.state["result"] = "passed"

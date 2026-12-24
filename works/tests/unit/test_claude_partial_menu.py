@@ -28,6 +28,7 @@ def test_imported_startup_waits_for_complete_decline_frame_without_premature_inp
         owner=SimpleNamespace(process=SimpleNamespace(pid=1)),
         session_id="fixture",
         launch_directory=None,
+        endpoints={"url": "http://127.0.0.1/owned"},
     )
 
     def keys(*args):
@@ -37,7 +38,9 @@ def test_imported_startup_waits_for_complete_decline_frame_without_premature_inp
 
     case.keys = keys
     case.startup_pending = lambda: False
-    case.view = Mock(return_value=(native, SimpleNamespace(available=True, safe_terminal=True)))
+    case.view = Mock(
+        return_value=(native, SimpleNamespace(available=True, status="idle", safe_terminal=False))
+    )
 
     def screen():
         if not completes and len(frames) == 3:

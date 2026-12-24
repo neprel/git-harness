@@ -72,14 +72,7 @@ class Adapter:
                 and str(request.registration_path) != value["target"]
             ):
                 raise ValueError
-            state = runtime.current(request.session, budget.remaining())
-            if state.status == Activity.IDLE and request.session.endpoints.get("tmux_pane_id"):
-                from .terminal import safe_input
-
-                safe = safe_input(replace(request, timeout=budget.remaining()), state)
-                after = runtime.current(request.session, budget.remaining())
-                state = replace(after, safe_terminal=safe and after == state)
-            return state
+            return runtime.current(request.session, budget.remaining())
         except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
             return ProbeResult(
                 None, Activity.UNKNOWN, "Antigravity current-ID/original origin is unverified"

@@ -297,7 +297,7 @@ def test_directory_removed_during_native_start_retries_with_existing_ancestor(ru
     assert runtime.pending.take(10).rescan
 
 
-def test_verbose_warns_before_payload_and_default_output_omits_message(runtime, fake_clock, capsys):
+def test_verbose_and_default_output_omit_payload(runtime, fake_clock, capsys):
     from dataclasses import replace
 
     runtime.settings = replace(runtime.settings, message="private marker")
@@ -314,7 +314,8 @@ def test_verbose_warns_before_payload_and_default_output_omits_message(runtime, 
     fake_clock.advance(10)
     runtime.tick()
     output = capsys.readouterr().out
-    assert output.index("sensitive") < output.index("private marker")
+    assert "private marker" not in output and "Message sent." in output
+    assert "send: accepted" in output
 
 
 def test_observer_stop_failure_is_content_free_uncertainty():

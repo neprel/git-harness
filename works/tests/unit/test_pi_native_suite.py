@@ -1183,7 +1183,10 @@ def test_busy_cli_uses_same_default_grace_literal_stdin_and_uncertainty_oracle(e
 
     def run(argv, **options):
         calls.append((argv, options))
-        return SimpleNamespace(returncode=exit_code, stderr="uncertain")
+        return SimpleNamespace(
+            returncode=exit_code,
+            stderr="Delivery not confirmed. Check the conversation before retrying.\n",
+        )
 
     namespace = {
         "sys": SimpleNamespace(executable="/synthetic/python"),
