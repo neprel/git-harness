@@ -146,7 +146,7 @@ Reject empty or invalid values. Explicit file targets bypass the directory and f
 | History retention | Unlimited; no automatic deletion |
 | History compression | None |
 | History synchronization | Enabled automatically by normal managed run; explicit sync also enables it |
-| Transport priority | Native, then verified safe tmux fallback |
+| Transport priority | Native only for all built-ins; shared safe tmux fallback only for future no-native-SEND adapters |
 | Agent identifier | unique-namer animal category, four alphanumeric suffix characters |
 
 Define shared defaults once in code. Test actual behavior with omitted arguments, explicit overrides and invalid values. Test help output against the same defaults. Do not require the user to set an environment variable or pass an optional parameter to obtain the documented default behavior.

@@ -52,14 +52,17 @@ Add a fake harness in tests. Prove that a new harness needs only its implementat
 ## R2 - Message
 
 Address the actual registered existing native TUI, not a replacement ACP or
-headless conversation. Prefer its verified native delivery path; tmux is always
-fallback after definite non-delivery and only when the safe submission contract
-holds. Possible native admission followed by uncertainty forbids fallback/retry.
+headless conversation. All five built-in integrations MUST use native messaging;
+Claude MUST use its Channels integration. Missing, disabled, unsupported or failed
+built-in native delivery never permits screen-based input injection or tmux fallback.
+Shared tmux is reserved for future adapters declaring no native SEND capability,
+after definite non-delivery and only under the existing safe submission contract.
+Possible native admission followed by uncertainty forbids fallback/retry.
 These rules apply to every harness and to user-launched configured TUIs as well
 as optional Git Harness run workflows. Record unsupported attachment modes
 explicitly; do not present a new agent as a successful existing-session attach.
 
-Read one positional text argument or all stdin; reject empty input or ambiguous inputs. Preserve multiline text and Unicode. Resolve current harness only. Check ownership and liveness. Prefer native transport. Use tmux only after definite non-delivery and verified safe fallback. Do not fall back after uncertain acceptance. Return accepted, unavailable, unsupported, deferred or uncertain internally, and map to common exit codes (deferred: 3 with reason). No infinite retries or automatic resume. Do not interpret text as shell commands. For background triggers use the shared delivery function, not a new CLI process. Serialize deliveries to the same runtime as needed. Do not bypass permission prompts. If a transport cannot prove safe queuing or safe idle state, defer or fail rather than inject terminal input.
+Read one positional text argument or all stdin; reject empty input or ambiguous inputs. Preserve multiline text and Unicode. Resolve current harness only. Check ownership and liveness. Use the native transport for built-in integrations. Only a future adapter without declared native SEND capability may use verified shared tmux fallback after definite non-delivery; an unavailable/unsupported result from a native-capable adapter does not change that declaration. Do not fall back after uncertain acceptance. Return accepted, unavailable, unsupported, deferred or uncertain internally, and map to common exit codes (deferred: 3 with reason). No infinite retries or automatic resume. Do not interpret text as shell commands. For background triggers use the shared delivery function, not a new CLI process. Serialize deliveries to the same runtime as needed. Do not bypass permission prompts. If a transport cannot prove safe queuing or safe idle state, defer or fail rather than inject terminal input.
 
 ### Sender and reply routing
 
@@ -75,6 +78,8 @@ Accept optional `--from PATH` on the message command only. Resolve PATH with the
 If `--from` is absent, send the original text without an envelope. The recipient can use the `from` value as `--target` to reply. Treat `from` as routing information, not authenticated identity. Do not send an automatic reply. Use the same envelope for all transports. Do not change watcher or timer event formats.
 
 ## R3 - tmux
+
+Retain this shared transport for future adapters without native SEND capability; do not implement a new future adapter or a fallback-policy registry now. Built-in check/message/delivery readiness must not call Claude composer/screen/geometry parsing or terminal paste/Enter. Native session/process activity and current Channels connection supply the owning adapter observations; absent/denied/not-initialized Channels gives a meaningful unavailable/not-enabled result without a terminal attempt. This policy does not remove native process/TTY ownership proof, interactive run PTYs, registration metadata, existing MCP run tmux windows or native UI testing; none of those is a message fallback.
 
 Discover pane ID from TMUX_PANE and socket from the actual tmux server. Verify live session association using more than pane existence (process identity and trusted registration evidence). Verify again before delivery. Use literal text and safe submission; never send Enter to an approval prompt or arbitrary shell. A successful tmux paste MUST be followed by a separate Enter key sent to the same verified pane to submit the message. Pasting alone is not completed delivery. Before sending Enter, verify that the paste has completed, runtime ownership is unchanged, the prompt contains exactly the expected pasted text, and the harness is ready for safe submission. Do not send Enter immediately without this verification. If the post-paste state or Enter result is uncertain, return uncertain delivery (exit 5); do not report acceptance or automatically retry. Report terminal submission accepted only after the Enter operation succeeds; this does not prove inference or task completion. Do not claim busy or idle from pane existence. No tmux dependency if native delivery works. No implicit fallback to another harness. Test custom sockets, pane reuse, stale descriptors, multiline payloads and approval state.
 

@@ -1,45 +1,55 @@
 ---
 id: CHANGE-022
-title: Native messaging, clear common CLI results and informative feature diagrams
+title: Native-only built-in messaging, clear common CLI results and feature diagrams
 status: draft
 base_revision: 66d3af16e5e6959b1b328b6d3f986df845703ac2
 ---
-# Confirmed goal and scope
-OWNER CORRECTION2026-12-24: geometry-aware Claude terminal matching is REJECTED/DISCARDED as overengineering and not requested. Claude messaging MUST use native Channels, not terminal emulation/screen or geometry matching. Shared tmux paste/literal send plus separate Enter is retained only as fallback for future unsupported harnesses, not the existing Claude path. Preserve normal native channel trust/consent and no retry/fallback after uncertain submission. Current historical contracts permitting Claude safe-tmux fallback must be reconciled; released1.0.8 remains unchanged. Prior static PASS applies only to the superseded packet and is NOT approval of this revision. Read-only feasibility of existing Channels launch/setup and affected contracts is next; no implementation authorized.
+# Confirmed owner intent
+Owner requests meaningful common short success/error output without routine backend/path/transport jargon, and a more informative root README overview plus individual messaging/watcher/timer/history diagrams. On2026-12-24 owner explicitly rejected geometry work: Claude MUST use native Channels; do not emulate terminals or parse geometry for message delivery. Retain shared tmux literal paste/send followed by a separate Enter only for future unsupported harnesses. All five current integrations have declared native SEND; disabled/missing native setup is not future fallback eligibility.
 
-Owner on2026-12-24 requests investigation of preserved assistant/1 AG refusal, Claude deferred delivery and Pi visible receipt with confusing uncertainty; propose/implement meaningful short common CLI success/error text without routine adapter/internal disclosure, and a more informative root README overview plus EACH messaging/watcher/timer/history diagram. Goal: understand outcomes at first glance while preserving actual safety and truth. This packet changes presentation policy and a bounded already-supported input-layout capability, not native trust or receipt guarantees.
+Geometry implementation is DISCARDED, not deferred/backlog. Earlier staticPASSd4a09ad2 onaaa6f131 is superseded by this owner correction; it approves none of the current routing changes. No geometry or other product changes were implemented. Human-output/README intents remain.
 
-# Sources and findings
-[TASK-096 aggregate](../../../probes/TASK-096-manual-delivery-and-cli-clarity/FINDINGS.md), [AG/Pi](../../../probes/TASK-096-manual-delivery-and-cli-clarity/ag-pi.md), [Claude/output](../../../probes/TASK-096-manual-delivery-and-cli-clarity/claude-output.md). Released source0b22/installed1.0.8 verified; owner state read only in memory/structural facts, no Native/message/API mutation or transcripts/screens/profile copies.
-- AG: current same-profile native process makes protective import refusal valid. Original failed active/unknown subpredicate remains UNKNOWN. Improve meaningful active/unverified diagnosis; never import into an active profile or stop unrelated sessions.
-- Pi: send invokes once then returns uncertainty because native public API supplies no correlated admission. Visible receipt is compatible. Wording changes, not invented success/new receipt implementation.
-- Claude: exact reported reason occurs before send when safe visible input observation fails. Historical subpredicate remains UNKNOWN. Concrete synthetic same-known-layout120x40 passes/110x66 fails supports a geometry-aware improvement; retained processes ended, today's geometry is not a historical screen. Preserve all input/owner/mode/stability checks.
-- Presentation: current003R4 explicitly mandates target/transport output;001 error/init and002check need coordinated replacement. Existing code is not violating its old formatting contract.
+# Discovery and causal bounds
+See [aggregate](../../../probes/TASK-096-manual-delivery-and-cli-clarity/FINDINGS.md), [AG/Pi](../../../probes/TASK-096-manual-delivery-and-cli-clarity/ag-pi.md), [Claude historical/output](../../../probes/TASK-096-manual-delivery-and-cli-clarity/claude-output.md), [Channels feasibility](../../../probes/TASK-096-manual-delivery-and-cli-clarity/claude-channels.md). All research was read-only; no Native/client launch, message/API mutation, profile/state change or owner transcript/screen copy.
+- AG currently has a same-user exact-executable live session in the selected destination HOME, so safe history-import refusal is valid. Original active/unknown subpredicate remains UNKNOWN. Improve diagnosis; do not import into an active profile, auto-close other sessions or add concurrent import.
+- Pi sends once then cannot prove native admission. Visible receipt is compatible with uncertainty; integration challenge is not a native receipt. Keep uncertain exit5/no fallback/retry, improve wording only.
+- Claude managed supervisor argv never selects development Channels on either fresh or resume startup. Configuration alone leaves the server inert. Correct this startup omission using the existing selection and native consent/policy. Historical exact visible-input refusal remains UNKNOWN; its synthetic geometry finding is factual but NOT selected implementation work.
+- Existing001/002/003/007/008/011/012/SPEC explicitly permit built-in fallback or mandate human internals, so coordinate full replacements rather than layering contradictory rules.
 
-# Now / excluded / decisions
-Superseded scope below is retained for Git-review context only; the owner correction above controls. Now under revision: native Claude Channels setup/delivery instead of a geometry matcher, common human operational results and clear diagnosis, accurate guide limits, visual README. Existing --verbose details and existing JSON/check/sync/hook/MCP structured fields/exit codes stay; native TUI output, explicit plans/dry-runs and needed trust instructions are not filtered. No new flags, error catalog framework, logging service, native session/approval bypass, Pi receipt invention, profile auto-close, concurrent-profile import mechanism, ordinary-terminal injection, redraw optimization, new job/matrix or real owner-profile test. Exclusions are not future commitments.
+# Scope / exclusions
+Select existing Claude development Channels in managed fresh/resume argv; preserve native development warning, consent/project trust/account/org eligibility and direct-native explicit opt-in/inert behavior. Register actual native lifecycle even if messaging is unavailable; no endpoint wait blocks ordinary input. Probe/send use native metadata/current channel association only; no screen/composer/geometry path. Missing/busy/denied/notcurrent/postwriteunknown states remain truthful and cannot invoke terminal fallback.
+
+Use existing adapter SEND capability in common routing: native-capable built-ins never fall back merely because native send returns unavailable/unsupported. Retain shared tmux transport/tests for a future no-SEND adapter; no new registry, adapter-name branch/policy flag framework or real future adapter. Keep existing kernel/pane/owner guards and literal completed paste followed by separate Enter. Interactive PTYs/tmux-hosted TUIs/MCP-created windows are not terminal message emulation and remain untouched except necessary routing tests.
+
+Human default text common/short, safe details under existing verbose, machine JSON/hook/MCP fields and exit/status semantics stable. Explicit previews/dry-runs and essential setup/trust actions remain useful; native UI is not filtered. No new flag/messageJSON/logger/error catalog, native approval bypass, acknowledgement/reply tool, fallback after uncertain submission, owner-profile test, geometry/redraw/parser enhancement or new CI matrix. Exclusions are not future promises.
 
 # Full proposed artifacts
 | Artifact | Operation |
 |---|---|
+| specs/current/git-harness/SPEC.md | modify |
 | specs/current/git-harness/FEATURE-001.md | modify |
 | specs/current/git-harness/FEATURE-002.md | modify |
 | specs/current/git-harness/FEATURE-003.md | modify |
+| specs/current/git-harness/FEATURE-007.md | modify |
+| specs/current/git-harness/FEATURE-008.md | modify |
+| specs/current/git-harness/FEATURE-011.md | modify |
+| specs/current/git-harness/FEATURE-012.md | modify |
 | specs/current/git-harness/scenarios/FEATURE-001-clear-human-results.feature | add |
 
-All full files under git-harness/; preserve IDs/unaffected clauses. Current artifacts still equal recorded base; new scenario absent. Independent static review and owner exact-packet approval precede implementation, then one required scoped estimate batch. No product files changed by this draft.
+Full files are under git-harness/, preserve IDs/unaffected clauses; current files match recorded base, scenario absent. Updated exact static review/owner packet approval then one scoped task-estimate batch precede implementation. Old release1.0.8 immutable.
 
-# Concrete default examples
-| Situation | Proposed default |
+# Human examples
+| Result | Default text |
 |---|---|
-| Message accepted | Message sent. |
-| Idle input not verified before send | Message not sent: input readiness could not be verified. |
-| Offline | Message not sent: the agent is offline. |
-| Pi/no confirmed admission | Delivery not confirmed. Check the conversation before retrying. |
-| Known profile in use | Cannot switch: another session is using this profile. Close it and try again. |
+| Verified accepted outcome | Message sent. |
+| Messaging not selected/initialized | Message not sent: messaging is not enabled. Restart the agent to finish setup. |
+| Native busy refusal | Message not sent: the agent is busy. |
+| Connection not verified before send | Message not sent: the agent connection is unavailable. |
+| Possible native write/no admission receipt | Delivery not confirmed. Check the conversation before retrying. |
+| Known destination profile active | Cannot switch: another session is using this profile. Close it and try again. |
 | Profile observation unknown | Cannot switch: profile availability could not be verified. Use --verbose for details. |
 
-Keep a safe useful action where known; do not replace all failures with generic text, regex-strip arbitrary adapter reasons or lose OpenCode manual recovery. Human check summarizes agent state/triggers/history, not selected backend identity; JSON retains it for consumers. Useful names/counts/event paths remain. Required setup can name the requested client when essential; this is not arbitrary backend disclosure.
+Wording must reflect actual supported state, not infer disabledpolicy/missingconfig from a missing URL. Retain safe specific setup/recovery actions where known. Claude Channels currently lacks native admission acknowledgement, so possible notifications may still return uncertain; never promise accepted just because startup/config/socket worked. Native organization policy may deny Channels while MCP tools connect. Do not auto-retry or add model reply correlation to make output green. Official [Channels reference](https://code.claude.com/docs/en/channels-reference) and [controls](https://code.claude.com/docs/en/channels#enterprise-controls) apply.
 
 # README visual design
 One informative overview: caller or agent→CLI/MCP→directory-selected running conversation; file/schedule inputs feed messaging, normal exit/history checkpoint feeds next client. Five client names appear once as supported choices, not repeated backend implementation boxes.
@@ -81,34 +91,20 @@ flowchart LR
 
 These are user flows, not promised unconditional outcomes: messaging admission≠completion; watcher quiet reminder fires once/rearms on activity; busy timers coalesce; saved definitions restore once, no offline backfill; history has losses/explicit Git inclusion and source must exit. Keep quickstart near top, short bullets, current PyPI reference and detailed guide links. Render Mermaid with existing tooling/browser, check links/examples, no new dependency. Reuse accurate existing text, do not reintroduce stale version/platform/runtime-label claims from older README.
 
-# Proposed tasks and verification (not active)
+
+# Proposed tasks and proportional verification (not active)
 | Reserved task | Outcome | Initial points | Dependency |
 |---|---|---:|---|
-| TASK-097 | UNDER REVISION: Claude native Channels configuration/startup/delivery and clear unavailable path; no terminal matcher | provisional5 | approved revised022 |
-| TASK-098 | Common human CLI results and precise protected-profile/uncertainty diagnostics; verbose/JSON/exit/quiet compatibility | 5 | approved022 |
-| TASK-099 | Root README informative overview + four feature diagrams/commands/results/render/link checks | 3 | approved022 |
-| TASK-100 | Integrate accepted work/docs, fresh next available patch/packages/privacy, existing exact-source release readiness | 5 | TASK097–099 |
+| TASK-097 | Claude managed Channels startup/native-only probe-send and capability-based built-in fallback exclusion; owning/Native tests and docs | 5 | approved revised022 |
+| TASK-098 | Common short human CLI results and safe active/unknown/uncertain diagnosis; verbose/JSON/exit/quiet compatibility | 5 | approved revised022 |
+| TASK-099 | Root README informative overview +four feature diagrams/commands/results/render/link checks | 3 | approved revised022 |
+| TASK-100 | Accepted-work integration, next available patch/fresh artifacts/privacy and existing exact-source release readiness | 5 | TASK097–099 |
 
-Initial proposal18points, research0965 separate. Developer/reviewer single estimate batch may revise with comparables before code. Manager owns task/DAG/normal CI/publication; no new matrix/branch/PR. Geometry controls cover original and resized known frame plus wrong input/cursor/footer/menu/geometry/owner negatives. Actual changed Claude mode qualifies using existing isolated latest-client/mock cases on Linux/macOS, not owner sessions or new all-pairs. Output contract tests cover typed outcomes/status/streams/quiet/verbose/JSON and actionable guard errors without new Native replay solely for wording. README uses actual rendering/link/CLI examples.
+Initial18points are unagreed proposals;096research5 separate. Developer/reviewer required single estimate batch may revise on actual scope/comparables before code.097 tests fresh/resume exactargv/unchangedSID-env, no approval edits, Channels binding/generation/native notification/uncertainty; a recording terminal must see ZEROcapture/paste/Enter for every built-in missing/disabled/failed/uncertain native-send outcome. Generic future-noSEND transport keeps existing guarded literal-paste/separateEnter tests without a real future client or parser expansion.
 
-Integration preserves seven jobs/four portable cells/both native suites; final docs-inclusive patch needs three complete same-final-main greens, fresh build-only offline29/source/resources/licenses/SDK/artifact privacy and independent final readiness. Current1.0.8 immutable; next patch availability checked at preparation/publication. After accepted readiness closure manager applies/archives exact approved022 then performs authorized tag/Trusted Publishing, actual PyPI bytes/provenance verification and safe cleanup. No future actions marked complete early; no additional approval or repeated diagnostic gate for routine authorized work.
+Use existing isolated latest-client/mock Claude Channels cases onLinux/macOS for actual managed default startup/current publication/receiving turn and truthfulbusy/uncertain states; no ownerNative or newmatrix/allpairs. Keep registration/history/zero-turn/direct-inert/nativeconsent/policy negatives; source/config alone is not proof of native receipt. Commonoutput tests cover results/errors/streams/quiet/verbose/stableJSON and useractions without extraNative just forwording. README checks existingMermaid render/link/actualCLI examples, shortroot notguidewall.
+
+Integration retains existingsevenjobs/fourportablecells/bothNative17adapter+3integration proofs with updated native-only expectations; no required functioning tmux fallback for current built-ins. Three complete same-final-main greens, exact build-only/offline29/source/resources/licenses/SDK/finalprivacy and independent readiness remain. After accepted readiness closes, manager applies/archives approved022 then authorized tag/TrustedPublishing/actualPyPIbytes+provenance/safehistorycleanup. No future action markedcomplete early or generic new approval hop forroutineexecution.
 
 # Review and approval
-Draft concrete packet ready for independent static review; owner functional intent confirmed but exact packet is not yet approved. Research status/classifications/limits must remain explicit, no guessed old incident fix. Owner's optional Claude-visible-state question is pending and can refine historical interpretation, not authorize unsafe input.
-
-## Independent static review — reviewer/1
-
-**PASS**, reviewed exactaaa6f1311df9f1030e949c93da8adf8adca24ac1: all five artifacts, three full replacements plus the new scenario and this change record. Independently verified current001/002/003 equal base66d3af16, new scenario absent, draft bytes pinned and local evidence links resolve. No product/current-spec edit, Native/research replay, task move or implementation acceptance.
-
-The packet reconciles the old mandatory target/transport/default error and check-field wording through coordinated001/002/003 replacements. Common human results retain accepted/deferred/unavailable/unsupported/uncertain truth, stderr/stdout/quiet, stable existing JSON/MCP/hook fields and exit codes; no messageJSON flag, invented Pi receipt or retry/fallback after uncertain admission. Known protective-profile use and unverified observation remain distinct; actionable OpenCode/manual recovery cannot be replaced with generic success. Explicit plans/dry-runs and necessary setup/trust instructions remain useful under existing setup contracts, as do worker names/selectors/counts/event paths. Details move at result/error boundaries, not through a native-stream or payload regex filter.
-
-The Claude delta is the minimum supported actual-geometry extension of the known grammar: original120x40 remains covered; wrong input/cursor/borders/footer/modal, changing geometry, owner/session/foreground and two-observation stability still refuse. No ordinary-terminal injection/implicit Channels approval or unrelated redraw optimization is introduced. Synthetic110x66 capability evidence is correctly separated from historicalUNKNOWN; actual changed-mode isolated Native qualification on Linux/macOS remains required in existing cases/jobs.
-
-README design requires an informative overview plus EACH of four concrete user flows with command/outcome/limit. The sketches and normative001R8 preserve submission-versus-completion, once/rearm inactivity, timer coalescing/restoration/no backfill, supported lossy history/source exit and explicit Git inclusion. They do not promise unconditional delivery, universal native attachment or lossless history. Existing rendering/link/CLI checks suffice without a new generator/dependency/site or Native pair matrix.
-
-Reserved097–100 DAG and initial18points are planning only: scoped owner approval followed by the single developer/reviewer estimate batch precedes implementation;100 integrates accepted components/docs and existing seven-job/final same-SHA three-green/build-only/artifactprivacy/readiness gates. Current1.0.8 remains immutable and future spec/tag/publication/cleanup actions follow accepted readiness, never claimed early. No extra questionnaire, approval layer, diagnostic replay or blocker/debt is added by this review. No concrete blocking correction found.
-
-Mind: reused NORM001, applicable spec lifecycle/requirements and existing096 source/structural/synthetic findings; historical-layout/UNKNOWN and delivery-attribution limits remain explicit. No novel lesson needs duplicate capture. Exact owner packet approval remains pending; static PASS is not implementation or release authority.
-
-## Revision status after owner correction
-The prior geometry implementation/qualification proposal is discarded, not deferred/backlog. Remove it from the final packet and replace old built-in fallback policy consistently after bounded Channels source review. Human-output and README intents remain. No product code or owner state has been changed. New exact static review/approval applies to the corrected packet only, without re-estimating completed work or adding a runtime framework.
+Corrected packet is DRAFT pending affected independent review and exact owner approval; no product/current implementation or settled estimates. Prior geometry review is historical and superseded. Owner's native-Channels/future-only-tmux direction is confirmed; the earlier optional screen-state question is irrelevant to this design.

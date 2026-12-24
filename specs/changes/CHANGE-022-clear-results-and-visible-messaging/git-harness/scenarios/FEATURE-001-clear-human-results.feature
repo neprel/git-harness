@@ -30,3 +30,20 @@ Feature: Clear truthful human results
     When verbose or an existing JSON mode is explicitly selected
     Then the requested safe details or stable structured fields remain available
     And ordinary quiet mode still leaves errors visible
+
+  @R3
+  Scenario: Built-in native delivery unavailable
+    Given a built-in adapter declares native SEND capability
+    And its native connection is missing or unavailable
+    When a message is requested
+    Then no terminal capture, paste or Enter is attempted
+    And the caller receives the truthful short native-unavailable result
+
+  @R3
+  Scenario: Shared fallback belongs only to a future adapter without native SEND
+    Given a future test adapter declares no native SEND capability
+    And the existing shared fallback proves the intended recipient and safe submission
+    When definite non-delivery permits fallback
+    Then literal text is pasted completely
+    And a separate Enter submits it to the same verified recipient
+    And uncertainty never triggers a retry
