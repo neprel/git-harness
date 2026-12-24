@@ -143,13 +143,14 @@ def classify(request, fixture):
         raise ValueError("unrecognized message content")
     context = without_channel_context(without_project_instructions(content[:-1], fixture), fixture)
     # A resumed turn may retain startup context in its original first user message.
-    if (context or not resumed) and (
-        len(context) != len(fixture["main_context_prefixes"])
-        or not deferred_tools_reminder(context[2], fixture)
-        or any(
-            not block.get("text", "").startswith(prefix)
-            for block, prefix in zip(context, fixture["main_context_prefixes"], strict=True)
+    inventories = (fixture["main_context_prefixes"], fixture["main_context_prefixes"][6:8])
+    if (context or not resumed) and not any(
+        len(context) == len(prefixes)
+        and all(
+            block.get("text", "").startswith(prefix) and complete_system_reminder(block["text"])
+            for block, prefix in zip(context, prefixes, strict=True)
         )
+        for prefixes in inventories
     ):
         raise ValueError("unrecognized fixed request context")
     if content[-1].get("text") != channel_payload(RESUME_PAYLOAD if resumed else PAYLOAD):
@@ -165,77 +166,6 @@ def admit(request, fixture, classes):
     return kind
 
 
-def reuse_owned_workspace(root):
-    """Reopen only the exact ended preparation's owned fixture, without copying it.
-
-    The caller must first establish the original owned process namespace ended.
-    This narrower local route is not fresh-workspace CI qualification.
-    """
-    import os
-    from types import SimpleNamespace
-    from uuid import UUID
-
-    import psutil
-
-    assert root.is_absolute() and root.resolve() == root
-    folders = {
-        key: root / key.lower()
-        for key in (
-            "HOME",
-            "XDG_CONFIG_HOME",
-            "XDG_DATA_HOME",
-            "XDG_STATE_HOME",
-            "XDG_CACHE_HOME",
-            "XDG_RUNTIME_DIR",
-            "TMPDIR",
-        )
-    }
-    profile = root / "custom-native-claude"
-    for folder in (root, root / "work", root / "bin", profile, *folders.values()):
-        assert folder.is_dir() and folder.resolve() == folder
-        assert folder.stat().st_uid == os.geteuid()
-    work = root / "work"
-    for name in ("owned-recipient.json", ".mcp.json", ".claude"):
-        path = work / name
-        assert not path.exists() and not path.is_symlink()
-    native_config = profile / ".claude.json"
-    assert native_config.is_file() and not native_config.is_symlink()
-    assert native_config.stat().st_uid == os.geteuid()
-    assert isinstance(json.loads(native_config.read_text()), dict)
-    sessions = profile / "sessions"
-    assert sessions.is_dir() and sessions.resolve() == sessions
-    assert sessions.stat().st_uid == os.geteuid()
-    records = list(sessions.glob("*.json"))
-    assert len(records) == 1
-    path = records[0]
-    assert path.is_file() and not path.is_symlink() and path.stat().st_uid == os.geteuid()
-    record = json.loads(path.read_text())
-    assert record["cwd"] == str(work) and record["version"] == "2.1.358"
-    assert type(record["pid"]) is int and record["pid"] > 0
-    assert path.name == str(record["pid"]) + ".json"
-    assert not psutil.pid_exists(record["pid"]), "preparation PID is live or reused; refuse"
-    sid = record["sessionId"]
-    assert isinstance(sid, str) and str(UUID(sid)) == sid
-    environment = {key: str(value) for key, value in folders.items()}
-    environment.update(
-        PATH=str(root / "bin"),
-        TERM="dumb",
-        NO_COLOR="1",
-        CODEX_HOME=str(folders["HOME"] / ".codex"),
-        CLAUDE_CONFIG_DIR=str(profile),
-        PI_CODING_AGENT_DIR=str(folders["HOME"] / ".pi/agent"),
-    )
-    return SimpleNamespace(root=root, work=work, bin=root / "bin", environment=environment), sid
-
-
-def startup_directory(root, output, *, prepared):
-    if not prepared:
-        return root
-    support = output / "startup-support"
-    support.mkdir(mode=0o700)
-    return support
-
-
 def merge_fixture_settings(path, changes):
     """Merge normal fixture settings; never write the native project-decision file."""
     assert path.name == "settings.json" and not path.is_symlink()
@@ -244,7 +174,32 @@ def merge_fixture_settings(path, changes):
     path.write_text(json.dumps({**current, **changes}))
 
 
-def exercise(request, monkeypatch, output, root, *, prepared=False):
+def configure_managed_project(directory, environment):
+    """Existing scoped project setup, only after native-owned preparation exits."""
+    from git_harness.harnesses.base import ConfigureRequest
+    from git_harness.invocation import installed_invocation
+
+    project = directory / ".claude"
+    project.mkdir()
+    merge_fixture_settings(
+        project / "settings.json",
+        {
+            "disabledMcpjsonServers": ["unrelated-server", "git-harness-tools"],
+            "enabledMcpjsonServers": ["git-harness"],
+            "env": {"TASK012_USER_SETTING": "preserve"},
+            "hooks": {
+                "SessionStart": [{"hooks": [{"type": "command", "command": "/usr/bin/true"}]}]
+            },
+        },
+    )
+    configure_owned_hooks(
+        ConfigureRequest(
+            directory, directory, environment, installed_invocation(module="git_harness")
+        )
+    )
+
+
+def exercise(request, monkeypatch, output, root):
     mac = sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
     assert mac or (
         sys.platform == "linux"
@@ -252,8 +207,6 @@ def exercise(request, monkeypatch, output, root, *, prepared=False):
         and Path("/.dockerenv").is_file()
     ), "Claude native acceptance requires private Linux ARM Docker or macOS before client lookup"
     import git_harness
-    from git_harness.harnesses.base import ConfigureRequest
-    from git_harness.invocation import installed_invocation
     from tests.support.native_isolation import (
         enable_loopback,
         run_audited_client,
@@ -270,7 +223,7 @@ def exercise(request, monkeypatch, output, root, *, prepared=False):
             "cold resume/clear/finalization"
         ),
         "audited_root_invocations": 0,
-        "native_foreground_limit": 2,
+        "native_foreground_limit": 3,
     }
     proxy = proxy_thread = None
     proxy_requests = []
@@ -307,23 +260,12 @@ def exercise(request, monkeypatch, output, root, *, prepared=False):
             )
         }
         root = Path(root).resolve() if mac else Path(root)
-        if prepared:
-            workspace, preparation_sid = reuse_owned_workspace(root)
-        else:
-            root.mkdir()
-            workspace = Workspace(root)
-            preparation_sid = None
-        launcher = workspace.bin / "claude"
-        if launcher.exists() or launcher.is_symlink():
-            assert launcher.is_symlink() and launcher.resolve() == client.resolve()
-        else:
-            launcher.symlink_to(client)
+        root.mkdir()
+        workspace = Workspace(root)
+        (workspace.bin / "claude").symlink_to(client)
         environment = workspace.environment
         custom_profile = workspace.root / "custom-native-claude"
-        if not prepared:
-            custom_profile.mkdir()
-        native_decision = custom_profile / ".claude.json"
-        decision_before = native_decision.read_bytes() if prepared else None
+        custom_profile.mkdir()
         environment["CLAUDE_CONFIG_DIR"] = str(custom_profile)
         environment.update(
             PATH=str(workspace.bin)
@@ -429,13 +371,7 @@ def exercise(request, monkeypatch, output, root, *, prepared=False):
         monkeypatch.setattr(Handler, "_messages", messages)
         with (
             offline_provider(steps=(Step(),) * 4, max_requests=4) as provider,
-            startup(
-                output,
-                startup_directory(root, output, prepared=prepared),
-                environment,
-                monkeypatch,
-                mac_confined=mac,
-            ),
+            startup(output, root, environment, monkeypatch, mac_confined=mac),
         ):
             environment["ANTHROPIC_BASE_URL"] = provider.url
             home = Path(environment["CLAUDE_CONFIG_DIR"])
@@ -443,51 +379,6 @@ def exercise(request, monkeypatch, output, root, *, prepared=False):
                 home / "settings.json",
                 {"forceLoginMethod": "gateway", "forceLoginGatewayUrl": provider.url},
             )
-            project = workspace.work / ".claude"
-            project.mkdir()
-            project.joinpath("settings.json").write_text(
-                json.dumps(
-                    {
-                        "disabledMcpjsonServers": ["unrelated-server", "git-harness-tools"],
-                        "enabledMcpjsonServers": ["git-harness"],
-                        "env": {"TASK012_USER_SETTING": "preserve"},
-                        "hooks": {
-                            "SessionStart": [
-                                {"hooks": [{"type": "command", "command": "/usr/bin/true"}]}
-                            ]
-                        },
-                    }
-                )
-            )
-            configure_owned_hooks(
-                ConfigureRequest(
-                    workspace.work,
-                    workspace.work,
-                    environment,
-                    installed_invocation(module="git_harness"),
-                )
-            )
-            configured = json.loads(project.joinpath("settings.json").read_text())
-            assert configured["disabledMcpjsonServers"] == ["unrelated-server", "git-harness-tools"]
-            assert configured["enabledMcpjsonServers"] == ["git-harness"]
-            assert "enableAllProjectMcpServers" not in configured
-            assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
-            assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
-            if prepared:
-                assert native_decision.read_bytes() == decision_before
-                report["preparation_scope"] = (
-                    "same owned private profile/cwd; native decision untouched"
-                )
-            report["configuration_preserved_user_entries"] = True
-            report["configuration_scope"] = (
-                "ordinary Core auto-config with scoped project MCP approval; "
-                "managed fresh/resume Channels notifications"
-            )
-            report["fixture_mcp_approval"] = {
-                "file": ".claude/settings.json",
-                "enabledMcpjsonServers": ["git-harness"],
-                "consent_menu_coverage": False,
-            }
             try:
                 report["audited_root_invocations"] += 1
                 try:
@@ -517,10 +408,29 @@ def exercise(request, monkeypatch, output, root, *, prepared=False):
                 provider.assert_clean()
             state = json.loads((output / "owned-controller.json").read_text())
             report["controller"] = state
-            if preparation_sid is not None:
-                assert state["first_sid"] != preparation_sid
-                report["managed_fresh_differs_from_preparation"] = True
             assert result.returncode == 0
+            assert state["native_preparation"] == {
+                "normal_exit": 0,
+                "forced_cleanup": False,
+                "descriptor_absent": True,
+                "managed_sid_distinct": True,
+            }
+            configured = json.loads((workspace.work / ".claude/settings.json").read_text())
+            assert configured["disabledMcpjsonServers"] == ["unrelated-server", "git-harness-tools"]
+            assert configured["enabledMcpjsonServers"] == ["git-harness"]
+            assert "enableAllProjectMcpServers" not in configured
+            assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
+            assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
+            report["configuration_preserved_user_entries"] = True
+            report["configuration_scope"] = (
+                "native-owned project trust preparation then scoped MCP approval; "
+                "managed fresh/resume Channels"
+            )
+            report["fixture_mcp_approval"] = {
+                "file": ".claude/settings.json",
+                "enabledMcpjsonServers": ["git-harness"],
+                "consent_menu_coverage": False,
+            }
             assert (
                 state["result"] == "passed"
                 and not state["forced_cleanup"]

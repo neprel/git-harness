@@ -280,3 +280,71 @@ def test_resumed_channel_requires_actual_prior_pair_and_new_notification(request
     assert capsule.admit(body, wire, classes) == "resume-main"
     with pytest.raises(ValueError, match="duplicate"):
         capsule.admit(body, wire, classes)
+
+
+def channel_first_request():
+    wire = json.loads((Path(capsule.__file__).parent / "wire.json").read_text())
+    content = [
+        {
+            "type": "text",
+            "text": wire["main_context_prefixes"][i] + "\ncontrolled\n</system-reminder>",
+        }
+        for i in (6, 7)
+    ]
+    content.append(
+        {"type": "text", "text": wire["channel_tool_context_prefix"] + "\n</system-reminder>"}
+    )
+    content.append({"type": "text", "text": capsule.channel_payload(capsule.PAYLOAD)})
+    return wire, {"model": wire["model"], "messages": [{"role": "user", "content": content}]}
+
+
+def test_exact_observed_channel_first_context_inventory_preserves_literal_admission():
+    wire, body = channel_first_request()
+    before = copy.deepcopy(body)
+    classes = []
+    assert capsule.admit(body, wire, classes) == "main"
+    assert body == before and classes == ["main"]
+    with pytest.raises(ValueError, match="duplicate"):
+        capsule.admit(body, wire, classes)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "subset",
+        "empty",
+        "order",
+        "duplicate",
+        "unknown",
+        "truncated",
+        "nested",
+        "model",
+        "payload",
+        "feedback",
+    ],
+)
+def test_channel_first_inventory_refuses_other_context_or_payload(change):
+    wire, body = channel_first_request()
+    content = body["messages"][0]["content"]
+    if change == "subset":
+        content.pop(0)
+    elif change == "empty":
+        del content[:2]
+    elif change == "order":
+        content[0], content[1] = content[1], content[0]
+    elif change == "duplicate":
+        content.insert(0, copy.deepcopy(content[0]))
+    elif change == "unknown":
+        content[0]["text"] = "<system-reminder>unknown</system-reminder>"
+    elif change == "truncated":
+        content[0]["text"] = content[0]["text"].removesuffix("</system-reminder>")
+    elif change == "nested":
+        content[0]["text"] += "<system-reminder>extra</system-reminder>"
+    elif change == "model":
+        body["model"] = "unknown"
+    elif change == "payload":
+        content[-1]["text"] = capsule.channel_payload("another request")
+    else:
+        content.insert(-1, {"type": "text", "text": "unknown retry feedback"})
+    with pytest.raises(ValueError):
+        capsule.classify(body, wire)

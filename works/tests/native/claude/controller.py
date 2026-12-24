@@ -338,6 +338,111 @@ def owned_startup_failed(target, state=None):
     return False
 
 
+def prepare_native_project(target, home, output):
+    """Native owns fresh project trust before product configuration or messages."""
+    from git_harness.harnesses.claude import metadata
+    from tests.native.claude.channel_controller import Scenario as Consent
+    from tests.native.claude.channel_controller import View, process_alive
+
+    cwd = target.launch_directory
+    for folder in (cwd, home, Path(os.environ["HOME"])):
+        assert folder.is_dir() and folder.resolve() == folder
+        assert folder.stat().st_uid == os.geteuid()
+    for path in (target.path, cwd / ".mcp.json", cwd / ".claude", home / ".claude.json"):
+        assert not path.exists() and not path.is_symlink()
+    wire = json.loads(Path(__file__).with_name("wire.json").read_text())
+    assert os.environ["ANTHROPIC_MODEL"] == wire["model"]
+    gateway = json.loads((home / "settings.json").read_text())
+    assert gateway["forceLoginMethod"] == "gateway"
+    assert gateway["forceLoginGatewayUrl"] == os.environ["ANTHROPIC_BASE_URL"]
+    output.mkdir(mode=0o700)
+    binary = Path(shutil.which("claude")).resolve()
+    case = Consent(output, str(binary))
+    case.target = target
+
+    class ExistingTrustStop(View):
+        def screen(self):
+            frame = super().screen()
+            selected = output / "screen-select-only-generated-workspace.txt"
+            if (
+                "trust" in getattr(case, "onboard_steps", set())
+                and selected.is_file()
+                and frame
+                and frame == selected.read_text()
+            ):
+                raise RuntimeError("same trust state after one confirmation; STOP")
+            return frame
+
+    deadline = time.monotonic() + DEFAULT_TIMEOUT
+    original_remaining = case.remaining
+
+    def remaining(*args):
+        if time.monotonic() >= deadline:
+            raise TimeoutError("native project preparation deadline expired")
+        return original_remaining(*args)
+
+    case.remaining = remaining
+    failure = None
+    try:
+        case.view = ExistingTrustStop([str(binary)], dict(os.environ), cwd)
+        assert case.onboard(ordinary=True) is True and "trust" in case.onboard_steps
+        process = psutil.Process(case.view.pid)
+        assert process.create_time() == case.view.birth
+        assert Path(process.exe()).resolve() == binary
+        assert process.cwd() == str(cwd) and process.uids().real == os.geteuid()
+        observation = None
+        while observation is None:
+            remaining()
+            case.view.pump()
+            assert case.view.status is None
+            try:
+                home_fd = metadata._directory(home)
+                try:
+                    sessions_fd = metadata._directory("sessions", parent=home_fd)
+                    try:
+                        raw, _ = metadata._read_snapshot(sessions_fd, f"{case.view.pid}.json")
+                    finally:
+                        os.close(sessions_fd)
+                finally:
+                    os.close(home_fd)
+                sid = json.loads(raw)["sessionId"]
+                observation = metadata.observe(home, case.view.pid, sid, cwd)
+            except (OSError, ValueError, KeyError, metadata.MetadataUnknown):
+                continue
+        assert observation.status == "idle"
+        case.action("type-native-exit", b"/exit")
+        case.wait(lambda: "❯/exit" in "".join(case.view.screen().split()))
+        case.action("submit-native-exit", b"\r")
+        while case.view.status is None:
+            remaining()
+            case.view.pump()
+        assert case.view.status == 0 and not process_alive(case.view.pid, case.view.birth)
+        assert not target.path.exists()
+        native_config = home / ".claude.json"
+        assert native_config.is_file() and not native_config.is_symlink()
+        decision = native_config.read_bytes()
+        assert json.loads(decision)["projects"][str(cwd)]["hasTrustDialogAccepted"] is True
+        case.report.update(result="passed", native_exit=0, descriptor_absent=True)
+        return sid, decision
+    except BaseException as error:
+        failure = error
+        case.report.update(result="failed", error_type=type(error).__name__)
+        raise
+    finally:
+        try:
+            if case.view is not None:
+                forced = case.view.close()
+                case.report["forced_cleanup"] = forced
+                if failure is None:
+                    assert not forced
+        except Exception as error:
+            if failure is None:
+                raise
+            failure.add_note("Native preparation cleanup also raised " + type(error).__name__)
+        finally:
+            case.save()
+
+
 class Scenario:
     case = "ordinary"
 
@@ -1238,7 +1343,21 @@ class Scenario:
         self.state["fresh_timer_stopped_by_normal_finalizer"] = True
 
     def run(self):
+        from tests.native.claude.capsule import configure_managed_project
+
+        preparation_sid, native_decision = prepare_native_project(
+            self.target, self.home, self.output / "native-preparation"
+        )
+        self.state["native_preparation"] = {
+            "normal_exit": 0,
+            "forced_cleanup": False,
+            "descriptor_absent": True,
+        }
+        configure_managed_project(self.target.launch_directory, dict(os.environ))
+        assert (self.home / ".claude.json").read_bytes() == native_decision
         first = self.launch("fresh")
+        assert first.session_id != preparation_sid
+        self.state["native_preparation"]["managed_sid_distinct"] = True
         self.state["first_sid"] = first.session_id
         self.state["first_label"] = first.owner.agent_id
         self.verify_managed_channel(first)

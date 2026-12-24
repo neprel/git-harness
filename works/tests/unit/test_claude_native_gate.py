@@ -687,157 +687,227 @@ def test_managed_channels_development_choice_requires_fresh_departure_once(tmp_p
     assert actions == [("normal-local-development-consent-once", "1")]
 
 
-def prepared_ordinary_workspace(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    "failure",
+    [
+        "none",
+        "ready",
+        "exit",
+        "project",
+        "unknown",
+        "owner",
+        "descriptor",
+        "primary-cleanup",
+        "model",
+        "gateway",
+    ],
+)
+def test_fresh_preparation_requires_native_decision_normal_exit_and_no_product_config(
+    workspace, tmp_path, monkeypatch, failure
+):
     import json
+    import os
 
-    from tests.support.workspace import Workspace
+    from git_harness.harnesses.claude import metadata
+    from git_harness.session import Target
+    from tests.native.claude import channel_controller, controller
 
-    root = tmp_path / "prepared"
-    root.mkdir()
-    workspace = Workspace(root)
-    profile = root / "custom-native-claude"
-    profile.mkdir()
-    sessions = profile / "sessions"
-    sessions.mkdir()
+    home = workspace.root / "custom-native-claude"
+    home.mkdir()
+    target = Target(workspace.work / "owned-recipient.json", workspace.work)
+    binary = workspace.bin / "claude"
+    binary.write_text("never executed")
     sid = "37000000-0000-4000-8000-000000000001"
-    (sessions / "900001.json").write_text(
+    actions = []
+    monkeypatch.setenv("HOME", workspace.environment["HOME"])
+    wire = json.loads(Path(capsule.__file__).with_name("wire.json").read_text())
+    monkeypatch.setenv("ANTHROPIC_MODEL", "unknown" if failure == "model" else wire["model"])
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", "http://127.0.0.1:4321")
+    (home / "settings.json").write_text(
         json.dumps(
-            {"pid": 900001, "cwd": str(workspace.work), "sessionId": sid, "version": "2.1.358"}
+            {
+                "forceLoginMethod": "gateway",
+                "forceLoginGatewayUrl": "http://127.0.0.1:4322"
+                if failure == "gateway"
+                else "http://127.0.0.1:4321",
+            }
         )
     )
-    native_config = profile / ".claude.json"
-    native_config.write_bytes(b'{"native_unknown":{"keep":true},"projects":{}}\n')
-    import psutil
+    monkeypatch.setattr(controller.shutil, "which", lambda _: str(binary))
 
-    monkeypatch.setattr(psutil, "pid_exists", lambda _: False)
-    return workspace, native_config, sid
+    class View:
+        status = None
+        pid = 900001
+        birth = 1.0
 
+        def __init__(self, argv, environment, cwd):
+            assert argv == [str(binary)] and cwd == workspace.work
+            assert not target.path.exists() and not (cwd / ".claude").exists()
+            (home / ".claude.json").write_text(
+                json.dumps(
+                    {
+                        "unknown": {"preserve": True},
+                        "projects": {
+                            str(cwd) if failure != "project" else "/unrelated": {
+                                "hasTrustDialogAccepted": True
+                            }
+                        },
+                    }
+                )
+            )
+            (home / "sessions").mkdir()
+            (home / "sessions/900001.json").write_text(json.dumps({"sessionId": sid}))
 
-def test_prepared_ordinary_reuses_exact_owned_directories_without_copy_or_native_write(
-    tmp_path, monkeypatch
-):
-    workspace, native, sid = prepared_ordinary_workspace(tmp_path, monkeypatch)
-    before = {p: p.read_bytes() for p in workspace.root.rglob("*") if p.is_file()}
-    reopened, preparation_sid = capsule.reuse_owned_workspace(workspace.root)
-    assert reopened.root == workspace.root and reopened.work == workspace.work
-    assert reopened.environment["HOME"] == workspace.environment["HOME"]
-    assert reopened.environment["CLAUDE_CONFIG_DIR"] == str(native.parent)
-    assert preparation_sid == sid
-    assert before == {p: p.read_bytes() for p in workspace.root.rglob("*") if p.is_file()}
+        def screen(self):
+            return "❯/exit"
 
+        def pump(self):
+            pass
 
-@pytest.mark.parametrize(
-    "change",
-    ["cwd", "sid", "version", "pid", "live", "descriptor", "mcp", "alias", "profile", "uid"],
-)
-def test_prepared_ordinary_refuses_foreign_scope_live_or_unattributed_preparation(
-    tmp_path, monkeypatch, change
-):
-    import json
+        def close(self):
+            actions.append("close")
+            if failure == "primary-cleanup":
+                raise OSError("synthetic cleanup failure")
+            return self.status is None
 
-    import psutil
+    class Consent:
+        def __init__(self, output, binary):
+            self.view = None
+            self.report = {}
 
-    workspace, native, _ = prepared_ordinary_workspace(tmp_path, monkeypatch)
-    record_path = native.parent / "sessions/900001.json"
-    record = json.loads(record_path.read_text())
-    root = workspace.root
-    if change == "cwd":
-        record["cwd"] = str(tmp_path / "unrelated")
-    elif change == "sid":
-        record["sessionId"] = "unknown"
-    elif change == "version":
-        record["version"] = "unverified"
-    elif change == "pid":
-        record["pid"] = True
-    elif change == "live":
-        monkeypatch.setattr(psutil, "pid_exists", lambda _: True)
-    elif change == "descriptor":
-        (workspace.work / "owned-recipient.json").write_text("{}")
-    elif change == "mcp":
-        (workspace.work / ".mcp.json").write_text("{}")
-    elif change == "uid":
-        import os
+        def onboard(self, *, ordinary):
+            assert ordinary
+            self.onboard_steps = {"trust"}
+            return failure not in {"ready", "primary-cleanup"}
 
-        original_uid = os.geteuid()
-        monkeypatch.setattr(os, "geteuid", lambda: original_uid + 1)
-    elif change == "alias":
-        root = tmp_path / "alias"
-        root.symlink_to(workspace.root, target_is_directory=True)
-    else:
-        original = native.parent.with_name("original-profile")
-        native.parent.rename(original)
-        native.parent.symlink_to(original, target_is_directory=True)
-    if change != "profile":
-        record_path.write_text(json.dumps(record))
-    before = {p: p.read_bytes() for p in workspace.root.rglob("*") if p.is_file()}
-    with pytest.raises((AssertionError, ValueError)):
-        capsule.reuse_owned_workspace(root)
-    assert before == {p: p.read_bytes() for p in workspace.root.rglob("*") if p.is_file()}
+        def remaining(self, *args):
+            pass
 
+        def action(self, name, raw):
+            actions.append((name, raw))
+            if name == "submit-native-exit":
+                self.view.status = 5 if failure == "exit" else 0
+                if failure == "descriptor":
+                    target.path.write_text("{}")
 
-def test_normal_fixture_settings_merge_preserves_native_and_unrelated_profile_bytes(
-    tmp_path, monkeypatch
-):
-    import json
+        def wait(self, predicate):
+            assert predicate()
 
-    _, native, _ = prepared_ordinary_workspace(tmp_path, monkeypatch)
-    settings = native.parent / "settings.json"
-    settings.write_text(json.dumps({"native_unknown": {"preserve": [1, 2]}, "other": True}))
-    before = native.read_bytes()
-    capsule.merge_fixture_settings(
-        settings, {"forceLoginMethod": "gateway", "forceLoginGatewayUrl": "http://127.0.0.1:4321"}
+        def save(self):
+            actions.append("save")
+
+    monkeypatch.setattr(channel_controller, "View", View)
+    monkeypatch.setattr(channel_controller, "Scenario", Consent)
+    monkeypatch.setattr(channel_controller, "process_alive", lambda *args: False)
+    monkeypatch.setattr(
+        controller.psutil,
+        "Process",
+        lambda _: SimpleNamespace(
+            create_time=lambda: 2.0 if failure == "owner" else 1.0,
+            exe=lambda: str(binary),
+            cwd=lambda: str(workspace.work),
+            uids=lambda: SimpleNamespace(real=os.geteuid()),
+        ),
     )
-    assert native.read_bytes() == before
-    assert json.loads(settings.read_text()) == {
-        "native_unknown": {"preserve": [1, 2]},
-        "other": True,
-        "forceLoginMethod": "gateway",
-        "forceLoginGatewayUrl": "http://127.0.0.1:4321",
-    }
+    monkeypatch.setattr(
+        metadata,
+        "observe",
+        lambda *args: SimpleNamespace(status="unknown" if failure == "unknown" else "idle"),
+    )
+    if failure != "none":
+        with pytest.raises((AssertionError, KeyError)) as captured:
+            controller.prepare_native_project(target, home, tmp_path / "evidence")
+        if failure in {"model", "gateway"}:
+            assert actions == []
+        else:
+            assert actions[-2:] == ["close", "save"]
+        if failure == "primary-cleanup":
+            assert isinstance(captured.value, AssertionError)
+            assert "cleanup also raised OSError" in captured.value.__notes__[0]
+        return
+    preparation_sid, decision = controller.prepare_native_project(
+        target, home, tmp_path / "evidence"
+    )
+    assert preparation_sid == sid and decision == (home / ".claude.json").read_bytes()
+    assert json.loads(decision)["unknown"] == {"preserve": True}
+    assert not target.path.exists() and not (workspace.work / ".mcp.json").exists()
+    assert actions == [
+        ("type-native-exit", b"/exit"),
+        ("submit-native-exit", b"\r"),
+        "close",
+        "save",
+    ]
     with pytest.raises(AssertionError):
-        capsule.merge_fixture_settings(native, {"never": "write_native_decision"})
-    assert native.read_bytes() == before
+        controller.prepare_native_project(target, home, tmp_path / "second-evidence")
 
 
-def test_prepared_startup_preserves_retained_tls_using_fresh_owned_mock_support(
-    tmp_path, monkeypatch
+@pytest.mark.parametrize("failure", ["prepare", "mutation", "same-sid", "none"])
+def test_standard_case_prepares_before_product_config_and_requires_distinct_fresh_sid(
+    workspace, tmp_path, monkeypatch, failure
 ):
-    from contextlib import contextmanager
+    from git_harness.session import Target
+    from tests.native.claude import controller
 
-    from tests.native.claude import channel_fixture, channel_tls
+    home = workspace.root / "custom-native-claude"
+    home.mkdir()
+    native = home / ".claude.json"
+    target = Target(workspace.work / "owned-recipient.json", workspace.work)
+    calls = []
 
-    workspace, native, _ = prepared_ordinary_workspace(tmp_path, monkeypatch)
-    retained = workspace.root / "tls"
-    retained.mkdir()
-    old = retained / "native-preparation-certificate"
-    old.write_bytes(b"retained preparation material")
-    output = tmp_path / "new-evidence"
-    output.mkdir()
-    support = capsule.startup_directory(workspace.root, output, prepared=True)
-    assert support.is_relative_to(output) and support != workspace.root
-    before = native.read_bytes(), old.read_bytes()
-    observed = []
-
-    def certificates(folder, *, hostnames):
-        observed.append(folder)
-        assert folder == support / "tls" and folder.is_dir()
-        return folder / "ca", folder / "certificate", folder / "key"
-
-    @contextmanager
-    def fixture(*args, **kwargs):
-        yield SimpleNamespace(counts=dict.fromkeys(channel_fixture.LIMITS, 0), rejections=[])
-
-    monkeypatch.setattr(channel_fixture.socket, "gethostbyname", lambda _: "127.0.0.1")
-    monkeypatch.setattr(channel_tls, "certificates", certificates)
-    monkeypatch.setattr(channel_tls, "verify_mock", lambda *args, **kwargs: None)
-    monkeypatch.setattr(channel_fixture, "fixture", fixture)
-    with (
-        pytest.raises(FileExistsError),
-        channel_fixture.startup(output, workspace.root, {}, monkeypatch, mac_confined=False),
-    ):
-        pytest.fail("old same-root route must refuse retained TLS before overwrite")
-    with channel_fixture.startup(output, support, {}, monkeypatch, mac_confined=False):
+    class StopAfterFresh(Exception):
         pass
-    assert observed == [support / "tls"]
-    assert (native.read_bytes(), old.read_bytes()) == before
-    assert capsule.startup_directory(workspace.root, output, prepared=False) == workspace.root
+
+    def prepare(observed_target, observed_home, output):
+        assert observed_target == target and observed_home == home
+        assert not (workspace.work / ".claude").exists() and not target.path.exists()
+        calls.append("prepare")
+        if failure == "prepare":
+            raise ValueError("native preparation failed")
+        native.write_bytes(b'{"native":"preserve"}')
+        return "prep-sid", native.read_bytes()
+
+    def configure(directory, environment):
+        calls.append("configure")
+        assert directory == workspace.work
+        if failure == "mutation":
+            native.write_bytes(b"{}")
+
+    def launch(phase):
+        calls.append(phase)
+        return SimpleNamespace(
+            session_id="prep-sid" if failure == "same-sid" else "fresh-sid",
+            owner=SimpleNamespace(agent_id="fixture-agent"),
+        )
+
+    def reached_channel(native):
+        calls.append("channel")
+        raise StopAfterFresh
+
+    case = SimpleNamespace(
+        target=target,
+        home=home,
+        output=tmp_path,
+        state={},
+        launch=launch,
+        verify_managed_channel=reached_channel,
+    )
+    monkeypatch.setattr(controller, "prepare_native_project", prepare)
+    monkeypatch.setattr(capsule, "configure_managed_project", configure)
+    expected = (
+        ValueError
+        if failure == "prepare"
+        else StopAfterFresh
+        if failure == "none"
+        else AssertionError
+    )
+    with pytest.raises(expected):
+        controller.Scenario.run(case)
+    assert (
+        calls
+        == {
+            "prepare": ["prepare"],
+            "mutation": ["prepare", "configure"],
+            "same-sid": ["prepare", "configure", "fresh"],
+            "none": ["prepare", "configure", "fresh", "channel"],
+        }[failure]
+    )
