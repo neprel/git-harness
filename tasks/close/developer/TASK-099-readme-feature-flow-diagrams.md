@@ -46,3 +46,6 @@ No blocker/debt. This accepts editorial scope only; TASK100 owns actual bothOS d
 
 ## Decisions
 Owner approved revised022 on2026-12-24 after explicitly rejecting geometry/native-terminal emulation. All five built-ins native-only/Claude Channels, future unsupported/noSEND adapter only may use shared guarded tmux paste then separate Enter. Prior geometry packet is superseded;1.0.8 immutable.
+
+## Closure
+Manager closed successful README component on2026-12-24 after independent ACCEPT69b4ece9 of exact34c42ef1/root-only. AC1–4 pass/no findings/debt. Five diagrams/commands/results/limits, current-versus-upcoming distinction and existing render/shell/parser/link evidence accepted. No runtime/package/Native claim;100 carries integrated current-version docs, defaultClaude/AGbothOS qualification and finalrelease gates.
