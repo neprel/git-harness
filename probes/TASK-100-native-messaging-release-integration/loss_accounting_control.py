@@ -13,7 +13,7 @@ assert before.events == full.events
 assert before.cursor == full.cursor
 assert counts(full)[reason] == counts(before)[reason] + 1
 assert incremental.events == incremental.losses == ()
-print("Confirmed synthetic accounting limit; actual Native mismatch vectors remain unknown.")
+print("Confirmed synthetic accounting limit; this control alone does not attribute a Native run.")
 
 
 # PROPOSAL MODEL ONLY: not implemented storage behavior or product verification.
