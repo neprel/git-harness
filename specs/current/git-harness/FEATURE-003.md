@@ -84,14 +84,11 @@ Human output states target, selected transport and delivery result without loggi
 
 ## R5 - Local session and callback identity
 
-Use FEATURE-002's simple local process/session record. Do not require two-phase
-native enrollment, activation nonces, predecessor/successor proof digests,
-challenge-response verification, tombstones or a separate activation registry.
-The existing Harness boundary remains; remove unused activation-specific methods
-and types from the internal protocol and adapters as their callers are replaced.
+Use FEATURE-002's simple local process/session record. Do not require two-phase native enrollment, nonce-challenged activation, predecessor/successor proof digests, challenge-response verification, tombstones or a separate activation registry.
+The existing Harness boundary remains; remove unused activation-specific methods and types as callers are replaced. A single private ownership generation inside the existing local owner proof is permitted solely to separate persistent logical identity from runtime transitions. It is a concurrency tag, not a native enrollment challenge or new registry.
 
 Identify a runtime by canonical target, harness/SID, native PID/create_time/boot
-and its current agent label. Use psutil/existing standard OS observations;
+and its captured private ownership generation; agent_id is the persistent logical identity. Use psutil/existing standard OS observations;
 no whole-binary hash, distribution hash list or custom low-level process-birth
 parser is required. Use one consistent process-creation-time representation.
 Do not build a local attacker model around writable configuration or directories.
@@ -105,9 +102,7 @@ fields from different sessions. Per-target locking serializes mutations; it
 does not freeze native UI transitions. Do not add a fixed retry count or timing
 requirement for this observation.
 
-Callbacks carry their original captured label/process/SID, compare against the
-current local session under the mutation lock, and act only on their own workers
-or checkpoint. Missing essential callback identity is a no-op/clear diagnostic,
+Callbacks carry their original captured private generation/process/SID, compare against the current local owner under the mutation lock, and act only on their own workers or checkpoint. A missing generation cannot be adopted from the latest descriptor; legacy handling must prove the same original runtime or retain uncertainty. Public-label equality does not authorize a successor action. Missing essential callback identity is a no-op/clear diagnostic,
 never permission to adopt today's registration. Manual stop/GC may still clean
 verified stale workers without a live native transport. Inactivity is separate
 from transcript-prefix equality and UI selection; a changed imported transcript
@@ -119,6 +114,23 @@ an enrollment handshake. A delayed old-root callback must not stop new-root
 workers. Do not treat view selection alone as writer inactivity or delivery
 admission. Verify stale callback, PID reuse, in-process switch and unknown cases
 with focused behavioral tests.
+
+
+### Pi managed launcher compatibility
+
+Keep the direct declared npm-entry route and also support the observed managed installer launcher without requiring user PATH/environment overrides. Resolve the selected wrapper's symlinks and narrowly verify its known managed recipe/layout, version pointer and selected package-declared bin as bounded data. Do not interpret arbitrary shell programs, search other installations, add release/hash allowlists or execute the wrapper during read-only preflight. Unknown layouts or changed/missing essential inputs fail with a precise launcher/package diagnostic, not an ambiguous saved-origin error.
+
+Launch the verified wrapper as an argv executable, forwarding explicit extension/resume arguments so its own managed Node/PATH/install-root choices remain effective. Independently verify the actual resulting Node/package/parent/UID/cwd/profile/extension using the existing native checks. Wrapper pathname or installer metadata alone is not runtime authority. Direct-entry installations and custom target/profile selection retain behavior.
+
+### OpenCode managed exit preparation
+
+A normal quit of OpenCode started by git-harness run ends that managed session's pending work before final history checkpoint. Leave its shared service and other SIDs running. Add one narrowly scoped optional adapter-owned exit step on the existing LaunchPlan (default absent), called by generic Core after actual foreground exit and validation of the captured original managed receipt. Reuse ProbeRequest/ProbeResult-style captured-session/budget/observation semantics; native API logic stays in the adapter, no OpenCode conditional branch in Core and no new service/capability framework.
+
+Bind the operation to original canonical target, private generation, native SID/cwd/profile and backend PID/birth/origin. Preserve or reserve the existing managed finalization ownership so a successor cannot be admitted between validation and the mutating call; do not hold the target mutation lock while waiting on the native API/callback. Never obtain authority from today's public descriptor alone. The owner-approved cancellation scope is the captured logical session, not arbitrary retained writers or global server shutdown; concurrently controlling that same SID from another client is not a separate protected conversation under this managed-close operation.
+
+If the selected session is active, issue at most one verified native session.interrupt with resume=false (observed contract POST /api/session/{sessionID}/interrupt), then establish actual inactivity with the existing bound activity observations and budget. If already inactive, do not send an interrupt. Verify critical response and association fields; ambiguous response/admission, timeout, changed backend/owner or persistent activity returns a named non-success without another mutating retry. Do not guess a compatible operation on an unknown native contract.
+
+Cancellation covers pending work for that SID at managed exit, including work submitted through another client of the same SID; it does not promise invocation-only isolation. Only after confirmed inactivity use the existing guarded final export/checkpoint. Revalidate the captured receipt/backend association and activity around export and checkpoint publication. An observed activity restart or an unknown observation prevents successful finalization and never authorizes another interrupt. Then retire original workers through existing expected-owner cleanup, including failure paths. Preserve primary failures, canonical prefix/cursors and recovery data. Direct native launch, plugin reload/root callbacks, ordinary stop/GC and a later run do not acquire new cancellation authority. A later blocked launch reports the exact surviving-writer reason and native manual recovery rather than killing it automatically.
 
 ## R6 - Contract-based harness compatibility
 
@@ -166,4 +178,3 @@ Native verification uses latest clients only in isolated Linux Docker or hosted
 macOS, private generated state and local mocks under FEATURE-011. Never invoke
 the owner's installed clients, including help/version, or access their real
 profiles, transcripts or credentials for tests. No paid inference.
-

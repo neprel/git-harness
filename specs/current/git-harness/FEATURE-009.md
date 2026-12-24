@@ -12,11 +12,11 @@ or use a native release/binary allowlist.
 Use a direct current-root/plugin query and simple local owner record instead of
 activation enrollment, challenges or a separate proof ledger. Verify root and
 its descendants using actual native metadata. Viewing a child preserves the
-root label, endpoints and workers; messages still address the root. Background
-child creation does not register a new agent. An unrelated root switch captures
-and retires the old label/workers before registering a fresh label for the new
-root. Returning later is a new activation in the ordinary sense, not a revived
-cleanup receipt. Unknown ancestry means unknown, not an arbitrary root choice.
+root private generation, endpoints and workers; messages still address the root. Background
+child creation does not register a new agent. An unrelated verified root switch captures
+and retires the old private generation and its workers before admitting a fresh private
+generation for the new root. The public agent_id remains unchanged under FEATURE-002.
+Returning later is a new private generation, never a revived cleanup receipt. Unknown ancestry means unknown, not an arbitrary root choice.
 
 Use the existing native prompt/follow-up API for delivery to that root. Preserve
 real admission results, idle/busy semantics and uncertainty without retry. Root

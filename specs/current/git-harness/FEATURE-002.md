@@ -35,12 +35,14 @@ FEATURE-001 defines configurable directory/filename defaults. Retain previously
 used native IDs; omit unavailable optional fields and remove obsolete endpoints.
 The current harness field identifies the successfully registered current/latest
 session, not liveness. Publish a harness change only after actual startup discovery.
-Store no credentials. Agent labels retain the existing unique-namer format.
+Store no credentials. A new registration generates agent_id once using the existing unique-namer format. Preserve an existing valid agent_id across ordinary start/resume, process restart, harness switch and verified native conversation/root changes. It identifies the logical registered target, not a process or ownership epoch. Do not silently repair a malformed descriptor or rotate its ID to mark a runtime transition. An intentionally fresh registration without a descriptor gets a new ID; no rename/reset command is added. A deliberately copied descriptor retains its logical ID, but never supplies local runtime authority.
+
+Store one private generation in the existing local owner proof/receipts to distinguish admitted runtimes. Keep it out of agent.json and saved trigger definitions. Rotate it on verified runtime/root transitions, including same-process A-to-B-to-A returns; reuse it for idempotent repeats of the same admitted runtime. Keep target, harness/SID, native PID/birth/boot and native association checks conjunctive. No registry, enrollment exchange or extra proof ledger is introduced. Existing descriptors/history remain readable; legacy receipts lacking a generation cannot be promoted to a successor by matching the public label alone.
 
 Keep local process/session information and native history bindings in ignored
 runtime storage beside the selected registration. Use PID, OS process creation
 time and boot identity to distinguish a current process from stale or copied
-state. Record only the target/launch directory, harness/SID, current owner label,
+state. Record only the target/launch directory, harness/SID, persistent logical label, current private generation,
 endpoints and native history bindings needed for supported operations. Preserve
 bindings needed to read older local sources, not just the last-used harness.
 No configured old binary path, package hash or native release is owner identity.
@@ -50,7 +52,7 @@ redundant ownership/enrollment/launch-proof ledgers; no particular number of fil
 or new central registry is required. Keep history publication/import recovery data
 only where it prevents duplicate writes or loss. Atomic writes and recoverable
 publication must leave either a coherent old state or a recognized incomplete
-operation. A stale local record can be retired after its process is positively
+operation. A private generation transition must have an unambiguous atomic commit even when the public descriptor bytes are unchanged; public digest equality or file timestamps alone do not establish that commit. Preserve previous native history locators and recoverable publication ordering. A stale local record can be retired after its process is positively
 ended; copied state from a different boot/machine cannot claim a live local session.
 Malformed state with a possibly active local process requires a clear error,
 not an automatic destructive reset.
@@ -85,20 +87,13 @@ publication, cleanup or message submission.
 Under the target lock, preserve a confirmed different live owner and serialize
 registration with trigger creation/stop. A positively observed native conversation/
 root transition in that same native process is the explicit exception, not an
-arbitrary manual claim to replace a live session. Repeated init for the same
-process/SID, including reload, retains its label and updates current endpoints.
-A new process, different harness, or different verified conversation/root SID
-retires the prior registered owner and its original workers and gets a fresh
-label. This includes same-process Claude clear/fork and Pi session switches.
+arbitrary manual claim to replace a live session. Repeated init for the same admitted process/SID, including reload, retains both the logical agent_id and private generation while updating current endpoints. A new process, different harness, different verified conversation/root SID or verified return to an older root retires the prior private owner generation and its original workers, then admits a fresh private generation. The public agent_id stays unchanged. This includes same-process Claude clear/fork and Pi session switches; returning to a previous SID does not revive an earlier generation.
 Retire only the original workers; do not signal the native session or unrelated
 processes. Observe and serialize the transition rather than reconstructing it
 from an arbitrary SID argument. Preserve local history bindings for old sources;
 UI selection change alone does not establish native writer inactivity.
 
-OpenCode descendant views retain the verified root SID/label; unrelated child
-sessions never register as a new agent. Capture the old session label before an
-asynchronous cleanup callback; a stale callback cannot stop workers or update
-registration for a newer label.
+OpenCode descendant views retain the verified root SID/current private generation; unrelated child sessions never replace the registered root. Capture the original private generation, process and SID before asynchronous cleanup. A stale callback cannot update a successor or stop its workers even when public agent_id, PID/birth and SID match an earlier activation again.
 
 Publish validated registration/local state atomically with recoverable ordering.
 Use the configured target and startup environment fixed by the launcher; do not
@@ -147,15 +142,16 @@ Saved definitions restore once after fresh managed registration under FEATURE-00
 
 Check does not modify files. Report saved-trigger names/kinds and observed running/not-running/unknown status separately from runtime PID records, including malformed-definition errors without fabricating native availability. Report agent_id, harness, session_id, available (true/false/null), status (idle/busy/waiting/offline/unknown), transports, watchers, timers and history status. Probe without starting services or inference. Existence of transcript or pane alone is not proof of liveness. `stop` stops trigger processes, not the harness. Without --gc, default stops all triggers for the target; selectors restrict by ID or exact name (all matching names); reject ambiguous ID prefixes. If selectors are supplied, do not clean unrelated session endpoints. Hooks use expected ownership to prevent delayed cleanup of a new runtime. Preserve the registration file, saved trigger definitions, all native IDs and history. Full stop may remove obsolete runtime endpoints only if verified obsolete; never delete active sockets needed by the running harness. Repeated stop is safe. Recheck ownership before signaling or publishing. Serialize mutations and trigger registration to prevent stop/start races. Return failure if a verified worker cannot stop within timeout; preserve its record.
 
-Manual `stop --gc` collects orphan watchers/timers across current-user processes. Without explicit --target it scans recognized Git Harness workers; explicit --target restricts cleanup, including when that registration was removed. Recover targets from actual worker invocation/cwd and existing worker records; do not recursively scan the filesystem or use a central registry. A normal uv/uvx launcher is not itself a worker. Collect workers with obsolete owner labels, ended/restarted owner processes or removed registrations; preserve current workers. Apply FEATURE-004 R4 worker identity and confirmed-exit checks before signaling/removing records. Native availability is not a prerequisite for manual cleanup; missing worker evidence is reported as unknown and skipped. Preserve native harnesses, unrelated processes, agent IDs and history. Use one bounded termination budget. Print cleaned/skipped/failed counts and relevant worker IDs. Current-worker skips are successful; uncertain skips return5 and verified stop failures return1. --gc rejects hook mode and worker/owner selectors; use ordinary targeted stop for selected cleanup.
+When a captured foreground has ended but its native backend can survive, check MUST use the validated owning adapter observation instead of treating foreground death as writer inactivity. Report an exact active backend as busy and unverifiable activity as unknown, with an actionable reason; never grant safe queue/terminal delivery solely from backend activity. Preserve read-only behavior and ordinary guard checks. Copied/foreign descriptors without verified local bindings do not authorize remote probing or adoption.
+
+Manual `stop --gc` collects orphan watchers/timers across current-user processes. Without explicit --target it scans recognized Git Harness workers; explicit --target restricts cleanup, including when that registration was removed. Recover targets from actual worker invocation/cwd and existing worker records; do not recursively scan the filesystem or use a central registry. A normal uv/uvx launcher is not itself a worker. Collect workers with obsolete private owner generations, ended/restarted owner processes or removed registrations; preserve current workers. Apply FEATURE-004 R4 worker identity and confirmed-exit checks before signaling/removing records. Native availability is not a prerequisite for manual cleanup; missing worker evidence is reported as unknown and skipped. Preserve native harnesses, unrelated processes, agent IDs and history. Use one bounded termination budget. Print cleaned/skipped/failed counts and relevant worker IDs. Current-worker skips are successful; uncertain skips return5 and verified stop failures return1. --gc rejects hook mode and worker/owner selectors; use ordinary targeted stop for selected cleanup.
 
 ## R6 - Git
 
 Normal continuation across computers follows FEATURE-005 R4/R5: exit the first
 harness normally, commit/push the shared history, pull on another computer, then
 run the chosen harness there. A restored registration selects the saved harness
-when requested by the existing CLI rules; its old SID, endpoints and agent label
-are not evidence of a receiving-machine runtime. Do not probe or resume the remote
+when requested by the existing CLI rules and keeps its logical agent_id; its old SID, endpoints and copied descriptor are not evidence of a receiving-machine runtime. Admit a fresh local private generation only after the existing receiving checks. Do not probe or resume the remote
 source solely because that descriptor was copied. With valid portable history
 and no conflicting local runtime, create and register a new local session with
 the receiving target and selected native profile. Same-checkout local resume

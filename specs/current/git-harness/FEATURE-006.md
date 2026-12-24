@@ -2,8 +2,11 @@
 
 ## R1 - config
 
-Write a short managed block to AGENTS.md in current directory. --config-dir selects directory for harness integrations (default current directory). --harness repeatable selects one or more, default all. --dry-run shows files and changes without writes. Merge valid existing settings and preserve unrelated hooks/plugins. Refuse invalid files; do not overwrite user-owned content. Repeated config is idempotent. Use an installed Git Harness executable or module entry point for hook calls; report a missing executable or required native trust. Do not auto-trust hooks, install global config, or change permissions. Add Git ignore rules for actual temporary session artifacts and portable history by default; honor configured directory and file names. Anchor rules to the generated launch-directory .gitignore and cover supported direct and nested registration layouts. Preserve the public descriptor, saved trigger definitions and unrelated user rules; when names collide, omit or narrow a broad rule rather than hide public configuration. Retain temporary-prefix rules while actual configuration writers use them. Reconfiguration replaces only the managed block idempotently, including obsolete managed rules; dry-run writes nothing. Do not delete or untrack existing history. History remains available for explicit Git handoff using deliberate inclusion of ignored files. A launch-directory ignore file covers only its descendants, not external configuration destinations or symlink referents; document that limit without editing unrelated directories. Preserve symlinks. Document how to install links or explicit config at nested launch directories where harness does not inherit ancestor config.
+Do not create or inject an agent-communication block into AGENTS.md. General project-local MCP tools provide agent access; CLI help/prime remain available for deliberate use. Preserve user-authored instructions. On explicit config or run's existing configuration step, remove only a recognized previous Git Harness communication block between its known markers, idempotently and without modifying surrounding bytes. Do not create AGENTS.md when absent. Unknown/customized/malformed marker content remains untouched with a concise actionable result rather than being treated as owned text or blocking unrelated native setup; no broad instruction-file rewrite is allowed.
 
+--config-dir selects the harness integration directory (default current directory); --harness is repeatable, default all. --dry-run reports exact selected edits without writes. Preserve unrelated hooks/plugins/settings and normal trust. Use installed direct callback invocations; do not install global configuration or alter permissions.
+
+The managed launch-directory .gitignore block contains ONLY an unanchored escaped configured registration-directory pattern followed by slash: with defaults, exactly .harness/. No leading slash, temporary-prefix, history/worker/file patterns or negations are generated. All descendants of that directory, including agent.json, saved triggers, history and private runtime, are ignored by default. Honor a custom GIT_HARNESS_DIR with its literal escaped name. This directory rule does not hide explicit direct-file layouts outside that directory, external config destinations or symlink referents; document the actual scope rather than adding extra patterns. Preserve unrelated user rules and replace only the previous managed block. Existing tracked files remain tracked; no auto-untracking/deletion, and deliberate git add -f remains available for selected portable/config files. Atomic temporary producers keep their existing cleanup guarantees; removing the ignore prefix does not authorize changing unrelated files.
 
 For Codex, Claude Code, OpenCode, Pi and Antigravity, each generated hook command
 MUST be one direct launch command with normal argument quoting. Do not embed a
@@ -29,14 +32,7 @@ for this release. Do not add automatic migration or support wrappers for the old
 inline version-bound commands. Preserve unrelated user hooks, normal trust and
 all existing lifecycle, registration, delivery and history behavior.
 
-Managed block (keep under 100 words):
-
-```markdown
-<!-- git-harness:begin -->
-## Agent communication
-Use `uvx git-harness message --target PATH "TEXT"` to contact a running agent. Use `uvx git-harness check --target PATH` to check availability. Run `uvx git-harness prime` for usage. Lifecycle integrations register sessions. If registration is missing, run `uvx git-harness init` inside the session.
-<!-- git-harness:end -->
-```
+The obsolete communication block is cleanup input only, never emitted. Its removal does not remove native status/Stop callbacks or the general MCP configuration. Preserve the separate existing legacy inline-hook policy; this change authorizes no compatibility wrapper or user hook migration beyond the recognized instruction block.
 
 Required native trust/consent actions and exact non-inherited nested setup steps
 MUST appear as concise setup results on config stdout unless --quiet. Keep stderr
@@ -53,12 +49,7 @@ Print concise Markdown (target <=200 words) covering init, check, run, stop, mes
 ## R3 - Lifecycle
 
 Keep deterministic native hooks/plugins small. Startup records verified native
-SID/process/cwd and the fixed selected target. Exit stops only workers bound to
-the captured original session label/process; repeated or stale callbacks do not
-replace a live session or stop a successor's workers. Follow FEATURE-003 R5's
-simple identity model; do not enroll activation nonces or reconstruct callback
-ownership from the newest descriptor. Same-SID reload may refresh an endpoint
-without changing the label or destroying workers.
+SID/process/cwd and the fixed selected target. Exit stops only workers bound to the captured original private generation/process/SID; repeated or stale callbacks cannot replace a successor or stop its workers. Follow FEATURE-003 R5 without enrollment/challenge protocols or adoption from the newest descriptor. Same admitted-runtime reload refreshes endpoints without changing generation or restarting workers; public agent_id remains stable across all valid transitions.
 
 Native hooks must not perform bulk history sync/import/export or wait for a model
 turn, endpoint handshake or repeated process attestation before allowing user
@@ -83,7 +74,7 @@ leaving registration attributed to a new harness that never registered.
 No role names or directory conventions beyond target resolution in core. Test standard repo and repo/agents/role/1 and /2 with common config. Register each launch directory independently, never the config root. Where discovery is not inherited, config must report the required local link/config and provide exact tested instructions. Do not recursively modify arbitrary nested directories. Existing agent role skills remain optional consumers.
 ## R5 - Resource ownership
 
-The config command calls the common Harness.configure interface. Each harness owns its integration resources in its Python package and knows the native installation paths. Use importlib.resources to read packaged files. Build Codex and Claude hook fragments as Python dictionaries in their adapters. Do not ship hooks.json or settings.json templates. Keep OpenCode TypeScript with OpenCode and Pi TypeScript with Pi. Keep additional helper assets with the harness that uses them. Do not put these resources in a shared templates directory. Keep managed AGENTS.md text and prime output in their command modules or shared harness-neutral functions. The config command MUST NOT contain harness-specific installation branches. Test resource access from an installed wheel.
+The config command calls the common Harness.configure interface. Each harness owns its integration resources in its Python package and knows the native installation paths. Use importlib.resources to read packaged files. Build Codex and Claude hook fragments as Python dictionaries in their adapters. Do not ship hooks.json or settings.json templates. Keep OpenCode TypeScript with OpenCode and Pi TypeScript with Pi. Keep additional helper assets with the harness that uses them. Do not put these resources in a shared templates directory. Keep prime output and narrowly recognized legacy instruction-block cleanup in command modules or harness-neutral functions; do not generate AGENTS.md guidance. The config command MUST NOT contain harness-specific installation branches. Test resource access from an installed wheel.
 
 ## R6 - Selective configuration merge
 
@@ -95,7 +86,7 @@ Only an explicit `git-harness run` (including MCP run's terminal command) automa
 
 With no definitions retain ordinary blocking child waiting. Otherwise observe until the first verified current launch receipt or native exit, reconcile saved definitions once, then return permanently to ordinary blocking child waiting. Do not busy-poll a registered TUI or restart a worker after a user's stop in that same run. No total interactive lifetime deadline is introduced.
 
-Start missing definitions detached through the installed invocation and typed saved settings. Reuse equivalent-current-worker exclusion, owner labels, PID/birth checks and target locks. Safely retire positively stale records; unknown records remain untouched. A concurrent save/start cannot duplicate a worker. A fast-exiting native child cannot leave restored workers behind: recheck the captured owner before each start and preserve original-owner final cleanup. Unconfirmed registration starts no workers.
+Start missing definitions detached through the installed invocation and typed saved settings. Reuse equivalent-current-worker exclusion, captured private owner generations, PID/birth checks and target locks; public agent_id alone is not current-worker authority. Safely retire positively stale records; unknown records remain untouched. A concurrent save/start cannot duplicate a worker. A fast-exiting native child cannot leave restored workers behind: recheck the captured owner before each start and preserve original-owner final cleanup. Unconfirmed registration starts no workers.
 
 One operational definition failure must not kill the TUI or block restoration of independent valid definitions. Preserve its configuration, put a named failure in the existing target diagnostic log, and let check distinguish saved-but-not-running from running/unknown. Preserve native exit/finalization error semantics. Invalid saved configuration detected before spawn follows existing invalid-setup refusal. No new stdout/stderr noise in the native UI, log service or recovery registry.
 

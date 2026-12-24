@@ -34,6 +34,12 @@ configuration carried between harnesses.
 
 Adopt the upstream validated event model where practical; define and document a versioned serialization mapping before implementation. At minimum preserve ordered user/assistant text, linked completed tool calls and results, supported images and compatible compaction summaries. Each record has stable canonical event identity and source provenance (harness, native session, native event identity or validated cursor). Preserve repeated identical text as separate events. Do not migrate private/signed reasoning, auth stores, pending approvals, shell state, caches or runtime configuration. Record omitted/transformed event counts and reasons without content. Preserve source files for unsupported content. Do not claim lossless migration.
 
+### Pi v3 context-edit control records
+
+Recognize legitimate context_edit records as typed native tree entries, not a malformed session header. Validate required IDs/parents/timestamps, prior editable target and selected compaction-aware branch before projection. The observed supported minimal case is replacement=null targeting an earlier assistant error message whose content is empty and contributes no canonical text/tool/image event. Preserve physical prefix/cursor/provenance and canonical events, and report the unrepresented control through existing loss/omission accounting; never rewrite the native file or earlier canonical events.
+
+A context edit changing nonempty semantic content, unsupported replacement/target, unknown control type, orphan/duplicate link or divergence remains a precise named history refusal until its mapping is separately approved. Do not silently ignore arbitrary edits, choose a file-tail leaf, reset a cursor or invent a new SID to bypass the conflict. Repeated checkpoint/resume of the supported case must be idempotent and retain previous canonical content. New diagnostics identify the actual unsupported record/precondition without printing private content.
+
 ## R4 - Index and transaction
 
 Keep a versioned portable index for canonical revision, source/event provenance,
@@ -152,4 +158,3 @@ promise full context restoration or unchanged token costs.
 ## R7 - Source ownership
 
 The shared history.py owns the portable event model, JSONL storage, rotation, index, synchronization direction, transaction recovery and conflict detection. The sync command calls these common operations. The run command uses the same operations before launch. The shared module MUST NOT parse or generate native harness formats. Each Harness implementation provides read_history and write_history. Put all adapted session-migrate native readers and writers inside the corresponding harness package. Put only harness-neutral model and validation code in the common module. Preserve applicable upstream copyright and license notices. Both native and common components exchange typed portable records and cursor results. Do not create a second native adapter registry.
-

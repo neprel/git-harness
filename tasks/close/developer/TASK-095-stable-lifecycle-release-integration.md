@@ -79,7 +79,7 @@ Mind: reused NORM001, generation/ABA findings, native-exit diagnostic attributio
 Move to done/developer for manager readiness closure. This accepts the future manager-delivery handoff, never claims those future operations done. No owner reapproval/intermediate gate added.
 
 ## Post-closure manager delivery — FUTURE, not yet performed
-- [ ] Apply/archive approved CHANGE-021 with base checks after readiness closure.
+- [x] Apply/archive approved CHANGE-021 with base checks after readiness closure.
 - [ ] Recheck version/tag availability and perform already authorized exact-source tag/Trusted Publishing.
 - [ ] Verify actual publication/provenance and downloaded wheel/sdist bytes against that tag run's original artifact.
 - [ ] Complete authorized safe consolidation/cleanup preserving source/task ancestry, owner files/index/private evidence.
@@ -89,3 +89,5 @@ Owner approved CHANGE-021 on 2026-12-23; no product changes preceded approval. R
 
 ## Closure
 Manager closed successful readiness on 2026-12-24 after independent FINAL ACCEPTf6d5f3d5 of exact0b22/source1.0.8. All six readiness criteria pass; no blocker/debt. Three exact-main full seven-job greens, build-only51485120128/artifact17727101053/fresh29/source parity/final bounded privacy and exact protection verified. Initial5/revised agreed8 preserved. Post-closure delivery checklist remains explicitly unchecked until manager actually applies specs, publishes/verifies and cleans up; no future action claimed complete by this closure.
+
+Manager applied/archived CHANGE-021 on 2026-12-24: all nine base/approved-byte checks passed after successful readiness closure. Version1.0.8 tag/PyPI availability rechecked absent; publication and cleanup still not performed.

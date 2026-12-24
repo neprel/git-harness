@@ -6,7 +6,7 @@ Use one local CLI to register, start, resume, contact and monitor coding-agent s
 
 ## Scope
 
-Support Codex, Claude Code, OpenCode, Pi and Antigravity CLI interactive local sessions. Prefer native message delivery. Use tmux only when delivery is safe. Support Linux and macOS first. Keep Windows-compatible core code; do not claim Windows integration support until tests pass. Support regular projects and nested agent role/instance directories. One active registered session per target directory.
+Support Codex, Claude Code, OpenCode, Pi and Antigravity CLI interactive local sessions. Prefer native message delivery. Use tmux only when delivery is safe. Support Linux and macOS first. Keep Windows-compatible core code; do not claim Windows integration support until tests pass. Support regular projects and nested agent role/instance directories. One active registered session per target directory. The descriptor agent_id identifies that logical target across ordinary restarts and harness/session switches; private ownership generations distinguish its successive runtimes.
 
 ## Compatibility
 
@@ -126,7 +126,7 @@ Use explicit command and harness registries. Keep cli.py limited to parser setup
 
 ## Common rules
 
-The package MUST NOT make LLM calls. The receiving harness can use inference to process a message. The CLI MUST work without AGENTS.md or skills. Keep configuration local. Use atomic publication, per-target locking and simple current-session checks under FEATURE-002/FEATURE-003. Do not modify a native session that is active. Do not remove conversation history. Do not bypass harness trust or approval. Keep stdout machine-readable when JSON output is requested; send diagnostics to stderr. Do not print transcript contents or secrets in diagnostics. Fail safely when session identity or delivery is uncertain.
+The package MUST NOT make LLM calls. The receiving harness can use inference to process a message. The CLI MUST work without AGENTS.md or skills. Keep configuration local. Use atomic publication, per-target locking and simple current-session checks under FEATURE-002/FEATURE-003. Do not modify a native session that is active except the narrowly authorized captured-session OpenCode interruption during normal managed exit under FEATURE-003 R5. That exception does not authorize active-history import/rewrites, unrelated-session changes or takeover of retained writers in later operations. Do not remove conversation history. Do not bypass harness trust or approval. Keep stdout machine-readable when JSON output is requested; send diagnostics to stderr. Do not print transcript contents or secrets in diagnostics. Fail safely when session identity or delivery is uncertain.
 
 ## Status
 

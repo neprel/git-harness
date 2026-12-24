@@ -43,11 +43,11 @@ Use lightweight native status/hook session/process data to register the selected
 conversation. Empty native conversation IDs before a natural user turn must not
 trigger an artificial prompt; report pending/unavailable until actual identity
 is published. When it becomes available, register the actual Antigravity harness,
-not a predecessor's label. Do not perform indefinite 20/100Hz observation loops
+with the persistent logical agent_id and a verified current private generation under FEATURE-002, not a predecessor's runtime association. Do not perform indefinite 20/100Hz observation loops
 or heavy hashing in status-line callbacks.
 
 SessionStart, turn-end Stop and actual native exit are distinct. A turn-end Stop
-never terminates current workers. Capture original process/SID/label for cleanup;
+never terminates current workers. Capture original process/SID/private generation for cleanup;
 late callbacks do not borrow a successor. Managed foreground run waits normally
 for native exit, then checkpoints retained native history and stops its original
 workers under FEATURE-005. Direct-native history uses the explicit-sync/next-run

@@ -1,7 +1,7 @@
 ---
 id: CHANGE-021
 title: Stable logical identity, ordinary native lifecycle and minimal local configuration
-status: approved
+status: applied
 base_revision: 2ba579dbacdd59fc8aff85a71629595ed372c10d
 ---
 # Purpose and confirmed intent
@@ -77,3 +77,6 @@ No other blocker found in the reviewed scope: the six scenarios express restart/
 Reviewer/1 independent STATIC **PASS** at e7c64ae3554f2a2016c5cb6b8f27f34d7ac4f558, 2026-12-23. B1 resolved: full FEATURE-009/012 replacements are listed, preserve unaffected base clauses and consistently separate stable logical ID from fresh private runtime generation. Affected 002 GC/local proof, 004 reconnect/saved definition and 006 restoration selectors now use private generation rather than public-label equality. Current 009/012 still match recorded base; no application conflict. B2 resolved: SPEC Common rules references only the captured-session OpenCode normal-managed-exit exception under 003 R5, explicitly retaining active-history, unrelated-session and retained-writer prohibitions.
 
 Inspected the exact correction diff and all ten live draft artifacts against that revision; six scenarios, initial five-task/26-point proposal and release boundaries remain unchanged. No remaining blocker or new finding; prior adequate static assessment reused. This is contract-packet review only, not owner approval, settled implementation estimates or product acceptance. No product/current-spec edits, Native/API/test replay or task movement.
+
+# Application outcome
+Applied and archived by manager/1 on 2026-12-24 after successful TASK-090–095 closures, independent final readinessf6d5f3d5 and three exact-source seven-job greens/build-only/privacy acceptance. All nine listed current artifacts matched recorded base before application; proposed content matched approved e7c64ae3 exactly. No unrelated current artifact or owner overlay changed. Owner approval2026-12-23/d5a4fd43 and review6fe1f785 retained; implementation/publication source0b22 is separate from private specification history. Actual tag/publication/cleanup are tracked post-closure in TASK-095.
