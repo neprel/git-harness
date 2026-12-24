@@ -2,8 +2,8 @@
 id: TASK-101
 title: Restore durable Claude Channels continuation with proven branch authority
 priority: 1
-points: 5
-estimate_status: pending
+points: 8
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-022
@@ -31,7 +31,11 @@ Queued for ONE affected101/100 estimate batch. Initial5 pending; no runtime edit
 Mind: NORM001, native target-attribution/branch invariants and Native-api-before-terminal-workaround lessons apply. Real source persistence and branch authority are separate; keep UNKNOWN until resolved.
 
 ## Estimation
-Manager initial5 provisional for the bounded owning-codec/authority correction, with captured causal data and existing regression corpus; developer must assess uncertainty/verification and completed comparables, reviewer one response.100 proposes8 excluding101; accepted097–099/prior work not recounted. Preserve initial values, no elapsed inflation. If the criterion is infeasible without contract change, report blocker/scope decision rather than use points as authority.
+Manager initial5 preserved. Developer/1 proposes **8 points** in ONE affected101/100 batch, conditional on a manager-resolved, independently assessed Native-supported branch mapping before runtime edits. This is not an estimate of unlimited research or permission to invent semantics. If the mapping cannot meet the current fork/rewind guarantees, or needs new public schema/dependency/proof registry, stop and escalate the contract/scope rather than implement within this number.
+
+The bounded component couples selected-graph interpretation with exact ended-source/profile/generation authority, historical physical-prefix/event interpretation, v2/v3/imported cursor continuity and later live-resume behavior. Private replay and the existing corpus reduce discovery but do not supply a missing authority discriminator. Controls must distinguish explicit/newer selection and pending/fork/compaction from the permitted completed suffix, retain idempotence/preview/no-write and preserve other adapters. This is materially broader than a single predicate fix. Completed TASK092(5) had two narrow Pi mappings with established wrapper/null-edit semantics; TASK091(8) coupled private-generation authority, receipts and legacy migration across lifecycle boundaries. TASK101 is narrower in adapter count than091 but has similarly coupled authority/compatibility uncertainty. TASK095 revised8 illustrates that a proven lifecycle gap can expand a nominal integration5; its worker algorithm is not counted here.
+
+Exclude completed097–099, TASK100 AG accounting, Native fixture setup/oracles and integrated bothOS/fullcoverage/packages/privacy/release gates (remaining100). No elapsed-work adjustment. Initial manager5 and prior1005→8 preserved. Safe pause100 agreed by developer; source157 and all captures/history/owner/index remain untouched. No implementation or Native until settled batch verification AND the separate mapping disposition. Mind: reused bounded02ed/R1 authority assessment and completed091/092/095 comparisons; no new source research or capture needed for estimation.
 
 ## Review request
 Normal initial submission after approved design/owning criteria, exact tested revision/adequate proof/limits; original reviewer1 direct corrections. Do not accept a heuristic merely because it makes one fixture green.100 final gates unchanged.
