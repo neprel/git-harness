@@ -28,8 +28,9 @@ Approve the client's normal project and tool permissions. For other clients or
 custom directories, follow [setup](works/docs/configuration.md).
 Use [project-local MCP tools](works/docs/mcp.md) for the same operations inside a client.
 
-**Upcoming patch:** all five clients use native messaging only; managed Claude
-runs select Channels automatically. With 1.0.8, Claude messaging needs the
+This checkout uses native messaging for all five clients; managed Claude runs
+select Channels automatically. Install this checkout or a matching release for
+that behavior. With 1.0.8, Claude messaging needs the
 [explicit Channels launch](works/docs/configuration.md#installed-invocation-and-trust).
 Native trust, development confirmation and organization policy still apply.
 
@@ -106,7 +107,7 @@ live sessions or account files. [Git handoff](works/docs/history.md#git-handoff)
 ## Limits and guides
 
 - Native setup and policy control availability. [Verified modes and limits](works/docs/testing.md).
-- Upcoming native-only messaging has no terminal fallback for these five clients;
+- Native-only messaging has no terminal fallback for these five clients;
   shared guarded terminal delivery is reserved for future clients without native messaging.
 - [CLI](works/docs/cli.md) · [Saved automation](works/docs/cli.md#saved-watcher-and-timer-definitions) ·
   [Product overview](works/README.md) · [Publishing](works/PUBLISHING.md)

@@ -15,8 +15,9 @@ MCP discovery and compatible legacy initialization; no HTTP listener is started.
 
 ## Five-client local setup
 
-Published 1.0.6 predates this facade. Use the [checkout installation](../README.md#install-and-run)
-or a release whose matching documentation includes MCP.
+Use the [checkout installation](../README.md#install-and-run) or a matching release.
+Published 1.0.8 includes this facade; newer checkout messaging behavior is described
+in the current [delivery guide](delivery.md).
 
 ```sh
 cd agents/developer/1

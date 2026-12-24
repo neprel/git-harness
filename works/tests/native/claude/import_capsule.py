@@ -11,6 +11,7 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from tests.native.claude.channel_fixture import startup
 from tests.support.provisioning import verify_client, verify_node
 
 PAYLOAD = "TASK012_IMPORTED_NEW_世界\nexact new line"
@@ -35,7 +36,9 @@ def controller_report(path, returncode):
 def classify(request, fixture):
     from tests.native.claude.capsule import (
         TITLE_TOOLS_PREFIX,
+        channel_payload,
         deferred_tools_reminder,
+        without_channel_context,
         without_project_instructions,
     )
 
@@ -71,7 +74,9 @@ def classify(request, fixture):
         raise ValueError("ordered imported context differs")
     content = messages[-1].get("content")
     context = (
-        without_project_instructions(content[:-1], fixture) if isinstance(content, list) else []
+        without_channel_context(without_project_instructions(content[:-1], fixture), fixture)
+        if isinstance(content, list)
+        else []
     )
     if (
         not isinstance(content, list)
@@ -83,7 +88,7 @@ def classify(request, fixture):
             block.get("text", "").startswith(prefix)
             for block, prefix in zip(context, fixture["main_context_prefixes"], strict=True)
         )
-        or content[-1].get("text") != PAYLOAD
+        or content[-1].get("text") != channel_payload(PAYLOAD)
     ):
         raise ValueError("unrecognized imported new-turn shape")
     return "main"
@@ -299,7 +304,10 @@ def exercise(request, monkeypatch, output, root):
         monkeypatch.setattr(Handler, "parse_request", parse)
         monkeypatch.setattr(Handler, "do_HEAD", head, raising=False)
         monkeypatch.setattr(Handler, "_messages", messages)
-        with offline_provider(steps=(Step(), Step()), max_requests=2) as provider:
+        with (
+            offline_provider(steps=(Step(), Step()), max_requests=2) as provider,
+            startup(output, root, environment, monkeypatch, mac_confined=mac),
+        ):
             environment["ANTHROPIC_BASE_URL"] = provider.url
             home = native_home(environment)
             home.joinpath("settings.json").write_text(
@@ -310,7 +318,8 @@ def exercise(request, monkeypatch, output, root):
             project.joinpath("settings.json").write_text(
                 json.dumps(
                     {
-                        "disabledMcpjsonServers": ["git-harness", "git-harness-tools"],
+                        "disabledMcpjsonServers": ["git-harness-tools"],
+                        "enabledMcpjsonServers": ["git-harness"],
                         "env": {"TASK012_USER_SETTING": "preserve"},
                         "hooks": {
                             "SessionStart": [
@@ -329,7 +338,8 @@ def exercise(request, monkeypatch, output, root):
                 )
             )
             configured = json.loads(project.joinpath("settings.json").read_text())
-            assert configured["disabledMcpjsonServers"] == ["git-harness", "git-harness-tools"]
+            assert configured["disabledMcpjsonServers"] == ["git-harness-tools"]
+            assert configured["enabledMcpjsonServers"] == ["git-harness"]
             assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
             assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
             report["configuration_preserved_user_entries"] = True

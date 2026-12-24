@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 import resource
-import secrets
 import shlex
 import shutil
 import subprocess
@@ -37,7 +36,7 @@ from git_harness.history import (  # noqa: E402
     canonical_event_id,
     synchronize,
 )
-from git_harness.processes import read_workers  # noqa: E402
+from git_harness.processes import ProcessIdentity, read_workers  # noqa: E402
 from git_harness.session import (  # noqa: E402
     NativeSession,
     Target,
@@ -178,14 +177,22 @@ def timer_log_facts(path):
     ]
     facts.update(
         timer_due_count=sum(line == "tick: 1 pending notification" for line in lines),
-        timer_send_count=sum(line.startswith("send: ") for line in lines),
-        timer_accepted_count=sum(line.startswith("send: accepted via ") for line in lines),
+        timer_send_count=sum(
+            line.startswith("send: ")
+            or line == "Message sent."
+            or line.startswith("Message not sent:")
+            or line.startswith("Delivery not confirmed.")
+            for line in lines
+        ),
+        timer_accepted_count=sum(
+            line == "Message sent." or line.startswith("send: accepted via ") for line in lines
+        ),
     )
     return facts
 
 
 class Actor:
-    def __init__(self, root, binary, environment, cwd, sid=None):
+    def __init__(self, root, binary, environment, cwd, sid=None, *, managed=False):
         self.root, self.cwd, self.environment = root, cwd, environment
         self.target = Target(cwd / ".sessions/chosen.json", cwd)
         self.actions, self.submission, self.terminal_replies = [], {}, set()
@@ -194,34 +201,67 @@ class Actor:
         self.watch_facts = {}
         self.read_error = 0
         self.read_calls, self.read_result, self.read_events = 0, 0, None
-        self.view = View(
+        arguments = (
             [
+                sys.executable,
+                "-I",
+                "-B",
+                "-m",
+                "git_harness",
+                "run",
+                "--harness",
+                "antigravity",
+                "--target",
+                str(self.target.path),
+            ]
+            if managed
+            else [
                 str(binary),
                 "--model",
                 wire.SELECTOR,
                 "--settings",
                 str(cwd / ".agents/git-harness-antigravity-settings.json"),
                 *(["--conversation", sid] if sid else []),
-            ],
-            environment,
-            cwd,
+            ]
         )
+        if managed:
+            assert sid is None
+            assert (
+                not {"ANTIGRAVITY_SERVER_CSRF_TOKEN", "ANTIGRAVITY_CSRF_TOKEN"} & environment.keys()
+            )
+        self.view = View(arguments, environment, cwd)
         while True:
-            process = psutil.Process(self.view.pid)
-            if (
-                process.create_time() == self.view.birth
-                and Path(process.exe()).resolve() == binary
-                and process.cwd() == str(cwd)
-            ):
-                break
             self.view.pump()
+            assert self.view.status is None, (
+                "managed/native root exited before native child capture"
+            )
+            parent = psutil.Process(self.view.pid)
+            assert parent.create_time() == self.view.birth
+            candidates = parent.children(recursive=True) if managed else [parent]
+            selected = [
+                process
+                for process in candidates
+                if Path(process.exe()).resolve() == binary
+                and process.cwd() == str(cwd)
+                and process.uids().real == os.geteuid()
+            ]
+            assert len(selected) <= 1, "ambiguous native child"
+            if selected:
+                process = selected[0]
+                self.native = ProcessIdentity(process.pid, process.create_time())
+                if managed:
+                    native_environment = process.environ()
+                    server = native_environment.get("ANTIGRAVITY_SERVER_CSRF_TOKEN")
+                    assert server and server == native_environment.get("ANTIGRAVITY_CSRF_TOKEN")
+                    assert native_environment.get(runtime.REGISTRATION) == str(self.target.path)
+                break
         with binary.open("rb") as stream:
             observed_hash = hashlib.file_digest(stream, "sha256").hexdigest()
         (root / "owner.json").write_text(
             json.dumps(
                 {
-                    "pid": self.view.pid,
-                    "birth": self.view.birth,
+                    "pid": self.native.pid,
+                    "birth": self.native.created_at,
                     "cwd": str(cwd),
                     "executable": str(binary),
                     "sha256": observed_hash,
@@ -261,7 +301,10 @@ class Actor:
         data = read_registration(self.target)
         owner, alive = registered_owner(self.target, data)
         assert alive is True and owner is not None
-        assert (owner.process.pid, owner.process.created_at) == (self.view.pid, self.view.birth)
+        assert (owner.process.pid, owner.process.created_at) == (
+            self.native.pid,
+            self.native.created_at,
+        )
         session = native_session(self.target, data, owner)
         if self.sid:
             assert session.session_id == self.sid
@@ -276,7 +319,7 @@ class Actor:
             value
             for file in (self.root / "evidence").glob("hook-Stop-*.json")
             if (value := json.loads(file.read_text())).get("origin_verified") is True
-            and value.get("ppid") == self.view.pid
+            and value.get("ppid") == self.native.pid
             and value.get("conversation_id") == self.sid
             and value.get("fully_idle") is True
             and value.get("continuation_active") is False
@@ -458,7 +501,12 @@ def watcher_log_facts(lines):
     }
     for status in ("accepted", "deferred", "uncertain", "unavailable", "unsupported"):
         result["watcher_send_" + status] = sum(
-            line.startswith("send: " + status + " via ") for line in lines
+            (line == "Message sent." or line.startswith("send: accepted via "))
+            if status == "accepted"
+            else line.startswith("Delivery not confirmed.")
+            if status == "uncertain"
+            else line.startswith("send: " + status + " via ")
+            for line in lines
         )
     return result
 
@@ -704,8 +752,6 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
         "GIT_HARNESS_DIR": ".sessions",
         "GIT_HARNESS_FILE": "chosen.json",
     }
-    token = secrets.token_urlsafe(32)
-    environment.update(ANTIGRAVITY_SERVER_CSRF_TOKEN=token, ANTIGRAVITY_CSRF_TOKEN=token)
     assert not any(key in environment for key in ("TMUX", "TMUX_PANE"))
     cwd = root / "work/agents/developer/1"
     cwd.mkdir(parents=True)
@@ -716,6 +762,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
         json.dumps(
             {
                 "modelProvider": "gemini",
+                "model": wire.MODEL_LABEL,
                 "statusLine": {
                     "type": "command",
                     "command": "printf GH_NATIVE_USER_STATUS",
@@ -747,7 +794,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
             write_incomplete_report(progress_report, progress_case, report["stage"])
             configure(root, cwd, environment)
             assert "Git Harness" in call(cwd, caller, ["prime"]).stdout
-            actor = Actor(root, binary, environment, cwd)
+            actor = Actor(root, binary, environment, cwd, managed=delivery_only)
             active_started = time.monotonic()
             report["stage"] = "seed-primary"
             write_incomplete_report(progress_report, progress_case, report["stage"])
@@ -799,7 +846,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                             DEFAULTS.timeout,
                         ],
                     )
-                    assert "native accepted:" in response.stdout
+                    assert response.stdout == "Message sent.\n"
                     report["busy_from_admitted_once"] = sent = True
                     provider.release_first.set()
                     continue
@@ -812,8 +859,12 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                         continue
                     if not actor.paired(session):
                         continue
-                    assert not store_for(actor).index_path.exists()
-                    report["disabled_history_not_created"] = True
+                    if delivery_only:
+                        assert len(events(actor)) == 4
+                        report["default_managed_native_delivery"] = True
+                    else:
+                        assert not store_for(actor).index_path.exists()
+                        report["disabled_history_not_created"] = True
                     if not delivery_only:
                         call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
                         assert len(events(actor)) == (2 if checkpoint_only else 4)
@@ -837,7 +888,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                             DEFAULTS.timeout,
                         ],
                     )
-                    assert "native accepted:" in response.stdout
+                    assert response.stdout == "Message sent.\n"
                     enabled = True
                     report["stage"] = "nested-checkpoint"
                     write_incomplete_report(progress_report, progress_case, report["stage"])
@@ -851,7 +902,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                     ):
                         continue
                     if delivery_only:
-                        assert not store_for(actor).index_path.exists()
+                        assert store_for(actor).index_path.exists()
                     else:
                         report["nested_automatic_checkpoint_before_explicit_sync"] = True
                     if checkpoint_only:
@@ -946,13 +997,13 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                 ):
                     assert not workers(actor)
                     if delivery_only:
-                        assert not store_for(actor).index_path.exists()
-                        report["history_disabled_until_final_sync"] = True
+                        assert store_for(actor).index_path.exists()
+                        report["managed_history_enabled"] = True
                     report["stage"] = "primary-exit"
                     write_incomplete_report(progress_report, progress_case, report["stage"])
                     actor.close_normally()
                     if delivery_only:
-                        assert not store_for(actor).index_path.exists()
+                        assert store_for(actor).index_path.exists()
                     report["stage"] = "final-sync"
                     write_incomplete_report(progress_report, progress_case, report["stage"])
                     call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
@@ -1225,13 +1276,13 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                 report["failure_observation"].update(callback_failure_facts(status_facts))
                 with suppress(Exception):
                     report["final_read_facts"] = read_facts(
-                        psutil.Process(actor.view.pid), actor.cwd
+                        psutil.Process(actor.native.pid), actor.cwd
                     )
                 report["actor"] = {
                     "reply_sources": actor.reply_sources,
                     "sid": actor.sid,
-                    "pid": actor.view.pid,
-                    "birth": actor.view.birth,
+                    "pid": actor.native.pid,
+                    "birth": actor.native.created_at,
                     "consent_actions": actor.actions,
                     "submission": actor.submission,
                     "cursor": actor.view.renderer.cursor(),

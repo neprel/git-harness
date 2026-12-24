@@ -17,7 +17,7 @@ def request_case(request):
     content = [
         {"type": "text", "text": prefix + "\ncontrolled native context\n</system-reminder>"}
         for prefix in wire["main_context_prefixes"]
-    ] + [{"type": "text", "text": module.PAYLOAD}]
+    ] + [{"type": "text", "text": capsule.channel_payload(module.PAYLOAD)}]
     messages = []
     if module is import_capsule:
         messages = [
@@ -248,3 +248,35 @@ def test_title_output_format_never_changes_main_classification(request_case, mon
     body["output_config"] = {"format": {"type": "unknown-title-format"}}
     monkeypatch.setattr(capsule, "title_reply", lambda _: pytest.fail("Main used title reply"))
     assert module.classify(body, wire) == "main"
+
+
+def test_resumed_channel_requires_actual_prior_pair_and_new_notification(request_case):
+    module, wire, body = request_case
+    if module is not capsule:
+        return
+    first = copy.deepcopy(body["messages"][0])
+    body["messages"] = [
+        first,
+        {"role": "assistant", "content": capsule.FIXED},
+        {
+            "role": "user",
+            "content": [{"type": "text", "text": capsule.channel_payload(capsule.RESUME_PAYLOAD)}],
+        },
+    ]
+    assert capsule.classify(body, wire) == "resume-main"
+    for change in ("prior", "plain", "foreign", "error"):
+        wrong = copy.deepcopy(body)
+        if change == "prior":
+            wrong["messages"][1]["content"] = "wrong prior reply"
+        elif change == "plain":
+            wrong["messages"][-1]["content"][-1]["text"] = capsule.RESUME_PAYLOAD
+        elif change == "foreign":
+            wrong["messages"][-1]["content"][-1]["text"] = capsule.channel_payload("foreign")
+        else:
+            wrong["messages"][-1]["content"].append({"type": "tool_result", "is_error": True})
+        with pytest.raises(ValueError):
+            capsule.classify(wrong, wire)
+    classes = ["main", "title"]
+    assert capsule.admit(body, wire, classes) == "resume-main"
+    with pytest.raises(ValueError, match="duplicate"):
+        capsule.admit(body, wire, classes)

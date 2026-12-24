@@ -67,6 +67,8 @@ _spec.loader.exec_module(_probe_observer)
 PAYLOAD = "TASK012_CORE_世界\nexact second line"
 UNSENT = "TASK012_UNSENT"
 FIXED = "TASK012_FIXED_REPLY"
+RESUME_PAYLOAD = "TASK100_RESUMED_CHANNEL_世界\nexact resumed line"
+RESUME_FIXED = "TASK100_RESUMED_CHANNEL_REPLY"
 _MANAGED_MCP_OPTIONS = (
     "Use this MCP server",
     "Use this and all future MCP servers in this project",
@@ -698,7 +700,7 @@ class Scenario:
             "--timeout",
             "5s" if expected is None else str(int(DEFAULT_TIMEOUT)) + "s",
         ]
-        if expected == 0 and args[:1] == ("message",):
+        if args[:1] == ("message",):
             result = _with_pty_pump(
                 getattr(self, "client", None),
                 _message_command,
@@ -964,6 +966,38 @@ class Scenario:
         observe(self.state, owned_startup_pending=False)
         return False
 
+    def development_consent(self, row):
+        if "WARNING:Loadingdevelopmentchannels" not in "".join(row["text"].split()):
+            return False
+        from tests.native.cycle_controller import claude_consent
+
+        done = {"dev"} if getattr(self, "_development_done", False) else set()
+        action = claude_consent(row["text"], done, self.target.launch_directory)
+        if action is not None:
+            assert action == ("dev", b"1")
+            before = hashlib.sha256(row["text"].encode()).hexdigest()
+            self.keys("normal-local-development-consent-once", "1")
+            self.wait_screen(
+                lambda current: (
+                    hashlib.sha256(current["text"].encode()).hexdigest() != before
+                    and "WARNING:Loadingdevelopmentchannels" not in "".join(current["text"].split())
+                    and any(
+                        marker in "".join(current["text"].split())
+                        for marker in (
+                            "?forshortcuts",
+                            "NewMCPserverfoundinthisproject:",
+                            "Accessingworkspace:",
+                            "Trustthisfolder?",
+                            "Securitynotes:",
+                            "DoyouwanttousethisAPIkey?",
+                        )
+                    )
+                )
+            )
+            self._development_done = True
+            self.state.setdefault("managed_channels_consent", []).append(self.phase)
+        return True
+
     def wait_empty(self, *, startup=False):
         while True:
             self.remaining(1)
@@ -971,6 +1005,8 @@ class Scenario:
             self.state.setdefault("failure_observation", {}).update(composer_facts(row))
             if row["fields"][1] == "1":
                 raise RuntimeError("actual Core/helper exited before verified input")
+            if startup and self.development_consent(row):
+                continue
             if startup and "NewMCPserverfoundinthisproject:" in "".join(row["text"].split()):
                 managed_mcp_consent(row["text"], self)
                 time.sleep(0.15)
@@ -984,7 +1020,7 @@ class Scenario:
                 time.sleep(0.15)
                 continue
             native, state = self.view()
-            if state.available is True and state.safe_terminal:
+            if state.available is True and state.status == "idle" and "url" in native.endpoints:
                 with suppress(Exception):
                     self._failure_native = (
                         self.phase,
@@ -994,7 +1030,7 @@ class Scenario:
                     )
                 return native
             time.sleep(0.15)
-        raise TimeoutError("actual public probe did not confirm exact empty input")
+        raise TimeoutError("actual current Channels did not confirm native idle")
 
     def onboard(self):
         done = set()
@@ -1047,6 +1083,8 @@ class Scenario:
                 done.add("trust")
             elif "NewMCPserverfoundinthisproject:" in compact:
                 managed_mcp_consent(row["text"], self)
+            elif self.development_consent(row):
+                pass
             elif "?forshortcuts" in compact or "trust" in done:
                 # After normal generated-workspace consent, readiness is the
                 # existing exact-owner/actual-empty-input probe, not footer text.
@@ -1060,6 +1098,7 @@ class Scenario:
         self._failure_native = None
         self._failure_frame = None
         self.phase = phase
+        self._development_done = False
         self.launch_started = time.monotonic()
         try:
             self.previous = read_registration(self.target)
@@ -1120,54 +1159,28 @@ class Scenario:
     def message_when_ready(self, native, text):
         descriptor = read_registration(self.target)
         assert native.owner is not None and descriptor["agent_id"] == native.owner.agent_id
-        accepted = None
 
         def same_runtime():
             current = read_registration(self.target)
             owner, alive = registered_owner(self.target, current)
             assert current == descriptor and owner == native.owner and alive is True
+            assert owner.runtime_id == native.owner.runtime_id
             assert native_session(self.target, current, owner) == native
 
-        def attempt(_row):
-            nonlocal accepted
-            self.remaining(1)
+        def ready(_row):
             same_runtime()
             current, state = self.view()
             assert current == native
             same_runtime()
-            if not (state.available is True and state.status == "idle" and state.safe_terminal):
-                return False
-            count = len(self.state["cli"])
-            try:
-                result = self.cli("message", text)
-            except RuntimeError:
-                same_runtime()
-                if len(self.state["cli"]) == count + 1:
-                    event = self.state["cli"][-1]
-                    if (
-                        type(event) is dict
-                        and set(event) == {"argv", "exit", "stdout", "stderr"}
-                        and event["argv"] == ("message", text)
-                        and event["exit"] == 3
-                        and event["stdout"] == ""
-                        and event["stderr"]
-                        in (
-                            f"deferred: {self.target.path} via tmux: pane or input state changed\n",
-                            (
-                                f"deferred: {self.target.path} via tmux: "
-                                "safe foreground pane is unverified\n"
-                            ),
-                        )
-                    ):
-                        return False
-                raise
-            assert result.returncode == 0
-            same_runtime()
-            accepted = result
-            return True
+            return state.available is True and state.status == "idle" and "url" in current.endpoints
 
-        self.wait_screen(attempt)
-        return accepted
+        self.wait_screen(ready)
+        # One actual native notification; no retry on a possible write or a refused race.
+        result = self.cli("message", text, expected=5)
+        same_runtime()
+        assert result.stdout == ""
+        assert result.stderr == "Delivery not confirmed. Check the conversation before retrying.\n"
+        return result
 
     def native_command(self, text):
         self.wait_empty()
@@ -1187,6 +1200,11 @@ class Scenario:
         assert Path(entry["command"]).resolve() == Path(sys.executable).resolve()
         assert entry["args"] == ["-I", "-B", "-m", "git_harness.harnesses.claude.channel_server"]
         assert native.owner.runtime_id.startswith("claude-owned-v1:")
+        from git_harness.harnesses.claude.channel_binding import opted_in
+
+        assert opted_in(psutil.Process(native.owner.process.pid).cmdline())
+        assert "url" in native.endpoints
+        self.state.setdefault("managed_channels_selected", []).append(self.phase)
         original = read_registration(self.target)
         owner, alive = registered_owner(self.target, original)
         assert owner == native.owner and alive is True
@@ -1196,7 +1214,7 @@ class Scenario:
             "installed_declaration": True,
             "connected": True,
             "status_frame_sha256": hashlib.sha256(row["text"].encode()).hexdigest(),
-            "channels_opt_in": False,
+            "channels_opt_in": True,
             "approval_scope": "generated_project_settings_owned_server_only",
             "consent_menu_coverage": False,
             "native_status_row": next(
@@ -1255,15 +1273,8 @@ class Scenario:
         self.verify_idle_mcp(first)
         self.cli("check", "--json")
         timer = self.start_timer(first)
-        self.keys("type-unsent-marker", "-l", UNSENT)
-        self.wait_screen(lambda row: ("❯\u00a0" + UNSENT) in row["text"])
-        result = self.cli("message", "MUST_NOT_SUBMIT", expected=None)
-        assert result.returncode != 0 and not (self.output / "main-seen").exists()
-        assert UNSENT in self.screen()["text"]
-        self.keys("clear-observed-unsent-marker", "C-c")
-        self.wait_empty()
         result = self.message_when_ready(first, PAYLOAD)
-        assert "tmux" in result.stdout
+        assert result.returncode == 5
         while not (self.output / "main-seen").exists():
             self.remaining(1)
             time.sleep(0.05)
@@ -1304,6 +1315,23 @@ class Scenario:
             self.state["resume_history"] = resume_history_facts(resume_screen["text"])
         assert resumed_content_visible(resume_screen["text"])
         assert HistoryStore(self.target).snapshot().events == prefix.events
+        self.verify_idle_mcp(resumed)
+        self.message_when_ready(resumed, RESUME_PAYLOAD)
+        while not (self.output / "resume-main-seen").exists():
+            self.remaining(1)
+            time.sleep(0.05)
+        self.wait_busy(resumed)
+        (self.output / "allow-resume-response").touch()
+        self.wait_screen(lambda row: RESUME_FIXED in row["text"])
+        self.wait_empty()
+        self.cli("sync", "--json")
+        completed = HistoryStore(self.target).snapshot()
+        assert completed.events[: len(prefix.events)] == prefix.events
+        assert [event.content.text for event in completed.events[len(prefix.events) :]] == [
+            RESUME_PAYLOAD,
+            RESUME_FIXED,
+        ]
+        self.state["managed_resume_channel_turn"] = True
         self.native_command("/clear")
         changed = None
         while True:

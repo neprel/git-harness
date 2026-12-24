@@ -287,12 +287,13 @@ def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
         )
 
     class Actor:
-        def __init__(self, root, binary, environment, cwd):
+        def __init__(self, root, binary, environment, cwd, *, managed=False):
             self.root, self.cwd, self.environment = root, cwd, environment
             self.target = SimpleNamespace(path=cwd / ".sessions/chosen.json")
             self.sid, self.reply_sources, self.watch_facts = "fixture", {}, {}
             self.read_error, self.read_calls, self.read_result, self.read_events = 0, 0, 0, None
             self.actions, self.submission = [], {}
+            self.native = SimpleNamespace(pid=os.getpid(), created_at=1)
             self.view = SimpleNamespace(
                 status=None,
                 pid=os.getpid(),
@@ -786,6 +787,7 @@ def test_trigger_completion_retains_current_idle_and_original_stop_identity(tmp_
         SimpleNamespace(pid=77),
         {},
     )
+    actor.native = SimpleNamespace(pid=77)
     assert actor.stops() == [valid]
     monkeypatch.setattr(controller.runtime, "context", lambda _: {"view": str(tmp_path / "view")})
     monkeypatch.setattr(controller.runtime, "_json", lambda _: {"state": "idle"})
@@ -1079,7 +1081,9 @@ def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch, o
 
     monkeypatch.setattr(controller.sys, "platform", os_name)
     # Native0: only this test's existing Python process and a display placeholder.
-    view = SimpleNamespace(pid=os.getpid(), birth=psutil.Process().create_time(), pump=lambda: None)
+    view = SimpleNamespace(
+        pid=os.getpid(), birth=psutil.Process().create_time(), pump=lambda: None, status=None
+    )
     monkeypatch.setattr(controller, "View", lambda *a: view)
     actor = controller.Actor(tmp_path, Path(psutil.Process().exe()).resolve(), {}, Path.cwd())
     assert callable(actor.replied)
@@ -1332,6 +1336,7 @@ def test_native_hook_publishes_only_mandatory_verified_event_without_enrichment(
     assert "status_observation_error" not in record and "persisted_native_event_count" not in record
     actor = controller.Actor.__new__(controller.Actor)
     actor.root, actor.sid, actor.view = root, sid, SimpleNamespace(pid=77)
+    actor.native = SimpleNamespace(pid=77)
     assert len(actor.stops()) == int(change == "valid")
 
 
@@ -1591,3 +1596,77 @@ def test_auxiliary_body_pairs_remain_finite_and_length_specific(monkeypatch):
         refusal.value.close()
         assert server.last_refusal["guard"] == 2
         assert server.main == server.aux == 0
+
+
+@pytest.mark.parametrize(
+    "invalid", [None, "fixture_token", "ambiguous", "wrong_token", "wrong_target", "foreign_child"]
+)
+def test_managed_actor_uses_public_launch_and_exact_default_native_child(
+    tmp_path, monkeypatch, invalid
+):
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import controller
+
+    binary = tmp_path / "native"
+    binary.write_bytes(b"owned synthetic executable")
+    cwd = tmp_path / "work"
+    cwd.mkdir(exist_ok=True)
+    target = cwd / ".sessions/chosen.json"
+    child_environment = {
+        "ANTIGRAVITY_SERVER_CSRF_TOKEN": "synthetic-matching-pair",
+        "ANTIGRAVITY_CSRF_TOKEN": "synthetic-matching-pair",
+        controller.runtime.REGISTRATION: str(target),
+    }
+    if invalid == "wrong_token":
+        child_environment["ANTIGRAVITY_CSRF_TOKEN"] = "different"
+    if invalid == "wrong_target":
+        child_environment[controller.runtime.REGISTRATION] = str(cwd / "other.json")
+    child = SimpleNamespace(
+        pid=22,
+        create_time=lambda: 2.0,
+        exe=lambda: str(binary),
+        cwd=lambda: str(cwd if invalid != "foreign_child" else tmp_path),
+        uids=lambda: SimpleNamespace(real=controller.os.geteuid()),
+        environ=lambda: child_environment,
+    )
+    parent = SimpleNamespace(
+        create_time=lambda: 1.0,
+        children=lambda recursive: [child, child] if invalid == "ambiguous" else [child],
+    )
+    monkeypatch.setattr(controller.psutil, "Process", lambda pid: parent)
+    launches = []
+    view = SimpleNamespace(pid=11, birth=1.0, status=None)
+
+    def pump():
+        # A wrong cwd must never become native authority; end this controlled observation.
+        if invalid == "foreign_child":
+            pump.calls += 1
+            if pump.calls == 2:
+                raise RuntimeError("controlled root ended")
+
+    pump.calls = 0
+    view.pump = pump
+    monkeypatch.setattr(controller, "View", lambda *args: (launches.append(args), view)[1])
+    environment = {} if invalid != "fixture_token" else {"ANTIGRAVITY_CSRF_TOKEN": "forbidden"}
+    if invalid is not None:
+        with pytest.raises((AssertionError, RuntimeError)):
+            controller.Actor(tmp_path, binary, environment, cwd, managed=True)
+        assert not (tmp_path / "owner.json").exists()
+    else:
+        actor = controller.Actor(tmp_path, binary, environment, cwd, managed=True)
+        assert actor.native.pid == 22 and actor.native.created_at == 2.0
+        assert launches[0][0] == [
+            controller.sys.executable,
+            "-I",
+            "-B",
+            "-m",
+            "git_harness",
+            "run",
+            "--harness",
+            "antigravity",
+            "--target",
+            str(target),
+        ]
+        assert launches[0][1] == {} and launches[0][2] == cwd
+        assert json.loads((tmp_path / "owner.json").read_text())["pid"] == 22

@@ -7,9 +7,10 @@ conversations by directory. Message another agent, watch a worktree, schedule a
 follow-up, or resume supported history in another harness. The CLI is deterministic;
 it does not call a model to coordinate agents.
 
-This guide describes the current checkout. Published 1.0.6 predates saved triggers
-and general MCP tools. Use the checkout installation below or a release whose
-matching tagged documentation includes them.
+This guide describes the current checkout. Install the checkout below or use a
+release whose matching documentation includes the described behavior. Published
+1.0.8 needs explicit native Claude Channels selection; this checkout selects it
+for managed fresh/resume runs.
 
 ## Install and run
 

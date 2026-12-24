@@ -30,7 +30,8 @@ def test_existing_tui_native_delivery_and_triggers(request, tmp_path):
     assert state["fixed_aux_limit"] == 2
     assert state["provider"]["main"] == 5 and not state["provider"]["rejected"]
     assert state["busy_from_admitted_once"] and state["watcher_and_timer_completed"]
-    assert state["workers_stopped"] and state["history_disabled_until_final_sync"]
+    assert state["workers_stopped"] and state["managed_history_enabled"]
+    assert state["default_managed_native_delivery"]
     assert state["primary_native_exit"] == 0 and "receiving_native_exit" not in state
     assert state["final_history_after_normal_exit"]
     assert state["persisted_native_core_equal"] and state["persisted_native_loss_counts_equal"]

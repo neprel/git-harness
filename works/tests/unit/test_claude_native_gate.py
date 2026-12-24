@@ -221,12 +221,28 @@ def idle_mcp_case(tmp_path, monkeypatch):
     declaration = tmp_path / ".mcp.json"
     declaration.write_text(json.dumps({"mcpServers": {"git-harness": entry}}))
     native = SimpleNamespace(
-        owner=SimpleNamespace(runtime_id="claude-owned-v1:controlled"), session_id="controlled-sid"
+        owner=SimpleNamespace(
+            runtime_id="claude-owned-v1:controlled", process=SimpleNamespace(pid=123)
+        ),
+        session_id="controlled-sid",
+        endpoints={"url": "http://127.0.0.1/owned"},
     )
     descriptor = {"agent_id": "original"}
     case = controller.Scenario.__new__(controller.Scenario)
     case.remaining = lambda maximum: maximum
     case.target, case.state = SimpleNamespace(launch_directory=tmp_path), {}
+    case.phase = "fresh"
+    monkeypatch.setattr(
+        controller.psutil,
+        "Process",
+        lambda pid: SimpleNamespace(
+            cmdline=lambda: [
+                "claude",
+                "--dangerously-load-development-channels",
+                "server:git-harness",
+            ]
+        ),
+    )
     actions = []
     case.native_command = lambda text: actions.append(("command", text))
     case.keys = lambda *args: actions.append(args)
@@ -259,7 +275,7 @@ def test_idle_mcp_observation_keeps_actual_owner_and_composer_without_a_model_tu
     fixture.case.verify_idle_mcp(fixture.native)
     assert fixture.actions == [("command", "/mcp"), ("close-observed-idle-mcp-status", "Escape")]
     assert fixture.case.state["ordinary_idle_mcp"]["connected"]
-    assert fixture.case.state["ordinary_idle_mcp"]["channels_opt_in"] is False
+    assert fixture.case.state["ordinary_idle_mcp"]["channels_opt_in"] is True
     assert fixture.case.state["ordinary_idle_mcp"]["consent_menu_coverage"] is False
     assert fixture.case.state["ordinary_idle_mcp"]["native_status_row"] == (
         "git-harness · Connected · 0 tools"
@@ -605,8 +621,12 @@ def test_existing_startup_wait_reuses_permanent_failure_only_before_registration
         owner=SimpleNamespace(process=SimpleNamespace(pid=1)),
         session_id="controlled",
         launch_directory=tmp_path,
+        endpoints={"url": "http://127.0.0.1/owned"},
     )
-    case.view = lambda: (native, SimpleNamespace(available=True, safe_terminal=True))
+    case.view = lambda: (
+        native,
+        SimpleNamespace(available=True, status="idle", safe_terminal=False),
+    )
     monkeypatch.setattr(controller.time, "sleep", lambda _: pytest.fail("unnecessary startup wait"))
     if startup and pending:
         with pytest.raises(RuntimeError, match="owning helper permanently refused init") as error:
