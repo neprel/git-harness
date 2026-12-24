@@ -259,31 +259,6 @@ def managed_mcp_consent(text, case):
     return decline_managed_mcp(text, case.state, case.keys)
 
 
-def idle_mcp_dialog(text):
-    """Inspect the current native status dialog, never byte-history or a PID."""
-    if not re.search(r"\bMCP servers\b", text, re.IGNORECASE):
-        return False
-    rows = [
-        line for line in text.splitlines() if re.search(r"(?<![\w-])git-harness(?![\w-])", line)
-    ]
-    if len(rows) != 1:
-        return False
-    row = rows[0]
-    if re.search(
-        r"\b(?:failed|error|disconnected)\b|\bnot\s+connected\b|✘\s+git-harness",
-        row,
-        re.IGNORECASE,
-    ):
-        raise RuntimeError("configured idle MCP server is not connected")
-    return bool(
-        (
-            re.search(r"\bconnected\b", row, re.IGNORECASE)
-            or re.fullmatch(r"(?:❯\s+)?✔\s+git-harness", row.strip())
-        )
-        and re.search(r"\bEsc(?:ape)? to (?:close|cancel)\b", text, re.IGNORECASE)
-    )
-
-
 def composer_facts(row):
     """Only geometry and literal structural predicates, never screen text."""
     from git_harness.harnesses.claude.composer import _FOOTERS
@@ -1188,7 +1163,7 @@ class Scenario:
         self.wait_screen(lambda row: ("❯\u00a0" + text) in row["text"])
         self.keys("submit-native-command", "Enter")
 
-    def verify_idle_mcp(self, native):
+    def verify_managed_channel(self, native):
         settings = json.loads((self.target.launch_directory / ".claude/settings.json").read_text())
         disabled = settings.get("disabledMcpjsonServers", [])
         assert isinstance(disabled, list) and "git-harness" not in disabled
@@ -1204,29 +1179,25 @@ class Scenario:
 
         assert opted_in(psutil.Process(native.owner.process.pid).cmdline())
         assert "url" in native.endpoints
-        self.state.setdefault("managed_channels_selected", []).append(self.phase)
         original = read_registration(self.target)
         owner, alive = registered_owner(self.target, original)
         assert owner == native.owner and alive is True
-        self.native_command("/mcp")
-        row = self.wait_screen(lambda row: idle_mcp_dialog(row["text"]))
-        self.state["ordinary_idle_mcp"] = {
+        assert owner.runtime_id == native.owner.runtime_id
+        current, state = self.view()
+        assert current == native and "url" in current.endpoints
+        assert state.available is True and state.status == "idle" and not state.safe_terminal
+        assert read_registration(self.target) == original
+        after_owner, alive = registered_owner(self.target, original)
+        assert after_owner == owner and alive is True
+        assert after_owner.runtime_id == owner.runtime_id
+        self.state.setdefault("managed_channels_selected", []).append(self.phase)
+        self.state.setdefault("managed_channel", {})[self.phase] = {
             "installed_declaration": True,
-            "connected": True,
-            "status_frame_sha256": hashlib.sha256(row["text"].encode()).hexdigest(),
+            "native_probe_idle": True,
             "channels_opt_in": True,
             "approval_scope": "generated_project_settings_owned_server_only",
             "consent_menu_coverage": False,
-            "native_status_row": next(
-                line.strip()
-                for line in row["text"].splitlines()
-                if re.search(r"(?<![\w-])git-harness(?![\w-])", line)
-            ),
         }
-        self.keys("close-observed-idle-mcp-status", "Escape")
-        current = self.wait_empty()
-        assert read_registration(self.target) == original
-        assert current.owner == native.owner and current.session_id == native.session_id
 
     def exit(self):
         self.native_command("/exit")
@@ -1270,7 +1241,7 @@ class Scenario:
         first = self.launch("fresh")
         self.state["first_sid"] = first.session_id
         self.state["first_label"] = first.owner.agent_id
-        self.verify_idle_mcp(first)
+        self.verify_managed_channel(first)
         self.cli("check", "--json")
         timer = self.start_timer(first)
         result = self.message_when_ready(first, PAYLOAD)
@@ -1315,7 +1286,7 @@ class Scenario:
             self.state["resume_history"] = resume_history_facts(resume_screen["text"])
         assert resumed_content_visible(resume_screen["text"])
         assert HistoryStore(self.target).snapshot().events == prefix.events
-        self.verify_idle_mcp(resumed)
+        self.verify_managed_channel(resumed)
         self.message_when_ready(resumed, RESUME_PAYLOAD)
         while not (self.output / "resume-main-seen").exists():
             self.remaining(1)

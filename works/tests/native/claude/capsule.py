@@ -421,7 +421,10 @@ def exercise(request, monkeypatch, output, root):
                 and not state["forced_cleanup"]
                 and state["known_remaining"] == []
             )
-            assert state["ordinary_idle_mcp"]["connected"] is True
+            assert all(
+                state["managed_channel"][phase]["native_probe_idle"]
+                for phase in ("fresh", "resume")
+            )
             for line in (output / "owned-screens.jsonl").read_text().splitlines():
                 text = json.loads(line)["text"].casefold()
                 assert not any(

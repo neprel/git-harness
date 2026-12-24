@@ -143,202 +143,6 @@ def test_selection_observation_stops_on_actual_pane_exit(tmp_path):
         case.wait_screen(lambda row: False)
 
 
-@pytest.mark.parametrize("footer", ["Esc to close", "Escape to cancel"])
-def test_current_mcp_dialog_requires_exact_server_connected_and_advertised_close(footer):
-    from tests.native.claude.controller import idle_mcp_dialog
-
-    assert idle_mcp_dialog(f"Manage MCP servers\n git-harness · Connected · 0 tools\n{footer}")
-
-
-def test_observed_native_project_status_uses_exact_connected_checkmark_and_lowercase_footer():
-    from tests.native.claude.controller import idle_mcp_dialog
-
-    frame = (
-        "MCP servers\n1 server\nProject MCPs (/generated/.mcp.json)\n"
-        "❯ ✔ git-harness\nenter to view · esc to close"
-    )
-    assert idle_mcp_dialog(frame)
-    assert not idle_mcp_dialog(frame.replace("✔", "⏳"))
-    assert not idle_mcp_dialog(frame.replace("git-harness", "foreign"))
-    assert not idle_mcp_dialog(frame.replace("✔ git-harness", "✔ git-harness-extra"))
-    with pytest.raises(RuntimeError, match="not connected"):
-        idle_mcp_dialog(frame.replace("✔", "✘"))
-
-
-@pytest.mark.parametrize(
-    "text",
-    [
-        "git-harness Connected\nEsc to close",
-        "MCP servers\nforeign Connected\nEsc to close",
-        "MCP servers\ngit-harness Connecting\nEsc to close",
-        "MCP servers\ngit-harness Connected",
-        "MCP servers\ngit-harness Connected\ngit-harness Connected\nEsc to close",
-    ],
-)
-def test_unknown_or_unclosable_mcp_status_is_not_a_handshake(text):
-    from tests.native.claude.controller import idle_mcp_dialog
-
-    assert idle_mcp_dialog(text) is False
-
-
-@pytest.mark.parametrize(
-    "status", ["Disconnected", "Not connected", "Connected · tools fetch failed"]
-)
-def test_failed_native_server_notice_is_visible_failure(status):
-    from tests.native.claude.controller import idle_mcp_dialog
-
-    with pytest.raises(RuntimeError, match="not connected"):
-        idle_mcp_dialog(f"MCP servers\ngit-harness {status}\nEsc to close")
-
-
-def test_idle_channels_status_ignores_separate_general_tools_and_lookalike_names():
-    from tests.native.claude.controller import idle_mcp_dialog
-
-    suffix = "\ngit-harness-tools · project · disabled\nEsc to close"
-    assert idle_mcp_dialog("MCP servers\n✔ git-harness" + suffix)
-    assert not idle_mcp_dialog("MCP servers\n✔ foreign-git-harness" + suffix)
-    assert not idle_mcp_dialog("MCP servers\n✔ git-harness-tools\nEsc to close")
-    with pytest.raises(RuntimeError, match="not connected"):
-        idle_mcp_dialog("MCP servers\ngit-harness disconnected" + suffix)
-
-
-@pytest.fixture
-def idle_mcp_case(tmp_path, monkeypatch):
-    import json
-
-    from tests.native.claude import controller
-
-    project = tmp_path / ".claude"
-    project.mkdir()
-    settings = project / "settings.json"
-    settings.write_text(
-        '{"disabledMcpjsonServers":["unrelated-server"],"enabledMcpjsonServers":["git-harness"]}'
-    )
-    entry = {
-        "command": sys.executable,
-        "args": ["-I", "-B", "-m", "git_harness.harnesses.claude.channel_server"],
-    }
-    declaration = tmp_path / ".mcp.json"
-    declaration.write_text(json.dumps({"mcpServers": {"git-harness": entry}}))
-    native = SimpleNamespace(
-        owner=SimpleNamespace(
-            runtime_id="claude-owned-v1:controlled", process=SimpleNamespace(pid=123)
-        ),
-        session_id="controlled-sid",
-        endpoints={"url": "http://127.0.0.1/owned"},
-    )
-    descriptor = {"agent_id": "original"}
-    case = controller.Scenario.__new__(controller.Scenario)
-    case.remaining = lambda maximum: maximum
-    case.target, case.state = SimpleNamespace(launch_directory=tmp_path), {}
-    case.phase = "fresh"
-    monkeypatch.setattr(
-        controller.psutil,
-        "Process",
-        lambda pid: SimpleNamespace(
-            cmdline=lambda: [
-                "claude",
-                "--dangerously-load-development-channels",
-                "server:git-harness",
-            ]
-        ),
-    )
-    actions = []
-    case.native_command = lambda text: actions.append(("command", text))
-    case.keys = lambda *args: actions.append(args)
-    case.wait_empty = lambda: native
-    frame = {
-        "text": "MCP servers\ngit-harness-tools · project · disabled\n"
-        "git-harness · Connected · 0 tools\nEsc to close"
-    }
-
-    def observe(predicate):
-        assert predicate(frame)
-        return frame
-
-    case.wait_screen = observe
-    monkeypatch.setattr(controller, "read_registration", lambda _: descriptor)
-    monkeypatch.setattr(controller, "registered_owner", lambda *args: (native.owner, True))
-    return SimpleNamespace(
-        case=case,
-        native=native,
-        actions=actions,
-        settings=settings,
-        declaration=declaration,
-        entry=entry,
-        frame=frame,
-    )
-
-
-def test_idle_mcp_observation_keeps_actual_owner_and_composer_without_a_model_turn(idle_mcp_case):
-    fixture = idle_mcp_case
-    fixture.case.verify_idle_mcp(fixture.native)
-    assert fixture.actions == [("command", "/mcp"), ("close-observed-idle-mcp-status", "Escape")]
-    assert fixture.case.state["ordinary_idle_mcp"]["connected"]
-    assert fixture.case.state["ordinary_idle_mcp"]["channels_opt_in"] is True
-    assert fixture.case.state["ordinary_idle_mcp"]["consent_menu_coverage"] is False
-    assert fixture.case.state["ordinary_idle_mcp"]["native_status_row"] == (
-        "git-harness · Connected · 0 tools"
-    )
-
-
-@pytest.mark.parametrize(
-    "change",
-    [
-        "disabled",
-        "foreign_entry",
-        "wrong_owner_mode",
-        "unapproved",
-        "all_servers",
-        "foreign_approval",
-    ],
-)
-def test_idle_mcp_requires_enabled_installed_declaration_and_ordinary_owner(idle_mcp_case, change):
-    import json
-
-    fixture = idle_mcp_case
-    if change == "disabled":
-        fixture.settings.write_text('{"disabledMcpjsonServers":["git-harness"]}')
-    elif change == "foreign_entry":
-        fixture.entry["args"][-1] = "unrelated.module"
-        fixture.declaration.write_text(json.dumps({"mcpServers": {"git-harness": fixture.entry}}))
-    elif change == "wrong_owner_mode":
-        fixture.native.owner.runtime_id = "claude-channel-v1:controlled"
-    else:
-        settings = json.loads(fixture.settings.read_text())
-        if change == "unapproved":
-            settings.pop("enabledMcpjsonServers")
-        elif change == "all_servers":
-            settings["enableAllProjectMcpServers"] = True
-        else:
-            settings["enabledMcpjsonServers"].append("unrelated-server")
-        fixture.settings.write_text(json.dumps(settings))
-    with pytest.raises(AssertionError):
-        fixture.case.verify_idle_mcp(fixture.native)
-    assert not fixture.actions
-
-
-def test_historical_connected_status_cannot_close_an_unknown_current_dialog(idle_mcp_case):
-    fixture = idle_mcp_case
-    fixture.case.historical_output = fixture.frame["text"]
-
-    def current(predicate):
-        assert predicate({"text": "unrelated current frame"}) is False
-        raise RuntimeError("current status remains unknown")
-
-    fixture.case.wait_screen = current
-    with pytest.raises(RuntimeError, match="current status remains unknown"):
-        fixture.case.verify_idle_mcp(fixture.native)
-    assert fixture.actions == [("command", "/mcp")]
-
-
-def test_idle_mcp_close_must_return_to_the_same_runtime(idle_mcp_case):
-    fixture = idle_mcp_case
-    fixture.case.wait_empty = lambda: SimpleNamespace(owner=object(), session_id="replacement")
-    with pytest.raises(AssertionError):
-        fixture.case.verify_idle_mcp(fixture.native)
-
-
 @pytest.mark.parametrize("current", [False, True])
 @pytest.mark.parametrize("selected_yes", [False, True])
 def test_owned_onboarding_observes_current_and_legacy_trust_choice(
@@ -432,6 +236,152 @@ def test_wrong_architecture_refuses_before_manifest_or_native_lookup(monkeypatch
         gate.exercise(SimpleNamespace(), monkeypatch, tmp_path / "evidence", tmp_path / "native")
     assert not (tmp_path / "evidence").exists()
     assert not (tmp_path / "native").exists()
+
+
+@pytest.fixture
+def idle_mcp_case(tmp_path, monkeypatch):
+    import json
+
+    from tests.native.claude import controller
+
+    project = tmp_path / ".claude"
+    project.mkdir()
+    settings = project / "settings.json"
+    settings.write_text(
+        '{"disabledMcpjsonServers":["unrelated-server"],"enabledMcpjsonServers":["git-harness"]}'
+    )
+    entry = {
+        "command": sys.executable,
+        "args": ["-I", "-B", "-m", "git_harness.harnesses.claude.channel_server"],
+    }
+    declaration = tmp_path / ".mcp.json"
+    declaration.write_text(json.dumps({"mcpServers": {"git-harness": entry}}))
+    native = SimpleNamespace(
+        owner=SimpleNamespace(
+            runtime_id="claude-owned-v1:controlled", process=SimpleNamespace(pid=123)
+        ),
+        session_id="controlled-sid",
+        endpoints={"url": "http://127.0.0.1/owned"},
+    )
+    descriptor = {"agent_id": "original"}
+    case = controller.Scenario.__new__(controller.Scenario)
+    case.remaining = lambda maximum: maximum
+    case.target, case.state = SimpleNamespace(launch_directory=tmp_path), {}
+    case.phase = "fresh"
+    monkeypatch.setattr(
+        controller.psutil,
+        "Process",
+        lambda pid: SimpleNamespace(
+            cmdline=lambda: [
+                "claude",
+                "--dangerously-load-development-channels",
+                "server:git-harness",
+            ]
+        ),
+    )
+    actions = []
+    case.native_command = lambda text: actions.append(("command", text))
+    case.keys = lambda *args: actions.append(args)
+    case.wait_empty = lambda: native
+    case.view = lambda: (
+        native,
+        SimpleNamespace(available=True, status="idle", safe_terminal=False),
+    )
+    frame = {
+        "text": "MCP servers\ngit-harness-tools · project · disabled\n"
+        "git-harness · Connected · 0 tools\nEsc to close"
+    }
+
+    def observe(predicate):
+        assert predicate(frame)
+        return frame
+
+    case.wait_screen = observe
+    monkeypatch.setattr(controller, "read_registration", lambda _: descriptor)
+    monkeypatch.setattr(controller, "registered_owner", lambda *args: (native.owner, True))
+    return SimpleNamespace(
+        case=case,
+        native=native,
+        actions=actions,
+        settings=settings,
+        declaration=declaration,
+        entry=entry,
+        frame=frame,
+    )
+
+
+def test_channel_proof_uses_current_native_probe_without_a_screen_or_model_turn(idle_mcp_case):
+    fixture = idle_mcp_case
+    fixture.case.wait_screen = lambda *_: pytest.fail("terminal screen is not Channel proof")
+    fixture.case.verify_managed_channel(fixture.native)
+    assert not fixture.actions
+    assert fixture.case.state["managed_channel"]["fresh"] == {
+        "installed_declaration": True,
+        "native_probe_idle": True,
+        "channels_opt_in": True,
+        "approval_scope": "generated_project_settings_owned_server_only",
+        "consent_menu_coverage": False,
+    }
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "disabled",
+        "foreign_entry",
+        "wrong_owner_mode",
+        "unapproved",
+        "all_servers",
+        "foreign_approval",
+    ],
+)
+def test_idle_mcp_requires_enabled_installed_declaration_and_ordinary_owner(idle_mcp_case, change):
+    import json
+
+    fixture = idle_mcp_case
+    if change == "disabled":
+        fixture.settings.write_text('{"disabledMcpjsonServers":["git-harness"]}')
+    elif change == "foreign_entry":
+        fixture.entry["args"][-1] = "unrelated.module"
+        fixture.declaration.write_text(json.dumps({"mcpServers": {"git-harness": fixture.entry}}))
+    elif change == "wrong_owner_mode":
+        fixture.native.owner.runtime_id = "claude-channel-v1:controlled"
+    else:
+        settings = json.loads(fixture.settings.read_text())
+        if change == "unapproved":
+            settings.pop("enabledMcpjsonServers")
+        elif change == "all_servers":
+            settings["enableAllProjectMcpServers"] = True
+        else:
+            settings["enabledMcpjsonServers"].append("unrelated-server")
+        fixture.settings.write_text(json.dumps(settings))
+    with pytest.raises(AssertionError):
+        fixture.case.verify_managed_channel(fixture.native)
+    assert not fixture.actions
+
+
+@pytest.mark.parametrize(
+    "available,status,safe", [(None, "unknown", False), (True, "busy", False), (True, "idle", True)]
+)
+def test_historical_connected_status_cannot_replace_current_native_idle(
+    idle_mcp_case, available, status, safe
+):
+    fixture = idle_mcp_case
+    fixture.case.historical_output = fixture.frame["text"]
+    fixture.case.view = lambda: (
+        fixture.native,
+        SimpleNamespace(available=available, status=status, safe_terminal=safe),
+    )
+    with pytest.raises(AssertionError):
+        fixture.case.verify_managed_channel(fixture.native)
+    assert not fixture.actions and not fixture.case.state.get("managed_channel")
+
+
+def test_channel_probe_cannot_adopt_a_changed_runtime(idle_mcp_case):
+    fixture = idle_mcp_case
+    fixture.case.view = lambda: (SimpleNamespace(owner=object(), session_id="replacement"), None)
+    with pytest.raises(AssertionError):
+        fixture.case.verify_managed_channel(fixture.native)
 
 
 def test_channels_requires_private_canonical_hosts_before_native_lookup(monkeypatch, tmp_path):

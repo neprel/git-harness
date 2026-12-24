@@ -1682,3 +1682,66 @@ def test_managed_actor_uses_public_launch_and_exact_default_native_child(
         assert resolved.path == target and resolved.launch_directory == cwd
         assert not target.parent.exists()
         assert json.loads((tmp_path / "owner.json").read_text())["pid"] == 22
+
+
+@pytest.mark.parametrize("failure", [None, "sync", "canonical"])
+def test_managed_delivery_requires_real_explicit_checkpoint_before_canonical_assertion(failure):
+    import ast
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import controller
+
+    tree = ast.parse(Path(controller.__file__).read_text())
+    branch = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.If) and ast.unparse(node.test) == "not enabled"
+    )
+    first = next(
+        i
+        for i, node in enumerate(branch.body)
+        if isinstance(node, ast.If) and ast.unparse(node.test) == "delivery_only"
+    )
+    statements = branch.body[first : first + 3]
+    calls = []
+    original = RuntimeError("controlled explicit checkpoint failed")
+
+    def call(cwd, environment, args):
+        calls.append("sync")
+        assert args == ["sync", "--target", "selected.json", "--timeout", "3s"]
+        if failure == "sync":
+            raise original
+
+    def events(actor):
+        assert calls == ["sync"]
+        calls.append("canonical")
+        return [None] * (2 if failure == "canonical" else 4)
+
+    report = {}
+    namespace = dict(
+        delivery_only=True,
+        checkpoint_only=False,
+        report=report,
+        call=call,
+        cwd=None,
+        caller={},
+        target=SimpleNamespace(path="selected.json"),
+        actor=object(),
+        events=events,
+    )
+    code = compile(
+        ast.Module(body=statements, type_ignores=[]), "<actual-explicit-checkpoint-order>", "exec"
+    )
+    if failure == "sync":
+        with pytest.raises(RuntimeError) as caught:
+            exec(code, namespace)
+        assert caught.value is original and calls == ["sync"]
+    elif failure == "canonical":
+        with pytest.raises(AssertionError):
+            exec(code, namespace)
+        assert calls == ["sync", "canonical"]
+    else:
+        exec(code, namespace)
+        assert calls == ["sync", "canonical"]
+    assert report["default_managed_native_delivery"]

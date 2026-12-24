@@ -860,14 +860,12 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                     if not actor.paired(session):
                         continue
                     if delivery_only:
-                        assert len(events(actor)) == 4
                         report["default_managed_native_delivery"] = True
                     else:
                         assert not store_for(actor).index_path.exists()
                         report["disabled_history_not_created"] = True
-                    if not delivery_only:
-                        call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
-                        assert len(events(actor)) == (2 if checkpoint_only else 4)
+                    call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
+                    assert len(events(actor)) == (2 if checkpoint_only else 4)
                     if checkpoint_only:
                         provider.allowed = 1
                         actor.submission = {}
