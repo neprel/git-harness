@@ -174,6 +174,21 @@ def merge_fixture_settings(path, changes):
     path.write_text(json.dumps({**current, **changes}))
 
 
+def native_preparation_finished(output):
+    try:
+        state = json.loads((output / "owned-controller.json").read_text())
+        prepared = state["native_preparation"]
+        return (
+            type(prepared["normal_exit"]) is int
+            and prepared["normal_exit"] == 0
+            and prepared["forced_cleanup"] is False
+            and prepared["descriptor_absent"] is True
+            and prepared["managed_sid_distinct"] is True
+        )
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 def configure_managed_project(directory, environment):
     """Existing scoped project setup, only after native-owned preparation exits."""
     from git_harness.harnesses.base import ConfigureRequest
@@ -338,6 +353,8 @@ def exercise(request, monkeypatch, output, root):
             self.body(b"", "application/json", 200)
 
         def messages(self, request, step, sequence):
+            if not native_preparation_finished(output):
+                return reject(self, 400, "model_request_before_prepared_managed_session")
             try:
                 with self.server.lock:
                     kind = admit(request, fixture, classes)

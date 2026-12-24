@@ -911,3 +911,35 @@ def test_standard_case_prepares_before_product_config_and_requires_distinct_fres
             "none": ["prepare", "configure", "fresh", "channel"],
         }[failure]
     )
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["none", "absent", "nonzero", "false-exit", "forced", "descriptor", "same-sid", "invalid"],
+)
+def test_model_gate_requires_positive_preparation_and_distinct_managed_session(tmp_path, change):
+    import json
+
+    state = {
+        "native_preparation": {
+            "normal_exit": 0,
+            "forced_cleanup": False,
+            "descriptor_absent": True,
+            "managed_sid_distinct": True,
+        }
+    }
+    key_values = {
+        "nonzero": ("normal_exit", 5),
+        "false-exit": ("normal_exit", False),
+        "forced": ("forced_cleanup", True),
+        "descriptor": ("descriptor_absent", False),
+        "same-sid": ("managed_sid_distinct", False),
+    }
+    if change in key_values:
+        key, value = key_values[change]
+        state["native_preparation"][key] = value
+    if change != "absent":
+        (tmp_path / "owned-controller.json").write_text(
+            "unclosed" if change == "invalid" else json.dumps(state)
+        )
+    assert capsule.native_preparation_finished(tmp_path) is (change == "none")

@@ -1358,6 +1358,7 @@ class Scenario:
         first = self.launch("fresh")
         assert first.session_id != preparation_sid
         self.state["native_preparation"]["managed_sid_distinct"] = True
+        (self.output / "owned-controller.json").write_text(json.dumps(self.state))
         self.state["first_sid"] = first.session_id
         self.state["first_label"] = first.owner.agent_id
         self.verify_managed_channel(first)
