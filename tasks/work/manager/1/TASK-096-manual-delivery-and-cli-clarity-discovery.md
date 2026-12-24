@@ -32,7 +32,9 @@ Manager interviewer/aggregate/README/output contracts; developer/1 bounded Antig
 - [ ] Findings/proposed contract delta/task DAG receive independent static review and owner confirmation where required before implementation; no private data copied or live state changed.
 
 ## Progress
-ACTIVE read-only discovery. Installed source strings and root README inspected. Source already confirms message command directly emits internal adapter reasons/transport/absolute descriptor path; underlying three runtime causes remain unclassified. Manager recalls NORM-001 and actual-target diagnostic attribution/native-helper equivalence lessons; causal findings will be linked, not copied.
+Read-only contributions complete: AG currently has a same-profile live native writer, so refusal is protective; Pi deliberately lacks confirmed admission; historical exact causes are not reconstructed. Claude synthetic known frame120x40 accepted/110x66 rejected supports bounded geometry improvement, but retained owners ended/no original frame means incident subpredicate UNKNOWN. No owner data/state changed or copied. All evidence/limits in linked096 findings/contributions.
+
+Concrete full [CHANGE-022 packet](../../../../specs/changes/CHANGE-022-clear-results-and-visible-messaging/CHANGE.md) now proposes coordinated001/002/003 human-output contracts, geometry safety and four feature diagrams plus overview, examples and reserved097–100 task DAG/initial18points (not settled). Next independent static review then exact owner packet approval, required estimates and implementation. Optional owner visible-state question pending; no repeated scope questionnaire. Mind: NORM001/target-attribution/helper-equivalence recalled; findings capture new scoped facts, no duplicate knowledge receipt.
 
 ## Estimation
 Manager resolved5 for bounded multi-issue discovery/planning, comparable TASK-0905/TASK-0745. Not a release implementation estimate or retroactive change to completed1.0.8. New scoped implementation batch settles separately.

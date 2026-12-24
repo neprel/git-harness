@@ -1,0 +1,32 @@
+Feature: Clear truthful human results
+  @R3
+  Scenario: Submitted message has common short output
+    Given a verified delivery returns accepted
+    When the caller uses normal human output
+    Then stdout says "Message sent."
+    And no adapter, transport or absolute descriptor path is printed
+    And exit status is zero without claiming completed work
+
+  @R3
+  Scenario: Unconfirmed admission remains uncertain
+    Given a message may already have reached the conversation
+    And no supported correlated admission is available
+    When the command returns
+    Then it says "Delivery not confirmed. Check the conversation before retrying."
+    And exit status remains five
+    And no automatic retry or fallback occurs
+
+  @R3
+  Scenario: Readiness cannot be verified
+    Given exact safe input readiness is unknown before submission
+    When a message is requested
+    Then the message is not sent
+    And a short common readiness reason is shown
+    And the agent is not described as confirmed offline
+
+  @R3
+  Scenario: Diagnostic and machine modes retain meaning
+    Given a result has safe underlying diagnostics and existing structured fields
+    When verbose or an existing JSON mode is explicitly selected
+    Then the requested safe details or stable structured fields remain available
+    And ordinary quiet mode still leaves errors visible
