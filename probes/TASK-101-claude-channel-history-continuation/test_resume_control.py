@@ -2,10 +2,11 @@
 
 import copy
 import json
+import os
 from pathlib import Path
 
 import pytest
-from native_resume_control import PROBE, classify
+from native_resume_control import PROBE, classify, reference_view_type
 
 from tests.native.claude.capsule import (
     FIXED,
@@ -92,3 +93,43 @@ def test_unknown_mixed_or_incomplete_refused(change):
         messages[0]["content"][:0] = known
     with pytest.raises(ValueError):
         classify(value, WIRE)
+
+
+def test_actual_writer_exact_once_and_upstream_consent():
+    read, write = os.pipe()
+    try:
+        cls = reference_view_type()
+        view = object.__new__(cls)
+        view.status, view.master, view.probe_ready = None, write, lambda: True
+        view.write(PROBE.encode())
+        assert os.read(read, len(PROBE)) == PROBE.encode()
+        with pytest.raises(ValueError):
+            view.write(PROBE.encode())
+        with pytest.raises(ValueError):
+            view.write(b"foreign user input")
+        view.write(b"\r")
+        assert os.read(read, 1) == b"\r"
+    finally:
+        os.close(read)
+        os.close(write)
+
+
+@pytest.mark.parametrize("ended,associated", [(True, True), (False, False)])
+def test_writer_ended_or_unverified_refused_before_write(monkeypatch, ended, associated):
+    view = object.__new__(reference_view_type())
+    view.status, view.master, view.probe_ready = (0 if ended else None), -1, lambda: associated
+    monkeypatch.setattr(os, "write", lambda *_: pytest.fail("must not write"))
+    with pytest.raises(ValueError):
+        view.write(PROBE.encode())
+
+
+def test_short_write_fails_without_repeat(monkeypatch):
+    view = object.__new__(reference_view_type())
+    view.status, view.master, view.probe_ready = None, -1, lambda: True
+    writes = []
+    monkeypatch.setattr(os, "write", lambda _, raw: writes.append(raw) or len(raw) - 1)
+    with pytest.raises(OSError):
+        view.write(PROBE.encode())
+    with pytest.raises(ValueError):
+        view.write(PROBE.encode())
+    assert writes == [PROBE.encode()]

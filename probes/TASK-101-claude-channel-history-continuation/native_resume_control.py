@@ -18,6 +18,28 @@ PROBE = "TASK101_NATIVE_RESUME_CONTEXT_PROBE"
 REPLY = "TASK101_NATIVE_RESUME_CONTEXT_REPLY"
 
 
+def reference_view_type():
+    from tests.native.claude.channel_controller import View
+
+    class ReferenceView(View):
+        """Only this authorized USER probe; ordinary consent/quit stays upstream."""
+
+        def write(self, raw):
+            if raw != PROBE.encode():
+                return super().write(raw)
+            if (
+                self.status is not None
+                or getattr(self, "probe_sent", False)
+                or not self.probe_ready()
+            ):
+                raise ValueError("probe is not an exact live one-shot observation")
+            self.probe_sent = True  # No repeat after a partial/failed write.
+            if os.write(self.master, raw) != len(raw):
+                raise OSError("incomplete finite probe write")
+
+    return ReferenceView
+
+
 def classify(request, wire):
     from tests.native.claude.capsule import (
         FIXED,
@@ -77,7 +99,7 @@ def child(binary, basis_path, output):
 
     from git_harness.harnesses.claude import metadata
     from git_harness.session import Target
-    from tests.native.claude.channel_controller import Scenario, View, process_alive
+    from tests.native.claude.channel_controller import Scenario, process_alive
     from tests.support.native_isolation import verify_isolation
 
     verify_isolation()
@@ -90,7 +112,7 @@ def child(binary, basis_path, output):
     case.target = Target(cwd / "reference-only.json", cwd)
     assert not case.target.path.exists() and not (cwd / ".mcp.json").exists()
     try:
-        case.view = View([str(binary), "--resume", sid], dict(os.environ), cwd)
+        case.view = reference_view_type()([str(binary), "--resume", sid], dict(os.environ), cwd)
         assert case.onboard(ordinary=True) is True
 
         def idle():
@@ -98,6 +120,9 @@ def child(binary, basis_path, output):
             assert process.create_time() == case.view.birth
             assert Path(process.exe()).resolve() == binary
             assert process.cwd() == str(cwd) and process.uids().real == os.geteuid()
+            actual_environment = process.environ()
+            assert actual_environment.get("CLAUDE_CONFIG_DIR") == str(home)
+            assert actual_environment.get("HOME") == os.environ["HOME"]
             try:
                 observed = metadata.observe(home, case.view.pid, sid, cwd)
             except metadata.MetadataUnknown:
@@ -106,6 +131,7 @@ def child(binary, basis_path, output):
             return observed.status == "idle"
 
         case.wait(idle)
+        case.view.probe_ready = idle
         case.action("type-fixed-context-probe", PROBE.encode())
         case.wait(lambda: ("❯" + PROBE) in "".join(case.view.screen().split()))
         assert idle()
