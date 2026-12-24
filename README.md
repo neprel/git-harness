@@ -16,7 +16,7 @@ flowchart LR
 ## Start
 
 Requires [uv](https://docs.astral.sh/uv/), Python 3.11+ and an installed, normally
-initialized client. Install [published 1.0.8](https://pypi.org/project/git-harness/1.0.8/):
+initialized client. Install the [published package](https://pypi.org/project/git-harness/):
 
 ```sh
 uv tool install git-harness
