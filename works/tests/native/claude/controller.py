@@ -1407,6 +1407,74 @@ class Scenario:
         assert read_workers(self.target, "timers") == []
         self.state["fresh_timer_stopped_by_normal_finalizer"] = True
 
+    def cleared_native_idle(self, original, changed_sid, *, timeout=DEFAULT_TIMEOUT):
+        """Fixture lifecycle proof only; never turn the old product scope positive."""
+        from git_harness.harnesses.claude import managed, metadata
+        from git_harness.runtime import Budget
+        from git_harness.tmux import TmuxTransport
+
+        budget = Budget(timeout)
+        assert isinstance(changed_sid, str) and changed_sid != original.session_id
+        value = managed.scope(original)
+        assert value["home"] == self.home
+        binary = Path(shutil.which("claude")).resolve()
+        transport = TmuxTransport()
+
+        def association():
+            managed._owned(original, value)
+            assert Path(psutil.Process(value["child"].pid).exe()).resolve() == binary
+            assert transport._pane(original, budget.remaining()) == ("%0", self.socket)
+
+        association()
+        observed = metadata.observe(
+            self.home,
+            value["child"].pid,
+            changed_sid,
+            original.launch_directory,
+            budget.remaining(),
+        )
+        assert observed.created_at == value["child"].created_at and observed.status == "idle"
+        association()
+        return True
+
+    def exit_cleared_native(self, original, changed_sid):
+        from git_harness.runtime import Budget
+        from tests.native.claude.channel_controller import onboarding_observation
+
+        budget = Budget(DEFAULT_TIMEOUT)
+
+        def ready(row, *, entered):
+            self.cleared_native_idle(original, changed_sid, timeout=budget.remaining())
+            facts = onboarding_observation(row["text"], set())
+            if any(
+                facts["onboard_" + name + "_visible"]
+                for name in ("theme", "key", "security", "trust", "mcp", "dev_warning")
+            ):
+                raise RuntimeError("consent/modal state cannot authorize fixture quit")
+            # Only this fixed lifecycle command/prompt, not arbitrary input,
+            # geometry, footer recognition or product message authority.
+            expected = "❯\u00a0/exit" if entered else "❯\u00a0"
+            prompts = [line for line in row["text"].splitlines() if line.startswith("❯")]
+            return (
+                row["fields"][1] == "0"
+                and (entered or "?forshortcuts" in "".join(row["text"].split()))
+                and prompts == [expected]
+            )
+
+        self.wait_screen(lambda row: ready(row, entered=False))
+        self.keys("type-native-exit-after-clear", "-l", "/exit")
+        self.wait_screen(lambda row: ready(row, entered=True))
+        self.cleared_native_idle(original, changed_sid, timeout=budget.remaining())
+        self.keys("submit-native-exit-after-clear", "Enter")
+        while True:
+            self.remaining(1)
+            row = self.screen(after_exit=True)
+            if normal_exit_ready(row["fields"]):
+                self.state.setdefault("normal_core_exit", {})[self.phase] = 0
+                break
+            time.sleep(0.15)
+        self.close_attached_client()
+
     def closed_channel_history(self, native, payload, reply, *, prefix=()):
         code = self.state.get("normal_core_exit", {}).get(self.phase)
         assert type(code) is int and code == 0, "durable check requires actual normal Core exit"
@@ -1509,24 +1577,8 @@ class Scenario:
         assert self.cli("message", "DIFFERENT_SID_MUST_NOT_SUBMIT", expected=None).returncode != 0
         assert read_registration(self.target)["agent_id"] == resumed.owner.agent_id
         self.state["clear_sid"] = changed
-        # The original SID probe correctly refuses after clear. Exit uses the actual
-        # empty native composer captured here, not a forged positive product probe.
-        row = self.screen()
-        from git_harness.harnesses.claude.composer import match_visible
-
-        f = row["fields"]
-        assert match_visible(row["text"], int(f[5]), int(f[6]), int(f[3]), int(f[4])) is not None
-        self.keys("type-native-exit-after-clear", "-l", "/exit")
-        self.wait_screen(lambda row: "❯\u00a0/exit" in row["text"])
-        self.keys("submit-native-exit-after-clear", "Enter")
-        while True:
-            self.remaining(1)
-            row = self.screen(after_exit=True)
-            if normal_exit_ready(row["fields"]):
-                self.state.setdefault("normal_core_exit", {})["resume"] = 0
-                break
-            time.sleep(0.15)
-        self.close_attached_client()
+        # Fixture-owned lifecycle only: the product's original scope stays UNKNOWN.
+        self.exit_cleared_native(resumed, changed)
         final = self.closed_channel_history(
             resumed, RESUME_PAYLOAD, RESUME_FIXED, prefix=prefix.events
         )

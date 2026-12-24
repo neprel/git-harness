@@ -943,3 +943,188 @@ def test_model_gate_requires_positive_preparation_and_distinct_managed_session(t
             "unclosed" if change == "invalid" else json.dumps(state)
         )
     assert capsule.native_preparation_finished(tmp_path) is (change == "none")
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "none",
+        "same-sid",
+        "profile",
+        "owner",
+        "exe",
+        "tty",
+        "unknown",
+        "birth",
+        "busy",
+        "replacement",
+        "pane",
+        "socket",
+    ],
+)
+def test_cleared_native_lifecycle_reuses_original_scope_and_actual_changed_metadata(
+    tmp_path, monkeypatch, change
+):
+    from git_harness.harnesses.claude import managed, metadata, supervisor
+    from git_harness.processes import ProcessIdentity
+    from git_harness.tmux import TmuxTransport
+    from tests.native.claude import controller
+
+    home = tmp_path / "native-profile"
+    binary = tmp_path / "official-claude"
+    case = SimpleNamespace(home=home, socket=str(tmp_path / "private.sock"))
+    original = SimpleNamespace(session_id="original", launch_directory=tmp_path)
+    child = ProcessIdentity(700, 1.0)
+    value = {"home": tmp_path / "foreign" if change == "profile" else home, "child": child}
+    calls = []
+    monkeypatch.setattr(
+        managed,
+        "scope",
+        lambda native: value if native is original else pytest.fail("borrowed scope"),
+    )
+
+    def owned(native, captured):
+        assert native is original and captured is value
+        calls.append("owned")
+        if change == "owner" or change == "replacement" and calls.count("owned") == 2:
+            raise supervisor.OwnedUnknown("synthetic original owner changed")
+
+    monkeypatch.setattr(managed, "_owned", owned)
+    monkeypatch.setattr(controller.shutil, "which", lambda _: str(binary))
+    monkeypatch.setattr(
+        controller.psutil,
+        "Process",
+        lambda pid: SimpleNamespace(
+            exe=lambda: str(tmp_path / "foreign-exe" if change == "exe" else binary)
+        ),
+    )
+
+    def pane(transport, native, timeout):
+        assert native is original
+        calls.append("pane")
+        if change == "tty":
+            return None
+        return (
+            "%1" if change == "pane" else "%0",
+            str(tmp_path / "foreign.sock") if change == "socket" else case.socket,
+        )
+
+    monkeypatch.setattr(TmuxTransport, "_pane", pane)
+
+    def observe(profile, pid, sid, cwd, timeout):
+        assert profile == home and pid == child.pid and sid == "changed" and cwd == tmp_path
+        calls.append("metadata")
+        if change == "unknown":
+            raise metadata.MetadataUnknown("synthetic unknown native state")
+        return SimpleNamespace(
+            created_at=2.0 if change == "birth" else child.created_at,
+            status="busy" if change == "busy" else "idle",
+        )
+
+    monkeypatch.setattr(metadata, "observe", observe)
+    if change == "none":
+        assert controller.Scenario.cleared_native_idle(case, original, "changed") is True
+        assert calls == ["owned", "pane", "metadata", "owned", "pane"]
+    else:
+        with pytest.raises((AssertionError, supervisor.OwnedUnknown, metadata.MetadataUnknown)):
+            controller.Scenario.cleared_native_idle(
+                case, original, "original" if change == "same-sid" else "changed"
+            )
+    assert original.session_id == "original"  # No fabricated positive replacement NativeSession.
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "none",
+        "modal",
+        "prompt",
+        "draft",
+        "extra",
+        "echo",
+        "before-echo",
+        "before-enter",
+        "exit",
+        "signal",
+    ],
+)
+def test_clear_quit_keeps_original_scope_finite_echo_separate_enter_and_normal_zero(
+    monkeypatch, change
+):
+    from git_harness.harnesses.claude.supervisor import OwnedUnknown
+    from tests.native.claude import controller
+
+    original = object()
+    calls, keys, closed = [], [], []
+    live = ["123", "0", "", "0", "0", "120", "40", "456", ""]
+    empty_text = "Known private fixture\n❯\u00a0\n? for shortcuts"
+    echo_text = "Known private fixture\n❯\u00a0/exit\nEnter executes this fixed command"
+    if change == "modal":
+        empty_text += "\nTrust this folder?"
+    elif change == "prompt":
+        empty_text = "unknown prompt"
+    elif change == "draft":
+        empty_text = "❯\u00a0unsent text\n? for shortcuts"
+    elif change == "extra":
+        empty_text += "\n❯ Unknown selection"
+    elif change == "echo":
+        echo_text = "❯\u00a0/exit extra"
+    frames = iter([{"fields": live, "text": empty_text}, {"fields": live, "text": echo_text}])
+
+    def guarded(native, sid, *, timeout):
+        assert native is original and sid == "observed-changed" and timeout > 0
+        calls.append("association")
+        if (
+            change == "before-echo"
+            and len(calls) == 2
+            or change == "before-enter"
+            and len(calls) == 3
+        ):
+            raise OwnedUnknown("synthetic association changed")
+        return True
+
+    def wait_screen(predicate):
+        if not predicate(next(frames)):
+            raise RuntimeError("unknown controlled prompt/echo; STOP")
+
+    final = [
+        "123",
+        "1",
+        "5" if change == "exit" else "0",
+        "0",
+        "0",
+        "120",
+        "40",
+        "456",
+        "TERM" if change == "signal" else "",
+    ]
+    case = SimpleNamespace(
+        state={},
+        phase="resume",
+        cleared_native_idle=guarded,
+        wait_screen=wait_screen,
+        keys=lambda *args: keys.append(args),
+        remaining=lambda _: None,
+        screen=lambda **kwargs: {"fields": final},
+        close_attached_client=lambda: closed.append(True),
+    )
+    monkeypatch.setattr(controller.time, "sleep", lambda _: None)
+    if change == "none":
+        controller.Scenario.exit_cleared_native(case, original, "observed-changed")
+        assert len(calls) == 3 and case.state["normal_core_exit"] == {"resume": 0}
+        assert keys == [
+            ("type-native-exit-after-clear", "-l", "/exit"),
+            ("submit-native-exit-after-clear", "Enter"),
+        ]
+        assert closed == [True]
+    else:
+        with pytest.raises((RuntimeError, AssertionError, OwnedUnknown)):
+            controller.Scenario.exit_cleared_native(case, original, "observed-changed")
+        assert "normal_core_exit" not in case.state and not closed
+        assert len(keys) == (
+            2
+            if change in {"exit", "signal"}
+            else 1
+            if change in {"echo", "before-echo", "before-enter"}
+            else 0
+        )
