@@ -114,41 +114,17 @@ def test_optional_discovery_absence_preserves_native_registration(source, monkey
     assert not native.endpoints and runtime.current(native, 1).available is True
 
 
-def test_probe_attests_composer_only_with_fresh_native_and_pane(source, monkeypatch):
+def test_bound_native_probe_never_constructs_terminal_reader(source, monkeypatch):
     native = bound(source, monkeypatch)
-    pane = Pane()
-    monkeypatch.setattr(terminal, "TmuxTransport", lambda: pane)
+    monkeypatch.setattr(terminal, "TmuxTransport", lambda: pytest.fail("terminal inspected"))
     result = Adapter().probe(ProbeRequest(native, 1))
-    assert result.available is True and result.safe_terminal
-    pane.changed = True
-    assert not Adapter().probe(ProbeRequest(native, 1)).safe_terminal
+    assert result.available is True and not result.safe_terminal
 
 
-def test_native_activity_change_after_capture_withdraws_input_authority(source, monkeypatch):
+@pytest.mark.parametrize("state", [Activity.IDLE, Activity.BUSY, Activity.UNKNOWN])
+def test_native_status_is_not_replaced_with_terminal_evidence(source, monkeypatch, state):
     native = bound(source, monkeypatch)
-    monkeypatch.setattr(terminal, "TmuxTransport", Pane)
-    calls = iter(
-        [
-            ProbeResult(True, Activity.IDLE, "before", True),
-            ProbeResult(True, Activity.BUSY, "after"),
-        ]
-    )
-    monkeypatch.setattr(runtime, "current", lambda *args: next(calls))
-    result = Adapter().probe(ProbeRequest(native, 1))
-    assert result.status == Activity.BUSY and not result.safe_terminal
-
-
-def test_native_identity_change_after_capture_remains_unknown(source, monkeypatch):
-    native = bound(source, monkeypatch)
-    monkeypatch.setattr(terminal, "TmuxTransport", Pane)
-    calls = [0]
-
-    def current(*args):
-        calls[0] += 1
-        if calls[0] == 2:
-            raise HistoryConflict("changed")
-        return ProbeResult(True, Activity.IDLE, "before", True)
-
-    monkeypatch.setattr(runtime, "current", current)
-    result = Adapter().probe(ProbeRequest(native, 1))
-    assert result.available is None and not result.safe_terminal
+    monkeypatch.setattr(terminal, "TmuxTransport", lambda: pytest.fail("terminal inspected"))
+    expected = ProbeResult(True, state, "native", safe_queue=state is Activity.IDLE)
+    monkeypatch.setattr(runtime, "current", lambda *a: expected)
+    assert Adapter().probe(ProbeRequest(native, 1)) == expected

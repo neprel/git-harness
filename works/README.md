@@ -123,7 +123,7 @@ and [history](https://github.com/neprel/git-harness/blob/main/works/docs/history
 | Harness | Configured mode / important limit |
 |---|---|
 | Codex | Scoped backend/remote TUI for managed run; ordinary shared-daemon registration/queue separately |
-| Claude Code | Explicit Channels opt-in for native delivery; separately guarded idle tmux fallback |
+| Claude Code | Managed fresh/resume selects native Channels; normal trust, MCP consent and development confirmation remain |
 | OpenCode | Native TUI plugin and captured service/API |
 | Pi | Native extension; follow-up send can remain uncertain even when a reply appears |
 | Antigravity | Native status/Stop hooks and local API; history has explicit persistence losses |

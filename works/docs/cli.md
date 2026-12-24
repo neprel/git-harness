@@ -254,10 +254,14 @@ With from, the delivered text is a JSON envelope with exactly `from` (absolute
 sender registration file) and `message` (original text). Reply using that from
 value as target; routing is not authenticated identity and creates no auto-reply.
 
-Native first; only definite native unavailable/unsupported can permit verified
-safe tmux fallback. Paste and **Enter** require fresh idle/ownership/exact-input
-checks; unrelated input or approval state blocks submission. No fallback after
-possible admission. No replacement process, resume or new conversation is started.
+All five built-in integrations use native messaging only. Unavailable or
+unsupported native delivery never permits terminal paste/Enter. Claude managed
+fresh/resume selects Channels; native trust, MCP consent, development confirmation
+and organization policy still apply. Direct native launch needs explicit Channels
+selection. A missing connection refuses messaging, without screen/input parsing.
+Only future adapters without declared native SEND capability may use the shared
+guarded literal-paste plus separate-Enter transport. No fallback follows possible
+admission. Delivery never starts, resumes or switches a conversation.
 Success prints target/transport/accepted reason without text; other delivery
 statuses print to stderr: unavailable/deferred 3, unsupported 4, uncertain 5.
 Busy without safe queue defers: wait for readiness. Unknown proof or possible

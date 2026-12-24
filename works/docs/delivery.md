@@ -8,7 +8,7 @@ argument plus stdin data return exit 2. Text is data, never shell source.
 registration using the same configured path completion as the recipient.
 Completion does not create a sender registration. A sender can be offline.
 Delivery receives a JSON object with exactly `from` (the absolute resolved sender
-file) and `message` (the original text). Both transports receive the same serialized
+file) and `message` (the original text). Native delivery and the future no-SEND shared fallback use the same serialized
 envelope. The absolute `from` value can be used as a reply's `--target` from
 another directory. It is routing information, not authenticated identity. No
 automatic reply is generated.
@@ -32,12 +32,23 @@ to the native request. Busy queue admission does not imply model processing or
 wakeup. The installed Linux ARM64 test verifies idle/busy receipts, a real
 post-receipt retirement returning uncertain, and exactly-once native inputs.
 
-Native delivery has priority. Accepted, deferred, and uncertain results are final;
-there is no retry or tmux fallback after possible admission. Only definite native
-unavailable/unsupported results may reach fallback. No harness is launched,
-resumed, or changed for delivery. Native timeout/transport errors return uncertain.
+All five built-in integrations use native delivery only. A native-capable adapter
+remains native-only when its send is unavailable or unsupported. Accepted,
+deferred and uncertain results are final; possible admission never permits retry
+or fallback. No harness is launched, resumed or changed for delivery. Native
+timeout/transport errors return uncertain.
 
-Tmux fallback requires the saved pane and explicit server socket, a live native
+Claude managed fresh/resume selects its `git-harness` Channels server. Native
+project trust, MCP consent, development confirmation and organization eligibility
+still apply. A configured general MCP server alone does not enable messaging.
+Readiness uses native session metadata and the current Channels connection, not
+screen/composer geometry. Missing or disconnected Channels does not permit
+terminal input. Even an emitted notification remains uncertain because the native
+protocol has no admission acknowledgement.
+
+Only a future adapter without declared native SEND capability can use the
+existing shared tmux transport. It does not invoke a native send first. This
+fallback requires the saved pane and explicit server socket, a live native
 owner, matching process ancestry, matching controlling terminal and foreground
 process group, and no dead pane/copy mode/disabled input. On Linux this uses only
 the known recipient PID's kernel terminal/process-group fields, bound to the actual
@@ -89,15 +100,13 @@ attestation is provided, and other platforms or unverified native views fail
 closed. `check` observes the current native identity/activity without inference.
 
 Deferred output includes the observed activity and probe limitation. For example,
-`unknown` input means the current prompt could not be verified; it is not proof
-of a busy turn or failed MCP consent. No message is typed in that state. Claude
-busy delivery needs its explicitly enabled native Channels mode; ordinary MCP
-configuration does not enable Channels.
+`unknown` means current native readiness could not be verified; it is not proof
+of a busy turn or failed MCP consent. No message is typed in that state. Claude busy delivery remains deferred; a channel notification is not a positive
+native admission receipt.
 
 Registration rediscovers a tmux pane for a verified visible native TUI instead
 of carrying the previous runtime's pane through a switch. Codex managed run
 checks its remote TUI separately from the headless backend. Native-only operation
-remains valid when no pane can be verified. Pane metadata alone does not enable
-terminal submission: the original owner, current input and safe-terminal checks
-still govern fallback. Codex/OpenCode native delivery does not acquire a terminal
-submission capability merely by recording a pane.
+remains valid when no pane can be verified. Pane metadata never enables terminal messaging for a built-in integration. The
+original owner, exact input and safe-terminal checks apply only to the shared
+future no-SEND fallback.

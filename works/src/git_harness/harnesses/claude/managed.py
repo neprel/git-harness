@@ -23,7 +23,7 @@ from ...session import (
 )
 from ...validation import duration
 from ..base import Activity, Capabilities, Capability, DiscoverResult, ProbeResult, Unsupported
-from . import import_activity, launch, metadata, observation, read_context, storage, supervisor
+from . import import_activity, launch, metadata, read_context, storage, supervisor
 from .adapter import Adapter
 from .history import _json, session_id
 
@@ -127,7 +127,7 @@ def _owned(native, value):
         raise supervisor.OwnedUnknown("Claude current owner differs from owned scope")
 
 
-def _direct_probe(request, transport, budget):
+def _direct_probe(request, budget):
     from . import channel_binding
 
     native = request.session
@@ -148,20 +148,10 @@ def _direct_probe(request, transport, budget):
         raise supervisor.OwnedUnknown("Claude direct native process changed")
     if state.status == "busy":
         return ProbeResult(True, Activity.BUSY, "Claude direct native session is busy")
-    view = observation.capture_visible(replace(request, timeout=budget.remaining()), transport)
-    if view is None:
-        return ProbeResult(True, Activity.UNKNOWN, "Claude direct input cannot be compared exactly")
-    after = metadata.observe(
-        home,
-        native.owner.process.pid,
-        native.session_id,
-        native.launch_directory,
-        budget.remaining(),
-    )
-    if after != state:
-        raise supervisor.OwnedUnknown("Claude direct native state changed")
     return ProbeResult(
-        True, Activity.IDLE, "Claude direct requested-SID input matches", safe_terminal=True
+        True,
+        Activity.UNKNOWN,
+        "Claude Channels connection is unavailable; restart with Channels enabled",
     )
 
 
@@ -178,7 +168,7 @@ def probe(request, transport=None):
         if primary is not None:
             return primary
         if native.owner is not None and native.owner.runtime_id.startswith(channel_binding.PREFIX):
-            return _direct_probe(request, transport, budget)
+            return _direct_probe(request, budget)
         if native.owner is None:
             active = import_activity.active(replace(request, timeout=budget.remaining()))
             return ProbeResult(
@@ -206,15 +196,12 @@ def probe(request, transport=None):
             raise supervisor.OwnedUnknown("Claude native process changed")
         if state.status == "busy":
             return ProbeResult(True, Activity.BUSY, "Claude owned native session is busy")
-        view = observation.capture_visible(replace(request, timeout=budget.remaining()), transport)
-        if view is None:
-            return ProbeResult(
-                True, Activity.UNKNOWN, "Claude owned input cannot be compared exactly"
-            )
         _owned(native, value)
         budget.remaining()
         return ProbeResult(
-            True, Activity.IDLE, "Claude owned requested-SID input matches", safe_terminal=True
+            True,
+            Activity.UNKNOWN,
+            "Claude Channels connection is unavailable; restart with Channels enabled",
         )
     except (
         OSError,
@@ -231,7 +218,7 @@ def probe(request, transport=None):
 
 
 class ManagedAdapter(Adapter):
-    """Claude operations behind the public adapter; native send is unsupported."""
+    """Claude operations through native metadata and current Channels."""
 
     capabilities = Capabilities(
         frozenset(
@@ -239,6 +226,7 @@ class ManagedAdapter(Adapter):
                 Capability.DISCOVER,
                 Capability.LAUNCH,
                 Capability.PROBE,
+                Capability.SEND,
                 Capability.READ_HISTORY,
                 Capability.WRITE_HISTORY,
                 Capability.CONFIGURE,
@@ -261,7 +249,7 @@ class ManagedAdapter(Adapter):
 
         if "url" not in request.session.endpoints:
             return Unsupported(
-                Capability.SEND, "Claude native channel is unavailable; safe tmux only"
+                Capability.SEND, "Claude Channels is not enabled; restart with Channels enabled"
             )
         return channel.send(request)
 

@@ -94,9 +94,8 @@ def test_native_result_routing_no_duplicate(recipient, fake_harness, monkeypatch
             return DeliveryResult(DeliveryStatus.ACCEPTED, "test", "tmux")
 
     result = deliver(recipient, "literal", HARNESSES, 1, fallback=Fallback())
-    fallback_allowed = status in {DeliveryStatus.UNAVAILABLE, DeliveryStatus.UNSUPPORTED}
-    assert sent == (["literal"] if fallback_allowed else [])
-    assert result.status == (DeliveryStatus.ACCEPTED if fallback_allowed else status)
+    assert sent == []
+    assert result.status == status
 
 
 @pytest.mark.parametrize(
@@ -160,6 +159,14 @@ def test_envelope_is_identical_for_native_and_tmux(recipient, fake_harness, monk
     assert deliver(recipient, payload, HARNESSES, 1).status == DeliveryStatus.ACCEPTED
     monkeypatch.setattr(
         fake_harness, "send", lambda r: Unsupported(Capability.SEND, "not delivered")
+    )
+    monkeypatch.setattr(
+        fake_harness,
+        "capabilities",
+        replace(
+            fake_harness.capabilities,
+            supported=fake_harness.capabilities.supported - {Capability.SEND},
+        ),
     )
     seen = []
 
@@ -241,6 +248,14 @@ def test_stateful_tmux_prompt_verifies_expected_pasted_input(
 
     monkeypatch.setattr(fake_harness, "probe", probe)
     monkeypatch.setattr(
+        fake_harness,
+        "capabilities",
+        replace(
+            fake_harness.capabilities,
+            supported=fake_harness.capabilities.supported - {Capability.SEND},
+        ),
+    )
+    monkeypatch.setattr(
         fake_harness, "send", lambda r: Unsupported(Capability.SEND, "definite non-delivery")
     )
     monkeypatch.setattr(TmuxTransport, "_pane", lambda *args: ("%7", "/private/tmux"))
@@ -263,6 +278,14 @@ def test_config_error_before_paste_remains_invalid(recipient, fake_harness, monk
     from git_harness.tmux import TmuxTransport
 
     operations = []
+    monkeypatch.setattr(
+        fake_harness,
+        "capabilities",
+        replace(
+            fake_harness.capabilities,
+            supported=fake_harness.capabilities.supported - {Capability.SEND},
+        ),
+    )
     monkeypatch.setattr(
         fake_harness,
         "probe",
@@ -288,3 +311,43 @@ def test_config_error_before_paste_remains_invalid(recipient, fake_harness, monk
         deliver(recipient, "hello", HARNESSES, 1)
     assert error.value.exit_code == 2
     assert operations == ["list-commands", "load-buffer", "delete-buffer"]
+
+
+def test_native_capability_refusal_cannot_enable_fallback(recipient, fake_harness, monkeypatch):
+    monkeypatch.setattr(fake_harness, "send", lambda r: Unsupported(Capability.SEND, "denied"))
+    fallback = type("NoTerminal", (), {"send": lambda *a: pytest.fail("terminal fallback")})()
+    result = deliver(recipient, "literal", HARNESSES, 1, fallback=fallback)
+    assert result.status is DeliveryStatus.UNSUPPORTED and result.reason == "denied"
+
+
+def test_no_send_adapter_skips_native_mutator(recipient, fake_harness, monkeypatch):
+    monkeypatch.setattr(
+        fake_harness,
+        "capabilities",
+        replace(
+            fake_harness.capabilities,
+            supported=fake_harness.capabilities.supported - {Capability.SEND},
+        ),
+    )
+    monkeypatch.setattr(fake_harness, "send", lambda r: pytest.fail("undeclared native mutator"))
+    calls = []
+    fallback = type(
+        "Terminal",
+        (),
+        {
+            "send": lambda *a: (
+                calls.append(a[2]),
+                DeliveryResult(DeliveryStatus.ACCEPTED, "submitted", "tmux"),
+            )[1]
+        },
+    )()
+    assert (
+        deliver(recipient, "literal", HARNESSES, 1, fallback=fallback).status
+        is DeliveryStatus.ACCEPTED
+    )
+    assert calls == ["literal"]
+
+
+def test_all_builtins_declare_native_send():
+    for name in ("codex", "claude", "opencode", "pi", "antigravity"):
+        assert Capability.SEND in HARNESSES[name].capabilities.supported
