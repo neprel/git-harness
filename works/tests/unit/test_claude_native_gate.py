@@ -831,9 +831,11 @@ def test_prepared_startup_preserves_retained_tls_using_fresh_owned_mock_support(
     monkeypatch.setattr(channel_tls, "certificates", certificates)
     monkeypatch.setattr(channel_tls, "verify_mock", lambda *args, **kwargs: None)
     monkeypatch.setattr(channel_fixture, "fixture", fixture)
-    with pytest.raises(FileExistsError):
-        with channel_fixture.startup(output, workspace.root, {}, monkeypatch, mac_confined=False):
-            pytest.fail("old same-root route must refuse retained TLS before overwrite")
+    with (
+        pytest.raises(FileExistsError),
+        channel_fixture.startup(output, workspace.root, {}, monkeypatch, mac_confined=False),
+    ):
+        pytest.fail("old same-root route must refuse retained TLS before overwrite")
     with channel_fixture.startup(output, support, {}, monkeypatch, mac_confined=False):
         pass
     assert observed == [support / "tls"]
