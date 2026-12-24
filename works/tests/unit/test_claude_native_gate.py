@@ -700,3 +700,38 @@ def test_pending_launch_reads_current_record_and_preserves_actual_actor_checks(
     else:
         assert case.pending_launch() is True
         assert tracked == [(identity.pid, identity.created_at)]
+
+
+@pytest.mark.parametrize("acknowledged", [True, False])
+def test_managed_channels_development_choice_requires_fresh_departure_once(tmp_path, acknowledged):
+    from tests.native.claude import controller
+
+    case = controller.Scenario.__new__(controller.Scenario)
+    case.target, case.phase, case.state = SimpleNamespace(launch_directory=tmp_path), "fresh", {}
+    frame = {
+        "text": (
+            "WARNING: Loading development channels\n"
+            "1. I am using this for local development\n2. Exit"
+        )
+    }
+    actions = []
+    case.keys = lambda *args: actions.append(args)
+
+    def wait(predicate):
+        assert not predicate(frame)
+        assert not predicate({"text": "unrelated different text"})
+        assert predicate({"text": "? for shortcuts"})
+        if not acknowledged:
+            raise RuntimeError("controlled no fresh acknowledgement")
+
+    case.wait_screen = wait
+    if acknowledged:
+        assert case.development_consent(frame)
+        assert case.state["managed_channels_consent"] == ["fresh"]
+        # The same stale warning cannot authorize another keypress.
+        assert case.development_consent(frame)
+    else:
+        with pytest.raises(RuntimeError, match="no fresh acknowledgement"):
+            case.development_consent(frame)
+        assert not case.state.get("managed_channels_consent")
+    assert actions == [("normal-local-development-consent-once", "1")]

@@ -97,6 +97,7 @@ def test_optional_mcp_decline_survives_late_or_repeated_startup_frames(
 
     from tests.native.claude import controller as ordinary
 
+    native = SimpleNamespace(endpoints={"url": "http://127.0.0.1/owned"})
     sequence = ["Accessing workspace: /generated Yes, I trust this folder"]
     if before_handoff:
         sequence.append(managed_dialog())
@@ -113,7 +114,7 @@ def test_optional_mcp_decline_survives_late_or_repeated_startup_frames(
             "decline-optional-managed-mcp-server",
             "Enter",
         )
-        return "actual empty verified", SimpleNamespace(available=True, safe_terminal=True)
+        return native, SimpleNamespace(available=True, status="idle", safe_terminal=False)
 
     monkeypatch.setattr(
         ordinary,
@@ -135,8 +136,9 @@ def test_optional_mcp_decline_survives_late_or_repeated_startup_frames(
         startup_pending=lambda: current[0] != "ready",
         view=probe,
     )
+    case.development_consent = MethodType(ordinary.Scenario.development_consent, case)
     case.wait_empty = MethodType(ordinary.Scenario.wait_empty, case)
-    assert ordinary.Scenario.onboard(case) == "actual empty verified"
+    assert ordinary.Scenario.onboard(case) is native
     assert actions == [
         ("confirm-generated-workspace-trust", "Enter"),
         ("decline-optional-managed-mcp-server", "Enter"),
@@ -445,7 +447,7 @@ def test_split_wait_never_borrows_foreign_status_or_incomplete_evidence(bad):
 @pytest.mark.parametrize("ready", [True, False])
 def test_ordinary_known_consent_requires_actual_empty_probe_without_footer(ready):
     import time
-    from types import SimpleNamespace
+    from types import MethodType, SimpleNamespace
 
     from tests.native.claude import controller as ordinary
 
@@ -477,6 +479,7 @@ def test_ordinary_known_consent_requires_actual_empty_probe_without_footer(ready
         wait_empty=probe,
         remaining=lambda maximum: maximum,
     )
+    case.development_consent = MethodType(ordinary.Scenario.development_consent, case)
     if ready:
         assert ordinary.Scenario.onboard(case) is expected
     else:
