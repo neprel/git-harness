@@ -17,11 +17,11 @@ Feature: Clear truthful human results
     And no automatic retry or fallback occurs
 
   @R3
-  Scenario: Readiness cannot be verified
-    Given exact safe input readiness is unknown before submission
+  Scenario: Native readiness cannot be verified for a built-in
+    Given the built-in native connection or selected-session readiness is unknown before submission
     When a message is requested
-    Then the message is not sent
-    And a short common readiness reason is shown
+    Then no native write or terminal delivery is attempted
+    And a short common native-readiness reason is shown
     And the agent is not described as confirmed offline
 
   @R3

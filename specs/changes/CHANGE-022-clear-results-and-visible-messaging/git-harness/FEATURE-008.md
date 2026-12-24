@@ -51,7 +51,7 @@ short not-enabled/unavailable message and safe setup/restart action without send
 Never use composer/screen/geometry matching, terminal emulation, paste/Enter or
 shared tmux as Claude message readiness or delivery fallback. Never launch a
 headless Claude or replacement MCP agent to deliver a message. Preserve exact
-text/from routing and approval/partial-input refusal.
+text/from routing, native consent/organization policy and native busy/unavailable refusal. Channels delivery does not inspect or emulate terminal draft content and does not claim empty-composer or partial-input detection that the native interface does not provide. Exact terminal-input/post-paste safeguards apply only to the future shared tmux transport under FEATURE-003 R3.
 
 Hooks perform lightweight registration/owned-worker stop, not bulk history work.
 The managed foreground helper waits for the native child, then checkpoints with
