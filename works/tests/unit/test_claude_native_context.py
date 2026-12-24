@@ -581,14 +581,22 @@ def test_closed_checkpoint_requires_normal_exit_and_captured_original_sid(
     if mode == "none":
         assert (
             controller.Scenario.closed_channel_history(
-                case, captured, capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED, prefix=prefix
+                case,
+                captured,
+                capsule.RESUME_PAYLOAD,
+                capsule.RESUME_FIXED,
+                baseline=SimpleNamespace(events=prefix),
             )
             is snapshot
         )
     else:
         with pytest.raises(AssertionError):
             controller.Scenario.closed_channel_history(
-                case, captured, capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED, prefix=prefix
+                case,
+                captured,
+                capsule.RESUME_PAYLOAD,
+                capsule.RESUME_FIXED,
+                baseline=SimpleNamespace(events=prefix),
             )
     assert reads == ([] if mode in {"early", "nonzero", "false-zero"} else [case.target])
 
@@ -622,3 +630,288 @@ def test_two_required_channel_turns_allow_only_finite_optional_title_calls(title
 def test_request_inventory_refuses_missing_foreign_duplicate_or_unrecorded_calls(classes, count):
     with pytest.raises(AssertionError):
         capsule.require_channel_requests(classes, count)
+
+
+def closed_native_capture_case(root):
+    from dataclasses import replace
+
+    from git_harness.harnesses.claude import history as codec
+    from git_harness.harnesses.claude import read_context, storage
+    from git_harness.history import HistorySnapshot, SessionCheckpoint, SourceIdentity
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import NativeSession, RuntimeOwner
+    from tests.unit.test_claude_channel_history import ASSISTANT, SID, raw, records
+
+    root = root / "capture-case"
+    root.mkdir()
+    home, cwd, output = root / "profile", root / "work", root / "evidence"
+    for folder in (home, cwd, output):
+        folder.mkdir()
+    native = NativeSession(
+        "claude",
+        SID,
+        cwd,
+        owner=RuntimeOwner("synthetic", ProcessIdentity(900001, 1.0), generation="a" * 32),
+    )
+    native = replace(
+        native, history_context=read_context.encode(native, home, client_version="synthetic")
+    )
+    rows = records(cwd)
+    rows[0]["message"]["content"] = capsule.channel_payload(capsule.PAYLOAD)
+    rows[1]["message"]["content"][0]["text"] = capsule.FIXED
+    first = codec.decode(raw(rows), SID, cwd)
+    resumed = copy.deepcopy(rows)
+    resumed[0].update(uuid="37000000-0000-4000-8000-000000000003", parentUuid=ASSISTANT)
+    resumed[0]["message"]["content"] = capsule.channel_payload(capsule.RESUME_PAYLOAD)
+    resumed[1].update(uuid="37000000-0000-4000-8000-000000000004", parentUuid=resumed[0]["uuid"])
+    resumed[1]["message"]["content"][0]["text"] = capsule.RESUME_FIXED
+    data = raw(rows + resumed)
+    full = codec.decode(data, SID, cwd)
+    source = SourceIdentity("claude", SID)
+    baseline = HistorySnapshot(1, 1, first.events, (), source, {}, ())
+    baseline = replace(
+        baseline,
+        sessions={
+            source.key: SessionCheckpoint(
+                source, first.cursor, baseline.boundary, history_context=native.history_context
+            )
+        },
+    )
+    # Controlled missing suffix/later cursor, not a claimed Native failure cause.
+    current = replace(
+        baseline,
+        generation=2,
+        sessions={
+            source.key: SessionCheckpoint(
+                source, full.cursor, baseline.boundary, history_context=native.history_context
+            )
+        },
+    )
+    path = home / storage._relative({}, cwd, SID)
+    path.parent.mkdir(parents=True)
+    path.write_bytes(data)
+    return native, baseline, current, full, path, output
+
+
+def test_selected_native_failure_capture_precedes_cleanup_and_replays_without_provider_data(
+    tmp_path, monkeypatch
+):
+    import tempfile
+    from dataclasses import asdict
+    from types import SimpleNamespace
+
+    from git_harness.harnesses.claude import history as codec
+    from git_harness.history import NativeCursor
+    from scripts.run_native import retain_private_evidence
+    from tests.native.claude import controller
+    from tests.support.native_isolation import record_failure
+
+    with tempfile.TemporaryDirectory(dir=tmp_path) as directory:
+        native, baseline, current, full, path, output = closed_native_capture_case(Path(directory))
+        from dataclasses import replace
+
+        from git_harness.history import SessionCheckpoint, SourceIdentity
+
+        foreign = SourceIdentity("claude", "37000000-0000-4000-8000-000000000009")
+        current = replace(
+            current,
+            sessions={
+                **current.sessions,
+                foreign.key: SessionCheckpoint(
+                    foreign,
+                    replace(full.cursor, session_id=foreign.session_id),
+                    baseline.boundary,
+                    history_context="DO_NOT_CAPTURE_SIBLING_CONTEXT",
+                ),
+            },
+        )
+        (path.parent / "foreign-session.jsonl").write_text("DO_NOT_CAPTURE_SIBLING")
+        (path.parents[2] / ".claude.json").write_text("DO_NOT_CAPTURE_AUTH_PROFILE")
+        case = SimpleNamespace(
+            phase="resume",
+            state={"normal_core_exit": {"resume": 0}},
+            target=object(),
+            home=path.parents[2],
+            output=output,
+        )
+        monkeypatch.setattr(
+            controller, "HistoryStore", lambda target: SimpleNamespace(snapshot=lambda: current)
+        )
+        monkeypatch.setattr(controller, "process_alive", lambda identity: False)
+        with pytest.raises(AssertionError):
+            controller.Scenario.closed_channel_history(
+                case, native, capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED, baseline=baseline
+            )
+        bundle = output / "closed-native-history.private"
+        assert {p.name for p in bundle.iterdir()} == {"native.jsonl", "basis.json"}
+        assert (bundle / "native.jsonl").read_bytes() == path.read_bytes()
+        basis = json.loads((bundle / "basis.json").read_text())
+        assert basis["baseline"]["checkpoint"]["cursor"] == asdict(
+            baseline.sessions[current.source.key].cursor
+        )
+        assert basis["current"]["checkpoint"]["cursor"] == asdict(
+            current.sessions[current.source.key].cursor
+        )
+        assert "events" not in basis["current"] and "sessions" not in basis["current"]
+        packed = b"".join(p.read_bytes() for p in bundle.iterdir())
+        assert b"DO_NOT_CAPTURE" not in packed
+        assert all(p.stat().st_mode & 0o077 == 0 for p in bundle.iterdir())
+        public = record_failure(output, "claude-ordinary", {"error_type": "AssertionError"})
+        assert "closed-native-history" not in json.dumps(public)
+        retained = tmp_path / "retained.private"
+        retain_private_evidence(output, retained)
+    copied = retained / "closed-native-history.private"
+    basis = json.loads((copied / "basis.json").read_text())
+    raw = (copied / "native.jsonl").read_bytes()
+    baseline_cursor = NativeCursor(**basis["baseline"]["checkpoint"]["cursor"])
+    current_cursor = NativeCursor(**basis["current"]["checkpoint"]["cursor"])
+    # Python-only diagnostic separation: full vs each genuine indexed cursor.
+    assert len(codec.decode(raw, native.session_id, native.launch_directory).events) == 4
+    assert (
+        len(codec.decode(raw, native.session_id, native.launch_directory, baseline_cursor).events)
+        == 2
+    )
+    assert not codec.decode(raw, native.session_id, native.launch_directory, current_cursor).events
+
+
+def test_successful_closed_pair_does_not_read_or_copy_native_evidence(tmp_path, monkeypatch):
+    from dataclasses import replace
+    from types import SimpleNamespace
+
+    from tests.native.claude import controller
+
+    native, baseline, current, full, path, output = closed_native_capture_case(tmp_path)
+    complete = replace(current, events=full.events)
+    case = SimpleNamespace(
+        phase="resume",
+        state={"normal_core_exit": {"resume": 0}},
+        target=object(),
+        home=path.parents[2],
+        output=output,
+    )
+    monkeypatch.setattr(
+        controller, "HistoryStore", lambda target: SimpleNamespace(snapshot=lambda: complete)
+    )
+    monkeypatch.setattr(
+        controller,
+        "retain_closed_native_history",
+        lambda *args: pytest.fail("success captured native data"),
+    )
+    assert (
+        controller.Scenario.closed_channel_history(
+            case, native, capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED, baseline=baseline
+        )
+        is complete
+    )
+    assert not (output / "closed-native-history.private").exists()
+
+
+@pytest.mark.parametrize(
+    "failure", ["missing", "oversize", "alias", "short-read", "changed", "live"]
+)
+def test_unavailable_or_unstable_selected_native_file_is_not_copied(tmp_path, monkeypatch, failure):
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+
+    from git_harness.harnesses.claude import storage
+    from tests.native.claude import controller
+
+    native, baseline, current, _, path, output = closed_native_capture_case(tmp_path)
+    monkeypatch.setattr(controller, "process_alive", lambda identity: failure == "live")
+    if failure == "missing":
+        path.unlink()
+    elif failure == "oversize":
+        path.write_bytes(b"x" * (4 * 1024 * 1024 + 1))
+    elif failure == "alias":
+        foreign = path.with_name("foreign.jsonl")
+        foreign.write_text("DO_NOT_COPY")
+        path.unlink()
+        path.symlink_to(foreign)
+    elif failure == "short-read":
+        original = storage._regular_file
+
+        @contextmanager
+        def short_read(selected):
+            with original(selected) as stream:
+                yield SimpleNamespace(
+                    fileno=stream.fileno, read=lambda size: stream.read(size)[:-1]
+                )
+
+        monkeypatch.setattr(storage, "_regular_file", short_read)
+    elif failure == "changed":
+        original = Path.stat
+
+        def changed(selected, *args, **kwargs):
+            info = original(selected, *args, **kwargs)
+            if selected == path:
+                return SimpleNamespace(
+                    st_dev=info.st_dev,
+                    st_ino=info.st_ino,
+                    st_size=info.st_size,
+                    st_mtime_ns=info.st_mtime_ns + 1,
+                )
+            return info
+
+        monkeypatch.setattr(Path, "stat", changed)
+    controller.retain_closed_native_history(native, current, baseline, path.parents[2], output)
+    bundle = output / "closed-native-history.private"
+    assert not (bundle / "native.jsonl").exists()
+    assert json.loads((bundle / "basis.json").read_text())["native_read_error_type"]
+
+
+def test_failed_native_capture_preserves_exact_primary_and_missing_baseline_is_not_invented(
+    tmp_path, monkeypatch
+):
+    import sys
+    from types import SimpleNamespace
+
+    from tests.native.claude import controller
+
+    native, baseline, current, _, path, output = closed_native_capture_case(tmp_path)
+    case = SimpleNamespace(
+        phase="resume",
+        state={"normal_core_exit": {"resume": 0}},
+        target=object(),
+        home=path.parents[2],
+        output=output,
+    )
+    monkeypatch.setattr(
+        controller, "HistoryStore", lambda target: SimpleNamespace(snapshot=lambda: current)
+    )
+    seen = []
+
+    def failed_capture(*args):
+        seen.append(sys.exc_info()[1])
+        raise PermissionError("synthetic capture write failure")
+
+    actual = controller.retain_closed_native_history
+    monkeypatch.setattr(controller, "retain_closed_native_history", failed_capture)
+    with pytest.raises(AssertionError) as captured:
+        controller.Scenario.closed_channel_history(
+            case, native, capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED, baseline=baseline
+        )
+    assert seen == [captured.value]
+    monkeypatch.setattr(controller, "process_alive", lambda identity: False)
+    actual(native, current, None, path.parents[2], output)
+    assert (
+        json.loads((output / "closed-native-history.private/basis.json").read_text())["baseline"]
+        is None
+    )
+
+
+def test_fresh_exit_flag_cannot_authorize_resumed_failure_capture(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from tests.native.claude import controller
+
+    case = SimpleNamespace(phase="resume", state={"normal_core_exit": {"fresh": 0}})
+    monkeypatch.setattr(
+        controller, "HistoryStore", lambda *args: pytest.fail("stale phase read storage")
+    )
+    monkeypatch.setattr(
+        controller,
+        "retain_closed_native_history",
+        lambda *args: pytest.fail("stale phase captured"),
+    )
+    with pytest.raises(AssertionError, match="actual normal Core exit"):
+        controller.Scenario.closed_channel_history(case, object(), "payload", "reply")

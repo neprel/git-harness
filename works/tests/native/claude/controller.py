@@ -403,6 +403,79 @@ def require_channel_pair(
         raise
 
 
+def retain_closed_native_history(native, snapshot, baseline, home, output):
+    """One selected failed source only, before the existing private archive/cleanup."""
+    from dataclasses import asdict
+
+    from git_harness.harnesses.claude import read_context, storage
+    from git_harness.history import SourceIdentity
+
+    source = SourceIdentity(native.harness, native.session_id)
+
+    def basis(value):
+        if value is None:
+            return None
+        record = value.sessions.get(source.key)
+        return {
+            "source": asdict(value.source) if value.source else None,
+            "boundary": asdict(value.boundary),
+            "checkpoint": None
+            if record is None
+            else {
+                "cursor": asdict(record.cursor),
+                "boundary": asdict(record.boundary),
+                "history_context": record.history_context,
+            },
+        }
+
+    details = {
+        "native_source": asdict(source),
+        "launch_directory": str(native.launch_directory),
+        "history_context": native.history_context,
+        "current": basis(snapshot),
+        "baseline": basis(baseline),
+    }
+    raw = None
+    try:
+        assert native.harness == "claude" and native.owner is not None
+        assert process_alive(native.owner.process) is False
+        assert read_context.home(native) == home
+        assert home.stat().st_uid == os.geteuid()
+        relative = storage._relative({}, native.launch_directory, native.session_id)
+        path = storage._locate(native, home, relative)
+        details["selected_native_path"] = str(path)
+        with storage._regular_file(path) as stream:
+            before = os.fstat(stream.fileno())
+            assert before.st_uid == os.geteuid()
+            candidate = stream.read(4 * 1024 * 1024 + 1)
+            after = os.fstat(stream.fileno())
+        if len(candidate) > 4 * 1024 * 1024:
+            raise ValueError("selected native evidence exceeds existing transcript bound")
+        if len(candidate) != before.st_size:
+            raise ValueError("selected native evidence read was incomplete")
+        current = path.stat()
+
+        def identity(info):
+            return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+
+        if identity(before) != identity(after) or identity(after) != identity(current):
+            raise ValueError("selected native evidence changed during read")
+        raw = candidate
+    except Exception as error:
+        details["native_read_error_type"] = type(error).__name__
+    destination = output / "closed-native-history.private"
+    destination.mkdir(mode=0o700)
+
+    def write(name, value):
+        descriptor = os.open(destination / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(value)
+
+    if raw is not None:
+        write("native.jsonl", raw)
+    write("basis.json", json.dumps(details).encode())
+
+
 def prepare_native_project(target, home, output):
     """Native owns fresh project trust before product configuration or messages."""
     from git_harness.harnesses.claude import metadata
@@ -1475,19 +1548,25 @@ class Scenario:
             time.sleep(0.15)
         self.close_attached_client()
 
-    def closed_channel_history(self, native, payload, reply, *, prefix=()):
+    def closed_channel_history(self, native, payload, reply, *, baseline=None):
         code = self.state.get("normal_core_exit", {}).get(self.phase)
         assert type(code) is int and code == 0, "durable check requires actual normal Core exit"
+        prefix = baseline.events if baseline else ()
         snapshot = HistoryStore(self.target).snapshot()
-        require_channel_pair(
-            snapshot.events[len(prefix) :] if snapshot else (),
-            native,
-            payload,
-            reply,
-            source=snapshot.source if snapshot else None,
-            output=self.output,
-            prefix_matches=bool(snapshot and snapshot.events[: len(prefix)] == prefix),
-        )
+        try:
+            require_channel_pair(
+                snapshot.events[len(prefix) :] if snapshot else (),
+                native,
+                payload,
+                reply,
+                source=snapshot.source if snapshot else None,
+                output=self.output,
+                prefix_matches=bool(snapshot and snapshot.events[: len(prefix)] == prefix),
+            )
+        except AssertionError:
+            with suppress(Exception):
+                retain_closed_native_history(native, snapshot, baseline, self.home, self.output)
+            raise
         return snapshot
 
     def run(self):
@@ -1579,9 +1658,7 @@ class Scenario:
         self.state["clear_sid"] = changed
         # Fixture-owned lifecycle only: the product's original scope stays UNKNOWN.
         self.exit_cleared_native(resumed, changed)
-        final = self.closed_channel_history(
-            resumed, RESUME_PAYLOAD, RESUME_FIXED, prefix=prefix.events
-        )
+        final = self.closed_channel_history(resumed, RESUME_PAYLOAD, RESUME_FIXED, baseline=prefix)
         self.state["managed_resume_channel_turn"] = True
         assert final.source.session_id == first.session_id
         assert read_registration(self.target)["agent_id"] == resumed.owner.agent_id
