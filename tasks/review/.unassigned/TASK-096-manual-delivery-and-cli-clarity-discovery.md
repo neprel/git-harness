@@ -44,7 +44,7 @@ Manager resolved5 for bounded multi-issue discovery/planning, comparable TASK-09
 Independent discovery/static packet review after evidence and concrete proposal; no Native replay or extra approval gate.
 
 ## Review
-Corrected CHANGE-022 static PASS97beeb0c on bc7779e7, no remaining blocker/debt; previous geometry packet review superseded. Exact owner approval and normal discovery acceptance remain pending; no code/estimate agreement inferred.
+Corrected CHANGE-022 static PASS97beeb0c on bc7779e7, ownerapproval recorded eebec752. Normal TASK-096 discovery acceptance pending; previous geometry packet superseded, no product acceptance or settled estimates inferred.
 
 ## Decisions
 Owner retained state and requested investigation/proposal/implementation plus visual README on2026-12-24. Preserve all intents; no state cleanup or guessed success rewrite. Existing1.0.8 remains immutable.
