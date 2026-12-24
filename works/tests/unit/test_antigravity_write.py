@@ -647,8 +647,8 @@ def test_import_failure_closed_diagnostic_preserves_cause_and_existing_export(
         assert retained["text"] == text
     else:
         assert not log.exists()
-    assert not capsys.readouterr().out
-    assert not capsys.readouterr().err
+    captured = capsys.readouterr()
+    assert not captured.out and not captured.err
 
 
 def test_import_diagnostic_observer_error_preserves_original_failure(destination, monkeypatch):
