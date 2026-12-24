@@ -198,10 +198,10 @@ class Normal(Handler):
     def do_HEAD(self):
         if self.headers.get("Host") != HOST:
             return self.reject(404, "unexpected_head_host")
-        if self.path != "/":
+        if self.path not in {"/", "/api/hello"}:
             return self.reject(404, "unexpected_head")
         try:
-            self.record("head")
+            self.record("head" if self.path == "/" else HEALTH[(HOST, self.path)])
             self.body(b"", "application/json")
         except ValueError:
             self.reject(429, "head_bound")

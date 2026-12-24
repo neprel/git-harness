@@ -262,7 +262,8 @@ def tls_request(
             headers={"Host": request_host, "x-api-key": auth, "Content-Type": "application/json"},
         )
         response = client.getresponse()
-        return response.status, json.loads(response.read())
+        raw = response.read()
+        return response.status, raw if method == "HEAD" else json.loads(raw)
     finally:
         client.close()
 
@@ -1717,3 +1718,41 @@ def test_managed_policy_fixture_refuses_nonprivate_canonical_mapping_before_setu
         fixture.startup(tmp_path, tmp_path, {}, monkeypatch, mac_confined=False),
     ):
         pytest.fail("Native must not start")
+
+
+def test_observed_native_health_head_is_bodyless_and_scoped(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "HEAD", "/api/hello") == (200, b"")
+        assert server.counts["api_hello"] == 1
+        assert not server.requests and not server.rejections
+        assert server.counts["main"] == server.counts["title"] == 0
+
+
+@pytest.mark.parametrize(
+    "method,host,path",
+    [
+        ("HEAD", fixture.AUTH_HOST, "/api/hello"),
+        ("HEAD", "other.invalid", "/api/hello"),
+        ("HEAD", tls.HOST, "/api/hello?extra=true"),
+        ("HEAD", tls.HOST, "/api/hello/"),
+        ("HEAD", tls.HOST, "/v1/oauth/hello"),
+        ("POST", tls.HOST, "/api/hello"),
+    ],
+)
+def test_health_head_preserves_unknown_host_path_method_refusal(tmp_path, method, host, path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, method, path, request_host=host)[0] == 404
+        assert server.counts["api_hello"] == server.counts["head"] == 0
+        assert not server.requests and server.counts["main"] == server.counts["title"] == 0
+
+
+def test_health_head_reuses_existing_counter_bound_without_model_allowance(tmp_path, monkeypatch):
+    ca, cert, key = tls.certificates(tmp_path)
+    monkeypatch.setitem(fixture.LIMITS, "api_hello", 1)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "HEAD", "/api/hello") == (200, b"")
+        assert tls_request(server, ca, "HEAD", "/api/hello") == (429, b"")
+        assert server.counts["api_hello"] == 1
+        assert not server.requests and server.counts["main"] == server.counts["title"] == 0
