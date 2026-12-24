@@ -52,7 +52,7 @@ def snapshot(root):
 def test_init_then_check_read_only_and_exit_mapping(
     workspace, registration_harness, capsys, monkeypatch
 ):
-    assert main(["init"]) == 0
+    assert main(["init", "--verbose"]) == 0
     assert ".harness/agent.json" in capsys.readouterr().out
     before = snapshot(workspace.work)
     assert main(["init", "--quiet"]) == 0
@@ -251,7 +251,8 @@ def test_check_human_output_and_tmux_unknown(workspace, capsys):
     capsys.readouterr()
     before = snapshot(workspace.work)
     assert main(["check"]) == 5
-    assert "pi-B unknown" in capsys.readouterr().out
+    output = capsys.readouterr()
+    assert not output.out and "unknown" in output.err and "pi-B" not in output.err
     assert main(["check", "--json"]) == 5
     report = json.loads(capsys.readouterr().out)
     assert report["transports"][-1] == {"name": "tmux", "available": None}

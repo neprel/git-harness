@@ -230,7 +230,8 @@ def exercise(request, monkeypatch, output, root):
 
         def parse(self):
             valid = original_parse(self)
-            if valid:
+            if valid and type(self) is Handler:
+                # Normal's canonical-host routes keep their own finite validation.
                 all_http.append({"method": self.command, "path": self.path})
                 (output / "all-http.json").write_text(json.dumps(all_http, indent=2) + "\n")
                 if (self.command, self.path) not in {("HEAD", "/"), ("POST", fixture["path"])}:

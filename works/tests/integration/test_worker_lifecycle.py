@@ -377,9 +377,9 @@ def test_check_lists_worker_metadata_without_mutation(target, processes, capsys)
 
     before = snapshot()
     assert main(["check", "--target", str(target.path), "--verbose"]) == 5
-    output = capsys.readouterr().out
+    output = capsys.readouterr().err
     assert report["id"] in output and "metadata" in output and "running" in output
-    assert '"command"' in output and snapshot() == before
+    assert f"PID {child.pid}" in output and snapshot() == before
     stop_workers(target, 2)
     child.wait()
 
