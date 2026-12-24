@@ -3,7 +3,7 @@ id: TASK-101
 title: Restore durable Claude Channels continuation with proven branch authority
 priority: 1
 points: 8
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-022
@@ -36,6 +36,8 @@ Manager initial5 preserved. Developer/1 proposes **8 points** in ONE affected101
 The bounded component couples selected-graph interpretation with exact ended-source/profile/generation authority, historical physical-prefix/event interpretation, v2/v3/imported cursor continuity and later live-resume behavior. Private replay and the existing corpus reduce discovery but do not supply a missing authority discriminator. Controls must distinguish explicit/newer selection and pending/fork/compaction from the permitted completed suffix, retain idempotence/preview/no-write and preserve other adapters. This is materially broader than a single predicate fix. Completed TASK092(5) had two narrow Pi mappings with established wrapper/null-edit semantics; TASK091(8) coupled private-generation authority, receipts and legacy migration across lifecycle boundaries. TASK101 is narrower in adapter count than091 but has similarly coupled authority/compatibility uncertainty. TASK095 revised8 illustrates that a proven lifecycle gap can expand a nominal integration5; its worker algorithm is not counted here.
 
 Exclude completed097–099, TASK100 AG accounting, Native fixture setup/oracles and integrated bothOS/fullcoverage/packages/privacy/release gates (remaining100). No elapsed-work adjustment. Initial manager5 and prior1005→8 preserved. Safe pause100 agreed by developer; source157 and all captures/history/owner/index remain untouched. No implementation or Native until settled batch verification AND the separate mapping disposition. Mind: reused bounded02ed/R1 authority assessment and completed091/092/095 comparisons; no new source research or capture needed for estimation.
+
+Reviewer/1 agrees1018 on2026-12-24, initial manager5 preserved: coupled adapter selection, closure authority and historical/live-resume compatibility justify8 relative to0918 and narrower0925. This is a bounded conditional component estimate, not unlimited research or acceptance of an ended-unique selector. ONE batch response settles points only; manager verification AND separate Native-supported mapping resolution are required before runtime edits. Semantic LIMIT02ed remains; no Native or new proof/schema/dependency authority. Shared task histories preserved.
 
 ## Review request
 Normal initial submission after approved design/owning criteria, exact tested revision/adequate proof/limits; original reviewer1 direct corrections. Do not accept a heuristic merely because it makes one fixture green.100 final gates unchanged.

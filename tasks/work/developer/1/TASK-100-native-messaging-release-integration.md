@@ -3,7 +3,7 @@ id: TASK-100
 title: Integrate native messaging and clear-output patch release readiness
 priority: 1
 points: 8
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-022
@@ -40,6 +40,8 @@ Affected developer proposal2026-12-24:8 points, initial manager/developer/review
 
 ### Affected split estimate — developer proposal
 Developer/1 proposes **100 remain8**, preserving initial5/prioragreed8/history, EXCLUDING101 selected-branch/closure/legacy algorithm and its owning proof. The100 scope still combines its bounded AG cumulative-accounting adapter/Core ledger correction with Native-only fixture setup/oracle integration, actual bothOS changed messaging, fullportable/branch coverage, fresh packages/source parity/privacy and existing same-SHA final gates. This preserves the prior agreed accounting/integration boundary rather than recounting completed097–099 or increasing points for elapsed failures. Completed TASK081(5) bounded established integration; TASK095 revised8 added a coupled product invariant.100 already has the analogous accounting coupling, while the new separate Claude invariant belongs only to101. Remaining integration consumes101 acceptance; manager external publication/spec delivery remains explicit future work, not developer implementation. Safe pause100 agreed. Proposal forms ONE batch with1018; unresolved mapping is a separate blocker regardless of estimation agreement.
+
+Reviewer/1 agrees affected1008 on2026-12-24: retained AG adapter/Core cumulative-accounting and Native-oracle integration plus established final qualification remain the same material boundary as prior8;101 selector/closure/legacy implementation is excluded. Initial5/prior8 and accepted097–099 remain unchanged; no elapsed-work adjustment. ONE batch response settles points only; manager verification AND separate Native-supported mapping resolution are required before runtime edits. Semantic LIMIT02ed remains; no Native or new proof/schema/dependency authority. Shared task histories preserved.
 
 ## Review request
 Normal initial submission review/.unassigned to reviewer/1 after owning checks, direct corrections to original reviewer. Reuse adequate unchanged evidence; state integrated gates held in100.
