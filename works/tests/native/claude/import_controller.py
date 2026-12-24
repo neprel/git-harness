@@ -162,8 +162,15 @@ class ImportedScenario(base.Scenario):
         self.wait_empty()
         self.cli("sync", "--json")
         after = store.snapshot()
-        assert after.events[: len(initial.events)] == initial.events
-        assert [e.content.text for e in after.events[len(initial.events) :]] == [PAYLOAD, FIXED]
+        base.require_channel_pair(
+            after.events[len(initial.events) :] if after else (),
+            owned,
+            PAYLOAD,
+            FIXED,
+            source=after.source if after else None,
+            output=self.output,
+            prefix_matches=bool(after and after.events[: len(initial.events)] == initial.events),
+        )
         assert native.history_path.read_bytes().startswith(original)
         self.state["canonical_prefix_preserved_with_two_new_events"] = True
         self.state["native_prefix_preserved"] = True

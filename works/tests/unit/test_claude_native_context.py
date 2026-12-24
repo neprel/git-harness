@@ -350,22 +350,24 @@ def test_channel_first_inventory_refuses_other_context_or_payload(change):
         capsule.classify(body, wire)
 
 
-def test_channel_history_oracle_preserves_actual_decoder_envelope_and_source(tmp_path):
+@pytest.mark.parametrize("imported", [False, True])
+def test_channel_history_oracle_preserves_actual_decoder_envelope_and_source(tmp_path, imported):
     from types import SimpleNamespace
 
     from git_harness.harnesses.claude import history as codec
-    from tests.native.claude import controller
+    from tests.native.claude import controller, import_controller
     from tests.unit.test_claude_channel_history import SID, raw, records
 
+    module = import_controller.base if imported else controller
+    payload = import_controller.PAYLOAD if imported else capsule.PAYLOAD
+    reply = import_controller.FIXED if imported else capsule.FIXED
     rows = records(tmp_path)
-    rows[0]["message"]["content"] = capsule.channel_payload(capsule.PAYLOAD)
-    rows[1]["message"]["content"][0]["text"] = capsule.FIXED
+    rows[0]["message"]["content"] = capsule.channel_payload(payload)
+    rows[1]["message"]["content"][0]["text"] = reply
     decoded = codec.decode(raw(rows), SID, tmp_path)
     native = SimpleNamespace(harness="claude", session_id=SID)
-    controller.require_channel_pair(
-        decoded.events, native, capsule.PAYLOAD, capsule.FIXED, source=native
-    )
-    assert all(event.content.text != capsule.PAYLOAD for event in decoded.events)
+    module.require_channel_pair(decoded.events, native, payload, reply, source=native)
+    assert all(event.content.text != payload for event in decoded.events)
 
 
 @pytest.mark.parametrize(
@@ -386,23 +388,27 @@ def test_channel_history_oracle_preserves_actual_decoder_envelope_and_source(tmp
         "source",
     ],
 )
-def test_channel_history_oracle_refuses_nonliteral_or_foreign_pairs(tmp_path, change):
+@pytest.mark.parametrize("imported", [False, True])
+def test_channel_history_oracle_refuses_nonliteral_or_foreign_pairs(tmp_path, change, imported):
     from dataclasses import replace
     from types import SimpleNamespace
 
     from git_harness.harnesses.claude import history as codec
     from git_harness.history import EventKind, MessageContent, Role
-    from tests.native.claude import controller
+    from tests.native.claude import controller, import_controller
     from tests.unit.test_claude_channel_history import SID, raw, records
 
+    module = import_controller.base if imported else controller
+    payload = import_controller.PAYLOAD if imported else capsule.PAYLOAD
+    reply = import_controller.FIXED if imported else capsule.FIXED
     rows = records(tmp_path)
-    rows[0]["message"]["content"] = capsule.channel_payload(capsule.PAYLOAD)
-    rows[1]["message"]["content"][0]["text"] = capsule.FIXED
+    rows[0]["message"]["content"] = capsule.channel_payload(payload)
+    rows[1]["message"]["content"][0]["text"] = reply
     events = list(codec.decode(raw(rows), SID, tmp_path).events)
     if change in {"bare", "foreign-envelope", "payload"}:
         text = {
-            "bare": capsule.PAYLOAD,
-            "foreign-envelope": capsule.channel_payload(capsule.PAYLOAD).replace(
+            "bare": payload,
+            "foreign-envelope": capsule.channel_payload(payload).replace(
                 'source="git-harness"', 'source="foreign"'
             ),
             "payload": capsule.channel_payload("another message"),
@@ -426,11 +432,11 @@ def test_channel_history_oracle_refuses_nonliteral_or_foreign_pairs(tmp_path, ch
     elif change == "missing":
         events = []
     with pytest.raises(AssertionError):
-        controller.require_channel_pair(
+        module.require_channel_pair(
             events,
             SimpleNamespace(harness="claude", session_id=SID),
-            capsule.PAYLOAD,
-            capsule.FIXED,
+            payload,
+            reply,
             source=None
             if change == "source"
             else SimpleNamespace(harness="claude", session_id=SID),
