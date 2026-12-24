@@ -3,7 +3,7 @@ id: TASK-099
 title: Make README informative with five concise user-flow diagrams
 priority: 1
 points: 3
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-022
@@ -23,11 +23,11 @@ Use exact corrected packet after PASS97beeb0c and ownerapproval2026-12-24. Geome
 - [ ] Render all diagrams with existing available tooling/browser, validate local links/anchors and actual CLI examples; no new dependencies/site/framework or Native runs. Coordinate unreleased versus published wording with TASK-100; do not duplicate detailed implementation in rootREADME.
 
 ## Progress
-Queued after owner approval, required one TASK-097–100 estimate batch pending. No implementation until all scoped estimates settle, manager verifies, dependencies close and assignment activates. Native tests use approved isolation/mocks, preserve owner state/index/private evidence and original source ancestry.
+Queued after owner approval, one TASK-097–100 estimate batch agreed5/5/3/5 by developer proposal and reviewer response. No implementation until all scoped estimates settle, manager verifies, dependencies close and assignment activates. Native tests use approved isolation/mocks, preserve owner state/index/private evidence and original source ancestry.
 Mind: NORM001 and096 native-API-before-terminal-workaround lesson apply; causal findings linked, no repeated discovery/geometry research.
 
 ## Estimation
-Initial manager proposal3 preserved; developer proposes3. One root README needs five useful diagrams, runnable feature examples and concise truthful release/native-only limits, with existing-tool render/link/parser checks. Uncertainty is information design and available renderer, not runtime implementation. Comparable TASK-089(2) shortened one overview/diagram; TASK-083(3) reconciled thirteen guides. Five distinct flow diagrams plus examples is broader than089 but remains bounded editorial work; no new renderer/dependency or guide rewrite. One bounded reviewer response pending; no implementation or task move.
+Initial manager proposal3 preserved; developer proposes3. One root README needs five useful diagrams, runnable feature examples and concise truthful release/native-only limits, with existing-tool render/link/parser checks. Uncertainty is information design and available renderer, not runtime implementation. Comparable TASK-089(2) shortened one overview/diagram; TASK-083(3) reconciled thirteen guides. Five distinct flow diagrams plus examples is broader than089 but remains bounded editorial work; no new renderer/dependency or guide rewrite. Reviewer/1 agrees2026-12-24: Five bounded flow diagrams plus command/link/render checks justify3 relative to089 and083; no new renderer or runtime work is assumed. Initial manager points and developer proposal retained. This is estimation only; no implementation activation, task move or product acceptance.
 
 ## Review request
 Normal initial submission review/.unassigned to reviewer/1 after owning checks, direct corrections to original reviewer. Reuse adequate unchanged evidence; state integrated gates held in100.

@@ -3,7 +3,7 @@ id: TASK-098
 title: Make CLI results short, common and actionable
 priority: 1
 points: 5
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-022
@@ -25,11 +25,11 @@ Use exact corrected packet after PASS97beeb0c and ownerapproval2026-12-24. Geome
 - [ ] Typed result/error/stream/quiet/verbose/JSON/exit/explicit-plan and worker/check/init/sync/config regressions pass on affected surfaces; update concise documentation. No Native replay merely for wording; TASK-100 holds integrated release gates.
 
 ## Progress
-Queued after owner approval, required one TASK-097–100 estimate batch pending. No implementation until all scoped estimates settle, manager verifies, dependencies close and assignment activates. Native tests use approved isolation/mocks, preserve owner state/index/private evidence and original source ancestry.
+Queued after owner approval, one TASK-097–100 estimate batch agreed5/5/3/5 by developer proposal and reviewer response. No implementation until all scoped estimates settle, manager verifies, dependencies close and assignment activates. Native tests use approved isolation/mocks, preserve owner state/index/private evidence and original source ancestry.
 Mind: NORM001 and096 native-API-before-terminal-workaround lesson apply; causal findings linked, no repeated discovery/geometry research.
 
 ## Estimation
-Initial manager proposal5 preserved; developer proposes5. Cross-command human output requires typed outcome mapping while preserving quiet/verbose streams, exact exit/JSON/MCP behavior, explicit plans and actionable recovery. AG active/unknown diagnosis and Pi once-only uncertainty reuse096 findings; uncertainty is compatibility/output breadth, not a new delivery protocol. Verify affected operational surfaces and stale/unknown reasons with owning Python controls; no Native wording replay. Comparable TASK-093(8) included diagnostic freshness plus interrupt/concurrency/startup product changes; TASK-075(5) combined bounded diagnostic and startup corrections. Release/package work is100, not counted here. One bounded reviewer response pending; no implementation or task move.
+Initial manager proposal5 preserved; developer proposes5. Cross-command human output requires typed outcome mapping while preserving quiet/verbose streams, exact exit/JSON/MCP behavior, explicit plans and actionable recovery. AG active/unknown diagnosis and Pi once-only uncertainty reuse096 findings; uncertainty is compatibility/output breadth, not a new delivery protocol. Verify affected operational surfaces and stale/unknown reasons with owning Python controls; no Native wording replay. Comparable TASK-093(8) included diagnostic freshness plus interrupt/concurrency/startup product changes; TASK-075(5) combined bounded diagnostic and startup corrections. Release/package work is100, not counted here. Reviewer/1 agrees2026-12-24: Cross-command typed outcomes and stream/quiet/verbose/JSON/exit compatibility justify5;093 had additional interrupt and concurrency scope not included here. Initial manager points and developer proposal retained. This is estimation only; no implementation activation, task move or product acceptance.
 
 ## Review request
 Normal initial submission review/.unassigned to reviewer/1 after owning checks, direct corrections to original reviewer. Reuse adequate unchanged evidence; state integrated gates held in100.

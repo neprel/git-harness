@@ -3,7 +3,7 @@ id: TASK-100
 title: Integrate native messaging and clear-output patch release readiness
 priority: 1
 points: 5
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-022
@@ -25,11 +25,11 @@ Use exact corrected packet after PASS97beeb0c and ownerapproval2026-12-24. Geome
 - [ ] Accepted readiness hands off future manager apply/archive approved022 with base checks, authorized exact-source tag/TrustedPublishing, actualPyPI bytes/digests/provenance verification and safe history/branch/PR cleanup. Do not mark future delivery done before actual outcomes; no publication by developer/reviewer.
 
 ## Progress
-Queued after owner approval, required one TASK-097–100 estimate batch pending. No implementation until all scoped estimates settle, manager verifies, dependencies close and assignment activates. Native tests use approved isolation/mocks, preserve owner state/index/private evidence and original source ancestry.
+Queued after owner approval, one TASK-097–100 estimate batch agreed5/5/3/5 by developer proposal and reviewer response. No implementation until all scoped estimates settle, manager verifies, dependencies close and assignment activates. Native tests use approved isolation/mocks, preserve owner state/index/private evidence and original source ancestry.
 Mind: NORM001 and096 native-API-before-terminal-workaround lesson apply; causal findings linked, no repeated discovery/geometry research.
 
 ## Estimation
-Initial manager proposal5 preserved; developer proposes5. Integrate accepted097–099, patch availability/version, bothOS changed Channels proof in existing suites, full portable coverage, fresh offline archives/source parity and bounded final privacy. Reuse established seven-check/three-exact-SHA/build-only/readiness route and adequate unaffected cases; manager owns external delivery. Comparable TASK-095 initially5 then8 because newly discovered phased worker lifecycle concurrency materially expanded implementation; that product boundary is excluded here. TASK-081(5) established similar package/Native/privacy/final readiness integration. Missing upstream eligibility or new protocol ambiguity triggers scope escalation, not an implicit receipt/fallback redesign. One bounded reviewer response pending; no implementation or task move.
+Initial manager proposal5 preserved; developer proposes5. Integrate accepted097–099, patch availability/version, bothOS changed Channels proof in existing suites, full portable coverage, fresh offline archives/source parity and bounded final privacy. Reuse established seven-check/three-exact-SHA/build-only/readiness route and adequate unaffected cases; manager owns external delivery. Comparable TASK-095 initially5 then8 because newly discovered phased worker lifecycle concurrency materially expanded implementation; that product boundary is excluded here. TASK-081(5) established similar package/Native/privacy/final readiness integration. Missing upstream eligibility or new protocol ambiguity triggers scope escalation, not an implicit receipt/fallback redesign. Reviewer/1 agrees2026-12-24: Established bothOS qualification, packages/privacy and same-source release gates justify5 relative to081;095’s additional worker concurrency implementation is excluded, and a material new gap requires escalation. Initial manager points and developer proposal retained. This is estimation only; no implementation activation, task move or product acceptance.
 
 ## Review request
 Normal initial submission review/.unassigned to reviewer/1 after owning checks, direct corrections to original reviewer. Reuse adequate unchanged evidence; state integrated gates held in100.
