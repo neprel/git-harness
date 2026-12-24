@@ -2,11 +2,13 @@
 
 import os
 import shutil
+from contextlib import suppress
 from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
+from ... import diagnostics
 from ...errors import ExitCode, GitHarnessError
 from ...history import HistoryConflict, _boundary
 from ...runtime import Budget
@@ -112,6 +114,8 @@ def write(request):
         runtime.require_inactive_profile(target, home, executable=executable, budget=budget)
         budget.remaining()
     except (OSError, ValueError, TypeError, GitHarnessError) as error:
+        with suppress(Exception):
+            diagnostics.warn_exception("warning: Antigravity native import unverified", error)
         raise GitHarnessError(
             "native_import_uncertain",
             "Antigravity native import outcome is unverified; do not retry",
