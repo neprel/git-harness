@@ -1,0 +1,43 @@
+---
+id: TASK-101
+title: Restore durable Claude Channels continuation with proven branch authority
+priority: 1
+points: 5
+estimate_status: pending
+worker: developer/1
+reviewer: reviewer/1
+change: CHANGE-022
+specs: ["git-harness/FEATURE-005", "git-harness/FEATURE-008", "git-harness/FEATURE-003"]
+depends_on: ["TASK-096", "TASK-097"]
+---
+# Objective
+Resolve the captured post-exit Channels history exclusion through a source-backed selected-branch interpretation while preserving fork/rewind, provenance and cursor safety. This is existing history correctness, not a new messaging mode or receipt.
+
+## Scope / design precondition
+Source157 read-only evidence/control in TASK-100 findings shows the actual pair physically present and recognized, but latest last-prompt selection excludes it. Positive owner cessation/completed turn/unique descendant alone is NOT accepted branch authority. First propose the minimum Native-supported interpretation/reader/export semantics and exact closure/selection eligibility under existing authority. Independent reviewer feasibility and manager bounded disposition are required BEFORE runtime edits; unresolved authority remains BLOCKED, not guessed. No arbitrary tail/latest-leaf choice, marker injection, Native history rewrite, partial-support success or test assertion removal.
+
+Use actual private capture for local replay and independently synthetic controls; never copy raw owner/private Native JSONL/IDs/profile paths into Git. Existing official SDK/session-migrate source may inform mapping, not a new runtime dependency/install/model/export-helper launch without authority. NativeSDK broader latest-leaf/meta-filter behavior is not a drop-in. If the required safe behavior changes approved branch guarantees or needs new proof/schema/dependency, escalate scope/owner before implementation.
+
+## Acceptance criteria
+- [ ] A Native-supported branch/closure criterion is established with precise source evidence and independently assessed feasibility, distinguishing last-prompt metadata/selection rather than assuming stale. State live/unknown/ownerless and foreign-root limits; no Native authority inferred from ended PID or matching text alone.
+- [ ] The captured recognized resumed pair is checkpointed correctly after valid normal managed exit under that criterion; full and incremental reads agree, preserve exact literal channel payload/assistant/provenance/originalSID and existing canonical prefix, no duplicate suffix on repeat.
+- [ ] Preserve explicit rewind/fork/newer marker/compaction/ambiguous branches, pending tool/incomplete records, mixed/nonchannel/sidechain, wrongSID/source and stale/unknown closure guards. Unsupported proof returns conflict/uncertainty without silent truncation or promotion.
+- [ ] Existing Native cursors/bindings and legacy/imported contexts remain coherent; no reset or schema/basis registry is assumed. Prove prefix validation/idempotence/no metadata-only cursor skipping behind deferred content, strict preview and unchanged other adapters. Unknown compatibility escalates rather than fabricates a baseline.
+- [ ] Owning synthetic regressions and private captured-file full/incremental replay pass with meaningful negative controls. Runtime changes stay in owning adapter/read boundary and reuse existing mechanisms, no public CLI flag/new parser framework/receipt service/SDK dependency.
+- [ ] Independent component review passes; actual corrected fresh/resume/clear/normalexit/originalSID history on Linux/macOS remains mandatory TASK-100 in existing suites. No new job/matrix/allpairs/owner-profile test or full-readiness claim from Python replay alone.
+
+## Progress
+Queued for ONE affected101/100 estimate batch. Initial5 pending; no runtime edits/Native execution.100 source/evidence safely paused, known captured record family remains private and immutable; manager will activate101 after estimates settle. Read-only design may proceed under existing bounded discovery; no selected-branch rule is yet authorized.
+Mind: NORM001, native target-attribution/branch invariants and Native-api-before-terminal-workaround lessons apply. Real source persistence and branch authority are separate; keep UNKNOWN until resolved.
+
+## Estimation
+Manager initial5 provisional for the bounded owning-codec/authority correction, with captured causal data and existing regression corpus; developer must assess uncertainty/verification and completed comparables, reviewer one response.100 proposes8 excluding101; accepted097–099/prior work not recounted. Preserve initial values, no elapsed inflation. If the criterion is infeasible without contract change, report blocker/scope decision rather than use points as authority.
+
+## Review request
+Normal initial submission after approved design/owning criteria, exact tested revision/adequate proof/limits; original reviewer1 direct corrections. Do not accept a heuristic merely because it makes one fixture green.100 final gates unchanged.
+
+## Review
+Pending design/estimate/component.
+
+## Decisions
+Manager split the newly confirmed post-exit selection compatibility obligation from integration100 on2026-12-24. Existing005/008 correctness obligations authorize investigation/planning, not a new unproven selected-branch rule. No product/Native/owner data changes preceded design/estimate disposition. Geometry and terminal fallback remain discarded for built-ins.

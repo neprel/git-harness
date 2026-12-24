@@ -3,12 +3,12 @@ id: TASK-100
 title: Integrate native messaging and clear-output patch release readiness
 priority: 1
 points: 8
-estimate_status: agreed
+estimate_status: pending
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-022
 specs: ["git-harness", "git-harness/FEATURE-001", "git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-007", "git-harness/FEATURE-008", "git-harness/FEATURE-011", "git-harness/FEATURE-012"]
-depends_on: ["TASK-096", "TASK-097", "TASK-098", "TASK-099"]
+depends_on: ["TASK-096", "TASK-097", "TASK-098", "TASK-099", "TASK-101"]
 ---
 # Objective
 Integrate native messaging and clear-output patch release readiness under corrected owner-approved CHANGE-022/bc7779e7.
@@ -26,6 +26,10 @@ Use exact corrected packet after PASS97beeb0c and ownerapproval2026-12-24. Geome
 - [ ] Accepted readiness hands off future manager apply/archive approved022 with base checks, authorized exact-source tag/TrustedPublishing, actualPyPI bytes/digests/provenance verification and safe history/branch/PR cleanup. Do not mark future delivery done before actual outcomes; no publication by developer/reviewer.
 
 ## Progress
+CURRENT SAFE PAUSE / SPLIT2026-12-24: actual157 captured resumedNativeUSER/assistant persist in40records, but full decoder returnsold2/stable35 and both indexed reads0suffix due explicitlast-prompt leaf23/marker24 deferral. Native persistence/family recognition present ATcapture; owner-ended alone does not prove branch selection. No safe new selected-branch criterion accepted. Source157/runtime frozen, no Native/codecs/leaf/cursor/oracle changes or wholeCI.
+
+Manager isolates the distinct codec/authority compatibility deliverable as TASK-101, pending initial5 and one affected101/100 estimate batch.100 keeps prioragreed8 (initial5) as proposal8 excluding101; AGaccounting and already accepted097–099 work/history/evidence preserved, not recounted.100 now depends101 and remains safely paused with existing source/task ancestry, no worker displacement/owner-state cleanup. After settled estimates manager assigns101 first;100 resumes after independent101closure for remaining integration/Native/finalgates. Current known-source/private captures remain valid within stated scope, not fullNative/readiness PASS.
+
 BLOCKED at source1573923d8a77b111121bfedc447433a536e5822b; Native/product/wholeCI STOP. Actual selected capture proves recognized resumed Channel pair persists, but full2/baseline30→0/current35→0 are held by older saved-leaf deferral. BOTH actual Core0/no forced cleanup remain scoped positives, not durable suffix PASS. No transcript values or private identities were published.
 
 Manager-authorized read-only branch study completed: official pinned pure reader ignores last-prompt/selects latest across forks and drops Channel isMeta USER, so cannot replace our strict export. Actual assistant end_turn plus turn_duration and positive end establish completion, not selected-branch authority. A narrow ended-source unique continuation is conditional on an approved mapping; no producer semantics proving oldmarker is merely stale were found. Proposed separate manager-scoped101 for codec/closure/legacy compatibility;100 initial5/revised8/accounting history preserved. No task101 created or implementation/estimate authorized. [Design/control/compatibility and limits](../../../../probes/TASK-100-native-messaging-release-integration/claude-branch-design.md) independently assessed by R1: limit/split warranted; no new selection authority or drop-in export established. Manager scope/mapping disposition pending.
@@ -37,6 +41,9 @@ Initial manager proposal5 preserved; developer proposes5. Integrate accepted097�
 
 
 Affected developer proposal2026-12-24:8 points, initial manager/developer/reviewer agreed5 preserved above. New actual005 boundary couples AG full-prefix cumulative omissions with generic same-source ledger delta, equal-cursor atomic commits and safe old/imported/unknown basis handling. Verification includes idempotence, decrease/refusal, other adapters, previews and crash recovery, followed by existing affected bothOS/final gates. Completed comparables: TASK0955→8 required a newly discovered common worker lifecycle/concurrency correction across outer callers; TASK0815 integrated established behavior without this new storage algorithm/legacy invariant. Accepted097–099 and elapsed work are excluded. Reviewer/1 agrees8 on2026-12-24: the confirmed cumulative-accounting defect adds coupled adapter/Core ledger, legacy source-basis, loss-only atomicity and recovery verification beyond the original integration5. TASK0955→8 is a useful material-shared-invariant comparator;0815 bounds the reused release route. Initial/prior5 and completed097–099 remain unchanged; no elapsed-work adjustment or new schema/migration authority is implied. This settles the single affected estimate response; product accounting work remains held for manager prerequisite verification. Claude's independently authorized one setup control remains research, not new product scope.
+
+### Affected split estimate — pending
+Manager proposes100 remain8, preserving initial5/prioragreed8 and completed work, now EXCLUDING the new distinct101 decoder/branch-authority algorithm. Remaining100 includes accepted components, current AGaccounting correction, fixture Native setup/alignment, packages/privacy and existing release gates. ONE developer/reviewer batch with101 before any resumed product implementation; no elapsed-time point adjustment or re-estimation of accepted097–099.
 
 ## Review request
 Normal initial submission review/.unassigned to reviewer/1 after owning checks, direct corrections to original reviewer. Reuse adequate unchanged evidence; state integrated gates held in100.
