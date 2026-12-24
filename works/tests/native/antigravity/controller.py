@@ -639,6 +639,24 @@ def events(actor):
     return value.events if value else ()
 
 
+def assert_source_losses(source_losses, actual_losses, evidence):
+    """Retain only already-computed private vectors on the original mismatch."""
+    try:
+        assert source_losses == actual_losses
+    except AssertionError:
+        with suppress(Exception):
+            (evidence / "history-losses.json").write_text(
+                json.dumps(
+                    {
+                        "source_losses": [asdict(value) for value in source_losses],
+                        "actual_losses": [asdict(value) for value in actual_losses],
+                    }
+                )
+                + "\n"
+            )
+        raise
+
+
 def workers(actor):
     return [
         {"kind": kind, **row}
@@ -1017,11 +1035,12 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                     )
                     assert events(actor) == actual.events
                     snapshot = store_for(actor).snapshot()
-                    assert (
+                    assert_source_losses(
                         snapshot.sessions[
                             SourceIdentity("antigravity", actor.sid).key
-                        ].source_losses
-                        == actual.losses
+                        ].source_losses,
+                        actual.losses,
+                        root / "evidence",
                     )
                     report["primary_native_canonical_events"] = len(actual.events)
                     report["final_history_after_normal_exit"] = True

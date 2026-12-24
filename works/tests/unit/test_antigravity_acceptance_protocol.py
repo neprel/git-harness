@@ -1745,3 +1745,68 @@ def test_managed_delivery_requires_real_explicit_checkpoint_before_canonical_ass
         exec(code, namespace)
         assert calls == ["sync", "canonical"]
     assert report["default_managed_native_delivery"]
+
+
+@pytest.mark.parametrize("matches", [False, True])
+def test_existing_private_loss_vectors_survive_precleanup_copy_without_public_export(
+    tmp_path, matches
+):
+    import shutil
+    from dataclasses import asdict
+
+    from git_harness.history import LossCounter
+    from tests.native.antigravity import controller
+    from tests.support.native_isolation import record_failure
+
+    native = tmp_path / "owned-native"
+    evidence = native / "evidence"
+    evidence.mkdir(parents=True)
+    expected = (LossCounter("antigravity.omitted_auxiliary_records", 1),)
+    actual = expected if matches else (LossCounter("antigravity.omitted_auxiliary_records", 2),)
+    destination = tmp_path / "retained-observations"
+    report = {"result": "failed", "controller": {"error_type": "AssertionError"}}
+    try:
+        if matches:
+            controller.assert_source_losses(expected, actual, evidence)
+            assert not (evidence / "history-losses.json").exists()
+        else:
+            with pytest.raises(AssertionError):
+                controller.assert_source_losses(expected, actual, evidence)
+            assert json.loads((evidence / "history-losses.json").read_text()) == {
+                "source_losses": [asdict(value) for value in expected],
+                "actual_losses": [asdict(value) for value in actual],
+            }
+        # Existing capsule copy precedes TemporaryDirectory cleanup; existing retainer is private.
+        shutil.copytree(evidence, destination)
+    finally:
+        shutil.rmtree(native)
+    assert (destination / "history-losses.json").exists() is (not matches)
+    public = record_failure(tmp_path, "antigravity-delivery", report)
+    serialized = json.dumps(public)
+    assert "source_losses" not in serialized and "actual_losses" not in serialized
+    assert "omitted_auxiliary_records" not in serialized
+
+
+def test_private_loss_observer_error_never_replaces_original_assertion(tmp_path, monkeypatch):
+    from git_harness.history import LossCounter
+    from tests.native.antigravity import controller
+
+    original = AssertionError("controlled original mismatch")
+
+    class Captured(tuple):
+        def __eq__(self, other):
+            raise original
+
+    expected = Captured((LossCounter("antigravity.omitted_auxiliary_records", 1),))
+    actual = (LossCounter("antigravity.omitted_auxiliary_records", 2),)
+    seen = []
+
+    def denied(path, text):
+        seen.append(path.name)
+        raise PermissionError("controlled private evidence write denied")
+
+    monkeypatch.setattr(controller.Path, "write_text", denied)
+    with pytest.raises(AssertionError) as caught:
+        controller.assert_source_losses(expected, actual, tmp_path)
+    assert caught.value is original
+    assert seen == ["history-losses.json"]
