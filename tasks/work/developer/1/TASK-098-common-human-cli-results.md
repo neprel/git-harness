@@ -44,7 +44,11 @@ Initial manager proposal5 preserved; developer proposes5. Cross-command human ou
 Initial component review exact `9e5b1ac93564df6c2fe5c23e7116f18c6f2fb6ab`, approved022/bc7779e7; normal inbox for reviewer/1. Inspect truthful typed text, safe verbose/quiet/error streams, unchanged machine/hook/exit fields, explicit plans and manual recovery, AG refusal and Pi once-only uncertainty. Adequate selected owning checks above; no additional Native or package freshness replay requested for wording. Integrated100 gates remain held. Direct corrections to original reviewer; real index/peer/owner overlays preserved.
 
 ## Review
-Pending.
+RETURN — B1 documentation accuracy, exact9e5b1ac93564df6c2fe5c23e7116f18c6f2fb6ab. works/docs/cli.md:424 still promises PID in normal background stdout, but the changed TimerCommand/WatcherCommand emit PID only under --verbose. This contradicts the actual new default presentation and AC6’s updated-documentation requirement. Minimum correction: qualify PID as verbose-only in this existing sentence. No runtime change or new test/Native proof is needed; re-review only the affected claim.
+
+Remaining source inspection passes: short typed outcomes preserve status/exit meaning, quiet errors/stderr and verbose details; explicit plans and hook/check/sync machine branches remain intact. Producer hints keep AG active-versus-unverified and selected-session manual recovery; Pi once-only uncertainty is unchanged. Existing928 and70 scoped checks are adequate for unchanged behavior; final Native parser/097 fixture alignment and release gates remain100. No new framework or acknowledgement introduced.
+
+Mind: NORM-001 and096 result-versus-admission findings reused; no duplicate capture.
 
 ## Decisions
 Owner approved revised022 on2026-12-24 after explicitly rejecting geometry/native-terminal emulation. All five built-ins native-only/Claude Channels, future unsupported/noSEND adapter only may use shared guarded tmux paste then separate Enter. Prior geometry packet is superseded;1.0.8 immutable.
