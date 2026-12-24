@@ -6,13 +6,15 @@ import os
 from pathlib import Path
 
 import pytest
-from native_resume_control import PROBE, classify, reference_view_type
+from native_resume_control import PROBE, admit, classify, reference_view_type
 
 from tests.native.claude.capsule import (
     FIXED,
     PAYLOAD,
     RESUME_FIXED,
     RESUME_PAYLOAD,
+    TITLE_JSON_FORMAT,
+    TITLE_TOOLS_PREFIX,
     channel_payload,
 )
 
@@ -133,3 +135,55 @@ def test_short_write_fails_without_repeat(monkeypatch):
     with pytest.raises(ValueError):
         view.write(PROBE.encode())
     assert writes == [PROBE.encode()]
+
+
+def title():
+    return {
+        "model": WIRE["model"],
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": TITLE_TOOLS_PREFIX
+                        + "\n"
+                        + WIRE["title_template"].format(payload=PROBE),
+                    }
+                ],
+            }
+        ],
+        "output_config": {"format": copy.deepcopy(TITLE_JSON_FORMAT)},
+    }
+
+
+@pytest.mark.parametrize("latest", [False, True])
+@pytest.mark.parametrize("auxiliary", [False, True])
+def test_optional_unique_title_and_one_context(latest, auxiliary):
+    classes = []
+    if auxiliary:
+        assert admit(title(), WIRE, classes) == "aux-title"
+    assert admit(request(latest), WIRE, classes) == ("new4" if latest else "old2")
+    with pytest.raises(ValueError):
+        admit(request(not latest), WIRE, classes)
+    if auxiliary:
+        with pytest.raises(ValueError):
+            admit(title(), WIRE, classes)
+    assert len(classes) == (2 if auxiliary else 1)
+
+
+@pytest.mark.parametrize("change", ["schema", "template", "model", "role", "extra"])
+def test_unknown_auxiliary_refused(change):
+    value = title()
+    if change == "schema":
+        value["output_config"]["format"]["schema"]["additionalProperties"] = True
+    elif change == "template":
+        value["messages"][0]["content"][0]["text"] += "unknown"
+    elif change == "model":
+        value["model"] = "unknown"
+    elif change == "role":
+        value["messages"][0]["role"] = "assistant"
+    else:
+        value["messages"][0]["content"].append({"type": "text", "text": "extra"})
+    with pytest.raises(ValueError):
+        classify(value, WIRE)

@@ -46,8 +46,10 @@ def classify(request, wire):
         PAYLOAD,
         RESUME_FIXED,
         RESUME_PAYLOAD,
+        TITLE_TOOLS_PREFIX,
         channel_payload,
         complete_system_reminder,
+        title_reply,
         without_channel_context,
         without_project_instructions,
     )
@@ -55,6 +57,11 @@ def classify(request, wire):
     if request.get("model") != wire["model"]:
         raise ValueError("wrong fixed model")
     messages = request.get("messages")
+    if isinstance(messages, list) and len(messages) == 1:
+        expected = TITLE_TOOLS_PREFIX + "\n" + wire["title_template"].format(payload=PROBE)
+        if messages[0] == {"role": "user", "content": [{"type": "text", "text": expected}]}:
+            title_reply(request)  # Existing strict output schema validation.
+            return "aux-title"
     if not isinstance(messages, list) or len(messages) not in (3, 5):
         raise ValueError("unknown context length")
     actual = []
@@ -92,6 +99,14 @@ def classify(request, wire):
         if actual == [*prefix, ("user", PROBE)]:
             return name
     raise ValueError("unknown or mixed prior conversation")
+
+
+def admit(request, wire, classes):
+    kind = classify(request, wire)
+    if kind in classes or kind in {"old2", "new4"} and {"old2", "new4"}.intersection(classes):
+        raise ValueError("duplicate context or auxiliary title")
+    classes.append(kind)
+    return kind
 
 
 def child(binary, basis_path, output):
@@ -161,7 +176,7 @@ def parent(input_dir, output):
 
     from git_harness.harnesses.claude import storage
     from tests.native.claude import channel_fixture
-    from tests.native.claude.capsule import merge_fixture_settings
+    from tests.native.claude.capsule import merge_fixture_settings, title_reply
     from tests.support.native_isolation import enable_loopback, run_audited_client, verify_isolation
     from tests.support.offline_provider import Handler, Step, offline_provider
     from tests.support.provisioning import verify_client, verify_node
@@ -224,15 +239,19 @@ def parent(input_dir, output):
         with (output / f"request-{sequence}.private.json").open("x") as stream:
             json.dump(request, stream)
         try:
-            kind = classify(request, wire)
-            if classes:
-                raise ValueError("duplicate model observation")
-            classes.append(kind)
+            with handler.server.lock:
+                kind = admit(request, wire, classes)
         except (ValueError, TypeError, KeyError, AttributeError):
             (output / "unexpected-request").touch()
             return handler.reject(400, "unknown_fixed_request_shape")
-        original_messages(handler, request, Step(text=REPLY), sequence)
-        (output / "response-sent").touch()
+        original_messages(
+            handler,
+            request,
+            Step(text=title_reply(request) if kind == "aux-title" else REPLY),
+            sequence,
+        )
+        if kind != "aux-title":
+            (output / "response-sent").touch()
 
     def head(handler):
         if handler.path != "/":
@@ -244,7 +263,7 @@ def parent(input_dir, output):
         with pytest.MonkeyPatch.context() as patch:
             patch.setattr(Handler, "_messages", messages)
             patch.setattr(Handler, "do_HEAD", head, raising=False)
-            with offline_provider(steps=(Step(),), max_requests=1) as provider:
+            with offline_provider(steps=(Step(),) * 2, max_requests=2) as provider:
                 environment["ANTHROPIC_BASE_URL"] = provider.url
                 merge_fixture_settings(
                     home / "settings.json",
@@ -274,11 +293,13 @@ def parent(input_dir, output):
                 provider.assert_clean()
         state = json.loads((output / "controller.json").read_text())
         assert result.returncode == 0 and state["native_exit"] == 0
-        assert state["forced_cleanup"] is False and len(classes) == 1
+        context_classes = [kind for kind in classes if kind in {"old2", "new4"}]
+        assert state["forced_cleanup"] is False and len(context_classes) == 1
+        assert len(provider.requests) == len(classes) <= 2 and classes.count("aux-title") <= 1
         print(
             json.dumps(
                 {
-                    "observed_prior_context": classes[0],
+                    "observed_prior_context": context_classes[0],
                     "native_exit": 0,
                     "new_profile_reference_only": True,
                 }
