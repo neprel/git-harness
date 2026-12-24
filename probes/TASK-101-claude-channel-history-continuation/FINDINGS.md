@@ -1,50 +1,70 @@
-# TASK101 bounded Native context observation plan
+# TASK101 current finding and component submission
 
-Developer/1,2026-12-24. Product/source157 unchanged. No Native executed.
+Developer/1,2026-12-24. Component sourcee9691387a0725ef9ad422b076d0eab9273b66719,
+three paths vs157; history serialization docdd8e5cd5 precedes runtime code.
+No owner transcript/profile or actual private SID/path is stored here.
 
-## Selected provenance and actual prerequisite result
+## Native consumer evidence
 
-The immutable TASK100157 private selected-file/basis pointer identifies only the generated originalSID JSONL, selected canonical cwd/profile context, baseline/current cursor and boundary. Original bytes remain private and untouched; no actual SID/path/message copied here. The exact original container is exited with PID0. Three exact-path docker-cp read probes find original custom-profile native config, gateway settings and selected transcript ALL absent after standard temporary cleanup. No broad profile/file hunt followed. The failure retainer intentionally preserved selected raw+basis, not a whole profile/auth tree.
+The original generated40-row capture physically contains a recognized resumed
+Channel USER/reply after an older last-prompt anchor. Old reader full2 and
+baseline30/current35 zero suffix showed descendant deferral, not missing bytes.
+R1 independently replayed the selected file privately.
 
-Therefore SAME-PROFILE-COPY observation is unavailable. Do not present a new profile as original profile evidence or repair the missing file/marker/config. Manager's instruction to stop an unsupported observation applies; no client started.
+Original profile/settings were deleted by standard cleanup. Under manageraf907 /
+corrected-observation disposition, a NEW private profile at the same canonical
+paths/SID/UID and verified2.1.358 resumed an unchanged exclusive copy. Existing
+View/onboarding/canonicalTLS/fixedmodel/audited900 mechanisms were reused. No copied
+trust decision, Native marker/index repair or owner profile. Local exactone-shot
+USER adaptation is observation-only; shared Channels writer/product unchanged.
 
-## Existing route and bounded alternative for assessment
+First reference captured only exact known auxiliarytitle and failed the finite
+main oracle. Corrected reference retained title plus main BEFORE classification.
+Main has exact U/A/U/A/U substantive contents: firstChannel/FIXED/resumedChannel/
+RESUME_FIXED/PROBE. R1 independently confirmed all five literals. Known complete
+reminders were distributed firstUSER6,7 and currentUSER0–5, causing the strict
+per-message mock to refuse. Thus Native latest priorcontext IS observed, but
+mainreply/normalexit is NOT; cleanup was forced. The copied Native file remained
+40rows/no newbookmark, and immutable original hashes are unchanged. No third
+reference or relaxed mock is needed for this fact; this is not100 qualification.
 
-Existing mechanisms are channel_controller.View/Scenario.onboard, official Claude native --resume interface (launch.argv construction), capsule.Normal canonical TLS/fixed fixture model, channel_fixture.startup, run_audited_client and approved LinuxDocker confinement. Exact image task100-native:076b9fe6 already provisions official2.1.358/Node22.19.0. Use source157 overlay/readback and installed fresh1.0.9 package parity, unchanged dependencies/manifest. No SDK/install/export helper/model service or alternate job/selector.
+[Research control](native_resume_control.py) and [31 synthetic/writer negatives](test_resume_control.py)
+retain the finite route. Historical route/planning commits27eb/1ff/9ac/450/5d keep
+prior assumptions/failures in Git; no raw diagnostics copied here.
 
-A feasible alternative requires a NEW GENERATED profile, and must be dispositioned as such:
+## Supported mapping and implementation
 
-1. In a new isolated container, recreate the same in-container canonical project and custom-home paths/UID from the private basis. The host container/storage identity changes; Native project keys/cwd do not. No aliases or original container mounts/writes. Preserve original captured bytes/hash locally before/after, never copy the host owner profile.
-2. Initialize only the accepted fresh private model/gateway/TLS/profile directories/settings. Native itself must own trust/consent during the SAME resume invocation below; no separate zero-turn preparation launch or copied/manual decision. No product MCP/hooks/descriptor is configured for this reference-only observation.
-3. Before that launch, place ONLY an unchanged byte copy of the selected generated JSONL at its verified originalSID relative filename, exclusively (refuse existing/alias). No marker/header/cursor/index/session-ID edits. The missing original profile remains explicitly unavailable; new profile behavior is case-scoped evidence.
-4. Launch ONE ordinary interactive native --resume of that exact SID via existing View and Scenario.onboard(ordinary=True), same binary/version/cwd/custom profile/model/private PTY. Normal Native-owned onboarding occurs in this same process. No product run/sync or history writer, delivery notification/fake receipt, native override flag or branch selection command. Verify actual process birth/executable/UID/cwd/profile, Native metadata exact SID and positive idle before fixture USER input. Any unsupported discovery/consent/association stops the observation with existing cleanup; no second launch.
-5. One fixed synthetic USER context-observation turn through existing finite fixture input/echo/Enter. Retain the actual request privately BEFORE shape classification. Existing canonical mock route admits one exact model request with one of two exact known historical content sequences (old pair versus old+resumed pair), plus that probe input. Unrecognized/mixed/foreign/duplicate context refuses; no arbitrary message-array acceptance or invented prior context. Retain actual requests locally; report only which exact sequence was observed. One fixed mock reply, normal native exit0 and owned cleanup mandatory; no external network/credentials/paid inference.
-6. Raw Native writes occur only in the disposable copy. Audit original capture byte equality after the observation and retain only existing private failure/evidence outputs. Native may legitimately update its copied markers; never transfer those writes back into product history or treat them as a fix.
+[Mapping and compatibility rationale](branch-mapping-proposal.md) records the
+bounded design. Manager7a0e21d1 accepts Native consumer/official reader evidence
+for an older bookmark ANCHOR rather than unconditional terminal authority. Only
+one connected appended chain beginning with a recognized Channel USER and known
+completed assistant can extend it. Completed tool pairs and verified turn-duration
+metadata are retained. No ordinary-only inference, ended flag/registry, timestamp,
+file-tail tie-break, new format or public schema is introduced.
 
-This reuses existing fixture primitives, not a new test framework or product wrapper. The finite request oracle is observation-specific and must be source-checked before execution. If no existing route can support that bounded observation without new selectors/wrappers, stop and report that exact tooling constraint. Do not silently broaden the assignment.
+Newer explicit selection, competing paths, compaction, pending/incomplete tool or
+physical records, source/cwd, physical hash/head/provenance/canonicalprefix and
+legacy v2 guards remain. A pending later suffix stays outside the stable cursor;
+ordinary USER keeps existing selection. Historical prefixes are validated and
+never backfilled/relabelled. One full/incremental/live interpretation preserves
+later resume and repeat no-op. Native source files remain read-only.
 
-## Interpretation and next decision
+## Verification and scope
 
-An observed resumed pair in Native's actual request would refute treating this older bookmark as the active terminal branch FOR THIS graph/version/mode. It would support investigating mainline continuation semantics with explicit newer-marker/fork/rewind guards; it would not certify every unique descendant. An old-pair-only request would instead show our expected latest-history premise disagrees with this Native resume. Unexpected context/setup failure is a concrete limit, not either result.
+- Causal RED oldfull2!=4, then116 focused PASS.
+- FINAL2034 Claude/history-store/preview tests PASS/24.74s at exactsourcee969;
+  Ruff two changed Python files check/format PASS; source diffcheck/live parity P.
+- Actual PRIVATE generated capture: full4, originalbaseline30 and current35 each
+  yield exactsuffix2/cursor40, unchanged graph-v3 lineage, literal/UUIDprovenance/
+  canonicalprefix and full-versus-incremental loss identity; repeat0, bytesunchanged.
+- Synthetic forks/newermarker/rewind/source/prefix/legacy forgedbasis refuse;
+  pending/completion/tool/terminalmetadata and later-live rules covered. Actual
+  Core metadata-only cursor/preview(no writes)/checkpoint/no-op preserve Native
+  bytes and canonical prefix.
 
-Existing marker-deferral tests constrain previous behavior, not independent Native authority. Official SDK pure reader/latest-file-leaf behavior is relevant source evidence, while its broader fork/meta/compaction behavior prevents drop-in use. No proprietary producer proof is demanded. The needed design choice concerns observable current Native context, stable prefix/provenance and truthful branch conflicts. Product mapping/legacy changes still require R1 assessment and manager disposition after this bounded observation.
-
-Mind: existing02ed authority assessment/native-oracle-contract recalled; capture only this new exact missing-profile route fact and proposed alternative. No repeated corpus/source-string search or new general format conclusion.
-
-R1 independent27eb assessment supports this smaller ONE-invocation variant with no known source blocker. Earlier two-launch alternative is superseded by steps2–4 above. No Native execution or product semantics approval follows; manager owns the bounded execution disposition.
-
-## Authored finite observation control
-Manager af907309 authorizes the reconciled ONE-invocation route after source/oracle controls. native_resume_control.py reuses existing View/onboard, Native metadata/process association, canonical startup/mock, offline provider and audited900 lifetime. It creates only a NEW private profile at the same canonical paths and exclusively copies selected generated JSONL; original read-only input is hashed before/after. Actual requests are retained privately before a finite old2/new4 classifier, never printed. Model/request/role/payload/envelope ambiguity refuses before reply; one fixed reply and normal0/cleanup distinguish complete observation from a captured rejected shape.18 synthetic oracle cases PASS/Ruff PASS; no Native executed at commit. Product source157 remains unchanged and no inference is yet drawn.
-
-## Research writer-path correction before execution
-R1 found shared Channel View.write rejects any USER payload, so the initial classifier-only18 controls did not prove the actual route. No Native had started. Manager0814b118 explicitly permits research-local exact one-PROBE adaptation, with shared fixture/product unchanged. ReferenceView accepts only that exact byte string once, requires its current Native metadata/process/profile association callback, consumes the attempt before os.write and refuses short writes/repeats; every other input delegates to the original consent/exit whitelist. Actual pipe writer-path controls cover exact bytes, separate Enter delegation, foreign text, ended/unverified association and short-write no-repeat.22 controls now PASS/0.10s/Ruff PASS. Stopped container parity complete; direct R1 affected check and corrected script readback precede ONE observation. No product or original capture changed.
-
-## Actual first reference: auxiliary request, context not yet observed
-The authorized450 reference made ONE Native --resume invocation. Actual exact SID/process/profile/idle, normal onboarding and fixed fixture USER echo/Enter passed. Native's preprobe screen visibly contains both known earlier replies. The only model request was captured privately before refusal: exact fixed model/oneUSER/oneTEXT/no tools, exact existing title JSON schema, and text exactly TITLE_TOOLS_PREFIX + one newline + existing wire title_template(PROBE). R1 independently confirmed this template, not a novel main-context shape. It contains none of the earlier pair literals. No fixed context reply/normal0 was obtained; forced cleanup true, original raw/basis hashes unchanged. No original-profile or100 qualification/selection inference.
-
-Manager dispositions a minimum TEST route correction proposal: reuse ONLY the exact known optional title template/schema with existing title_reply, at most once, PLUS exactly one old2 ORnew4 main context. Quota2/class-count equality/unknown+duplicate refusal retained; title alone cannot pass. Actual private request replay classifies aux-title,31 synthetic+writer controls PASS/0.10s/Ruff PASS. This does not retroactively pass the first run. Await affected source assessment and bounded corrected-observation disposition; no second Native has started and no product mapping changed.
-
-## Decisive corrected Native consumer context and supported mapping
-The corrected5d reference captured two requests. First exact auxiliarytitle passed. Main request has five roles U/A/U/A/U with ALL five final literal contents exactly originalChannel/FIXED/resumedChannel/RESUME_FIXED/PROBE. R1 independently verified it locally. Known complete reminders were split firstUSER6,7 +currentUSER0–5, so the original strict per-message oracle refused; no mainreply/normalexit and forcedcleanup true. This does not invalidate the captured prior-context evidence and needs no third Native/reference or mock relaxation. The actual Native copy remained its original40 rows/no newly appended bookmark; original mounted raw+basis hashes unchanged.
-
-Manager7a0e21d1 dispositions minimum owning-reader correction, not ended-only inference: oldbookmark is an anchor for unambiguous completed recognizedChannel continuation, samefull/incremental/live interpretation and strict newerselection/fork/rewind/pending/compaction/prefix/legacy guards. No ordinary-only generalization without evidence. [Recorded mapping](branch-mapping-proposal.md) plus product serialization docs dd8e5cd5 precede runtime edits.31 research controls retain scope; runtime/source157 remains unchanged at this serialization checkpoint. Proceed owning causal controls/private replay, not Native rerun or100 PASS.
+Initial component review submitted; no self-acceptance. Task100 remains paused
+until101 independent closure and owns bothOS managed fresh/resume/clear/normal0/
+latestpair proof, fullportable/packages/privacy/seven-job stability/build/release.
+The Native reference is new-profile/case/version-scoped; it is not normalNative
+case PASS or universal fork semantics. No additional Native/testing expansion.
+Mind: scope lesson captured in developer native-claude-channel-bookmarks note.
