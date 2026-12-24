@@ -172,8 +172,11 @@ def test_inactive_publication_preserves_actual_native_index_tables_rows_and_unkn
         )
 
 
-def test_inactive_publication_preserves_native_initialized_empty_index(tmp_path):
+@pytest.mark.parametrize("extended", [False, True])
+def test_inactive_publication_preserves_native_initialized_empty_index(tmp_path, extended):
     profile, _ = initialized(tmp_path)
+    if extended:
+        extend_native_summary(profile)
     with closing(sqlite3.connect(profile / "conversation_summaries.db")) as db:
         db.execute("DELETE FROM conversation_summaries")
         db.commit()
@@ -186,8 +189,11 @@ def test_inactive_publication_preserves_native_initialized_empty_index(tmp_path)
 
 
 @pytest.mark.parametrize("foreign_cache", [False, True])
-def test_inactive_guard_failure_rolls_back_only_own_changes(tmp_path, foreign_cache):
+@pytest.mark.parametrize("extended", [False, True])
+def test_inactive_guard_failure_rolls_back_only_own_changes(tmp_path, foreign_cache, extended):
     profile, original = initialized(tmp_path)
+    if extended:
+        extend_native_summary(profile)
     before = rows(profile)
     calls = []
 
@@ -222,8 +228,13 @@ def test_cache_candidate_collision_does_not_mutate_native_state(tmp_path):
     assert (profile / "jetbox_summaries_proto.pb").read_bytes() == conflicting
 
 
-def test_lost_commit_confirmation_keeps_complete_committed_candidate(tmp_path, monkeypatch):
+@pytest.mark.parametrize("extended", [False, True])
+def test_lost_commit_confirmation_keeps_complete_committed_candidate(
+    tmp_path, monkeypatch, extended
+):
     profile, original = initialized(tmp_path)
+    if extended:
+        extend_native_summary(profile)
     raw = candidate(tmp_path)
     connect = sqlite3.connect
 
@@ -260,8 +271,11 @@ def test_inactive_publication_refuses_fifo_metadata_without_blocking(tmp_path, n
 
 
 @pytest.mark.parametrize("mutation", ["bytes", "wal"])
-def test_rollback_preserves_candidate_touched_by_new_native_writer(tmp_path, mutation):
+@pytest.mark.parametrize("extended", [False, True])
+def test_rollback_preserves_candidate_touched_by_new_native_writer(tmp_path, mutation, extended):
     profile, original_cache = initialized(tmp_path)
+    if extended:
+        extend_native_summary(profile)
     before = rows(profile)
     raw = candidate(tmp_path)
     path = profile / "conversations" / (SID + ".db")
@@ -286,3 +300,137 @@ def test_rollback_preserves_candidate_touched_by_new_native_writer(tmp_path, mut
         assert path.read_bytes() == raw + b"native writer extension"
     else:
         assert Path(str(path) + "-wal").read_bytes() == b"native writer WAL"
+
+
+# Exact declarations observed from Native1.6.4's zero-turn initialization.
+EXTRA_SUMMARY_DECLARATIONS = (
+    "non_top_level numeric NOT NULL DEFAULT false",
+    "pinned numeric NOT NULL DEFAULT false",
+    "coordinator numeric NOT NULL DEFAULT false",
+    "has_waiting_steps numeric NOT NULL DEFAULT false",
+    'spawner_conversation_id TEXT NOT NULL DEFAULT ""',
+)
+
+
+def extend_native_summary(profile):
+    with closing(sqlite3.connect(profile / "conversation_summaries.db")) as db:
+        for declaration in EXTRA_SUMMARY_DECLARATIONS:
+            db.execute("ALTER TABLE conversation_summaries ADD COLUMN " + declaration)
+        db.execute(
+            "UPDATE conversation_summaries SET pinned=1,spawner_conversation_id='synthetic prior'"
+        )
+        db.commit()
+
+
+def test_inactive_publication_accepts_exact_native_26_columns_with_native_defaults(tmp_path):
+    profile, cache = initialized(tmp_path)
+    extend_native_summary(profile)
+    before = rows(profile)
+    with closing(sqlite3.connect(profile / "conversation_summaries.db")) as db:
+        schema = db.execute("SELECT name,sql FROM sqlite_master ORDER BY name").fetchall()
+    result = selection.publish_inactive(
+        profile, candidate(tmp_path), SID, TRAJECTORY, tmp_path, TIME, 2, lambda: None
+    )
+    assert result["summary_committed"] and not result["native_admission_verified"]
+    assert all(row in rows(profile) for row in before)
+    with closing(sqlite3.connect(profile / "conversation_summaries.db")) as db:
+        assert db.execute(
+            "SELECT * FROM conversation_summaries WHERE conversation_id=?", (SID,)
+        ).fetchone()[-5:] == (0, 0, 0, 0, "")
+        assert db.execute("SELECT name,sql FROM sqlite_master ORDER BY name").fetchall() == schema
+    assert (profile / "jetbox_summaries_proto.pb").read_bytes().startswith(cache)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "partial",
+        "extra",
+        "order",
+        "type",
+        "default",
+        "nullable",
+        "required",
+        "known_type",
+        "known_default",
+        "missing",
+        "pk",
+    ],
+)
+def test_unknown_summary_shapes_refuse_without_publication_or_state_change(tmp_path, change):
+    profile, cache = initialized(tmp_path)
+    base = selection.SUMMARY_SCHEMA
+    extras = list(EXTRA_SUMMARY_DECLARATIONS)
+    if change == "partial":
+        extras.pop()
+    elif change == "extra":
+        extras.append("unknown_extra TEXT DEFAULT ''")
+    elif change == "order":
+        extras.reverse()
+    elif change == "type":
+        extras[0] = extras[0].replace("numeric", "INTEGER")
+    elif change == "default":
+        extras[0] = extras[0].replace("false", "true")
+    elif change == "nullable":
+        extras[0] = extras[0].replace(" NOT NULL", "")
+    elif change == "required":
+        extras[0] = extras[0].replace(" DEFAULT false", "")
+    elif change == "known_type":
+        base = base.replace("title TEXT", "title INTEGER")
+    elif change == "known_default":
+        base = base.replace('title TEXT NOT NULL DEFAULT ""', 'title TEXT NOT NULL DEFAULT "other"')
+    elif change == "missing":
+        base = base.replace("raw_summary BLOB,", "")
+    elif change == "pk":
+        base = base.replace("conversation_id TEXT PRIMARY KEY", "conversation_id TEXT")
+        extras[0] = "non_top_level numeric PRIMARY KEY NOT NULL DEFAULT false"
+    with closing(sqlite3.connect(profile / "conversation_summaries.db")) as db:
+        db.execute("DROP TABLE conversation_summaries")
+        db.execute("CREATE TABLE conversation_summaries (" + base + "," + ",".join(extras) + ")")
+        db.commit()
+    before = (profile / "conversation_summaries.db").read_bytes()
+    with pytest.raises(HistoryConflict, match="schema differs"):
+        selection.publish_inactive(
+            profile, candidate(tmp_path), SID, TRAJECTORY, tmp_path, TIME, 2, lambda: None
+        )
+    assert (profile / "conversation_summaries.db").read_bytes() == before
+    assert (profile / "jetbox_summaries_proto.pb").read_bytes() == cache
+    assert not (profile / "conversations" / (SID + ".db")).exists()
+
+
+def test_additive_native_field_readback_mutation_remains_uncertain(tmp_path):
+    profile, _ = initialized(tmp_path)
+    extend_native_summary(profile)
+    calls = []
+
+    def guard():
+        calls.append(1)
+        if len(calls) == 5:
+            with closing(sqlite3.connect(profile / "conversation_summaries.db")) as db:
+                db.execute(
+                    "UPDATE conversation_summaries SET pinned=1 WHERE conversation_id=?", (SID,)
+                )
+                db.commit()
+
+    with pytest.raises(HistoryConflict, match="summary readback changed"):
+        selection.publish_inactive(
+            profile, candidate(tmp_path), SID, TRAJECTORY, tmp_path, TIME, 2, guard
+        )
+    assert (profile / "conversations" / (SID + ".db")).exists()
+
+
+def test_extended_summary_preview_does_not_open_or_change_native_state(tmp_path):
+    from git_harness.harnesses.antigravity.adapter import Adapter
+    from git_harness.harnesses.base import Unsupported, WriteHistoryRequest
+    from git_harness.history import ProjectionBoundary
+
+    profile, cache = initialized(tmp_path)
+    extend_native_summary(profile)
+    before = (profile / "conversation_summaries.db").read_bytes()
+    result = Adapter().write_history(
+        WriteHistoryRequest(tmp_path, {}, (), ProjectionBoundary(1, 0, None), 2, dry_run=True)
+    )
+    assert isinstance(result, Unsupported)
+    assert (profile / "conversation_summaries.db").read_bytes() == before
+    assert (profile / "jetbox_summaries_proto.pb").read_bytes() == cache
+    assert not (profile / "conversations" / (SID + ".db")).exists()

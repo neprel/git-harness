@@ -2,7 +2,8 @@
 
 Revision fefb719088dc0157b16f071065daa30434a0b980, copyright(c)2026 xhluca,
 MIT; see THIRD_PARTY_NOTICES.md. Changes: captured1.5.20 summary schema,
-pinned summary fields/enums, complete-backup codec and selective inactive publication.
+pinned summary fields/enums, observed additive1.6.4 summary columns, complete-backup
+codec and selective inactive publication.
 This does not establish native admission, Core writer authority or live-profile
 installation. Existing native rows/cache entries are preserved; callers must
 verify inactivity before the selective index/cache transaction.
@@ -31,6 +32,17 @@ winning_conversation_id TEXT NOT NULL DEFAULT "",not_fully_idle numeric NOT NULL
 killed numeric NOT NULL DEFAULT false,last_user_input_time datetime NOT NULL,
 last_user_input_step_index INTEGER NOT NULL DEFAULT -1,app_data_dir TEXT NOT NULL DEFAULT "",
 raw_summary BLOB,group_id TEXT NOT NULL DEFAULT ""'''
+
+
+# Exact additive PRAGMA table_info signature from Native1.6.4 initialization.
+# Match structure, not a version label; unknown declarations remain unsupported.
+ADDITIONAL_SUMMARY_COLUMNS = [
+    (21, "non_top_level", "numeric", 1, "false", 0),
+    (22, "pinned", "numeric", 1, "false", 0),
+    (23, "coordinator", "numeric", 1, "false", 0),
+    (24, "has_waiting_steps", "numeric", 1, "false", 0),
+    (25, "spawner_conversation_id", "TEXT", 1, '""', 0),
+]
 
 
 def render(data, native_id, trajectory_id, cwd, timestamp):
@@ -264,8 +276,13 @@ def publish_inactive(profile, data, native_id, trajectory_id, cwd, timestamp, ti
         ) as db:
             db.execute("PRAGMA trusted_schema=OFF")
             db.execute("PRAGMA synchronous=FULL")
-            if db.execute("PRAGMA table_info(conversation_summaries)").fetchall() != columns:
+            actual_columns = db.execute("PRAGMA table_info(conversation_summaries)").fetchall()
+            if actual_columns not in (columns, columns + ADDITIONAL_SUMMARY_COLUMNS):
                 raise HistoryConflict("Antigravity native summary schema differs")
+            # These names come only from the fixed in-memory product template.
+            # Omitted Native-owned additive fields receive their declared defaults.
+            column_names = ",".join('"' + column[1] + '"' for column in columns)
+            expected_row = values + ((0, 0, 0, 0, "") if actual_columns != columns else ())
             budget.remaining()
             db.execute("BEGIN IMMEDIATE")
             try:
@@ -312,7 +329,9 @@ def publish_inactive(profile, data, native_id, trajectory_id, cwd, timestamp, ti
                 finally:
                     os.unlink(staged)
                 db.execute(
-                    "INSERT INTO conversation_summaries VALUES("
+                    "INSERT INTO conversation_summaries ("
+                    + column_names
+                    + ") VALUES("
                     + ",".join("?" for _ in values)
                     + ")",
                     values,
@@ -399,7 +418,7 @@ def publish_inactive(profile, data, native_id, trajectory_id, cwd, timestamp, ti
                 verify.execute(
                     "SELECT * FROM conversation_summaries WHERE conversation_id=?", (native_id,)
                 ).fetchone()
-                != values
+                != expected_row
             ):
                 raise HistoryConflict("Antigravity summary readback changed; outcome uncertain")
         budget.remaining()
