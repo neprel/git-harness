@@ -6,7 +6,9 @@ import psutil
 import pytest
 
 from git_harness.cli import main
+from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
+from git_harness.harnesses.base import DiscoverResult
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner, Target, register
 
@@ -17,18 +19,14 @@ pytestmark = pytest.mark.unit
 def command_target(workspace, fake_harness, monkeypatch):
     process = psutil.Process()
     target = Target(workspace.work / ".harness/agent.json", workspace.work)
-    register(
-        target,
-        NativeSession(
-            "fake",
-            "native-A",
-            workspace.work,
-            owner=RuntimeOwner(
-                "", ProcessIdentity(process.pid, process.create_time())),
-        ),
-        fake_harness,
-        1,
+    native = NativeSession(
+        "fake",
+        "native-A",
+        workspace.work,
+        owner=RuntimeOwner("", ProcessIdentity(process.pid, process.create_time())),
     )
+    register(target, native, fake_harness, 1)
+    fake_harness.discover = lambda request: DiscoverResult(native, ("captured actual Python",))
     monkeypatch.setitem(HARNESSES, "fake", fake_harness)
     return target
 
@@ -132,5 +130,12 @@ def test_bootstrap_is_forwarded_and_detached_log_is_not_teed_twice(
 
 
 def test_unknown_owner_refuses_before_shared_worker_launch(command_target, monkeypatch):
-    monkeypatch.setattr("git_harness.commands.timer.registered_owner", lambda *_: (None, None))
-    assert main(["timer", "--every", "1h"]) == 6
+    def unknown(*args, **kwargs):
+        raise GitHarnessError("uncertain_owner", "Native is unknown", 5)
+
+    monkeypatch.setattr("git_harness.commands.timer.current_session", unknown)
+    monkeypatch.setattr(
+        "git_harness.commands.timer.run_foreground",
+        lambda *args, **kwargs: pytest.fail("unknown Native worker launch"),
+    )
+    assert main(["timer", "--every", "1h"]) == 5

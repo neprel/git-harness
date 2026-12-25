@@ -7,6 +7,7 @@ from git_harness.cli import build_parser
 from git_harness.commands import watcher
 from git_harness.defaults import Environment
 from git_harness.errors import GitHarnessError
+from git_harness.harnesses.base import DiscoverResult
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner, Target, register
 
@@ -14,13 +15,14 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.fixture
-def registered(workspace, fake_harness):
+def registered(workspace, fake_harness, monkeypatch):
     process = psutil.Process()
     owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
     target = Target(workspace.work / ".harness/agent.json", workspace.work)
-    register(
-        target, NativeSession("fake", "native-A", workspace.work, owner=owner), fake_harness, 1
-    )
+    native = NativeSession("fake", "native-A", workspace.work, owner=owner)
+    register(target, native, fake_harness, 1)
+    fake_harness.discover = lambda request: DiscoverResult(native, ("captured actual Python",))
+    monkeypatch.setitem(watcher.HARNESSES, "fake", fake_harness)
     return target
 
 
@@ -91,14 +93,23 @@ def test_owner_and_bootstrap_guards(workspace, registered, monkeypatch):
     with pytest.raises(GitHarnessError) as error:
         watcher.WatcherCommand().execute(args)
     assert error.value.exit_code == 2
-    monkeypatch.setattr(watcher, "registered_owner", lambda *args: (None, None))
+
+    def unknown(*args, **kwargs):
+        raise GitHarnessError("uncertain_owner", "Native is unknown", 5)
+
+    monkeypatch.setattr(watcher, "current_session", unknown)
+    monkeypatch.setattr(
+        watcher,
+        "run_foreground",
+        lambda *args, **kwargs: pytest.fail("unknown Native worker launch"),
+    )
     with pytest.raises(GitHarnessError) as error:
         watcher.WatcherCommand().execute(arguments(workspace, registered))
-    assert error.value.exit_code == 6
+    assert error.value.exit_code == 5
 
 
 def test_captured_owner_and_adapter_registry_reach_worker_gate(workspace, registered, monkeypatch):
-    expected = watcher.registered_owner(registered, watcher.read_registration(registered))[0]
+    expected = watcher.current_session(registered, watcher.HARNESSES, 1).owner
     observed = []
     monkeypatch.setattr(
         watcher, "run_foreground", lambda spec, *args, **kwargs: observed.append((spec, kwargs))
@@ -117,7 +128,10 @@ def test_custom_target_alias_sets_output_base_without_changing_command_path_reso
     target = Target(launch / "selected/recipient.json", launch)
     process = psutil.Process()
     owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
-    register(target, NativeSession("fake", "native-A", launch, owner=owner), fake_harness, 1)
+    native = NativeSession("fake", "native-A", launch, owner=owner)
+    register(target, native, fake_harness, 1)
+    fake_harness.discover = lambda request: DiscoverResult(native, ("captured actual Python",))
+    monkeypatch.setitem(watcher.HARNESSES, "fake", fake_harness)
     alias = workspace.work / "recipient-alias"
     alias.symlink_to(launch, target_is_directory=True)
     args = arguments(workspace, target)
