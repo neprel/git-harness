@@ -1,13 +1,12 @@
 """Synthetic native-owned Pi bridge; no Pi CLI, SDK or inference is executed."""
 
-import copy
 import io
 import json
 import os
 import socket
 import sys
 import tempfile
-from dataclasses import asdict, replace
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -119,8 +118,8 @@ def test_same_sid_reload_keeps_core_label_and_captured_origin(runtime, tmp_path)
     first = register_scope(runtime, tmp_path, "first")
     second = register_scope(runtime, tmp_path, "second")
     context, identity, environment = runtime
-    assert first["owner"] == second["owner"]
-    assert first["owner"]["process"] == asdict(identity)
+    assert first["agent_id"] == second["agent_id"]
+    assert "owner" not in first and "receipt" not in first
     target = Target(
         registration.selected_file(environment[native.REGISTRATION]),
         registration.read_context.path(context["launch_directory"]),
@@ -128,7 +127,7 @@ def test_same_sid_reload_keeps_core_label_and_captured_origin(runtime, tmp_path)
     assert read_registration(target)["pi"]["socket"].endswith("second/native.sock")
     assert (
         registered_owner(target, read_registration(target))[0].agent_id
-        == first["owner"]["agent_id"]
+        == first["agent_id"]
     )
     assert not registration.read_context.path(context["session_file"]).exists()
 
@@ -194,72 +193,20 @@ def test_different_sid_live_replacement_remains_refused(runtime, tmp_path):
         register_scope((changed, identity, environment), tmp_path, "second")
     assert (
         json.loads(registration.selected_file(first["target"]).read_text())["agent_id"]
-        == first["owner"]["agent_id"]
+        == first["agent_id"]
     )
 
 
-def test_native_shutdown_only_stops_original_owner_without_bulk_history(
-    runtime, tmp_path, monkeypatch
-):
-    receipt = register_scope(runtime, tmp_path, "first")
-    context, identity, environment = runtime
-    seen = []
-
-    def sync(*args, **kwargs):
-        pytest.fail("native shutdown must not perform bulk history work")
-
-    def stop(target, timeout, **options):
-        seen.append(("stop", options))
-
-    monkeypatch.setattr("git_harness.history.synchronize", sync)
-    monkeypatch.setattr(registration, "stop_workers", stop)
-    result = registration.handle(
-        "finalize",
-        {"extension": "/synthetic/extension.ts", "native": None, "receipt": receipt},
-        Budget(1),
-        {"pi": Adapter()},
+def test_native_shutdown_callback_cannot_borrow_current_worker_handles(runtime, monkeypatch):
+    monkeypatch.setattr(
+        "git_harness.processes.stop_workers", lambda *a, **k: pytest.fail("borrowed workers")
     )
-    assert result == {"clean": True} and [item[0] for item in seen] == ["stop"]
-    assert seen[0][1]["agent_id"] == receipt["owner"]["agent_id"]
-    assert seen[0][1]["session_id"] == context["session_id"]
-    assert seen[0][1]["expected_owner"].process == identity
-    assert registration.original_receipt(receipt, identity, environment)[1] == SID
-
-
-def test_old_receipt_cannot_stop_newer_core_label(runtime, tmp_path):
-    receipt = register_scope(runtime, tmp_path, "first")
-    _, identity, environment = runtime
-    forged = copy.deepcopy(receipt)
-    forged["owner"]["agent_id"] = "different-original-label"
-    # Parsing retains the captured label. Core's expected-owner CAS rejects it;
-    # the helper never substitutes the descriptor's current label.
-    assert (
-        registration.original_receipt(forged, identity, environment)[2].agent_id
-        == "different-original-label"
+    monkeypatch.setattr(
+        "git_harness.history.synchronize", lambda *a, **k: pytest.fail("callback history export")
     )
-    assert registration.finalize(forged, identity, environment, Budget(1), {"pi": Adapter()}) == {
-        "clean": False
-    }
-
-
-@pytest.mark.parametrize("change", ["target", "session_id", "pid", "birth", "runtime", "extra"])
-def test_receipt_identity_changes_are_refused_before_cleanup(runtime, tmp_path, change):
-    receipt = register_scope(runtime, tmp_path, "first")
-    _, identity, environment = runtime
-    if change == "target":
-        receipt["target"] += ".other"
-    elif change == "session_id":
-        receipt["session_id"] = "20000000-0000-4000-8000-000000000000"
-    elif change == "pid":
-        receipt["owner"]["process"]["pid"] += 1
-    elif change == "birth":
-        receipt["owner"]["process"]["created_at"] += 1
-    elif change == "runtime":
-        receipt["owner"]["runtime_id"] += "-other"
-    else:
-        receipt["extra"] = True
-    with pytest.raises(ValueError):
-        registration.original_receipt(receipt, identity, environment)
+    monkeypatch.setattr(native, "verify", lambda *a: pytest.fail("obsolete callback accepted"))
+    with pytest.raises(ValueError, match="operation differs"):
+        registration.handle("finalize", {"receipt": "old callback"}, Budget(1), {"pi": Adapter()})
 
 
 def test_prepare_has_no_registration_side_effect(runtime):
@@ -386,7 +333,7 @@ def test_private_diagnostic_codes_are_closed_and_content_free(error, kind):
     [
         (["prepare"], 1),
         (["register"], 2),
-        (["finalize"], 3),
+        (["finalize"], 0),
         (["PRIVATE_PAYLOAD"], 0),
         ([], 0),
         ([1], 0),
@@ -551,4 +498,4 @@ def test_reload_rediscovers_tmux_and_drops_unverifiable_old_pane(runtime, tmp_pa
     target = Target(Path(environment[native.REGISTRATION]), Path(context["launch_directory"]))
     assert read_registration(target)["tmux"]["pane_id"] == "%7"
     second = register_scope(runtime, tmp_path, "second")
-    assert first["owner"] == second["owner"] and "tmux" not in read_registration(target)
+    assert first["agent_id"] == second["agent_id"] and "tmux" not in read_registration(target)

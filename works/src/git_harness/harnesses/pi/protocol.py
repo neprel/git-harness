@@ -5,10 +5,9 @@ import math
 import os
 import socket
 import stat
-import uuid
-from dataclasses import asdict
 from pathlib import Path
 
+from ...errors import GitHarnessError
 from ...runtime import Budget
 from ...runtime import peer_identity as peer_identity
 from ...session import _object, process_alive
@@ -19,6 +18,10 @@ MAX_FRAME = 65536
 
 class ProtocolError(Exception):
     """The exact native endpoint or reply cannot be established."""
+
+
+class SubmissionUnknown(ProtocolError):
+    """A submitted frame may already have invoked the Native API; never retry."""
 
 
 def _endpoint(path):
@@ -55,19 +58,11 @@ def _owner(native):
         or process_alive(owner.process) is not True
     ):
         raise ProtocolError("Pi expected runtime owner is unverified")
-    record = asdict(owner)
-    birth = record["process"]["created_at"]
-    if float(birth).is_integer():
-        record["process"]["created_at"] = int(birth)
-    return owner, record
+    return owner
 
 
 def exchange(native, operation, timeout, *, message=None):
-    """One request and one challenged response within one total budget.
-
-    A send exception may follow native invocation; callers must not retry or
-    treat it as definite non-delivery. This layer grants no accepted receipt.
-    """
+    """One same-user Native request, no ownership record or receipt challenge."""
     if (
         operation not in {"probe", "send"}
         or (operation == "send" and (not isinstance(message, str) or not message))
@@ -75,7 +70,7 @@ def exchange(native, operation, timeout, *, message=None):
     ):
         raise ProtocolError("Pi request operation is invalid")
     budget = Budget(timeout)
-    owner, record = _owner(native)
+    owner = _owner(native)
     endpoint = native.endpoints.get("socket")
     if not isinstance(endpoint, str) or not endpoint:
         raise ProtocolError("Pi native socket is missing")
@@ -84,8 +79,7 @@ def exchange(native, operation, timeout, *, message=None):
     request = {
         "version": 1,
         "operation": operation,
-        "challenge": uuid.uuid4().hex,
-        "owner": record,
+        "agent_id": owner.agent_id,
         "session_id": native.session_id,
     }
     if operation == "send":
@@ -96,45 +90,61 @@ def exchange(native, operation, timeout, *, message=None):
     )
     if len(frame) > MAX_FRAME:
         raise ProtocolError("Pi request exceeds the native frame budget")
-    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
-        connection.settimeout(budget.remaining())
-        connection.connect(str(path))
-        if peer_identity(connection) != (owner.process.pid, os.geteuid()):
-            raise ProtocolError("Pi socket peer differs from the expected native owner")
-        if _endpoint(path) != identity or process_alive(owner.process) is not True:
-            raise ProtocolError("Pi socket changed before request")
-        connection.settimeout(budget.remaining())
-        connection.sendall(frame)
-        pending = bytearray()
-        while True:
+    attempted = False
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
             connection.settimeout(budget.remaining())
-            chunk = connection.recv(min(4096, MAX_FRAME + 1 - len(pending)))
-            if not chunk:
-                break
-            pending.extend(chunk)
-            if len(pending) > MAX_FRAME:
-                raise ProtocolError("Pi reply exceeds the native frame budget")
-        if pending[-1:] != b"\n" or b"\n" in pending[:-1]:
-            raise ProtocolError("Pi reply must contain exactly one frame")
-        reply = json.loads(
-            pending[:-1],
-            object_pairs_hook=_object,
-            parse_constant=lambda _: (_ for _ in ()).throw(ValueError()),
-        )
-        expected = {name: value for name, value in request.items() if name != "message"}
-        if (
-            not isinstance(reply, dict)
-            or set(reply) != {*expected, "status", "native"}
-            or type(reply.get("version")) is not int
-            or any(reply[name] != value for name, value in expected.items())
-            or reply["status"] not in {"current", "revoked", "unknown", "uncertain"}
-            or operation == "send"
-            and reply["status"] == "current"
-            or reply["status"] == "current"
-            and not isinstance(reply["native"], dict)
-        ):
-            raise ProtocolError("Pi reply does not bind the exact request and owner")
-        if _endpoint(path) != identity or process_alive(owner.process) is not True:
-            raise ProtocolError("Pi endpoint or process changed during request")
-        budget.remaining()
-        return reply
+            connection.connect(str(path))
+            if peer_identity(connection) != (owner.process.pid, os.geteuid()):
+                raise ProtocolError("Pi socket peer differs from the expected native owner")
+            if _endpoint(path) != identity or process_alive(owner.process) is not True:
+                raise ProtocolError("Pi socket changed before request")
+            connection.settimeout(budget.remaining())
+            attempted = operation == "send"
+            connection.sendall(frame)
+            pending = bytearray()
+            while True:
+                connection.settimeout(budget.remaining())
+                chunk = connection.recv(min(4096, MAX_FRAME + 1 - len(pending)))
+                if not chunk:
+                    break
+                pending.extend(chunk)
+                if len(pending) > MAX_FRAME:
+                    raise ProtocolError("Pi reply exceeds the native frame budget")
+            if pending[-1:] != b"\n" or b"\n" in pending[:-1]:
+                raise ProtocolError("Pi reply must contain exactly one frame")
+            reply = json.loads(
+                pending[:-1],
+                object_pairs_hook=_object,
+                parse_constant=lambda _: (_ for _ in ()).throw(ValueError()),
+            )
+            expected = {name: value for name, value in request.items() if name != "message"}
+            if (
+                not isinstance(reply, dict)
+                or set(reply) != {*expected, "status", "native"}
+                or type(reply.get("version")) is not int
+                or any(reply[name] != value for name, value in expected.items())
+                or reply["status"] not in {
+                    "current", "revoked", "unknown", "uncertain", "submitted"
+                }
+                or operation == "send"
+                and reply["status"] == "current"
+                or operation == "probe"
+                and reply["status"] == "submitted"
+                or reply["status"] == "current"
+                and (
+                    not isinstance(reply["native"], dict)
+                    or reply["native"].get("pid") != owner.process.pid
+                )
+            ):
+                raise ProtocolError("Pi reply does not bind the exact request and owner")
+            if not (operation == "send" and reply["status"] == "submitted") and (
+                _endpoint(path) != identity or process_alive(owner.process) is not True
+            ):
+                raise ProtocolError("Pi endpoint or process changed during request")
+            budget.remaining()
+            return reply
+    except (OSError, ValueError, TypeError, GitHarnessError, ProtocolError) as error:
+        if attempted:
+            raise SubmissionUnknown("Pi Native submission outcome is unknown") from error
+        raise

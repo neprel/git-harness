@@ -68,7 +68,7 @@ def serve(listener, change=lambda value: value, *, status="current", chunks=Fals
                 request = json.loads(pending)
                 observed.append(request)
                 reply = {k: v for k, v in request.items() if k != "message"}
-                reply.update(status=status, native={"idle": True})
+                reply.update(status=status, native={"pid": os.getpid(), "idle": True})
                 value = change(reply)
                 raw = (
                     value
@@ -90,7 +90,7 @@ def serve(listener, change=lambda value: value, *, status="current", chunks=Fals
     return thread, observed, errors
 
 
-def test_current_read_is_bound_to_actual_peer_and_fresh_challenge(endpoint):
+def test_current_read_is_bound_to_actual_peer_and_logical_target(endpoint):
     listener, native, path = endpoint
     before = path.stat().st_ino, path.stat().st_mtime_ns
     thread, observed, errors = serve(listener, chunks=True)
@@ -99,8 +99,9 @@ def test_current_read_is_bound_to_actual_peer_and_fresh_challenge(endpoint):
     finally:
         thread.join()
     assert not thread.is_alive() and errors == []
-    assert reply["status"] == "current" and reply["owner"]["agent_id"] == "fixture-agent"
-    assert len(observed) == 1 and len(observed[0]["challenge"]) == 32
+    assert reply["status"] == "current" and reply["agent_id"] == "fixture-agent"
+    assert len(observed) == 1
+    assert "owner" not in observed[0] and "challenge" not in observed[0]
     assert "message" not in observed[0]
     assert (path.stat().st_ino, path.stat().st_mtime_ns) == before
 
@@ -119,8 +120,8 @@ def test_unicode_multiline_mutator_returns_only_uncertainty(endpoint):
 @pytest.mark.parametrize(
     "change",
     [
-        "challenge",
-        "owner",
+        "extra",
+        "agent",
         "session",
         "version",
         "status",
@@ -134,10 +135,10 @@ def test_wrong_or_malformed_reply_cannot_authorize_action(endpoint, change):
     listener, native, _ = endpoint
 
     def mutate(reply):
-        if change == "challenge":
-            reply["challenge"] = "wrong"
-        elif change == "owner":
-            reply["owner"]["agent_id"] = "successor"
+        if change == "extra":
+            reply["unexpected"] = "wrong"
+        elif change == "agent":
+            reply["agent_id"] = "successor"
         elif change == "session":
             reply["session_id"] = "other"
         elif change == "version":
@@ -167,7 +168,7 @@ def test_void_mutation_cannot_be_reported_as_current_or_accepted(endpoint):
     listener, native, _ = endpoint
     thread, _, _ = serve(listener)
     try:
-        with pytest.raises(protocol.ProtocolError, match="exact request"):
+        with pytest.raises(protocol.SubmissionUnknown, match="outcome"):
             protocol.exchange(native, "send", 1, message="literal")
     finally:
         thread.join()
@@ -249,7 +250,7 @@ def test_total_deadline_has_no_automatic_retry(endpoint, fake_clock):
 
     thread, observed, _ = serve(listener, delayed)
     try:
-        with pytest.raises((TimeoutError, GitHarnessError)):
+        with pytest.raises(protocol.SubmissionUnknown):
             protocol.exchange(native, "send", 0.03, message="literal")
     finally:
         thread.join()
@@ -263,3 +264,30 @@ def test_oversized_message_is_not_sent(endpoint):
     listener.setblocking(False)
     with pytest.raises(BlockingIOError):
         listener.accept()
+
+
+def test_completed_native_api_submission_needs_no_private_receipt(endpoint):
+    listener, native, _ = endpoint
+    thread, observed, errors = serve(listener, status="submitted")
+    try:
+        reply = protocol.exchange(native, "send", 1, message="literal")
+    finally:
+        thread.join()
+    assert reply["status"] == "submitted" and not errors
+    assert observed == [{
+        "version": 1, "operation": "send", "agent_id": native.owner.agent_id,
+        "session_id": SID, "message": "literal",
+    }]
+
+
+def test_known_completed_call_stays_submitted_when_its_endpoint_closes(endpoint):
+    listener, native, path = endpoint
+    def closed(reply):
+        path.unlink()
+        return reply
+    thread, _, errors = serve(listener, closed, status="submitted")
+    try:
+        reply = protocol.exchange(native, "send", 1, message="literal")
+    finally:
+        thread.join()
+    assert reply["status"] == "submitted" and not errors

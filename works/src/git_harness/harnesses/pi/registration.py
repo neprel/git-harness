@@ -1,4 +1,4 @@
-"""Installed Pi's bounded native-owned pipe to Core and original-receipt cleanup."""
+"""Native-owned Pi startup pipe; callbacks never borrow worker cleanup handles."""
 
 import json
 import os
@@ -7,7 +7,7 @@ import socket
 import stat
 import sys
 from contextlib import suppress
-from dataclasses import asdict, replace
+from dataclasses import replace
 
 import psutil
 
@@ -15,10 +15,8 @@ from ...defaults import DEFAULTS, Environment
 from ...diagnostics import warning_scope
 from ...errors import GitHarnessError
 from ...history import HistoryStore, SourceIdentity
-from ...local_state import owner as captured_owner
-from ...processes import ProcessIdentity, stop_workers
 from ...runtime import Budget
-from ...session import NativeSession, RuntimeOwner, Target, local_boot, register, resolve_target
+from ...session import NativeSession, RuntimeOwner, Target, register, resolve_target
 from . import activity, native, protocol, read_context, storage
 from .history import _load
 
@@ -107,9 +105,6 @@ def registration(context, endpoint, target, identity, budget, adapters, environm
             client_version=context["client_version"],
         ),
     )
-    session = replace(
-        session, history_context=read_context.with_backend(session, identity, local_boot())
-    )
     session = captured_origin(target, session, budget)
     from ...tmux import TmuxTransport
 
@@ -126,90 +121,24 @@ def registration(context, endpoint, target, identity, budget, adapters, environm
         adapters["pi"],
         budget.remaining(),
         adapters=adapters,
-        return_receipt=True,
     )
-    owner = committed.owner
     return {
         "version": 1,
         "target": str(target.path),
         "session_id": session.session_id,
-        "owner": asdict(owner),
+        "agent_id": committed["agent_id"],
         "context": context,
     }
-
-
-def original_receipt(value, identity, environment):
-    if (
-        not isinstance(value, dict)
-        or set(value)
-        != {
-            "version",
-            "target",
-            "session_id",
-            "owner",
-            "context",
-        }
-        or type(value["version"]) is not int
-        or value["version"] != 1
-    ):
-        raise ValueError("Pi original receipt fields differ")
-    context = native.validate_context(value["context"])
-    target = target_for(context, environment)
-    if str(target.path) != value["target"] or context["session_id"] != value["session_id"]:
-        raise ValueError("Pi original receipt target/session differs")
-    record = value["owner"]
-    if not isinstance(record, dict) or set(record) - {"generation"} != {
-        "agent_id",
-        "process",
-        "runtime_id",
-    }:
-        raise ValueError("Pi original receipt owner differs")
-    process = record["process"]
-    if not isinstance(process, dict) or set(process) != {"pid", "created_at"}:
-        raise ValueError("Pi original receipt process differs")
-    if type(process["pid"]) is not int or type(process["created_at"]) not in {int, float}:
-        raise ValueError("Pi original receipt process must be explicit")
-    captured = ProcessIdentity(process["pid"], process["created_at"])
-    if captured != identity or record["runtime_id"] != "pi:" + value["session_id"]:
-        raise ValueError("Pi original receipt native instance differs")
-    if not isinstance(record["agent_id"], str) or not record["agent_id"]:
-        raise ValueError("Pi original receipt label is missing")
-    return (
-        target,
-        value["session_id"],
-        captured_owner(record),
-    )
-
-
-def finalize(receipt, identity, environment, budget, adapters):
-    target, sid, owner = original_receipt(receipt, identity, environment)
-    clean = True
-    try:
-        stop_workers(
-            target,
-            budget.remaining(),
-            agent_id=owner.agent_id,
-            session_id=sid,
-            expected_owner=owner,
-            adapters=adapters,
-        )
-    except (OSError, ValueError, GitHarnessError):
-        clean = False
-        print("git-harness: Pi original-owner worker stop failed", file=sys.stderr)
-    return {"clean": clean}
 
 
 def handle(mode, value, budget, adapters):
     fields = {
         "prepare": {"extension", "native"},
         "register": {"extension", "native", "socket", "target"},
-        "finalize": {"extension", "native", "receipt"},
     }
     if mode not in fields or not isinstance(value, dict) or set(value) != fields[mode]:
         raise ValueError("Pi installed helper operation differs")
-    # Cleanup verifies the captured original context. A replacement SDK view is
-    # never used to adopt its newer owner or to bypass Core's original-owner CAS.
-    context = value["receipt"]["context"] if mode == "finalize" else value["native"]
+    context = value["native"]
     identity, environment = native.verify(context, value["extension"])
     target = target_for(context, environment)
     if mode == "prepare":
@@ -220,7 +149,6 @@ def handle(mode, value, budget, adapters):
         return registration(
             context, value["socket"], target, identity, budget, adapters, environment
         )
-    return finalize(value["receipt"], identity, environment, budget, adapters)
 
 
 def read_pipe(budget, incoming=0, outgoing=1):
@@ -254,7 +182,7 @@ def _error_diagnostic(error, arguments):
         and len(arguments) == 1
         and isinstance(arguments[0], str)
     ):
-        operation = {"prepare": 1, "register": 2, "finalize": 3}.get(arguments[0], 0)
+        operation = {"prepare": 1, "register": 2}.get(arguments[0], 0)
     kinds = (
         PermissionError,
         FileNotFoundError,

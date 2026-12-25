@@ -1,6 +1,7 @@
 """Pinned Pi composition with existing-view delivery and captured native history."""
 
 import os
+import socket
 import stat
 from dataclasses import replace
 
@@ -10,8 +11,11 @@ from ...defaults import DEFAULTS, Environment
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
 from ...history import HistoryConflict, _boundary
+from ...processes import ProcessIdentity
 from ...runtime import Budget
 from ...session import (
+    NativeSession,
+    RuntimeOwner,
     Target,
     native_session,
     process_alive,
@@ -31,6 +35,53 @@ from ..base import (
 )
 from . import activity, configuration, history, native, protocol, read_context, storage
 from .adapter import Adapter
+
+
+def discover_current(request):
+    """Query the current SDK peer; old history/process proofs are not action data."""
+    from .registration import target_for
+
+    if request.registration_path is None:
+        raise HistoryConflict("Pi current discovery needs the selected target")
+    budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
+    cwd = request.launch_directory.resolve()
+    target = Target(request.registration_path, cwd)
+    data = read_registration(target)
+    sid = history.session_id(request.session_id)
+    if data["harness"] != "pi" or data["pi"]["session_id"] != sid:
+        raise HistoryConflict("Pi selected Native session changed")
+    endpoint = read_context.path((request.endpoints or {}).get("socket"))
+    captured = protocol._endpoint(endpoint)
+    budget.remaining()
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+        connection.settimeout(budget.remaining())
+        connection.connect(str(endpoint))
+        pid, uid = protocol.peer_identity(connection)
+        if uid != os.getuid():
+            raise HistoryConflict("Pi SDK peer belongs to another user")
+        process = psutil.Process(pid)
+        identity = ProcessIdentity(pid, process.create_time())
+    selected = NativeSession(
+        "pi", sid, cwd, {"socket": str(endpoint)},
+        owner=RuntimeOwner(data["agent_id"], identity, "pi:" + sid),
+    )
+    reply = protocol.exchange(selected, "probe", budget.remaining())
+    if reply["status"] != "current":
+        raise HistoryConflict("Pi SDK current session is unavailable")
+    value = native.validate_context(reply["native"])
+    observed, environment = native.observe(value, process, cwd)
+    if (
+        observed != identity or value["session_id"] != sid
+        or target_for(value, environment) != target
+        or protocol._endpoint(endpoint) != captured
+    ):
+        raise HistoryConflict("Pi SDK current process/session/target changed")
+    selected = replace(selected, history_context=read_context.encode(
+        selected, agent_dir=value["agent_directory"], session_file=value["session_file"],
+        session_dir=value["session_directory"], client_version=value["client_version"],
+    ))
+    budget.remaining()
+    return DiscoverResult(selected, ("native SDK peer", "current SDK session/profile/target"))
 
 
 def current(session, budget):
@@ -194,7 +245,13 @@ class ManagedAdapter(Adapter):
             if not native.supported_platform():
                 return Unsupported(Capability.SEND, "Pi native platform is unverified")
             read_context.decode(request.session)
-            protocol.exchange(request.session, "send", request.timeout, message=request.message)
+            result = protocol.exchange(
+                request.session, "send", request.timeout, message=request.message
+            )
+        except protocol.SubmissionUnknown:
+            return DeliveryResult(
+                DeliveryStatus.UNCERTAIN, "Pi Native submission outcome is unknown", "native"
+            )
         except (
             OSError,
             ValueError,
@@ -203,11 +260,19 @@ class ManagedAdapter(Adapter):
             GitHarnessError,
             protocol.ProtocolError,
         ):
-            pass
-        # The public mutator discards Promise<void>. Even a successful reply is
-        # only invocation observation; never accepted and never retry/fallback.
+            return DeliveryResult(
+                DeliveryStatus.UNAVAILABLE, "Pi Native recipient is unavailable", "native"
+            )
+        if result["status"] == "submitted":
+            return DeliveryResult(
+                DeliveryStatus.ACCEPTED, "Pi Native submission completed", "native"
+            )
+        if result["status"] in {"unknown", "revoked"}:
+            return DeliveryResult(
+                DeliveryStatus.UNAVAILABLE, "Pi Native recipient changed", "native"
+            )
         return DeliveryResult(
-            DeliveryStatus.UNCERTAIN, "Pi native admission has no correlated receipt", "native"
+            DeliveryStatus.UNCERTAIN, "Pi Native submission outcome is unknown", "native"
         )
 
     def read_history(self, request):
@@ -256,6 +321,12 @@ class ManagedAdapter(Adapter):
         return configuration.configure(request)
 
     def discover(self, request):
+        if request.history_context is not None:
+            try:
+                return discover_current(request)
+            except (OSError, ValueError, TypeError, KeyError, RuntimeError,
+                    GitHarnessError, psutil.Error, protocol.ProtocolError):
+                return Unsupported(Capability.DISCOVER, "Pi current Native SDK is unavailable")
         unsupported = Unsupported(
             Capability.DISCOVER, "Pi existing owned native session is unverified"
         )

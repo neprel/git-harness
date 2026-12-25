@@ -222,19 +222,17 @@ def validate_context(value):
     return value
 
 
-def verify(value, extension):
+def _inspect(value, parent, expected_cwd, selected):
     validate_context(value)
     if not supported_platform():
         raise ValueError("Pi native parent requires Linux or macOS interfaces")
-    parent = psutil.Process(os.getppid())
     captured = snapshot(parent)
     identity, uid, executable, arguments, cwd, environment = captured
-    selected = read_context.path(extension)
     if (
         value["pid"] != identity.pid
         or uid != os.getuid()
         or process_alive(identity) is not True
-        or cwd != Path.cwd().resolve()
+        or cwd != expected_cwd.resolve()
         or str(cwd) != value["launch_directory"]
         or str(read_context.agent_directory(environment, cwd)) != value["agent_directory"]
     ):
@@ -249,22 +247,36 @@ def verify(value, extension):
     if not read_context.path(value["client_executable"]).samefile(executable):
         raise ValueError("Pi native actual executable differs")
     client_files(executable, entry)
-    # Pi discovers project extensions in its actual cwd. An ancestor's resource
-    # requires explicit loading; a cwd-local link resolves to the same resource.
-    extensions = [
-        arguments[i + 1] for i, arg in enumerate(arguments[:-1]) if arg in {"-e", "--extension"}
-    ]
-    explicit = [(cwd / name).resolve() for name in extensions]
-    if not titled and (selected in explicit) != value["explicit_extension"]:
-        raise ValueError("Pi native interactive extension route is unverified")
-    local = cwd / ".pi/extensions/git-harness.ts"
-    configured = local.is_file() and local.resolve() == selected
-    if not (value["explicit_extension"] or configured) or any(
-        arg in {"--print", "-p", "--mode", "--export", "--no-session"} for arg in arguments[2:]
-    ):
-        raise ValueError("Pi native interactive extension route is unverified")
-    if not raw_file(selected, 262144).startswith(configuration.SIGNATURE):
-        raise ValueError("Pi installed extension differs")
+    if any(arg in {"--print", "-p", "--mode", "--export", "--no-session"}
+           for arg in arguments[2:]):
+        raise ValueError("Pi native interactive mode is unverified")
+    if selected is not None:
+        # Pi discovers project extensions in its actual cwd. An ancestor's resource
+        # requires explicit loading; a cwd-local link resolves to the same resource.
+        extensions = [
+            arguments[i + 1] for i, arg in enumerate(arguments[:-1]) if arg in {"-e", "--extension"}
+        ]
+        explicit = [(cwd / name).resolve() for name in extensions]
+        if not titled and (selected in explicit) != value["explicit_extension"]:
+            raise ValueError("Pi native interactive extension route is unverified")
+        local = cwd / ".pi/extensions/git-harness.ts"
+        configured = local.is_file() and local.resolve() == selected
+        if not (value["explicit_extension"] or configured):
+            raise ValueError("Pi native interactive extension route is unverified")
+        if not raw_file(selected, 262144).startswith(configuration.SIGNATURE):
+            raise ValueError("Pi installed extension differs")
     if snapshot(parent) != captured or process_alive(identity) is not True:
         raise ValueError("Pi native parent changed")
     return identity, environment
+
+
+def verify(value, extension):
+    """The Native startup pipe must name its actual configured resource."""
+    return _inspect(
+        value, psutil.Process(os.getppid()), Path.cwd(), read_context.path(extension)
+    )
+
+
+def observe(value, process, cwd):
+    """An already connected Native SDK peer supplies current process/session facts."""
+    return _inspect(value, process, cwd, None)

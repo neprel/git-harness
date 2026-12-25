@@ -187,7 +187,7 @@ def test_send_is_once_and_uncertain_even_on_success_or_transport_failure(scope, 
 
     def failed(*_args, **_options):
         calls.append("invoked once")
-        raise protocol.ProtocolError("reply lost after invocation")
+        raise protocol.SubmissionUnknown("reply lost after invocation")
 
     monkeypatch.setattr(protocol, "exchange", failed)
     assert managed.ManagedAdapter().send(request).status is DeliveryStatus.UNCERTAIN
@@ -373,3 +373,15 @@ def test_test_only_observation_preserves_real_probe_path_and_first_failure(
             assert facts["probe_error_site"] == 12
             assert "exchange" in baseline_calls and baseline_calls.count("exchange") == 2
     assert "PRIVATE" not in json.dumps(facts)
+
+
+def test_completed_sdk_call_is_submission_without_receipt(scope, monkeypatch):
+    session, value, _, _ = scope
+    calls = []
+    def completed(*args, **kwargs):
+        calls.append((args, kwargs))
+        return {"status": "submitted", "native": value}
+    monkeypatch.setattr(protocol, "exchange", completed)
+    result = managed.ManagedAdapter().send(SendRequest(session, "literal", 1, session.owner))
+    assert result.status is DeliveryStatus.ACCEPTED
+    assert len(calls) == 1

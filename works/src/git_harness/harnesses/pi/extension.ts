@@ -25,7 +25,6 @@ const explicitExtension = process.argv.some((arg, index) => {
   catch { return false }
 })
 
-type Owner = { agent_id: string; process: { pid: number; created_at: number }; runtime_id: string; generation?: string }
 type Native = {
   client_entry: string; client_executable: string; explicit_extension: boolean; mode: "tui";
   client_version: string | null; pid: number; session_id: string; launch_directory: string;
@@ -35,18 +34,10 @@ type Native = {
 type Scope = {
   ctx: ExtensionContext; sid: string; file: string; launch: string;
   directory: string; endpoint: string; server: Server; inode?: bigint;
-  active: boolean; closing: boolean; owner?: Owner; receipt?: any;
+  active: boolean; closing: boolean; agentId?: string; origin?: Native;
   connections: Set<Socket>
 }
 
-function frozen<T>(value: T): T {
-  if (value && typeof value === "object" && !Object.isFrozen(value)) {
-    for (const child of Object.values(value)) frozen(child)
-    Object.freeze(value)
-  }
-  return value
-}
-const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right)
 function canonicalPath(value: string): string {
   let path = resolve(value)
   const missing: string[] = []
@@ -80,7 +71,7 @@ function helperDiagnostic(value: unknown): number[] | undefined {
   return value
 }
 
-function invoke(mode: "prepare" | "register" | "finalize", value: any, cwd: string): Promise<any> {
+function invoke(mode: "prepare" | "register", value: any, cwd: string): Promise<any> {
   return new Promise((accept, reject) => {
     const child = spawn(helper[0], [...helper.slice(1), mode], { cwd, env: { ...process.env }, stdio: ["pipe", "pipe", "pipe"] })
     let output = Buffer.alloc(0), errors = Buffer.alloc(0)
@@ -148,15 +139,18 @@ export default function (pi: ExtensionAPI) {
     const base = Object.fromEntries(Object.entries(request).filter(([key]) => key !== "message"))
     let native = snapshot(scope)
     let status = !scope.active ? "revoked" : "unknown"
-    const origin = scope.receipt?.context
+    const origin = scope.origin
     const bound = native && origin && ["agent_directory", "session_directory", "session_file", "launch_directory"]
       .every(key => (native as any)[key] === origin[key])
-    if (scope.owner && same(request.owner, scope.owner) && request.session_id === scope.sid && native && bound) {
+    if (scope.agentId && request.agent_id === scope.agentId && request.session_id === scope.sid && native && bound) {
       if (request.operation === "probe") status = "current"
       else if (!scope.closing) {
-        // The public API discards its asynchronous Promise. Never invent acceptance.
+        // Completion is submission, not a receipt or model-completion claim.
         status = "uncertain"
-        try { pi.sendUserMessage(request.message, { deliverAs: "followUp" }) } catch { /* uncertain, no retry */ }
+        try {
+          pi.sendUserMessage(request.message, { deliverAs: "followUp" })
+          status = "submitted"
+        } catch { /* possible submission, no retry */ }
         native = snapshot(scope)
       }
     } else native = undefined
@@ -181,11 +175,11 @@ export default function (pi: ExtensionAPI) {
           if (data.at(-1) !== 10 || data.subarray(0, -1).includes(10)) throw Error("frame")
           const raw = new TextDecoder("utf-8", { fatal: true }).decode(data.subarray(0, -1))
           const request = JSON.parse(raw)
-          const keys = ["version", "operation", "challenge", "owner", "session_id"]
+          const keys = ["version", "operation", "agent_id", "session_id"]
           if (request.operation === "send") keys.push("message")
           if (JSON.stringify(request) !== raw || !same(Object.keys(request), keys) ||
               request.version !== 1 || !["probe", "send"].includes(request.operation) ||
-              typeof request.challenge !== "string" || !/^[0-9a-f]{32}$/.test(request.challenge) ||
+              typeof request.agent_id !== "string" || !request.agent_id ||
               request.operation === "send" && (typeof request.message !== "string" || !request.message)) throw Error("request")
           respond(scope, socket, request)
         } catch { socket.destroy() }
@@ -215,12 +209,12 @@ export default function (pi: ExtensionAPI) {
       if (!native) throw Error("native startup context changed")
       const prepared = await invoke("prepare", { extension, native }, scope.launch)
       if (prepared.launch_directory !== scope.launch || typeof prepared.target !== "string") throw Error("target resolution mismatch")
-      const receipt = await invoke("register", { extension, native: snapshot(scope), socket: scope.endpoint, target: prepared.target }, scope.launch)
-      if (!scope.active || current !== scope || !snapshot(scope) || receipt.target !== prepared.target ||
-          receipt.session_id !== scope.sid || !receipt.owner?.agent_id ||
-          receipt.owner.process?.pid !== process.pid || receipt.owner.runtime_id !== "pi:" + scope.sid) throw Error("registration receipt mismatch")
-      scope.receipt = frozen(receipt)
-      scope.owner = scope.receipt.owner
+      const registration = await invoke("register", { extension, native: snapshot(scope), socket: scope.endpoint, target: prepared.target }, scope.launch)
+      if (!scope.active || current !== scope || !snapshot(scope) || registration.target !== prepared.target ||
+          registration.session_id !== scope.sid || typeof registration.agent_id !== "string" ||
+          !registration.agent_id) throw Error("registration target mismatch")
+      scope.agentId = registration.agent_id
+      scope.origin = native
     } catch (error) {
       const code = error instanceof Error && failureCodes.has(error.message) ? error.message : "startup"
       const diagnostic = error instanceof Error ? helperDiagnostic((error as Error & { diagnostic?: unknown }).diagnostic) : undefined
@@ -231,11 +225,9 @@ export default function (pi: ExtensionAPI) {
     const scope = current
     if (!scope?.active || scope.closing) return
     scope.closing = true
-    const captured = scope.receipt
-    try {
-      if (event.reason !== "reload" && captured)
-        await invoke("finalize", { extension, receipt: captured, native: snapshot(scope) }, scope.launch)
-    } catch { warn("original receipt cleanup incomplete") }
-    finally { await close(scope); if (current === scope) current = undefined }
+    // This callback owns only these exact socket resources. Worker cleanup is
+    // performed by captured managed handles or worker self-exit/manual GC.
+    await close(scope)
+    if (current === scope) current = undefined
   })
 }
