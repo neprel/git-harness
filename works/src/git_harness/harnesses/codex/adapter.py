@@ -47,6 +47,13 @@ class Adapter:
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:
         if not supported_platform():
             return unavailable(Capability.DISCOVER)
+        if request.history_context is not None:
+            from . import api, runtime
+
+            try:
+                return runtime.discover(request)
+            except (OSError, ValueError, TypeError, KeyError, api.APIError, runtime.psutil.Error):
+                return Unsupported(Capability.DISCOVER, "Codex current Native root is unavailable")
         if (
             not isinstance(request.hook_payload, dict)
             or request.hook_payload.get("hook_event_name") != "SessionStart"

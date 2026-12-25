@@ -1,6 +1,7 @@
 """Operations against a captured local Codex server and selected native root."""
 
 import os
+import socket
 import sys
 import uuid
 from contextlib import contextmanager
@@ -9,15 +10,53 @@ from pathlib import Path
 
 import psutil
 
+from ...defaults import DEFAULTS
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
 from ...history import HistoryConflict
-from ...runtime import Budget
-from ...session import process_alive
-from ..base import Activity, MissingHistory, ProbeResult, ReadHistoryRequest
+from ...processes import ProcessIdentity
+from ...runtime import Budget, peer_identity
+from ...session import NativeSession, process_alive
+from ...validation import duration
+from ..base import Activity, DiscoverResult, MissingHistory, ProbeResult, ReadHistoryRequest
 from . import api, owned, read_context, storage
 from .adapter import Adapter
 from .history import session_id
+
+
+def discover(request):
+    """Locate the existing Native daemon from a read origin and current kernel peer."""
+    budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
+    selected = NativeSession(
+        "codex", request.session_id, request.launch_directory.resolve(),
+        request.endpoints or {}, history_context=request.history_context,
+    )
+    home = read_context.home(selected)
+    endpoint = Path(selected.endpoints.get(
+        "socket", str(home / "app-server-control/app-server-control.sock")
+    ))
+    captured = owned.endpoint_identity(endpoint)
+    budget.remaining()
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+        connection.settimeout(budget.remaining())
+        connection.connect(str(endpoint))
+        pid, uid = peer_identity(connection)
+        if uid != os.getuid():
+            raise api.APIError("Codex native daemon belongs to another user")
+        process = psutil.Process(pid)
+        identity = ProcessIdentity(pid, process.create_time())
+        owned.server(identity, endpoint, selected.launch_directory, home, budget)
+        if peer_identity(connection) != (pid, uid):
+            raise api.APIError("Codex native daemon changed during discovery")
+    with api.Client(endpoint, identity, home, budget.remaining()) as client:
+        row = owned.root(client, selected.launch_directory, selected.session_id)
+        if row is None:
+            raise api.APIError("Codex selected native root is not ready")
+        result = owned.native(row, endpoint, identity, home)
+    if owned.endpoint_identity(endpoint) != captured:
+        raise api.APIError("Codex native endpoint changed during discovery")
+    budget.remaining()
+    return DiscoverResult(result, ("native daemon peer", "selected native direct root"))
 
 
 @contextmanager
