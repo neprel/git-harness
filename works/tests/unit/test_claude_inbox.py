@@ -31,17 +31,34 @@ def recipient(request, tmp_path, monkeypatch):
         server.bind(str(path))
         server.listen()
         server.settimeout(2)
-        native = replace(owned.native, endpoints={"socket": str(path)})
-        monkeypatch.setattr(inbox, "native_session", lambda *args: native)
+        import os
+
+        import psutil
+
+        from git_harness.harnesses.claude import read_context
+        from git_harness.processes import ProcessIdentity
+
+        identity = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+        owned.owner = replace(owned.owner, process=identity)
+        owned.state = replace(owned.state, pid=identity.pid, created_at=identity.created_at)
+        native = replace(owned.native, owner=owned.owner, endpoints={"socket": str(path)})
+        owned.data["claude"]["socket"] = str(path)
         monkeypatch.setattr(inbox, "read_registration", lambda *args: owned.data)
-        monkeypatch.setattr(inbox, "registered_owner", lambda *args: (owned.owner, True))
+        monkeypatch.setattr(metadata, "observe", lambda *args: owned.state)
+        monkeypatch.setattr(inbox, "_process", lambda pid: SimpleNamespace(
+            create_time=lambda: identity.created_at, environ=lambda: owned.env,
+        ))
+        assert read_context.home(native).is_dir()
+        for name in ("native_session", "registered_owner"):
+            monkeypatch.setattr(inbox, name, lambda *args: pytest.fail("saved owner lookup"))
         yield SimpleNamespace(
             native=native,
             path=path,
             server=server,
             owned=owned,
             request=SendRequest(
-                native, '{"from":"/sender/agent.json","message":"世界\\nline"}', 1, owned.owner
+                native, '{"from":"/sender/agent.json","message":"世界\\nline"}', 1, owned.owner,
+                owned.target.path
             ),
         )
         server.close()
@@ -96,18 +113,22 @@ def test_native_policy_gets_submission_without_terminal_permission(recipient, mo
     assert not inbox.probe(ProbeRequest(recipient.native, 1, "draft")).safe_terminal
 
 
-@pytest.mark.parametrize("change", ["owner", "sid", "birth", "target", "metadata"])
+@pytest.mark.parametrize("change", ["owner", "sid", "birth", "target", "agent", "metadata"])
 def test_foreign_or_unknown_current_association_never_connects(recipient, monkeypatch, change):
     if change == "owner":
-        monkeypatch.setattr(inbox, "registered_owner", lambda *a: (None, None))
+        monkeypatch.setattr(
+            metadata, "observe", lambda *a: replace(recipient.owned.state, pid=-1)
+        )
     elif change == "sid":
         monkeypatch.setattr(
-            inbox, "native_session", lambda *a: replace(recipient.native, session_id="other")
+            metadata, "observe", lambda *a: replace(recipient.owned.state, session_id="other")
         )
     elif change == "birth":
         monkeypatch.setattr(
             metadata, "observe", lambda *a: replace(recipient.owned.state, created_at=1)
         )
+    elif change == "agent":
+        recipient.owned.data["agent_id"] = "other target"
     elif change == "target":
         recipient.owned.env[managed.launch.REGISTRATION] = "/different/agent.json"
     else:
@@ -124,8 +145,8 @@ def test_connected_socket_replacement_refuses_before_any_write(recipient, monkey
     verify = inbox.verify
     calls = []
 
-    def changing(*args):
-        result = verify(*args)
+    def changing(*args, **kwargs):
+        result = verify(*args, **kwargs)
         calls.append(result)
         if len(calls) == 2:
             return ((result[0][0], (0, 0)), *result[1:])
@@ -158,6 +179,11 @@ def test_partial_write_is_unknown_five_and_never_retried(recipient, monkeypatch)
             calls.append(frame)
             raise TimeoutError("some bytes may have reached Native")
 
+    import os
+
+    monkeypatch.setattr(
+        inbox, "peer_identity", lambda _: (recipient.native.owner.process.pid, os.geteuid())
+    )
     monkeypatch.setattr(inbox.socket, "socket", lambda *a: Partial())
     result = inbox.send(recipient.request)
     assert result.status == DeliveryStatus.UNCERTAIN and delivery_exit(result.status) == 5
@@ -302,3 +328,51 @@ def test_native_discovery_exhausted_budget_never_connects(fresh_native, monkeypa
     monkeypatch.setattr(inbox.socket, "socket", lambda *args: pytest.fail("connected"))
     with pytest.raises(GitHarnessError, match="time budget"):
         inbox.discover(replace(fresh_native.request, timeout=timeout))
+
+
+def test_current_discovery_probe_and_submission_ignore_unusable_legacy_authority(
+    recipient, monkeypatch,
+):
+    from git_harness import history_origins, session
+
+    target = recipient.owned.target
+    target.path.parent.mkdir(parents=True, exist_ok=True)
+    session.atomic_json(target.path, recipient.owned.data)
+    with session.mutation_lock(target, 1):
+        history_origins.preserve(target, recipient.native)
+    legacy = target.runtime_directory / "owners.json"
+    raw = json.dumps({
+        "version": 2, "target": str(target.path), "bindings": [],
+        "current": {"entry": {"owner": {"invalid old proof": True}}},
+        "launch": {"old boot": "unknown"},
+    }).encode()
+    legacy.write_bytes(raw)
+    for name in ("registered_owner", "_proofs", "owner_from_entry"):
+        monkeypatch.setattr(session, name, lambda *a: pytest.fail("old admission authority"))
+    received = []
+    def consume():
+        for _ in range(3):
+            with recipient.server.accept()[0] as peer:
+                peer.settimeout(2)
+                raw = bytearray()
+                while part := peer.recv(4096):
+                    raw.extend(part)
+                received.append(bytes(raw))
+    thread = threading.Thread(target=consume)
+    thread.start()
+    adapter = managed.ManagedAdapter()
+    try:
+        current = session.current_session(target, {"claude": adapter}, 1)
+        probe = adapter.probe(ProbeRequest(current, 1, registration_path=target.path))
+        assert probe.available is True and probe.safe_queue
+        result = adapter.send(SendRequest(current, "literal current message", 1,
+                                          current.owner, target.path))
+        assert result.status == DeliveryStatus.ACCEPTED
+    finally:
+        thread.join(timeout=3)
+    assert not thread.is_alive()
+    assert received[:2] == [b"", b""]
+    assert json.loads(received[2]) == {
+        "type": "user", "message": {"role": "user", "content": "literal current message"},
+    }
+    assert legacy.read_bytes() == raw

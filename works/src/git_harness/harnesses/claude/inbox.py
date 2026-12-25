@@ -106,34 +106,43 @@ def discover(request):
     )
 
 
-def verify(native, timeout):
-    """Bind one selected Native session to its current hook-published endpoint."""
-    from . import channel_binding
-    from .managed import _owned, scope
+def verify(native, timeout, *, registration_path=None):
+    """Check actual Native process/profile/SID and the selected descriptor only."""
+    from . import launch, storage
 
     budget = Budget(timeout)
     owner = native.owner
     if native.harness != "claude" or owner is None:
         raise supervisor.OwnedUnknown("Claude current session is unavailable")
-    if owner.runtime_id.startswith(channel_binding.PREFIX):
-        target = channel_binding.direct_scope(native)
-    else:
-        value = scope(native)
-        _owned(native, value)
-        target = Target(value["target"], native.launch_directory)
+    home = read_context.home(native)
+    process = _process(owner.process.pid)
+    environment = process.environ()
+    if storage.native_home(environment) != home:
+        raise supervisor.OwnedUnknown("Claude native profile differs")
     state = metadata.observe(
-        read_context.home(native),
-        owner.process.pid,
-        native.session_id,
-        native.launch_directory,
-        budget.remaining(),
+        home, owner.process.pid, native.session_id, native.launch_directory, budget.remaining()
     )
-    if state.created_at != owner.process.created_at:
-        raise supervisor.OwnedUnknown("Claude native process changed")
-    data = read_registration(target)
-    actual, alive = registered_owner(target, data)
-    if alive is not True or actual != owner or native_session(target, data, actual) != native:
-        raise supervisor.OwnedUnknown("Claude selected session changed")
+    if (
+        state.pid != owner.process.pid
+        or state.created_at != owner.process.created_at
+        or state.session_id != native.session_id
+        or process.create_time() != owner.process.created_at
+    ):
+        raise supervisor.OwnedUnknown("Claude native process or SID changed")
+    target = None
+    if registration_path is not None:
+        target = Target(registration_path, native.launch_directory)
+        handoff = environment.get(launch.REGISTRATION)
+        if handoff is not None and launch.selected_file(handoff) != registration_path:
+            raise supervisor.OwnedUnknown("Claude native selected target differs")
+        data = read_registration(target)
+        if (
+            data["agent_id"] != owner.agent_id
+            or data["harness"] != "claude"
+            or data["claude"]["session_id"] != native.session_id
+            or data["claude"].get("socket") != native.endpoints.get("socket")
+        ):
+            raise supervisor.OwnedUnknown("Claude selected session changed")
     address = endpoint(native.endpoints.get("socket"))
     budget.remaining()
     return address, state, target
@@ -143,7 +152,19 @@ def probe(request):
     if "socket" not in request.session.endpoints:
         return None
     try:
-        _, state, target = verify(request.session, request.timeout)
+        budget = Budget(request.timeout)
+        address, state, target = verify(
+            request.session, budget.remaining(), registration_path=request.registration_path
+        )
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+            client.settimeout(budget.remaining())
+            client.connect(address[0])
+            if peer_identity(client) != (request.session.owner.process.pid, os.geteuid()):
+                raise supervisor.OwnedUnknown("Claude Inbox peer changed")
+            if verify(
+                request.session, budget.remaining(), registration_path=request.registration_path
+            )[0] != address:
+                raise supervisor.OwnedUnknown("Claude Inbox endpoint changed")
         if request.registration_path is not None and request.registration_path != target.path:
             return ProbeResult(None, Activity.UNKNOWN, "Claude selected target changed")
         return ProbeResult(
@@ -176,11 +197,18 @@ def send(request):
     attempted = False
     try:
         budget = Budget(request.timeout)
-        address, _, _ = verify(native, budget.remaining())
+        address, _, _ = verify(
+            native, budget.remaining(), registration_path=request.registration_path
+        )
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
             client.settimeout(budget.remaining())
             client.connect(address[0])
-            if verify(native, budget.remaining())[0] != address:
+            if (
+                peer_identity(client) != (native.owner.process.pid, os.geteuid())
+                or verify(
+                    native, budget.remaining(), registration_path=request.registration_path
+                )[0] != address
+            ):
                 raise supervisor.OwnedUnknown("Claude Inbox Socket changed")
             client.settimeout(budget.remaining())
             attempted = True

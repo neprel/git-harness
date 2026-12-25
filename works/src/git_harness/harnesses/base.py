@@ -124,6 +124,7 @@ class SendRequest:
     message: str
     timeout: float
     expected_owner: RuntimeOwner
+    registration_path: Path | None = None
 
 
 @dataclass(frozen=True)

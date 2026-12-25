@@ -142,7 +142,7 @@ def deliver(
             )
         if Capability.SEND in adapter.capabilities.supported:
             try:
-                result = adapter.send(SendRequest(native, message, timeout, owner))
+                result = adapter.send(SendRequest(native, message, timeout, owner, target.path))
             except (OSError, subprocess.SubprocessError):
                 return DeliveryResult(
                     DeliveryStatus.UNCERTAIN, "native admission is uncertain", "native"
