@@ -1,4 +1,4 @@
-"""Native plugin registration and captured cleanup through ordinary local identity."""
+"""Native plugin publication; callbacks never borrow worker cleanup handles."""
 
 import json
 import os
@@ -15,8 +15,7 @@ import psutil
 from ...defaults import Environment
 from ...diagnostics import run_with_diagnostics, warning_scope
 from ...errors import GitHarnessError
-from ...local_state import owner as captured_owner
-from ...processes import ProcessIdentity, process_entry, stop_workers
+from ...processes import ProcessIdentity, process_entry
 from ...session import (
     NativeSession,
     RuntimeOwner,
@@ -24,7 +23,6 @@ from ...session import (
     process_alive,
     read_registration,
     register,
-    registered_owner,
     same_registration,
 )
 from . import origin, read_context
@@ -199,74 +197,27 @@ def _native(context, target):
 
 def run(pipe):
     start = pipe.read()
+    if set(start) != {"operation", "context"} or start["operation"] != "init":
+        # A separately spawned callback has no parent-owned worker handles.
+        # Old cleanup receipts must never resolve today's same-SID resources.
+        raise ValueError("unsupported OpenCode bridge operation")
     context = start["context"]
     target = _target(context)
     from .. import HARNESSES
 
     def operation():
-        if start["operation"] == "init":
-            native = _native(context, target)
-            row = current(native, 5, target=target.path)
-            if row["state"] != "root" or row["session_id"] != native.session_id:
-                raise ValueError("OpenCode selected root changed before registration")
-            committed = register(
-                target,
-                native,
-                HARNESSES["opencode"],
-                5,
-                adapters=HARNESSES,
-                return_receipt=True,
-                retired_owner=captured_owner(start["retired_owner"])
-                if start.get("retired_owner") is not None
-                else None,
-            )
-            data = committed.descriptor
-            row = current(native, 5, target=target.path)
-            observed = read_registration(target)
-            owner, alive = registered_owner(target, observed)
-            if (
-                alive is not True
-                or owner is None
-                or owner != committed.owner
-                or not same_registration(observed, data)
-                or owner.process != native.owner.process
-                or row["state"] != "root"
-                or row["session_id"] != native.session_id
-            ):
-                raise ValueError("OpenCode selected root changed during registration")
-            pipe.write(
-                {"operation": "result", "receipt": {"descriptor": data, "owner": asdict(owner)}}
-            )
-        elif start["operation"] == "cleanup":
-            receipt = start["receipt"]
-            owner = captured_owner(receipt["owner"])
-            sid = native_id(context["session_id"])
-            data = read_registration(target)
-            if (
-                data["agent_id"] != owner.agent_id
-                or data["harness"] != "opencode"
-                or data["opencode"]["session_id"] != sid
-                or registered_owner(target, data)[0] != owner
-            ):
-                raise ValueError("OpenCode cleanup belongs to an older session label")
-            alive = process_alive(owner.process)
-            if alive is None:
-                raise ValueError("OpenCode original process is unknown")
-            if alive:
-                native = _native(context, target)
-                row = current(native, 5, target=target.path)
-                if row["state"] == "unknown":
-                    raise ValueError("OpenCode current root is unknown")
-                if row["state"] == "root" and row["session_id"] == sid:
-                    # Same-SID reload must retain the current workers.
-                    pipe.write({"operation": "result", "removed": []})
-                    return 0
-            removed = stop_workers(
-                target, 5, expected_owner=owner, session_id=sid, adapters=HARNESSES
-            )
-            pipe.write({"operation": "result", "removed": removed})
-        else:
-            raise ValueError("unsupported OpenCode bridge operation")
+        native = _native(context, target)
+        row = current(native, 5, target=target.path)
+        if row["state"] != "root" or row["session_id"] != native.session_id:
+            raise ValueError("OpenCode selected root changed before registration")
+        data = register(target, native, HARNESSES["opencode"], 5, adapters=HARNESSES)
+        row = current(native, 5, target=target.path)
+        if (
+            not same_registration(read_registration(target), data)
+            or row["state"] != "root" or row["session_id"] != native.session_id
+        ):
+            raise ValueError("OpenCode selected root changed during registration")
+        pipe.write({"operation": "result", "descriptor": data})
         return 0
 
     return run_with_diagnostics(target, operation)

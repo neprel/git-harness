@@ -1,19 +1,10 @@
-// Native selected-root observation and captured-label lifecycle bridge.
+// Native selected-root observation; no persistent owner or callback cleanup receipt.
 import { createEffect, createRoot } from "solid-js"
-import { realpathSync, mkdtempSync, chmodSync, unlinkSync, rmdirSync } from "node:fs"
+import { realpathSync, mkdtempSync, chmodSync, lstatSync, unlinkSync, rmdirSync } from "node:fs"
 import type { Plugin } from "@opencode/plugin/tui"
 
-function frozen<T>(value: T): T {
-  if (value && typeof value === "object" && !Object.isFrozen(value)) {
-    for (const child of Object.values(value)) frozen(child)
-    Object.freeze(value)
-  }
-  return value
-}
-
 type RootView = { kind: "ended" } | { kind: "unknown" } | { kind: "root"; sessionID: string }
-type Receipt = { descriptor: any; owner: { agent_id: string; generation?: string; process: { pid: number; created_at: number } } }
-type View = { session_id: string; transitioned: boolean; receipt?: Receipt }
+type View = { session_id: string }
 type Options = {
   target: string
   launchDirectory: string
@@ -31,10 +22,7 @@ export function registration(context: Plugin.Context, options: Options) {
   const directory = mkdtempSync("/tmp/gh-opencode-")
   chmodSync(directory, 0o700)
   const endpoint = directory + "/view.sock"
-  const backendInfo = context.client.server.info().then((info) =>
-    info.pid > 0 && info.urls.length ? info : undefined, () => undefined)
   let current: View | undefined
-  let lastReceipt: Receipt | undefined
   let disposed = false
   let chain = Promise.resolve()
   const observe = options.observe ?? (() => {})
@@ -96,29 +84,25 @@ export function registration(context: Plugin.Context, options: Options) {
     },
   })
   chmodSync(endpoint, 0o600)
+  const endpointNode = lstatSync(endpoint)
 
-  async function helper(view: View, operation: "init" | "cleanup", receipt?: Receipt) {
+  async function helper(view: View) {
     if (disposed) throw Error("OpenCode registration disposed")
-    if (operation === "init") {
-      const actual = rootView()
-      if (current !== view || actual.kind !== "root" || actual.sessionID !== view.session_id)
-        throw Error("OpenCode root changed before init")
-    }
+    const actual = rootView()
+    if (current !== view || actual.kind !== "root" || actual.sessionID !== view.session_id)
+      throw Error("OpenCode root changed before init")
     let startupTimer: ReturnType<typeof setTimeout> | undefined
-    const backend = await Promise.race([backendInfo, new Promise<undefined>((resolve) => {
+    const backend = await Promise.race([context.client.server.info(), new Promise<undefined>((resolve) => {
       startupTimer = setTimeout(() => resolve(undefined), 5000)
     })]).finally(() => clearTimeout(startupTimer))
-    if (!backend || disposed) throw Error("native backend context unavailable")
+    if (!backend || backend.pid <= 0 || !backend.urls.length || disposed) throw Error("native backend context unavailable")
     const child = Bun.spawn([...options.helper], { stdin: "pipe", stdout: "pipe", stderr: "pipe", cwd: launch, env: environment })
     const timer = setTimeout(() => child.kill(), 10000)
     const errorText = new Response(child.stderr).text()
     try {
       const captured = { target, launch_directory: launch, pid: process.pid,
         endpoint, session_id: view.session_id, backend_pid: backend.pid, url: backend.urls[0] }
-      child.stdin.write(JSON.stringify({ operation, context: captured,
-        ...(receipt ? { receipt } : {}),
-        ...(operation === "init" && view.transitioned && lastReceipt ? { retired_owner: lastReceipt.owner } : {}),
-      }) + "\n")
+      child.stdin.write(JSON.stringify({ operation: "init", context: captured }) + "\n")
       await child.stdin.flush()
       const reader = child.stdout.getReader()
       let bytes = ""
@@ -131,20 +115,13 @@ export function registration(context: Plugin.Context, options: Options) {
       const result = JSON.parse(bytes)
       if (await child.exited !== 0 || result.operation !== "result")
         throw Error(result.reason ?? "OpenCode helper failed")
-      if (operation === "init") {
-        const captured = result.receipt as Receipt
-        if (!captured || captured.descriptor?.harness !== "opencode" ||
-            captured.descriptor?.opencode?.session_id !== view.session_id ||
-            captured.owner?.agent_id !== captured.descriptor.agent_id ||
-            captured.owner?.process?.pid !== process.pid)
-          throw Error("OpenCode helper returned a different session")
-        view.receipt = frozen(captured)
-        lastReceipt = view.receipt
-        view.transitioned = false
-      }
-      observe(operation, { receipt: view.receipt, result,
-        ...(operation === "init" ? { cleanup: capturedCleanup(view) } : {}) })
-      return view.receipt
+      const descriptor = result.descriptor
+      if (!descriptor || descriptor.harness !== "opencode" ||
+          descriptor.opencode?.session_id !== view.session_id ||
+          typeof descriptor.agent_id !== "string" || !descriptor.agent_id)
+        throw Error("OpenCode helper returned a different session")
+      observe("init", { descriptor })
+      return descriptor
     } finally {
       clearTimeout(timer)
       try { child.stdin.end() } catch {}
@@ -155,14 +132,10 @@ export function registration(context: Plugin.Context, options: Options) {
     }
   }
 
-  function enqueue(view: View, operation: "init" | "cleanup", receipt?: Receipt) {
-    const work = chain.then(() => helper(view, operation, receipt))
-    chain = work.then(() => {}, (error) => observe("refused", { operation, reason: String(error) }))
+  function enqueue(view: View) {
+    const work = chain.then(() => helper(view))
+    chain = work.then(() => {}, (error) => observe("refused", { reason: String(error) }))
     return work
-  }
-  function capturedCleanup(view?: View) {
-    const receipt = view?.receipt
-    return () => view && receipt ? enqueue(view, "cleanup", receipt) : Promise.resolve()
   }
   const stopRoot = createRoot((dispose) => {
     createEffect(() => {
@@ -170,19 +143,13 @@ export function registration(context: Plugin.Context, options: Options) {
       if (view.kind === "unknown") return
       const sid = view.kind === "root" ? view.sessionID : undefined
       if (sid === current?.session_id) return
-      const prior = current
-      if (prior) {
-        const cleanup = chain.then(() => prior.receipt ? helper(prior, "cleanup", prior.receipt) : undefined)
-        chain = cleanup.then(() => {}, (error) => observe("refused", { operation: "cleanup", reason: String(error) }))
-      }
-      current = sid ? { session_id: sid, transitioned: prior !== undefined || lastReceipt !== undefined } : undefined
-      if (current && !disposed) void enqueue(current, "init").catch(() => {})
+      current = sid ? { session_id: sid } : undefined
+      if (current && !disposed) void enqueue(current).catch(() => {})
     })
     return dispose
   })
   return {
-    repeat: () => current ? enqueue(current, "init") : Promise.reject(Error("no current session")),
-    captureCleanup: () => capturedCleanup(current),
+    repeat: () => current ? enqueue(current) : Promise.reject(Error("no current session")),
     settled: () => chain,
     dispose: () => {
       if (disposed) return
@@ -190,11 +157,14 @@ export function registration(context: Plugin.Context, options: Options) {
       current = undefined
       stopRoot()
       listener.stop(true)
-      try { unlinkSync(endpoint) } catch (error: any) { if (error.code !== "ENOENT") throw error }
+      try {
+        const node = lstatSync(endpoint)
+        if (node.dev === endpointNode.dev && node.ino === endpointNode.ino) unlinkSync(endpoint)
+      } catch (error: any) { if (error.code !== "ENOENT") throw error }
       try { rmdirSync(directory) } catch (error: any) {
         if (error.code !== "ENOENT" && error.code !== "ENOTEMPTY") throw error
       }
-      // Native quit ordering remains a scoped mode limit, never a false cleanup claim.
+      // Only this captured socket is closed; worker handles belong to the managed parent.
     },
   }
 }

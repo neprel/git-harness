@@ -20,7 +20,6 @@ export default Plugin.define({
     let preparing: ReturnType<typeof Bun.spawn> | undefined
     let pending: Promise<void> | undefined
     let bridge: ReturnType<typeof registration> | undefined
-    let cleanup: (() => Promise<any>) | undefined
     let closing: Promise<void> | undefined
 
     async function attach(location: { directory: string }) {
@@ -48,7 +47,6 @@ export default Plugin.define({
       if (disposed) return
       bridge = registration(context, { target, launchDirectory: launch, helper, environment,
         observe(event, value) {
-          if (event === "init") cleanup = value.cleanup
           if (event === "refused") console.error("git-harness registration refused: " + value.reason)
         },
       })
@@ -70,8 +68,7 @@ export default Plugin.define({
       stopRoot()
       preparing?.kill()
       await pending
-      const captured = cleanup
-      try { if (captured) await captured() } finally { bridge?.dispose() }
+      try { await bridge?.settled() } finally { bridge?.dispose() }
     })()
   },
 })

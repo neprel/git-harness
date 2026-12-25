@@ -86,71 +86,43 @@ def bridge(workspace, monkeypatch):
         yield SimpleNamespace(**locals())
 
 
-def test_repeat_root_switch_return_and_delayed_callback_keep_exact_generations(bridge, monkeypatch):
-    state = bridge
-    first = state.execute()["receipt"]
-    repeated = state.execute()["receipt"]
-    assert first == repeated
-    state.view["value"] = "other-root"
-    state.context["session_id"] = "ses_other"
-    second = state.execute()["receipt"]
-    assert second["descriptor"]["agent_id"] == first["descriptor"]["agent_id"]
-    assert second["owner"]["generation"] != first["owner"]["generation"]
-    stopped = []
-    monkeypatch.setattr(service, "stop_workers", lambda *args, **kwargs: stopped.append(kwargs))
-    state.context["session_id"] = state.native.session_id
-    with pytest.raises(ValueError, match="older session label"):
-        state.execute("cleanup", first)
-    assert stopped == []
-    state.view["value"] = "current"
-    third = state.execute()["receipt"]
-    assert len({item["descriptor"]["agent_id"] for item in (first, second, third)}) == 1
-    assert len({item["owner"]["generation"] for item in (first, second, third)}) == 3
-    with pytest.raises(ValueError, match="older session label"):
-        state.execute("cleanup", first)
-    assert state.execute("cleanup", third)["removed"] == []
-    assert stopped == []
-
-
-def test_missed_middle_init_can_retire_only_its_captured_generation(bridge):
-    first = bridge.execute()["receipt"]
-    returned = bridge.execute(retired_owner=first["owner"])["receipt"]
-    assert returned["descriptor"]["agent_id"] == first["descriptor"]["agent_id"]
-    assert returned["owner"]["generation"] != first["owner"]["generation"]
-    with pytest.raises(GitHarnessError, match="older owner generation"):
-        bridge.execute(retired_owner=first["owner"])
-
-
-def test_cleanup_keeps_same_sid_reload_and_unknown_root_workers(bridge, monkeypatch):
-    first = bridge.execute()["receipt"]
-    monkeypatch.setattr(
-        service,
-        "stop_workers",
-        lambda *args, **kwargs: pytest.fail("reload stopped current workers"),
-    )
-    assert bridge.execute("cleanup", first)["removed"] == []
-    bridge.view["value"] = "unknown"
-    with pytest.raises(ValueError, match="current root is unknown"):
-        bridge.execute("cleanup", first)
-
-
-def test_original_cleanup_stops_once_without_bulk_history(bridge, monkeypatch):
-    first = bridge.execute()["receipt"]
+def test_repeat_root_switch_and_return_preserve_logical_identity_without_receipt(bridge):
+    first = bridge.execute()
+    assert set(first) == {"operation", "descriptor"}
+    assert bridge.execute() == first
     bridge.view["value"] = "other-root"
-    seen = []
+    bridge.context["session_id"] = "ses_other"
+    second = bridge.execute()["descriptor"]
+    assert second["agent_id"] == first["descriptor"]["agent_id"]
+    bridge.context["session_id"] = bridge.native.session_id
+    bridge.view["value"] = "current"
+    third = bridge.execute()["descriptor"]
+    assert third == first["descriptor"]
 
-    def sync(*args, **kwargs):
-        pytest.fail("native cleanup must not perform bulk history work")
 
-    def stop(target, timeout, **kwargs):
-        seen.append(("stop", kwargs))
-        assert kwargs["expected_owner"] == service.captured_owner(first["owner"])
-        return ["original-worker"]
+@pytest.mark.parametrize("root", ["current", "unknown", "other-root"])
+def test_old_cleanup_cannot_fetch_same_sid_successor_workers(bridge, monkeypatch, root):
+    from git_harness import processes, session
 
-    monkeypatch.setattr("git_harness.history.synchronize", sync)
-    monkeypatch.setattr(service, "stop_workers", stop)
-    assert bridge.execute("cleanup", first)["removed"] == ["original-worker"]
-    assert [value[0] for value in seen] == ["stop"]
+    first = bridge.execute()["descriptor"]
+    bridge.view["value"] = root
+    def forbidden(*a, **kw):
+        pytest.fail("callback borrowed process/history/worker authority")
+    monkeypatch.setattr(service, "_native", forbidden)
+    monkeypatch.setattr(session, "registered_owner", forbidden)
+    monkeypatch.setattr(processes, "stop_workers", forbidden)
+    with pytest.raises(ValueError, match="unsupported OpenCode bridge operation"):
+        bridge.execute("cleanup", {"descriptor": first, "owner": {"generation": "old"}})
+    assert service.read_registration(service._target(bridge.context)) == first
+
+
+@pytest.mark.parametrize("field", ["receipt", "retired_owner"])
+def test_old_private_callback_fields_are_not_a_new_publication_capability(bridge, field):
+    channel = bridge.Channel()
+    channel.start[field] = {"generation": "discarded"}
+    with pytest.raises(ValueError, match="unsupported OpenCode bridge operation"):
+        service.run(channel)
+    assert not service.Path(bridge.context["target"]).exists()
 
 
 def test_changed_root_before_init_never_creates_a_descriptor(bridge):
@@ -329,52 +301,26 @@ print(json.dumps({{"parent_pid":os.getpid(),"result":json.loads(result.stdout)}}
     assert not (workspace.work / "selected.json").exists()
 
 
-def test_closed_cleanup_reply_preserves_original_stop_once_without_bulk_sync(bridge, monkeypatch):
-    receipt = bridge.execute()["receipt"]
-    bridge.view["value"] = "other-root"
+def test_closed_old_cleanup_reply_preserves_refusal_without_actions(bridge, monkeypatch):
+    channel = bridge.Channel("cleanup", {"owner": {"generation": "old"}})
     calls = []
-    channel = bridge.Channel("cleanup", receipt)
-
     def write(value):
         calls.append(value["operation"])
         raise BrokenPipeError("closed original bridge")
-
-    def sync(*args, **kwargs):
-        pytest.fail("closed cleanup must not perform bulk history work")
-
-    def stop(target, timeout, **kwargs):
-        calls.append("stop")
-        assert kwargs["expected_owner"] == service.captured_owner(receipt["owner"])
-        return ["original-worker"]
-
     channel.write = write
     monkeypatch.setattr(service, "Pipe", lambda: channel)
-    monkeypatch.setattr("git_harness.history.synchronize", sync)
-    monkeypatch.setattr(service, "stop_workers", stop)
+    monkeypatch.setattr(service, "_native", lambda *a: pytest.fail("cleanup inspected Native"))
     assert service.main([]) == 1
-    assert calls == ["stop", "result", "error"]
-    target = service._target(bridge.context)
-    assert service.read_registration(target) == receipt["descriptor"]
+    assert calls == ["error"]
+    assert not service.Path(bridge.context["target"]).exists()
 
 
-def test_original_registration_refuses_identical_descriptor_successor_receipt(bridge, monkeypatch):
-    from git_harness import session
-
+def test_registration_refuses_actual_native_root_change_during_publication(bridge, monkeypatch):
     real = service.register
-    captured = {}
-
-    def interleave(target, native, adapter, timeout, **kwargs):
-        result = real(target, native, adapter, timeout, **kwargs)
-        data = result.descriptor if isinstance(result, session.RegistrationReceipt) else result
-        original = session.registered_owner(target, data)[0]
-        captured["original"] = original
-        real(target, native, adapter, timeout, **{**kwargs, "retired_owner": original})
-        assert session.read_registration(target) == data
-        captured["successor"] = session.registered_owner(target, data)[0]
+    def interleave(*args, **kwargs):
+        result = real(*args, **kwargs)
+        bridge.view["value"] = "other-root"
         return result
-
     monkeypatch.setattr(service, "register", interleave)
     with pytest.raises(ValueError, match="changed during registration"):
         bridge.execute()
-    assert captured["original"].process == captured["successor"].process
-    assert captured["original"].generation != captured["successor"].generation
