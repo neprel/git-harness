@@ -10,8 +10,8 @@ import psutil
 import pytest
 from mcp import Client, StdioServerParameters
 
-from git_harness.processes import read_workers, stop_workers
-from git_harness.session import Target, atomic_json, read_registration, registered_owner
+from git_harness.processes import ProcessIdentity, read_workers, stop_workers
+from git_harness.session import RuntimeOwner, Target, atomic_json, process_alive, read_registration
 
 pytestmark = pytest.mark.integration
 PROGRAM = Path(__file__).parents[1] / "support/mcp_program.py"
@@ -81,10 +81,13 @@ def test_real_protocol_and_cli_tools_preserve_data_then_workers_survive_eof(
             assert sync.structured_content["exit_code"] == 0
             assert sync.structured_content["metadata"]["dry_run"] is True
             assert not (target.path.parent / "history/index.json").exists()
+            before_preview = target.path.read_bytes()
             preview = await client.call_tool("run", {"print_only": True, "harness": "fake"})
-            assert (
-                preview.structured_content["exit_code"] == 6
-            )  # No window; same active owner guard.
+            assert preview.structured_content["exit_code"] == 0
+            assert preview.structured_content["stdout"]
+            assert "window" not in preview.structured_content
+            assert target.path.read_bytes() == before_preview
+            assert not (root / "run-capture.json").exists()
             watcher = await client.call_tool(
                 "watcher", {"path": ["."], "inactive_for": "1h", "name": "files", "save": True}
             )
@@ -98,7 +101,10 @@ def test_real_protocol_and_cli_tools_preserve_data_then_workers_survive_eof(
             )
         records = read_workers(target, "timers")
         assert len(records) == 1 and records[0]["status"] == "running"
-        assert registered_owner(target, read_registration(target))[1] is True
+        identity = ProcessIdentity(**json.loads((root / "owner.json").read_text()))
+        assert process_alive(identity) is True
+        assert read_registration(target)["fake"]["session_id"] == "owned-synthetic"
+        assert not (target.runtime_directory / "owners.json").exists()
         assert set(read_registration(target)["triggers"]["timers"]) == {"hourly"}
 
     asyncio.run(exercise())
@@ -156,9 +162,49 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
                 async with asyncio.timeout(10):
                     while not target.path.exists():
                         await asyncio.sleep(0.01)
-                owner, alive = registered_owner(target, read_registration(target))
-                assert owner is not None and alive is True
-                owners.append(owner)
+                pane_pid = int(
+                    subprocess.check_output(
+                        [
+                            binary,
+                            "-S",
+                            socket,
+                            "display-message",
+                            "-p",
+                            "-t",
+                            result["pane"],
+                            "#{pane_pid}",
+                        ],
+                        text=True,
+                    )
+                )
+                pane = psutil.Process(pane_pid)
+                pane_identity = ProcessIdentity(pane.pid, pane.create_time())
+                expected_program = str(PROGRAM.with_name("run_program.py"))
+                candidates = []
+                for process in [pane, *pane.children(recursive=True)]:
+                    argv = process.cmdline()
+                    if (process.uids().real != os.getuid() or str(directory) != process.cwd()
+                            or len(argv) != 4 or argv[1] != expected_program
+                            or argv[3] != "new-owned"):
+                        continue
+                    plan = Path(argv[2])
+                    assert plan.parent == root and plan.resolve() == plan
+                    request = json.loads(plan.read_bytes())
+                    assert request["target"] == str(target.path) and request["harness"] == "fake"
+                    assert request["native"] == str(root / "native")
+                    assert process.environ()["HOME"] == params.env["HOME"]
+                    assert process.exe() == str(Path(sys.executable).resolve())
+                    assert process.cmdline() == argv
+                    candidates.append(process)
+                assert len(candidates) == 1
+                process = candidates[0]
+                identity = ProcessIdentity(process.pid, process.create_time())
+                from git_harness.session import process_descends
+
+                assert process_descends(identity, pane_identity)
+                assert process_alive(identity) is True
+                assert read_registration(target)["fake"]["session_id"] == "new-owned"
+                owners.append(RuntimeOwner(read_registration(target)["agent_id"], identity))
             assert (
                 results[0]["session"] == results[1]["session"]
                 and results[0]["window"] != results[1]["window"]
