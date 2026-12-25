@@ -305,3 +305,24 @@ def test_missing_owner_entry_identifies_initial_or_stability_read_without_filena
     assert "metadata_cause=FileNotFoundError" in details
     assert f"metadata_entry={role}" in details
     assert str(path) not in details and "PRIVATE" not in details
+
+
+@pytest.mark.parametrize("value", ["/native/authored.sock", None, "", 42, "invalid\0path"])
+def test_optional_messaging_address_is_only_from_exact_stable_native_snapshot(published, value):
+    _, _, path, record = published
+    record["messagingSocketPath"] = value
+    path.write_text(json.dumps(record))
+    result = observe(published)
+    assert result.messaging_socket == (value if value == "/native/authored.sock" else None)
+
+
+def test_changed_native_messaging_field_invalidates_the_whole_observation(published, monkeypatch):
+    _, cwd, path, record = published
+    record["messagingSocketPath"] = "/native/first.sock"
+    path.write_text(json.dumps(record))
+    def changed(pid, deadline):
+        record["messagingSocketPath"] = "/native/replaced.sock"
+        path.write_text(json.dumps(record))
+        return 123.45, "linux::pid:[42]", EXECUTABLE, cwd
+    monkeypatch.setattr(metadata, "_process", changed)
+    unknown(published)

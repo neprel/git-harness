@@ -43,7 +43,7 @@ def test_direct_hook_captures_socket_without_channel_or_native_send(native, addr
     monkeypatch.setattr(inbox.socket, "socket", lambda *a: pytest.fail("hook sent a message"))
     hooks.handle(json.dumps(native.payload).encode())
     first = current(native)
-    assert first.endpoints == {"socket": address}
+    assert first.endpoints == {"socket": str(Path(address).resolve())}
     assert first.session_id == native.payload["session_id"]
     hooks.handle(json.dumps(native.payload).encode())
     assert current(native) == first
@@ -76,7 +76,7 @@ def test_managed_hook_and_later_supervisor_preserve_checkpoint_context(
     registered = current(native)
     scope = managed.scope(registered)
     assert scope["target"] == native.target.path and scope["child"] == registered.owner.process
-    assert registered.endpoints == ({"socket": address} if with_socket else {})
+    assert registered.endpoints == ({"socket": str(Path(address).resolve())} if with_socket else {})
     from git_harness import history
     from git_harness.harnesses import HARNESSES
     from git_harness.session import register
@@ -111,7 +111,8 @@ def test_managed_hook_and_later_supervisor_preserve_checkpoint_context(
     selected = sync.native(source)  # The actual checkpoint source-context guard.
     assert selected.history_context == registered.history_context
     assert selected.endpoints["tmux_pane_id"] == "%0"
-    assert selected.endpoints.get("socket") == (address if with_socket else None)
+    expected_socket = str(Path(address).resolve()) if with_socket else None
+    assert selected.endpoints.get("socket") == expected_socket
     assert selected.owner == registered.owner
 
 
@@ -179,7 +180,7 @@ def test_observed_clear_updates_sid_but_old_sender_cannot_use_socket(
     payload = {**native.payload, "session_id": next_sid}
     hooks.handle(json.dumps(payload).encode())
     new = current(native)
-    assert new.session_id == next_sid and new.endpoints == {"socket": address}
+    assert new.session_id == next_sid and new.endpoints == {"socket": str(Path(address).resolve())}
     assert new.owner.agent_id == old.owner.agent_id and new.owner != old.owner
     monkeypatch.setattr(inbox.socket, "socket", lambda *a: pytest.fail("sent to changed SID"))
     assert inbox.send(SendRequest(old, "stale", 1, old.owner)).status == DeliveryStatus.UNAVAILABLE

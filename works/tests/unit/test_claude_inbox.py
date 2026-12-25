@@ -378,3 +378,44 @@ def test_current_discovery_probe_and_submission_ignore_unusable_legacy_authority
         "type": "user", "message": {"role": "user", "content": "literal current message"},
     }
     assert legacy.read_bytes() == raw
+
+
+def test_native_metadata_address_binds_actual_child_without_hook_publication(
+    recipient, monkeypatch,
+):
+    observed = replace(recipient.owned.state, messaging_socket=str(recipient.path))
+    monkeypatch.setattr(metadata, "observe", lambda *a: observed)
+    result = inbox.metadata_endpoint(recipient.native, observed, 1)
+    assert result == {"socket": str(recipient.path.resolve())}
+    with recipient.server.accept()[0] as peer:
+        assert peer.recv(1) == b""  # No user turn, handshake or receipt.
+
+
+def test_absent_native_messaging_field_never_inherits_old_endpoint_or_connects(
+    recipient, monkeypatch,
+):
+    observed = replace(recipient.owned.state, messaging_socket=None)
+    monkeypatch.setattr(inbox.socket, "socket", lambda *a: pytest.fail("missing field connected"))
+    assert inbox.metadata_endpoint(recipient.native, observed, 1) == {}
+
+
+@pytest.mark.parametrize("change", ["pid", "birth", "sid", "cwd", "peer", "publication"])
+def test_native_messaging_address_cannot_select_another_child(recipient, monkeypatch, change):
+    observed = replace(recipient.owned.state, messaging_socket=str(recipient.path))
+    monkeypatch.setattr(metadata, "observe", lambda *a: observed)
+    if change in {"pid", "birth", "sid", "cwd"}:
+        changes = {"pid": {"pid": observed.pid + 1},
+                   "birth": {"created_at": observed.created_at + 1},
+                   "sid": {"session_id": "another-SID"},
+                   "cwd": {"cwd": observed.cwd.parent}}
+        observed = replace(observed, **changes[change])
+    elif change == "peer":
+        import os
+
+        monkeypatch.setattr(inbox, "peer_identity", lambda peer: (observed.pid + 1, os.getuid()))
+    else:
+        monkeypatch.setattr(
+            metadata, "observe", lambda *a: replace(observed, messaging_socket=None)
+        )
+    with pytest.raises(inbox.ERRORS):
+        inbox.metadata_endpoint(recipient.native, observed, 1)

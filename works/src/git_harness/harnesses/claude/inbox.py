@@ -59,8 +59,8 @@ def hook_endpoint(environment):
     value = environment.get(SOCKET_ENV)
     if value is None:
         return {}
-    endpoint(value)
-    return {"socket": value}
+    verified, _ = endpoint(value)
+    return {"socket": str(Path(verified).resolve(strict=True))}
 
 
 def discover(request):
@@ -107,6 +107,48 @@ def discover(request):
         ("native Inbox peer", "current native SID/profile/cwd",),
     )
 
+
+
+def metadata_endpoint(native, observed, timeout):
+    """Bind an optional Native PID-snapshot socket to the actual managed child.
+
+    Absence is pending messaging, never a reason to inherit an older frontend's
+    socket or abort its TUI. This probes no model and submits no bytes.
+    """
+    value = getattr(observed, "messaging_socket", None)
+    if value is None:
+        return {}
+    if (
+        native.owner is None or observed.pid != native.owner.process.pid
+        or observed.created_at != native.owner.process.created_at
+        or observed.session_id != native.session_id or observed.cwd != native.launch_directory
+    ):
+        raise supervisor.OwnedUnknown("Claude Native socket observation belongs to another child")
+    budget = Budget(timeout)
+    address = endpoint(value)
+    canonical = str(Path(address[0]).resolve(strict=True))
+    if endpoint(canonical)[1] != address[1]:
+        raise supervisor.OwnedUnknown("Claude Native socket changed during resolution")
+    from ..base import DiscoverRequest
+
+    result = discover(DiscoverRequest(
+        native.launch_directory, {}, native.session_id, {"socket": canonical},
+        history_context=native.history_context, timeout=budget.remaining(),
+    ))
+    if result.session.owner.process != native.owner.process:
+        raise supervisor.OwnedUnknown("Claude Native socket belongs to another child")
+    current = metadata.observe(
+        read_context.home(native), native.owner.process.pid, native.session_id,
+        native.launch_directory, budget.remaining(),
+    )
+    latest = getattr(current, "messaging_socket", None)
+    if (
+        latest is None or endpoint(latest) != address
+        or endpoint(canonical) != (canonical, address[1])
+    ):
+        raise supervisor.OwnedUnknown("Claude Native messaging publication changed")
+    budget.remaining()
+    return {"socket": canonical}
 
 def verify(native, timeout, *, registration_path=None):
     """Check actual Native process/profile/SID and the selected descriptor only."""
@@ -248,7 +290,7 @@ def preserve_endpoint(native, target):
         )
         return replace(
             native,
-            endpoints={**native.endpoints, **socket_endpoint},
+            endpoints={**socket_endpoint, **native.endpoints},
             history_context=current.history_context,
         )
     return native

@@ -186,10 +186,16 @@ def supervise(
                                 if read_context.home(captured) != home:
                                     raise OwnedUnknown("Claude checkpoint origin differs")
                                 native = captured
+                        from .inbox import metadata_endpoint
+
+                        native = replace(
+                            native,
+                            endpoints=metadata_endpoint(native, observed, budget.remaining()),
+                        )
                         endpoints = TmuxTransport().discover_current(
                             native, environment, budget.remaining()
                         )
-                        native = replace(native, endpoints=endpoints)
+                        native = replace(native, endpoints={**native.endpoints, **endpoints})
                         metadata_stage = "registration"
                         from .inbox import preserve_endpoint
 

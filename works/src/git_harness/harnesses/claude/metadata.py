@@ -152,6 +152,7 @@ class Observation:
     session_id: str
     status: str
     client_version: str | None = None
+    messaging_socket: str | None = None
 
 
 def _executable_identity(path):
@@ -343,6 +344,10 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
                     native_id,
                     record["status"],
                     release(record.get("version")),
+                    record["messagingSocketPath"]
+                    if isinstance(record.get("messagingSocketPath"), str)
+                    and record["messagingSocketPath"] and "\0" not in record["messagingSocketPath"]
+                    else None,
                 )
             finally:
                 os.close(sessions_fd)
