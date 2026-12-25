@@ -99,7 +99,7 @@ def owned(workspace, monkeypatch):
         calls.append(("stop", kwargs))
 
     monkeypatch.setattr(supervisor, "synchronize", sync)
-    monkeypatch.setattr(supervisor, "stop_workers", stop)
+    monkeypatch.setattr("git_harness.processes.stop_workers", stop)
     adapter = SimpleNamespace(name="claude")
     return SimpleNamespace(
         client=client,
@@ -138,7 +138,7 @@ def test_unverified_custom_project_layout_refuses_before_spawning(owned):
 @pytest.mark.parametrize("resumed,option", [(False, "--session-id"), (True, "--resume")])
 def test_one_child_original_receipt_only_at_child_exit(owned, resumed, option):
     assert run(owned, resumed) == 0
-    assert [call[0] for call in owned.calls] == ["spawn", "register", "sync", "stop"]
+    assert [call[0] for call in owned.calls] == ["spawn", "register", "sync"]
     assert owned.calls[0][1] == [
         str(owned.client),
         option,
@@ -147,10 +147,8 @@ def test_one_child_original_receipt_only_at_child_exit(owned, resumed, option):
     assert not any("channels" in arg for arg in owned.calls[0][1])
     assert owned.calls[0][2]["close_fds"] is True and "shell" not in owned.calls[0][2]
     request = owned.calls[2][1]
-    stopped = owned.calls[3][1]
-    assert request.expected_owner == stopped["expected_owner"]
-    assert request.expected_owner.agent_id == stopped["agent_id"] == "original"
-    assert request.expected_source.session_id == stopped["session_id"] == SID
+    assert request.expected_owner.agent_id == "original"
+    assert request.expected_source.session_id == SID
     assert owned.descriptor["agent_id"] == "newer"
 
 
@@ -175,7 +173,7 @@ def test_resume_keeps_exact_checkpoint_origin_with_new_release_observation(owned
     assert native.history_context == context
     assert json.loads(context)["client_version"] is None
     assert native.owner.process.pid == owned.child.pid
-    assert owned.calls[-1][1]["expected_owner"].agent_id == "original"
+    assert owned.calls[-1][1].expected_owner.agent_id == "original"
 
 
 @pytest.mark.parametrize("change", ["session_id", "launch_directory", "home", "malformed"])
@@ -192,23 +190,23 @@ def test_resume_checkpoint_origin_mismatch_never_registers_fresh_context(owned, 
     assert [call[0] for call in owned.calls] == ["spawn"]
 
 
-def test_failed_final_sync_still_stops_original_owner(owned, monkeypatch):
+def test_failed_final_sync_never_borrows_parent_workers(owned, monkeypatch):
     def fail(*args):
         owned.calls.append(("sync-failed", args[-1]))
         raise GitHarnessError("fixture", "synthetic sync failure")
 
     monkeypatch.setattr(supervisor, "synchronize", fail)
     assert run(owned) == 1
-    assert owned.calls[-1][0] == "stop"
-    assert owned.calls[-1][1]["expected_owner"].agent_id == "original"
+    assert owned.calls[-1][0] == "sync-failed"
+    assert owned.calls[-1][1].expected_owner.agent_id == "original"
 
 
-def test_final_stop_failure_is_reported(owned, monkeypatch):
+def test_helper_does_not_call_global_worker_cleanup(owned, monkeypatch):
     def fail(*args, **kwargs):
         raise GitHarnessError("fixture", "synthetic stop failure")
 
-    monkeypatch.setattr(supervisor, "stop_workers", fail)
-    assert run(owned) == 1
+    monkeypatch.setattr("git_harness.processes.stop_workers", fail)
+    assert run(owned) == 0
 
 
 @pytest.mark.parametrize("code,expected", [(7, 7), (-15, 143)])
@@ -257,7 +255,7 @@ def test_retryable_metadata_can_recover_without_warning(owned, monkeypatch, caps
     monkeypatch.setattr(supervisor.metadata, "observe", retry)
     assert run(owned) == 0
     assert len(attempts) == 2
-    assert [call[0] for call in owned.calls] == ["spawn", "register", "sync", "stop"]
+    assert [call[0] for call in owned.calls] == ["spawn", "register", "sync"]
     assert capsys.readouterr().err == ""
 
 
@@ -337,7 +335,7 @@ def test_ctrl_c_does_not_finalize_a_still_running_child(owned, monkeypatch):
     monkeypatch.setattr(owned.child, "wait", wait)
     assert run(owned) == 0
     assert interrupted == [True]
-    assert [call[0] for call in owned.calls] == ["spawn", "register", "sync", "stop"]
+    assert [call[0] for call in owned.calls] == ["spawn", "register", "sync"]
 
 
 def test_unrelated_registration_reply_cannot_become_cleanup_receipt(owned, monkeypatch):

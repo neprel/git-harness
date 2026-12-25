@@ -389,3 +389,64 @@ def test_supported_adapter_preflight_reason_is_preserved_through_core(context):
     with pytest.raises(GitHarnessError, match=reason) as error:
         prepare(context)
     assert error.value.exit_code == 4
+
+
+@pytest.mark.parametrize("native_code", [0, 7])
+@pytest.mark.parametrize("restore_failure", [False, True])
+def test_parent_cleans_only_its_created_workers_after_child_exit(
+    workspace, monkeypatch, native_code, restore_failure,
+):
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+
+    from git_harness import local_state, processes, triggers
+
+    target = Target(workspace.work / "selected.json", workspace.work)
+    identity = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+    native = NativeSession("fake", "A", workspace.work,
+                           owner=RuntimeOwner("logical", identity))
+    plan = LaunchPlan(("synthetic",), workspace.work, {}, finalizes_history=True)
+    pin = SimpleNamespace(index_sha256=None)
+    prepared = launch.PreparedLaunch("fake", "A", plan, history_pin=pin)
+    before = {"agent_id": "logical", "harness": "fake", "fake": {"session_id": "A"},
+              "triggers": {"timers": {"named": {}}}}
+    child = SimpleNamespace(pid=identity.pid, returncode=None)
+    calls, warnings = [], []
+    child.poll = lambda: child.returncode
+    def wait(timeout=None):
+        child.returncode = native_code
+        calls.append("child-exited")
+        return native_code
+    child.wait = wait
+    monkeypatch.setattr(launch, "local_boot", lambda: "synthetic-existing-bootstrap")
+    monkeypatch.setattr(launch.subprocess, "Popen", lambda *a, **kw: child)
+    monkeypatch.setattr(launch, "prepare", lambda *a, **kw: (before, prepared))
+    monkeypatch.setattr(launch, "guard", lambda *a, **kw: None)
+    monkeypatch.setattr(launch, "launch_lease", lambda *a: nullcontext())
+    monkeypatch.setattr(launch, "publish_intent", lambda *a: None)
+    monkeypatch.setattr(launch, "_remove_launch_intent", lambda *a: True)
+    monkeypatch.setattr(local_state, "launch_record", lambda *a: None)
+    monkeypatch.setattr(launch, "wait_registration", lambda *a: native)
+    captured = (object(), {"full": "captured resource state"})
+    created_list = []
+    def restore(*args, created, **kwargs):
+        assert child.poll() is None
+        created_list.append(created)
+        created.append(captured)
+        calls.append("created-worker")
+        if restore_failure:
+            raise GitHarnessError("synthetic", "later restoration failed")
+    monkeypatch.setattr(triggers, "restore", restore)
+    def stop(selected, created, timeout):
+        assert selected == target and timeout == 1
+        assert child.poll() == native_code
+        assert created is created_list[0] and created == [captured]
+        calls.append("closed-exact-workers")
+    monkeypatch.setattr(processes, "stop_captured_workers", stop)
+    monkeypatch.setattr(processes, "stop_workers", lambda *a, **kw: pytest.fail("borrowed workers"))
+    store = SimpleNamespace(unchanged=lambda *a: nullcontext())
+    assert launch.interactive(
+        target, store, {}, {}, "fake", 1, warning=warnings.append,
+    ) == native_code
+    assert calls == ["created-worker", "child-exited", "closed-exact-workers"]
+    assert bool(warnings) == restore_failure

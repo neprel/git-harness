@@ -24,7 +24,7 @@ from ...diagnostics import run_with_diagnostics, warning_scope
 from ...errors import ExitCode, GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...invocation import installed_invocation
-from ...processes import ProcessIdentity, stop_workers
+from ...processes import ProcessIdentity
 from ...runtime import Budget
 from ...session import (
     NativeSession,
@@ -330,7 +330,7 @@ def _final_sync_failure(error):
 
 
 def finalize(receipt, adapters, environment):
-    """Only startup-captured authority; stop still runs after failed final sync."""
+    """Checkpoint the captured source; resource cleanup belongs to its creator."""
     succeeded = True
     try:
         budget = Budget(duration(DEFAULTS.timeout))
@@ -353,23 +353,6 @@ def finalize(receipt, adapters, environment):
             f"git-harness: Codex final history sync failed ({_final_sync_failure(error)})",
             file=sys.stderr,
         )
-    finally:
-        try:
-            stop_workers(
-                receipt.target,
-                duration(DEFAULTS.stop_timeout),
-                agent_id=receipt.owner.agent_id,
-                session_id=receipt.session_id,
-                expected_owner=receipt.owner,
-                adapters=adapters,
-            )
-        except (GitHarnessError, OSError, ValueError, RuntimeError) as error:
-            succeeded = False
-            print(
-                "git-harness: Codex original-owner worker stop failed "
-                f"(launcher_pid={os.getpid()}, {_final_sync_failure(error)})",
-                file=sys.stderr,
-            )
     return succeeded
 
 

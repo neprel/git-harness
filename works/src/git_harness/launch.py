@@ -569,8 +569,6 @@ def checkpoint_exit(
     prepare_exit=None,
 ):
     """Checkpoint only the captured original source after foreground child exit."""
-    from .processes import stop_workers
-
     clean = True
     try:
         if normal:
@@ -610,19 +608,6 @@ def checkpoint_exit(
         clean = False
         warn_exception("warning: original native history checkpoint failed", error)
         warning("original native history checkpoint failed")
-    finally:
-        try:
-            stop_workers(
-                target,
-                timeout,
-                expected_owner=native.owner,
-                agent_id=native.owner.agent_id,
-                session_id=native.session_id,
-                adapters=adapters,
-            )
-        except (OSError, ValueError, GitHarnessError):
-            clean = False
-            warning("original native worker cleanup failed")
     return clean
 
 
@@ -711,13 +696,15 @@ def interactive(
                 # publication failed. Unknown intent blocks an unsafe later retry.
                 warning("launched process ownership could not be recorded")
         restoration_native = None
+        created_workers = []
         if data is not None and any(data.get("triggers", {}).values()):
             restoration_native = wait_registration(target, data, prepared, child, identity, intent)
             if restoration_native is not None:
                 from .triggers import restore
 
                 try:
-                    restore(target, restoration_native, child, warning=warning)
+                    restore(target, restoration_native, child, warning=warning,
+                            created=created_workers)
                 except (OSError, ValueError, GitHarnessError) as error:
                     code = (
                         error.code if isinstance(error, GitHarnessError) else type(error).__name__
@@ -734,23 +721,6 @@ def interactive(
                 # for the real child exit, rather than treating input cancel as exit.
                 continue
         clean = True
-        # A self-finalizing wrapper can exit while detached initialization is
-        # completing. Once starts are settled, stop only this captured owner.
-        if restoration_native is not None and prepared.plan.finalizes_history:
-            from .processes import stop_workers
-
-            try:
-                stop_workers(
-                    target,
-                    timeout,
-                    expected_owner=restoration_native.owner,
-                    agent_id=restoration_native.owner.agent_id,
-                    session_id=restoration_native.session_id,
-                    adapters=adapters,
-                )
-            except (OSError, ValueError, GitHarnessError):
-                clean = False
-                warning("original restored worker cleanup failed")
         try:
             if not prepared.plan.finalizes_history:
                 from . import local_state
@@ -786,6 +756,16 @@ def interactive(
         except (OSError, ValueError, GitHarnessError):
             clean = False
             warning("original launch receipt could not be verified after exit")
+        # Only this parent's verified newly created resources are cleanup targets.
+        # Helpers/callbacks never recapture workers by today's logical label/SID.
+        if created_workers:
+            from .processes import stop_captured_workers
+
+            try:
+                stop_captured_workers(target, created_workers, timeout)
+            except (OSError, ValueError, GitHarnessError):
+                clean = False
+                warning("original restored worker cleanup failed")
         try:
             with mutation_lock(target, timeout):
                 from . import local_state

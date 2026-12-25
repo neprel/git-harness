@@ -85,7 +85,7 @@ def owned(tmp_path, monkeypatch):
         calls.append(("stop", kwargs))
 
     monkeypatch.setattr(foreground, "synchronize", sync)
-    monkeypatch.setattr(foreground, "stop_workers", stop)
+    monkeypatch.setattr("git_harness.processes.stop_workers", stop)
     return SimpleNamespace(**locals())
 
 
@@ -96,33 +96,30 @@ def execute(owned, sid=SID):
 @pytest.mark.parametrize("sid", [SID, None])
 def test_one_child_finalizes_only_captured_original_receipt_after_actual_exit(owned, sid):
     assert execute(owned, sid) == 0
-    assert [call[0] for call in owned.calls] == ["spawn", "capture", "sync", "stop"]
+    assert [call[0] for call in owned.calls] == ["spawn", "capture", "sync"]
     arguments = owned.calls[0][1]
     assert (
         arguments == [str(owned.client), "--conversation", SID]
         if sid
         else arguments == [str(owned.client)]
     )
-    request = owned.calls[-2][1]
+    request = owned.calls[-1][1]
     assert request.expected_owner == owned.owner
     assert (
         request.expected_source.harness == "antigravity"
         and request.expected_source.session_id == SID
     )
     assert not request.enable
-    stop = owned.calls[-1][1]
-    assert stop["expected_owner"] == owned.owner and stop["agent_id"] == "original"
 
 
-def test_failed_final_sync_still_stops_original_owner(owned, monkeypatch):
+def test_failed_final_sync_does_not_borrow_parent_workers(owned, monkeypatch):
     def fail(*args):
         owned.calls.append(("sync_failed",))
         raise GitHarnessError("fixture_sync", "fixture failure")
 
     monkeypatch.setattr(foreground, "synchronize", fail)
     assert execute(owned) == 1
-    assert [call[0] for call in owned.calls][-2:] == ["sync_failed", "stop"]
-    assert owned.calls[-1][1]["expected_owner"] == owned.owner
+    assert owned.calls[-1][0] == "sync_failed"
 
 
 def test_native_nonzero_exit_survives_cleanup_failure(owned, monkeypatch):
@@ -148,7 +145,7 @@ def test_natural_id_after_initial_budget_is_still_captured_without_an_input_prom
     monkeypatch.setattr(local_state, "helper_receipt", late_receipt)
     assert execute(owned, None) == 0
     assert owned.calls[0][1] == [str(owned.client)]
-    assert owned.calls[-1][1]["expected_owner"] == owned.owner
+    assert owned.calls[-1][1].expected_owner == owned.owner
 
 
 def test_ctrl_c_does_not_finalize_live_child_or_change_receipt(owned):
@@ -170,7 +167,7 @@ def test_actual_child_settings_and_environment_are_fixed(owned, monkeypatch):
         foreground.supervise(owned.target, owned.environment, owned.client, SID, settings, {}) == 0
     )
     assert owned.calls[0][1][-2:] == ["--settings", str(settings)]
-    assert owned.calls[-2][2]["HOME"] == str(owned.target.launch_directory)
+    assert owned.calls[-1][2]["HOME"] == str(owned.target.launch_directory)
 
 
 @pytest.mark.parametrize("invalid", ["harness", "owner"])
@@ -186,12 +183,12 @@ def test_malformed_original_receipt_never_adopts_cleanup_owner(owned, monkeypatc
     assert [call[0] for call in owned.calls] == ["spawn"]
 
 
-def test_final_stop_failure_is_reported_after_sync(owned, monkeypatch):
+def test_helper_never_calls_global_worker_cleanup(owned, monkeypatch):
     def stop(*args, **kwargs):
         raise GitHarnessError("fixture_stop", "fixture failure")
 
-    monkeypatch.setattr(foreground, "stop_workers", stop)
-    assert execute(owned) == 1
+    monkeypatch.setattr("git_harness.processes.stop_workers", stop)
+    assert execute(owned) == 0
     assert owned.calls[-1][0] == "sync"
 
 
@@ -306,7 +303,7 @@ def test_helper_initial_diagnostic_open_failure_preserves_native_lifetime(
     log = owned.target.path.parent / "diagnostics.log"
     log.mkdir(parents=True)
     assert helper(owned, monkeypatch) == 0
-    assert [call[0] for call in owned.calls] == ["spawn", "capture", "sync", "stop"]
+    assert [call[0] for call in owned.calls] == ["spawn", "capture", "sync"]
     assert "cannot open diagnostic file" not in capsys.readouterr().err
 
 
@@ -353,8 +350,8 @@ def test_helper_diagnostic_failure_defers_until_original_cleanup_and_preserves_n
 
     monkeypatch.setattr(foreground, "finalize", finalize)
     assert helper(owned, monkeypatch) == status
-    assert [call[0] for call in owned.calls] == ["spawn", "capture", "sync", "stop"]
-    assert owned.calls[-1][1]["expected_owner"] == owned.owner
+    assert [call[0] for call in owned.calls] == ["spawn", "capture", "sync"]
+    assert owned.calls[-1][1].expected_owner == owned.owner
     error = capsys.readouterr().err
     assert "diagnostic file write or flush failed:" not in error
     assert "Python cleanup diagnostic" not in error
@@ -369,8 +366,7 @@ def test_helper_final_sync_failure_is_logged_and_still_stops_original_owner(
 
     monkeypatch.setattr(foreground, "synchronize", fail)
     assert helper(owned, monkeypatch) == 1
-    assert [call[0] for call in owned.calls][-2:] == ["sync_failed", "stop"]
-    assert owned.calls[-1][1]["expected_owner"] == owned.owner
+    assert owned.calls[-1][0] == "sync_failed"
     assert not capsys.readouterr().err
     log = owned.target.path.parent / "diagnostics.log"
     assert log.read_text() == "git-harness: Antigravity original-owner final sync failed\n"

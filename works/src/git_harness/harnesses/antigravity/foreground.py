@@ -13,7 +13,7 @@ from ...diagnostics import run_with_diagnostics, warning_scope
 from ...errors import GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...invocation import installed_invocation
-from ...processes import ProcessIdentity, stop_workers
+from ...processes import ProcessIdentity
 from ...session import (
     NativeSession,
     Target,
@@ -86,7 +86,7 @@ def plan(target, cwd, environment, client, sid, settings):
 
 
 def finalize(receipt, adapters, environment):
-    """Reuse existing sync/stop semantics; never look up a newer cleanup identity."""
+    """Checkpoint the captured source without borrowing another parent's workers."""
     session, clean = receipt.session, True
     try:
         synchronize(
@@ -104,19 +104,6 @@ def finalize(receipt, adapters, environment):
     except (OSError, ValueError, GitHarnessError):
         clean = False
         print("git-harness: Antigravity original-owner final sync failed", file=sys.stderr)
-    finally:
-        try:
-            stop_workers(
-                receipt.target,
-                duration(DEFAULTS.stop_timeout),
-                agent_id=session.owner.agent_id,
-                session_id=session.session_id,
-                expected_owner=session.owner,
-                adapters=adapters,
-            )
-        except (OSError, ValueError, GitHarnessError):
-            clean = False
-            print("git-harness: Antigravity original-owner worker stop failed", file=sys.stderr)
     return clean
 
 

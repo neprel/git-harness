@@ -445,7 +445,7 @@ def test_forced_native_shutdown_is_uncertain_even_when_final_sync_succeeds(
     )
 
 
-def test_receipted_stop_runs_after_sync_failure_without_current_owner_lookup(
+def test_sync_failure_never_borrows_worker_cleanup(
     workspace, monkeypatch
 ):
     target = Target(workspace.work / "selected.json", workspace.work)
@@ -462,16 +462,16 @@ def test_receipted_stop_runs_after_sync_failure_without_current_owner_lookup(
         assert kwargs["agent_id"] == "original" and kwargs["session_id"] == SID
 
     monkeypatch.setattr(launch, "synchronize", sync)
-    monkeypatch.setattr(launch, "stop_workers", stop)
+    monkeypatch.setattr("git_harness.processes.stop_workers", stop)
     assert launch.finalize(receipt, {}, workspace.environment) is False
-    assert [call[0] for call in calls] == ["sync", "stop"]
+    assert [call[0] for call in calls] == ["sync"]
     assert calls[0][1].require_owner is True
     assert calls[0][1].expected_source.session_id == SID
     assert calls[0][1].expected_owner == receipt.owner
 
 
 @pytest.mark.parametrize("kind", [ValueError, launch.HistoryConflict, GitHarnessError])
-def test_final_sync_failure_keeps_closed_origin_and_same_receipted_stop(
+def test_final_sync_failure_keeps_closed_origin_without_borrowed_cleanup(
     workspace, monkeypatch, capsys, kind
 ):
     target = Target(workspace.work / "selected.json", workspace.work)
@@ -491,10 +491,10 @@ def test_final_sync_failure_keeps_closed_origin_and_same_receipted_stop(
 
     monkeypatch.setattr(launch, "_empty_final_sync", lambda *args: False)
     monkeypatch.setattr(launch, "synchronize", sync)
-    monkeypatch.setattr(launch, "stop_workers", stop)
+    monkeypatch.setattr("git_harness.processes.stop_workers", stop)
     assert launch.finalize(receipt, {}, workspace.environment) is False
     warning = capsys.readouterr().err
-    assert calls == ["sync", "stop"]
+    assert calls == ["sync"]
     assert warning.startswith(
         "git-harness: Codex final history sync failed (exception_class=" + kind.__name__
     )
@@ -540,7 +540,9 @@ def test_final_sync_diagnostic_uses_deepest_package_frame_without_message_or_loc
         )
 
 
-def test_changed_owner_finalizer_refuses_and_preserves_new_descriptor(workspace, monkeypatch):
+def test_disabled_history_finalizer_preserves_new_descriptor_without_worker_lookup(
+    workspace, monkeypatch,
+):
     adapter = FakeHarness()
     adapter.name = "codex"
     target = Target(workspace.work / "selected.json", workspace.work)
@@ -555,7 +557,7 @@ def test_changed_owner_finalizer_refuses_and_preserves_new_descriptor(workspace,
 
     atomic_json(target.path, newer)
     before = target.path.read_bytes()
-    assert launch.finalize(receipt, {"codex": adapter}, workspace.environment) is False
+    assert launch.finalize(receipt, {"codex": adapter}, workspace.environment) is True
     assert target.path.read_bytes() == before
 
 
@@ -1438,17 +1440,17 @@ def empty_finalizer(ended_empty, workspace, monkeypatch):
     receipt = launch.Receipt(target, SID, native.owner)
     stopped, synced = [], []
     adapters = {"codex": runtime.OwnedAdapter()}
-    original_stop, original_sync = launch.stop_workers, launch.synchronize
+    original_sync = launch.synchronize
 
     def stop(*args, **kwargs):
         stopped.append(kwargs)
-        return original_stop(*args, **kwargs)
+        pytest.fail("helper must not borrow worker cleanup")
 
     def sync(*args, **kwargs):
         synced.append(args[3])
         return original_sync(*args, **kwargs)
 
-    monkeypatch.setattr(launch, "stop_workers", stop)
+    monkeypatch.setattr("git_harness.processes.stop_workers", stop)
     monkeypatch.setattr(launch, "synchronize", sync)
     return SimpleNamespace(
         target=target,
@@ -1464,7 +1466,9 @@ def empty_finalizer(ended_empty, workspace, monkeypatch):
 
 
 @pytest.mark.parametrize("enabled", [True, False])
-def test_zero_turn_finalizer_preserves_empty_storage_and_original_stop(empty_finalizer, enabled):
+def test_zero_turn_finalizer_preserves_empty_storage_without_worker_lookup(
+    empty_finalizer, enabled,
+):
     state = empty_finalizer
     if not enabled:
         state.store.index_path.unlink()
@@ -1477,14 +1481,7 @@ def test_zero_turn_finalizer_preserves_empty_storage_and_original_stop(empty_fin
     assert state.store.index_path.exists() is enabled
     assert state.store.local_path.exists() is enabled
     assert len(state.synced) == (0 if enabled else 1)
-    assert state.stopped == [
-        {
-            "agent_id": state.receipt.owner.agent_id,
-            "session_id": SID,
-            "expected_owner": state.receipt.owner,
-            "adapters": state.adapters,
-        }
-    ]
+    assert state.stopped == []
     if enabled:
         snapshot = state.store.snapshot()
         assert not snapshot.events and not snapshot.sessions and not snapshot.portable_sessions
@@ -1517,7 +1514,7 @@ def test_empty_finalizer_never_borrows_current_or_unknown_authority(
     before = state.target.path.read_bytes()
     assert launch.finalize(receipt, state.adapters, workspace.environment) is False
     assert state.target.path.read_bytes() == before
-    assert state.stopped[0]["expected_owner"] == receipt.owner
+    assert state.stopped == []
 
 
 @pytest.mark.parametrize("available", [True, None])
@@ -1532,7 +1529,7 @@ def test_empty_finalizer_refuses_current_native_writer(empty_finalizer, monkeypa
 
     monkeypatch.setattr(runtime.OwnedAdapter, "probe", probe)
     assert state.run() is False
-    assert not state.synced and len(state.stopped) == 1
+    assert not state.synced and len(state.stopped) == 0
     monkeypatch.setattr(runtime.OwnedAdapter, "probe", original)
 
 
@@ -1564,7 +1561,7 @@ def test_empty_finalizer_checks_older_retained_writer(
     assert state.run() is False
     assert OTHER in checked and SID in checked
     assert not state.synced
-    assert state.stopped[0]["expected_owner"] == state.receipt.owner
+    assert state.stopped == []
 
 
 def test_empty_store_with_saved_native_source_uses_real_sync(empty_finalizer):
@@ -1585,7 +1582,7 @@ def test_empty_store_with_saved_native_source_uses_real_sync(empty_finalizer):
             (SID, str(path), str(state.target.launch_directory)),
         )
     assert state.run() is True
-    assert len(state.synced) == 1 and len(state.stopped) == 1
+    assert len(state.synced) == 1 and len(state.stopped) == 0
     assert state.store.snapshot().sessions and state.store.snapshot().source is not None
     assert path.read_bytes() == raw
 
@@ -1661,7 +1658,7 @@ def test_empty_finalizer_never_turns_invalid_or_unsettled_history_into_empty(emp
     before = {path: path.read_bytes() for path in state.store.root.rglob("*") if path.is_file()}
     assert state.run() is False
     assert all(path.read_bytes() == raw for path, raw in before.items())
-    assert len(state.stopped) == 1
+    assert len(state.stopped) == 0
 
 
 @pytest.mark.parametrize("kind", ["orphan", "archived", "index", "corrupt-index", "symlink"])
@@ -1689,7 +1686,7 @@ def test_empty_finalizer_refuses_known_ambiguous_or_corrupt_native_source(empty_
     before = state.store.index_path.read_bytes()
     assert state.run() is False
     assert state.store.index_path.read_bytes() == before
-    assert len(state.stopped) == 1
+    assert len(state.stopped) == 0
 
 
 @pytest.mark.parametrize("kind", ["descriptor", "history", "native-source"])
@@ -1715,22 +1712,19 @@ def test_empty_finalizer_rechecks_owner_pin_and_source_during_proof(
 
     monkeypatch.setattr(launch, "_fresh_session", changed)
     assert state.run() is False
-    assert len(state.stopped) == 1
+    assert len(state.stopped) == 0
 
 
-def test_empty_final_sync_success_does_not_hide_original_worker_stop_failure(
+def test_empty_final_sync_success_does_not_call_global_worker_cleanup(
     empty_finalizer, monkeypatch, capsys
 ):
     def failed(*args, **kwargs):
         raise GitHarnessError("test", "SECRET worker stop refused")
 
-    monkeypatch.setattr(launch, "stop_workers", failed)
-    assert empty_finalizer.run() is False
+    monkeypatch.setattr("git_harness.processes.stop_workers", failed)
+    assert empty_finalizer.run() is True
     assert not empty_finalizer.synced
-    text = capsys.readouterr().err
-    assert "Codex original-owner worker stop failed (launcher_pid=" in text
-    assert "exception_class=GitHarnessError" in text
-    assert "SECRET" not in text
+    assert capsys.readouterr().err == ""
 
 
 @pytest.mark.parametrize("exhausted", [False, True])
@@ -1755,7 +1749,7 @@ def test_empty_finalizer_shares_original_sync_budget_through_proof_and_fallback(
 
     monkeypatch.setattr(launch, "_fresh_session", proof)
     assert state.run() is False  # Ordinary source read remains a refusal in this control.
-    assert len(state.stopped) == 1
+    assert len(state.stopped) == 0
     if exhausted:
         assert not state.synced and not observed
     else:
@@ -1894,7 +1888,7 @@ def test_history_store_uses_supplied_environment_when_ambient_differs(
 
     monkeypatch.setattr(launch, "HistoryStore", store)
     monkeypatch.setattr(launch, "synchronize", lambda *args: None)
-    monkeypatch.setattr(launch, "stop_workers", lambda *args, **kwargs: None)
+    monkeypatch.setattr("git_harness.processes.stop_workers", lambda *args, **kwargs: None)
     request = LaunchRequest(workspace.work, target.path, supplied, SID)
     if operation == "route":
         native = NativeSession("codex", SID, workspace.work)
@@ -2019,10 +2013,12 @@ def test_finalizer_serializes_nonempty_snapshot_after_same_owner_timer_commit(
     data = session.read_registration(target)
     native = session.native_session(target, data, session.registered_owner(target, data)[0])
     adapters = {"codex": adapter}
+    monkeypatch.setattr(session, "current_session", lambda *a, **kw: native)
     with monkeypatch.context() as environment:
         environment.setattr(os, "environ", workspace.environment)
         worker = WorkerSession(
-            WorkerSpec(target, "timers", native.owner, {}, ("timer",)), adapters, 1, None
+            WorkerSpec(target, "timers", native.owner, {}, ("timer",), native=native),
+            adapters, 1, None,
         )
     assert worker.check().available is True
     child.stdin.close()

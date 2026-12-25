@@ -13,7 +13,7 @@ import psutil
 from ...defaults import DEFAULTS, Environment
 from ...errors import GitHarnessError
 from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
-from ...processes import ProcessIdentity, stop_workers
+from ...processes import ProcessIdentity
 from ...runtime import Budget
 from ...session import NativeSession, RuntimeOwner, Target, local_boot, register
 from ...tmux import TmuxTransport
@@ -72,7 +72,7 @@ def runtime_id(target, cwd, home, sid, helper, child):
 
 
 def finalize(receipt, adapters, environment, *, timeout=None, stop_timeout=None, checkpoint=True):
-    """Captured original owner/source; stop runs even after failed sync."""
+    """Checkpoint the captured source; this helper creates no restored workers."""
     clean = True
     try:
         if checkpoint:
@@ -91,19 +91,6 @@ def finalize(receipt, adapters, environment, *, timeout=None, stop_timeout=None,
     except (OSError, ValueError, GitHarnessError):
         clean = False
         print("git-harness: Claude original-owner final sync failed", file=sys.stderr)
-    finally:
-        try:
-            stop_workers(
-                receipt.target,
-                duration(DEFAULTS.stop_timeout) if stop_timeout is None else stop_timeout,
-                agent_id=receipt.owner.agent_id,
-                session_id=receipt.session_id,
-                expected_owner=receipt.owner,
-                adapters=adapters,
-            )
-        except (OSError, ValueError, GitHarnessError):
-            clean = False
-            print("git-harness: Claude original-owner worker stop failed", file=sys.stderr)
     return clean
 
 
