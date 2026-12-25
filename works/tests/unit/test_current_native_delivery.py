@@ -113,3 +113,36 @@ def test_check_with_changed_observation_never_carries_stale_busy_reason(sending)
     assert report["session_id"] == "another-conversation"
     assert report["available"] is None and report["status"] == "unknown"
     assert report["reason"] is None
+
+
+@pytest.mark.parametrize("change", ["sid", "endpoint"])
+def test_worker_check_then_same_process_switch_never_writes_to_successor(sending, change):
+    from git_harness.errors import GitHarnessError
+    from git_harness.processes import WorkerSession, WorkerSpec
+
+    state = sending.current
+    captured = session.current_session(state.target, {"fixture": state.adapter}, 1)
+    spec = WorkerSpec(
+        state.target, "timers", captured.owner, {}, ("fixture-worker",), native=captured
+    )
+    monitor = WorkerSession(spec, {"fixture": state.adapter}, 1, 600)
+    real_check = monitor.check
+    def check_then_switch():
+        observed = real_check()
+        record = {
+            **state.data["fixture"],
+            **({"session_id": "successor"} if change == "sid" else {"socket": "/new/native.sock"}),
+        }
+        session.atomic_json(state.target.path, {**state.data, "fixture": record})
+        # The legal successor has the SAME Native PID/birth and logical agent ID.
+        successor = replace(
+            captured, session_id=record["session_id"], endpoints={"socket": record["socket"]}
+        )
+        from git_harness.harnesses.base import DiscoverResult
+
+        state.adapter.discover = lambda request: DiscoverResult(successor, ("current successor",))
+        return observed
+    monitor.check = check_then_switch
+    with pytest.raises(GitHarnessError, match="registration was removed or its owner changed"):
+        monitor.send("must stay with captured A")
+    assert not sending.sends

@@ -25,6 +25,7 @@ def current(tmp_path, monkeypatch):
     session.atomic_json(target.path, data)
     native = session.NativeSession(
         "fixture", "source-A", target.launch_directory,
+        endpoints={"socket": "/selected/native.sock"},
         history_context='{"opaque":"actual location"}',
     )
     with session.mutation_lock(target, 1):

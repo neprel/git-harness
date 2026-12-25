@@ -323,7 +323,12 @@ class WorkerSession:
 
     def check(self) -> ProbeResult:
         from .harnesses.base import Activity, ProbeRequest, ProbeResult, Unsupported
-        from .session import current_session, read_registration, same_registration
+        from .session import (
+            current_session,
+            read_registration,
+            same_native_recipient,
+            same_registration,
+        )
 
         self._current()
         data = read_registration(self.spec.target)
@@ -334,11 +339,7 @@ class WorkerSession:
             )
         try:
             original = current_session(self.spec.target, self.adapters, self.timeout, data=data)
-            if (
-                original.harness != self.spec.native.harness
-                or original.session_id != self.spec.native.session_id
-                or original.owner.process != self.spec.owner.process
-            ):
+            if not same_native_recipient(original, self.spec.native):
                 raise GitHarnessError("owner_changed", "trigger Native process changed")
             state = adapter.probe(
                 ProbeRequest(original, self.timeout, registration_path=self.spec.target.path)
@@ -411,6 +412,7 @@ class WorkerSession:
             self.adapters,
             self.timeout,
             expected_owner=self.spec.owner,
+            expected_session=self.spec.native,
         )
         self._current()
         if result.status == DeliveryStatus.UNCERTAIN:

@@ -560,6 +560,21 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
     return results[0]
 
 
+
+def same_native_recipient(left: NativeSession, right: NativeSession) -> bool:
+    """Compare only the captured Native action target, never history or activation epochs."""
+    return (
+        left.owner is not None and right.owner is not None
+        and left.owner.agent_id == right.owner.agent_id
+        and left.owner.process == right.owner.process
+        and (left.harness, left.session_id, left.launch_directory)
+        == (right.harness, right.session_id, right.launch_directory)
+        and {key: value for key, value in left.endpoints.items()
+             if key in {"socket", "url", "api_address"}}
+        == {key: value for key, value in right.endpoints.items()
+            if key in {"socket", "url", "api_address"}}
+    )
+
 def registered_owner(target: Target, data: dict) -> tuple[RuntimeOwner | None, bool | None]:
     return owner_from_entry(data, _proofs(target).get(_digest(data)))
 

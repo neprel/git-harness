@@ -10,6 +10,7 @@ from .session import RuntimeOwner, Target
 
 if TYPE_CHECKING:
     from .harnesses.base import Harness
+    from .session import NativeSession
     from .tmux import TmuxTransport
 
 
@@ -60,6 +61,7 @@ def deliver(
     timeout: float,
     *,
     expected_owner: RuntimeOwner | None = None,
+    expected_session: "NativeSession | None" = None,
     fallback: "TmuxTransport | None" = None,
 ) -> DeliveryResult:
     """Capture Native association, then perform one submission without a target lock."""
@@ -68,7 +70,13 @@ def deliver(
     from .errors import GitHarnessError
     from .harnesses.base import Activity, Capability, ProbeRequest, SendRequest, Unsupported
     from .runtime import Budget
-    from .session import current_session, process_alive, read_registration, same_registration
+    from .session import (
+        current_session,
+        process_alive,
+        read_registration,
+        same_native_recipient,
+        same_registration,
+    )
     from .tmux import TmuxTransport
 
     budget = Budget(timeout)
@@ -86,6 +94,8 @@ def deliver(
     except (OSError, ValueError, TypeError, GitHarnessError):
         return DeliveryResult(DeliveryStatus.UNCERTAIN, "current Native association is unavailable")
     owner = native.owner
+    if expected_session is not None and not same_native_recipient(native, expected_session):
+        return DeliveryResult(DeliveryStatus.UNAVAILABLE, "captured Native recipient changed")
     if expected_owner is not None and (
         expected_owner.agent_id != owner.agent_id or expected_owner.process != owner.process
     ):
