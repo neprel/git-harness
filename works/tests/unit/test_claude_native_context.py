@@ -619,6 +619,7 @@ def test_closed_checkpoint_requires_normal_exit_and_captured_original_sid(
         controller,
         "native_session",
         lambda *args: pytest.fail("must not borrow current cleared SID"),
+        raising=False,
     )
     captured = SimpleNamespace(
         harness="claude", session_id="current-after-clear" if mode == "cleared-sid" else SID

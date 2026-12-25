@@ -257,7 +257,9 @@ def test_native_hook_additional_fields_warn_without_acquiring_callback_authority
     workspace, capsys, monkeypatch
 ):
     calls = []
-    monkeypatch.setattr(hooks.channel_binding, "starting", lambda *args: calls.append(args))
+    monkeypatch.setattr(
+        hooks.channel_binding, "starting", lambda *args, **kwargs: calls.append((args, kwargs))
+    )
     payload = {
         "hook_event_name": "SessionStart",
         "session_id": SID,
@@ -265,7 +267,7 @@ def test_native_hook_additional_fields_warn_without_acquiring_callback_authority
         "futureField": "PRIVATE_NATIVE_VALUE",
     }
     assert hooks.handle(json.dumps(payload).encode()) is None
-    assert calls == [(SID, workspace.work, 2.0)]
+    assert calls == [((SID, workspace.work, 2.0), {"source": None})]
     del payload["cwd"]
     with pytest.raises((ValueError, GitHarnessError)):
         hooks.handle(json.dumps(payload).encode())

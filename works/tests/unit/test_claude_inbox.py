@@ -45,21 +45,30 @@ def recipient(request, tmp_path, monkeypatch):
         owned.data["claude"]["socket"] = str(path)
         monkeypatch.setattr(inbox, "read_registration", lambda *args: owned.data)
         monkeypatch.setattr(metadata, "observe", lambda *args: owned.state)
-        monkeypatch.setattr(inbox, "_process", lambda pid: SimpleNamespace(
-            create_time=lambda: identity.created_at, environ=lambda: owned.env,
-        ))
+        monkeypatch.setattr(
+            inbox,
+            "_process",
+            lambda pid: SimpleNamespace(
+                create_time=lambda: identity.created_at,
+                environ=lambda: owned.env,
+            ),
+        )
         assert read_context.home(native).is_dir()
         for name in ("native_session", "registered_owner"):
-            monkeypatch.setattr("git_harness.session." + name,
-                                lambda *args: pytest.fail("saved owner lookup"))
+            monkeypatch.setattr(
+                "git_harness.session." + name, lambda *args: pytest.fail("saved owner lookup")
+            )
         yield SimpleNamespace(
             native=native,
             path=path,
             server=server,
             owned=owned,
             request=SendRequest(
-                native, '{"from":"/sender/agent.json","message":"世界\\nline"}', 1, owned.owner,
-                owned.target.path
+                native,
+                '{"from":"/sender/agent.json","message":"世界\\nline"}',
+                1,
+                owned.owner,
+                owned.target.path,
             ),
         )
         server.close()
@@ -117,9 +126,7 @@ def test_native_policy_gets_submission_without_terminal_permission(recipient, mo
 @pytest.mark.parametrize("change", ["owner", "sid", "birth", "target", "agent", "metadata"])
 def test_foreign_or_unknown_current_association_never_connects(recipient, monkeypatch, change):
     if change == "owner":
-        monkeypatch.setattr(
-            metadata, "observe", lambda *a: replace(recipient.owned.state, pid=-1)
-        )
+        monkeypatch.setattr(metadata, "observe", lambda *a: replace(recipient.owned.state, pid=-1))
     elif change == "sid":
         monkeypatch.setattr(
             metadata, "observe", lambda *a: replace(recipient.owned.state, session_id="other")
@@ -272,20 +279,29 @@ def fresh_native(tmp_path, monkeypatch):
             )
             monkeypatch.setattr(inbox, "_process", lambda pid: process)
             monkeypatch.setattr(
-                metadata, "observe",
+                metadata,
+                "observe",
                 lambda *args: SimpleNamespace(
                     created_at=identity.created_at, client_version="2.1.358"
                 ),
             )
             for name in ("registered_owner", "native_session", "read_registration"):
                 if name == "read_registration":
-                    monkeypatch.setattr(inbox, name,
-                                        lambda *a: pytest.fail("saved descriptor lookup"))
+                    monkeypatch.setattr(
+                        inbox, name, lambda *a: pytest.fail("saved descriptor lookup")
+                    )
                 else:
-                    monkeypatch.setattr("git_harness.session." + name,
-                                        lambda *a: pytest.fail("saved proof lookup"))
+                    monkeypatch.setattr(
+                        "git_harness.session." + name,
+                        lambda *a: pytest.fail("saved proof lookup"),
+                        raising=False,
+                    )
             yield SimpleNamespace(
-                request=request, process=process, identity=identity, server=server, path=path,
+                request=request,
+                process=process,
+                identity=identity,
+                server=server,
+                path=path,
             )
 
 
@@ -312,16 +328,20 @@ def test_native_discovery_refuses_unverified_current_association(fresh_native, m
     elif change == "birth":
         monkeypatch.setattr(metadata, "observe", lambda *args: SimpleNamespace(created_at=1))
     elif change == "metadata":
+
         def unknown(*args):
             raise metadata.MetadataUnknown("selected SID cannot be observed")
+
         monkeypatch.setattr(metadata, "observe", unknown)
     else:
         original = inbox.endpoint
         calls = []
+
         def changed(value):
             result = original(value)
             calls.append(value)
             return result if len(calls) == 1 else (result[0], (-1, -1))
+
         monkeypatch.setattr(inbox, "endpoint", changed)
     with pytest.raises(inbox.ERRORS):
         inbox.discover(fresh_native.request)
@@ -338,7 +358,9 @@ def test_native_discovery_exhausted_budget_never_connects(fresh_native, monkeypa
 
 @pytest.mark.parametrize("saved_origin", [True, False])
 def test_current_discovery_probe_and_submission_ignore_unusable_legacy_authority(
-    recipient, monkeypatch, saved_origin,
+    recipient,
+    monkeypatch,
+    saved_origin,
 ):
     from git_harness import history_origins, session
 
@@ -349,17 +371,24 @@ def test_current_discovery_probe_and_submission_ignore_unusable_legacy_authority
         if saved_origin:
             history_origins.preserve(target, recipient.native)
     legacy = target.runtime_directory / "owners.json"
-    raw = json.dumps({
-        "version": 2, "target": str(target.path), "bindings": [],
-        "current": {"entry": {"owner": {"invalid old proof": True}}},
-        "launch": {"old boot": "unknown"},
-    }).encode()
+    raw = json.dumps(
+        {
+            "version": 2,
+            "target": str(target.path),
+            "bindings": [],
+            "current": {"entry": {"owner": {"invalid old proof": True}}},
+            "launch": {"old boot": "unknown"},
+        }
+    ).encode()
     if not saved_origin:
         raw = b"unreadable legacy owner JSON; no Native action authority"
     legacy.write_bytes(raw)
     for name in ("registered_owner", "_proofs", "owner_from_entry"):
-        monkeypatch.setattr(session, name, lambda *a: pytest.fail("old admission authority"))
+        monkeypatch.setattr(
+            session, name, lambda *a: pytest.fail("old admission authority"), raising=False
+        )
     received = []
+
     def consume():
         for _ in range(3):
             with recipient.server.accept()[0] as peer:
@@ -368,6 +397,7 @@ def test_current_discovery_probe_and_submission_ignore_unusable_legacy_authority
                 while part := peer.recv(4096):
                     raw.extend(part)
                 received.append(bytes(raw))
+
     thread = threading.Thread(target=consume)
     thread.start()
     adapter = managed.ManagedAdapter()
@@ -381,13 +411,15 @@ def test_current_discovery_probe_and_submission_ignore_unusable_legacy_authority
     assert not thread.is_alive()
     assert received[:2] == [b"", b""]
     assert json.loads(received[2]) == {
-        "type": "user", "message": {"role": "user", "content": "literal current message"},
+        "type": "user",
+        "message": {"role": "user", "content": "literal current message"},
     }
     assert legacy.read_bytes() == raw
 
 
 def test_native_metadata_address_binds_actual_child_without_hook_publication(
-    recipient, monkeypatch,
+    recipient,
+    monkeypatch,
 ):
     observed = replace(recipient.owned.state, messaging_socket=str(recipient.path))
     monkeypatch.setattr(metadata, "observe", lambda *a: observed)
@@ -398,7 +430,8 @@ def test_native_metadata_address_binds_actual_child_without_hook_publication(
 
 
 def test_absent_native_messaging_field_never_inherits_old_endpoint_or_connects(
-    recipient, monkeypatch,
+    recipient,
+    monkeypatch,
 ):
     observed = replace(recipient.owned.state, messaging_socket=None)
     monkeypatch.setattr(inbox.socket, "socket", lambda *a: pytest.fail("missing field connected"))
@@ -410,10 +443,12 @@ def test_native_messaging_address_cannot_select_another_child(recipient, monkeyp
     observed = replace(recipient.owned.state, messaging_socket=str(recipient.path))
     monkeypatch.setattr(metadata, "observe", lambda *a: observed)
     if change in {"pid", "birth", "sid", "cwd"}:
-        changes = {"pid": {"pid": observed.pid + 1},
-                   "birth": {"created_at": observed.created_at + 1},
-                   "sid": {"session_id": "another-SID"},
-                   "cwd": {"cwd": observed.cwd.parent}}
+        changes = {
+            "pid": {"pid": observed.pid + 1},
+            "birth": {"created_at": observed.created_at + 1},
+            "sid": {"session_id": "another-SID"},
+            "cwd": {"cwd": observed.cwd.parent},
+        }
         observed = replace(observed, **changes[change])
     elif change == "peer":
         import os

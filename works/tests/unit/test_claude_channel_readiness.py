@@ -3,7 +3,7 @@
 import json
 import subprocess
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import MagicMock, Mock
 
 import pytest
 
@@ -291,15 +291,20 @@ def test_actual_onboarding_terminal_event_runs_original_failure_save_and_cleanup
 
 
 def test_actual_inbox_probe_can_be_initially_unknown_then_idle(monkeypatch):
-    native = SimpleNamespace(endpoints={"socket": "controlled"})
+    native = SimpleNamespace(
+        endpoints={"socket": "controlled"}, owner=SimpleNamespace(process=SimpleNamespace(pid=42))
+    )
     state = SimpleNamespace(status="idle")
-    verify = Mock(side_effect=[ValueError("not yet published"), (None, state, None)])
+    verified = (("controlled", 1), state, None)
+    verify = Mock(side_effect=[ValueError("not yet published"), verified, verified])
+    monkeypatch.setattr(channel.socket, "socket", MagicMock())
+    monkeypatch.setattr(channel, "peer_identity", lambda client: (42, channel.os.geteuid()))
     monkeypatch.setattr(channel, "verify", verify)
     request = ProbeRequest(native, 15)
     assert channel.probe(request) is None
     ready = channel.probe(request)
     assert ready.available is True and ready.status is Activity.IDLE
-    assert verify.call_count == 2
+    assert verify.call_count == 3
 
 
 @pytest.mark.parametrize("expected_status", ["idle", "busy"])
