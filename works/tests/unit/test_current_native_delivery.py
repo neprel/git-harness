@@ -91,3 +91,25 @@ def test_captured_resource_cannot_send_through_another_native_process(sending):
     )
     assert result.status is DeliveryStatus.UNAVAILABLE
     assert not sending.probes and not sending.sends
+
+
+def test_check_uses_fresh_native_and_reports_last_reason_without_old_owner(sending):
+    state = sending.current
+    report = session.check_registration(state.target, {"fixture": state.adapter}, 1)
+    assert report["session_id"] == "source-A" and report["available"] is True
+    assert report["status"] == "idle" and report["reason"] == "current Native idle"
+    assert len(state.calls) == len(sending.probes) == 1 and not sending.sends
+
+
+def test_check_with_changed_observation_never_carries_stale_busy_reason(sending):
+    state = sending.current
+    def probe(request):
+        session.atomic_json(state.target.path, {
+            **state.data, "fixture": {"session_id": "another-conversation"},
+        })
+        return ProbeResult(True, Activity.BUSY, "old busy reason")
+    state.adapter.probe = probe
+    report = session.check_registration(state.target, {"fixture": state.adapter}, 1)
+    assert report["session_id"] == "another-conversation"
+    assert report["available"] is None and report["status"] == "unknown"
+    assert report["reason"] is None

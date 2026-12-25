@@ -1252,7 +1252,7 @@ def check_registration(
     from .harnesses.base import Activity, ProbeRequest, ProbeResult, probe_reason
     from .history import HistoryStore
     from .processes import read_workers
-    from .runtime import Budget, _pair_equal, read_pair
+    from .runtime import Budget
 
     budget = Budget(timeout)
     last = None
@@ -1268,32 +1268,22 @@ def check_registration(
             raise GitHarnessError(
                 "native_pending", "Native has not selected a conversation", ExitCode.UNAVAILABLE
             )
-        entry = _proofs(target).get(_digest(data))
-        owner, alive = owner_from_entry(data, entry)
-        native = native_session(target, data, owner)
-        adapter = adapters.get(native.harness)
+        native = current_session(target, adapters, budget.remaining(), data=data)
+        adapter = adapters[native.harness]
+        result = adapter.probe(
+            ProbeRequest(native, budget.remaining(), registration_path=target.path)
+        )
         if (
-            owner is not None
-            and alive is False
-            and not (adapter is not None and adapter.capabilities.probe_after_exit)
+            isinstance(result, ProbeResult)
+            and isinstance(result.status, Activity)
+            and (result.available is None or type(result.available) is bool)
         ):
-            available, status = False, Activity.OFFLINE
-        elif owner is not None and alive is not None and adapter is not None:
-            result = adapter.probe(
-                ProbeRequest(native, budget.remaining(), registration_path=target.path)
-            )
-            if (
-                isinstance(result, ProbeResult)
-                and isinstance(result.status, Activity)
-                and (result.available is None or type(result.available) is bool)
-            ):
-                available, status = result.available, result.status
-                reason = probe_reason(result)
+            available, status = result.available, result.status
+            reason = probe_reason(result)
         budget.remaining()
-        after = read_pair(target)
-        if after[0] is not None:
-            last = after[0]
-        if not _pair_equal((data, entry), after):
+        after = read_registration(target)
+        last = after
+        if not same_registration(data, after):
             available, status, reason = None, Activity.UNKNOWN, None
     except FileNotFoundError:
         available, status, reason = None, Activity.UNKNOWN, None
