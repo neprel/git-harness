@@ -26,7 +26,7 @@ Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1
 - [ ] Focused realistic lifecycle/CLI/legacy/current-action tests/docs pass; no owner sessions/Native model/CI work or final qualification is claimed by synthetic controls.
 
 ## Progress
-Queued for the single approved023 estimate batch; not an implementation activation. Dependencies must be completed successful closures. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
+ACTIVE: manager verified the complete agreed103–108 batch34452e13, approved023e3c70b8e/ownerb000de1e and successful102closure. TASK103 sourcea04fadca is in independent review;104 is independently eligible and may proceed atop that frozen source. This assignment grants routine scoped execution without per-file/intermediate approvals. Dependencies must be completed successful closures. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
 
 ## Estimation
 Initial manager proposal **8 points** is preserved. Developer/1 proposes **8 points**. Removing duplicated admission/publication/cleanup authority changes shared registration, command selection, callbacks, workers and legacy recovery together. The main uncertainty is preserving current-action and late-callback/A-B-A isolation without recreating the removed ledger. TASK-091 (8) coupled those identity/worker boundaries; TASK-093 (8) coupled launch/exit/status revalidation. This task estimates their approved replacement plus bare/remembered/advisory launch and preservation controls, not file deletion alone. Adapter shared-view cleanup and periodic storage work remain TASK-105 and TASK-106.
@@ -43,3 +43,8 @@ Pending.
 
 ## Decisions
 Ownerapprovedexact023packet; task-estimate/activation remains separate. No duplicateproof/receipt/substituteframework or silentrequirement/gate waiver.
+
+## Manager activation
+Activated2026-12-25 after committed full estimate prerequisite and closed102. Implement the approved deletion/simplification, not a renamed owner/proof ledger. Native discovery/current in-process association and exact actualworker cleanup remain; necessary history origin/import metadata is not liveness authority. Bare/explicit/advisory/reboot paths and stableidentity/legacy behavior belong104. Shared backend frontend-detach specifics belong105; periodiccoldhistory loop belongs106, but interfaces must not obstruct them.
+
+Preserve103 sourcea04 for review; concrete103findings get minimum directcorrection while104 remains at a safe checkpoint, not a blanket sourcehold. Reviewer inspects immutable103revision; do not claim104source as reviewed103. Use filesystembytes/explicittrees/alternateHEADindex, not one-tree diff against stale realindex; all current source edits must be attributable. Preserve ownerfiles/index and commit meaningfulsource/taskprogress. No ownerNative/profiles/paidinference/newdeps/CIpush/release. Routine necessary owningtests/investigation withinapprovedmethods need no repeatedgrant; escalate material scope/contract/method/effort or PLANNING repeatedfailures. Submit initialcomponent throughnormalinbox and stop afteracceptance.
