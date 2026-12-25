@@ -21,3 +21,8 @@ Owner additionally directs same-nativeSID/same-cwd/multiple-terminal research fo
 
 # Native comparison outcome
 Completed source/docs comparison in TASK102 and linkedmanager matrix: native behavior differs by backend/mode. Proposed023 uses Native resume/attach after live-session advisory rather than automatic fork/newSID; Native lock/refusal stays a clear Native result. Explicit independent-conversation forks remain distinct. Confirmed latestGHtarget/oldclientpreservation does not imply freezing a shared backend transcript. Codex ownedbackendfinalization and OpenCode previously approved cancel-on-quit require explicit shared-view lifecycle decisions in full artifacts. Current source remains unchanged; do not begin implementation from this incomplete draft.
+
+# Owner recommendation approval — 2026-12-25
+Owner explicitly confirmed/approved the Native-informed recommendations after the comparison: use Native resume/attach after advisory Continue; no automatic fork/duplicated ownership ledger/refusal bypass. Old-client preservation means no GH stop/reset, not immutable shared transcript. Reconcile Codex backend ownership/detach and OpenCode shared-view cancellation accordingly. Latest GH selection remains routing/sync target. This approves the recommendations and authorizes full spec-plan; proposed artifacts are not yet complete or independently reviewed.
+
+Draft authorship: developer1 proposed FEATURE006–010 only; manager SPEC/001–005/011–012/scenarios/plan. Preserve existing R IDs and unaffected content. No product/current-spec/owner-state/Native changes. Independent static review and explicit artifact/implementation prerequisites follow; no new generic scope questionnaire.
