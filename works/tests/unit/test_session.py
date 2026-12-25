@@ -12,14 +12,13 @@ import pytest
 from git_harness import session as service
 from git_harness.defaults import Environment
 from git_harness.errors import GitHarnessError
-from git_harness.harnesses.base import Activity, ProbeResult
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner, Target
 
 pytestmark = pytest.mark.unit
 
 
-def owner(pid=None, token="runtime-A"):
+def owner(pid=None):
     process = psutil.Process(pid or os.getpid())
     return RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
 
@@ -197,7 +196,7 @@ def test_non_utf8_and_bad_fields(workspace):
             service.read_registration(target)
 
 
-def test_same_runtime_idempotence_and_private_proof(workspace, fake_harness):
+def test_same_recipient_publication_is_idempotent_without_runtime_proof(workspace, fake_harness):
     target = Target(workspace.work / ".harness/agent.json", workspace.work)
     current = native(workspace, endpoints={"socket": "/private/current", "tmux_pane_id": "%7"})
     first = service.register(target, current, fake_harness, 1)
@@ -206,26 +205,24 @@ def test_same_runtime_idempotence_and_private_proof(workspace, fake_harness):
     suffix = first["agent_id"].rsplit("-", 1)[-1]
     assert len(suffix) == 4 and suffix.isalnum()
     assert set(first) == {"agent_id", "harness", "fake", "tmux"}
-    assert service.registered_owner(target, first)[1] is True
-    assert service.registered_owner(target, first)[0].agent_id == first["agent_id"]
+    assert service.process_alive(current.owner.process) is True
+    assert not (target.runtime_directory / "owners.json").exists()
     assert (target.runtime_directory / ".gitignore").read_text() == "*\n"
-    assert stat.S_IMODE(target.path.stat().st_mode) == 0o600
     assert stat.S_IMODE(target.runtime_directory.stat().st_mode) == 0o700
+    assert stat.S_IMODE(target.path.stat().st_mode) == 0o600
 
 
-def test_different_process_even_same_native_id_cannot_replace_live_owner(
-    workspace, fake_harness, processes
-):
+def test_explicit_selection_can_replace_same_native_id_process(workspace, fake_harness, processes):
     target = Target(workspace.work / "agent.json", workspace.work)
     current = native(workspace)
     first = service.register(target, current, fake_harness, 1)
     child = processes.spawn(
-        [sys.executable, "-I", "-c", "import threading; threading.Event().wait()"]
+        [sys.executable, "-I", "-c", "import threading;threading.Event().wait()"]
     )
-    with pytest.raises(GitHarnessError) as error:
-        service.register(target, replace(current, owner=owner(pid=child.pid)), fake_harness, 1)
-    assert error.value.exit_code == 6
-    assert service.read_registration(target) == first
+    replacement = replace(current, owner=owner(pid=child.pid))
+    second = service.register(target, replacement, fake_harness, 1, expected_registration=first)
+    assert second == first and service.process_alive(replacement.owner.process) is True
+    assert not (target.runtime_directory / "owners.json").exists()
 
 
 def test_stale_process_resume_preserves_label_and_all_ids(workspace, fake_harness, processes):
@@ -235,7 +232,7 @@ def test_stale_process_resume_preserves_label_and_all_ids(workspace, fake_harnes
     target = Target(workspace.work / "agent.json", workspace.work)
     old = replace(native(workspace), owner=owner(process.pid))
     first = service.register(target, old, fake_harness, 1)
-    # Add other saved IDs before publishing a new boot-bound proof.
+    # Other harness addressing survives but is not current-action authority.
     first.update(
         claude={"session_id": "claude-B", "socket": "/obsolete"},
         codex={"session_id": "codex-C"},
@@ -243,37 +240,44 @@ def test_stale_process_resume_preserves_label_and_all_ids(workspace, fake_harnes
         pi={"session_id": "pi-E", "socket": "/old-pi"},
     )
     write(target.path, first)
-    proof = {"boot": service.local_boot(), "owner": service.asdict(old.owner)}
-    proof["owner"]["agent_id"] = first["agent_id"]
-    service.atomic_json(target.runtime_directory / "owners.json", {service._digest(first): proof})
     process.terminate()
     process.wait()
     new = service.register(target, native(workspace), fake_harness, 1)
     assert new["agent_id"] == first["agent_id"]
     assert new["fake"]["session_id"] == first["fake"]["session_id"]
-    assert new["claude"] == {"session_id": "claude-B"}
-    assert new["codex"] == {"session_id": "codex-C"}
-    assert new["opencode"] == {"session_id": "ses_D"}
-    assert new["pi"] == {"session_id": "pi-E"}
+    for harness in ("claude", "codex", "opencode", "pi"):
+        assert new[harness] == first[harness]
     with pytest.raises(GitHarnessError) as error:
         service.register(target, old, fake_harness, 1)
     assert error.value.exit_code == 5
     assert service.read_registration(target) == new
 
 
-def test_stale_pid_reuse_and_foreign_boot(workspace, fake_harness, monkeypatch):
+@pytest.mark.parametrize(
+    "legacy",
+    [
+        {
+            "version": 2,
+            "target": "/previous-boot/agent.json",
+            "current": {"entry": {"boot": "foreign"}},
+        },
+        {"entries": {"old": {"owner": {"process": {"pid": 1, "created_at": 0}}}}},
+        {"version": "malformed"},
+    ],
+)
+def test_legacy_runtime_bytes_neither_veto_nor_authorize_selection(workspace, fake_harness, legacy):
     target = Target(workspace.work / "agent.json", workspace.work)
     first = service.register(target, native(workspace), fake_harness, 1)
-    proof_path = target.runtime_directory / "owners.json"
-    proofs = json.loads(proof_path.read_text())
-    proofs["current"]["entry"]["owner"]["process"]["created_at"] -= 1
-    write(proof_path, proofs)
-    assert service.registered_owner(target, first)[1] is False
-    monkeypatch.setattr(service, "local_boot", lambda: "foreign")
-    assert service.registered_owner(target, first) == (None, False)
+    path = target.runtime_directory / "owners.json"
+    write(path, legacy)
+    before = path.read_bytes()
+    assert service.register(target, native(workspace), fake_harness, 1) == first
+    assert path.read_bytes() == before
+    with pytest.raises(GitHarnessError):
+        service.current_session(target, {"fake": fake_harness}, 1)
 
 
-def test_failure_keeps_descriptor_and_old_proof(workspace, fake_harness, monkeypatch):
+def test_failure_keeps_descriptor_and_no_runtime_proof(workspace, fake_harness, monkeypatch):
     target = Target(workspace.work / "agent.json", workspace.work)
     first = service.register(target, native(workspace), fake_harness, 1)
     original = target.path.read_bytes()
@@ -290,23 +294,18 @@ def test_failure_keeps_descriptor_and_old_proof(workspace, fake_harness, monkeyp
             target, native(workspace, endpoints={"socket": "changed"}), fake_harness, 1
         )
     assert target.path.read_bytes() == original
-    assert service.registered_owner(target, first)[1] is True
+    assert service.read_registration(target) == first
+    assert not (target.runtime_directory / "owners.json").exists()
     assert list(target.path.parent.glob(".agent.json.*")) == [target.runtime_directory]
 
 
-def test_unowned_descriptor_live_unknown_and_offline(workspace, fake_harness, monkeypatch):
+def test_explicit_publication_needs_no_saved_owner_admission_probe(
+    workspace, fake_harness, monkeypatch
+):
     target = Target(workspace.work / "agent.json", workspace.work)
     write(target.path, descriptor())
-    for probe, code in (
-        (ProbeResult(True, Activity.IDLE, "live"), 6),
-        (ProbeResult(None, Activity.UNKNOWN, "unknown"), 5),
-    ):
-        monkeypatch.setattr(fake_harness, "probe", lambda request, p=probe: p)
-        with pytest.raises(GitHarnessError) as error:
-            service.register(target, native(workspace), fake_harness, 1)
-        assert error.value.exit_code == code
     monkeypatch.setattr(
-        fake_harness, "probe", lambda r: ProbeResult(False, Activity.OFFLINE, "dead")
+        fake_harness, "probe", lambda *args: pytest.fail("duplicate admission probe")
     )
     assert service.register(target, native(workspace), fake_harness, 1)["agent_id"] == "old-agent"
 
@@ -349,11 +348,10 @@ def test_ambiguous_symlink_layout_requires_direct_file(workspace):
     assert service.resolve_target("agent.json", workspace.work, env).path == external
 
 
-def test_changed_harness_after_verified_stale_owner(workspace, fake_harness, monkeypatch):
+def test_explicit_harness_switch_preserves_old_native_id(workspace, fake_harness, monkeypatch):
     target = Target(workspace.work / "agent.json", workspace.work)
     current = native(workspace)
     first = service.register(target, current, fake_harness, 1)
-    monkeypatch.setattr(service, "registered_owner", lambda t, d: (None, False))
     monkeypatch.setattr(fake_harness, "name", "second")
     second = service.register(target, replace(current, harness="second"), fake_harness, 1)
     assert second["agent_id"] == first["agent_id"]
@@ -361,24 +359,12 @@ def test_changed_harness_after_verified_stale_owner(workspace, fake_harness, mon
     assert second["fake"] == first["fake"]
 
 
-def test_malformed_proof_fails_closed(workspace, fake_harness):
-    target = Target(workspace.work / "agent.json", workspace.work)
-    first = service.register(target, native(workspace), fake_harness, 1)
-    write(
-        target.runtime_directory / "owners.json",
-        {service._digest(first): {"boot": service.local_boot()}},
-    )
-    with pytest.raises(GitHarnessError):
-        service.registered_owner(target, first)
-    assert service.read_registration(target) == first
-
-
-def test_unowned_other_harness_blocks_and_never_probes_wrong_adapter(workspace, fake_harness):
+def test_explicit_other_harness_selection_does_not_query_old_adapter(workspace, fake_harness):
     target = Target(workspace.work / "agent.json", workspace.work)
     write(target.path, descriptor("other"))
-    with pytest.raises(GitHarnessError) as error:
-        service.register(target, native(workspace), fake_harness, 1)
-    assert error.value.exit_code == 5
+    data = service.register(target, native(workspace), fake_harness, 1)
+    assert data["agent_id"] == "old-agent" and data["harness"] == "fake"
+    assert data["other"] == {"session_id": "native-A"}
 
 
 def test_lock_releases_after_actual_process_death(workspace, processes):
