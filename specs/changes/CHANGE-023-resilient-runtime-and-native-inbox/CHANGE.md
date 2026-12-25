@@ -1,7 +1,7 @@
 ---
 id: CHANGE-023
 title: Resilient launch and continuous history with native Claude inbox messaging
-status: draft
+status: approved
 base: f37e7c339d6d9930b2ed5def5bcfce7f996cecca
 ---
 # Intent and owner decisions
@@ -93,3 +93,6 @@ After B1, affected re-review suffices; reuse the remaining static/source finding
 
 ### Affected re-review — reviewer/1, 2026-12-25
 **PASS — full static packet; B1 resolved, no remaining BLOCKER/DEBT.** Exact correction `e3c70b8e773a5a331afe0c318ccbfb65d6f206c8` changes only FEATURE-011 R10's obsolete phrase to native Inbox/general-MCP separation and selective cleanup of exactly recognized owned legacy Channels resources. This matches FEATURE-006/008/013 without restoring an operational Channels fixture or adding a gate. All other proposed application bytes match the full reviewed af1030cf packet; its scope/consistency/base/RID/scenario/DAG/source-limit findings are reused. Original B1 record above is retained as history and superseded by this affected verdict. Current contracts/product/task state remain unchanged. This permits exact packet owner approval and the normal subsequent estimation/assignment route; it is not owner approval, implementation acceptance or Native qualification. Mind: unchanged evidence reused; capture none.
+
+# Exact owner artifact approval — 2026-12-25
+Owner replied "approve" after independent full static PASS of exact e3c70b8e773a5a331afe0c318ccbfb65d6f206c8 (Reviewfc566720). All21proposed application artifacts remain byte-identical to that reviewed revision. This is exact packet approval, not merely recommendation approval. Freeze these artifacts for implementation/application; any material contract deviation requires affected review/approval. Canonical TASK103–108 and ONE estimate batch precede product implementation. Prior1.0.9/current specs remain unchanged until eventual accepted readiness/application. No new Native, owner-profile or publication action occurs from task creation alone.

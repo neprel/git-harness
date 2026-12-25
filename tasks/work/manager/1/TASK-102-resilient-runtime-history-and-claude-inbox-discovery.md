@@ -30,7 +30,7 @@ Manager owns canonical task/aggregate and owner communication. Developer/1 resea
 - [x] Concrete simple launch behavior covers remembered/explicit/no-harness, real concurrent-session warning/continue/cancel, stale state, reboot/kill/tmux loss, and noninteractive behavior requiring a scoped owner decision only if material.
 - [x] Scheduled history proposal covers interval/cost, selected source, partial records/stable prefix, missed end hooks, subsequent startup catch-up, concurrent clients, idempotence and existing-history compatibility with minimal state/processes.
 - [x] Concise common success/error examples reflect native submission outcomes; affected human/machine interfaces and affected approved contracts identified. Findings distinguish actual owner evidence, source/synthetic proof, hypothesis and unknown.
-- [ ] Minimal coherent design/decomposition and proportional verification receive independent review and owner scope confirmation before implementation; no extra approval loops, private data copies or current-state changes.
+- [x] Minimal coherent design/decomposition and proportional verification receive independent review and owner scope confirmation before implementation; no extra approval loops, private data copies or current-state changes.
 
 ## Progress
 Discovery findings and Native-informed recommendations are owner-confirmed/approved. One isolated Claude2.1.358 inbox observation establishes exact probe parsing/main-provider consumption with Channels absent/flags off; no fixed reply/consumer normal exit/persisted pair/ack claim, no further exploratory retry. Source/docs comparison for all five clients distinguishes shared native views, independent writers/refusal and version/mode unknowns. Current owner assistant state/product/current contracts remain unchanged.
@@ -92,3 +92,6 @@ Manager proceeds with full CHANGE023 proposed SPEC/FEATURE/scenario artifacts an
 
 ### Reviewed packet handoff
 Full023 static verification complete at e3c70b8e/PASSfc566720 after minimal011R10correction; originalB1 and resolution preserved in CHANGE Review. Owner already approved recommendations; the complete reviewed21artifact packet and six-task initial36-point plan are now concrete for final artifact approval. No product/current edits or implementation/Native qualification credit. Planning estimate proposals are not settled implementation points; normal ONE batch follows approval.
+
+### Discovery submitted after exact packet approval
+Owner approved exacte3c70b8e full023 packet after PASSfc566720 on2026-12-25. Allsix discoveryACs complete; Native observation limits and current-source/owner-state preservation remain. Submit normal reviewer acceptance/closure; no product acceptance is implied. Six implementation tasks initial5/8/5/8/2/8 will use ONE estimate batch; accepted past work remains unchanged.
