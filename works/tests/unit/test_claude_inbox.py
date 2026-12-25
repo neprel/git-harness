@@ -291,3 +291,12 @@ def test_native_discovery_refuses_unverified_current_association(fresh_native, m
         monkeypatch.setattr(inbox, "endpoint", changed)
     with pytest.raises(inbox.ERRORS):
         inbox.discover(fresh_native.request)
+
+
+@pytest.mark.parametrize("timeout", [0, -1])
+def test_native_discovery_exhausted_budget_never_connects(fresh_native, monkeypatch, timeout):
+    from git_harness.errors import GitHarnessError
+
+    monkeypatch.setattr(inbox.socket, "socket", lambda *args: pytest.fail("connected"))
+    with pytest.raises(GitHarnessError, match="time budget"):
+        inbox.discover(replace(fresh_native.request, timeout=timeout))

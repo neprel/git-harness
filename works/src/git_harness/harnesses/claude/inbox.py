@@ -74,6 +74,7 @@ def discover(request):
     )
     home = read_context.home(native)
     address = endpoint(native.endpoints.get("socket"))
+    budget.remaining()
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
         client.settimeout(budget.remaining())
         client.connect(address[0])
