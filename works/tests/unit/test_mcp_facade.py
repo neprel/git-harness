@@ -246,3 +246,63 @@ def test_installed_interpreter_prefix_preserves_utf8_under_legacy_locale(facade)
     result = asyncio.run(facade.execute(arguments, message.encode()))
     value = json.loads(result["stdout"])
     assert value["text"] == message and value["encoding"].replace("-", "").lower() == "utf8"
+
+
+@pytest.mark.parametrize("mode", ["current-descendant", "unrelated-pane", "unavailable"])
+def test_window_registration_uses_fresh_native_association_only(
+    facade, processes, monkeypatch, mode,
+):
+    import stat
+    from pathlib import Path
+
+    import psutil
+
+    from git_harness import mcp_server, session
+    from git_harness.errors import GitHarnessError
+    from git_harness.processes import ProcessIdentity
+
+    child = processes.spawn([
+        sys.executable, "-I", "-c", "import threading;threading.Event().wait()",
+    ])
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    pane_pid = os.getpid()
+    if mode == "unrelated-pane":
+        sibling = processes.spawn([
+            sys.executable, "-I", "-c", "import threading;threading.Event().wait()",
+        ])
+        pane_pid = sibling.pid
+    target = session.Target(facade.directory / "selected.json", facade.directory)
+    data = {"agent_id": "stable-logical", "harness": "claude", "claude": {"session_id": "native"}}
+    session.atomic_json(target.path, data)
+    socket = Path("/tmp") / facade.tmux_name
+    original = Path.lstat
+    monkeypatch.setattr(Path, "lstat", lambda path, **kwargs: (
+        type("SocketInfo", (), {"st_mode": stat.S_IFSOCK | 0o600, "st_uid": os.geteuid()})()
+        if path == socket else original(path, **kwargs)
+    ))
+    monkeypatch.setattr(mcp_server.shutil, "which", lambda *args, **kwargs: "/synthetic/tmux")
+    stdout = f"{socket}\t$1\t@2\t%3\t{pane_pid}\n"
+    calls = []
+    async def execute(arguments, **kwargs):
+        calls.append(arguments)
+        return {"exit_code": 0, "stdout": stdout, "stderr": ""}
+    facade.execute = execute
+    captures = []
+    def current(selected, adapters, timeout, **kwargs):
+        assert selected == target and timeout == 1
+        assert kwargs["data"] == data and kwargs["environment"] == facade.environment
+        captures.append(selected)
+        if mode == "unavailable":
+            raise GitHarnessError("native_unavailable", "synthetic unavailable Native")
+        return session.NativeSession(
+            "claude", "native", facade.directory,
+            owner=session.RuntimeOwner(data["agent_id"], identity),
+        )
+    monkeypatch.setattr(session, "current_session", current)
+    result = asyncio.run(facade.run_window(["git-harness", "run"], {
+        "target": str(target.path), "timeout": "1s",
+    }))
+    assert result["exit_code"] == (0 if mode == "current-descendant" else 5)
+    assert result["status"] == ("registered" if mode == "current-descendant" else "starting")
+    assert len(captures) == 1 and len(calls) == 2
+    assert session.read_registration(target) == data

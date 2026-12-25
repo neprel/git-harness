@@ -352,10 +352,10 @@ class Facade:
 
             from .processes import ProcessIdentity
             from .session import (
+                current_session,
                 process_alive,
                 process_descends,
                 read_registration,
-                registered_owner,
                 resolve_target,
             )
 
@@ -395,11 +395,16 @@ class Facade:
             confirmed = False
             try:
                 data = read_registration(target)
-                owner, alive = registered_owner(target, data)
-                confirmed = (
-                    owner is not None
-                    and alive is True
-                    and process_descends(owner.process, identity)
+                from .defaults import DEFAULTS
+                from .validation import duration
+
+                current = await asyncio.to_thread(
+                    current_session, target, HARNESSES,
+                    duration(values.get("timeout", DEFAULTS.timeout)), data=data,
+                    environment=self.environment,
+                )
+                confirmed = current.owner is not None and process_descends(
+                    current.owner.process, identity,
                 )
             except (OSError, ValueError, GitHarnessError):
                 pass
