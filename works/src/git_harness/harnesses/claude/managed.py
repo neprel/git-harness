@@ -23,7 +23,7 @@ from ...session import (
 )
 from ...validation import duration
 from ..base import Activity, Capabilities, Capability, DiscoverResult, ProbeResult, Unsupported
-from . import import_activity, launch, metadata, read_context, storage, supervisor
+from . import import_activity, inbox, launch, metadata, read_context, storage, supervisor
 from .adapter import Adapter
 from .history import _json, session_id
 
@@ -286,6 +286,11 @@ class ManagedAdapter(Adapter):
         return replace(result, session=native)
 
     def discover(self, request):
+        if request.history_context is not None:
+            try:
+                return inbox.discover(request)
+            except inbox.ERRORS:
+                return Unsupported(Capability.DISCOVER, "Claude native Inbox is unavailable")
         unsupported = Unsupported(
             Capability.DISCOVER, "Claude discovery requires an existing owned run"
         )

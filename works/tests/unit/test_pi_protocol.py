@@ -205,7 +205,9 @@ def test_wrong_kernel_peer_refuses_before_send(endpoint, monkeypatch):
 
 
 def test_linux_peer_credential_decoding(monkeypatch):
-    monkeypatch.setattr(protocol.sys, "platform", "linux")
+    from git_harness import runtime
+
+    monkeypatch.setattr(runtime.sys, "platform", "linux")
     monkeypatch.setattr(socket, "SO_PEERCRED", 17, raising=False)
 
     class Connection:

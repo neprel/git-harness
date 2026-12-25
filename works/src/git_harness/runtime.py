@@ -1,9 +1,12 @@
 """Ordinary operation budgets, local JSON and process snapshot utilities."""
 
+import ctypes
 import json
 import math
 import os
+import socket
 import stat
+import struct
 import sys
 import time
 from pathlib import Path
@@ -11,6 +14,30 @@ from pathlib import Path
 from .errors import ExitCode, GitHarnessError
 
 MAX_FILE = 1024 * 1024
+
+
+def peer_identity(connection):
+    if sys.platform == "darwin":
+        # Darwin's public getpeereid and SOL_LOCAL/LOCAL_PEERPID APIs.
+        query = ctypes.CDLL(None, use_errno=True).getpeereid
+        query.argtypes = [
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_uint),
+            ctypes.POINTER(ctypes.c_uint),
+        ]
+        query.restype = ctypes.c_int
+        uid, gid = ctypes.c_uint(), ctypes.c_uint()
+        if query(connection.fileno(), ctypes.byref(uid), ctypes.byref(gid)) != 0:
+            code = ctypes.get_errno()
+            raise OSError(code, os.strerror(code))
+        pid = connection.getsockopt(0, 2)
+        return pid, uid.value
+    if not hasattr(socket, "SO_PEERCRED"):
+        raise OSError("Unix peer credentials are unavailable")
+    pid, uid, _ = struct.unpack(
+        "3i", connection.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12)
+    )
+    return pid, uid
 
 
 class Budget:

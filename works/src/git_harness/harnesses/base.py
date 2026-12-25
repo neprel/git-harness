@@ -45,6 +45,10 @@ class DiscoverRequest:
     session_id: str | None = None
     endpoints: Mapping[str, str] | None = None
     hook_payload: Mapping[str, JSONValue] | None = None
+    # Validated read location and selected target, never saved action authority.
+    history_context: str | None = None
+    registration_path: Path | None = None
+    timeout: float | None = None
 
 
 @dataclass(frozen=True)

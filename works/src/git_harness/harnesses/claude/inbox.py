@@ -3,20 +3,32 @@
 import os
 import socket
 import stat
+from dataclasses import replace
 from pathlib import Path
 
 import psutil
 
+from ...defaults import DEFAULTS
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
-from ...runtime import Budget
-from ...session import Target, native_session, read_registration, registered_owner
-from ..base import Activity, ProbeResult
+from ...processes import ProcessIdentity
+from ...runtime import Budget, peer_identity
+from ...session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    native_session,
+    read_registration,
+    registered_owner,
+)
+from ...validation import duration
+from ..base import Activity, DiscoverResult, ProbeResult
 from . import metadata, read_context, supervisor
 from .history import _dump
 
 SOCKET_ENV = "CLAUDE_CODE_MESSAGING_SOCKET"
 LIMIT = 1024 * 1024
+_process = psutil.Process
 ERRORS = (
     OSError,
     ValueError,
@@ -49,6 +61,45 @@ def hook_endpoint(environment):
         return {}
     endpoint(value)
     return {"socket": value}
+
+
+def discover(request):
+    """Refresh an exact Native socket and read origin without a saved owner record."""
+    budget = Budget(
+        duration(DEFAULTS.timeout) if request.timeout is None else request.timeout
+    )
+    native = NativeSession(
+        "claude", request.session_id, request.launch_directory.resolve(),
+        request.endpoints or {}, history_context=request.history_context,
+    )
+    home = read_context.home(native)
+    address = endpoint(native.endpoints.get("socket"))
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+        client.settimeout(budget.remaining())
+        client.connect(address[0])
+        pid, uid = peer_identity(client)
+        if uid != os.geteuid():
+            raise supervisor.OwnedUnknown("Claude Inbox peer belongs to another user")
+        process = _process(pid)
+        identity = ProcessIdentity(pid, process.create_time())
+        from .storage import native_home
+
+        if native_home(process.environ()) != home:
+            raise supervisor.OwnedUnknown("Claude Inbox profile differs from selected origin")
+        state = metadata.observe(
+            home, pid, native.session_id, native.launch_directory, budget.remaining()
+        )
+        if (
+            state.created_at != identity.created_at
+            or endpoint(address[0]) != address
+            or peer_identity(client) != (pid, uid)
+            or process.create_time() != identity.created_at
+        ):
+            raise supervisor.OwnedUnknown("Claude Inbox recipient changed during discovery")
+    return DiscoverResult(
+        replace(native, owner=RuntimeOwner("", identity, "claude:" + native.session_id)),
+        ("native Inbox peer", "current native SID/profile/cwd",),
+    )
 
 
 def verify(native, timeout):

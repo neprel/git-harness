@@ -213,3 +213,81 @@ def test_native_user_text_remains_literal_without_peer_envelope_heuristics():
 
     with pytest.raises(HistoryConflict, match="prefix"):
         decode(raw(rows), SID, CWD, before.cursor)
+
+
+@pytest.fixture
+def fresh_native(tmp_path, monkeypatch):
+    import os
+    import tempfile
+    from pathlib import Path
+
+    import psutil
+
+    from git_harness.harnesses.base import DiscoverRequest
+    from git_harness.harnesses.claude import read_context
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import NativeSession
+
+    identity = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+    home = tmp_path.resolve()
+    sid = "10000000-0000-4000-8000-000000000001"
+    with tempfile.TemporaryDirectory(prefix="gh-discover-") as directory:
+        path = Path(directory) / "inbox.sock"
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as server:
+            server.bind(str(path))
+            server.listen()
+            native = NativeSession("claude", sid, home, {"socket": str(path)})
+            context = read_context.encode(native, home, client_version="2.1.358")
+            request = DiscoverRequest(home, {}, sid, native.endpoints, history_context=context)
+            process = SimpleNamespace(
+                create_time=lambda: identity.created_at,
+                environ=lambda: {"CLAUDE_CONFIG_DIR": str(home)},
+            )
+            monkeypatch.setattr(inbox, "_process", lambda pid: process)
+            monkeypatch.setattr(
+                metadata, "observe",
+                lambda *args: SimpleNamespace(created_at=identity.created_at),
+            )
+            for name in ("registered_owner", "native_session", "read_registration"):
+                monkeypatch.setattr(inbox, name, lambda *args: pytest.fail("saved proof lookup"))
+            yield SimpleNamespace(
+                request=request, process=process, identity=identity, server=server, path=path,
+            )
+
+
+def test_discovery_uses_real_peer_and_native_metadata_without_owner_ledger(fresh_native):
+    result = inbox.discover(fresh_native.request)
+    assert result.session.owner.process == fresh_native.identity
+    assert result.session.owner.agent_id == ""
+    assert result.session.history_context == fresh_native.request.history_context
+    assert result.session.runtime_context is None
+    with fresh_native.server.accept()[0] as connection:
+        assert connection.recv(1) == b""  # Discovery submits nothing, waits for no receipt.
+
+
+@pytest.mark.parametrize("change", ["uid", "profile", "birth", "metadata", "socket"])
+def test_native_discovery_refuses_unverified_current_association(fresh_native, monkeypatch, change):
+    import os
+
+    if change == "uid":
+        monkeypatch.setattr(
+            inbox, "peer_identity", lambda _: (fresh_native.identity.pid, os.geteuid() + 1)
+        )
+    elif change == "profile":
+        fresh_native.process.environ = lambda: {"CLAUDE_CONFIG_DIR": "/other/profile"}
+    elif change == "birth":
+        monkeypatch.setattr(metadata, "observe", lambda *args: SimpleNamespace(created_at=1))
+    elif change == "metadata":
+        def unknown(*args):
+            raise metadata.MetadataUnknown("selected SID cannot be observed")
+        monkeypatch.setattr(metadata, "observe", unknown)
+    else:
+        original = inbox.endpoint
+        calls = []
+        def changed(value):
+            result = original(value)
+            calls.append(value)
+            return result if len(calls) == 1 else (result[0], (-1, -1))
+        monkeypatch.setattr(inbox, "endpoint", changed)
+    with pytest.raises(inbox.ERRORS):
+        inbox.discover(fresh_native.request)
