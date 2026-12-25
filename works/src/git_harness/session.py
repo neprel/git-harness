@@ -479,9 +479,7 @@ def _proofs(target: Target) -> dict:
 def current_session(target, adapters, timeout, *, data=None, environment=None):
     """Capture one fresh Native association; saved origins supply location only."""
     from . import history_origins
-    from .defaults import Environment
     from .harnesses.base import DiscoverRequest, DiscoverResult, Unsupported
-    from .history import HistoryStore, SourceIdentity
     from .runtime import Budget
 
     budget = Budget(timeout)
@@ -499,17 +497,10 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
         native for native in history_origins.load(target)
         if (native.harness, native.session_id) == (harness, sid)
     )
-    settings = environment or Environment.from_environ(os.environ)
-    snapshot = HistoryStore(target, settings).snapshot()
-    checkpoint = snapshot.sessions.get(SourceIdentity(harness, sid).key) if snapshot else None
-    if checkpoint is not None and checkpoint.history_context is not None:
-        origins = tuple(
-            native for native in origins if native.history_context == checkpoint.history_context
-        )
     results = []
     for origin in origins:
         result = adapter.discover(DiscoverRequest(
-            origin.launch_directory, dict(os.environ), sid,
+            origin.launch_directory, dict(os.environ if environment is None else environment), sid,
             {key: value for key, value in captured[harness].items() if key != "session_id"},
             history_context=origin.history_context, registration_path=target.path,
             timeout=budget.remaining(),
@@ -523,7 +514,6 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
         if (
             (native.harness, native.session_id) != (harness, sid)
             or native.launch_directory != origin.launch_directory
-            or native.history_context != origin.history_context
             or not isinstance(native.owner, RuntimeOwner)
             or not isinstance(native.owner.process, ProcessIdentity)
             or type(native.owner.process.pid) is not int

@@ -246,7 +246,9 @@ def fresh_native(tmp_path, monkeypatch):
             monkeypatch.setattr(inbox, "_process", lambda pid: process)
             monkeypatch.setattr(
                 metadata, "observe",
-                lambda *args: SimpleNamespace(created_at=identity.created_at),
+                lambda *args: SimpleNamespace(
+                    created_at=identity.created_at, client_version="2.1.358"
+                ),
             )
             for name in ("registered_owner", "native_session", "read_registration"):
                 monkeypatch.setattr(inbox, name, lambda *args: pytest.fail("saved proof lookup"))

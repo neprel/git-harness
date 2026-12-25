@@ -81,14 +81,13 @@ def test_changed_selection_during_native_observation_is_not_adopted(current):
     assert len(current.calls) == 1
 
 
-@pytest.mark.parametrize("change", ["sid", "context", "process", "missing"])
+@pytest.mark.parametrize("change", ["sid", "process", "missing"])
 def test_foreign_or_unknown_current_result_is_not_authority(current, change):
     discover = current.adapter.discover
     def foreign(request):
         result = discover(request)
         changes = {
             "sid": {"session_id": "source-B"},
-            "context": {"history_context": "other origin"},
             "process": {"owner": session.RuntimeOwner("", ProcessIdentity(-1, 1))},
             "missing": {"owner": None},
         }
@@ -132,3 +131,28 @@ def test_snapshot_context_without_receiving_local_origin_never_authorizes_native
     with pytest.raises(GitHarnessError, match="unavailable"):
         session.current_session(current.target, {"fixture": current.adapter}, 1)
     assert not current.calls
+
+
+def test_native_action_does_not_depend_on_valid_common_history(current):
+    from git_harness.history import HistoryStore
+
+    store = HistoryStore(current.target)
+    store.root.mkdir()
+    store.index_path.write_text("invalid unrelated canonical index")
+    before = store.index_path.read_bytes()
+    result = session.current_session(current.target, {"fixture": current.adapter}, 1)
+    assert result.owner.process == current.identity
+    assert store.index_path.read_bytes() == before
+
+
+def test_current_observation_does_not_replace_durable_read_context(current):
+    discover = current.adapter.discover
+    def refreshed(request):
+        result = discover(request)
+        return replace(
+            result, session=replace(result.session, history_context="fresh native context")
+        )
+    current.adapter.discover = refreshed
+    result = session.current_session(current.target, {"fixture": current.adapter}, 1)
+    assert result.history_context == "fresh native context"
+    assert history_origins.load(current.target)[0].history_context == current.native.history_context
