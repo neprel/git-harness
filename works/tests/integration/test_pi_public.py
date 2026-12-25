@@ -21,6 +21,9 @@ from git_harness.history import ProjectionBoundary
 from git_harness.invocation import installed_invocation
 from tests.unit.test_pi_launch import candidate as candidate
 from tests.unit.test_pi_managed import scope as scope
+from tests.unit.test_pi_native_discovery import current as current
+from tests.unit.test_pi_native_discovery import endpoint as endpoint
+from tests.unit.test_pi_native_discovery import launched as launched
 
 pytestmark = pytest.mark.integration
 
@@ -70,21 +73,32 @@ def test_public_unverified_discovery_and_platform_write_do_not_create_files(work
     assert adapter.capabilities.identity_environment == (native.REGISTRATION,)
 
 
-def test_public_discovery_uses_existing_registered_parent(scope, workspace, monkeypatch):
+def test_public_discovery_uses_actual_native_caller_without_saved_parent(launched, monkeypatch):
     import os
+    from types import SimpleNamespace
 
-    from git_harness.session import Target, register
+    from git_harness.harnesses.pi import managed
 
-    session, _, _, calls = scope
-    adapter = HARNESSES["pi"]
-    target = Target(workspace.work / "selected.json", workspace.work)
-    register(target, session, adapter, 2)
-    monkeypatch.setattr(os, "getppid", os.getpid)
-    request = DiscoverRequest(
-        workspace.work, {**workspace.environment, native.REGISTRATION: str(target.path)}
+    current, request, inspections = launched
+    request.registration_path.unlink()
+    caller = SimpleNamespace(
+        pid=current.identity.pid,
+        create_time=lambda: current.identity.created_at,
+        uids=lambda: SimpleNamespace(real=os.getuid()),
+        cwd=lambda: str(request.launch_directory),
+        cmdline=lambda: ["pi"],
+        parents=lambda: [],
     )
-    result = adapter.discover(request)
-    assert result.session.session_id == session.session_id
-    assert result.session.owner.process == session.owner.process
-    assert len(calls) == 1 and calls[0][1] == "probe"
-    assert isinstance(adapter.discover(replace(request, hook_payload={})), Unsupported)
+    monkeypatch.setattr(managed.psutil, "Process", lambda *args: caller)
+    request = replace(
+        request,
+        registration_path=None,
+        launch_process=None,
+        history_context=None,
+        environment=current.environment,
+    )
+    result = HARNESSES["pi"].discover(request)
+    assert result.session.session_id == current.value["session_id"]
+    assert result.session.owner.process == current.identity
+    assert inspections and current.calls == []
+    assert isinstance(HARNESSES["pi"].discover(replace(request, hook_payload={})), Unsupported)

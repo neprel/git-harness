@@ -13,7 +13,6 @@ from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ProbeRequest
 from git_harness.harnesses.pi import (
-    activity,
     native,
     protocol,
     read_context,
@@ -137,8 +136,8 @@ def native_reference(target, session, adapters, *, sid=None, process=None):
         ),
     )
     captured = registration.captured_origin(target, bare, Budget(2))
-    register(target, captured, adapters["pi"], 2, adapters=adapters)
-    return captured
+    data = register(target, captured, adapters["pi"], 2, adapters=adapters)
+    return replace(captured, owner=replace(captured.owner, agent_id=data["agent_id"]))
 
 
 def test_common_fresh_import_promotes_and_reuses_without_prior_b_owner(imported, workspace):
@@ -157,7 +156,7 @@ def test_common_fresh_import_promotes_and_reuses_without_prior_b_owner(imported,
     assert adapters["pi"].probe(ProbeRequest(session, 2)).available is None
     assert (
         adapters["pi"].probe(ProbeRequest(session, 2, registration_path=target.path)).available
-        is False
+        is None
     )
 
 
@@ -191,7 +190,7 @@ def test_absent_or_distinct_folder_selector_is_unknown_without_creating_files(im
     )
     assert (
         adapters["pi"].probe(ProbeRequest(session, 2, registration_path=selected.path)).available
-        is False
+        is None
     )
 
 
@@ -216,7 +215,7 @@ def sdk_value(session, reference):
     }
 
 
-def test_live_native_b_never_becomes_offline_from_ownerless_receipt(imported, monkeypatch):
+def test_live_native_b_requires_actual_sdk_capture_not_ownerless_receipt(imported, monkeypatch):
     target, session, adapters = imported
     reference = native_reference(target, session, adapters)
     assert reference.history_context == session.history_context
@@ -224,7 +223,15 @@ def test_live_native_b_never_becomes_offline_from_ownerless_receipt(imported, mo
     monkeypatch.setattr(
         protocol, "exchange", lambda *_args, **_options: {"status": "current", "native": value}
     )
-    request = ProbeRequest(session, 2, registration_path=target.path)
+    monkeypatch.setattr(
+        native,
+        "observe",
+        lambda value, process, cwd: (
+            reference.owner.process,
+            {native.REGISTRATION: str(target.path)},
+        ),
+    )
+    request = ProbeRequest(reference, 2, registration_path=target.path)
     assert adapters["pi"].probe(request).available is True
     # Positive native writer evidence takes precedence even after file extension.
     path = read_context.decode(session)["session_file"]
@@ -254,14 +261,22 @@ def test_changed_selected_records_during_native_observation_remain_unknown(
         return {"status": "current", "native": value}
 
     monkeypatch.setattr(protocol, "exchange", changed)
-    result = adapters["pi"].probe(ProbeRequest(session, 2, registration_path=target.path))
-    assert result.available is None and result.safe_queue is False
+    monkeypatch.setattr(
+        native,
+        "observe",
+        lambda value, process, cwd: (
+            reference.owner.process,
+            {native.REGISTRATION: str(target.path)},
+        ),
+    )
+    result = adapters["pi"].probe(ProbeRequest(reference, 2, registration_path=target.path))
+    assert result.available is (None if change == "owner-proof" else True)
+    assert result.safe_queue is (change == "history-pin")
 
 
 def test_unknown_known_backend_lifetime_is_not_treated_as_dead(imported, monkeypatch):
     target, session, adapters = imported
     native_reference(target, session, adapters)
-    monkeypatch.setattr(activity, "process_alive", lambda _: None)
     result = adapters["pi"].probe(ProbeRequest(session, 2, registration_path=target.path))
     assert result.available is None and result.safe_queue is False
 
@@ -284,7 +299,7 @@ def test_live_retired_view_or_different_sid_backend_remains_unknown(
     )
 
 
-def test_selected_known_backend_positive_death_can_establish_inactivity(
+def test_completed_import_does_not_infer_inactivity_from_old_backend_death(
     imported, processes, workspace
 ):
     target, session, adapters = imported
@@ -297,7 +312,7 @@ def test_selected_known_backend_positive_death_can_establish_inactivity(
     child.wait()
     assert (
         adapters["pi"].probe(ProbeRequest(session, 2, registration_path=target.path)).available
-        is False
+        is None
     )
     result = synchronize(
         HistoryStore(target),
@@ -352,7 +367,7 @@ def test_configured_directory_and_filename_flow_to_actual_import_selection(impor
     )
     assert (
         adapters["pi"].probe(ProbeRequest(session, 2, registration_path=target.path)).available
-        is False
+        is None
     )
     assert not (workspace.work / ".harness").exists()
 
@@ -361,18 +376,23 @@ def test_uncertain_import_recovers_same_candidate_without_republishing(
     pi_source, workspace, monkeypatch
 ):
     target, adapters = pi_source
-    proof = target.runtime_directory / "owners.json"
-    original_proof = proof.read_bytes()
-    publish = storage.materialize
-    calls = []
+    publish, read = storage.materialize, storage.read_import
+    calls, fail = [], [False]
 
-    def publish_then_damage_known_reference(request):
+    def published(request):
         result = publish(request)
         calls.append(result.session)
-        proof.write_bytes(b"{")
+        fail[0] = True
         return result
 
-    monkeypatch.setattr(storage, "materialize", publish_then_damage_known_reference)
+    def readback(request):
+        if fail[0]:
+            fail[0] = False
+            raise OSError("synthetic postpublication readback failure")
+        return read(request)
+
+    monkeypatch.setattr(storage, "materialize", published)
+    monkeypatch.setattr(storage, "read_import", readback)
     with pytest.raises(GitHarnessError) as error:
         synchronize(
             HistoryStore(target),
@@ -380,12 +400,11 @@ def test_uncertain_import_recovers_same_candidate_without_republishing(
             workspace.environment,
             SyncRequest(2, harness="pi", enable=True),
         )
-    assert error.value.code == "native_import_uncertain" and len(calls) == 1
+    assert error.value.code == "native_history_unavailable" and len(calls) == 1
     pending = HistoryStore(target)._pending()
     assert pending["candidate"]["source"]["session_id"] == calls[0].session_id
     path = calls[0].history_path
     prefix = path.read_bytes()
-    proof.write_bytes(original_proof)
     result = synchronize(
         HistoryStore(target),
         adapters,
