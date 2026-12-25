@@ -19,6 +19,7 @@ import psutil
 # Test helpers only. Product imports resolve from the installed distribution.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from git_harness.defaults import DEFAULTS, Environment  # noqa: E402
+from git_harness.errors import GitHarnessError  # noqa: E402
 from git_harness.harnesses import HARNESSES  # noqa: E402
 from git_harness.harnesses.antigravity import runtime  # noqa: E402
 from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest  # noqa: E402
@@ -300,7 +301,15 @@ class Actor:
         if not self.target.path.exists():
             return None, None
         data = read_registration(self.target)
-        session = current_session(self.target, HARNESSES, duration(DEFAULTS.timeout), data=data)
+        if (data["harness"] == "antigravity"
+                and set(data["antigravity"]) == {"api_address"}):
+            return None, None  # The validated parent's address is not a Native SID yet.
+        try:
+            session = current_session(self.target, HARNESSES, duration(DEFAULTS.timeout), data=data)
+        except GitHarnessError as error:
+            if error.code == "owner_changed":
+                return None, None  # Retry only the positively observed publication race.
+            raise
         owner = session.owner
         assert owner is not None and process_alive(owner.process) is True
         assert (owner.process.pid, owner.process.created_at) == (

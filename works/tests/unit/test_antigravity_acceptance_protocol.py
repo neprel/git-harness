@@ -1845,7 +1845,9 @@ def test_fixture_current_requires_the_exact_observed_native_child(workspace, pro
                              else RuntimeOwner("stable", observed))
     actor = controller.Actor.__new__(controller.Actor)
     actor.target, actor.native, actor.sid = target, identity, "selected"
-    monkeypatch.setattr(controller, "read_registration", lambda *args: {})
+    monkeypatch.setattr(controller, "read_registration", lambda *args: {
+        "harness": "antigravity", "antigravity": {"session_id": "selected"},
+    })
     monkeypatch.setattr(controller, "current_session", lambda *args, **kwargs: selected)
     requests = []
     monkeypatch.setitem(controller.HARNESSES, "antigravity", SimpleNamespace(
@@ -1905,3 +1907,71 @@ def test_read_facts_uses_current_child_and_readonly_descriptor_basis(
         assert facts["persisted_native_event_count"] == 0
     assert facts["descriptor_unchanged_during_read"] is (foreign or not changed)
     assert not target.runtime_directory.exists()
+
+
+
+def test_managed_pending_address_polls_without_probe_until_real_child_sid(
+    workspace, processes, monkeypatch,
+):
+    import sys
+    from types import SimpleNamespace
+
+    import psutil
+
+    from git_harness.harnesses.base import Activity, ProbeResult
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import NativeSession, RuntimeOwner, Target, atomic_json
+    from tests.native.antigravity import controller
+
+    child = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    target = Target(workspace.work / "pending.json", workspace.work)
+    pending = {"agent_id": "stable", "harness": "antigravity",
+               "antigravity": {"api_address": "https://127.0.0.1:19999"}}
+    atomic_json(target.path, pending)
+    actor = controller.Actor.__new__(controller.Actor)
+    actor.target, actor.native, actor.sid = target, identity, None
+    calls = []
+    selected = NativeSession("antigravity", "11111111-1111-4111-8111-111111111111",
+                             workspace.work, owner=RuntimeOwner("stable", identity))
+    monkeypatch.setattr(controller, "current_session", lambda *args, **kwargs:
+                        calls.append("current") or selected)
+    monkeypatch.setitem(controller.HARNESSES, "antigravity", SimpleNamespace(
+        probe=lambda request: calls.append("probe")
+        or ProbeResult(True, Activity.IDLE, "synthetic Native SDK"),
+    ))
+    before = target.path.read_bytes()
+    assert actor.current() == (None, None)
+    assert calls == [] and actor.sid is None and target.path.read_bytes() == before
+    ready = {**pending, "antigravity": {**pending["antigravity"],
+                                      "session_id": selected.session_id}}
+    atomic_json(target.path, ready)
+    assert actor.current()[0] is selected
+    assert actor.sid == selected.session_id and actor.selected_native is selected
+    assert calls == ["current", "probe"]
+
+
+@pytest.mark.parametrize("code", ["owner_changed", "native_pending", "invalid_registration",
+                                 "owner_unavailable"])
+def test_current_polls_only_closed_selection_change_and_preserves_other_errors(
+    tmp_path, monkeypatch, code,
+):
+    from git_harness.errors import GitHarnessError
+    from git_harness.session import Target, atomic_json
+    from tests.native.antigravity import controller
+
+    target = Target(tmp_path / "selected.json", tmp_path)
+    atomic_json(target.path, {"agent_id": "stable", "harness": "antigravity",
+                             "antigravity": {"session_id": "selected"}})
+    actor = controller.Actor.__new__(controller.Actor)
+    actor.target = target
+    error = GitHarnessError(code, "synthetic SDK refusal")
+    def refuse(*args, **kwargs):
+        raise error
+    monkeypatch.setattr(controller, "current_session", refuse)
+    if code == "owner_changed":
+        assert actor.current() == (None, None)
+    else:
+        with pytest.raises(GitHarnessError) as captured:
+            actor.current()
+        assert captured.value is error
