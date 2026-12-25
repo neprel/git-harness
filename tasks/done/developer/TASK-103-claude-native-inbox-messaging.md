@@ -22,8 +22,8 @@ Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1
 - [x] Current selected native Inbox discovery and one bounded framed send replace owned development Channels launch/server/bridge delivery; no replacement transport service or terminal fallback.
 - [x] Exactly recognized old owned Channels resources are removed idempotently; general MCP/user hooks/config/trust and unknown customized entries are preserved.
 - [x] Completed submission versus known refusal/unavailable/partial unknown outcomes follow approved003; no fake model/receipt guarantee or automatic retry.
-- [ ] Owning protocol/history/config/discovery and negative controls preserve exact text/from/currentSID, branch/provenance/losses, ordinary direct/managed fresh/resume/clear and installation resource behavior.
-- [ ] Component source/docs/requirements/parity and appropriate focused checks are ready for independent review; actual final bothOS Native receiving/reply/persistence qualifications remain108 without invented credit.
+- [x] Owning protocol/history/config/discovery and negative controls preserve exact text/from/currentSID, branch/provenance/losses, ordinary direct/managed fresh/resume/clear and installation resource behavior.
+- [x] Component source/docs/requirements/parity and appropriate focused checks are ready for independent review; actual final bothOS Native receiving/reply/persistence qualifications remain108 without invented credit.
 
 ## Progress
 Affected correction submitted at **1bfd93d2c50371fecf7dd90754dfb79c5c21c1fd** on initial componenta04fadca. Exactly three paths: Inbox same-child publication, its causal owning control and two requirement-map rows. TASK104 remains a read-only mapping checkpoint and adds no product changes to this source.
@@ -56,6 +56,13 @@ An in-memory source control executed the actual pinned encode, preserve_endpoint
 
 No additional blocker identified in this component inspection. One framed stdlib send, no application-ACK dependency, pre-write unavailable versus attempted-write uncertain5/no retry, native-only routing, selective exact-owned legacy cleanup/general-MCP preservation and removal of operational bridge assets are otherwise coherent at the submitted source/controls scope. Native envelope/history/policy/clear/resume/bothOS proof remains108; existing Core ledgers/shared detach/periodic sync belong104–106 and are not rejection grounds here. Return directly to original developer1; preserve104 WIP and use a correction pin scoped to103. Affected re-review should reuse adequate unchanged proof. Mind: applied the existing native-binding-retention complete-context lesson and NORM001; no new raw evidence/knowledge duplicate required.
 
+
+### Affected re-review — reviewer/1, 2026-12-25
+**ACCEPT component — all five ACs PASS; B1/B2 resolved, no remaining BLOCKER/DEBT.** Exact correction1bfd93d2c50371fecf7dd90754dfb79c5c21c1fd changes only Inbox context preservation, its owning test and the two affected testing-map rows atop initiala04fadca. Full initial review and adequate1887Claude/171shared/Ruff/installed-wheel configuration proof remain scoped to unchanged behavior; the93affected passing controls cover the changed path, without another Native/full-suite/package freshness run.
+
+B1 now retains the complete validated current opaque history_context under the existing registration lock for the same actual process/runtime/SID/cwd/profile, with an optional current socket. This applies even when the hook has no socket; it does not adopt the caller's owner or borrow a foreign profile/source. The realistic version-enriched supervisor candidate is passed through actual Core register and the checkpoint source-context guard in both socket-present/absent cases; reported2RED→93P and preserved foreign/old-sender controls address the original failure. No codec/equality/prefix guard was weakened. B2 maps current Inbox/binding/configuration checks and completed submission meaning, removing the deleted test/operational Channels proof while retaining TASK108-held Native receiving/persistence/bothOS scope.
+
+This is independent component acceptance only. Actual Native Inbox reply/persisted format/policy/idle-busy/fresh-resume-clear/bothOS and full release qualification remain TASK108. Existing Core ownership removal, shared-view exit and periodic/cold history are TASK104–106, not satisfied here. No source edits, Native, release action or current-contract application by reviewer. Preserve initial return/findings as history; move normally to done/developer for manager closure. Mind: complete validated binding retention and requirement-proof traceability applied; no new knowledge duplicate.
 
 ## Decisions
 Ownerapprovedexact023packet; task-estimate/activation remains separate. No duplicateproof/receipt/substituteframework or silentrequirement/gate waiver.
