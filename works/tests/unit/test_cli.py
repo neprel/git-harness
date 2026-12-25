@@ -55,9 +55,10 @@ def test_every_command_help_and_explicit_unsupported(name, options, capsys):
     assert f"unsupported: {name} is not implemented" in result.err
 
 
-def test_root_help_version_and_no_command(capsys):
-    assert main([]) == 0
-    assert "watcher" in capsys.readouterr().out
+def test_root_help_version_and_no_command(capsys, monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    assert main([]) == ExitCode.INVALID
+    assert "--harness" in capsys.readouterr().err
     assert main(["--help"]) == 0
     assert "timer" in capsys.readouterr().out
     assert main(["--version"]) == 0
@@ -385,3 +386,21 @@ def test_common_error_mapping(monkeypatch, capsys, error, expected):
     result = capsys.readouterr()
     assert result.out == "" and result.err
     assert "do not expose" not in result.err
+
+
+@pytest.mark.parametrize("options", [[], ["--harness", "pi"], ["--print", "--harness", "claude"]])
+def test_root_and_run_share_typed_options(options):
+    parser = build_parser()
+    root = vars(parser.parse_args(options))
+    run = vars(parser.parse_args(["run", *options]))
+    assert root.pop("command") is None
+    assert run.pop("command") == "run"
+    assert root == run
+
+
+def test_bare_dispatches_the_same_run_command(monkeypatch):
+    seen = []
+    monkeypatch.setattr(COMMANDS["run"], "execute", lambda args: seen.append(args) or 0)
+    assert main([]) == main(["run"]) == main(["--harness", "pi"]) == 0
+    assert all(args.command == "run" for args in seen)
+    assert seen[-1].harness == "pi"
