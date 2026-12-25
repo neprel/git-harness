@@ -291,3 +291,25 @@ def test_known_completed_call_stays_submitted_when_its_endpoint_closes(endpoint)
     finally:
         thread.join()
     assert reply["status"] == "submitted" and not errors
+
+
+def test_readonly_sdk_probe_has_no_core_identity_or_activation_fields(endpoint):
+    listener, native, path = endpoint
+    thread, observed, errors = serve(listener)
+    try:
+        reply = protocol.inspect(str(path), native.owner.process, 1)
+    finally:
+        thread.join()
+    assert not errors and reply["status"] == "current"
+    assert observed == [{"version": 1, "operation": "probe"}]
+
+
+def test_readonly_sdk_probe_never_accepts_submission_result(endpoint):
+    listener, native, path = endpoint
+    thread, observed, errors = serve(listener, status="submitted")
+    try:
+        with pytest.raises(protocol.ProtocolError):
+            protocol.inspect(str(path), native.owner.process, 1)
+    finally:
+        thread.join()
+    assert not errors and observed == [{"version": 1, "operation": "probe"}]

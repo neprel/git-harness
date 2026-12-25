@@ -21,6 +21,9 @@ from . import activity, native, protocol, read_context, storage
 from .history import _load
 
 
+class PublicationRefused(RuntimeError):
+    """Native context is verified; only ordinary Core publication failed."""
+
 def selected_file(value):
     path = read_context.path(value)
     if path.is_symlink() or (path.exists() and not path.is_file()):
@@ -115,13 +118,12 @@ def registration(context, endpoint, target, identity, budget, adapters, environm
             **TmuxTransport().discover_current(session, environment, budget.remaining()),
         },
     )
-    committed = register(
-        target,
-        session,
-        adapters["pi"],
-        budget.remaining(),
-        adapters=adapters,
-    )
+    try:
+        committed = register(
+            target, session, adapters["pi"], budget.remaining(), adapters=adapters,
+        )
+    except (GitHarnessError, OSError) as error:
+        raise PublicationRefused("Pi Core publication is unavailable") from error
     return {
         "version": 1,
         "target": str(target.path),
@@ -264,7 +266,7 @@ def main(arguments=None):
     ) as error:
         # Fixed codes only: never print native payloads, argv, paths or exception
         # details from the caller/OS into the TUI or a persisted diagnostic.
-        stage = {
+        stage = "native_publication" if isinstance(error, PublicationRefused) else {
             "Pi native context fields differ": "native_context",
             "Pi native interactive mode differs": "native_mode",
             "Pi native parent identity differs": "native_parent",

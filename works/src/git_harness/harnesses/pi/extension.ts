@@ -3,7 +3,7 @@ import { type ExtensionAPI, type ExtensionContext, getAgentDir } from "@earendil
 import * as sdk from "@earendil-works/pi-coding-agent"
 import { createServer, type Server, type Socket } from "node:net"
 import { spawn } from "node:child_process"
-import { chmodSync, lstatSync, mkdtempSync, realpathSync, rmdirSync } from "node:fs"
+import { chmodSync, closeSync, constants, fstatSync, lstatSync, mkdtempSync, openSync, readSync, realpathSync, rmdirSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { TextDecoder } from "node:util"
@@ -13,7 +13,7 @@ const MAX_FRAME = 65536
 const FRAME_MS = 2000
 const HELPER_MS = 5000
 const failureCodes = new Set(["native_context", "native_mode", "native_parent", "native_command",
-  "native_route", "native_resource", "native_changed", "native_build", "native_operation", "helper_failed"])
+  "native_route", "native_resource", "native_changed", "native_build", "native_operation", "native_publication", "helper_failed"])
 const extension = realpathSync(fileURLToPath(import.meta.url))
 const clientEntry = realpathSync(process.argv[1])
 const clientExecutable = realpathSync(process.execPath)
@@ -34,7 +34,7 @@ type Native = {
 type Scope = {
   ctx: ExtensionContext; sid: string; file: string; launch: string;
   directory: string; endpoint: string; server: Server; inode?: bigint;
-  active: boolean; closing: boolean; agentId?: string; origin?: Native;
+  active: boolean; closing: boolean; target?: string; origin?: Native;
   connections: Set<Socket>
 }
 
@@ -135,17 +135,46 @@ export default function (pi: ExtensionAPI) {
     await new Promise<void>(done => scope.server.close(() => done()))
     try { rmdirSync(scope.directory) } catch { warn("own endpoint directory cleanup incomplete") }
   }
+  const matchesOrigin = (scope: Scope, native: Native | undefined) => {
+    const origin = scope.origin
+    return native && origin && ["agent_directory", "session_directory", "session_file", "launch_directory"]
+      .every(key => (native as any)[key] === origin[key])
+  }
+  const selected = (scope: Scope, request: any) => {
+    if (!scope.target || typeof request.agent_id !== "string" || !request.agent_id ||
+        request.session_id !== scope.sid) return false
+    let fd: number | undefined
+    try {
+      if (realpathSync(scope.target) !== scope.target) return false
+      fd = openSync(scope.target, constants.O_RDONLY | constants.O_NOFOLLOW)
+      const before = fstatSync(fd)
+      if (!before.isFile() || before.uid !== process.getuid!() || before.size > 1048576) return false
+      const bytes = Buffer.alloc(1048577)
+      let size = 0, count = 0
+      while ((count = readSync(fd, bytes, size, bytes.length - size, null)) > 0) {
+        size += count
+        if (size > 1048576) return false
+      }
+      const after = fstatSync(fd), path = lstatSync(scope.target)
+      if (["dev", "ino", "size", "mtimeMs", "ctimeMs"].some(key =>
+          (before as any)[key] !== (after as any)[key] || (before as any)[key] !== (path as any)[key])) return false
+      const data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, size)))
+      return data?.harness === "pi" && data.agent_id === request.agent_id &&
+        data.pi?.session_id === scope.sid && data.pi.socket === scope.endpoint
+    } catch { return false }
+    finally { if (fd !== undefined) closeSync(fd) }
+  }
   const respond = (scope: Scope, socket: Socket, request: any) => {
     const base = Object.fromEntries(Object.entries(request).filter(([key]) => key !== "message"))
     let native = snapshot(scope)
     let status = !scope.active ? "revoked" : "unknown"
-    const origin = scope.origin
-    const bound = native && origin && ["agent_directory", "session_directory", "session_file", "launch_directory"]
-      .every(key => (native as any)[key] === origin[key])
-    if (scope.agentId && request.agent_id === scope.agentId && request.session_id === scope.sid && native && bound) {
+    const bound = matchesOrigin(scope, native)
+    const observation = request.operation === "probe" && request.agent_id === undefined &&
+      request.session_id === undefined
+    if (native && bound && (observation || selected(scope, request))) {
       if (request.operation === "probe") status = "current"
       else if (!scope.closing) {
-        // Completion is submission, not a receipt or model-completion claim.
+        // Read-only observation grants nothing. Recheck the real selection at SEND.
         status = "uncertain"
         try {
           pi.sendUserMessage(request.message, { deliverAs: "followUp" })
@@ -175,11 +204,14 @@ export default function (pi: ExtensionAPI) {
           if (data.at(-1) !== 10 || data.subarray(0, -1).includes(10)) throw Error("frame")
           const raw = new TextDecoder("utf-8", { fatal: true }).decode(data.subarray(0, -1))
           const request = JSON.parse(raw)
-          const keys = ["version", "operation", "agent_id", "session_id"]
+          const observation = request.operation === "probe" && request.agent_id === undefined &&
+            request.session_id === undefined
+          const keys = observation ? ["version", "operation"] : ["version", "operation", "agent_id", "session_id"]
           if (request.operation === "send") keys.push("message")
           if (JSON.stringify(request) !== raw || !same(Object.keys(request), keys) ||
               request.version !== 1 || !["probe", "send"].includes(request.operation) ||
-              typeof request.agent_id !== "string" || !request.agent_id ||
+              !observation && (typeof request.agent_id !== "string" || !request.agent_id ||
+                typeof request.session_id !== "string" || !request.session_id) ||
               request.operation === "send" && (typeof request.message !== "string" || !request.message)) throw Error("request")
           respond(scope, socket, request)
         } catch { socket.destroy() }
@@ -209,16 +241,17 @@ export default function (pi: ExtensionAPI) {
       if (!native) throw Error("native startup context changed")
       const prepared = await invoke("prepare", { extension, native }, scope.launch)
       if (prepared.launch_directory !== scope.launch || typeof prepared.target !== "string") throw Error("target resolution mismatch")
+      scope.target = prepared.target
+      scope.origin = native
       const registration = await invoke("register", { extension, native: snapshot(scope), socket: scope.endpoint, target: prepared.target }, scope.launch)
       if (!scope.active || current !== scope || !snapshot(scope) || registration.target !== prepared.target ||
           registration.session_id !== scope.sid || typeof registration.agent_id !== "string" ||
           !registration.agent_id) throw Error("registration target mismatch")
-      scope.agentId = registration.agent_id
-      scope.origin = native
     } catch (error) {
       const code = error instanceof Error && failureCodes.has(error.message) ? error.message : "startup"
       const diagnostic = error instanceof Error ? helperDiagnostic((error as Error & { diagnostic?: unknown }).diagnostic) : undefined
-      warn("startup did not verify Core registration [" + code + "]" + (diagnostic ? " [d:" + diagnostic.join(",") + "]" : "")); await close(scope)
+      warn("startup did not verify Core registration [" + code + "]" + (diagnostic ? " [d:" + diagnostic.join(",") + "]" : ""))
+      if (code !== "native_publication" || !scope.target || !matchesOrigin(scope, snapshot(scope))) await close(scope)
     }
   })
   pi.on("session_shutdown", async event => {

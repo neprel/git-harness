@@ -74,16 +74,31 @@ def exchange(native, operation, timeout, *, message=None):
     endpoint = native.endpoints.get("socket")
     if not isinstance(endpoint, str) or not endpoint:
         raise ProtocolError("Pi native socket is missing")
-    path = Path(endpoint)
-    identity = _endpoint(path)
     request = {
-        "version": 1,
-        "operation": operation,
-        "agent_id": owner.agent_id,
-        "session_id": native.session_id,
+        "version": 1, "operation": operation,
+        "agent_id": owner.agent_id, "session_id": native.session_id,
     }
     if operation == "send":
         request["message"] = message
+    return _exchange(endpoint, owner.process, request, budget)
+
+
+def inspect(endpoint, process, timeout):
+    """Read the actual SDK snapshot before Core publication; never enable SEND."""
+    if (
+        type(process.pid) is not int or process.pid <= 0
+        or type(process.created_at) not in {int, float}
+        or not math.isfinite(process.created_at) or process.created_at <= 0
+        or process_alive(process) is not True
+    ):
+        raise ProtocolError("Pi captured Native process is unavailable")
+    return _exchange(endpoint, process, {"version": 1, "operation": "probe"}, Budget(timeout))
+
+
+def _exchange(endpoint, process, request, budget):
+    operation = request["operation"]
+    path = Path(endpoint)
+    identity = _endpoint(path)
     frame = (
         json.dumps(request, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
         + b"\n"
@@ -95,9 +110,9 @@ def exchange(native, operation, timeout, *, message=None):
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
             connection.settimeout(budget.remaining())
             connection.connect(str(path))
-            if peer_identity(connection) != (owner.process.pid, os.geteuid()):
+            if peer_identity(connection) != (process.pid, os.geteuid()):
                 raise ProtocolError("Pi socket peer differs from the expected native owner")
-            if _endpoint(path) != identity or process_alive(owner.process) is not True:
+            if _endpoint(path) != identity or process_alive(process) is not True:
                 raise ProtocolError("Pi socket changed before request")
             connection.settimeout(budget.remaining())
             attempted = operation == "send"
@@ -134,12 +149,12 @@ def exchange(native, operation, timeout, *, message=None):
                 or reply["status"] == "current"
                 and (
                     not isinstance(reply["native"], dict)
-                    or reply["native"].get("pid") != owner.process.pid
+                    or reply["native"].get("pid") != process.pid
                 )
             ):
                 raise ProtocolError("Pi reply does not bind the exact request and owner")
             if not (operation == "send" and reply["status"] == "submitted") and (
-                _endpoint(path) != identity or process_alive(owner.process) is not True
+                _endpoint(path) != identity or process_alive(process) is not True
             ):
                 raise ProtocolError("Pi endpoint or process changed during request")
             budget.remaining()

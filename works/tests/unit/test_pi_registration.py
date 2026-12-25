@@ -189,8 +189,10 @@ def test_different_sid_live_replacement_remains_refused(runtime, tmp_path):
     first = register_scope(runtime, tmp_path, "first")
     context, identity, environment = runtime
     changed = {**context, "session_id": "20000000-0000-4000-8000-000000000000"}
-    with pytest.raises(GitHarnessError, match="another live runtime"):
+    with pytest.raises(registration.PublicationRefused, match="Core publication") as failure:
         register_scope((changed, identity, environment), tmp_path, "second")
+    assert isinstance(failure.value.__cause__, GitHarnessError)
+    assert failure.value.__cause__.code == "live_owner"
     assert (
         json.loads(registration.selected_file(first["target"]).read_text())["agent_id"]
         == first["agent_id"]
