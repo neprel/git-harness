@@ -4,8 +4,8 @@ For command parameters, JSON fields and errors, see [sync and run](cli.md#sync).
 
 Normal managed runs checkpoint completed conversation before resume/switch and
 after foreground exit through the same operation as explicit `sync`. Native
-startup/shutdown callbacks register or stop original workers without bulk history
-work. Existing supported completed-turn checkpoints apply only to enabled targets;
+startup callbacks can refresh their actual selected frontend. SID-only End/reload
+callbacks do not borrow worker handles or perform bulk history work. Existing supported completed-turn checkpoints apply only to enabled targets;
 there is no background history observer. After an ordinary direct launch, use
 explicit `sync` or the next managed run. Abrupt death cannot guarantee that every
 displayed turn reached native storage.
@@ -226,8 +226,8 @@ Read-only snapshot/pin checks bind shared bytes, local checkpoint bytes and impo
 bytes, including file absence, and reject pending transactions. Re-read those
 physical states after validation as existing coherent-read rules require. Final
 guarded spawn holds the existing history lease and target mutation lock, rechecks
-the expanded pin and relevant exact local activity/cursors, then publishes the
-existing spawn proof. No lease descriptor is inherited by the child. No preview
+the expanded pin and relevant exact local activity/cursors, before creating the actual child. No launch receipt is persisted and no lease
+descriptor is inherited by the child. No preview
 creates locks/logs/runtime directories, converts metadata or initializes Native
 storage; uncertain cold reads keep their current refusal.
 
@@ -304,7 +304,7 @@ synthetic Core/codec directions, per-adapter native proofs and one all-five nati
 Core cycle; it does not claim twenty native pair executions.
 
 On normal managed OpenCode quit, Core settles the original session before its
-history checkpoint. It verifies the captured owner generation, backend birth and
+history checkpoint. It verifies the captured Native association, backend birth and
 profile, and sends at most one SID-wide interrupt with `resume=false` if the
 session is active. It waits for inactivity and checks again around export and
 publication. An unknown state, changed association or observed restart fails the
@@ -430,11 +430,14 @@ Cross-provider materialization warns before native writing; resumed cloud client
 can send earlier context to their providers. No automatic redaction is promised.
 
 Managed shutdown `sync --hook H` does nothing for disabled targets. Enabled hooks
-require the exact current session and locally cached expected owner. Ownership is
-rechecked after the history lease and under short target leases before publication;
-delayed hooks cannot checkpoint over a replacement runtime. Hooks must still
-attempt stop even when synchronization fails; see the installed native
-[lifecycle integrations](configuration.md).
+require their actual originating Native session/process. Selection is rechecked
+after the history lease and under short target locks before publication; delayed
+hooks cannot checkpoint over another selected frontend. A managed parent keeps
+its original read source in memory. A validated same-frontend Claude clear can
+change the selected SID while its ended original source is finalized under a
+separate current-selection guard. Other frontend publication refuses old writes.
+Worker cleanup uses only parent-captured resources and still runs after history
+failure; see the installed [lifecycle integrations](configuration.md).
 
 After a native import reports a verified created session, a durable private intent
 stores its exact ID and projection loss counters, never transcript/auth contents.
@@ -456,53 +459,43 @@ never becomes a fresh-session fallback. Repeated unchanged sync adds no duplicat
 `run --print` performs read-only sync/launch planning. A migration plan lists steps
 rather than inventing an ID or pretending destination losses are known.
 
-Run checks the locally bound canonical source and relevant local destination even if
-agent.json is absent, before native writing or launch. Portable-only source IDs
-do not trigger source-machine lookups. An activity check runs again
-at the shared operation's materialization boundary. Unknown/unsupported/failed
-source proof refuses the switch without a destination write.
+Run validates the canonical history and retained read/import origins needed by
+the operation. Portable source IDs do not become source-machine process lookups.
+Native materialization still validates exact prefix/projection/readback and its
+candidate's activity boundary. Pi's ownerless sealed-file absence observation is
+limited to the exact verified pending import; it does not grant SEND or ordinary
+current-session availability.
 
-A separate private launch lease serializes attempts while allowing init to acquire
-the target mutation lock. Confirmed or uncertain active ownership blocks launch.
-A durable spawn intent binds exact previous descriptor, boot, launcher/child process
-identity and requested harness/session. A restored cross-harness init can use this
-live handoff only to authorize a fresh old-session activity probe, even when the
-old local process proof is dead/stale. The check routes through the old
-harness's own adapter under the target lock. Active/unknown/unsupported/error
-results still refuse replacement. Direct unrelated init gets no exception.
+A positively observed open Native session produces one Continue/cancel choice
+before configuration/history changes. Noninteractive execution reports the
+conflict; cancellation preserves state. Missing, old-boot or unknown former
+runtime metadata is not an additional admission veto. No separate private launch
+lease, activation ledger or spawn intent is created. The owning Native launch
+still applies its own writer/session rules; Git Harness does not silently fork
+the saved SID or repair Native records.
 
 Interactive execution uses an argument array, target cwd and inherited terminal
 I/O. Verified adapter identity environment keys are stripped from inherited values;
 other user/auth/configuration settings are preserved. Missing init confirmation
 warns once after the operation budget or early exit; it does not kill/relaunch the
 child or impose an interactive lifetime. Run waits for and returns the child's
-status, with signal termination mapped to 128 + signal. Lost parent/unknown spawn
-outcomes remain conservative conflicts; no automatic retry or native termination.
+status, with signal termination mapped to 128 + signal. A changed selection during child discovery prevents stale publication. No
+automatic retry or unrelated Native termination follows startup uncertainty.
 
-A prepared launch binds a content-free digest of the exact validated index and
-private import state while synchronization still holds its writer lease. This
-binds enabled/disabled state, canonical boundary and every cursor/projection/
-mapping, including changes that keep the integer revision unchanged. Planning
-checks the binding again after the adapter returns its arguments. The final spawn
-holds the same history lease as writers, then the target mutation lock, verifies
-that binding, and performs read-only cursor/prefix synchronization plus activity
-checks. Changed or unresolved state conflicts without another import or launch.
-No file descriptor for these leases is inherited by the child. Both leases end
-immediately after guarded spawn/proof publication, before child init and waiting;
-the separate launch lease remains responsible for duplicate attempts.
+A prepared launch binds a content-free digest of the validated shared index,
+local checkpoints and pending import state, including absence. Planning rechecks
+that binding after obtaining the adapter's arguments. Guarded spawn takes the
+existing history/target locks only for final pin/selection validation and child
+creation; neither Native initialization nor lifetime waiting holds those locks.
+No lock is inherited by the child. The parent then discovers its captured actual
+child/descendant and publishes only if the selected descriptor has not changed.
+There is no persisted handoff to adopt after parent death.
 
-Activity proof covers the local descriptor binding and every exact retained local
-native identity, including older projections that may still have a writer.
-Checks share the operation's activity-proof budget and fail closed when it runs
-out. These checks do not scan unrelated histories or invent endpoints; they rely
-on each named adapter's verified inactivity attestation for the recorded session.
-Unsupported, unknown and failed proof never count as inactivity.
-
-A copied descriptor with only portable provenance and no local checkpoint/owner
-binding does not authorize resume or a source endpoint query. Replacing it during
-init still requires the exact current managed launch handoff and verified new
-local process/enrollment. Direct init, stale spawn proof, retained activation
-state loss and actual local bindings keep their existing refusal rules.
+A copied descriptor retains logical identity and Native IDs, not current process
+authority. Required local read origins and import contexts remain distinct from
+liveness. Explicit init or managed selection may update addressing without
+manufacturing a process. Invalid source data, changed history pins and unresolved
+imports remain errors; deleting old runtime files is not a recovery operation.
 
 A surviving private native-import intent without its canonical index is a conflict,
 not disabled history. Read-only status reports that conflict. Final spawn refuses

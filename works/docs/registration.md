@@ -1,13 +1,14 @@
 # Registration and check
 
-`init` registers a session without launching it. Configured integrations supply
-verified native process/session identity. Manual `--harness H --session ID`
-supports descriptor-only registration without inventing a native PID; it does not
-supply live ownership, delivery or callback authority. A fresh SID-only init can
-succeed while `check` reports unknown. Live/unknown previous-owner replacement
-checks still apply. Caller environment endpoints never enrich an explicit other
-session. Adapters require their verified configured startup modes for native
-operations; OpenCode's TUI plugin supplies the live local receipt.
+`init` selects a session without launching it. Configured integrations supply
+current Native process/session observations. Manual `--harness H --session ID`
+saves addressing without inventing a Native PID; it does not establish delivery
+or callback authority. SID-only init can succeed while `check` reports unknown.
+Explicit selection preserves logical identity and other saved Native IDs. A
+managed launch handles a positively observed live selection with one Continue
+or cancel choice; missing, stale or unknown former process data is not a second
+launch veto. Caller environment endpoints do not enrich an explicit other SID.
+Adapters still require their supported Native startup/configuration modes.
 See the [CLI reference](cli.md#init) and [configured modes](../README.md#five-harnesses-explicit-boundaries).
 
 Target lookup resolves relative to the command launch directory, in order:
@@ -28,7 +29,7 @@ an explicit configured filename or `.json` path stays unchanged. Completion
 creates nothing. Commands that need a registration reject a missing file.
 The launch rules above apply to new discovery or launch. Existing runtimes keep
 their exact descriptor-bound captured launch context across directory, file and
-symlink references. Missing ownership proof stays unknown; a retained SID does not repair it.
+symlink references. A retained SID or copied read location does not establish current Native activity.
 
 `agent.json` contains the current harness, its native ID, all previously used
 native IDs and an animal name with a four-character alphanumeric suffix from
@@ -48,53 +49,43 @@ that selected frontend supplies the actual SID, model and state; an older
 different endpoint cannot take over. An empty Native SID withdraws those fields.
 Saved activity is a last observation, not proof that a process is still live.
 
-Adapters must provide stable runtime evidence: native identity, fixed launch
-directory, a runtime identifier, and the native owner process PID and OS process
-creation timestamp. A hook must identify that process rather than its temporary
-CLI child. A process with the same native session ID but a different creation
-time or runtime identifier is a different runtime. A live previous owner blocks
-replacement. Missing ownership proof requires a definite offline native probe;
-unknown availability fails with exit 5. Delayed hooks with dead process evidence
-cannot overwrite a new registration. A restored cross-harness descriptor requires
-an exact live run handoff (previous descriptor digest, boot, launcher/child proof
-and requested harness/session), then a fresh old-session probe through its own
-adapter under the target mutation lock, including a valid handoff whose old local
-process proof is dead/stale. A present unverified launch intent refuses replacement.
-The handoff never substitutes for native
-inactivity proof. Active, unknown, unsupported and failed probes refuse replacement;
-ordinary unrelated cross-harness init retains its conservative rejection. See
-[history and launch](history.md) for the launch lease and recovery behavior.
+Current actions resolve the selected Native conversation through its owning
+adapter. The observation includes its actual process identity, Native SID,
+launch context and action endpoint. Saved addressing, a transcript or a pane
+alone cannot supply that association. Delivery rechecks the selected recipient
+before submission; workers retain their original process/SID/endpoint rather
+than adopting today's selection. A callback can refresh its verified selected
+frontend; a different frontend needs explicit selection. A shared backend socket
+alone is not a frontend discriminator. Codex shared-backend callbacks cannot
+select another SID; automatic shared-view changes remain a separate qualified-mode
+boundary.
 
-The local state is stored beside the descriptor in `.FILENAME.runtime/`, with
-owner-only permissions on newly created runtime directories and files. Its `owners.json` current record binds
-the descriptor to runtime identity, a private generation and a versioned OS boot
-digest. A true runtime/root transition rotates that generation; an idempotent
-repeat keeps it. Same-process A→B→A has distinct generations even though its logical
-ID, PID/birth and native SID can match again. Former source locators do not confer
-live authority. `launch.json` holds only the active
-managed foreground handoff. There is no enrollment registry or polling service.
-Linux uses `/proc/sys/kernel/random/boot_id`; macOS uses a bounded absolute
-`/usr/sbin/sysctl -n kern.bootsessionuuid` query. The digest is cached only in the
-current process. A PID match alone is insufficient. Valid foreign-boot proof is
-stale. Legacy random-node or malformed boot proof is unknown and cannot authorize
-replacement or signaling. Unverified platforms, including Windows, fail closed
-for runtime ownership; no Windows integration support is claimed. Descriptor edits invalidate the proof. Proof is local operational
-evidence, not an authentication credential or a tamper-resistant security token.
-The directory's `.gitignore` excludes its contents, including the OS mutation
-lock. Do not force-add runtime files. Descriptor/history tracking is opt-in;
-this CLI does not commit or push. History may contain private code or credentials;
-Git history retains deleted data.
+There is no private Native owner generation, activation ledger, launch receipt
+or long-lived admission lease. Parent commands retain their actual child and
+created worker handles in memory. SID-only End/reload callbacks cannot look up
+successor cleanup authority. Reboot or missing old runtime files does not require
+a manual reset. Owning Native adapters still refuse unsupported or ambiguous
+current observations, without terminating the user's TUI.
 
-Mutation locks are OS locks with bounded acquisition, automatically released on
-process exit. Aliases lock the canonical file. Publication writes and fsyncs a
-private temporary file, then replaces the descriptor atomically. Ownership proof
-is published first and retains the previous descriptor digest. An interrupted or
-failed descriptor publication therefore leaves the prior descriptor and its
-proof usable. If public bytes are unchanged, atomic replacement of the private
-record itself commits the generation, without rewriting the public descriptor.
-A subsequent mutation reconciles obsolete proof entries. Legacy receipts remain
-readable; a verified same-runtime registration acquires a generation once. A
-legacy callback cannot act on that newer generation by matching the logical ID.
+Ignored `.FILENAME.runtime/` state contains short OS mutation locks, data-only
+`history-origins.json` read/import locations and exact worker resource state.
+Legacy owner files remain unchanged and can supply validated old read locations;
+their PID/boot/generation fields do not authorize current Native actions. A read
+location is not proof of liveness. Worker records retain their own actual PID,
+birth, arguments and boot checks to prevent signaling unrelated processes.
+New private files/directories have owner-only permissions. Do not force-add
+runtime files. Descriptor/history tracking is opt-in; this CLI does not commit
+or push. History may contain private code or credentials, and Git retains deleted
+data. Diagnostics use the target directory's `diagnostics.log`; logging failure
+does not veto startup.
+
+Publication prepares Native/context observations outside the short target lock,
+then rechecks the captured selection and merges the latest saved configuration.
+It writes/fsyncs a private temporary file and replaces the descriptor atomically.
+A concurrent different selection refuses the stale publication. Mutation locks
+release on process exit; no Native API or process-exit wait holds the target
+lock. Unreadable legacy runtime bytes are preserved, diagnosed and do not create
+a new admission requirement.
 
 `check --json` reports `agent_id`, `harness`, `session_id`, `available`, `status`,
 `transports`, `watchers`, `timers`, `saved_triggers`, `history` and the resolved `target`. Check
@@ -113,21 +104,21 @@ requires a fresh verified adapter observation; a saved descriptor alone is insuf
 
 The optional `triggers` section contains name-keyed `watchers` and `timers`
 definitions. These are typed execution options, independent of the runtime's
-agent label, native IDs, endpoints and private process/boot/context bindings.
+agent label, Native IDs, endpoints and current process association.
 Registration, reload and harness switches preserve definitions. Existing files
 without the section retain their behavior.
 
 Valid definition edits do not revoke a live runtime or its workers, messages,
 callbacks or final history checkpoint. Only this new top-level configuration is
-excluded from identity comparisons; every previous identity/endpoint/context
-field remains checked. Invalid/unknown definition fields are a named configuration
+excluded from selection comparisons; selected identity and endpoint fields
+remain checked. Invalid/unknown definition fields are a named configuration
 error, never evidence that a native session is offline. The registration and
 relative definitions may be tracked by the user's own Git workflow; copied
 configuration grants no local runtime authority.
 
 Only an explicit managed `run` restores missing saved triggers, once after its
-fresh native registration is committed. It does not wait for a model turn or
-endpoint handshake. With no saved definitions, child waiting is unchanged.
+actual Native discovery and selection publication. It does not create a model
+turn to obtain a SID. With no saved definitions, child waiting is unchanged.
 After reconciliation, Core waits normally; manual stop in that run does not
 restart a worker. Ordinary native hooks, reload and same-process session changes
 do not restore. The next managed run starts fresh interval/inactivity clocks and
@@ -137,5 +128,7 @@ An operational restore failure leaves its definition saved, logs its name and
 failure in the existing target diagnostics, and does not block independent valid
 definitions or kill the TUI. `check` reports each saved definition as `running`,
 `not-running` or `unknown`, separately from native availability. Unknown worker
-identity grants no restart or cleanup authority. Normal exit keeps captured-owner
-cleanup and history semantics, including if exit races a detached start.
+identity grants no restart or cleanup authority. Normal exit cleans only the exact worker resources that this parent created,
+including partial restoration. A newer selection does not supply additional
+cleanup handles. Original-source checkpoint guards remain independent of worker
+cleanup.

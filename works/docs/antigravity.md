@@ -36,10 +36,12 @@ for delivery, never saved in a descriptor or credential store. Optional exact-ID
 launch uses the native `--conversation ID` form. A fresh launch starts the ordinary
 TUI without a fabricated ID or prompt. Native exposes an empty conversation ID
 until the first natural user turn; registration waits for that actual ID.
-The first completed turn can precede its original registration receipt. That
-unpaired Stop cannot authorize a checkpoint. Its context can remain only in
-Native history until explicit `sync` or a later paired completed turn, including
-when the TUI exits normally first. Registration alone does not backfill it.
+Before that first SID, managed launch may save only the actual endpoint. This
+pending address is not a registered conversation and cannot start workers or
+supply SEND authority. A status observation from that selected standalone
+frontend supplies its actual SID/model/state; a different endpoint cannot take
+over. Shared same-endpoint frontends without a Native discriminator are not
+qualified by this standalone route.
 
 The TUI also runs with only the server token, but the native sender then has no
 client credential and returns definite non-delivery. Messaging remains native-only;
@@ -47,31 +49,24 @@ a saved pane never permits terminal injection or composer parsing. Keep the nati
 client configured for its supported send interface. Native admission uncertainty
 never permits fallback or an automatic retry.
 
-Legacy registration remains conservative on same-process clear/fork/switch:
-changed/empty identity withdraws the old view; an unpaired callback cannot adopt
-a newer Core owner. Unconfirmed admission remains
-uncertain with no resend. Native Stop means an execution loop stopped, not process
-exit. Optional run now uses one foreground child and an in-memory original receipt;
-after actual child exit it attempts final sync, then original-owner stop even when
-sync fails. This foreground exit composition is independently verified in the configured native mode. Exact-ID
-resume restores the single captured workspace/HOME instead of a later caller's
-profile. Existing workers check their original process binding; explicit sync/stop
-and stop --gc remain available. For direct manual `agy` without running watcher/timer workers, the managed
-fully-idle Stop command attempts a checkpoint only when history is already enabled.
-It uses the original captured owner/source and does not stop live workers. A
-verified paired completed Stop hands its receipt to a newer idle status callback
-for the guarded checkpoint. Publication, original ownership, history and worker
-checks can refuse the attempt; completed-turn durability is best effort. There is
-no separate guaranteed exit-time checkpoint; an incomplete turn on abrupt closure
-may be absent from portable history. Existing owned-run and worker exit finalizers remain.
-Verification also observed a missed checkpoint in an already registered session:
-Native history advanced while portable history retained its prior prefix despite
-a later idle publication. Its cause is unresolved; a separate regular/nested case
-passed. Use explicit `sync` to export retained Native context; a later paired
-completed turn can also attempt the checkpoint again. A normal exit alone does
-not guarantee recovery of a missed attempt.
-After same-process clear/switch, an old captured generation cannot revive merely
-because the original native ID returns.
+Native status from the selected standalone frontend can update its SID after
+clear/switch, without a private epoch or owner file. Empty SID withdraws current
+conversation/model/state; missing model/state does not inherit another SID's
+values. Native Stop means an execution loop stopped, not process exit.
+
+Optional run retains its actual child and original source in memory. After child
+exit it attempts guarded final sync; its parent separately cleans only the exact
+workers it created. Exact-ID resume uses the saved read origin's workspace/HOME.
+Old callbacks cannot fetch today's worker handles, including same-process A→B→A.
+Explicit `sync`, `stop` and `stop --gc` remain available.
+
+For direct Native sessions without live workers, an actual selected fully idle
+status or completed-turn callback can attempt a checkpoint when history is
+already enabled. It rechecks the current Native endpoint/SID and read origin;
+there is no persisted Stop-pair receipt. Unknown/busy/changed observations refuse.
+These callback attempts remain best effort; an incomplete abrupt-exit turn can
+remain only in Native history. Use explicit `sync` for retained context. Regular
+history catchup and broader Native qualification are separate pending work.
 
 History reads use complete coherent SQLite backups, exact native-row cursors,
 portable provenance and explicit losses. Strict WAL previews remain unsupported.

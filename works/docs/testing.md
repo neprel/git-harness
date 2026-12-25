@@ -484,8 +484,8 @@ without removing the definition; the receiving owner must restore a different
 verified worker without another timer-start command. Final exit and explicit
 removal must leave no worker or saved timer. The timer does not fire during this
 case; portable tests cover tick and inactivity behavior. The same representative
-switch requires a stable public logical ID, a fresh private generation, and an
-old-generation cleanup attempt that leaves the successor worker running. These
+switch requires a stable public logical ID, an actual Native process replacement,
+and a late original-parent cleanup attempt that leaves the successor worker running. These
 checks do not broaden the two-client/default-MCP/real-tmux scope.
 Named tool approvals and trust for only the exact disposable project are explicit
 fixture prerequisites; consent-menu UI coverage is false. The older five-client

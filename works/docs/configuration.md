@@ -99,7 +99,7 @@ The client must provide the required TUI plugin/API contract and retain its norm
 plugin trust requirements.
 
 Public checks verify the captured native view and independent backend activity.
-Shell `init` cannot reconstruct the plugin's live local receipt from a
+Shell `init` cannot reconstruct the plugin's current frontend association from a
 manual session ID. Native queued send is also verified on Linux ARM64, including
 idle/busy admission and uncertainty when the view retires after the actual receipt.
 Installed Linux first-start `run` is verified for two explicit files with one cwd,
@@ -140,13 +140,13 @@ Conflicting receiving profile/database settings remain uncertain.
 Messages keep their original backend instance binding. Backend credentials come
 fresh from the verified native process/profile and stay in memory; registration
 and ownership records contain no credential.
-Plugin cleanup stops only captured-owner triggers and does no bulk history work.
+Plugin cleanup callbacks do not look up successor worker handles or do bulk history work.
 Managed `run` checkpoints after its foreground child exits. After an ordinary
 direct launch, use explicit `sync` or the next managed run to checkpoint retained
 native history. The native host may not await plugin cleanup on TUI quit: use
-explicit `stop` to reconcile triggers. Retirement serializes cleanup of the
-original owner's triggers before a successor init. Cleanup callbacks capture
-the original receipt; helpers keep the native startup environment snapshot.
+explicit `stop` to reconcile triggers. The managed parent retains the exact
+worker records it created and cleans those resources independently of later
+selection; helpers keep the Native startup environment snapshot.
 A surviving backend does not establish
 that an exited view is still current; such checks remain unknown.
 
@@ -339,13 +339,17 @@ caller-supplied endpoints are not verified attachments. The extension publishes
 a bounded Unix socket with restrictive permissions. Probe and message operate
 on that existing TUI and never start a replacement conversation.
 
-Same-SID reload preserves the Core owner and timer while replacing the extension
-endpoint; the retired endpoint cannot act. Normal quit attempts final sync and
-stops workers bound to its original receipt within the hook budget. Shutdown
-sync is best effort; incomplete cleanup remains visible as a diagnostic. A stale
-receipt cannot clean a successor. Native sends always remain uncertain; see
-[delivery](delivery.md). These qualified operations do not establish every
-cross-harness route or release-matrix acceptance.
+A readonly SDK snapshot is available independently of Core publication; a
+publication-only refusal does not close a healthy Native listener. The parent
+verifies its actual Node/Unix peer before explicit selection. SEND validates the
+current target's logical ID, SID and same socket against the current SDK scope;
+a probe cannot activate or adopt a target. Same-SID extension reload can replace
+its actual endpoint without a private generation. Normal managed exit checkpoints
+the captured source and cleans only the parent's created worker records. A stale
+callback cannot borrow a successor's handles. Completed supported Native
+submission returns success; partial/unknown submission is not retried. See
+[delivery](delivery.md). Changed Native startup/receiving behavior still requires
+its separate actual platform qualification.
 
 ## Install an owner-reviewed patch for bootstrap
 

@@ -14,23 +14,21 @@ another directory. It is routing information, not authenticated identity. No
 automatic reply is generated.
 
 The common `deliver` service accepts a canonical Target, text, harness registry,
-timeout, and optional expected runtime owner. Background callers can use this
-service directly. It locks against concurrent sends and registration mutation,
-verifies the local runtime proof, and probes only the selected harness. Unknown
-ownership/availability returns uncertain; obsolete/offline owners return
-unavailable. Idle input or an explicitly safe native queue is required. The
-adapter receives expected ownership and must recheck it when admitting input.
+timeout, and optional captured recipient/owner. Background callers use the same
+service. It freshly resolves the selected Native association, probes it, and
+rechecks descriptor/process/SID/action endpoints before the one adapter submission.
+Native API calls run outside the target mutation lock under the original budget.
+Unknown or unavailable current observations refuse; an idle input or explicitly
+supported Native queue is required. A worker cannot adopt a newer SID on the
+same process between its readiness check and delivery.
 
-The OpenCode integration submits one native queued follow-up to
-the exact captured session ID. Fresh checks of the same immutable current view
-bracket the bounded native API call while Core holds the target lock. It validates
-the real native admission receipt and preserves text/optional sender envelopes.
-Native view retirement is monotonic: a lost, retired or changed post-check makes
-the result uncertain, even when the request reached the native queue. Do not
-retry an uncertain result. No Core label or extra authentication field is added
-to the native request. Busy queue admission does not imply model processing or
-wakeup. The installed Linux ARM64 test verifies idle/busy receipts, a real
-post-receipt retirement returning uncertain, and exactly-once native inputs.
+OpenCode submits one Native queued follow-up to the captured root SID through its
+verified service/frontend association. The owning adapter validates its actual
+API result and preserves the original text or sender envelope. Completion means
+Native submission, not model processing or wakeup. An uncertain result is final:
+there is no automatic resend, fallback or additional acknowledgement mechanism.
+Earlier installed Native observations retain their recorded version/mode scope;
+changed receiving behavior still requires the release's Native qualification.
 
 All five built-in integrations use native delivery only. A native-capable adapter
 remains native-only when its send is unavailable or unsupported. Accepted,

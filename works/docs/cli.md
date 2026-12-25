@@ -72,11 +72,12 @@ package settings. Running workers keep their startup environment.
 ### Local operational state
 
 The descriptor/history are separate from ignored `.FILENAME.runtime/` state.
-`owners.json` keeps the current committed process/session and former source locators;
-`launch.json` is the current captured managed child handoff. These local records,
-worker leases and history checkpoints are not portable live ownership. Config,
-check and print/dry-run do not enroll/poll agents in the background. Do not edit,
-copy or delete runtime files to bypass an unknown owner or pending import.
+Data-only history origins retain source/import locations. Exact worker records
+and short OS locks track actual resources; there is no duplicate Native owner,
+activation generation or launch receipt. Legacy runtime bytes are preserved,
+not repaired into action authority. Current Native discovery supplies actions.
+Config, check and print/dry-run do not enroll or poll agents in the background.
+Do not edit or delete history/import files to bypass a conflict.
 See [registration](registration.md) and [history](history.md).
 
 ## Results and safe decisions
@@ -191,7 +192,7 @@ verified native mode for delivery. Saved IDs cannot authorize callbacks or clean
 URL syntax is HTTP(S), with hostname and valid port, without credentials/fragment.
 Endpoint flags are init-only adapter inputs, not transport overrides or arbitrary
 attachment support. Explicit other-session identity never borrows caller environment
-endpoints. In particular, manual OpenCode SID/URL cannot reconstruct a live plugin receipt.
+endpoints. In particular, manual OpenCode SID/URL cannot reconstruct a live frontend association.
 Ordinary Pi caller-supplied endpoints are not verified attachments.
 
 ```sh
@@ -200,17 +201,15 @@ git-harness check --json
 ```
 
 Creation requires an existing target directory or a new explicit `.json` file
-with an existing parent. Init atomically updates the descriptor/local proof,
-retains previous harness IDs/history, and prints `Agent registered: AGENT_ID.` unless quiet; verbose also shows the target.
-The logical agent ID stays unchanged across runtime/harness changes. After
-replacement guards pass, a true transition gets a new private owner generation;
-idempotent repeats keep it. Manual descriptor-only init writes no fabricated
-process owner or callback receipt.
-Registration success does not establish later reachability.
-Missing/ambiguous automatic discovery or unsupported attachment returns unsupported
-or uncertain; configure the verified native startup mode. Live previous owners
-or changed proof conflict; finish the old runtime and inspect check, rather than
-deleting proof files or forcing replacement. Bad target/descriptor returns 2.
+with an existing parent. Init atomically updates the descriptor, retains previous
+harness IDs/history, and prints `Agent registered: AGENT_ID.` unless quiet;
+verbose also shows the target. The logical ID survives runtime/harness changes.
+Manual SID-only selection creates no process or callback receipt. Registration
+success does not establish later reachability. Missing/ambiguous Native discovery
+or unsupported attachment remains unsupported or uncertain. A concurrent changed
+selection conflicts instead of being overwritten. Inspect `check` and select the
+intended supported Native context; do not reset old runtime files. Bad target or
+descriptor data returns 2.
 
 ## check
 
@@ -342,10 +341,12 @@ ID. It can refuse a cold read that would initialize native state. Real run may
 materialize new native history, start owned native components, and register via
 startup integration. Exit follows the child; missing init confirmation warns
 without automatically killing/restarting it.
-Missing new-target harness is invalid/2. Active/unknown writers, launch leases,
-changed history/owner, unsupported mode or missing executable block startup;
-inspect the diagnostic and existing runtime before another launch. Never clear
-launch/import intents to bypass uncertainty. See [history and launch](history.md).
+Missing new-target harness is invalid/2. A positively observed open session uses
+one interactive Continue/cancel choice and conflicts in noninteractive execution.
+Changed selection/history, unresolved import, unsupported mode or missing
+executable remains an error. Stale or unknown former process metadata is not a
+permanent startup veto. Inspect the actual diagnostic; do not delete history or
+pending import state to bypass a conflict. See [history and launch](history.md).
 
 ## sync
 
