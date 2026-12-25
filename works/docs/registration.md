@@ -37,6 +37,17 @@ harness switches and verified native root changes. A copied descriptor retains
 its ID but supplies no local runtime authority. Current endpoints replace stale
 endpoints; history is preserved. A new descriptor gets a new ID once.
 
+Antigravity may have an endpoint before Native assigns its first conversation
+ID. Its pending record is exactly `{"api_address":"localhost:PORT"}` with
+`session_id` absent, rather than null, fabricated or marked by a separate flag.
+This is saved addressing, not a registered Native conversation. `check --json`
+reports `session_id: null` and unknown availability; delivery refuses. No worker
+or history source can be selected from that pending record. Explicit selection
+of a real endpoint clears prior model/activity. A validated Native callback from
+that selected frontend supplies the actual SID, model and state; an older
+different endpoint cannot take over. An empty Native SID withdraws those fields.
+Saved activity is a last observation, not proof that a process is still live.
+
 Adapters must provide stable runtime evidence: native identity, fixed launch
 directory, a runtime identifier, and the native owner process PID and OS process
 creation timestamp. A hook must identify that process rather than its temporary

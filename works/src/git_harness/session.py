@@ -173,7 +173,9 @@ def validate_registration(data: dict) -> dict:
             raise ValueError("unsupported descriptor schema")
         if data["harness"] == "tmux" or not isinstance(data.get(data["harness"]), dict):
             raise ValueError("missing selected harness")
-        nonempty(data[data["harness"]]["session_id"])
+        selected = data[data["harness"]]
+        if not (data["harness"] == "antigravity" and set(selected) == {"api_address"}):
+            nonempty(selected["session_id"])
         if "triggers" in data:
             from .triggers import validate_definitions
 
@@ -183,7 +185,8 @@ def validate_registration(data: dict) -> dict:
                 continue
             if not isinstance(record, dict):
                 raise ValueError("invalid harness record")
-            nonempty(record["pane_id"] if key == "tmux" else record["session_id"])
+            if not (key == "antigravity" and set(record) == {"api_address"}):
+                nonempty(record["pane_id"] if key == "tmux" else record["session_id"])
             for name, value in record.items():
                 nonempty(value)
                 if name == "url":
@@ -197,6 +200,10 @@ def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None
     from . import local_state
 
     record = data[data["harness"]]
+    if "session_id" not in record:
+        raise GitHarnessError(
+            "native_pending", "Native has not selected a conversation", ExitCode.UNAVAILABLE
+        )
     endpoints = {key: value for key, value in record.items() if key != "session_id"}
     endpoints.update({f"tmux_{k}": v for k, v in data.get("tmux", {}).items()})
     entry = _proofs(target).get(_digest(data))
@@ -487,7 +494,11 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
     if not same_registration(read_registration(target), captured):
         raise GitHarnessError("owner_changed", "selected conversation changed", ExitCode.CONFLICT)
     harness = captured["harness"]
-    sid = captured[harness]["session_id"]
+    sid = captured[harness].get("session_id")
+    if sid is None:
+        raise GitHarnessError(
+            "native_pending", "Native has not selected a conversation", ExitCode.UNAVAILABLE
+        )
     adapter = adapters.get(harness)
     if adapter is None or adapter.name != harness:
         raise GitHarnessError(
@@ -1253,6 +1264,10 @@ def check_registration(
         data = read_registration(target)
         last = data
         descriptor_captured = True
+        if "session_id" not in data[data["harness"]]:
+            raise GitHarnessError(
+                "native_pending", "Native has not selected a conversation", ExitCode.UNAVAILABLE
+            )
         entry = _proofs(target).get(_digest(data))
         owner, alive = owner_from_entry(data, entry)
         native = native_session(target, data, owner)
@@ -1305,7 +1320,7 @@ def check_registration(
         "target": str(target.path),
         "agent_id": data["agent_id"],
         "harness": data["harness"],
-        "session_id": data[data["harness"]]["session_id"],
+        "session_id": data[data["harness"]].get("session_id"),
         "available": available,
         "status": str(status),
         "transports": transports,

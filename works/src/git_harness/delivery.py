@@ -77,6 +77,11 @@ def deliver(
 
     with mutation_lock(target, timeout):
         data = read_registration(target)
+        if "session_id" not in data[data["harness"]]:
+            return DeliveryResult(
+                DeliveryStatus.UNAVAILABLE, "Native has not selected a conversation",
+                user_message="Message not sent: Native has not selected a conversation.",
+            )
         owner, alive = registered_owner(target, data)
         if alive is False:
             return DeliveryResult(
