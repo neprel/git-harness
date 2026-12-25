@@ -488,7 +488,7 @@ def test_catalog_failure_or_selection_change_is_definite_no_send(
     }
 
 
-@pytest.mark.parametrize("change", ["missing_reply", "wrong_reply", "selection", "owner", "budget"])
+@pytest.mark.parametrize("change", ["missing_reply", "wrong_reply"])
 def test_send_started_without_current_confirmed_success_is_uncertain_no_retry(
     selected_current, monkeypatch, change, capsys
 ):
@@ -499,12 +499,6 @@ def test_send_started_without_current_confirmed_success_is_uncertain_no_retry(
         calls.append(method)
         if method == native._MODEL_CONFIG:
             return True, catalog_entry("current-model", 777)
-        if change == "selection":
-            selected[0] = "changed-model"
-        if change == "owner":
-            process.create_time = lambda: 6
-        if change == "budget":
-            budget.deadline = native.time.monotonic() - 1
         return (
             True,
             None if change == "missing_reply" else b"\x08\x01" if change == "wrong_reply" else b"",
@@ -517,23 +511,11 @@ def test_send_started_without_current_confirmed_success_is_uncertain_no_retry(
         capsys.readouterr().err.removeprefix("git-harness: Antigravity native send: ")
     )
     assert fact == {
-        "stage": {
-            "missing_reply": 10,
-            "wrong_reply": 10,
-            "selection": 11,
-            "owner": 12,
-            "budget": 11,
-        }[change],
-        "error": 8 if change == "budget" else 0,
-        "budget_expired": change == "budget",
+        "stage": 10,
+        "error": 0,
+        "budget_expired": False,
         "started": True,
-        "reply_kind": {
-            "missing_reply": 1,
-            "wrong_reply": 3,
-            "selection": 2,
-            "owner": 2,
-            "budget": 2,
-        }[change],
+        "reply_kind": 1 if change == "missing_reply" else 3,
     }
 
 
@@ -804,6 +786,60 @@ def test_real_socket_truncated_framing_never_confirms_or_uses_partial_catalog(
         assert requests == [native._SERVICE + native._MODEL_CONFIG] + (
             [native._SERVICE + native._SEND] if truncated == "ack" else []
         )
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+        assert not thread.is_alive()
+
+
+@pytest.mark.parametrize("change", ["selection", "owner"])
+def test_complete_http_submission_survives_later_selection_or_process_change(
+    selected_current, monkeypatch, change, unary_io, capsys
+):
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    (session, process, _, log, _), selected = selected_current
+    requests = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_POST(self):
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            requests.append(self.path)
+            body = catalog_entry("current-model", 777)
+            if self.path.endswith(native._SEND):
+                body = b""
+                if change == "selection":
+                    selected[0] = "changed-model"
+                else:
+                    process.create_time = lambda: 6
+            self.send_response(200)
+            self.send_header("Content-Type", "application/proto")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.wfile.write(body)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=lambda: server.serve_forever(poll_interval=0.01))
+    thread.start()
+    log.write_text(log.read_text().replace("12345", str(server.server_port)))
+    process.net_connections = lambda **kw: [
+        SimpleNamespace(
+            status=psutil.CONN_LISTEN,
+            laddr=SimpleNamespace(ip="127.0.0.1", port=server.server_port),
+        )
+    ]
+    try:
+        assert native.send_configured(session, "one attempt", session.owner, 1) == (
+            native.ConfiguredSend(True, True)
+        )
+        assert requests == [native._SERVICE + native._MODEL_CONFIG, native._SERVICE + native._SEND]
+        assert capsys.readouterr().err == ""
     finally:
         server.shutdown()
         server.server_close()

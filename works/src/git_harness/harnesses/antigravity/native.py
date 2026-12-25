@@ -294,12 +294,6 @@ def send_configured(session, message, expected_owner, timeout):
         # the unrelated remote-proxy response or the old recipient/content echo.
         if response != b"":
             return unverified()
-        stage = 11
-        if runtime.selected_model(session, budget.remaining()) != selected:
-            return unverified()
-        stage = 12
-        if not _same(process, session):
-            return unverified()
         return ConfiguredSend(started, True)
     except (
         OSError,

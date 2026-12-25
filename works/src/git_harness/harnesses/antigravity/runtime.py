@@ -321,7 +321,7 @@ def require_inactive_profile(target, home, owners=(), *, executable=None, budget
             ) from error
 
 
-def _selected_data(session):
+def _selected_data(session, registration_path=None):
     """Ephemeral target association only; no saved PID/generation/view file."""
     from ...session import _object, read_registration
 
@@ -331,6 +331,8 @@ def _selected_data(session):
     path = Path(value["target"])
     if not path.is_absolute() or path.resolve() != path:
         raise HistoryConflict("Antigravity current target is invalid")
+    if registration_path is not None and registration_path.resolve() != path:
+        raise HistoryConflict("Antigravity requested target differs from current origin")
     target = Target(path, session.launch_directory)
     data = read_registration(target)
     if (

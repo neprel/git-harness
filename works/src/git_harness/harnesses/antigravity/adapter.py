@@ -63,7 +63,7 @@ class Adapter:
             if imported and request.session.owner is None:
                 if (
                     request.registration_path is not None
-                    and request.registration_path != imported.target.path
+                    and request.registration_path.resolve() != imported.target.path
                 ):
                     raise ValueError
                 runtime.require_inactive_profile(
@@ -76,7 +76,7 @@ class Adapter:
                     False, Activity.OFFLINE, "Antigravity imported destination is inactive"
                 )
             if request.registration_path is not None:
-                value = runtime._selected_data(request.session)
+                value = runtime._selected_data(request.session, request.registration_path)
                 if value["harness"] != "antigravity":
                     raise ValueError
             return runtime.current_selected(request.session, budget.remaining())
@@ -94,6 +94,7 @@ class Adapter:
             )
         try:
             budget = Budget(request.timeout)
+            runtime._selected_data(request.session, request.registration_path)
             state = runtime.current(request.session, budget.remaining())
         except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
             return DeliveryResult(
@@ -109,19 +110,7 @@ class Adapter:
                 "Antigravity native input is not currently verified",
                 "native",
             )
-        outcome = delivery.send_configured(replace(request, timeout=budget.remaining()))
-        if outcome.status == DeliveryStatus.ACCEPTED:
-            try:
-                after = runtime.current(request.session, budget.remaining())
-                if after.available is not True:
-                    raise ValueError
-            except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
-                return DeliveryResult(
-                    DeliveryStatus.UNCERTAIN,
-                    "Antigravity view changed after possible admission",
-                    "native",
-                )
-        return outcome
+        return delivery.send_configured(replace(request, timeout=budget.remaining()))
 
     def launch(self, request):
         if not native.SUPPORTED:
