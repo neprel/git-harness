@@ -154,3 +154,32 @@ def test_missing_or_previously_nonempty_history_is_never_erased_on_exit(
             ),
         )
     assert store.snapshot() == before
+
+
+def test_captured_exit_checkpoints_original_source_after_same_frontend_clear(ended):
+    from git_harness import session
+
+    native, store, adapter = ended
+    source = SourceIdentity(native.harness, native.session_id)
+    first = PortableEvent("first", Provenance("fake", native.session_id, 0), EventKind.MESSAGE,
+                          MessageContent("persisted original USER"), Role.USER)
+    reply = PortableEvent("reply", Provenance("fake", native.session_id, 1), EventKind.MESSAGE,
+                          MessageContent("persisted original reply"), Role.ASSISTANT)
+    adapter.events = (first,)
+    request = SyncRequest(1, enable=False, expected_owner=native.owner, expected_source=source)
+    synchronize(store, {adapter.name: adapter}, {}, request)
+    before = store.snapshot()
+    data = session.read_registration(store.target)
+    data["fake"]["session_id"] = "after-clear"
+    session.atomic_json(store.target.path, data)
+    descriptor = store.target.path.read_bytes()
+    adapter.events = (first, reply)
+    adapter.write_history = lambda request: pytest.fail("exit checkpoint tried to materialize")
+    result = synchronize(store, {adapter.name: adapter}, {}, request)
+    final = store.snapshot()
+    assert result.direction == "checkpoint" and result.source == source
+    assert final.events[:len(before.events)] == before.events
+    assert [event.content.text for event in final.events] == [
+        "persisted original USER", "persisted original reply",
+    ]
+    assert store.target.path.read_bytes() == descriptor
