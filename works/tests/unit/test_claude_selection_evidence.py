@@ -16,9 +16,10 @@ def model(monkeypatch, fail_at=None, failure=None):
     calls = []
     data = {}
     owner = SimpleNamespace(
-        process=SimpleNamespace(pid=123, created_at=4.5), runtime_id="claude-channel-v1:controlled"
+        process=SimpleNamespace(pid=123, created_at=4.5)
     )
-    native = SimpleNamespace(session_id=controller.SID, endpoints={"url": "controlled-endpoint"})
+    native = SimpleNamespace(session_id=controller.SID, endpoints={"url": "controlled-endpoint"},
+                             owner=owner)
     state = SimpleNamespace(data=data, owner=owner, live=True, native=native)
     case = controller.Scenario.__new__(controller.Scenario)
     case.target = object()
@@ -32,15 +33,17 @@ def model(monkeypatch, fail_at=None, failure=None):
         return result
 
     monkeypatch.setattr(controller, "read_registration", lambda target: invoke(1, "read", data))
-    monkeypatch.setattr(
-        controller, "registered_owner", lambda *args: invoke(2, "owner", (state.owner, state.live))
-    )
-    monkeypatch.setattr(controller, "native_session", lambda *args: invoke(3, "native", native))
+    def current(*args, **kwargs):
+        native.owner = state.owner
+        return invoke(2, "current", native)
+
+    monkeypatch.setattr(controller, "current_session", current)
+    monkeypatch.setattr(controller, "native_alive", lambda *args: invoke(3, "alive", state.live))
     monkeypatch.setattr(controller, "endpoint", lambda value: invoke(4, "endpoint", None))
     return case, state, calls
 
 
-@pytest.mark.parametrize("predicate", range(1, 8))
+@pytest.mark.parametrize("predicate", [1, 2, 3, 4, 5, 7])
 def test_exact_first_existing_rejection_preserves_query_order(monkeypatch, predicate):
     case, state, calls = model(monkeypatch)
     if predicate == 1:
@@ -53,12 +56,11 @@ def test_exact_first_existing_rejection_preserves_query_order(monkeypatch, predi
         state.owner.process.pid += 1
     elif predicate == 5:
         state.owner.process.created_at += 1
-    elif predicate == 6:
-        state.owner.runtime_id = "PRIVATE_OTHER_RUNTIME"
     else:
         state.data["tmux"] = {}
     assert case.selected() is None
-    assert calls == ["read", "owner", "native"]
+    assert calls == (["read", "current"] if predicate == 2
+                     else ["read", "current", "alive"])
     observed = case.report["failure_observation"]
     assert observed["selection_reject_predicate"] == predicate
     assert observed["selection_observed"] is False
@@ -78,7 +80,7 @@ def test_existing_caught_exception_only_reports_closed_group_and_call(monkeypatc
     ]
     case, _, calls = model(monkeypatch, call, failures[group - 1])
     assert case.selected() is None
-    assert calls == ["read", "owner", "native", "endpoint"][:call]
+    assert calls == ["read", "current", "alive", "endpoint"][:call]
     observed = case.report["failure_observation"]
     assert observed["selection_error_at_call"] == call
     assert observed["selection_error_group"] == group
@@ -91,7 +93,7 @@ def test_existing_caught_exception_only_reports_closed_group_and_call(monkeypatc
 def test_original_success_returns_same_native_with_same_four_calls(monkeypatch):
     case, state, calls = model(monkeypatch)
     assert case.selected() is state.native
-    assert calls == ["read", "owner", "native", "endpoint"]
+    assert calls == ["read", "current", "alive", "endpoint"]
     assert case.report["failure_observation"]["selection_observed"] is True
 
 
@@ -104,25 +106,19 @@ def test_predicate_exception_is_not_misattributed_to_the_previous_call(monkeypat
 
     state.native.session_id = BrokenValue()
     assert case.selected() is None
-    assert calls == ["read", "owner", "native"]
+    assert calls == ["read", "current", "alive"]
     observation = case.report["failure_observation"]
     assert observation["selection_error_at_call"] is None
     assert observation["selection_error_group"] == 2
     assert observation["selection_reject_predicate"] is None
 
 
-def test_first_rejection_does_not_evaluate_later_owner_fields(monkeypatch):
-    case, state, _ = model(monkeypatch)
-    state.live = False
-
-    class LaterOwner:
-        @property
-        def process(self):
-            raise AssertionError("later predicate must not be evaluated")
-
-    state.owner = LaterOwner()
+def test_missing_current_owner_never_queries_process_liveness(monkeypatch):
+    case, state, calls = model(monkeypatch)
+    state.owner = None
     assert case.selected() is None
-    assert case.report["failure_observation"]["selection_reject_predicate"] == 1
+    assert calls == ["read", "current"]
+    assert case.report["failure_observation"]["selection_reject_predicate"] == 2
 
 
 @pytest.mark.parametrize("direct", [True, False])

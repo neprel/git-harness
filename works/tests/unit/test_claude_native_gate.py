@@ -296,7 +296,8 @@ def idle_mcp_case(tmp_path, monkeypatch):
 
     case.wait_screen = observe
     monkeypatch.setattr(controller, "read_registration", lambda _: descriptor)
-    monkeypatch.setattr(controller, "registered_owner", lambda *args: (native.owner, True))
+    monkeypatch.setattr(controller, "current_session", lambda *args, **kwargs: native)
+    monkeypatch.setattr(controller, "process_alive", lambda *args: True)
     return SimpleNamespace(
         case=case,
         native=native,
@@ -321,7 +322,7 @@ def test_channel_proof_uses_current_native_probe_without_a_screen_or_model_turn(
     }
 
 
-@pytest.mark.parametrize("change", ["foreign_entry", "wrong_owner_mode", "missing_socket"])
+@pytest.mark.parametrize("change", ["foreign_entry", "ended_native", "missing_socket"])
 def test_inbox_proof_requires_selected_owned_socket_and_legacy_cleanup(idle_mcp_case, change):
     import json
 
@@ -329,8 +330,8 @@ def test_inbox_proof_requires_selected_owned_socket_and_legacy_cleanup(idle_mcp_
     if change == "foreign_entry":
         fixture.entry["args"][-1] = "unrelated.module"
         fixture.declaration.write_text(json.dumps({"mcpServers": {"git-harness": fixture.entry}}))
-    elif change == "wrong_owner_mode":
-        fixture.native.owner.runtime_id = "claude-channel-v1:controlled"
+    elif change == "ended_native":
+        fixture.native.owner = None
     else:
         fixture.native.endpoints.clear()
     with pytest.raises(AssertionError):
@@ -475,9 +476,8 @@ def test_deep_evidence_root_preserves_private_socket_commands_and_original_owner
 
     module = import_controller.base if phase == "import" else controller
     monkeypatch.setattr(module.sys, "platform", system)
-    original, previous = object(), {"controlled_original_registration": True}
+    previous = {"controlled_original_registration": True}
     monkeypatch.setattr(module, "read_registration", lambda target: previous)
-    monkeypatch.setattr(module, "registered_owner", lambda *args: (original, False))
     with tempfile.TemporaryDirectory(prefix="gh-tsp-", dir="/tmp") as private:
         work = Path(private).resolve() / "work"
         work.mkdir(mode=0o700)
@@ -500,7 +500,7 @@ def test_deep_evidence_root_preserves_private_socket_commands_and_original_owner
         if system == "darwin":
             assert len(case.socket.encode()) < 104
             assert Path(case.socket).parent.stat().st_uid == Path(private).stat().st_uid
-        assert case.previous is previous and case.previous_owner is original
+        assert case.previous is previous and not hasattr(case, "previous_owner")
         assert attached == [True] and len(calls) == 3
         assert calls[0][0][0:4] == ("-f", "/dev/null", "new-session", "-d")
         assert calls[0][1] == {"create": True}
@@ -586,67 +586,75 @@ def test_existing_startup_wait_reuses_permanent_failure_only_before_registration
 
 
 @pytest.mark.parametrize(
-    "change", [None, "missing", "published-race", "parent", "sid", "previous", "helper-ended"]
+    "change", ["current", "absent", "duplicate", "target", "home", "cwd", "sid", "mode",
+               "root-birth", "ended"],
 )
-def test_pending_launch_reads_current_record_and_preserves_actual_actor_checks(
-    workspace, processes, change
+def test_pending_launch_matches_exact_actual_helper_without_saved_receipt(
+    workspace, processes, monkeypatch, change,
 ):
     import os
-    from dataclasses import asdict
 
     import psutil
 
-    from git_harness import local_state
     from git_harness.processes import ProcessIdentity
-    from git_harness.session import Target, local_boot, mutation_lock
-    from tests.native.claude.controller import Scenario
+    from git_harness.session import Target
+    from tests.native.claude import controller
 
-    target = Target(workspace.work / "current.json", workspace.work)
+    target = Target(workspace.work / "selected.json", workspace.work)
     parent = psutil.Process()
-    helper = processes.spawn([sys.executable, "-c", "import threading; threading.Event().wait()"])
-    identity = ProcessIdentity(helper.pid, psutil.Process(helper.pid).create_time())
-    previous = {"agent_id": "saved", "harness": "claude", "claude": {"session_id": "saved-sid"}}
-    record = dict(
-        boot=local_boot(),
-        parent=asdict(ProcessIdentity(parent.pid, parent.create_time())),
-        child=asdict(identity),
-        previous=previous,
-        harness="claude",
-        session_id="saved-sid",
-        helper=asdict(identity),
-        receipt=None,
-    )
-    if change == "parent":
-        record["parent"] = {**record["parent"], "created_at": parent.create_time() - 1}
-    elif change == "sid":
-        record["session_id"] = "other"
-    elif change == "previous":
-        record["previous"] = None
-    if change not in {"missing", "published-race"}:
-        with mutation_lock(target, 1):
-            local_state.write_launch(target, record)
-    if change == "published-race":
-        target.path.write_text("already published")
-    # The retired file must neither supply authority nor override the current record.
-    target.runtime_directory.mkdir(exist_ok=True)
-    (target.runtime_directory / "launch.json").write_text('{"foreign": true}')
-    case = Scenario.__new__(Scenario)
-    case.target, case.previous, case.state, case.pane = target, previous, {}, os.getpid()
-    case.known = {parent.pid: parent.create_time()}
+    home = workspace.root / "claude-profile"
+    home.mkdir()
+    sid = "10000000-0000-4000-8000-000000000001"
+    binary = Path(sys.executable).resolve()
+    script = "import os,threading;"
+    if change == "cwd":
+        script += "os.chdir(" + repr(str(workspace.root)) + ");"
+    script += "print('ready',flush=True);threading.Event().wait()"
+    prefix = (sys.executable, "-I", "-c", script)
+    argv = (*prefix, str(target.path) + (".other" if change == "target" else ""),
+            str(workspace.work), str(binary),
+            "20000000-0000-4000-8000-000000000002" if change == "sid" else sid,
+            "new" if change == "mode" else "resume")
+    monkeypatch.setattr(controller, "installed_invocation", lambda **kwargs: prefix)
+    monkeypatch.setattr(controller.shutil, "which", lambda name: str(binary))
+    children = []
+    if change != "absent":
+        for _ in range(2 if change == "duplicate" else 1):
+            previous = workspace.environment.get("CLAUDE_CONFIG_DIR")
+            workspace.environment["CLAUDE_CONFIG_DIR"] = str(
+                workspace.root if change == "home" else home,
+            )
+            try:
+                child = processes.spawn(argv)
+            finally:
+                if previous is None:
+                    del workspace.environment["CLAUDE_CONFIG_DIR"]
+                else:
+                    workspace.environment["CLAUDE_CONFIG_DIR"] = previous
+            assert child.stdout.readline() == b"ready\n"
+            children.append(child)
+    if change == "ended":
+        children[0].terminate()
+        children[0].wait(timeout=2)
+    case = controller.Scenario.__new__(controller.Scenario)
+    case.target, case.state, case.pane, case.home = target, {}, os.getpid(), home
+    case.previous = {"claude": {"session_id": sid}}
+    case.known = {parent.pid: parent.create_time() + (1 if change == "root-birth" else 0)}
     tracked = []
-    case.track = lambda pid, birth: tracked.append((pid, birth))
-    if change == "helper-ended":
-        helper.terminate()
-        helper.wait(timeout=2)
-    if change not in {None, "published-race"}:
-        with pytest.raises(RuntimeError):
+    case.track = lambda pid, birth: tracked.append(ProcessIdentity(pid, birth))
+    target.runtime_directory.mkdir()
+    retired = target.runtime_directory / "launch.json"
+    retired.write_text('{"foreign":true}')
+    original = retired.read_bytes()
+    if change == "current":
+        assert case.pending_launch() is True
+        actual = psutil.Process(children[0].pid)
+        assert tracked == [ProcessIdentity(actual.pid, actual.create_time())]
+    else:
+        with pytest.raises(RuntimeError, match="unique current helper"):
             case.pending_launch()
         assert not tracked
-    elif change == "published-race":
-        assert case.pending_launch() is False and not tracked
-    else:
-        assert case.pending_launch() is True
-        assert tracked == [(identity.pid, identity.created_at)]
+    assert retired.read_bytes() == original and not target.path.exists()
 
 
 @pytest.mark.parametrize("acknowledged", [True, False])
@@ -978,40 +986,39 @@ def test_model_gate_requires_positive_preparation_and_distinct_managed_session(t
 def test_cleared_native_lifecycle_reuses_original_scope_and_actual_changed_metadata(
     tmp_path, monkeypatch, change
 ):
-    from git_harness.harnesses.claude import managed, metadata, supervisor
+    from git_harness.harnesses.claude import metadata, read_context, supervisor
     from git_harness.processes import ProcessIdentity
     from git_harness.tmux import TmuxTransport
     from tests.native.claude import controller
 
     home = tmp_path / "native-profile"
     binary = tmp_path / "official-claude"
-    case = SimpleNamespace(home=home, socket=str(tmp_path / "private.sock"))
-    original = SimpleNamespace(session_id="original", launch_directory=tmp_path)
+    import os
+
+    case = SimpleNamespace(home=home, socket=str(tmp_path / "private.sock"), pane=600,
+                           known={600: 0.5})
     child = ProcessIdentity(700, 1.0)
-    value = {"home": tmp_path / "foreign" if change == "profile" else home, "child": child}
+    original = SimpleNamespace(session_id="original", launch_directory=tmp_path,
+                               owner=SimpleNamespace(process=child))
     calls = []
-    monkeypatch.setattr(
-        managed,
-        "scope",
-        lambda native: value if native is original else pytest.fail("borrowed scope"),
-    )
-
-    def owned(native, captured):
-        assert native is original and captured is value
-        calls.append("owned")
-        if change == "owner" or change == "replacement" and calls.count("owned") == 2:
-            raise supervisor.OwnedUnknown("synthetic original owner changed")
-
-    monkeypatch.setattr(managed, "_owned", owned)
+    monkeypatch.setattr(read_context, "home", lambda native: (
+        tmp_path / "foreign" if change == "profile" else home,
+    )[0])
     monkeypatch.setattr(controller.shutil, "which", lambda _: str(binary))
-    monkeypatch.setattr(
-        controller.psutil,
-        "Process",
-        lambda pid: SimpleNamespace(
-            exe=lambda: str(tmp_path / "foreign-exe" if change == "exe" else binary)
-        ),
-    )
+    monkeypatch.setattr(controller, "process_alive", lambda identity: change != "owner")
+    monkeypatch.setattr(controller, "process_descends", lambda *args: True)
 
+    def process(pid):
+        calls.append("process")
+        replaced = change == "replacement" and calls.count("process") == 2
+        return SimpleNamespace(
+            create_time=lambda: 2.0 if replaced else child.created_at,
+            exe=lambda: str(tmp_path / "foreign-exe" if change == "exe" else binary),
+            uids=lambda: SimpleNamespace(real=os.geteuid()),
+            cwd=lambda: str(tmp_path), environ=lambda: {"CLAUDE_CONFIG_DIR": str(home)},
+        )
+
+    monkeypatch.setattr(controller.psutil, "Process", process)
     def pane(transport, native, timeout):
         assert native is original
         calls.append("pane")
@@ -1037,7 +1044,7 @@ def test_cleared_native_lifecycle_reuses_original_scope_and_actual_changed_metad
     monkeypatch.setattr(metadata, "observe", observe)
     if change == "none":
         assert controller.Scenario.cleared_native_idle(case, original, "changed") is True
-        assert calls == ["owned", "pane", "metadata", "owned", "pane"]
+        assert calls == ["process", "pane", "metadata", "process", "pane"]
     else:
         with pytest.raises((AssertionError, supervisor.OwnedUnknown, metadata.MetadataUnknown)):
             controller.Scenario.cleared_native_idle(
@@ -1141,3 +1148,60 @@ def test_clear_quit_keeps_original_scope_finite_echo_separate_enter_and_normal_z
             if change in {"echo", "before-echo", "before-enter"}
             else 0
         )
+
+
+@pytest.mark.parametrize("change", ["none", "sid", "owner", "profile", "pane", "lookup"])
+def test_clear_refusal_targets_captured_recipient_before_adapter_write(
+    tmp_path, monkeypatch, change,
+):
+    from dataclasses import replace
+    from unittest.mock import Mock
+
+    from git_harness import session
+    from git_harness.harnesses.claude import read_context
+    from git_harness.processes import ProcessIdentity
+    from tests.native.claude import controller
+
+    old = session.NativeSession(
+        "claude", "old", tmp_path, {"tmux_socket": "private", "tmux_pane_id": "%0"},
+        owner=session.RuntimeOwner("stable", ProcessIdentity(123, 1)),
+    )
+    current = replace(old, session_id="changed")
+    if change == "sid":
+        current = replace(current, session_id="another")
+    if change == "owner":
+        current = replace(
+            current, owner=session.RuntimeOwner("stable", ProcessIdentity(123, 2)),
+        )
+    if change == "pane":
+        current = replace(current, endpoints={"tmux_socket": "private", "tmux_pane_id": "%1"})
+    target = session.Target(tmp_path / "selected.json", tmp_path)
+    data = {"agent_id": "stable", "harness": "claude", "claude": {"session_id": "changed"}}
+    adapter = SimpleNamespace(probe=Mock(return_value=SimpleNamespace(
+        available=None, safe_terminal=False,
+    )), send=Mock(side_effect=AssertionError("wrong recipient reached Native write")))
+    monkeypatch.setitem(controller.HARNESSES, "claude", adapter)
+    monkeypatch.setattr(controller, "read_registration", lambda *args: data)
+    monkeypatch.setattr(session, "read_registration", lambda *args: data)
+    def observe(*args, **kwargs):
+        if change == "lookup":
+            from git_harness.errors import GitHarnessError
+            raise GitHarnessError("unknown", "current Native unavailable")
+        return current
+    monkeypatch.setattr(session, "current_session", observe)
+    monkeypatch.setattr(read_context, "home", lambda *args: (
+        tmp_path / "other" if change == "profile" else tmp_path,
+    )[0])
+    case = controller.Scenario.__new__(controller.Scenario)
+    case.target, case.home, case.socket, case.state = target, tmp_path, "private", {}
+    case.adapter = adapter
+    case.view = lambda **kwargs: (current, None)
+    if change == "none":
+        case.refuse_captured_recipient(old, "changed")
+        assert case.state["captured_recipient_refused_after_clear"] is True
+        adapter.probe.assert_called_once()
+    else:
+        with pytest.raises(AssertionError):
+            case.refuse_captured_recipient(old, "changed")
+        assert not case.state
+    adapter.send.assert_not_called()

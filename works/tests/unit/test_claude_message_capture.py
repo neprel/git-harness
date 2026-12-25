@@ -173,9 +173,9 @@ def positive_message(tmp_path, monkeypatch):
     case.cli = Mock(return_value=subprocess.CompletedProcess([], 0, "Message sent.\n", ""))
     monkeypatch.setattr(controller, "read_registration", lambda _: identity["descriptor"].copy())
     monkeypatch.setattr(
-        controller, "registered_owner", lambda *_: (identity["native"].owner, identity["alive"])
+        controller, "current_session", lambda *args, **kwargs: identity["native"]
     )
-    monkeypatch.setattr(controller, "native_session", lambda *_: identity["native"])
+    monkeypatch.setattr(controller, "process_alive", lambda *_: identity["alive"])
     return SimpleNamespace(case=case, native=native, identity=identity)
 
 
@@ -227,7 +227,7 @@ def test_changed_runtime_never_adopted_or_retried(positive_message, field, when)
             f.identity["descriptor"]["changed"] = True
         elif field == "owner":
             f.identity["native"] = replace(
-                f.native, owner=replace(f.native.owner, runtime_id="successor")
+                f.native, owner=replace(f.native.owner, agent_id="successor")
             )
         elif field == "sid":
             f.identity["native"] = replace(f.native, session_id="successor")

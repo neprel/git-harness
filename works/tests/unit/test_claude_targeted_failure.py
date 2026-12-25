@@ -1,6 +1,5 @@
 """Targeted projections preserve Native guards and never guess prepublication identity."""
 
-import copy
 import json
 from types import MethodType, SimpleNamespace
 
@@ -200,7 +199,7 @@ def pending_case(tmp_path):
         pane=10,
         known={10: 1.0},
         previous=None,
-        previous_owner=None,
+        home=tmp_path,
         expected_launch_sid=lambda: None,
     )
     case.track = lambda *a: None
@@ -208,74 +207,28 @@ def pending_case(tmp_path):
     return case
 
 
-def intent():
-    return {
-        "version": 1,
-        "boot": "boot",
-        "parent": {"pid": 10, "created_at": 1.0},
-        "child": {"pid": 11, "created_at": 2.0},
-        "previous": None,
-        "harness": "claude",
-        "session_id": None,
-    }
+@pytest.mark.parametrize("available", [True, False])
+def test_pending_requires_actual_helper_and_preserves_closed_projection(monkeypatch, tmp_path,
+                                                                      available):
+    from git_harness.processes import ProcessIdentity
 
-
-@pytest.mark.parametrize(
-    "mode,expected_calls",
-    [
-        ("success", ["alive", "ancestry"]),
-        ("same-parent", []),
-        ("not-alive", ["alive"]),
-        ("not-descendant", ["alive", "ancestry"]),
-        ("invalid-child", []),
-        ("wrong-boot", []),
-        ("wrong-parent", []),
-        ("wrong-harness", []),
-        ("wrong-sid", []),
-        ("wrong-previous", []),
-    ],
-)
-def test_existing_pending_guard_short_circuit_and_call_counts(
-    monkeypatch, tmp_path, mode, expected_calls
-):
     case = pending_case(tmp_path)
-    data = intent()
-    calls = []
-    if mode == "same-parent":
-        data["child"] = copy.deepcopy(data["parent"])
-    if mode == "invalid-child":
-        data["child"] = {"pid": 11}
-    if mode == "wrong-boot":
-        data["boot"] = "another-boot"
-    if mode == "wrong-parent":
-        data["parent"] = {"pid": 20, "created_at": 1.0}
-    if mode == "wrong-harness":
-        data["harness"] = "another-harness"
-    if mode == "wrong-sid":
-        data["session_id"] = "another-session"
-    if mode == "wrong-previous":
-        data["previous"] = {"another": "descriptor"}
-    monkeypatch.setattr(ordinary, "launch_record", lambda _target: data)
-    monkeypatch.setattr(ordinary, "local_boot", lambda: "boot")
+    seen = []
+    identity = ProcessIdentity(11, 2.0)
 
-    def alive(_identity):
-        calls.append("alive")
-        return mode != "not-alive"
+    def capture(target, core, home, sid):
+        seen.append((target, core, home, sid))
+        return identity if available else None
 
-    def descends(*args):
-        calls.append("ancestry")
-        return mode != "not-descendant"
-
-    monkeypatch.setattr(ordinary, "process_alive", alive)
-    monkeypatch.setattr(ordinary, "process_descends", descends)
-    if mode == "success":
+    monkeypatch.setattr(ordinary, "captured_launch", capture)
+    if available:
         assert case.pending_launch() is True
         assert case.state["failure_observation"]["owned_pending_validated"] is True
     else:
-        with pytest.raises(RuntimeError):
+        with pytest.raises(RuntimeError, match="unique current helper"):
             case.pending_launch()
         assert case.state["failure_observation"]["owned_pending_validated"] is False
-    assert calls == expected_calls
+    assert seen == [(case.target, ProcessIdentity(10, 1.0), tmp_path, None)]
 
 
 @pytest.mark.parametrize("kind", [OSError, ValueError, KeyError, RuntimeError, AssertionError])
@@ -284,10 +237,10 @@ def test_pending_original_exception_identity_and_cause_preserved(monkeypatch, tm
     error = kind("ordinary original")
     error.__cause__ = ValueError("cause")
 
-    def read(_path):
+    def capture(*args):
         raise error
 
-    monkeypatch.setattr(ordinary, "launch_record", read)
+    monkeypatch.setattr(ordinary, "captured_launch", capture)
     with pytest.raises(kind) as caught:
         case.pending_launch()
     assert caught.value is error and error.__cause__.args == ("cause",)
@@ -347,10 +300,9 @@ def test_optional_observer_failure_preserves_pending_guard_and_no_extra_queries(
 
     case = pending_case(tmp_path)
     case.state = BrokenObservation()
-    monkeypatch.setattr(ordinary, "launch_record", lambda _target: intent())
-    monkeypatch.setattr(ordinary, "local_boot", lambda: "boot")
-    monkeypatch.setattr(ordinary, "process_alive", lambda _identity: True)
-    monkeypatch.setattr(ordinary, "process_descends", lambda *args: True)
+    from git_harness.processes import ProcessIdentity
+
+    monkeypatch.setattr(ordinary, "captured_launch", lambda *args: ProcessIdentity(11, 2.0))
     assert case.pending_launch() is True
 
 

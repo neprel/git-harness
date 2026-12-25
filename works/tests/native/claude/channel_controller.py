@@ -25,9 +25,11 @@ from pathlib import Path
 import psutil
 
 from git_harness.errors import GitHarnessError
+from git_harness.harnesses import HARNESSES
 from git_harness.history import HistoryStore, encode_event
 from git_harness.processes import read_workers
-from git_harness.session import Target, native_session, read_registration, registered_owner
+from git_harness.session import Target, current_session, read_registration
+from git_harness.session import process_alive as native_alive
 
 # Test-only support; product always resolves from the installed wheel.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
@@ -651,15 +653,17 @@ class Scenario:
         try:
             data = read_registration(self.target)
             call = 2
-            owner, live = registered_owner(self.target, data)
-            call = 3
-            native = native_session(self.target, data, owner)
-            call = None  # Later predicate errors are not failures inside native_session.
-            if live is not True:
-                observe(rejected=1, selected=False)
-                return None
+            native = current_session(self.target, HARNESSES, 15, data=data)
+            owner = native.owner
+            call = None
             if owner is None:
                 observe(rejected=2, selected=False)
+                return None
+            call = 3
+            live = native_alive(owner.process)
+            call = None
+            if live is not True:
+                observe(rejected=1, selected=False)
                 return None
             if native.session_id != SID:
                 observe(rejected=3, selected=False)
@@ -669,9 +673,6 @@ class Scenario:
                 return None
             if owner.process.created_at != self.view.birth:
                 observe(rejected=5, selected=False)
-                return None
-            if not owner.runtime_id.startswith("claude-channel-v1:"):
-                observe(rejected=6, selected=False)
                 return None
             if "tmux" in data:
                 observe(rejected=7, selected=False)

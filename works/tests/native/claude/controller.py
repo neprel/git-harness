@@ -5,7 +5,6 @@ import hashlib
 import importlib.util
 import io
 import json
-import math
 import os
 import re
 import shlex
@@ -28,16 +27,14 @@ from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ProbeRequest
 from git_harness.harnesses.claude.storage import _regular_file, native_home
 from git_harness.history import EventKind, HistoryStore, MessageContent, Role
-from git_harness.local_state import launch_record
+from git_harness.invocation import installed_invocation
 from git_harness.processes import ProcessIdentity, read_workers
 from git_harness.session import (
     Target,
-    local_boot,
-    native_session,
+    current_session,
     process_alive,
     process_descends,
     read_registration,
-    registered_owner,
 )
 
 # Test support only; product imports above retain their installed origin.
@@ -84,6 +81,51 @@ with open(sys.argv.pop(1), 'a', encoding='utf-8', buffering=1) as errors:
     with redirect_stderr(errors):
         runpy._run_module_as_main('git_harness')
 """
+
+
+def captured_launch(target, core, home, expected_sid=None):
+    """One actual installed helper beneath the captured Core, for fixture input only."""
+    from git_harness.harnesses.claude.history import session_id
+
+    if process_alive(core) is not True:
+        return None
+    parent = psutil.Process(core.pid)
+    if ProcessIdentity(parent.pid, parent.create_time()) != core:
+        return None
+    prefix = installed_invocation(module="git_harness.harnesses.claude.launch")
+    client = shutil.which("claude")
+    if client is None:
+        return None
+    client = Path(client).resolve(strict=True)
+    matches = []
+    for child in parent.children():
+        try:
+            identity = ProcessIdentity(child.pid, child.create_time())
+            arguments = tuple(child.cmdline())
+            if len(arguments) != len(prefix) + 5 or arguments[:len(prefix)] != tuple(prefix):
+                continue
+            selected, cwd, binary, sid, mode = arguments[len(prefix):]
+            if (
+                selected != str(target.path) or cwd != str(target.launch_directory)
+                or Path(binary) != client or session_id(sid) != sid
+                or (expected_sid is not None and sid != expected_sid)
+                or mode != ("resume" if expected_sid is not None else "new")
+                or Path(child.cwd()).resolve(strict=True) != target.launch_directory
+                or not Path(child.exe()).samefile(prefix[0])
+                or child.uids().real != os.geteuid()
+                or native_home(child.environ()) != home
+                or child.ppid() != core.pid or process_alive(identity) is not True
+            ):
+                continue
+            matches.append(identity)
+        except (OSError, ValueError, KeyError, GitHarnessError, psutil.Error):
+            continue
+    if len(matches) != 1 or process_alive(core) is not True:
+        return None
+    child = psutil.Process(matches[0].pid)
+    return matches[0] if (
+        child.ppid() == core.pid and ProcessIdentity(child.pid, child.create_time()) == matches[0]
+    ) else None
 
 
 def _core_launch_capture(arguments, path):
@@ -608,7 +650,6 @@ class Scenario:
         self.socket = None
         self.known = {}
         self.previous = None
-        self.previous_owner = None
         self.pane = None
         self.client = None
         self.launch_started = self.started
@@ -667,10 +708,11 @@ class Scenario:
             facts = {"complete": False}
             association = {"native": []}
             try:
-                launch = launch_record(self.target)
-                child = launch.get("child") if launch else None
+                core = ProcessIdentity(self.pane, self.known[self.pane])
+                helper = captured_launch(self.target, core, self.home, self.expected_launch_sid())
+                child = {"pid": helper.pid, "created_at": helper.created_at} if helper else None
                 association["child"] = child
-                facts["launch_present"] = launch is not None
+                facts["launch_present"] = helper is not None
                 expected = shutil.which("claude")
                 if expected is None:
                     raise ValueError("fixture executable is unavailable")
@@ -722,7 +764,8 @@ class Scenario:
                 ):
                     facts[field + "_count"] = sum(item[field] for item in association["native"])
                 facts["complete"] = True
-            except (OSError, ValueError, KeyError, TypeError, GitHarnessError, psutil.Error):
+            except (OSError, ValueError, KeyError, TypeError, RuntimeError,
+                    GitHarnessError, psutil.Error):
                 pass  # Optional observation must never replace the original refusal.
             association["facts"] = facts
             row["startup_association"] = association
@@ -964,21 +1007,20 @@ class Scenario:
         return result
 
     def view(self, *, negative=False, timeout=None):
-        data = read_registration(self.target)
-        owner, alive = registered_owner(self.target, data)
-        assert owner is not None and alive is True
-        assert self.pane in self.known
-        assert process_descends(owner.process, ProcessIdentity(self.pane, self.known[self.pane]))
-        native = native_session(self.target, data, owner)
-        assert native.endpoints.get("tmux_socket") == self.socket
-        assert native.endpoints.get("tmux_pane_id") == "%0"
-        before = [
-            (p, p.read_bytes(), p.stat().st_mtime_ns)
-            for p in (self.target.path, self.target.runtime_directory / "owners.json")
-        ]
         limit = 5 if negative else DEFAULT_TIMEOUT
         if timeout is not None:
             limit = min(limit, timeout)
+        data = read_registration(self.target)
+        native = current_session(self.target, HARNESSES, limit, data=data)
+        owner = native.owner
+        assert owner is not None and process_alive(owner.process) is True
+        assert self.pane in self.known
+        assert process_descends(owner.process, ProcessIdentity(self.pane, self.known[self.pane]))
+        assert native.endpoints.get("tmux_socket") == self.socket
+        assert native.endpoints.get("tmux_pane_id") == "%0"
+        watched = (self.target.path, self.target.runtime_directory / "owners.json")
+        before = [(p, p.read_bytes() if p.exists() else None,
+                   p.stat().st_mtime_ns if p.exists() else None) for p in watched]
         diagnostic = {}
         try:
             state = _probe_observer.observe(
@@ -1002,7 +1044,9 @@ class Scenario:
             except (OSError, ValueError) as error:
                 self.state["observer_export_error"] = type(error).__name__
         assert all(
-            (p.read_bytes(), p.stat().st_mtime_ns) == (raw, mtime) for p, raw, mtime in before
+            (p.read_bytes() if p.exists() else None,
+             p.stat().st_mtime_ns if p.exists() else None) == (raw, mtime)
+            for p, raw, mtime in before
         ), "probe wrote Core state"
         self.state["views"].append(
             {
@@ -1040,11 +1084,13 @@ class Scenario:
         if diagnostic.get("errors") or self.state.get("observer_export_error"):
             raise RuntimeError("test-only probe observer failed; original result retained")
         self.track(owner.process.pid, owner.process.created_at)
-        helper = json.loads(owner.runtime_id[len("claude-owned-v1:") :])["helper"]
-        assert helper["pid"] in self.known and self.known[helper["pid"]] == helper["created_at"], (
-            "helper is outside the observed tree"
+        helper = captured_launch(
+            self.target, ProcessIdentity(self.pane, self.known[self.pane]),
+            self.home, self.expected_launch_sid(),
         )
-        self.track(helper["pid"], helper["created_at"])
+        assert helper is not None and process_descends(owner.process, helper)
+        self.track(helper.pid, helper.created_at)
+        self.selected_native = native
         return native, state
 
     def wait_busy(self, expected):
@@ -1079,43 +1125,13 @@ class Scenario:
                 owned_pending_error_group=None,
                 owned_pending_missing_cause=None,
             )
-            intent = launch_record(self.target)
-            if intent is None:
-                observe(self.state, owned_pending_missing_cause=True)
-                if self.target.path.is_file():
-                    return False  # Publication raced the read; require an actual public view.
-                raise RuntimeError("missing registration has no verified Core launch") from None
-            observe(self.state, owned_pending_stage=2, owned_pending_missing_cause=False)
             assert self.pane in self.known
-            expected = {"pid": self.pane, "created_at": self.known[self.pane]}
-            if (
-                intent.get("boot") != local_boot()
-                or intent.get("parent") != expected
-                or intent.get("harness") != "claude"
-                or intent.get("session_id") != self.expected_launch_sid()
-                or intent.get("previous") != self.previous
-            ):
-                raise RuntimeError("Core launch proof differs from this fixture launch")
-            child = intent.get("child")
-            if not isinstance(child, dict) or set(child) != {"pid", "created_at"}:
-                raise RuntimeError("Core helper identity is not verified")
-            if (
-                type(child["pid"]) is not int
-                or child["pid"] <= 0
-                or type(child["created_at"]) not in {int, float}
-                or not math.isfinite(child["created_at"])
-                or child["created_at"] <= 0
-            ):
-                raise RuntimeError("Core helper identity is malformed")
-            identity = ProcessIdentity(**child)
-            parent = ProcessIdentity(**expected)
-            observe(self.state, owned_pending_stage=3)
-            if (
-                identity == parent
-                or process_alive(identity) is not True
-                or not process_descends(identity, parent)
-            ):
-                raise RuntimeError("Core helper ended or changed before publication")
+            parent = ProcessIdentity(self.pane, self.known[self.pane])
+            identity = captured_launch(self.target, parent, self.home, self.expected_launch_sid())
+            if identity is None:
+                observe(self.state, owned_pending_missing_cause=True)
+                raise RuntimeError("fixture Core has no unique current helper")
+            observe(self.state, owned_pending_stage=3, owned_pending_missing_cause=False)
             self.track(identity.pid, identity.created_at)
             observe(self.state, owned_pending_stage=4, owned_pending_validated=True)
             return True
@@ -1184,19 +1200,20 @@ class Scenario:
             pending = self.pending_launch()
             observe(self.state, owned_startup_pending=pending)
             return pending
-        owner, alive = registered_owner(self.target, data)
-        observe(
-            self.state,
-            owned_owner_present=owner is not None,
-            owned_owner_alive=alive if type(alive) is bool else None,
-        )
-        if data == self.previous and owner == self.previous_owner and alive is False:
+        try:
+            native = current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=data)
+        except (OSError, ValueError, GitHarnessError):
             pending = self.pending_launch()
             observe(self.state, owned_startup_pending=pending)
             return pending
-        if owner is None or alive is not True:
-            raise RuntimeError("published registration owner is unverified")
-        observe(self.state, owned_startup_pending=False)
+        assert native.owner is not None and self.pane in self.known
+        core = ProcessIdentity(self.pane, self.known[self.pane])
+        if not process_descends(native.owner.process, core):
+            pending = self.pending_launch()
+            observe(self.state, owned_startup_pending=pending)
+            return pending
+        observe(self.state, owned_owner_present=True, owned_owner_alive=True,
+                owned_startup_pending=False)
         return False
 
     def development_consent(self, row):
@@ -1335,11 +1352,10 @@ class Scenario:
         self.launch_started = time.monotonic()
         try:
             self.previous = read_registration(self.target)
-            self.previous_owner = registered_owner(self.target, self.previous)[0]
         except GitHarnessError as error:
             if not isinstance(error.__cause__, FileNotFoundError):
                 raise
-            self.previous = self.previous_owner = None
+            self.previous = None
         socket_root = self.target.launch_directory if sys.platform == "darwin" else self.output
         self.socket = str(socket_root / (phase + ".sock"))
         args = [
@@ -1395,10 +1411,9 @@ class Scenario:
 
         def same_runtime():
             current = read_registration(self.target)
-            owner, alive = registered_owner(self.target, current)
-            assert current == descriptor and owner == native.owner and alive is True
-            assert owner.runtime_id == native.owner.runtime_id
-            assert native_session(self.target, current, owner) == native
+            assert current == descriptor
+            observed = current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=current)
+            assert observed == native and process_alive(observed.owner.process) is True
 
         def ready(_row):
             same_runtime()
@@ -1426,21 +1441,19 @@ class Scenario:
     def verify_managed_inbox(self, native):
         configured = json.loads((self.target.launch_directory / ".mcp.json").read_text())
         assert "git-harness" not in configured["mcpServers"]
-        assert native.owner.runtime_id.startswith("claude-owned-v1:")
+        assert native.owner is not None and process_alive(native.owner.process) is True
         assert not any(
             argument.startswith("--dangerously-load-development-channels")
             for argument in psutil.Process(native.owner.process.pid).cmdline()
         )
         assert isinstance(native.endpoints.get("socket"), str) and native.endpoints["socket"]
         original = read_registration(self.target)
-        owner, alive = registered_owner(self.target, original)
-        assert owner == native.owner and alive is True
+        assert current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=original) == native
         current, state = self.view()
         assert current == native and current.endpoints["socket"] == native.endpoints["socket"]
         assert state.available is True and state.status == "idle" and not state.safe_terminal
         assert read_registration(self.target) == original
-        after_owner, alive = registered_owner(self.target, original)
-        assert after_owner == owner and alive is True
+        assert current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=original) == native
         self.state.setdefault("managed_inbox", {})[self.phase] = {
             "legacy_channel_absent": True,
             "native_probe_idle": True,
@@ -1488,33 +1501,63 @@ class Scenario:
 
     def cleared_native_idle(self, original, changed_sid, *, timeout=DEFAULT_TIMEOUT):
         """Fixture lifecycle proof only; never turn the old product scope positive."""
-        from git_harness.harnesses.claude import managed, metadata
+        from git_harness.harnesses.claude import metadata, read_context
         from git_harness.runtime import Budget
         from git_harness.tmux import TmuxTransport
 
         budget = Budget(timeout)
         assert isinstance(changed_sid, str) and changed_sid != original.session_id
-        value = managed.scope(original)
-        assert value["home"] == self.home
+        assert original.owner is not None
+        child = original.owner.process
+        assert read_context.home(original) == self.home
         binary = Path(shutil.which("claude")).resolve()
         transport = TmuxTransport()
 
         def association():
-            managed._owned(original, value)
-            assert Path(psutil.Process(value["child"].pid).exe()).resolve() == binary
+            assert process_alive(child) is True and self.pane in self.known
+            process = psutil.Process(child.pid)
+            assert process.create_time() == child.created_at
+            assert Path(process.exe()).resolve() == binary
+            assert process.uids().real == os.geteuid()
+            assert Path(process.cwd()).resolve() == original.launch_directory
+            assert native_home(process.environ()) == self.home
+            assert process_descends(child, ProcessIdentity(self.pane, self.known[self.pane]))
             assert transport._pane(original, budget.remaining()) == ("%0", self.socket)
 
         association()
         observed = metadata.observe(
             self.home,
-            value["child"].pid,
+            child.pid,
             changed_sid,
             original.launch_directory,
             budget.remaining(),
         )
-        assert observed.created_at == value["child"].created_at and observed.status == "idle"
+        assert observed.created_at == child.created_at and observed.status == "idle"
         association()
         return True
+
+    def refuse_captured_recipient(self, original, changed_sid):
+        """Current addressing can move; the captured former recipient cannot follow it."""
+        from git_harness.delivery import DeliveryStatus, deliver
+        from git_harness.harnesses.claude import read_context
+
+        current, _ = self.view(negative=True)
+        assert current.session_id == changed_sid and current.owner == original.owner
+        assert current.launch_directory == original.launch_directory
+        assert read_context.home(current) == self.home
+        assert current.endpoints.get("tmux_socket") == self.socket
+        assert current.endpoints.get("tmux_pane_id") == "%0"
+        old = self.adapter.probe(ProbeRequest(original, 5, registration_path=self.target.path))
+        assert old.available is None and not old.safe_terminal
+        before = read_registration(self.target)
+        refused = _with_pty_pump(getattr(self, "client", None), lambda: deliver(
+            self.target, "DIFFERENT_SID_MUST_NOT_SUBMIT", HARNESSES, 5,
+            expected_session=original,
+        ))
+        assert refused.status == DeliveryStatus.UNAVAILABLE
+        assert refused.reason == "captured Native recipient changed"
+        assert read_registration(self.target) == before
+        self.state["captured_recipient_refused_after_clear"] = True
 
     def exit_cleared_native(self, original, changed_sid):
         from git_harness.runtime import Budget
@@ -1598,7 +1641,7 @@ class Scenario:
         self.cli("check", "--json")
         timer = self.start_timer(first)
         result = self.message_when_ready(first, PAYLOAD)
-        assert result.returncode == 5
+        assert result.returncode == 0
         while not (self.output / "main-seen").exists():
             self.remaining(1)
             time.sleep(0.05)
@@ -1616,14 +1659,15 @@ class Scenario:
         self.verify_timer_stopped(timer)
         prefix = self.closed_channel_history(first, PAYLOAD, FIXED)
         self.state["canonical_event_count"] = len(prefix.events)
-        assert launch_record(self.target) is None
+        assert not (self.target.runtime_directory / "owners.json").exists()
+        assert not (self.target.runtime_directory / "launch.json").exists()
         # Resume must use captured native home, not this deliberately wrong ambient home.
         os.environ["CLAUDE_CONFIG_DIR"] = str(self.output / "unused-resume-home")
         resumed = self.launch("resume", resume=True)
         assert (
             resumed.session_id == first.session_id
             and resumed.owner.agent_id == first.owner.agent_id
-            and resumed.owner.generation != first.owner.generation
+            and resumed.owner.process != first.owner.process
         )
         assert resumed.launch_directory == first.launch_directory
         self.state["resume_label"] = resumed.owner.agent_id
@@ -1657,12 +1701,10 @@ class Scenario:
                 break
             time.sleep(0.1)
         assert changed and changed != resumed.session_id
-        current, state = self.view(negative=True)
-        assert not state.safe_terminal and state.available is None
-        assert self.cli("message", "DIFFERENT_SID_MUST_NOT_SUBMIT", expected=None).returncode != 0
+        self.refuse_captured_recipient(resumed, changed)
         assert read_registration(self.target)["agent_id"] == resumed.owner.agent_id
         self.state["clear_sid"] = changed
-        # Fixture-owned lifecycle only: the product's original scope stays UNKNOWN.
+        # Current addressing follows Native; the captured original scope remains refused.
         self.exit_cleared_native(resumed, changed)
         final = self.closed_channel_history(resumed, RESUME_PAYLOAD, RESUME_FIXED, baseline=prefix)
         self.state["managed_resume_channel_turn"] = True

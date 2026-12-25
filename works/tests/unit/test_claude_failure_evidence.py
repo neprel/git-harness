@@ -41,7 +41,7 @@ def test_owned_python_refusal_captures_association_before_cleanup_and_closed_exp
     runtime, output = tmp_path / "runtime", tmp_path / "output"
     runtime.mkdir()
     output.mkdir()
-    (runtime / "diagnostics.log").write_text(OWNED_METADATA_WARNING + "\n")
+    (tmp_path / "diagnostics.log").write_text(OWNED_METADATA_WARNING + "\n")
     child = subprocess.Popen(
         [sys.executable, "-c", "import sys; print('ready', flush=True); sys.stdin.read()"],
         cwd=tmp_path,
@@ -67,8 +67,8 @@ def test_owned_python_refusal_captures_association_before_cleanup_and_closed_exp
             publication.write_text('{"PRIVATE": true}')
         monkeypatch.setattr(
             module,
-            "launch_record",
-            lambda target: {"child": {"pid": child.pid, "created_at": birth}},
+            "captured_launch",
+            lambda *args: module.ProcessIdentity(child.pid, birth),
         )
         monkeypatch.setattr(module.shutil, "which", lambda name: str(executable))
         case = kind.__new__(kind)
@@ -76,6 +76,7 @@ def test_owned_python_refusal_captures_association_before_cleanup_and_closed_exp
             path=tmp_path / "target", runtime_directory=runtime, launch_directory=tmp_path
         )
         case.output, case.home, case.known = output, home, {child.pid: birth}
+        case.pane, case.previous, case.import_sid = child.pid, None, "known-import-sid"
         case.state, case.started, case.phase = {}, module.time.monotonic(), "import"
         case.remaining = lambda maximum: maximum
         case.startup_pending = lambda: True
@@ -153,9 +154,9 @@ def test_association_capture_error_never_replaces_primary_refusal(tmp_path, monk
 
     runtime = tmp_path / "runtime"
     runtime.mkdir()
-    (runtime / "diagnostics.log").write_text(OWNED_METADATA_WARNING + "\n")
+    (tmp_path / "diagnostics.log").write_text(OWNED_METADATA_WARNING + "\n")
     case = controller.Scenario.__new__(controller.Scenario)
-    case.target = SimpleNamespace(runtime_directory=runtime)
+    case.target = SimpleNamespace(path=tmp_path / "target", runtime_directory=runtime)
     case.state = {}
     case.remaining = lambda maximum: maximum
     case.startup_pending = lambda: True
@@ -179,10 +180,12 @@ def test_actual_owned_refusal_survives_existing_failure_export_without_private_l
     monkeypatch.setattr(failure_projection, "sys", SimpleNamespace(platform=platform))
     runtime = tmp_path / "runtime"
     runtime.mkdir()
-    path = runtime / "diagnostics.log"
+    path = tmp_path / "diagnostics.log"
     path.write_text("PRIVATE_NATIVE_TEXT\n" + OWNED_METADATA_WARNING + "\n")
     state = {"error_type": "RuntimeError", "error_file": "controller.py", "error_line": 904}
-    assert controller.owned_startup_failed(SimpleNamespace(runtime_directory=runtime), state)
+    assert controller.owned_startup_failed(
+        SimpleNamespace(path=tmp_path / "target", runtime_directory=runtime), state,
+    )
     # Publication uses the captured warning, not a later reread after cleanup.
     path.unlink()
     output = tmp_path / "evidence"
@@ -227,12 +230,14 @@ def test_unrecognized_latest_owned_warning_stays_unknown_without_leaking_or_stal
     runtime.mkdir()
     marker = "git-harness: Claude owned startup did not confirm init"
     latest = warning if marker in warning else marker + ": " + warning
-    (runtime / "diagnostics.log").write_text(
+    (tmp_path / "diagnostics.log").write_text(
         OWNED_METADATA_WARNING + "\n" + latest + "\n", errors="replace"
     )
     state = {"failure_observation": {"retained_owned_startup_warning": OWNED_METADATA_WARNING}}
     # The permanent marker remains a refusal even when its suffix is not known.
-    assert controller.owned_startup_failed(SimpleNamespace(runtime_directory=runtime), state)
+    assert controller.owned_startup_failed(
+        SimpleNamespace(path=tmp_path / "target", runtime_directory=runtime), state,
+    )
     assert "retained_owned_startup_warning" not in state["failure_observation"]
     assert failure_projection.closed_text_facts({"retained_owned_startup_warning": warning}) == {}
 

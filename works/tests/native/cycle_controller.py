@@ -23,7 +23,6 @@ from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.antigravity import read_context as agy_context
 from git_harness.harnesses.base import Activity, ProbeRequest, ProbeResult, ReadHistoryRequest
-from git_harness.harnesses.claude import managed as claude_managed
 from git_harness.harnesses.claude import metadata as claude_metadata
 from git_harness.harnesses.claude import read_context as claude_context
 from git_harness.harnesses.claude.supervisor import OwnedUnknown
@@ -40,10 +39,10 @@ from git_harness.history import (
 from git_harness.processes import ProcessIdentity
 from git_harness.session import (
     Target,
-    native_session,
+    current_session,
     process_alive,
+    process_descends,
     read_registration,
-    registered_owner,
 )
 from git_harness.validation import duration
 from scripts.run_native import write_incomplete_report
@@ -531,10 +530,11 @@ class Cycle:
             data = read_registration(self.target)
             if data["harness"] != name:
                 return None
-            owner, live = registered_owner(self.target, data)
-            if owner is None or live is not True:
+            native = current_session(self.target, HARNESSES, self.positive_timeout(), data=data)
+            if native.owner is None or not process_descends(
+                native.owner.process, ProcessIdentity(self.view.pid, self.view.birth),
+            ):
                 return None
-            native = native_session(self.target, data, owner)
             if self.receiving_idle(native):
                 return native
         except (
@@ -554,27 +554,18 @@ class Cycle:
     def receiving_idle(self, native):
         if native.harness == "claude":
             data = read_registration(self.target)
-            owner, live = registered_owner(self.target, data)
-            if (
-                data["harness"] != "claude"
-                or data["claude"]["session_id"] != native.session_id
-                or owner != native.owner
-                or live is not True
+            current = current_session(self.target, HARNESSES, self.positive_timeout(), data=data)
+            if current != native or native.owner is None or not process_descends(
+                native.owner.process, ProcessIdentity(self.view.pid, self.view.birth),
             ):
                 return False
-            scope = claude_managed.scope(native)
-            claude_managed._owned(native, scope)
             observed = claude_metadata.observe(
-                scope["home"],
-                owner.process.pid,
-                native.session_id,
-                native.launch_directory,
-                self.positive_timeout(),
+                claude_context.home(native), native.owner.process.pid, native.session_id,
+                native.launch_directory, self.positive_timeout(),
             )
-            if read_registration(self.target) != data or registered_owner(self.target, data) != (
-                owner,
-                True,
-            ):
+            if (read_registration(self.target) != data
+                    or current_session(self.target, HARNESSES, self.positive_timeout(), data=data)
+                    != native):
                 return False
             self.report["claude_receiving_state"] = {
                 "oracle": "exact-pin native metadata; no public probe/safe-terminal claim",

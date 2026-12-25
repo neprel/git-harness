@@ -98,25 +98,20 @@ def test_actual_probe_unknown_then_fully_verified_busy_with_original_owner(tmp_p
     case, native, clock, until = fixture(tmp_path, monkeypatch)
     monkeypatch.setattr(managed.supervisor, "supported_platform", lambda: True)
     monkeypatch.setattr(channel, "probe", lambda request: None)
-    monkeypatch.setattr(
-        managed,
-        "scope",
-        lambda value: {"child": SimpleNamespace(pid=123), "boot": "fixture", "home": tmp_path},
-    )
-    monkeypatch.setattr(managed, "local_boot", lambda: "fixture")
+    import os
+
     monkeypatch.setattr(managed, "process_alive", lambda value: True)
-    monkeypatch.setattr(managed, "_owned", lambda *args, **kwargs: None)
-    monkeypatch.setattr(
-        metadata,
-        "observe",
-        Mock(
-            side_effect=[
-                metadata.MetadataUnknown("controlled transition, not hosted cause"),
-                SimpleNamespace(status="busy", created_at=100),
-            ]
-        ),
-    )
-    native.owner.process = SimpleNamespace(created_at=100)
+    monkeypatch.setattr(managed.read_context, "home", lambda value: tmp_path)
+    monkeypatch.setattr(managed.storage, "native_home", lambda environment: tmp_path)
+    monkeypatch.setattr(managed, "_process", lambda pid: SimpleNamespace(
+        environ=lambda: {}, create_time=lambda: 100, cwd=lambda: str(tmp_path),
+        uids=lambda: SimpleNamespace(real=os.geteuid()),
+    ))
+    monkeypatch.setattr(metadata, "observe", Mock(side_effect=[
+        metadata.MetadataUnknown("controlled transition, not hosted cause"),
+        SimpleNamespace(pid=123, session_id="controlled", status="busy", created_at=100),
+    ]))
+    native.owner.process = SimpleNamespace(pid=123, created_at=100)
     native.launch_directory = tmp_path
     requests, results = [], []
 
@@ -216,8 +211,6 @@ def test_original_view_error_is_not_swallowed_or_retried(tmp_path, monkeypatch):
 def test_actual_view_retains_default_negative_budgets_and_clamps_only_supplied_bound(
     tmp_path, monkeypatch, negative, timeout, expected
 ):
-    import json
-
     from git_harness.processes import ProcessIdentity
     from git_harness.session import RuntimeOwner, Target
 
@@ -247,8 +240,10 @@ def test_actual_view_retains_default_negative_budgets_and_clamps_only_supplied_b
 
     case.adapter = SimpleNamespace(probe=probe)
     monkeypatch.setattr(module, "read_registration", lambda value: {})
-    monkeypatch.setattr(module, "registered_owner", lambda *args: (owner, True))
-    monkeypatch.setattr(module, "native_session", lambda *args: native)
+    monkeypatch.setattr(module, "current_session", lambda *args, **kwargs: native)
+    monkeypatch.setattr(module, "process_alive", lambda *args: True)
+    monkeypatch.setattr(module, "captured_launch", lambda *args: ProcessIdentity(12, 102.0))
+    case.home, case.previous = tmp_path, None
     monkeypatch.setattr(module, "process_descends", lambda *args: True)
     assert case.view(negative=negative, timeout=timeout)[0] is native
     assert len(requests) == 1 and requests[0].session is native and requests[0].timeout == expected

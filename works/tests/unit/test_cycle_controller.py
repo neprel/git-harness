@@ -1110,10 +1110,11 @@ def test_claude_receiving_oracle_uses_native_metadata_without_public_idle_claim(
     data = {"harness": "claude", "claude": {"session_id": "selected"}}
     case = object.__new__(Cycle)
     case.target, case.report = object(), {}
+    case.view = SimpleNamespace(pid=100, birth=1.0)
     monkeypatch.setattr(controller, "read_registration", lambda target: data)
-    monkeypatch.setattr(controller, "registered_owner", lambda target, value: (owner, True))
-    monkeypatch.setattr(controller.claude_managed, "scope", lambda value: {"home": tmp_path})
-    monkeypatch.setattr(controller.claude_managed, "_owned", lambda *args: None)
+    monkeypatch.setattr(controller, "current_session", lambda *args, **kwargs: native)
+    monkeypatch.setattr(controller.claude_context, "home", lambda value: tmp_path)
+    monkeypatch.setattr(controller, "process_descends", lambda *args: True)
     monkeypatch.setattr(
         HARNESSES["claude"], "probe", lambda *args: pytest.fail("public idle claim")
     )
@@ -1147,18 +1148,20 @@ def test_claude_native_observation_does_not_override_current_owner_binding(
     case = object.__new__(Cycle)
     case.target, case.report = object(), {}
     monkeypatch.setattr(controller, "read_registration", lambda target: data)
-    bindings = iter([(owner, True), (None, False)])
-    monkeypatch.setattr(
-        controller,
-        "registered_owner",
-        lambda *args: (
-            next(bindings)
-            if change == "replacement"
-            else (None if change == "owner" else owner, change != "live")
-        ),
-    )
-    monkeypatch.setattr(controller.claude_managed, "scope", lambda value: {"home": tmp_path})
-    monkeypatch.setattr(controller.claude_managed, "_owned", lambda *args: None)
+    case.view = SimpleNamespace(pid=100, birth=1.0)
+    calls = []
+
+    def current(*args, **kwargs):
+        calls.append(True)
+        if change == "sid":
+            return SimpleNamespace(**{**vars(native), "session_id": "wrong"})
+        if change == "owner" or (change == "replacement" and len(calls) > 1):
+            return SimpleNamespace(**{**vars(native), "owner": None})
+        return native
+
+    monkeypatch.setattr(controller, "current_session", current)
+    monkeypatch.setattr(controller, "process_descends", lambda *args: change != "live")
+    monkeypatch.setattr(controller.claude_context, "home", lambda value: tmp_path)
     monkeypatch.setattr(
         controller.claude_metadata, "observe", lambda *args: SimpleNamespace(status="idle")
     )
