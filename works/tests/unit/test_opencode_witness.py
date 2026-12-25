@@ -478,3 +478,62 @@ def test_current_discovery_refuses_incomplete_backend_reply(workspace, monkeypat
             timeout=1,
         )
         assert isinstance(Adapter().discover(request), Unsupported)
+
+
+@pytest.mark.parametrize("requested", [None, "ses_owned"])
+def test_parent_discovers_unpublished_native_root_without_fabricating_sid(
+    workspace, monkeypatch, requested,
+):
+    from git_harness import runtime
+    from git_harness.harnesses.base import DiscoverRequest
+    from git_harness.harnesses.opencode import origin
+
+    with native_witness(workspace, monkeypatch) as (native, state):
+        metadata = json.loads(native.runtime_context)
+        state["response"] = {"backend_pid": os.getpid(), "url": metadata["url"]}
+        monkeypatch.setattr(origin, "capture", lambda *a: None)
+        endpoint = Path(metadata["endpoint"])
+        monkeypatch.setattr(runtime, "child_sockets", lambda child, budget, **kw: (
+            (native.owner.process, endpoint),
+        ))
+        request = DiscoverRequest(
+            workspace.work, {}, requested, registration_path=workspace.work / "agent.json",
+            launch_process=native.owner.process, timeout=1,
+        )
+        assert not request.registration_path.exists()
+        result = service.discover(request)
+        assert result.session.session_id == "ses_owned"
+        assert result.session.owner.process == native.owner.process
+        assert result.session.endpoints == {"socket": str(endpoint), "url": metadata["url"]}
+        assert not request.registration_path.exists()
+        state["value"] = "revoked"
+        with pytest.raises(service.APIError, match="launched root"):
+            service.discover(request)
+
+
+@pytest.mark.parametrize("change", ["none", "multiple", "birth", "sid"])
+def test_parent_refuses_missing_ambiguous_or_changed_frontend(workspace, monkeypatch, change):
+    from git_harness import runtime
+    from git_harness.harnesses.base import DiscoverRequest
+    from git_harness.harnesses.opencode import origin
+
+    with native_witness(workspace, monkeypatch) as (native, state):
+        metadata = json.loads(native.runtime_context)
+        state["response"] = {"backend_pid": os.getpid(), "url": metadata["url"]}
+        monkeypatch.setattr(origin, "capture", lambda *a: pytest.fail("backend must not be used"))
+        expected = native.owner.process
+        if change == "birth":
+            expected = replace(expected, created_at=expected.created_at + 1)
+        candidates = ((expected, Path(metadata["endpoint"])),)
+        if change == "none":
+            candidates = ()
+        elif change == "multiple":
+            candidates *= 2
+        monkeypatch.setattr(runtime, "child_sockets", lambda *a, **kw: candidates)
+        request = DiscoverRequest(
+            workspace.work, {}, "ses_other" if change == "sid" else None,
+            registration_path=workspace.work / "agent.json",
+            launch_process=native.owner.process, timeout=1,
+        )
+        with pytest.raises(service.APIError):
+            service.discover(request)

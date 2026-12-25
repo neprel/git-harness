@@ -52,13 +52,15 @@ class Adapter:
     )
 
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:
-        if request.registration_path is not None or request.history_context is not None:
+        if (request.registration_path is not None or request.history_context is not None
+                or request.launch_process is not None):
             from . import witness
 
             try:
                 return witness.discover(request)
             except (
-                OSError, ValueError, TypeError, KeyError, GitHarnessError,
+                OSError, ValueError, TypeError, KeyError, RuntimeError, NotImplementedError,
+                GitHarnessError,
                 witness.APIError, witness.psutil.Error,
             ):
                 return Unsupported(Capability.DISCOVER, "OpenCode current frontend is unavailable")

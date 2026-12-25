@@ -96,11 +96,15 @@ def native_client(native):
 
 def _query(native, timeout, *, target=None):
     """Read the existing Native frontend; kernel identity replaces cached PID proof."""
-    budget = Budget(timeout)
     endpoint = native.endpoints.get("socket")
     if endpoint is None and native.runtime_context is not None:
         value, _ = reference(native)
         endpoint = value.get("view", value.get("endpoint"))
+    return _query_endpoint(endpoint, native.launch_directory, timeout, target=target)
+
+
+def _query_endpoint(endpoint, cwd, timeout, *, target=None):
+    budget = Budget(timeout)
     path = Path(endpoint) if isinstance(endpoint, str) else None
     if path is None or not path.is_absolute() or path.is_symlink():
         raise APIError("native root endpoint is invalid")
@@ -135,7 +139,7 @@ def _query(native, timeout, *, target=None):
     after = path.lstat()
     if (
         not isinstance(row, dict) or row.get("pid") != pid
-        or row.get("cwd") != str(native.launch_directory)
+        or row.get("cwd") != str(cwd)
         or (target is not None and row.get("target") != str(target))
         or row.get("state") not in {"root", "ended", "unknown"}
         or process.create_time() != identity.created_at
@@ -164,13 +168,35 @@ def discover(request):
     """Capture current frontend/backend data without importing old owner fields."""
     from . import origin, read_context
     budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
-    selected = NativeSession(
-        "opencode", request.session_id, request.launch_directory.resolve(),
-        request.endpoints or {}, history_context=request.history_context,
-    )
-    row, frontend = _query(selected, budget.remaining(), target=request.registration_path)
-    if row["state"] != "root" or row["session_id"] != selected.session_id:
-        raise APIError("native selected root changed")
+    if request.launch_process is not None:
+        from ...runtime import child_sockets
+
+        candidates = child_sockets(
+            request.launch_process, budget, directory_prefix="gh-opencode-", filename="view.sock"
+        )
+        if len(candidates) != 1:
+            raise APIError("native launched root is unavailable or ambiguous")
+        expected, endpoint = candidates[0]
+        row, frontend = _query_endpoint(
+            str(endpoint), request.launch_directory.resolve(), budget.remaining(),
+            target=request.registration_path,
+        )
+        if frontend != expected or row["state"] != "root" or (
+            request.session_id is not None and row["session_id"] != request.session_id
+        ):
+            raise APIError("native launched root changed")
+        selected = NativeSession(
+            "opencode", row["session_id"], request.launch_directory.resolve(),
+            {"socket": str(endpoint)}, history_context=request.history_context,
+        )
+    else:
+        selected = NativeSession(
+            "opencode", request.session_id, request.launch_directory.resolve(),
+            request.endpoints or {}, history_context=request.history_context,
+        )
+        row, frontend = _query(selected, budget.remaining(), target=request.registration_path)
+        if row["state"] != "root" or row["session_id"] != selected.session_id:
+            raise APIError("native selected root changed")
     if "backend_pid" in row or "url" in row:
         if type(row.get("backend_pid")) is not int or row["backend_pid"] <= 0:
             raise APIError("native backend PID is invalid")
@@ -200,6 +226,10 @@ def discover(request):
         owner=RuntimeOwner("", frontend),
         runtime_context=json.dumps(context, separators=(",", ":")),
     )
+    if result.history_context is None and captured_origin is not None:
+        result = replace(result, history_context=read_context.encode(
+            captured_origin, result.launch_directory, backend=backend,
+        ))
     budget.remaining()
     return DiscoverResult(result, ("current Native frontend", "current Native backend"))
 
