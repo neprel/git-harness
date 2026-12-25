@@ -476,6 +476,78 @@ def _proofs(target: Target) -> dict:
     return entries
 
 
+def current_session(target, adapters, timeout, *, data=None, environment=None):
+    """Capture one fresh Native association; saved origins supply location only."""
+    from . import history_origins
+    from .defaults import Environment
+    from .harnesses.base import DiscoverRequest, DiscoverResult, Unsupported
+    from .history import HistoryStore, SourceIdentity
+    from .runtime import Budget
+
+    budget = Budget(timeout)
+    captured = read_registration(target) if data is None else data
+    if not same_registration(read_registration(target), captured):
+        raise GitHarnessError("owner_changed", "selected conversation changed", ExitCode.CONFLICT)
+    harness = captured["harness"]
+    sid = captured[harness]["session_id"]
+    adapter = adapters.get(harness)
+    if adapter is None or adapter.name != harness:
+        raise GitHarnessError(
+            "unsupported", "selected harness is unsupported", ExitCode.UNSUPPORTED
+        )
+    origins = tuple(
+        native for native in history_origins.load(target)
+        if (native.harness, native.session_id) == (harness, sid)
+    )
+    settings = environment or Environment.from_environ(os.environ)
+    snapshot = HistoryStore(target, settings).snapshot()
+    checkpoint = snapshot.sessions.get(SourceIdentity(harness, sid).key) if snapshot else None
+    if checkpoint is not None and checkpoint.history_context is not None:
+        origins = tuple(
+            native for native in origins if native.history_context == checkpoint.history_context
+        )
+    results = []
+    for origin in origins:
+        result = adapter.discover(DiscoverRequest(
+            origin.launch_directory, dict(os.environ), sid,
+            {key: value for key, value in captured[harness].items() if key != "session_id"},
+            history_context=origin.history_context, registration_path=target.path,
+            timeout=budget.remaining(),
+        ))
+        budget.remaining()
+        if isinstance(result, Unsupported):
+            continue
+        if not isinstance(result, DiscoverResult) or not result.evidence:
+            raise invalid("native discovery returned no current association")
+        native = result.session
+        if (
+            (native.harness, native.session_id) != (harness, sid)
+            or native.launch_directory != origin.launch_directory
+            or native.history_context != origin.history_context
+            or not isinstance(native.owner, RuntimeOwner)
+            or not isinstance(native.owner.process, ProcessIdentity)
+            or type(native.owner.process.pid) is not int
+            or native.owner.process.pid <= 0
+            or process_alive(native.owner.process) is not True
+        ):
+            raise GitHarnessError(
+                "uncertain_owner", "selected Native association changed", ExitCode.UNCERTAIN
+            )
+        native = dataclass_replace(
+            native, owner=dataclass_replace(native.owner, agent_id=captured["agent_id"])
+        )
+        if native not in results:
+            results.append(native)
+    if not same_registration(read_registration(target), captured):
+        raise GitHarnessError("owner_changed", "selected conversation changed", ExitCode.CONFLICT)
+    if len(results) != 1:
+        raise GitHarnessError(
+            "native_unavailable", "current Native session is unavailable or ambiguous",
+            ExitCode.UNCERTAIN,
+        )
+    return results[0]
+
+
 def registered_owner(target: Target, data: dict) -> tuple[RuntimeOwner | None, bool | None]:
     return owner_from_entry(data, _proofs(target).get(_digest(data)))
 

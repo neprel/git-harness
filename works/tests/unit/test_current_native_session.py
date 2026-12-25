@@ -1,0 +1,134 @@
+"""Core current actions use fresh adapter observations, never legacy receipts."""
+
+import os
+from dataclasses import replace
+
+import psutil
+import pytest
+
+from git_harness import history_origins, session
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses.base import Capability, DiscoverResult, Unsupported
+from git_harness.processes import ProcessIdentity
+
+pytestmark = pytest.mark.unit
+
+
+@pytest.fixture
+def current(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    target = session.Target(tmp_path.resolve() / "chosen.json", tmp_path.resolve())
+    data = {"agent_id": "logical", "harness": "fixture", "fixture": {
+        "session_id": "source-A", "socket": "/selected/native.sock",
+    }}
+    session.atomic_json(target.path, data)
+    native = session.NativeSession(
+        "fixture", "source-A", target.launch_directory,
+        history_context='{"opaque":"actual location"}',
+    )
+    with session.mutation_lock(target, 1):
+        history_origins.preserve(target, native)
+    identity = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+    calls = []
+
+    class Adapter:
+        name = "fixture"
+        def discover(self, request):
+            calls.append(request)
+            return DiscoverResult(replace(
+                native, history_context=request.history_context,
+                owner=session.RuntimeOwner("", identity),
+            ), ("fresh native association",))
+
+    for name in ("registered_owner", "_proofs", "owner_from_entry"):
+        monkeypatch.setattr(session, name, lambda *a: pytest.fail("legacy owner lookup"))
+    return SimpleNamespace(
+        target=target, data=data, native=native, calls=calls, adapter=Adapter(), identity=identity,
+    )
+
+
+def test_selected_action_uses_opaque_location_exact_target_and_ephemeral_native_identity(current):
+    result = session.current_session(current.target, {"fixture": current.adapter}, 1)
+    assert result.owner.process == current.identity
+    assert result.owner.agent_id == "logical"
+    request, = current.calls
+    assert request.session_id == "source-A"
+    assert request.history_context == current.native.history_context
+    assert request.endpoints == {"socket": "/selected/native.sock"}
+    assert request.registration_path == current.target.path
+    assert 0 < request.timeout <= 1
+
+
+def test_copied_descriptor_without_local_origin_is_not_native_authority(current):
+    (current.target.runtime_directory / "history-origins.json").unlink()
+    with pytest.raises(GitHarnessError, match="unavailable"):
+        session.current_session(current.target, {"fixture": current.adapter}, 1)
+    assert not current.calls
+
+
+def test_changed_selection_during_native_observation_is_not_adopted(current):
+    discover = current.adapter.discover
+    def changed(request):
+        result = discover(request)
+        session.atomic_json(current.target.path, {
+            **current.data, "fixture": {"session_id": "source-B"},
+        })
+        return result
+    current.adapter.discover = changed
+    with pytest.raises(GitHarnessError, match="conversation changed"):
+        session.current_session(current.target, {"fixture": current.adapter}, 1)
+    assert len(current.calls) == 1
+
+
+@pytest.mark.parametrize("change", ["sid", "context", "process", "missing"])
+def test_foreign_or_unknown_current_result_is_not_authority(current, change):
+    discover = current.adapter.discover
+    def foreign(request):
+        result = discover(request)
+        changes = {
+            "sid": {"session_id": "source-B"},
+            "context": {"history_context": "other origin"},
+            "process": {"owner": session.RuntimeOwner("", ProcessIdentity(-1, 1))},
+            "missing": {"owner": None},
+        }
+        return replace(result, session=replace(result.session, **changes[change]))
+    current.adapter.discover = foreign
+    with pytest.raises(GitHarnessError, match="association changed"):
+        session.current_session(current.target, {"fixture": current.adapter}, 1)
+
+
+def test_ambiguous_validated_origins_never_choose_last_file_or_view(current):
+    with session.mutation_lock(current.target, 1):
+        history_origins.preserve(
+            current.target, replace(current.native, history_context='{"opaque":"other profile"}'),
+        )
+    with pytest.raises(GitHarnessError, match="ambiguous"):
+        session.current_session(current.target, {"fixture": current.adapter}, 1)
+    assert len(current.calls) == 2
+
+
+def test_unsupported_current_discovery_is_not_filled_from_old_owner(current):
+    current.adapter.discover = lambda _: Unsupported(Capability.DISCOVER, "native is unavailable")
+    with pytest.raises(GitHarnessError, match="unavailable"):
+        session.current_session(current.target, {"fixture": current.adapter}, 1)
+
+
+def test_snapshot_context_without_receiving_local_origin_never_authorizes_native_lookup(
+    current, monkeypatch,
+):
+    from types import SimpleNamespace
+
+    from git_harness import history
+
+    (current.target.runtime_directory / "history-origins.json").unlink()
+    source = history.SourceIdentity("fixture", "source-A")
+    snapshot = SimpleNamespace(sessions={source.key: SimpleNamespace(
+        history_context=current.native.history_context,
+    )})
+    monkeypatch.setattr(
+        history, "HistoryStore", lambda *a: SimpleNamespace(snapshot=lambda: snapshot)
+    )
+    with pytest.raises(GitHarnessError, match="unavailable"):
+        session.current_session(current.target, {"fixture": current.adapter}, 1)
+    assert not current.calls
