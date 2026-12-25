@@ -159,7 +159,7 @@ def _native(context, target):
         "opencode",
         native_id(context["session_id"]),
         target.launch_directory,
-        endpoints={"url": context["url"]},
+        endpoints={"url": context["url"], "socket": context["endpoint"]},
         owner=RuntimeOwner("", process),
         runtime_context=json.dumps(runtime, separators=(",", ":")),
     )

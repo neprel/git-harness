@@ -97,6 +97,7 @@ def native_witness(workspace, monkeypatch):
                             "cwd": str(workspace.work),
                             "target": str(workspace.work / "agent.json"),
                         }
+                        response.update(state.get("response", {}))
                         connection.sendall(
                             json.dumps(response, separators=(",", ":")).encode() + b"\n"
                         )
@@ -135,7 +136,9 @@ def test_view_and_backend_activity_remain_separate(workspace, monkeypatch):
             create_time=lambda: enrolled.owner.process.created_at,
             uids=lambda: SimpleNamespace(real=os.getuid()),
             environ=lambda: {"OPENCODE_PASSWORD": "backend-only"},
-            cmdline=lambda: ["opencode", "serve", "--stdio"],
+            cmdline=lambda: [sys.executable, "serve", "--stdio"],
+            exe=lambda: sys.executable,
+            cwd=lambda: str(workspace.work),
         )
         monkeypatch.setattr(
             service, "psutil", SimpleNamespace(Process=lambda pid: process, Error=psutil.Error)
@@ -299,7 +302,9 @@ def test_send_has_one_real_boundary_attempt_and_fresh_post_view(workspace, monke
             create_time=lambda: enrolled.owner.process.created_at,
             uids=lambda: SimpleNamespace(real=os.getuid()),
             environ=lambda: {"OPENCODE_PASSWORD": "backend-only"},
-            cmdline=lambda: ["opencode", "serve", "--stdio"],
+            cmdline=lambda: [sys.executable, "serve", "--stdio"],
+            exe=lambda: sys.executable,
+            cwd=lambda: str(workspace.work),
         )
         monkeypatch.setattr(
             service, "psutil", SimpleNamespace(Process=lambda pid: process, Error=psutil.Error)
@@ -427,3 +432,49 @@ def test_managed_connection_uses_only_bound_backend_profile(
             assert captured == backend
             assert client.endpoint.password == "managed-backend-only"
             assert "managed-backend-only" not in repr(client.endpoint)
+
+
+def test_current_discovery_uses_live_peer_and_backend_not_saved_owner(workspace, monkeypatch):
+    from git_harness.harnesses.base import DiscoverRequest
+    from git_harness.harnesses.opencode import origin
+
+    with native_witness(workspace, monkeypatch) as (native, state):
+        metadata = json.loads(native.runtime_context)
+        state["response"] = {"backend_pid": os.getpid(), "url": metadata["url"]}
+        captured = []
+        monkeypatch.setattr(origin, "capture", lambda process, url: captured.append((process, url)))
+        request = DiscoverRequest(
+            workspace.work, {}, native.session_id, {"socket": metadata["endpoint"]},
+            history_context="opaque read origin; no old runtime owner",
+            registration_path=workspace.work / "agent.json", timeout=1,
+        )
+        result = service.discover(request)
+        assert result.session.owner.process == native.owner.process
+        assert result.session.history_context == request.history_context
+        assert result.session.endpoints["url"] == metadata["url"]
+        assert captured == [(native.owner.process, metadata["url"])]
+        state["value"] = "other-root"
+        with pytest.raises(service.APIError, match="selected root"):
+            service.discover(request)
+        assert len(captured) == 1
+
+
+@pytest.mark.parametrize("response", [
+    {"backend_pid": True, "url": "http://127.0.0.1:12345"},
+    {"backend_pid": -1, "url": "http://127.0.0.1:12345"},
+    {"backend_pid": os.getpid()},
+    {"url": "http://127.0.0.1:12345"},
+])
+def test_current_discovery_refuses_incomplete_backend_reply(workspace, monkeypatch, response):
+    from git_harness.harnesses.base import DiscoverRequest, Unsupported
+    from git_harness.harnesses.opencode.adapter import Adapter
+
+    with native_witness(workspace, monkeypatch) as (native, state):
+        state["response"] = response
+        request = DiscoverRequest(
+            workspace.work, {}, native.session_id,
+            {"socket": json.loads(native.runtime_context)["endpoint"]},
+            history_context="opaque read origin", registration_path=workspace.work / "agent.json",
+            timeout=1,
+        )
+        assert isinstance(Adapter().discover(request), Unsupported)

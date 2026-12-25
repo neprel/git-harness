@@ -64,27 +64,30 @@ export function registration(context: Plugin.Context, options: Options) {
   }
 
   let connections = 0
-  const listener = Bun.listen<{ bytes: Buffer; timer: ReturnType<typeof setTimeout> }>({
+  const listener = Bun.listen<{ bytes: Buffer; used: boolean; timer: ReturnType<typeof setTimeout> }>({
     unix: endpoint,
     socket: {
       open(socket) {
         if (connections >= 4) { socket.end(); return }
         connections++
-        socket.data = { bytes: Buffer.alloc(0), timer: setTimeout(() => socket.end(), 2000) }
+        socket.data = { bytes: Buffer.alloc(0), used: false, timer: setTimeout(() => socket.end(), 2000) }
       },
-      data(socket, chunk) {
-        if (!socket.data) return
+      async data(socket, chunk) {
+        if (!socket.data || socket.data.used) return
         socket.data.bytes = Buffer.concat([socket.data.bytes, chunk])
         const bytes = socket.data.bytes
         if (bytes.length > 65536) { socket.end(); return }
         if (!bytes.includes(10)) return
+        socket.data.used = true
         try {
           const request = JSON.parse(bytes.toString("utf8"))
           if (request.operation !== "current") throw Error("unknown operation")
+          const backend = await context.client.server.info()
+          if (!backend || backend.pid <= 0 || !backend.urls.length) throw Error("backend unavailable")
           const view: RootView = disposed ? { kind: "unknown" } : rootView()
           socket.end(JSON.stringify({ state: view.kind,
             ...(view.kind === "root" ? { session_id: view.sessionID } : {}),
-            pid: process.pid, cwd: launch, target }) + "\n")
+            pid: process.pid, cwd: launch, target, backend_pid: backend.pid, url: backend.urls[0] }) + "\n")
         } catch { socket.end() }
       },
       close(socket) {
