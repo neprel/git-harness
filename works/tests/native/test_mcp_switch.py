@@ -82,7 +82,7 @@ def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path)
                     state[key] is True
                     for key in (
                         "stable_logical_id",
-                        "private_generation_changed",
+                        "native_association_changed",
                         "stale_worker_cleanup_refused",
                     )
                 )
@@ -123,7 +123,7 @@ def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path)
                             "saved_timer_restored": True,
                             "saved_timer_removed": True,
                             "stable_logical_id": True,
-                            "private_generation_changed": True,
+                            "native_association_changed": True,
                             "stale_worker_cleanup_refused": True,
                             "consent_menu_coverage": False,
                         }

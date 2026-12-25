@@ -4,14 +4,19 @@ import json
 import time
 
 
-def wait_initial(target, data, sid, original, check, *, idle=False):
+def registration_bytes(target):
+    """Observe descriptor bytes and any retired file without requiring its creation."""
     paths = target.path, target.runtime_directory / "owners.json"
+    return tuple(path.read_bytes() if path.exists() else None for path in paths)
+
+
+def wait_initial(target, data, sid, original, check, *, idle=False):
     assert json.loads(original[0]) == data
     assert data["harness"] == "opencode" and data["opencode"]["session_id"] == sid
     while True:
-        assert tuple(path.read_bytes() for path in paths) == original
+        assert registration_bytes(target) == original
         result = check()
-        assert tuple(path.read_bytes() for path in paths) == original
+        assert registration_bytes(target) == original
         payload = json.loads(result.stdout)
         assert isinstance(payload, dict)
         assert payload["target"] == str(target.path)

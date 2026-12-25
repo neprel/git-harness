@@ -58,7 +58,7 @@ def test_actual_capsule_projects_only_already_exported_target_diagnostics(tmp_pa
         and isinstance(node.target, ast.Name)
         and node.target.id == "exported"
     )
-    path = tmp_path / "capsule-final/core/.core-a.json.runtime/diagnostics.log"
+    path = tmp_path / "capsule-final/core/diagnostics.log"
     path.parent.mkdir(parents=True)
     path.write_text("git-harness: Codex final history sync failed\nSECRET\n")
     reads = []
@@ -80,7 +80,7 @@ def test_actual_capsule_projects_only_already_exported_target_diagnostics(tmp_pa
         compile(ast.Module(body=[loop], type_ignores=[]), "<actual existing final export>", "exec"),
         scope,
     )
-    assert len(reads) == 3 and all("capsule-final" in str(p) for p in reads)
+    assert len(reads) == 2 and all("capsule-final" in str(p) for p in reads)
     assert (
         report["retained_target_diagnostics_unattributed"]["target_a"]["final_sync_warning"] is True
     )
@@ -1926,7 +1926,7 @@ def test_actual_view_failed_connect_retains_captured_tui_and_pin_on_outer_interr
         current = SimpleNamespace(
             name="ordinary-fresh",
             core=identity,
-            proof=None,
+            helper=None,
             trust_seen=None,
             trust_selected=None,
             trust_confirmed=False,

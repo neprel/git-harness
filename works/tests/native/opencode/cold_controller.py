@@ -25,6 +25,7 @@ import psutil
 # Same public partial report as the parent fixture; never a test result.
 sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
 from scripts.run_native import write_incomplete_report
+from tests.native.opencode.readiness import registration_bytes
 
 progress_report = (
     Path(sys.argv[sys.argv.index("--progress-report") + 1])
@@ -285,7 +286,7 @@ try:
         NativeSession,
         Target,
         atomic_json,
-        native_session,
+        current_session,
         process_alive,
         read_registration,
         register,
@@ -332,7 +333,7 @@ try:
     os.write(master, b"\r")
     wait_for(lambda: target.path.is_file())
     old_data = read_registration(target)
-    old = native_session(target, old_data)
+    old = current_session(target, HARNESSES, 15, data=old_data)
     sid = old_data["opencode"]["session_id"]
     assert old.owner.process.pid == first["pid"]
     info = json.loads((Path(base["XDG_STATE_HOME"]) / "opencode/service.json").read_text())
@@ -409,9 +410,7 @@ try:
 
     before_provider = json.loads((out / "provider-count.json").read_text())["requests"]
     proof = (
-        target.path.read_bytes(),
-        (target.runtime_directory / "owners.json").read_bytes(),
-        store.index_path.read_bytes(),
+        *registration_bytes(target), store.index_path.read_bytes(),
     )
     before_files = files()
     before_commands = commands()
@@ -419,18 +418,14 @@ try:
     assert preview.returncode == 5, (preview.returncode, preview.stdout, preview.stderr)
     assert files() == before_files and commands() == before_commands and not native_processes()
     assert proof == (
-        target.path.read_bytes(),
-        (target.runtime_directory / "owners.json").read_bytes(),
-        store.index_path.read_bytes(),
+        *registration_bytes(target), store.index_path.read_bytes(),
     )
     progress("history-read")
     repeated = cli(["sync", "--target", str(target.path), "--json"], base, launch)
     assert repeated.returncode == 0, (repeated.stdout, repeated.stderr)
     assert json.loads(repeated.stdout)["added_count"] == 0
     assert proof == (
-        target.path.read_bytes(),
-        (target.runtime_directory / "owners.json").read_bytes(),
-        store.index_path.read_bytes(),
+        *registration_bytes(target), store.index_path.read_bytes(),
     )
     assert service_bytes() == absent_service and not native_processes()
     assert any(
@@ -529,12 +524,13 @@ try:
     replacement = json.loads(service_file.read_text())
     assert replacement["pid"] != info["pid"] and psutil.Process(replacement["pid"]).is_running()
     api = Client(Endpoint(replacement["url"], password=replacement["password"]), replacement["pid"])
-    wait_for(lambda: native_session(target, read_registration(target)).owner != old.owner)
+    wait_for(lambda: read_registration(target)["opencode"].get("socket")
+             != old_data["opencode"].get("socket"))
     current = read_registration(target)
-    new = native_session(target, current)
+    new = current_session(target, HARNESSES, 15, data=current)
     assert current["agent_id"] == old_data["agent_id"]
     assert current["opencode"]["session_id"] == sid and new.owner != old.owner
-    assert new.owner.generation != old.owner.generation
+    assert new.owner.process != old.owner.process
     assert new.owner.process.pid == second["pid"] and second["pid"] != first["pid"]
     assert text.encode() in transcript, "old native context was not rendered by resumed TUI"
     appended = "COLD_SCOPE_NEW_TURN"

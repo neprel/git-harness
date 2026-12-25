@@ -355,7 +355,6 @@ def test_default_claude_search_must_expose_actual_config_before_current_result(t
     ],
 )
 def test_saved_timer_requires_current_owner_definition_and_verified_execution(monkeypatch, damage):
-    from types import SimpleNamespace
 
     from tests.native import mcp_switch
 
@@ -364,12 +363,14 @@ def test_saved_timer_requires_current_owner_definition_and_verified_execution(mo
     data = {"triggers": {"timers": {mcp_switch.SAVED_TIMER: dict(definition)}}}
     worker = {"id": "worker", "pid": 102, "created_at": 2, "status": "running"}
     reports = [worker]
-    current = (owner, True)
+    native = NativeSession("claude", "selected", Path("/synthetic"),
+                           {"socket": "/synthetic/socket"}, owner=owner)
+    current = native
     summary = {"name": mcp_switch.SAVED_TIMER, "status": "running", "worker_ids": ["worker"]}
     if damage == "owner":
-        current = (replace(owner, process=ProcessIdentity(103, 3)), True)
+        current = replace(native, owner=replace(owner, process=ProcessIdentity(103, 3)))
     elif damage == "unknown_owner":
-        current = (owner, None)
+        current = replace(native, owner=None)
     elif damage == "definition":
         data["triggers"]["timers"][mcp_switch.SAVED_TIMER]["every"] = 7200.0
     elif damage == "missing":
@@ -383,12 +384,12 @@ def test_saved_timer_requires_current_owner_definition_and_verified_execution(mo
     elif damage == "worker_id":
         summary["worker_ids"] = ["foreign"]
     monkeypatch.setattr(mcp_switch, "read_registration", lambda target: data)
-    monkeypatch.setattr(mcp_switch, "registered_owner", lambda *args: current)
+    monkeypatch.setattr(mcp_switch, "current_session", lambda *args, **kwargs: current)
     monkeypatch.setattr(
         mcp_switch, "read_workers", lambda target, kind: reports if kind == "timers" else []
     )
     monkeypatch.setattr(mcp_switch, "saved_summaries", lambda *args: {"timers": [summary]})
-    result = mcp_switch.saved_timer_execution(object(), SimpleNamespace(owner=owner), definition)
+    result = mcp_switch.saved_timer_execution(object(), native, definition)
     assert result == (ProcessIdentity(102, 2) if damage is None else None)
 
 
@@ -580,7 +581,7 @@ def test_switch_checks_durable_history_after_normal_managed_exit(tmp_path, monke
     native = SimpleNamespace(
         session_id="owned",
         owner=SimpleNamespace(
-            process=ProcessIdentity(101, 1), agent_id="fixture-label", generation="a" * 32
+            process=ProcessIdentity(101, 1), agent_id="fixture-label"
         ),
     )
     state = SimpleNamespace(

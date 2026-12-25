@@ -461,7 +461,9 @@ class View:
         )
         if comparison:
             self.state["loaded_root_before_inference"] = False
-        self.receipt = launch.Receipt(target, self.native.session_id, self.owner)
+        self.receipt = launch.Receipt(
+            target, self.native.session_id, self.owner, native=self.native,
+        )
         self.timer = None
         roots = OUT / "selected-root.json"
         temporary = OUT / "selected-root.pending"
@@ -1378,7 +1380,6 @@ try:
         assert (b.native.session_id != first_b.session_id) is absent_b
         assert (
             b.owner.agent_id == first_b_owner.agent_id
-            and b.owner.generation != first_b_owner.generation
             and b.owner.process != first_b_owner.process
         )
         warning = "codex has no saved native history; starting a new empty session"
@@ -1425,15 +1426,16 @@ try:
         resumed = View(target_a, "resume-a", expected_sid=a.native.session_id, environment=wrong)
         assert (
             resumed.owner.agent_id == a.owner.agent_id
-            and resumed.owner.generation != a.owner.generation
             and resumed.owner.process != a.owner.process
         )
         resumed.timer_start()
         canonical_before_stale = HistoryStore(target_a).snapshot()
-        assert launch.finalize(a.receipt, HARNESSES, dict(os.environ)) is False
+        late_clean = launch.finalize(a.receipt, HARNESSES, dict(os.environ))
+        assert type(late_clean) is bool
+        assert current_session(target_a, HARNESSES, remaining()) == resumed.native
         assert process_alive(resumed.timer) is True and read_registration(target_a) == resumed.data
         assert HistoryStore(target_a).snapshot() == canonical_before_stale
-        report["late_original_receipt_refused_without_stopping_successor"] = True
+        report["late_original_checkpoint_has_no_successor_effects"] = True
         resumed.message("TASK011_CORE_RESUME")
         resumed.wait(lambda: completed(resumed, ["TASK011_CORE_RESUME"]))
         resumed.finish()

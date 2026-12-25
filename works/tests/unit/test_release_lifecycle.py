@@ -15,8 +15,8 @@ from tests.native.mcp_switch import stable_runtime
 from tests.native.pi.capsule import digest, managed_layout
 
 
-@pytest.mark.parametrize("change", [None, "label", "same-generation", "legacy"])
-def test_switch_oracle_requires_stable_label_and_fresh_private_generation(change):
+@pytest.mark.parametrize("change", [None, "label", "same-process", "missing-owner"])
+def test_switch_oracle_requires_stable_label_and_actual_replacement_process(change):
     first = NativeSession(
         "claude",
         "A",
@@ -27,14 +27,14 @@ def test_switch_oracle_requires_stable_label_and_fresh_private_generation(change
         first,
         harness="codex",
         session_id="B",
-        owner=replace(first.owner, process=ProcessIdentity(101, 2), generation="b" * 32),
+        owner=replace(first.owner, process=ProcessIdentity(101, 2)),
     )
     if change == "label":
         second = replace(second, owner=replace(second.owner, agent_id="changed-label"))
-    elif change == "same-generation":
-        second = replace(second, owner=replace(second.owner, generation=first.owner.generation))
-    elif change == "legacy":
-        second = replace(second, owner=replace(second.owner, generation=""))
+    elif change == "same-process":
+        second = replace(second, owner=replace(second.owner, process=first.owner.process))
+    elif change == "missing-owner":
+        second = replace(second, owner=None)
     if change is None:
         stable_runtime(None, first)
         stable_runtime(first, second)

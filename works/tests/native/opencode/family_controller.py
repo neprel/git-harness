@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
 from scripts.run_native import write_incomplete_report
-from tests.native.opencode.readiness import wait_initial
+from tests.native.opencode.readiness import registration_bytes, wait_initial
 
 progress_report = (
     Path(sys.argv[sys.argv.index("--progress-report") + 1])
@@ -117,19 +117,21 @@ def check(target, sid, environment):
 
 
 def exercise(url, ids, target, environment):
+    from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.harnesses.opencode.witness import reference
     from git_harness.history import EventKind, Role
     from git_harness.processes import read_workers
-    from git_harness.session import native_session, read_registration, registered_owner
+    from git_harness.session import current_session, process_alive, read_registration
 
     a, b, c, d = ids
     data = read_registration(target)
     assert data["opencode"]["session_id"] == a, data
-    first = (target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes())
-    captured = native_session(target, data)
-    owner, alive = registered_owner(target, data)
-    assert alive is True and captured.owner == owner
+    first = registration_bytes(target)
+    captured = current_session(target, HARNESSES, 15, data=data)
+    owner = captured.owner
+    assert owner is not None and owner.process.pid == pid
+    assert first[1] is None
     first_label = data["agent_id"]
     first_reference, first_backend = reference(captured)
     first_endpoint = first_reference.get("view", first_reference.get("endpoint"))
@@ -165,11 +167,8 @@ def exercise(url, ids, target, environment):
     texts = []
 
     def same_family():
-        assert first == (
-            target.path.read_bytes(),
-            (target.runtime_directory / "owners.json").read_bytes(),
-        )
-        current = native_session(target, read_registration(target))
+        assert first == registration_bytes(target)
+        current = current_session(target, HARNESSES, 15)
         assert current == captured
         rows = read_workers(target, "timers")
         assert len(rows) == 1 and rows[0]["id"] == worker_id and rows[0]["status"] == "running", (
@@ -228,18 +227,22 @@ def exercise(url, ids, target, environment):
             break
         time.sleep(0.02)
     assert current["opencode"]["session_id"] == b, current
-    second = native_session(target, current)
+    second = current_session(target, HARNESSES, 15, data=current)
     assert (
         current["agent_id"] == first_label
-        and second.owner != captured.owner
-        and second.owner.generation != captured.owner.generation
-        and second.owner.process == captured.owner.process
+        and second.owner == captured.owner
+        and second.session_id == b and second.session_id != captured.session_id
     )
     second_reference, second_backend = reference(second)
     assert second_backend == first_backend and second_reference["url"] == first_reference["url"]
     assert second_reference.get("view", second_reference.get("endpoint")) == first_endpoint
-    assert not read_workers(target, "timers")
-    report["unrelated_root_new_owner_and_old_timer_clean"] = True
+    while read_workers(target, "timers"):
+        assert not closed, "TUI ended before captured worker self-exit"
+        time.sleep(0.02)
+    from git_harness.processes import ProcessIdentity
+    old_worker = initial_workers[0]
+    assert process_alive(ProcessIdentity(old_worker["pid"], old_worker["created_at"])) is False
+    report["unrelated_root_new_recipient_and_old_timer_clean"] = True
     progress("route")
     route("return", a, [a])
     progress("registration")
@@ -250,17 +253,16 @@ def exercise(url, ids, target, environment):
             break
         time.sleep(0.02)
     assert current["opencode"]["session_id"] == a, current
-    last = native_session(target, current)
+    last = current_session(target, HARNESSES, 15, data=current)
     assert (
         current["agent_id"] == first_label
-        and last.owner != captured.owner
-        and last.owner.generation not in {captured.owner.generation, second.owner.generation}
-        and last.owner.process == captured.owner.process
+        and last.owner == captured.owner
+        and last.session_id == captured.session_id and last.session_id != second.session_id
     )
     check(target, a, caller)
     report["root_child_root_same_binding_trigger_endpoints"] = True
     report["initial_viewed_grandchild_registered_root"] = True
-    report["retired_root_reentry_fresh_owner"] = True
+    report["retired_root_reentry_same_native_process"] = True
 
 
 try:

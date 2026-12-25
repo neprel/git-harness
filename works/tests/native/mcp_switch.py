@@ -12,10 +12,16 @@ from pathlib import Path
 import psutil
 
 from git_harness.errors import GitHarnessError
+from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.claude.storage import native_home
 from git_harness.history import EventKind, SourceIdentity
 from git_harness.processes import ProcessIdentity, read_workers, stop_workers
-from git_harness.session import process_alive, read_registration, registered_owner
+from git_harness.session import (
+    current_session,
+    process_alive,
+    read_registration,
+    same_native_recipient,
+)
 from git_harness.tmux import TmuxTransport
 from git_harness.triggers import summaries as saved_summaries
 from tests.native.claude.capsule import TITLE_TOOLS_PREFIX
@@ -33,10 +39,10 @@ SAVED_TIMER = "release-saved"
 
 def stable_runtime(previous, current):
     """A real replacement keeps the label and cannot inherit runtime authority."""
-    assert current.owner.agent_id and current.owner.generation
+    assert current.owner is not None and current.owner.agent_id
     if previous is not None:
         assert current.owner.agent_id == previous.owner.agent_id
-        assert current.owner.generation != previous.owner.generation
+        assert current.owner.process != previous.owner.process
 
 
 def controlled_messages(body, protocol):
@@ -220,7 +226,7 @@ def known_pairs(events):
 def saved_timer_execution(target, native, definition):
     data = read_registration(target)
     if (
-        registered_owner(target, data) != (native.owner, True)
+        not same_native_recipient(current_session(target, HARNESSES, 15, data=data), native)
         or data.get("triggers", {}).get("timers", {}).get(SAVED_TIMER) != definition
     ):
         return None
@@ -444,13 +450,13 @@ class Switch(Cycle):
             saved_timer_restored=True,
             saved_timer_removed=True,
             stable_logical_id=True,
-            private_generation_changed=True,
+            native_association_changed=True,
             stale_worker_cleanup_refused=True,
         )
 
 
 def capture_failure(case, error):
-    """Reuse the existing closed helper receipt before pane/profile cleanup."""
+    """Reuse actual owned child metadata before pane/profile cleanup."""
     case.report.update(
         result="failed", error_type=type(error).__name__, traceback=traceback.format_exc()
     )
@@ -464,6 +470,7 @@ def capture_failure(case, error):
             snapshot.target, snapshot.output = case.target, case.out
             snapshot.home, snapshot.state = native_home(case.env), case.report
             snapshot.started, snapshot.known = time.monotonic(), {}
+            snapshot.pane, snapshot.previous = case.pane.pid, None
             root = psutil.Process(case.pane.pid)
             if root.create_time() != case.pane.birth:
                 raise ValueError("owned pane foreground identity changed")

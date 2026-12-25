@@ -192,8 +192,8 @@ def test_root_family(request, monkeypatch):
     report = _exercise(request, monkeypatch, "family")
     assert report["initial_viewed_grandchild_registered_root"]
     assert report["root_child_root_same_binding_trigger_endpoints"]
-    assert report["unrelated_root_new_owner_and_old_timer_clean"]
-    assert report["retired_root_reentry_fresh_owner"]
+    assert report["unrelated_root_new_recipient_and_old_timer_clean"]
+    assert report["retired_root_reentry_same_native_process"]
 
 
 def test_launch_configuration_and_nested_targets(request, monkeypatch):

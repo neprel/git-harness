@@ -19,7 +19,7 @@ from pathlib import Path
 # Same public partial report as the parent fixture; never a test result.
 sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
 from scripts.run_native import write_incomplete_report
-from tests.native.opencode.readiness import wait_initial
+from tests.native.opencode.readiness import registration_bytes, wait_initial
 
 progress_report = (
     Path(sys.argv[sys.argv.index("--progress-report") + 1])
@@ -111,11 +111,12 @@ def launch_case(label, cwd, argument, selected, names):
     global pid, master, status, drainer, transcript, closed, stop_io
     import psutil
 
+    from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.harnesses.opencode.launch import REGISTRATION
     from git_harness.harnesses.opencode.witness import reference
     from git_harness.history import EventKind, HistoryStore, Role
-    from git_harness.session import Target, native_session, read_registration, registered_owner
+    from git_harness.session import Target, current_session, read_registration
 
     cwd.mkdir(parents=True, exist_ok=True)
     env = {**base, **names, "TASK013_LAUNCH_CASE": label, REGISTRATION: "/inherited/wrong.json"}
@@ -181,13 +182,14 @@ def launch_case(label, cwd, argument, selected, names):
     wait_for(lambda: selected.is_file())
     progress("readiness")
     data = read_registration(target)
-    original = target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes()
-    captured = native_session(target, data)
-    owner, alive = registered_owner(target, data)
+    original = registration_bytes(target)
+    captured = current_session(target, HARNESSES, 15, data=data)
+    owner = captured.owner
+    assert original[1] is None
     sid = data["opencode"]["session_id"]
     record["session_id"] = sid
     record["agent_id"] = data["agent_id"]
-    assert alive is True and captured.owner == owner and owner.process.pid == native["pid"]
+    assert owner is not None and owner.process.pid == native["pid"]
     assert target.path == selected and captured.launch_directory == cwd
     wait_initial(
         target,
@@ -306,7 +308,7 @@ try:
         first_directory / "one.json",
         {},
     )
-    first_bytes = (first.path.read_bytes(), (first.runtime_directory / "owners.json").read_bytes())
+    first_bytes = registration_bytes(first)
     second_directory = root / "explicit-second"
     launch_case(
         "second-explicit",
@@ -315,10 +317,7 @@ try:
         second_directory / "two.json",
         {},
     )
-    assert first_bytes == (
-        first.path.read_bytes(),
-        (first.runtime_directory / "owners.json").read_bytes(),
-    )
+    assert first_bytes == registration_bytes(first)
     nested = root / "agents/default/1"
     launch_case(
         "default-directory", nested, ".", nested / DEFAULTS.session_dir / DEFAULTS.session_file, {}

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from tests.native.opencode.readiness import wait_initial
+from tests.native.opencode.readiness import registration_bytes, wait_initial
 
 pytestmark = pytest.mark.unit
 
@@ -269,7 +269,8 @@ def test_actual_four_case_layout_keeps_independent_history_and_exact_file_select
         return target, {}
 
     namespace = dict(
-        root=tmp_path, launch_case=launch_case, DEFAULTS=DEFAULTS, report=report, Path=Path
+        root=tmp_path, launch_case=launch_case, DEFAULTS=DEFAULTS, report=report, Path=Path,
+        registration_bytes=registration_bytes
     )
     exec(
         compile(ast.Module(body=setup.body[start:end], type_ignores=[]), str(source), "exec"),
@@ -460,7 +461,8 @@ def test_actual_initial_prefix_waits_for_verified_available_busy_without_message
     data = json.loads(case.target.path.read_text())
     owner = SimpleNamespace(process=SimpleNamespace(pid=123))
     captured = SimpleNamespace(owner=owner, launch_directory=tmp_path)
-    native_session = Mock(return_value=captured)
+    current_session = Mock(return_value=captured)
+    (case.target.runtime_directory / "owners.json").unlink()
     namespace = dict(
         target=case.target,
         selected=case.target.path,
@@ -472,8 +474,8 @@ def test_actual_initial_prefix_waits_for_verified_available_busy_without_message
         a="controlled-session",
         data=data,
         read_registration=lambda target: data,
-        native_session=native_session,
-        registered_owner=lambda *args: (owner, True),
+        current_session=current_session, HARNESSES={}, pid=123,
+        registration_bytes=registration_bytes,
         reference=lambda native: ({"view": "/tmp/view", "url": "http://127.0.0.1"}, "backend"),
         wait_initial=wait_initial,
         cli=cli,
@@ -496,7 +498,7 @@ def test_actual_initial_prefix_waits_for_verified_available_busy_without_message
         )
     exec(compile(prefix, str(source), "exec"), namespace)
     assert len(calls) == 2
-    native_session.assert_called_once_with(case.target, data)
+    current_session.assert_called_once_with(case.target, namespace["HARNESSES"], 15, data=data)
     if fixture == "family":
         assert json.loads((tmp_path / "progress.json").read_text()) == {
             "result": "incomplete",
@@ -528,10 +530,18 @@ def test_actual_launch_case_refuses_foreign_current_owner_before_readiness(case,
         and isinstance(n.value, ast.Call)
         and ast.unparse(n.value.func) == "wait_initial"
     )
+    from git_harness.errors import GitHarnessError
+
     owner = SimpleNamespace(process=SimpleNamespace(pid=124 if change == "pid" else 123))
     captured = SimpleNamespace(
-        owner=owner, launch_directory=tmp_path / "foreign" if change == "cwd" else tmp_path
+        owner=None if change == "owner" else owner,
+        launch_directory=tmp_path / "foreign" if change == "cwd" else tmp_path,
     )
+    (case.target.runtime_directory / "owners.json").unlink()
+    def current(*args, **kwargs):
+        if change == "dead":
+            raise GitHarnessError("owner_unavailable", "synthetic Native unavailable")
+        return captured
     scope = dict(
         target=case.target,
         selected=case.target.path,
@@ -539,10 +549,9 @@ def test_actual_launch_case_refuses_foreign_current_owner_before_readiness(case,
         native={"pid": 123},
         record={},
         read_registration=lambda target: json.loads(case.target.path.read_text()),
-        native_session=lambda *args: captured,
-        registered_owner=lambda *args: (object() if change == "owner" else owner, change != "dead"),
+        current_session=current, HARNESSES={}, registration_bytes=registration_bytes,
     )
-    with pytest.raises(AssertionError):
+    with pytest.raises((AssertionError, GitHarnessError)):
         exec(
             compile(
                 ast.Module(body=function.body[start:end], type_ignores=[]), str(source), "exec"
@@ -633,7 +642,8 @@ def test_root_family_checks_actual_session_continuity_and_original_worker(case, 
         target=case.target,
         captured=captured,
         read_registration=lambda _: case.payload,
-        native_session=lambda *args: current,
+        current_session=lambda *args, **kwargs: current, HARNESSES={},
+        registration_bytes=registration_bytes,
         worker_id="original-worker",
         read_workers=lambda *args: [{"id": "original-worker", "status": "running"}],
         a="selected",
@@ -692,3 +702,19 @@ def test_cold_resumed_view_cannot_adopt_old_native_owner_as_available(available,
         exec(compile(ast.Module(body=checks, type_ignores=[]), str(source), "exec"), scope)
         assert report["old_view_after_resume"]["available"] is available
     assert len(calls) == 1 and calls[0][0][0] is old
+
+
+
+def test_readiness_preserves_absent_retired_file_without_creating_it(case):
+    retired = case.target.runtime_directory / "owners.json"
+    retired.unlink()
+    original = registration_bytes(case.target)
+    calls = []
+    def check():
+        calls.append(True)
+        return SimpleNamespace(returncode=0, stdout=json.dumps(case.payload))
+    result = wait_initial(
+        case.target, json.loads(original[0]), "controlled-session", original, check,
+    )
+    assert result.returncode == 0 and calls == [True]
+    assert original[1] is None and not retired.exists()

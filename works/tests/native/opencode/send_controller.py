@@ -23,7 +23,7 @@ from pathlib import Path
 # Same public partial report as the parent fixture; never a test result.
 sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
 from scripts.run_native import write_incomplete_report
-from tests.native.opencode.readiness import wait_initial
+from tests.native.opencode.readiness import registration_bytes, wait_initial
 
 progress_report = (
     Path(sys.argv[sys.argv.index("--progress-report") + 1])
@@ -131,17 +131,19 @@ def pump(delay=0.02):
 
 def exercise(url, sid, target, environment):
     from git_harness.cli import main
+    from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.opencode import send as operation
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.harnesses.opencode.witness import current
     from git_harness.history import EventKind, Role
     from git_harness.processes import read_workers
-    from git_harness.session import native_session, read_registration, registered_owner
+    from git_harness.session import current_session, read_registration
 
     data = read_registration(target)
-    readiness = target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes()
-    captured = native_session(target, data)
-    assert registered_owner(target, data) == (captured.owner, True)
+    readiness = registration_bytes(target)
+    captured = current_session(target, HARNESSES, 15, data=data)
+    assert captured.owner is not None and captured.owner.process.pid == pid
+    assert readiness[1] is None
     caller = {**environment, "OPENCODE_PASSWORD": "unrelated-caller-password"}
     sender = Path.cwd() / "sender/state/record"
     sender.parent.mkdir(parents=True)
@@ -167,7 +169,7 @@ def exercise(url, sid, target, environment):
         check.stdout,
         check.stderr,
     )
-    before = target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes()
+    before = registration_bytes(target)
     progress("message")
     idle = cli(
         ["message", "--target", str(target.path), "--from", str(sender.parent.parent), idle_text],
@@ -279,10 +281,7 @@ def exercise(url, sid, target, environment):
     report["official_export_exact_user_texts"] = texts
     report["three_inputs_exactly_once"] = True
     report["provider_requests_after_release"] = count()
-    assert before == (
-        target.path.read_bytes(),
-        (target.runtime_directory / "owners.json").read_bytes(),
-    )
+    assert before == registration_bytes(target)
     assert not (target.path.parent / "history").exists()
     report["registration_proof_unchanged"] = True
 

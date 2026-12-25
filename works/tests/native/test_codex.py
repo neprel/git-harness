@@ -21,7 +21,7 @@ def test_owned_core_composition(request, monkeypatch, tmp_path):
         )
     assert report["result"] == "passed"
     controller = report["controller"]
-    assert controller["late_original_receipt_refused_without_stopping_successor"]
+    assert controller["late_original_checkpoint_has_no_successor_effects"]
     assert controller["native_import_config_no_provider_HTTP"]
     assert controller["A_C_same_native_cwd_intentionally_shared_canonical_distinct_descriptors"]
 
