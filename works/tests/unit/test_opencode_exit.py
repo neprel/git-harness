@@ -538,4 +538,4 @@ def test_changed_selection_failure_cannot_fall_back_to_backend_probe(managed, mo
     monkeypatch.setattr(session, "current_session", changed)
     state.adapter.probe = lambda request: pytest.fail("probe after changed selection")
     result = session.check_registration(state.target, {"opencode": state.adapter}, 1)
-    assert result["available"] is None and result["status"] == "unknown" and result["reason"] is None
+    assert (result["available"], result["status"], result["reason"]) == (None, "unknown", None)
