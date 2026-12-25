@@ -47,24 +47,21 @@ Current source1.0.9/qualified5d:
 4. Remove only owned obsolete Channels launch/config/resource entries through existing configuration/migration mechanisms, with a clear notice and user-byte preservation. Keep the separate general MCP tools integration. Fresh managed launch, saved resume and configured user-launched attachment need one consistent current-inbox discovery path; old Channel bindings are not send authority.
 5. Native inbox can queue during activity, but changing the CLI's busy behavior or timer/watcher idle policy is an explicit affected contract choice, not an accidental benefit of replacing transport. Endpoint presence also does not establish idle or absence of a permission dialog.
 
-## Truthful short output and contract effects
+## Owner-selected short output and contract effects
 
-- Confirmed Native acceptance, if the qualified protocol supplies it: `Message sent.` No model-completion claim.
-- Definite pre-write missing session/endpoint: `Cannot send: Claude messaging is unavailable.` Keep the safe specific cause in verbose diagnostics.
-- Any possible write without a causal acceptance signal: retain the existing uncertain outcome/exit mapping; `Delivery not confirmed. Check the conversation before retrying.` Do not print success, guess held/refused, retry or switch transport.
-- `Message waiting for approval.` is appropriate only if an actual Native outcome identifies that state, not from a socket path or settings guess.
+Manager's committed TASK-102 disposition records the explicit owner choice: a **completed supported Native submission** may say `Message sent.` This does not mean model completion or prove the receiving Claude read it. An additional receipt is not a new prerequisite and no broker/listener is proposed.
 
-If owner wants `Message sent.` to mean merely complete socket submission despite possible Native refusal, that is a material success-semantics decision to record explicitly. It is not supported by the present acceptance evidence.
+Known pre-write failures remain short errors, such as `Cannot send: Claude messaging is unavailable.` Partial/unknown writes are not silently retried; report a short accurate failure/unknown outcome with useful safe verbose detail. Silent Native hold/refusal and same-connection response limitations remain protocol findings for documentation/verbose diagnosis. `Message waiting for approval.` requires an actual Native indication, not a settings/socket guess. The previous contribution's suggestion that missing acknowledgement alone must retain the old verbose uncertainty wording is superseded by this explicit output decision; existing1.0.9 behavior above is historical source, not a new owner's requirement.
 
 Affected approved contracts: FEATURE-003 R2 currently mandates **Channels** and defined delivery outcomes; it needs an approved inbox replacement while retaining built-in native-only behavior. FEATURE-001 common human/verbose/machine-result rules need the chosen truthful boundary. FEATURE-002 endpoint/discovery/config compatibility, FEATURE-005 portable peer-history/cursors/losses and FEATURE-008 run/resume/configuration need corresponding finite updates. Runtime-directory simplification and periodic catch-up are the separate reviewer contribution; do not preserve an obsolete private launch veto or add a new proof ledger just to support inbox discovery.
 
 ## Proposed ONE isolated native-consumer observation
 
-This procedure is a proposal, not executed or authorized by this discovery assignment. It reuses the existing2.1.358 ordinary fixture's Native-owned preparation, `View`/consent/quit, gateway/health mock, `offline_provider`, `run_audited_client`, confinement and private retention. No product implementation or new general fixture framework.
+This exact bounded procedure is now manager-authorized in the canonical TASK-102 disposition; it has NOT executed. Independent source check and verified prerequisites still precede the one observation. It reuses the existing2.1.358 ordinary fixture's Native-owned preparation, `View`/consent/quit, gateway/health mock, `offline_provider`, `run_audited_client`, confinement and private retention. No product implementation or new general fixture framework.
 
-Available source prerequisites: qualified1.0.9 fixture/helper source, fixed model/wire/title schema, existing Native manifest and package provenance, and a locally readable compiled2.1.358 executable. Exact old approved image tag is `task100-native:076b9fe6`; read-only inspection could not reach the Docker daemon. **Image availability is UNKNOWN, not a missing-image finding.** No daemon/container was started. The proposed Linux route must stop before Native unless its existing approved daemon/image/binary/installed-source parity can be verified. Do not substitute an unconfined host run or install anything. Manager environment/method disposition is required.
+Available source prerequisites: qualified1.0.9 fixture/helper source, fixed model/wire/title schema, existing Native manifest and package provenance, and a locally readable compiled2.1.358 executable. The earlier read-only image inspection could not reach the daemon; it did not establish a missing image. Manager subsequently started the existing OrbStack app without switching context/installing. Exact `task100-native:076b9fe6` is now verified as LinuxARM64 image `sha256:cc80ccdfa655aa30d51e5e8c54db5f2c6aa2ab6e486d10aee436ee157111e6dc`. No pull/rebuild/substitute. Manifest/binary/source-installed parity must still be verified in the stopped prepared container before either Native foreground.
 
-1. Fresh disposable workspace/custom profile and exact canonical cwd under the existing container/manifest. Retain `DISABLE_TELEMETRY`/flag-fetching-off setup and fixed mock gateway/model. No owner profile, Channels flag, `.mcp.json`, Channel server, Core registration, real token or external API access.
+1. Fresh disposable workspace/custom profile and exact canonical cwd under the existing container/manifest. Retain `DISABLE_TELEMETRY`/flag-fetching-off setup and fixed mock gateway/model. Existing `channel_fixture.startup` removes telemetry/nonessential-off variables for Channels; this control restores both existing OFF settings AFTER entering that mock context and BEFORE either Native launch, without an Inbox activation flag. No owner profile, Channels flag, `.mcp.json`, Channel server, Core registration, real token or external API access.
 2. Reuse `prepare_native_project` unchanged in its qualified custom-profile mode: zero model/user turns, Native-written project decision, metadata idle, normal exit0, positive end, no descriptor. This is one zero-turn preparation foreground. Do not manually seed/copy a trust decision.
 3. Merge a case-local `SessionStart` observation command into the existing private user `settings.json`, preserving gateway/settings and Native decision bytes. The [official hook reference](https://code.claude.com/docs/en/hooks#sessionstart) supplies stdin `session_id`/`cwd`; the environment reference supplies the Native socket. The command records ONLY those three strings in a private0600 file and emits no stdout/context. Do not capture the token or complete environment/hook input. Hook-shell parent PID is not assumed to be the Native PID.
 4. Start ONE fresh **plain Native consumer**, same profile/cwd, via existing `View` with the ordinary SID option; no Channels/development switch. Existing onboarding/metadata must prove actual executable, UID, PID-birth, cwd/profile, exact newSID distinct from preparation, and idle. Bind the private hook capture to that SID/cwd. Require an actual canonical owned socket, unchanged capture and current Native association; if optional selected metadata advertises a conflicting address, stop. No guessed directory scan. This is the second and final Native foreground, the only consumer observation.
@@ -73,73 +70,20 @@ Available source prerequisites: qualified1.0.9 fixture/helper source, fixed mode
 7. If that main request is admitted, return only the fixed synthetic reply, require its actual Native observation/persisted pair, then use the existing owned quit and require normal exit0/positive end. Preserve output/selected metadata/private request+response before cleanup; no profile/database dump. If held/refused/unknown/modal, retain the bounded evidence and stop; forced teardown remains teardown, never a normal-exit claim. No blind consent keys or second candidate.
 8. Report separately: connection/write, Native inbound outcome if actually observable, provider consumption, persistence and normal exit. A successful case is version/profile/policy scoped; it does not invent a general ack or idempotency contract. It does not qualify current product delivery or bothOS. No third-party production sender token is borrowed.
 
-## Executed in-memory controls (not Native proof)
+## Additional protocol source leads (no scope expansion)
 
-The following small control was run from this Markdown only. It checks literal newline/Unicode framing, capture-field minimization/SID-cwd isolation and one-shot behavior after partial-write uncertainty. It does not establish that Native accepts this candidate protocol, that an address is a live socket, or that a write was delivered.
+The owner/manager supplied two public clients. [PeterSR message.go](https://github.com/PeterSR/claude-code-socket-transport/blob/d98436322840674c390c71f4e5ae44349795db3b/message.go) describes a richer frame: `msgV=1`, message ID, priority and optional selected-session/reply-address/input ID. Its wrapper is optional; a sender name triggers that client's XML envelope construction. These are third-party reverse-engineered claims, not mandatory additions to our single approved candidate.
 
-```python
-import json
+[client.go](https://github.com/PeterSR/claude-code-socket-transport/blob/d98436322840674c390c71f4e5ae44349795db3b/client.go) uses one JSON line and half-close, and distinguishes submission from application delivery. It also describes optional asynchronous receipts to a separate reply inbox; none is needed or authorized here. A connection close is not independent proof the application processed the frame. [auth.go](https://github.com/PeterSR/claude-code-socket-transport/blob/d98436322840674c390c71f4e5ae44349795db3b/auth.go) implements target-key discovery that we will NOT use. No token reading or permission-class impersonation.
 
-PROBE = "TASK102_INBOX_SOCKET_PROBE"
+The [claudemessaging source](https://github.com/S3cur3Th1sSh1t/claudemessaging) is another small-client baseline supplied by manager, not a dependency. Claims about lowercase-path key hashing, wrappers and from-mode are not adopted; they differ from other references and are unnecessary to the no-auth observation. Do not infer current2.1.358 behavior from older README/platform claims or add new fields midway through the case. A later minimum production adapter can be a small stdlib sender plus exact existing target discovery; research mock/audit plumbing is not a proposal for a new product framework. No substantial client code has been copied/adapted.
 
-def frame(text):
-    if not isinstance(text, str) or not text:
-        raise ValueError("invalid synthetic payload")
-    return (json.dumps({"type": "user", "message": {
-        "role": "user", "content": text}}, ensure_ascii=False,
-        separators=(",", ":")) + "\n").encode("utf-8")
+## Research source and owning controls
 
-def select_capture(record, sid, cwd):
-    if set(record) != {"session_id", "cwd", "socket"}:
-        raise ValueError("unexpected capture fields")
-    if record["session_id"] != sid or record["cwd"] != cwd:
-        raise ValueError("wrong selected session")
-    address = record["socket"]
-    if not isinstance(address, str) or not address.startswith("/") or "\0" in address:
-        raise ValueError("invalid synthetic address")
-    return address
+Authorized research-local files: `claude_inbox_control.py` and `test_claude_inbox_control.py`. They reuse the existing fixture/provider/audit/Native preparation rather than implementing product messaging. The transport uses one no-auth JSON line and bounded private raw response capture; it does not parse a receipt or expose a new public result schema.
 
-class OneCandidate:
-    def __init__(self):
-        self.used = False
-    def submit(self, writer, raw):
-        if self.used or raw != frame(PROBE):
-            raise ValueError("not the one selected candidate")
-        self.used = True
-        writer(raw)  # Success here is only a write, never Native acceptance.
+22 Python-only controls PASS, with Ruff/check+format: literal Unicode/newline framing/no extra identity, hook capture whitelist/no token/no overwrite, selected SID/cwd refusal, wrong fields/path rejection, guard-before-write, no retry after partial write, EOF/raw/timeout/overbound response capture without acceptance inference, observer-error preservation of the primary failure, restoring flag-fetching-off preconditions, and strict fixed-model/context/payload/refusal. No real socket or Native process in these controls. Unknown Native provider/response/history shape remains a private retained observation/STOP, not permission to relax a parser.
 
-def refuses(operation):
-    try:
-        operation()
-    except (ValueError, OSError):
-        return
-    raise AssertionError("expected refusal")
+Native consumer execution remains unperformed pending independent source check and the remaining exact manifest/source-installed preflight. One successful observation would be case/version/profile/policy scoped, not product/bothOS qualification or a universal acknowledgement promise.
 
-for text in (PROBE, "Unicode 世界🙂\nline2\r\n/compact; literal"):
-    raw = frame(text)
-    assert raw.count(b"\n") == 1
-    assert json.loads(raw)["message"]["content"] == text
-refuses(lambda: frame(""))
-capture = {"session_id": "synthetic-sid", "cwd": "/synthetic/work",
-           "socket": "/synthetic/native.sock"}
-assert select_capture(capture, "synthetic-sid", "/synthetic/work") == capture["socket"]
-refuses(lambda: select_capture(capture, "other", "/synthetic/work"))
-refuses(lambda: select_capture(capture, "synthetic-sid", "/other"))
-refuses(lambda: select_capture({**capture, "token": "do-not-capture"},
-                              "synthetic-sid", "/synthetic/work"))
-calls = []
-def partial(raw):
-    calls.append(raw[:3])
-    raise OSError("synthetic partial write")
-once = OneCandidate()
-refuses(lambda: once.submit(partial, frame(PROBE)))
-refuses(lambda: once.submit(partial, frame(PROBE)))
-assert len(calls) == 1 and once.used
-other = OneCandidate()
-refuses(lambda: other.submit(calls.append, frame("foreign")))
-assert not other.used
-```
-
-Future owning adapter checks should additionally cover missing/stale/wrong endpoints, real connect-before-write failure, empty/malformed replies and no fallback. Those are proposed implementation verification, not completed discovery evidence. Native clear/resume endpoint/history behavior remains a later bounded observation, not an extra launch hidden in this one-case proposal.
-
-Mind: recalled selected native-oracle/default-MCP/private-evidence notes with semtools; they require actual consumer/outcome proof and finite scope. No inbox protocol contract was found in those selected notes. This contribution captures the useful availability distinction and remaining wire/ack boundary; no owner data or inferred receipt is retained.
+Mind: recalled selected native-oracle/default-MCP/private-evidence notes with semtools; they require actual consumer/outcome proof and finite scope. This contribution captures availability, candidate protocol and explicit output semantics without copying owner data or inventing a receipt. Current Native research is separately dispositioned, not implementation approval.
