@@ -55,7 +55,7 @@ For **new** discovery/launch, directory lookup of PROJECT/DIR/FILE uses PROJECT
 as native cwd. Direct file targeting uses the file's parent, even inside DIR.
 Existing runtime operations retain their validated captured launch context across
 canonical file/symlink aliases. Ambiguous layouts or missing context fail safely;
-do not edit runtime proofs to force them. Watcher patterns and log paths use the command's startup cwd; notification paths
+preserve saved state when resolving the cause. Watcher patterns and log paths use the command's startup cwd; notification paths
 use the recipient launch directory, and saved paths retain that recipient-relative meaning. See [registration](registration.md).
 
 | Public environment variable | Default | Values/purpose |
@@ -174,9 +174,9 @@ a descriptor-only registration without inventing a PID or native authority:
 git-harness init --harness codex --session THREAD_ID --no-tmux
 ```
 
-An initial SID-only success does not imply availability or permission to replace
-a live/unknown previous owner. `check` can remain unknown; configure/start the
-verified native mode for delivery. Saved IDs cannot authorize callbacks or cleanup.
+A SID-only success changes addressing and does not imply availability. `check`
+can remain unknown; configured Native discovery verifies the actual current
+recipient before delivery. Saved IDs cannot authorize callbacks or cleanup.
 
 | Option | Meaning/default |
 |---|---|
@@ -306,10 +306,11 @@ empty common storage permits the same exception; canonical conversation or a
 previously verified native source does not. Synchronization prepares the context
 before launch or switching. Actual launch uses
 argument arrays and preserves user configuration/trust.
-Core attempts enabled-history final sync and original-worker cleanup after managed
-exit, retaining the original owner. Direct-native End hooks stop original workers
-without bulk export; explicit sync or the next managed run checkpoints retained
-Native history. Ordinary shared-daemon Codex can retain a loaded thread/writer
+Managed parents attempt enabled-history final sync for their captured original
+source and clean only their exact created workers after child exit. SID-only End
+callbacks cannot borrow the latest selection or worker handles. Worker self-exit
+and explicit GC remain available; explicit sync or the next managed run reads
+retained Native history. Ordinary shared-daemon Codex can retain a loaded thread/writer
 after TUI exit; do not infer offline/checkpoint safety from the visible exit.
 
 Interactive runs append Git Harness Python warnings and diagnostics to
