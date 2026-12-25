@@ -2,14 +2,14 @@
 
 import os
 import sys
-from dataclasses import asdict, fields
+from dataclasses import asdict, fields, replace
 
 import psutil
 import pytest
 
 from git_harness.defaults import Environment
 from git_harness.delivery import DeliveryStatus, deliver
-from git_harness.harnesses.base import ProbeRequest, WriteHistoryRequest
+from git_harness.harnesses.base import DiscoverResult, ProbeRequest, WriteHistoryRequest
 from git_harness.history import (
     EventKind,
     HistoryStore,
@@ -30,7 +30,6 @@ from git_harness.session import (
     check_registration,
     read_registration,
     register,
-    registered_owner,
     resolve_target,
 )
 from tests.support.history_harness import HistoryHarness
@@ -43,6 +42,12 @@ class SelectedHarness(HistoryHarness):
         super().__init__(name, root)
         self.expected = expected
         self.probes = []
+        self.observed = None
+
+    def discover(self, request):
+        if self.observed is None:
+            return super().discover(request)
+        return DiscoverResult(self.observed, ("captured actual Python recipient",))
 
     def probe(self, request):
         assert request.registration_path == self.expected
@@ -98,13 +103,14 @@ def test_session_replacement_check_launch_and_import_receive_exact_custom_file(
     owner = RuntimeOwner("", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()))
     native = NativeSession("alpha", "A", workspace.work, owner=owner)
     register(target, native, alpha, 2)
-    assert len(alpha.probes) == 1
+    alpha.observed = native
+    assert not alpha.probes
     check_registration(target, adapters, 2)
-    assert len(alpha.probes) == 2
+    assert len(alpha.probes) == 1
     child.terminate()
     child.wait(timeout=2)
     guard(target, read_registration(target), adapters, 2)
-    assert len(alpha.probes) == 3
+    assert len(alpha.probes) == 1
     result = synchronize(
         HistoryStore(target),
         adapters,
@@ -134,12 +140,15 @@ def test_delivery_and_worker_forward_one_configured_target_per_folder(workspace)
         targets.append(target.path)
         adapter.expected = target.path
         owner = RuntimeOwner("", process)
-        register(target, NativeSession("alpha", sid, folder, owner=owner), adapter, 2)
-        owner = registered_owner(target, read_registration(target))[0]
+        captured = NativeSession("alpha", sid, folder, owner=owner)
+        data = register(target, captured, adapter, 2)
+        owner = replace(owner, agent_id=data["agent_id"])
+        captured = replace(captured, owner=owner)
+        adapter.observed = captured
         adapter.active.add(sid)
         result = deliver(target, "literal", {"alpha": adapter}, 2, expected_owner=owner)
         assert result.status is DeliveryStatus.ACCEPTED
-        spec = WorkerSpec(target, "timers", owner, {}, ("synthetic-worker",))
+        spec = WorkerSpec(target, "timers", owner, {}, ("synthetic-worker",), native=captured)
         assert WorkerSession(spec, {"alpha": adapter}, 2, None).check().available is True
     assert [request.registration_path for request in adapter.probes] == [
         targets[0],
@@ -160,5 +169,6 @@ def test_resolved_alias_forwarding_uses_canonical_selected_file(workspace):
     selected = resolve_target(
         str(alias), workspace.work, Environment.from_environ(workspace.environment)
     )
+    adapter.observed = NativeSession("alpha", "A", workspace.work, owner=owner)
     check_registration(selected, {"alpha": adapter}, 2)
     assert adapter.probes[-1].registration_path == original

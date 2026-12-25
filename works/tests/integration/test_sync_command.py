@@ -30,7 +30,6 @@ from git_harness.session import (
     atomic_json,
     read_registration,
     register,
-    registered_owner,
 )
 from tests.support.history_harness import HistoryHarness
 
@@ -187,7 +186,7 @@ def verified_hook(context):
     process = psutil.Process()
     owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
     register(target, NativeSession("alpha", "A", target.launch_directory, owner=owner), a, 1)
-    return registered_owner(target, read_registration(target))[0]
+    return replace(owner, agent_id=read_registration(target)["agent_id"])
 
 
 def test_disabled_shutdown_hook_does_not_enable_history_or_read_native(
