@@ -18,3 +18,6 @@ Pending full artifacts and independent static review. Owner confirmed scope, not
 
 # Native behavior prerequisite refinement
 Owner additionally directs same-nativeSID/same-cwd/multiple-terminal research for all five harnesses as the reference for Git Harness behavior. Hold unconditional fresh-SID-on-Continue design while comparing native attach/resume/fork/reject behavior and persistence/exit limits. Confirmed latest-selection routing, old conversation preservation and removal of duplicated ownership ledgers remain. Existing packet is still an incomplete draft; no full artifact/static approval/implementation authority. See canonical TASK102 for scoped research owners.
+
+# Native comparison outcome
+Completed source/docs comparison in TASK102 and linkedmanager matrix: native behavior differs by backend/mode. Proposed023 uses Native resume/attach after live-session advisory rather than automatic fork/newSID; Native lock/refusal stays a clear Native result. Explicit independent-conversation forks remain distinct. Confirmed latestGHtarget/oldclientpreservation does not imply freezing a shared backend transcript. Codex ownedbackendfinalization and OpenCode previously approved cancel-on-quit require explicit shared-view lifecycle decisions in full artifacts. Current source remains unchanged; do not begin implementation from this incomplete draft.
