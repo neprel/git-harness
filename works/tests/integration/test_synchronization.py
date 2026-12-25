@@ -199,18 +199,20 @@ def test_receiving_run_plan_imports_shared_copy_then_reuses_local_context(
     assert repeated.session_id == receiving_id and len(destination.writes) == 1
     assert store.snapshot().events == original.events
     destination.active.add(receiving_id)
-    with pytest.raises(GitHarnessError) as active:
-        prepare(
-            target,
-            store,
-            adapters,
-            environment,
-            selected,
-            1,
-            preview=False,
-            warning=lambda message: None,
-        )
-    assert active.value.exit_code == 6 and len(destination.writes) == 1
+    # Read-only preparation is not a duplicate live-runtime admission gate.
+    # Actual run's advisory and the Native writer/session coordinator remain separate.
+    _, open_plan = prepare(
+        target,
+        store,
+        adapters,
+        environment,
+        selected,
+        1,
+        preview=False,
+        warning=lambda message: None,
+    )
+    assert open_plan.session_id == receiving_id and len(destination.writes) == 1
+    assert store.snapshot().events == original.events
     destination.active.remove(receiving_id)
     destination.append(receiving_id, message("receiving continuation"))
     continued = synchronize(store, adapters, environment, SyncRequest(1, harness=selected))
@@ -221,7 +223,9 @@ def test_receiving_run_plan_imports_shared_copy_then_reuses_local_context(
 
 @pytest.mark.parametrize("operation", ["sync", "run-plan"])
 @pytest.mark.parametrize("activity", ["active", "unknown"])
-def test_common_materialization_refuses_older_retained_local_writer(context, operation, activity):
+def test_common_materialization_preserves_unrelated_older_native_writer(
+    context, operation, activity
+):
     from git_harness.harnesses.base import Activity, ProbeResult
     from git_harness.launch import prepare
 
@@ -238,24 +242,26 @@ def test_common_materialization_refuses_older_retained_local_writer(context, ope
         gamma.active.add(older.target_session_id)
     else:
         gamma.probe = lambda request: ProbeResult(None, Activity.UNKNOWN, "local writer unknown")
-    before = store.index_path.read_bytes(), store.local_path.read_bytes()
-    with pytest.raises(GitHarnessError) as refused:
-        if operation == "sync":
-            sync(context, harness="beta")
-        else:
-            prepare(
-                store.target,
-                store,
-                adapters,
-                environment,
-                "beta",
-                1,
-                preview=False,
-                warning=lambda message: None,
-            )
-    assert refused.value.exit_code == (6 if activity == "active" else 5)
-    assert not adapters["beta"].writes and not store.import_path.exists()
-    assert before == (store.index_path.read_bytes(), store.local_path.read_bytes())
+    native_before = gamma.path(older.target_session_id).read_bytes()
+    canonical_before = store.snapshot().events
+    if operation == "sync":
+        result = sync(context, harness="beta")
+        assert result.target_session_id is not None
+    else:
+        _, prepared = prepare(
+            store.target,
+            store,
+            adapters,
+            environment,
+            "beta",
+            1,
+            preview=False,
+            warning=lambda message: None,
+        )
+        assert prepared.session_id is not None
+    assert len(adapters["beta"].writes) == 1 and not store.import_path.exists()
+    assert gamma.path(older.target_session_id).read_bytes() == native_before
+    assert store.snapshot().events == canonical_before
 
 
 @pytest.mark.parametrize("wrong", [None, "context", "relative-cwd", "projection", "active"])
