@@ -64,6 +64,8 @@ def discover(request):
         result = owned.native(row, endpoint, identity, home)
     if owned.endpoint_identity(endpoint) != captured:
         raise api.APIError("Codex native endpoint changed during discovery")
+    if selected.history_context is not None:
+        result = replace(result, history_context=selected.history_context)
     budget.remaining()
     return DiscoverResult(result, ("native daemon peer", "selected native direct root"))
 

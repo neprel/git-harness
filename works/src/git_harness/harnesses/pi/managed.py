@@ -37,6 +37,18 @@ from . import activity, configuration, history, native, protocol, read_context, 
 from .adapter import Adapter
 
 
+def preserve_read_context(selected, context):
+    """Compatible opaque import data is not replaced by a release observation."""
+    if context is not None:
+        try:
+            saved = replace(selected, history_context=context)
+            if activity.origin(saved) == activity.origin(selected):
+                return saved
+        except (OSError, ValueError, GitHarnessError):
+            pass
+    return selected
+
+
 def discover_launch(request):
     """Observe only the actual launched SDK process before it is Core-selected."""
     from ...runtime import child_sockets
@@ -70,6 +82,7 @@ def discover_launch(request):
         selected, agent_dir=value["agent_directory"], session_file=value["session_file"],
         session_dir=value["session_directory"], client_version=value["client_version"],
     ))
+    selected = preserve_read_context(selected, request.history_context)
     budget.remaining()
     return DiscoverResult(selected, ("captured launch tree", "current Native SDK snapshot"))
 
@@ -117,6 +130,7 @@ def discover_current(request):
         selected, agent_dir=value["agent_directory"], session_file=value["session_file"],
         session_dir=value["session_directory"], client_version=value["client_version"],
     ))
+    selected = preserve_read_context(selected, request.history_context)
     budget.remaining()
     return DiscoverResult(selected, ("native SDK peer", "current SDK session/profile/target"))
 
@@ -227,53 +241,47 @@ class ManagedAdapter(Adapter):
     """Native operations for the verified Linux ARM Pi build."""
 
     def probe(self, request):
-        selected = None
         try:
             budget = Budget(request.timeout)
             if not native.supported_platform():
-                raise HistoryConflict("Pi native writer platform is unverified")
+                raise HistoryConflict("Pi Native platform is unverified")
+            selected = None
             if request.registration_path is not None:
-                selected = activity.select(request)
+                selected = Target(request.registration_path, request.session.launch_directory)
+                data = read_registration(selected)
+                if (
+                    request.session.owner is None
+                    or data["agent_id"] != request.session.owner.agent_id
+                    or data["harness"] != "pi"
+                    or data["pi"].get("session_id") != request.session.session_id
+                    or data["pi"].get("socket") != request.session.endpoints.get("socket")
+                ):
+                    raise HistoryConflict("Pi selected Native recipient differs")
             value = current(request.session, budget)
             if selected is not None:
-                selected.unchanged()
+                from ...session import same_registration
+                from .registration import target_for
+
+                identity, environment = native.observe(
+                    value, psutil.Process(request.session.owner.process.pid),
+                    request.session.launch_directory,
+                )
+                if (
+                    identity != request.session.owner.process
+                    or target_for(value, environment) != selected
+                    or not same_registration(read_registration(selected), data)
+                ):
+                    raise HistoryConflict("Pi Native target changed during observation")
+            budget.remaining()
             return ProbeResult(
-                True,
-                Activity.IDLE if value["idle"] and not value["pending"] else Activity.BUSY,
-                "Pi extension confirms exact native SID and captured origin",
-                safe_queue=not value["closing"],
+                True, Activity.IDLE if value["idle"] and not value["pending"] else Activity.BUSY,
+                "Pi SDK confirms the current Native session", safe_queue=not value["closing"],
             )
         except (
-            OSError,
-            ValueError,
-            TypeError,
-            KeyError,
-            RuntimeError,
-            GitHarnessError,
-            protocol.ProtocolError,
+            OSError, ValueError, TypeError, KeyError, RuntimeError, GitHarnessError,
+            psutil.Error, protocol.ProtocolError,
         ):
-            try:
-                if selected is None:
-                    raise HistoryConflict("Pi known writer selection is missing")
-                active = activity.known_activity(request, selected, budget, current)
-                return ProbeResult(
-                    active,
-                    Activity.BUSY if active else Activity.OFFLINE,
-                    "Pi independently checked exact selected known writer references",
-                )
-            except (
-                OSError,
-                ValueError,
-                TypeError,
-                KeyError,
-                RuntimeError,
-                GitHarnessError,
-                psutil.Error,
-                protocol.ProtocolError,
-            ):
-                return ProbeResult(
-                    None, Activity.UNKNOWN, "Pi current view or known writer is unverified"
-                )
+            return ProbeResult(None, Activity.UNKNOWN, "Pi current Native SDK is unavailable")
 
     def send(self, request):
         if request.session.owner != request.expected_owner:

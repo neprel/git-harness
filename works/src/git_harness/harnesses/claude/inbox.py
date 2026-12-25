@@ -100,7 +100,9 @@ def discover(request):
     return DiscoverResult(
         replace(
             native, owner=RuntimeOwner("", identity, "claude:" + native.session_id),
-            history_context=read_context.encode(native, home, client_version=state.client_version),
+            history_context=native.history_context or read_context.encode(
+                native, home, client_version=state.client_version
+            ),
         ),
         ("native Inbox peer", "current native SID/profile/cwd",),
     )

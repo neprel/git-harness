@@ -1,0 +1,209 @@
+"""Native-current startup observation and a single live-session choice, without Native clients."""
+
+import os
+import select
+import subprocess
+import sys
+from dataclasses import replace
+from types import SimpleNamespace
+
+import psutil
+import pytest
+
+from git_harness import launch, local_state, session
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses.base import Capability, DiscoverResult, Unsupported
+from git_harness.processes import ProcessIdentity
+
+pytestmark = pytest.mark.unit
+
+
+@pytest.fixture
+def sdk(workspace, processes, monkeypatch):
+    child = processes.spawn([
+        sys.executable, "-c", "import sys; print('ready',flush=True); sys.stdin.read()",
+    ], stdin=subprocess.PIPE)
+    assert select.select([child.stdout], [], [], 3)[0]
+    assert child.stdout.readline() == b"ready\n"
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    target = session.Target(workspace.work / "chosen.json", workspace.work)
+    native = session.NativeSession(
+        "fixture", "new-SID", workspace.work, {"socket": "/synthetic/current.sock"},
+        owner=session.RuntimeOwner("", identity), history_context='{"origin":"synthetic SDK"}',
+    )
+    requests = []
+    def discover(request):
+        requests.append(request)
+        if request.launch_process is not None:
+            assert request.launch_process == identity and request.session_id is None
+            assert request.registration_path == target.path
+        else:
+            assert request.session_id == native.session_id
+            assert request.endpoints["socket"] == native.endpoints["socket"]
+        return DiscoverResult(native, ("synthetic SDK for actual owned Python process",))
+    adapter = SimpleNamespace(name="fixture", discover=discover)
+    monkeypatch.setattr(local_state, "load", lambda *a: pytest.fail("owner ledger"))
+    monkeypatch.setattr(local_state, "launch_record", lambda *a: pytest.fail("launch receipt"))
+    return SimpleNamespace(child=child, identity=identity, target=target, native=native,
+                           adapter=adapter, requests=requests)
+
+
+def observe(case, before=None, sid=None):
+    return launch.wait_registration(
+        case.target, before, SimpleNamespace(harness="fixture", session_id=sid),
+        case.child, case.identity, adapters={"fixture": case.adapter}, environment={}, timeout=1,
+    )
+
+
+def test_actual_child_sdk_discovery_publishes_without_private_launch_or_owner_record(sdk):
+    native = observe(sdk)
+    data = session.read_registration(sdk.target)
+    assert native.session_id == "new-SID" and native.owner.process == sdk.identity
+    assert native.owner.agent_id == data["agent_id"]
+    assert sdk.requests[0].launch_process == sdk.identity
+    assert sdk.requests[-1].launch_process is None  # Fresh selected Native readback.
+    assert not (sdk.target.runtime_directory / "owners.json").exists()
+    assert not (sdk.target.runtime_directory / "launch.json").exists()
+
+
+def test_helper_already_published_same_child_is_captured_without_republication(sdk):
+    session.register(sdk.target, sdk.native, sdk.adapter, 1)
+    before = sdk.target.path.read_bytes()
+    observed = observe(sdk)
+    assert observed.owner.process == sdk.identity
+    assert sdk.target.path.read_bytes() == before
+    assert len(sdk.requests) == 1 and sdk.requests[0].launch_process is None
+
+
+def test_child_exit_before_confirmation_never_fabricates_native_identity(sdk):
+    sdk.child.stdin.close()
+    sdk.child.stdin = None
+    sdk.child.wait(timeout=2)
+    assert observe(sdk) is None and sdk.requests == []
+    assert not sdk.target.path.exists()
+
+
+def test_new_explicit_selection_supersedes_waiting_parent_without_reselection(sdk, processes):
+    before = session.register(sdk.target, sdk.native, sdk.adapter, 1)
+    other = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+    identity = ProcessIdentity(other.pid, psutil.Process(other.pid).create_time())
+    successor = replace(
+        sdk.native, session_id="successor", owner=session.RuntimeOwner("", identity),
+        endpoints={"socket": "/synthetic/successor.sock"},
+    )
+    newer = session.register(sdk.target, successor, sdk.adapter, 1)
+    sdk.adapter.discover = lambda request: DiscoverResult(successor, ("synthetic other live view",))
+    assert observe(sdk, before) is None
+    assert session.read_registration(sdk.target) == newer and sdk.child.poll() is None
+
+
+@pytest.mark.parametrize("change", ["process", "sid", "cwd", "harness", "unknown"])
+def test_wrong_or_unconfirmed_child_observation_cannot_publish(sdk, monkeypatch, change):
+    native = sdk.native
+    if change == "process":
+        native = replace(native, owner=session.RuntimeOwner(
+            "", ProcessIdentity(os.getpid(), psutil.Process().create_time())
+        ))
+    elif change == "sid":
+        native = replace(native, session_id="wrong")
+    elif change == "cwd":
+        native = replace(native, launch_directory=sdk.target.launch_directory.parent)
+    elif change == "harness":
+        native = replace(native, harness="other")
+    def discover(request):
+        sdk.child.stdin.close()
+        sdk.child.stdin = None
+        return (Unsupported(Capability.DISCOVER, "pending") if change == "unknown"
+                else DiscoverResult(native, ("synthetic changed context",)))
+    sdk.adapter.discover = discover
+    monkeypatch.setattr(session, "register", lambda *a, **kw: pytest.fail("invalid publication"))
+    assert observe(sdk, sid="new-SID" if change == "sid" else None) is None
+    assert not sdk.target.path.exists()
+
+
+@pytest.fixture
+def selected(tmp_path, monkeypatch):
+    target = session.Target(tmp_path.resolve() / "chosen.json", tmp_path.resolve())
+    data = {"agent_id": "logical", "harness": "fixture", "fixture": {"session_id": "A"}}
+    session.atomic_json(target.path, data)
+    native = session.NativeSession("fixture", "A", target.launch_directory)
+    monkeypatch.setattr(session, "current_session", lambda *a, **kw: native)
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+    return target
+
+
+@pytest.mark.parametrize("answer,expected", [
+    ("y", True), ("YES", True), ("", False), ("no", False),
+])
+def test_exactly_one_current_native_choice_leaves_files_unchanged(
+    selected, monkeypatch, answer, expected,
+):
+    original = selected.path.read_bytes()
+    prompts = []
+    def choose(prompt):
+        prompts.append(prompt)
+        return answer
+    monkeypatch.setattr("builtins.input", choose)
+    assert launch.confirm_running(selected, {}, {}, 1) is expected
+    assert len(prompts) == 1 and selected.path.read_bytes() == original
+    assert not selected.runtime_directory.exists()
+
+
+def test_confirmed_current_native_without_terminal_refuses_without_takeover(selected, monkeypatch):
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: False)
+    monkeypatch.setattr("builtins.input", lambda *a: pytest.fail("noninteractive prompt"))
+    with pytest.raises(GitHarnessError, match="already open"):
+        launch.confirm_running(selected, {}, {}, 1)
+
+
+def test_unknown_old_addressing_does_not_prompt_or_veto_run(selected, monkeypatch):
+    def unknown(*args, **kwargs):
+        raise GitHarnessError("native_unavailable", "synthetic unconfirmed old address")
+    monkeypatch.setattr(session, "current_session", unknown)
+    monkeypatch.setattr("builtins.input", lambda *a: pytest.fail("unknown prompted"))
+    assert launch.confirm_running(selected, {}, {}, 1) is True
+
+
+def test_choice_does_not_adopt_new_selection_while_user_answers(selected, monkeypatch):
+    def choose(prompt):
+        data = session.read_registration(selected)
+        session.atomic_json(selected.path, {**data, "fixture": {"session_id": "B"}})
+        return "yes"
+    monkeypatch.setattr("builtins.input", choose)
+    with pytest.raises(GitHarnessError, match="changed during choice"):
+        launch.confirm_running(selected, {}, {}, 1)
+    assert session.read_registration(selected)["fixture"]["session_id"] == "B"
+
+
+def test_expired_discovery_budget_never_starts_another_publication(sdk, monkeypatch, fake_clock):
+    from git_harness import runtime
+
+    monkeypatch.setattr(runtime, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+    def slow(request):
+        fake_clock.advance(2)
+        sdk.child.stdin.close()
+        sdk.child.stdin = None
+        return DiscoverResult(sdk.native, ("synthetic complete but expired SDK read",))
+    sdk.adapter.discover = slow
+    monkeypatch.setattr(session, "register", lambda *a, **kw: pytest.fail("expired publication"))
+    assert observe(sdk) is None and not sdk.target.path.exists()
+
+
+def test_cancel_happens_before_configuration_or_history_operations(tmp_path, monkeypatch):
+    from git_harness.commands import run
+    from git_harness.defaults import Environment
+
+    target = session.Target(tmp_path.resolve() / "chosen.json", tmp_path.resolve())
+    monkeypatch.setattr(run, "resolve_target", lambda *a, **kw: target)
+    monkeypatch.setattr(run, "confirm_running", lambda *a: False)
+    monkeypatch.setattr(run, "configure_selected",
+                        lambda *a, **kw: pytest.fail("cancel configured"))
+    monkeypatch.setattr(run, "interactive", lambda *a, **kw: pytest.fail("cancel launched"))
+    monkeypatch.setattr(run, "run_with_diagnostics", lambda target, operation, **kw: operation())
+    args = SimpleNamespace(target=".", launch_directory=tmp_path,
+                           environment=Environment.from_environ({}), harness="claude",
+                           print_only=False, timeout=1, verbose=False)
+    before = set(tmp_path.iterdir())
+    assert run.RunCommand().execute(args) == 0
+    assert set(tmp_path.iterdir()) == before

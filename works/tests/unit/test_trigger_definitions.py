@@ -717,66 +717,6 @@ def test_saved_status_distinguishes_missing_running_unknown_and_skips_running_re
     )
 
 
-@pytest.mark.parametrize(
-    "wrong",
-    [None, "parent", "child", "boot", "sid", "same-registration", "process", "pending", "dead"],
-)
-def test_managed_restore_confirmation_requires_fresh_published_original_receipt(
-    current, monkeypatch, wrong
-):
-    from dataclasses import asdict
-    from types import SimpleNamespace
-
-    from git_harness import launch, local_state
-    from git_harness.processes import ProcessIdentity
-
-    target, native, _, data = current
-    identity = native.owner.process
-    intent = {"parent": asdict(identity), "child": asdict(identity), "boot": session.local_boot()}
-    receipt = {
-        "harness": native.harness,
-        "session_id": native.session_id,
-        "launch_directory": str(native.launch_directory),
-        "owner": asdict(native.owner),
-            "recipient": {"harness": native.harness, "session_id": native.session_id,
-                          "endpoints": dict(native.endpoints)},
-        "endpoints": dict(native.endpoints),
-    }
-    captured = {**intent, "receipt": receipt}
-    before = None
-    if wrong in {"parent", "child"}:
-        captured[wrong] = {**captured[wrong], "pid": 999999}
-    elif wrong == "boot":
-        captured["boot"] = "os-boot-v1:" + "0" * 64
-    elif wrong == "sid":
-        receipt["session_id"] = "foreign"
-    elif wrong == "same-registration":
-        before = data
-    elif wrong == "process":
-        identity = ProcessIdentity(identity.pid, identity.created_at + 1)
-    elif wrong == "pending":
-        monkeypatch.setattr(local_state, "pending_generation", lambda *a: native.owner.generation)
-    elif wrong == "dead":
-        monkeypatch.setattr(launch, "registered_owner", lambda *a: (native.owner, False))
-    monkeypatch.setattr(local_state, "launch_record", lambda *a: captured)
-    child = SimpleNamespace(returncode=None)
-    child.poll = lambda: child.returncode
-
-    def wait(timeout=None):
-        child.returncode = 0
-        return 0
-
-    child.wait = wait
-    result = launch.wait_registration(
-        target,
-        before,
-        SimpleNamespace(harness=native.harness, session_id=None),
-        child,
-        identity,
-        intent,
-    )
-    assert result == (native if wrong is None else None)
-    assert child.returncode == (None if wrong is None else 0)
 
 
 def test_restore_rechecks_captured_owner_before_each_start(current, monkeypatch):
@@ -807,55 +747,6 @@ def test_restore_rechecks_captured_owner_before_each_start(current, monkeypatch)
     assert set(session.read_registration(target)["triggers"]["timers"]) == {"one", "two"}
 
 
-@pytest.mark.parametrize("interrupt", [False, True])
-def test_managed_confirmation_waits_for_publication_and_survives_terminal_interrupt(
-    current, monkeypatch, interrupt
-):
-    from dataclasses import asdict
-    from types import SimpleNamespace
-
-    from git_harness import launch, local_state
-
-    target, native, _, _ = current
-    identity = native.owner.process
-    intent = {"parent": asdict(identity), "child": asdict(identity), "boot": session.local_boot()}
-    captured = {
-        **intent,
-        "receipt": {
-            "harness": native.harness,
-            "session_id": native.session_id,
-            "launch_directory": str(native.launch_directory),
-            "owner": asdict(native.owner),
-            "recipient": {"harness": native.harness, "session_id": native.session_id,
-                          "endpoints": dict(native.endpoints)},
-            "endpoints": dict(native.endpoints),
-        },
-    }
-    calls = []
-
-    def record(*a):
-        calls.append("read")
-        if len(calls) == 1:
-            if interrupt:
-                raise KeyboardInterrupt
-            return None
-        return captured
-
-    waits = []
-    monkeypatch.setattr(local_state, "launch_record", record)
-    child = SimpleNamespace(poll=lambda: None, wait=lambda timeout: waits.append(timeout))
-    assert (
-        launch.wait_registration(
-            target,
-            None,
-            SimpleNamespace(harness=native.harness, session_id=None),
-            child,
-            identity,
-            intent,
-        )
-        == native
-    )
-    assert calls == ["read", "read", "read"] and waits == ([] if interrupt else [0.05])
 
 
 def test_check_exposes_saved_status_separately_without_writing_or_changing_availability(

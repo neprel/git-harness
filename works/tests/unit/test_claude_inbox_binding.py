@@ -93,6 +93,8 @@ def test_managed_hook_and_later_supervisor_preserve_checkpoint_context(
         )
     )
     sync.current = source
+    sync.request = history.SyncRequest(1)
+    sync.adapters, sync.environment = {}, {}
     sync.data = read_registration(native.target)
     assert sync.native(source).history_context == registered.history_context
     pending = replace(

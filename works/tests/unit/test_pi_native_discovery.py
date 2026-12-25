@@ -149,3 +149,49 @@ def test_launch_discovery_does_not_choose_between_missing_or_multiple_sdk_peers(
     with pytest.raises(HistoryConflict, match="ambiguous"):
         managed.discover_launch(request)
     assert inspections == []
+
+
+def test_current_sdk_availability_does_not_depend_on_canonical_history_admission(
+    current, monkeypatch,
+):
+    from git_harness.errors import GitHarnessError
+    from git_harness.harnesses.base import Activity, ProbeRequest
+
+    selected = managed.discover_current(current.request).session
+    def broken(*args, **kwargs):
+        raise GitHarnessError("invalid_history", "synthetic unrelated canonical error")
+    monkeypatch.setattr("git_harness.history.HistoryStore.snapshot", broken)
+    result = managed.ManagedAdapter().probe(ProbeRequest(
+        selected, 1, registration_path=current.request.registration_path,
+    ))
+    assert result.available is True and result.status is Activity.IDLE and result.safe_queue
+
+
+def test_selection_change_while_sdk_probe_returns_cannot_be_reported_ready(current, monkeypatch):
+    from git_harness.harnesses.base import ProbeRequest
+    from git_harness.harnesses.pi import protocol
+
+    selected = managed.discover_current(current.request).session
+    current.calls.clear()
+    original = protocol.exchange
+    def changed(*args, **kwargs):
+        data = session.read_registration(session.Target(
+            current.request.registration_path, current.request.launch_directory,
+        ))
+        data["pi"]["session_id"] = "20000000-0000-4000-8000-000000000001"
+        session.atomic_json(current.request.registration_path, data)
+        return original(*args, **kwargs)
+    monkeypatch.setattr(protocol, "exchange", changed)
+    result = managed.ManagedAdapter().probe(ProbeRequest(
+        selected, 1, registration_path=current.request.registration_path,
+    ))
+    assert result.available is None and not result.safe_queue
+    assert len(current.calls) == 1 and current.calls[0][1] == "probe"
+
+
+def test_sdk_refresh_preserves_complete_compatible_read_context(current, scope):
+    historical = scope[0].history_context
+    assert native.read_context.decode(scope[0])["client_version"] is None
+    assert current.value["client_version"] == "0.80.6"
+    result = managed.discover_current(replace(current.request, history_context=historical))
+    assert result.session.history_context == historical

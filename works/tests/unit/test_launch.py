@@ -1,8 +1,6 @@
 """Fail-closed launch planning and local spawn-proof recovery."""
 
 import os
-import stat
-from dataclasses import asdict
 
 import psutil
 import pytest
@@ -17,30 +15,12 @@ from git_harness.session import (
     RuntimeOwner,
     Target,
     atomic_json,
-    local_boot,
-    register,
 )
 from tests.support.history_harness import HistoryHarness
 
 pytestmark = pytest.mark.unit
 
 
-def test_new_launch_lease_creates_private_target_runtime_without_chmod(workspace):
-    from git_harness.runtime import private_runtime
-
-    target = Target(workspace.work / "fresh.json", workspace.work)
-    previous = os.umask(0o022)
-    try:
-        with launch.launch_lease(target):
-            assert stat.S_IMODE(target.runtime_directory.stat().st_mode) == 0o700
-            private_runtime(target)
-        target.runtime_directory.chmod(0o755)
-        with launch.launch_lease(target):
-            assert stat.S_IMODE(target.runtime_directory.stat().st_mode) == 0o755
-            with pytest.raises(GitHarnessError, match="not private"):
-                private_runtime(target)
-    finally:
-        os.umask(previous)
 
 
 @pytest.fixture
@@ -91,11 +71,8 @@ def test_portable_snapshot_guard_preserves_local_bindings_and_imports(context, t
         copied.local_path.write_bytes(source.local_path.read_bytes())
         assert not portable_predecessor(receiving, data)
         before = {p: p.read_bytes() for p in copied.root.rglob("*") if p.is_file()}
-        adapters["alpha"].probe = lambda request: ProbeResult(
-            None, Activity.UNKNOWN, "local unknown"
-        )
-        with pytest.raises(GitHarnessError):
-            launch.guard(receiving, data, adapters, 1, ("alpha", "A"), store=copied)
+        adapters["alpha"].probe = lambda request: pytest.fail("history origin is not liveness")
+        launch.guard(receiving, data, adapters, 1, ("alpha", "A"), store=copied)
         assert before == {p: p.read_bytes() for p in copied.root.rglob("*") if p.is_file()}
         return
 
@@ -147,7 +124,7 @@ def test_shared_planning_passes_selected_file_separately_from_cwd(workspace):
         (ValueError("secret"), 5),
     ],
 )
-def test_native_duplicate_and_uncertainty_refuse_plan(context, state, code):
+def test_preview_does_not_turn_old_activity_into_launch_admission(context, state, code):
     target, adapters = context
 
     def probe(_):
@@ -156,25 +133,10 @@ def test_native_duplicate_and_uncertainty_refuse_plan(context, state, code):
         return state
 
     adapters["alpha"].probe = probe
-    with pytest.raises(GitHarnessError) as error:
-        prepare(context)
-    assert error.value.exit_code == code
-    assert "secret" not in str(error.value)
+    _, planned = prepare(context)
+    assert planned.session_id == "A" and planned.plan.argv[-1] == "A"
 
 
-def test_confirmed_local_owner_blocks_even_when_native_probe_claims_offline(context):
-    target, adapters = context
-    process = psutil.Process()
-    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), "owned-test")
-    register(
-        target,
-        NativeSession("alpha", "A", target.launch_directory, owner=owner),
-        adapters["alpha"],
-        1,
-    )
-    with pytest.raises(GitHarnessError) as error:
-        prepare(context)
-    assert error.value.exit_code == 6
 
 
 @pytest.mark.parametrize(
@@ -271,53 +233,11 @@ def test_registry_and_registration_changes_are_rejected(context):
     assert error.value.exit_code == 6
 
 
-@pytest.mark.parametrize(
-    "change,code",
-    [
-        ({"version": 2}, 5),
-        ({"boot": "old-unknown-proof"}, 5),
-        ({"child": None}, 5),
-        ({"child": {"pid": 0, "created_at": 1}}, 5),
-        ({"child": {"pid": 1}}, 5),
-        ({"child": {"pid": True, "created_at": 1}}, 5),
-        ({"child": {"pid": 1, "created_at": -1}}, 5),
-        ({"child": "bad"}, 5),
-    ],
-)
-def test_unknown_launch_intent_never_retries_spawn(context, change, code):
-    target, _ = context
-    value = {"version": 1, "boot": local_boot(), "child": None, **change}
-    atomic_json(launch.intent_path(target), value)
-    before = launch.intent_path(target).read_bytes()
-    with pytest.raises(GitHarnessError) as error:
-        launch.inspect_intent(target)
-    assert error.value.exit_code == code
-    assert launch.intent_path(target).read_bytes() == before
 
 
-def test_live_unknown_dead_and_other_boot_launch_proofs(context, monkeypatch):
-    target, _ = context
-    process = psutil.Process()
-    identity = ProcessIdentity(process.pid, process.create_time())
-    value = {"version": 1, "boot": local_boot(), "child": asdict(identity)}
-    atomic_json(launch.intent_path(target), value)
-    with pytest.raises(GitHarnessError) as error:
-        launch.inspect_intent(target)
-    assert error.value.exit_code == 6
-    monkeypatch.setattr(launch, "process_alive", lambda _: None)
-    with pytest.raises(GitHarnessError) as error:
-        launch.inspect_intent(target)
-    assert error.value.exit_code == 5
-    monkeypatch.setattr(launch, "process_alive", lambda _: False)
-    before = launch.intent_path(target).read_bytes()
-    launch.inspect_intent(target)
-    assert launch.intent_path(target).read_bytes() == before
-    value["boot"] = "os-boot-v1:" + "0" * 64
-    atomic_json(launch.intent_path(target), value)
-    launch.inspect_intent(target)
 
 
-def test_spawn_failure_is_definite_and_clears_intent(context):
+def test_spawn_failure_creates_no_launch_receipt(context):
     target, adapters = context
     adapters["alpha"].launch = lambda req: LaunchPlan(
         (str(target.launch_directory / "missing-native"),), req.launch_directory, {}
@@ -326,26 +246,9 @@ def test_spawn_failure_is_definite_and_clears_intent(context):
         launch.interactive(
             target, HistoryStore(target), adapters, {}, None, 1, warning=lambda _: None
         )
-    assert not launch.intent_path(target).exists()
+    assert not (target.runtime_directory / "launch.json").exists()
 
 
-def test_activity_guard_shares_budget_across_recorded_native_checks(context, monkeypatch):
-    target, adapters = context
-    a = adapters["alpha"]
-    b = HistoryHarness("beta", a.root.parent)
-    adapters[b.name] = b
-    clock, budgets = [0.0], []
-    monkeypatch.setattr(launch.time, "monotonic", lambda: clock[0])
-
-    def probe(request):
-        budgets.append(request.timeout)
-        clock[0] += 0.6
-        return ProbeResult(False, Activity.OFFLINE, "offline")
-
-    a.probe = b.probe = probe
-    with pytest.raises(GitHarnessError) as error:
-        launch.guard(target, launch.registration(target), adapters, 1, ("beta", "B"))
-    assert error.value.exit_code == 5 and budgets == [1.0, 0.4]
 
 
 def test_late_fresh_plan_cannot_replace_source_established_by_sync(context):
@@ -418,15 +321,11 @@ def test_parent_cleans_only_its_created_workers_after_child_exit(
         calls.append("child-exited")
         return native_code
     child.wait = wait
-    monkeypatch.setattr(launch, "local_boot", lambda: "synthetic-existing-bootstrap")
     monkeypatch.setattr(launch.subprocess, "Popen", lambda *a, **kw: child)
     monkeypatch.setattr(launch, "prepare", lambda *a, **kw: (before, prepared))
     monkeypatch.setattr(launch, "guard", lambda *a, **kw: None)
-    monkeypatch.setattr(launch, "launch_lease", lambda *a: nullcontext())
-    monkeypatch.setattr(launch, "publish_intent", lambda *a: None)
-    monkeypatch.setattr(launch, "_remove_launch_intent", lambda *a: True)
-    monkeypatch.setattr(local_state, "launch_record", lambda *a: None)
-    monkeypatch.setattr(launch, "wait_registration", lambda *a: native)
+    monkeypatch.setattr(local_state, "launch_record", lambda *a: pytest.fail("launch receipt"))
+    monkeypatch.setattr(launch, "wait_registration", lambda *a, **kw: native)
     captured = (object(), {"full": "captured resource state"})
     created_list = []
     def restore(*args, created, **kwargs):

@@ -10,7 +10,7 @@ from ..diagnostics import run_with_diagnostics, warn
 from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES, harness_names
 from ..history import HistoryStore
-from ..launch import interactive, prepare
+from ..launch import confirm_running, interactive, prepare
 from ..session import read_registration, resolve_target
 from .config import configure_selected, print_setup
 
@@ -102,6 +102,8 @@ class RunCommand:
             return ExitCode.SUCCESS
 
         def launch():
+            if not confirm_running(target, HARNESSES, environment, args.timeout):
+                return ExitCode.SUCCESS
             result = setup(False)
             for action in result.setup_actions:
                 print(action, file=sys.stderr)

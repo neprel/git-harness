@@ -1,11 +1,9 @@
 """Interactive launches, independent of native formats and target init's lock."""
 
-import math
 import subprocess
-import time
 from collections.abc import Callable, Mapping
-from contextlib import ExitStack, contextmanager, nullcontext
-from dataclasses import asdict, dataclass, replace
+from contextlib import nullcontext, suppress
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import psutil
@@ -25,20 +23,12 @@ from .history import HistoryPin, HistoryStore, SourceIdentity, SyncRequest, sync
 from .processes import ProcessIdentity
 from .session import (
     NativeSession,
+    RuntimeOwner,
     Target,
-    _digest,
-    _read_json,
-    _remove_launch_intent,
-    local_boot,
     mutation_lock,
     native_session,
-    portable_predecessor,
-    process_alive,
     read_registration,
-    registered_owner,
-    retained_native_sessions,
     same_registration,
-    valid_boot_proof,
 )
 
 
@@ -86,100 +76,47 @@ def inactive(
 
 
 def guard(
-    target: Target,
-    data,
-    adapters,
-    timeout,
-    destination=None,
-    *,
-    store=None,
-    sources=(),
+    target: Target, data, adapters, timeout, destination=None, *, store=None, sources=(),
     expected_history=None,
 ) -> None:
+    """Recheck publication/data boundaries; old liveness never admits a launch."""
     if not same_registration(registration(target), data):
         raise failure("owner_changed", "target registration changed", ExitCode.CONFLICT)
     if expected_history is not None:
         store.check_pin(expected_history)
-    checked = set()
-    referenced_sources = set()
-    deadline = time.monotonic() + timeout
 
-    def verify(native):
-        reference = (
-            native.harness,
-            native.session_id,
-            native.history_context,
-            native.runtime_context,
+
+def confirm_running(target, adapters, environment, timeout):
+    """One advisory from current Native discovery, before configuration/history writes."""
+    import sys
+
+    from .session import current_session
+
+    before = registration(target)
+    if before is None:
+        return True
+    try:
+        current_session(target, adapters, timeout, data=before, environment=environment)
+    except (OSError, ValueError, GitHarnessError) as error:
+        if isinstance(error, GitHarnessError) and error.code == "owner_changed":
+            raise
+        return True  # Unconfirmed/stale addressing is not a permanent run veto.
+    if not same_registration(registration(target), before):
+        raise failure("owner_changed", "selected session changed", ExitCode.CONFLICT)
+    if not (sys.stdin.isatty() and sys.stdout.isatty()):
+        raise GitHarnessError(
+            "live_session", "a Native session is already open", ExitCode.CONFLICT,
+            user_message="This session is open. Run interactively to choose whether to continue.",
         )
-        if reference in checked:
-            return
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            raise failure("uncertain_owner", "native activity proof exceeded its budget")
-        inactive(native, adapters, remaining, registration_path=target.path)
-        if time.monotonic() > deadline:
-            raise failure("uncertain_owner", "native activity proof exceeded its budget")
-        checked.add(reference)
-        referenced_sources.add((native.harness, native.session_id))
-
-    snapshot = store.snapshot() if store is not None else None
-    if data is not None and not portable_predecessor(target, data, snapshot=snapshot):
-        owner, alive = registered_owner(target, data)
-        if alive is True:
-            raise failure("live_owner", "target belongs to a live runtime", ExitCode.CONFLICT)
-        native = native_session(target, data, owner)
-        # A dead local process does not exclude a reachable native server/writer.
-        verify(native)
-    # Each retained activation can name a separate logical writer, even for one SID.
-    for native in retained_native_sessions(target):
-        verify(native)
-    candidates = list(sources)
-    from .history import SourceIdentity
-
-    if snapshot is not None:
-        if snapshot.source is not None and snapshot.source.key in snapshot.sessions:
-            candidates.append(snapshot.source)
-        # Retained projections can still have active writers, even when they
-        # are older than the authoritative source and not the selected harness.
-        candidates.extend(snapshot.sessions[key].source for key in sorted(snapshot.sessions))
-    if destination and destination[1] is not None:
-        from .history import SourceIdentity
-
-        candidates.append(SourceIdentity(*destination))
-    for source in candidates:
-        if (
-            snapshot is not None
-            and snapshot.version == 2
-            and source.key in snapshot.portable_sessions
-            and source.key not in snapshot.sessions
-        ):
-            continue
-        key = (source.harness, source.session_id)
-        entry = snapshot.sessions.get(source.key) if snapshot is not None else None
-        context = entry.history_context if entry else None
-        if key not in referenced_sources or context is not None:
-            retained = tuple(
-                native
-                for native in retained_native_sessions(target, *key)
-                if native.history_context is not None
-            )
-            if retained:
-                for native in retained:
-                    if context is not None and native.history_context not in (None, context):
-                        raise failure(
-                            "uncertain_owner", "native proof and checkpoint contexts disagree"
-                        )
-                    verify(replace(native, history_context=context or native.history_context))
-            else:
-                verify(NativeSession(*key, target.launch_directory, history_context=context))
-    if store is not None and store.snapshot() != snapshot:
-        raise failure(
-            "history_changed", "canonical source changed during launch checks", ExitCode.CONFLICT
-        )
-    if expected_history is not None:
-        store.check_pin(expected_history)
-    if not same_registration(registration(target), data):
-        raise failure("owner_changed", "target registration changed", ExitCode.CONFLICT)
+    try:
+        answer = input("This session is open. Continue? [y/N] ").strip().lower()
+    except (EOFError, KeyboardInterrupt):
+        return False
+    if answer not in {"y", "yes"}:
+        return False
+    if not same_registration(registration(target), before):
+        raise failure("owner_changed", "selected session changed during choice", ExitCode.CONFLICT)
+    return True
 
 
 @dataclass(frozen=True)
@@ -193,7 +130,6 @@ class PreparedLaunch:
 
 
 def prepare(target, store, adapters, environment, harness, timeout, *, preview, warning):
-    inspect_intent(target)
     data = registration(target)
     selected = harness or (data["harness"] if data else None)
     if selected is None:
@@ -363,85 +299,8 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
     return data, PreparedLaunch(selected, session_id, plan, migration, revision, history_pin)
 
 
-def publish_intent(target, intent):
-    from . import local_state
-
-    prior = local_state.launch_record(target)
-    if (
-        prior is not None
-        and intent.get("child") is not None
-        and prior["parent"] == intent["parent"]
-    ):
-        intent = {**prior, **intent}
-    local_state.write_launch(target, intent)
-
-
-def intent_path(target):
-    return target.runtime_directory / "launch.json"
-
-
-def inspect_intent(target) -> None:
-    """Never retry an unknown spawn outcome or a surviving owned child."""
-    from . import local_state
-
-    data = local_state.launch_record(target)
-    legacy = data is None
-    path = intent_path(target)  # Existing old launch files remain read-only compatibility input.
-    if data is None and not path.exists():
-        return
-    try:
-        data = data if data is not None else _read_json(path)
-        if (
-            legacy and (type(data.get("version")) is not int or data["version"] != 1)
-        ) or not valid_boot_proof(data["boot"]):
-            raise ValueError
-        if data["boot"] != local_boot():
-            return  # Proof from a different boot cannot represent a live child.
-        child = data.get("native_child") or data.get("helper") or data.get("child")
-        if child is None:
-            raise failure("uncertain_launch", "a previous launch outcome is unverified")
-        if set(child) != {"pid", "created_at"}:
-            raise ValueError
-        identity = ProcessIdentity(**child)
-        if (
-            type(identity.pid) is not int
-            or identity.pid <= 0
-            or type(identity.created_at) not in {int, float}
-            or not math.isfinite(identity.created_at)
-            or identity.created_at <= 0
-        ):
-            raise ValueError
-        alive = process_alive(identity)
-        if alive is True:
-            raise failure("live_launch", "a previous launched process is active", ExitCode.CONFLICT)
-        if alive is None:
-            raise failure("uncertain_launch", "a previous launched process is unverified")
-    except (KeyError, ValueError, TypeError) as error:
-        raise failure("uncertain_launch", "local launch proof is invalid") from error
-
-
-@contextmanager
-def launch_lease(target: Target):
-    # Different OS lease from target mutation: the child init hook must be able
-    # to acquire the target lock while this parent waits interactively.
-    # mkdir(parents=True) below applies its private mode only to the leaf.
-    target.runtime_directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-    lease_target = Target(target.runtime_directory / "launch-lease.json", target.launch_directory)
-    with ExitStack() as stack:
-        try:
-            stack.enter_context(mutation_lock(lease_target, 0))
-        except GitHarnessError as error:
-            if error.code == "lock_timeout":
-                raise failure(
-                    "launch_busy", "another launch is in progress", ExitCode.CONFLICT
-                ) from error
-            raise
-        inspect_intent(target)
-        yield
-
-
 def _associated(owner, child: ProcessIdentity | None) -> bool:
-    if owner is None or child is None:
+    if not isinstance(owner, RuntimeOwner) or not isinstance(child, ProcessIdentity):
         return False
     if owner.process == child:
         return True
@@ -454,105 +313,68 @@ def _associated(owner, child: ProcessIdentity | None) -> bool:
         return False
 
 
-def initialized(target, before, prepared, child) -> bool:
-    """Require fresh local runtime proof associated with this exact child."""
-    from . import local_state
+def wait_registration(target, before, prepared, child, identity, *, adapters, environment, timeout):
+    """Capture this command's actual child through Native discovery; retain only in memory."""
+    from .harnesses.base import DiscoverRequest, DiscoverResult
+    from .runtime import Budget
+    from .session import current_session, register, same_native_recipient
 
-    data = registration(target)
-    if data is None or data["harness"] != prepared.harness or child is None:
-        return False
-    if (
-        prepared.session_id is not None
-        and data[prepared.harness]["session_id"] != prepared.session_id
-    ):
-        return False
-    owner, alive = registered_owner(target, data)
-    captured = local_state.launch_record(target)
-    return bool(
-        owner is not None
-        and owner.generation
-        and alive is True
-        and _associated(owner, child)
-        and captured is not None
-        and captured["boot"] == local_boot()
-        and captured.get("child") == asdict(child)
-        and (
-            same_registration(captured.get("previous"), before)
-            if isinstance(captured.get("previous"), dict) or before is None
-            else captured.get("previous") == _digest(before)
-        )
-        and captured.get("receipt") is not None
-        and local_state.native(target, captured["receipt"]) == native_session(target, data, owner)
-    )
-
-
-def wait_registration(target, before, prepared, child, identity, intent):
-    """Observe only until a fresh committed receipt/current owner or child exit."""
-    from . import local_state
-
+    adapter = adapters[prepared.harness]
     while child.poll() is None:
         try:
-            captured = local_state.launch_record(target)
-            if (
-                captured is not None
-                and captured["parent"] == intent["parent"]
-                and captured.get("child") == intent.get("child")
-                and captured["boot"] == local_boot()
-                and captured.get("receipt") is not None
-                and initialized(target, before, prepared, identity)
-            ):
-                receipt = local_state.native(target, captured["receipt"])
-                data = read_registration(target)
-                owner, alive = registered_owner(target, data)
+            budget = Budget(timeout)
+            data = registration(target)
+            current = None
+            if data is not None and data["harness"] == prepared.harness:
+                with suppress(OSError, ValueError, GitHarnessError):
+                    current = current_session(target, adapters, budget.remaining(), data=data,
+                                              environment=environment)
                 if (
-                    owner is not None
-                    and alive is True
-                    and owner == receipt.owner
-                    and local_state.generation(asdict(owner))
-                    != local_state.pending_generation(target, local_state.load(target))
-                    and data["harness"] == receipt.harness
-                    and data[receipt.harness]["session_id"] == receipt.session_id
+                    current is not None and _associated(current.owner, identity)
+                    and (prepared.session_id is None or current.session_id == prepared.session_id)
                 ):
-                    native = native_session(target, data, owner)
-                    if native.launch_directory == receipt.launch_directory:
-                        return native
-        except (OSError, ValueError, GitHarnessError):
-            pass  # An in-progress publication is not a completed registration.
+                    return current
+            if not same_registration(data, before):
+                return None  # A superseded parent never restores or republishes itself.
+            origin = None
+            if data is not None and data["harness"] == prepared.harness:
+                with suppress(OSError, ValueError, GitHarnessError):
+                    origin = native_session(target, data).history_context
+            result = adapter.discover(DiscoverRequest(
+                target.launch_directory, environment, prepared.session_id,
+                history_context=origin, registration_path=target.path, timeout=budget.remaining(),
+                launch_process=identity,
+            ))
+            if isinstance(result, DiscoverResult) and result.evidence:
+                native = result.session
+                if not isinstance(native, NativeSession):
+                    raise failure("uncertain_owner", "launched Native result is invalid")
+                if (
+                    native.harness != prepared.harness
+                    or native.launch_directory.resolve() != target.launch_directory
+                    or not _associated(native.owner, identity)
+                    or (prepared.session_id is not None
+                        and native.session_id != prepared.session_id)
+                ):
+                    raise failure("uncertain_owner", "launched Native selection differs")
+                committed = register(target, native, adapter, budget.remaining(), adapters=adapters,
+                                     expected_registration=before)
+                native = replace(native, owner=replace(
+                    native.owner, agent_id=committed["agent_id"]
+                ))
+                selected = current_session(target, adapters, budget.remaining(), data=committed,
+                                           environment=environment)
+                if same_native_recipient(native, selected):
+                    return selected
+                return None
+        except (OSError, ValueError, GitHarnessError, psutil.Error):
+            if not same_registration(registration(target), before):
+                return None
         except KeyboardInterrupt:
-            continue
-        try:
-            child.wait(timeout=0.05)
-        except subprocess.TimeoutExpired:
-            pass
-        except KeyboardInterrupt:
-            continue  # The native foreground group also received the signal.
+            pass  # Native shares terminal signals; no invented exit or repeated submission.
+        with suppress(subprocess.TimeoutExpired, KeyboardInterrupt):
+            child.wait(timeout=1)
     return None
-
-
-def reserve_exit(target, native, timeout):
-    """Reserve the existing managed receipt; never hold its lock during native I/O."""
-    from . import local_state
-
-    with mutation_lock(target, timeout):
-        captured = local_state.launch_record(target)
-        process = psutil.Process()
-        identity = ProcessIdentity(process.pid, process.create_time())
-        data = read_registration(target)
-        if (
-            native.owner is None
-            or not native.owner.generation
-            or captured is None
-            or captured["boot"] != local_boot()
-            or captured["parent"] != asdict(identity)
-            or captured.get("receipt") is None
-            or local_state.native(target, captured["receipt"]) != native
-            or registered_owner(target, data)[0] != native.owner
-            or native_session(target, data, native.owner) != native
-        ):
-            raise failure(
-                "owner_changed", "original managed exit receipt changed", ExitCode.CONFLICT
-            )
-        local_state.write_launch(target, {**captured, "finalizing": True})
 
 
 def checkpoint_exit(
@@ -578,7 +400,6 @@ def checkpoint_exit(
                 from .runtime import Budget
 
                 budget = Budget(timeout)
-                reserve_exit(target, native, budget.remaining())
                 checkpoint_guard = prepare_exit(
                     ProbeRequest(native, budget.remaining(), registration_path=target.path)
                 )
@@ -612,180 +433,83 @@ def checkpoint_exit(
 
 
 def interactive(
-    target: Target,
-    store: HistoryStore,
-    adapters: Mapping[str, Harness],
-    environment: Mapping[str, str],
-    harness: str | None,
-    timeout: float,
-    *,
+    target: Target, store: HistoryStore, adapters: Mapping[str, Harness],
+    environment: Mapping[str, str], harness: str | None, timeout: float, *,
     warning: Callable[[str], None],
 ) -> int:
-    with launch_lease(target):
-        data, prepared = prepare(
-            target, store, adapters, environment, harness, timeout, preview=False, warning=warning
+    data, prepared = prepare(
+        target, store, adapters, environment, harness, timeout, preview=False, warning=warning
+    )
+    guard(target, data, adapters, timeout, store=store, expected_history=prepared.history_pin)
+    if prepared.history_pin.index_sha256 is not None and not prepared.plan.fresh_session:
+        verification = synchronize(
+            store, adapters, environment,
+            SyncRequest(timeout, harness=prepared.harness, session_id=prepared.session_id,
+                        dry_run=True, enable=False),
+            _read_dry_run=False,
         )
-        with store.unchanged(prepared.history_pin, timeout), mutation_lock(target, timeout):
-            guard(
-                target,
-                data,
-                adapters,
-                timeout,
-                (prepared.harness, prepared.session_id),
-                store=store,
-                expected_history=prepared.history_pin,
-            )
-            if prepared.history_pin.index_sha256 is not None and not prepared.plan.fresh_session:
-                verification = synchronize(
-                    store,
-                    adapters,
-                    environment,
-                    SyncRequest(
-                        timeout,
-                        harness=prepared.harness,
-                        session_id=prepared.session_id,
-                        dry_run=True,
-                        enable=False,
-                    ),
-                    _read_dry_run=False,
-                )
-                if verification.changed or verification.target_session_id != prepared.session_id:
-                    raise failure(
-                        "history_changed",
-                        "native context changed after launch planning",
-                        ExitCode.CONFLICT,
-                    )
-                guard(
-                    target,
-                    data,
-                    adapters,
-                    timeout,
-                    (prepared.harness, prepared.session_id),
-                    store=store,
-                    expected_history=prepared.history_pin,
-                )
-            parent = psutil.Process()
-            intent = {
-                "version": 1,
-                "boot": local_boot(),
-                "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
-                "child": None,
-                "previous": data,
-                "harness": prepared.harness,
-                "session_id": prepared.session_id,
-            }
-            publish_intent(target, intent)
-            try:
-                child = subprocess.Popen(
-                    prepared.plan.argv,
-                    cwd=prepared.plan.cwd,
-                    env=dict(prepared.plan.environment),
-                    close_fds=True,
-                )  # Inherited terminal I/O and process group, never shell=True.
-            except OSError:
-                _remove_launch_intent(target, intent)
-                raise
-            identity = None
-            try:
-                process = psutil.Process(child.pid)
-                identity = ProcessIdentity(child.pid, process.create_time())
-                intent["child"] = asdict(identity)
-                publish_intent(target, intent)
-            except (psutil.Error, OSError):
-                # Spawn succeeded: preserve its native exit status even if proof
-                # publication failed. Unknown intent blocks an unsafe later retry.
-                warning("launched process ownership could not be recorded")
-        restoration_native = None
-        created_workers = []
-        if data is not None and any(data.get("triggers", {}).values()):
-            restoration_native = wait_registration(target, data, prepared, child, identity, intent)
-            if restoration_native is not None:
-                from .triggers import restore
-
-                try:
-                    restore(target, restoration_native, child, warning=warning,
-                            created=created_workers)
-                except (OSError, ValueError, GitHarnessError) as error:
-                    code = (
-                        error.code if isinstance(error, GitHarnessError) else type(error).__name__
-                    )
-                    warning(f"saved triggers restore failed ({code})")
-                except KeyboardInterrupt:
-                    pass  # No retry of an interrupted restoration.
-        while True:
-            try:
-                code = child.wait()
-                break
-            except KeyboardInterrupt:
-                # The inherited terminal group receives Ctrl+C together. Wait
-                # for the real child exit, rather than treating input cancel as exit.
-                continue
-        clean = True
+        if verification.changed or verification.target_session_id != prepared.session_id:
+            raise failure("history_changed", "native context changed after planning",
+                          ExitCode.CONFLICT)
+    # Only the final pure checks/spawn are serialized; no Native API under this lock.
+    with store.unchanged(prepared.history_pin, timeout), mutation_lock(target, timeout):
+        guard(target, data, adapters, timeout, store=store, expected_history=prepared.history_pin)
+        child = subprocess.Popen(prepared.plan.argv, cwd=prepared.plan.cwd,
+                                 env=dict(prepared.plan.environment), close_fds=True)
+    identity = None
+    try:
+        process = psutil.Process(child.pid)
+        identity = ProcessIdentity(process.pid, process.create_time())
+    except psutil.Error:
+        warning("launched process association is unavailable")
+    captured = None
+    created_workers = []
+    if identity is not None:
         try:
-            if not prepared.plan.finalizes_history:
-                from . import local_state
+            captured = wait_registration(
+                target, data, prepared, child, identity,
+                adapters=adapters, environment=environment, timeout=timeout,
+            )
+        except (
+            OSError, ValueError, TypeError, RuntimeError, GitHarnessError, psutil.Error,
+        ) as error:
+            from .diagnostics import warn_exception
 
-                captured = local_state.launch_record(target)
-                if (
-                    captured is not None
-                    and captured["parent"] == intent["parent"]
-                    and captured.get("child") == intent.get("child")
-                    and captured["boot"] == local_boot()
-                    and captured.get("receipt") is not None
-                ):
-                    receipt = captured["receipt"]
-                    if local_state.generation(
-                        receipt.get("owner")
-                    ) == local_state.pending_generation(target, local_state.load(target)):
-                        raise failure("uncertain_owner", "launch receipt is unpublished")
-                    native = local_state.native(target, receipt)
-                    if native.owner is None:
-                        raise failure("uncertain_owner", "launch receipt has no original owner")
-                    clean = checkpoint_exit(
-                        target,
-                        store,
-                        adapters,
-                        environment,
-                        native,
-                        timeout,
-                        warning=warning,
-                        fresh=prepared.session_id is None and not prepared.migration,
-                        normal=code == 0,
-                        prepare_exit=prepared.plan.prepare_exit,
-                    )
+            warn_exception("warning: launched Native discovery failed", error)
+            warning("launched Native selection could not be observed")
+    if captured is not None and any(data.get("triggers", {}).values() if data else ()):
+        from .triggers import restore
+
+        try:
+            restore(target, captured, child, warning=warning, created=created_workers)
+        except (OSError, ValueError, GitHarnessError) as error:
+            code = error.code if isinstance(error, GitHarnessError) else type(error).__name__
+            warning(f"saved triggers restore failed ({code})")
+        except KeyboardInterrupt:
+            pass
+    while True:
+        try:
+            code = child.wait()
+            break
+        except KeyboardInterrupt:
+            continue
+    clean = True
+    if not prepared.plan.finalizes_history:
+        if captured is None:
+            clean = False
+            warning("Native integration did not confirm the launched selection")
+        else:
+            clean = checkpoint_exit(
+                target, store, adapters, environment, captured, timeout, warning=warning,
+                fresh=prepared.session_id is None and not prepared.migration,
+                normal=code == 0, prepare_exit=prepared.plan.prepare_exit,
+            )
+    if created_workers:
+        from .processes import stop_captured_workers
+
+        try:
+            stop_captured_workers(target, created_workers, timeout)
         except (OSError, ValueError, GitHarnessError):
             clean = False
-            warning("original launch receipt could not be verified after exit")
-        # Only this parent's verified newly created resources are cleanup targets.
-        # Helpers/callbacks never recapture workers by today's logical label/SID.
-        if created_workers:
-            from .processes import stop_captured_workers
-
-            try:
-                stop_captured_workers(target, created_workers, timeout)
-            except (OSError, ValueError, GitHarnessError):
-                clean = False
-                warning("original restored worker cleanup failed")
-        try:
-            with mutation_lock(target, timeout):
-                from . import local_state
-
-                captured = local_state.launch_record(target)
-                if (
-                    captured is not None
-                    and captured["parent"] == intent["parent"]
-                    and captured.get("child") == intent.get("child")
-                    and captured.get("receipt") is None
-                ):
-                    warning(
-                        "native integration did not confirm init; "
-                        "configure its first-start hook or extension"
-                    )
-                if (
-                    not _remove_launch_intent(target, intent)
-                    and local_state.launch_record(target) is not None
-                ):
-                    warning("completed launch state could not be removed")
-        except (OSError, ValueError, GitHarnessError):
-            warning("completed launch state could not be removed")
-        return (code if clean or code else 1) if code >= 0 else 128 - code
+            warning("original restored worker cleanup failed")
+    return (code if clean or code else 1) if code >= 0 else 128 - code

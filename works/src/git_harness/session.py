@@ -535,7 +535,7 @@ def registered_owner(target: Target, data: dict) -> tuple[RuntimeOwner | None, b
 
 def portable_predecessor(target: Target, data: dict | None, *, snapshot=None) -> bool:
     """A copied provenance-only descriptor is not a local native binding."""
-    if data is None or _proofs(target).get(_digest(data)) is not None:
+    if data is None:
         return False
     from .history import HistoryStore, SourceIdentity
 
@@ -793,8 +793,11 @@ def register(
     budget = Budget(timeout)
     nonempty(session.session_id)
     nonempty(session.harness)
-    if adapter.name != session.harness:
-        raise invalid("Native adapter identity differs")
+    if (
+        adapter.name != session.harness or not session.launch_directory.is_absolute()
+        or session.launch_directory.resolve() != target.launch_directory
+    ):
+        raise invalid("Native adapter or launch directory differs")
     if (session.owner is None and not descriptor_only) or (
         session.owner is not None and process_alive(session.owner.process) is not True
     ):

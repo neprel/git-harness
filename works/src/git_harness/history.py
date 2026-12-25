@@ -1985,7 +1985,7 @@ class SyncResult:
 def _sync_guard(
     store: HistoryStore, data: dict | None, request: SyncRequest, adapters=None
 ) -> None:
-    from .session import read_registration, registered_owner, same_registration
+    from .session import read_registration, same_registration
 
     actual = read_registration(store.target) if store.target.path.exists() else None
     if not same_registration(actual, data):
@@ -1996,8 +1996,8 @@ def _sync_guard(
             "uncertain_owner", "synchronization hook owner is unverified", ExitCode.UNCERTAIN
         )
     if expected is not None:
-        if actual is None or registered_owner(store.target, actual)[0] != expected:
-            raise HistoryConflict("synchronization hook belongs to another runtime")
+        if actual is None or actual["agent_id"] != expected.agent_id:
+            raise HistoryConflict("synchronization belongs to another logical agent")
         current = SourceIdentity(actual["harness"], actual[actual["harness"]]["session_id"])
         if request.expected_source != current or not expected.agent_id:
             raise HistoryConflict("synchronization hook has no exact current owner")
@@ -2078,9 +2078,8 @@ class _Synchronization:
     def native(self, source: SourceIdentity) -> NativeSession:
         from .session import (
             NativeSession,
+            current_session,
             native_session,
-            process_alive,
-            registered_owner,
             retained_native_sessions,
         )
 
@@ -2094,7 +2093,17 @@ class _Synchronization:
             return native
 
         if self.data is not None and source == self.current:
-            owner = registered_owner(self.store.target, self.data)[0]
+            owner = self.request.expected_owner
+            if owner is None:
+                try:
+                    actual = current_session(
+                        self.store.target, self.adapters, self.request.timeout,
+                        data=self.data, environment=self.environment,
+                    )
+                except (OSError, ValueError, GitHarnessError):
+                    pass  # A durable read locator does not require a living recipient.
+                else:
+                    return captured(actual)
             return captured(native_session(self.store.target, self.data, owner))
         retained = retained_native_sessions(self.store.target, source.harness, source.session_id)
         if retained:
@@ -2113,20 +2122,6 @@ class _Synchronization:
                     "former native history context is ambiguous",
                     ExitCode.UNCERTAIN,
                 )
-            owners = {native.owner for native in retained}
-            if len(owners) > 1:
-                if any(
-                    owner is not None and process_alive(owner.process) is not False
-                    for owner in owners
-                ):
-                    raise GitHarnessError(
-                        "uncertain_native_context",
-                        "former native history context is ambiguous",
-                        ExitCode.UNCERTAIN,
-                    )
-                # Read only the identical source locator after positive process end.
-                # Keep every binding: old generations remain callback refusal evidence.
-                return captured(replace(retained[0], owner=None))
             return captured(retained[0])
         return captured(
             NativeSession(source.harness, source.session_id, self.store.target.launch_directory)
