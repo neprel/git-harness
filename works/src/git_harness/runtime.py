@@ -171,16 +171,3 @@ def _private_read(path: Path, *, private: bool | None = True) -> dict:
         return value
     finally:
         os.close(descriptor)
-
-
-def read_pair(target):
-    from .session import _digest, _proofs, read_registration
-
-    data = read_registration(target) if target.path.exists() else None
-    return data, _proofs(target).get(_digest(data)) if data is not None else None
-
-
-def _pair_equal(left, right):
-    from .session import same_registration
-
-    return same_registration(left[0], right[0]) and left[1] == right[1]

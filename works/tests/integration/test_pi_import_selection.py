@@ -78,7 +78,7 @@ def pi_source(workspace, monkeypatch, processes, request):
             "alpha",
             "A",
             workspace.work,
-            owner=RuntimeOwner("", identity, "synthetic-alpha-runtime"),
+            owner=RuntimeOwner("", identity),
             history_context="synthetic-source-context",
         ),
         source,
@@ -125,7 +125,7 @@ def native_reference(target, session, adapters, *, sid=None, process=None):
         history_path=origin["session_file"]
         if sid == session.session_id
         else origin["session_directory"] / "other.jsonl",
-        owner=RuntimeOwner("", process, "pi:" + sid),
+        owner=RuntimeOwner("", process),
     )
     bare = replace(
         bare,

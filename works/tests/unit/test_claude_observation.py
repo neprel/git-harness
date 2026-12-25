@@ -24,7 +24,7 @@ RECORDS = json.loads(
 @pytest.fixture
 def view(workspace, monkeypatch, fake_clock):
     monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
-    owner = RuntimeOwner("fixture", ProcessIdentity(501, 100), "process-only-not-activation")
+    owner = RuntimeOwner("fixture", ProcessIdentity(501, 100))
     native = NativeSession(
         "claude", "10000000-0000-4000-8000-000000000000", workspace.work, owner=owner
     )

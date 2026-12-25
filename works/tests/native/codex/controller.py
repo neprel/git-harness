@@ -51,15 +51,15 @@ from git_harness.history import (
     SourceIdentity,
     event_record,
 )
-from git_harness.local_state import launch_record
+from git_harness.invocation import installed_invocation
 from git_harness.processes import ProcessIdentity, WorkerRecord, _worker_state, read_workers
 from git_harness.runtime import Budget
 from git_harness.session import (
     Target,
+    current_session,
     native_session,
     process_alive,
     read_registration,
-    registered_owner,
 )
 
 # Test helpers only; product modules already resolve from the installed package.
@@ -255,23 +255,44 @@ def hook_error_text(transcript, environment, paths, browser=(0, 0)):
     return None
 
 
-def captured_launch(target, core):
-    """Observe the existing Core record bound to this actually spawned parent."""
-    proof = launch_record(target)
-    if proof is None or proof["parent"] != asdict(core) or proof.get("child") is None:
+def captured_launch(target, core, expected_sid=None):
+    """Exact installed helper inside this captured Core process tree; no saved proof."""
+    if process_alive(core) is not True:
         return None
-    helper = ProcessIdentity(**proof["child"])
-    live = process_alive(helper)
-    assert live is not False, "actual owned helper exited before registration"
-    if live is not True:
+    parent = psutil.Process(core.pid)
+    if ProcessIdentity(parent.pid, parent.create_time()) != core:
         return None
-    try:
-        assert psutil.Process(helper.pid).ppid() == core.pid, "actual helper parent differs"
-    except psutil.NoSuchProcess as error:
-        raise AssertionError("actual owned helper disappeared before registration") from error
-    after = process_alive(helper)
-    assert after is not False, "actual owned helper exited during observation"
-    return proof if after is True else None
+    expected = (*installed_invocation(module="git_harness.harnesses.codex.launch"),
+                str(target.path), str(target.launch_directory), expected_sid or "")
+    home = Path(parent.environ()["CODEX_HOME"]).resolve(strict=True)
+    if target.path.exists():
+        data = read_registration(target)
+        if data.get("harness") == "codex":
+            saved = native_session(target, data)
+            if saved.history_context is not None:
+                home = read_context.home(saved)
+    matches = []
+    for child in parent.children():
+        try:
+            captured = ProcessIdentity(child.pid, child.create_time())
+            if (
+                tuple(child.cmdline()) != expected
+                or Path(child.cwd()).resolve(strict=True) != target.launch_directory
+                or not Path(child.exe()).samefile(expected[0])
+                or child.uids().real != os.geteuid()
+                or Path(child.environ()["CODEX_HOME"]).resolve(strict=True) != home
+                or child.ppid() != core.pid or process_alive(captured) is not True
+            ):
+                continue
+            matches.append(captured)
+        except (OSError, ValueError, KeyError, psutil.Error):
+            continue
+    if len(matches) != 1 or process_alive(core) is not True:
+        return None
+    child = psutil.Process(matches[0].pid)
+    return matches[0] if (
+        child.ppid() == core.pid and ProcessIdentity(child.pid, child.create_time()) == matches[0]
+    ) else None
 
 
 def captured_worker_state(target, value):
@@ -295,7 +316,7 @@ class View:
         assert active is None
         self.target, self.name = target, name
         self.cwd = target.launch_directory
-        self.transcript, self.status, self.proof = bytearray(), None, None
+        self.transcript, self.status, self.helper = bytearray(), None, None
         self.trust_seen = self.trust_selected = None
         self.trust_confirmed = False
         self.state = {"name": name, "target": str(target.path), "expected_sid": expected_sid}
@@ -313,19 +334,25 @@ class View:
             comparison(self)
         while True:
             self.pump()
-            proof = captured_launch(target, self.core)
-            if proof is not None:
-                self.proof = proof
+            helper = captured_launch(target, self.core, expected_sid)
+            if helper is not None:
+                self.helper = helper
             if target.path.exists():
                 data = read_registration(target)
-                owner, alive = registered_owner(target, data)
+                try:
+                    selected = current_session(target, HARNESSES, min(DEFAULT_TIMEOUT, remaining()),
+                                               data=data)
+                except (OSError, ValueError, GitHarnessError):
+                    selected = None
+                owner = selected.owner if selected is not None else None
+                alive = process_alive(owner.process) if owner is not None else None
                 helper_current = (
-                    self.proof is not None
-                    and process_alive(ProcessIdentity(**self.proof["child"])) is True
+                    self.helper is not None
+                    and process_alive(self.helper) is True
                 )
                 if owner and alive is True and helper_current:
                     self.data, self.owner = data, owner
-                    self.native = native_session(target, data, owner)
+                    self.native = selected
                     if expected_sid is None or self.native.session_id == expected_sid:
                         if comparison and not self.state.get("comparison_first_submitted"):
                             continue
@@ -340,7 +367,7 @@ class View:
                 report["failure_observation"] = {
                     "core_exit_before_registration": observed_exit,
                     "requested_resume": expected_sid is not None,
-                    "helper_handoff_captured": self.proof is not None,
+                    "helper_handoff_captured": self.helper is not None,
                     "private_launch_refused": (
                         b"git-harness: Codex owned launch refused or failed" in self.transcript
                     ),
@@ -356,8 +383,8 @@ class View:
             assert self.status is None, (
                 f"Core exited {observed_exit} before registration; see private exception capture"
             )
-        assert self.proof is not None, "actual Core child handoff was not captured"
-        helper = ProcessIdentity(**self.proof["child"])
+        assert self.helper is not None, "actual Core child handoff was not captured"
+        helper = self.helper
         backend = psutil.Process(self.owner.process.pid)
         assert backend.ppid() == helper.pid
         assert Path(backend.exe()) == CLIENT
@@ -425,7 +452,7 @@ class View:
         self.state.update(
             descriptor=data,
             original_owner=asdict(self.owner),
-            launch_intent=self.proof,
+            launch_intent=self.helper,
             tui=asdict(self.tui),
             native_argv=backend.cmdline(),
             tui_argv=argv,
@@ -457,8 +484,8 @@ class View:
 
     def pump(self):
         # Inventory only children of the exact captured Core helper, never all PIDs.
-        if self.proof is not None:
-            helper = ProcessIdentity(**self.proof["child"])
+        if self.helper is not None:
+            helper = self.helper
             if process_alive(helper) is True:
                 try:
                     children = psutil.Process(helper.pid).children()
@@ -697,7 +724,7 @@ class View:
             report["closing_worker"] = worker
             observed = {
                 "core_exit": self.state["exit"],
-                "helper_pid": self.proof["child"]["pid"],
+                "helper_pid": self.helper.pid,
                 "native_owner_pid": self.owner.process.pid,
                 "worker_label_matches_view": self.state["timer"]["agent_id"] == self.owner.agent_id,
                 "owner_stop_warning": b"Codex original-owner worker stop failed" in self.transcript,
@@ -930,7 +957,7 @@ def ordinary_gate():
         global active
         current = object.__new__(View)
         current.target, current.cwd, current.name = target, WORK, name
-        current.transcript, current.status, current.proof = bytearray(), None, None
+        current.transcript, current.status, current.helper = bytearray(), None, None
         current.trust_seen = current.trust_selected = None
         current.trust_confirmed = False
         current.state = dict(name=name, mode="ordinary-shared-daemon")
@@ -1047,10 +1074,16 @@ def ordinary_gate():
             if not target.path.exists():
                 return False
             data = read_registration(target)
-            owner, alive = registered_owner(target, data)
-            if owner is None or alive is not True or data["harness"] != "codex":
+            try:
+                native = current_session(
+                    target, HARNESSES, min(DEFAULT_TIMEOUT, remaining()), data=data,
+                )
+            except (OSError, ValueError, GitHarnessError):
                 return False
-            native = native_session(target, data, owner)
+            owner = native.owner
+            if (owner is None or process_alive(owner.process) is not True
+                    or data["harness"] != "codex"):
+                return False
             if sid is not None and native.session_id != sid:
                 return False
             assert owner.process == current.backend
@@ -1492,8 +1525,8 @@ finally:
         candidates.reverse()  # Stop captured private updater before its backend.
     if active is not None:
         candidates.append(asdict(active.core))
-        if active.proof:
-            candidates.append(active.proof["child"])
+        if active.helper:
+            candidates.append(asdict(active.helper))
     for row in candidates:
         ident = ProcessIdentity(**row)
         if process_alive(ident) is True:

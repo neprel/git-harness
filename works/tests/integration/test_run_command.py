@@ -97,7 +97,7 @@ def saved(context):
     a.create("A", (event,))
     child = a.processes.spawn([sys.executable, "-c", "import time; time.sleep(0.1)"])
     process = psutil.Process(child.pid)
-    owner = RuntimeOwner("", ProcessIdentity(child.pid, process.create_time()), "old-owned-runtime")
+    owner = RuntimeOwner("", ProcessIdentity(child.pid, process.create_time()))
     register(target, NativeSession("alpha", "A", target.launch_directory, owner=owner), a, 1)
     child.wait()
     return HistoryStore(target)
@@ -412,7 +412,7 @@ def test_existing_configured_target_automatically_shares_saved_history(context):
     # Preserve a known-dead local proof for the synthetic previously used beta runtime.
     child = b.processes.spawn([sys.executable, "-c", "import time; time.sleep(0.1)"])
     process = psutil.Process(child.pid)
-    owner = RuntimeOwner("", ProcessIdentity(child.pid, process.create_time()), "old-beta-runtime")
+    owner = RuntimeOwner("", ProcessIdentity(child.pid, process.create_time()))
     register(target, NativeSession("beta", "B", target.launch_directory, owner=owner), b, 1)
     child.wait()
     assert invoke(target, "--harness", "alpha") == 0

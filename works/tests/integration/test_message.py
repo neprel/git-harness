@@ -21,7 +21,7 @@ pytestmark = pytest.mark.integration
 @pytest.fixture
 def recipient(workspace, fake_harness, monkeypatch):
     process = psutil.Process()
-    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), "fake-A")
+    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
     target = Target(workspace.work / "recipient/agent.json", workspace.work)
     register(
         target,

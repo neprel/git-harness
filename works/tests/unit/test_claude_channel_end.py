@@ -77,8 +77,7 @@ def direct(workspace, monkeypatch, request):
         SID,
         workspace.work,
         owner=RuntimeOwner(
-            "", identity, binding._runtime(target, workspace.work, home, SID, identity)
-        ),
+            "", identity),
     )
     native = replace(native, history_context=read_context.encode(native, home))
     adapter = CodecHarness(environment)
@@ -283,9 +282,7 @@ def test_delayed_end_and_captured_receipt_preserve_newer_owner_worker(
         direct.target.launch_directory,
         owner=RuntimeOwner(
             "",
-            identity,
-            binding._runtime(direct.target, direct.target.launch_directory, home, sid, identity),
-        ),
+            identity),
     )
     native = replace(native, history_context=read_context.encode(native, home))
     register(direct.target, native, direct.adapter, 2)

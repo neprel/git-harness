@@ -24,7 +24,7 @@ from git_harness.history import (
     synchronize,
 )
 from git_harness.processes import ProcessIdentity
-from git_harness.session import NativeSession, RuntimeOwner, Target, register, registered_owner
+from git_harness.session import NativeSession, RuntimeOwner, Target, register
 
 
 @pytest.fixture
@@ -39,7 +39,7 @@ def ended(workspace, processes, fake_harness):
     )
     target = Target(workspace.work / "selected.json", workspace.work)
     data = register(target, native, fake_harness, 1)
-    native = replace(native, owner=registered_owner(target, data)[0])
+    native = replace(native, owner=replace(native.owner, agent_id=data["agent_id"]))
     child.terminate()
     child.wait(timeout=2)
     store = HistoryStore(target)

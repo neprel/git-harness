@@ -21,7 +21,7 @@ pytestmark = pytest.mark.unit
 
 def owner(pid=None, token="runtime-A"):
     process = psutil.Process(pid or os.getpid())
-    return RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), token)
+    return RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
 
 
 def native(workspace, **kwargs):

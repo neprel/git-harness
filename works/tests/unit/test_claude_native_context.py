@@ -696,7 +696,7 @@ def closed_native_capture_case(root):
         "claude",
         SID,
         cwd,
-        owner=RuntimeOwner("synthetic", ProcessIdentity(900001, 1.0), generation="a" * 32),
+        owner=RuntimeOwner("synthetic", ProcessIdentity(900001, 1.0)),
     )
     native = replace(
         native, history_context=read_context.encode(native, home, client_version="synthetic")

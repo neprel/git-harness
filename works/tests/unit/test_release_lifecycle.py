@@ -21,7 +21,7 @@ def test_switch_oracle_requires_stable_label_and_fresh_private_generation(change
         "claude",
         "A",
         Path("/synthetic"),
-        owner=RuntimeOwner("stable-label", ProcessIdentity(100, 1), "first", "a" * 32),
+        owner=RuntimeOwner("stable-label", ProcessIdentity(100, 1)),
     )
     second = replace(
         first,

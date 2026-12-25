@@ -191,7 +191,7 @@ def test_foreground_requires_owner_ancestry_tty_and_group(workspace, monkeypatch
     from git_harness.session import RuntimeOwner
 
     session = replace(
-        native(workspace), owner=RuntimeOwner("agent", ProcessIdentity(77, 100), "run")
+        native(workspace), owner=RuntimeOwner("agent", ProcessIdentity(77, 100))
     )
 
     class Process:
@@ -249,7 +249,7 @@ def test_current_pane_discovery_requires_live_native_association(workspace, tran
     tmux, calls = transport
     assert tmux.discover_current(native(workspace), {"TMUX_PANE": "%7"}, 1) == {}
     assert not calls
-    current = replace(native(workspace), owner=RuntimeOwner("a", ProcessIdentity(1, 1), "runtime"))
+    current = replace(native(workspace), owner=RuntimeOwner("a", ProcessIdentity(1, 1)))
     assert tmux.discover_current(current, {"TMUX_PANE": "%7"}, 1)["tmux_socket"] == "/custom/socket"
     monkeypatch.setattr(tmux, "_foreground", lambda *args: False)
     assert tmux.discover_current(current, {"TMUX_PANE": "%7"}, 1) == {}

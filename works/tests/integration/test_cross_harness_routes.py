@@ -182,8 +182,7 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
         [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
     )
     owner = RuntimeOwner(
-        "", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()), "seed"
-    )
+        "", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()))
     register(
         target, NativeSession("fixture", "original", request.launch_directory, owner=owner), seed, 5
     )
@@ -294,7 +293,7 @@ def register_ended_model(target, native, adapters, processes):
         )
     register(
         target,
-        replace(native, owner=RuntimeOwner("", identity, runtime_id)),
+        replace(native, owner=RuntimeOwner("", identity)),
         adapters[native.harness],
         5,
         adapters=adapters,
@@ -427,7 +426,7 @@ def test_nested_histories_and_foreground_background_cleanup_are_independent(rout
             Role.USER,
         )
         seed.create(str(index), (value,))
-        owner = RuntimeOwner("", identity, f"nested-instance-{index}")
+        owner = RuntimeOwner("", identity)
         # Offline source fixture; worker ownership is registered after materialization.
         target.path.parent.mkdir(parents=True, exist_ok=True)
         atomic_json(

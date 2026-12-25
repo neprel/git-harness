@@ -19,7 +19,6 @@ from git_harness.session import (
     native_session,
     read_registration,
     register,
-    registered_owner,
 )
 
 SID = "11111111-1111-4111-8111-111111111111"
@@ -103,15 +102,14 @@ def test_no_channel_start_registers_actual_claude_without_ingress_and_reload_kee
     )
     assert hooks.handle(json.dumps(native.payload).encode()) is None
     data = read_registration(native.target)
-    owner, alive = registered_owner(native.target, data)
     assert data["harness"] == "claude" and data["claude"] == {"session_id": SID}
     assert data["codex"] == {"session_id": "previous"}
-    assert alive is True and owner.process == ProcessIdentity(
-        native.child.pid, native.process.create_time()
-    )
+    assert native_session(native.target, data).owner is None
     assert read_context.home(native_session(native.target, data)) == native.home
     # Only this same Native process/SID may retain its previously published endpoint.
-    current = native_session(native.target, data)
+    current = native_session(native.target, data, RuntimeOwner(
+        data["agent_id"], ProcessIdentity(native.process.pid, native.process.create_time()),
+    ))
     current = replace(
         current,
         endpoints={"url": "http://127.0.0.1:1234/existing"},
@@ -122,7 +120,7 @@ def test_no_channel_start_registers_actual_claude_without_ingress_and_reload_kee
     register(native.target, current, HARNESSES["claude"], 1)
     assert hooks.handle(json.dumps(native.payload).encode()) is None
     repeated = read_registration(native.target)
-    assert repeated["agent_id"] == owner.agent_id and "url" not in repeated["claude"]
+    assert repeated["agent_id"] == data["agent_id"] and "url" not in repeated["claude"]
     assert native_session(native.target, repeated).history_context == current.history_context
 
 
@@ -220,8 +218,8 @@ def test_sid_only_end_after_same_process_aba_cannot_stop_successor(
         def fail(*a, **kw):
             pytest.fail("End callback borrowed today's Native or worker authority")
         forbidden.setattr(workers, "stop_workers", fail)
-        forbidden.setattr(channel_binding, "registered_owner", fail)
-        forbidden.setattr(channel_binding, "native_session", fail)
+        forbidden.setattr(channel_binding, "registered_owner", fail, raising=False)
+        forbidden.setattr(channel_binding, "native_session", fail, raising=False)
         assert hooks.handle(json.dumps({
             **native.payload, "hook_event_name": "SessionEnd",
         }).encode()) is None

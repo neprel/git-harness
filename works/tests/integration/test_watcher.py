@@ -39,8 +39,7 @@ def watcher(workspace, fake_harness, processes):
     launch.mkdir(parents=True)
     target = Target(launch / ".harness/agent.json", launch)
     owner = RuntimeOwner(
-        "", ProcessIdentity(process.pid, process.create_time()), "synthetic-native"
-    )
+        "", ProcessIdentity(process.pid, process.create_time()))
     register(target, NativeSession("fake", "native-A", launch, owner=owner), fake_harness, 1)
     capture, control = workspace.root / "capture.jsonl", workspace.root / "control.json"
     atomic_json(control, {"available": True})

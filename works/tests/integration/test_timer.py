@@ -29,7 +29,7 @@ def target(workspace, fake_harness):
             "fake",
             str(workspace.root),
             workspace.work,
-            owner=RuntimeOwner("", ProcessIdentity(owner.pid, owner.create_time()), "timer-owner"),
+            owner=RuntimeOwner("", ProcessIdentity(owner.pid, owner.create_time())),
         ),
         fake_harness,
         1,

@@ -60,9 +60,7 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
         )
         owner = RuntimeOwner(
             "",
-            workers.ProcessIdentity(native.pid, psutil.Process(native.pid).create_time()),
-            "owner-" + name,
-        )
+            workers.ProcessIdentity(native.pid, psutil.Process(native.pid).create_time()))
         register(target, NativeSession("fake", "A", directory, owner=owner), fake_harness, 1)
         command = [sys.executable, str(script), kind, "--target", str(target.path)]
         if closed:

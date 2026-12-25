@@ -71,7 +71,7 @@ def test_other_platform_does_not_touch_native_executable_or_user_configuration(
         subprocess, "Popen", lambda *args, **kwargs: pytest.fail("no native launch")
     )
     native = NativeSession("codex", "synthetic", workspace.work)
-    owner = RuntimeOwner("old", ProcessIdentity(123, 100), "unverified")
+    owner = RuntimeOwner("old", ProcessIdentity(123, 100))
     requests = {
         "discover": DiscoverRequest(workspace.work, workspace.environment),
         "probe": ProbeRequest(native, 1),
@@ -108,7 +108,7 @@ def test_candidate_unknown_context_never_starts_or_associates_a_native_session(
     native = NativeSession("codex", sid, workspace.work)
     state = candidate.probe(ProbeRequest(native, 1))
     assert state.available is None and state.status == Activity.UNKNOWN
-    owner = RuntimeOwner("expected", ProcessIdentity(123, 100), "codex:" + sid)
+    owner = RuntimeOwner("expected", ProcessIdentity(123, 100))
     assert candidate.send(SendRequest(native, "one", 1, owner)).status == DeliveryStatus.UNCERTAIN
     with pytest.raises(HistoryConflict, match="origin is missing"):
         candidate.read_history(ReadHistoryRequest(native, 1))
@@ -150,7 +150,7 @@ def test_public_discovery_delegates_only_verified_hook_context_and_preserves_ori
         "codex",
         "01900000-0000-7000-8000-000000000001",
         workspace.work,
-        owner=RuntimeOwner("", ProcessIdentity(pid.pid, pid.create_time()), "codex:source"),
+        owner=RuntimeOwner("", ProcessIdentity(pid.pid, pid.create_time())),
         history_context="captured opaque source",
     )
     calls = []
@@ -244,8 +244,7 @@ def test_ordinary_init_preserves_existing_generic_discovery_fields_in_current_pr
         "source-session",
         workspace.work,
         owner=RuntimeOwner(
-            "", ProcessIdentity(process.pid, process.create_time()), "verified-source"
-        ),
+            "", ProcessIdentity(process.pid, process.create_time())),
         history_path=workspace.work / "private-native-history",
         history_context="opaque captured context",
     )

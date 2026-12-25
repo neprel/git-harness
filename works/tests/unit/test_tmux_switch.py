@@ -33,7 +33,7 @@ def test_visible_codex_tui_requires_exact_fresh_or_current_resume_argv(monkeypat
         "codex",
         sid,
         Path("/fixture"),
-        owner=RuntimeOwner("fixture", backend, "owned-backend"),
+        owner=RuntimeOwner("fixture", backend),
         endpoints={
             "tmux_pane_id": "%0",
             "tmux_socket": "/tmp/owned-fixture/tmux",
@@ -178,7 +178,7 @@ def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, m
         pane.start(program, workspace.work)
         asyncio.run(wait(lambda: "OWNED_READY" in pane.capture()))
         first = ProcessIdentity(pane.pid, pane.birth)
-        owner = RuntimeOwner("fixture", first, "owned-python")
+        owner = RuntimeOwner("fixture", first)
         native = NativeSession(
             "claude",
             "fixture",
@@ -359,7 +359,7 @@ def test_saved_timer_requires_current_owner_definition_and_verified_execution(mo
 
     from tests.native import mcp_switch
 
-    owner = RuntimeOwner("fixture", ProcessIdentity(101, 1), "owned")
+    owner = RuntimeOwner("fixture", ProcessIdentity(101, 1))
     definition = {"every": 3600.0}
     data = {"triggers": {"timers": {mcp_switch.SAVED_TIMER: dict(definition)}}}
     worker = {"id": "worker", "pid": 102, "created_at": 2, "status": "running"}

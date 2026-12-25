@@ -34,8 +34,7 @@ def registration_harness(fake_harness, monkeypatch):
                 request.launch_directory,
                 {"socket": "/verified/current"},
                 owner=RuntimeOwner(
-                    "", ProcessIdentity(process.pid, process.create_time()), "fake-runtime"
-                ),
+                    "", ProcessIdentity(process.pid, process.create_time())),
             ),
             ("synthetic process identity",),
         )

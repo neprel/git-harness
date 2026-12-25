@@ -302,7 +302,7 @@ def test_parent_cleans_only_its_created_workers_after_child_exit(
     from contextlib import nullcontext
     from types import SimpleNamespace
 
-    from git_harness import local_state, processes, triggers
+    from git_harness import processes, triggers
 
     target = Target(workspace.work / "selected.json", workspace.work)
     identity = ProcessIdentity(os.getpid(), psutil.Process().create_time())
@@ -324,7 +324,6 @@ def test_parent_cleans_only_its_created_workers_after_child_exit(
     monkeypatch.setattr(launch.subprocess, "Popen", lambda *a, **kw: child)
     monkeypatch.setattr(launch, "prepare", lambda *a, **kw: (before, prepared))
     monkeypatch.setattr(launch, "guard", lambda *a, **kw: None)
-    monkeypatch.setattr(local_state, "launch_record", lambda *a: pytest.fail("launch receipt"))
     monkeypatch.setattr(launch, "wait_registration", lambda *a, **kw: native)
     captured = (object(), {"full": "captured resource state"})
     created_list = []

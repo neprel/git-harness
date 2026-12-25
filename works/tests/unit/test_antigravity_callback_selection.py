@@ -60,7 +60,7 @@ def test_observation_is_read_only_and_has_no_view_generation_or_callback_stamp(c
     before, legacy = state.target.path.read_bytes(), state.old.read_bytes()
     result, origin = runtime._observe(callback.payload)
     assert result.session.owner.process.pid == state.process.pid
-    assert result.session.owner.runtime_id == "" and result.session.owner.generation == ""
+    assert result.session.owner.agent_id == ""
     assert result.session.endpoints == {
         "api_address": "localhost:12345", "model_id": "selected-model", "agent_state": "idle",
     }

@@ -16,7 +16,7 @@ pytestmark = pytest.mark.unit
 @pytest.fixture
 def registered(workspace, fake_harness):
     process = psutil.Process()
-    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), "native-runtime")
+    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
     target = Target(workspace.work / ".harness/agent.json", workspace.work)
     register(
         target, NativeSession("fake", "native-A", workspace.work, owner=owner), fake_harness, 1
@@ -116,7 +116,7 @@ def test_custom_target_alias_sets_output_base_without_changing_command_path_reso
     launch.mkdir(parents=True)
     target = Target(launch / "selected/recipient.json", launch)
     process = psutil.Process()
-    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), "native-runtime")
+    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
     register(target, NativeSession("fake", "native-A", launch, owner=owner), fake_harness, 1)
     alias = workspace.work / "recipient-alias"
     alias.symlink_to(launch, target_is_directory=True)

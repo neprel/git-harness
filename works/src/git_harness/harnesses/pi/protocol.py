@@ -49,7 +49,6 @@ def _owner(native):
         or owner is None
         or not isinstance(owner.agent_id, str)
         or not owner.agent_id
-        or owner.runtime_id != "pi:" + native.session_id
         or type(owner.process.pid) is not int
         or owner.process.pid <= 0
         or type(owner.process.created_at) not in (int, float)

@@ -30,7 +30,7 @@ def context(workspace, processes):
     )
     process, parent = psutil.Process(child.pid), psutil.Process()
     identity = ProcessIdentity(process.pid, process.create_time())
-    owner = session.RuntimeOwner("", identity, "owned-launch")
+    owner = session.RuntimeOwner("", identity)
     native = session.NativeSession("beta", "B", workspace.work, owner=owner)
     intent = {
         "version": 1,
@@ -235,8 +235,7 @@ def stale_local_owner(context, processes, *, foreign_boot=False):
     child = processes.spawn([sys.executable, "-c", "import time;time.sleep(0.1)"])
     process = psutil.Process(child.pid)
     owner = session.RuntimeOwner(
-        "", ProcessIdentity(child.pid, process.create_time()), "old-runtime"
-    )
+        "", ProcessIdentity(child.pid, process.create_time()))
     previous = session.register(
         target, session.NativeSession("alpha", "A", target.launch_directory, owner=owner), a, 1
     )

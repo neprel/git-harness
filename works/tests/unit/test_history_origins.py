@@ -17,8 +17,7 @@ def origin(tmp_path):
     native = session.NativeSession(
         "fixture", "source-A", target.launch_directory,
         {"socket": "/old/endpoint"}, owner=session.RuntimeOwner(
-            "logical", ProcessIdentity(999999, 1), "old-runtime", "a" * 32,
-        ),
+            "logical", ProcessIdentity(999999, 1)),
         history_context='{"native-origin":"selected","projection":{"prefix":"exact"}}',
         runtime_context="old process credentials and endpoint must not be copied",
     )

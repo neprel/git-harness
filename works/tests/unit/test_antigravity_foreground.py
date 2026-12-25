@@ -26,7 +26,7 @@ def owned(tmp_path, monkeypatch):
     monkeypatch.setattr(foreground.native, "SUPPORTED", True)
     target = Target(tmp_path / "selected.json", tmp_path)
     identity = ProcessIdentity(42, 100.0)
-    owner = RuntimeOwner("original", identity, "fixture-runtime")
+    owner = RuntimeOwner("original", identity)
     session = NativeSession("antigravity", SID, tmp_path, owner=owner)
     receipt = foreground.Receipt(target, session)
     environment = {"HOME": str(tmp_path), foreground.runtime.REGISTRATION: str(target.path)}

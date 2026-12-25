@@ -46,7 +46,7 @@ def owned(workspace, monkeypatch):
         CAPTURE["session_id"],
         workspace.work,
         {"tmux_pane_id": "%7", "tmux_socket": str(workspace.work / "tmux.sock")},
-        owner=RuntimeOwner("registered-label", identity, "codex:" + CAPTURE["session_id"]),
+        owner=RuntimeOwner("registered-label", identity),
     )
     frame = CAPTURE["snapshots"]["wide-empty"]
     metadata = {

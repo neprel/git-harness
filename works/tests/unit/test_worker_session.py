@@ -1,5 +1,7 @@
 """Trigger availability budgets and common admission policy with a fake adapter."""
 
+from dataclasses import replace
+
 import psutil
 import pytest
 
@@ -20,7 +22,6 @@ from git_harness.session import (
     atomic_json,
     read_registration,
     register,
-    registered_owner,
 )
 
 pytestmark = pytest.mark.unit
@@ -29,12 +30,12 @@ pytestmark = pytest.mark.unit
 @pytest.fixture
 def monitor(workspace, fake_harness, fake_clock):
     process = psutil.Process()
-    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), "native-runtime")
+    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
     target = Target(workspace.work / ".harness/agent.json", workspace.work)
     register(
         target, NativeSession("fake", "native-A", workspace.work, owner=owner), fake_harness, 1
     )
-    owner = registered_owner(target, read_registration(target))[0]
+    owner = replace(owner, agent_id=read_registration(target)["agent_id"])
     native = NativeSession("fake", "native-A", workspace.work, owner=owner)
     fake_harness.discover = lambda request: DiscoverResult(
         native, ("actual fake Native association",)

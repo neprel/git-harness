@@ -281,10 +281,7 @@ def test_sdk_empty_edit_needs_original_ended_owner_before_cold_checkpoint(
             selected,
             owner=RuntimeOwner(
                 "original-fixture",
-                ProcessIdentity(child.pid, process.create_time()),
-                "owned",
-                "a" * 32,
-            ),
+                ProcessIdentity(child.pid, process.create_time())),
         )
         if owner_state == "ended":
             child.terminate()

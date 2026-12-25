@@ -26,7 +26,7 @@ def main():
         if not adapter.path(session_id).exists():
             adapter.create(session_id)
         process = psutil.Process()
-        owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), "owned-child")
+        owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
         adapters = {
             name: HistoryHarness(name, Path(request["native"])) for name in ("alpha", "beta")
         }

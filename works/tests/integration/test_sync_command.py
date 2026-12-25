@@ -185,7 +185,7 @@ def test_human_and_quiet_output_preserve_common_defaults(context, capsys):
 def verified_hook(context):
     target, a, _ = context
     process = psutil.Process()
-    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), "hook-runtime")
+    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
     register(target, NativeSession("alpha", "A", target.launch_directory, owner=owner), a, 1)
     return registered_owner(target, read_registration(target))[0]
 

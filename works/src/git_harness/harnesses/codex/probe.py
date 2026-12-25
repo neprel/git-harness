@@ -61,7 +61,6 @@ def _native(native, budget):
         or native.harness != "codex"
         or owner is None
         or not owner.agent_id
-        or owner.runtime_id != "codex:" + native.session_id
         or process_alive(owner.process) is not True
     ):
         return None

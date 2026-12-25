@@ -447,7 +447,7 @@ def test_sync_failure_never_borrows_worker_cleanup(
     workspace, monkeypatch
 ):
     target = Target(workspace.work / "selected.json", workspace.work)
-    receipt = launch.Receipt(target, SID, RuntimeOwner("original", identity(), "codex:" + SID))
+    receipt = launch.Receipt(target, SID, RuntimeOwner("original", identity()))
     calls = []
 
     def sync(store, adapters, environment, request):
@@ -473,7 +473,7 @@ def test_final_sync_failure_keeps_closed_origin_without_borrowed_cleanup(
     workspace, monkeypatch, capsys, kind
 ):
     target = Target(workspace.work / "selected.json", workspace.work)
-    receipt = launch.Receipt(target, SID, RuntimeOwner("original", identity(), "codex:" + SID))
+    receipt = launch.Receipt(target, SID, RuntimeOwner("original", identity()))
     calls = []
     error = (
         kind("SECRET_CODE", "SECRET_MESSAGE") if kind is GitHarnessError else kind("SECRET_MESSAGE")
@@ -545,7 +545,7 @@ def test_disabled_history_finalizer_preserves_new_descriptor_without_worker_look
     adapter.name = "codex"
     target = Target(workspace.work / "selected.json", workspace.work)
     native = NativeSession(
-        "codex", SID, workspace.work, owner=RuntimeOwner("", identity(), "codex:" + SID)
+        "codex", SID, workspace.work, owner=RuntimeOwner("", identity())
     )
     original = register(target, native, adapter, 1)
     receipt = launch.Receipt(target, SID, replace(native.owner, agent_id=original["agent_id"]))
@@ -618,7 +618,7 @@ def test_resume_plan_uses_captured_home_cwd_and_canonical_file(workspace, monkey
     cwd = workspace.work / "native-cwd"
     cwd.mkdir()
     native = NativeSession(
-        "codex", SID, cwd.resolve(), owner=RuntimeOwner("", identity(), "codex:" + SID)
+        "codex", SID, cwd.resolve(), owner=RuntimeOwner("", identity())
     )
     native = replace(
         native,
@@ -673,7 +673,7 @@ def ended_empty(workspace, processes):
         "codex",
         SID,
         workspace.work,
-        owner=RuntimeOwner("", ProcessIdentity(child.pid, process.create_time()), "codex:" + SID),
+        owner=RuntimeOwner("", ProcessIdentity(child.pid, process.create_time())),
     )
     native = replace(native, history_context=read_context.encode(native, home))
     adapter = FakeHarness()
@@ -731,7 +731,7 @@ def test_empty_exit_fresh_plan_core_handoff_preserves_canonical_target_and_old_p
         },
     )
     candidate = replace(
-        native, session_id=OTHER, owner=RuntimeOwner("", child_identity, "codex:" + OTHER)
+        native, session_id=OTHER, owner=RuntimeOwner("", child_identity)
     )
     candidate = replace(candidate, history_context=read_context.encode(candidate, home))
     from git_harness.harnesses.codex.handoff import RegistrationAdapter
@@ -2009,8 +2009,7 @@ def test_finalizer_serializes_nonempty_snapshot_after_same_owner_timer_commit(
         SID,
         workspace.work,
         owner=RuntimeOwner(
-            "", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()), "codex:" + SID
-        ),
+            "", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())),
     )
     native = replace(
         native,

@@ -106,7 +106,7 @@ def test_real_outside_observer_verifies_ordinary_pty_without_ioctl(tmp_path):
         assert os.getsid(0) != os.getsid(pid)
         identity = ProcessIdentity(pid, psutil.Process(pid).create_time())
         session = NativeSession(
-            "fixture", "ordinary", Path(tmp_path), owner=RuntimeOwner("owned", identity, "scope")
+            "fixture", "ordinary", Path(tmp_path), owner=RuntimeOwner("owned", identity)
         )
         descriptor = os.open(tty, os.O_RDONLY | os.O_NOCTTY | os.O_NONBLOCK)
         try:

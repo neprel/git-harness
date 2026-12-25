@@ -74,7 +74,7 @@ def capture_visible(request, transport=None):
     """
     native = request.session
     owner = native.owner
-    if native.harness != "claude" or owner is None or not owner.agent_id or not owner.runtime_id:
+    if native.harness != "claude" or owner is None or not owner.agent_id:
         return None
     transport = transport or TmuxTransport()
     try:

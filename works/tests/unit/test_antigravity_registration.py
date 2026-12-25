@@ -34,7 +34,7 @@ def test_status_handoff_uses_previous_adapter_and_keeps_refusals(
             "previous",
             "old-session",
             workspace.work,
-            owner=core.RuntimeOwner("", old_identity, "previous-runtime"),
+            owner=core.RuntimeOwner("", old_identity),
         ),
         previous_adapter,
         1,
@@ -51,7 +51,7 @@ def test_status_handoff_uses_previous_adapter_and_keeps_refusals(
         "antigravity",
         "11111111-1111-4111-8111-111111111111",
         workspace.work,
-        owner=core.RuntimeOwner("", identity, "modeled-native-callback"),
+        owner=core.RuntimeOwner("", identity),
     )
     parent = psutil.Process()
     core.atomic_json(

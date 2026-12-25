@@ -133,7 +133,7 @@ def test_delivery_and_worker_forward_one_configured_target_per_folder(workspace)
         target = resolve_target(".", folder, environment, create=True)
         targets.append(target.path)
         adapter.expected = target.path
-        owner = RuntimeOwner("", process, "synthetic-" + sid)
+        owner = RuntimeOwner("", process)
         register(target, NativeSession("alpha", sid, folder, owner=owner), adapter, 2)
         owner = registered_owner(target, read_registration(target))[0]
         adapter.active.add(sid)

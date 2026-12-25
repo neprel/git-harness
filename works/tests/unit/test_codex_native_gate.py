@@ -655,59 +655,72 @@ def test_ordinary_public_observation_cannot_turn_unknown_or_failed_order_into_pa
         assert len(value["progress"]) == 3 and len(json.dumps(value).encode()) <= 2048
 
 
-@pytest.mark.parametrize("state", ["current", "absent", "stale-parent", "child-exited"])
-def test_native_view_reads_current_core_launch_record_and_refuses_actual_child_exit(
-    workspace, processes, state
+@pytest.mark.parametrize(
+    "state", [
+        "current", "absent", "duplicate", "target", "home", "cwd", "sid", "root-birth", "ended",
+    ],
+)
+def test_native_fixture_matches_one_actual_helper_in_captured_core_tree(
+    workspace, processes, state,
 ):
-    from git_harness import local_state
-    from git_harness.session import Target, local_boot, mutation_lock, process_alive
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from git_harness.session import Target, process_alive
 
     source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
-    function = next(
-        node
-        for node in source.body
-        if isinstance(node, ast.FunctionDef) and node.name == "captured_launch"
-    )
-    scope = dict(
-        launch_record=local_state.launch_record,
-        asdict=asdict,
-        ProcessIdentity=ProcessIdentity,
-        process_alive=process_alive,
-        psutil=psutil,
-    )
-    exec(
-        compile(ast.Module(body=[function], type_ignores=[]), "<actual captured_launch>", "exec"),
-        scope,
-    )
-    target = Target(workspace.work / "selected.json", workspace.work)
+    function = next(node for node in source.body
+                    if isinstance(node, ast.FunctionDef) and node.name == "captured_launch")
     parent = psutil.Process()
     core = ProcessIdentity(parent.pid, parent.create_time())
-    child = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
-    actual = psutil.Process(child.pid)
-    identity = ProcessIdentity(actual.pid, actual.create_time())
-    proof = dict(
-        version=1,
-        boot=local_boot(),
-        parent=asdict(core),
-        child=asdict(identity),
-        harness="codex",
-        session_id=None,
-        receipt=None,
-    )
-    if state == "stale-parent":
-        proof["parent"] = asdict(identity)
+    home = Path(workspace.environment["CODEX_HOME"])
+    home.mkdir(parents=True, exist_ok=True)
+    target = Target(workspace.work / "selected.json", workspace.work)
+    script = "import os,threading;"
+    if state == "cwd":
+        script += "os.chdir(" + repr(str(workspace.root)) + ");"
+    script += "print('ready',flush=True);threading.Event().wait()"
+    prefix = (sys.executable, "-I", "-c", script)
+    argv = (*prefix, str(target.path) + (".other" if state == "target" else ""),
+            str(workspace.work), "other" if state == "sid" else "")
+    children = []
     if state != "absent":
-        with mutation_lock(target, 1):
-            local_state.write_launch(target, proof)
-    assert not (target.runtime_directory / "launch.json").exists()
-    if state == "child-exited":
-        child.terminate()
-        child.wait(timeout=2)
-        with pytest.raises(AssertionError, match="actual owned helper exited"):
-            scope["captured_launch"](target, core)
+        for _ in range(2 if state == "duplicate" else 1):
+            prior = workspace.environment["CODEX_HOME"]
+            workspace.environment["CODEX_HOME"] = str(workspace.root if state == "home" else home)
+            try:
+                child = processes.spawn(argv)
+            finally:
+                workspace.environment["CODEX_HOME"] = prior
+            assert child.stdout.readline() == b"ready\n"
+            children.append(child)
+    if state == "ended":
+        children[0].terminate()
+        children[0].wait(timeout=2)
+    if state == "root-birth":
+        core = ProcessIdentity(core.pid, core.created_at + 1)
+    class Parent:
+        def __getattr__(self, name):
+            return getattr(parent, name)
+        def environ(self):
+            return {"CODEX_HOME": str(home)}
+    observed = SimpleNamespace(**vars(psutil))
+    observed.Process = lambda pid: Parent() if pid == parent.pid else psutil.Process(pid)
+    scope = dict(
+        ProcessIdentity=ProcessIdentity, process_alive=process_alive, psutil=observed,
+        Path=Path, os=__import__("os"), read_context=None,
+        installed_invocation=lambda **kwargs: prefix,
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), "<captured helper>", "exec"), scope)
+    result = scope["captured_launch"](target, core)
+    if state == "current":
+        actual = psutil.Process(children[0].pid)
+        assert result == ProcessIdentity(actual.pid, actual.create_time())
     else:
-        value = scope["captured_launch"](target, core)
-        assert value == (proof if state == "current" else None)
+        assert result is None
+    assert not target.runtime_directory.exists() and not target.path.exists()
+
+
 
 
 def test_native_worker_diagnostic_reads_current_single_pid_record(workspace):

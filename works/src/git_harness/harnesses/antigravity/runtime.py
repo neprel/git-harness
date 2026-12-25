@@ -337,7 +337,8 @@ def _selected_data(session):
         data["harness"] != "antigravity"
         or data["antigravity"].get("session_id") != session.session_id
         or {key: value for key, value in data["antigravity"].items() if key != "session_id"}
-        != dict(session.endpoints)
+        != {key: value for key, value in session.endpoints.items()
+            if not key.startswith("tmux_")}
         or session.owner is None or data["agent_id"] != session.owner.agent_id
     ):
         raise HistoryConflict("Antigravity selected conversation changed")

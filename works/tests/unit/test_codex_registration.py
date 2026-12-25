@@ -498,9 +498,7 @@ def test_start_callback_handoff_rechecks_previous_adapter(
             workspace.work,
             owner=core.RuntimeOwner(
                 "",
-                ProcessIdentity(old.pid, psutil.Process(old.pid).create_time()),
-                "previous-runtime",
-            ),
+                ProcessIdentity(old.pid, psutil.Process(old.pid).create_time())),
         ),
         previous_adapter,
         1,
@@ -517,9 +515,7 @@ def test_start_callback_handoff_rechecks_previous_adapter(
         workspace.work,
         owner=core.RuntimeOwner(
             "",
-            ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()),
-            "modeled-native-start",
-        ),
+            ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())),
     )
     parent = psutil.Process()
     core.atomic_json(

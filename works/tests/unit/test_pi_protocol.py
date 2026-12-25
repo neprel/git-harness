@@ -44,7 +44,7 @@ def endpoint(monkeypatch, fake_clock):
         path.chmod(0o600)
         listener.listen(1)
         process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
-        owner = RuntimeOwner("fixture-agent", process, "pi:" + SID)
+        owner = RuntimeOwner("fixture-agent", process)
         native = NativeSession("pi", SID, root, {"socket": str(path)}, owner=owner)
         # Both Linux and macOS use actual kernel PID credentials.
         yield listener, native, path

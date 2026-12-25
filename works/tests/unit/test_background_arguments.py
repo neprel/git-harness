@@ -44,7 +44,7 @@ def test_commands_preserve_interpreter_boundary_values_and_verbosity(
     invocation = (sys.executable, *prefix, *options)
     monkeypatch.setattr(sys, "orig_argv", invocation)
     target = Target(tmp_path / "selected.json", tmp_path)
-    owner = RuntimeOwner("test", ProcessIdentity(42, 100), "fixture")
+    owner = RuntimeOwner("test", ProcessIdentity(42, 100))
     monkeypatch.setattr(module, "resolve_target", lambda *a: target)
     monkeypatch.setattr(module, "read_registration", lambda *a: {})
     monkeypatch.setattr(module, "registered_owner", lambda *a: (owner, True))

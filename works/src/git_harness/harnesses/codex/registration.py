@@ -268,7 +268,7 @@ def _discover(request):
         cwd,
         endpoints=endpoints,
         history_path=path,
-        owner=RuntimeOwner("", identity, "codex:" + sid),
+        owner=RuntimeOwner("", identity),
     )
     if not shared:
         from ...tmux import TmuxTransport

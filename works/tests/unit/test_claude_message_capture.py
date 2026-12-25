@@ -154,7 +154,7 @@ def test_native_command_waits_for_input_echo_and_never_enters_after_terminal_end
 
 @pytest.fixture
 def positive_message(tmp_path, monkeypatch):
-    owner = RuntimeOwner("original-agent", ProcessIdentity(101, 1), "original-runtime")
+    owner = RuntimeOwner("original-agent", ProcessIdentity(101, 1))
     native = NativeSession(
         "claude", "original-sid", tmp_path, {"socket": "/tmp/owned-inbox.sock"}, owner=owner
     )

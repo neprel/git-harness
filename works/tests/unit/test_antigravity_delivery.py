@@ -10,7 +10,7 @@ from git_harness.harnesses.base import SendRequest, Unsupported
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner
 
-OWNER = RuntimeOwner("test", ProcessIdentity(123, 42.0), "native-test")
+OWNER = RuntimeOwner("test", ProcessIdentity(123, 42.0))
 SID = "11111111-1111-4111-8111-111111111111"
 SESSION = NativeSession("antigravity", SID, Path("/workspace"), owner=OWNER)
 REQUEST = SendRequest(SESSION, "Привет\nλ🙂", 1.5, OWNER)
@@ -72,7 +72,7 @@ def test_owner_mismatch_and_unsupported_platform_do_not_invoke(monkeypatch):
     monkeypatch.setattr(native, "SUPPORTED", False)
     assert isinstance(delivery.send(REQUEST), Unsupported)
     monkeypatch.setattr(native, "SUPPORTED", True)
-    other = RuntimeOwner("other", ProcessIdentity(456, 43.0), "different")
+    other = RuntimeOwner("other", ProcessIdentity(456, 43.0))
     assert (
         delivery.send(replace(REQUEST, expected_owner=other)).status == DeliveryStatus.UNAVAILABLE
     )

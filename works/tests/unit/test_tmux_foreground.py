@@ -78,7 +78,7 @@ def foreground(workspace, monkeypatch, request):
         "fixture",
         "A",
         workspace.work,
-        owner=RuntimeOwner("owned", ProcessIdentity(77, 100), "scope"),
+        owner=RuntimeOwner("owned", ProcessIdentity(77, 100)),
     )
     process = SimpleNamespace(
         pid=77,

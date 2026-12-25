@@ -2,7 +2,6 @@
 
 import os
 import socket
-import sys
 import uuid
 from contextlib import contextmanager
 from dataclasses import replace
@@ -77,7 +76,6 @@ def connection(native, budget):
         native.harness != "codex"
         or owner is None
         or not owner.agent_id
-        or owner.runtime_id != "codex:" + session_id(native.session_id)
         or native.history_context is None
     ):
         raise api.APIError("Codex owned runtime binding is missing")
@@ -97,7 +95,7 @@ def connection(native, budget):
             raise api.APIError("Codex owned endpoint changed during request")
 
 
-def writer_active(native, budget, *, expected_process=None):
+def writer_active(native, budget):
     """Point-in-time native writer check, not a lifecycle or admission receipt.
 
     Pinned WriterLockCoordinator takes coordination before acquiring/removing the
@@ -132,24 +130,7 @@ def writer_active(native, budget, *, expected_process=None):
                     try:
                         fcntl.flock(writer.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
                     except BlockingIOError:
-                        if sys.platform == "darwin" and expected_process is not None:
-                            held = os.fstat(writer.fileno())
-                            result = _darwin_fd_owned(held, expected_process, budget)
-                            for path, captured in ((coordinate, initial), (thread, held)):
-                                current = path.stat()
-                                if (current.st_dev, current.st_ino) != (
-                                    captured.st_dev,
-                                    captured.st_ino,
-                                ):
-                                    raise api.APIError(
-                                        "Codex native writer namespace changed"
-                                    ) from None
-                            return result
-                        return (
-                            True
-                            if expected_process is None
-                            else _fd_owned(os.fstat(writer.fileno()), expected_process, budget)
-                        )
+                        return True
                     current = thread.stat()
                     held = os.fstat(writer.fileno())
                     if (current.st_dev, current.st_ino) != (held.st_dev, held.st_ino):
@@ -173,163 +154,6 @@ def writer_active(native, budget, *, expected_process=None):
         return False
 
 
-def _fdinfo_directory(process):
-    return Path("/proc") / str(process.pid) / "fdinfo"
-
-
-def _darwin_fd_owned(info, process, budget):
-    """Pinned server only, under its SID coordinator; not generic lock ownership.
-
-    RegistrationAdapter verifies the exact server before/after this sole caller.
-    Pinned WriterLockCoordinator never unlocks and retains its SID File. Normal
-    close takes coordination; failed coordination still drops the File. Only under this native
-    invariant can FWASLOCKED identify its current writer. The flag alone is sticky
-    and cannot identify a generic process's current locks. No process census.
-    """
-    import ctypes
-    import errno
-    import stat
-
-    if process_alive(process) is not True:
-        raise api.APIError("Codex candidate writer process is unverified")
-    budget.remaining()
-    library = ctypes.CDLL("/usr/lib/libproc.dylib", use_errno=True)
-    inventory = library.proc_pidinfo
-    inventory.argtypes = [
-        ctypes.c_int,
-        ctypes.c_int,
-        ctypes.c_uint64,
-        ctypes.c_void_p,
-        ctypes.c_int,
-    ]
-    inventory.restype = ctypes.c_int
-    query = library.proc_pidfdinfo
-    query.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
-    query.restype = ctypes.c_int
-
-    class Descriptor(ctypes.Structure):
-        _fields_ = [("fd", ctypes.c_int32), ("kind", ctypes.c_uint32)]
-
-    class FileInfo(ctypes.Structure):
-        _fields_ = [
-            ("flags", ctypes.c_uint32),
-            ("status", ctypes.c_uint32),
-            ("offset", ctypes.c_int64),
-            ("kind", ctypes.c_int32),
-            ("guard", ctypes.c_uint32),
-        ]
-
-    class VStat(ctypes.Structure):
-        _fields_ = [
-            ("dev", ctypes.c_uint32),
-            ("mode", ctypes.c_uint16),
-            ("nlink", ctypes.c_uint16),
-            ("ino", ctypes.c_uint64),
-            ("uid", ctypes.c_uint32),
-            ("gid", ctypes.c_uint32),
-            ("times", ctypes.c_int64 * 8),
-            ("size", ctypes.c_int64),
-            ("blocks", ctypes.c_int64),
-            ("blksize", ctypes.c_int32),
-            ("flags", ctypes.c_uint32),
-            ("gen", ctypes.c_uint32),
-            ("rdev", ctypes.c_uint32),
-            ("spare", ctypes.c_int64 * 2),
-        ]
-
-    class VInfo(ctypes.Structure):
-        _fields_ = [
-            ("stat", VStat),
-            ("kind", ctypes.c_int32),
-            ("pad", ctypes.c_int32),
-            ("fsid", ctypes.c_int32 * 2),
-        ]
-
-    class FDInfo(ctypes.Structure):
-        _fields_ = [("file", FileInfo), ("vnode", VInfo)]
-
-    # Public Darwin proc_info.h: PROC_PIDLISTFDS / PROC_PIDFDVNODEINFO=1,
-    # PROX_FDTYPE_VNODE=1, FWASLOCKED=0x4000. Extra slot detects truncation.
-    entries = (Descriptor * 4097)()
-    size = inventory(process.pid, 1, 0, entries, ctypes.sizeof(entries))
-    if size <= 0:
-        raise OSError(ctypes.get_errno(), "Codex candidate FD inventory is unavailable")
-    if size % ctypes.sizeof(Descriptor) or size >= ctypes.sizeof(entries):
-        raise api.APIError("Codex candidate FD inventory exceeds the bounded check")
-    for entry in entries[: size // ctypes.sizeof(Descriptor)]:
-        budget.remaining()
-        if entry.kind != 1 or entry.fd < 0:
-            continue
-        value = FDInfo()
-        count = query(process.pid, entry.fd, 1, ctypes.byref(value), ctypes.sizeof(value))
-        if count <= 0:
-            error = ctypes.get_errno()
-            if error in {errno.EBADF, errno.ENOENT}:
-                continue  # An unrelated descriptor can close during observation.
-            raise OSError(error, "Codex candidate FD metadata is unavailable")
-        if count != ctypes.sizeof(value):
-            raise api.APIError("Codex candidate FD metadata is incomplete")
-        actual = value.vnode.stat
-        if (
-            stat.S_ISREG(actual.mode)
-            and (actual.dev, actual.ino) == (info.st_dev, info.st_ino)
-            and value.file.flags & 0x4000
-        ):
-            budget.remaining()
-            if process_alive(process) is not True:
-                raise api.APIError("Codex candidate writer process changed")
-            return True
-    budget.remaining()
-    if process_alive(process) is not True:
-        raise api.APIError("Codex candidate writer process changed")
-    return False
-
-
-def _fd_owned(info, process, budget):
-    """Only one known Linux candidate PID, current SID lock; no process census."""
-    if process_alive(process) is not True:
-        raise api.APIError("Codex candidate writer process is unverified")
-    device = (os.major(info.st_dev), os.minor(info.st_dev), info.st_ino)
-    directory = _fdinfo_directory(process)
-    for index, entry in enumerate(directory.iterdir()):
-        budget.remaining()
-        if index >= 4096:
-            raise api.APIError("Codex candidate FD inventory exceeds the bounded check")
-        if not entry.name.isdecimal():
-            continue
-        try:
-            with storage._regular_file(entry) as stream:
-                raw = stream.read(8193)
-            if len(raw) > 8192:
-                raise api.APIError("Codex candidate FD metadata is oversized")
-            for line in raw.decode("ascii").splitlines():
-                fields = line.split()
-                if (
-                    len(fields) != 9
-                    or fields[0] != "lock:"
-                    or fields[2:6] != ["FLOCK", "ADVISORY", "WRITE", str(process.pid)]
-                    or fields[7:] != ["0", "EOF"]
-                ):
-                    continue
-                parts = fields[6].split(":")
-                if (
-                    len(parts) != 3
-                    or (int(parts[0], 16), int(parts[1], 16), int(parts[2])) != device
-                ):
-                    continue
-                actual = (directory.parent / "fd" / entry.name).stat()
-                if (actual.st_dev, actual.st_ino) != (info.st_dev, info.st_ino):
-                    continue
-                budget.remaining()
-                if process_alive(process) is not True:
-                    raise api.APIError("Codex candidate writer process changed")
-                return True
-        except FileNotFoundError:
-            # Unrelated descriptors may close during this point observation.
-            continue
-    budget.remaining()
-    return False
-
 
 class OwnedAdapter(Adapter):
     """Probe and deliver against existing native identity without starting a server."""
@@ -341,9 +165,7 @@ class OwnedAdapter(Adapter):
             if native.harness != self.name or native.history_context is None:
                 raise api.APIError("Codex native origin or legacy binding is missing")
             if native.owner is not None:
-                if not native.owner.agent_id or native.owner.runtime_id != "codex:" + session_id(
-                    native.session_id
-                ):
+                if not native.owner.agent_id:
                     raise api.APIError("Codex native owner differs")
                 alive = process_alive(native.owner.process)
                 if alive is None:

@@ -45,7 +45,9 @@ def current(tmp_path, monkeypatch):
             ), ("fresh native association",))
 
     for name in ("registered_owner", "_proofs", "owner_from_entry"):
-        monkeypatch.setattr(session, name, lambda *a: pytest.fail("legacy owner lookup"))
+        monkeypatch.setattr(
+            session, name, lambda *a: pytest.fail("legacy owner lookup"), raising=False,
+        )
     return SimpleNamespace(
         target=target, data=data, native=native, calls=calls, adapter=Adapter(), identity=identity,
     )

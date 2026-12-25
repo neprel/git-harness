@@ -175,6 +175,6 @@ def native(row, endpoint, identity, home):
         row.cwd,
         endpoints={"socket": str(endpoint)},
         history_path=row.path,
-        owner=RuntimeOwner("", identity, "codex:" + row.session_id),
+        owner=RuntimeOwner("", identity),
     )
     return replace(result, history_context=read_context.encode(result, home, row.client_version))

@@ -52,7 +52,7 @@ def imported(workspace, monkeypatch, fake_clock):
 def native(imported):
     return replace(
         imported,
-        owner=RuntimeOwner("captured-owner", current(), "codex:" + imported.session_id),
+        owner=RuntimeOwner("captured-owner", current()),
         endpoints={"socket": "/tmp/private-codex/control.sock"},
     )
 

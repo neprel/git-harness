@@ -90,7 +90,7 @@ def _discover_peer(request, identity, endpoint, budget):
         raise HistoryConflict("Pi SDK target differs")
     selected = NativeSession(
         "pi", value["session_id"], request.launch_directory, {"socket": str(endpoint)},
-        owner=RuntimeOwner("", identity, "pi:" + value["session_id"]),
+        owner=RuntimeOwner("", identity),
     )
     selected = replace(selected, history_context=read_context.encode(
         selected, agent_dir=value["agent_directory"], session_file=value["session_file"],
@@ -127,7 +127,7 @@ def discover_current(request):
         identity = ProcessIdentity(pid, process.create_time())
     selected = NativeSession(
         "pi", sid, cwd, {"socket": str(endpoint)},
-        owner=RuntimeOwner(data["agent_id"], identity, "pi:" + sid),
+        owner=RuntimeOwner(data["agent_id"], identity),
     )
     reply = protocol.exchange(selected, "probe", budget.remaining())
     if reply["status"] != "current":

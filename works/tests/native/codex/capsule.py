@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import git_harness
-from git_harness.session import Target, native_session, read_registration, registered_owner
+from git_harness.session import Target, current_session, read_registration
 from tests.native.codex.ps_compat import install as install_ps_compat
 from tests.support.codex_progress import checkpoint, exported_close_details
 from tests.support.native_isolation import (
@@ -35,9 +35,12 @@ def ordinary_registered_root(target):
     """Classify the first request from actual canonical registration, never its claimed SID."""
     target = Target(target.path.resolve(), target.launch_directory.resolve())
     data = read_registration(target)
-    owner, alive = registered_owner(target, data)
-    assert data["harness"] == "codex" and owner is not None and alive is True
-    native = native_session(target, data, owner)
+    from git_harness.defaults import DEFAULTS
+    from git_harness.harnesses import HARNESSES
+    from git_harness.validation import duration
+
+    native = current_session(target, HARNESSES, duration(DEFAULTS.timeout), data=data)
+    assert data["harness"] == "codex" and native.owner is not None
     assert native.launch_directory == target.launch_directory
     return dict(sid=native.session_id, target=str(target.path), cwd=str(target.launch_directory))
 

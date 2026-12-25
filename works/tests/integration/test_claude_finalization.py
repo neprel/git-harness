@@ -37,7 +37,7 @@ def captured(workspace):
     adapter = Adapter()
     process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
     native = NativeSession(
-        "claude", SID, workspace.work, owner=RuntimeOwner("", process, "synthetic-native-identity")
+        "claude", SID, workspace.work, owner=RuntimeOwner("", process)
     )
     home = storage.native_home(environment)
     native = replace(native, history_context=read_context.encode(native, home))

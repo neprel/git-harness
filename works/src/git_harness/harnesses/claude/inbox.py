@@ -101,7 +101,7 @@ def discover(request, *, expected_process=None):
             raise supervisor.OwnedUnknown("Claude Inbox recipient changed during discovery")
     return DiscoverResult(
         replace(
-            native, owner=RuntimeOwner("", identity, "claude:" + native.session_id),
+            native, owner=RuntimeOwner("", identity),
             history_context=native.history_context or read_context.encode(
                 native, home, client_version=state.client_version
             ),

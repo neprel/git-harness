@@ -41,7 +41,7 @@ def scope(workspace, monkeypatch, fake_clock):
         SID,
         workspace.work,
         {"socket": "/synthetic/endpoint"},
-        owner=RuntimeOwner("original", process, "pi:" + SID),
+        owner=RuntimeOwner("original", process),
     )
     session = replace(
         session,

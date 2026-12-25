@@ -7,7 +7,7 @@ import pytest
 from git_harness.cli import main
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
-from git_harness.session import read_registration, registered_owner
+from git_harness.session import read_registration
 from tests.unit.test_trigger_definitions import current as current
 
 
@@ -48,7 +48,8 @@ def test_save_publishes_typed_config_then_starts_with_existing_background_proof(
             read_registration(target)["triggers"][kind]["named"] == spec.definition["configuration"]
         )
         assert "--save" in child and "--background" not in child
-        assert registered_owner(target, read_registration(target)) == (native.owner, True)
+        assert spec.owner == native.owner
+        assert read_registration(target)["agent_id"] == native.owner.agent_id
         calls.append(spec)
         return {"id": "synthetic", "record": {"pid": 42}}
 

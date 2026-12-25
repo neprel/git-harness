@@ -18,7 +18,6 @@ from git_harness.session import (
     atomic_json,
     read_registration,
     register,
-    registered_owner,
 )
 
 pytestmark = pytest.mark.unit
@@ -31,11 +30,10 @@ def worker_spec(workspace, processes, fake_harness):
     )
     process = psutil.Process(native.pid)
     owner = RuntimeOwner(
-        "", service.ProcessIdentity(process.pid, process.create_time()), "native-run"
-    )
+        "", service.ProcessIdentity(process.pid, process.create_time()))
     target = Target(workspace.work / ".harness/agent.json", workspace.work)
     register(target, NativeSession("fake", "A", workspace.work, owner=owner), fake_harness, 1)
-    actual = registered_owner(target, read_registration(target))[0]
+    actual = replace(owner, agent_id=read_registration(target)["agent_id"])
     return service.WorkerSpec(
         target, "timers", actual, {"every": 60}, ("git-harness", "timer", "--every", "1m"),
         native=NativeSession("fake", "A", workspace.work, owner=actual),

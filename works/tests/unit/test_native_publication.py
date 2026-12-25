@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import history_origins, local_state, session
+from git_harness import history_origins, session
 from git_harness.errors import GitHarnessError
 from git_harness.processes import ProcessIdentity
 
@@ -28,8 +28,6 @@ def selection(tmp_path, monkeypatch):
     adapter = SimpleNamespace(
         name="fixture", probe=lambda *a: pytest.fail("publication queried API")
     )
-    monkeypatch.setattr(local_state, "load", lambda *a: pytest.fail("owner registry read"))
-    monkeypatch.setattr(local_state, "launch_record", lambda *a: pytest.fail("launch receipt read"))
     return target, native, adapter
 
 

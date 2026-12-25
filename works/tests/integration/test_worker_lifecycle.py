@@ -38,7 +38,7 @@ PROGRAM = Path(__file__).resolve().parents[1] / "support/worker_program.py"
 @pytest.fixture
 def target(workspace, fake_harness):
     process = psutil.Process()
-    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), "native-runtime")
+    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
     target = Target(workspace.work / ".harness/agent.json", workspace.work)
     register(
         target, NativeSession("fake", "native-A", workspace.work, owner=owner), fake_harness, 1
@@ -282,7 +282,7 @@ def test_delayed_hook_cannot_stop_same_native_id_new_runtime(
         [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
     )
     one = psutil.Process(native_one.pid)
-    owner_one = RuntimeOwner("", ProcessIdentity(one.pid, one.create_time()), "runtime-one")
+    owner_one = RuntimeOwner("", ProcessIdentity(one.pid, one.create_time()))
     target = Target(workspace.work / "agent.json", workspace.work)
     register(
         target,
@@ -297,7 +297,7 @@ def test_delayed_hook_cannot_stop_same_native_id_new_runtime(
         [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
     )
     two = psutil.Process(native_two.pid)
-    owner_two = RuntimeOwner("", ProcessIdentity(two.pid, two.create_time()), "runtime-two")
+    owner_two = RuntimeOwner("", ProcessIdentity(two.pid, two.create_time()))
     register(
         target,
         NativeSession("fake", "same-native", workspace.work, owner=owner_two),
@@ -436,7 +436,7 @@ def test_same_process_same_sid_generation_handoff_stops_only_original_workers(
         "fake",
         "native-A",
         target.launch_directory,
-        owner=RuntimeOwner("", original.process, original.runtime_id),
+        owner=RuntimeOwner("", original.process),
     )
     receipt = register(
         target, raw_native, fake_harness, 3, retired_owner=original, return_receipt=True

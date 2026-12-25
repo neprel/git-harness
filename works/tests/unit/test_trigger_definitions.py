@@ -39,8 +39,7 @@ def current(workspace, fake_harness, monkeypatch):
         workspace.work,
         {"socket": "/private/original"},
         owner=session.RuntimeOwner(
-            "", ProcessIdentity(process.pid, process.create_time()), "scope"
-        ),
+            "", ProcessIdentity(process.pid, process.create_time())),
     )
     first = session.register(target, native, fake_harness, 1)
     owner = session.registered_owner(target, first)[0]
@@ -395,8 +394,7 @@ def test_definitions_survive_ended_owner_harness_switch(workspace, fake_harness,
         "A",
         workspace.work,
         owner=session.RuntimeOwner(
-            "", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()), "scope"
-        ),
+            "", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())),
     )
     data = session.register(target, old, fake_harness, 1)
     owner = session.registered_owner(target, data)[0]
@@ -410,7 +408,7 @@ def test_definitions_survive_ended_owner_harness_switch(workspace, fake_harness,
         "other",
         "B",
         workspace.work,
-        owner=session.RuntimeOwner("", ProcessIdentity(actual.pid, actual.create_time()), "next"),
+        owner=session.RuntimeOwner("", ProcessIdentity(actual.pid, actual.create_time())),
     )
     changed = session.register(
         target, new, successor, 1, adapters={"fake": fake_harness, "other": successor}

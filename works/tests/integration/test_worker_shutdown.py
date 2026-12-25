@@ -61,7 +61,7 @@ def context(workspace, processes, monkeypatch):
         [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
     )
     process = psutil.Process(native.pid)
-    owner = RuntimeOwner("", service.ProcessIdentity(process.pid, process.create_time()), "native")
+    owner = RuntimeOwner("", service.ProcessIdentity(process.pid, process.create_time()))
     adapter = HistoryHarness("fake", workspace.root / "native")
     adapter.create("A", [message(0)])
     adapter.active.add("A")
@@ -298,7 +298,7 @@ monitor.finish()
                         "fake",
                         "B",
                         target.launch_directory,
-                        owner=RuntimeOwner("", identity, "next"),
+                        owner=RuntimeOwner("", identity),
                     ),
                     adapter,
                     2,

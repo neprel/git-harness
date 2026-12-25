@@ -227,9 +227,7 @@ def test_actual_view_retains_default_negative_budgets_and_clamps_only_supplied_b
     (target.runtime_directory / "owners.json").write_text("{}")
     owner = RuntimeOwner(
         "controlled",
-        ProcessIdentity(11, 101.0),
-        "claude-owned-v1:" + json.dumps({"helper": {"pid": 12, "created_at": 102.0}}),
-    )
+        ProcessIdentity(11, 101.0))
     native = SimpleNamespace(
         owner=owner,
         session_id="controlled",

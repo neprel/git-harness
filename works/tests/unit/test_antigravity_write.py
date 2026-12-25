@@ -429,7 +429,7 @@ def test_valid_native_read_does_not_require_an_old_runtime_scope(destination, mo
 
     request, _, _ = destination
     session = Adapter().write_history(request).session
-    owner = RuntimeOwner("", ProcessIdentity(123456, 1.0), "lost owner proof")
+    owner = RuntimeOwner("", ProcessIdentity(123456, 1.0))
     monkeypatch.setattr(runtime, "current", lambda *args: pytest.fail("runtime admission for read"))
     result = storage.read(ReadHistoryRequest(replace(session, owner=owner), 2))
     assert result.projection == request.projection

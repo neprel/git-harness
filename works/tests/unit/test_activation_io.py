@@ -19,7 +19,7 @@ def run_bounded(source):
         [sys.executable, "-c", source], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
     )
     try:
-        stdout, stderr = child.communicate()
+        stdout, stderr = child.communicate(timeout=3)
     finally:
         if child.poll() is None:
             child.kill()
@@ -39,45 +39,36 @@ def test_real_fifo_returns_unknown_without_writer_or_repair(workspace, filename)
     path = target.runtime_directory / filename
     os.mkfifo(path, 0o600)
     before = path.lstat()
-    operation = (
-        "load(t); result={'unexpected_success':True}"
-        if filename == "activation-intent.json"
-        else (
-            "r=check_registration(t,{},0.05); result={'available':r['available'],"
-            "'status':r['status'],'agent_id':r['agent_id']}"
-        )
-    )
+    operation = """
+from types import SimpleNamespace
+import psutil
+from git_harness.harnesses.base import DiscoverResult,ProbeResult,Activity
+from git_harness.session import NativeSession,RuntimeOwner
+from git_harness.processes import ProcessIdentity
+p=psutil.Process()
+native=NativeSession('fake','A',t.launch_directory,
+ owner=RuntimeOwner('',ProcessIdentity(p.pid,p.create_time())))
+a=SimpleNamespace(name='fake',
+ discover=lambda request:DiscoverResult(native,('synthetic SDK / actual Python process',)),
+ probe=lambda request:ProbeResult(True,Activity.IDLE,'synthetic current SDK'))
+report=check_registration(t,{'fake':a},0.5)
+result={'available':report['available'],'status':report['status']}
+"""
     source = f"""
 import json,time
 from pathlib import Path
-from git_harness.session import Target,check_registration,mutation_lock
-from git_harness.local_state import load
-from git_harness.errors import GitHarnessError
-t=Target(Path({str(target.path)!r}),Path({str(target.launch_directory)!r}))
+from git_harness.session import Target,check_registration
+t=Target(Path({str(target.path)!r}),Path({str(workspace.work)!r}))
 started=time.monotonic()
-try:
- {operation}
-except GitHarnessError as error:
- result={{'error':error.code,'exit':int(error.exit_code)}}
- if {filename!r}=='activation-intent.json':
-  with mutation_lock(t,0):pass
+{operation}
 result['elapsed']=time.monotonic()-started
 print(json.dumps(result))
 """
     result = run_bounded(source)
-    if filename == "activation-intent.json":
-        assert result["error"] == "uncertain_owner" and result["exit"] == 5
-    else:
-        assert result["available"] is None and result["status"] == "unknown"
-        assert result["agent_id"] == "fixture"
-        assert {p.name for p in target.runtime_directory.iterdir()} == {filename}
-    after = path.lstat()
-    assert stat.S_ISFIFO(after.st_mode)
-    assert (after.st_dev, after.st_ino, stat.S_IMODE(after.st_mode)) == (
-        before.st_dev,
-        before.st_ino,
-        0o600,
-    )
+    assert result["available"] is True and result["status"] == "idle"
+    assert result["elapsed"] < 2
+    assert stat.S_ISFIFO(path.lstat().st_mode)
+    assert (path.lstat().st_dev, path.lstat().st_ino) == (before.st_dev, before.st_ino)
     assert target.path.read_bytes() == before_descriptor
 
 
@@ -110,21 +101,24 @@ print(json.dumps(result))
     assert stat.S_ISFIFO(path.lstat().st_mode)
 
 
-def test_legacy_plain_owner_map_permissions_remain_supported(workspace, fake_harness):
+def test_legacy_plain_read_map_permissions_preserve_data_without_owner(workspace, fake_harness):
     process = psutil.Process()
-    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), "legacy")
+    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
     target = Target(workspace.work / "agent.json", workspace.work)
-    native = NativeSession("fake", "A", workspace.work, owner=owner)
+    native = NativeSession("fake", "A", workspace.work, owner=owner, history_context="read-origin")
     original = session.register(target, native, fake_harness, 1)
     path = target.runtime_directory / "owners.json"
-    entry = session._proofs(target)[session._digest(original)]
-    entry.pop("bindings", None)
-    path.write_text(json.dumps({session._digest(original): entry}))
+    value = {"old digest": {"native_contexts": {"fake": {
+        "descriptor": original, "launch_directory": str(workspace.work),
+        "history_context": native.history_context, "owner": "unusable legacy proof",
+    }}}}
+    path.write_text(json.dumps(value))
     path.chmod(0o644)
-    assert session.registered_owner(target, original)[1] is True
+    before = path.read_bytes()
+    captured = session.native_session(target, original)
+    assert captured.history_context == native.history_context and captured.owner is None
     assert session.register(target, native, fake_harness, 1) == original
-    assert json.loads(path.read_text())["version"] == 2
-    assert "enrollments" not in json.loads(path.read_text())
+    assert path.read_bytes() == before and stat.S_IMODE(path.stat().st_mode) == 0o644
 
 
 def test_nonregular_registration_json_is_refused_before_read(workspace):

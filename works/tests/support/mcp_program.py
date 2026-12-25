@@ -27,7 +27,7 @@ class Harness(HistoryHarness):
         sid = "owned-synthetic"
         if not self.path(sid).exists():
             self.create(sid)
-        owner = RuntimeOwner("", ProcessIdentity(**state), "synthetic-native")
+        owner = RuntimeOwner("", ProcessIdentity(**state))
         return DiscoverResult(
             NativeSession("fake", sid, request.launch_directory, owner=owner),
             ("actual owned Python",),

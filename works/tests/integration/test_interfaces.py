@@ -64,7 +64,7 @@ class FakeFlow:
         )
         assert planned.argv == ("fake-executable", "--session", "native-A")
         assert planned.cwd == args.launch_directory
-        owner = RuntimeOwner("fox-a123", ProcessIdentity(123, 100.0), "runtime-token")
+        owner = RuntimeOwner("fox-a123", ProcessIdentity(123, 100.0))
         payload = "Unicode 世界\n$(false); multiline message"
         sent = adapter.send(SendRequest(replace(native, owner=owner), payload, 2, owner))
         assert sent.status == DeliveryStatus.ACCEPTED and adapter.sent == [payload]
@@ -144,7 +144,7 @@ def test_native_capabilities_match_the_verified_platform(name, tmp_path):
             else ("_GIT_HARNESS_PI_REGISTRATION",)
         )
     native = NativeSession(name, "synthetic", tmp_path)
-    owner = RuntimeOwner("fox-a123", ProcessIdentity(123, 100.0), "runtime-token")
+    owner = RuntimeOwner("fox-a123", ProcessIdentity(123, 100.0))
     requests = {
         "discover": DiscoverRequest(tmp_path, {}),
         "probe": ProbeRequest(native, 1),

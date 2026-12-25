@@ -96,7 +96,7 @@ def registration(context, endpoint, target, identity, budget, adapters, environm
         target.launch_directory,
         {"socket": str(path)},
         history_path=read_context.path(context["session_file"]),
-        owner=RuntimeOwner("", identity, "pi:" + context["session_id"]),
+        owner=RuntimeOwner("", identity),
     )
     session = replace(
         session,

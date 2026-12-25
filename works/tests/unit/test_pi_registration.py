@@ -143,7 +143,7 @@ def test_captured_origin_ignores_release_observation_only(runtime, monkeypatch, 
         "pi",
         context["session_id"],
         target.launch_directory,
-        owner=RuntimeOwner("fresh-owner", identity, "pi:" + context["session_id"]),
+        owner=RuntimeOwner("fresh-owner", identity),
     )
     saved = registration.read_context.encode(
         session,

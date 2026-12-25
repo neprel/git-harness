@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import launch, local_state, session
+from git_harness import launch, session
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import Capability, DiscoverResult, Unsupported
 from git_harness.processes import ProcessIdentity
@@ -42,8 +42,6 @@ def sdk(workspace, processes, monkeypatch):
             assert request.endpoints["socket"] == native.endpoints["socket"]
         return DiscoverResult(native, ("synthetic SDK for actual owned Python process",))
     adapter = SimpleNamespace(name="fixture", discover=discover)
-    monkeypatch.setattr(local_state, "load", lambda *a: pytest.fail("owner ledger"))
-    monkeypatch.setattr(local_state, "launch_record", lambda *a: pytest.fail("launch receipt"))
     return SimpleNamespace(child=child, identity=identity, target=target, native=native,
                            adapter=adapter, requests=requests)
 

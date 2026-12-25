@@ -24,8 +24,7 @@ def command_target(workspace, fake_harness, monkeypatch):
             "native-A",
             workspace.work,
             owner=RuntimeOwner(
-                "", ProcessIdentity(process.pid, process.create_time()), "timer-command"
-            ),
+                "", ProcessIdentity(process.pid, process.create_time())),
         ),
         fake_harness,
         1,

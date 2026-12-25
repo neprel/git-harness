@@ -64,7 +64,7 @@ def current(tmp_path, monkeypatch, fake_clock):
     )
     monkeypatch.setattr(native, "SUPPORTED", True)
     monkeypatch.setattr(native, "_process", lambda pid: process)
-    owner = RuntimeOwner("agent", ProcessIdentity(100, 5), "runtime")
+    owner = RuntimeOwner("agent", ProcessIdentity(100, 5))
     session = NativeSession("antigravity", SID, workspace, owner=owner)
     return session, process, env, log, executable
 
