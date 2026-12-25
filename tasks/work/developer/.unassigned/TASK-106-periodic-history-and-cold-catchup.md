@@ -3,7 +3,7 @@ id: TASK-106
 title: Keep common history current across missed exits and reboots
 priority: 1
 points: 8
-estimate_status: pending
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -30,7 +30,9 @@ Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1
 Queued for the single approved023 estimate batch; not an implementation activation. Dependencies must be completed successful closures. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
 
 ## Estimation
-Initial manager proposal 8, pending. TASK0958 coupled common storage/lifecycle changes with failure-recovery; TASK1018 required selected-branch/prefix compatibility. This is a shared schedule/cold-read/atomic-history invariant across existingadapters, not an OS timer alone. Developer proposes scoped Fibonacci points with comparable completedwork; reviewer one response/counter, resolutionorboundedmanagerescalation. No elapsedtime/LOC inflation, newobligations or re-estimateofacceptedwork.
+Initial manager proposal **8 points** is preserved. Developer/1 proposes **8 points**. The five-second parent operation is small, but cold/live source reads, selected-source publication, legacy origin/import preservation and atomic save/recovery are one coupled correctness boundary. TASK-095 (8) addressed shared lifecycle/storage failure ordering; TASK-101 (8) addressed branch/prefix and later-live compatibility. Controls must cover stable incomplete tails, loss-only/idempotent updates, parent death, selection takeover and save/import faults. Existing formats/codecs are reused; this excludes a new format, branch-merging algorithm or detached observer. Native release qualification remains TASK-108.
+
+This is the single approved CHANGE-023 batch proposal. It adds no scope and grants no implementation or Native authority. Reviewer/1 has one agreement/counter response; manager verifies the settled full batch before activation. Mind: recalled TASK-102 source/mode limits, NORM-001 and the completed comparables; no new knowledge capture is needed for estimation.
 
 ## Review request
 Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.

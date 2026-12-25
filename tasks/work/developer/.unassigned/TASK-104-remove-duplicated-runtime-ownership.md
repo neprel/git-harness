@@ -3,7 +3,7 @@ id: TASK-104
 title: Remove duplicated runtime ownership and make launch reboot resilient
 priority: 1
 points: 8
-estimate_status: pending
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -29,7 +29,9 @@ Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1
 Queued for the single approved023 estimate batch; not an implementation activation. Dependencies must be completed successful closures. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
 
 ## Estimation
-Initial manager proposal 8, pending. TASK0918 established the shared identity/callback/worker invariant that this redesign removes/replaces; TASK0938 coupled run/status/exit boundaries. This task changes shared admission and current action association, not just file deletion. Developer proposes scoped Fibonacci points with comparable completedwork; reviewer one response/counter, resolutionorboundedmanagerescalation. No elapsedtime/LOC inflation, newobligations or re-estimateofacceptedwork.
+Initial manager proposal **8 points** is preserved. Developer/1 proposes **8 points**. Removing duplicated admission/publication/cleanup authority changes shared registration, command selection, callbacks, workers and legacy recovery together. The main uncertainty is preserving current-action and late-callback/A-B-A isolation without recreating the removed ledger. TASK-091 (8) coupled those identity/worker boundaries; TASK-093 (8) coupled launch/exit/status revalidation. This task estimates their approved replacement plus bare/remembered/advisory launch and preservation controls, not file deletion alone. Adapter shared-view cleanup and periodic storage work remain TASK-105 and TASK-106.
+
+This is the single approved CHANGE-023 batch proposal. It adds no scope and grants no implementation or Native authority. Reviewer/1 has one agreement/counter response; manager verifies the settled full batch before activation. Mind: recalled TASK-102 source/mode limits, NORM-001 and the completed comparables; no new knowledge capture is needed for estimation.
 
 ## Review request
 Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.

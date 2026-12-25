@@ -3,7 +3,7 @@ id: TASK-107
 title: Finish short common output and submission semantics
 priority: 1
 points: 2
-estimate_status: pending
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -28,7 +28,9 @@ Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1
 Queued for the single approved023 estimate batch; not an implementation activation. Dependencies must be completed successful closures. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
 
 ## Estimation
-Initial manager proposal 2, pending. TASK0985 introduced the shared presentation across40paths; that infrastructure now exists. This2 completes explicit newsemantics/commonphrases after owningtransports andrun/history behavior land. Developer proposes scoped Fibonacci points with comparable completedwork; reviewer one response/counter, resolutionorboundedmanagerescalation. No elapsedtime/LOC inflation, newobligations or re-estimateofacceptedwork.
+Initial manager proposal **2 points** is preserved. Developer/1 proposes **2 points**. TASK-098 (5) already built the common typed human presentation and compatibility controls. This narrower follow-through applies the approved completed-submission semantics and short phrases after the transports and lifecycle/history components land, preserving existing machine fields, quiet/verbose and Native streams. Focused command/result tests and docs are sufficient; no Native run solely for wording. Accepted TASK-098 work is not estimated again.
+
+This is the single approved CHANGE-023 batch proposal. It adds no scope and grants no implementation or Native authority. Reviewer/1 has one agreement/counter response; manager verifies the settled full batch before activation. Mind: recalled TASK-102 source/mode limits, NORM-001 and the completed comparables; no new knowledge capture is needed for estimation.
 
 ## Review request
 Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.

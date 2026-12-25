@@ -3,7 +3,7 @@ id: TASK-103
 title: Replace Claude Channels with a small native Inbox sender
 priority: 1
 points: 5
-estimate_status: pending
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -29,7 +29,9 @@ Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1
 Queued for the single approved023 estimate batch; not an implementation activation. Dependencies must be completed successful closures. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
 
 ## Estimation
-Initial manager proposal 5, pending. TASK0975 changed managed native delivery; TASK0925 combined finite launcher/native-record compatibility. Inbox removes a bridge but needs exact native discovery/frame/history/selective migration; no new receipt mechanism is assumed. Developer proposes scoped Fibonacci points with comparable completedwork; reviewer one response/counter, resolutionorboundedmanagerescalation. No elapsedtime/LOC inflation, newobligations or re-estimateofacceptedwork.
+Initial manager proposal **5 points** is preserved. Developer/1 proposes **5 points**. The native Inbox discovery/frame and selective owned Channels removal are bounded adapter/config changes, with exact text/from routing, current-session checks and Native peer-history handling. TASK-097 (5) coupled managed Claude delivery with native-only routing; TASK-092 (5) covered finite launcher/record compatibility. Reuse those mechanisms and existing configuration/history controls. Wire receiving/persistence behavior still needs the owning implementation checks and final TASK-108 Native qualification; this is not an estimate for further protocol research or a receipt service.
+
+This is the single approved CHANGE-023 batch proposal. It adds no scope and grants no implementation or Native authority. Reviewer/1 has one agreement/counter response; manager verifies the settled full batch before activation. Mind: recalled TASK-102 source/mode limits, NORM-001 and the completed comparables; no new knowledge capture is needed for estimation.
 
 ## Review request
 Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.
