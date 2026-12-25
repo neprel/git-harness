@@ -18,6 +18,7 @@ from .processes import (
     _record,
     _record_path,
     _remove,
+    _resource_owner,
     _same_worker_record,
     _worker_state,
     read_workers,
@@ -26,9 +27,8 @@ from .processes import (
 from .session import (
     Target,
     mutation_lock,
-    owner_from_entry,
+    process_alive,
     read_registration,
-    registered_owner,
     resolve_target,
 )
 
@@ -139,14 +139,16 @@ def discover_targets(deadline, result, scope=None, candidates=None):
 
 
 def orphan(target, record, proof):
+    """Actual worker recipient association, independent of an owner registry."""
     try:
-        saved, alive = owner_from_entry({"agent_id": record.agent_id}, proof)
-    except (GitHarnessError, OSError):
-        return None
-    if saved is None:
+        saved = _resource_owner(proof["owner"])
+        alive = process_alive(saved.process)
+    except (GitHarnessError, OSError, ValueError, TypeError, KeyError):
         return None
     if alive is False:
         return True
+    if alive is not True:
+        return None
     try:
         data = read_registration(target)
     except (GitHarnessError, OSError):
@@ -155,13 +157,16 @@ def orphan(target, record, proof):
         return None
     if data["agent_id"] != saved.agent_id:
         return True
-    try:
-        current, current_alive = registered_owner(target, data)
-    except (GitHarnessError, OSError):
-        return None
-    if current is None or current_alive is None:
-        return None
-    return current != saved or current_alive is False
+    recipient = proof.get("recipient")
+    if not isinstance(recipient, dict) or set(recipient) != {"harness", "session_id", "endpoints"}:
+        return None  # A live legacy process record has no confirmed SID association.
+    selected = data.get(recipient["harness"], {})
+    return (
+        data["harness"] != recipient["harness"]
+        or selected.get("session_id") != recipient["session_id"]
+        or {key: value for key, value in selected.items()
+            if key in {"socket", "url", "api_address"}} != recipient["endpoints"]
+    )
 
 
 def wait_exit(process, deadline):

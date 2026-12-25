@@ -33,7 +33,7 @@ from .errors import ExitCode, GitHarnessError
 
 if TYPE_CHECKING:
     from .harnesses.base import Harness, ProbeResult
-    from .session import RuntimeOwner, Target
+    from .session import NativeSession, RuntimeOwner, Target
 
 
 @dataclass(frozen=True)
@@ -84,6 +84,7 @@ class WorkerSpec:
     command: tuple[str, ...]
     name: str | None = None
     definition: dict | None = None
+    native: NativeSession | None = None
 
 
 @dataclass(frozen=True)
@@ -152,10 +153,12 @@ def _fingerprint(spec: WorkerSpec) -> str:
     }
     value = {
         "target": str(spec.target.path),
-        "owner": {
+        "recipient": {
             "agent_id": spec.owner.agent_id,
             "process": asdict(spec.owner.process),
-            "generation": spec.owner.generation,
+            "harness": spec.native.harness if spec.native else None,
+            "session_id": spec.native.session_id if spec.native else None,
+            "endpoints": _recipient_endpoints(spec.native),
         },
         "kind": spec.kind,
         "configuration": configuration,
@@ -179,6 +182,22 @@ def _worker_state(target: Target, record: WorkerRecord) -> dict:
         return state
     return _load(_proof_path(target, record.identifier))
 
+
+
+def _resource_owner(value):
+    """Legacy/new worker recipient process only; ignore old activation metadata."""
+    from .session import RuntimeOwner
+
+    process = ProcessIdentity(**value["process"])
+    agent = value["agent_id"]
+    if (
+        not isinstance(agent, str) or not agent
+        or type(process.pid) is not int or process.pid <= 0
+        or type(process.created_at) not in {int, float}
+        or not math.isfinite(process.created_at) or process.created_at <= 0
+    ):
+        raise ValueError("worker Native process association is invalid")
+    return RuntimeOwner(agent, process)
 
 def _record_path(target: Target, record: WorkerRecord) -> Path:
     return target.path.parent / record.kind / f"{record.identifier}.pid"
@@ -219,13 +238,31 @@ def _unique_identifier(target: Target, kind: str) -> str:
     raise GitHarnessError("worker_id_collision", "could not allocate a distinct worker ID")
 
 
-def worker_is_current(spec: WorkerSpec) -> bool:
-    from .session import read_registration, registered_owner
+def _recipient_endpoints(native):
+    return {
+        key: value for key, value in native.endpoints.items()
+        if key in {"socket", "url", "api_address"}
+    } if native is not None else {}
 
+
+def worker_is_current(spec: WorkerSpec) -> bool:
+    """Match the captured Native recipient; logical ID alone cannot route a worker."""
+    from .session import process_alive, read_registration
+
+    native = spec.native
+    if native is None or native.owner is None:
+        return False
     try:
         data = read_registration(spec.target)
-        owner, live = registered_owner(spec.target, data)
-        return owner == spec.owner and live is True
+        record = data.get(native.harness, {})
+        return (
+            data["agent_id"] == spec.owner.agent_id
+            and data["harness"] == native.harness
+            and record.get("session_id") == native.session_id
+            and all(record.get(key) == value for key, value in _recipient_endpoints(native).items())
+            and native.owner.process == spec.owner.process
+            and process_alive(spec.owner.process) is not False
+        )
     except (OSError, GitHarnessError):
         return False
 
@@ -247,7 +284,7 @@ class WorkerSession:
         self.clock = clock
         self.offline_since = None
         self._environment = dict(os.environ)
-        self._receipt = None
+        self._source = None
         self._owner_ended = False
 
     def check_owner(self) -> None:
@@ -286,32 +323,25 @@ class WorkerSession:
 
     def check(self) -> ProbeResult:
         from .harnesses.base import Activity, ProbeRequest, ProbeResult, Unsupported
-        from .session import native_session, read_registration, registered_owner, same_registration
+        from .session import current_session, read_registration, same_registration
 
         self._current()
-        try:
-            data = read_registration(self.spec.target)
-            owner, alive = registered_owner(self.spec.target, data)
-        except (OSError, GitHarnessError) as error:
-            raise GitHarnessError(
-                "owner_changed", "trigger registration became unverified", ExitCode.CONFLICT
-            ) from error
-        if owner != self.spec.owner or alive is not True:
-            self._current()
-            raise GitHarnessError("owner_changed", "trigger owner is unverified", ExitCode.CONFLICT)
+        data = read_registration(self.spec.target)
         adapter = self.adapters.get(data["harness"])
         if adapter is None:
             raise GitHarnessError(
                 "unsupported", "trigger harness is unsupported", ExitCode.UNSUPPORTED
             )
         try:
-            original = native_session(self.spec.target, data, owner)
+            original = current_session(self.spec.target, self.adapters, self.timeout, data=data)
+            if (
+                original.harness != self.spec.native.harness
+                or original.session_id != self.spec.native.session_id
+                or original.owner.process != self.spec.owner.process
+            ):
+                raise GitHarnessError("owner_changed", "trigger Native process changed")
             state = adapter.probe(
-                ProbeRequest(
-                    original,
-                    self.timeout,
-                    registration_path=self.spec.target.path,
-                )
+                ProbeRequest(original, self.timeout, registration_path=self.spec.target.path)
             )
         except (OSError, subprocess.SubprocessError, GitHarnessError):
             state = ProbeResult(None, Activity.UNKNOWN, "availability check failed")
@@ -322,11 +352,11 @@ class WorkerSession:
             )
         # Keep the first verified source and environment; never adopt a successor.
         if (
-            self._receipt is None
+            self._source is None
             and state.available is True
             and same_registration(read_registration(self.spec.target), data)
         ):
-            self._receipt = (original, data)
+            self._source = (original, data)
         self.observe(state.available)
         return state
 
@@ -334,25 +364,25 @@ class WorkerSession:
         """After own lease closes, checkpoint only a positively ended original owner."""
         from .defaults import Environment
         from .history import HistoryStore, SourceIdentity, SyncRequest, synchronize
-        from .session import native_session, process_alive, read_registration, same_registration
+        from .session import process_alive, read_registration, same_registration
 
         error = sys.exception()
         while error is not None:
             if isinstance(error, _WorkerTerminated):
                 # Explicit stop's caller owns finalization, even if cleanup failed.
-                self._receipt = None
+                self._source = None
                 return
             error = error.__context__
-        if not self._owner_ended or self._receipt is None:
+        if not self._owner_ended or self._source is None:
             return
-        original, data = self._receipt
-        self._receipt = None
+        original, data = self._source
+        self._source = None
         try:
             if (
                 process_alive(self.spec.owner.process) is not False
                 or not self.spec.target.path.exists()
                 or not same_registration(read_registration(self.spec.target), data)
-                or native_session(self.spec.target, data, self.spec.owner) != original
+                or original.owner.process != self.spec.owner.process
             ):
                 return
             synchronize(
@@ -362,7 +392,6 @@ class WorkerSession:
                 SyncRequest(
                     self.timeout,
                     enable=False,
-                    expected_owner=self.spec.owner,
                     expected_source=SourceIdentity(original.harness, original.session_id),
                 ),
             )
@@ -582,8 +611,8 @@ def worker(
         atomic_json,
         local_boot,
         mutation_lock,
+        process_alive,
         read_registration,
-        registered_owner,
         same_registration,
     )
 
@@ -617,8 +646,8 @@ def worker(
     try:
         with mutation_lock(spec.target, timeout):
             data = read_registration(spec.target)
-            owner, alive = registered_owner(spec.target, data)
-            if owner != spec.owner or alive is not True:
+            owner = spec.owner
+            if not worker_is_current(spec) or process_alive(spec.owner.process) is not True:
                 raise GitHarnessError(
                     "owner_changed", "worker runtime ownership is unverified", ExitCode.CONFLICT
                 )
@@ -658,9 +687,10 @@ def worker(
                     signal.signal(signal.SIGTERM, _terminate_worker)
                 initialize()
                 current = read_registration(spec.target)
-                if not same_registration(current, data) or registered_owner(
-                    spec.target, current
-                ) != (owner, True):
+                if (
+                    not same_registration(current, data) or not worker_is_current(spec)
+                    or process_alive(spec.owner.process) is not True
+                ):
                     raise GitHarnessError(
                         "owner_changed",
                         "ownership changed during worker initialization",
@@ -698,7 +728,14 @@ def worker(
                             "state": "running",
                             "argv": process.cmdline(),
                             "fingerprint": fingerprint,
-                            "owner": asdict(owner),
+                            "owner": {
+                                "agent_id": owner.agent_id, "process": asdict(owner.process),
+                            },
+                            "recipient": {
+                                "harness": spec.native.harness,
+                                "session_id": spec.native.session_id,
+                                "endpoints": _recipient_endpoints(spec.native),
+                            },
                             **(
                                 {"definition": spec.definition}
                                 if spec.definition is not None
@@ -819,7 +856,7 @@ def _prepare_worker_stop(
 ) -> Callable[[], list[str]]:
     from .diagnostics import warn, warn_exception
     from .runtime import conflict
-    from .session import mutation_lock, read_registration, registered_owner, same_registration
+    from .session import mutation_lock, read_registration, same_registration
 
     stopped = []
     failures = []
@@ -862,29 +899,17 @@ def _prepare_worker_stop(
     pending = []
     with nullcontext() if _locked else mutation_lock(target, timeout):
         data = read_registration(target)
-        try:
-            owner, _ = registered_owner(target, data)
-        except (OSError, GitHarnessError):
-            if expected_owner is not None:
-                raise
-            owner = None  # Explicit manual stop still requires each full worker proof.
         if (
             (agent_id is not None and agent_id != data["agent_id"])
-            or (session_id is not None and session_id != data[data["harness"]]["session_id"])
-            or (expected_owner is not None and owner != expected_owner)
+            or (session_id is not None and session_id != data[data["harness"]].get("session_id"))
+            or (expected_owner is not None and expected_owner.agent_id != data["agent_id"])
         ):
-            raise conflict("expected runtime no longer owns target")
+            raise conflict("expected Native selection no longer matches target")
 
         def callback_proof():
             latest = read_registration(target)
-            try:
-                current, _ = registered_owner(target, latest)
-            except (OSError, GitHarnessError):
-                if owner is not None or expected_owner is not None:
-                    raise
-                current = None
-            if not same_registration(latest, data) or current != owner:
-                raise conflict("callback session changed during cleanup")
+            if not same_registration(latest, data):
+                raise conflict("selected conversation changed during worker stop")
             return latest
 
         callback_proof()
@@ -907,9 +932,11 @@ def _prepare_worker_stop(
             try:
                 proof = _worker_state(target, record)
                 if expected_owner is not None:
-                    from .local_state import owner as captured_owner
-
-                    if captured_owner(proof["owner"]) != expected_owner:
+                    actual_owner = _resource_owner(proof["owner"])
+                    if (
+                        actual_owner.agent_id != expected_owner.agent_id
+                        or actual_owner.process != expected_owner.process
+                    ):
                         continue
                 status = worker_status(target, record)
                 if status == "unknown":
@@ -919,7 +946,7 @@ def _prepare_worker_stop(
                     _remove(target, record)
                     stopped.append(record.identifier)
                     continue
-                if record.pid == (owner.process.pid if owner else None):
+                if record.pid == _resource_owner(proof["owner"]).process.pid:
                     refused("owner_pid", kind, report, status)
                     continue
                 process = psutil.Process(record.pid)
@@ -1003,8 +1030,6 @@ def _prepare_worker_stop(
                 )
             with mutation_lock(target, remaining):
                 callback_proof()
-                from .local_state import owner as captured_owner
-
                 for kind, selector in (("watchers", watcher), ("timers", timer)):
                     if (watcher is not None or timer is not None) and selector is None:
                         continue
@@ -1018,8 +1043,11 @@ def _prepare_worker_stop(
                         try:
                             if (
                                 expected_owner is not None
-                                and captured_owner(_worker_state(target, record)["owner"])
-                                != expected_owner
+                                and _resource_owner(_worker_state(target, record)["owner"])
+                                != _resource_owner({
+                                    "agent_id": expected_owner.agent_id,
+                                    "process": asdict(expected_owner.process),
+                                })
                             ):
                                 continue
                         except (OSError, GitHarnessError, KeyError, TypeError, ValueError):

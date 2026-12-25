@@ -7,7 +7,7 @@ import pytest
 from git_harness import runtime, session, triggers
 from git_harness.delivery import DeliveryStatus, deliver
 from git_harness.errors import GitHarnessError
-from git_harness.harnesses.base import Activity, ProbeResult
+from git_harness.harnesses.base import Activity, DiscoverResult, ProbeResult
 from git_harness.processes import WorkerSession, WorkerSpec
 
 
@@ -26,7 +26,7 @@ def timer(**changes):
 
 
 @pytest.fixture
-def current(workspace, fake_harness):
+def current(workspace, fake_harness, monkeypatch):
     import psutil
 
     from git_harness.processes import ProcessIdentity
@@ -44,7 +44,12 @@ def current(workspace, fake_harness):
     )
     first = session.register(target, native, fake_harness, 1)
     owner = session.registered_owner(target, first)[0]
-    return target, replace(native, owner=owner), fake_harness, first
+    native = replace(native, owner=owner)
+    fake_harness.discover = lambda request: DiscoverResult(native, ("observed fake Native",))
+    from git_harness.harnesses import HARNESSES
+
+    monkeypatch.setitem(HARNESSES, "fake", fake_harness)
+    return target, native, fake_harness, first
 
 
 def publish(target, original, definitions):
@@ -56,7 +61,7 @@ def publish(target, original, definitions):
 def test_valid_definition_edits_preserve_owner_native_binding_pair_and_worker(current):
     target, native, adapter, first = current
     before = runtime.read_pair(target)
-    spec = WorkerSpec(target, "timers", native.owner, {}, ("synthetic",), "saved")
+    spec = WorkerSpec(target, "timers", native.owner, {}, ("synthetic",), "saved", native=native)
     worker = WorkerSession(spec, {"fake": adapter}, 1, 600)
     worker.check()
     second = publish(target, first, {"timers": {"hourly": timer()}})
@@ -130,7 +135,7 @@ def test_save_is_idempotent_conflicting_names_or_execution_do_not_mutate(current
 def test_dead_or_changed_save_owner_cannot_publish(current, monkeypatch):
     target, native, _, _ = current
     before = target.path.read_bytes()
-    monkeypatch.setattr(session, "registered_owner", lambda *a: (native.owner, False))
+    monkeypatch.setattr(session, "process_alive", lambda *a: False)
     with pytest.raises(GitHarnessError):
         triggers.save(target, "timers", "hourly", timer(), native.owner, 1)
     assert target.path.read_bytes() == before
@@ -191,6 +196,8 @@ def test_remove_stops_only_exact_associated_uuid_before_config_delete(
         "_worker_state",
         lambda *a: {
             "owner": asdict(native.owner),
+            "recipient": {"harness": native.harness, "session_id": native.session_id,
+                          "endpoints": dict(native.endpoints)},
             "definition": {"name": "hourly", "configuration": timer()},
         },
     )
@@ -200,7 +207,7 @@ def test_remove_stops_only_exact_associated_uuid_before_config_delete(
         assert session.read_registration(target)["triggers"]["timers"]["hourly"] == timer()
         assert (
             kwargs["timer"] == identifier
-            and kwargs["expected_owner"] == native.owner
+            and kwargs["agent_id"] == native.owner.agent_id
             and kwargs["_locked"]
         )
         calls.append(kwargs)
@@ -210,7 +217,8 @@ def test_remove_stops_only_exact_associated_uuid_before_config_delete(
                 pass  # Completion is outside the definition caller's lock too.
             reports.clear()
             if mutation == "owner":
-                session.register(target, native, adapter, 1, retired_owner=native.owner)
+                latest = session.read_registration(target)
+                session.atomic_json(target.path, {**latest, "agent_id": "successor-ab12"})
             elif mutation == "deadline":
                 fake_clock.advance(2)
             elif mutation is not None:
@@ -272,6 +280,8 @@ def test_stop_failure_keeps_definition_and_primary_error(current, monkeypatch):
         "_worker_state",
         lambda *a: {
             "owner": asdict(native.owner),
+            "recipient": {"harness": native.harness, "session_id": native.session_id,
+                          "endpoints": dict(native.endpoints)},
             "definition": {"name": "hourly", "configuration": timer()},
         },
     )
@@ -354,6 +364,8 @@ def test_reused_saved_worker_pid_preserves_record_and_definition(current, monkey
         "_worker_state",
         lambda *a: {
             "owner": asdict(native.owner),
+            "recipient": {"harness": native.harness, "session_id": native.session_id,
+                          "endpoints": dict(native.endpoints)},
             "definition": {"name": "hourly", "configuration": timer()},
         },
     )
@@ -388,7 +400,7 @@ def test_definitions_survive_ended_owner_harness_switch(workspace, fake_harness,
     )
     data = session.register(target, old, fake_harness, 1)
     owner = session.registered_owner(target, data)[0]
-    triggers.save(target, "timers", "hourly", timer(), owner, 1)
+    triggers.save(target, "timers", "hourly", timer(), owner, 1, native=replace(old, owner=owner))
     child.terminate()
     child.wait(timeout=2)
     successor = FakeHarness()
@@ -468,7 +480,9 @@ def test_save_verifies_existing_worker_association_before_reusing_execution(
 
     target, native, _, _ = current
     definition = {"name": "hourly", "configuration": timer()}
-    state = {"owner": asdict(native.owner), "definition": definition}
+    state = {"owner": asdict(native.owner),
+            "recipient": {"harness": native.harness, "session_id": native.session_id,
+                          "endpoints": dict(native.endpoints)}, "definition": definition}
     if association == "foreign-owner":
         state["owner"] = asdict(replace(native.owner, agent_id="foreign-ab12"))
     elif association == "changed":
@@ -676,6 +690,8 @@ def test_saved_status_distinguishes_missing_running_unknown_and_skips_running_re
         "_worker_state",
         lambda *a: {
             "owner": asdict(native.owner),
+            "recipient": {"harness": native.harness, "session_id": native.session_id,
+                          "endpoints": dict(native.endpoints)},
             "definition": {"name": "hourly", "configuration": timer()},
         },
     )
@@ -722,6 +738,8 @@ def test_managed_restore_confirmation_requires_fresh_published_original_receipt(
         "session_id": native.session_id,
         "launch_directory": str(native.launch_directory),
         "owner": asdict(native.owner),
+            "recipient": {"harness": native.harness, "session_id": native.session_id,
+                          "endpoints": dict(native.endpoints)},
         "endpoints": dict(native.endpoints),
     }
     captured = {**intent, "receipt": receipt}
@@ -769,12 +787,13 @@ def test_restore_rechecks_captured_owner_before_each_start(current, monkeypatch)
     target, native, _, first = current
     publish(target, first, {"timers": {"one": timer(), "two": timer(every=120)}})
     observed_owner = [native.owner]
-    monkeypatch.setattr(session, "registered_owner", lambda *a: (observed_owner[0], True))
     starts = []
 
     def start(spec, *args, **kwargs):
         starts.append(spec.name)
         observed_owner[0] = replace(native.owner, agent_id="successor-ab12")
+        latest = session.read_registration(target)
+        session.atomic_json(target.path, {**latest, "agent_id": observed_owner[0].agent_id})
 
     monkeypatch.setattr(processes, "start_background", start)
     triggers.restore(
@@ -807,6 +826,8 @@ def test_managed_confirmation_waits_for_publication_and_survives_terminal_interr
             "session_id": native.session_id,
             "launch_directory": str(native.launch_directory),
             "owner": asdict(native.owner),
+            "recipient": {"harness": native.harness, "session_id": native.session_id,
+                          "endpoints": dict(native.endpoints)},
             "endpoints": dict(native.endpoints),
         },
     }

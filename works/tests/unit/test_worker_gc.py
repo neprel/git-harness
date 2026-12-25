@@ -35,11 +35,12 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
         f"#!{sys.executable}\nimport sys;sys.path.insert(0,{str(Path.cwd())!r})\n"
         "import json,time,os\nfrom pathlib import Path\n"
         "from git_harness.processes import WorkerSpec,worker,public_invocation\n"
-        "from git_harness.session import Target,read_registration,registered_owner\n"
+        "from git_harness.session import Target,NativeSession,read_registration,registered_owner\n"
         "os.chdir(Path(sys.argv[3]).parent)\ntarget=Target(Path(sys.argv[3]),Path.cwd())\n"
         "data=read_registration(target);owner,alive=registered_owner(target,data)\n"
+        "native=NativeSession(data['harness'],data[data['harness']]['session_id'],Path.cwd(),owner=owner)\n"
         "spec=WorkerSpec(target,'timers' if sys.argv[1]=='timer' else 'watchers',owner,"
-        "{'every':60},public_invocation(tuple(sys.orig_argv)))\n"
+        "{'every':60},public_invocation(tuple(sys.orig_argv)),native=native)\n"
         "with worker(spec,lambda:None) as (record,duplicate):\n"
         " Path('ready.json').write_text(json.dumps({'id':record.identifier,'kind':record.kind}))\n"
         " if '--closed-tail' not in sys.argv:\n"
@@ -164,7 +165,7 @@ def test_reused_worker_pid_is_stale_metadata_not_signal(live_workers, processes)
 
 def test_uncertain_and_missing_worker_proof_skipped(live_workers, monkeypatch):
     target, native, child, record = live_workers("uncertain")
-    monkeypatch.setattr(gc, "registered_owner", lambda *args: (None, None))
+    monkeypatch.setattr(gc, "process_alive", lambda *args: None)
     result = gc.collect(1, target)
     assert result.skipped == [(record.identifier, "owner is unknown")] and child.poll() is None
     path = workers._record_path(target, record)

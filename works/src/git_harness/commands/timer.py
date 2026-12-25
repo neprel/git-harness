@@ -5,7 +5,7 @@ from argparse import ArgumentParser, Namespace
 from pathlib import Path
 
 from ..defaults import DEFAULTS
-from ..errors import ExitCode, GitHarnessError
+from ..errors import ExitCode
 from ..harnesses import HARNESSES
 from ..options import add_worker_options, saved_start, trigger_definition, validate_remove_options
 from ..processes import (
@@ -16,7 +16,7 @@ from ..processes import (
     run_foreground,
     start_background,
 )
-from ..session import invalid, native_session, read_registration, registered_owner, resolve_target
+from ..session import current_session, invalid, read_registration, resolve_target
 from ..timers import TimerRuntime, settings_from_args
 from ..validation import cron_expression, duration, timezone
 
@@ -69,21 +69,20 @@ class TimerCommand:
         settings = settings_from_args(args)
         log_file = (args.launch_directory / args.log_file).absolute() if args.log_file else None
         data = read_registration(target)
-        owner, alive = registered_owner(target, data)
-        if owner is None or alive is not True:
-            raise GitHarnessError(
-                "owner_changed", "timer runtime ownership is unverified", ExitCode.CONFLICT
-            )
+        native = current_session(target, HARNESSES, args.timeout, data=data)
+        owner = native.owner
         definition = None
         existing = None
         if args.save:
             from ..triggers import require_definition, save
 
-            recipient = native_session(target, data, owner).launch_directory
+            recipient = native.launch_directory
             configuration = trigger_definition(args, "timers", recipient)
             definition = {"name": args.name, "configuration": configuration}
             if args.worker_bootstrap is None:
-                existing = save(target, "timers", args.name, configuration, owner, args.timeout)
+                existing = save(
+                    target, "timers", args.name, configuration, owner, args.timeout, native=native
+                )
             else:
                 require_definition(target, "timers", definition)
         if existing is not None:
@@ -99,6 +98,7 @@ class TimerCommand:
             public_invocation(invocation),
             args.name,
             definition,
+            native,
         )
         if args.background:
             child = foreground_arguments(invocation, args.application_arguments)

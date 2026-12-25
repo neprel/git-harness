@@ -30,7 +30,7 @@ from ..processes import (
     run_foreground,
     start_background,
 )
-from ..session import invalid, native_session, read_registration, registered_owner, resolve_target
+from ..session import current_session, invalid, read_registration, resolve_target
 from ..validation import duration, event_types, nonempty
 
 
@@ -682,12 +682,9 @@ class WatcherCommand:
         if args.save and args.name is None:
             raise invalid("--save requires --name")
         data = read_registration(target)
-        owner, alive = registered_owner(target, data)
-        if owner is None or alive is not True:
-            raise GitHarnessError(
-                "owner_changed", "watcher runtime ownership is unverified", ExitCode.CONFLICT
-            )
-        recipient = native_session(target, data, owner).launch_directory
+        native = current_session(target, HARNESSES, args.timeout, data=data)
+        owner = native.owner
+        recipient = native.launch_directory
         settings = settings_from_args(args, output_directory=recipient)
         log_file = normalized_path(args.log_file, args.launch_directory) if args.log_file else None
         definition = None
@@ -698,7 +695,9 @@ class WatcherCommand:
             configuration = trigger_definition(args, "watchers", recipient)
             definition = {"name": args.name, "configuration": configuration}
             if args.worker_bootstrap is None:
-                existing = save(target, "watchers", args.name, configuration, owner, args.timeout)
+                existing = save(
+                    target, "watchers", args.name, configuration, owner, args.timeout, native=native
+                )
             else:
                 require_definition(target, "watchers", definition)
             settings = settings_from_definition(configuration, recipient)
@@ -715,6 +714,7 @@ class WatcherCommand:
             public_invocation(invocation),
             args.name,
             definition,
+            native,
         )
         if args.background:
             child = foreground_arguments(invocation, args.application_arguments)

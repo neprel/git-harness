@@ -137,17 +137,30 @@ def require_definition(target, kind, definition):
         )
 
 
-def save(target, kind, name, configuration, owner, timeout):
-    from .local_state import owner as captured_owner
+def save(target, kind, name, configuration, owner, timeout, *, native=None):
     from .processes import _record, _worker_state, read_workers
-    from .session import atomic_json, mutation_lock, read_registration, registered_owner
+    from .processes import _resource_owner as captured_owner
+    from .session import (
+        atomic_json,
+        current_session,
+        mutation_lock,
+        process_alive,
+        read_registration,
+    )
 
     validate_definition(kind, configuration)
     nonempty(name)
     definition = {"name": name, "configuration": configuration}
+    if native is None:
+        from .harnesses import HARNESSES
+
+        native = current_session(target, HARNESSES, timeout)
+    from .processes import WorkerSpec, worker_is_current
+
+    association = WorkerSpec(target, kind, owner, {}, (), native=native)
     with mutation_lock(target, timeout):
         data = read_registration(target)
-        if registered_owner(target, data) != (owner, True):
+        if not worker_is_current(association) or process_alive(owner.process) is not True:
             raise GitHarnessError(
                 "owner_changed", "save requires the current live runtime", ExitCode.CONFLICT
             )
@@ -210,7 +223,15 @@ def save(target, kind, name, configuration, owner, timeout):
                     continue
                 if (
                     not same_association(kind, state["definition"], definition)
-                    or captured_owner(state["owner"]) != owner
+                    or captured_owner(state["owner"]).agent_id != owner.agent_id
+                    or captured_owner(state["owner"]).process != owner.process
+                    or state.get("recipient") != {
+                        "harness": native.harness, "session_id": native.session_id,
+                        "endpoints": {
+                            key: value for key, value in native.endpoints.items()
+                            if key in {"socket", "url", "api_address"}
+                        },
+                    }
                 ):
                     raise GitHarnessError(
                         "trigger_conflict",
@@ -238,7 +259,6 @@ def remove(target, kind, name, timeout):
 
     import psutil
 
-    from .local_state import owner as captured_owner
     from .processes import _prepare_worker_stop, _record, _remove, _worker_state, read_workers
     from .runtime import Budget
     from .session import (
@@ -246,7 +266,6 @@ def remove(target, kind, name, timeout):
         local_boot,
         mutation_lock,
         read_registration,
-        registered_owner,
         same_registration,
     )
 
@@ -260,7 +279,6 @@ def remove(target, kind, name, timeout):
         if name not in definitions:
             return False
         selected = []
-        current_owner, _ = registered_owner(target, data)
         for report in read_workers(target, kind):
             if report["status"] == "unknown":
                 raise GitHarnessError(
@@ -312,7 +330,7 @@ def remove(target, kind, name, timeout):
                     ) from error
             if (
                 not same_definition(kind, state["definition"]["configuration"], definitions[name])
-                or captured_owner(state["owner"]) != current_owner
+                or record.agent_id != data["agent_id"]
             ):
                 raise GitHarnessError(
                     "owner_changed",
@@ -340,7 +358,7 @@ def remove(target, kind, name, timeout):
                     target,
                     budget.remaining(),
                     **{"watcher" if kind == "watchers" else "timer": identifier},
-                    expected_owner=current_owner,
+                    agent_id=data["agent_id"],
                     _locked=True,
                 )
             )
@@ -369,7 +387,6 @@ def remove(target, kind, name, timeout):
         latest_definitions = latest_groups.get(kind, {})
         if (
             not same_registration(latest, data)
-            or registered_owner(target, latest)[0] != current_owner
             or latest_definitions.get(name) != definitions[name]
         ):
             raise GitHarnessError(
@@ -440,6 +457,7 @@ def definition_start(target, native, kind, name, configuration):
         (*invocation, *arguments),
         name,
         definition,
+        native,
     )
     log_file = (
         native.launch_directory / configuration["log_file"] if configuration["log_file"] else None
@@ -449,8 +467,8 @@ def definition_start(target, native, kind, name, configuration):
 
 def restore(target, native, child, *, warning):
     """Reconcile once; worker bootstrap rechecks definitions and original owner."""
-    from .processes import read_workers, start_background
-    from .session import read_registration, registered_owner
+    from .processes import WorkerSpec, read_workers, start_background, worker_is_current
+    from .session import read_registration
 
     definitions = read_registration(target).get("triggers", {})
     for kind, named in definitions.items():
@@ -459,7 +477,9 @@ def restore(target, native, child, *, warning):
                 return
             try:
                 current = read_registration(target)
-                if registered_owner(target, current) != (native.owner, True):
+                if not worker_is_current(WorkerSpec(
+                    target, kind, native.owner, {}, (), native=native
+                )):
                     return
                 association = {"name": name, "configuration": configuration}
                 require_definition(target, kind, association)
@@ -492,14 +512,15 @@ def restore(target, native, child, *, warning):
 
 def summaries(target, data, reports):
     """Read-only saved/execution association; no replay or liveness authority."""
-    from .local_state import owner as captured_owner
     from .processes import _record, _worker_state
-    from .session import registered_owner
+    from .processes import _resource_owner as captured_owner
+    from .session import process_alive
 
-    try:
-        current_owner, _ = registered_owner(target, data)
-    except (OSError, GitHarnessError):
-        current_owner = None
+    selected = data[data["harness"]]
+    selected_endpoints = {
+        key: value for key, value in selected.items()
+        if key in {"socket", "url", "api_address"}
+    }
     result = {}
     for kind, named in data.get("triggers", {}).items():
         result[kind] = []
@@ -518,7 +539,13 @@ def summaries(target, data, reports):
                         same_association(
                             kind, association, {"name": name, "configuration": configuration}
                         )
-                        and captured_owner(state["owner"]) == current_owner
+                        and report.get("agent_id") == data["agent_id"]
+                        and state.get("recipient") == {
+                            "harness": data["harness"],
+                            "session_id": selected.get("session_id"),
+                            "endpoints": selected_endpoints,
+                        }
+                        and process_alive(captured_owner(state["owner"]).process) is True
                     ):
                         identifiers.append(report["id"])
                     else:

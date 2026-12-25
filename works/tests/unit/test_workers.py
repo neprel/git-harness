@@ -37,7 +37,8 @@ def worker_spec(workspace, processes, fake_harness):
     register(target, NativeSession("fake", "A", workspace.work, owner=owner), fake_harness, 1)
     actual = registered_owner(target, read_registration(target))[0]
     return service.WorkerSpec(
-        target, "timers", actual, {"every": 60}, ("git-harness", "timer", "--every", "1m")
+        target, "timers", actual, {"every": 60}, ("git-harness", "timer", "--every", "1m"),
+        native=NativeSession("fake", "A", workspace.work, owner=actual),
     )
 
 
@@ -95,7 +96,7 @@ def test_invalid_worker_owner_and_kind_rejected(worker_spec):
         replace(worker_spec, kind="other"),
         replace(worker_spec, command=()),
         replace(worker_spec, owner=replace(worker_spec.owner, agent_id="stale")),
-        replace(worker_spec, owner=replace(worker_spec.owner, generation="0" * 32)),
+        replace(worker_spec, native=replace(worker_spec.native, session_id="other-SID")),
     ):
         with pytest.raises(GitHarnessError), service.worker(changed, lambda: None):
             pytest.fail("invalid worker entered run phase")
@@ -136,13 +137,13 @@ def test_malformed_and_unknown_metadata_preserved(worker_spec):
     assert path.read_text() == "{"
 
 
-def test_other_machine_boot_never_counts_as_current_worker(worker_spec, monkeypatch):
+def test_worker_prior_boot_is_stale_without_vetoing_actual_native(worker_spec, monkeypatch):
     from git_harness import session
 
     with service.worker(worker_spec, lambda: None) as (record, _):
         monkeypatch.setattr(session, "local_boot", lambda: "different-machine-or-boot")
         assert service.worker_status(worker_spec.target, record) == "stale"
-        assert not service.worker_is_current(worker_spec)
+        assert service.worker_is_current(worker_spec)  # Native process remains positively matched.
 
 
 def test_reaped_test_group_permission_error_does_not_hide_live_failure(workspace, monkeypatch):
@@ -694,13 +695,15 @@ def test_sigterm_during_closed_publication_always_releases_lease_and_handler(
     assert psutil.Process().is_running()
 
 
-def test_equivalence_fingerprint_includes_private_generation(worker_spec):
+def test_equivalence_uses_native_selection_not_private_generation(worker_spec):
     successor = replace(worker_spec, owner=replace(worker_spec.owner, generation="0" * 32))
     assert successor.owner.agent_id == worker_spec.owner.agent_id
     assert successor.owner.process == worker_spec.owner.process
-    assert service._fingerprint(successor) != service._fingerprint(worker_spec)
-    assert service.worker_is_current(worker_spec)
-    assert not service.worker_is_current(successor)
+    assert service._fingerprint(successor) == service._fingerprint(worker_spec)
+    assert service.worker_is_current(worker_spec) and service.worker_is_current(successor)
+    another = replace(worker_spec, native=replace(worker_spec.native, session_id="another-SID"))
+    assert service._fingerprint(another) != service._fingerprint(worker_spec)
+    assert not service.worker_is_current(another)
 
 
 @pytest.fixture
@@ -713,10 +716,11 @@ def closed_worker(worker_spec, processes):
 from pathlib import Path
 sys.path.insert(0,sys.argv[1])
 from git_harness.processes import WorkerSpec,worker
-from git_harness.session import Target,read_registration,registered_owner
+from git_harness.session import Target,NativeSession,read_registration,registered_owner
 target=Target(Path(sys.argv[2]),Path.cwd())
 owner,_=registered_owner(target,read_registration(target))
-spec=WorkerSpec(target,'timers',owner,{'every':60},('fixture-worker',))
+native=NativeSession('fake','A',Path.cwd(),owner=owner)
+spec=WorkerSpec(target,'timers',owner,{'every':60},('fixture-worker',),native=native)
 with worker(spec,lambda:None) as (record,duplicate):
  print(json.dumps(record.public()),flush=True)
 print('closed-context',flush=True)
@@ -931,7 +935,9 @@ def test_stop_revalidates_captured_scope_after_unlocked_wait(
         owner, new_record = successors[0]
         assert registered_owner(target, read_registration(target))[0] == owner != worker_spec.owner
         assert service._record_path(target, new_record).exists()
-        assert service._worker_state(target, new_record)["owner"] == asdict(owner)
+        assert service._worker_state(target, new_record)["owner"] == {
+            "agent_id": owner.agent_id, "process": asdict(owner.process),
+        }
     elif change == "unrelated":
         assert not path.exists()
         assert read_registration(target)["triggers"]["timers"]["unrelated"] == timer(every=61)
@@ -979,7 +985,9 @@ def test_new_same_owner_worker_cannot_be_adopted_during_unlocked_completion(
     target = worker_spec.target
     definition = None
     if operation == "remove":
-        triggers.save(target, "timers", "closing", timer(), worker_spec.owner, 1)
+        triggers.save(
+            target, "timers", "closing", timer(), worker_spec.owner, 1, native=worker_spec.native
+        )
         definition = {"name": "closing", "configuration": timer()}
         stored = service._load(path)
         stored["runtime"]["definition"] = definition
@@ -1045,7 +1053,9 @@ def test_new_same_owner_worker_cannot_be_adopted_during_unlocked_completion(
         assert len(created) == 1
         record = created[0][1]
         assert service.worker_status(target, record) == "running"
-        assert service._worker_state(target, record)["owner"] == asdict(worker_spec.owner)
+        assert service._worker_state(target, record)["owner"] == {
+            "agent_id": worker_spec.owner.agent_id, "process": asdict(worker_spec.owner.process),
+        }
         data = read_registration(target)
         assert data["fake"]["session_id"] == "A"
         if operation == "remove":
@@ -1121,3 +1131,29 @@ def test_registration_rebuilds_latest_state_but_never_adopts_a_changed_handoff(
     if successors:
         assert registered_owner(target, data)[0] == successors[0].owner != worker_spec.owner
     assert child.wait(timeout=2) == 0
+
+
+def test_new_worker_record_keeps_only_native_resource_association(worker_spec):
+    with service.worker(worker_spec, lambda: None) as (record, duplicate):
+        assert not duplicate
+        state = service._worker_state(worker_spec.target, record)
+        assert state["owner"] == {
+            "agent_id": worker_spec.owner.agent_id,
+            "process": asdict(worker_spec.owner.process),
+        }
+        assert state["recipient"] == {
+            "harness": "fake", "session_id": "A", "endpoints": {},
+        }
+        assert not {"generation", "runtime_id", "receipt", "activation"} & state.keys()
+
+
+def test_unknown_native_process_cannot_initialize_a_new_worker(worker_spec, monkeypatch):
+    from git_harness import session
+
+    monkeypatch.setattr(session, "process_alive", lambda *a: None)
+    assert service.worker_is_current(worker_spec)  # An existing worker can wait on unknown activity.
+    with pytest.raises(GitHarnessError), service.worker(
+        worker_spec, lambda: pytest.fail("unverified Native process initialized worker")
+    ):
+        pytest.fail("unverified Native process published worker")
+    assert service.read_workers(worker_spec.target, "timers") == []

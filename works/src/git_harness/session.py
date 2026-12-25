@@ -531,7 +531,11 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
         native = result.session
         if (
             (native.harness, native.session_id) != (harness, sid)
-            or native.launch_directory != origin.launch_directory
+            or not isinstance(native.launch_directory, Path)
+            or not native.launch_directory.is_absolute()
+            or native.launch_directory.resolve() != native.launch_directory
+            or (origin.history_context is not None
+                and native.launch_directory != origin.launch_directory)
             or not isinstance(native.owner, RuntimeOwner)
             or not isinstance(native.owner.process, ProcessIdentity)
             or type(native.owner.process.pid) is not int
@@ -808,7 +812,13 @@ def register(
     """Retire outside the target lock, then publish the revalidated original handoff."""
     from . import local_state
     from .harnesses.base import ProbeRequest, ProbeResult
-    from .processes import _prepare_worker_stop, _record, _worker_state, read_workers
+    from .processes import (
+        _prepare_worker_stop,
+        _record,
+        _resource_owner,
+        _worker_state,
+        read_workers,
+    )
     from .runtime import Budget
 
     budget = Budget(timeout)
@@ -984,7 +994,11 @@ def register(
                     if report["status"] == "unknown":
                         raise local_state.unknown("worker set changed during retirement")
                     record = _record(report, kind)
-                    if local_state.owner(_worker_state(target, record)["owner"]) == old_owner:
+                    resource = _resource_owner(_worker_state(target, record)["owner"])
+                    if (
+                        resource.agent_id == old_owner.agent_id
+                        and resource.process == old_owner.process
+                    ):
                         raise local_state.unknown(
                             "original runtime started another worker during retirement"
                         )

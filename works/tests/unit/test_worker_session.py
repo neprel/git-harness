@@ -5,7 +5,13 @@ import pytest
 
 from git_harness.delivery import DeliveryResult, DeliveryStatus
 from git_harness.errors import GitHarnessError
-from git_harness.harnesses.base import Activity, Capability, ProbeResult, Unsupported
+from git_harness.harnesses.base import (
+    Activity,
+    Capability,
+    DiscoverResult,
+    ProbeResult,
+    Unsupported,
+)
 from git_harness.processes import ProcessIdentity, WorkerSession, WorkerSpec
 from git_harness.session import (
     NativeSession,
@@ -29,7 +35,13 @@ def monitor(workspace, fake_harness, fake_clock):
         target, NativeSession("fake", "native-A", workspace.work, owner=owner), fake_harness, 1
     )
     owner = registered_owner(target, read_registration(target))[0]
-    spec = WorkerSpec(target, "timers", owner, {}, ("git-harness", "timer", "--every", "1m"))
+    native = NativeSession("fake", "native-A", workspace.work, owner=owner)
+    fake_harness.discover = lambda request: DiscoverResult(
+        native, ("actual fake Native association",)
+    )
+    spec = WorkerSpec(
+        target, "timers", owner, {}, ("git-harness", "timer", "--every", "1m"), native=native
+    )
     return WorkerSession(spec, {"fake": fake_harness}, 1, 600, clock=fake_clock.monotonic)
 
 
@@ -166,7 +178,7 @@ def test_only_explicit_sigterm_skips_duplicate_owner_ended_checkpoint(monitor, m
     from git_harness import history, processes, session
 
     monitor.check()
-    assert monitor._receipt is not None
+    assert monitor._source is not None
     monitor._owner_ended = True
     monkeypatch.setattr(session, "process_alive", lambda process: False)
     calls = []
@@ -195,7 +207,7 @@ def test_only_explicit_sigterm_skips_duplicate_owner_ended_checkpoint(monitor, m
         if ending != "sigterm_cleanup":
             assert error.value.code == (0 if ending == "sigterm" else 7)
     assert len(calls) == (0 if ending.startswith("sigterm") else 1)
-    assert monitor._receipt is None
+    assert monitor._source is None
     monitor.finish()
     assert len(calls) == (0 if ending.startswith("sigterm") else 1)
 
@@ -247,4 +259,16 @@ def test_timer_and_watcher_finally_keep_normal_checkpoint_but_skip_sigterm_dupli
     else:
         assert command.execute(args) == 0
     assert len(calls) == (0 if terminated else 1)
-    assert monitor._receipt is None
+    assert monitor._source is None
+
+
+def test_unknown_native_process_keeps_pending_worker_without_counting_offline(
+    monitor, monkeypatch, fake_harness,
+):
+    from git_harness import session
+
+    monkeypatch.setattr(session, "process_alive", lambda process: None)
+    assert monitor.check().available is None
+    assert monitor.offline_since is None
+    assert monitor.send("pending").status is DeliveryStatus.DEFERRED
+    assert fake_harness.sent == []
