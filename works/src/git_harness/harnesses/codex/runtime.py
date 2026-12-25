@@ -27,8 +27,11 @@ def discover(request):
     """Locate the existing Native daemon from a read origin and current kernel peer."""
     budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
     selected = NativeSession(
-        "codex", request.session_id, request.launch_directory.resolve(),
-        request.endpoints or {}, history_context=request.history_context,
+        "codex",
+        request.session_id,
+        request.launch_directory.resolve(),
+        request.endpoints or {},
+        history_context=request.history_context,
     )
     home = read_context.home(selected) if selected.history_context is not None else None
     address = selected.endpoints.get("socket")
@@ -53,7 +56,14 @@ def discover(request):
         if home is not None and home != actual_home:
             raise api.APIError("Codex native profile differs from selected origin")
         home = actual_home
-        owned.server(identity, endpoint, selected.launch_directory, home, budget)
+        owned.server(
+            identity,
+            endpoint,
+            selected.launch_directory,
+            home,
+            budget,
+            selected=request.registration_path,
+        )
         if peer_identity(connection) != (pid, uid):
             raise api.APIError("Codex native daemon changed during discovery")
     with api.Client(endpoint, identity, home, budget.remaining()) as client:
@@ -70,7 +80,7 @@ def discover(request):
 
 
 @contextmanager
-def connection(native, budget):
+def connection(native, budget, *, selected=None):
     owner = native.owner
     if (
         native.harness != "codex"
@@ -84,13 +94,15 @@ def connection(native, budget):
     if not isinstance(endpoint, str) or not endpoint or "\0" in endpoint:
         raise api.APIError("Codex owned endpoint is missing")
     endpoint = Path(endpoint)
-    owned.server(owner.process, endpoint, native.launch_directory, home, budget)
+    owned.server(owner.process, endpoint, native.launch_directory, home, budget, selected=selected)
     captured = owned.endpoint_identity(endpoint)
     with api.Client(endpoint, owner.process, home, budget.remaining()) as client:
         yield client
         # Metadata and admission must still belong to the exact pinned process,
         # not merely a PID which has exec'd another program during the request.
-        owned.server(owner.process, endpoint, native.launch_directory, home, budget)
+        owned.server(
+            owner.process, endpoint, native.launch_directory, home, budget, selected=selected
+        )
         if owned.endpoint_identity(endpoint) != captured:
             raise api.APIError("Codex owned endpoint changed during request")
 
@@ -154,7 +166,6 @@ def writer_active(native, budget):
         return False
 
 
-
 class OwnedAdapter(Adapter):
     """Probe and deliver against existing native identity without starting a server."""
 
@@ -171,7 +182,7 @@ class OwnedAdapter(Adapter):
                 if alive is None:
                     raise api.APIError("Codex native owner lifetime is unknown")
                 if alive:
-                    with connection(native, budget) as client:
+                    with connection(native, budget, selected=request.registration_path) as client:
                         row = client.thread(native.session_id, native.launch_directory)
                         if (
                             not row.loaded
@@ -215,7 +226,9 @@ class OwnedAdapter(Adapter):
             )
         completed = False
         try:
-            with connection(request.session, Budget(request.timeout)) as client:
+            with connection(
+                request.session, Budget(request.timeout), selected=request.registration_path
+            ) as client:
                 client.queue(
                     request.session.session_id,
                     request.session.launch_directory,

@@ -50,7 +50,15 @@ def server(identity, endpoint, cwd, home, budget, *, selected=None):
         )
         or (not shared and native_cwd != cwd.resolve())
         or storage.native_home(environment) != home.resolve()
-        or (selected is not None and environment.get(registration.REGISTRATION) != str(selected))
+        or (
+            selected is not None
+            and not shared
+            and (
+                not isinstance(environment.get(registration.REGISTRATION), str)
+                or registration.selected_file(environment[registration.REGISTRATION])
+                != selected.resolve()
+            )
+        )
     ):
         raise api.APIError("Codex owned-server process context differs")
     if shared or endpoint.exists() or endpoint.is_symlink():

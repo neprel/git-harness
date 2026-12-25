@@ -1905,7 +1905,14 @@ def test_shared_server_requires_exact_private_profile_and_socket_identity(
             owned.server(native, endpoint, workspace.work, home, Budget(1))
         assert checked == []
     else:
-        owned.server(native, endpoint, workspace.work, home, Budget(1))
+        owned.server(
+            native,
+            endpoint,
+            workspace.work,
+            home,
+            Budget(1),
+            selected=workspace.work / "explicit.json",
+        )
         assert checked == [endpoint]
 
 

@@ -22,6 +22,7 @@ from git_harness.harnesses.base import (
 )
 from git_harness.harnesses.codex import api, owned, read_context, runtime, storage
 from git_harness.harnesses.codex.api import Client as ProtocolClient
+from git_harness.harnesses.codex.owned import server as NativeServer
 from git_harness.history import HistoryConflict, ProjectionBoundary
 from git_harness.processes import ProcessIdentity
 from git_harness.runtime import Budget
@@ -193,7 +194,7 @@ def test_completed_queue_survives_connection_close_error(native, live, monkeypat
 
 
 def test_prequeue_native_process_failure_performs_no_submission(native, live, monkeypatch):
-    def failed(*args):
+    def failed(*args, **kwargs):
         raise api.APIError("actual process changed before request")
 
     monkeypatch.setattr(owned, "server", failed)
@@ -489,3 +490,46 @@ def test_private_runtime_does_not_replace_public_adapter():
 
     assert runtime.OwnedAdapter().capabilities == runtime.Adapter.capabilities
     assert type(HARNESSES["codex"]) is runtime.Adapter
+
+
+@pytest.mark.parametrize("route", ["selected", "alias", "foreign", "missing-native-target"])
+def test_managed_action_checks_native_target_before_probe_or_queue(
+    native, live, workspace, monkeypatch, route
+):
+    import os
+
+    from git_harness.harnesses.codex import registration
+
+    target = workspace.work / "selected.json"
+    target.write_text("{}")
+    selected = target
+    if route == "foreign":
+        selected = workspace.work / "foreign.json"
+    elif route == "alias":
+        selected = workspace.work / "target-alias"
+        selected.symlink_to(target)
+    environment = {**workspace.environment, registration.REGISTRATION: str(target)}
+    if route == "missing-native-target":
+        del environment[registration.REGISTRATION]
+    binary = workspace.bin / "fake-native"
+    endpoint = workspace.work / "native.sock"
+    native = replace(native, endpoints={"socket": str(endpoint)})
+    facts = (
+        native.owner.process,
+        os.getuid(),
+        binary,
+        (str(binary), "app-server", "--listen", "unix://" + str(endpoint)),
+        native.launch_directory,
+        environment,
+    )
+    monkeypatch.setattr(registration, "_snapshot", lambda process: facts)
+    monkeypatch.setattr(owned, "executable", lambda *args: binary)
+    monkeypatch.setattr(owned, "server", NativeServer)
+    ready = runtime.OwnedAdapter().probe(ProbeRequest(native, 1, registration_path=selected))
+    sent = runtime.OwnedAdapter().send(SendRequest(native, "one", 1, native.owner, selected))
+    if route in {"foreign", "missing-native-target"}:
+        assert ready.available is None and sent.status is DeliveryStatus.UNCERTAIN
+        assert live.calls == []
+    else:
+        assert ready.available is True and sent.status is DeliveryStatus.ACCEPTED
+        assert sum(isinstance(call, tuple) and call[0] == "queue" for call in live.calls) == 1

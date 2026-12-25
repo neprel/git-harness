@@ -43,10 +43,11 @@ def recipient(tmp_path, monkeypatch):
             )
             monkeypatch.setattr(owned, "endpoint_identity", lambda endpoint: ("actual alias", 1))
 
-            def verify(identity, endpoint, cwd, profile, budget):
+            def verify(identity, endpoint, cwd, profile, budget, *, selected=None):
                 assert identity.pid == os.getpid()
                 assert (endpoint, cwd, profile) == (path, home, home)
                 assert 0 < budget.remaining() <= 1
+                assert selected == request.registration_path
                 calls.append("server")
 
             monkeypatch.setattr(owned, "server", verify)
@@ -105,7 +106,7 @@ def test_changed_or_unverified_native_root_never_becomes_current(recipient, monk
         monkeypatch.setattr(runtime, "peer_identity", lambda _: (os.getpid(), os.getuid() + 1))
     elif change == "server":
 
-        def unknown(*args):
+        def unknown(*args, **kwargs):
             raise api.APIError("Native process association cannot be established")
 
         monkeypatch.setattr(owned, "server", unknown)
@@ -121,3 +122,21 @@ def test_changed_or_unverified_native_root_never_becomes_current(recipient, monk
         monkeypatch.setattr(owned, "endpoint_identity", replaced)
     with pytest.raises(api.APIError):
         runtime.discover(recipient.request)
+
+
+def test_discovery_forwards_requested_target_before_any_native_rpc(recipient, monkeypatch):
+    from dataclasses import replace
+
+    target = recipient.request.launch_directory / "foreign.json"
+    calls = []
+
+    def selected(identity, endpoint, cwd, home, budget, *, selected=None):
+        calls.append("target-check")
+        assert selected == target
+        raise api.APIError("managed native target differs")
+
+    monkeypatch.setattr(owned, "server", selected)
+    monkeypatch.setattr(api, "Client", lambda *args: pytest.fail("foreign target RPC"))
+    with pytest.raises(api.APIError, match="managed native target differs"):
+        runtime.discover(replace(recipient.request, registration_path=target))
+    assert calls == ["target-check"]
