@@ -3,8 +3,7 @@
 import json
 import os
 import sys
-from dataclasses import asdict, replace
-from pathlib import Path
+from dataclasses import replace
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -12,8 +11,6 @@ import psutil
 import pytest
 
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.antigravity import read_context as antigravity_context
-from git_harness.harnesses.antigravity import runtime as antigravity_runtime
 from git_harness.harnesses.base import Activity, ProbeResult, ReadHistoryRequest
 from git_harness.harnesses.claude import supervisor
 from git_harness.harnesses.codex import adapter as codex_adapter
@@ -181,8 +178,7 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
     child = processes.spawn(
         [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
     )
-    owner = RuntimeOwner(
-        "", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()))
+    owner = RuntimeOwner("", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()))
     register(
         target, NativeSession("fixture", "original", request.launch_directory, owner=owner), seed, 5
     )
@@ -276,21 +272,6 @@ def register_ended_model(target, native, adapters, processes):
         [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
     )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
-    runtime_id = "synthetic-ended-" + native.harness
-    if native.harness == "antigravity":
-        executable = Path(psutil.Process(child.pid).exe()).resolve()
-        runtime_id = "antigravity-owned-v1:" + json.dumps(
-            {
-                "version": 1,
-                "native_id": native.session_id,
-                "home": str(antigravity_context.home(native)),
-                "target": str(target.path),
-                "view": str(antigravity_runtime._view_path(target, identity)),
-                "generation": uuid4().hex,
-                "process": asdict(identity),
-                "executable": str(executable),
-            }
-        )
     register(
         target,
         replace(native, owner=RuntimeOwner("", identity)),
@@ -447,19 +428,21 @@ def test_nested_histories_and_foreground_background_cleanup_are_independent(rout
             value.content
         ]
         # Worker ownership starts after offline materialization, not during it.
-        register(target, NativeSession("fixture", str(index), cwd, owner=owner), seed, 5)
-        states.append((target, store, environment, seed, result.target_session_id))
+        captured = NativeSession("fixture", str(index), cwd, owner=owner)
+        data = register(target, captured, seed, 5)
+        captured = replace(captured, owner=replace(owner, agent_id=data["agent_id"]))
+        states.append((target, store, environment, seed, result.target_session_id, captured))
     first, second = states
-    foreground, report = spawn_worker(processes, first[0], "--name", "nested-foreground")
+    foreground, report = spawn_worker(processes, first[0], first[5], "--name", "nested-foreground")
     background = start_background(
-        worker_spec(second[0], name="nested-background"),
-        worker_arguments(second[0], "--name", "nested-background"),
+        worker_spec(second[0], second[5], name="nested-background"),
+        worker_arguments(second[0], second[5], "--name", "nested-background"),
         3,
         log_file=request.launch_directory / "worker.log",
     )
     try:
         assert background["status"] == "ready" and not background["duplicate"]
-        assert worker_is_current(worker_spec(second[0], name="nested-background"))
+        assert worker_is_current(worker_spec(second[0], second[5], name="nested-background"))
         assert read_workers(second[0], "watchers"), (
             request.launch_directory / "worker.log"
         ).read_text()

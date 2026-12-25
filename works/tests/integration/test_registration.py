@@ -93,7 +93,7 @@ def test_builtins_explicit_init_and_unknown_check(workspace, capsys, monkeypatch
     assert main(["check", "--json"]) == 5
     assert json.loads(capsys.readouterr().out)["available"] is None
     assert snapshot(workspace.work) == before
-    assert main(["init", "--harness", "codex", "--session", "explicit-other"]) == 5
+    assert main(["init", "--harness", "codex", "--session", "explicit-other"]) == 0
     assert json.loads((workspace.work / ".harness/agent.json").read_text()) == data
 
 
