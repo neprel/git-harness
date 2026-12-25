@@ -524,3 +524,31 @@ def test_late_helper_requires_original_or_actual_own_child_selection(owned, monk
     assert [item[0] for item in owned.calls] == (
         ["spawn", "sync"] if mode == "own-hook" else ["spawn"]
     )
+
+
+def test_receipt_keeps_complete_prepared_native_source_and_socket_identity(owned, monkeypatch):
+    from dataclasses import replace
+
+    from git_harness.harnesses.claude import inbox
+
+    prepared, receipts = [], []
+    def preserve(native, target, timeout):
+        selected = replace(native, endpoints={"socket": "/synthetic/native.sock"})
+        selected = replace(selected, history_context=read_context.encode(
+            selected, supervisor.native_home(owned.env), client_version="prepared-version",
+        ))
+        prepared.append(selected)
+        return selected
+    def publish(target, native, adapter, timeout, **options):
+        options["_prepare_session"](native)
+        return dict(owned.descriptor)
+    monkeypatch.setattr(inbox, "preserve_endpoint", preserve)
+    monkeypatch.setattr(inbox, "endpoint", lambda value: (value, (1, 2)))
+    monkeypatch.setattr(supervisor, "register", publish)
+    monkeypatch.setattr(supervisor, "finalize", lambda receipt, *args, **kwargs:
+                        receipts.append(receipt) or True)
+    assert run(owned) == 0
+    assert len(receipts) == len(prepared) == 1
+    assert receipts[0].native == replace(prepared[0], owner=receipts[0].owner)
+    assert receipts[0].native.owner.process == prepared[0].owner.process
+    assert receipts[0].socket_identity == (1, 2)

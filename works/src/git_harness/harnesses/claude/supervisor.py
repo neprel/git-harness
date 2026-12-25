@@ -18,6 +18,7 @@ from ...session import (
     NativeSession,
     RuntimeOwner,
     Target,
+    process_alive,
     read_registration,
     register,
     same_registration,
@@ -35,12 +36,18 @@ class OwnedUnknown(Exception):
     """The requested owned foreground candidate cannot be verified."""
 
 
+class Superseded(OwnedUnknown):
+    """Another selected frontend owns publication; the old source remains intact."""
+
+
 @dataclass(frozen=True)
 class Receipt:
     target: Target
     session_id: str
     owner: RuntimeOwner
     fresh: bool = False
+    native: NativeSession | None = None
+    socket_identity: tuple[int, int] | None = None
 
 
 def supported_platform():
@@ -59,24 +66,97 @@ def verify_client(path, timeout):
     return resolved
 
 
-def finalize(receipt, adapters, environment, *, timeout=None, stop_timeout=None, checkpoint=True):
+def closed_selection_guard(receipt, budget):
+    """Original ended child and its Native address, never today's arbitrary SID."""
+    import socket
+
+    from ...runtime import peer_identity
+    from . import inbox
+
+    native = receipt.native
+    if native is None or native.owner != receipt.owner:
+        raise OwnedUnknown("Claude final checkpoint has no captured Native source")
+    before = read_registration(receipt.target)
+    endpoint = native.endpoints.get("socket")
+
+    def check():
+        if process_alive(native.owner.process) is not False:
+            raise OwnedUnknown("Claude final checkpoint child is not positively ended")
+        data = read_registration(receipt.target)
+        if not same_registration(data, before) or (
+            data["agent_id"] != native.owner.agent_id or data["harness"] != "claude"
+            or data["claude"].get("socket") != endpoint
+            or data.get("tmux", {}) != {
+                key.removeprefix("tmux_"): value for key, value in native.endpoints.items()
+                if key.startswith("tmux_")
+            }
+        ):
+            raise Superseded("Claude final checkpoint was superseded by another frontend")
+        if endpoint is None:
+            if data["claude"].get("session_id") != native.session_id:
+                raise OwnedUnknown("Claude changed SID has no captured Native endpoint")
+        else:
+            try:
+                address = inbox.endpoint(endpoint)
+            except FileNotFoundError:
+                address = None  # The positively ended child's own socket was removed.
+            if address is not None:
+                if receipt.socket_identity is None or address[1] != receipt.socket_identity:
+                    raise OwnedUnknown("Claude final checkpoint socket was replaced")
+                with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+                    client.settimeout(budget.remaining())
+                    try:
+                        client.connect(endpoint)
+                    except (FileNotFoundError, ConnectionRefusedError):
+                        pass  # Removed/closed original endpoint, not another active peer.
+                    else:
+                        pid, uid = peer_identity(client)
+                        if (pid, uid) != (native.owner.process.pid, os.geteuid()):
+                            raise OwnedUnknown("Claude final checkpoint endpoint has another peer")
+                        if _process(pid).create_time() != native.owner.process.created_at:
+                            raise OwnedUnknown("Claude final checkpoint peer birth changed")
+                try:
+                    after = inbox.endpoint(endpoint)
+                except FileNotFoundError:
+                    after = None
+                if after is not None and after != address:
+                    raise OwnedUnknown("Claude final checkpoint socket changed during observation")
+        if not same_registration(read_registration(receipt.target), before):
+            raise OwnedUnknown("Claude selection changed during final checkpoint observation")
+        budget.remaining()
+
+    check()
+    return check
+
+
+def finalize(receipt, adapters, environment, *, timeout=None, stop_timeout=None, checkpoint=True,
+             normal=True):
     """Checkpoint the captured source; this helper creates no restored workers."""
     clean = True
     try:
         if checkpoint:
+            budget = Budget(duration(DEFAULTS.timeout) if timeout is None else timeout)
+            source = receipt.native if normal and receipt.native is not None \
+                and receipt.native.endpoints.get("socket") else None
+            guard = closed_selection_guard(receipt, budget) if source is not None else None
             synchronize(
                 HistoryStore(receipt.target, Environment.from_environ(environment)),
                 adapters,
                 environment,
                 SyncRequest(
-                    duration(DEFAULTS.timeout) if timeout is None else timeout,
+                    budget.remaining(),
                     expected_owner=receipt.owner,
                     expected_source=SourceIdentity("claude", receipt.session_id),
                     enable=False,
                     allow_empty=receipt.fresh,
                 ),
+                **({"_checkpoint_guard": guard, "_captured_read_source": source}
+                   if source is not None else {}),
             )
-    except (OSError, ValueError, GitHarnessError):
+    except Superseded:
+        print("git-harness: original Claude checkpoint skipped after another frontend selected",
+              file=sys.stderr)
+    except (OSError, ValueError, GitHarnessError, OwnedUnknown, psutil.Error):
         clean = False
         print("git-harness: Claude original-owner final sync failed", file=sys.stderr)
     return clean
@@ -193,6 +273,18 @@ def supervise(
                                 raise OwnedUnknown(
                                     "Claude startup was superseded by another selection"
                                 )
+                        prepared_native, socket_identity = native, None
+                        def prepare(selected):
+                            nonlocal prepared_native, socket_identity
+                            from .inbox import endpoint
+
+                            prepared_native = preserve_endpoint(
+                                selected, target, budget.remaining(),
+                            )
+                            value = prepared_native.endpoints.get("socket")
+                            socket_identity = endpoint(value)[1] if value is not None else None
+                            return prepared_native
+
                         committed = register(
                             target,
                             native,
@@ -200,9 +292,7 @@ def supervise(
                             budget.remaining(),
                             adapters=adapters,
                             expected_registration=selected,
-                            _prepare_session=lambda selected: preserve_endpoint(
-                                selected, target, budget.remaining()
-                            ),
+                            _prepare_session=prepare,
                         )
                         if (
                             committed.get("harness") != "claude"
@@ -215,6 +305,10 @@ def supervise(
                             sid,
                             replace(native.owner, agent_id=committed["agent_id"]),
                             fresh=not resumed,
+                            native=replace(prepared_native, owner=replace(
+                                prepared_native.owner, agent_id=committed["agent_id"],
+                            )),
+                            socket_identity=socket_identity,
                         )
                     except metadata.MetadataUnknown as error:
                         details = metadata.failure_details(error)
@@ -258,7 +352,8 @@ def supervise(
             print(
                 f"git-harness: Claude owned startup did not confirm init{failure}", file=sys.stderr
             )
-        clean = finalize(receipt, adapters, environment) if receipt is not None else False
+        clean = finalize(receipt, adapters, environment, normal=child.returncode == 0) \
+            if receipt is not None else False
     code = child.returncode
     code = code if code >= 0 else 128 - code
     return code if code else (0 if clean else 1)

@@ -1983,9 +1983,10 @@ class SyncResult:
 
 
 def _sync_guard(
-    store: HistoryStore, data: dict | None, request: SyncRequest, adapters=None
+    store: HistoryStore, data: dict | None, request: SyncRequest, adapters=None,
+    captured_read_source: NativeSession | None = None,
 ) -> None:
-    from .session import read_registration, same_registration
+    from .session import NativeSession, read_registration, same_registration
 
     actual = read_registration(store.target) if store.target.path.exists() else None
     if not same_registration(actual, data):
@@ -1999,7 +2000,14 @@ def _sync_guard(
         if actual is None or actual["agent_id"] != expected.agent_id:
             raise HistoryConflict("synchronization belongs to another logical agent")
         current = SourceIdentity(actual["harness"], actual[actual["harness"]]["session_id"])
-        if request.expected_source != current or not expected.agent_id:
+        original = (
+            isinstance(captured_read_source, NativeSession)
+            and captured_read_source.owner == expected
+            and SourceIdentity(captured_read_source.harness, captured_read_source.session_id)
+            == request.expected_source
+            and captured_read_source.harness == current.harness
+        )
+        if (request.expected_source != current and not original) or not expected.agent_id:
             raise HistoryConflict("synchronization hook has no exact current owner")
 
 
@@ -2019,6 +2027,7 @@ class _Synchronization:
         before_materialize,
         read_dry_run=None,
         checkpoint_guard=None,
+        captured_read_source=None,
     ):
         from .harnesses.base import clean_environment
 
@@ -2029,6 +2038,7 @@ class _Synchronization:
         self.recovered = False
         self.before_materialize = before_materialize
         self.checkpoint_guard = checkpoint_guard
+        self.captured_read_source = captured_read_source
         self.initial = writer.snapshot
         self.was_enabled = was_enabled
         try:
@@ -2059,7 +2069,8 @@ class _Synchronization:
                 self.warning(message)
 
     def guard(self) -> None:
-        _sync_guard(self.store, self.data, self.request, self.adapters)
+        _sync_guard(self.store, self.data, self.request, self.adapters,
+                    getattr(self, "captured_read_source", None))
 
     def observe_checkpoint(self):
         if self.checkpoint_guard is not None:
@@ -2095,6 +2106,9 @@ class _Synchronization:
                 )
             return native
 
+        original = getattr(self, "captured_read_source", None)
+        if original is not None and source == SourceIdentity(original.harness, original.session_id):
+            return captured(original)
         if self.data is not None and source == self.current:
             owner = self.request.expected_owner
             if owner is None:
@@ -2667,9 +2681,10 @@ def synchronize(
     | None = None,
     _read_dry_run: bool | None = None,
     _checkpoint_guard: Callable[[], None] | None = None,
+    _captured_read_source: NativeSession | None = None,
 ) -> SyncResult:
     """Shared command/run synchronization, with exact read-only preview semantics."""
-    from .session import read_registration
+    from .session import NativeSession, read_registration
 
     if (
         type(request.timeout) not in {float, int}
@@ -2682,6 +2697,17 @@ def synchronize(
         or (_read_dry_run is not None and type(_read_dry_run) is not bool)
     ):
         raise _invalid("synchronization requires valid explicit options")
+    if _captured_read_source is not None:
+        if (
+            not isinstance(_captured_read_source, NativeSession)
+            or _captured_read_source.owner is None
+            or _captured_read_source.owner != request.expected_owner
+            or SourceIdentity(_captured_read_source.harness, _captured_read_source.session_id)
+            != request.expected_source
+            or not callable(_checkpoint_guard) or request.enable or request.dry_run
+        ):
+            raise _invalid("captured checkpoint needs its original source and selection guard")
+        _checkpoint_guard()
     data = read_registration(store.target) if store.target.path.exists() else None
     was_enabled = store.index_path.exists()
     if not request.enable and not store.index_path.exists() and not store.journal.exists():
@@ -2704,14 +2730,14 @@ def synchronize(
             "disabled",
             history_pin=pin,
         )
-    _sync_guard(store, data, request, adapters)
+    _sync_guard(store, data, request, adapters, _captured_read_source)
     context = (
         store.preview()
         if request.dry_run
         else store.writer(
             create=request.enable,
             timeout=request.timeout,
-            guard=lambda: _sync_guard(store, data, request, adapters),
+            guard=lambda: _sync_guard(store, data, request, adapters, _captured_read_source),
         )
     )
     with context as writer:
@@ -2727,4 +2753,5 @@ def synchronize(
             before_materialize,
             request.dry_run if _read_dry_run is None else _read_dry_run,
             _checkpoint_guard,
+            _captured_read_source,
         ).execute()
