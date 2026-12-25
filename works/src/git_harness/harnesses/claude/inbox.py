@@ -140,7 +140,7 @@ def send(request):
 
 
 def preserve_endpoint(native, target):
-    """Keep a hook's endpoint when the same managed supervisor publishes later."""
+    """Keep the validated same-child read context and any hook-published socket."""
     if not target.path.exists():
         return native
     data = read_registration(target)
@@ -155,11 +155,15 @@ def preserve_endpoint(native, target):
         and current.session_id == native.session_id
         and current.launch_directory == native.launch_directory
         and read_context.home(current) == read_context.home(native)
-        and "socket" in current.endpoints
     ):
         from dataclasses import replace
 
+        socket_endpoint = (
+            {"socket": current.endpoints["socket"]} if "socket" in current.endpoints else {}
+        )
         return replace(
-            native, endpoints={**native.endpoints, "socket": current.endpoints["socket"]}
+            native,
+            endpoints={**native.endpoints, **socket_endpoint},
+            history_context=current.history_context,
         )
     return native

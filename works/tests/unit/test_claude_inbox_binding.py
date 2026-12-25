@@ -50,8 +50,9 @@ def test_direct_hook_captures_socket_without_channel_or_native_send(native, addr
     assert read_context.home(first) == native.home
 
 
-def test_managed_hook_and_later_supervisor_share_endpoint_without_new_receipt(
-    native, address, monkeypatch
+@pytest.mark.parametrize("with_socket", [False, True])
+def test_managed_hook_and_later_supervisor_preserve_checkpoint_context(
+    native, address, monkeypatch, with_socket
 ):
     parent = native.process
     environment = {**parent.environ(), launch.REGISTRATION: str(native.target.path)}
@@ -67,19 +68,51 @@ def test_managed_hook_and_later_supervisor_share_endpoint_without_new_receipt(
     monkeypatch.setattr(
         channel_binding, "_process", lambda pid: proxy if pid == parent.pid else original(pid)
     )
-    monkeypatch.setenv(inbox.SOCKET_ENV, address)
+    if with_socket:
+        monkeypatch.setenv(inbox.SOCKET_ENV, address)
+    else:
+        monkeypatch.delenv(inbox.SOCKET_ENV, raising=False)
     hooks.handle(json.dumps(native.payload).encode())
     registered = current(native)
     scope = managed.scope(registered)
     assert scope["target"] == native.target.path and scope["child"] == registered.owner.process
-    assert registered.endpoints == {"socket": address}
-    pending = replace(registered, endpoints={"tmux_pane_id": "%0"})
-    merged = inbox.preserve_endpoint(pending, native.target)
-    assert merged.endpoints == {"socket": address, "tmux_pane_id": "%0"}
-    assert merged.owner is pending.owner
-    assert merged.history_context == pending.history_context
-    hooks.handle(json.dumps(native.payload).encode())
-    assert current(native).owner == registered.owner
+    assert registered.endpoints == ({"socket": address} if with_socket else {})
+    from git_harness import history
+    from git_harness.harnesses import HARNESSES
+    from git_harness.session import register
+
+    source = history.SourceIdentity("claude", registered.session_id)
+    sync = object.__new__(history._Synchronization)
+    sync.store = SimpleNamespace(target=native.target)
+    sync.writer = SimpleNamespace(
+        snapshot=SimpleNamespace(
+            sessions={
+                source.key: SimpleNamespace(history_context=registered.history_context),
+            }
+        )
+    )
+    sync.current = source
+    sync.data = read_registration(native.target)
+    assert sync.native(source).history_context == registered.history_context
+    pending = replace(
+        registered,
+        endpoints={"tmux_pane_id": "%0"},
+        history_context=read_context.encode(registered, native.home, client_version="2.1.358"),
+    )
+    assert pending.history_context != registered.history_context
+    register(
+        native.target,
+        pending,
+        HARNESSES["claude"],
+        1,
+        _prepare_session=lambda selected: inbox.preserve_endpoint(selected, native.target),
+    )
+    sync.data = read_registration(native.target)
+    selected = sync.native(source)  # The actual checkpoint source-context guard.
+    assert selected.history_context == registered.history_context
+    assert selected.endpoints["tmux_pane_id"] == "%0"
+    assert selected.endpoints.get("socket") == (address if with_socket else None)
+    assert selected.owner == registered.owner
 
 
 @pytest.mark.parametrize("foreign", ["sid", "process", "profile"])
