@@ -42,3 +42,6 @@ Independent aggregate review and owner confirmation are still required before fu
 
 ## Owner scope confirmation — 2026-12-25
 Owner answered yes to new session as sole message/common-history target after Continue; old native conversation is untouched. Owner agreed duplicated ownership machinery must be removed rather than relocated. These are confirmed decisions for spec-plan, not pending questions. Preserve existing history and distinguish necessary conversation metadata/atomic-save mechanics/real trigger resources from obsolete ownership ledgers. No protocol receipt service or storage-format migration is selected. Exact draft approval and implementation estimation follow the normal route.
+
+## Native concurrency baseline requested by owner
+Investigate SAME nativeSID/SAMEcwd/two terminals across all five clients before fixing attach-versus-resume-versus-newSID policy. Prior blanket fresh-SID recommendation is provisional; owner confirmed latest-selection routing and old conversation preservation, not a specific native duplication mechanism. Distinguish shared-server multi-view from two independent writers and compare persistence/resume/exit behavior. No additional Native executions are authorized. Findings will be linked from two scoped contributions and one manager matrix.

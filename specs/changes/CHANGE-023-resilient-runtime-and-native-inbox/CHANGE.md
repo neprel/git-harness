@@ -15,3 +15,6 @@ Complete proposed contract/scenario replacements and exact Changes/base list are
 
 # Review and approval
 Pending full artifacts and independent static review. Owner confirmed scope, not this incomplete packet.
+
+# Native behavior prerequisite refinement
+Owner additionally directs same-nativeSID/same-cwd/multiple-terminal research for all five harnesses as the reference for Git Harness behavior. Hold unconditional fresh-SID-on-Continue design while comparing native attach/resume/fork/reject behavior and persistence/exit limits. Confirmed latest-selection routing, old conversation preservation and removal of duplicated ownership ledgers remain. Existing packet is still an incomplete draft; no full artifact/static approval/implementation authority. See canonical TASK102 for scoped research owners.
