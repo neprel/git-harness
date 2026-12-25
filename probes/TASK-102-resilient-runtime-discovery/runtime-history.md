@@ -1,6 +1,6 @@
 # Runtime and history reliability — reviewer/1
 
-Research only, 2026-12-25. Owner decisions in [TASK-102](../../tasks/review/.unassigned/TASK-102-resilient-runtime-history-and-claude-inbox-discovery.md) govern the proposed changes; existing guards/tests are implementation evidence, not reasons to reject simplification. Eleven inspected runtime/history source files match released `5d080849c24ea7538041864480dfc102893e66ad`. No live target/profile/runtime inspection, native execution, process action, delivery, product edit or inference call was performed. No historical reboot failure was reproduced or attributed.
+Research only, 2026-12-25. Owner decisions in [TASK-102](../../tasks/review/reviewer/1/TASK-102-resilient-runtime-history-and-claude-inbox-discovery.md) govern the proposed changes; existing guards/tests are implementation evidence, not reasons to reject simplification. Eleven inspected runtime/history source files match released `5d080849c24ea7538041864480dfc102893e66ad`. No live target/profile/runtime inspection, native execution, process action, delivery, product edit or inference call was performed. No historical reboot failure was reproduced or attributed.
 
 ## Recommended minimum
 
