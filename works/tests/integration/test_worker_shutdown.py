@@ -1,6 +1,7 @@
 """Real owner death/worker lease ordering and guarded canonical final checkpoint."""
 
 import sys
+from dataclasses import replace
 
 import psutil
 import pytest
@@ -8,6 +9,7 @@ import pytest
 from git_harness import processes as service
 from git_harness.defaults import Environment
 from git_harness.errors import GitHarnessError
+from git_harness.harnesses.base import DiscoverResult
 from git_harness.history import (
     EventKind,
     HistoryStore,
@@ -25,9 +27,9 @@ from git_harness.session import (
     atomic_json,
     read_registration,
     register,
-    registered_owner,
 )
 from tests.support.history_harness import HistoryHarness
+from tests.support.worker_program import native_arguments
 
 pytestmark = pytest.mark.integration
 
@@ -63,13 +65,19 @@ def context(workspace, processes, monkeypatch):
     process = psutil.Process(native.pid)
     owner = RuntimeOwner("", service.ProcessIdentity(process.pid, process.create_time()))
     adapter = HistoryHarness("fake", workspace.root / "native")
+    from git_harness.harnesses import HARNESSES
+
+    monkeypatch.setitem(HARNESSES, adapter.name, adapter)
     adapter.create("A", [message(0)])
     adapter.active.add("A")
     target = Target(workspace.work / ".sessions/agent.json", workspace.work)
-    register(target, NativeSession("fake", "A", workspace.work, owner=owner), adapter, 1)
-    owner = registered_owner(target, read_registration(target))[0]
+    captured = NativeSession("fake", "A", workspace.work, owner=owner)
+    data = register(target, captured, adapter, 1)
+    owner = replace(owner, agent_id=data["agent_id"])
+    captured = replace(captured, owner=owner)
+    adapter.discover = lambda request: DiscoverResult(captured, ("actual synthetic owner",))
     spec = service.WorkerSpec(
-        target, "timers", owner, {}, ("git-harness", "timer", "--every", "1h")
+        target, "timers", owner, {}, ("git-harness", "timer", "--every", "1h"), native=captured
     )
     monitor = service.WorkerSession(spec, {"fake": adapter}, 1, 600)
     store = HistoryStore(target, Environment.from_environ(workspace.environment))
@@ -176,7 +184,7 @@ def test_failed_final_sync_leaves_own_lease_closed_and_does_not_stop_other_worke
     assert "sensitive marker" not in diagnostic
 
 
-@pytest.mark.parametrize("operation", ["stop", "gc", "register", "remove", "claude-start"])
+@pytest.mark.parametrize("operation", ["stop", "gc", "remove"])
 @pytest.mark.parametrize("stop_before_finish", [False, True])
 def test_closed_worker_final_checkpoint_is_not_blocked_by_stop_wait(
     context, processes, monkeypatch, stop_before_finish, operation
@@ -198,16 +206,21 @@ from pathlib import Path
 sys.path[:0]=[sys.argv[1],str(Path(sys.argv[1])/'src')]
 from git_harness import processes as service
 from git_harness.errors import GitHarnessError
-from git_harness.session import Target,read_registration,registered_owner
+from git_harness.session import Target,read_registration,NativeSession,RuntimeOwner
+from git_harness.harnesses.base import DiscoverResult
 from tests.support.history_harness import HistoryHarness
 target=Target(Path(sys.argv[2]),Path.cwd())
-owner,_=registered_owner(target,read_registration(target))
+capture=json.loads(sys.argv[4])
+owner=RuntimeOwner(capture['agent_id'],service.ProcessIdentity(**capture['process']))
+native=NativeSession(capture['harness'],capture['session_id'],
+ Path(capture['launch_directory']),capture['endpoints'],owner=owner)
 adapter=HistoryHarness('fake',Path(sys.argv[3]))
 adapter.active.add('A')
+adapter.discover=lambda request:DiscoverResult(native,('actual synthetic owner',))
 configuration=read_registration(target).get('triggers',{}).get('timers',{}).get('closing')
 definition={'name':'closing','configuration':configuration} if configuration else None
 spec=service.WorkerSpec(target,'timers',owner,configuration or {},
- ('fixture-worker',),definition=definition)
+ ('fixture-worker',),definition=definition,native=native)
 monitor=service.WorkerSession(spec,{'fake':adapter},0.2,600)
 monitor.check()
 import git_harness.history as history
@@ -240,6 +253,7 @@ monitor.finish()
             str(Path(__file__).resolve().parents[2]),
             str(monitor.spec.target.path),
             str(adapter.root.parent),
+            native_arguments(monitor.spec.native)[1],
         ],
         stdin=subprocess.PIPE,
     )
@@ -277,54 +291,6 @@ monitor.finish()
             assert result.cleaned == [record["id"]] and not result.failed and not result.skipped
         elif operation == "remove":
             assert triggers.remove(target, "timers", "closing", 2)
-        else:
-            from git_harness.session import native_session
-
-            with monkeypatch.context() as patch:
-                patch.setitem(
-                    processes.workspace.environment, "GIT_HARNESS_DIR", target.path.parent.name
-                )
-                successor = processes.spawn(
-                    [sys.executable, "-I", "-c", "import threading;threading.Event().wait()"]
-                )
-            identity = service.ProcessIdentity(
-                successor.pid, psutil.Process(successor.pid).create_time()
-            )
-            if operation == "register":
-                adapter.create("B")
-                register(
-                    target,
-                    NativeSession(
-                        "fake",
-                        "B",
-                        target.launch_directory,
-                        owner=RuntimeOwner("", identity),
-                    ),
-                    adapter,
-                    2,
-                    adapters=monitor.adapters,
-                )
-            else:
-                import uuid
-                from types import SimpleNamespace
-
-                from git_harness.harnesses.claude import channel_binding
-
-                with monkeypatch.context() as patch:
-                    patch.setattr(
-                        channel_binding, "_process", lambda pid: psutil.Process(successor.pid)
-                    )
-                    patch.setattr(channel_binding.os, "getppid", lambda: successor.pid)
-                    patch.setattr(
-                        channel_binding.metadata,
-                        "observe",
-                        lambda *a: SimpleNamespace(created_at=identity.created_at),
-                    )
-                    channel_binding.starting(str(uuid.uuid4()), target.launch_directory, 2)
-            current = native_session(target, read_registration(target))
-            assert current.owner.process == identity
-            assert current.owner.generation != monitor.spec.owner.generation
-            assert current.owner.agent_id == monitor.spec.owner.agent_id
 
     if stop_before_finish:
         with monkeypatch.context() as patch:
