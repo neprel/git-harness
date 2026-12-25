@@ -31,6 +31,7 @@ from ...session import (
     process_alive,
     resolve_target,
 )
+from ...validation import duration
 from ..base import Activity, DiscoverResult, ProbeResult
 from . import native, read_context
 from .history import _warn_fields, session_id
@@ -397,6 +398,8 @@ def effective_status(process, cwd, home):
 
 
 def current(session, timeout):
+    if session.runtime_context is not None:
+        return current_selected(session, timeout)
     budget = Budget(timeout)
     value = context(session)
     if session.owner is None or asdict(session.owner.process) != value["process"]:
@@ -458,6 +461,13 @@ def current(session, timeout):
 
 def selected_model(session, timeout):
     """Read the selected ID from the same verified native status observation."""
+    if session.runtime_context is not None:
+        if current_selected(session, timeout).available is not True:
+            raise HistoryConflict("Antigravity current selected model is unavailable")
+        model = session.endpoints.get("model_id")
+        if not isinstance(model, str) or not model:
+            raise HistoryConflict("Antigravity current selected model is unavailable")
+        return model
     budget = Budget(timeout)
     path = Path(context(session)["view"])
     view = _json(path)
@@ -550,3 +560,123 @@ def require_inactive_profile(target, home, owners=(), *, executable=None, budget
             raise HistoryConflict(
                 "Antigravity native profile inactivity is unknown", user_message=unknown_message
             ) from error
+
+
+def _selected_data(session):
+    """Ephemeral target association only; no saved PID/generation/view file."""
+    from ...session import _object, read_registration
+
+    value = json.loads(session.runtime_context, object_pairs_hook=_object)
+    if not isinstance(value, dict) or set(value) != {"target"}:
+        raise HistoryConflict("Antigravity current target is invalid")
+    path = Path(value["target"])
+    if not path.is_absolute() or path.resolve() != path:
+        raise HistoryConflict("Antigravity current target is invalid")
+    target = Target(path, session.launch_directory)
+    data = read_registration(target)
+    if (
+        data["harness"] != "antigravity"
+        or data["antigravity"].get("session_id") != session.session_id
+        or {key: value for key, value in data["antigravity"].items() if key != "session_id"}
+        != dict(session.endpoints)
+        or session.owner is None or data["agent_id"] != session.owner.agent_id
+    ):
+        raise HistoryConflict("Antigravity selected conversation changed")
+    return data
+
+
+def current_selected(session, timeout):
+    """Read last Native status only after verifying the actual current endpoint."""
+    budget = Budget(timeout)
+    data = _selected_data(session)
+    if process_alive(session.owner.process) is not True:
+        raise HistoryConflict("Antigravity current process is unavailable")
+    process = _process(session.owner.process.pid)
+    native.executable(process)
+    if not native._same(process, session):
+        raise HistoryConflict("Antigravity current process changed")
+    home = read_context.home(session)
+    environment = process.environ()
+    if Path(environment["HOME"]).resolve(strict=True) != home:
+        raise HistoryConflict("Antigravity current profile changed")
+    if native._address(process, session, home) != session.endpoints["api_address"]:
+        raise HistoryConflict("Antigravity current endpoint changed")
+    target = json.loads(session.runtime_context)["target"]
+    if environment.get(REGISTRATION, target) != target:
+        raise HistoryConflict("Antigravity current target changed")
+    from .configuration import managed_arguments
+
+    status = effective_status(process, session.launch_directory, home)
+    arguments = managed_arguments(status.get("command")) if isinstance(status, dict) else None
+    if (
+        not isinstance(status, dict) or status.get("enabled", True) is not True
+        or arguments is None or len(arguments) != 2 or arguments[0] != "--delegate"
+    ):
+        raise HistoryConflict("Antigravity current-ID integration is disabled or changed")
+    budget.remaining()
+    if _selected_data(session) != data:
+        raise HistoryConflict("Antigravity selected conversation changed")
+    state = session.endpoints.get("agent_state")
+    activity = {
+        "idle": Activity.IDLE, "working": Activity.BUSY,
+        "tool_use": Activity.BUSY, "reviewing": Activity.WAITING,
+    }.get(state, Activity.UNKNOWN)
+    return ProbeResult(
+        True if activity != Activity.UNKNOWN else None, activity,
+        "current Native endpoint and last status observation",
+        safe_queue=state in {"idle", "working"},
+    )
+
+
+def discover_current(request):
+    """Find the Native listener for the selected standalone endpoint/profile."""
+    from ...session import read_registration
+    from .addressing import address
+
+    budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
+    target = Target(request.registration_path, request.launch_directory)
+    data = read_registration(target)
+    record = data["antigravity"]
+    if data["harness"] != "antigravity" or record.get("session_id") != request.session_id:
+        raise HistoryConflict("Antigravity selected conversation changed")
+    endpoint = address(record.get("api_address"))
+    candidate = NativeSession(
+        "antigravity", session_id(request.session_id), request.launch_directory,
+        endpoints={key: value for key, value in record.items() if key != "session_id"},
+        history_context=request.history_context,
+    )
+    home = read_context.home(candidate)
+    matches = []
+    for process in psutil.process_iter(["exe", "name", "uids"]):
+        budget.remaining()
+        info = process.info
+        if (
+            str(info.get("name", "")).lower() not in {"agy", "antigravity"}
+            and Path(info.get("exe") or "").name not in {"agy", "antigravity"}
+        ):
+            continue
+        if info.get("uids") is None or info["uids"].real != os.geteuid():
+            continue
+        try:
+            if Path(process.cwd()).resolve(strict=True) != request.launch_directory:
+                continue
+            environment = process.environ()
+            if Path(environment["HOME"]).resolve(strict=True) != home:
+                continue
+            native.executable(process)
+            identity = ProcessIdentity(process.pid, process.create_time())
+            if native._address(process, candidate, home) != endpoint:
+                continue
+            found = replace(
+                candidate, owner=RuntimeOwner(data["agent_id"], identity),
+                runtime_context=json.dumps({"target": str(target.path)}, separators=(",", ":")),
+            )
+            current_selected(found, budget.remaining())
+            matches.append(found)
+        except (psutil.NoSuchProcess, psutil.ZombieProcess):
+            continue
+        except (ValueError, OSError):
+            continue
+    if len(matches) != 1 or read_registration(target) != data:
+        raise HistoryConflict("Antigravity current standalone frontend is unavailable or ambiguous")
+    return DiscoverResult(matches[0], ("current Native listener", "selected standalone frontend"))

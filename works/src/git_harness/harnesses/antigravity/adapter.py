@@ -28,6 +28,15 @@ class Adapter:
     )
 
     def discover(self, request):
+        if not native.SUPPORTED:
+            return Unsupported(Capability.DISCOVER, "Antigravity native platform is unverified")
+        if request.history_context is not None:
+            try:
+                return runtime.discover_current(request)
+            except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
+                return Unsupported(
+                    Capability.DISCOVER, "Antigravity current frontend is unavailable"
+                )
         if not native.SUPPORTED or not isinstance(request.hook_payload, dict):
             return Unsupported(
                 Capability.DISCOVER, "Antigravity requires its configured native callback"
@@ -66,6 +75,8 @@ class Adapter:
                 return ProbeResult(
                     False, Activity.OFFLINE, "Antigravity imported destination is inactive"
                 )
+            if request.session.runtime_context is not None:
+                return runtime.current_selected(request.session, budget.remaining())
             value = runtime.context(request.session)
             if (
                 request.registration_path is not None
