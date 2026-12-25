@@ -44,3 +44,9 @@ Pending.
 
 ## Decisions
 Ownerapprovedexact023packet; task-estimate/activation remains separate. No duplicateproof/receipt/substituteframework or silentrequirement/gate waiver.
+
+
+### Concrete cold Pi regression retained from104 migration
+Manager2026-12-26 records the existing required case works/tests/integration/test_cross_harness_routes.py::test_ended_import_with_appended_native_turn_checkpoints_once_and_switches. It creates a NEW data-only Pi import context F, appends a Native turn, ends the actual writer, and later resolves the source without the former captured SDK session. Current storage.read_import refuses the extended file without a verified SDK branch. Reviewer assessment distinguishes this from104's verified sealed unlaunched candidate and released legacy L compatibility.
+
+106 must establish supported cold source/branch reconstruction and preserve the imported prefix, exact origin, completed suffix, event identity and once-only checkpoint/switch behavior. Retain the real new-F test input; replacing it with released legacy L changes coverage. Do not infer a selected branch from file extension alone, restore obsolete backend authority, relax prefix/branch guards or silently omit this test. Existing legacy and RAM-captured finalizer controls remain separate. This is within the agreed cold-reader scope/estimate, not an activation or new algorithm decision. Final integration gates must verify the case after106;104 cannot claim it passed.
