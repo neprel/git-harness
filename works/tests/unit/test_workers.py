@@ -1151,7 +1151,8 @@ def test_unknown_native_process_cannot_initialize_a_new_worker(worker_spec, monk
     from git_harness import session
 
     monkeypatch.setattr(session, "process_alive", lambda *a: None)
-    assert service.worker_is_current(worker_spec)  # An existing worker can wait on unknown activity.
+    # An existing worker can wait on unknown activity; new initialization cannot.
+    assert service.worker_is_current(worker_spec)
     with pytest.raises(GitHarnessError), service.worker(
         worker_spec, lambda: pytest.fail("unverified Native process initialized worker")
     ):
