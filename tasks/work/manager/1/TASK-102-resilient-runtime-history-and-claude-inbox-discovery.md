@@ -1,0 +1,49 @@
+---
+id: TASK-102
+title: Investigate resilient launch and history with native Claude inbox messaging
+priority: 1
+points: 5
+estimate_status: resolved
+worker: manager/1
+reviewer: reviewer/1
+specs: ["git-harness/FEATURE-001", "git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-005", "git-harness/FEATURE-008"]
+depends_on: ["TASK-100", "TASK-101"]
+---
+# Objective
+Investigate owner's 2026-12-25 reliability redesign and produce the simplest evidence-backed proposal and affected contract/task plan. Discovery only; no implementation approval inferred.
+
+## Confirmed owner decisions
+- Investigate Claude cross-session Inbox Socket (CLAUDE_CODE_MESSAGING_SOCKET), exported to hooks/children and visible as Peer address. Prefer reliable native messaging over experimental Channels dependencies. Existing other four native integrations work; no terminal emulation or unrelated replacement.
+- Launch must survive reboot, killed processes and closed terminals/tmux. Read latest harness from .harness/agent.json; if absent create/setup and ask which harness. Explicit --harness chooses requested client regardless of prior client, synchronizing supported history. Investigate requested bare git-harness and git-harness --harness H forms as well as existing run command.
+- A genuinely running session in this folder should produce a warning and continue/cancel choice; owner may stop it or choose to proceed. Stale/unverifiable private runtime proofs must not permanently block ordinary launch. Investigate removal or substantial simplification of .agent.json.runtime and history/.index.json.runtime. Do not retain current mechanisms merely because current tests encode them.
+- Common .harness/history must stay current despite missed start/end hooks. Investigate incremental synchronization every 1 or 5 seconds during managed operation, plus catch-up on next invocation after failure/reboot; determine costs and simplest lifecycle. Latest persisted supported native messages/replies must survive; no promise to recover native bytes never written before power loss.
+- Default results must be short: Message sent, Timer initialized, and clear short errors. No exposed transport/receipt/owner jargon. Determine exact truthful submission/failure boundaries and preserve useful existing verbose diagnostics; do not equate sent with model completion.
+
+## Scope and authority
+Read-only source/docs and narrowly selected current assistant metadata only; synthetic in-memory/local disposable Python controls allowed. No product edits, owner configuration/history/runtime-file mutation, native sessions/model calls/messages/socket writes/process interruption, new dependency/service/framework, published release modification or public private-data artifacts. Live/native research requires a concrete separately dispositioned isolated method. Do not apply previous-boot IDs to current proofs or erase history bindings as recovery.
+
+Manager owns canonical task/aggregate and owner communication. Developer/1 researches documented/native Claude inbox protocol, discovery/lifecycle/ack/permission limits and minimum adapter migration, writing ONLY probes/TASK-102-resilient-runtime-discovery/claude-inbox.md. Reviewer/1 researches runtime/transaction directories, reboot/exit admission and scheduled history simplification, writing ONLY probes/TASK-102-resilient-runtime-discovery/runtime-history.md. Separate contributions; original reviewer can later review independent portions, avoid self-review of own proposed implementation. Existing sessions/manual coordination only.
+
+## Acceptance criteria
+- [ ] Official Claude interface/current source establishes actual socket framing, discovery, responses/hold/refuse/auth/platform/version limits or precise missing evidence; compare Channels and preserve native policy without invented confirmation.
+- [ ] Trace each private runtime directory's actual purpose and realistic failure/reboot paths; propose deletion/simplification with required observable behavior and data preservation, not another recovery registry.
+- [ ] Concrete simple launch behavior covers remembered/explicit/no-harness, real concurrent-session warning/continue/cancel, stale state, reboot/kill/tmux loss, and noninteractive behavior requiring a scoped owner decision only if material.
+- [ ] Scheduled history proposal covers interval/cost, selected source, partial records/stable prefix, missed end hooks, subsequent startup catch-up, concurrent clients, idempotence and existing-history compatibility with minimal state/processes.
+- [ ] Concise common success/error examples reflect native submission outcomes; affected human/machine interfaces and affected approved contracts identified. Findings distinguish actual owner evidence, source/synthetic proof, hypothesis and unknown.
+- [ ] Minimal coherent design/decomposition and proportional verification receive independent review and owner scope confirmation before implementation; no extra approval loops, private data copies or current-state changes.
+
+## Progress
+Active discovery from owner decisions. Official cross-session docs confirm local messaging is available with flag fetching off on supported versions, unlike Channels; exact wire protocol/response semantics still require evidence. Prior manual telemetry setting blocked Channels; clearing .harness did not address account feature availability. Reboot observation: selected old records from earlier boot, Pi activity reports unknown; precise inner failure not yet isolated. No state edit recommended or performed. Current Claude/Antigravity owner manual native delivery successes remain scoped observations.
+Next: bounded parallel source research by existing developer/reviewer, then manager aggregate and contract proposal. Mind: recalled manager native-api-before-terminal-workarounds, NORM001, existing TASK096/101; new socket option should replace fragility, not expand UI mechanisms. Capture useful new findings at conclusion.
+
+## Estimation
+Manager resolves initial5 for discovery/planning, comparable TASK0965 and0905. This is not release implementation estimation. Material unbounded research escalates/splits; later implementation batch must settle before code. Accepted prior work and elapsed failures are excluded.
+
+## Review request
+Pending concrete findings/proposal; discovery acceptance is separate from implementation approval.
+
+## Review
+Pending.
+
+## Decisions
+Owner's four decisions are confirmed intent, with 1/5-second schedule and socket as investigated mechanisms rather than already proven implementation. No generic startup approval needed for bounded discovery. Preserve original evidence and live assistant state; do not repeat manual messages or change telemetry to test.
