@@ -18,10 +18,39 @@ from git_harness.history import (
     synchronize,
 )
 from git_harness.processes import ProcessIdentity
-from git_harness.session import Target, native_session, register, registered_owner
+from git_harness.session import Target, atomic_json, native_session, register
 from tests.unit.test_pi_managed import scope as scope
 
 pytestmark = pytest.mark.integration
+
+
+def register_legacy_origin(target, session, adapter):
+    """Model an existing released read binding, never a new runtime publication."""
+    atomic_json(
+        target.path,
+        {
+            "agent_id": "keep-logical",
+            "harness": "pi",
+            "pi": {"session_id": session.session_id, "socket": session.endpoints["socket"]},
+        },
+    )
+    target.runtime_directory.mkdir(mode=0o700, exist_ok=True)
+    atomic_json(
+        target.runtime_directory / "owners.json",
+        {
+            "version": 2,
+            "target": str(target.path),
+            "bindings": [
+                {
+                    "harness": "pi",
+                    "session_id": session.session_id,
+                    "launch_directory": str(session.launch_directory),
+                    "history_context": session.history_context,
+                }
+            ],
+        },
+    )
+    return register(target, session, adapter, 2)
 
 
 @pytest.fixture
@@ -41,11 +70,12 @@ def cold_scope(scope, monkeypatch):
 
 
 @pytest.mark.parametrize("inactive_branch", [False, True])
-def test_ended_writer_checkpoint_preserves_known_branch_and_gates_cold_resume(
+def test_legacy_ended_writer_checkpoint_preserves_branch_and_gates_cold_resume(
     scope,
     processes,
     workspace,
     inactive_branch,
+    monkeypatch,
 ):
     session, value, file, calls = scope
     child = processes.spawn(
@@ -67,9 +97,22 @@ def test_ended_writer_checkpoint_preserves_known_branch_and_gates_cold_resume(
         )
     adapter = HARNESSES["pi"]
     target = Target(workspace.work / "selected.json", workspace.work)
-    data = register(target, session, adapter, 2)
-    owner = registered_owner(target, data)[0]
+    from git_harness.harnesses.pi import read_context
+    from git_harness.session import local_boot
+
+    session = replace(
+        session, history_context=read_context.with_backend(session, process, local_boot())
+    )
+    data = register_legacy_origin(target, session, adapter)
+    owner = replace(session.owner, agent_id=data["agent_id"])
     session = native_session(target, data, owner)
+    from git_harness.harnesses.base import DiscoverResult
+
+    monkeypatch.setattr(
+        adapter,
+        "discover",
+        lambda request: DiscoverResult(session, ("captured actual Python SDK owner",)),
+    )
     store = HistoryStore(target)
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
     snapshot = store.snapshot()
@@ -100,7 +143,7 @@ def test_former_backend_survives_b_registration_and_reload(
 ):
     from git_harness.errors import GitHarnessError
     from git_harness.harnesses.base import ProbeRequest
-    from git_harness.harnesses.pi import activity, read_context, registration
+    from git_harness.harnesses.pi import read_context, registration
     from git_harness.launch import inactive
     from git_harness.runtime import Budget
     from git_harness.session import local_boot, retained_native_sessions
@@ -118,8 +161,15 @@ def test_former_backend_survives_b_registration_and_reload(
     value["pid"] = child.pid
     adapter = HARNESSES["pi"]
     target = Target(workspace.work / "selected.json", workspace.work)
-    data = register(target, session, adapter, 2)
-    session = native_session(target, data, registered_owner(target, data)[0])
+    data = register_legacy_origin(target, session, adapter)
+    session = native_session(target, data, replace(session.owner, agent_id=data["agent_id"]))
+    from git_harness.harnesses.base import DiscoverResult
+
+    monkeypatch.setattr(
+        adapter,
+        "discover",
+        lambda request: DiscoverResult(session, ("captured actual Python SDK owner",)),
+    )
     store = HistoryStore(target)
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
     checkpoint = store.snapshot().sessions[SourceIdentity("pi", session.session_id).key]
@@ -145,9 +195,7 @@ def test_former_backend_survives_b_registration_and_reload(
     # A different Pi SID takes the one configured target, then reloads. The Core
     # per-harness context and immediate prior owner now both describe B, not A.
     sid_b = "22222222-2222-4222-8222-222222222222"
-    base_b = replace(
-        session, session_id=sid_b, owner=replace(scope[0].owner, runtime_id="pi:" + sid_b)
-    )
+    base_b = replace(session, session_id=sid_b, owner=scope[0].owner)
     origin = read_context.decode(session)
     base_b = replace(
         base_b,
@@ -168,34 +216,19 @@ def test_former_backend_survives_b_registration_and_reload(
         session_id=sid_b, pid=base_b.owner.process.pid, session_file=str(file.parent / "b.jsonl")
     )
     former = replace(session, owner=None, history_context=checkpoint.history_context)
-    if backend_state in {"live", "unknown"}:
-        actual = activity.process_alive
-        monkeypatch.setattr(
-            activity,
-            "process_alive",
-            lambda pid: (
-                (True if backend_state == "live" else None) if pid == identity else actual(pid)
-            ),
-        )
-    elif backend_state == "malformed":
+    if backend_state == "malformed":
         context = json.loads(former.history_context)
         context["backend"]["process"]["created_at"] = True
         former = replace(former, history_context=json.dumps(context))
     result = adapter.probe(ProbeRequest(former, 2, registration_path=target.path))
-    assert result.available is (False if backend_state == "ended" else None)
-    if backend_state == "ended":
-        inactive(former, {"pi": adapter}, 2, registration_path=target.path)
-        # A positive A death cannot excuse an unresolved current replacement.
-        value["pid"] += 1
-        assert (
-            adapter.probe(ProbeRequest(former, 2, registration_path=target.path)).available is None
-        )
+    # A saved old backend, including a positively ended one, is no live action query.
+    assert result.available is None
     with pytest.raises(GitHarnessError, match="activity is unknown"):
         inactive(former, {"pi": adapter}, 2, registration_path=target.path)
 
 
 def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
-    cold_scope, processes, workspace
+    cold_scope, processes, workspace, monkeypatch
 ):
     from git_harness.harnesses.base import MissingHistory, ProbeRequest
     from git_harness.harnesses.pi import read_context
@@ -213,8 +246,15 @@ def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
     )
     value["pid"] = child.pid
     target = Target(workspace.work / "selected.json", workspace.work)
-    data = register(target, session, adapter, 2)
-    session = native_session(target, data, registered_owner(target, data)[0])
+    data = register_legacy_origin(target, session, adapter)
+    session = native_session(target, data, replace(session.owner, agent_id=data["agent_id"]))
+    from git_harness.harnesses.base import DiscoverResult
+
+    monkeypatch.setattr(
+        adapter,
+        "discover",
+        lambda request: DiscoverResult(session, ("captured actual Python SDK owner",)),
+    )
     store = HistoryStore(target)
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
     checkpoint = store.snapshot().sessions[SourceIdentity("pi", session.session_id).key]
@@ -247,7 +287,7 @@ def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
     receiving_file = read_context.decode(receiving)["session_file"]
     assert receiving_file != file and receiving_file.is_file()
     assert (
-        adapter.probe(ProbeRequest(receiving, 2, registration_path=target.path)).available is False
+        adapter.probe(ProbeRequest(receiving, 2, registration_path=target.path)).available is None
     )
     again = synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, harness="pi"))
     assert again.target_session_id == result.target_session_id
@@ -294,7 +334,14 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
     )
     value["pid"] = child.pid
     adapter = HARNESSES["pi"]
-    register(target, session, adapter, 2)
+    register_legacy_origin(target, session, adapter)
+    from git_harness.harnesses.base import DiscoverResult
+
+    monkeypatch.setattr(
+        adapter,
+        "discover",
+        lambda request: DiscoverResult(session, ("captured actual Python SDK owner",)),
+    )
     store = HistoryStore(target)
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
     child.terminate()
@@ -330,7 +377,7 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
     receiving = replace(
         receiving,
         endpoints=cold_scope[0].endpoints,
-        owner=replace(cold_scope[0].owner, runtime_id="pi:" + sid),
+        owner=cold_scope[0].owner,
     )
     leaf = checkpoint.cursor.branch_head
     with prefix.open("ab") as stream:
@@ -365,6 +412,8 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
         leaf_id=leaf,
     )
     register(target, receiving, adapter, 2)
+    monkeypatch.setattr(adapter, "discover", lambda request: DiscoverResult(
+        receiving, ("captured actual receiving SDK owner",)))
     assert main(command) == 0
     settled = store.snapshot()
     assert settled.events[: len(snapshot.events)] == snapshot.events

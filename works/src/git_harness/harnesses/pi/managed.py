@@ -261,6 +261,11 @@ class ManagedAdapter(Adapter):
             budget = Budget(request.timeout)
             if not native.supported_platform():
                 raise HistoryConflict("Pi Native platform is unverified")
+            if request.session.owner is None and not request.session.endpoints:
+                activity.unlaunched_import(request, budget)
+                return ProbeResult(
+                    False, Activity.OFFLINE, "Pi pending sealed import is unlaunched",
+                )
             selected = None
             if request.registration_path is not None:
                 selected = Target(request.registration_path, request.session.launch_directory)
