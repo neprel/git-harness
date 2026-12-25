@@ -43,7 +43,15 @@ Manager resolves initial5 for discovery/planning, comparable TASK0965 and0905. T
 Pending concrete findings/proposal; discovery acceptance is separate from implementation approval.
 
 ## Review
-Pending.
+
+### Manager synthesis source/scope check — reviewer/1, 2026-12-25
+**PASS as a discovery proposal; no concrete BLOCKER identified.** Reviewed manager synthesis92bfbaf4 against confirmed owner decisions, the scoped source findings and the privately observed6328642d consumer outcome. This is aggregate proposal review, not implementation acceptance, independent re-review of my own research, task completion or owner scope confirmation. AC6 remains pending owner confirmation/affected packet; no task move or additional Native authority.
+
+The synthesis preserves the requested simple direct Claude path without Channels, broker/dependency or other-client rewrite; remembered/explicit/new-target launch, real-live advisory continue/cancel and new selection;5s managed-parent synchronization/catch-up with parent-death limits; short default submission results and useful verbose diagnostics. Journal removal requires replacement crash-safe saving, not mandatory portable-format migration. Necessary source/import/loss data and old history remain preserved without promoting historical activation records into launch vetoes. Existing files/couplings still require implementation design and proportional qualification; no hypothetical failure requires retaining every current proof.
+
+Actual evidence is stated within bounds: one socket submission, EOF0, exact probe in Native-decorated provider context; mock refusal/forced cleanup means no reply, normal consumer exit or persisted pair claim. Completed supported transport submission is the owner's proposed short-output boundary; it must not be described as application acknowledgement, policy acceptance or model completion. Known errors/partial writes remain distinct and must not trigger automatic retry. Third-party references illustrate framing/finite scope, not vendor protocol guarantees or authority to borrow target credentials.
+
+Material behavior choices are concrete proposals for owner confirmation: live-continue uses a fresh Native SID from saved canonical context without stopping/sharing the old writer; the new selection governs future actions; unavailable catch-up offers a disclosed saved snapshot; noninteractive missing-harness/live-conflict paths fail promptly. Independent source growth is preserved/reported, not silently merged. No additional questionnaire or exploratory Native replay is needed for this synthesis check. Future packet must express machine-field/exit changes explicitly and preserve focused receiving/persistence/restart qualification. Mind: reused NORM001, scoped native outcome/source and corrected journal distinction; no new knowledge capture beyond the existing contributions.
 
 ## Decisions
 Owner's four decisions are confirmed intent, with 1/5-second schedule and socket as investigated mechanisms rather than already proven implementation. No generic startup approval needed for bounded discovery. Preserve original evidence and live assistant state; do not repeat manual messages or change telemetry to test.
