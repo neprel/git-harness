@@ -357,9 +357,11 @@ def test_read_only_backend_status_after_foreground_exit_does_not_enable_delivery
         "offline": (False, Activity.OFFLINE),
         "unknown": (None, Activity.UNKNOWN),
     }[status]
-    state.adapter.probe = lambda request: ProbeResult(
-        *expected, "verified backend", safe_queue=False
-    )
+    def backend_probe(request):
+        assert request.session.owner is None and request.session.runtime_context is None
+        assert request.session.session_id == state.native.session_id
+        return ProbeResult(*expected, "verified backend", safe_queue=False)
+    state.adapter.probe = backend_probe
     report = session.check_registration(state.target, {"opencode": state.adapter}, 1)
     assert report["status"] == status and report["available"] is expected[0]
     assert (
@@ -370,7 +372,7 @@ def test_read_only_backend_status_after_foreground_exit_does_not_enable_delivery
     state.adapter.capabilities = Capabilities(frozenset(Capability))
     assert (
         session.check_registration(state.target, {"opencode": state.adapter}, 1)["status"]
-        == "offline"
+        == "unknown"
     )
 
 
@@ -524,3 +526,16 @@ def test_selection_change_during_busy_query_refuses_before_any_interrupt(managed
         prepare(state)
     assert state.interrupts == 0
     assert session.read_registration(state.target)["opencode"]["session_id"] == "ses_new"
+
+
+def test_changed_selection_failure_cannot_fall_back_to_backend_probe(managed, monkeypatch):
+    from git_harness.harnesses.base import Capabilities, Capability
+
+    state = managed
+    state.adapter.capabilities = Capabilities(frozenset(Capability), probe_after_exit=True)
+    def changed(*args, **kwargs):
+        raise GitHarnessError("owner_changed", "selection changed")
+    monkeypatch.setattr(session, "current_session", changed)
+    state.adapter.probe = lambda request: pytest.fail("probe after changed selection")
+    result = session.check_registration(state.target, {"opencode": state.adapter}, 1)
+    assert result["available"] is None and result["status"] == "unknown" and result["reason"] is None

@@ -975,7 +975,19 @@ def check_registration(
             raise GitHarnessError(
                 "native_pending", "Native has not selected a conversation", ExitCode.UNAVAILABLE
             )
-        native = current_session(target, adapters, budget.remaining(), data=data)
+        try:
+            native = current_session(target, adapters, budget.remaining(), data=data)
+        except GitHarnessError as error:
+            adapter = adapters.get(data["harness"])
+            if (
+                error.code not in {"native_unavailable", "uncertain_owner"}
+                or adapter is None or adapter.name != data["harness"]
+                or not adapter.capabilities.probe_after_exit
+            ):
+                raise
+            # A read locator can query an independently surviving Native backend.
+            # It supplies no frontend/process authority and is never used by SEND.
+            native = native_session(target, data)
         adapter = adapters[native.harness]
         result = adapter.probe(
             ProbeRequest(native, budget.remaining(), registration_path=target.path)
