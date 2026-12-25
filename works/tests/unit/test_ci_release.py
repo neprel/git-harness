@@ -946,7 +946,7 @@ def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
         private = root / "private-runtime"
         target = Target(private / "custom/agent.json", private)
         target.runtime_directory.mkdir(parents=True)
-        path = target.runtime_directory / "diagnostics.log"
+        path = target.path.parent / "diagnostics.log"
         if log_kind in {"text", "empty"}:
             path.write_text("warning: Codex field Ω\n" if log_kind == "text" else "")
         elif log_kind == "unavailable":
@@ -1077,7 +1077,7 @@ def test_cycle_log_exact_bound_or_fixture_redaction_remains_reviewable(tmp_path,
     target = Target(tmp_path / "agent.json", tmp_path)
     target.runtime_directory.mkdir()
     text = "warning: FIXTURE_SECRET\n" if redacted else "\n" * DIAGNOSTIC_LIMIT
-    (target.runtime_directory / "diagnostics.log").write_text(text)
+    (target.path.parent / "diagnostics.log").write_text(text)
     export_diagnostics(
         SimpleNamespace(
             target=target, env={"KEY_TOKEN": "FIXTURE_SECRET"}, report={"result": "passed"}

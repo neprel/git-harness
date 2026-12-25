@@ -44,7 +44,7 @@ def test_native_optional_fields_warn_and_keep_the_selected_graph(capsys, tmp_pat
         decode(ROOT.read_bytes(), SID, CWD, after.cursor)
     target = Target(tmp_path / "selected.json", tmp_path)
     run_with_diagnostics(target, lambda: decode(data, SID, CWD))
-    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+    diagnostic = (target.path.parent / "diagnostics.log").read_text()
     warning = capsys.readouterr()
     assert not warning.out and not warning.err
     assert "Claude read_history" in diagnostic

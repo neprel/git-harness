@@ -314,11 +314,11 @@ Native history. Ordinary shared-daemon Codex can retain a loaded thread/writer
 after TUI exit; do not infer offline/checkpoint safety from the visible exit.
 
 Interactive runs append Git Harness Python warnings and diagnostics to
-`<registration-parent>/.<registration-filename>.runtime/diagnostics.log`.
+`<registration-parent>/diagnostics.log`.
 The path uses the resolved target, including `GIT_HARNESS_DIR`,
 `GIT_HARNESS_FILE` and explicit registration-file paths. For the default layout,
-read `.harness/.agent.json.runtime/diagnostics.log`; for `.sessions/cycle.json`,
-read `.sessions/.cycle.json.runtime/diagnostics.log`. Core and the owned Codex/Claude
+read `.harness/diagnostics.log`; for `.sessions/cycle.json`,
+read `.sessions/diagnostics.log`. Core and the owned Codex/Claude
 helpers use the same private file. The owned Codex app-server also sends its
 stderr to that already-open file; its stdin/stdout and the TUI terminal I/O stay
 unchanged. Native stderr is private, unsanitized diagnostic content and can contain
@@ -331,10 +331,9 @@ values or warning registry are persisted. Read-only commands do not create a
 diagnostic file for a warning. Actual errors
 and exit statuses remain visible; Native TUI output is not filtered.
 
-If the file cannot open, run returns 1 before starting Native. Python write or
-flush failure after opening does not interrupt preparation, Native or original cleanup.
-It is reported on stderr at command completion, preserving any nonzero status
-or returning 1 instead of success. The file remains readable during and after
+Diagnostic open, write or flush failure does not prevent launch or interrupt
+Native, history synchronization or cleanup. The original operation and exit status
+are preserved. Verbose run reports that diagnostic logging is unavailable. The file remains readable during and after
 the run and appends without rotation or truncation; it is not conversation history.
 
 Print mode shows `cwd:` and shell-quoted argv for a concrete plan; a pending

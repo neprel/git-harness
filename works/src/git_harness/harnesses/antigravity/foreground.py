@@ -9,7 +9,7 @@ from pathlib import Path
 import psutil
 
 from ...defaults import DEFAULTS, Environment
-from ...diagnostics import DiagnosticFileError, run_with_diagnostics, warning_scope
+from ...diagnostics import run_with_diagnostics, warning_scope
 from ...errors import GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...invocation import installed_invocation
@@ -201,9 +201,6 @@ def main(arguments=None):
         return run_with_diagnostics(
             selected, lambda: supervise(selected, os.environ, client, sid, settings, HARNESSES)
         )
-    except DiagnosticFileError as error:
-        print(f"{error.code}: {error}", file=sys.stderr)
-        return 1
     except (OSError, ValueError, GitHarnessError, psutil.Error):
         print("git-harness: Antigravity owned launch is unverified", file=sys.stderr)
         return 1

@@ -6,8 +6,8 @@ import sys
 import uuid
 
 from ...defaults import Environment
-from ...diagnostics import DiagnosticFileError, run_with_diagnostics, warning_scope
-from ...errors import ExitCode, GitHarnessError
+from ...diagnostics import run_with_diagnostics, warning_scope
+from ...errors import GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity
 from ...invocation import installed_invocation
 from ...session import NativeSession, Target, retained_native_sessions
@@ -123,9 +123,6 @@ def main(argv=None):
                 adapters,
             ),
         )
-    except DiagnosticFileError as error:
-        print(f"{error.code}: {error}", file=sys.stderr)
-        return ExitCode.FAILURE
     except (OSError, ValueError, supervisor.OwnedUnknown, GitHarnessError):
         print("git-harness: Claude owned launch is unverified", file=sys.stderr)
         return 1

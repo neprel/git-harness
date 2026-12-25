@@ -62,7 +62,7 @@ def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys, 
         decode(raw, sid, cwd, after.cursor)
     target = Target(tmp_path / "selected.json", tmp_path)
     run_with_diagnostics(target, lambda: decode(changed, sid, cwd))
-    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+    diagnostic = (target.path.parent / "diagnostics.log").read_text()
     warning = capsys.readouterr()
     assert not warning.out and not warning.err
     assert "Codex read_history" in diagnostic

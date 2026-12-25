@@ -121,7 +121,7 @@ def main():
         def settled_startup():
             if case.report.get("registration_observed"):
                 return True
-            path = case.target.runtime_directory / "diagnostics.log"
+            path = case.target.path.parent / "diagnostics.log"
             if path.is_file():
                 raw = path.read_bytes()
                 marker = b"Claude owned startup did not confirm init"
@@ -146,7 +146,7 @@ def main():
         case.wait(lambda: case.view.status is not None)
         case.report["root_exit"] = case.view.status
         case.report["mcp_failure"] = channel_failure_facts(case.output / "mcp-helper.stderr")
-        diagnostic = case.target.runtime_directory / "diagnostics.log"
+        diagnostic = case.target.path.parent / "diagnostics.log"
         if diagnostic.is_file():
             capture = case.output / "plain-owned-diagnostics.log"
             capture.write_bytes(diagnostic.read_bytes())

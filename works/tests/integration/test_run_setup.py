@@ -193,7 +193,7 @@ def test_interactive_setup_actions_use_existing_diagnostics_without_terminal_cha
     assert invoke(target, "--harness", "alpha", *(["--quiet"] if quiet else [])) == 0
     output = capsys.readouterr()
     assert output.out == output.err == ""
-    log = (target.runtime_directory / "diagnostics.log").read_text()
+    log = (target.path.parent / "diagnostics.log").read_text()
     assert "REQUIRED_SETUP_SENTINEL" in log and "NONFATAL_SENTINEL" in log
 
 

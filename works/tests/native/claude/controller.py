@@ -318,7 +318,7 @@ def owned_startup_failed(target, state=None):
     """Observe the permanent marker and an optional closed retained refusal."""
     if state is not None:
         state.get("failure_observation", {}).pop("retained_owned_startup_warning", None)
-    path = target.runtime_directory / "diagnostics.log"
+    path = target.path.parent / "diagnostics.log"
     with suppress(OSError):
         flags = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
         with os.fdopen(os.open(path, flags), "rb") as stream:

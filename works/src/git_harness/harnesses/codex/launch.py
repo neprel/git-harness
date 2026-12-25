@@ -20,7 +20,7 @@ from pathlib import Path
 import psutil
 
 from ...defaults import DEFAULTS, Environment
-from ...diagnostics import DiagnosticFileError, run_with_diagnostics, warning_scope
+from ...diagnostics import run_with_diagnostics, warning_scope
 from ...errors import ExitCode, GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...invocation import installed_invocation
@@ -569,9 +569,6 @@ def main(arguments=None):
             target,
             lambda: run(target, cwd, dict(os.environ), sid, {**HARNESSES, "codex": OwnedAdapter()}),
         )
-    except DiagnosticFileError as error:
-        print(f"{error.code}: {error}", file=sys.stderr)
-        return int(ExitCode.FAILURE)
     except KeyboardInterrupt:
         return 130
     except _Termination:

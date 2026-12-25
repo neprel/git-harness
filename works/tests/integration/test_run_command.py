@@ -333,7 +333,7 @@ def test_enabled_switch_uses_shared_sync_and_verified_returned_id(context, capsy
     assert a.data("A")["records"][0]["content"]["text"] == "synthetic portable context"
     assert (
         "prior contents to its provider"
-        in (target.runtime_directory / "diagnostics.log").read_text()
+        in (target.path.parent / "diagnostics.log").read_text()
     )
     assert "prior contents to its provider" not in capsys.readouterr().err
 
@@ -485,7 +485,7 @@ def test_missing_integration_warns_once_without_bounding_child_lifetime(context,
     target, a, _ = context
     a.settings.update(init=False, duration=0.25, exit=19)
     assert invoke(target, "--harness", "alpha", "--timeout", "10ms") == 19
-    assert (target.runtime_directory / "diagnostics.log").read_text().count(
+    assert (target.path.parent / "diagnostics.log").read_text().count(
         "native integration did not confirm init"
     ) == 1
     assert "native integration did not confirm init" not in capsys.readouterr().err
@@ -970,7 +970,7 @@ def test_no_index_print_describes_default_transfer_without_creating_history_or_n
     assert files(workspace.root) == before
     assert not source.writes and not destination.writes and not destination.requests
     assert not store.index_path.exists()
-    assert not (target.runtime_directory / "diagnostics.log").exists()
+    assert not (target.path.parent / "diagnostics.log").exists()
 
 
 @pytest.fixture
@@ -1099,7 +1099,7 @@ def test_managed_run_restores_once_after_registration_without_endpoint_then_wait
     if broken_log:
         assert (
             "saved watchers 'files' restore failed"
-            in (target.runtime_directory / "diagnostics.log").read_text()
+            in (target.path.parent / "diagnostics.log").read_text()
         )
 
 

@@ -305,7 +305,7 @@ def test_registration_wait_observes_permanent_claude_failure_with_live_tui(tmp_p
     prefix = b"earlier controlled diagnostics\n"
     if large_prefix:
         prefix += b"x\n" * (DIAGNOSTIC_LIMIT // 2)
-    (target.runtime_directory / "diagnostics.log").write_bytes(
+    (target.path.parent / "diagnostics.log").write_bytes(
         prefix + b"git-harness: Claude owned startup did not confirm init: private reason\n"
     )
     case = object.__new__(Cycle)
@@ -336,7 +336,7 @@ def test_registration_wait_does_not_promote_other_diagnostics_to_failure(
     target = Target(tmp_path / "cycle.json", tmp_path)
     if content is not None:
         target.runtime_directory.mkdir()
-        (target.runtime_directory / "diagnostics.log").write_bytes(content)
+        (target.path.parent / "diagnostics.log").write_bytes(content)
     case = object.__new__(Cycle)
     case.target, case.report = target, {"phases": [{"stage": stage}]}
     case.server = SimpleNamespace(rejections=[])
@@ -358,7 +358,7 @@ def test_cycle_exports_actual_single_target_log_without_private_siblings(tmp_pat
 
     target = Target(tmp_path / "custom/registration.json", tmp_path)
     target.runtime_directory.mkdir(parents=True)
-    (target.runtime_directory / "diagnostics.log").write_bytes(content)
+    (target.path.parent / "diagnostics.log").write_bytes(content)
     (target.runtime_directory / "private.json").write_text("PRIVATE_HISTORY")
     case = SimpleNamespace(target=target, env={}, report={"result": result})
     export_diagnostics(case, tmp_path)
@@ -394,7 +394,7 @@ def test_cycle_diagnostic_unavailable_boundaries_do_not_raise(tmp_path, kind, st
 
     target = Target(tmp_path / "agent.json", tmp_path)
     target.runtime_directory.mkdir()
-    path = target.runtime_directory / "diagnostics.log"
+    path = target.path.parent / "diagnostics.log"
     if kind == "directory":
         path.mkdir()
     elif kind == "symlink":
@@ -421,7 +421,7 @@ def test_cycle_diagnostics_fixture_secret_redaction_is_explicit_and_hashes_are_d
     target = Target(tmp_path / "agent.json", tmp_path)
     target.runtime_directory.mkdir()
     raw = b"warning: controlled fixture SECRET\n"
-    (target.runtime_directory / "diagnostics.log").write_bytes(raw)
+    (target.path.parent / "diagnostics.log").write_bytes(raw)
     export_diagnostics(
         SimpleNamespace(
             target=target,
@@ -469,7 +469,7 @@ def test_actual_cycle_main_finally_exports_log_and_preserves_original_outcome(
 
     target = Target(tmp_path / "agent.json", tmp_path)
     target.runtime_directory.mkdir()
-    (target.runtime_directory / "diagnostics.log").write_text("warning: fixture\n")
+    (target.path.parent / "diagnostics.log").write_text("warning: fixture\n")
     manifest = tmp_path / "manifest.json"
     manifest.write_text("{}")
     out = tmp_path / "controlled"
@@ -1428,7 +1428,7 @@ def test_startup_observation_retains_only_bounded_public_menu_region():
 def test_startup_observation_launches_only_claude_without_cycle_user_input(tmp_path, monkeypatch):
     import json
 
-    from git_harness.harnesses.claude.configuration import CHANNEL_ENTRY, ENTRY
+    from git_harness.harnesses.claude.configuration import ENTRY
     from tests.native import cycle_controller as controller
 
     monkeypatch.setattr(subprocess, "Popen", lambda *a, **k: pytest.fail("Native process"))
@@ -1443,8 +1443,13 @@ def test_startup_observation_launches_only_claude_without_cycle_user_input(tmp_p
 
     def launch(argv, environment, cwd):
         # Full real configuration must be present before the diagnostic's TUI.
-        mcp = json.loads((cwd / ".mcp.json").read_text())["mcpServers"]["git-harness"]
-        assert mcp["args"] == ["-I", "-B", "-m", CHANNEL_ENTRY]
+        servers = json.loads((cwd / ".mcp.json").read_text())["mcpServers"]
+        assert "git-harness" not in servers
+        from git_harness.mcp_configuration import owns
+
+        server = servers["git-harness-tools"]
+        assert owns([server["command"], *server["args"]])
+        assert Path(server["args"][-1]).is_relative_to(cwd)
         hooks = json.loads((cwd / ".claude/settings.json").read_text())["hooks"]
         for event in ("SessionStart", "SessionEnd"):
             assert shlex.split(hooks[event][-1]["hooks"][0]["command"])[-4:] == [

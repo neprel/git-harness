@@ -216,7 +216,7 @@ def test_native_schema_metadata_is_optional_but_content_and_prefix_are_not(capsy
         history.decode(removed, SID, sealed)
     target = Target(tmp_path / "selected.json", tmp_path)
     run_with_diagnostics(target, lambda: history.decode(extra, SID))
-    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+    diagnostic = (target.path.parent / "diagnostics.log").read_text()
     warning = capsys.readouterr()
     assert not warning.out and not warning.err
     assert "Antigravity read_history" in diagnostic
@@ -258,7 +258,7 @@ def test_nested_native_message_payload_addition_warns_without_content_loss(
         history.decode(changed, SID, before.cursor)
     target = Target(tmp_path / "selected.json", tmp_path)
     run_with_diagnostics(target, lambda: history.decode(changed, SID))
-    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+    diagnostic = (target.path.parent / "diagnostics.log").read_text()
     captured = capsys.readouterr()
     assert not captured.out and not captured.err
     assert f"Antigravity read_history {role}-step payload" in diagnostic
@@ -319,7 +319,7 @@ def test_existing_external_input_structural_metadata_warns_without_changing_text
         history.decode(changed, SID, before.cursor)
     target = Target(tmp_path / "selected.json", tmp_path)
     run_with_diagnostics(target, lambda: history.decode(changed, SID))
-    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+    diagnostic = (target.path.parent / "diagnostics.log").read_text()
     captured = capsys.readouterr()
     assert not captured.out and not captured.err
     assert "255" in diagnostic and "Antigravity read_history" in diagnostic

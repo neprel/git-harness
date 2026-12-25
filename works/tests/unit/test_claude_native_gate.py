@@ -555,7 +555,7 @@ def test_existing_startup_wait_reuses_permanent_failure_only_before_registration
 
     target = Target(tmp_path / "owned.json", tmp_path)
     target.runtime_directory.mkdir()
-    (target.runtime_directory / "diagnostics.log").write_bytes(
+    (target.path.parent / "diagnostics.log").write_bytes(
         b"git-harness: Claude owned startup did not confirm init: private reason\n"
     )
     cls = controller.Scenario if kind == "owned" else import_controller.ImportedScenario

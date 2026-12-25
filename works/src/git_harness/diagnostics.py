@@ -4,12 +4,11 @@ import os
 import stat
 import sys
 import threading
-from contextlib import contextmanager, redirect_stderr
+from contextlib import contextmanager, redirect_stderr, suppress
 from contextvars import ContextVar
 from pathlib import Path
 
 from .errors import ExitCode, GitHarnessError
-from .session import _runtime_directory
 
 _field_scope = ContextVar("native_field_warning_scope", default=None)
 
@@ -59,11 +58,6 @@ def native_fields(harness, value, known, optional=(), *, operation="read_history
                 field,
                 f"warning: {harness} {operation}: missing optional native field {field}",
             )
-
-
-class DiagnosticFileError(GitHarnessError):
-    def __init__(self, path):
-        super().__init__("operation_failed", f"cannot open diagnostic file: {path}")
 
 
 class _Stream:
@@ -139,11 +133,11 @@ def warn_exception(message, error):
 
 
 @warning_scope()
-def run_with_diagnostics(target, operation):
+def run_with_diagnostics(target, operation, *, warning=None):
     """Keep diagnostic I/O failures outside the original operation and cleanup."""
-    path = target.runtime_directory / "diagnostics.log"
+    path = target.path.parent / "diagnostics.log"
     try:
-        _runtime_directory(target)
+        target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         flags = os.O_WRONLY | os.O_CREAT | os.O_APPEND
         flags |= getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
         descriptor = os.open(path, flags, 0o600)
@@ -154,8 +148,11 @@ def run_with_diagnostics(target, operation):
         except BaseException:
             os.close(descriptor)
             raise
-    except (OSError, ValueError) as error:
-        raise DiagnosticFileError(path) from error
+    except (OSError, ValueError):
+        if warning is not None:
+            with suppress(OSError, ValueError):
+                warning("Diagnostic logging is unavailable.")
+        return operation()
     stream = _Stream(file)
     try:
         with redirect_stderr(stream):
@@ -163,8 +160,7 @@ def run_with_diagnostics(target, operation):
     finally:
         stream.flush()
         stream.close()
-        if stream.failed:
-            print(
-                f"operation_failed: diagnostic file write or flush failed: {path}", file=sys.stderr
-            )
-    return result if result or not stream.failed else ExitCode.FAILURE
+        if stream.failed and warning is not None:
+            with suppress(OSError, ValueError):
+                warning("Diagnostic logging is unavailable.")
+    return result

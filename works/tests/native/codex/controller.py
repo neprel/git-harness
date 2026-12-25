@@ -1349,7 +1349,7 @@ try:
             and b.owner.process != first_b_owner.process
         )
         warning = "codex has no saved native history; starting a new empty session"
-        assert (warning in (target_b.runtime_directory / "diagnostics.log").read_text()) is absent_b
+        assert (warning in (target_b.path.parent / "diagnostics.log").read_text()) is absent_b
         assert b.target.path == target_b.path and http_count() == zero_turn_requests
         report["zero_turn_same_target_reopen"] = {
             "source_absent": absent_b,

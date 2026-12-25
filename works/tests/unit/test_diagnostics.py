@@ -29,7 +29,7 @@ def test_target_derived_file_is_private_readable_and_append_only(
         (tmp_path / "selected").mkdir()
         value = str(tmp_path / "selected" / "chosen.json")
     target = resolve_target(value, tmp_path, env, create=True)
-    path = target.runtime_directory / "diagnostics.log"
+    path = target.path.parent / "diagnostics.log"
 
     def operation():
         diagnostics.warn("warning: first 世界")
@@ -43,20 +43,24 @@ def test_target_derived_file_is_private_readable_and_append_only(
     )
     assert path.read_text() == "warning: first 世界\nwarning: second\n"
     assert path.stat().st_mode & 0o777 == 0o600
-    assert target.runtime_directory.stat().st_mode & 0o777 == 0o700
-    assert (target.runtime_directory / ".gitignore").read_text() == "*\n"
+    assert not target.runtime_directory.exists()
     assert not capsys.readouterr().err
     print("ordinary stderr", file=sys.stderr)
     assert capsys.readouterr().err == "ordinary stderr\n"
 
 
-def test_open_failure_names_path_and_prevents_operation(tmp_path):
+@pytest.mark.parametrize("status", [0, 7])
+def test_open_failure_preserves_operation_and_reports_only_when_requested(tmp_path, status):
     target = Target(tmp_path / "agent.json", tmp_path)
-    path = target.runtime_directory / "diagnostics.log"
-    path.mkdir(parents=True)
-    with pytest.raises(diagnostics.DiagnosticFileError, match=str(path)) as error:
-        diagnostics.run_with_diagnostics(target, lambda: pytest.fail("must not start"))
-    assert error.value.exit_code == 1
+    (target.path.parent / "diagnostics.log").mkdir()
+    events, warnings = [], []
+    def operation():
+        events.append("run")
+        diagnostics.warn("discarded diagnostic")
+        return status
+    assert diagnostics.run_with_diagnostics(target, operation, warning=warnings.append) == status
+    assert events == ["run"] and warnings == ["Diagnostic logging is unavailable."]
+    assert not target.runtime_directory.exists()
 
 
 class FailingFile:
@@ -109,11 +113,12 @@ def test_all_post_open_failures_defer_without_changing_operation_or_cleanup(
             print("cleanup warning", file=sys.stderr)
             events.append("cleanup")
 
-    assert diagnostics.run_with_diagnostics(target, operation) == (status or 1)
+    assert diagnostics.run_with_diagnostics(
+        target, operation, warning=lambda message: print(message, file=sys.stderr)
+    ) == status
     assert events == ["prepare", "spawn", "native-exit", "cleanup"]
     error = capsys.readouterr().err
-    assert "diagnostic file write or flush failed" in error
-    assert str(target.runtime_directory / "diagnostics.log") in error
+    assert error == "Diagnostic logging is unavailable.\n"
 
 
 def test_diagnostic_loss_does_not_replace_other_pre_spawn_failure(tmp_path, monkeypatch, capsys):
@@ -138,10 +143,10 @@ def test_diagnostic_loss_does_not_replace_other_pre_spawn_failure(tmp_path, monk
         diagnostics.run_with_diagnostics(target, operation)
     assert error.value is original and error.value.exit_code == ExitCode.CONFLICT
     assert events == ["original-cleanup"]
-    assert "diagnostic file write or flush failed" in capsys.readouterr().err
+    assert not capsys.readouterr().err
 
 
-def test_short_diagnostic_write_is_deferred_failure_not_success(tmp_path, monkeypatch, capsys):
+def test_short_diagnostic_write_does_not_replace_success(tmp_path, monkeypatch, capsys):
     target = Target(tmp_path / "agent.json", tmp_path)
     original_stream = diagnostics._Stream
 
@@ -154,9 +159,9 @@ def test_short_diagnostic_write_is_deferred_failure_not_success(tmp_path, monkey
     )
     assert (
         diagnostics.run_with_diagnostics(target, lambda: print("warning", file=sys.stderr) or 0)
-        == 1
+        == 0
     )
-    assert "diagnostic file write or flush failed" in capsys.readouterr().err
+    assert not capsys.readouterr().err
 
 
 def test_nonfatal_warning_without_active_diagnostics_is_quiet_and_has_no_files(tmp_path, capsys):
@@ -207,7 +212,7 @@ def test_checkpoint_failure_keeps_closed_correlated_log_and_original_warning(
 
     if active:
         assert diagnostics.run_with_diagnostics(target, operation) == ExitCode.UNCERTAIN
-        text = (target.runtime_directory / "diagnostics.log").read_text()
+        text = (target.path.parent / "diagnostics.log").read_text()
         assert f"launcher_pid={os.getpid()}" in text
         assert f"exception_class={type(error).__name__}" in text
         assert "exception_file=launch.py" in text and "exception_function=checkpoint_exit" in text
@@ -216,7 +221,7 @@ def test_checkpoint_failure_keeps_closed_correlated_log_and_original_warning(
         assert f"exception_errno={13 if kind == 'os' else 'unknown'}" in text
     else:
         assert operation() == ExitCode.UNCERTAIN
-        assert not (target.runtime_directory / "diagnostics.log").exists()
+        assert not (target.path.parent / "diagnostics.log").exists()
     assert warnings == ["original native history checkpoint failed"]
     stop.assert_called_once()
     assert stop.call_args.kwargs["expected_owner"] is native.owner

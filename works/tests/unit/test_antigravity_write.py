@@ -629,7 +629,7 @@ def test_import_failure_closed_diagnostic_preserves_cause_and_existing_export(
     assert caught.value.code == "native_import_uncertain"
     assert int(caught.value.exit_code) == 5
     assert caught.value.__cause__ is error
-    log = target.runtime_directory / "diagnostics.log"
+    log = target.path.parent / "diagnostics.log"
     if active:
         text = log.read_text()
         assert f"exception_class={type(error).__name__}" in text
@@ -640,9 +640,7 @@ def test_import_failure_closed_diagnostic_preserves_cause_and_existing_export(
         out.mkdir()
         case = SimpleNamespace(target=target, env={}, report={"result": "failed"})
         export_diagnostics(case, out)
-        import shutil
-
-        shutil.rmtree(target.runtime_directory)
+        log.unlink()
         retained = json.loads((out / "diagnostics.json").read_text())
         assert retained["text"] == text
     else:
@@ -680,5 +678,5 @@ def test_successful_import_has_no_failure_diagnostic(destination):
     assert result.verified
     assert (
         "Antigravity native import unverified"
-        not in (target.runtime_directory / "diagnostics.log").read_text()
+        not in (target.path.parent / "diagnostics.log").read_text()
     )

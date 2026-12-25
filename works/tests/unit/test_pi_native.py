@@ -124,7 +124,7 @@ def test_missing_package_release_warns_without_rejecting_actual_entry(parent, ca
     run_with_diagnostics(target, lambda: native.verify(context, str(extension)))
     captured = capsys.readouterr()
     assert not captured.out and not captured.err
-    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+    diagnostic = (target.path.parent / "diagnostics.log").read_text()
     assert "Pi discover" in diagnostic and "package.version" in diagnostic
 
 

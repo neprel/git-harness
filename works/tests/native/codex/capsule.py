@@ -511,14 +511,12 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
             rows, observed_file = [], False
             retained_diagnostics = {}
             for relative in (
-                ".core-a.json.runtime/diagnostics.log",
-                "failed-sync/.core-b.json.runtime/diagnostics.log",
-                ".core-c.json.runtime/diagnostics.log",
+                "diagnostics.log",
+                "failed-sync/diagnostics.log",
             ):
                 label = {
-                    ".core-a.json.runtime/diagnostics.log": "target_a",
-                    "failed-sync/.core-b.json.runtime/diagnostics.log": "target_b",
-                    ".core-c.json.runtime/diagnostics.log": "target_c",
+                    "diagnostics.log": "target_a",
+                    "failed-sync/diagnostics.log": "target_b",
                 }[relative]
                 retained_diagnostics[label] = exported_close_details(
                     out / exported / "core" / relative

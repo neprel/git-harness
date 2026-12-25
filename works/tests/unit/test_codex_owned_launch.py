@@ -369,7 +369,7 @@ def test_backend_child_fd_reuses_open_diagnostics_and_tui_keeps_terminal(
 
     monkeypatch.setattr(launch.subprocess, "Popen", spawn)
     state.target.runtime_directory.mkdir()
-    path = state.target.runtime_directory / "diagnostics.log"
+    path = state.target.path.parent / "diagnostics.log"
     path.write_text("previous diagnostic\n")
 
     def operation():
@@ -905,7 +905,7 @@ def test_empty_launch_warning_uses_existing_diagnostic_file(ended_empty, workspa
     output = capsys.readouterr()
     assert not output.out and not output.err
     assert (
-        "starting a new empty session" in (target.runtime_directory / "diagnostics.log").read_text()
+        "starting a new empty session" in (target.path.parent / "diagnostics.log").read_text()
     )
 
 
@@ -1175,7 +1175,7 @@ def test_installed_helper_explains_safe_failure_after_diagnostics_close(
         "" if reason is None else f"git-harness: Codex owned launch refused or failed{reason}\n"
     )
     assert terminal.err == expected
-    diagnostics = (target.runtime_directory / "diagnostics.log").read_text()
+    diagnostics = (target.path.parent / "diagnostics.log").read_text()
     assert diagnostics == "prior controlled diagnostic\n"
     assert secret not in terminal.err + diagnostics
     assert "Traceback" not in terminal.err + diagnostics
@@ -1338,15 +1338,19 @@ def test_native_guard_removal_during_normal_exit_is_not_cleanup_failure(removed)
             assert not root.exists() and not captured.physical.exists()
 
 
-def test_validated_helper_diagnostic_open_failure_precedes_native(workspace, monkeypatch, capsys):
+def test_validated_helper_diagnostic_open_failure_preserves_native_result(
+    workspace, monkeypatch, capsys
+):
     selected = workspace.work / "selected.json"
     target = Target(selected, workspace.work)
-    path = target.runtime_directory / "diagnostics.log"
+    path = target.path.parent / "diagnostics.log"
     path.mkdir(parents=True)
     monkeypatch.setenv(registration.REGISTRATION, str(selected))
-    monkeypatch.setattr(launch, "run", lambda *args: pytest.fail("Native spawn"))
-    assert launch.main([str(selected), str(workspace.work), ""]) == 1
-    assert str(path) in capsys.readouterr().err
+    calls = []
+    monkeypatch.setattr(launch, "run", lambda *args: calls.append(args) or 7)
+    assert launch.main([str(selected), str(workspace.work), ""]) == 7
+    assert len(calls) == 1
+    assert not capsys.readouterr().err
 
 
 @pytest.mark.parametrize("count", [4, 3])

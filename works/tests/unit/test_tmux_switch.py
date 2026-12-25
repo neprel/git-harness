@@ -707,7 +707,7 @@ def test_existing_closed_startup_reason_is_captured_before_cleanup(tmp_path):
 
     target = Target(tmp_path / "agent.json", tmp_path)
     target.runtime_directory.mkdir()
-    log = target.runtime_directory / "diagnostics.log"
+    log = target.path.parent / "diagnostics.log"
     log.write_text(OWNED_METADATA_WARNING + "\nPRIVATE_BUFFER\n")
     case = SimpleNamespace(target=target, report={"phases": [{"harness": "claude"}]})
     primary = AssertionError("primary refusal must remain")
@@ -735,7 +735,7 @@ def test_controller_captures_primary_receipt_before_pane_cleanup(tmp_path, monke
 
     target = Target(tmp_path / "agent.json", tmp_path)
     target.runtime_directory.mkdir()
-    log = target.runtime_directory / "diagnostics.log"
+    log = target.path.parent / "diagnostics.log"
     log.write_text(OWNED_METADATA_WARNING + "\n")
     primary = AssertionError("keep original refusal")
     report = {"phases": [{"harness": "claude"}]}
@@ -776,7 +776,7 @@ def test_codex_failure_reuses_closed_diagnostics_before_cleanup(tmp_path, monkey
 
     target = Target(tmp_path / "agent.json", tmp_path)
     target.runtime_directory.mkdir()
-    log = target.runtime_directory / "diagnostics.log"
+    log = target.path.parent / "diagnostics.log"
     log.write_text(
         "PRIVATE_TRANSCRIPT /private/foreign\n"
         + (
@@ -886,7 +886,7 @@ def test_refusal_reuses_selected_owner_metadata_observer(workspace, processes, m
     (workspace.bin / "claude").symlink_to(process.exe())
     target = Target(workspace.work / "agent.json", workspace.work)
     target.runtime_directory.mkdir()
-    (target.runtime_directory / "diagnostics.log").write_text(OWNED_METADATA_WARNING + "\n")
+    (target.path.parent / "diagnostics.log").write_text(OWNED_METADATA_WARNING + "\n")
     output = workspace.root / "observations"
     output.mkdir()
     case = SimpleNamespace(

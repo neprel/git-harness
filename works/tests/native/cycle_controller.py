@@ -63,7 +63,7 @@ def export_diagnostics(case, out, *, cleanup_complete=True):
     value = {"status": "unavailable"}
     try:
         if case is not None:
-            path = case.target.runtime_directory / "diagnostics.log"
+            path = case.target.path.parent / "diagnostics.log"
             flags = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
             with os.fdopen(os.open(path, flags), "rb") as stream:
                 if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):

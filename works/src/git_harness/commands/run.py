@@ -111,4 +111,8 @@ class RunCommand:
                 target, store, HARNESSES, environment, selected, args.timeout, warning=warning
             )
 
-        return run_with_diagnostics(target, launch)
+        return run_with_diagnostics(
+            target,
+            launch,
+            warning=(lambda message: print(message, file=sys.stderr)) if args.verbose else None,
+        )

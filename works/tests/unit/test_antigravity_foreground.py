@@ -274,8 +274,8 @@ def test_helper_diagnostics_append_at_exact_selected_target_without_redirecting_
             environ={**owned.environment, foreground.runtime.REGISTRATION: str(target.path)}
         ),
     )
-    log = target.runtime_directory / "diagnostics.log"
-    log.parent.mkdir(parents=True, mode=0o700)
+    log = target.path.parent / "diagnostics.log"
+    log.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
     log.write_text("prior content\n")
     log.chmod(0o600)
     before = log.stat()
@@ -300,13 +300,14 @@ def test_helper_diagnostics_append_at_exact_selected_target_without_redirecting_
     assert log.stat().st_ino == before.st_ino and log.stat().st_mode & 0o777 == 0o600
 
 
-def test_helper_initial_diagnostic_open_failure_prevents_native_spawn(owned, monkeypatch, capsys):
-    log = owned.target.runtime_directory / "diagnostics.log"
+def test_helper_initial_diagnostic_open_failure_preserves_native_lifetime(
+    owned, monkeypatch, capsys
+):
+    log = owned.target.path.parent / "diagnostics.log"
     log.mkdir(parents=True)
-    assert helper(owned, monkeypatch) == 1
-    assert owned.calls == []
-    error = capsys.readouterr().err
-    assert "operation_failed: cannot open diagnostic file:" in error and str(log) in error
+    assert helper(owned, monkeypatch) == 0
+    assert [call[0] for call in owned.calls] == ["spawn", "capture", "sync", "stop"]
+    assert "cannot open diagnostic file" not in capsys.readouterr().err
 
 
 def test_helper_changed_target_refuses_before_opening_diagnostics(owned, monkeypatch, capsys):
@@ -351,11 +352,11 @@ def test_helper_diagnostic_failure_defers_until_original_cleanup_and_preserves_n
         return original(*args)
 
     monkeypatch.setattr(foreground, "finalize", finalize)
-    assert helper(owned, monkeypatch) == (status or 1)
+    assert helper(owned, monkeypatch) == status
     assert [call[0] for call in owned.calls] == ["spawn", "capture", "sync", "stop"]
     assert owned.calls[-1][1]["expected_owner"] == owned.owner
     error = capsys.readouterr().err
-    assert "diagnostic file write or flush failed:" in error
+    assert "diagnostic file write or flush failed:" not in error
     assert "Python cleanup diagnostic" not in error
 
 
@@ -371,5 +372,5 @@ def test_helper_final_sync_failure_is_logged_and_still_stops_original_owner(
     assert [call[0] for call in owned.calls][-2:] == ["sync_failed", "stop"]
     assert owned.calls[-1][1]["expected_owner"] == owned.owner
     assert not capsys.readouterr().err
-    log = owned.target.runtime_directory / "diagnostics.log"
+    log = owned.target.path.parent / "diagnostics.log"
     assert log.read_text() == "git-harness: Antigravity original-owner final sync failed\n"

@@ -25,7 +25,7 @@ def test_repeated_field_warning_logs_once_in_each_diagnostic_scope(workspace):
         return 0
 
     assert diagnostics.run_with_diagnostics(target, command) == 0
-    path = target.runtime_directory / "diagnostics.log"
+    path = target.path.parent / "diagnostics.log"
     assert path.read_text().count("new_optional") == 1
     assert diagnostics.run_with_diagnostics(target, command) == 0
     assert path.read_text().count("new_optional") == 2
@@ -47,7 +47,7 @@ def test_field_scope_distinguishes_harness_operation_and_field(workspace):
         return 0
 
     diagnostics.run_with_diagnostics(target, command)
-    log = (target.runtime_directory / "diagnostics.log").read_text()
+    log = (target.path.parent / "diagnostics.log").read_text()
     assert len(log.splitlines()) == 4 and "PRIVATE_VALUE" not in log
 
 
@@ -61,7 +61,7 @@ def test_separate_real_cli_scopes_remain_visible_in_one_outer_log(workspace, mon
 
     monkeypatch.setattr(COMMANDS["check"], "execute", command)
     diagnostics.run_with_diagnostics(target, lambda: main(["check"]) or main(["check"]))
-    assert (target.runtime_directory / "diagnostics.log").read_text().count("timestamp") == 2
+    assert (target.path.parent / "diagnostics.log").read_text().count("timestamp") == 2
 
 
 def test_helper_scope_resets_and_essential_error_does_not_leak_cache(workspace, monkeypatch):
@@ -83,7 +83,7 @@ def test_helper_scope_resets_and_essential_error_does_not_leak_cache(workspace, 
         return 0
 
     diagnostics.run_with_diagnostics(target, operation)
-    assert (target.runtime_directory / "diagnostics.log").read_text().count("futureField") == 2
+    assert (target.path.parent / "diagnostics.log").read_text().count("futureField") == 2
 
 
 def test_readonly_field_warning_creates_no_log_and_later_diagnostics_still_record(
@@ -95,7 +95,7 @@ def test_readonly_field_warning_creates_no_log_and_later_diagnostics_still_recor
         _warn_fields({"future": "PRIVATE_VALUE"}, set())
         assert sorted(str(path) for path in workspace.root.rglob("*")) == before
         diagnostics.run_with_diagnostics(target, lambda: _warn_fields({"future": None}, set()) or 0)
-    assert (target.runtime_directory / "diagnostics.log").read_text().count("future") == 1
+    assert (target.path.parent / "diagnostics.log").read_text().count("future") == 1
     captured = capsys.readouterr()
     assert captured.out == captured.err == ""
 
@@ -119,7 +119,7 @@ def test_existing_helper_threads_share_only_their_copied_warning_scope(workspace
         return 0
 
     diagnostics.run_with_diagnostics(target, operation)
-    assert (target.runtime_directory / "diagnostics.log").read_text().count("future") == 1
+    assert (target.path.parent / "diagnostics.log").read_text().count("future") == 1
 
 
 def test_warning_scope_resets_on_exception(workspace):
@@ -132,7 +132,7 @@ def test_warning_scope_resets_on_exception(workspace):
     with pytest.raises(ValueError, match="essential field failure"):
         diagnostics.run_with_diagnostics(target, fail)
     diagnostics.run_with_diagnostics(target, lambda: _warn_fields({"future": None}, set()) or 0)
-    assert (target.runtime_directory / "diagnostics.log").read_text().count("future") == 2
+    assert (target.path.parent / "diagnostics.log").read_text().count("future") == 2
 
 
 @pytest.mark.parametrize("name", ["claude", "codex", "pi", "opencode", "antigravity"])
@@ -148,6 +148,6 @@ def test_each_owning_codec_uses_one_field_key_per_scope(workspace, name):
         return 0
 
     diagnostics.run_with_diagnostics(target, command)
-    log = (target.runtime_directory / "diagnostics.log").read_text()
+    log = (target.path.parent / "diagnostics.log").read_text()
     assert log.count("future") == log.count("missing optional native field missing") == 1
     assert "PRIVATE_VALUE" not in log

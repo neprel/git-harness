@@ -266,7 +266,7 @@ def test_hook_trace_read_limits_missing_symlink_nonregular_and_invalid_utf8(tmp_
 def test_hook_reader_accepts_exported_diagnostics_above_old_reader_ceiling(tmp_path, size):
     exporter = hook_exporter()
     core = tmp_path / "core"
-    path = core / ".core-a.json.runtime/diagnostics.log"
+    path = core / "diagnostics.log"
     path.parent.mkdir(parents=True)
     receipt = hook_trace_line()
     noise_bytes = size - len(receipt.encode()) - 1
@@ -280,7 +280,7 @@ def test_hook_reader_accepts_exported_diagnostics_above_old_reader_ceiling(tmp_p
     exported = exporter["export_roots"]({"core": core}, tmp_path / "export")
     assert exported["complete_regular_files"]
     rows = exporter["hook_command_outcomes"](
-        tmp_path / "export/core/.core-a.json.runtime/diagnostics.log"
+        tmp_path / "export/core/diagnostics.log"
     )
     assert rows == [
         {
@@ -364,7 +364,7 @@ def test_capsule_projects_existing_export_to_same_persisted_failure(tmp_path, ex
         n for n in ast.walk(tree) if isinstance(n, ast.For) and ast.unparse(n.target) == "exported"
     )
     if exported is not None:
-        log = tmp_path / exported / "core/.core-a.json.runtime/diagnostics.log"
+        log = tmp_path / exported / "core/diagnostics.log"
         log.parent.mkdir(parents=True)
         log.write_text(hook_trace_line(outcome="stdin_error"))
     report = {"result": "failed", "error": "AssertionError"}
@@ -409,9 +409,9 @@ def test_capsule_never_merges_snapshots_or_exceeds_total_row_bound(tmp_path, ove
         if isinstance(n, ast.For) and ast.unparse(n.target) == "exported"
     )
     for snapshot, relative, count, outcome in [
-        ("after-cleanup", ".core-a.json.runtime/diagnostics.log", 1, "completed"),
-        ("capsule-final", ".core-a.json.runtime/diagnostics.log", 32 if overflow else 1, "timeout"),
-        ("capsule-final", "failed-sync/.core-b.json.runtime/diagnostics.log", 1, "wait_error"),
+        ("after-cleanup", "diagnostics.log", 1, "completed"),
+        ("capsule-final", "diagnostics.log", 32 if overflow else 1, "timeout"),
+        ("capsule-final", "failed-sync/diagnostics.log", 1, "wait_error"),
     ]:
         path = tmp_path / snapshot / "core" / relative
         path.parent.mkdir(parents=True)

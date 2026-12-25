@@ -524,7 +524,7 @@ def test_stop_refusal_retains_closed_actual_boundary_without_changing_failure(
             operation()
     assert error.value.code == "worker_stop_failed"
     assert capsys.readouterr().err == ""
-    path = worker_spec.target.runtime_directory / "diagnostics.log"
+    path = worker_spec.target.path.parent / "diagnostics.log"
     if active:
         text = path.read_text()
         assert "reason=" + reason in text and "kind=timers" in text
@@ -774,7 +774,7 @@ def test_closed_worker_with_same_live_pid_cannot_be_removed_before_exit(
                     worker_spec.target, 0.01, expected_owner=worker_spec.owner
                 ),
             )
-        facts = exported_close_details(worker_spec.target.runtime_directory / "diagnostics.log")
+        facts = exported_close_details(worker_spec.target.path.parent / "diagnostics.log")
         assert "state=running" in facts["last_retained_worker_stop_refusal"]
         assert waited and path.exists() and process.is_running()
         child.terminate()

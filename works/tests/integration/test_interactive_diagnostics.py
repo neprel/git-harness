@@ -94,7 +94,7 @@ raise SystemExit(main(["run","--target",project,"--harness","claude"]))
             terminal.extend(chunk)
         assert result.returncode == 0, terminal.decode(errors="replace")
         assert result.stdout == b""
-        path = tmp_path / "selected/.worker.json.runtime/diagnostics.log"
+        path = tmp_path / "selected/diagnostics.log"
         setup, separator, helper_log = path.read_text().partition("CORE_PY_WARNING\n")
         assert separator and "Claude: grant normal project trust" in setup
         assert "approve the project-local git-harness-tools" in setup
@@ -135,25 +135,25 @@ def test_print_only_suppresses_warning_and_creates_no_diagnostic_file(
     assert not list(tmp_path.rglob("diagnostics.log"))
 
 
-def test_core_open_failure_returns_one_before_native(tmp_path, monkeypatch, capsys):
+def test_core_open_failure_preserves_launch_and_status(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("GIT_HARNESS_DIR", ".harness")
     monkeypatch.setenv("GIT_HARNESS_FILE", "agent.json")
     target = Target(tmp_path / ".harness/agent.json", tmp_path)
-    path = target.runtime_directory / "diagnostics.log"
+    path = target.path.parent / "diagnostics.log"
     path.mkdir(parents=True)
-    monkeypatch.setattr(run, "interactive", lambda *args, **kwargs: pytest.fail("Native spawn"))
-    assert main(["run", "--target", str(tmp_path), "--harness", "claude", "--verbose"]) == 1
-    assert str(path) in capsys.readouterr().err
+    monkeypatch.setattr(run, "interactive", lambda *args, **kwargs: 7)
+    assert main(["run", "--target", str(tmp_path), "--harness", "claude", "--verbose"]) == 7
+    assert "Diagnostic logging is unavailable." in capsys.readouterr().err
 
 
-def test_validated_claude_helper_open_failure_returns_one_before_native(
+def test_validated_claude_helper_open_failure_preserves_launch_and_status(
     tmp_path, monkeypatch, capsys
 ):
     target = Target(tmp_path / "chosen.json", tmp_path)
-    path = target.runtime_directory / "diagnostics.log"
+    path = target.path.parent / "diagnostics.log"
     path.mkdir(parents=True)
     monkeypatch.setenv(launch.REGISTRATION, str(target.path))
-    monkeypatch.setattr(launch.supervisor, "supervise", lambda *args: pytest.fail("Native spawn"))
+    monkeypatch.setattr(launch.supervisor, "supervise", lambda *args: 7)
     arguments = [str(target.path), str(tmp_path), str(Path(sys.executable).resolve()), SID, "new"]
-    assert launch.main(arguments) == 1
-    assert str(path) in capsys.readouterr().err
+    assert launch.main(arguments) == 7
+    assert not capsys.readouterr().err

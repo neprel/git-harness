@@ -60,7 +60,7 @@ def test_native_optional_fields_warn_and_preserve_lineage(records, capsys, tmp_p
         read(records, cursor=after.cursor)
     target = Target(tmp_path / "selected.json", tmp_path)
     run_with_diagnostics(target, lambda: read(records))
-    diagnostic = (target.runtime_directory / "diagnostics.log").read_text()
+    diagnostic = (target.path.parent / "diagnostics.log").read_text()
     warning = capsys.readouterr()
     assert not warning.out and not warning.err
     assert "Pi read_history" in diagnostic
