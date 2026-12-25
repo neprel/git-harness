@@ -146,7 +146,7 @@ export default function (pi: ExtensionAPI) {
     let fd: number | undefined
     try {
       if (realpathSync(scope.target) !== scope.target) return false
-      fd = openSync(scope.target, constants.O_RDONLY | constants.O_NOFOLLOW)
+      fd = openSync(scope.target, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
       const before = fstatSync(fd)
       if (!before.isFile() || before.uid !== process.getuid!() || before.size > 1048576) return false
       const bytes = Buffer.alloc(1048577)

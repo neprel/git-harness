@@ -1,6 +1,7 @@
 """Execute the actual SDK guard functions with synthetic SDK data, never Pi."""
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from git_harness.harnesses.pi import configuration
 
 def verify(node: str, tmp_path: Path):
     """Use the already selected Node fixture; never import Pi or owner configuration."""
+    os.mkfifo(tmp_path / "selected.fifo", 0o600)
     source = Path(configuration.__file__).with_name("extension.ts").read_text()
     snapshot = source.split("  const snapshot = ", 1)[1].split("  const close = ", 1)[0]
     guards = source.split("  const matchesOrigin = ", 1)[1].split("  const listen = ", 1)[0]
@@ -80,6 +82,10 @@ for (const [name,data] of [
 fs.writeFileSync(scope.target, '{invalid private descriptor')
 run('malformed-file',send)
 publish(good)
+const actualTarget = scope.target
+scope.target = path.join(root, 'selected.fifo')
+run('nonregular-fifo',send)
+scope.target = actualTarget
 actualSid = '20000000-0000-4000-8000-000000000000'
 run('sdk-changed-sid',send)
 actualSid = sid
