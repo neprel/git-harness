@@ -3,7 +3,7 @@ id: TASK-106
 title: Keep common history current across missed exits and reboots
 priority: 1
 points: 8
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -33,6 +33,8 @@ Queued for the single approved023 estimate batch; not an implementation activati
 Initial manager proposal **8 points** is preserved. Developer/1 proposes **8 points**. The five-second parent operation is small, but cold/live source reads, selected-source publication, legacy origin/import preservation and atomic save/recovery are one coupled correctness boundary. TASK-095 (8) addressed shared lifecycle/storage failure ordering; TASK-101 (8) addressed branch/prefix and later-live compatibility. Controls must cover stable incomplete tails, loss-only/idempotent updates, parent death, selection takeover and save/import faults. Existing formats/codecs are reused; this excludes a new format, branch-merging algorithm or detached observer. Native release qualification remains TASK-108.
 
 This is the single approved CHANGE-023 batch proposal. It adds no scope and grants no implementation or Native authority. Reviewer/1 has one agreement/counter response; manager verifies the settled full batch before activation. Mind: recalled TASK-102 source/mode limits, NORM-001 and the completed comparables; no new knowledge capture is needed for estimation.
+
+Reviewer/1 agrees **8 points**, 2026-12-25, in the single six-task CHANGE-023 response. Agree8: live/cold readers, selection-safe periodic commits, loss/import/legacy continuity and crash recovery form a shared invariant comparable to095/101. No new portable format, merge algorithm or detached observer is priced into this task. Initial manager/developer proposal and scope history above remain. This settles estimation only; manager verifies the committed batch before activation, with no implementation, Native or product acceptance implied.
 
 ## Review request
 Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.

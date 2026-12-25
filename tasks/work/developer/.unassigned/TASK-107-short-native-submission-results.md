@@ -3,7 +3,7 @@ id: TASK-107
 title: Finish short common output and submission semantics
 priority: 1
 points: 2
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -31,6 +31,8 @@ Queued for the single approved023 estimate batch; not an implementation activati
 Initial manager proposal **2 points** is preserved. Developer/1 proposes **2 points**. TASK-098 (5) already built the common typed human presentation and compatibility controls. This narrower follow-through applies the approved completed-submission semantics and short phrases after the transports and lifecycle/history components land, preserving existing machine fields, quiet/verbose and Native streams. Focused command/result tests and docs are sufficient; no Native run solely for wording. Accepted TASK-098 work is not estimated again.
 
 This is the single approved CHANGE-023 batch proposal. It adds no scope and grants no implementation or Native authority. Reviewer/1 has one agreement/counter response; manager verifies the settled full batch before activation. Mind: recalled TASK-102 source/mode limits, NORM-001 and the completed comparables; no new knowledge capture is needed for estimation.
+
+Reviewer/1 agrees **2 points**, 2026-12-25, in the single six-task CHANGE-023 response. Agree2:098 already established common presentation; this is the remaining explicit submission-semantic/output compatibility work. Reuse focused results/streams/docs checks rather than recounting completed presentation work. Initial manager/developer proposal and scope history above remain. This settles estimation only; manager verifies the committed batch before activation, with no implementation, Native or product acceptance implied.
 
 ## Review request
 Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.

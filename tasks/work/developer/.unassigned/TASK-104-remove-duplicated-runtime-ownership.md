@@ -3,7 +3,7 @@ id: TASK-104
 title: Remove duplicated runtime ownership and make launch reboot resilient
 priority: 1
 points: 8
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -32,6 +32,8 @@ Queued for the single approved023 estimate batch; not an implementation activati
 Initial manager proposal **8 points** is preserved. Developer/1 proposes **8 points**. Removing duplicated admission/publication/cleanup authority changes shared registration, command selection, callbacks, workers and legacy recovery together. The main uncertainty is preserving current-action and late-callback/A-B-A isolation without recreating the removed ledger. TASK-091 (8) coupled those identity/worker boundaries; TASK-093 (8) coupled launch/exit/status revalidation. This task estimates their approved replacement plus bare/remembered/advisory launch and preservation controls, not file deletion alone. Adapter shared-view cleanup and periodic storage work remain TASK-105 and TASK-106.
 
 This is the single approved CHANGE-023 batch proposal. It adds no scope and grants no implementation or Native authority. Reviewer/1 has one agreement/counter response; manager verifies the settled full batch before activation. Mind: recalled TASK-102 source/mode limits, NORM-001 and the completed comparables; no new knowledge capture is needed for estimation.
+
+Reviewer/1 agrees **8 points**, 2026-12-25, in the single six-task CHANGE-023 response. Agree8: shared launch/publication/callback/worker replacement plus legacy preservation is coupled authority work comparable to091/093. Adapter shared-view policy and periodic storage algorithms remain separately scoped, avoiding double count. Initial manager/developer proposal and scope history above remain. This settles estimation only; manager verifies the committed batch before activation, with no implementation, Native or product acceptance implied.
 
 ## Review request
 Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.
