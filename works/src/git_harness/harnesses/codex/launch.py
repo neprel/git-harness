@@ -34,7 +34,6 @@ from ...session import (
     native_session,
     read_registration,
     register,
-    registered_owner,
     retained_native_sessions,
     same_registration,
 )
@@ -49,6 +48,7 @@ class Receipt:
     target: Target
     session_id: str
     owner: RuntimeOwner
+    native: NativeSession | None = None
 
 
 def _route(request):
@@ -84,7 +84,7 @@ def _route(request):
     return cwd, {**environment, "CODEX_HOME": str(home)}
 
 
-def _fresh_session(request, *, budget=None):
+def _fresh_session(request, *, budget=None, source=None):
     target = Target(request.registration_path, request.launch_directory)
     if request.session_id is None or not target.path.exists():
         return False
@@ -101,12 +101,10 @@ def _fresh_session(request, *, budget=None):
     data = read_registration(target)
     if data["harness"] != "codex" or data["codex"]["session_id"] != request.session_id:
         return False
-    owner, alive = registered_owner(target, data)
-    if owner is None or alive is not False:
-        return False
-    native = native_session(target, data, owner)
-    if native.history_context is None or owner.runtime_id != "codex:" + session_id(
-        native.session_id
+    native = source if source is not None else native_session(target, data)
+    if (
+        native.harness != "codex" or native.session_id != request.session_id
+        or native.history_context is None
     ):
         return False
     budget = Budget(duration(DEFAULTS.timeout)) if budget is None else budget
@@ -115,7 +113,7 @@ def _fresh_session(request, *, budget=None):
     from .runtime import writer_active
 
     if writer_active(native, budget) is not False:
-        raise api.APIError("Codex previous native writer is not inactive")
+        raise HistoryConflict("Codex previous native writer is not inactive")
     return True
 
 
@@ -245,7 +243,7 @@ def _empty_final_sync(receipt, adapters, environment, budget):
         if (
             data["harness"] != "codex"
             or data["codex"]["session_id"] != receipt.session_id
-            or registered_owner(receipt.target, data)[0] != receipt.owner
+            or data["agent_id"] != receipt.owner.agent_id
         ):
             return False
         guard(
@@ -264,13 +262,13 @@ def _empty_final_sync(receipt, adapters, environment, budget):
                 environment,
                 receipt.session_id,
             ),
-            budget=budget,
+            budget=budget, source=receipt.native,
         ):
             return False
         store.check_pin(pin)
         if (
             not same_registration(read_registration(receipt.target), data)
-            or registered_owner(receipt.target, data)[0] != receipt.owner
+            or read_registration(receipt.target)["agent_id"] != receipt.owner.agent_id
         ):
             raise HistoryConflict("Codex final sync owner changed during empty-source proof")
         return True
@@ -461,21 +459,23 @@ def run(target, cwd, environment, requested, adapters):
                     **_visible_endpoints(native, tui, environment, budget),
                 },
             )
-            from .handoff import RegistrationAdapter
+            from .runtime import OwnedAdapter
 
-            registration_adapter = RegistrationAdapter(target, native, budget)
+            registration_adapter = adapters.get("codex", OwnedAdapter())
             registered = register(
                 target,
                 native,
                 registration_adapter,
                 budget.remaining(),
                 adapters={**adapters, "codex": registration_adapter},
-                return_receipt=True,
             )
             receipt = Receipt(
                 target,
                 row.session_id,
-                registered.owner,
+                replace(native.owner, agent_id=registered["agent_id"]),
+                native=replace(native, owner=replace(
+                    native.owner, agent_id=registered["agent_id"]
+                )),
             )
         code = _wait_native(tui, backend)
         code = code if code >= 0 else 128 - code

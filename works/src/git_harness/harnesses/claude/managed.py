@@ -1,6 +1,5 @@
 """Owned runtime operations and sealed fresh-history import observations."""
 
-import math
 import os
 from dataclasses import replace
 from pathlib import Path
@@ -9,213 +8,133 @@ import psutil
 
 from ...defaults import DEFAULTS
 from ...errors import GitHarnessError
-from ...history import HistoryConflict
 from ...processes import ProcessIdentity
 from ...runtime import Budget
 from ...session import (
+    NativeSession,
+    RuntimeOwner,
     Target,
-    local_boot,
-    native_session,
     process_alive,
     read_registration,
-    registered_owner,
-    valid_boot_proof,
+    same_registration,
 )
 from ...validation import duration
 from ..base import Activity, Capabilities, Capability, DiscoverResult, ProbeResult, Unsupported
 from . import import_activity, inbox, launch, metadata, read_context, storage, supervisor
 from .adapter import Adapter
-from .history import _json, session_id
+from .history import session_id
 
 _process = psutil.Process
-_PREFIX = "claude-owned-v1:"
-
-
-def _identity(value):
-    if not isinstance(value, dict) or set(value) != {"pid", "created_at"}:
-        raise supervisor.OwnedUnknown("Claude process scope is unverified")
-    identity = ProcessIdentity(**value)
-    if (
-        type(identity.pid) is not int
-        or identity.pid <= 0
-        or type(identity.created_at) not in {int, float}
-        or not math.isfinite(identity.created_at)
-        or identity.created_at <= 0
-    ):
-        raise supervisor.OwnedUnknown("Claude process scope is unverified")
-    return identity
-
-
-def scope(native):
-    owner = native.owner
-    if (
-        native.harness != "claude"
-        or owner is None
-        or not isinstance(owner.runtime_id, str)
-        or not owner.runtime_id.startswith(_PREFIX)
-    ):
-        raise supervisor.OwnedUnknown("Claude owned context is missing")
-    if len(owner.runtime_id.encode()) > 65536:
-        raise supervisor.OwnedUnknown("Claude owned context is too large")
-    value = _json(owner.runtime_id[len(_PREFIX) :])
-    if (
-        not isinstance(value, dict)
-        or set(value)
-        != {
-            "version",
-            "target",
-            "launch_directory",
-            "home",
-            "session_id",
-            "helper",
-            "child",
-            "boot",
-        }
-        or type(value["version"]) is not int
-        or value["version"] != 1
-        or not valid_boot_proof(value["boot"])
-    ):
-        raise supervisor.OwnedUnknown("Claude owned context is unverified")
-    result = {
-        **value,
-        "target": launch.selected_file(value["target"]),
-        "launch_directory": read_context._path(value["launch_directory"]),
-        "home": read_context._path(value["home"]),
-        "helper": _identity(value["helper"]),
-        "child": _identity(value["child"]),
-        "session_id": session_id(value["session_id"]),
-    }
-    if (
-        result["child"] != owner.process
-        or result["helper"] == result["child"]
-        or result["session_id"] != native.session_id
-        or result["launch_directory"] != native.launch_directory
-        or read_context.home(native) != result["home"]
-    ):
-        raise supervisor.OwnedUnknown("Claude owned context differs from the selected session")
-    return result
-
-
-def _owned(native, value, *, registered=True):
-    child = _process(value["child"].pid)
-    helper = _process(value["helper"].pid)
-    if (
-        child.create_time() != value["child"].created_at
-        or child.ppid() != value["helper"].pid
-        or child.uids().real != os.geteuid()
-        or helper.create_time() != value["helper"].created_at
-        or helper.uids().real != os.geteuid()
-        or Path(child.cwd()).resolve() != value["launch_directory"]
-    ):
-        raise supervisor.OwnedUnknown("Claude owned child association changed")
-    environment = child.environ()
-    if (
-        environment.get(launch.REGISTRATION) != str(value["target"])
-        or "CLAUDE_CODE_PROJECT_DIR_NAME" in environment
-        or storage.native_home(environment) != value["home"]
-    ):
-        raise supervisor.OwnedUnknown("Claude owned profile or selection changed")
-    if registered:
-        selected = Target(value["target"], value["launch_directory"])
-        data = read_registration(selected)
-        actual, alive = registered_owner(selected, data)
-        if (
-            actual != native.owner
-            or alive is not True
-            or data["harness"] != "claude"
-            or data["claude"]["session_id"] != native.session_id
-        ):
-            raise supervisor.OwnedUnknown("Claude current owner differs from owned scope")
-
-
-def _direct_probe(request, budget):
-    from . import channel_binding
-
+def _metadata_probe(request, budget):
     native = request.session
-    target = channel_binding.direct_scope(native)
-    if request.registration_path is not None and request.registration_path != target.path:
-        raise supervisor.OwnedUnknown("Claude direct target differs")
-    if process_alive(native.owner.process) is False:
-        return ProbeResult(False, Activity.OFFLINE, "Claude direct native process ended")
+    if native.owner is None:
+        active = import_activity.active(replace(request, timeout=budget.remaining()))
+        return ProbeResult(active, Activity.BUSY if active else Activity.OFFLINE,
+                           "Native-published writer observation for the sealed projection")
+    identity = native.owner.process
+    if process_alive(identity) is False:
+        return ProbeResult(False, Activity.OFFLINE, "captured Native frontend has ended")
+    process = _process(identity.pid)
+    environment = process.environ()
     home = read_context.home(native)
-    state = metadata.observe(
-        home,
-        native.owner.process.pid,
-        native.session_id,
-        native.launch_directory,
-        budget.remaining(),
-    )
-    if state.created_at != native.owner.process.created_at:
-        raise supervisor.OwnedUnknown("Claude direct native process changed")
-    if state.status == "busy":
-        return ProbeResult(True, Activity.BUSY, "Claude direct native session is busy")
-    return ProbeResult(
-        True,
-        Activity.UNKNOWN,
-        "Claude native Inbox Socket is unavailable",
-    )
+    if (
+        process.create_time() != identity.created_at or process.uids().real != os.geteuid()
+        or Path(process.cwd()).resolve() != native.launch_directory
+        or storage.native_home(environment) != home
+    ):
+        raise supervisor.OwnedUnknown("Claude current Native process/profile differs")
+    path = environment.get(launch.REGISTRATION)
+    if request.registration_path is not None:
+        if path is not None and launch.selected_file(path) != request.registration_path:
+            raise supervisor.OwnedUnknown("Claude current Native target differs")
+        path = request.registration_path
+    target = Target(launch.selected_file(str(path)), native.launch_directory) if path else None
+    data = read_registration(target) if target else None
+    if data is not None and (
+        data["agent_id"] != native.owner.agent_id or data["harness"] != "claude"
+        or data["claude"]["session_id"] != native.session_id
+        or data["claude"].get("socket") != native.endpoints.get("socket")
+    ):
+        raise supervisor.OwnedUnknown("Claude selected Native recipient differs")
+    state = metadata.observe(home, identity.pid, native.session_id,
+                             native.launch_directory, budget.remaining())
+    if (
+        state.pid != identity.pid or state.created_at != identity.created_at
+        or state.session_id != native.session_id or state.status not in {"idle", "busy"}
+        or process.create_time() != identity.created_at
+        or (data is not None and not same_registration(read_registration(target), data))
+    ):
+        raise supervisor.OwnedUnknown("Claude Native selection changed during observation")
+    return ProbeResult(True, Activity.BUSY if state.status == "busy" else Activity.UNKNOWN,
+                       "Claude native Inbox Socket is unavailable")
 
 
 def probe(request, transport=None):
-    unknown = ProbeResult(None, Activity.UNKNOWN, "Claude owned context is unverified")
+    unknown = ProbeResult(None, Activity.UNKNOWN, "Claude current Native session is unavailable")
     if not supervisor.supported_platform():
         return unknown
     try:
         budget = Budget(request.timeout)
-        native = request.session
-        from . import channel_binding, inbox
-
         primary = inbox.probe(replace(request, timeout=budget.remaining()))
-        if primary is not None:
-            return primary
-        if native.owner is not None and native.owner.runtime_id.startswith(channel_binding.PREFIX):
-            return _direct_probe(request, budget)
-        if native.owner is None:
-            active = import_activity.active(replace(request, timeout=budget.remaining()))
-            return ProbeResult(
-                active,
-                Activity.BUSY if active else Activity.OFFLINE,
-                "Claude fresh projection has a known writer"
-                if active
-                else "Claude sealed fresh projection has no known writer at observation",
-            )
-        value = scope(native)
-        alive = process_alive(value["child"])
-        if value["boot"] != local_boot() or alive is False:
-            return ProbeResult(False, Activity.OFFLINE, "Claude owned interactive process ended")
-        if alive is not True:
-            return unknown
-        _owned(native, value, registered=False)
-        state = metadata.observe(
-            value["home"],
-            value["child"].pid,
-            native.session_id,
-            native.launch_directory,
-            budget.remaining(),
-        )
-        if state.created_at != native.owner.process.created_at:
-            raise supervisor.OwnedUnknown("Claude native process changed")
-        if state.status == "busy":
-            return ProbeResult(True, Activity.BUSY, "Claude owned native session is busy")
-        _owned(native, value, registered=False)
-        budget.remaining()
-        return ProbeResult(
-            True,
-            Activity.UNKNOWN,
-            "Claude native Inbox Socket is unavailable",
-        )
-    except (
-        OSError,
-        ValueError,
-        TypeError,
-        KeyError,
-        RuntimeError,
-        psutil.Error,
-        GitHarnessError,
-        metadata.MetadataUnknown,
-        supervisor.OwnedUnknown,
-    ):
+        return primary if primary is not None else _metadata_probe(request, budget)
+    except inbox.ERRORS:
         return unknown
+
+
+def discover_caller(request):
+    """Native PID metadata on actual caller ancestry, never a saved GH owner."""
+    budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
+    payload = request.hook_payload
+    if payload is not None and payload.get("hook_event_name") != "SessionStart":
+        raise supervisor.OwnedUnknown("Claude hook is not a Native startup observation")
+    sid = request.session_id or (payload or {}).get("session_id") or request.environment.get(
+        "CLAUDE_CODE_SESSION_ID"
+    )
+    sid = session_id(sid)
+    if payload is not None and payload.get("cwd") != str(request.launch_directory):
+        raise supervisor.OwnedUnknown("Claude hook workspace differs")
+    caller = _process(os.getppid())
+    for process in (caller, *caller.parents()):
+        budget.remaining()
+        try:
+            environment = process.environ()
+            home = storage.native_home(environment)
+            identity = ProcessIdentity(process.pid, process.create_time())
+            if (
+                process.uids().real != os.geteuid()
+                or Path(process.cwd()).resolve() != request.launch_directory
+                or "CLAUDE_CODE_PROJECT_DIR_NAME" in environment
+            ):
+                continue
+            state = metadata.observe(home, identity.pid, sid, request.launch_directory,
+                                     budget.remaining())
+            if (
+                state.pid != identity.pid or state.created_at != identity.created_at
+                or state.session_id != sid or state.cwd != request.launch_directory
+                or state.status not in {"idle", "busy"}
+            ):
+                continue
+            selected = environment.get(launch.REGISTRATION)
+            if (request.registration_path is not None and selected is not None
+                    and launch.selected_file(selected) != request.registration_path):
+                continue
+            native = NativeSession(
+                "claude", sid, request.launch_directory,
+                owner=RuntimeOwner("", identity),
+            )
+            native = replace(native, history_context=read_context.encode(
+                native, home, client_version=state.client_version,
+            ))
+            endpoints = inbox.hook_endpoint(request.environment)
+            if endpoints:
+                endpoints = inbox.bind_endpoint(native, endpoints["socket"], budget.remaining())
+            else:
+                endpoints = inbox.metadata_endpoint(native, state, budget.remaining())
+            native = replace(native, endpoints=endpoints)
+            return DiscoverResult(native, ("actual Native caller ancestry", "current PID metadata"))
+        except inbox.ERRORS:
+            continue
+    raise supervisor.OwnedUnknown("Claude Native caller is unverified")
 
 
 class ManagedAdapter(Adapter):
@@ -253,12 +172,6 @@ class ManagedAdapter(Adapter):
     def read_history(self, request):
         budget = Budget(request.timeout)
         home = read_context.home(request.session)
-        if (
-            request.session.owner is not None
-            and request.session.owner.runtime_id.startswith(_PREFIX)
-            and scope(request.session)["home"] != home
-        ):
-            raise HistoryConflict("Claude history differs from the captured owned profile")
         return storage.read(
             replace(request, timeout=budget.remaining()), {"CLAUDE_CONFIG_DIR": str(home)}
         )
@@ -286,69 +199,16 @@ class ManagedAdapter(Adapter):
         return replace(result, session=native)
 
     def discover(self, request):
-        if request.registration_path is not None or request.history_context is not None:
-            try:
-                return inbox.discover(request)
-            except inbox.ERRORS:
-                return Unsupported(Capability.DISCOVER, "Claude native Inbox is unavailable")
-        unsupported = Unsupported(
-            Capability.DISCOVER, "Claude discovery requires an existing owned run"
-        )
         try:
-            if not supervisor.supported_platform() or request.endpoints:
-                return unsupported
-            payload = request.hook_payload
-            if payload is not None and payload.get("hook_event_name") != "SessionStart":
-                return unsupported
-            target = launch.selected_file(request.environment.get(launch.REGISTRATION))
-            selected = Target(target, request.launch_directory)
-            data = read_registration(selected)
-            owner, alive = registered_owner(selected, data)
-            if owner is None or alive is not True or data["harness"] != "claude":
-                return unsupported
-            native = native_session(selected, data, owner)
-            value = scope(native)
-            if request.launch_directory.resolve() != native.launch_directory:
-                return unsupported
-            if request.session_id not in (None, native.session_id):
-                return unsupported
-            if payload is not None and (
-                payload.get("session_id") != native.session_id
-                or payload.get("cwd") != str(native.launch_directory)
-            ):
-                return unsupported
-            if (
-                request.environment.get("CLAUDE_CODE_SESSION_ID", native.session_id)
-                != native.session_id
-            ):
-                return unsupported
-            parent = _process(os.getppid())
-            if not any(
-                (p.pid, p.create_time()) == (owner.process.pid, owner.process.created_at)
-                for p in (parent, *parent.parents())
-            ):
-                return unsupported
-            _owned(native, value)
-            metadata.observe(
-                value["home"],
-                owner.process.pid,
-                native.session_id,
-                native.launch_directory,
-                duration(DEFAULTS.timeout),
-            )
-            return DiscoverResult(native, ("owned process ancestry", "pinned native requested SID"))
-        except (
-            OSError,
-            ValueError,
-            TypeError,
-            AttributeError,
-            KeyError,
-            psutil.Error,
-            GitHarnessError,
-            metadata.MetadataUnknown,
-            supervisor.OwnedUnknown,
-        ):
-            return unsupported
+            if request.endpoints and request.endpoints.get("socket"):
+                return inbox.discover(request)
+            if request.launch_process is not None:
+                return Unsupported(
+                    Capability.DISCOVER, "Claude Native Inbox publication is pending"
+                )
+            return discover_caller(request)
+        except inbox.ERRORS:
+            return Unsupported(Capability.DISCOVER, "Claude current Native session is unavailable")
 
     def configure(self, request):
         from .configuration import configure

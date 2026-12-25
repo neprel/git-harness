@@ -3,7 +3,6 @@
 import json
 import os
 import subprocess
-from dataclasses import replace
 from types import SimpleNamespace
 
 import psutil
@@ -12,7 +11,7 @@ import pytest
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.claude import read_context, supervisor
 from git_harness.harnesses.claude.metadata import MetadataUnknown, Observation
-from git_harness.session import NativeSession, RegistrationReceipt, Target
+from git_harness.session import NativeSession, Target
 
 pytestmark = pytest.mark.unit
 SID = "10000000-0000-4000-8000-000000000000"
@@ -23,7 +22,7 @@ def owned(workspace, monkeypatch):
     client = workspace.work / "claude"
     client.write_bytes(b"fixture executable bytes; never executed")
     monkeypatch.setattr(supervisor, "supported_platform", lambda: True)
-    monkeypatch.setattr(supervisor, "local_boot", lambda: "linux::fixture-boot")
+    monkeypatch.setattr("git_harness.session.local_boot", lambda: pytest.fail("old boot admission"))
     client.chmod(0o700)
     helper = SimpleNamespace(pid=41, create_time=lambda: 100)
     process = SimpleNamespace(
@@ -76,11 +75,9 @@ def owned(workspace, monkeypatch):
 
     def register(target, native, adapter, timeout, **kwargs):
         calls.append(("register", native))
-        assert kwargs["return_receipt"] and timeout > 0
+        assert "return_receipt" not in kwargs and timeout > 0
         assert read_context.home(native) == supervisor.native_home(env)
-        return RegistrationReceipt(
-            descriptor, replace(native.owner, agent_id=descriptor["agent_id"], generation="1" * 32)
-        )
+        return dict(descriptor)
 
     monkeypatch.setattr(supervisor, "register", register)
     checkpoint = SimpleNamespace(value=None)
@@ -342,9 +339,9 @@ def test_unrelated_registration_reply_cannot_become_cleanup_receipt(owned, monke
     monkeypatch.setattr(
         supervisor,
         "register",
-        lambda *args, **kwargs: RegistrationReceipt(
-            {"agent_id": "newer", "harness": "other", "other": {"session_id": SID}}
-        ),
+        lambda *args, **kwargs: {
+            "agent_id": "newer", "harness": "other", "other": {"session_id": SID}
+        },
     )
     assert run(owned) == 1
     assert [call[0] for call in owned.calls] == ["spawn"]

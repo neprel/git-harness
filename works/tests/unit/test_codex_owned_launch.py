@@ -276,13 +276,11 @@ def supervisor(workspace, monkeypatch):
 
     def enroll(target, native, adapter, timeout, **kwargs):
         events.append("register")
-        assert kwargs["return_receipt"] is True
+        assert "return_receipt" not in kwargs
         assert native.owner.process == identity()
         assert native.endpoints["socket"] == str(endpoint_holder[0])
-        return SimpleNamespace(
-            descriptor={"agent_id": "captured-original"},
-            owner=replace(native.owner, agent_id="captured-original", generation="1" * 32),
-        )
+        return {"agent_id": "captured-original", "harness": "codex",
+                "codex": {"session_id": native.session_id}}
 
     monkeypatch.setattr(launch, "register", enroll)
     receipts = []
@@ -629,6 +627,13 @@ def test_resume_plan_uses_captured_home_cwd_and_canonical_file(workspace, monkey
     adapter = FakeHarness()
     adapter.name = "codex"
     register(target, native, adapter, 1)
+    from git_harness.harnesses.codex.history import serialize
+
+    # This is a persisted resume, not a positively absent, empty Native source.
+    folder = Path(workspace.environment["CODEX_HOME"]) / "sessions"
+    folder.mkdir(parents=True)
+    raw, _ = serialize((), SID, cwd, "2026-12-12T00:00:00Z")
+    (folder / ("rollout-2026-12-12T00-00-00-" + SID + ".jsonl")).write_bytes(raw)
     environment = {**workspace.environment, "CODEX_HOME": str(workspace.root / "wrong-home")}
     result = launch.plan(LaunchRequest(workspace.work, target.path, environment, SID))
     assert result.cwd == workspace.work
@@ -677,7 +682,9 @@ def ended_empty(workspace, processes):
     child.terminate()
     child.wait()
     data = session.read_registration(target)
-    native = session.native_session(target, data, session.registered_owner(target, data)[0])
+    native = session.native_session(target, data, replace(
+        native.owner, agent_id=data["agent_id"]
+    ))
     return target, native, home
 
 

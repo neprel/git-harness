@@ -25,11 +25,16 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.fixture
-def address():
+def address(native, monkeypatch):
     with tempfile.TemporaryDirectory(prefix="gh-inbox-hook-") as directory:
         path = Path(directory) / "native.sock"
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener:
             listener.bind(str(path))
+            def bind(selected, value, timeout):
+                assert selected.owner.process.pid == native.process.pid
+                assert Path(value).resolve() == path.resolve() and timeout > 0
+                return {"socket": str(path.resolve())}
+            monkeypatch.setattr(inbox, "bind_endpoint", bind)
             yield str(path)
 
 
@@ -229,3 +234,16 @@ def test_new_selection_during_native_startup_observation_is_not_adopted(native, 
     with pytest.raises(GitHarnessError, match="changed during Native startup"):
         hooks.handle(json.dumps(native.payload).encode())
     assert read_registration(native.target)["codex"]["session_id"] == "successor"
+
+
+def test_hook_cannot_publish_another_process_socket_even_for_its_own_sid(native, monkeypatch):
+    with tempfile.TemporaryDirectory(prefix="gh-hook-peer-") as directory:
+        path = Path(directory) / "foreign.sock"
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener:
+            listener.bind(str(path))
+            listener.listen()
+            monkeypatch.setenv(inbox.SOCKET_ENV, str(path))
+            before = native.target.path.read_bytes()
+            with pytest.raises(inbox.ERRORS):
+                hooks.handle(json.dumps(native.payload).encode())
+            assert native.target.path.read_bytes() == before

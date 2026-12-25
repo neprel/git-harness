@@ -87,14 +87,15 @@ def main(arguments=None):
                 adapter,
                 budget.remaining(),
                 adapters={**HARNESSES, adapter.name: adapter},
-                return_receipt=True,
                 select=False,
             )
             from .checkpoint import after_status, capture
 
             stage = "capture"
-            observed = replace(result.session, owner=committed.owner)
-            capture(observed, committed.descriptor, budget.remaining())
+            observed = replace(result.session, owner=replace(
+                result.session.owner, agent_id=committed["agent_id"]
+            ))
+            capture(observed, committed, budget.remaining())
             stage = "after_status"
             report_checkpoint(after_status(observed, budget.remaining(), origin=origin))
         print(

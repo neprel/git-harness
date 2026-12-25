@@ -89,17 +89,15 @@ class InitCommand:
         if not args.no_tmux and not args.tmux_pane and "tmux_pane_id" not in session.endpoints:
             discovered = TmuxTransport().discover_current(session, dict(os.environ), args.timeout)
             session = replace(session, endpoints={**session.endpoints, **discovered})
-        receipt = register(
+        data = register(
             target,
             session,
             HARNESSES[session.harness],
             args.timeout,
             adapters=HARNESSES,
-            return_receipt=True,
             descriptor_only=bool(args.session and not args.hook),
             select=not bool(args.hook),
         )
-        data = receipt.descriptor
         if not args.quiet:
             if not args.hook:
                 print(f"Agent registered: {data['agent_id']}.")

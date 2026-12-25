@@ -61,7 +61,7 @@ def hook_endpoint(environment):
     return {"socket": str(Path(verified).resolve(strict=True))}
 
 
-def discover(request):
+def discover(request, *, expected_process=None):
     """Refresh an exact Native socket and read origin without a saved owner record."""
     budget = Budget(
         duration(DEFAULTS.timeout) if request.timeout is None else request.timeout
@@ -81,6 +81,8 @@ def discover(request):
             raise supervisor.OwnedUnknown("Claude Inbox peer belongs to another user")
         process = _process(pid)
         identity = ProcessIdentity(pid, process.create_time())
+        if expected_process is not None and identity != expected_process:
+            raise supervisor.OwnedUnknown("Claude Inbox belongs to another Native process")
         from .storage import native_home
 
         actual_home = native_home(process.environ())
@@ -109,6 +111,29 @@ def discover(request):
 
 
 
+def bind_endpoint(native, value, timeout):
+    """One exact Native address must belong to the already observed Native process."""
+    if native.owner is None:
+        raise supervisor.OwnedUnknown("Claude Native process is unverified")
+    budget = Budget(timeout)
+    address = endpoint(value)
+    canonical = str(Path(address[0]).resolve(strict=True))
+    if endpoint(canonical)[1] != address[1]:
+        raise supervisor.OwnedUnknown("Claude Native socket changed during resolution")
+    from ..base import DiscoverRequest
+
+    result = discover(DiscoverRequest(
+        native.launch_directory, {}, native.session_id, {"socket": canonical},
+        history_context=native.history_context, timeout=budget.remaining(),
+    ), expected_process=native.owner.process)
+    if result.session.owner.process != native.owner.process:
+        raise supervisor.OwnedUnknown("Claude Native socket belongs to another child")
+    if endpoint(value) != address or endpoint(canonical) != (canonical, address[1]):
+        raise supervisor.OwnedUnknown("Claude Native socket changed during binding")
+    budget.remaining()
+    return {"socket": canonical}
+
+
 def metadata_endpoint(native, observed, timeout):
     """Bind an optional Native PID-snapshot socket to the actual managed child.
 
@@ -126,17 +151,8 @@ def metadata_endpoint(native, observed, timeout):
         raise supervisor.OwnedUnknown("Claude Native socket observation belongs to another child")
     budget = Budget(timeout)
     address = endpoint(value)
-    canonical = str(Path(address[0]).resolve(strict=True))
-    if endpoint(canonical)[1] != address[1]:
-        raise supervisor.OwnedUnknown("Claude Native socket changed during resolution")
-    from ..base import DiscoverRequest
-
-    result = discover(DiscoverRequest(
-        native.launch_directory, {}, native.session_id, {"socket": canonical},
-        history_context=native.history_context, timeout=budget.remaining(),
-    ))
-    if result.session.owner.process != native.owner.process:
-        raise supervisor.OwnedUnknown("Claude Native socket belongs to another child")
+    result = bind_endpoint(native, value, budget.remaining())
+    canonical = result["socket"]
     current = metadata.observe(
         read_context.home(native), native.owner.process.pid, native.session_id,
         native.launch_directory, budget.remaining(),

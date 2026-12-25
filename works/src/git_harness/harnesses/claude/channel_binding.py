@@ -1,7 +1,7 @@
-"""Actual direct-native parent capture and receipt-preserving endpoint publication."""
+"""Actual Native startup observations and selected-frontend refresh."""
 
 import os
-from dataclasses import asdict, replace
+from dataclasses import replace
 from pathlib import Path
 
 import psutil
@@ -14,50 +14,15 @@ from ...session import (
     RuntimeOwner,
     Target,
     current_session,
-    local_boot,
     read_registration,
     register,
     resolve_target,
     same_registration,
 )
 from . import launch, metadata, read_context, storage, supervisor
-from .history import _dump, _json, session_id
+from .history import session_id
 
-PREFIX = "claude-channel-v1:"
 _process = psutil.Process
-
-
-def _runtime(target, cwd, home, sid, parent):
-    return PREFIX + _dump(
-        {
-            "target": str(target.path),
-            "cwd": str(cwd),
-            "home": str(home),
-            "sid": sid,
-            "parent": asdict(parent),
-            "boot": local_boot(),
-        }
-    )
-
-
-def direct_scope(native):
-    """Existing captured parent context is not an active channel capability."""
-    owner = native.owner
-    if native.harness != "claude" or owner is None or not owner.runtime_id.startswith(PREFIX):
-        raise supervisor.OwnedUnknown("Claude direct native scope is absent")
-    value = _json(owner.runtime_id[len(PREFIX) :])
-    home = read_context.home(native)
-    if (
-        not isinstance(value, dict)
-        or set(value) != {"target", "cwd", "home", "sid", "parent", "boot"}
-        or value["cwd"] != str(native.launch_directory)
-        or value["home"] != str(home)
-        or value["sid"] != native.session_id
-        or value["parent"] != asdict(owner.process)
-        or value["boot"] != local_boot()
-    ):
-        raise supervisor.OwnedUnknown("Claude direct native scope differs")
-    return Target(read_context._path(value["target"]), native.launch_directory)
 
 
 def starting(sid, cwd, timeout, *, source=None):
@@ -103,8 +68,12 @@ def starting(sid, cwd, timeout, *, source=None):
     native = replace(native, history_context=read_context.encode(native, home))
 
     from ...errors import ExitCode, GitHarnessError
-    from .inbox import preserve_endpoint
+    from .inbox import bind_endpoint, preserve_endpoint
 
+    if native.endpoints.get("socket"):
+        native = replace(native, endpoints=bind_endpoint(
+            native, native.endpoints["socket"], budget.remaining(),
+        ))
     before = read_registration(target) if target.path.exists() else None
     native = preserve_endpoint(native, target, budget.remaining())
     explicit_start = isinstance(source, str) and source in {"startup", "resume"}

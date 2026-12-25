@@ -1,11 +1,10 @@
-"""One-child foreground lifecycle with original in-memory receipt authority."""
+"""One foreground child and its original in-memory source observation."""
 
-import json
 import os
 import subprocess
 import sys
 import time
-from dataclasses import asdict, dataclass, replace
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import psutil
@@ -15,7 +14,7 @@ from ...errors import GitHarnessError
 from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...processes import ProcessIdentity
 from ...runtime import Budget
-from ...session import NativeSession, RuntimeOwner, Target, local_boot, register
+from ...session import NativeSession, RuntimeOwner, Target, register
 from ...tmux import TmuxTransport
 from ...validation import duration
 from . import metadata, read_context
@@ -53,24 +52,6 @@ def verify_client(path, timeout):
     return resolved
 
 
-def runtime_id(target, cwd, home, sid, helper, child):
-    """One requested SID/OS-child scope; not an interactive activation epoch."""
-    return "claude-owned-v1:" + json.dumps(
-        {
-            "version": 1,
-            "target": str(target.path),
-            "launch_directory": str(cwd),
-            "home": str(home),
-            "session_id": sid,
-            "helper": asdict(helper),
-            "child": asdict(child),
-            "boot": local_boot(),
-        },
-        sort_keys=True,
-        separators=(",", ":"),
-    )
-
-
 def finalize(receipt, adapters, environment, *, timeout=None, stop_timeout=None, checkpoint=True):
     """Checkpoint the captured source; this helper creates no restored workers."""
     clean = True
@@ -97,7 +78,7 @@ def finalize(receipt, adapters, environment, *, timeout=None, stop_timeout=None,
 def supervise(
     target, cwd, environment, client, sid, resumed, adapter, adapters, *, init_timeout=None
 ):
-    """Spawn exactly one native TUI and preserve only its startup receipt.
+    """Spawn exactly one Native TUI and retain its actual source in memory.
 
     Natural foreground lifetime is independent of the finite init budget. A
     native session switch does not create another registered owner here.
@@ -131,7 +112,7 @@ def supervise(
         try:
             process = _process(child.pid)
             identity = ProcessIdentity(process.pid, process.create_time())
-            owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
+            owner = RuntimeOwner("", identity)
         except psutil.Error as error:
             failure = f": {type(error).__name__}"
             failed = True
@@ -192,21 +173,20 @@ def supervise(
                             adapter,
                             budget.remaining(),
                             adapters=adapters,
-                            return_receipt=True,
                             _prepare_session=lambda selected: preserve_endpoint(
                                 selected, target, budget.remaining()
                             ),
                         )
                         if (
-                            committed.descriptor.get("harness") != "claude"
-                            or committed.descriptor.get("claude", {}).get("session_id") != sid
-                            or not committed.descriptor.get("agent_id")
+                            committed.get("harness") != "claude"
+                            or committed.get("claude", {}).get("session_id") != sid
+                            or not committed.get("agent_id")
                         ):
                             raise OwnedUnknown("Claude registration reply is unverified")
                         receipt = Receipt(
                             target,
                             sid,
-                            committed.owner,
+                            replace(native.owner, agent_id=committed["agent_id"]),
                             fresh=not resumed,
                         )
                     except metadata.MetadataUnknown as error:

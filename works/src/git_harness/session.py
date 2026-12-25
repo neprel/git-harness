@@ -64,12 +64,6 @@ class NativeSession:
 
 
 @dataclass(frozen=True)
-class RegistrationReceipt:
-    descriptor: dict
-    owner: RuntimeOwner | None = None
-
-
-@dataclass(frozen=True)
 class Target:
     path: Path
     launch_directory: Path
@@ -773,12 +767,11 @@ def register(
     timeout: float,
     *,
     adapters: Mapping[str, Harness] | None = None,
-    return_receipt: bool = False,
     descriptor_only: bool = False,
     _prepare_session=None,
     select: bool = True,
     expected_registration=...,
-) -> dict | RegistrationReceipt:
+) -> dict:
     """Publish Native selection, never a second process/activation authority.
 
     Explicit init/managed selection may replace the chosen frontend. A Native
@@ -795,7 +788,7 @@ def register(
     nonempty(session.harness)
     if (
         adapter.name != session.harness or not session.launch_directory.is_absolute()
-        or session.launch_directory.resolve() != target.launch_directory
+        or session.launch_directory.resolve() != session.launch_directory
     ):
         raise invalid("Native adapter or launch directory differs")
     if (session.owner is None and not descriptor_only) or (
@@ -843,11 +836,7 @@ def register(
         if not same_registration(data, latest):
             target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
             atomic_json(target.path, data)
-        owner = (
-            dataclass_replace(session.owner, agent_id=data["agent_id"])
-            if session.owner else None
-        )
-        return RegistrationReceipt(data, owner) if return_receipt else data
+        return data
 
 
 def _registration_data(previous, session):

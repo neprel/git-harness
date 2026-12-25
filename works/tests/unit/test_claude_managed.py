@@ -1,6 +1,5 @@
 """Managed source candidate uses mocked process/native facts; never starts a client."""
 
-import json
 import os
 from dataclasses import replace
 from pathlib import Path
@@ -26,10 +25,8 @@ def owned(workspace, monkeypatch):
     target = Target((cwd / "agent.json").resolve(), cwd)
     client = cwd / "client"
     client.write_text("never executed")
-    helper_id, child_id = ProcessIdentity(500, 100), ProcessIdentity(600, 200)
-    owner = RuntimeOwner(
-        "original", child_id, supervisor.runtime_id(target, cwd, home, SID, helper_id, child_id)
-    )
+    child_id = ProcessIdentity(600, 200)
+    owner = RuntimeOwner("original", child_id)
     native = NativeSession("claude", SID, cwd, owner=owner)
     native = replace(native, history_context=read_context.encode(native, home))
     args = list(launch.helper_argv(target.path, cwd, client, SID, "new"))
@@ -50,7 +47,11 @@ def owned(workspace, monkeypatch):
         cmdline=lambda: args,
         exe=lambda: str(Path(args[0]).resolve()),
     )
-    caller = SimpleNamespace(pid=700, create_time=lambda: 300, parents=lambda: [child, helper])
+    caller = SimpleNamespace(
+        pid=700, create_time=lambda: 300, parents=lambda: [child, helper],
+        environ=lambda: environment, cwd=lambda: str(cwd),
+        uids=lambda: SimpleNamespace(real=os.geteuid()),
+    )
     monkeypatch.setattr(
         managed, "_process", lambda pid: child if pid == 600 else helper if pid == 500 else caller
     )
@@ -58,8 +59,9 @@ def owned(workspace, monkeypatch):
     monkeypatch.setattr(managed, "process_alive", lambda identity: True)
     data = {"agent_id": "original", "harness": "claude", "claude": {"session_id": SID}}
     monkeypatch.setattr(managed, "read_registration", lambda selected: data)
-    monkeypatch.setattr(managed, "registered_owner", lambda selected, current: (owner, True))
-    monkeypatch.setattr(managed, "native_session", lambda *args: native)
+    for name in ("registered_owner", "native_session"):
+        monkeypatch.setattr("git_harness.session." + name,
+                            lambda *a: pytest.fail("legacy owner lookup"))
     state = Observation(600, 200.0, "linux::fixture", "pinned-fixture", cwd, SID, "idle")
     monkeypatch.setattr(managed.metadata, "observe", lambda *args: state)
     captures = []
@@ -117,8 +119,8 @@ def test_changed_owner_profile_or_helper_never_grants_submission(owned, monkeypa
     elif change == "current-label":
         monkeypatch.setattr(
             managed,
-            "registered_owner",
-            lambda *args: (replace(owned.owner, agent_id="newer"), True),
+            "read_registration",
+            lambda *args: {**owned.data, "agent_id": "newer"},
         )
     else:
         monkeypatch.setattr(
@@ -176,7 +178,9 @@ def test_existing_owned_discovery_requires_actual_native_ancestry(owned):
         },
     )
     result = Adapter().discover(request)
-    assert not isinstance(result, Unsupported) and result.session.owner == owned.owner
+    assert not isinstance(result, Unsupported)
+    assert result.session.owner.process == owned.owner.process
+    assert result.session.owner.agent_id == "" and result.session.runtime_context is None
     assert isinstance(
         Adapter().discover(
             replace(request, hook_payload={**request.hook_payload, "hook_event_name": "SessionEnd"})
@@ -186,13 +190,10 @@ def test_existing_owned_discovery_requires_actual_native_ancestry(owned):
     assert isinstance(Adapter().discover(replace(request, session_id="other")), Unsupported)
 
 
-def test_context_cannot_be_mixed_with_another_sid_or_history_profile(owned):
-    value = json.loads(owned.owner.runtime_id[len("claude-owned-v1:") :])
-    value["session_id"] = "20000000-0000-4000-8000-000000000000"
-    owner = replace(owned.owner, runtime_id="claude-owned-v1:" + json.dumps(value))
-    assert not managed.probe(
-        replace(owned.request, session=replace(owned.native, owner=owner))
-    ).safe_terminal
+def test_context_cannot_be_mixed_with_another_native_sid(owned):
+    changed = replace(owned.native, session_id="20000000-0000-4000-8000-000000000000")
+    state = managed.probe(replace(owned.request, session=changed))
+    assert state.available is None and not state.safe_queue and not state.safe_terminal
 
 
 def test_common_registration_without_channel_never_contacts_terminal(owned, monkeypatch):
@@ -201,8 +202,7 @@ def test_common_registration_without_channel_never_contacts_terminal(owned, monk
     from git_harness.tmux import TmuxTransport
 
     monkeypatch.setattr(session, "process_alive", lambda identity: True)
-    for name in ("read_registration", "registered_owner", "native_session"):
-        monkeypatch.setattr(managed, name, getattr(session, name))
+    monkeypatch.setattr(managed, "read_registration", session.read_registration)
     native = replace(
         owned.native, endpoints={"tmux_socket": "/private/socket", "tmux_pane_id": "%7"}
     )
