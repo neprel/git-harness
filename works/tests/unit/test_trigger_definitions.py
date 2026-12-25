@@ -913,3 +913,24 @@ def test_closed_saved_record_does_not_prove_old_process_absent(
                 triggers.remove(target, "timers", "hourly", 1)
     assert path.exists()
     assert session.read_registration(target)["triggers"]["timers"]["hourly"] == timer()
+
+
+def test_restore_keeps_exact_created_handles_even_when_later_definition_fails(current, monkeypatch):
+    from types import SimpleNamespace
+
+    from git_harness import processes
+
+    target, native, _, first = current
+    publish(target, first, {"timers": {"one": timer(), "two": timer(every=120)}})
+    created, warnings = [], []
+    handle = (object(), {"actual": "resource"})
+    def start(spec, *args, **kwargs):
+        assert kwargs["created"] is created
+        if spec.name == "one":
+            kwargs["created"].append(handle)
+        else:
+            raise GitHarnessError("worker_start_failed", "controlled failure")
+    monkeypatch.setattr(processes, "start_background", start)
+    triggers.restore(target, native, SimpleNamespace(poll=lambda: None),
+                     warning=warnings.append, created=created)
+    assert created == [handle] and len(warnings) == 1

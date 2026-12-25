@@ -465,7 +465,7 @@ def definition_start(target, native, kind, name, configuration):
     return spec, (*invocation[1:], *arguments), log_file
 
 
-def restore(target, native, child, *, warning):
+def restore(target, native, child, *, warning, created=None):
     """Reconcile once; worker bootstrap rechecks definitions and original owner."""
     from .processes import WorkerSpec, read_workers, start_background, worker_is_current
     from .session import read_registration
@@ -502,6 +502,7 @@ def restore(target, native, child, *, warning):
                     configuration["timeout"],
                     log_file=log_file,
                     cwd=native.launch_directory,
+                    created=created,
                 )
             except KeyboardInterrupt:
                 return  # Native also received the terminal signal; never repeat starts.

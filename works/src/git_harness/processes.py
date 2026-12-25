@@ -844,6 +844,11 @@ def stop_workers(
     return complete()
 
 
+def stop_captured_workers(target, captured, timeout):
+    """Close only resources this parent actually created, even after selection changes."""
+    return _prepare_worker_stop(target, timeout, _captured=tuple(captured))()
+
+
 def _prepare_worker_stop(
     target: Target,
     timeout: float,
@@ -855,6 +860,7 @@ def _prepare_worker_stop(
     expected_owner: RuntimeOwner | None = None,
     adapters: Mapping[str, Harness] | None = None,
     _locked: bool = False,
+    _captured: tuple[tuple[WorkerRecord, dict], ...] | None = None,
 ) -> Callable[[], list[str]]:
     from .diagnostics import warn, warn_exception
     from .runtime import conflict
@@ -900,7 +906,7 @@ def _prepare_worker_stop(
     deadline = time.monotonic() + timeout
     pending = []
     with nullcontext() if _locked else mutation_lock(target, timeout):
-        data = read_registration(target)
+        data = read_registration(target) if _captured is None else {}
         if (
             (agent_id is not None and agent_id != data["agent_id"])
             or (session_id is not None and session_id != data[data["harness"]].get("session_id"))
@@ -909,6 +915,8 @@ def _prepare_worker_stop(
             raise conflict("expected Native selection no longer matches target")
 
         def callback_proof():
+            if _captured is not None:
+                return {}
             latest = read_registration(target)
             if not same_registration(latest, data):
                 raise conflict("selected conversation changed during worker stop")
@@ -916,12 +924,30 @@ def _prepare_worker_stop(
 
         callback_proof()
         selection = []
-        for kind, selector in (("watchers", watcher), ("timers", timer)):
-            if (watcher is not None or timer is not None) and selector is None:
-                continue
-            selection.extend(
-                (kind, report) for report in select_workers(read_workers(target, kind), selector)
-            )
+        if _captured is not None:
+            from .session import process_alive
+
+            for record, proof in _captured:
+                try:
+                    if not _same_worker_record(target, record, proof):
+                        raise conflict("captured worker record changed before cleanup")
+                except FileNotFoundError:
+                    if process_alive(ProcessIdentity(record.pid, record.created_at)) is False:
+                        stopped.append(record.identifier)
+                        continue
+                    raise conflict("captured worker record missing before confirmed exit") from None
+                selection.append((record.kind, {
+                    **record.public(), "id": record.identifier,
+                    "status": worker_status(target, record),
+                }))
+        else:
+            for kind, selector in (("watchers", watcher), ("timers", timer)):
+                if (watcher is not None or timer is not None) and selector is None:
+                    continue
+                selection.extend(
+                    (kind, report)
+                    for report in select_workers(read_workers(target, kind), selector)
+                )
         for kind, report in selection:
             if report["status"] == "unknown":
                 refused("inspection_unknown", kind, report)
@@ -1005,12 +1031,13 @@ def _prepare_worker_stop(
                 with mutation_lock(target, remaining):
                     latest = callback_proof()
                     definition = proof.get("definition")
-                    if definition is not None and (
+                    if _captured is None and definition is not None and (
                         latest.get("triggers", {}).get(kind, {}).get(definition["name"])
                         != data.get("triggers", {}).get(kind, {}).get(definition["name"])
                     ):
                         raise conflict("saved definition changed during cleanup")
-                    if _record_path(target, record).exists():
+                    path = _record_path(target, record)
+                    if path.exists() or path.is_symlink():
                         if not _same_worker_record(target, record, proof):
                             raise conflict("worker record changed during cleanup")
                         _remove(target, record)
@@ -1024,7 +1051,7 @@ def _prepare_worker_stop(
                 ValueError,
             ) as error:
                 refused("process_exception", kind, report, "running", error)
-        if not failures:
+        if not failures and _captured is None:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise GitHarnessError(
@@ -1073,7 +1100,10 @@ def _prepare_worker_stop(
 
 
 def _same_worker_record(target, record, proof):
-    data = _load(_record_path(target, record))
+    path = _record_path(target, record)
+    if path.is_symlink():
+        return False
+    data = _load(path)
     state = _worker_state(target, record)
     allowed = {"closed"} if proof.get("state") == "closed" else {"running", "closed"}
     return (
@@ -1102,6 +1132,7 @@ def start_background(
     *,
     log_file: Path | None = None,
     cwd: Path | None = None,
+    created: list[tuple[WorkerRecord, dict]] | None = None,
 ) -> dict:
     """Launch supplied Python worker arguments, never a saved PID command.
 
@@ -1161,13 +1192,16 @@ def start_background(
                             # A managed parent can outlive its worker while a
                             # separate helper waits for that worker to disappear.
                             record = _record(matching[0], spec.kind)
+                            proof = _worker_state(spec.target, record)
+                            if created is not None:
+                                created.append((record, proof))
                             threading.Thread(
                                 target=_reap_background,
                                 args=(
                                     process,
                                     spec.target,
                                     record,
-                                    _worker_state(spec.target, record),
+                                    proof,
                                 ),
                                 daemon=True,
                             ).start()

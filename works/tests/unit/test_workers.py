@@ -1158,3 +1158,137 @@ def test_unknown_native_process_cannot_initialize_a_new_worker(worker_spec, monk
     ):
         pytest.fail("unverified Native process published worker")
     assert service.read_workers(worker_spec.target, "timers") == []
+
+
+def test_created_handles_include_only_new_verified_background_workers(
+    worker_spec, background_parent,
+):
+    created = []
+    report = service.start_background(worker_spec, ("-c", "unused"), 15, created=created)
+    assert len(created) == 1
+    record, proof = created[0]
+    assert record.identifier == report["id"] and record.public() == report["record"]
+    assert proof["fingerprint"] == service._fingerprint(worker_spec)
+
+
+def test_duplicate_background_worker_is_not_a_created_resource(worker_spec, background_parent):
+    background_parent["duplicate"] = True
+    created = []
+    report = service.start_background(worker_spec, ("-c", "unused"), 15, created=created)
+    assert report["duplicate"] is True and created == []
+
+
+def test_captured_worker_cleanup_survives_new_selection_without_adopting_workers(
+    worker_spec, closed_worker, monkeypatch,
+):
+    child, _, record, path = closed_worker
+    proof = service._worker_state(worker_spec.target, record)
+    # Parent has the exact handle; today's target/worker list is not its authority.
+    worker_spec.target.path.unlink()
+    monkeypatch.setattr(service, "read_workers", lambda *a: pytest.fail("successor scan"))
+    original_wait = psutil.Process.wait
+    def wait(process, timeout=None):
+        if process.pid == child.pid:
+            child.stdin.write(b"x")
+            child.stdin.flush()
+        return original_wait(process, timeout=timeout)
+    monkeypatch.setattr(psutil.Process, "wait", wait)
+    monkeypatch.setattr(psutil.Process, "terminate", lambda *a: pytest.fail("closed worker signal"))
+    assert service.stop_captured_workers(worker_spec.target, [(record, proof)], 2) == [
+        record.identifier,
+    ]
+    assert not path.exists() and child.wait(timeout=2) == 0
+
+
+@pytest.mark.parametrize("change", ["record", "proof", "missing", "alias"])
+def test_captured_cleanup_refuses_replacement_or_missing_live_record(
+    worker_spec, closed_worker, monkeypatch, change,
+):
+    child, _, record, path = closed_worker
+    proof = service._worker_state(worker_spec.target, record)
+    if change == "missing":
+        path.unlink()
+    elif change == "alias":
+        moved = path.with_suffix(".other")
+        path.rename(moved)
+        path.symlink_to(moved)
+    else:
+        data = json.loads(path.read_text())
+        if change == "record":
+            data["name"] = "replacement"
+        else:
+            data["runtime"]["recipient"]["session_id"] = "successor"
+        atomic_json(path, data)
+    monkeypatch.setattr(psutil.Process, "terminate", lambda *a: pytest.fail("replacement signal"))
+    with pytest.raises(GitHarnessError, match="captured worker record"):
+        service.stop_captured_workers(worker_spec.target, [(record, proof)], 1)
+    assert child.poll() is None
+
+
+def test_missing_captured_record_is_complete_only_after_positive_process_exit(
+    worker_spec, closed_worker,
+):
+    child, _, record, path = closed_worker
+    proof = service._worker_state(worker_spec.target, record)
+    child.stdin.write(b"x")
+    child.stdin.flush()
+    assert child.wait(timeout=2) == 0
+    path.unlink()
+    assert service.stop_captured_workers(worker_spec.target, [(record, proof)], 1) == [
+        record.identifier,
+    ]
+
+
+def test_captured_closed_live_worker_timeout_preserves_record(worker_spec, closed_worker):
+    child, _, record, path = closed_worker
+    proof = service._worker_state(worker_spec.target, record)
+    with pytest.raises(GitHarnessError, match="could not be verified or stopped"):
+        service.stop_captured_workers(worker_spec.target, [(record, proof)], .01)
+    assert path.exists() and child.poll() is None
+
+
+def test_captured_cleanup_preserves_record_replaced_during_unlocked_wait(
+    worker_spec, closed_worker, monkeypatch,
+):
+    child, _, record, path = closed_worker
+    proof = service._worker_state(worker_spec.target, record)
+    original_wait = psutil.Process.wait
+    def wait(process, timeout=None):
+        if process.pid == child.pid:
+            child.stdin.write(b"x")
+            child.stdin.flush()
+        result = original_wait(process, timeout=timeout)
+        data = json.loads(path.read_text())
+        data["runtime"]["recipient"]["session_id"] = "replacement"
+        atomic_json(path, data)
+        return result
+    monkeypatch.setattr(psutil.Process, "wait", wait)
+    with pytest.raises(GitHarnessError, match="could not be verified or stopped"):
+        service.stop_captured_workers(worker_spec.target, [(record, proof)], 2)
+    assert child.wait(timeout=2) == 0 and path.exists()
+    assert service._worker_state(worker_spec.target, record)["recipient"]["session_id"] == (
+        "replacement"
+    )
+
+
+def test_new_uuid_is_never_adopted_by_captured_cleanup(worker_spec, closed_worker, monkeypatch):
+    child, _, record, path = closed_worker
+    proof = service._worker_state(worker_spec.target, record)
+    with service.worker(replace(worker_spec, configuration={"every": 120}), lambda: None) as (
+        successor, duplicate,
+    ):
+        assert not duplicate and successor.identifier != record.identifier
+        data = read_registration(worker_spec.target)
+        atomic_json(worker_spec.target.path, {**data, "fake": {"session_id": "B"}})
+        original_wait = psutil.Process.wait
+        def wait(process, timeout=None):
+            assert process.pid == child.pid
+            child.stdin.write(b"x")
+            child.stdin.flush()
+            return original_wait(process, timeout=timeout)
+        monkeypatch.setattr(psutil.Process, "wait", wait)
+        monkeypatch.setattr(psutil.Process, "terminate", lambda *a: pytest.fail("closed signal"))
+        assert service.stop_captured_workers(worker_spec.target, [(record, proof)], 2) == [
+            record.identifier,
+        ]
+        assert not path.exists() and service._record_path(worker_spec.target, successor).exists()
