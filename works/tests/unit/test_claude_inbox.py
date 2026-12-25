@@ -50,7 +50,8 @@ def recipient(request, tmp_path, monkeypatch):
         ))
         assert read_context.home(native).is_dir()
         for name in ("native_session", "registered_owner"):
-            monkeypatch.setattr(inbox, name, lambda *args: pytest.fail("saved owner lookup"))
+            monkeypatch.setattr("git_harness.session." + name,
+                                lambda *args: pytest.fail("saved owner lookup"))
         yield SimpleNamespace(
             native=native,
             path=path,
@@ -277,7 +278,12 @@ def fresh_native(tmp_path, monkeypatch):
                 ),
             )
             for name in ("registered_owner", "native_session", "read_registration"):
-                monkeypatch.setattr(inbox, name, lambda *args: pytest.fail("saved proof lookup"))
+                if name == "read_registration":
+                    monkeypatch.setattr(inbox, name,
+                                        lambda *a: pytest.fail("saved descriptor lookup"))
+                else:
+                    monkeypatch.setattr("git_harness.session." + name,
+                                        lambda *a: pytest.fail("saved proof lookup"))
             yield SimpleNamespace(
                 request=request, process=process, identity=identity, server=server, path=path,
             )

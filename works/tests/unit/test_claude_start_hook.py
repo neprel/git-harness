@@ -80,7 +80,8 @@ def native(workspace, processes, monkeypatch, fake_harness):
 
     publish(SID)
     monkeypatch.setattr(channel_binding.os, "getppid", lambda: child.pid)
-    payload = {"hook_event_name": "SessionStart", "session_id": SID, "cwd": str(workspace.work)}
+    payload = {"hook_event_name": "SessionStart", "session_id": SID,
+               "cwd": str(workspace.work), "source": "startup"}
     return SimpleNamespace(
         target=target,
         child=child,

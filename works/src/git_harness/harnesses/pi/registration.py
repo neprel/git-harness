@@ -120,7 +120,7 @@ def registration(context, endpoint, target, identity, budget, adapters, environm
     )
     try:
         committed = register(
-            target, session, adapters["pi"], budget.remaining(), adapters=adapters,
+            target, session, adapters["pi"], budget.remaining(), adapters=adapters, select=False,
         )
     except (GitHarnessError, OSError) as error:
         raise PublicationRefused("Pi Core publication is unavailable") from error

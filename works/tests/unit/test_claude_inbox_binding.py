@@ -14,10 +14,10 @@ from git_harness.harnesses.claude import (
     hooks,
     inbox,
     launch,
-    managed,
     read_context,
 )
-from git_harness.session import native_session, read_registration, registered_owner
+from git_harness.processes import ProcessIdentity
+from git_harness.session import RuntimeOwner, native_session, read_registration
 from tests.unit.test_claude_start_hook import native as native_fixture
 
 native = native_fixture
@@ -35,7 +35,9 @@ def address():
 
 def current(case):
     data = read_registration(case.target)
-    return native_session(case.target, data, registered_owner(case.target, data)[0])
+    return native_session(case.target, data, RuntimeOwner(
+        data["agent_id"], ProcessIdentity(case.process.pid, case.process.create_time())
+    ))
 
 
 def test_direct_hook_captures_socket_without_channel_or_native_send(native, address, monkeypatch):
@@ -74,8 +76,7 @@ def test_managed_hook_and_later_supervisor_preserve_checkpoint_context(
         monkeypatch.delenv(inbox.SOCKET_ENV, raising=False)
     hooks.handle(json.dumps(native.payload).encode())
     registered = current(native)
-    scope = managed.scope(registered)
-    assert scope["target"] == native.target.path and scope["child"] == registered.owner.process
+    assert registered.owner.process.pid == native.process.pid
     assert registered.endpoints == ({"socket": str(Path(address).resolve())} if with_socket else {})
     from git_harness import history
     from git_harness.harnesses import HARNESSES
@@ -100,6 +101,10 @@ def test_managed_hook_and_later_supervisor_preserve_checkpoint_context(
         history_context=read_context.encode(registered, native.home, client_version="2.1.358"),
     )
     assert pending.history_context != registered.history_context
+    from git_harness.harnesses.base import DiscoverResult
+    monkeypatch.setattr(inbox, "discover", lambda request: DiscoverResult(
+        registered, ("synthetic same actual Native peer",)
+    ))
     register(
         native.target,
         pending,
@@ -113,7 +118,7 @@ def test_managed_hook_and_later_supervisor_preserve_checkpoint_context(
     assert selected.endpoints["tmux_pane_id"] == "%0"
     expected_socket = str(Path(address).resolve()) if with_socket else None
     assert selected.endpoints.get("socket") == expected_socket
-    assert selected.owner == registered.owner
+    assert selected.owner is None  # Read origins never revive process authority.
 
 
 @pytest.mark.parametrize("foreign", ["sid", "process", "profile"])
@@ -171,16 +176,54 @@ def test_observed_clear_updates_sid_but_old_sender_cannot_use_socket(
             return proxy if pid == parent.pid else original(pid)
 
         monkeypatch.setattr(channel_binding, "_process", selected)
-        monkeypatch.setattr(managed, "_process", selected)
     monkeypatch.setenv(inbox.SOCKET_ENV, address)
     hooks.handle(json.dumps(native.payload).encode())
     old = current(native)
     next_sid = "22222222-2222-4222-8222-222222222222"
     native.publish(next_sid)
-    payload = {**native.payload, "session_id": next_sid}
+    payload = {**native.payload, "session_id": next_sid, "source": "clear"}
     hooks.handle(json.dumps(payload).encode())
     new = current(native)
     assert new.session_id == next_sid and new.endpoints == {"socket": str(Path(address).resolve())}
-    assert new.owner.agent_id == old.owner.agent_id and new.owner != old.owner
+    assert new.owner.agent_id == old.owner.agent_id and new.owner == old.owner
     monkeypatch.setattr(inbox.socket, "socket", lambda *a: pytest.fail("sent to changed SID"))
     assert inbox.send(SendRequest(old, "stale", 1, old.owner)).status == DeliveryStatus.UNAVAILABLE
+
+
+@pytest.mark.parametrize("source", [None, "clear", "compact", "unknown", {}])
+def test_unconfirmed_old_addressing_is_not_guessed_fresh_without_native_startup_source(
+    native, monkeypatch, source,
+):
+    before = native.target.path.read_bytes()
+    payload = {**native.payload, "source": source}
+    from git_harness.errors import GitHarnessError
+    with pytest.raises(GitHarnessError, match="another selected frontend"):
+        hooks.handle(json.dumps(payload).encode())
+    assert native.target.path.read_bytes() == before
+
+
+def test_real_native_startup_does_not_take_over_confirmed_other_live_session(native, monkeypatch):
+    from git_harness.errors import GitHarnessError
+    from git_harness.session import NativeSession
+
+    other = NativeSession("codex", "open", native.target.launch_directory,
+                          owner=RuntimeOwner("selected", ProcessIdentity(1, 1)))
+    monkeypatch.setattr(channel_binding, "current_session", lambda *a, **kw: other)
+    before = native.target.path.read_bytes()
+    with pytest.raises(GitHarnessError, match="already open"):
+        hooks.handle(json.dumps(native.payload).encode())
+    assert native.target.path.read_bytes() == before
+
+
+def test_new_selection_during_native_startup_observation_is_not_adopted(native, monkeypatch):
+    from git_harness.errors import GitHarnessError
+    from git_harness.session import atomic_json
+
+    def changed(*args, **kwargs):
+        data = read_registration(native.target)
+        atomic_json(native.target.path, {**data, "codex": {"session_id": "successor"}})
+        raise GitHarnessError("unavailable", "synthetic unavailable observation")
+    monkeypatch.setattr(channel_binding, "current_session", changed)
+    with pytest.raises(GitHarnessError, match="changed during Native startup"):
+        hooks.handle(json.dumps(native.payload).encode())
+    assert read_registration(native.target)["codex"]["session_id"] == "successor"

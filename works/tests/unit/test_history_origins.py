@@ -6,7 +6,6 @@ from dataclasses import replace
 import pytest
 
 from git_harness import history_origins, session
-from git_harness.history import HistoryConflict
 from git_harness.processes import ProcessIdentity
 
 pytestmark = pytest.mark.unit
@@ -120,5 +119,20 @@ def test_copied_foreign_local_map_is_not_adopted(origin):
     (target.runtime_directory / "owners.json").write_text(json.dumps({
         "version": 2, "target": "/other/selected.json", "bindings": [],
     }))
-    with pytest.raises(HistoryConflict, match="another target"):
-        history_origins.preserve(target, native)
+    old = (target.runtime_directory / "owners.json").read_bytes()
+    history_origins.preserve(target, native)
+    assert (target.runtime_directory / "owners.json").read_bytes() == old
+    saved, = history_origins.load(target)
+    assert saved.history_context == native.history_context and saved.owner is None
+
+
+def test_corrupt_legacy_authority_cannot_hide_new_independent_read_location(origin):
+    target, native = origin
+    session._runtime_directory(target)
+    path = target.runtime_directory / "owners.json"
+    path.write_bytes(b"{unreadable old authority")
+    old = path.read_bytes()
+    history_origins.preserve(target, native)
+    saved, = history_origins.load(target)
+    assert saved.history_context == native.history_context
+    assert path.read_bytes() == old

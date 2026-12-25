@@ -35,7 +35,7 @@ def handle(raw):
     sid = session_id(payload.get("session_id"))
     cwd = _path(payload.get("cwd"))
     if payload["hook_event_name"] == "SessionStart":
-        return channel_binding.starting(sid, cwd, 2.0)
+        return channel_binding.starting(sid, cwd, 2.0, source=payload.get("source"))
     # A separate SID-only callback has no parent-owned UUID/process handles.
     # Managed parent cleanup, worker self-exit and manual GC own those resources.
     return None

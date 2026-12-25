@@ -13,12 +13,12 @@ from ...session import (
     NativeSession,
     RuntimeOwner,
     Target,
+    current_session,
     local_boot,
-    native_session,
     read_registration,
     register,
-    registered_owner,
     resolve_target,
+    same_registration,
 )
 from . import launch, metadata, read_context, storage, supervisor
 from .history import _dump, _json, session_id
@@ -60,7 +60,7 @@ def direct_scope(native):
     return Target(read_context._path(value["target"]), native.launch_directory)
 
 
-def starting(sid, cwd, timeout):
+def starting(sid, cwd, timeout, *, source=None):
     """One actual Native hook observation; no MCP/endpoint or model handshake."""
     from .. import HARNESSES
 
@@ -91,14 +91,6 @@ def starting(sid, cwd, timeout):
         if handoff is not None
         else resolve_target(".", cwd, Environment.from_environ(environment))
     )
-    runtime = _runtime(target, cwd, home, sid, identity)
-    if handoff is not None:
-        helper = _process(parent.ppid())
-        if helper.uids().real != os.geteuid():
-            raise supervisor.OwnedUnknown("Claude managed parent differs")
-        runtime = supervisor.runtime_id(
-            target, cwd, home, sid, ProcessIdentity(helper.pid, helper.create_time()), identity
-        )
     from .inbox import hook_endpoint
 
     native = NativeSession(
@@ -106,53 +98,38 @@ def starting(sid, cwd, timeout):
         sid,
         cwd,
         endpoints=hook_endpoint(os.environ),
-        owner=RuntimeOwner("", identity, runtime),
+        owner=RuntimeOwner("", identity),
     )
     native = replace(native, history_context=read_context.encode(native, home))
 
-    # Merge the same actual launch only while register holds its publication lock.
-    def preserve_current(selected):
-        native = selected
+    from ...errors import ExitCode, GitHarnessError
+    from .inbox import preserve_endpoint
 
-        if target.path.exists():
-            data = read_registration(target)
-            owner, alive = registered_owner(target, data)
-            if (
-                data["harness"] == "claude"
-                and data["claude"]["session_id"] == sid
-                and alive is True
-                and owner is not None
-                and owner.process == identity
-            ):
-                current = native_session(target, data, owner)
-                if read_context.home(current) != home:
-                    raise supervisor.OwnedUnknown(
-                        "Claude startup profile differs from current owner"
+    before = read_registration(target) if target.path.exists() else None
+    native = preserve_endpoint(native, target, budget.remaining())
+    explicit_start = isinstance(source, str) and source in {"startup", "resume"}
+    if explicit_start and before is not None:
+        chosen = before.get("claude", {}) if before["harness"] == "claude" else {}
+        same_frontend = bool(native.endpoints.get("socket")) and (
+            chosen.get("socket") == native.endpoints["socket"]
+        )
+        if not same_frontend:
+            try:
+                observed = current_session(target, HARNESSES, budget.remaining(), data=before)
+            except (OSError, ValueError, GitHarnessError):
+                pass  # Unconfirmed old addressing is not a direct-startup veto.
+            else:
+                if observed.owner.process != identity:
+                    raise GitHarnessError(
+                        "live_owner", "another Native session is already open", ExitCode.CONFLICT,
+                        user_message=("Another session is open. "
+                                      "Run git-harness to choose whether to continue."),
                     )
-                if owner.runtime_id != runtime:
-                    raise supervisor.OwnedUnknown("Claude startup process scope differs")
-                if owner.runtime_id == runtime:
-                    native = replace(
-                        native,
-                        owner=owner,
-                        endpoints={
-                            **{
-                                key: value
-                                for key, value in current.endpoints.items()
-                                if key.startswith("tmux_")
-                            },
-                            **native.endpoints,
-                        },
-                        history_context=current.history_context,
-                    )
-        return native
-
+        if not same_registration(read_registration(target), before):
+            raise GitHarnessError("owner_changed", "selection changed during Native startup",
+                                  ExitCode.CONFLICT)
     register(
-        target,
-        native,
-        HARNESSES["claude"],
-        budget.remaining(),
-        adapters=HARNESSES,
-        _prepare_session=preserve_current,
+        target, native, HARNESSES["claude"], budget.remaining(), adapters=HARNESSES,
+        select=explicit_start, expected_registration=before,
     )
     return None

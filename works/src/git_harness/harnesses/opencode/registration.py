@@ -210,7 +210,8 @@ def run(pipe):
         row = current(native, 5, target=target.path)
         if row["state"] != "root" or row["session_id"] != native.session_id:
             raise ValueError("OpenCode selected root changed before registration")
-        data = register(target, native, HARNESSES["opencode"], 5, adapters=HARNESSES)
+        data = register(target, native, HARNESSES["opencode"], 5,
+                        adapters=HARNESSES, select=False)
         row = current(native, 5, target=target.path)
         if (
             not same_registration(read_registration(target), data)

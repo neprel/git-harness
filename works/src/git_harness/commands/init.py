@@ -97,6 +97,7 @@ class InitCommand:
             adapters=HARNESSES,
             return_receipt=True,
             descriptor_only=bool(args.session and not args.hook),
+            select=not bool(args.hook),
         )
         data = receipt.descriptor
         if not args.quiet:

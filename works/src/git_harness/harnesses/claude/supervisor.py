@@ -193,7 +193,9 @@ def supervise(
                             budget.remaining(),
                             adapters=adapters,
                             return_receipt=True,
-                            _prepare_session=lambda selected: preserve_endpoint(selected, target),
+                            _prepare_session=lambda selected: preserve_endpoint(
+                                selected, target, budget.remaining()
+                            ),
                         )
                         if (
                             committed.descriptor.get("harness") != "claude"

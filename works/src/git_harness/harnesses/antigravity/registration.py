@@ -88,6 +88,7 @@ def main(arguments=None):
                 budget.remaining(),
                 adapters={**HARNESSES, adapter.name: adapter},
                 return_receipt=True,
+                select=False,
             )
             from .checkpoint import after_status, capture
 

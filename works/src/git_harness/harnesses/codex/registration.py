@@ -316,6 +316,7 @@ def register_start(request):
         adapter,
         duration(DEFAULTS.timeout),
         adapters={**HARNESSES, adapter.name: adapter},
+        select=False,
     )
 
 

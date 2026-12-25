@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from .errors import GitHarnessError
 from .history import HistoryConflict
 from .session import NativeSession, _read_json, _runtime_directory, atomic_json
 
@@ -62,17 +63,23 @@ def load(target):
         result.extend(_record(item) for item in value["origins"])
     legacy = target.runtime_directory / "owners.json"
     if legacy.exists() or legacy.is_symlink():
-        value = _read_json(legacy)
-        if value.get("version") == 2 and value.get("target") != str(target.path):
-            raise HistoryConflict("legacy native history locations belong to another target")
         try:
+            value = _read_json(legacy)
+            if value.get("version") == 2 and value.get("target") != str(target.path):
+                raise HistoryConflict("legacy Native read locations belong to another target")
+            recovered = []
             for item in _legacy(value):
                 if item.get("history_context") is not None:
                     record = _record(item)
-                    if record not in result:
-                        result.append(record)
-        except (KeyError, TypeError, AttributeError) as error:
-            raise HistoryConflict("legacy native history location is invalid") from error
+                    if record not in result and record not in recovered:
+                        recovered.append(record)
+            result.extend(recovered)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, GitHarnessError) as error:
+            from .diagnostics import warn_exception
+
+            # Keep every old byte. Unreadable/foreign authority is not a new read
+            # basis, and must not hide independently recorded valid locations.
+            warn_exception("warning: legacy Native read locations could not be recovered", error)
     return tuple(
         NativeSession(
             item["harness"], item["session_id"], Path(item["launch_directory"]),

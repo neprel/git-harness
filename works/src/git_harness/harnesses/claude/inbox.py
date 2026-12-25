@@ -17,9 +17,7 @@ from ...session import (
     NativeSession,
     RuntimeOwner,
     Target,
-    native_session,
     read_registration,
-    registered_owner,
 )
 from ...validation import duration
 from ..base import Activity, DiscoverResult, ProbeResult
@@ -266,31 +264,48 @@ def send(request):
         )
 
 
-def preserve_endpoint(native, target):
-    """Keep the validated same-child read context and any hook-published socket."""
+def preserve_endpoint(native, target, timeout=None):
+    """Keep compatible data origins; recover a socket only from its actual peer."""
+    from ... import history_origins
+    from ..base import DiscoverRequest
+
     if not target.path.exists():
         return native
     data = read_registration(target)
-    owner, alive = registered_owner(target, data)
-    if alive is not True or owner is None or data["harness"] != "claude":
-        return native
-    current = native_session(target, data, owner)
     if (
-        native.owner is not None
-        and owner.process == native.owner.process
-        and owner.runtime_id == native.owner.runtime_id
-        and current.session_id == native.session_id
-        and current.launch_directory == native.launch_directory
-        and read_context.home(current) == read_context.home(native)
+        data["harness"] != "claude"
+        or data["claude"].get("session_id") != native.session_id
     ):
-        from dataclasses import replace
-
-        socket_endpoint = (
-            {"socket": current.endpoints["socket"]} if "socket" in current.endpoints else {}
-        )
-        return replace(
-            native,
-            endpoints={**socket_endpoint, **native.endpoints},
-            history_context=current.history_context,
-        )
-    return native
+        return native
+    context = native.history_context
+    try:
+        origins = {
+            saved.history_context for saved in history_origins.load(target)
+            if saved.harness == "claude" and saved.session_id == native.session_id
+            and saved.launch_directory == native.launch_directory
+            and read_context.home(saved) == read_context.home(native)
+        }
+        if len(origins) == 1:
+            context = origins.pop()
+    except ERRORS:
+        pass  # Bad read data is not an action authority or a permanent launch veto.
+    endpoints = dict(native.endpoints)
+    if "socket" not in endpoints and data["claude"].get("socket") and native.owner is not None:
+        try:
+            observed = discover(DiscoverRequest(
+                native.launch_directory, {}, native.session_id,
+                {"socket": data["claude"]["socket"]}, history_context=native.history_context,
+                timeout=timeout,
+            )).session
+            if (
+                observed.owner.process == native.owner.process
+                and observed.session_id == native.session_id
+                and observed.launch_directory == native.launch_directory
+                and read_context.home(observed) == read_context.home(native)
+            ):
+                endpoints["socket"] = observed.endpoints["socket"]
+        except ERRORS:
+            pass  # Never inherit an unobserved previous frontend's address.
+    if endpoints == native.endpoints and context == native.history_context:
+        return native
+    return replace(native, endpoints=endpoints, history_context=context)
