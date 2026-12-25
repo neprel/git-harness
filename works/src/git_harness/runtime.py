@@ -40,6 +40,46 @@ def peer_identity(connection):
     return pid, uid
 
 
+def child_sockets(child, budget, *, directory_prefix, filename):
+    """Existing Unix listeners in this captured launch tree; no filesystem search."""
+    import psutil
+
+    from .processes import ProcessIdentity
+    from .session import process_alive
+
+    budget.remaining()
+    if process_alive(child) is not True:
+        raise uncertain("launched process is unavailable")
+    parent = psutil.Process(child.pid)
+    if parent.uids().real != os.geteuid() or parent.create_time() != child.created_at:
+        raise uncertain("launched process changed")
+    result = {}
+    for process in (parent, *parent.children(recursive=True)):
+        budget.remaining()
+        try:
+            if process.uids().real != os.geteuid():
+                continue
+            identity = ProcessIdentity(process.pid, process.create_time())
+            for connection in process.net_connections(kind="unix"):
+                address = connection.laddr
+                if connection.type != socket.SOCK_STREAM or not isinstance(address, str):
+                    continue
+                path = Path(address)
+                if (
+                    path.is_absolute() and path.name == filename
+                    and path.parent.name.startswith(directory_prefix)
+                ):
+                    if process_alive(identity) is not True:
+                        raise uncertain("launched listener process changed")
+                    result[(identity.pid, identity.created_at, str(path))] = (identity, path)
+        except (psutil.NoSuchProcess, psutil.ZombieProcess):
+            continue
+    budget.remaining()
+    if process_alive(child) is not True:
+        raise uncertain("launched process ended during discovery")
+    return tuple(result.values())
+
+
 class Budget:
     def __init__(self, timeout: float):
         if type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout < 0:

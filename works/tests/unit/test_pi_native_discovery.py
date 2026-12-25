@@ -81,3 +81,71 @@ def test_changed_native_current_association_refuses_without_recovery_or_send(
     with pytest.raises(HistoryConflict, match="changed"):
         managed.discover_current(current.request)
     assert all(call[1] == "probe" for call in current.calls)
+
+
+@pytest.fixture
+def launched(current, monkeypatch):
+    from git_harness import runtime
+    from git_harness.harnesses.pi import protocol
+    request = replace(current.request, session_id=None, endpoints=None,
+                      launch_process=current.identity)
+    endpoint = current.request.endpoints["socket"]
+    monkeypatch.setattr(runtime, "child_sockets", lambda child, budget, **kw: (
+        (current.identity, native.read_context.path(endpoint)),
+    ))
+    inspections = []
+    def inspect(path, identity, timeout):
+        assert path == endpoint and identity == current.identity and timeout > 0
+        inspections.append(path)
+        return {"status": "current", "native": current.value.copy()}
+    monkeypatch.setattr(protocol, "inspect", inspect)
+    # Parent discovery must not depend on canonical history validation/admission.
+    monkeypatch.setattr("git_harness.history.HistoryStore.snapshot",
+                        lambda *a: pytest.fail("canonical history admission"))
+    return current, request, inspections
+
+
+def test_unpublished_sdk_is_observed_without_selected_descriptor(launched):
+    current, request, inspections = launched
+    request.registration_path.unlink()
+    result = managed.discover_launch(request)
+    assert result.session.session_id == current.value["session_id"]
+    assert result.session.owner.process == current.identity
+    assert result.session.owner.agent_id == ""
+    assert result.session.runtime_context is None
+    assert inspections and not request.registration_path.exists()
+
+
+@pytest.mark.parametrize("change", ["closing", "sid", "target", "birth", "not-ready"])
+def test_launch_discovery_refuses_changed_native_context(launched, monkeypatch, change):
+    from git_harness.harnesses.pi import protocol
+    current, request, _ = launched
+    if change == "closing":
+        current.value["closing"] = True
+    elif change == "sid":
+        request = replace(request, session_id="20000000-0000-4000-8000-000000000001")
+    elif change == "target":
+        current.environment[native.REGISTRATION] += ".other"
+    elif change == "birth":
+        monkeypatch.setattr(native, "observe", lambda *a: (
+            replace(current.identity, created_at=current.identity.created_at + 1),
+            current.environment,
+        ))
+    else:
+        monkeypatch.setattr(protocol, "inspect", lambda *a: {"status": "unknown"})
+    with pytest.raises(HistoryConflict):
+        managed.discover_launch(request)
+
+
+@pytest.mark.parametrize("count", [0, 2])
+def test_launch_discovery_does_not_choose_between_missing_or_multiple_sdk_peers(
+    launched, monkeypatch, count,
+):
+    from git_harness import runtime
+    current, request, inspections = launched
+    monkeypatch.setattr(runtime, "child_sockets", lambda *a, **kw: (
+        (current.identity, native.read_context.path(current.request.endpoints["socket"])),
+    ) * count)
+    with pytest.raises(HistoryConflict, match="ambiguous"):
+        managed.discover_launch(request)
+    assert inspections == []

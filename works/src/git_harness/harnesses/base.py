@@ -8,6 +8,7 @@ from typing import Literal, Protocol, runtime_checkable
 
 from ..delivery import DeliveryResult
 from ..history import JSONValue, LossCounter, NativeCursor, PortableEvent, ProjectionBoundary
+from ..processes import ProcessIdentity
 from ..session import NativeSession, RuntimeOwner
 
 
@@ -49,6 +50,8 @@ class DiscoverRequest:
     history_context: str | None = None
     registration_path: Path | None = None
     timeout: float | None = None
+    # This command's actual Popen child, never serialized or accepted from a descriptor.
+    launch_process: ProcessIdentity | None = None
 
 
 @dataclass(frozen=True)

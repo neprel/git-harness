@@ -37,6 +37,43 @@ from . import activity, configuration, history, native, protocol, read_context, 
 from .adapter import Adapter
 
 
+def discover_launch(request):
+    """Observe only the actual launched SDK process before it is Core-selected."""
+    from ...runtime import child_sockets
+    from .registration import target_for
+
+    budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
+    candidates = child_sockets(
+        request.launch_process, budget, directory_prefix="gh-pi-", filename="native.sock"
+    )
+    if len(candidates) != 1:
+        raise HistoryConflict("Pi launched SDK endpoint is unavailable or ambiguous")
+    identity, endpoint = candidates[0]
+    reply = protocol.inspect(str(endpoint), identity, budget.remaining())
+    if reply["status"] != "current":
+        raise HistoryConflict("Pi launched SDK context is not ready")
+    value = native.validate_context(reply["native"])
+    process = psutil.Process(identity.pid)
+    observed, environment = native.observe(value, process, request.launch_directory)
+    if observed != identity or value["closing"] or (
+        request.session_id is not None and request.session_id != value["session_id"]
+    ):
+        raise HistoryConflict("Pi launched SDK selection changed")
+    target = target_for(value, environment)
+    if target.path != request.registration_path:
+        raise HistoryConflict("Pi launched SDK target differs")
+    selected = NativeSession(
+        "pi", value["session_id"], request.launch_directory, {"socket": str(endpoint)},
+        owner=RuntimeOwner("", identity, "pi:" + value["session_id"]),
+    )
+    selected = replace(selected, history_context=read_context.encode(
+        selected, agent_dir=value["agent_directory"], session_file=value["session_file"],
+        session_dir=value["session_directory"], client_version=value["client_version"],
+    ))
+    budget.remaining()
+    return DiscoverResult(selected, ("captured launch tree", "current Native SDK snapshot"))
+
+
 def discover_current(request):
     """Query the current SDK peer; old history/process proofs are not action data."""
     from .registration import target_for
@@ -321,6 +358,12 @@ class ManagedAdapter(Adapter):
         return configuration.configure(request)
 
     def discover(self, request):
+        if request.launch_process is not None:
+            try:
+                return discover_launch(request)
+            except (OSError, ValueError, TypeError, KeyError, RuntimeError, NotImplementedError,
+                    GitHarnessError, psutil.Error, protocol.ProtocolError):
+                return Unsupported(Capability.DISCOVER, "Pi launched Native SDK is unavailable")
         if request.registration_path is not None or request.history_context is not None:
             try:
                 return discover_current(request)
