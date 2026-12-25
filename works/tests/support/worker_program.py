@@ -5,15 +5,36 @@ import json
 import signal
 import sys
 import time
+from dataclasses import asdict
 from pathlib import Path
 
-from git_harness.processes import WorkerSpec, worker, worker_is_current
-from git_harness.session import NativeSession, Target, read_registration, registered_owner
+from git_harness.processes import ProcessIdentity, WorkerSpec, worker, worker_is_current
+from git_harness.session import NativeSession, RuntimeOwner, Target
+
+
+def native_arguments(native):
+    """Pass only the caller's captured synthetic recipient, never read a GH owner."""
+    if native.owner is None:
+        raise ValueError("synthetic worker needs its caller's captured Native process")
+    capture = {
+        "agent_id": native.owner.agent_id,
+        "process": asdict(native.owner.process),
+        "harness": native.harness,
+        "session_id": native.session_id,
+        "launch_directory": str(native.launch_directory),
+        "endpoints": {
+            key: value
+            for key, value in native.endpoints.items()
+            if key in {"socket", "url", "api_address"}
+        },
+    }
+    return ("--native-capture", json.dumps(capture, sort_keys=True, separators=(",", ":")))
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", type=Path, required=True)
+    parser.add_argument("--native-capture", required=True)
     parser.add_argument("--kind", choices=("watchers", "timers"), default="watchers")
     parser.add_argument("--configuration", default='{"path":["tasks/**"]}')
     parser.add_argument("--name")
@@ -37,14 +58,16 @@ def main():
         session.os.replace = replace
     if args.ignore_term:
         signal.signal(signal.SIGTERM, lambda *args: None)
-    target = Target(args.target, Path.cwd())
-    data = read_registration(target)
-    owner, _ = registered_owner(target, data)
-    record = data[data["harness"]]
+    capture = json.loads(args.native_capture)
+    owner = RuntimeOwner(capture["agent_id"], ProcessIdentity(**capture["process"]))
     native = NativeSession(
-        data["harness"], record["session_id"], Path.cwd(),
-        {key: value for key, value in record.items() if key != "session_id"}, owner=owner,
+        capture["harness"],
+        capture["session_id"],
+        Path(capture["launch_directory"]),
+        capture["endpoints"],
+        owner=owner,
     )
+    target = Target(args.target, native.launch_directory)
     spec = WorkerSpec(
         target,
         args.kind,

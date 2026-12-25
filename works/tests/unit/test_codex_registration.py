@@ -18,7 +18,7 @@ from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import Capability, DiscoverRequest
 from git_harness.harnesses.codex import registration as bridge
 from git_harness.harnesses.codex.adapter import Adapter, supported_platform
-from git_harness.session import Target, read_registration, registered_owner
+from git_harness.session import Target, read_registration
 
 pytestmark = pytest.mark.unit
 
@@ -90,7 +90,8 @@ def test_first_target_and_repeated_start_use_real_core_without_predecessor(start
     first = bridge.register_start(request)
     assert bridge.register_start(request) == first
     assert read_registration(target) == first
-    assert registered_owner(target, first)[1] is True
+    assert discovered.owner.process.pid == os.getpid()
+    assert not (target.runtime_directory / "owners.json").exists()
     assert not (target.runtime_directory / "launch.json").exists()
     assert request.environment == before
     assert Adapter.capabilities.supported == (
@@ -140,7 +141,7 @@ def test_conflicting_selected_file_refuses_before_mutation(startup):
     assert not list(startup.request.launch_directory.iterdir())
 
 
-def test_live_same_process_different_sid_cannot_replace_owner(startup):
+def test_callback_without_confirmed_frontend_cannot_retarget_another_sid(startup):
     first = bridge.register_start(startup.request)
     sid = str(uuid4())
     startup.meta.update(id=sid, session_id=sid)
@@ -148,7 +149,7 @@ def test_live_same_process_different_sid_cannot_replace_owner(startup):
     request = replace(
         startup.request, hook_payload={**startup.request.hook_payload, "session_id": sid}
     )
-    with pytest.raises(GitHarnessError, match="another live runtime"):
+    with pytest.raises(GitHarnessError, match="another selected frontend"):
         bridge.register_start(request)
     target = Target(request.launch_directory / ".harness/agent.json", request.launch_directory)
     assert read_registration(target) == first
@@ -471,25 +472,18 @@ def test_end_private_entry_reaches_both_guards(monkeypatch, capsys):
     assert "history sync refused" in output.err and "trigger stop refused" in output.err
 
 
-@pytest.mark.parametrize("previous_available", [False, None, True])
-def test_start_callback_handoff_rechecks_previous_adapter(
-    workspace, processes, monkeypatch, previous_available
-):
+def test_callback_cannot_borrow_retired_launch_receipt(workspace, processes, monkeypatch):
     import sys
-    from dataclasses import asdict
 
     import git_harness.session as core
     from git_harness.harnesses import HARNESSES
-    from git_harness.harnesses.base import Activity, ProbeResult
     from git_harness.processes import ProcessIdentity
     from tests.support.history_harness import HistoryHarness
 
     target = Target(workspace.work / "chosen.json", workspace.work)
     previous_adapter = HistoryHarness("previous", workspace.root / "native")
     monkeypatch.setitem(HARNESSES, previous_adapter.name, previous_adapter)
-    old = processes.spawn(
-        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
-    )
+    old = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
     core.register(
         target,
         core.NativeSession(
@@ -497,70 +491,38 @@ def test_start_callback_handoff_rechecks_previous_adapter(
             "old-session",
             workspace.work,
             owner=core.RuntimeOwner(
-                "",
-                ProcessIdentity(old.pid, psutil.Process(old.pid).create_time())),
+                "", ProcessIdentity(old.pid, psutil.Process(old.pid).create_time())
+            ),
         ),
         previous_adapter,
         1,
     )
     old.terminate()
     old.wait()
-    previous, before = read_registration(target), target.path.read_bytes()
-    child = processes.spawn(
-        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
-    )
+    before = target.path.read_bytes()
+    child = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
     native = core.NativeSession(
         "codex",
         str(uuid4()),
         workspace.work,
         owner=core.RuntimeOwner(
-            "",
-            ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())),
+            "", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+        ),
     )
-    parent = psutil.Process()
-    core.atomic_json(
-        target.runtime_directory / "launch.json",
-        {
-            "version": 1,
-            "boot": core.local_boot(),
-            "previous": core._digest(previous),
-            "harness": "codex",
-            "session_id": native.session_id,
-            "child": asdict(native.owner.process),
-            "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
-        },
+    retired = target.runtime_directory / "launch.json"
+    retired.parent.mkdir(parents=True, exist_ok=True)
+    retired.write_text('{"version":1,"harness":"codex","session_id":"retired"}\n')
+    retired_bytes = retired.read_bytes()
+    monkeypatch.setattr(
+        previous_adapter, "probe", lambda request: pytest.fail("borrowed previous runtime proof")
     )
-    calls = []
-
-    def old_probe(request):
-        calls.append(request)
-        assert request.session.harness == "previous"
-        assert request.session.session_id == "old-session"
-        assert request.registration_path == target.path
-        return ProbeResult(
-            previous_available,
-            Activity.OFFLINE
-            if previous_available is False
-            else Activity.UNKNOWN
-            if previous_available is None
-            else Activity.BUSY,
-            "synthetic previous backend",
-        )
-
-    monkeypatch.setattr(previous_adapter, "probe", old_probe)
     monkeypatch.setattr(bridge, "discover_start", lambda request: SimpleNamespace(session=native))
     request = DiscoverRequest(workspace.work, {bridge.REGISTRATION: str(target.path)})
-    if previous_available is False:
-        result = bridge.register_start(request)
-        assert result["harness"] == "codex"
-        assert result["previous"]["session_id"] == "old-session"
-        assert result["codex"]["session_id"] == native.session_id
-    else:
-        with pytest.raises(GitHarnessError) as error:
-            bridge.register_start(request)
-        assert error.value.exit_code == (5 if previous_available is None else 6)
-        assert target.path.read_bytes() == before
-    assert len(calls) >= 1
+    with pytest.raises(GitHarnessError, match="another selected frontend"):
+        bridge.register_start(request)
+    assert target.path.read_bytes() == before
+    assert retired.read_bytes() == retired_bytes
+    assert not (target.runtime_directory / "owners.json").exists()
 
 
 @pytest.fixture
@@ -840,6 +802,41 @@ def test_shared_backend_pid_cannot_replace_another_live_sid_in_selected_target(
     assert selected.read_bytes() == before
     assert json.loads(before)["agent_id"] == original["agent_id"]
 
+    # Explicit selection, unlike a callback, can choose the second root.
+    import git_harness.session as core
+
+    target = Target(selected, startup.request.launch_directory)
+    actual = bridge.discover_start(other_request).session
+    chosen = core.register(target, actual, Adapter(), 1)
+    assert bridge.register_start(other_request) == chosen
+    assert not (target.runtime_directory / "owners.json").exists()
+
+
+def test_shared_callback_cannot_overwrite_selection_changed_before_commit(startup, monkeypatch):
+    import git_harness.session as core
+    from git_harness.harnesses.codex import owned
+
+    startup.parent.cmdline = lambda: [str(startup.executable), "app-server", "--listen", "unix://"]
+    monkeypatch.setattr(owned, "server", lambda *args: None)
+    bridge.register_start(startup.request)
+    target = Target(
+        startup.request.launch_directory / ".harness/agent.json", startup.request.launch_directory
+    )
+    native = bridge.discover_start(startup.request).session
+    successor = replace(native, session_id=str(uuid4()), history_context=None, history_path=None)
+    published = []
+    register = bridge.register
+
+    def changed(*args, **kwargs):
+        published.append(core.register(target, successor, Adapter(), 1))
+        return register(*args, **kwargs)
+
+    monkeypatch.setattr(bridge, "register", changed)
+    with pytest.raises(GitHarnessError, match="changed before publication"):
+        bridge.register_start(startup.request)
+    assert read_registration(target) == published[0]
+    assert read_registration(target)["codex"]["session_id"] == successor.session_id
+
 
 @pytest.mark.parametrize(
     "tail",
@@ -912,9 +909,21 @@ def test_first_provider_root_comes_from_actual_core_registration(startup, monkey
         target = Target(alias / ".harness/agent.json", alias)
     elif state == "wrong-cwd":
         target = Target(target.path, startup.request.launch_directory.parent)
-    if state == "dead":
-        owner, _ = registered_owner(target, data)
-        monkeypatch.setattr(capsule, "registered_owner", lambda *args: (owner, False))
+    observed = bridge.discover_start(startup.request).session
+    from dataclasses import replace
+
+    from git_harness.errors import ExitCode
+
+    def current(target, *args, **kwargs):
+        if state == "dead":
+            raise GitHarnessError(
+                "owner_unavailable",
+                "synthetic ended Native",
+                ExitCode.UNAVAILABLE,
+            )
+        return replace(observed, owner=replace(observed.owner, agent_id=data["agent_id"]))
+
+    monkeypatch.setattr(capsule, "current_session", current)
     if state not in {"current", "alias"}:
         with pytest.raises((GitHarnessError, AssertionError, OSError)):
             capsule.ordinary_registered_root(target)
@@ -945,6 +954,9 @@ def test_ordinary_provider_alias_keeps_actual_main_with_auxiliary_ordering(
     startup.rollout.write_text(json.dumps({"type": "session_meta", "payload": startup.meta}) + "\n")
     monkeypatch.setattr(owned, "server", lambda *args: None)
     data = bridge.register_start(startup.request)
+    observed = bridge.discover_start(startup.request).session
+    captured = replace(observed, owner=replace(observed.owner, agent_id=data["agent_id"]))
+    monkeypatch.setattr(capsule, "current_session", lambda *args, **kwargs: captured)
     alias = startup.request.launch_directory.parent / "callback-work-alias"
     alias.symlink_to(startup.request.launch_directory, target_is_directory=True)
     output = startup.request.launch_directory / "provider-evidence"

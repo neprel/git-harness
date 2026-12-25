@@ -18,7 +18,15 @@ from ...diagnostics import warning_scope
 from ...errors import ExitCode, GitHarnessError
 from ...processes import ProcessIdentity
 from ...runtime import Budget
-from ...session import NativeSession, RuntimeOwner, Target, process_alive, register, resolve_target
+from ...session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    process_alive,
+    read_registration,
+    register,
+    resolve_target,
+)
 from ...validation import duration
 from ..base import DiscoverRequest, DiscoverResult
 from . import read_context
@@ -310,6 +318,23 @@ def register_start(request):
     from .. import HARNESSES
 
     adapter = Adapter()
+    before = read_registration(target) if target.path.exists() else None
+    # Only the shared-daemon discovery branch above supplies a Native socket.
+    # It identifies a backend serving several frontends, not the emitting TUI.
+    # A callback may refresh the selected root but cannot choose another root.
+    if (
+        native.endpoints.get("socket")
+        and before is not None
+        and (
+            before["harness"] != "codex"
+            or before.get("codex", {}).get("session_id") != native.session_id
+        )
+    ):
+        raise GitHarnessError(
+            "owner_changed",
+            "Codex shared-backend callback cannot select another conversation",
+            ExitCode.CONFLICT,
+        )
     return register(
         target,
         native,
@@ -317,6 +342,7 @@ def register_start(request):
         duration(DEFAULTS.timeout),
         adapters={**HARNESSES, adapter.name: adapter},
         select=False,
+        expected_registration=before,
     )
 
 

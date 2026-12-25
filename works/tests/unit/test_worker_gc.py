@@ -23,6 +23,7 @@ from git_harness.session import (
     read_registration,
     register,
 )
+from tests.support.worker_program import native_arguments
 
 UV_EXECUTABLE = shutil.which("uv")
 
@@ -34,11 +35,13 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
     script.write_text(
         f"#!{sys.executable}\nimport sys;sys.path.insert(0,{str(Path.cwd())!r})\n"
         "import json,time,os\nfrom pathlib import Path\n"
-        "from git_harness.processes import WorkerSpec,worker,public_invocation\n"
-        "from git_harness.session import Target,NativeSession,read_registration,registered_owner\n"
+        "from git_harness.processes import ProcessIdentity,WorkerSpec,worker,public_invocation\n"
+        "from git_harness.session import Target,NativeSession,RuntimeOwner\n"
         "os.chdir(Path(sys.argv[3]).parent)\ntarget=Target(Path(sys.argv[3]),Path.cwd())\n"
-        "data=read_registration(target);owner,alive=registered_owner(target,data)\n"
-        "native=NativeSession(data['harness'],data[data['harness']]['session_id'],Path.cwd(),owner=owner)\n"
+        "capture=json.loads(sys.argv[sys.argv.index('--native-capture')+1])\n"
+        "owner=RuntimeOwner(capture['agent_id'],ProcessIdentity(**capture['process']))\n"
+        "native=NativeSession(capture['harness'],capture['session_id'],"
+        "Path(capture['launch_directory']),capture['endpoints'],owner=owner)\n"
         "spec=WorkerSpec(target,'timers' if sys.argv[1]=='timer' else 'watchers',owner,"
         "{'every':60},public_invocation(tuple(sys.orig_argv)),native=native)\n"
         "with worker(spec,lambda:None) as (record,duplicate):\n"
@@ -59,10 +62,19 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
             [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
         )
         owner = RuntimeOwner(
-            "",
-            workers.ProcessIdentity(native.pid, psutil.Process(native.pid).create_time()))
-        register(target, NativeSession("fake", "A", directory, owner=owner), fake_harness, 1)
-        command = [sys.executable, str(script), kind, "--target", str(target.path)]
+            "", workers.ProcessIdentity(native.pid, psutil.Process(native.pid).create_time())
+        )
+        captured = NativeSession("fake", "A", directory, owner=owner)
+        data = register(target, captured, fake_harness, 1)
+        captured = replace(captured, owner=replace(owner, agent_id=data["agent_id"]))
+        command = [
+            sys.executable,
+            str(script),
+            kind,
+            "--target",
+            str(target.path),
+            *native_arguments(captured),
+        ]
         if closed:
             command.append("--closed-tail")
         if via_uv:

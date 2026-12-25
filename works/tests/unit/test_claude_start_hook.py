@@ -79,10 +79,24 @@ def native(workspace, processes, monkeypatch, fake_harness):
 
     publish(SID)
     monkeypatch.setattr(channel_binding.os, "getppid", lambda: child.pid)
-    payload = {"hook_event_name": "SessionStart", "session_id": SID,
-               "cwd": str(workspace.work), "source": "startup"}
+    payload = {
+        "hook_event_name": "SessionStart",
+        "session_id": SID,
+        "cwd": str(workspace.work),
+        "source": "startup",
+    }
+    identity = ProcessIdentity(child.pid, process.create_time())
+
+    def capture():
+        data = read_registration(target)
+        selected = NativeSession(
+            "claude", SID, workspace.work, owner=RuntimeOwner(data["agent_id"], identity)
+        )
+        return replace(selected, history_context=read_context.encode(selected, home))
+
     return SimpleNamespace(
         target=target,
+        capture=capture,
         child=child,
         process=process,
         home=home,
@@ -93,9 +107,17 @@ def native(workspace, processes, monkeypatch, fake_harness):
     )
 
 
-def test_no_channel_start_registers_actual_claude_without_ingress_and_reload_keeps_owner(
-    native, monkeypatch
-):
+def test_late_no_channel_start_keeps_complete_managed_context_without_ingress(native, monkeypatch):
+    current = native.capture()
+    current = replace(
+        current,
+        history_context=read_context.encode(
+            current,
+            native.home,
+            client_version="2.1.358",
+        ),
+    )
+    register(native.target, current, HARNESSES["claude"], 1)
     monkeypatch.setattr(
         "git_harness.harnesses.claude.inbox.socket.socket",
         lambda *a: pytest.fail("startup created ingress"),
@@ -105,31 +127,17 @@ def test_no_channel_start_registers_actual_claude_without_ingress_and_reload_kee
     assert data["harness"] == "claude" and data["claude"] == {"session_id": SID}
     assert data["codex"] == {"session_id": "previous"}
     assert native_session(native.target, data).owner is None
-    assert read_context.home(native_session(native.target, data)) == native.home
-    # Only this same Native process/SID may retain its previously published endpoint.
-    current = native_session(native.target, data, RuntimeOwner(
-        data["agent_id"], ProcessIdentity(native.process.pid, native.process.create_time()),
-    ))
-    current = replace(
-        current,
-        endpoints={"url": "http://127.0.0.1:1234/existing"},
-        history_context=read_context.encode(
-            current, native.home, client_version="observed-release"
-        ),
-    )
-    register(native.target, current, HARNESSES["claude"], 1)
+    assert native_session(native.target, data).history_context == current.history_context
     assert hooks.handle(json.dumps(native.payload).encode()) is None
-    repeated = read_registration(native.target)
-    assert repeated["agent_id"] == data["agent_id"] and "url" not in repeated["claude"]
-    assert native_session(native.target, repeated).history_context == current.history_context
+    assert read_registration(native.target) == data
+    assert native_session(native.target, data).history_context == current.history_context
 
 
-def test_actual_metadata_sid_change_keeps_label_and_old_end_cannot_borrow_generation(native):
-    hooks.handle(json.dumps(native.payload).encode())
-    current = native_session(native.target, read_registration(native.target))
+def test_actual_metadata_sid_change_keeps_label_and_old_end_cannot_borrow_resources(native):
+    current = native.capture()
     current = replace(
         current,
-        history_context=read_context.encode(current, native.home, client_version="prior-release"),
+        history_context=read_context.encode(current, native.home, client_version="2.1.358"),
     )
     register(
         native.target,
@@ -145,7 +153,7 @@ def test_actual_metadata_sid_change_keeps_label_and_old_end_cannot_borrow_genera
     assert "url" not in second["claude"]
     refreshed = native_session(native.target, second)
     assert refreshed.history_context != current.history_context
-    assert refreshed.owner.generation != current.owner.generation
+    assert refreshed.owner is None and current.owner.process.pid == native.child.pid
     assert json.loads(refreshed.history_context)["session_id"] == NEXT
     assert (
         hooks.handle(json.dumps({**native.payload, "hook_event_name": "SessionEnd"}).encode())
@@ -154,29 +162,30 @@ def test_actual_metadata_sid_change_keeps_label_and_old_end_cannot_borrow_genera
     assert read_registration(native.target) == second and native.child.poll() is None
 
 
-def test_start_cannot_borrow_same_pid_sid_context_from_another_profile(native):
+def test_foreign_read_origin_is_preserved_without_becoming_current_profile_or_startup_veto(native):
     hooks.handle(json.dumps(native.payload).encode())
-    current = native_session(native.target, read_registration(native.target))
+    current = native.capture()
     foreign = native.home.parent / "another-profile"
     foreign.mkdir(mode=0o700)
     current = replace(
         current,
-        owner=replace(
-            current.owner,
-            runtime_id=channel_binding._runtime(
-                native.target, native.workspace.work, foreign, SID, current.owner.process
-            ),
-        ),
-        history_context=read_context.encode(current, foreign, client_version="prior-release"),
+        history_context=read_context.encode(current, foreign, client_version="2.1.358"),
         endpoints={"url": "http://127.0.0.1:1234/foreign"},
     )
     register(native.target, current, HARNESSES["claude"], 1)
     before = native.target.path.read_bytes()
-    from git_harness.harnesses.claude.supervisor import OwnedUnknown
+    assert hooks.handle(json.dumps(native.payload).encode()) is None
+    after = read_registration(native.target)
+    assert after["agent_id"] == json.loads(before)["agent_id"]
+    assert "socket" not in after["claude"] and "url" not in after["claude"]
+    from git_harness import history_origins
 
-    with pytest.raises(OwnedUnknown, match="profile differs"):
-        hooks.handle(json.dumps(native.payload).encode())
-    assert native.target.path.read_bytes() == before
+    homes = {
+        read_context.home(saved)
+        for saved in history_origins.load(native.target)
+        if saved.harness == "claude" and saved.session_id == SID
+    }
+    assert homes == {native.home, foreign}
 
 
 def test_missing_actual_pid_metadata_reports_helper_error_without_registration(
@@ -195,7 +204,10 @@ def test_missing_actual_pid_metadata_reports_helper_error_without_registration(
 
 @pytest.mark.parametrize("reload", [False, True])
 def test_sid_only_end_after_same_process_aba_cannot_stop_successor(
-    native, processes, monkeypatch, reload,
+    native,
+    processes,
+    monkeypatch,
+    reload,
 ):
     import select
     from pathlib import Path
@@ -209,20 +221,41 @@ def test_sid_only_end_after_same_process_aba_cannot_stop_successor(
     if reload:
         hooks.handle(json.dumps(native.payload).encode())
     program = Path(__file__).resolve().parents[1] / "support/worker_program.py"
-    child = processes.spawn([sys.executable, str(program), "--target", str(native.target.path)])
+    from tests.support.worker_program import native_arguments
+
+    captured = native.capture()
+    child = processes.spawn(
+        [
+            sys.executable,
+            str(program),
+            "--target",
+            str(native.target.path),
+            *native_arguments(captured),
+        ]
+    )
     assert select.select([child.stdout], [], [], 2)[0]
     report = json.loads(child.stdout.readline())
     assert report["pid"] == child.pid
     before = native.target.path.read_bytes()
     with monkeypatch.context() as forbidden:
+
         def fail(*a, **kw):
             pytest.fail("End callback borrowed today's Native or worker authority")
+
         forbidden.setattr(workers, "stop_workers", fail)
         forbidden.setattr(channel_binding, "registered_owner", fail, raising=False)
         forbidden.setattr(channel_binding, "native_session", fail, raising=False)
-        assert hooks.handle(json.dumps({
-            **native.payload, "hook_event_name": "SessionEnd",
-        }).encode()) is None
+        assert (
+            hooks.handle(
+                json.dumps(
+                    {
+                        **native.payload,
+                        "hook_event_name": "SessionEnd",
+                    }
+                ).encode()
+            )
+            is None
+        )
     assert native.target.path.read_bytes() == before
     assert workers.read_workers(native.target, "watchers")[0]["status"] == "running"
     workers.stop_workers(native.target, 2, watcher=report["id"], adapters=HARNESSES)
@@ -237,7 +270,7 @@ def test_direct_probe_uses_native_metadata_without_terminal_permission(native, m
     from git_harness.harnesses.claude import managed, observation
 
     hooks.handle(json.dumps(native.payload).encode())
-    current = native_session(native.target, read_registration(native.target))
+    current = native.capture()
     request = ProbeRequest(
         current, 1, expected_input="literal 世界", registration_path=native.target.path
     )
