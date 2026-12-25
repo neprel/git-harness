@@ -213,6 +213,7 @@ class OwnedAdapter(Adapter):
             return DeliveryResult(
                 DeliveryStatus.UNCERTAIN, "Codex expected owner differs", "native"
             )
+        completed = False
         try:
             with connection(request.session, Budget(request.timeout)) as client:
                 client.queue(
@@ -221,16 +222,18 @@ class OwnedAdapter(Adapter):
                     request.message,
                     uuid.uuid4().hex,
                 )
-            return DeliveryResult(
-                DeliveryStatus.ACCEPTED, "native queue admission acknowledged", "native"
-            )
+                completed = True
         except (api.APIError, GitHarnessError, OSError, ValueError, RuntimeError, psutil.Error):
-            # Never return a fallback-eligible outcome after a possible mutation.
-            return DeliveryResult(
-                DeliveryStatus.UNCERTAIN,
-                "Codex native admission is uncertain; do not retry",
-                "native",
-            )
+            if not completed:
+                # Never retry or permit fallback after a possible mutation.
+                return DeliveryResult(
+                    DeliveryStatus.UNCERTAIN,
+                    "Codex native admission is uncertain; do not retry",
+                    "native",
+                )
+        return DeliveryResult(
+            DeliveryStatus.ACCEPTED, "native queue admission acknowledged", "native"
+        )
 
     def launch(self, request):
         from .launch import plan

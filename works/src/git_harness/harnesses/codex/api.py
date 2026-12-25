@@ -466,7 +466,6 @@ class Client:
                 or receipt.get("clientUserMessageId") != client_message_id
             ):
                 raise APIError("Codex queue receipt identity differs")
-            self._current()
             return QueueReceipt(submission, client_message_id)
         except (APIError, OSError, ValueError, TypeError) as error:
             raise AdmissionUncertain("Codex queue admission is uncertain; do not retry") from error

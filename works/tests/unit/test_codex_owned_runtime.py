@@ -172,11 +172,33 @@ def test_send_failure_never_produces_fallback_eligible_outcome_or_retry(native, 
     assert sum(isinstance(call, tuple) and call[0] == "queue" for call in live.calls) == 1
 
 
-def test_changed_process_after_receipt_is_uncertain_not_a_second_submission(native, live):
+def test_changed_process_after_complete_receipt_preserves_single_submission(native, live):
     live.fail_after = True
     result = runtime.OwnedAdapter().send(SendRequest(native, "one", 1, native.owner))
-    assert result.status == DeliveryStatus.UNCERTAIN
+    assert result.status == DeliveryStatus.ACCEPTED
     assert sum(isinstance(call, tuple) and call[0] == "queue" for call in live.calls) == 1
+
+
+def test_completed_queue_survives_connection_close_error(native, live, monkeypatch):
+    close = runtime.api.Client.__exit__
+
+    def failed_close(self, *args):
+        close(self, *args)
+        raise OSError("synthetic connection cleanup failure")
+
+    monkeypatch.setattr(runtime.api.Client, "__exit__", failed_close)
+    result = runtime.OwnedAdapter().send(SendRequest(native, "one", 1, native.owner))
+    assert result.status is DeliveryStatus.ACCEPTED
+    assert sum(isinstance(call, tuple) and call[0] == "queue" for call in live.calls) == 1
+
+
+def test_prequeue_native_process_failure_performs_no_submission(native, live, monkeypatch):
+    def failed(*args):
+        raise api.APIError("actual process changed before request")
+
+    monkeypatch.setattr(owned, "server", failed)
+    result = runtime.OwnedAdapter().send(SendRequest(native, "one", 1, native.owner))
+    assert result.status is DeliveryStatus.UNCERTAIN and live.calls == []
 
 
 @pytest.mark.parametrize("field", ["owner", "context", "socket", "logical_id"])

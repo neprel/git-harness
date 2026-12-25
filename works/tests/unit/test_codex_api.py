@@ -534,6 +534,28 @@ def test_queue_checks_exact_root_and_returns_echoed_admission_once(server, works
         }
 
 
+def test_completed_correlated_queue_response_survives_later_process_end(
+    server, workspace, monkeypatch
+):
+    with server() as (path, backend, state):
+        with client(path, backend, workspace) as native:
+            request = native._request
+
+            def received(method, params):
+                result = request(method, params)
+                if method == "thread/queue/add":
+                    monkeypatch.setattr(api, "process_alive", lambda identity: False)
+                return result
+
+            monkeypatch.setattr(native, "_request", received)
+            assert native.queue(SID, workspace.work, "one", "fixed-id") == api.QueueReceipt(
+                "queued-native-1", "fixed-id"
+            )
+            with pytest.raises(api.APIError, match="daemon process is unverified"):
+                native.thread(SID, workspace.work)
+        assert sum(r["method"] == "thread/queue/add" for r in state.calls) == 1
+
+
 @pytest.mark.parametrize(
     "mode", ["queue_wrong_client", "queue_wrong_input", "queue_missing_id", "queue_drop"]
 )
