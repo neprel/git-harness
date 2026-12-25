@@ -2087,9 +2087,12 @@ class _Synchronization:
 
         def captured(native):
             if entry is not None and entry.history_context is not None:
-                if native.history_context not in (None, entry.history_context):
-                    raise HistoryConflict("native proof and checkpoint contexts disagree")
-                return replace(native, history_context=entry.history_context)
+                from .session import validated_read_context
+
+                return validated_read_context(
+                    native, entry.history_context, self.adapters.get(source.harness),
+                    self.request.timeout,
+                )
             return native
 
         if self.data is not None and source == self.current:
@@ -2105,7 +2108,9 @@ class _Synchronization:
                 else:
                     return captured(actual)
             return captured(native_session(self.store.target, self.data, owner))
-        retained = retained_native_sessions(self.store.target, source.harness, source.session_id)
+        retained = tuple(captured(native) for native in retained_native_sessions(
+            self.store.target, source.harness, source.session_id,
+        ))
         if retained:
             contexts = {
                 (
@@ -2122,7 +2127,7 @@ class _Synchronization:
                     "former native history context is ambiguous",
                     ExitCode.UNCERTAIN,
                 )
-            return captured(retained[0])
+            return retained[0]
         return captured(
             NativeSession(source.harness, source.session_id, self.store.target.launch_directory)
         )

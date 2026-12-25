@@ -109,7 +109,9 @@ def registration(context, endpoint, target, identity, budget, adapters, environm
         ),
     )
     try:
-        session = captured_origin(target, session, budget)
+        captured = captured_origin(target, session, budget)
+        if read_context.decode(captured).get("backend") is None:
+            session = captured
         from ...tmux import TmuxTransport
 
         session = replace(

@@ -40,6 +40,8 @@ def preserve_read_context(selected, context):
         try:
             saved = replace(selected, history_context=context)
             if activity.origin(saved) == activity.origin(selected):
+                if read_context.decode(saved).get("backend") is not None:
+                    return selected
                 return saved
         except (OSError, ValueError, GitHarnessError):
             pass

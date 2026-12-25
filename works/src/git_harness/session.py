@@ -181,6 +181,22 @@ def validate_registration(data: dict) -> dict:
     return data
 
 
+def validated_read_context(native, context, adapter, timeout):
+    """Only an owning adapter can reconcile a nonidentical opaque read basis."""
+    from .history import HistoryConflict
+
+    if native.history_context in (None, context):
+        return dataclass_replace(native, history_context=context)
+    validate = getattr(adapter, "validate_read_context", None)
+    if not callable(validate):
+        raise HistoryConflict("native proof and checkpoint contexts disagree")
+    result = validate(native, context, timeout)
+    if (not isinstance(result, NativeSession) or result.history_context != context
+            or dataclass_replace(result, history_context=native.history_context) != native):
+        raise HistoryConflict("Native read-context validation changed its source association")
+    return result
+
+
 def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None) -> NativeSession:
     """Read selected addressing and durable source data, never saved PID authority."""
     record = data[data["harness"]]
@@ -193,7 +209,26 @@ def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None
     matches = retained_native_sessions(target, data["harness"], record["session_id"])
     contexts = {(native.launch_directory, native.history_context) for native in matches}
     if len(contexts) > 1:
-        raise invalid("saved Native source has ambiguous local read origins")
+        from .harnesses import HARNESSES
+        from .history import HistoryStore, SourceIdentity
+        from .validation import duration
+
+        snapshot = HistoryStore(target).snapshot()
+        key = SourceIdentity(data["harness"], record["session_id"]).key
+        entry = snapshot.sessions.get(key) if snapshot else None
+        if entry is None or entry.history_context is None:
+            raise invalid("saved Native source has ambiguous local read origins")
+        from .runtime import Budget
+
+        budget = Budget(duration(DEFAULTS.timeout))
+        contexts = set()
+        for item in matches:
+            selected = validated_read_context(
+                item, entry.history_context, HARNESSES.get(item.harness), budget.remaining(),
+            )
+            contexts.add((selected.launch_directory, selected.history_context))
+        if len(contexts) != 1:
+            raise invalid("saved Native source has ambiguous local read origins")
     cwd, context = next(iter(contexts)) if contexts else (target.launch_directory, None)
     endpoints = {key: value for key, value in record.items() if key != "session_id"}
     endpoints.update({f"tmux_{k}": v for k, v in data.get("tmux", {}).items()})
@@ -533,6 +568,18 @@ def register(
         ):
             raise conflict("Native context preparation changed its selected process/session")
         session = prepared
+    read_origin, recheck_origin = session, None
+    prepare_origin = getattr(adapter, "prepare_read_origin", None)
+    if callable(prepare_origin):
+        try:
+            read_origin, recheck_origin = prepare_origin(session, target, budget.remaining())
+            if read_origin is not None and read_origin != session:
+                raise invalid("Native read-origin preparation changed its source")
+            if not callable(recheck_origin):
+                raise invalid("Native read-origin preparation has no context recheck")
+        except (OSError, ValueError, KeyError, TypeError, GitHarnessError) as error:
+            warn_exception("warning: Native read location could not be prepared", error)
+            read_origin, recheck_origin = None, None
     with mutation_lock(target, budget.remaining()):
         latest = read_registration(target) if target.path.exists() else None
         if not same_registration(latest, before):
@@ -555,7 +602,10 @@ def register(
         # These are durable read/import locations, not PID/boot/generation data.
         # Unreadable legacy bytes remain intact and cannot permanently veto run.
         try:
-            history_origins.preserve(target, session)
+            if read_origin is not None:
+                if recheck_origin is not None:
+                    recheck_origin()
+                history_origins.preserve(target, read_origin)
         except (OSError, ValueError, KeyError, TypeError, GitHarnessError) as error:
             warn_exception("warning: Native read location could not be saved", error)
         budget.remaining()

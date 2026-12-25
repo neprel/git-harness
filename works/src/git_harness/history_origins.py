@@ -50,8 +50,8 @@ def _legacy(value):
             }
 
 
-def load(target):
-    """Retain all distinct origins; the owning reader resolves source ambiguity."""
+def _new_records(target):
+    """The new map never grows by copying retired process-context records."""
     result = []
     path = target.runtime_directory / "history-origins.json"
     if path.exists() or path.is_symlink():
@@ -61,6 +61,12 @@ def load(target):
         if not isinstance(value.get("origins"), list):
             raise HistoryConflict("saved native history locations are invalid")
         result.extend(_record(item) for item in value["origins"])
+    return result
+
+
+def load(target):
+    """Retain all distinct origins; the owning reader resolves source ambiguity."""
+    result = _new_records(target)
     legacy = target.runtime_directory / "owners.json"
     if legacy.exists() or legacy.is_symlink():
         try:
@@ -99,7 +105,7 @@ def _native_record(native):
 
 def preserve(target, native):
     """Called under the short target publication lock; never remove legacy bytes."""
-    origins = [_native_record(item) for item in load(target)]
+    origins = _new_records(target)
     if native.history_context is not None:
         record = _native_record(native)
         if record not in origins:
