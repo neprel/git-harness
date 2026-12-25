@@ -6,7 +6,6 @@ import sys
 import tempfile
 import time
 from dataclasses import replace
-from pathlib import Path
 
 import psutil
 
@@ -70,34 +69,32 @@ def main(arguments=None):
         budget = Budget(min(duration(DEFAULTS.timeout), 3.0))
         stage = "observe"
         result, origin = runtime._observe(payload, budget.remaining())
-        if result is not None:
-            from .. import HARNESSES
-            from .adapter import Adapter
+        if origin is not None:
+            target = Target(origin.target, origin.cwd)
+            if result is None:
+                from .addressing import refresh
 
-            stage = "context"
-            context = runtime.context(result.session)
-            target = Target(Path(context["target"]), result.session.launch_directory)
-            # Legacy Core refuses a replacement while its prior process is live.
-            # No current descriptor/owner is adopted by a delayed callback.
-            stage = "register"
-            adapter = Adapter()
-            committed = register(
-                target,
-                result.session,
-                adapter,
-                budget.remaining(),
-                adapters={**HARNESSES, adapter.name: adapter},
-                select=False,
-            )
-            from .checkpoint import after_status, capture
+                refresh(target, origin.api_address, "", None, None, timeout=budget.remaining())
+            else:
+                from .. import HARNESSES
+                from .adapter import Adapter
+                from .checkpoint import after_status
 
-            stage = "capture"
-            observed = replace(result.session, owner=replace(
-                result.session.owner, agent_id=committed["agent_id"]
-            ))
-            capture(observed, committed, budget.remaining())
-            stage = "after_status"
-            report_checkpoint(after_status(observed, budget.remaining(), origin=origin))
+                stage = "register"
+                def prepare(selected):
+                    runtime._parent_from_origin(origin)
+                    return selected
+                adapter = Adapter()
+                committed = register(
+                    target, result.session, adapter, budget.remaining(),
+                    adapters={**HARNESSES, adapter.name: adapter}, select=False,
+                    _prepare_session=prepare,
+                )
+                observed = replace(result.session, owner=replace(
+                    result.session.owner, agent_id=committed["agent_id"],
+                ))
+                stage = "after_status"
+                report_checkpoint(after_status(observed, budget.remaining(), origin=origin))
         print(
             "git-harness: Antigravity status callback: "
             + json.dumps({"pid": os.getpid(), "stage": stage, "result": "complete"}),

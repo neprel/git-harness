@@ -3,7 +3,14 @@
 import re
 
 from ...history import HistoryConflict
-from ...session import _new_id, atomic_json, mutation_lock, read_registration, validate_registration
+from ...session import (
+    _new_id,
+    atomic_json,
+    mutation_lock,
+    read_registration,
+    same_registration,
+    validate_registration,
+)
 from .history import session_id
 
 STATES = frozenset({"idle", "working", "tool_use", "reviewing"})
@@ -16,7 +23,7 @@ def address(value):
     return value
 
 
-def pin(target, endpoint, sid=None, *, timeout):
+def pin(target, endpoint, sid=None, *, timeout, expected_registration=...):
     """Explicit selection only, after the parent observes its actual Native endpoint.
 
     A missing SID is addressing, not a registered conversation. Old history and
@@ -26,7 +33,11 @@ def pin(target, endpoint, sid=None, *, timeout):
     if sid is not None:
         record["session_id"] = session_id(sid)
     with mutation_lock(target, timeout):
-        previous = read_registration(target) if target.path.exists() else {}
+        before = read_registration(target) if target.path.exists() else None
+        if (expected_registration is not ...
+                and not same_registration(before, expected_registration)):
+            raise HistoryConflict("Antigravity selection changed before endpoint publication")
+        previous = before or {}
         data = {**previous, "agent_id": previous.get("agent_id") or _new_id(None),
                 "harness": "antigravity", "antigravity": record}
         atomic_json(target.path, validate_registration(data))

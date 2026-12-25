@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from git_harness import local_state
+from git_harness import launch
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.antigravity import foreground
 from git_harness.processes import ProcessIdentity
@@ -63,17 +63,18 @@ def owned(tmp_path, monkeypatch):
         return child
 
     monkeypatch.setattr(foreground.subprocess, "Popen", spawn)
-    monkeypatch.setattr(
-        foreground, "_process", lambda pid: SimpleNamespace(create_time=lambda: 100.0)
+    process = SimpleNamespace(
+        pid=42, create_time=lambda: 100.0, cwd=lambda: str(tmp_path),
+        uids=lambda: SimpleNamespace(real=os.geteuid()), environ=lambda: environment,
+        exe=lambda: str(client), cmdline=lambda: [str(client)],
     )
-    monkeypatch.setattr(local_state, "begin_helper", lambda *args: None)
-    monkeypatch.setattr(local_state, "helper_child", lambda *args: None)
-    monkeypatch.setattr(local_state, "finish_helper", lambda *args: None)
-    monkeypatch.setattr(
-        local_state,
-        "helper_receipt",
-        lambda *args: calls.append(("capture", args)) or receipt.session,
-    )
+    monkeypatch.setattr(foreground, "_process", lambda pid: process)
+    monkeypatch.setattr(foreground.native, "_address", lambda *args: "localhost:12345")
+    def capture(*args, **kwargs):
+        assert child.poll() is None
+        calls.append(("capture", args))
+        return receipt.session
+    monkeypatch.setattr(launch, "wait_registration", capture)
     monkeypatch.setattr(foreground, "HistoryStore", lambda target, env: (target, env))
 
     def sync(store, adapters, env, request):
@@ -129,20 +130,20 @@ def test_native_nonzero_exit_survives_cleanup_failure(owned, monkeypatch):
 
 
 def test_no_verified_identity_never_adopts_a_cleanup_owner(owned, monkeypatch):
-    monkeypatch.setattr(local_state, "helper_receipt", lambda *args: None)
+    monkeypatch.setattr(launch, "wait_registration", lambda *args, **kwargs: None)
     assert execute(owned) == 1
     assert [call[0] for call in owned.calls] == ["spawn"]
 
 
-def test_natural_id_after_initial_budget_is_still_captured_without_an_input_prompt(
+def test_native_id_is_captured_while_child_is_alive_without_an_input_prompt(
     owned, monkeypatch
 ):
-    def late_receipt(*args):
-        assert owned.child.returncode is not None
+    def late_receipt(*args, **kwargs):
+        assert owned.child.returncode is None
         owned.calls.append(("capture", args))
         return owned.receipt.session
 
-    monkeypatch.setattr(local_state, "helper_receipt", late_receipt)
+    monkeypatch.setattr(launch, "wait_registration", late_receipt)
     assert execute(owned, None) == 0
     assert owned.calls[0][1] == [str(owned.client)]
     assert owned.calls[-1][1].expected_owner == owned.owner
@@ -156,13 +157,13 @@ def test_ctrl_c_does_not_finalize_live_child_or_change_receipt(owned):
 
 def test_actual_child_settings_and_environment_are_fixed(owned, monkeypatch):
     settings = owned.target.launch_directory / "local.json"
-    original_capture = local_state.helper_receipt
+    original_capture = launch.wait_registration
 
-    def capture(*args):
+    def capture(*args, **kwargs):
         owned.environment["HOME"] = "/unrelated/later/caller"
-        return original_capture(*args)
+        return original_capture(*args, **kwargs)
 
-    monkeypatch.setattr(local_state, "helper_receipt", capture)
+    monkeypatch.setattr(launch, "wait_registration", capture)
     assert (
         foreground.supervise(owned.target, owned.environment, owned.client, SID, settings, {}) == 0
     )
@@ -172,14 +173,11 @@ def test_actual_child_settings_and_environment_are_fixed(owned, monkeypatch):
 
 @pytest.mark.parametrize("invalid", ["harness", "owner"])
 def test_malformed_original_receipt_never_adopts_cleanup_owner(owned, monkeypatch, invalid):
-    from git_harness.history import HistoryConflict
-
     candidate = replace(
         owned.session, **({"harness": "other"} if invalid == "harness" else {"owner": None})
     )
-    monkeypatch.setattr(local_state, "helper_receipt", lambda *args: candidate)
-    with pytest.raises(HistoryConflict):
-        execute(owned)
+    monkeypatch.setattr(launch, "wait_registration", lambda *args, **kwargs: candidate)
+    assert execute(owned) == 1
     assert [call[0] for call in owned.calls] == ["spawn"]
 
 
@@ -251,7 +249,7 @@ def test_resume_restores_one_saved_origin_and_rejects_missing_or_conflicting_con
 
 def helper(owned, monkeypatch):
     monkeypatch.setattr(
-        foreground, "os", SimpleNamespace(environ=owned.environment, getpid=os.getpid)
+        foreground, "os", SimpleNamespace(**{**vars(os), "environ": owned.environment})
     )
     return foreground.main(
         [str(owned.target.path), str(owned.target.launch_directory), str(owned.client), SID, ""]
@@ -370,3 +368,61 @@ def test_helper_final_sync_failure_is_logged_and_still_stops_original_owner(
     assert not capsys.readouterr().err
     log = owned.target.path.parent / "diagnostics.log"
     assert log.read_text() == "git-harness: Antigravity original-owner final sync failed\n"
+
+
+def test_superseded_helper_cannot_pin_endpoint_or_capture_another_launch(owned, monkeypatch):
+    from git_harness.harnesses.antigravity import addressing
+    from git_harness.session import read_registration
+
+    published = []
+    def endpoint(*args):
+        addressing.pin(owned.target, "localhost:23456", OTHER, timeout=1)
+        published.append(owned.target.path.read_bytes())
+        return "localhost:12345"
+    monkeypatch.setattr(foreground.native, "_address", endpoint)
+    assert execute(owned) == 1
+    assert owned.target.path.read_bytes() == published[0]
+    assert read_registration(owned.target)["antigravity"]["session_id"] == OTHER
+    assert [call[0] for call in owned.calls] == ["spawn"]
+
+
+@pytest.mark.parametrize("field", ["birth", "uid", "cwd", "home"])
+def test_changed_child_association_never_pins_or_captures(owned, field):
+    if field == "birth":
+        times = iter([100.0, 101.0])
+        owned.process.create_time = lambda: next(times)
+    elif field == "uid":
+        owned.process.uids = lambda: SimpleNamespace(real=os.geteuid() + 1)
+    elif field == "cwd":
+        owned.process.cwd = lambda: str(owned.target.launch_directory.parent)
+    else:
+        owned.process.environ = lambda: {"HOME": str(owned.target.launch_directory.parent)}
+    assert execute(owned) == 1
+    assert not owned.target.path.exists()
+    assert [call[0] for call in owned.calls] == ["spawn"]
+
+
+def test_ctrl_c_during_readonly_endpoint_observation_does_not_end_native(owned, monkeypatch):
+    calls = []
+    def endpoint(*args):
+        calls.append(True)
+        if len(calls) == 1:
+            raise KeyboardInterrupt
+        return "localhost:12345"
+    monkeypatch.setattr(foreground.native, "_address", endpoint)
+    assert execute(owned) == 0
+    assert len(calls) == 2 and [call[0] for call in owned.calls].count("capture") == 1
+
+
+@pytest.mark.parametrize("change", ["exit", "birth"])
+def test_child_change_during_endpoint_read_cannot_publish(owned, monkeypatch, change):
+    def endpoint(*args):
+        if change == "exit":
+            owned.child.returncode = 0
+        else:
+            owned.process.create_time = lambda: 101.0
+        return "localhost:12345"
+    monkeypatch.setattr(foreground.native, "_address", endpoint)
+    assert execute(owned) == 1
+    assert not owned.target.path.exists()
+    assert [call[0] for call in owned.calls] == ["spawn"]

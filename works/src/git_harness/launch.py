@@ -337,7 +337,8 @@ def wait_registration(target, before, prepared, child, identity, *, adapters, en
             if not same_registration(data, before):
                 return None  # A superseded parent never restores or republishes itself.
             origin = None
-            if data is not None and data["harness"] == prepared.harness:
+            if (data is not None and data["harness"] == prepared.harness
+                    and data[data["harness"]].get("session_id") is not None):
                 with suppress(OSError, ValueError, GitHarnessError):
                     origin = native_session(target, data).history_context
             result = adapter.discover(DiscoverRequest(

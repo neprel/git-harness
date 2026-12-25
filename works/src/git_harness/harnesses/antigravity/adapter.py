@@ -75,15 +75,11 @@ class Adapter:
                 return ProbeResult(
                     False, Activity.OFFLINE, "Antigravity imported destination is inactive"
                 )
-            if request.session.runtime_context is not None:
-                return runtime.current_selected(request.session, budget.remaining())
-            value = runtime.context(request.session)
-            if (
-                request.registration_path is not None
-                and str(request.registration_path) != value["target"]
-            ):
-                raise ValueError
-            return runtime.current(request.session, budget.remaining())
+            if request.registration_path is not None:
+                value = runtime._selected_data(request.session)
+                if value["harness"] != "antigravity":
+                    raise ValueError
+            return runtime.current_selected(request.session, budget.remaining())
         except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
             return ProbeResult(
                 None, Activity.UNKNOWN, "Antigravity current-ID/original origin is unverified"

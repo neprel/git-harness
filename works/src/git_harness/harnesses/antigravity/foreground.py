@@ -3,8 +3,10 @@
 import os
 import subprocess
 import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 
 import psutil
 
@@ -14,9 +16,11 @@ from ...errors import GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...invocation import installed_invocation
 from ...processes import ProcessIdentity
+from ...runtime import Budget
 from ...session import (
     NativeSession,
     Target,
+    read_registration,
     retained_native_sessions,
 )
 from ...validation import duration
@@ -119,50 +123,71 @@ def supervise(target, environment, client, sid, settings, adapters):
         arguments.extend(("--conversation", session_id(sid)))
     if settings is not None:
         arguments.extend(("--settings", str(settings)))
-    from ... import local_state
+    from ...launch import wait_registration
+    from .addressing import pin
 
-    helper = ProcessIdentity(os.getpid(), _process(os.getpid()).create_time())
-    local_state.begin_helper(target, helper, "antigravity", sid, duration(DEFAULTS.timeout))
-    child = None
+    before = read_registration(target) if target.path.exists() else None
+    budget = Budget(duration(DEFAULTS.timeout))
+    child = subprocess.Popen(
+        arguments, cwd=target.launch_directory, env=environment, close_fds=True,
+    )
     receipt, clean = None, False
     try:
-        child = subprocess.Popen(
-            arguments, cwd=target.launch_directory, env=environment, close_fds=True
-        )
-        try:
-            identity = ProcessIdentity(child.pid, _process(child.pid).create_time())
-            local_state.helper_child(target, helper, identity, duration(DEFAULTS.timeout))
-        except psutil.NoSuchProcess:
-            pass  # A fast child may already have published its receipt and exited.
-        while True:
+        process = _process(child.pid)
+        identity = ProcessIdentity(child.pid, process.create_time())
+        home = Path(environment["HOME"]).resolve(strict=True)
+        selected = None
+        while child.poll() is None and time.monotonic() < budget.deadline:
             try:
-                child.wait()
+                if (
+                    process.create_time() != identity.created_at
+                    or process.uids().real != os.geteuid()
+                    or Path(process.cwd()).resolve(strict=True) != target.launch_directory
+                    or Path(process.environ()["HOME"]).resolve(strict=True) != home
+                    or native.executable(process) != client
+                ):
+                    raise HistoryConflict("Antigravity launched Native association changed")
+                endpoint = native._address(process, None, home)
+                latest = ProcessIdentity(child.pid, _process(child.pid).create_time())
+                if child.poll() is not None or latest != identity:
+                    raise HistoryConflict("Antigravity child changed during endpoint observation")
+                budget.remaining()
+                selected = pin(target, endpoint, sid, timeout=budget.remaining(),
+                               expected_registration=before)
                 break
             except KeyboardInterrupt:
-                # Ctrl-C may clear Native input; it does not establish process exit.
+                continue  # Native may only clear input; no invented process exit.
+            except (OSError, ValueError, psutil.Error):
+                try:
+                    child.wait(timeout=min(0.05, budget.remaining()))
+                except (subprocess.TimeoutExpired, KeyboardInterrupt):
+                    continue
+        if selected is not None:
+            captured = wait_registration(
+                target, selected, SimpleNamespace(harness="antigravity", session_id=sid),
+                child, identity, adapters=adapters, environment=environment,
+                timeout=duration(DEFAULTS.timeout),
+            )
+            if captured is not None:
+                if (
+                    captured.harness != "antigravity" or captured.owner is None
+                    or captured.owner.process != identity
+                    or (sid is not None and captured.session_id != sid)
+                ):
+                    raise HistoryConflict("Antigravity captured Native child differs")
+                receipt = Receipt(target, captured, fresh=sid is None)
+    except (OSError, ValueError, GitHarnessError, psutil.Error):
+        pass  # Startup uncertainty never terminates the Native TUI.
+    finally:
+        while child.poll() is None:
+            try:
+                child.wait()
+            except KeyboardInterrupt:
                 continue
-        captured = local_state.helper_receipt(target, helper)
-        if captured is not None:
-            if captured.harness != "antigravity" or captured.owner is None:
-                raise HistoryConflict("Antigravity original launch receipt is invalid")
-            session_id(captured.session_id)
-            receipt = Receipt(target, captured, fresh=sid is None)
         if receipt is not None:
             clean = finalize(receipt, adapters, environment)
         else:
             print("git-harness: Antigravity owned startup did not confirm init", file=sys.stderr)
-    finally:
-        if child is not None:
-            while child.poll() is None:
-                try:
-                    child.wait()
-                except KeyboardInterrupt:
-                    continue
-        try:
-            local_state.finish_helper(target, helper, duration(DEFAULTS.stop_timeout))
-        except (OSError, GitHarnessError):
-            clean = False
-            print("git-harness: Antigravity original launch cleanup failed", file=sys.stderr)
     code = child.returncode if child.returncode >= 0 else 128 - child.returncode
     return code if code else (0 if clean else 1)
 

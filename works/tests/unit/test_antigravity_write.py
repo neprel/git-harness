@@ -314,6 +314,18 @@ def test_native_enrollment_keeps_import_read_context_and_core_sync_mapping(
         cwd=lambda: str(request.launch_directory),
         uids=lambda: SimpleNamespace(real=os.geteuid()),
     )
+    logs = profile / "log"
+    logs.mkdir()
+    log = logs / "cli-synthetic.log"
+    log.write_text(
+        f"Starting language server process with pid {parent.pid}\n"
+        "Language server will attempt to listen on host localhost\n"
+        "Language server listening on random port at 12345 for HTTP\n"
+    )
+    parent.open_files = lambda: [SimpleNamespace(path=str(log))]
+    parent.net_connections = lambda **kwargs: [SimpleNamespace(
+        status=native.psutil.CONN_LISTEN, laddr=SimpleNamespace(port=12345, ip="127.0.0.1"),
+    )]
     callback = SimpleNamespace(pid=123457, create_time=lambda: 6.0)
     monkeypatch.setattr(
         runtime,
@@ -411,15 +423,19 @@ def test_core_recovers_saved_result_from_file_alias_with_different_caller_direct
     assert len(list((profile / "conversations").glob("*.db"))) == 2
 
 
-def test_owner_bearing_read_requires_original_runtime_proof_before_receipt(destination):
+def test_valid_native_read_does_not_require_an_old_runtime_scope(destination, monkeypatch):
     from git_harness.processes import ProcessIdentity
     from git_harness.session import RuntimeOwner
 
     request, _, _ = destination
     session = Adapter().write_history(request).session
     owner = RuntimeOwner("", ProcessIdentity(123456, 1.0), "lost owner proof")
-    with pytest.raises(HistoryConflict, match="original owner"):
-        storage.read(ReadHistoryRequest(replace(session, owner=owner), 2))
+    monkeypatch.setattr(runtime, "current", lambda *args: pytest.fail("runtime admission for read"))
+    result = storage.read(ReadHistoryRequest(replace(session, owner=owner), 2))
+    assert result.projection == request.projection
+    assert [event.content.text for event in result.events] == [
+        event.content.text for event in request.events
+    ]
 
 
 @pytest.mark.parametrize("with_images", [False, True])

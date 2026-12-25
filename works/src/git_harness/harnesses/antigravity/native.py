@@ -400,7 +400,7 @@ def _same(process, native, executable=None):
 
 
 def _address(process, native, home):
-    address = native.endpoints.get("api_address")
+    address = native.endpoints.get("api_address") if native is not None else None
     if address is None:
         directory = (home / ".gemini/antigravity-cli/log").resolve(strict=True)
         logs = {

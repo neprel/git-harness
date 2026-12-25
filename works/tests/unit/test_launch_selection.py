@@ -207,3 +207,37 @@ def test_cancel_happens_before_configuration_or_history_operations(tmp_path, mon
     before = set(tmp_path.iterdir())
     assert run.RunCommand().execute(args) == 0
     assert set(tmp_path.iterdir()) == before
+
+
+def test_pending_real_endpoint_waits_for_native_sid_without_placeholder(sdk, monkeypatch):
+    from git_harness.harnesses.antigravity.addressing import pin
+
+    sid = "11111111-1111-4111-8111-111111111111"
+    before = pin(sdk.target, "localhost:12345", timeout=1)
+    native = replace(sdk.native, harness="antigravity", session_id=sid,
+                     endpoints={"api_address": "localhost:12345"})
+    requests = []
+    def discover(request):
+        requests.append(request)
+        if request.session_id is None:
+            return Unsupported(Capability.DISCOVER, "Native has not supplied its SID")
+        assert request.session_id == sid
+        return DiscoverResult(native, ("synthetic SDK for actual owned Python child",))
+    adapter = SimpleNamespace(name="antigravity", discover=discover)
+    original = sdk.child.wait
+    published = []
+    def wait(*args, **kwargs):
+        if not published:
+            data = {**before, "antigravity": {**before["antigravity"], "session_id": sid}}
+            session.atomic_json(sdk.target.path, data)
+            published.append(data)
+            raise subprocess.TimeoutExpired("fixture publication", kwargs.get("timeout"))
+        return original(*args, **kwargs)
+    monkeypatch.setattr(sdk.child, "wait", wait)
+    result = launch.wait_registration(
+        sdk.target, before, SimpleNamespace(harness="antigravity", session_id=None),
+        sdk.child, sdk.identity, adapters={"antigravity": adapter}, environment={}, timeout=1,
+    )
+    assert result.session_id == sid and result.owner.process == sdk.identity
+    assert requests[0].session_id is None and requests[-1].session_id == sid
+    assert session.read_registration(sdk.target) == published[0]

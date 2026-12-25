@@ -44,7 +44,7 @@ def selected(tmp_path, monkeypatch):
         exe=lambda: str(executable), cmdline=lambda: [str(executable)],
         cwd=lambda: str(status["cwd"]), create_time=lambda: status["birth"],
         uids=lambda: SimpleNamespace(real=os.getuid()),
-        environ=lambda: {"HOME": str(status["home"])},
+        environ=lambda: {"HOME": str(status["home"]), runtime.REGISTRATION: str(target.path)},
         net_connections=lambda **kw: [SimpleNamespace(
             status=psutil.CONN_LISTEN, laddr=SimpleNamespace(port=status["port"], ip="127.0.0.1"),
         )],
@@ -112,8 +112,12 @@ def test_changed_model_and_activity_do_not_reuse_old_action_snapshot(selected):
     })
     with pytest.raises(HistoryConflict, match="conversation changed"):
         runtime.current_selected(found, 1)
+    # A bad read hint cannot veto an independently validated actual Native target.
+    session.atomic_json(selected.target.path, selected.data)
     bad_origin = replace(selected.request, history_context="not an origin")
-    assert isinstance(Adapter().discover(bad_origin), Unsupported)
+    found = Adapter().discover(bad_origin).session
+    assert found.owner.process.pid == selected.process.pid
+    assert read_context.home(found) == selected.home
 
 
 def test_disabled_current_native_integration_does_not_reuse_old_idle(selected):
@@ -121,3 +125,20 @@ def test_disabled_current_native_integration_does_not_reuse_old_idle(selected):
     selected.config.write_text(json.dumps({"statusLine": {"enabled": False}}))
     with pytest.raises(HistoryConflict, match="disabled or changed"):
         runtime.current_selected(found, 1)
+
+
+def test_copied_descriptor_is_not_the_native_callback_target(selected):
+    copied = selected.work / "copied.json"
+    copied.write_bytes(selected.target.path.read_bytes())
+    request = replace(selected.request, registration_path=copied)
+    assert isinstance(Adapter().discover(request), Unsupported)
+    assert session.read_registration(selected.target) == selected.data
+
+
+def test_no_read_hint_uses_actual_native_profile_not_the_callers_home(selected):
+    request = replace(
+        selected.request, history_context=None, environment={"HOME": str(selected.work)},
+    )
+    found = runtime.discover_current(request).session
+    assert read_context.home(found) == selected.home
+    assert found.owner.process.pid == selected.process.pid
