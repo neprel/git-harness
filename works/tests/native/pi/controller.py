@@ -25,7 +25,7 @@ from git_harness.defaults import DEFAULTS, Environment
 from git_harness.delivery import DeliveryStatus, deliver
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.pi import activity, managed, native, protocol, read_context, registration
+from git_harness.harnesses.pi import managed, native, protocol, read_context, registration
 from git_harness.history import EventKind, HistoryStore, SourceIdentity
 from git_harness.processes import ProcessIdentity, read_workers, stop_workers
 from git_harness.session import (
@@ -446,9 +446,9 @@ def _observe_probe_call(phase, callback):
 
 
 # Observe existing calls only. Native/probe callbacks and their order stay intact.
-activity.select = _observe_probe_call(1, activity.select)
+managed.read_registration = _observe_probe_call(1, managed.read_registration)
 managed.current = _observe_probe_call(2, managed.current)
-activity.known_activity = _observe_probe_call(3, activity.known_activity)
+native.observe = _observe_probe_call(3, native.observe)
 
 
 def state():

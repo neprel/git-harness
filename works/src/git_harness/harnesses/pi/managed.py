@@ -17,10 +17,7 @@ from ...session import (
     NativeSession,
     RuntimeOwner,
     Target,
-    native_session,
-    process_alive,
     read_registration,
-    registered_owner,
     resolve_target,
 )
 from ...validation import duration
@@ -52,7 +49,6 @@ def preserve_read_context(selected, context):
 def discover_launch(request):
     """Observe only the actual launched SDK process before it is Core-selected."""
     from ...runtime import child_sockets
-    from .registration import target_for
 
     budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
     candidates = child_sockets(
@@ -60,7 +56,12 @@ def discover_launch(request):
     )
     if len(candidates) != 1:
         raise HistoryConflict("Pi launched SDK endpoint is unavailable or ambiguous")
-    identity, endpoint = candidates[0]
+    return _discover_peer(request, *candidates[0], budget)
+
+
+def _discover_peer(request, identity, endpoint, budget):
+    from .registration import target_for
+
     reply = protocol.inspect(str(endpoint), identity, budget.remaining())
     if reply["status"] != "current":
         raise HistoryConflict("Pi launched SDK context is not ready")
@@ -72,8 +73,21 @@ def discover_launch(request):
     ):
         raise HistoryConflict("Pi launched SDK selection changed")
     target = target_for(value, environment)
-    if target.path != request.registration_path:
-        raise HistoryConflict("Pi launched SDK target differs")
+    expected = (
+        Target(request.registration_path, request.launch_directory)
+        if request.registration_path is not None else (
+            Target(
+                read_context.path(request.environment[native.REGISTRATION]),
+                request.launch_directory,
+            )
+            if native.REGISTRATION in request.environment else resolve_target(
+                DEFAULTS.target, request.launch_directory,
+                Environment.from_environ(request.environment),
+            )
+        )
+    )
+    if target != expected:
+        raise HistoryConflict("Pi SDK target differs")
     selected = NativeSession(
         "pi", value["session_id"], request.launch_directory, {"socket": str(endpoint)},
         owner=RuntimeOwner("", identity, "pi:" + value["session_id"]),
@@ -84,7 +98,7 @@ def discover_launch(request):
     ))
     selected = preserve_read_context(selected, request.history_context)
     budget.remaining()
-    return DiscoverResult(selected, ("captured launch tree", "current Native SDK snapshot"))
+    return DiscoverResult(selected, ("actual SDK process/socket", "current Native SDK snapshot"))
 
 
 def discover_current(request):
@@ -378,58 +392,44 @@ class ManagedAdapter(Adapter):
             except (OSError, ValueError, TypeError, KeyError, RuntimeError,
                     GitHarnessError, psutil.Error, protocol.ProtocolError):
                 return Unsupported(Capability.DISCOVER, "Pi current Native SDK is unavailable")
-        unsupported = Unsupported(
-            Capability.DISCOVER, "Pi existing owned native session is unverified"
-        )
+        unsupported = Unsupported(Capability.DISCOVER, "Pi Native caller SDK is unavailable")
         try:
             if (
-                request.endpoints
-                or request.hook_payload is not None
+                request.endpoints or request.hook_payload is not None
                 or not native.supported_platform()
             ):
                 return unsupported
-            cwd = request.launch_directory.resolve()
-            selected = request.environment.get(native.REGISTRATION)
-            target = (
-                Target(read_context.path(selected), cwd)
-                if selected is not None
-                else resolve_target(
-                    DEFAULTS.target,
-                    cwd,
-                    Environment.from_environ(request.environment),
-                )
+            from ...runtime import child_sockets
+
+            budget = Budget(
+                duration(DEFAULTS.timeout) if request.timeout is None else request.timeout
             )
-            data = read_registration(target)
-            owner, alive = registered_owner(target, data)
-            if data["harness"] != "pi" or owner is None or alive is not True:
-                return unsupported
-            session = native_session(target, data, owner)
-            if session.launch_directory != cwd or request.session_id not in (
-                None,
-                session.session_id,
-            ):
-                return unsupported
             parent = psutil.Process(os.getppid())
-            if (
-                not any(
-                    (p.pid, p.create_time()) == (owner.process.pid, owner.process.created_at)
-                    for p in (parent, *parent.parents())
+            for process in (parent, *parent.parents()):
+                budget.remaining()
+                try:
+                    arguments = tuple(arg for arg in process.cmdline() if arg)
+                    if (
+                        process.uids().real != os.getuid()
+                        or read_context.path(process.cwd()) != request.launch_directory.resolve()
+                    ):
+                        continue
+                    if arguments != ("pi",):
+                        if len(arguments) < 2:
+                            continue
+                        native.package(read_context.path(arguments[1]))
+                    identity = ProcessIdentity(process.pid, process.create_time())
+                except (OSError, ValueError, psutil.Error):
+                    continue
+                candidates = child_sockets(
+                    identity, budget, directory_prefix="gh-pi-", filename="native.sock",
                 )
-                or process_alive(owner.process) is not True
-            ):
-                return unsupported
-            current(session, Budget(duration(DEFAULTS.timeout)))
-            return DiscoverResult(
-                session, ("captured Core owner ancestry", "current native SID/file/leaf")
-            )
+                if len(candidates) != 1 or candidates[0][0] != identity:
+                    return unsupported
+                return _discover_peer(request, *candidates[0], budget)
         except (
-            OSError,
-            ValueError,
-            TypeError,
-            KeyError,
-            RuntimeError,
-            GitHarnessError,
-            psutil.Error,
-            protocol.ProtocolError,
+            OSError, ValueError, TypeError, KeyError, RuntimeError, NotImplementedError,
+            GitHarnessError, psutil.Error, protocol.ProtocolError,
         ):
-            return unsupported
+            pass
+        return unsupported

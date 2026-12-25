@@ -39,7 +39,7 @@ def current(scope, endpoint, monkeypatch):
         return identity, environment
     monkeypatch.setattr(native, "observe", observe)
     for name in ("registered_owner", "native_session"):
-        monkeypatch.setattr(managed, name, lambda *a: pytest.fail("old owner lookup"))
+        monkeypatch.setattr(session, name, lambda *a: pytest.fail("old owner lookup"))
     return SimpleNamespace(
         request=DiscoverRequest(
             selected.launch_directory, {}, selected.session_id, {"socket": str(path)},
@@ -195,3 +195,60 @@ def test_sdk_refresh_preserves_complete_compatible_read_context(current, scope):
     assert current.value["client_version"] == "0.80.6"
     result = managed.discover_current(replace(current.request, history_context=historical))
     assert result.session.history_context == historical
+
+
+def test_direct_native_caller_discovers_sdk_without_core_publication(launched, monkeypatch):
+    current, launch_request, inspections = launched
+    launch_request.registration_path.unlink()
+    caller = SimpleNamespace(
+        pid=current.identity.pid, create_time=lambda: current.identity.created_at,
+        uids=lambda: SimpleNamespace(real=os.getuid()),
+        cwd=lambda: str(launch_request.launch_directory),
+        cmdline=lambda: ["pi"], parents=lambda: [],
+    )
+    monkeypatch.setattr(managed.psutil, "Process", lambda *args: caller)
+    result = managed.ManagedAdapter().discover(replace(
+        launch_request, registration_path=None, launch_process=None, history_context=None,
+        environment=current.environment,
+    ))
+    assert result.session.owner.process == current.identity and result.session.owner.agent_id == ""
+    assert result.session.session_id == current.value["session_id"]
+    assert inspections and not launch_request.registration_path.exists()
+    assert current.calls == []
+
+
+@pytest.mark.parametrize(
+    "change", ["uid", "cwd", "command", "missing", "ambiguous", "descendant", "target"],
+)
+def test_direct_native_caller_refuses_unassociated_or_ambiguous_sdk(launched, monkeypatch, change):
+    from git_harness import runtime
+    from git_harness.harnesses.base import Unsupported
+
+    current, launch_request, inspections = launched
+    caller = SimpleNamespace(
+        pid=current.identity.pid, create_time=lambda: current.identity.created_at,
+        uids=lambda: SimpleNamespace(real=os.getuid() + (change == "uid")),
+        cwd=lambda: str(launch_request.launch_directory) + ("/other" if change == "cwd" else ""),
+        cmdline=lambda: ["unrelated"] if change == "command" else ["pi"], parents=lambda: [],
+    )
+    monkeypatch.setattr(managed.psutil, "Process", lambda *args: caller)
+    if change in {"missing", "ambiguous"}:
+        count = 0 if change == "missing" else 2
+        monkeypatch.setattr(runtime, "child_sockets", lambda *args, **kwargs: (
+            (current.identity, native.read_context.path(current.request.endpoints["socket"])),
+        ) * count)
+    if change == "descendant":
+        monkeypatch.setattr(runtime, "child_sockets", lambda *args, **kwargs: (
+            (replace(current.identity, pid=current.identity.pid + 1),
+             native.read_context.path(current.request.endpoints["socket"])),
+        ))
+    environment = current.environment.copy()
+    if change == "target":
+        environment[native.REGISTRATION] += ".different"
+    result = managed.ManagedAdapter().discover(replace(
+        launch_request, registration_path=None, launch_process=None, history_context=None,
+        environment=environment,
+    ))
+    assert isinstance(result, Unsupported) and current.calls == []
+    if change != "target":
+        assert not inspections

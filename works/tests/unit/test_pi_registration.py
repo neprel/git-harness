@@ -24,7 +24,6 @@ from git_harness.session import (
     RuntimeOwner,
     Target,
     read_registration,
-    registered_owner,
 )
 
 pytestmark = pytest.mark.unit
@@ -89,7 +88,7 @@ def runtime(workspace, monkeypatch, fake_clock):
     return context, process, environment
 
 
-def register_scope(runtime, tmp_path, endpoint_name):
+def register_scope(runtime, tmp_path, endpoint_name, *, reload_context=None):
     context, _, environment = runtime
     with tempfile.TemporaryDirectory(prefix="gh-pi-", dir="/tmp") as short_root:
         directory = Path(short_root).resolve() / endpoint_name
@@ -101,34 +100,36 @@ def register_scope(runtime, tmp_path, endpoint_name):
             server.bind(str(path))
             path.chmod(0o600)
             server.listen(4)
-            return registration.handle(
+            first = registration.handle(
                 "register",
-                {
-                    "extension": "/synthetic/extension.ts",
-                    "native": context,
-                    "socket": str(path),
-                    "target": environment[native.REGISTRATION],
-                },
-                Budget(1),
-                {"pi": Adapter()},
+                {"extension": "/synthetic/extension.ts", "native": context, "socket": str(path),
+                 "target": environment[native.REGISTRATION]},
+                Budget(1), {"pi": Adapter()},
             )
+            if reload_context is None:
+                return first
+            second = registration.handle(
+                "register",
+                {"extension": "/synthetic/extension.ts", "native": reload_context,
+                 "socket": str(path), "target": environment[native.REGISTRATION]},
+                Budget(1), {"pi": Adapter()},
+            )
+            return first, second
+
 
 
 def test_same_sid_reload_keeps_core_label_and_captured_origin(runtime, tmp_path):
-    first = register_scope(runtime, tmp_path, "first")
-    second = register_scope(runtime, tmp_path, "second")
     context, identity, environment = runtime
+    first, second = register_scope(runtime, tmp_path, "same", reload_context=context)
     assert first["agent_id"] == second["agent_id"]
     assert "owner" not in first and "receipt" not in first
     target = Target(
         registration.selected_file(environment[native.REGISTRATION]),
         registration.read_context.path(context["launch_directory"]),
     )
-    assert read_registration(target)["pi"]["socket"].endswith("second/native.sock")
-    assert (
-        registered_owner(target, read_registration(target))[0].agent_id
-        == first["agent_id"]
-    )
+    assert read_registration(target)["pi"]["socket"].endswith("same/native.sock")
+    assert read_registration(target)["agent_id"] == first["agent_id"]
+    assert not (target.runtime_directory / "owners.json").exists()
     assert not registration.read_context.path(context["session_file"]).exists()
 
 
@@ -185,18 +186,25 @@ def test_captured_origin_ignores_release_observation_only(runtime, monkeypatch, 
         assert result.owner.agent_id == "fresh-owner" and checks == ["pin"]
 
 
-def test_different_sid_live_replacement_remains_refused(runtime, tmp_path):
-    first = register_scope(runtime, tmp_path, "first")
+def test_same_frontend_native_sid_update_keeps_logical_label(runtime, tmp_path):
     context, identity, environment = runtime
     changed = {**context, "session_id": "20000000-0000-4000-8000-000000000000"}
-    with pytest.raises(registration.PublicationRefused, match="Core publication") as failure:
-        register_scope((changed, identity, environment), tmp_path, "second")
+    first, second = register_scope(runtime, tmp_path, "same", reload_context=changed)
+    assert first["agent_id"] == second["agent_id"]
+    data = json.loads(Path(first["target"]).read_text())
+    assert data["pi"]["session_id"] == changed["session_id"]
+    assert second["context"] == changed
+
+
+def test_old_different_sdk_endpoint_cannot_retake_new_selection(runtime, tmp_path):
+    first = register_scope(runtime, tmp_path, "selected")
+    path = Path(first["target"])
+    selected = path.read_bytes()
+    with pytest.raises(registration.PublicationRefused) as failure:
+        register_scope(runtime, tmp_path, "other")
     assert isinstance(failure.value.__cause__, GitHarnessError)
-    assert failure.value.__cause__.code == "live_owner"
-    assert (
-        json.loads(registration.selected_file(first["target"]).read_text())["agent_id"]
-        == first["agent_id"]
-    )
+    assert failure.value.__cause__.code == "owner_changed"
+    assert path.read_bytes() == selected
 
 
 def test_native_shutdown_callback_cannot_borrow_current_worker_handles(runtime, monkeypatch):
@@ -491,13 +499,43 @@ def test_reload_rediscovers_tmux_and_drops_unverifiable_old_pane(runtime, tmp_pa
         assert session.endpoints.get("socket")
         assert "tmux_pane_id" not in session.endpoints
         calls.append(session)
+        if len(calls) == 2:
+            target = Target(
+                Path(environment[native.REGISTRATION]), Path(context["launch_directory"]),
+            )
+            assert read_registration(target)["tmux"]["pane_id"] == "%7"
         return (
             {"tmux_pane_id": "%7", "tmux_socket": "/private/fresh.sock"} if len(calls) == 1 else {}
         )
 
     monkeypatch.setattr(TmuxTransport, "discover_current", discover)
-    first = register_scope(runtime, tmp_path, "first")
+    first, second = register_scope(runtime, tmp_path, "same", reload_context=context)
     target = Target(Path(environment[native.REGISTRATION]), Path(context["launch_directory"]))
-    assert read_registration(target)["tmux"]["pane_id"] == "%7"
-    second = register_scope(runtime, tmp_path, "second")
     assert first["agent_id"] == second["agent_id"] and "tmux" not in read_registration(target)
+
+
+@pytest.mark.parametrize("kind", ["history", "io", "origin"])
+def test_core_origin_failure_is_publication_only_after_verified_sdk(
+    runtime, tmp_path, monkeypatch, kind,
+):
+    error = {
+        "history": GitHarnessError("invalid_history", "synthetic canonical failure"),
+        "io": OSError("synthetic selected Core failure"),
+        "origin": ValueError("synthetic captured import mismatch"),
+    }[kind]
+    def refused(*args):
+        raise error
+    monkeypatch.setattr(registration, "captured_origin", refused)
+    with pytest.raises(registration.PublicationRefused) as caught:
+        register_scope(runtime, tmp_path, "first")
+    assert caught.value.__cause__ is error
+    assert not Path(runtime[2][native.REGISTRATION]).exists()
+
+
+def test_native_verification_failure_is_not_relabelled_publication(runtime, tmp_path, monkeypatch):
+    def refused(*args):
+        raise ValueError("synthetic Native SDK verification failure")
+    monkeypatch.setattr(native, "verify", refused)
+    with pytest.raises(ValueError, match="Native SDK") as caught:
+        register_scope(runtime, tmp_path, "first")
+    assert not isinstance(caught.value, registration.PublicationRefused)

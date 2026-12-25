@@ -108,21 +108,21 @@ def registration(context, endpoint, target, identity, budget, adapters, environm
             client_version=context["client_version"],
         ),
     )
-    session = captured_origin(target, session, budget)
-    from ...tmux import TmuxTransport
-
-    session = replace(
-        session,
-        endpoints={
-            **session.endpoints,
-            **TmuxTransport().discover_current(session, environment, budget.remaining()),
-        },
-    )
     try:
+        session = captured_origin(target, session, budget)
+        from ...tmux import TmuxTransport
+
+        session = replace(
+            session,
+            endpoints={
+                **session.endpoints,
+                **TmuxTransport().discover_current(session, environment, budget.remaining()),
+            },
+        )
         committed = register(
             target, session, adapters["pi"], budget.remaining(), adapters=adapters, select=False,
         )
-    except (GitHarnessError, OSError) as error:
+    except (GitHarnessError, OSError, ValueError) as error:
         raise PublicationRefused("Pi Core publication is unavailable") from error
     return {
         "version": 1,

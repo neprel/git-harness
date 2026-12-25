@@ -304,12 +304,12 @@ def test_socket_loss_during_owner_exit_does_not_hide_existing_transcript(scope, 
 
 @pytest.mark.parametrize(
     "mode,phase",
-    [("success", None), ("current-unknown", 2), ("select-error", 1), ("unchanged-error", 3)],
+    [("success", None), ("current-unknown", 2), ("select-error", 1), ("association-error", 3)],
 )
 def test_test_only_observation_preserves_real_probe_path_and_first_failure(
     scope, monkeypatch, mode, phase
 ):
-    from git_harness.harnesses.pi import activity, registration
+    from git_harness.harnesses.pi import registration
 
     session, value, _, _ = scope
     path = Path(__file__).parents[1] / "native/pi/controller.py"
@@ -327,18 +327,22 @@ def test_test_only_observation_preserves_real_probe_path_and_first_failure(
     exec(compile(ast.Module(body=functions, type_ignores=[]), str(path), "exec"), namespace)
     calls = []
 
-    def unchanged():
-        calls.append("unchanged")
-        if mode == "unchanged-error":
-            raise HistoryConflict("PRIVATE_CHANGED")
+    data = {
+        "agent_id": session.owner.agent_id, "harness": "pi",
+        "pi": {"session_id": session.session_id, "socket": session.endpoints["socket"]},
+    }
 
-    selected = SimpleNamespace(references=(session,), unchanged=unchanged)
-
-    def select(request):
+    def select(target):
         calls.append("select")
         if mode == "select-error":
             raise HistoryConflict("PRIVATE_SELECTION")
-        return selected
+        return data.copy()
+
+    def association(value, process, cwd):
+        calls.append("association")
+        if mode == "association-error":
+            raise HistoryConflict("PRIVATE_ASSOCIATION")
+        return session.owner.process, {native.REGISTRATION: "/synthetic/registration"}
 
     def exchange(selected_session, operation, timeout, **options):
         assert selected_session == session and operation == "probe" and options == {}
@@ -350,16 +354,16 @@ def test_test_only_observation_preserves_real_probe_path_and_first_failure(
         }
 
     monkeypatch.setattr(protocol, "exchange", exchange)
-    monkeypatch.setattr(activity, "select", select)
-    monkeypatch.setattr(activity, "process_alive", lambda process: calls.append("alive") or True)
+    monkeypatch.setattr(managed, "read_registration", select)
+    monkeypatch.setattr(native, "observe", association)
     request = ProbeRequest(session, 5, registration_path=Path("/synthetic/registration"))
     baseline = managed.ManagedAdapter().probe(request)
     baseline_calls = list(calls)
     calls.clear()
     observe = namespace["_observe_probe_call"]
-    monkeypatch.setattr(activity, "select", observe(1, activity.select))
+    monkeypatch.setattr(managed, "read_registration", observe(1, managed.read_registration))
     monkeypatch.setattr(managed, "current", observe(2, managed.current))
-    monkeypatch.setattr(activity, "known_activity", observe(3, activity.known_activity))
+    monkeypatch.setattr(native, "observe", observe(3, native.observe))
     actual = managed.ManagedAdapter().probe(request)
     assert actual == baseline
     assert calls == baseline_calls
@@ -371,7 +375,7 @@ def test_test_only_observation_preserves_real_probe_path_and_first_failure(
         assert facts["probe_error_phase"] == phase and facts["probe_error_kind"] == 8
         if phase == 2:
             assert facts["probe_error_site"] == 12
-            assert "exchange" in baseline_calls and baseline_calls.count("exchange") == 2
+            assert "exchange" in baseline_calls and baseline_calls.count("exchange") == 1
     assert "PRIVATE" not in json.dumps(facts)
 
 
