@@ -17,7 +17,7 @@ import pytest
 
 from git_harness.cli import main
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.base import DiscoverResult, LaunchPlan
+from git_harness.harnesses.base import Capability, DiscoverResult, LaunchPlan, Unsupported
 from git_harness.history import (
     EventKind,
     HistoryStore,
@@ -50,6 +50,46 @@ class RunHarness(HistoryHarness):
         self.requests = []
         self.settings = {"init": True, "duration": 0.01, "exit": 0}
         self.capture = root / f"capture-{name}.json"
+        self.observed = None
+
+    def discover(self, request):
+        identity = request.launch_process or (
+            self.observed.owner.process if self.observed else None
+        )
+        if identity is None or not self.settings["init"]:
+            return Unsupported(Capability.DISCOVER, "synthetic Native integration is absent")
+        deadline = time.monotonic() + (request.timeout or 1)
+        while time.monotonic() < deadline:
+            try:
+                process = psutil.Process(identity.pid)
+                argv = process.cmdline()
+                if process.create_time() != identity.created_at:
+                    break
+                if len(argv) == 4 and Path(argv[1]) == PROGRAM:
+                    plan = json.loads(Path(argv[2]).read_bytes())
+                    if (
+                        process.uids().real != os.getuid()
+                        or process.exe() != str(Path(sys.executable).resolve())
+                        or process.cwd() != str(request.launch_directory)
+                        or Path(argv[2]) != self.root / "launch-request.json"
+                        or process.environ().get("HOME") != request.environment.get("HOME")
+                        or plan["target"] != str(self.target.path)
+                        or plan["harness"] != self.name
+                        or request.registration_path != self.target.path
+                        or request.session_id not in (None, argv[3])
+                    ):
+                        break
+                    self.observed = NativeSession(
+                        self.name,
+                        argv[3],
+                        request.launch_directory,
+                        owner=RuntimeOwner("", identity),
+                    )
+                    return DiscoverResult(self.observed, ("actual synthetic Native argv/process",))
+            except (OSError, ValueError, KeyError, psutil.Error):
+                break
+            time.sleep(0.001)
+        return Unsupported(Capability.DISCOVER, "synthetic Native process is not current")
 
     def launch(self, request):
         self.requests.append(request)
@@ -331,10 +371,7 @@ def test_enabled_switch_uses_shared_sync_and_verified_returned_id(context, capsy
     assert data["harness"] == "beta" and data["alpha"]["session_id"] == "A"
     assert data["beta"]["session_id"] == imported
     assert a.data("A")["records"][0]["content"]["text"] == "synthetic portable context"
-    assert (
-        "prior contents to its provider"
-        in (target.path.parent / "diagnostics.log").read_text()
-    )
+    assert "prior contents to its provider" in (target.path.parent / "diagnostics.log").read_text()
     assert "prior contents to its provider" not in capsys.readouterr().err
 
 
@@ -342,8 +379,6 @@ def test_enabled_switch_uses_shared_sync_and_verified_returned_id(context, capsy
 def test_normal_run_receives_independent_snapshot_and_reuses_registered_local_session(
     context, tmp_path, monkeypatch, selected
 ):
-    from git_harness.session import registered_owner
-
     source_target, source_a, source_b = context
     source = saved(context)
     synchronize(source, {"alpha": source_a, "beta": source_b}, {}, SyncRequest(1))
@@ -375,8 +410,9 @@ def test_normal_run_receives_independent_snapshot_and_reuses_registered_local_se
     data = read_registration(target)
     local_id = data[selected]["session_id"]
     assert data["harness"] == selected and local_id != "A"
-    owner, alive = registered_owner(target, data)
-    assert owner is not None and alive is False
+    owner = adapters[selected].observed.owner
+    assert owner is not None and not psutil.pid_exists(owner.process.pid)
+    assert not (target.runtime_directory / "owners.json").exists()
     adapter = adapters[selected]
     assert len(adapter.writes) == 1 and adapter.requests[-1].session_id == local_id
     capture = json.loads(adapter.capture.read_text())
@@ -486,9 +522,11 @@ def test_missing_integration_warns_once_without_bounding_child_lifetime(context,
     a.settings.update(init=False, duration=0.25, exit=19)
     assert invoke(target, "--harness", "alpha", "--timeout", "10ms") == 19
     assert (target.path.parent / "diagnostics.log").read_text().count(
-        "native integration did not confirm init"
+        "Native integration did not confirm the launched selection"
     ) == 1
-    assert "native integration did not confirm init" not in capsys.readouterr().err
+    assert (
+        "Native integration did not confirm the launched selection" not in capsys.readouterr().err
+    )
     assert not target.path.exists()
     assert not (target.runtime_directory / "launch.json").exists()
 
@@ -513,45 +551,24 @@ def test_restored_descriptor_launch_uses_live_handoff_and_old_adapter_recheck(co
 
 
 @pytest.mark.parametrize("preview", [False, True])
-@pytest.mark.parametrize(
-    "mode,code",
-    [
-        ("active", 6),
-        ("unknown", 5),
-        ("unsupported", 5),
-        ("error", 5),
-    ],
-)
-def test_absent_descriptor_still_guards_canonical_source_before_native_write(
-    context, workspace, preview, mode, code
+def test_absent_descriptor_preserves_source_without_old_activity_admission(
+    context, workspace, preview
 ):
-    from git_harness.harnesses.base import Activity, Capability, ProbeResult, Unsupported
-
     target, a, b = context
     store = saved(context)
     synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
     target.path.unlink()
     before = files(workspace.root)
-    calls = []
-
-    def probe(request):
-        calls.append(request.session)
-        if mode == "error":
-            raise OSError("sensitive fake activity failure")
-        return {
-            "active": ProbeResult(True, Activity.BUSY, "active canonical source"),
-            "unknown": ProbeResult(None, Activity.UNKNOWN, "unknown"),
-            "unsupported": Unsupported(Capability.PROBE, "unsupported"),
-        }[mode]
-
-    a.probe = probe
-    args = ["--print"] if preview else []
-    assert invoke(target, "--harness", "beta", *args) == code
-    assert len(calls) == 1 and (calls[0].harness, calls[0].session_id) == ("alpha", "A")
-    assert not b.writes and not b.requests and not target.path.exists()
-    assert store.index_path.read_bytes() == before[store.index_path][2]
+    events = store.snapshot().events
+    a.probe = lambda request: pytest.fail("old source activity became a launch veto")
+    assert invoke(target, "--harness", "beta", *(["--print"] if preview else [])) == 0
+    assert a.path("A").read_bytes() == before[a.path("A")][2]
+    assert store.snapshot().events == events
     if preview:
-        assert files(workspace.root) == before
+        assert files(workspace.root) == before and not b.writes and not b.requests
+    else:
+        assert len(b.writes) == len(b.requests) == 1
+        assert read_registration(target)["beta"]["session_id"] == b.writes[0]
 
 
 def test_absent_descriptor_inactive_source_can_restore_and_launch(context):
@@ -565,7 +582,7 @@ def test_absent_descriptor_inactive_source_can_restore_and_launch(context):
     assert len(store.snapshot().events) == 1 and a.path("A").exists()
 
 
-def test_source_reactivated_during_final_native_read_is_rechecked_before_materialization(context):
+def test_source_activity_during_read_does_not_rewrite_source_on_materialization(context):
     target, a, b = context
     store = saved(context)
     synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
@@ -578,45 +595,25 @@ def test_source_reactivated_during_final_native_read_is_rechecked_before_materia
         return result
 
     a.read_history = reactivated
-    before = store.index_path.read_bytes()
-    assert invoke(target, "--harness", "beta") == 6
-    assert not b.writes and not b.requests and store.index_path.read_bytes() == before
+    canonical_before = store.snapshot().events
+    native_before = a.path("A").read_bytes()
+    assert invoke(target, "--harness", "beta") == 0
+    assert len(b.writes) == len(b.requests) == 1
+    assert a.path("A").read_bytes() == native_before
+    assert store.snapshot().events == canonical_before
 
 
-def test_absent_descriptor_also_checks_saved_destination_from_canonical_map(context):
+def test_absent_descriptor_reuses_saved_destination_without_old_activity_veto(context):
     target, a, b = context
     store = saved(context)
     result = synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
     target.path.unlink()
     b.active.add(result.target_session_id)
-    before = store.index_path.read_bytes()
-    assert invoke(target, "--harness", "beta") == 6
-    assert len(b.writes) == 1 and not b.requests and store.index_path.read_bytes() == before
-
-
-def test_source_change_during_activity_proof_invalidates_launch_snapshot(context):
-    target, a, b = context
-    store = saved(context)
-    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
-    target.path.unlink()
-    original = a.probe
-
-    def changed(request):
-        event = PortableEvent(
-            "new",
-            Provenance("fixture", "source", 1),
-            EventKind.MESSAGE,
-            MessageContent("new source turn"),
-            Role.USER,
-        )
-        a.append("A", event)
-        synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="alpha"))
-        return original(request)
-
-    a.probe = changed
-    assert invoke(target, "--harness", "beta", "--print") == 6
-    assert not b.writes and not b.requests and not target.path.exists()
-    assert len(store.snapshot().events) == 2
+    before = b.path(result.target_session_id).read_bytes()
+    assert invoke(target, "--harness", "beta") == 0
+    assert len(b.writes) == len(b.requests) == 1
+    assert b.requests[0].session_id == result.target_session_id
+    assert b.path(result.target_session_id).read_bytes() == before
 
 
 def new_turn(text):
@@ -810,29 +807,6 @@ def test_native_extension_after_prepare_is_verified_without_reimport(context, mo
     assert len(a.data("A")["records"]) == 2 and read_registration(target)["harness"] == "alpha"
 
 
-@pytest.mark.parametrize("available,code", [(True, 6), (None, 5)])
-def test_older_recorded_writer_blocks_switch_to_third_harness(
-    context, workspace, monkeypatch, available, code
-):
-    from git_harness.harnesses.base import Activity, ProbeResult
-
-    target, a, b = context
-    store = saved(context)
-    result = synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
-    a.append("A", new_turn("canonical source advances beyond old beta mapping"))
-    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="alpha"))
-    b.probe = lambda _: ProbeResult(
-        available, Activity.BUSY if available else Activity.UNKNOWN, "older mapped writer"
-    )
-    gamma = RunHarness("gamma", workspace.root / "native", target)
-    monkeypatch.setitem(HARNESSES, "gamma", gamma)
-    before = store.index_path.read_bytes()
-    assert invoke(target, "--harness", "gamma") == code
-    assert not gamma.writes and not gamma.requests and store.index_path.read_bytes() == before
-    assert len(b.data(result.target_session_id)["records"]) == 1
-    assert read_registration(target)["harness"] == "alpha"
-
-
 def test_orphaned_import_is_not_disabled_history_and_never_plans_launch(context, monkeypatch):
     import git_harness.launch as launch
 
@@ -912,8 +886,6 @@ def test_actual_final_verification_allows_cold_read_but_public_print_does_not(
 def test_normal_run_enables_lifecycle_checkpoint_and_unchanged_resume_has_no_duplicates(
     context, monkeypatch, existing
 ):
-    from git_harness.session import registered_owner
-
     target, adapter, _ = context
     if existing:
         saved(context)
@@ -925,11 +897,12 @@ def test_normal_run_enables_lifecycle_checkpoint_and_unchanged_resume_has_no_dup
         wait_for(adapter.capture)
         data = read_registration(target)
         sid = data["alpha"]["session_id"]
-        owner, alive = registered_owner(target, data)
-        assert alive is True and owner is not None
+        owner = replace(adapter.observed.owner, agent_id=data["agent_id"])
+        assert psutil.Process(owner.process.pid).create_time() == owner.process.created_at
         assert store.index_path.exists()
         adapter.append(sid, new_turn("completed lifecycle user turn"))
         adapter.append(sid, replace(new_turn("completed lifecycle reply"), role=Role.ASSISTANT))
+        original_discover = adapter.discover
         adapter.discover = lambda request: DiscoverResult(
             NativeSession("alpha", sid, target.launch_directory, owner=owner),
             ("synthetic lifecycle owner proof",),
@@ -938,6 +911,7 @@ def test_normal_run_enables_lifecycle_checkpoint_and_unchanged_resume_has_no_dup
         # Exercise the existing verified lifecycle callback, never manual opt-in.
         assert main(["sync", "--target", str(target.path), "--hook", "alpha", "--quiet"]) == 0
         assert running.result() == 0
+        adapter.discover = original_discover
     snapshot = store.snapshot()
     assert [event.content.text for event in snapshot.events][-2:] == [
         "completed lifecycle user turn",
@@ -974,26 +948,39 @@ def test_no_index_print_describes_default_transfer_without_creating_history_or_n
 
 
 @pytest.fixture
-def restored_worker_entry(tmp_path, monkeypatch):
+def restored_worker_entry(tmp_path, monkeypatch, context):
     from git_harness import invocation
+    from tests.support.worker_program import native_arguments
 
     script = tmp_path / "restored-worker.py"
     support = Path(__file__).parents[1] / "support"
     script.write_text(
-        "import sys\n"
+        "import sys,json\nfrom pathlib import Path\n"
         f"sys.path.insert(0, {str(support)!r})\n"
+        "from git_harness.processes import ProcessIdentity\n"
+        "from git_harness.session import NativeSession,RuntimeOwner\n"
+        "capture=json.loads(sys.argv.pop(1))\n"
+        "native=NativeSession(capture['harness'],capture['session_id'],"
+        "Path(capture['launch_directory']),capture['endpoints'],"
+        "owner=RuntimeOwner(capture['agent_id'],ProcessIdentity(**capture['process'])))\n"
         "from fake_harness import FakeHarness\n"
         "from git_harness.harnesses import HARNESSES\n"
-        "from git_harness.harnesses.base import ProbeResult, Activity\n"
+        "from git_harness.harnesses.base import DiscoverResult,ProbeResult,Activity\n"
         "from git_harness.cli import main\n"
         "for name in ('alpha', 'beta'):\n"
         "    adapter = FakeHarness()\n"
         "    adapter.name = name\n"
+        "    adapter.discover = lambda request: DiscoverResult(native,('captured Native',))\n"
         "    adapter.probe = lambda request: ProbeResult(None, Activity.UNKNOWN, 'pending')\n"
         "    HARNESSES[name] = adapter\n"
         "raise SystemExit(main())\n"
     )
-    monkeypatch.setattr(invocation, "installed_invocation", lambda: (sys.executable, str(script)))
+
+    def command():
+        assert context[1].observed is not None
+        return sys.executable, str(script), native_arguments(context[1].observed)[1]
+
+    monkeypatch.setattr(invocation, "installed_invocation", command)
 
 
 def saved_triggers(context, *, broken_log=False):
@@ -1046,7 +1033,7 @@ def test_managed_run_restores_once_after_registration_without_endpoint_then_wait
 
     from git_harness import launch
     from git_harness.processes import read_workers, stop_workers
-    from git_harness.session import check_registration, registered_owner
+    from git_harness.session import check_registration, current_session
 
     target, adapter, _ = context
     definitions = saved_triggers(context, broken_log=broken_log)
@@ -1078,7 +1065,8 @@ def test_managed_run_restores_once_after_registration_without_endpoint_then_wait
         try:
             assert ordinary_wait.wait(10), "Core did not return to ordinary child waiting"
             assert not running.done()
-            owner, alive = registered_owner(target, read_registration(target))
+            current = current_session(target, HARNESSES, 1)
+            owner, alive = current.owner, True
             assert owner is not None and alive is True
             assert len(read_workers(target, "watchers")) == (0 if broken_log else 1)
             assert len(read_workers(target, "timers")) == 1
@@ -1114,7 +1102,7 @@ def test_managed_run_with_no_registration_never_restores_saved_definitions(
     monkeypatch.setattr(
         processes, "start_background", lambda *a, **kw: pytest.fail("unconfirmed launch restored")
     )
-    assert invoke(target, "--harness", "alpha") == 0
+    assert invoke(target, "--harness", "alpha") == 1
     assert read_registration(target)["triggers"] == definitions
 
 
