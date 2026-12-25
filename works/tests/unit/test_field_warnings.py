@@ -72,7 +72,7 @@ def test_helper_scope_resets_and_essential_error_does_not_leak_cache(workspace, 
         "cwd": str(workspace.work),
         "futureField": "PRIVATE_VALUE",
     }
-    monkeypatch.setattr(hooks.channel_binding, "starting", lambda *args: None)
+    monkeypatch.setattr(hooks.channel_binding, "starting", lambda *args, **kwargs: None)
 
     def operation():
         for _ in range(2):

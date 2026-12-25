@@ -13,13 +13,16 @@ from git_harness.errors import GitHarnessError
 def pending(tmp_path, monkeypatch):
     target = session.Target(tmp_path.resolve() / "agent.json", tmp_path.resolve())
     data = {
-        "agent_id": "stable-logical", "harness": "antigravity",
+        "agent_id": "stable-logical",
+        "harness": "antigravity",
         "antigravity": {"api_address": "localhost:12345"},
         "claude": {"session_id": "saved-other-conversation"},
     }
     session.atomic_json(target.path, data)
     for name in ("_proofs", "registered_owner", "retained_native_sessions"):
-        monkeypatch.setattr(session, name, lambda *a, **kw: pytest.fail("pending owner lookup"))
+        monkeypatch.setattr(
+            session, name, lambda *a, **kw: pytest.fail("pending owner lookup"), raising=False
+        )
     return target, data
 
 
@@ -40,14 +43,17 @@ def test_pending_is_valid_addressing_but_never_a_native_session(pending):
     assert not report["watchers"] and not report["timers"]
 
 
-@pytest.mark.parametrize("harness, record", [
-    ("antigravity", {}),
-    ("antigravity", {"api_address": ""}),
-    ("antigravity", {"api_address": "localhost:12345", "session_id": None}),
-    ("antigravity", {"api_address": "localhost:12345", "model_id": "old-model"}),
-    ("antigravity", {"api_address": "localhost:12345", "pending": "true"}),
-    ("claude", {"socket": "/some/socket"}),
-])
+@pytest.mark.parametrize(
+    "harness, record",
+    [
+        ("antigravity", {}),
+        ("antigravity", {"api_address": ""}),
+        ("antigravity", {"api_address": "localhost:12345", "session_id": None}),
+        ("antigravity", {"api_address": "localhost:12345", "model_id": "old-model"}),
+        ("antigravity", {"api_address": "localhost:12345", "pending": "true"}),
+        ("claude", {"socket": "/some/socket"}),
+    ],
+)
 def test_pending_shape_does_not_admit_other_malformed_descriptors(pending, harness, record):
     _, data = pending
     changed = deepcopy(data)
