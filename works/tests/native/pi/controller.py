@@ -30,10 +30,10 @@ from git_harness.history import EventKind, HistoryStore, SourceIdentity
 from git_harness.processes import ProcessIdentity, read_workers, stop_workers
 from git_harness.session import (
     NativeSession,
-    native_session,
+    current_session,
     process_alive,
+    process_descends,
     read_registration,
-    registered_owner,
     resolve_target,
 )
 
@@ -180,6 +180,7 @@ class View:
         if self.pid == 0:
             os.execve(argv[0], argv, env)
         fcntl.ioctl(self.master, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
+        self.birth = psutil.Process(self.pid).create_time()
         self.record = {"name": name, "pid": self.pid, "argv": argv, "normal_exit": False}
         report["views"].append(self.record)
 
@@ -231,6 +232,7 @@ class View:
             "native_changed",
             "native_build",
             "native_operation",
+            "native_publication",
             "helper_failed",
             "startup",
         ):
@@ -472,12 +474,17 @@ def state():
     from git_harness.harnesses.base import ProbeRequest
 
     data = read_registration(target)
-    owner, alive = registered_owner(target, data)
-    facts.update(owner_present=owner is not None, owner_alive=alive)
-    if owner is None or alive is not True:
-        return None
     try:
-        session = native_session(target, data, owner)
+        session = _with_pty_pump(current_session, target, HARNESSES,
+                                 budget(DEFAULT_TIMEOUT), data=data, environment=env)
+        owner = session.owner
+        alive = process_alive(owner.process) if owner is not None else None
+        facts.update(owner_present=owner is not None, owner_alive=alive)
+        roots = [ProcessIdentity(view.pid, view.birth) for view in views if view.status is None]
+        if owner is None or alive is not True or len(roots) != 1:
+            return None
+        if not process_descends(owner.process, roots[0]):
+            return None
     except GitHarnessError as error:
         # Reload can replace the descriptor between the two snapshot reads.
         # Retry only that positively observed change inside the existing poll.
@@ -672,9 +679,9 @@ try:
     actual_environment = runtime_environment(receiving.owner.process)
     assert actual_environment["PI_MANAGED_INSTALL_ROOT"] == str(agent / "install")
     assert receiving.owner.agent_id == initial.owner.agent_id
-    assert receiving.owner.generation and receiving.owner.generation != initial.owner.generation
+    assert receiving.owner.process != initial.owner.process
     report["managed_wrapper_resume"] = True
-    report["stable_id_new_generation"] = True
+    report["stable_id_new_native_process"] = True
     assert receiving.session_id == sid_b
     assert read_context.decode(receiving)["session_file"] == prefix_path
     assert (OUT / "provider-count").read_text() == "2"
@@ -699,7 +706,8 @@ try:
         json.dumps(asdict(final), default=str, indent=2)
     )
     assert not Path(receiving.endpoints["socket"]).exists()
-    assert registered_owner(target, read_registration(target))[1] is False
+    assert process_alive(receiving.owner.process) is False
+    assert not (target.runtime_directory / "owners.json").exists()
     assert (
         final.sessions[SourceIdentity("pi", sid_b).key].cursor.byte_offset
         == prefix_path.stat().st_size

@@ -102,6 +102,7 @@ def view_class(tmp_path):
                 "fcntl",
                 "json",
                 "pty",
+                "psutil",
                 "re",
                 "select",
                 "signal",
@@ -505,7 +506,7 @@ def test_current_runtime_is_the_current_package_and_all_resources():
     value = capsule.current_runtime()
     package = Path(git_harness.__file__).resolve()
     assert value["package"] == str(package) and value["files"]
-    assert {"local_state.py", "runtime.py", "cli.py"} <= value["files"].keys()
+    assert {"session.py", "runtime.py", "cli.py"} <= value["files"].keys()
     assert all(
         hashlib.sha256((package.parent / name).read_bytes()).hexdigest() == digest
         for name, digest in value["files"].items()
@@ -649,16 +650,16 @@ def test_existing_state_facts_preserve_unknown_results_and_exact_query_order(
     requests = []
     target = SimpleNamespace(path=SimpleNamespace(exists=lambda: calls.append("exists") or present))
     probe = SimpleNamespace(available=available, status=status)
-    native_session = object()
+    native_session = SimpleNamespace(owner=SimpleNamespace(process=object()) if owner else None)
     namespace = {
         "target": target,
         "report": {"failure_observation": {"frame_stable": False, "probe_error_phase": 2}},
         "read_registration": lambda value: calls.append("read") or {"private": "PRIVATE_PAYLOAD"},
-        "registered_owner": lambda *args: (
-            calls.append("owner"),
-            (object() if owner else None, alive),
-        )[1],
-        "native_session": lambda *args: calls.append("session") or native_session,
+        "current_session": lambda *args, **kwargs: calls.append("session") or native_session,
+        "process_alive": lambda *args: calls.append("alive") or alive,
+        "process_descends": lambda *args: calls.append("ancestry") or True,
+        "ProcessIdentity": lambda *args: args,
+        "views": [SimpleNamespace(pid=10, birth=1.0, status=None)], "env": {},
         "HARNESSES": {
             "pi": SimpleNamespace(
                 probe=lambda request: requests.append(request) or calls.append("probe") or probe
@@ -678,8 +679,9 @@ def test_existing_state_facts_preserve_unknown_results_and_exact_query_order(
     )
     assert calls == (
         ["exists"]
-        + (["read", "owner"] if present else [])
-        + (["session", "probe"] if present and owner and alive is True else [])
+        + (["read", "session"] if present else [])
+        + (["alive"] if present and owner else [])
+        + (["ancestry", "probe"] if present and owner and alive is True else [])
     )
     assert len(requests) == (1 if present and owner and alive is True else 0)
     assert all(
@@ -881,7 +883,7 @@ def test_state_observation_keeps_existing_exception_and_reload_read_rules(mode):
         calls.append("read")
         return {**data, "revision": 2} if mode == "changed" and calls.count("read") == 2 else data
 
-    def session(*args):
+    def session(*args, **kwargs):
         calls.append("session")
         raise error
 
@@ -891,8 +893,9 @@ def test_state_observation_keeps_existing_exception_and_reload_read_rules(mode):
         ),
         "report": {"failure_observation": {}},
         "read_registration": read,
-        "registered_owner": lambda *args: (calls.append("owner"), (object(), True))[1],
-        "native_session": session,
+        "current_session": session,
+        "_with_pty_pump": lambda callback, *args, **kwargs: callback(*args, **kwargs),
+        "env": {}, "budget": lambda value: value, "DEFAULT_TIMEOUT": 15,
         "GitHarnessError": GitHarnessError,
         "HARNESSES": {
             "pi": SimpleNamespace(probe=lambda request: pytest.fail("unexpected extra probe"))
@@ -905,7 +908,7 @@ def test_state_observation_keeps_existing_exception_and_reload_read_rules(mode):
         with pytest.raises(GitHarnessError) as result:
             namespace["state"]()
         assert result.value is error
-    assert calls == ["exists", "read", "owner", "session"] + (
+    assert calls == ["exists", "read", "session"] + (
         [] if mode == "ordinary" else ["read"]
     )
     facts = namespace["report"]["failure_observation"]
@@ -1532,3 +1535,58 @@ def test_no_live_views_waits_for_same_completion_without_new_poll_or_deadline(pu
 
     assert pumping_call["_with_pty_pump"](callback) == "unchanged"
     assert waits and all(value == 0.02 for value in waits) and not workers[0].is_alive()
+
+
+@pytest.mark.parametrize("change", ["current", "root-birth", "foreign-root", "duplicate",
+                                    "absent", "ended", "native-birth"])
+def test_current_state_requires_one_actual_captured_core_tree(workspace, processes, change):
+    import psutil
+
+    from git_harness.errors import GitHarnessError
+    from git_harness.harnesses.base import Activity, ProbeResult
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import NativeSession, RuntimeOwner, process_alive, process_descends
+
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    tree = ast.parse(path.read_text())
+    function = next(node for node in tree.body
+                    if isinstance(node, ast.FunctionDef) and node.name == "state")
+    child = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    root = psutil.Process()
+    root_identity = ProcessIdentity(root.pid, root.create_time())
+    if change == "root-birth":
+        root_identity = ProcessIdentity(root.pid, root.create_time() + 1)
+    elif change == "foreign-root":
+        other = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+        root_identity = ProcessIdentity(other.pid, psutil.Process(other.pid).create_time())
+    if change == "ended":
+        child.terminate()
+        child.wait(timeout=2)
+    if change == "native-birth":
+        identity = ProcessIdentity(identity.pid, identity.created_at + 1)
+    selected = NativeSession("pi", "synthetic", workspace.work,
+                             owner=RuntimeOwner("stable", identity))
+    view = SimpleNamespace(pid=root_identity.pid, birth=root_identity.created_at, status=None)
+    views = [] if change == "absent" else [view] * (2 if change == "duplicate" else 1)
+    target_path = workspace.work / "selected.json"
+    target_path.touch()
+    target = SimpleNamespace(path=target_path)
+    requests = []
+    namespace = dict(
+        report={"failure_observation": {}}, target=target, views=views, env={},
+        read_registration=lambda target: {}, current_session=lambda *args, **kwargs: selected,
+        ProcessIdentity=ProcessIdentity, process_alive=process_alive,
+        process_descends=process_descends,
+        HARNESSES={"pi": SimpleNamespace(probe=lambda request: requests.append(request)
+                                        or ProbeResult(True, Activity.IDLE, "synthetic SDK"))},
+        budget=lambda value: value, DEFAULT_TIMEOUT=15, GitHarnessError=GitHarnessError,
+        _with_pty_pump=lambda callback, *args, **kwargs: callback(*args, **kwargs),
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), "exec"), namespace)
+    result = namespace["state"]()
+    assert (result is not None) is (change == "current")
+    assert len(requests) == (1 if change == "current" else 0)
+    if requests:
+        assert requests[0].session is selected
+    assert not (workspace.work / ".selected.json.runtime").exists()

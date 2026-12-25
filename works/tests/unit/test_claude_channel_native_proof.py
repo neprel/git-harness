@@ -509,15 +509,16 @@ def test_pi_fixture_retries_only_a_positively_changed_descriptor(tmp_path):
         error = GitHarnessError(error_code, "controlled snapshot refusal", ExitCode.INVALID)
         values = iter([{"generation": 1}, {"generation": 2 if changed else 1}])
 
-        def refuse(*args, captured=error):
+        def refuse(*args, captured=error, **kwargs):
             raise captured
 
         namespace = {
             "report": {"failure_observation": {}},
             "target": SimpleNamespace(path=path),
             "read_registration": lambda target, values=values: next(values),
-            "registered_owner": lambda *args: (object(), True),
-            "native_session": refuse,
+            "current_session": refuse,
+            "_with_pty_pump": lambda callback, *args, **kwargs: callback(*args, **kwargs),
+            "HARNESSES": {}, "budget": lambda value: value, "DEFAULT_TIMEOUT": 15, "env": {},
             "GitHarnessError": GitHarnessError,
         }
         exec(code, namespace)

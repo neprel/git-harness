@@ -40,9 +40,10 @@ from git_harness.processes import ProcessIdentity, read_workers  # noqa: E402
 from git_harness.session import (  # noqa: E402
     NativeSession,
     Target,
-    native_session,
+    current_session,
+    process_alive,
     read_registration,
-    registered_owner,
+    same_native_recipient,
 )
 from git_harness.validation import duration  # noqa: E402
 from scripts.run_native import write_incomplete_report  # noqa: E402
@@ -299,17 +300,18 @@ class Actor:
         if not self.target.path.exists():
             return None, None
         data = read_registration(self.target)
-        owner, alive = registered_owner(self.target, data)
-        assert alive is True and owner is not None
+        session = current_session(self.target, HARNESSES, duration(DEFAULTS.timeout), data=data)
+        owner = session.owner
+        assert owner is not None and process_alive(owner.process) is True
         assert (owner.process.pid, owner.process.created_at) == (
             self.native.pid,
             self.native.created_at,
         )
-        session = native_session(self.target, data, owner)
         if self.sid:
             assert session.session_id == self.sid
         else:
             self.sid = session.session_id
+        self.selected_native = session
         return session, HARNESSES["antigravity"].probe(
             ProbeRequest(session, 1, registration_path=self.target.path)
         )
@@ -376,36 +378,33 @@ class Actor:
         self.reply_sources[marker] = "native_rendered_reply"
         return True
 
-    def paired(self, session):
-        view = runtime._json(Path(runtime.context(session)["view"]))
-        receipt = view.get("checkpoint")
-        return (
-            isinstance(receipt, dict)
-            and receipt.get("owner") == asdict(session.owner)
-            and receipt.get("session_id") == self.sid
-        )
+    def same_source(self, session):
+        current, _ = self.current()
+        return current is not None and same_native_recipient(current, session)
 
     def completed_idle(self, session, since):
-        view = runtime._json(Path(runtime.context(session)["view"]))
-        if view.get("state") != "idle":
+        current, state = self.current()
+        idle = (current is not None and same_native_recipient(current, session)
+                and state.available is True and state.status.value == "idle")
+        if not idle:
             self.watch_facts.update(
-                completion_idle_view=False,
+                completion_native_idle=False,
                 completion_stop_count=None,
                 completion_stop_floor=since,
                 completion_fresh_stop=None,
                 completion_trigger_ready=False,
             )
-            return False  # Preserve the original no-Stop-read short circuit.
+            return False
         stops = self.stops()
         fresh = fresh_completed_stop(stops, since)
         self.watch_facts.update(
             watch_stop_count=len(stops),
             watch_stop_floor=since,
             completion_fresh_stop=len(stops) > since,
-            completion_idle_view=view.get("state") == "idle",
+            completion_native_idle=True,
             completion_trigger_ready=fresh,
         )
-        return view.get("state") == "idle" and fresh
+        return fresh
 
     def close_normally(self):
         while self.view.status is None:
@@ -875,7 +874,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                         wire.REPLY if checkpoint_only else wire.SEND_REPLY, session
                     ):
                         continue
-                    if not actor.paired(session):
+                    if not actor.same_source(session):
                         continue
                     if delivery_only:
                         report["default_managed_native_delivery"] = True
@@ -1101,7 +1100,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                                 provider.main != 3
                                 or not actor.replied(wire.REPLY, session)
                                 or not actor.stops()
-                                or not actor.paired(session)
+                                or not actor.same_source(session)
                             ):
                                 continue
                             assert not store_for(actor).index_path.exists()

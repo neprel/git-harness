@@ -3,7 +3,6 @@
 import json
 import os
 import sys
-from dataclasses import asdict
 from pathlib import Path
 from uuid import UUID
 
@@ -14,34 +13,17 @@ from git_harness.harnesses.antigravity import runtime
 from git_harness.harnesses.base import ReadHistoryRequest
 from git_harness.history import HistoryStore
 from git_harness.processes import ProcessIdentity, read_workers
-from git_harness.session import native_session, read_registration, registered_owner
+from git_harness.session import current_session, read_registration
 
 
 def read_facts(native, cwd):
     """Inspect actual selected origin/Core/SQLite; never sync or write history."""
     environment = native.environ()
     target = runtime.selected(cwd, environment)
-    view_path = runtime._view_path(target, ProcessIdentity(native.pid, native.create_time()))
-    view = runtime._json(view_path)
-    captured = view.get("checkpoint")
     core = read_registration(target)
-    core_owner, alive = registered_owner(target, core)
+    original = target.path.read_bytes()
     record = {
-        "status_state": view.get("state"),
-        "status_callback": view.get("callback"),
-        "checkpoint_captured": isinstance(captured, dict),
-        "pending_stop_present": isinstance(view.get("pending_stop"), dict),
-        "pending_stop_callback": view.get("pending_stop", {}).get("callback"),
-        "checkpoint_owner_matches_core": isinstance(captured, dict)
-        and captured.get("owner", {}).get("agent_id") == core.get("agent_id"),
-        "checkpoint_full_owner_matches_core": isinstance(captured, dict)
-        and core_owner is not None
-        and captured.get("owner") == asdict(core_owner),
-        "core_owner_alive": alive,
-        "checkpoint_native_id_matches": isinstance(captured, dict)
-        and captured.get("session_id") == view.get("native_id"),
-        "captured_callback": captured.get("callback") if isinstance(captured, dict) else None,
-        "observer_callback": [psutil.Process().create_time(), os.getpid()],
+        "status_state": core.get("antigravity", {}).get("agent_state"),
         "owned_run_environment": runtime.REGISTRATION in environment,
         "selected_target_matches_fixture": target.path == cwd / ".sessions/chosen.json",
         "worker_statuses": [
@@ -52,17 +34,20 @@ def read_facts(native, cwd):
         "history_enabled": HistoryStore(target).index_path.exists(),
     }
     try:
-        session = native_session(target, core)
-        context = runtime.context(session)
-        record["view_generation_matches_core"] = view["generation"] == context["generation"]
-        result = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
+        selected = current_session(target, HARNESSES, 1, data=core, environment=environment)
+        identity = ProcessIdentity(native.pid, native.create_time())
+        if selected.owner is None or selected.owner.process != identity:
+            raise ValueError("selected Native frontend differs from the fixture child")
+        record["current_native_matches_child"] = True
+        result = HARNESSES["antigravity"].read_history(ReadHistoryRequest(selected, 1))
         record["native_read_type"] = type(result).__name__
         if hasattr(result, "events"):
             record["persisted_native_event_count"] = len(result.events)
             record["persisted_native_record_count"] = result.cursor.record_count
     except Exception as error:
         record["native_read_error"] = type(error).__name__
-    record["view_unchanged_during_read"] = runtime._json(view_path) == view
+    record["descriptor_unchanged_during_read"] = target.path.read_bytes() == original
+
     return record
 
 

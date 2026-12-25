@@ -789,17 +789,20 @@ def test_trigger_completion_retains_current_idle_and_original_stop_identity(tmp_
     )
     actor.native = SimpleNamespace(pid=77)
     assert actor.stops() == [valid]
-    monkeypatch.setattr(controller.runtime, "context", lambda _: {"view": str(tmp_path / "view")})
-    monkeypatch.setattr(controller.runtime, "_json", lambda _: {"state": "idle"})
-    assert not actor.completed_idle(object(), 1)
-    assert actor.completed_idle(object(), 0)
-    monkeypatch.setattr(controller.runtime, "_json", lambda _: {"state": "busy"})
+    from git_harness.harnesses.base import Activity
+
+    session = object()
+    monkeypatch.setattr(controller, "same_native_recipient", lambda left, right: left is right)
+    actor.current = lambda: (session, SimpleNamespace(available=True, status=Activity.IDLE))
+    assert not actor.completed_idle(session, 1)
+    assert actor.completed_idle(session, 0)
+    actor.current = lambda: (session, SimpleNamespace(available=True, status=Activity.BUSY))
 
     def forbidden():
         raise AssertionError("nonidle must not read Stops")
 
     actor.stops = forbidden
-    assert not actor.completed_idle(object(), 0)
+    assert not actor.completed_idle(session, 0)
 
 
 def test_normal_native_exit_keeps_observer_resources_for_postexit_failure():
@@ -1810,3 +1813,95 @@ def test_private_loss_observer_error_never_replaces_original_assertion(tmp_path,
         controller.assert_source_losses(expected, actual, tmp_path)
     assert caught.value is original
     assert seen == ["history-losses.json"]
+
+
+@pytest.mark.parametrize("change", ["current", "owner", "pid", "birth", "sid", "ended"])
+def test_fixture_current_requires_the_exact_observed_native_child(workspace, processes,
+                                                                 monkeypatch, change):
+    import sys
+    from types import SimpleNamespace
+
+    import psutil
+
+    from git_harness.harnesses.base import Activity, ProbeResult
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import NativeSession, RuntimeOwner, Target
+    from tests.native.antigravity import controller
+
+    child = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    observed = identity
+    if change == "pid":
+        observed = ProcessIdentity(psutil.Process().pid, psutil.Process().create_time())
+    elif change == "birth":
+        observed = ProcessIdentity(identity.pid, identity.created_at + 1)
+    if change == "ended":
+        child.terminate()
+        child.wait(timeout=2)
+    target = Target(workspace.work / "agent.json", workspace.work)
+    target.path.write_text("{}")
+    selected = NativeSession("antigravity", "another" if change == "sid" else "selected",
+                             workspace.work, owner=None if change == "owner"
+                             else RuntimeOwner("stable", observed))
+    actor = controller.Actor.__new__(controller.Actor)
+    actor.target, actor.native, actor.sid = target, identity, "selected"
+    monkeypatch.setattr(controller, "read_registration", lambda *args: {})
+    monkeypatch.setattr(controller, "current_session", lambda *args, **kwargs: selected)
+    requests = []
+    monkeypatch.setitem(controller.HARNESSES, "antigravity", SimpleNamespace(
+        probe=lambda request: requests.append(request)
+        or ProbeResult(True, Activity.IDLE, "synthetic Native observation"),
+    ))
+    if change == "current":
+        assert actor.current()[0] is selected and actor.selected_native is selected
+    else:
+        with pytest.raises(AssertionError):
+            actor.current()
+    assert len(requests) == (change == "current")
+    assert not target.runtime_directory.exists()
+
+
+@pytest.mark.parametrize("foreign", [False, True])
+@pytest.mark.parametrize("changed", [False, True])
+def test_read_facts_uses_current_child_and_readonly_descriptor_basis(
+    workspace, processes, monkeypatch, foreign, changed,
+):
+    import sys
+    from types import SimpleNamespace
+
+    import psutil
+
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import NativeSession, RuntimeOwner, Target, atomic_json
+    from tests.native.antigravity import hook
+
+    child = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+    process = psutil.Process(child.pid)
+    identity = ProcessIdentity(process.pid, process.create_time())
+    selected = NativeSession("antigravity", "selected", workspace.work,
+                             owner=RuntimeOwner("stable", ProcessIdentity(
+                                 psutil.Process().pid, psutil.Process().create_time(),
+                             ) if foreign else identity))
+    target = Target(workspace.work / "agent.json", workspace.work)
+    data = {"agent_id": "stable", "harness": "antigravity",
+            "antigravity": {"session_id": "selected"}}
+    atomic_json(target.path, data)
+    monkeypatch.setattr(hook.runtime, "selected", lambda *args: target)
+    monkeypatch.setattr(hook, "current_session", lambda *args, **kwargs: selected)
+    requests = []
+    def read(request):
+        requests.append(request)
+        if changed:
+            atomic_json(target.path, {**data, "triggers": {}})
+        return SimpleNamespace(events=(), cursor=SimpleNamespace(record_count=0))
+    monkeypatch.setitem(hook.HARNESSES, "antigravity", SimpleNamespace(read_history=read))
+    facts = hook.read_facts(process, workspace.work)
+    assert len(requests) == (not foreign)
+    if foreign:
+        assert facts["native_read_error"] == "ValueError"
+        assert "persisted_native_event_count" not in facts
+    else:
+        assert facts["current_native_matches_child"] is True
+        assert facts["persisted_native_event_count"] == 0
+    assert facts["descriptor_unchanged_during_read"] is (foreign or not changed)
+    assert not target.runtime_directory.exists()

@@ -77,7 +77,7 @@ def current_runtime():
         for p in sorted(package.parent.rglob("*"))
         if p.suffix in {".py", ".ts"}
     }
-    assert {"__init__.py", "cli.py", "local_state.py", "runtime.py"} <= files.keys()
+    assert {"__init__.py", "cli.py", "session.py", "runtime.py"} <= files.keys()
     return {"package": str(package), "files": files}
 
 
@@ -245,7 +245,7 @@ def exercise(request, monkeypatch, out, workspace_root):
                     for name in (
                         "managed_wrapper_first_run",
                         "managed_wrapper_resume",
-                        "stable_id_new_generation",
+                        "stable_id_new_native_process",
                         "native_sdk_context_edit",
                     )
                 )
