@@ -62,105 +62,102 @@ def deliver(
     expected_owner: RuntimeOwner | None = None,
     fallback: "TmuxTransport | None" = None,
 ) -> DeliveryResult:
-    """Serialize against registration changes; never retry uncertain admission."""
+    """Capture Native association, then perform one submission without a target lock."""
     import subprocess
 
+    from .errors import GitHarnessError
     from .harnesses.base import Activity, Capability, ProbeRequest, SendRequest, Unsupported
-    from .session import (
-        mutation_lock,
-        native_session,
-        read_registration,
-        registered_owner,
-        same_registration,
-    )
+    from .runtime import Budget
+    from .session import current_session, process_alive, read_registration, same_registration
     from .tmux import TmuxTransport
 
-    with mutation_lock(target, timeout):
-        data = read_registration(target)
-        if "session_id" not in data[data["harness"]]:
-            return DeliveryResult(
-                DeliveryStatus.UNAVAILABLE, "Native has not selected a conversation",
-                user_message="Message not sent: Native has not selected a conversation.",
-            )
-        owner, alive = registered_owner(target, data)
-        if alive is False:
-            return DeliveryResult(
-                DeliveryStatus.UNAVAILABLE,
-                "registered runtime is obsolete",
-                user_message=(
-                    "Message not sent: the agent is offline. Start it in the target directory."
-                ),
-            )
-        if owner is None or alive is not True:
-            return DeliveryResult(DeliveryStatus.UNCERTAIN, "runtime ownership is unverified")
-        if expected_owner is not None and owner != expected_owner:
-            return DeliveryResult(DeliveryStatus.UNAVAILABLE, "registered runtime changed")
-        adapter = adapters.get(data["harness"])
-        if adapter is None:
-            return DeliveryResult(DeliveryStatus.UNSUPPORTED, "selected harness is unsupported")
-        native = native_session(target, data, owner)
-
-        def verify(expected_input: str | None = None):
-            current = read_registration(target)
-            actual, live = registered_owner(target, current)
-            if not same_registration(current, data) or actual != owner or live is not True:
-                return None
-            result = adapter.probe(
-                ProbeRequest(native, timeout, expected_input, registration_path=target.path)
-            )
-            return None if isinstance(result, Unsupported) else result
-
-        try:
-            state = verify()
-        except (OSError, subprocess.SubprocessError):
-            state = None
-        if state is None or state.available is None:
-            return DeliveryResult(
-                DeliveryStatus.UNCERTAIN,
-                "session availability is unknown",
-            )
-        if state.available is False:
-            return DeliveryResult(
-                DeliveryStatus.UNAVAILABLE,
-                "session is offline",
-                user_message=(
-                    "Message not sent: the agent is offline. Start it in the target directory."
-                ),
-            )
-        if state.status != Activity.IDLE and not state.safe_queue:
-            return DeliveryResult(
-                DeliveryStatus.DEFERRED,
-                f"session cannot safely accept input ({state.status}): {state.reason}",
-                user_message=(
-                    "Message not sent: the agent is busy. Wait for it to finish."
-                    if state.status == Activity.BUSY
-                    else (
-                        "Message not sent: the agent connection could not be verified. "
-                        "Check the conversation."
-                    )
-                    if state.status == Activity.UNKNOWN
-                    else (
-                        "Message not sent: the agent is not ready for input. "
-                        "Check the conversation."
-                    )
-                ),
-            )
-        if Capability.SEND in adapter.capabilities.supported:
-            try:
-                result = adapter.send(SendRequest(native, message, timeout, owner, target.path))
-            except (OSError, subprocess.SubprocessError):
-                return DeliveryResult(
-                    DeliveryStatus.UNCERTAIN, "native admission is uncertain", "native"
-                )
-            if isinstance(result, Unsupported):
-                return DeliveryResult(
-                    DeliveryStatus.UNSUPPORTED, result.reason, "native", result.user_message
-                )
-            return result
-        result = DeliveryResult(
-            DeliveryStatus.UNSUPPORTED, "selected harness has no native send capability"
+    budget = Budget(timeout)
+    data = read_registration(target)
+    if "session_id" not in data[data["harness"]]:
+        return DeliveryResult(
+            DeliveryStatus.UNAVAILABLE, "Native has not selected a conversation",
+            user_message="Message not sent: Native has not selected a conversation.",
         )
-        if "tmux" not in data:
-            return result
-        transport = fallback or TmuxTransport()
-        return transport.send(native, message, timeout, verify)
+    adapter = adapters.get(data["harness"])
+    if adapter is None:
+        return DeliveryResult(DeliveryStatus.UNSUPPORTED, "selected harness is unsupported")
+    try:
+        native = current_session(target, adapters, budget.remaining(), data=data)
+    except (OSError, ValueError, TypeError, GitHarnessError):
+        return DeliveryResult(DeliveryStatus.UNCERTAIN, "current Native association is unavailable")
+    owner = native.owner
+    if expected_owner is not None and (
+        expected_owner.agent_id != owner.agent_id or expected_owner.process != owner.process
+    ):
+        return DeliveryResult(DeliveryStatus.UNAVAILABLE, "current Native process changed")
+
+    def verify(expected_input: str | None = None):
+        current = read_registration(target)
+        if not same_registration(current, data) or process_alive(owner.process) is not True:
+            return None
+        result = adapter.probe(
+            ProbeRequest(native, budget.remaining(), expected_input, registration_path=target.path)
+        )
+        return None if isinstance(result, Unsupported) else result
+
+    try:
+        state = verify()
+    except (OSError, ValueError, TypeError, GitHarnessError, subprocess.SubprocessError):
+        state = None
+    if state is None or state.available is None:
+        return DeliveryResult(
+            DeliveryStatus.UNCERTAIN,
+            "session availability is unknown",
+        )
+    if state.available is False:
+        return DeliveryResult(
+            DeliveryStatus.UNAVAILABLE,
+            "session is offline",
+            user_message=(
+                "Message not sent: the agent is offline. Start it in the target directory."
+            ),
+        )
+    if state.status != Activity.IDLE and not state.safe_queue:
+        return DeliveryResult(
+            DeliveryStatus.DEFERRED,
+            f"session cannot safely accept input ({state.status}): {state.reason}",
+            user_message=(
+                "Message not sent: the agent is busy. Wait for it to finish."
+                if state.status == Activity.BUSY
+                else (
+                    "Message not sent: the agent connection could not be verified. "
+                    "Check the conversation."
+                )
+                if state.status == Activity.UNKNOWN
+                else (
+                    "Message not sent: the agent is not ready for input. "
+                    "Check the conversation."
+                )
+            ),
+        )
+    if Capability.SEND in adapter.capabilities.supported:
+        try:
+            if (
+                not same_registration(read_registration(target), data)
+                or process_alive(owner.process) is not True
+            ):
+                return DeliveryResult(DeliveryStatus.UNAVAILABLE, "selected Native session changed")
+            result = adapter.send(
+                SendRequest(native, message, budget.remaining(), owner, target.path)
+            )
+        except (OSError, GitHarnessError, subprocess.SubprocessError):
+            return DeliveryResult(
+                DeliveryStatus.UNCERTAIN, "native admission is uncertain", "native"
+            )
+        if isinstance(result, Unsupported):
+            return DeliveryResult(
+                DeliveryStatus.UNSUPPORTED, result.reason, "native", result.user_message
+            )
+        return result
+    result = DeliveryResult(
+        DeliveryStatus.UNSUPPORTED, "selected harness has no native send capability"
+    )
+    if "tmux" not in data:
+        return result
+    transport = fallback or TmuxTransport()
+    return transport.send(native, message, budget.remaining(), verify)

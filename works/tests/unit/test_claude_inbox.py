@@ -362,11 +362,9 @@ def test_current_discovery_probe_and_submission_ignore_unusable_legacy_authority
     thread.start()
     adapter = managed.ManagedAdapter()
     try:
-        current = session.current_session(target, {"claude": adapter}, 1)
-        probe = adapter.probe(ProbeRequest(current, 1, registration_path=target.path))
-        assert probe.available is True and probe.safe_queue
-        result = adapter.send(SendRequest(current, "literal current message", 1,
-                                          current.owner, target.path))
+        from git_harness.delivery import deliver
+
+        result = deliver(target, "literal current message", {"claude": adapter}, 1)
         assert result.status == DeliveryStatus.ACCEPTED
     finally:
         thread.join(timeout=3)

@@ -36,9 +36,7 @@ def test_pending_is_valid_addressing_but_never_a_native_session(pending):
     assert report["session_id"] is None
     assert report["available"] is None and report["status"] == "unknown"
     assert session.read_registration(target) == data
-    assert {path.name for path in target.runtime_directory.iterdir()} <= {
-        ".gitignore", "mutation.lock",
-    }
+    assert not target.runtime_directory.exists()
     assert not report["watchers"] and not report["timers"]
 
 
