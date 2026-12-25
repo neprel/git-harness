@@ -4,25 +4,77 @@ title: Resilient launch and continuous history with native Claude inbox messagin
 status: draft
 base: f37e7c339d6d9930b2ed5def5bcfce7f996cecca
 ---
-# Confirmed intent
-Owner's four2026-12-25 decisions and subsequent confirmations in TASK102 authorize planning: small native Claude inbox sender; remembered/explicit/new interactive launch; restart resilience without duplicated ownership/activation ledgers; real live-session advisory with continue/cancel;5-second managed history synchronization/catch-up; short human results. Continue selects the new client exclusively for messaging/common-history updates, preserves the old native conversation, and does not relocate removed machinery into another file.
+# Intent and owner decisions
+Owner2026-12-25 requests a simple local tool that starts the remembered/explicitly chosen harness after reboot, kills and terminal/tmux loss, preserves current conversation history and prints short useful results. Investigate Claude native Inbox Socket using existing single-file client examples rather than retain experimental Channels. Owner confirmed that Continue selects the newest Git Harness session for messages/common-history sync and agreed to REMOVE duplicated ownership machinery rather than relocate it. After comparing all five native clients, owner explicitly said "confirm and approve your recommendations": use supported Native resume/attach after the advisory prompt, no automatic fork or Native refusal bypass, preserve older views without stopping/resetting them, and reconcile shared backend exit. A shared native conversation naturally changes for all views; old-client preservation is not a frozen shared transcript.
 
-# Evidence and scope
-See [discovery task](../../../tasks/work/manager/1/TASK-102-resilient-runtime-history-and-claude-inbox-discovery.md), [manager synthesis](../../../probes/TASK-102-resilient-runtime-discovery/FINDINGS.md), [native inbox](../../../probes/TASK-102-resilient-runtime-discovery/claude-inbox.md), and [runtime/history](../../../probes/TASK-102-resilient-runtime-discovery/runtime-history.md). Aggregate proposal independently checked3822e48d. One isolated2.1.358 native observation establishes exact user-frame parsing/provider consumption with Channels absent/flags off; not reply/persistedpair/normalconsumerexit/ack. No additional exploratory retry or owner-profile mutation.
+These are approved recommendations and planning scope. This exact full draft still requires independent static verification and owner artifact approval before implementation; no approval of unseen content is claimed. Current contracts/source/owner state and published1.0.9 remain unchanged.
 
-# Planning state
-Complete proposed contract/scenario replacements and exact Changes/base list are in preparation. No full artifact exists yet, so this draft is NOT ready for static approval/application/implementation. Current specs, source, existing1.0.9 and owner state remain unchanged. No format migration, receipt broker, new dependency, global profile census, terminal delivery or conversation-merge engine is selected. Required data preservation and proportional integration/release verification will be explicit; accepted historical work/estimates remain intact.
+# Evidence
+- [TASK102 discovery](../../../tasks/work/manager/1/TASK-102-resilient-runtime-history-and-claude-inbox-discovery.md) and [manager synthesis](../../../probes/TASK-102-resilient-runtime-discovery/FINDINGS.md); aggregate source/scope PASS3822e48d.
+- [Claude inbox](../../../probes/TASK-102-resilient-runtime-discovery/claude-inbox.md): ONE isolated2.1.358 consumer received exact probe into a main provider request with Channels absent/flags off. EOF0 is not an acknowledgement. Bare-payload mock refusal/forced teardown means no fixed reply/normal consumer exit/persisted pair claim. No exploratory replay is needed merely to turn that old oracle green.
+- [Runtime/history](../../../probes/TASK-102-resilient-runtime-discovery/runtime-history.md): live owner proof, durable conversation locations and actual crash-save recovery are different responsibilities. Journal removal needs replacement crash-safe saving, not necessarily format migration.
+- [Claude/Codex concurrency](../../../probes/TASK-102-resilient-runtime-discovery/claude-codex-concurrency.md)3528b311 and [Pi/OpenCode/AG](../../../probes/TASK-102-resilient-runtime-discovery/pi-opencode-antigravity-concurrency.md)6fd10531: same SID/cwd does not establish one execution model. Native shared views and independent writers differ. Version/mode/unknown limits are retained; no two-terminal Native experiments were performed.
+- Protocol references: [official Inbox Socket](https://code.claude.com/docs/en/cross-session-messaging), [single-file Python example](https://github.com/S3cur3Th1sSh1t/claudemessaging/blob/main/ccforge.py), [Go protocol reference](https://github.com/PeterSR/claude-code-socket-transport). They are references, not new dependencies or a stable vendor wire guarantee. No substantial client-source copying is selected; any later adaptation requires license/provenance compliance.
+
+# Behavior and architecture
+1. One run workflow handles bare git-harness/git harness, root --harness H and existing run. Explicit choice wins; saved harness is next; a new interactive target asks. Noninteractive missing selection/actual-live conflict fails briefly rather than guessing or unattended takeover.
+2. Native discovery produces a real-live-session advisory. Continue uses supported native resume/attach, not forced newSID/fork. Stale/absent/old-boot Git Harness records do not veto launch. Latest successfully started selection governs messages and common-history publication. Native locks/refusal remain native results. Unknown latest-history availability offers explicit valid-saved-context continuation rather than silent data loss.
+3. Delete duplicated ownership/activation/generation/launch-exit ledgers and session-long admission leases; do not recreate them in another file, checkpoint or registry. Use Native discovery/in-process association. Stable agent_id, necessary durable per-source read origins/import mapping, actual trigger process records and short atomic-save serialization remain distinct. Existing history/native bytes and user configuration survive automatic compatibility handling; no manual reset, Git rewrite or new migration CLI.
+4. Claude uses a small stdlib direct Inbox Socket sender. Remove only exactly recognized owned obsolete Channels argv/server/bridge resources; preserve general MCP tools, custom entries and native trust/inbound policy. No terminal input, broker, receipt listener, target-token borrowing, forged permission class or new dependency. Native receiving/history/clear/resume limits require actual focused implementation qualification.
+5. One5s loop in the managed parent checkpoints stable completed selected-native records; no detached Keeper/service/scheduler process. Startup catches up persisted data after missed hooks/parent death/reboot. Final sync is best effort. No overlapping ticks/backlog/native rewrite or claim to recover bytes Native never wrote. Preserve current portable format/event identities/provenance/losses initially; simpler save mechanics must remain crash-safe but no format migration is selected.
+6. Shared frontend close detaches; it does not stop a backend or cancel a SID used by another view. This explicitly changes prior OpenCode1.0.9 SID-wide managed-quit cancellation for shared attachment and reconciles Codex owned-versus-joined backend cleanup. Explicit Native stop is different. Stop only truly exclusive resources and exact captured workers; no duplicated lifetime ledger or global kill.
+7. Human results are short: Message sent, Timer initialized, Watcher initialized, History synchronized, or a short actual error. Sent/accepted0 means completed supported Native submission, not application acknowledgement or model completion. Absence of an extra receipt alone no longer means uncertain. Known failures and partial/failed unknown operations remain real errors/uncertain5 without automatic retry. Existing field names/exit categories stay; accepted semantics are explicitly updated for CLI/MCP/void APIs. Verbose keeps safe details; no confirmation sermon or backend/proof jargon by default.
+
+# Changes
+All proposed files below are FULL artifacts under git-harness/. Modify paths are relative to specs/current/git-harness and must match the recorded base before eventual application. Preserve unaffected R IDs/requirements and archived historical evidence. Add path must be absent at base. No removal of a current contract file.
+
+| Action | Path | Scope |
+|---|---|---|
+| Modify | SPEC.md | Native inbox, selected-target model, no duplicate ownership,5s managed history/shared lifetime |
+| Modify | FEATURE-001.md | Shorthand/interactive selection, short submission output/defaults |
+| Modify | FEATURE-002.md | Native discovery/advisory launch, no ownership ledgers, stable identity/legacy continuity |
+| Modify | FEATURE-003.md | Native inbox/submission outcomes/current actions/shared detach/diagnostics |
+| Modify | FEATURE-004.md | Actual trigger tracking without ownership epochs, short starts |
+| Modify | FEATURE-005.md | Scheduled/cold history, save recovery independent of launch admission |
+| Modify | FEATURE-006.md | Lightweight lifecycle/selected restoration and owned Channels cleanup |
+| Modify | FEATURE-007.md | Codex Native attach/independent refusal and backend lifetime |
+| Modify | FEATURE-008.md | Claude direct Inbox migration/native policy/history |
+| Modify | FEATURE-009.md | OpenCode shared views/root selection/detach and cold history |
+| Modify | FEATURE-010.md | Pi completed void submission/current selection/cold history |
+| Modify | FEATURE-011.md | Focused resilience/inbox/shared-lifetime proof; existing release policy retained |
+| Modify | FEATURE-012.md | AG native modes/periodic cold read/current action association |
+| Modify | FEATURE-013.md | General MCP fidelity/new submission meaning/advisory terminal run/Channels cleanup |
+| Modify | scenarios/FEATURE-001-clear-human-results.feature | Complete submission versus genuine partial unknown |
+| Modify | scenarios/FEATURE-002-stable-agent-lifecycle.feature | Reboot/no ledgers/shared detach instead of private generation assertions |
+| Modify | scenarios/FEATURE-002-local-fleet-simplification.feature | Interactive choice/inbox/no built-in terminal fallback |
+| Modify | scenarios/FEATURE-004-agent-automation.feature | Actual resource/current-selection semantics and selective migration |
+| Modify | scenarios/FEATURE-005-default-history-quiet-warnings.feature | Periodic/parent-death/partial record/selection takeover |
+| Modify | scenarios/FEATURE-005-portable-history.feature | Preserve recoverable import and saved-context choice |
+| Add | scenarios/FEATURE-002-resilient-native-launch.feature | Bare/explicit/interactive/live-choice/native refusal |
+
+# Proposed execution DAG and initial estimates
+These are reserved IDs/provisional complexity points, not task assignments, settled estimates or implementation authorization. Create canonical task records only after packet approval and settle ONE developer/reviewer batch before release implementation. Discovery102 initial5 remains separate; prior accepted work/elapsed failures are excluded.
+
+| Task | Verifiable outcome | Initial points | Dependencies |
+|---|---|---:|---|
+| TASK-103 | Claude stdlib Inbox migration/owned Channels cleanup, actual receiving/history semantics and owning controls | 5 | TASK102, approved023 |
+| TASK-104 | Remove duplicate ownership machinery; Native-discovered remembered/explicit/advisory launch and legacy/resource-current selection | 8 | TASK102, approved023 |
+| TASK-105 | Native resume/attach/shared frontend cleanup, Codex backend ownership and OpenCode detach/cancel reconciliation | 5 | TASK104 |
+| TASK-106 |5s managed history/startup catch-up, stable live/cold codecs and crash/idempotent existing-history preservation | 8 | TASK103, TASK104 |
+| TASK-107 | Common short results and consistent CLI/MCP completed-submission semantics/docs/examples | 2 | TASK103, TASK104, TASK105, TASK106 |
+| TASK-108 | Integrate components, next available1.0.x/version/docs, full portable/branch/native/package/privacy and final release readiness | 8 | TASK103–107 |
+
+Initial implementation total36; total discovery+implementation41. No calibrated ETA inferred from points. Task104's removal/current-callback boundary and106's storage/native-read boundary are coupled changes requiring their own controls;108 reuses established release route but spans changed all-client lifecycle,history,submission modes. Split a material further research gap before product expansion; do not inflate points for elapsed retries. Scope documents/examples belong to each owning deliverable; no standalone editorial task or duplicate check gate.
+
+# Proportional verification and delivery
+Keep existing four portable cells/seven protected jobs, at least85% product branch coverage, five native adapters' existing acceptance suites/common5-switch cycle, all20 synthetic codec routes and general MCP roundtrips. Reuse unchanged adequate evidence at its real scope; replace obsolete private-generation/Channel-output fixture assumptions with required behavior. Add only focused owning regressions for Native inbox/frame/history, real native refusal, shared view detachment, stale callback/resource, reboot/missed-exit/cold read, periodic stable-prefix/loss-only/idempotence and remaining save/import faults. No new all-client/all-pairs concurrency matrix, transport broker, per-phase watchdog or receipt framework.
+
+Actual Native verification uses existing isolated Linux Docker/hostedmacOS/latestclients/fixedmocks, no owner profiles/real credentials/paid inference. Record source/version/mode separately from outcome. A custom-provider AG fixture does not prove authenticated shared-server mode; preserve/report actual limits rather than bypass Native prerequisites. No support reduction or gate waiver is implicit.
+
+Release readiness retains full tests/build/fresh offline29/source-resources-licenses-plainSDK metadata parity and bounded final source/artifact/publiclog privacy. Existing three complete7-job greens on one finalmainSHA, exact build-only release and independent readiness verdict remain. Manager then applies/archives approved023 after base/content checks, performs owner-authorized exact-source tag/TrustedPublishing, verifies actual PyPI bytes/provenance and safe cleanup. No publication is authorized merely by component acceptance or this draft; preserve1.0.9 and earlier tags/files, private evidence and owner state.
+
+# Out of scope
+No forced portable-format migration, branch merge engine, transcript rewrite/deletion, central service/registry, duplicate owner metadata under another name, generic plugin/container framework, real-account/paid-model testing, global profile scan, message delivery via terminal emulation, fake native receipts/permission class, new dependency or public transport override. No new test matrix/CI runner pool/protection change. Runtime paths, caches and PID files are not automatically all disposable; preserve actual conversation/import information and real worker safety while removing obsolete ownership requirements.
 
 # Review and approval
-Pending full artifacts and independent static review. Owner confirmed scope, not this incomplete packet.
-
-# Native behavior prerequisite refinement
-Owner additionally directs same-nativeSID/same-cwd/multiple-terminal research for all five harnesses as the reference for Git Harness behavior. Hold unconditional fresh-SID-on-Continue design while comparing native attach/resume/fork/reject behavior and persistence/exit limits. Confirmed latest-selection routing, old conversation preservation and removal of duplicated ownership ledgers remain. Existing packet is still an incomplete draft; no full artifact/static approval/implementation authority. See canonical TASK102 for scoped research owners.
-
-# Native comparison outcome
-Completed source/docs comparison in TASK102 and linkedmanager matrix: native behavior differs by backend/mode. Proposed023 uses Native resume/attach after live-session advisory rather than automatic fork/newSID; Native lock/refusal stays a clear Native result. Explicit independent-conversation forks remain distinct. Confirmed latestGHtarget/oldclientpreservation does not imply freezing a shared backend transcript. Codex ownedbackendfinalization and OpenCode previously approved cancel-on-quit require explicit shared-view lifecycle decisions in full artifacts. Current source remains unchanged; do not begin implementation from this incomplete draft.
-
-# Owner recommendation approval — 2026-12-25
-Owner explicitly confirmed/approved the Native-informed recommendations after the comparison: use Native resume/attach after advisory Continue; no automatic fork/duplicated ownership ledger/refusal bypass. Old-client preservation means no GH stop/reset, not immutable shared transcript. Reconcile Codex backend ownership/detach and OpenCode shared-view cancellation accordingly. Latest GH selection remains routing/sync target. This approves the recommendations and authorizes full spec-plan; proposed artifacts are not yet complete or independently reviewed.
-
-Draft authorship: developer1 proposed FEATURE006–010 only; manager SPEC/001–005/011–012/scenarios/plan. Preserve existing R IDs and unaffected content. No product/current-spec/owner-state/Native changes. Independent static review and explicit artifact/implementation prerequisites follow; no new generic scope questionnaire.
+Full21artifacts now prepared; independent static review pending. Owner approval above covers recommendations/scope, not an unseen artifact revision. Current base/fullcontent/link consistency and affected review must be complete before exactpacket approval and task-estimate batch. No implementation/current-contract application/Native research continuation is authorized by this DRAFT.
