@@ -210,14 +210,14 @@ def test_visible_atomic_input_or_dialog_shaped_surface_refuses(owned, surface):
 
 
 @pytest.mark.parametrize(
-    "change", ["owner", "runtime", "birth", "executable", "uid", "cwd", "mode", "platform"]
+    "change", ["owner", "logical_id", "birth", "executable", "uid", "cwd", "mode", "platform"]
 )
 def test_native_owner_is_not_inferred_from_footer_or_pane(owned, monkeypatch, change):
     native = owned.request.session
     if change == "owner":
         native = replace(native, owner=None)
-    elif change == "runtime":
-        native = replace(native, owner=replace(native.owner, runtime_id="other"))
+    elif change == "logical_id":
+        native = replace(native, owner=replace(native.owner, agent_id=""))
     elif change == "birth":
         native = replace(
             native, owner=replace(native.owner, process=replace(native.owner.process, created_at=1))

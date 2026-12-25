@@ -31,6 +31,18 @@ def native_arguments(native):
     return ("--native-capture", json.dumps(capture, sort_keys=True, separators=(",", ":")))
 
 
+def native_from_capture(capture):
+    """Decode the same frozen TEST recipient passed by native_arguments."""
+    owner = RuntimeOwner(capture["agent_id"], ProcessIdentity(**capture["process"]))
+    return NativeSession(
+        capture["harness"],
+        capture["session_id"],
+        Path(capture["launch_directory"]),
+        capture["endpoints"],
+        owner=owner,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", type=Path, required=True)
@@ -58,20 +70,12 @@ def main():
         session.os.replace = replace
     if args.ignore_term:
         signal.signal(signal.SIGTERM, lambda *args: None)
-    capture = json.loads(args.native_capture)
-    owner = RuntimeOwner(capture["agent_id"], ProcessIdentity(**capture["process"]))
-    native = NativeSession(
-        capture["harness"],
-        capture["session_id"],
-        Path(capture["launch_directory"]),
-        capture["endpoints"],
-        owner=owner,
-    )
+    native = native_from_capture(json.loads(args.native_capture))
     target = Target(args.target, native.launch_directory)
     spec = WorkerSpec(
         target,
         args.kind,
-        owner,
+        native.owner,
         json.loads(args.configuration),
         (sys.executable, *sys.argv),
         args.name,

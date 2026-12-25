@@ -12,8 +12,10 @@ from pathlib import Path
 import psutil
 import pytest
 
+from git_harness.harnesses.base import DiscoverResult
 from git_harness.processes import ProcessIdentity, read_workers, stop_workers
 from git_harness.session import NativeSession, RuntimeOwner, Target, atomic_json, register
+from tests.support.worker_program import native_arguments
 
 pytestmark = pytest.mark.integration
 PROGRAM = Path(__file__).resolve().parents[1] / "support/timer_program.py"
@@ -23,7 +25,7 @@ PROGRAM = Path(__file__).resolve().parents[1] / "support/timer_program.py"
 def target(workspace, fake_harness):
     owner = psutil.Process()
     target = Target(workspace.work / ".harness/agent.json", workspace.work)
-    register(
+    data = register(
         target,
         NativeSession(
             "fake",
@@ -34,12 +36,24 @@ def target(workspace, fake_harness):
         fake_harness,
         1,
     )
+    captured = NativeSession(
+        "fake",
+        str(workspace.root),
+        workspace.work,
+        owner=RuntimeOwner(data["agent_id"], ProcessIdentity(owner.pid, owner.create_time())),
+    )
+    fake_harness.discover = lambda request: DiscoverResult(captured, ("fixture caller Native",))
     atomic_json(workspace.root / "timer-state.json", {"available": True, "activity": "idle"})
     try:
         yield target
     finally:
         if target.path.exists():
             stop_workers(target, 2)
+
+
+@pytest.fixture
+def native(target, fake_harness):
+    return fake_harness.discover(None).session
 
 
 def wait_for(predicate):
@@ -67,11 +81,12 @@ def admissions(workspace):
     return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
 
 
-def spawn(processes, target, *options):
+def spawn(processes, target, native, *options):
     return processes.spawn(
         [
             sys.executable,
             str(PROGRAM),
+            *native_arguments(native),
             "timer",
             "--target",
             str(target.path),
@@ -83,9 +98,9 @@ def spawn(processes, target, *options):
 
 
 def test_actual_foreground_timer_delivers_utf8_scheduled_instant_and_ctrl_c_cleans(
-    target, workspace, processes
+    native, target, workspace, processes
 ):
-    process = spawn(processes, target, "--every", "300ms", "--message", "Проверь работу")
+    process = spawn(processes, target, native, "--every", "300ms", "--message", "Проверь работу")
     record = wait_for(lambda: next(iter(read_workers(target, "timers")), None))
     delivered = wait_for(lambda: admissions(workspace))
     payload = delivered[0]["payload"]
@@ -106,12 +121,15 @@ def test_actual_foreground_timer_delivers_utf8_scheduled_instant_and_ctrl_c_clea
     assert not list(workspace.work.glob("*.log"))
 
 
-def test_background_ready_actual_pid_original_cwd_duplicate_and_stop(target, workspace, processes):
+def test_background_ready_actual_pid_original_cwd_duplicate_and_stop(
+    native, target, workspace, processes
+):
     log = workspace.work / "explicit.log"
     log.write_text("keep existing\n")
     process = spawn(
         processes,
         target,
+        native,
         "--every",
         "1h",
         "--background",
@@ -130,7 +148,7 @@ def test_background_ready_actual_pid_original_cwd_duplicate_and_stop(target, wor
     assert record["command"][0] == psutil.Process(record["pid"]).cmdline()[0]
     assert "--worker-bootstrap" not in record["command"]
     assert record["command"][1] == str(PROGRAM)
-    duplicate = spawn(processes, target, "--every", "60m", "--name", "other", "--quiet")
+    duplicate = spawn(processes, target, native, "--every", "60m", "--name", "other", "--quiet")
     out, err = duplicate.communicate()
     assert duplicate.returncode == 0 and out == b"" and err == b""
     assert len(read_workers(target, "timers")) == 1
@@ -145,10 +163,10 @@ def test_background_ready_actual_pid_original_cwd_duplicate_and_stop(target, wor
     "state,code", [({"available": False}, 3), ({"available": True, "result": "uncertain"}, 5)]
 )
 def test_confirmed_offline_or_uncertain_admission_exits_without_retry(
-    target, workspace, processes, state, code
+    native, target, workspace, processes, state, code
 ):
     atomic_json(workspace.root / "timer-state.json", state)
-    process = spawn(processes, target, "--every", "50ms", "--unavailable-timeout", "0")
+    process = spawn(processes, target, native, "--every", "50ms", "--unavailable-timeout", "0")
     out, err = process.communicate()
     assert process.returncode == code
     if records := read_workers(target, "timers"):
@@ -160,10 +178,10 @@ def test_confirmed_offline_or_uncertain_admission_exits_without_retry(
 
 
 def test_busy_unknown_and_offline_recover_same_owner_without_native_queue_flood(
-    target, workspace, processes
+    native, target, workspace, processes
 ):
     atomic_json(workspace.root / "timer-state.json", {"available": None})
-    process = spawn(processes, target, "--every", "100ms", "--unavailable-timeout", "200ms")
+    process = spawn(processes, target, native, "--every", "100ms", "--unavailable-timeout", "200ms")
     wait_for(lambda: read_workers(target, "timers"))
     time.sleep(0.25)  # Unknown must not exhaust the confirmed-offline budget.
     assert process.poll() is None and admissions(workspace) == []
@@ -181,8 +199,10 @@ def test_busy_unknown_and_offline_recover_same_owner_without_native_queue_flood(
     assert process.returncode == 0
 
 
-def test_owner_removal_exits_and_releases_resources(target, workspace, processes, monkeypatch):
-    process = spawn(processes, target, "--every", "1h")
+def test_owner_removal_exits_and_releases_resources(
+    native, target, workspace, processes, monkeypatch
+):
+    process = spawn(processes, target, native, "--every", "1h")
     wait_for(lambda: read_workers(target, "timers"))
     target.path.unlink()
     out, err = process.communicate()
@@ -197,11 +217,11 @@ def test_owner_removal_exits_and_releases_resources(target, workspace, processes
 
 
 def test_background_initialization_failure_preserves_typed_offline_exit_and_no_record(
-    target, workspace, processes
+    native, target, workspace, processes
 ):
     atomic_json(workspace.root / "timer-state.json", {"available": False})
     process = spawn(
-        processes, target, "--every", "1h", "--background", "--unavailable-timeout", "0"
+        processes, target, native, "--every", "1h", "--background", "--unavailable-timeout", "0"
     )
     out, err = process.communicate()
     assert process.returncode == 3 and not out and b"unavailable" in err
@@ -211,7 +231,7 @@ def test_background_initialization_failure_preserves_typed_offline_exit_and_no_r
 @pytest.mark.parametrize("command,kind", [("timer", "timers"), ("watcher", "watchers")])
 @pytest.mark.parametrize("flag", ["-bv", "-vb"])
 def test_background_clusters_preserve_python_option_and_initialize_one_foreground_worker(
-    target, workspace, processes, command, kind, flag
+    native, target, workspace, processes, command, kind, flag
 ):
     path = workspace.work / "watched"
     path.mkdir()
@@ -221,6 +241,7 @@ def test_background_clusters_preserve_python_option_and_initialize_one_foregroun
             sys.executable,
             "-b",
             str(PROGRAM),
+            *native_arguments(native),
             command,
             "--target",
             str(target.path),
@@ -248,13 +269,16 @@ def test_background_clusters_preserve_python_option_and_initialize_one_foregroun
     assert read_workers(target, kind) == []
 
 
-def test_shared_bootstrap_rejects_recursive_application_background_without_a_second_worker(target):
+def test_shared_bootstrap_rejects_recursive_application_background_without_a_second_worker(
+    native, target
+):
     from git_harness.errors import GitHarnessError
     from git_harness.processes import WorkerSpec, start_background
-    from git_harness.session import read_registration, registered_owner
 
-    owner = registered_owner(target, read_registration(target))[0]
-    spec = WorkerSpec(target, "timers", owner, {"every": 60}, ("git-harness", "timer"))
+    owner = native.owner
+    spec = WorkerSpec(
+        target, "timers", owner, {"every": 60}, ("git-harness", "timer"), native=native
+    )
     with pytest.raises(GitHarnessError, match="before initialization") as error:
         start_background(spec, ("-b", str(PROGRAM), "timer", "--every", "1m", "-bv"), 3)
     assert error.value.exit_code == 2

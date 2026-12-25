@@ -18,6 +18,7 @@ from git_harness.session import (
     read_registration,
     register,
 )
+from tests.support.worker_program import native_arguments
 
 pytestmark = pytest.mark.integration
 PROGRAM = Path(__file__).resolve().parents[1] / "support/watcher_program.py"
@@ -38,9 +39,11 @@ def watcher(workspace, fake_harness, processes):
     launch = workspace.work / "agents/manager/1"
     launch.mkdir(parents=True)
     target = Target(launch / ".harness/agent.json", launch)
-    owner = RuntimeOwner(
-        "", ProcessIdentity(process.pid, process.create_time()))
-    register(target, NativeSession("fake", "native-A", launch, owner=owner), fake_harness, 1)
+    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
+    data = register(target, NativeSession("fake", "native-A", launch, owner=owner), fake_harness, 1)
+    native = NativeSession(
+        "fake", "native-A", launch, owner=RuntimeOwner(data["agent_id"], owner.process)
+    )
     capture, control = workspace.root / "capture.jsonl", workspace.root / "control.json"
     atomic_json(control, {"available": True})
     tasks = workspace.work / "tasks"
@@ -52,6 +55,7 @@ def watcher(workspace, fake_harness, processes):
                 [
                     sys.executable,
                     str(PROGRAM),
+                    *native_arguments(native),
                     "--capture",
                     str(capture),
                     "--control",
@@ -66,6 +70,7 @@ def watcher(workspace, fake_harness, processes):
                 [
                     sys.executable,
                     str(PROGRAM),
+                    *native_arguments(native),
                     "--capture",
                     str(capture),
                     "--control",

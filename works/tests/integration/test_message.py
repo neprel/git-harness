@@ -11,7 +11,13 @@ import pytest
 from git_harness.cli import main
 from git_harness.delivery import DeliveryResult, DeliveryStatus, deliver, message_payload
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.base import Activity, Capability, ProbeResult, Unsupported
+from git_harness.harnesses.base import (
+    Activity,
+    Capability,
+    DiscoverResult,
+    ProbeResult,
+    Unsupported,
+)
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner, Target, register
 
@@ -23,7 +29,7 @@ def recipient(workspace, fake_harness, monkeypatch):
     process = psutil.Process()
     owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
     target = Target(workspace.work / "recipient/agent.json", workspace.work)
-    register(
+    data = register(
         target,
         NativeSession(
             "fake",
@@ -34,6 +40,18 @@ def recipient(workspace, fake_harness, monkeypatch):
         ),
         fake_harness,
         1,
+    )
+    captured = NativeSession(
+        "fake",
+        "A",
+        workspace.work,
+        endpoints={"tmux_pane_id": "%7", "tmux_socket": "/private/tmux"},
+        owner=replace(owner, agent_id=data["agent_id"]),
+    )
+    monkeypatch.setattr(
+        fake_harness,
+        "discover",
+        lambda request: DiscoverResult(captured, ("caller Native capture",)),
     )
     monkeypatch.setitem(HARNESSES, "fake", fake_harness)
     monkeypatch.setattr(sys, "stdin", io.StringIO(""))
@@ -139,13 +157,13 @@ def test_native_timeout_is_uncertain_never_fallback(recipient, fake_harness, mon
 def test_owner_change_and_dead_owner_refuse(recipient, fake_harness, monkeypatch):
     from git_harness import session
 
-    owner = session.registered_owner(recipient, session.read_registration(recipient))[0]
+    owner = session.current_session(recipient, HARNESSES, 1).owner
     result = deliver(
         recipient, "hello", HARNESSES, 1, expected_owner=replace(owner, agent_id="old")
     )
     assert result.status == DeliveryStatus.UNAVAILABLE
-    monkeypatch.setattr(session, "registered_owner", lambda t, d: (owner, False))
-    assert deliver(recipient, "hello", HARNESSES, 1).status == DeliveryStatus.UNAVAILABLE
+    monkeypatch.setattr(session, "process_alive", lambda identity: False)
+    assert deliver(recipient, "hello", HARNESSES, 1).status == DeliveryStatus.UNCERTAIN
     assert fake_harness.sent == []
 
 
@@ -186,12 +204,14 @@ def test_successful_reply_uses_absolute_from_in_other_directory(
     workspace, recipient, fake_harness, monkeypatch
 ):
     second = Target(workspace.work / "second/agent.json", workspace.work)
-    from git_harness.session import native_session, read_registration, registered_owner
+    from git_harness.session import current_session
 
-    data = read_registration(recipient)
-    owner = registered_owner(recipient, data)[0]
-    register(
-        second, replace(native_session(recipient, data, owner), session_id="B"), fake_harness, 1
+    second_native = replace(current_session(recipient, HARNESSES, 1), session_id="B")
+    register(second, second_native, fake_harness, 1)
+    monkeypatch.setattr(
+        fake_harness,
+        "discover",
+        lambda request: DiscoverResult(second_native, ("second caller capture",)),
     )
     envelope = json.loads(message_payload("hello", second))
     monkeypatch.chdir(workspace.environment["HOME"])

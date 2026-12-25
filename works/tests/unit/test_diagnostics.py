@@ -54,10 +54,12 @@ def test_open_failure_preserves_operation_and_reports_only_when_requested(tmp_pa
     target = Target(tmp_path / "agent.json", tmp_path)
     (target.path.parent / "diagnostics.log").mkdir()
     events, warnings = [], []
+
     def operation():
         events.append("run")
         diagnostics.warn("discarded diagnostic")
         return status
+
     assert diagnostics.run_with_diagnostics(target, operation, warning=warnings.append) == status
     assert events == ["run"] and warnings == ["Diagnostic logging is unavailable."]
     assert not target.runtime_directory.exists()
@@ -113,9 +115,12 @@ def test_all_post_open_failures_defer_without_changing_operation_or_cleanup(
             print("cleanup warning", file=sys.stderr)
             events.append("cleanup")
 
-    assert diagnostics.run_with_diagnostics(
-        target, operation, warning=lambda message: print(message, file=sys.stderr)
-    ) == status
+    assert (
+        diagnostics.run_with_diagnostics(
+            target, operation, warning=lambda message: print(message, file=sys.stderr)
+        )
+        == status
+    )
     assert events == ["prepare", "spawn", "native-exit", "cleanup"]
     error = capsys.readouterr().err
     assert error == "Diagnostic logging is unavailable.\n"
@@ -223,7 +228,6 @@ def test_checkpoint_failure_keeps_closed_correlated_log_and_original_warning(
         assert operation() == ExitCode.UNCERTAIN
         assert not (target.path.parent / "diagnostics.log").exists()
     assert warnings == ["original native history checkpoint failed"]
-    stop.assert_called_once()
-    assert stop.call_args.kwargs["expected_owner"] is native.owner
+    stop.assert_not_called()  # Exit checkpoint cannot borrow today's workers.
     captured = capsys.readouterr()
     assert not captured.out and not captured.err

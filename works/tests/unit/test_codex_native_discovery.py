@@ -22,9 +22,11 @@ def recipient(tmp_path, monkeypatch):
     native = session.NativeSession("codex", sid, home)
     calls = []
     row = api.Thread(sid, home, None, "idle", (), True, True, None, False, "0.180.0")
+
     def native_home(environment):
         assert isinstance(environment.get("HOME"), str)  # actual peer, not empty caller environment
         return home
+
     monkeypatch.setattr(storage, "native_home", native_home)
     with tempfile.TemporaryDirectory(prefix="gh-codex-") as directory:
         path = Path(directory) / "native.sock"
@@ -32,41 +34,56 @@ def recipient(tmp_path, monkeypatch):
             server.bind(str(path))
             server.listen()
             request = DiscoverRequest(
-                home, {}, sid, {"socket": str(path)},
-                history_context=read_context.encode(native, home, "0.180.0"), timeout=1,
+                home,
+                {},
+                sid,
+                {"socket": str(path)},
+                history_context=read_context.encode(native, home, "0.180.0"),
+                timeout=1,
             )
             monkeypatch.setattr(owned, "endpoint_identity", lambda endpoint: ("actual alias", 1))
+
             def verify(identity, endpoint, cwd, profile, budget):
                 assert identity.pid == os.getpid()
                 assert (endpoint, cwd, profile) == (path, home, home)
                 assert 0 < budget.remaining() <= 1
                 calls.append("server")
+
             monkeypatch.setattr(owned, "server", verify)
+
             class Client:
                 def __init__(self, endpoint, identity, profile, timeout):
                     assert identity.pid == os.getpid() and endpoint == path and profile == home
                     assert 0 < timeout <= 1
                     calls.append("client")
+
                 def __enter__(self):
                     return self
+
                 def __exit__(self, *args):
                     pass
+
                 def loaded(self):
                     calls.append("loaded")
                     return [sid]
+
                 def thread(self, selected, cwd):
                     assert (selected, cwd) == (sid, home)
                     calls.append("thread")
                     return row
+
             monkeypatch.setattr(api, "Client", Client)
             for name in ("registered_owner", "_proofs", "owner_from_entry"):
-                monkeypatch.setattr(session, name, lambda *a: pytest.fail("legacy owner lookup"))
+                monkeypatch.setattr(
+                    session, name, lambda *a: pytest.fail("legacy owner lookup"), raising=False
+                )
             yield SimpleNamespace(request=request, calls=calls, server=server)
 
 
 @pytest.mark.parametrize("saved_origin", [True, False])
 def test_fresh_daemon_and_direct_root_discovery_has_no_owner_ledger_or_model_call(
-    recipient, saved_origin,
+    recipient,
+    saved_origin,
 ):
     from dataclasses import replace
 
@@ -87,16 +104,20 @@ def test_changed_or_unverified_native_root_never_becomes_current(recipient, monk
     if change == "uid":
         monkeypatch.setattr(runtime, "peer_identity", lambda _: (os.getpid(), os.getuid() + 1))
     elif change == "server":
+
         def unknown(*args):
             raise api.APIError("Native process association cannot be established")
+
         monkeypatch.setattr(owned, "server", unknown)
     elif change == "root":
         monkeypatch.setattr(owned, "root", lambda *args: None)
     else:
         calls = []
+
         def replaced(endpoint):
             calls.append(endpoint)
             return ("alias", len(calls))
+
         monkeypatch.setattr(owned, "endpoint_identity", replaced)
     with pytest.raises(api.APIError):
         runtime.discover(recipient.request)

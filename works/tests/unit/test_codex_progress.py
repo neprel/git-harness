@@ -279,9 +279,7 @@ def test_hook_reader_accepts_exported_diagnostics_above_old_reader_ceiling(tmp_p
     assert path.stat().st_size == size
     exported = exporter["export_roots"]({"core": core}, tmp_path / "export")
     assert exported["complete_regular_files"]
-    rows = exporter["hook_command_outcomes"](
-        tmp_path / "export/core/diagnostics.log"
-    )
+    rows = exporter["hook_command_outcomes"](tmp_path / "export/core/diagnostics.log")
     assert rows == [
         {
             "event_name": "SessionStart",
@@ -1050,7 +1048,7 @@ def test_actual_finish_drains_only_ready_postexit_detail_before_unchanged_assert
     detail = "  └ hook timed out after 3s\n".encode()
     chunks, writes, waits, selects, reads = [b"/quit\r\n", header, detail], [], [], [], []
     view = SimpleNamespace(
-        proof=None,
+        helper=None,
         state={},
         trust_seen=None,
         trust_selected=None,

@@ -179,14 +179,14 @@ def test_changed_process_after_receipt_is_uncertain_not_a_second_submission(nati
     assert sum(isinstance(call, tuple) and call[0] == "queue" for call in live.calls) == 1
 
 
-@pytest.mark.parametrize("field", ["owner", "context", "socket", "runtime"])
+@pytest.mark.parametrize("field", ["owner", "context", "socket", "logical_id"])
 def test_incomplete_owned_context_cannot_connect(native, live, field):
     if field == "owner":
         native = replace(native, owner=None)
     elif field == "context":
         native = replace(native, history_context=None)
-    elif field == "runtime":
-        native = replace(native, owner=replace(native.owner, runtime_id="other"))
+    elif field == "logical_id":
+        native = replace(native, owner=replace(native.owner, agent_id=""))
     else:
         native = replace(native, endpoints={})
     result = runtime.OwnedAdapter().send(SendRequest(native, "one", 1, native.owner))
@@ -401,7 +401,7 @@ def test_live_history_refuses_unverified_root_or_path(native, live, changes):
 @pytest.mark.parametrize("changed", ["owner", "peer"])
 def test_live_history_rechecks_original_owner_and_peer(native, live, changed):
     if changed == "owner":
-        native = replace(native, owner=replace(native.owner, runtime_id="another-owner"))
+        native = replace(native, owner=replace(native.owner, agent_id=""))
     else:
         live.fail_after = True
     with pytest.raises(HistoryConflict, match="live history path is unverified"):

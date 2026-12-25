@@ -6,17 +6,27 @@ import os
 from pathlib import Path
 
 from fake_harness import FakeHarness
+from worker_program import native_from_capture
 
 from git_harness.cli import main
 from git_harness.delivery import DeliveryResult, DeliveryStatus
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.base import Activity, Capability, ProbeResult, Unsupported
+from git_harness.harnesses.base import (
+    Activity,
+    Capability,
+    DiscoverResult,
+    ProbeResult,
+    Unsupported,
+)
 
 
 class RecordingHarness(FakeHarness):
-    def __init__(self, capture, control):
+    def __init__(self, capture, control, native):
         super().__init__()
-        self.capture, self.control = capture, control
+        self.capture, self.control, self.native = capture, control, native
+
+    def discover(self, request):
+        return DiscoverResult(self.native, ("caller frozen Native",))
 
     def state(self):
         return json.loads(self.control.read_text())
@@ -49,6 +59,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(allow_abbrev=False)
     parser.add_argument("--capture", type=Path, required=True)
     parser.add_argument("--control", type=Path, required=True)
+    parser.add_argument("--native-capture", required=True)
     args, command = parser.parse_known_args()
-    HARNESSES["fake"] = RecordingHarness(args.capture, args.control)
+    HARNESSES["fake"] = RecordingHarness(
+        args.capture, args.control, native_from_capture(json.loads(args.native_capture))
+    )
     raise SystemExit(main(command))
