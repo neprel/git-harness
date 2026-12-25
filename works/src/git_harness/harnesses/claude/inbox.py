@@ -72,7 +72,7 @@ def discover(request):
         "claude", request.session_id, request.launch_directory.resolve(),
         request.endpoints or {}, history_context=request.history_context,
     )
-    home = read_context.home(native)
+    home = read_context.home(native) if native.history_context is not None else None
     address = endpoint(native.endpoints.get("socket"))
     budget.remaining()
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
@@ -85,8 +85,10 @@ def discover(request):
         identity = ProcessIdentity(pid, process.create_time())
         from .storage import native_home
 
-        if native_home(process.environ()) != home:
+        actual_home = native_home(process.environ())
+        if home is not None and actual_home != home:
             raise supervisor.OwnedUnknown("Claude Inbox profile differs from selected origin")
+        home = actual_home
         state = metadata.observe(
             home, pid, native.session_id, native.launch_directory, budget.remaining()
         )

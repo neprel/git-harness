@@ -330,8 +330,9 @@ def test_native_discovery_exhausted_budget_never_connects(fresh_native, monkeypa
         inbox.discover(replace(fresh_native.request, timeout=timeout))
 
 
+@pytest.mark.parametrize("saved_origin", [True, False])
 def test_current_discovery_probe_and_submission_ignore_unusable_legacy_authority(
-    recipient, monkeypatch,
+    recipient, monkeypatch, saved_origin,
 ):
     from git_harness import history_origins, session
 
@@ -339,13 +340,16 @@ def test_current_discovery_probe_and_submission_ignore_unusable_legacy_authority
     target.path.parent.mkdir(parents=True, exist_ok=True)
     session.atomic_json(target.path, recipient.owned.data)
     with session.mutation_lock(target, 1):
-        history_origins.preserve(target, recipient.native)
+        if saved_origin:
+            history_origins.preserve(target, recipient.native)
     legacy = target.runtime_directory / "owners.json"
     raw = json.dumps({
         "version": 2, "target": str(target.path), "bindings": [],
         "current": {"entry": {"owner": {"invalid old proof": True}}},
         "launch": {"old boot": "unknown"},
     }).encode()
+    if not saved_origin:
+        raw = b"unreadable legacy owner JSON; no Native action authority"
     legacy.write_bytes(raw)
     for name in ("registered_owner", "_proofs", "owner_from_entry"):
         monkeypatch.setattr(session, name, lambda *a: pytest.fail("old admission authority"))

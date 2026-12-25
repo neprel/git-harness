@@ -504,10 +504,17 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
         raise GitHarnessError(
             "unsupported", "selected harness is unsupported", ExitCode.UNSUPPORTED
         )
-    origins = tuple(
-        native for native in history_origins.load(target)
-        if (native.harness, native.session_id) == (harness, sid)
-    )
+    try:
+        origins = tuple(
+            native for native in history_origins.load(target)
+            if (native.harness, native.session_id) == (harness, sid)
+        )
+    except (OSError, ValueError, GitHarnessError):
+        # Preserve unreadable old data unchanged. A Native-owned live endpoint
+        # may still provide its current context without that historical hint.
+        origins = ()
+    if not origins:
+        origins = (NativeSession(harness, sid, target.launch_directory),)
     results = []
     for origin in origins:
         result = adapter.discover(DiscoverRequest(

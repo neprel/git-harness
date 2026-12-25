@@ -286,7 +286,7 @@ class ManagedAdapter(Adapter):
         return replace(result, session=native)
 
     def discover(self, request):
-        if request.history_context is not None:
+        if request.registration_path is not None or request.history_context is not None:
             try:
                 return inbox.discover(request)
             except inbox.ERRORS:

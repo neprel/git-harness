@@ -10,7 +10,7 @@ import pytest
 
 from git_harness import session
 from git_harness.harnesses.base import DiscoverRequest
-from git_harness.harnesses.codex import api, owned, read_context, runtime
+from git_harness.harnesses.codex import api, owned, read_context, runtime, storage
 
 pytestmark = pytest.mark.unit
 
@@ -22,6 +22,10 @@ def recipient(tmp_path, monkeypatch):
     native = session.NativeSession("codex", sid, home)
     calls = []
     row = api.Thread(sid, home, None, "idle", (), True, True, None, False, "0.180.0")
+    def native_home(environment):
+        assert isinstance(environment.get("HOME"), str)  # actual peer, not empty caller environment
+        return home
+    monkeypatch.setattr(storage, "native_home", native_home)
     with tempfile.TemporaryDirectory(prefix="gh-codex-") as directory:
         path = Path(directory) / "native.sock"
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as server:
@@ -60,8 +64,16 @@ def recipient(tmp_path, monkeypatch):
             yield SimpleNamespace(request=request, calls=calls, server=server)
 
 
-def test_fresh_daemon_and_direct_root_discovery_has_no_owner_ledger_or_model_call(recipient):
-    result = runtime.discover(recipient.request)
+@pytest.mark.parametrize("saved_origin", [True, False])
+def test_fresh_daemon_and_direct_root_discovery_has_no_owner_ledger_or_model_call(
+    recipient, saved_origin,
+):
+    from dataclasses import replace
+
+    request = (
+        recipient.request if saved_origin else replace(recipient.request, history_context=None)
+    )
+    result = runtime.discover(request)
     assert result.session.owner.process.pid == os.getpid()
     assert result.session.session_id == recipient.request.session_id
     assert result.session.runtime_context is None

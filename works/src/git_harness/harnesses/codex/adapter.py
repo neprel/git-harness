@@ -47,7 +47,7 @@ class Adapter:
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:
         if not supported_platform():
             return unavailable(Capability.DISCOVER)
-        if request.history_context is not None:
+        if request.registration_path is not None or request.history_context is not None:
             from . import api, runtime
 
             try:

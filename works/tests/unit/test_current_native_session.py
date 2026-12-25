@@ -36,6 +36,8 @@ def current(tmp_path, monkeypatch):
         name = "fixture"
         def discover(self, request):
             calls.append(request)
+            if request.history_context is None:
+                return Unsupported(Capability.DISCOVER, "copied endpoint has no Native match")
             return DiscoverResult(replace(
                 native, history_context=request.history_context,
                 owner=session.RuntimeOwner("", identity),
@@ -60,11 +62,11 @@ def test_selected_action_uses_opaque_location_exact_target_and_ephemeral_native_
     assert 0 < request.timeout <= 1
 
 
-def test_copied_descriptor_without_local_origin_is_not_native_authority(current):
+def test_copied_descriptor_without_a_native_match_is_not_authority(current):
     (current.target.runtime_directory / "history-origins.json").unlink()
     with pytest.raises(GitHarnessError, match="unavailable"):
         session.current_session(current.target, {"fixture": current.adapter}, 1)
-    assert not current.calls
+    assert len(current.calls) == 1 and current.calls[0].history_context is None
 
 
 def test_changed_selection_during_native_observation_is_not_adopted(current):
@@ -113,7 +115,7 @@ def test_unsupported_current_discovery_is_not_filled_from_old_owner(current):
         session.current_session(current.target, {"fixture": current.adapter}, 1)
 
 
-def test_snapshot_context_without_receiving_local_origin_never_authorizes_native_lookup(
+def test_snapshot_context_is_not_borrowed_when_native_lookup_has_no_match(
     current, monkeypatch,
 ):
     from types import SimpleNamespace
@@ -130,7 +132,7 @@ def test_snapshot_context_without_receiving_local_origin_never_authorizes_native
     )
     with pytest.raises(GitHarnessError, match="unavailable"):
         session.current_session(current.target, {"fixture": current.adapter}, 1)
-    assert not current.calls
+    assert len(current.calls) == 1 and current.calls[0].history_context is None
 
 
 def test_native_action_does_not_depend_on_valid_common_history(current):

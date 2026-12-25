@@ -30,7 +30,7 @@ class Adapter:
     def discover(self, request):
         if not native.SUPPORTED:
             return Unsupported(Capability.DISCOVER, "Antigravity native platform is unverified")
-        if request.history_context is not None:
+        if request.registration_path is not None or request.history_context is not None:
             try:
                 return runtime.discover_current(request)
             except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):

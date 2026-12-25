@@ -321,7 +321,7 @@ class ManagedAdapter(Adapter):
         return configuration.configure(request)
 
     def discover(self, request):
-        if request.history_context is not None:
+        if request.registration_path is not None or request.history_context is not None:
             try:
                 return discover_current(request)
             except (OSError, ValueError, TypeError, KeyError, RuntimeError,

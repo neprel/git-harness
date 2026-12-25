@@ -31,10 +31,13 @@ def discover(request):
         "codex", request.session_id, request.launch_directory.resolve(),
         request.endpoints or {}, history_context=request.history_context,
     )
-    home = read_context.home(selected)
-    endpoint = Path(selected.endpoints.get(
-        "socket", str(home / "app-server-control/app-server-control.sock")
-    ))
+    home = read_context.home(selected) if selected.history_context is not None else None
+    address = selected.endpoints.get("socket")
+    if address is None:
+        if home is None:
+            raise api.APIError("Codex native endpoint is missing")
+        address = str(home / "app-server-control/app-server-control.sock")
+    endpoint = Path(address)
     captured = owned.endpoint_identity(endpoint)
     budget.remaining()
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
@@ -45,6 +48,12 @@ def discover(request):
             raise api.APIError("Codex native daemon belongs to another user")
         process = psutil.Process(pid)
         identity = ProcessIdentity(pid, process.create_time())
+        from .storage import native_home
+
+        actual_home = native_home(process.environ())
+        if home is not None and home != actual_home:
+            raise api.APIError("Codex native profile differs from selected origin")
+        home = actual_home
         owned.server(identity, endpoint, selected.launch_directory, home, budget)
         if peer_identity(connection) != (pid, uid):
             raise api.APIError("Codex native daemon changed during discovery")
