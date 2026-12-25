@@ -279,8 +279,11 @@ def supervisor(workspace, monkeypatch):
         assert "return_receipt" not in kwargs
         assert native.owner.process == identity()
         assert native.endpoints["socket"] == str(endpoint_holder[0])
-        return {"agent_id": "captured-original", "harness": "codex",
-                "codex": {"session_id": native.session_id}}
+        return {
+            "agent_id": "captured-original",
+            "harness": "codex",
+            "codex": {"session_id": native.session_id},
+        }
 
     monkeypatch.setattr(launch, "register", enroll)
     receipts = []
@@ -443,9 +446,7 @@ def test_forced_native_shutdown_is_uncertain_even_when_final_sync_succeeds(
     )
 
 
-def test_sync_failure_never_borrows_worker_cleanup(
-    workspace, monkeypatch
-):
+def test_sync_failure_never_borrows_worker_cleanup(workspace, monkeypatch):
     target = Target(workspace.work / "selected.json", workspace.work)
     receipt = launch.Receipt(target, SID, RuntimeOwner("original", identity()))
     calls = []
@@ -539,14 +540,13 @@ def test_final_sync_diagnostic_uses_deepest_package_frame_without_message_or_loc
 
 
 def test_disabled_history_finalizer_preserves_new_descriptor_without_worker_lookup(
-    workspace, monkeypatch,
+    workspace,
+    monkeypatch,
 ):
     adapter = FakeHarness()
     adapter.name = "codex"
     target = Target(workspace.work / "selected.json", workspace.work)
-    native = NativeSession(
-        "codex", SID, workspace.work, owner=RuntimeOwner("", identity())
-    )
+    native = NativeSession("codex", SID, workspace.work, owner=RuntimeOwner("", identity()))
     original = register(target, native, adapter, 1)
     receipt = launch.Receipt(target, SID, replace(native.owner, agent_id=original["agent_id"]))
     # Simulate a later committed owner without looking it up in the finalizer.
@@ -617,9 +617,7 @@ def test_resume_plan_uses_captured_home_cwd_and_canonical_file(workspace, monkey
     target = Target(workspace.work / "selected.json", workspace.work)
     cwd = workspace.work / "native-cwd"
     cwd.mkdir()
-    native = NativeSession(
-        "codex", SID, cwd.resolve(), owner=RuntimeOwner("", identity())
-    )
+    native = NativeSession("codex", SID, cwd.resolve(), owner=RuntimeOwner("", identity()))
     native = replace(
         native,
         history_context=read_context.encode(native, Path(workspace.environment["CODEX_HOME"])),
@@ -682,13 +680,11 @@ def ended_empty(workspace, processes):
     child.terminate()
     child.wait()
     data = session.read_registration(target)
-    native = session.native_session(target, data, replace(
-        native.owner, agent_id=data["agent_id"]
-    ))
+    native = session.native_session(target, data, replace(native.owner, agent_id=data["agent_id"]))
     return target, native, home
 
 
-def test_empty_exit_fresh_plan_core_handoff_preserves_canonical_target_and_old_proof(
+def test_empty_exit_fresh_plan_selection_preserves_target_and_old_read_origin(
     ended_empty, workspace, processes
 ):
     target, native, home = ended_empty
@@ -718,31 +714,20 @@ def test_empty_exit_fresh_plan_core_handoff_preserves_canonical_target_and_old_p
     )
     process = psutil.Process(child.pid)
     child_identity = ProcessIdentity(child.pid, process.create_time())
-    core_launch.publish_intent(
-        target,
-        {
-            "version": 1,
-            "boot": session.local_boot(),
-            "previous": session._digest(data),
-            "harness": "codex",
-            "session_id": prepared.session_id,
-            "parent": asdict(identity()),
-            "child": asdict(child_identity),
-        },
-    )
-    candidate = replace(
-        native, session_id=OTHER, owner=RuntimeOwner("", child_identity)
-    )
+    candidate = replace(native, session_id=OTHER, owner=RuntimeOwner("", child_identity))
     candidate = replace(candidate, history_context=read_context.encode(candidate, home))
-    from git_harness.harnesses.codex.handoff import RegistrationAdapter
-
-    incoming = RegistrationAdapter(target, candidate, Budget(2))
-    result = register(target, candidate, incoming, 2, adapters={"codex": adapter})
+    result = register(target, candidate, adapter, 2, expected_registration=data)
     assert result["codex"]["session_id"] == OTHER and result["agent_id"] == data["agent_id"]
-    assert core_launch.initialized(target, data, prepared, child_identity)
-    assert session._digest(data) in session._proofs(target)
-    assert session._proofs(target)[session._digest(data)]["owner"]["runtime_id"] == "codex:" + SID
-    assert not core_launch.intent_path(target).exists()
+    from git_harness.history_origins import load
+
+    origins = load(target)
+    assert {item.session_id for item in origins} == {SID, OTHER}
+    assert all(item.owner is None and item.runtime_context is None for item in origins)
+    assert all(
+        f.read_bytes() == raw for f, raw in before.items() if f.name != "history-origins.json"
+    )
+    assert not (target.runtime_directory / "launch.json").exists()
+    assert not (target.runtime_directory / "owners.json").exists()
 
 
 @pytest.mark.parametrize(
@@ -913,9 +898,7 @@ def test_empty_launch_warning_uses_existing_diagnostic_file(ended_empty, workspa
     assert run_with_diagnostics(target, operation) == 0
     output = capsys.readouterr()
     assert not output.out and not output.err
-    assert (
-        "starting a new empty session" in (target.path.parent / "diagnostics.log").read_text()
-    )
+    assert "starting a new empty session" in (target.path.parent / "diagnostics.log").read_text()
 
 
 @pytest.mark.parametrize("available", [True, None])
@@ -1391,7 +1374,7 @@ def test_existing_native_fixture_consent_handles_ansi_without_trusting_unknown_i
     }
     exec(compile(ast.Module(body=[pump], type_ignores=[]), str(source), "exec"), namespace)
     state = SimpleNamespace(
-        proof=None,
+        helper=None,
         master=1,
         transcript=bytearray(),
         status=0,
@@ -1474,13 +1457,14 @@ def empty_finalizer(ended_empty, workspace, monkeypatch):
 
 @pytest.mark.parametrize("enabled", [True, False])
 def test_zero_turn_finalizer_preserves_empty_storage_without_worker_lookup(
-    empty_finalizer, enabled,
+    empty_finalizer,
+    enabled,
 ):
     state = empty_finalizer
     if not enabled:
         state.store.index_path.unlink()
         state.store.local_path.unlink()
-    paths = [state.target.path, state.target.runtime_directory / "owners.json"]
+    paths = [state.target.path, state.target.runtime_directory / "history-origins.json"]
     paths += [state.store.index_path, state.store.local_path] if enabled else []
     before = {path: path.read_bytes() for path in paths}
     assert state.run() is True
@@ -1495,29 +1479,16 @@ def test_zero_turn_finalizer_preserves_empty_storage_without_worker_lookup(
         assert snapshot.source is None
 
 
-@pytest.mark.parametrize("kind", ["label", "pid", "birth", "missing-proof", "unknown"])
+@pytest.mark.parametrize("kind", ["label", "sid"])
 def test_empty_finalizer_never_borrows_current_or_unknown_authority(
     empty_finalizer, workspace, monkeypatch, kind
 ):
     state = empty_finalizer
     receipt = state.receipt
-    if kind in {"label", "pid", "birth", "runtime"}:
-        owner = receipt.owner
-        if kind == "label":
-            owner = replace(owner, agent_id="stale-label")
-        elif kind == "pid":
-            owner = replace(owner, process=replace(owner.process, pid=owner.process.pid + 1))
-        elif kind == "birth":
-            owner = replace(
-                owner, process=replace(owner.process, created_at=owner.process.created_at + 1)
-            )
-        else:
-            owner = replace(owner, runtime_id="codex:" + OTHER)
-        receipt = replace(receipt, owner=owner)
-    elif kind == "missing-proof":
-        (state.target.runtime_directory / "owners.json").unlink()
+    if kind == "label":
+        receipt = replace(receipt, owner=replace(receipt.owner, agent_id="stale-label"))
     else:
-        monkeypatch.setattr(session, "process_alive", lambda process: None)
+        receipt = replace(receipt, session_id=OTHER)
     before = state.target.path.read_bytes()
     assert launch.finalize(receipt, state.adapters, workspace.environment) is False
     assert state.target.path.read_bytes() == before
@@ -1526,49 +1497,29 @@ def test_empty_finalizer_never_borrows_current_or_unknown_authority(
 
 @pytest.mark.parametrize("available", [True, None])
 def test_empty_finalizer_refuses_current_native_writer(empty_finalizer, monkeypatch, available):
-    from git_harness.harnesses.base import Activity, ProbeResult
+    monkeypatch.setattr(runtime, "writer_active", lambda *args: available)
+    assert empty_finalizer.run() is False
+    assert not empty_finalizer.synced and not empty_finalizer.stopped
+
+
+def test_older_read_origin_does_not_veto_readonly_empty_finalization(empty_finalizer):
+    from git_harness.history_origins import preserve
 
     state = empty_finalizer
-    original = runtime.OwnedAdapter.probe
-
-    def probe(self, request):
-        return ProbeResult(available, Activity.UNKNOWN, "controlled writer observation")
-
-    monkeypatch.setattr(runtime.OwnedAdapter, "probe", probe)
-    assert state.run() is False
-    assert not state.synced and len(state.stopped) == 0
-    monkeypatch.setattr(runtime.OwnedAdapter, "probe", original)
-
-
-@pytest.mark.parametrize("available", [True, None])
-def test_empty_finalizer_checks_older_retained_writer(
-    empty_finalizer, workspace, monkeypatch, available
-):
-    from git_harness.harnesses.base import Activity, ProbeResult
-
-    state = empty_finalizer
-    retained = replace(
-        state.native,
-        session_id=OTHER,
-        owner=replace(state.native.owner, runtime_id="codex:" + OTHER),
-    )
+    retained = replace(state.native, session_id=OTHER, owner=None)
     retained = replace(retained, history_context=read_context.encode(retained, state.home))
-    # Supply a required retained source at the existing common guard boundary.
-    monkeypatch.setattr(core_launch, "retained_native_sessions", lambda *args: (retained,))
-    original = runtime.OwnedAdapter.probe
-    checked = []
-
-    def probe(self, request):
-        checked.append(request.session.session_id)
-        if request.session.session_id == OTHER:
-            return ProbeResult(available, Activity.UNKNOWN, "older retained writer")
-        return original(self, request)
-
-    monkeypatch.setattr(runtime.OwnedAdapter, "probe", probe)
-    assert state.run() is False
-    assert OTHER in checked and SID in checked
-    assert not state.synced
-    assert state.stopped == []
+    with session.mutation_lock(state.target, 1):
+        preserve(state.target, retained)
+    paths = [
+        state.target.path,
+        state.target.runtime_directory / "history-origins.json",
+        state.store.index_path,
+        state.store.local_path,
+    ]
+    before = {path: path.read_bytes() for path in paths}
+    assert state.run() is True
+    assert not state.synced and not state.stopped
+    assert all(path.read_bytes() == data for path, data in before.items())
 
 
 def test_empty_store_with_saved_native_source_uses_real_sync(empty_finalizer):
@@ -1741,7 +1692,8 @@ def test_empty_finalizer_shares_original_sync_budget_through_proof_and_fallback(
     state = empty_finalizer
     observed = []
 
-    def proof(request, *, budget):
+    def proof(request, *, budget, source):
+        assert source is state.receipt.native
         for target in (state.store.lock_target, state.target):
             with (
                 pytest.raises(GitHarnessError, match="lock is busy"),
@@ -1836,16 +1788,6 @@ def test_empty_handoff_cannot_replace_a_previously_verified_empty_source(ended_e
             warning=lambda _: None,
         )
     assert store.index_path.read_bytes() == before
-
-
-def test_empty_finalizer_uses_os_identity_instead_of_opaque_runtime_token(
-    empty_finalizer, workspace
-):
-    state = empty_finalizer
-    receipt = replace(
-        state.receipt, owner=replace(state.receipt.owner, runtime_id="former optional token")
-    )
-    assert launch.finalize(receipt, state.adapters, workspace.environment) is True
 
 
 @pytest.mark.parametrize("first", ["tui", "backend"])
@@ -2008,8 +1950,7 @@ def test_finalizer_serializes_nonempty_snapshot_after_same_owner_timer_commit(
         "codex",
         SID,
         workspace.work,
-        owner=RuntimeOwner(
-            "", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())),
+        owner=RuntimeOwner("", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())),
     )
     native = replace(
         native,
@@ -2017,14 +1958,16 @@ def test_finalizer_serializes_nonempty_snapshot_after_same_owner_timer_commit(
     )
     register(target, native, adapter, 1)
     data = session.read_registration(target)
-    native = session.native_session(target, data, session.registered_owner(target, data)[0])
+    native = replace(native, owner=replace(native.owner, agent_id=data["agent_id"]))
     adapters = {"codex": adapter}
     monkeypatch.setattr(session, "current_session", lambda *a, **kw: native)
     with monkeypatch.context() as environment:
         environment.setattr(os, "environ", workspace.environment)
         worker = WorkerSession(
             WorkerSpec(target, "timers", native.owner, {}, ("timer",), native=native),
-            adapters, 1, None,
+            adapters,
+            1,
+            None,
         )
     assert worker.check().available is True
     child.stdin.close()
@@ -2128,7 +2071,8 @@ def test_remote_tui_discovery_never_uses_or_replaces_backend_owner(workspace, mo
     def discover(self, candidate, environment, timeout):
         assert (
             candidate.owner.process == visible
-            and candidate.owner.runtime_id == native.owner.runtime_id
+            and candidate.owner.agent_id == native.owner.agent_id
+            and candidate.session_id == native.session_id
         )
         assert candidate.endpoints == native.endpoints
         calls.append(candidate)

@@ -48,8 +48,11 @@ def owned(workspace, monkeypatch):
         exe=lambda: str(Path(args[0]).resolve()),
     )
     caller = SimpleNamespace(
-        pid=700, create_time=lambda: 300, parents=lambda: [child, helper],
-        environ=lambda: environment, cwd=lambda: str(cwd),
+        pid=700,
+        create_time=lambda: 300,
+        parents=lambda: [child, helper],
+        environ=lambda: environment,
+        cwd=lambda: str(cwd),
         uids=lambda: SimpleNamespace(real=os.geteuid()),
     )
     monkeypatch.setattr(
@@ -60,8 +63,11 @@ def owned(workspace, monkeypatch):
     data = {"agent_id": "original", "harness": "claude", "claude": {"session_id": SID}}
     monkeypatch.setattr(managed, "read_registration", lambda selected: data)
     for name in ("registered_owner", "native_session"):
-        monkeypatch.setattr("git_harness.session." + name,
-                            lambda *a: pytest.fail("legacy owner lookup"))
+        monkeypatch.setattr(
+            "git_harness.session." + name,
+            lambda *a: pytest.fail("legacy owner lookup"),
+            raising=False,
+        )
     state = Observation(600, 200.0, "linux::fixture", "pinned-fixture", cwd, SID, "idle")
     monkeypatch.setattr(managed.metadata, "observe", lambda *args: state)
     captures = []

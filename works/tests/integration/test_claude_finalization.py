@@ -24,7 +24,7 @@ from git_harness.history import (
     synchronize,
 )
 from git_harness.processes import ProcessIdentity
-from git_harness.session import NativeSession, RuntimeOwner, Target, register, registered_owner
+from git_harness.session import NativeSession, RuntimeOwner, Target, register
 
 pytestmark = pytest.mark.integration
 SID = "10000000-0000-4000-8000-000000000000"
@@ -41,8 +41,8 @@ def captured(workspace):
     )
     home = storage.native_home(environment)
     native = replace(native, history_context=read_context.encode(native, home))
-    committed = register(target, native, adapter, 2, return_receipt=True)
-    owner = registered_owner(target, committed.descriptor)[0]
+    committed = register(target, native, adapter, 2)
+    owner = replace(native.owner, agent_id=committed["agent_id"])
     receipt = supervisor.Receipt(target, SID, owner)
     events = tuple(
         PortableEvent(
@@ -116,20 +116,18 @@ def test_disabled_finalization_does_not_enable_or_read_native_history(captured):
     assert not (captured.target.path.parent / "history").exists()
 
 
-def test_real_sync_failure_still_attempts_original_owner_stop(captured, monkeypatch):
+def test_real_sync_failure_never_borrows_worker_cleanup(captured, monkeypatch):
     store = enable(captured)
     before = store.snapshot()
     captured.file.write_bytes(b"malformed native JSONL")
     stopped = []
-    actual_stop = supervisor.stop_workers
-
-    def trace_stop(target, timeout, **options):
+    def forbidden(*args, **options):
         stopped.append(options)
-        return actual_stop(target, timeout, **options)
+        pytest.fail("helper borrowed worker cleanup")
 
-    monkeypatch.setattr(supervisor, "stop_workers", trace_stop)
+    monkeypatch.setattr("git_harness.processes.stop_workers", forbidden)
     assert supervisor.finalize(captured.receipt, captured.adapters, captured.environment) is False
-    assert len(stopped) == 1 and stopped[0]["expected_owner"] == captured.receipt.owner
+    assert not stopped
     assert store.snapshot().events == before.events
 
 

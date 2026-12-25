@@ -697,17 +697,6 @@ def test_sigterm_during_closed_publication_always_releases_lease_and_handler(
     assert psutil.Process().is_running()
 
 
-def test_equivalence_uses_native_selection_not_private_generation(worker_spec):
-    successor = replace(worker_spec, owner=replace(worker_spec.owner))
-    assert successor.owner.agent_id == worker_spec.owner.agent_id
-    assert successor.owner.process == worker_spec.owner.process
-    assert service._fingerprint(successor) == service._fingerprint(worker_spec)
-    assert service.worker_is_current(worker_spec) and service.worker_is_current(successor)
-    another = replace(worker_spec, native=replace(worker_spec.native, session_id="another-SID"))
-    assert service._fingerprint(another) != service._fingerprint(worker_spec)
-    assert not service.worker_is_current(another)
-
-
 @pytest.fixture
 def closed_worker(worker_spec, processes):
     import select

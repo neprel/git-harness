@@ -42,7 +42,8 @@ def bridge(workspace, monkeypatch):
             metadata = json.loads(native.runtime_context)
             metadata["session_id"] = context["session_id"]
             return replace(
-                native, session_id=context["session_id"], runtime_context=json.dumps(metadata)
+                native, session_id=context["session_id"], runtime_context=json.dumps(metadata),
+                endpoints={"socket": metadata["endpoint"], "url": metadata["url"]}
             )
 
         def probe(request):
@@ -109,7 +110,7 @@ def test_old_cleanup_cannot_fetch_same_sid_successor_workers(bridge, monkeypatch
     def forbidden(*a, **kw):
         pytest.fail("callback borrowed process/history/worker authority")
     monkeypatch.setattr(service, "_native", forbidden)
-    monkeypatch.setattr(session, "registered_owner", forbidden)
+    monkeypatch.setattr(session, "registered_owner", forbidden, raising=False)
     monkeypatch.setattr(processes, "stop_workers", forbidden)
     with pytest.raises(ValueError, match="unsupported OpenCode bridge operation"):
         bridge.execute("cleanup", {"descriptor": first, "owner": {"generation": "old"}})
