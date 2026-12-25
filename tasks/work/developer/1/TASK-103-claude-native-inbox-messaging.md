@@ -26,7 +26,7 @@ Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1
 - [ ] Component source/docs/requirements/parity and appropriate focused checks are ready for independent review; actual final bothOS Native receiving/reply/persistence qualifications remain108 without invented credit.
 
 ## Progress
-Queued for the single approved023 estimate batch; not an implementation activation. Dependencies must be completed successful closures. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
+ACTIVE: manager verified the whole103–108 agreed5/8/5/8/2/8 batch at34452e13, approved02321artifact parity and successful102closure13afc000 before this activation. This assignment authorizes scoped implementation, owning tests/docs and necessary isolated investigation under the approved methods; no repeated per-file/intermediate grants. Manager owns externalCI/push/release routing. Dependencies must be completed successful closures. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
 
 ## Estimation
 Initial manager proposal **5 points** is preserved. Developer/1 proposes **5 points**. The native Inbox discovery/frame and selective owned Channels removal are bounded adapter/config changes, with exact text/from routing, current-session checks and Native peer-history handling. TASK-097 (5) coupled managed Claude delivery with native-only routing; TASK-092 (5) covered finite launcher/record compatibility. Reuse those mechanisms and existing configuration/history controls. Wire receiving/persistence behavior still needs the owning implementation checks and final TASK-108 Native qualification; this is not an estimate for further protocol research or a receipt service.
@@ -43,3 +43,6 @@ Pending.
 
 ## Decisions
 Ownerapprovedexact023packet; task-estimate/activation remains separate. No duplicateproof/receipt/substituteframework or silentrequirement/gate waiver.
+
+## Manager activation
+Activated2026-12-25 after the release estimation prerequisite for ALL six implementation tasks, exact packet approval b000de1e and closed discovery102. Proceed with the smallest direct adapter implementation and selective configuration cleanup under approved008/003, reusing existing interfaces/resources. No new owner/receipt framework, sender spoofing/target-token borrowing, broad registry scan or terminal fallback. No owner clients/profiles, real credentials/paid inference, dependency/workflow/version/publication change. Full actual bothOS/finalgates remain108; run necessary affected owning checks, not unrelated freshness suites. Routine concrete correction/investigation needs no additional manager grant; escalate material scope/contract/effort/method changes or repeated-failure intervention per PLANNING. Submit the coherent component through normal reviewinbox, preserve sharedindex/owner files and commit task handoff before notifying.
