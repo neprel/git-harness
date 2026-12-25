@@ -14,7 +14,14 @@ from ...errors import GitHarnessError
 from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...processes import ProcessIdentity
 from ...runtime import Budget
-from ...session import NativeSession, RuntimeOwner, Target, register
+from ...session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    read_registration,
+    register,
+    same_registration,
+)
 from ...tmux import TmuxTransport
 from ...validation import duration
 from . import metadata, read_context
@@ -103,6 +110,7 @@ def supervise(
         "--resume" if resumed else "--session-id",
         sid,
     ]
+    before = read_registration(target) if target.path.exists() else None
     child = subprocess.Popen(arguments, cwd=cwd, env=environment, close_fds=True)
     receipt = None
     warned = failed = False
@@ -167,12 +175,31 @@ def supervise(
                         metadata_stage = "registration"
                         from .inbox import preserve_endpoint
 
+                        selected = read_registration(target) if target.path.exists() else None
+                        if not same_registration(selected, before):
+                            from ...session import current_session
+
+                            actual = current_session(
+                                target, adapters, budget.remaining(), data=selected,
+                                environment=environment,
+                            ) if selected is not None else None
+                            if (
+                                actual is None or actual.owner is None
+                                or actual.owner.process != identity
+                                or actual.harness != "claude" or actual.session_id != sid
+                                or actual.launch_directory != cwd
+                                or read_context.home(actual) != home
+                            ):
+                                raise OwnedUnknown(
+                                    "Claude startup was superseded by another selection"
+                                )
                         committed = register(
                             target,
                             native,
                             adapter,
                             budget.remaining(),
                             adapters=adapters,
+                            expected_registration=selected,
                             _prepare_session=lambda selected: preserve_endpoint(
                                 selected, target, budget.remaining()
                             ),

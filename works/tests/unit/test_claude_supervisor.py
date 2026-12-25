@@ -470,3 +470,57 @@ def test_actual_metadata_refusal_records_owning_helper_call_stage(
     warning = capsys.readouterr().err
     assert "metadata_site=_entry:" in warning and f"init_stage={stage}" in warning
     assert str(owned.target.path) not in warning
+
+
+@pytest.mark.parametrize("mode", ["different", "own-hook", "unknown", "changed-during-lookup"])
+def test_late_helper_requires_original_or_actual_own_child_selection(owned, monkeypatch, mode):
+    from dataclasses import replace
+
+    from git_harness import session
+    from git_harness.processes import ProcessIdentity
+
+    own = mode in {"own-hook", "changed-during-lookup"}
+    newer_sid = SID if own else "20000000-0000-4000-8000-000000000000"
+    newer = NativeSession(
+        "claude", newer_sid, owned.target.launch_directory,
+        owner=session.RuntimeOwner(
+            "", ProcessIdentity(42, 101) if own else ProcessIdentity(99, 102),
+        ),
+    )
+    newer = replace(newer, history_context=read_context.encode(
+        newer, supervisor.native_home(owned.env),
+    ))
+    monkeypatch.setattr(session, "process_alive", lambda _: True)
+    observed = supervisor.metadata.observe(None, None, None, None, None)
+    published = []
+
+    def metadata(*args):
+        session.register(owned.target, newer, owned.adapter, 1)
+        published.append(owned.target.path.read_bytes())
+        monkeypatch.setattr(supervisor.metadata, "observe", lambda *args: observed)
+        return observed
+
+    def current(*args, **kwargs):
+        if mode == "unknown":
+            return None
+        actual = replace(newer, owner=replace(
+            newer.owner, agent_id=session.read_registration(owned.target)["agent_id"],
+        ))
+        if mode == "changed-during-lookup":
+            replacement = replace(newer, session_id="30000000-0000-4000-8000-000000000000")
+            session.register(owned.target, replacement, owned.adapter, 1)
+            published.append(owned.target.path.read_bytes())
+        return actual
+
+    monkeypatch.setattr(supervisor.metadata, "observe", metadata)
+    monkeypatch.setattr(supervisor, "register", session.register)
+    monkeypatch.setattr(session, "current_session", current)
+    assert run(owned) == (0 if mode == "own-hook" else 1)
+    assert owned.target.path.read_bytes() == published[-1]
+    expected_sid = (
+        "30000000-0000-4000-8000-000000000000" if mode == "changed-during-lookup" else newer_sid
+    )
+    assert session.read_registration(owned.target)["claude"]["session_id"] == expected_sid
+    assert [item[0] for item in owned.calls] == (
+        ["spawn", "sync"] if mode == "own-hook" else ["spawn"]
+    )
