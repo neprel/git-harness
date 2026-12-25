@@ -1,0 +1,41 @@
+---
+id: TASK-104
+title: Remove duplicated runtime ownership and make launch reboot resilient
+priority: 1
+points: 8
+estimate_status: pending
+worker: developer/1
+reviewer: reviewer/1
+change: CHANGE-023
+specs: ["git-harness", "git-harness/FEATURE-001", "git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-004", "git-harness/FEATURE-006"]
+depends_on: ["TASK-102"]
+---
+# Objective
+Remove duplicated runtime ownership and make launch reboot resilient.
+
+## Scope
+Remove owners.json/private ownership generations/activation/launch-exit receipt ledgers and long-lived admission leases, not merely rename/repackage them. Use native discovery/current in-process association and the existing descriptor for persistent logical target/selected harness/native IDs. Keep only necessary durable history origins/import mapping and actual worker resource tracking. Implement remembered/explicit/bare/interactive choice and real-live advisory Continue/cancel with clear noninteractive behavior; stale absent old-boot proof cannot permanently veto launch. Preserve legacy state/history/config without manual user reset; no source transcript or Git rewrite.
+
+Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1e. Use proposed change contracts during execution, recordedbase for unaffected clauses; current specs apply only after readinessclosure. Preserve logical identity, existinghistory/userconfig/index and acceptedhistoricalevidence. No productwork until managerverifies ONE scopedimplementationestimatebatch and activateseligibleassignment.
+
+## Acceptance criteria
+- [ ] Duplicate owner/generation/activation/launch-exit machinery is removed with no renamed substitute registry; current recipient and exact resource association use Native discovery/in-process state.
+- [ ] Bare/root--harness/existingrun share one typed command workflow; explicit/saved/newinteractive/noTTY behaviors preserve stableagent_id/config and use one live-session choice.
+- [ ] Previous boot, missing/unknown legacy proof and abrupt exit recover supported existing state; necessary read origins/import candidates are preserved while old actionauthority is not copied.
+- [ ] Latest selection owns routing/common publication; latecallbacks/A-B-A/finalizers cannot reselectoldview or stop successorworkers; actualworkerPID/UUID safety and saved definitions remain.
+- [ ] Focused realistic lifecycle/CLI/legacy/current-action tests/docs pass; no owner sessions/Native model/CI work or final qualification is claimed by synthetic controls.
+
+## Progress
+Queued for the single approved023 estimate batch; not an implementation activation. Dependencies must be completed successful closures. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
+
+## Estimation
+Initial manager proposal 8, pending. TASK0918 established the shared identity/callback/worker invariant that this redesign removes/replaces; TASK0938 coupled run/status/exit boundaries. This task changes shared admission and current action association, not just file deletion. Developer proposes scoped Fibonacci points with comparable completedwork; reviewer one response/counter, resolutionorboundedmanagerescalation. No elapsedtime/LOC inflation, newobligations or re-estimateofacceptedwork.
+
+## Review request
+Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.
+
+## Review
+Pending.
+
+## Decisions
+Ownerapprovedexact023packet; task-estimate/activation remains separate. No duplicateproof/receipt/substituteframework or silentrequirement/gate waiver.

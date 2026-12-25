@@ -1,0 +1,40 @@
+---
+id: TASK-107
+title: Finish short common output and submission semantics
+priority: 1
+points: 2
+estimate_status: pending
+worker: developer/1
+reviewer: reviewer/1
+change: CHANGE-023
+specs: ["git-harness", "git-harness/FEATURE-001", "git-harness/FEATURE-003", "git-harness/FEATURE-004", "git-harness/FEATURE-013"]
+depends_on: ["TASK-103", "TASK-104", "TASK-105", "TASK-106"]
+---
+# Objective
+Finish short common output and submission semantics.
+
+## Scope
+Make all GitHarness-generated normal human results short/common and consistent with approved completedsubmission semantics. Use existing presentation/result/error boundaries, not streamfilter/newlogger/framework. Message sent/Timer initialized/Watcher initialized/History synchronized describe actualsuccess; knownerrors/partialunknown are brief. No extra-ack/owner/correlation jargon or appended retrysermon. Keep quiet, existingverbose, JSON/MCP namedfields/exitcategories and nativeUI unfiltered; documentexplicit accepted0semanticchange.
+
+Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1e. Use proposed change contracts during execution, recordedbase for unaffected clauses; current specs apply only after readinessclosure. Preserve logical identity, existinghistory/userconfig/index and acceptedhistoricalevidence. No productwork until managerverifies ONE scopedimplementationestimatebatch and activateseligibleassignment.
+
+## Acceptance criteria
+- [ ] Actual completed supportednative submissions show Message sent/exit0 evenwithout extraack; knownfailure never prints success and partial/failedunknown remains5/no retry.
+- [ ] Timer/watcher/sync andcommonerrors are concise; useful names/counts/explicitplans/setupchoices preserved withoutpaths/backenddetail or normalreceiptsermon.
+- [ ] Existingverbose/quiet/checksyncJSON/MCP fields/exitcategories remain truthful; acceptedsemanticchange consistentlydocumented and nativeoutput untouched.
+- [ ] Focused meaningful command/result/streamtests and CLI/help/manualexamples pass; no Native/rebuild/CI freshnessrun merelyforwording.
+
+## Progress
+Queued for the single approved023 estimate batch; not an implementation activation. Dependencies must be completed successful closures. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
+
+## Estimation
+Initial manager proposal 2, pending. TASK0985 introduced the shared presentation across40paths; that infrastructure now exists. This2 completes explicit newsemantics/commonphrases after owningtransports andrun/history behavior land. Developer proposes scoped Fibonacci points with comparable completedwork; reviewer one response/counter, resolutionorboundedmanagerescalation. No elapsedtime/LOC inflation, newobligations or re-estimateofacceptedwork.
+
+## Review request
+Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.
+
+## Review
+Pending.
+
+## Decisions
+Ownerapprovedexact023packet; task-estimate/activation remains separate. No duplicateproof/receipt/substituteframework or silentrequirement/gate waiver.
