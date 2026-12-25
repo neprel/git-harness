@@ -97,7 +97,7 @@ def test_no_channel_start_registers_actual_claude_without_ingress_and_reload_kee
     native, monkeypatch
 ):
     monkeypatch.setattr(
-        "git_harness.harnesses.claude.channel_server.Ingress",
+        "git_harness.harnesses.claude.inbox.socket.socket",
         lambda *a: pytest.fail("startup created ingress"),
     )
     assert hooks.handle(json.dumps(native.payload).encode()) is None
@@ -121,64 +121,8 @@ def test_no_channel_start_registers_actual_claude_without_ingress_and_reload_kee
     register(native.target, current, HARNESSES["claude"], 1)
     assert hooks.handle(json.dumps(native.payload).encode()) is None
     repeated = read_registration(native.target)
-    assert (
-        repeated["agent_id"] == owner.agent_id
-        and repeated["claude"]["url"] == current.endpoints["url"]
-    )
+    assert repeated["agent_id"] == owner.agent_id and "url" not in repeated["claude"]
     assert native_session(native.target, repeated).history_context == current.history_context
-
-
-@pytest.mark.parametrize("reload", [False, True])
-def test_start_keeps_endpoint_published_before_hook_lock_acquisition(native, monkeypatch, reload):
-    from contextlib import contextmanager
-
-    from git_harness import session
-    from git_harness.harnesses.claude.channel import endpoint
-
-    if reload:
-        hooks.handle(json.dumps(native.payload).encode())
-        initial = native_session(native.target, read_registration(native.target))
-    else:
-        identity = ProcessIdentity(native.child.pid, native.process.create_time())
-        runtime = channel_binding._runtime(
-            native.target, native.workspace.work, native.home, SID, identity
-        )
-        initial = NativeSession(
-            "claude", SID, native.workspace.work, owner=RuntimeOwner("", identity, runtime)
-        )
-        initial = replace(initial, history_context=read_context.encode(initial, native.home))
-    url = (
-        f"http://127.0.0.1:1234/claude-channel/v1/{native.child.pid}/"
-        + native.process.create_time().hex()
-        + "/"
-        + "a" * 32
-    )
-    endpoint(url)
-    actual_lock = session.mutation_lock
-    published = []
-    entering = False
-
-    @contextmanager
-    def publish_before_hook_lock(target, timeout):
-        nonlocal entering
-        if not entering:
-            entering = True
-            # A legal competing commit before the hook acquires the OS lock.
-            # No concurrent writer may bypass a held lock or use a scheduling sleep.
-            register(target, replace(initial, endpoints={"url": url}), HARNESSES["claude"], timeout)
-            published.append(native_session(target, read_registration(target)))
-        with actual_lock(target, timeout):
-            yield
-
-    monkeypatch.setattr(session, "mutation_lock", publish_before_hook_lock)
-    monkeypatch.setattr(channel_binding, "mutation_lock", publish_before_hook_lock, raising=False)
-    hooks.handle(json.dumps(native.payload).encode())
-    assert len(published) == 1 and published[0].endpoints["url"] == url
-    current = native_session(native.target, read_registration(native.target))
-    assert current.owner == published[0].owner
-    assert current.session_id == published[0].session_id
-    assert current.history_context == published[0].history_context
-    assert current.endpoints.get("url") == url
 
 
 def test_actual_metadata_sid_change_keeps_label_and_old_end_cannot_borrow_generation(native):

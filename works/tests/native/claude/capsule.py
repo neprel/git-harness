@@ -462,8 +462,7 @@ def exercise(request, monkeypatch, output, root):
                 and state["known_remaining"] == []
             )
             assert all(
-                state["managed_channel"][phase]["native_probe_idle"]
-                for phase in ("fresh", "resume")
+                state["managed_inbox"][phase]["native_probe_idle"] for phase in ("fresh", "resume")
             )
             for line in (output / "owned-screens.jsonl").read_text().splitlines():
                 text = json.loads(line)["text"].casefold()

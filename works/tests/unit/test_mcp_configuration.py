@@ -84,9 +84,7 @@ def test_local_tools_preserve_native_user_settings_and_custom_agent_context(
     if name != "claude":
         assert server["cwd"] == str(configuration_request.launch_directory)
     if name == "claude":
-        assert "git-harness" in servers and servers["git-harness"]["args"][-1].endswith(
-            "channel_server"
-        )
+        assert "git-harness" not in servers
     before = {
         p: (p.read_bytes(), p.stat().st_mtime_ns)
         for p in configuration_request.config_directory.rglob("*")

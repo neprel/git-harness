@@ -28,7 +28,7 @@ def test_imported_startup_waits_for_complete_decline_frame_without_premature_inp
         owner=SimpleNamespace(process=SimpleNamespace(pid=1)),
         session_id="fixture",
         launch_directory=None,
-        endpoints={"url": "http://127.0.0.1/owned"},
+        endpoints={"socket": "/tmp/owned-inbox.sock"},
     )
 
     def keys(*args):

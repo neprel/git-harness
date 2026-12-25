@@ -9,8 +9,8 @@ it does not call a model to coordinate agents.
 
 This guide describes the current checkout. Install the checkout below or use a
 release whose matching documentation includes the described behavior. Published
-1.0.8 needs explicit native Claude Channels selection; this checkout selects it
-for managed fresh/resume runs.
+1.0.8 needs explicit native Claude Channels selection; this checkout uses the
+Native Inbox Socket without development Channels.
 
 ## Install and run
 
@@ -90,8 +90,8 @@ notification paths use the recipient launch folder, including `..`.
 Run `git-harness config --harness H` from the intended agent folder, choosing
 codex, claude, opencode, pi or antigravity, then approve the named
 `git-harness-tools` server/tools in that native client's normal project scope.
-Claude's `git-harness` Channels server remains separate; general MCP setup does
-not enable busy Channels delivery.
+Claude's Native Inbox Socket is separate from general MCP. Setup removes only
+recognized old owned Channels declarations and preserves Native inbound policy.
 
 The stdio server exposes ten typed tools: config, prime, init, check, message,
 run, sync, watcher, timer and stop. Worker tools detach; MCP disconnect does not

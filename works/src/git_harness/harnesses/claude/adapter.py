@@ -1,4 +1,4 @@
-"""Verified Linux ARM Claude operations; native admission remains unsupported."""
+"""Native Claude operations; Inbox submission is separate from model completion."""
 
 from ...delivery import DeliveryResult
 from ..base import (

@@ -8,7 +8,7 @@ from unittest.mock import Mock
 import pytest
 
 from git_harness.harnesses.base import Activity, ProbeRequest
-from git_harness.harnesses.claude import channel
+from git_harness.harnesses.claude import inbox as channel
 from tests.native.claude import channel_controller as module
 from tests.native.claude import failure_projection as projection
 from tests.unit.test_claude_full_failure_content import both
@@ -290,16 +290,16 @@ def test_actual_onboarding_terminal_event_runs_original_failure_save_and_cleanup
     assert recorded["actions"] == []
 
 
-def test_actual_channel_probe_can_be_initially_unknown_then_idle(monkeypatch):
-    native = SimpleNamespace(endpoints={"url": "controlled"})
-    monkeypatch.setattr(channel, "verify", lambda *args: (None, None, None))
-    exchange = Mock(side_effect=[None, "idle"])
-    monkeypatch.setattr(channel, "exchange", exchange)
+def test_actual_inbox_probe_can_be_initially_unknown_then_idle(monkeypatch):
+    native = SimpleNamespace(endpoints={"socket": "controlled"})
+    state = SimpleNamespace(status="idle")
+    verify = Mock(side_effect=[ValueError("not yet published"), (None, state, None)])
+    monkeypatch.setattr(channel, "verify", verify)
     request = ProbeRequest(native, 15)
     assert channel.probe(request) is None
     ready = channel.probe(request)
     assert ready.available is True and ready.status is Activity.IDLE
-    assert exchange.call_count == 2
+    assert verify.call_count == 2
 
 
 @pytest.mark.parametrize("expected_status", ["idle", "busy"])

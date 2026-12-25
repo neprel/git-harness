@@ -1,5 +1,6 @@
 """Selective Python-generated configuration with original-owner lifecycle guards."""
 
+import json
 import shlex
 
 from ...configuration import invalid, json_edit, owned_entries
@@ -75,10 +76,7 @@ def hook_edit(request):
 
 
 def channel_edit(request):
-    from .channel_wire import NAME
-
-    invocation = module_invocation(request.executable, CHANNEL_ENTRY)
-    owned = {"type": "stdio", "command": invocation[0], "args": list(invocation[1:])}
+    NAME = "git-harness"
 
     def managed(value):
         return (
@@ -94,9 +92,8 @@ def channel_edit(request):
         servers = data.setdefault("mcpServers", {})
         if not isinstance(servers, dict):
             raise invalid("Claude MCP servers must contain an object")
-        if NAME in servers and not managed(servers[NAME]):
-            raise invalid("Claude MCP name git-harness contains user-owned configuration")
-        servers[NAME] = owned
+        if NAME in servers and managed(servers[NAME]):
+            del servers[NAME]
         return merge_json(data, request, stdio=True)
 
     return json_edit(request.config_directory / ".mcp.json", merge)
@@ -106,33 +103,31 @@ def configure(request):
     edits = (hook_edit(request), channel_edit(request))
     for edit in edits:
         edit.validate()
+    customized = "git-harness" in json.loads(edits[1].after)["mcpServers"]
     result = ConfigureResult(
         tuple(
-            ConfigurationChange(edit.path, edit.action, "Claude lifecycle and Channels integration")
+            ConfigurationChange(
+                edit.path, edit.action, "Claude lifecycle, native Inbox and general MCP integration"
+            )
             for edit in edits
         ),
         (
-            "git-harness run owns registration and original-receipt finalization.",
-            "Direct native End attempts cleanup only for the original parent paired with its "
-            "existing original direct registration; unpaired callbacks do nothing.",
+            "Native Inbox delivery uses the selected session's published socket, not Channels.",
+            "Direct native End cleans its captured workers; unpaired callbacks do nothing.",
             "Hooks require normal native project trust; no trust setting is changed.",
             "Nested launches need native settings discovery or a local settings link.",
-            "Managed run selects Channels; native development confirmation, project trust and "
-            "MCP consent remain required. For direct native launch use "
-            "claude --dangerously-load-development-channels server:git-harness; "
-            "put this selection before other native options.",
-            "Channels writes have no admission receipt; busy input is deferred. "
-            "Direct End stops only the captured owner's workers; "
-            "sync history explicitly or use run.",
         ),
         setup_actions=(
             setup("Claude"),
-            "Claude: grant normal project trust and native MCP consent; no trust was granted.",
-            "For direct Channels delivery, launch "
-            "claude --dangerously-load-development-channels server:git-harness "
-            "with this selection before other native options.",
+            "Claude: grant normal project trust/general MCP consent; no trust was granted.",
+            "Inbox availability/policy remain Native-owned; no Channels opt-in is needed.",
             "Nested settings discovery is unverified: run "
             "git-harness config --harness claude in each actual launch directory.",
+        )
+        + (
+            ("Claude: customized legacy git-harness MCP entry preserved; remove it if obsolete.",)
+            if customized
+            else ()
         ),
     )
     if not request.dry_run:

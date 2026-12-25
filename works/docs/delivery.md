@@ -38,13 +38,14 @@ deferred and uncertain results are final; possible admission never permits retry
 or fallback. No harness is launched, resumed or changed for delivery. Native
 timeout/transport errors return uncertain.
 
-Claude managed fresh/resume selects its `git-harness` Channels server. Native
-project trust, MCP consent, development confirmation and organization eligibility
-still apply. A configured general MCP server alone does not enable messaging.
-Readiness uses native session metadata and the current Channels connection, not
-screen/composer geometry. Missing or disconnected Channels does not permit
-terminal input. Even an emitted notification remains uncertain because the native
-protocol has no admission acknowledgement.
+Claude uses the exact selected session's Native Inbox Socket, without development
+Channels, an MCP delivery helper or terminal fallback. It rechecks Native
+SID/process/profile and the hook-published socket before one framed send. A full
+supported write returns accepted0 without waiting for an acknowledgement; it does
+not claim model completion. Connect failure is unavailable; partial/failed write
+is uncertain5 with no retry. Native inbound policy remains in control. Readiness
+observes Native metadata/socket identity without sending a message or reading the
+composer. General MCP tools remain separate.
 
 Only a future adapter without declared native SEND capability can use the
 existing shared tmux transport. It does not invoke a native send first. This

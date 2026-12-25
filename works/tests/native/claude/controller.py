@@ -1253,7 +1253,7 @@ class Scenario:
                 time.sleep(0.15)
                 continue
             native, state = self.view()
-            if state.available is True and state.status == "idle" and "url" in native.endpoints:
+            if state.available is True and state.status == "idle" and "socket" in native.endpoints:
                 with suppress(Exception):
                     self._failure_native = (
                         self.phase,
@@ -1405,14 +1405,16 @@ class Scenario:
             current, state = self.view()
             assert current == native
             same_runtime()
-            return state.available is True and state.status == "idle" and "url" in current.endpoints
+            return (
+                state.available is True and state.status == "idle" and "socket" in current.endpoints
+            )
 
         self.wait_screen(ready)
-        # One actual native notification; no retry on a possible write or a refused race.
-        result = self.cli("message", text, expected=5)
+        # One Native submission; receiving/history gates are separate, never a retry.
+        result = self.cli("message", text, expected=0)
         same_runtime()
-        assert result.stdout == ""
-        assert result.stderr == "Delivery not confirmed. Check the conversation before retrying.\n"
+        assert result.returncode == 0
+        assert result.stdout == "Message sent.\n" and result.stderr == ""
         return result
 
     def native_command(self, text):
@@ -1421,40 +1423,29 @@ class Scenario:
         self.wait_screen(lambda row: ("❯\u00a0" + text) in row["text"])
         self.keys("submit-native-command", "Enter")
 
-    def verify_managed_channel(self, native):
-        settings = json.loads((self.target.launch_directory / ".claude/settings.json").read_text())
-        disabled = settings.get("disabledMcpjsonServers", [])
-        assert isinstance(disabled, list) and "git-harness" not in disabled
-        assert settings.get("enabledMcpjsonServers") == ["git-harness"]
-        assert settings.get("enableAllProjectMcpServers") in (None, False)
+    def verify_managed_inbox(self, native):
         configured = json.loads((self.target.launch_directory / ".mcp.json").read_text())
-        entry = configured["mcpServers"]["git-harness"]
-        assert Path(entry["command"]).is_absolute()
-        assert Path(entry["command"]).resolve() == Path(sys.executable).resolve()
-        assert entry["args"] == ["-I", "-B", "-m", "git_harness.harnesses.claude.channel_server"]
+        assert "git-harness" not in configured["mcpServers"]
         assert native.owner.runtime_id.startswith("claude-owned-v1:")
-        from git_harness.harnesses.claude.channel_binding import opted_in
-
-        assert opted_in(psutil.Process(native.owner.process.pid).cmdline())
-        assert "url" in native.endpoints
+        assert not any(
+            argument.startswith("--dangerously-load-development-channels")
+            for argument in psutil.Process(native.owner.process.pid).cmdline()
+        )
+        assert isinstance(native.endpoints.get("socket"), str) and native.endpoints["socket"]
         original = read_registration(self.target)
         owner, alive = registered_owner(self.target, original)
         assert owner == native.owner and alive is True
-        assert owner.runtime_id == native.owner.runtime_id
         current, state = self.view()
-        assert current == native and "url" in current.endpoints
+        assert current == native and current.endpoints["socket"] == native.endpoints["socket"]
         assert state.available is True and state.status == "idle" and not state.safe_terminal
         assert read_registration(self.target) == original
         after_owner, alive = registered_owner(self.target, original)
         assert after_owner == owner and alive is True
-        assert after_owner.runtime_id == owner.runtime_id
-        self.state.setdefault("managed_channels_selected", []).append(self.phase)
-        self.state.setdefault("managed_channel", {})[self.phase] = {
-            "installed_declaration": True,
+        self.state.setdefault("managed_inbox", {})[self.phase] = {
+            "legacy_channel_absent": True,
             "native_probe_idle": True,
-            "channels_opt_in": True,
-            "approval_scope": "generated_project_settings_owned_server_only",
-            "consent_menu_coverage": False,
+            "development_channel_absent": True,
+            "consent_ui_coverage": False,
         }
 
     def exit(self):
@@ -1603,7 +1594,7 @@ class Scenario:
         (self.output / "owned-controller.json").write_text(json.dumps(self.state))
         self.state["first_sid"] = first.session_id
         self.state["first_label"] = first.owner.agent_id
-        self.verify_managed_channel(first)
+        self.verify_managed_inbox(first)
         self.cli("check", "--json")
         timer = self.start_timer(first)
         result = self.message_when_ready(first, PAYLOAD)
@@ -1643,7 +1634,7 @@ class Scenario:
         # Legacy USER-row projection is diagnostic only. Actual resumed provider
         # context below must contain the exact prior Channel pair and new payload.
         assert HistoryStore(self.target).snapshot().events == prefix.events
-        self.verify_managed_channel(resumed)
+        self.verify_managed_inbox(resumed)
         self.message_when_ready(resumed, RESUME_PAYLOAD)
         while not (self.output / "resume-main-seen").exists():
             self.remaining(1)

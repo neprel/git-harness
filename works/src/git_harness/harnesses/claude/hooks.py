@@ -4,7 +4,7 @@ import sys
 
 from ...diagnostics import warning_scope
 from ...runtime import Budget
-from . import channel, channel_binding, supervisor
+from . import channel_binding, inbox, supervisor
 from .history import _json, _warn_fields, session_id
 from .read_context import _path
 
@@ -42,7 +42,7 @@ def handle(raw):
         budget = Budget(2.0)
         try:
             paired = channel_binding.ending(sid, cwd, min(0.75, budget.remaining()))
-        except channel.ERRORS:
+        except inbox.ERRORS:
             return None  # Unpaired/foreign callbacks preserve the prior no-op.
         if paired is not None:
             from .. import HARNESSES
@@ -62,7 +62,7 @@ def handle(raw):
 def main():
     try:
         return 1 if handle(sys.stdin.buffer.read(65537)) is False else 0
-    except channel.ERRORS:
+    except inbox.ERRORS:
         print(
             "git-harness: Claude lifecycle hook input or native identity is unverified",
             file=sys.stderr,

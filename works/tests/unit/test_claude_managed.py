@@ -87,7 +87,7 @@ def owned(workspace, monkeypatch):
 def test_missing_channel_never_grants_terminal_permission(owned):
     state = managed.probe(owned.request)
     assert state.available is True and state.status is Activity.UNKNOWN
-    assert "Channels" in state.reason and not state.safe_terminal
+    assert "Inbox Socket" in state.reason and not state.safe_terminal
     assert not managed.probe(
         replace(owned.request, expected_input="世界\nsecond line")
     ).safe_terminal
@@ -213,7 +213,7 @@ def test_common_registration_without_channel_never_contacts_terminal(owned, monk
     )
     result = deliver(owned.target, "世界\nexact second line", {"claude": adapter}, 5)
     assert result.status is DeliveryStatus.DEFERRED
-    assert "Channels" in result.reason and owned.captures == []
+    assert "Inbox Socket" in result.reason and owned.captures == []
 
 
 def test_history_wrapper_preserves_captured_origin_without_caller_profile(workspace, monkeypatch):

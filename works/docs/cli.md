@@ -136,7 +136,6 @@ module commands without version/origin/digest binding. Same-location upgrades ke
 supported callback contracts; a moved executable needs config for its new location.
 Managed direct callbacks use the exact `-I -B -m` signature with
 `git_harness.harnesses.codex.registration`, `git_harness.harnesses.claude.hooks`,
-`git_harness.harnesses.claude.channel_server`, or
 `git_harness.harnesses.antigravity.registration`. Antigravity also matches its
 supported `--delegate <original>` or `--completed-turn` arguments. These signatures
 let config replace its own old Python path while preserving unrelated commands
@@ -261,9 +260,9 @@ value as target; routing is not authenticated identity and creates no auto-reply
 
 All five built-in integrations use native messaging only. Unavailable or
 unsupported native delivery never permits terminal paste/Enter. Claude managed
-fresh/resume selects Channels; native trust, MCP consent, development confirmation
-and organization policy still apply. Direct native launch needs explicit Channels
-selection. A missing connection refuses messaging, without screen/input parsing.
+fresh/resume and direct configured launches use the Native Inbox Socket without
+Channels selection. Normal Native trust and inbound policy still apply. Missing
+socket/current-session association refuses messaging without screen/input parsing.
 Only future adapters without declared native SEND capability may use the shared
 guarded literal-paste plus separate-Enter transport. No fallback follows possible
 admission. Delivery never starts, resumes or switches a conversation.
@@ -272,9 +271,10 @@ Accepted prints `Message sent.` on stdout. Uncertain prints
 Definite refusals give a short readiness/offline/setup action. Other delivery
 statuses also use stderr: unavailable/deferred 3, unsupported 4, uncertain 5.
 Busy without safe queue defers: wait for readiness. Unknown proof or possible
-write requires investigation, not resend. Claude Channels and Pi can return 5
-even when the native TUI later responds, because there is no positive native
-admission receipt. See [delivery](delivery.md).
+write requires investigation, not resend. Claude returns accepted0 after a complete
+supported socket submission, without an additional acknowledgement; this is not
+model completion. A failed/partial write remains5. Other adapters keep their
+documented status until their owning change lands. See [delivery](delivery.md).
 
 ## run
 

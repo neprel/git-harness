@@ -25,7 +25,6 @@ from pathlib import Path
 import psutil
 
 from git_harness.errors import GitHarnessError
-from git_harness.harnesses.claude.channel import endpoint
 from git_harness.history import HistoryStore, encode_event
 from git_harness.processes import read_workers
 from git_harness.session import Target, native_session, read_registration, registered_owner
@@ -997,7 +996,7 @@ class Scenario:
         assert self.report["history"]["native_unchanged_by_manual_sync"]
 
     def run(self):
-        from git_harness.harnesses.claude.channel_binding import DEVELOPMENT_FLAG
+        DEVELOPMENT_FLAG = "--dangerously-load-development-channels"
 
         mac = sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
         assert mac or (
@@ -1179,6 +1178,36 @@ class Scenario:
                 self.output.joinpath("terminal.bin").write_bytes(self.view.output)
                 self.report["forced_fixture_cleanup"] = self.view.close()
             self.save()
+
+
+
+# Legacy Channels fixture URL predicate only; not product transport code.
+def endpoint(url):
+    from urllib.parse import urlsplit
+
+    if not isinstance(url, str):
+        raise ValueError("Claude channel endpoint is absent")
+    parts = urlsplit(url)
+    match = re.fullmatch(
+        r"/claude-channel/v1/([1-9][0-9]*)/([0-9a-f.pex+-]+)/([0-9a-f]{32})", parts.path
+    )
+    if (
+        parts.scheme != "http"
+        or parts.hostname != "127.0.0.1"
+        or not parts.port
+        or parts.username is not None
+        or parts.password is not None
+        or parts.query
+        or parts.fragment
+        or match is None
+        or parts.netloc != f"127.0.0.1:{parts.port}"
+    ):
+        raise ValueError("Claude channel endpoint is not a private child URL")
+    created = float.fromhex(match[2])
+    if created <= 0:
+        raise ValueError("Claude channel child birth is invalid")
+    return parts, int(match[1]), created
+
 
 
 if __name__ == "__main__":

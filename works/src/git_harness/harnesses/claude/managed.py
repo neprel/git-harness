@@ -96,7 +96,7 @@ def scope(native):
     return result
 
 
-def _owned(native, value):
+def _owned(native, value, *, registered=True):
     child = _process(value["child"].pid)
     helper = _process(value["helper"].pid)
     if (
@@ -115,16 +115,17 @@ def _owned(native, value):
         or storage.native_home(environment) != value["home"]
     ):
         raise supervisor.OwnedUnknown("Claude owned profile or selection changed")
-    selected = Target(value["target"], value["launch_directory"])
-    data = read_registration(selected)
-    actual, alive = registered_owner(selected, data)
-    if (
-        actual != native.owner
-        or alive is not True
-        or data["harness"] != "claude"
-        or data["claude"]["session_id"] != native.session_id
-    ):
-        raise supervisor.OwnedUnknown("Claude current owner differs from owned scope")
+    if registered:
+        selected = Target(value["target"], value["launch_directory"])
+        data = read_registration(selected)
+        actual, alive = registered_owner(selected, data)
+        if (
+            actual != native.owner
+            or alive is not True
+            or data["harness"] != "claude"
+            or data["claude"]["session_id"] != native.session_id
+        ):
+            raise supervisor.OwnedUnknown("Claude current owner differs from owned scope")
 
 
 def _direct_probe(request, budget):
@@ -151,7 +152,7 @@ def _direct_probe(request, budget):
     return ProbeResult(
         True,
         Activity.UNKNOWN,
-        "Claude Channels connection is unavailable; restart with Channels enabled",
+        "Claude native Inbox Socket is unavailable",
     )
 
 
@@ -162,9 +163,9 @@ def probe(request, transport=None):
     try:
         budget = Budget(request.timeout)
         native = request.session
-        from . import channel, channel_binding
+        from . import channel_binding, inbox
 
-        primary = channel.probe(replace(request, timeout=budget.remaining()))
+        primary = inbox.probe(replace(request, timeout=budget.remaining()))
         if primary is not None:
             return primary
         if native.owner is not None and native.owner.runtime_id.startswith(channel_binding.PREFIX):
@@ -184,7 +185,7 @@ def probe(request, transport=None):
             return ProbeResult(False, Activity.OFFLINE, "Claude owned interactive process ended")
         if alive is not True:
             return unknown
-        _owned(native, value)
+        _owned(native, value, registered=False)
         state = metadata.observe(
             value["home"],
             value["child"].pid,
@@ -196,12 +197,12 @@ def probe(request, transport=None):
             raise supervisor.OwnedUnknown("Claude native process changed")
         if state.status == "busy":
             return ProbeResult(True, Activity.BUSY, "Claude owned native session is busy")
-        _owned(native, value)
+        _owned(native, value, registered=False)
         budget.remaining()
         return ProbeResult(
             True,
             Activity.UNKNOWN,
-            "Claude Channels connection is unavailable; restart with Channels enabled",
+            "Claude native Inbox Socket is unavailable",
         )
     except (
         OSError,
@@ -218,7 +219,7 @@ def probe(request, transport=None):
 
 
 class ManagedAdapter(Adapter):
-    """Claude operations through native metadata and current Channels."""
+    """Claude operations through native metadata and native Inbox Socket."""
 
     capabilities = Capabilities(
         frozenset(
@@ -245,13 +246,9 @@ class ManagedAdapter(Adapter):
         return probe(request)
 
     def send(self, request):
-        from . import channel
+        from . import inbox
 
-        if "url" not in request.session.endpoints:
-            return Unsupported(
-                Capability.SEND, "Claude Channels is not enabled; restart with Channels enabled"
-            )
-        return channel.send(request)
+        return inbox.send(request)
 
     def read_history(self, request):
         budget = Budget(request.timeout)

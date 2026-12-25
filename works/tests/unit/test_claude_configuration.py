@@ -45,7 +45,7 @@ def test_lifecycle_fixture_excludes_general_tools_without_granting_consent(works
     assert {key: configured[key] for key in initial} == initial
     assert "enableAllProjectMcpServers" not in configured
     servers = json.loads((workspace.work / ".mcp.json").read_text())["mcpServers"]
-    assert set(servers) == {"git-harness", "git-harness-tools"}
+    assert set(servers) == {"git-harness-tools"}
     assert set(servers) <= set(disabled) | set(initial.get("enabledMcpjsonServers", []))
 
 
@@ -195,11 +195,7 @@ def test_mcp_reconfigure_after_interpreter_relocation_is_atomic_and_idempotent(w
     Adapter().configure(req)
     current = json.loads(path.read_text())
     assert current["mcpServers"]["keep"] == keep and current["other"] == "keep"
-    assert current["mcpServers"]["git-harness"] == {
-        "type": "stdio",
-        "command": req.executable[0],
-        "args": ["-I", "-B", "-m", configuration.CHANNEL_ENTRY],
-    }
+    assert "git-harness" not in current["mcpServers"]
     assert all(len(groups) == 1 for groups in json.loads(hooks.read_text())["hooks"].values())
     before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in (path, hooks)}
     assert all(change.action == "unchanged" for change in Adapter().configure(req).changes)
@@ -278,24 +274,25 @@ def test_native_hook_additional_fields_warn_without_acquiring_callback_authority
     assert "PRIVATE_NATIVE_VALUE" not in captured.err
 
 
-def test_channel_configuration_preserves_users_and_upgrades_owned_install(workspace):
+def test_legacy_channel_removal_preserves_users_and_is_idempotent(workspace):
     req = request(workspace)
     path = workspace.work / ".mcp.json"
     keep = {"command": "user-tool", "args": ["literal"]}
-    path.write_text(json.dumps({"other": 1, "mcpServers": {"keep": keep}}))
+    previous = workspace.root / "previous installation" / "python"
+    owned = {
+        "type": "stdio",
+        "command": str(previous),
+        "args": ["-I", "-B", "-m", configuration.CHANNEL_ENTRY],
+    }
+    path.write_text(json.dumps({"other": 1, "mcpServers": {"keep": keep, "git-harness": owned}}))
+    before = path.read_bytes()
+    Adapter().configure(replace(req, dry_run=True))
+    assert path.read_bytes() == before
     Adapter().configure(req)
     data = json.loads(path.read_text())
     assert data["other"] == 1 and data["mcpServers"]["keep"] == keep
-    owned = data["mcpServers"]["git-harness"]
-    previous = workspace.root / "previous installation" / "python"
-    previous.parent.mkdir()
-    previous.symlink_to(req.executable[0])
-    owned["command"] = str(previous)
-    path.write_text(json.dumps(data))
-    Adapter().configure(req)
-    upgraded = json.loads(path.read_text())["mcpServers"]["git-harness"]
-    assert upgraded["command"] == req.executable[0]
-    assert upgraded["args"] == ["-I", "-B", "-m", configuration.CHANNEL_ENTRY]
+    assert "git-harness" not in data["mcpServers"]
+    assert "git-harness-tools" in data["mcpServers"]
     before = path.read_bytes(), path.stat().st_mtime_ns
     Adapter().configure(req)
     assert (path.read_bytes(), path.stat().st_mtime_ns) == before
@@ -329,42 +326,21 @@ def test_channel_user_conflict_preserves_all_configuration(workspace, value):
     req = request(workspace)
     path = workspace.work / ".mcp.json"
     path.write_text(json.dumps({"mcpServers": {"git-harness": value}}))
-    before = path.read_bytes()
-    with pytest.raises(GitHarnessError):
-        Adapter().configure(req)
-    assert path.read_bytes() == before
-    assert not (workspace.work / ".claude/settings.json").exists()
+    result = Adapter().configure(req)
+    assert json.loads(path.read_text())["mcpServers"]["git-harness"] == value
+    assert any("customized legacy" in action for action in result.setup_actions)
+    assert "git-harness-tools" in json.loads(path.read_text())["mcpServers"]
 
 
-def test_installed_ordinary_mcp_initializes_inert_without_native_execution(workspace):
-    from git_harness.harnesses.claude.channel_wire import VERSION, frame
+def test_no_legacy_transport_module_or_configuration_is_installed(workspace):
+    import importlib.util
 
     req = request(workspace)
-    Adapter().configure(replace(req, dry_run=True))
-    assert not (workspace.work / ".mcp.json").exists()
     Adapter().configure(req)
-    entry = json.loads((workspace.work / ".mcp.json").read_text())["mcpServers"]["git-harness"]
-    # The ordinary non-Native parent did not select Channels; EOF adds no authority.
-    result = subprocess.run(
-        [entry["command"], *entry["args"]],
-        input=frame(
-            {
-                "jsonrpc": "2.0",
-                "id": 1,
-                "method": "initialize",
-                "params": {
-                    "protocolVersion": VERSION,
-                    "capabilities": {},
-                    "clientInfo": {"name": "portable", "version": "0"},
-                },
-            }
-        ),
-        cwd=workspace.work,
-        env=workspace.environment,
-        capture_output=True,
-    )
-    assert result.returncode == 0 and not result.stderr
-    assert json.loads(result.stdout)["result"]["capabilities"] == {}
+    servers = json.loads((workspace.work / ".mcp.json").read_text())["mcpServers"]
+    assert set(servers) == {"git-harness-tools"}
+    for module in ("channel", "channel_server", "channel_wire"):
+        assert importlib.util.find_spec("git_harness.harnesses.claude." + module) is None
 
 
 @pytest.mark.parametrize("owned_first", [False, True])
@@ -376,7 +352,7 @@ def test_private_declined_mcp_survives_owned_and_public_config_without_starting_
     from pathlib import Path
     from unittest.mock import Mock
 
-    from git_harness.harnesses.claude import channel_server, supervisor
+    from git_harness.harnesses.claude import inbox, supervisor
     from tests.native.claude.capsule import configure_owned_hooks
 
     req = request(workspace)
@@ -396,7 +372,7 @@ def test_private_declined_mcp_survives_owned_and_public_config_without_starting_
     monkeypatch.setattr(subprocess, "Popen", popen)
     server = Mock(side_effect=AssertionError("configuration must not start MCP"))
     native = Mock(side_effect=AssertionError("configuration must not launch Native"))
-    monkeypatch.setattr(channel_server, "main", server)
+    monkeypatch.setattr(inbox, "send", server)
     monkeypatch.setattr(supervisor, "supervise", native)
     if owned_first:
         configure_owned_hooks(req)

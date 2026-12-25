@@ -167,9 +167,7 @@ def test_generated_callback_runs_after_same_location_package_upgrade(workspace, 
     assert not (workspace.work / ".harness/agent.json").exists()
 
 
-@pytest.mark.parametrize(
-    "case", ["codex", "claude", "claude-mcp", "antigravity-stop", "antigravity-status"]
-)
+@pytest.mark.parametrize("case", ["codex", "claude", "antigravity-stop", "antigravity-status"])
 @pytest.mark.parametrize("program", ["echo", "non-python", "relative-python", "custom"])
 def test_selective_config_matches_only_absolute_python_callback_signature(
     workspace, monkeypatch, case, program
@@ -195,7 +193,6 @@ def test_selective_config_matches_only_absolute_python_callback_signature(
     module = {
         "codex": "git_harness.harnesses.codex.registration",
         "claude": "git_harness.harnesses.claude.hooks",
-        "claude-mcp": "git_harness.harnesses.claude.channel_server",
         "antigravity-stop": "git_harness.harnesses.antigravity.registration",
         "antigravity-status": "git_harness.harnesses.antigravity.registration",
     }[case]
@@ -206,13 +203,7 @@ def test_selective_config_matches_only_absolute_python_callback_signature(
         args += ["--delegate", "fixture-original"]
     command = shlex.join([executable, *args])
     entry = {"type": "command", "command": command, "timeout": 3}
-    if case == "claude-mcp":
-        file = workspace.work / ".mcp.json"
-        original = {
-            "mcpServers": {"git-harness": {"type": "stdio", "command": executable, "args": args}},
-            "unrelated": "keep",
-        }
-    elif case == "antigravity-stop":
+    if case == "antigravity-stop":
         file = workspace.work / ".agents/hooks.json"
         original = {"git-harness": {"Stop": [entry]}, "unrelated": "keep"}
     elif case == "antigravity-status":
@@ -236,7 +227,6 @@ def test_selective_config_matches_only_absolute_python_callback_signature(
         }
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(json.dumps(original))
-    before = tree(workspace.work)
     monkeypatch.setattr(
         subprocess, "Popen", lambda *args, **kwargs: pytest.fail("candidate execution")
     )
@@ -246,22 +236,11 @@ def test_selective_config_matches_only_absolute_python_callback_signature(
         workspace.environment,
         installed_invocation(module="git_harness"),
     )
-    if case == "claude-mcp" and not relocated:
-        with pytest.raises(GitHarnessError, match="user-owned"):
-            HARNESSES[harness].configure(request)
-        assert tree(workspace.work) == before
-        return
     HARNESSES[harness].configure(request)
     result = json.loads(file.read_text())
     assert result["unrelated"] == "keep"
     expected = ["exec", *request.executable[:4], module]
-    if case == "claude-mcp":
-        assert result["mcpServers"]["git-harness"] == {
-            "type": "stdio",
-            "command": request.executable[0],
-            "args": args,
-        }
-    elif case == "antigravity-status":
+    if case == "antigravity-status":
         status = result["statusLine"]
         delegate = "fixture-original" if relocated else command
         assert shlex.split(status["command"]) == [*expected, "--delegate", delegate]

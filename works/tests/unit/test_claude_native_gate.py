@@ -255,13 +255,13 @@ def idle_mcp_case(tmp_path, monkeypatch):
         "args": ["-I", "-B", "-m", "git_harness.harnesses.claude.channel_server"],
     }
     declaration = tmp_path / ".mcp.json"
-    declaration.write_text(json.dumps({"mcpServers": {"git-harness": entry}}))
+    declaration.write_text(json.dumps({"mcpServers": {}}))
     native = SimpleNamespace(
         owner=SimpleNamespace(
             runtime_id="claude-owned-v1:controlled", process=SimpleNamespace(pid=123)
         ),
         session_id="controlled-sid",
-        endpoints={"url": "http://127.0.0.1/owned"},
+        endpoints={"socket": "/tmp/owned-inbox.sock"},
     )
     descriptor = {"agent_id": "original"}
     case = controller.Scenario.__new__(controller.Scenario)
@@ -274,8 +274,6 @@ def idle_mcp_case(tmp_path, monkeypatch):
         lambda pid: SimpleNamespace(
             cmdline=lambda: [
                 "claude",
-                "--dangerously-load-development-channels",
-                "server:git-harness",
             ]
         ),
     )
@@ -313,51 +311,50 @@ def idle_mcp_case(tmp_path, monkeypatch):
 def test_channel_proof_uses_current_native_probe_without_a_screen_or_model_turn(idle_mcp_case):
     fixture = idle_mcp_case
     fixture.case.wait_screen = lambda *_: pytest.fail("terminal screen is not Channel proof")
-    fixture.case.verify_managed_channel(fixture.native)
+    fixture.case.verify_managed_inbox(fixture.native)
     assert not fixture.actions
-    assert fixture.case.state["managed_channel"]["fresh"] == {
-        "installed_declaration": True,
+    assert fixture.case.state["managed_inbox"]["fresh"] == {
+        "legacy_channel_absent": True,
         "native_probe_idle": True,
-        "channels_opt_in": True,
-        "approval_scope": "generated_project_settings_owned_server_only",
-        "consent_menu_coverage": False,
+        "development_channel_absent": True,
+        "consent_ui_coverage": False,
     }
 
 
-@pytest.mark.parametrize(
-    "change",
-    [
-        "disabled",
-        "foreign_entry",
-        "wrong_owner_mode",
-        "unapproved",
-        "all_servers",
-        "foreign_approval",
-    ],
-)
-def test_idle_mcp_requires_enabled_installed_declaration_and_ordinary_owner(idle_mcp_case, change):
+@pytest.mark.parametrize("change", ["foreign_entry", "wrong_owner_mode", "missing_socket"])
+def test_inbox_proof_requires_selected_owned_socket_and_legacy_cleanup(idle_mcp_case, change):
     import json
 
     fixture = idle_mcp_case
-    if change == "disabled":
-        fixture.settings.write_text('{"disabledMcpjsonServers":["git-harness"]}')
-    elif change == "foreign_entry":
+    if change == "foreign_entry":
         fixture.entry["args"][-1] = "unrelated.module"
         fixture.declaration.write_text(json.dumps({"mcpServers": {"git-harness": fixture.entry}}))
     elif change == "wrong_owner_mode":
         fixture.native.owner.runtime_id = "claude-channel-v1:controlled"
     else:
-        settings = json.loads(fixture.settings.read_text())
-        if change == "unapproved":
-            settings.pop("enabledMcpjsonServers")
-        elif change == "all_servers":
-            settings["enableAllProjectMcpServers"] = True
-        else:
-            settings["enabledMcpjsonServers"].append("unrelated-server")
-        fixture.settings.write_text(json.dumps(settings))
+        fixture.native.endpoints.clear()
     with pytest.raises(AssertionError):
-        fixture.case.verify_managed_channel(fixture.native)
+        fixture.case.verify_managed_inbox(fixture.native)
     assert not fixture.actions
+
+
+@pytest.mark.parametrize(
+    "settings",
+    [
+        {},
+        {"disabledMcpjsonServers": ["git-harness"]},
+        {"enabledMcpjsonServers": ["unrelated"]},
+        {"enableAllProjectMcpServers": True},
+    ],
+)
+def test_inbox_does_not_borrow_or_require_channel_mcp_approval(idle_mcp_case, settings):
+    import json
+
+    fixture = idle_mcp_case
+    fixture.settings.write_text(json.dumps(settings))
+    before = fixture.settings.read_bytes()
+    fixture.case.verify_managed_inbox(fixture.native)
+    assert fixture.settings.read_bytes() == before and not fixture.actions
 
 
 @pytest.mark.parametrize(
@@ -373,15 +370,15 @@ def test_historical_connected_status_cannot_replace_current_native_idle(
         SimpleNamespace(available=available, status=status, safe_terminal=safe),
     )
     with pytest.raises(AssertionError):
-        fixture.case.verify_managed_channel(fixture.native)
-    assert not fixture.actions and not fixture.case.state.get("managed_channel")
+        fixture.case.verify_managed_inbox(fixture.native)
+    assert not fixture.actions and not fixture.case.state.get("managed_inbox")
 
 
 def test_channel_probe_cannot_adopt_a_changed_runtime(idle_mcp_case):
     fixture = idle_mcp_case
     fixture.case.view = lambda: (SimpleNamespace(owner=object(), session_id="replacement"), None)
     with pytest.raises(AssertionError):
-        fixture.case.verify_managed_channel(fixture.native)
+        fixture.case.verify_managed_inbox(fixture.native)
 
 
 def test_channels_requires_private_canonical_hosts_before_native_lookup(monkeypatch, tmp_path):
@@ -571,7 +568,7 @@ def test_existing_startup_wait_reuses_permanent_failure_only_before_registration
         owner=SimpleNamespace(process=SimpleNamespace(pid=1)),
         session_id="controlled",
         launch_directory=tmp_path,
-        endpoints={"url": "http://127.0.0.1/owned"},
+        endpoints={"socket": "/tmp/owned-inbox.sock"},
     )
     case.view = lambda: (
         native,
@@ -905,7 +902,7 @@ def test_standard_case_prepares_before_product_config_and_requires_distinct_fres
         output=tmp_path,
         state={},
         launch=launch,
-        verify_managed_channel=reached_channel,
+        verify_managed_inbox=reached_channel,
     )
     monkeypatch.setattr(controller, "prepare_native_project", prepare)
     monkeypatch.setattr(capsule, "configure_managed_project", configure)

@@ -97,7 +97,7 @@ def test_optional_mcp_decline_survives_late_or_repeated_startup_frames(
 
     from tests.native.claude import controller as ordinary
 
-    native = SimpleNamespace(endpoints={"url": "http://127.0.0.1/owned"})
+    native = SimpleNamespace(endpoints={"socket": "/tmp/owned-inbox.sock"})
     sequence = ["Accessing workspace: /generated Yes, I trust this folder"]
     if before_handoff:
         sequence.append(managed_dialog())

@@ -11,7 +11,8 @@ from unittest.mock import Mock
 import pytest
 
 from git_harness.harnesses.base import Activity, ProbeRequest, ProbeResult
-from git_harness.harnesses.claude import channel, managed, metadata
+from git_harness.harnesses.claude import inbox as channel
+from git_harness.harnesses.claude import managed, metadata
 from tests.native.claude import controller as module
 
 
@@ -104,7 +105,7 @@ def test_actual_probe_unknown_then_fully_verified_busy_with_original_owner(tmp_p
     )
     monkeypatch.setattr(managed, "local_boot", lambda: "fixture")
     monkeypatch.setattr(managed, "process_alive", lambda value: True)
-    monkeypatch.setattr(managed, "_owned", lambda *args: None)
+    monkeypatch.setattr(managed, "_owned", lambda *args, **kwargs: None)
     monkeypatch.setattr(
         metadata,
         "observe",

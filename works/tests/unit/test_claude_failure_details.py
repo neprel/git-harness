@@ -8,99 +8,11 @@ from unittest.mock import Mock
 
 import pytest
 
-from git_harness.defaults import Environment
-from git_harness.errors import ExitCode, GitHarnessError
-from git_harness.harnesses.claude import channel_server, history, read_context, storage
-from git_harness.runtime import Budget
-from git_harness.session import resolve_target
 from tests.native.claude import controller, import_controller
 from tests.native.claude import failure_projection as projection
 from tests.support.native_isolation import record_failure
 from tests.unit.test_claude_channel_native_proof import managed_dialog
 from tests.unit.test_claude_failure_stdout import emit, fact
-
-
-def caught(call):
-    try:
-        call()
-    except GitHarnessError as error:
-        return error
-    raise AssertionError("expected existing GitHarnessError")
-
-
-@pytest.mark.parametrize(
-    "call,code,file",
-    [
-        (lambda: Budget(0).remaining(), 1, 1),
-        (lambda: history.session_id(None), 2, 3),
-        (lambda: read_context._path("PRIVATE_RELATIVE"), 2, 4),
-        (lambda: storage.native_home({}), 2, 5),
-        (lambda: Environment.from_environ({"GIT_HARNESS_DIR": "../PRIVATE"}), 3, 7),
-    ],
-)
-def test_actual_capture_candidate_errors_keep_code_deepest_owned_site_and_original_identity(
-    monkeypatch, call, code, file
-):
-    original = caught(call)
-    trace, cause = original.__traceback__, original.__cause__
-    deny = Mock(side_effect=AssertionError("no new query"))
-    monkeypatch.setattr(channel_server.psutil, "Process", deny)
-    monkeypatch.setattr(channel_server.channel.metadata, "observe", deny)
-    details = channel_server._failure_details(original)
-    assert details["code"] == code and details["file"] == file
-    assert type(details["line"]) is int and 1 <= details["line"] <= 1000000
-    assert original.__traceback__ is trace and original.__cause__ is cause
-    assert "PRIVATE" not in json.dumps(details)
-    deny.assert_not_called()
-
-
-def test_actual_resolve_target_invalid_registration_is_code_four(tmp_path):
-    fifo = tmp_path / "private-not-a-target"
-    os.mkfifo(fifo)
-    error = caught(
-        lambda: resolve_target(str(fifo), tmp_path, Environment("selected", "file.json", 1))
-    )
-    details = channel_server._failure_details(error)
-    assert details["code"] == 4 and details["file"] == 8 and details["line"] > 0
-
-
-def test_deepest_owned_callee_wins_over_outer_owned_callback():
-    namespace = {"session_id": history.session_id}
-    exec(
-        compile(
-            "def callback():\n    session_id(None)",
-            "/PRIVATE/git_harness/harnesses/claude/channel_binding.py",
-            "exec",
-        ),
-        namespace,
-    )
-    assert channel_server._failure_details(caught(namespace["callback"]))["file"] == 3
-
-
-@pytest.mark.parametrize("code", ["PRIVATE_UNKNOWN", None, 4, [], True])
-def test_unknown_code_never_gets_stringified_or_exported(code):
-    class Error(GitHarnessError):
-        def __str__(self):
-            raise AssertionError("no formatting")
-
-    original = Error(code, "PRIVATE_MESSAGE", ExitCode.UNCERTAIN)
-    assert channel_server._failure_details(original) == dict(
-        code=None, file=None, line=None, frames=[]
-    )
-
-
-def test_truncated_existing_traceback_does_not_claim_deepest_site():
-    namespace = {"original": GitHarnessError("uncertain_owner", "PRIVATE")}
-    exec(
-        compile(
-            "def nest(n):\n    if n: return nest(n-1)\n    raise original",
-            "/PRIVATE/git_harness/activation.py",
-            "exec",
-        ),
-        namespace,
-    )
-    error = caught(lambda: namespace["nest"](70))
-    assert channel_server._failure_details(error) == dict(code=1, file=None, line=None, frames=None)
 
 
 @pytest.mark.parametrize("kind", [controller.Scenario, import_controller.ImportedScenario])

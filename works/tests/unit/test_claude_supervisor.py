@@ -141,14 +141,10 @@ def test_one_child_original_receipt_only_at_child_exit(owned, resumed, option):
     assert [call[0] for call in owned.calls] == ["spawn", "register", "sync", "stop"]
     assert owned.calls[0][1] == [
         str(owned.client),
-        "--dangerously-load-development-channels",
-        "server:git-harness",
         option,
         SID,
     ]
-    from git_harness.harnesses.claude.channel_binding import opted_in
-
-    assert opted_in(owned.calls[0][1])
+    assert not any("channels" in arg for arg in owned.calls[0][1])
     assert owned.calls[0][2]["close_fds"] is True and "shell" not in owned.calls[0][2]
     request = owned.calls[2][1]
     stopped = owned.calls[3][1]

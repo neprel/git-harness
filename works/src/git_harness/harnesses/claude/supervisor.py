@@ -130,13 +130,8 @@ def supervise(
     executable = verify_client(client, budget.remaining())
     helper_process = _process()
     helper = ProcessIdentity(helper_process.pid, helper_process.create_time())
-    from .channel_binding import DEVELOPMENT_FLAG
-    from .channel_wire import NAME
-
     arguments = [
         str(executable),
-        DEVELOPMENT_FLAG,
-        "server:" + NAME,
         "--resume" if resumed else "--session-id",
         sid,
     ]
@@ -196,6 +191,8 @@ def supervise(
                         )
                         native = replace(native, endpoints=endpoints)
                         metadata_stage = "registration"
+                        from .inbox import preserve_endpoint
+
                         committed = register(
                             target,
                             native,
@@ -203,6 +200,7 @@ def supervise(
                             budget.remaining(),
                             adapters=adapters,
                             return_receipt=True,
+                            _prepare_session=lambda selected: preserve_endpoint(selected, target),
                         )
                         if (
                             committed.descriptor.get("harness") != "claude"

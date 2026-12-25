@@ -162,7 +162,8 @@ git-harness config --harness codex
 ```
 
 Use the selected client's normal project/server/tool trust. General tools do not
-enable Claude Channels or replace its `git-harness` server. Existing user servers,
+grant Claude Inbox policy or enable development Channels. Exactly recognized old
+Claude delivery declarations are removed separately; existing user servers,
 comments where supported, native policies and settings remain; invalid/conflicting
 config fails locally rather than selecting global settings. Repeating setup is
 unchanged; preview does not write. The installed command binds the selected agent
@@ -268,82 +269,47 @@ rollback may overwrite newly edited user data. Only explicitly selected local
 paths are written; do not use tests or config to modify a user's real home/global
 native settings implicitly.
 
-Claude uses native process interfaces and Channels. Managed run selects the existing
-Channels server for fresh and resumed sessions. Use
-`git-harness config --harness claude`, then `git-harness run --harness claude`.
-Configuration selectively merges Python-generated `SessionStart`/`SessionEnd`
-entries in the selected local `.claude/settings.json`; unrelated hooks/settings
-remain intact. Normal native project trust is still required. No trust flags,
-global settings or credentials are installed. Nested native settings discovery
-is unverified; configure that launch directory or arrange a native settings link.
+Claude uses Native session metadata and its Inbox Socket. Configure the actual
+launch directory with `git-harness config --harness claude`, then use
+`git-harness run --harness claude` or an ordinary `claude` launch. Fresh/resumed
+managed children no longer select development Channels. Normal Native project
+trust and inbound accept/hold/refuse/authentication policy remain authoritative;
+Git Harness does not enable flags, borrow recipient tokens or approve permissions.
 
-The foreground helper retains its original registration receipt in memory. At its
-child's OS exit it checkpoints history, then attempts original-worker cleanup even
-if sync fails. Direct `SessionStart` separately observes the actual native
-PID/birth, SID, cwd and selected profile once and registers that Claude identity;
-it does not wait for MCP or a model turn. Same-SID reload retains the current
-logical ID, private generation and endpoint. A verified native SID change retires
-the private generation while preserving the logical ID.
-Missing essential PID publication reports an integration error, never a made-up
-registration. Actual publication/hook ordering remains a native acceptance gate.
-Owned foreground startup retains the existing supervisor handoff and original
-receipt; this change does not add an owned clear/fork registration protocol.
-Direct versus owned SID/event behavior needs separate native qualification.
+Configuration selectively merges direct `SessionStart`/`SessionEnd` callbacks into
+local `.claude/settings.json` and keeps the general `git-harness-tools` MCP server.
+It removes only the exact previous Python stdio `git-harness` Channels declaration.
+Customized/unknown declarations and unrelated hooks/MCP/settings remain untouched,
+with a setup action for customized legacy entries. Dry-run changes no bytes;
+repeated setup is idempotent. Native trust decisions and user profiles are not
+copied or rewritten. Configure each nested launch directory or provide its normal
+Native settings link; no recursive setup is performed.
 
-Direct `SessionEnd` does no bulk history work. It checks native parent
-PID/birth/UID, target, SID and profile before capturing an owner for bounded worker
-stop; owned runs retain their foreground finalizer. An unpaired callback does
-nothing. Changes after capture cannot transfer cleanup to a successor. A delayed
-SID-only event entering after A→B→A in the same process does not identify the
-original generation. Existing saved source locators that show another private generation for
-that process make direct End refuse cleanup, including after reload. These
-locators only refuse ambiguous pairing; they never grant cleanup authority.
-No callback nonce or enrollment registry is added. Native qualification must
-establish actual ordering for the single-root pairing; managed original
-finalization and explicit worker stop remain available. Direct history checkpoints
-use explicit sync or the next managed run. A cold `run` resumes saved context from its captured native home.
+The Native `SessionStart` hook exports `CLAUDE_CODE_MESSAGING_SOCKET`. The callback
+binds it to the actual Native SID/process/cwd/profile and selected registration;
+there is no MCP helper or endpoint registry. The managed supervisor preserves an
+endpoint published by the same child. Missing socket metadata does not manufacture
+a connection or require a model prompt. Check/send re-observe the current selected
+session and exact socket; an old URL, file or another session is not a receiver.
+Current lifecycle ownership internals are changed separately by CHANGE-023; this
+transport change does not claim reboot/periodic-sync qualification.
 
-An ordinary configured MCP connection without Channels is inert: initialize,
-empty standard tools/resources/templates/prompts discovery, ping and stdin EOF
-succeed without the experimental capability, ingress, notifications, registration
-or worker cleanup. Actual startup registration belongs to the native hook.
+Delivery sends one newline-delimited Native user frame over that local Unix socket.
+Unicode/multiline text and the existing JSON `--from` envelope remain literal.
+Completed submission returns accepted/exit0 and `Message sent.` without an extra
+acknowledgement. This is submission, not proof of model completion or policy
+acceptance. Native hold/refuse behavior remains Native-owned; an empty socket
+response is not a receipt. Connection failure before a write is unavailable;
+a failed or timed-out write is uncertain/exit5 and is never retried automatically.
+No socket is opened by a readiness probe, and no screen/composer, terminal input,
+headless replacement session or Channels fallback is used.
 
-Configure the actual native launch directory with `git-harness config --harness
-claude`, then start an ordinary native TUI with:
-
-```sh
-claude --dangerously-load-development-channels server:git-harness
-```
-
-Keep the native development-channel option first in examples. The bounded parser
-also accepts preceding `--model VALUE`, `--model=VALUE` and UUID
-`--session-id`, `--resume` or `-r` options. It consumes option values as data;
-unknown prefixes, literal prompts, `--`, missing values and ambiguous forms do
-not establish selection. This is not a general native argument parser.
-Normal project trust, MCP
-consent, local-development confirmation and native Channels eligibility/policy
-still apply. Configuration preserves unrelated entries and installs no permission
-or entitlement override. An MCP connection without verified native selection is
-insufficient. Managed `git-harness run` includes this selection for fresh and resumed sessions;
-it does not answer the native warning, grant consent or override organization policy.
-
-Claude delivery uses only its current native Channels connection. Exact
-Unicode/multiline text and `--from` routing are preserved. A possible write returns
-`uncertain`/exit5 because the native protocol has no admission receipt. Busy input
-returns deferred/exit3; native busy queuing is unsupported. Missing or unavailable
-Channels refuses delivery with setup guidance, without reading the composer or
-pasting into a terminal. No retry follows a possible write. Approval prompts
-remain native; delivery never starts a second Claude or a headless session.
-
-Direct normal-exit lifecycle and fresh graph-v3 channel history were verified
-with fixed local mocks and normal native consent. Existing graph-v2 canonical
-history continues ordinary reads/appends but conflicts on selected channel
-history; no automatic cursor migration or canonical rewrite is performed. The
-Linux evidence alone does not establish other platforms/builds; the
-current hosted macOS qualification has separate recorded scope. Neither establishes
-real-account eligibility, clear/resume re-enrollment or arbitrary native settings
-discovery. Captured original callbacks cannot acquire a replacement owner's authority;
-pre-entry SID-only replay has the ordering limitation described above.
+Existing ordinary and legacy Channel JSONL codecs keep their literal content,
+branch/cursor/provenance checks and history compatibility. No Native peer envelope
+is stripped or guessed from provider requests. Synthetic socket/configuration/
+startup controls are separate from actual Native receiving, reply, persisted Inbox
+history and bothOS compatibility; those remain release-integration qualifications.
+Prior release reports keep their original Channels/version/mode scope.
 
 
 ## Pi native extension

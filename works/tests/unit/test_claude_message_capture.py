@@ -156,7 +156,7 @@ def test_native_command_waits_for_input_echo_and_never_enters_after_terminal_end
 def positive_message(tmp_path, monkeypatch):
     owner = RuntimeOwner("original-agent", ProcessIdentity(101, 1), "original-runtime")
     native = NativeSession(
-        "claude", "original-sid", tmp_path, {"url": "http://127.0.0.1/owned"}, owner=owner
+        "claude", "original-sid", tmp_path, {"socket": "/tmp/owned-inbox.sock"}, owner=owner
     )
     identity = {"descriptor": {"agent_id": owner.agent_id}, "native": native, "alive": True}
     case = controller.Scenario.__new__(controller.Scenario)
@@ -170,11 +170,7 @@ def positive_message(tmp_path, monkeypatch):
         raise RuntimeError("controlled observation ended")
 
     case.wait_screen = wait
-    case.cli = Mock(
-        return_value=subprocess.CompletedProcess(
-            [], 5, "", "Delivery not confirmed. Check the conversation before retrying.\n"
-        )
-    )
+    case.cli = Mock(return_value=subprocess.CompletedProcess([], 0, "Message sent.\n", ""))
     monkeypatch.setattr(controller, "read_registration", lambda _: identity["descriptor"].copy())
     monkeypatch.setattr(
         controller, "registered_owner", lambda *_: (identity["native"].owner, identity["alive"])
@@ -183,11 +179,11 @@ def positive_message(tmp_path, monkeypatch):
     return SimpleNamespace(case=case, native=native, identity=identity)
 
 
-def test_native_notification_once_and_uncertainty_is_not_an_ack(positive_message):
+def test_native_submission_once_without_claiming_receiving_or_model_completion(positive_message):
     f = positive_message
     result = f.case.message_when_ready(f.native, "PAYLOAD")
-    assert result.returncode == 5
-    f.case.cli.assert_called_once_with("message", "PAYLOAD", expected=5)
+    assert result.returncode == 0
+    f.case.cli.assert_called_once_with("message", "PAYLOAD", expected=0)
 
 
 def test_waits_for_current_native_idle_not_terminal_readiness(positive_message):
@@ -196,7 +192,7 @@ def test_waits_for_current_native_idle_not_terminal_readiness(positive_message):
         (f.native, SimpleNamespace(available=a, status=s))
         for a, s in [(None, "unknown"), (True, "busy"), (True, "idle")]
     ]
-    assert f.case.message_when_ready(f.native, "PAYLOAD").returncode == 5
+    assert f.case.message_when_ready(f.native, "PAYLOAD").returncode == 0
     assert f.case.view.call_count == 3
     f.case.cli.assert_called_once()
 
@@ -242,7 +238,7 @@ def test_changed_runtime_never_adopted_or_retried(positive_message, field, when)
         elif field == "runtime_context":
             f.identity["native"] = replace(f.native, runtime_context="other")
         else:
-            f.identity["native"] = replace(f.native, endpoints={"url": "http://127.0.0.1/other"})
+            f.identity["native"] = replace(f.native, endpoints={"socket": "/tmp/other-inbox.sock"})
 
     if when == "before":
         f.case.wait_screen = lambda predicate: (change(), predicate({}))
@@ -250,9 +246,7 @@ def test_changed_runtime_never_adopted_or_retried(positive_message, field, when)
 
         def cli(*args, **kwargs):
             change()
-            return subprocess.CompletedProcess(
-                [], 5, "", "Delivery not confirmed. Check the conversation before retrying.\n"
-            )
+            return subprocess.CompletedProcess([], 0, "Message sent.\n", "")
 
         f.case.cli.side_effect = cli
     with pytest.raises(AssertionError):
