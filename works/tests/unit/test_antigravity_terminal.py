@@ -34,7 +34,7 @@ def test_optional_native_status_metadata_warns_but_cannot_supply_missing_send_mo
     payload = {**source.payload, "futureField": "PRIVATE_NATIVE_VALUE"}
     payload.pop("version", None)
     payload.pop("model", None)
-    observed = runtime.observe(payload).session
+    observed = source.publish(payload)
     assert observed.session_id == source.payload["conversation_id"]
     assert "PRIVATE_NATIVE_VALUE" not in observed.history_context
     with pytest.raises(HistoryConflict, match="selected model"):
@@ -97,21 +97,26 @@ def bound(source, monkeypatch):
         "discover_current",
         lambda *args: {"tmux_pane_id": "%1", "tmux_socket": "/tmp/test.sock"},
     )
-    return runtime.observe(source.payload).session
+    return source.publish()
 
 
 def test_callback_carries_only_shared_verified_pane_binding(source, monkeypatch):
     native = bound(source, monkeypatch)
-    assert native.endpoints == {"tmux_pane_id": "%1", "tmux_socket": "/tmp/test.sock"}
-    assert runtime.context(native)["native_id"] == source.payload["conversation_id"]
+    assert {key: value for key, value in native.endpoints.items() if key.startswith("tmux_")} == {
+        "tmux_pane_id": "%1",
+        "tmux_socket": "/tmp/test.sock",
+    }
+    assert native.session_id == source.payload["conversation_id"]
+    assert native.endpoints["api_address"] and native.endpoints["model_id"]
 
 
 def test_optional_discovery_absence_preserves_native_registration(source, monkeypatch):
     original = source.parent.environ()
     monkeypatch.setattr(source.parent, "environ", lambda: {**original, "TMUX_PANE": "%1"})
     monkeypatch.setattr(TmuxTransport, "discover_current", lambda *args: {})
-    native = runtime.observe(source.payload).session
-    assert not native.endpoints and runtime.current(native, 1).available is True
+    native = source.publish()
+    assert not any(key.startswith("tmux_") for key in native.endpoints)
+    assert runtime.current(native, 1).available is True
 
 
 def test_bound_native_probe_never_constructs_terminal_reader(source, monkeypatch):
@@ -126,5 +131,5 @@ def test_native_status_is_not_replaced_with_terminal_evidence(source, monkeypatc
     native = bound(source, monkeypatch)
     monkeypatch.setattr(terminal, "TmuxTransport", lambda: pytest.fail("terminal inspected"))
     expected = ProbeResult(True, state, "native", safe_queue=state is Activity.IDLE)
-    monkeypatch.setattr(runtime, "current", lambda *a: expected)
+    monkeypatch.setattr(runtime, "current_selected", lambda *a: expected)
     assert Adapter().probe(ProbeRequest(native, 1)) == expected

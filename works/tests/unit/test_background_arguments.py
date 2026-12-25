@@ -47,9 +47,10 @@ def test_commands_preserve_interpreter_boundary_values_and_verbosity(
     owner = RuntimeOwner("test", ProcessIdentity(42, 100))
     monkeypatch.setattr(module, "resolve_target", lambda *a: target)
     monkeypatch.setattr(module, "read_registration", lambda *a: {})
-    monkeypatch.setattr(module, "registered_owner", lambda *a: (owner, True))
     monkeypatch.setattr(
-        module, "native_session", lambda *a: NativeSession("fake", "current", tmp_path, owner=owner)
+        module,
+        "current_session",
+        lambda *a, **k: NativeSession("fake", "current", tmp_path, owner=owner),
     )
     observed = []
 
