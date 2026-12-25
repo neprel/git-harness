@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness import launch, local_state, session
+from git_harness import launch, session
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import ProbeRequest
 from git_harness.harnesses.opencode import exit as closing
@@ -22,12 +22,6 @@ def identity(pid=None):
     process = psutil.Process(pid)
     return ProcessIdentity(process.pid, process.create_time())
 
-
-def receipt(native):
-    value = asdict(native)
-    value["launch_directory"] = str(native.launch_directory)
-    value.pop("history_path")
-    return value
 
 
 @pytest.fixture
@@ -47,7 +41,8 @@ def managed(workspace, processes, monkeypatch):
         "opencode",
         "ses_original",
         workspace.work,
-        owner=session.RuntimeOwner("", child_identity, "view"),
+        {"socket": "/synthetic/view.sock", "url": "http://127.0.0.1:1"},
+        owner=session.RuntimeOwner("", child_identity),
         runtime_context=json.dumps(
             {
                 "backend": asdict(parent),
@@ -58,22 +53,9 @@ def managed(workspace, processes, monkeypatch):
         ),
     )
     data = session.register(target, native, adapter, 1)
-    native = session.native_session(target, data)
-    intent = {
-        "boot": session.local_boot(),
-        "parent": asdict(parent),
-        "child": asdict(child_identity),
-        "helper": asdict(child_identity),
-        "previous": data,
-        "harness": "opencode",
-        "session_id": native.session_id,
-        "receipt": receipt(native),
-    }
-    with session.mutation_lock(target, 1):
-        local_state.write_launch(target, intent)
+    native = replace(native, owner=replace(native.owner, agent_id=data["agent_id"]))
     child.terminate()
     child.wait(timeout=2)
-    launch.reserve_exit(target, native, 1)
     state = SimpleNamespace(
         target=target,
         native=native,
@@ -125,10 +107,10 @@ def test_one_sid_settles_and_rechecks_without_touching_shared_backend(managed, a
     assert state.interrupts == int(active) and state.other_active
     assert session.process_alive(state.backend) is True
     assert state.queries >= 3
-    assert (
-        session.native_session(state.target, session.read_registration(state.target))
-        == state.native
-    )
+    data = session.read_registration(state.target)
+    assert data["agent_id"] == state.native.owner.agent_id
+    assert data["opencode"]["session_id"] == state.native.session_id
+    assert not (state.target.runtime_directory / "owners.json").exists()
 
 
 def test_accepted_interrupt_waits_for_actual_settlement(managed, monkeypatch):
@@ -176,13 +158,15 @@ def test_nonsettling_session_exhausts_existing_budget_once(managed):
 
 
 @pytest.mark.parametrize(
-    "change", ["generation", "session", "backend", "origin", "reservation", "parent", "unknown"]
+    "change", [
+        "logical-id", "session", "socket", "url", "backend", "origin", "live-frontend", "unknown",
+    ],
 )
 def test_changed_or_unverified_association_refuses_before_interrupt(managed, monkeypatch, change):
     state = managed
     state.active = True
-    if change == "generation":
-        state.native = replace(state.native, owner=replace(state.native.owner, generation="f" * 32))
+    if change == "logical-id":
+        state.native = replace(state.native, owner=replace(state.native.owner, agent_id="another"))
     elif change == "session":
         state.native = replace(state.native, session_id="ses_other")
     elif change == "backend":
@@ -197,15 +181,14 @@ def test_changed_or_unverified_association_refuses_before_interrupt(managed, mon
             raise APIError("private origin")
 
         monkeypatch.setattr(closing.origin, "recheck", changed)
-    elif change in {"reservation", "parent"}:
-        record = local_state.launch_record(state.target)
-        record = (
-            {**record, "finalizing": False}
-            if change == "reservation"
-            else {**record, "parent": {"pid": 1, "created_at": 1}}
+    elif change in {"socket", "url"}:
+        state.native = replace(state.native, endpoints={
+            **state.native.endpoints, change: state.native.endpoints[change] + ".other",
+        })
+    elif change == "live-frontend":
+        state.native = replace(
+            state.native, owner=replace(state.native.owner, process=state.backend),
         )
-        with session.mutation_lock(state.target, 1):
-            local_state.write_launch(state.target, record)
     else:
         monkeypatch.setattr(closing, "process_alive", lambda _: None)
     with pytest.raises(GitHarnessError):
@@ -213,18 +196,20 @@ def test_changed_or_unverified_association_refuses_before_interrupt(managed, mon
     assert state.interrupts == 0 and state.queries == 0
 
 
-def test_changed_reservation_after_ready_refuses(managed):
+def test_changed_selection_after_ready_refuses(managed):
     state = managed
     guard = prepare(state)
-    record = local_state.launch_record(state.target)
-    with session.mutation_lock(state.target, 1):
-        local_state.write_launch(state.target, {**record, "child": asdict(state.backend)})
+    data = session.read_registration(state.target)
+    session.atomic_json(state.target.path, {**data, "opencode": {
+        **data["opencode"], "session_id": "ses_new",
+    }})
+    selected = state.target.path.read_bytes()
     with pytest.raises(GitHarnessError):
         guard()
-    assert not state.interrupts
+    assert not state.interrupts and state.target.path.read_bytes() == selected
 
 
-def test_native_wait_does_not_hold_mutation_lock_and_successor_cannot_enter(managed):
+def test_native_wait_releases_lock_and_refuses_after_new_selection(managed):
     state = managed
     state.active = True
     result = []
@@ -233,11 +218,11 @@ def test_native_wait_does_not_hold_mutation_lock_and_successor_cannot_enter(mana
         # A separate thread must get the target lock while API settlement is running.
         with session.mutation_lock(state.target, 0.5):
             result.append("lock-free")
-        candidate = replace(state.native, owner=session.RuntimeOwner("", state.backend, "new"))
-        try:
-            session.register(state.target, candidate, state.adapter, 0.5)
-        except GitHarnessError as error:
-            result.append(error.code)
+        candidate = replace(
+            state.native, session_id="ses_new", owner=session.RuntimeOwner("", state.backend),
+        )
+        session.register(state.target, candidate, state.adapter, 0.5)
+        result.append("selected-new")
         state.active = False
 
     def pending():
@@ -247,25 +232,11 @@ def test_native_wait_does_not_hold_mutation_lock_and_successor_cannot_enter(mana
         assert not worker.is_alive()
 
     state.after_interrupt = pending
-    prepare(state)()
-    assert result == ["lock-free", "owner_finalizing"]
-    assert (
-        session.registered_owner(state.target, session.read_registration(state.target))[0]
-        == state.native.owner
-    )
-
-
-def test_helpers_cannot_clear_or_replace_finalizing_original_receipt(managed):
-    state = managed
-    record = local_state.launch_record(state.target)
-    helper = local_state.identity(record["helper"])
-    with pytest.raises(GitHarnessError, match="finalizing"):
-        local_state.begin_helper(state.target, state.backend, "opencode", "ses_other", 1)
-    local_state.finish_helper(state.target, helper, 1)
-    assert local_state.launch_record(state.target) == record
     with pytest.raises(GitHarnessError):
-        local_state.helper_child(state.target, helper, state.backend, 1)
-    assert local_state.launch_record(state.target) == record
+        prepare(state)
+    assert result == ["lock-free", "selected-new"]
+    assert session.read_registration(state.target)["opencode"]["session_id"] == "ses_new"
+    assert state.interrupts == 1
 
 
 @pytest.mark.parametrize(
@@ -339,8 +310,7 @@ def test_guarded_checkpoint_rejects_restart_and_preserves_original_cleanup(
         prepare_exit=preparation,
     )
     assert clean is (fault is None)
-    assert len(stopped) == 1 and stopped[0]["expected_owner"] == state.native.owner
-    assert stopped[0]["session_id"] == state.native.session_id
+    assert stopped == []  # Parent-created handles are cleaned by their creator, not this helper.
     assert bool(warnings) is (fault is not None)
     assert state.interrupts == int(fault == "interrupt")
     snapshot = store.snapshot()
@@ -372,7 +342,7 @@ def test_abnormal_exit_does_not_interrupt_or_checkpoint_but_cleans_original(mana
         normal=False,
         prepare_exit=forbidden,
     )
-    assert calls[0]["expected_owner"] == state.native.owner
+    assert calls == []
 
 
 @pytest.mark.parametrize("status", ["busy", "offline", "unknown"])
@@ -402,74 +372,6 @@ def test_read_only_backend_status_after_foreground_exit_does_not_enable_delivery
         session.check_registration(state.target, {"opencode": state.adapter}, 1)["status"]
         == "offline"
     )
-
-
-@pytest.mark.parametrize(
-    "fault",
-    [None, "stale-receipt", "wrong-child", "wrong-birth", "missing-receipt", "wrong-generation"],
-)
-def test_same_public_bytes_new_generation_requires_original_committed_child_receipt(
-    workspace, processes, fault
-):
-    child = processes.spawn([sys.executable, "-I", "-c", "import time;time.sleep(60)"])
-    child_identity, parent = identity(child.pid), identity()
-    target = session.Target(workspace.work / "startup.json", workspace.work)
-    adapter = FakeHarness()
-    native = session.NativeSession(
-        "fake", "A", workspace.work, owner=session.RuntimeOwner("", child_identity, "scope")
-    )
-    first = session.register(target, native, adapter, 1)
-    old = session.native_session(target, first)
-    before = target.path.read_bytes()
-    intent = {
-        "boot": session.local_boot(),
-        "parent": asdict(parent),
-        "child": asdict(child_identity),
-        "previous": first,
-        "harness": "fake",
-        "session_id": "A",
-        "receipt": None,
-    }
-    with session.mutation_lock(target, 1):
-        local_state.write_launch(target, intent)
-    admitted = session.register(
-        target, native, adapter, 1, retired_owner=old.owner, return_receipt=True
-    )
-    assert target.path.read_bytes() == before and admitted.descriptor == first
-    assert admitted.owner.generation != old.owner.generation
-    current = session.native_session(target, first, admitted.owner)
-    captured = local_state.launch_record(target)
-    assert local_state.native(target, captured["receipt"]) == current
-    selected_child = child_identity
-    if fault == "stale-receipt":
-        captured["receipt"] = receipt(old)
-    elif fault == "wrong-child":
-        selected_child = parent
-    elif fault == "wrong-birth":
-        selected_child = replace(child_identity, created_at=child_identity.created_at + 1)
-    elif fault == "missing-receipt":
-        captured["receipt"] = None
-    elif fault == "wrong-generation":
-        captured["receipt"]["owner"]["generation"] = "f" * 32
-    with session.mutation_lock(target, 1):
-        local_state.write_launch(target, captured)
-    prepared = SimpleNamespace(harness="fake", session_id="A")
-    assert launch.initialized(target, first, prepared, selected_child) is (fault is None)
-
-
-@pytest.mark.parametrize("change", ["old-boot", "dead-parent"])
-def test_positively_stale_finalization_record_cannot_block_a_fresh_owner(managed, change):
-    state = managed
-    record = local_state.launch_record(state.target)
-    if change == "old-boot":
-        record["boot"] = "previous-boot"
-    else:
-        record["parent"] = asdict(state.native.owner.process)  # Positively reaped child.
-    with session.mutation_lock(state.target, 1):
-        local_state.write_launch(state.target, record)
-    candidate = replace(state.native, owner=session.RuntimeOwner("", state.backend, "new"))
-    result = session.register(state.target, candidate, state.adapter, 1, return_receipt=True)
-    assert result.owner != state.native.owner and result.owner.generation
 
 
 def test_loopback_settlement_preserves_both_inboxes_and_other_session_execution(managed):
@@ -607,3 +509,18 @@ def test_expired_whole_observation_clears_earlier_backend_reason(managed, monkey
     assert report["available"] is None and report["status"] == "unknown"
     assert report["transports"][0]["available"] is None
     assert report["reason"] is None
+
+
+def test_selection_change_during_busy_query_refuses_before_any_interrupt(managed):
+    state = managed
+    def changed(sid, cwd, timeout):
+        data = session.read_registration(state.target)
+        session.atomic_json(state.target.path, {**data, "opencode": {
+            **data["opencode"], "session_id": "ses_new",
+        }})
+        return True
+    state.client.busy = changed
+    with pytest.raises(GitHarnessError):
+        prepare(state)
+    assert state.interrupts == 0
+    assert session.read_registration(state.target)["opencode"]["session_id"] == "ses_new"

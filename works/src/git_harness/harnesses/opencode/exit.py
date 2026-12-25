@@ -4,16 +4,13 @@ import time
 
 import psutil
 
-from ... import local_state
 from ...errors import ExitCode, GitHarnessError
 from ...runtime import Budget
 from ...session import (
     Target,
-    local_boot,
-    native_session,
     process_alive,
     read_registration,
-    registered_owner,
+    same_registration,
 )
 from . import origin, read_context, witness
 from .api import APIError
@@ -34,18 +31,18 @@ def prepare(request):
     try:
         if (
             request.registration_path is None
-            or native.owner is None
-            or not native.owner.generation
+            or native.harness != "opencode" or native.owner is None
             or process_alive(native.owner.process) is not False
         ):
             raise unavailable()
         target = Target(request.registration_path, native.launch_directory)
-        reservation = local_state.launch_record(target)
-        parent = psutil.Process()
-        if reservation is None or reservation["parent"] != {
-            "pid": parent.pid,
-            "created_at": parent.create_time(),
-        }:
+        before = read_registration(target)
+        if (
+            before["agent_id"] != native.owner.agent_id or before["harness"] != "opencode"
+            or before["opencode"].get("session_id") != native.session_id
+            or any(before["opencode"].get(key) != native.endpoints.get(key)
+                   for key in ("socket", "url"))
+        ):
             raise unavailable()
         value, backend = witness.reference(native)
         selected = value.get("origin")
@@ -58,18 +55,9 @@ def prepare(request):
         def associated():
             budget.remaining()
             data = read_registration(target)
-            captured = local_state.launch_record(target)
             if (
-                registered_owner(target, data)[0] != native.owner
-                or native_session(target, data, native.owner) != native
-                or captured is None
-                or captured != reservation
+                not same_registration(data, before)
                 or process_alive(native.owner.process) is not False
-                or captured["boot"] != local_boot()
-                or captured.get("finalizing") is not True
-                or captured.get("receipt") is None
-                or local_state.native(target, captured["receipt"]) != native
-                or process_alive(local_state.identity(captured["parent"])) is not True
                 or process_alive(backend) is not True
             ):
                 raise unavailable()
