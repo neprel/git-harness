@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from git_harness.processes import WorkerSpec, worker, worker_is_current
-from git_harness.session import Target, read_registration, registered_owner
+from git_harness.session import NativeSession, Target, read_registration, registered_owner
 
 
 def main():
@@ -38,7 +38,13 @@ def main():
     if args.ignore_term:
         signal.signal(signal.SIGTERM, lambda *args: None)
     target = Target(args.target, Path.cwd())
-    owner, _ = registered_owner(target, read_registration(target))
+    data = read_registration(target)
+    owner, _ = registered_owner(target, data)
+    record = data[data["harness"]]
+    native = NativeSession(
+        data["harness"], record["session_id"], Path.cwd(),
+        {key: value for key, value in record.items() if key != "session_id"}, owner=owner,
+    )
     spec = WorkerSpec(
         target,
         args.kind,
@@ -46,6 +52,7 @@ def main():
         json.loads(args.configuration),
         (sys.executable, *sys.argv),
         args.name,
+        native=native,
     )
 
     def initialize():

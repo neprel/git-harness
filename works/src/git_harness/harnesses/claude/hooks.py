@@ -1,10 +1,9 @@
-"""Bounded End pairing for a verified direct Native owner; no JSON authority."""
+"""Native startup publication; End callbacks never borrow worker cleanup handles."""
 
 import sys
 
 from ...diagnostics import warning_scope
-from ...runtime import Budget
-from . import channel_binding, inbox, supervisor
+from . import channel_binding, inbox
 from .history import _json, _warn_fields, session_id
 from .read_context import _path
 
@@ -37,25 +36,10 @@ def handle(raw):
     cwd = _path(payload.get("cwd"))
     if payload["hook_event_name"] == "SessionStart":
         return channel_binding.starting(sid, cwd, 2.0)
-    if payload["hook_event_name"] == "SessionEnd":
-        # Leave startup/import overhead inside the managed Native 3s hook limit.
-        budget = Budget(2.0)
-        try:
-            paired = channel_binding.ending(sid, cwd, min(0.75, budget.remaining()))
-        except inbox.ERRORS:
-            return None  # Unpaired/foreign callbacks preserve the prior no-op.
-        if paired is not None:
-            from .. import HARNESSES
-
-            receipt, environment = paired
-            return supervisor.finalize(
-                receipt,
-                HARNESSES,
-                environment,
-                stop_timeout=budget.remaining(),
-                checkpoint=False,
-            )
+    # A separate SID-only callback has no parent-owned UUID/process handles.
+    # Managed parent cleanup, worker self-exit and manual GC own those resources.
     return None
+
 
 
 @warning_scope(new=True)

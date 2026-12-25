@@ -6,7 +6,6 @@ from pathlib import Path
 
 import psutil
 
-from ... import local_state
 from ...defaults import Environment
 from ...processes import ProcessIdentity
 from ...runtime import Budget
@@ -20,7 +19,6 @@ from ...session import (
     register,
     registered_owner,
     resolve_target,
-    same_registration,
 )
 from . import launch, metadata, read_context, storage, supervisor
 from .history import _dump, _json, session_id
@@ -158,78 +156,3 @@ def starting(sid, cwd, timeout):
         _prepare_session=preserve_current,
     )
     return None
-
-
-def ending(sid, cwd, timeout):
-    """Pair End with its independently verified Native parent and existing proof.
-
-    No live MCP child or caller-supplied owner/target is used. A matching local
-    record must already bind this exact Native process/SID/profile; Core then
-    rechecks that captured owner/source during sync and stop. Owned runs retain
-    their helper's original receipt instead of gaining a second finalizer.
-    """
-    budget = Budget(timeout)
-    if not supervisor.supported_platform():
-        return None
-    sid = session_id(sid)
-    parent = _process(os.getppid())
-    identity = ProcessIdentity(parent.pid, parent.create_time())
-    environment = dict(parent.environ())
-    if launch.REGISTRATION in environment:
-        return None
-    if (
-        parent.uids().real != os.geteuid()
-        or Path(parent.cwd()).resolve(strict=True) != cwd
-        or "CLAUDE_CODE_PROJECT_DIR_NAME" in environment
-    ):
-        return None
-    # Verify the actual executable/PID domain even when Native has removed its
-    # session publication during shutdown. SID authority remains the existing
-    # registration's independently checked original Native scope, not hook JSON.
-    observed_cwd = metadata._process(identity.pid, budget.deadline)[3]
-    if observed_cwd.resolve() != cwd:
-        return None
-    home = storage.native_home(environment)
-    target = resolve_target(".", cwd, Environment.from_environ(environment))
-    data = read_registration(target)
-    owner, alive = registered_owner(target, data)
-    if (
-        data["harness"] != "claude"
-        or alive is not True
-        or owner is None
-        or owner.process != identity
-    ):
-        return None
-    # Existing source locators may disprove unique event pairing after a root
-    # transition. They grant no cleanup authority. A SID-only End has no label
-    # with which to distinguish A1 from A2 after same-process A→B→A.
-    saved = local_state.bindings(target, local_state.load(target))
-    if any(
-        item.get("boot") == local_boot()
-        and item.get("owner") is not None
-        and item["owner"].get("process") == asdict(identity)
-        and local_state.generation(item["owner"])
-        != (owner.generation or "legacy:" + owner.agent_id)
-        for item in saved
-    ):
-        return None
-    native = native_session(target, data, owner)
-    if (
-        native.session_id != sid
-        or native.launch_directory != cwd
-        or read_context.home(native) != home
-        or direct_scope(native) != target
-    ):
-        return None
-    if (
-        os.getppid() != identity.pid
-        or parent.create_time() != identity.created_at
-        or parent.uids().real != os.geteuid()
-        or parent.environ() != environment
-        or Path(parent.cwd()).resolve() != cwd
-        or not same_registration(read_registration(target), data)
-        or registered_owner(target, data)[0] != owner
-    ):
-        raise supervisor.OwnedUnknown("Claude End parent or original owner changed")
-    budget.remaining()
-    return supervisor.Receipt(target, sid, owner), environment

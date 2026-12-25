@@ -195,37 +195,38 @@ def test_missing_actual_pid_metadata_reports_helper_error_without_registration(
 
 
 @pytest.mark.parametrize("reload", [False, True])
-def test_sid_only_end_after_same_process_aba_cannot_stop_successor(native, processes, reload):
+def test_sid_only_end_after_same_process_aba_cannot_stop_successor(
+    native, processes, monkeypatch, reload,
+):
     import select
     from pathlib import Path
 
     from git_harness import processes as workers
-    from git_harness.harnesses.claude import supervisor
 
     hooks.handle(json.dumps(native.payload).encode())
-    original, environment = channel_binding.ending(SID, native.workspace.work, 1)
     for sid in (NEXT, SID):
         native.publish(sid)
         hooks.handle(json.dumps({**native.payload, "session_id": sid}).encode())
     if reload:
         hooks.handle(json.dumps(native.payload).encode())
-    current = registered_owner(native.target, read_registration(native.target))[0]
-    assert current.agent_id == original.owner.agent_id
-    assert current.generation != original.owner.generation
     program = Path(__file__).resolve().parents[1] / "support/worker_program.py"
     child = processes.spawn([sys.executable, str(program), "--target", str(native.target.path)])
     assert select.select([child.stdout], [], [], 2)[0]
-    assert json.loads(child.stdout.readline())["pid"] == child.pid
+    report = json.loads(child.stdout.readline())
+    assert report["pid"] == child.pid
     before = native.target.path.read_bytes()
-    assert channel_binding.ending(SID, native.workspace.work, 1) is None
-    assert supervisor.finalize(original, HARNESSES, environment, checkpoint=False) is False
-    assert (
-        hooks.handle(json.dumps({**native.payload, "hook_event_name": "SessionEnd"}).encode())
-        is None
-    )
+    with monkeypatch.context() as forbidden:
+        def fail(*a, **kw):
+            pytest.fail("End callback borrowed today's Native or worker authority")
+        forbidden.setattr(workers, "stop_workers", fail)
+        forbidden.setattr(channel_binding, "registered_owner", fail)
+        forbidden.setattr(channel_binding, "native_session", fail)
+        assert hooks.handle(json.dumps({
+            **native.payload, "hook_event_name": "SessionEnd",
+        }).encode()) is None
     assert native.target.path.read_bytes() == before
     assert workers.read_workers(native.target, "watchers")[0]["status"] == "running"
-    workers.stop_workers(native.target, 2, expected_owner=current, adapters=HARNESSES)
+    workers.stop_workers(native.target, 2, watcher=report["id"], adapters=HARNESSES)
     child.wait(timeout=2)
 
 
