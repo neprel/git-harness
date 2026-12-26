@@ -224,51 +224,51 @@ class Child:
 
 @pytest.fixture
 def supervisor(workspace, monkeypatch):
-    events, children, argv, waiters = [], [], [], []
-    thread = threading.Thread
+    from contextlib import contextmanager
 
-    def waiter(*args, **kwargs):
-        value = thread(*args, **kwargs)
-        waiters.append(value)
-        return value
-
-    monkeypatch.setattr(launch, "threading", SimpleNamespace(Thread=waiter))
-    real_popen = subprocess.Popen
-    endpoint_holder = []
+    events, children, argv = [], [], []
     binary = workspace.executable("codex", "raise AssertionError('must not execute')")
     selected = workspace.work / "selected.json"
     environment = {**workspace.environment, registration.REGISTRATION: str(selected)}
+    endpoint = workspace.work / "control.sock"
+    listener = bind_alias(endpoint)
     monkeypatch.setattr(owned, "executable", lambda path, budget: binary)
-    monkeypatch.setattr(owned, "server", lambda *args, **kwargs: events.append("verify-server"))
+    monkeypatch.setattr(owned, "server", lambda *a, **kw: events.append("verify-server"))
     monkeypatch.setattr(launch, "_identity", lambda child: identity())
+    state = SimpleNamespace(
+        real_popen=subprocess.Popen, events=events, children=children, argv=argv,
+        environment=environment, target=Target(selected, workspace.work), receipts=[],
+        endpoint=[endpoint], fresh_sid=SID,
+        start_error=False,
+    )
 
     class Client:
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *args):
-            events.append("rpc-close")
+        def start(self, cwd):
+            events.append("thread-start")
+            if state.start_error:
+                raise api.APIError("unknown creation")
+            return state.fresh_sid
 
         def loaded(self):
-            return (SID,)
+            return (SID, OTHER)  # Unrelated shared roots do not select this TUI's SID.
 
         def thread(self, sid, cwd):
-            return row(cwd)
+            return row(cwd, session_id=sid)
 
-    def ready(backend, identity, endpoint, home, budget):
-        endpoint_holder.append(endpoint)
-        with bind_alias(endpoint):
-            pass
+    @contextmanager
+    def backend(*args, **kwargs):
         events.append("rpc-ready")
-        return Client()
+        try:
+            yield Client(), identity(), endpoint, Path(environment["CODEX_HOME"])
+        finally:
+            events.append("rpc-close")
 
-    monkeypatch.setattr(launch, "_wait_ready", ready)
+    monkeypatch.setattr(launch, "_native_backend", backend)
 
     def spawn(arguments, **kwargs):
-        kind = "server" if len(children) == 0 else "tui"
         argv.append((arguments, kwargs))
-        events.append(kind + "-spawn")
-        child = Child(len(children) + 100, events, kind)
+        events.append("tui-spawn")
+        child = Child(len(children) + 100, events, "tui")
         children.append(child)
         return child
 
@@ -276,121 +276,73 @@ def supervisor(workspace, monkeypatch):
 
     def enroll(target, native, adapter, timeout, **kwargs):
         events.append("register")
-        assert "return_receipt" not in kwargs
+        assert "return_receipt" not in kwargs and "expected_registration" in kwargs
         assert native.owner.process == identity()
-        assert native.endpoints["socket"] == str(endpoint_holder[0])
-        return {
-            "agent_id": "captured-original",
-            "harness": "codex",
-            "codex": {"session_id": native.session_id},
-        }
+        assert native.endpoints["socket"] == str(endpoint)
+        return {"agent_id": "captured-original", "harness": "codex",
+                "codex": {"session_id": native.session_id}}
 
     monkeypatch.setattr(launch, "register", enroll)
-    receipts = []
-
     def finalize(receipt, *args):
         events.append("finalize")
-        receipts.append(receipt)
+        state.receipts.append(receipt)
         return True
-
     monkeypatch.setattr(launch, "finalize", finalize)
-    yield SimpleNamespace(
-        real_popen=real_popen,
-        events=events,
-        children=children,
-        argv=argv,
-        environment=environment,
-        target=Target(selected, workspace.work),
-        receipts=receipts,
-        endpoint=endpoint_holder,
-    )
-    # Even deliberately unreapable fake children must not leave unit waiters
-    # running into unrelated real PTY tests in this pytest process.
-    for child in children:
-        child.stopped.set()
-    for value in waiters:
-        value.join(timeout=1)
-        assert not value.is_alive()
+    yield state
+    listener.close()
+    endpoint.unlink()
+    owned._physical(endpoint).unlink()
 
 
-def test_supervisor_exact_two_children_idle_receipt_and_drain_before_sync(supervisor, workspace):
+def test_supervisor_joins_backend_creates_exact_root_and_only_closes_own_view(
+    supervisor, workspace
+):
     state = supervisor
-    assert (
-        launch.run(state.target, workspace.work, state.environment, None, {"codex": object()}) == 0
-    )
-    assert state.events == [
-        "server-spawn",
-        "verify-server",
-        "rpc-ready",
-        "tui-spawn",
-        "verify-server",
-        "register",
-        "rpc-close",
-        "tui-exit",
-        "server-term",
-        "finalize",
-    ]
-    server, tui = state.argv
-    assert server[0][1:] == ("app-server", "--listen", "unix://" + str(state.endpoint[0]))
-    assert tui[0][1:] == ("--remote", "unix://" + str(state.endpoint[0]))
-    assert server[1]["start_new_session"] is True
-    assert all(server[1][key] == subprocess.DEVNULL for key in ("stdin", "stdout"))
-    assert server[1]["stderr"] is sys.stderr
-    assert "stdout" not in tui[1] and "stderr" not in tui[1] and "start_new_session" not in tui[1]
+    assert launch.run(
+        state.target, workspace.work, state.environment, None, {"codex": object()}
+    ) == 0
+    assert state.events == ["rpc-ready", "thread-start", "tui-spawn", "verify-server",
+                            "register", "rpc-close", "tui-exit", "finalize"]
+    assert len(state.argv) == 1
+    tui, options = state.argv[0]
+    assert tui[1:] == ("--remote", "unix://" + str(state.endpoint[0]), "resume", SID)
+    assert "stdout" not in options and "stderr" not in options
     assert state.receipts[0].owner.agent_id == "captured-original"
-    assert not state.endpoint[0].parent.exists()
+    assert state.endpoint[0].is_symlink()  # Native owns rendezvous lifetime.
 
 
-def test_backend_child_fd_reuses_open_diagnostics_and_tui_keeps_terminal(
+def test_remote_tui_keeps_terminal_and_native_backend_has_no_child_fd(
     supervisor, workspace, monkeypatch, capfd
 ):
     from git_harness.diagnostics import run_with_diagnostics
-
     state = supervisor
     fake_spawn = launch.subprocess.Popen
-    streams = []
-
     def spawn(arguments, **kwargs):
-        kind = "backend" if arguments[1] == "app-server" else "tui"
-        if kind == "backend":
-            streams.append(kwargs["stderr"])
-            assert kwargs["stderr"] is sys.stderr
-            assert kwargs["stderr"].fileno() != 2
-        child = state.real_popen(
-            [
-                sys.executable,
-                "-I",
-                "-c",
-                f"import os;os.write(1,b'{kind}-stdout\\n');os.write(2,b'{kind}-stderr\\n')",
-            ],
-            **kwargs,
-        )
+        assert "--remote" in arguments and "stdout" not in kwargs and "stderr" not in kwargs
+        child = state.real_popen([
+            sys.executable, "-I", "-c",
+            "import os;os.write(1,b'tui-stdout\\n');os.write(2,b'tui-stderr\\n')",
+        ], **kwargs)
         assert child.wait(timeout=5) == 0
         return fake_spawn(arguments, **kwargs)
-
     monkeypatch.setattr(launch.subprocess, "Popen", spawn)
-    state.target.runtime_directory.mkdir()
     path = state.target.path.parent / "diagnostics.log"
     path.write_text("previous diagnostic\n")
-
     def operation():
         print("Python diagnostic", file=sys.stderr)
         os.write(2, b"parent-os-fd2\n")
         return launch.run(
             state.target, workspace.work, state.environment, None, {"codex": object()}
         )
-
     assert run_with_diagnostics(state.target, operation) == 0
-    assert path.read_text() == "previous diagnostic\nPython diagnostic\nbackend-stderr\n"
+    assert path.read_text() == "previous diagnostic\nPython diagnostic\n"
     terminal = capfd.readouterr()
     assert terminal.out == "tui-stdout\n"
     assert terminal.err == "parent-os-fd2\ntui-stderr\n"
-    assert streams[0].failed is False
-    assert streams[0].file.closed
-    assert state.events[-3:] == ["tui-exit", "server-term", "finalize"]
+    assert state.events[-2:] == ["tui-exit", "finalize"]
 
 
-@pytest.mark.parametrize("failure", ["ready", "tui_spawn", "root", "register"])
+@pytest.mark.parametrize("failure", ["ready", "create", "tui_spawn", "root", "register"])
 def test_partial_startup_has_bounded_child_cleanup_and_no_invented_receipt(
     supervisor, workspace, monkeypatch, failure
 ):
@@ -400,50 +352,59 @@ def test_partial_startup_has_bounded_child_cleanup_and_no_invented_receipt(
         raise api.APIError("startup failed")
 
     if failure == "ready":
-        monkeypatch.setattr(launch, "_wait_ready", fail)
+        monkeypatch.setattr(launch, "_native_backend", fail)
+    elif failure == "create":
+        state.start_error = True
     elif failure == "root":
         monkeypatch.setattr(owned, "root", fail)
     elif failure == "register":
         monkeypatch.setattr(launch, "register", fail)
     else:
-        original = launch.subprocess.Popen
         monkeypatch.setattr(
             launch.subprocess,
             "Popen",
-            lambda *args, **kwargs: fail() if state.children else original(*args, **kwargs),
+            lambda *args, **kwargs: fail(),
         )
     with pytest.raises(api.APIError):
         launch.run(state.target, workspace.work, state.environment, None, {"codex": object()})
     assert all(child.poll() is not None for child in state.children)
-    assert not state.receipts and "server-term" in state.events
+    assert not state.receipts and "server-term" not in state.events
 
 
-def test_forced_native_shutdown_is_uncertain_even_when_final_sync_succeeds(
+def test_delayed_own_launch_never_republishes_over_new_selected_root(
+    supervisor, workspace, monkeypatch
+):
+    state = supervisor
+    original = launch._bootstrap
+    newer = {"agent_id": "selected-B", "harness": "codex", "codex": {"session_id": OTHER}}
+    def bootstrap(*args):
+        result = original(*args)
+        session.atomic_json(state.target.path, newer)
+        return result
+    monkeypatch.setattr(launch, "_bootstrap", bootstrap)
+    other = NativeSession("codex", OTHER, workspace.work,
+                          owner=RuntimeOwner("selected-B", identity()))
+    monkeypatch.setattr(session, "current_session", lambda *a, **kw: other)
+    assert launch.run(
+        state.target, workspace.work, state.environment, None, {"codex": object()}
+    ) == 0
+    assert session.read_registration(state.target) == newer
+    assert "register" not in state.events and not state.receipts
+    assert state.events.count("thread-start") == 1 and state.endpoint[0].is_symlink()
+
+
+def test_failed_frontend_cleanup_is_uncertain_even_when_final_sync_succeeds(
     supervisor, workspace, monkeypatch, capsys
 ):
     state = supervisor
-    original = Child.wait
-
-    def wait(child, timeout):
-        if child.kind == "server" and child.returncode != -9:
-            raise subprocess.TimeoutExpired("fake server", timeout)
-        return original(child, timeout)
-
-    monkeypatch.setattr(Child, "wait", wait)
-    assert (
-        launch.run(state.target, workspace.work, state.environment, SID, {"codex": object()}) == 5
-    )
-    assert state.argv[1][0][-2:] == ("resume", SID)
-    assert state.events.index("server-kill") < state.events.index("finalize")
-    assert len(state.receipts) == 1
-    assert (
-        capsys.readouterr()
-        .err.strip()
-        .endswith(
-            "(tui_stop=True, backend_stop=False, final_sync=True, backend_reaped=True, "
-            "backend_returncode=-9)"
-        )
-    )
+    monkeypatch.setattr(launch, "_stop", lambda *args: False)
+    assert launch.run(
+        state.target, workspace.work, state.environment, SID, {"codex": object()}
+    ) == 5
+    assert state.argv[0][0][-2:] == ("resume", SID)
+    assert "thread-start" not in state.events
+    assert len(state.receipts) == 1 and state.endpoint[0].is_symlink()
+    assert "frontend cleanup or final history sync failed" in capsys.readouterr().err
 
 
 def test_sync_failure_never_borrows_worker_cleanup(workspace, monkeypatch):
@@ -789,17 +750,19 @@ def test_fresh_plan_is_refused_before_spawn_when_source_appears(
         )
 
 
-def test_fresh_helper_uses_new_root_without_resume(ended_empty, supervisor, workspace, monkeypatch):
+def test_explicit_fresh_helper_creates_then_resumes_exact_new_root(
+    ended_empty, supervisor, workspace, monkeypatch
+):
     target, _, _ = ended_empty
-    original = launch._bootstrap
-    monkeypatch.setattr(launch, "_bootstrap", lambda *a: replace(original(*a), session_id=OTHER))
+    supervisor.fresh_sid = OTHER
     assert (
         launch.run(
             target, workspace.work, workspace.environment, None, {"codex": runtime.OwnedAdapter()}
         )
         == 0
     )
-    assert "resume" not in supervisor.argv[1][0]
+    assert supervisor.argv[0][0][-2:] == ("resume", OTHER)
+    assert supervisor.events.count("thread-start") == 1
     assert supervisor.receipts[0].session_id == OTHER
     assert supervisor.receipts[0].target == target
 
@@ -1051,28 +1014,16 @@ def test_startup_connection_retries_only_not_yet_listening(workspace, monkeypatc
         )
 
 
-def test_backend_and_finalizer_cleanup_still_run_if_tui_cleanup_raises(
-    supervisor, workspace, monkeypatch
-):
+def test_finalizer_still_runs_if_own_frontend_cleanup_raises(supervisor, workspace, monkeypatch):
     state = supervisor
-    original = launch._stop
-
     def stop(child, timeout):
-        if child.kind == "tui":
-            state.events.append("tui-stop-error")
-            raise OSError("test cleanup failure")
-        return original(child, timeout)
-
+        state.events.append("tui-stop-error")
+        raise OSError("test cleanup failure")
     monkeypatch.setattr(launch, "_stop", stop)
     with pytest.raises(OSError):
         launch.run(state.target, workspace.work, state.environment, None, {"codex": object()})
-    assert (
-        state.events.index("tui-stop-error")
-        < state.events.index("server-term")
-        < state.events.index("finalize")
-    )
-    assert all(child.poll() is not None for child in state.children)
-    assert not state.endpoint[0].parent.exists()
+    assert state.events.index("tui-stop-error") < state.events.index("finalize")
+    assert state.endpoint[0].is_symlink()
 
 
 @pytest.mark.parametrize(
@@ -1545,28 +1496,20 @@ def test_empty_store_with_saved_native_source_uses_real_sync(empty_finalizer):
     assert path.read_bytes() == raw
 
 
-@pytest.mark.parametrize("code", [-15, 7])
-def test_nonzero_backend_exit_stays_uncertain_with_bounded_existing_facts(
-    supervisor, workspace, monkeypatch, capsys, code
+@pytest.mark.parametrize("code,expected", [(-15, 143), (7, 7)])
+def test_native_frontend_nonzero_exit_is_preserved_without_stopping_backend(
+    supervisor, workspace, monkeypatch, code, expected
 ):
-    original = Child.terminate
-
-    def terminate(child):
-        original(child)
-        if child.kind == "server":
-            child.returncode = code
-
-    monkeypatch.setattr(Child, "terminate", terminate)
     state = supervisor
-    assert (
-        launch.run(state.target, workspace.work, state.environment, None, {"codex": object()}) == 5
-    )
-    assert state.events[-3:] == ["tui-exit", "server-term", "finalize"]
-    assert capsys.readouterr().err.strip() == (
-        "git-harness: Codex shutdown is uncertain"
-        " (tui_stop=True, backend_stop=True, final_sync=True, backend_reaped=True, "
-        f"backend_returncode={code})"
-    )
+    def wait(child):
+        child.returncode = code
+        return code
+    monkeypatch.setattr(launch, "_wait_native", wait)
+    assert launch.run(
+        state.target, workspace.work, state.environment, SID, {"codex": object()}
+    ) == expected
+    assert "server-term" not in state.events and "thread-start" not in state.events
+    assert state.endpoint[0].is_symlink()
 
 
 @pytest.mark.parametrize("portable_only", [False, True])
@@ -1695,11 +1638,8 @@ def test_empty_finalizer_shares_original_sync_budget_through_proof_and_fallback(
     def proof(request, *, budget, source):
         assert source is state.receipt.native
         for target in (state.store.lock_target, state.target):
-            with (
-                pytest.raises(GitHarnessError, match="lock is busy"),
-                session.mutation_lock(target, 0),
-            ):
-                pytest.fail("proof must hold history and target leases")
+            with session.mutation_lock(target, 0):
+                pass  # Native IO must not hold either publication lock.
         fake_clock.advance(launch.duration(launch.DEFAULTS.timeout) + 1 if exhausted else 3)
         if exhausted:
             budget.remaining()
@@ -1718,45 +1658,57 @@ def test_empty_finalizer_shares_original_sync_budget_through_proof_and_fallback(
         )
 
 
-def test_unreaped_backend_remains_uncertain_and_reports_unknown_exit(
-    supervisor, workspace, monkeypatch, capsys
+@pytest.mark.parametrize("change", [None, "unknown", "selection", "history-pin", "foreign-source"])
+def test_live_daemon_empty_prefix_needs_complete_read_and_short_final_recheck(
+    empty_finalizer, workspace, monkeypatch, change
 ):
-    original_wait, original_terminate = Child.wait, Child.terminate
+    from contextlib import contextmanager
 
-    def wait(child, timeout):
-        if child.kind == "server":
-            raise subprocess.TimeoutExpired("controlled unreaped server", timeout)
-        return original_wait(child, timeout)
+    state = empty_finalizer
+    native = replace(state.native, owner=replace(state.native.owner, process=identity()))
+    if change == "foreign-source":
+        native = replace(native, session_id=OTHER)
+    receipt = replace(state.receipt, native=native, owner=native.owner)
+    paths = [state.target.path, state.store.index_path, state.store.local_path]
+    before = {path: path.read_bytes() for path in paths}
+    observed = []
+    monkeypatch.setattr(runtime, "writer_active", lambda *args: True)
+    def empty(sid, cwd):
+        assert (sid, cwd) == (SID, state.target.launch_directory)
+        for target in (state.store.lock_target, state.target):
+            with session.mutation_lock(target, 0):
+                pass
+        observed.append("complete-read")
+        if change == "selection":
+            data = session.read_registration(state.target)
+            session.atomic_json(state.target.path, {**data, "codex": {"session_id": OTHER}})
+        elif change == "history-pin":
+            state.store.index_path.write_bytes(before[state.store.index_path] + b"\n")
+        return change != "unknown"
+    @contextmanager
+    def connection(captured, budget, *, selected):
+        assert captured is native and selected == state.target.path
+        yield SimpleNamespace(empty=empty)
+    monkeypatch.setattr(runtime, "connection", connection)
+    result = launch.finalize(receipt, state.adapters, workspace.environment)
+    assert result is (change is None)
+    assert observed == ([] if change == "foreign-source" else ["complete-read"])
+    assert not state.stopped
+    if change is None:
+        assert not state.synced
+        assert all(path.read_bytes() == raw for path, raw in before.items())
+    assert not state.store.snapshot().events
 
-    def terminate(child):
-        if child.kind == "server":
-            child.events.append("server-term")
-        else:
-            original_terminate(child)
 
-    monkeypatch.setattr(Child, "wait", wait)
-    monkeypatch.setattr(Child, "terminate", terminate)
-    monkeypatch.setattr(Child, "kill", lambda child: child.events.append("server-kill"))
+def test_failed_frontend_cleanup_never_removes_native_endpoint(supervisor, workspace, monkeypatch):
     state = supervisor
-    try:
-        assert (
-            launch.run(state.target, workspace.work, state.environment, SID, {"codex": object()})
-            == 5
-        )
-        assert (
-            capsys.readouterr()
-            .err.strip()
-            .endswith(
-                "(tui_stop=True, backend_stop=False, final_sync=True, backend_reaped=False, "
-                "backend_returncode=unknown)"
-            )
-        )
-        assert state.endpoint[0].is_symlink()  # No uncertain endpoint removal.
-        assert state.events.index("server-kill") < state.events.index("finalize")
-    finally:
-        # Only a fake child exists; remove the test-owned alias after the assertion.
-        state.endpoint[0].unlink()
-        state.endpoint[0].parent.rmdir()
+    monkeypatch.setattr(launch, "_wait_native", lambda child: 0)
+    monkeypatch.setattr(launch, "_stop", lambda *args: False)
+    assert launch.run(
+        state.target, workspace.work, state.environment, SID, {"codex": object()}
+    ) == 5
+    assert state.children[0].poll() is None and state.endpoint[0].is_symlink()
+    assert state.events[-1] == "finalize"
 
 
 def test_empty_handoff_cannot_replace_a_previously_verified_empty_source(ended_empty, workspace):
@@ -1790,22 +1742,14 @@ def test_empty_handoff_cannot_replace_a_previously_verified_empty_source(ended_e
     assert store.index_path.read_bytes() == before
 
 
-@pytest.mark.parametrize("first", ["tui", "backend"])
-def test_ordinary_wait_reaps_only_owned_children_and_detects_backend_loss(first):
+def test_ordinary_wait_reaps_only_own_frontend_and_preserves_backend_and_unrelated_child():
     command = [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"]
     children = [subprocess.Popen(command, stdin=subprocess.PIPE) for _ in range(3)]
     tui, backend, unrelated = children
     try:
-        selected = tui if first == "tui" else backend
-        selected.stdin.close()
-        if first == "tui":
-            assert launch._wait_native(tui, backend) == 0
-            assert backend.poll() is None
-        else:
-            with pytest.raises(api.APIError, match="backend exited before its TUI"):
-                launch._wait_native(tui, backend)
-            assert tui.poll() is None
-        assert unrelated.returncode is None
+        tui.stdin.close()
+        assert launch._wait_native(tui) == 0
+        assert backend.poll() is None and unrelated.returncode is None
         unrelated.stdin.close()
         assert unrelated.wait(timeout=5) == 0
     finally:

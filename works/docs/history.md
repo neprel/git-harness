@@ -19,13 +19,15 @@ inventing a turn. Missing previously known nonempty history remains an error at
 managed exit. An uncertain import retains its identified recovery record and is
 never repeated blindly.
 
-Managed Codex `run` uses a scoped backend and remote TUI so Core can associate
-the chosen target and finalize the original session. Direct ordinary Codex uses
-its shared daemon for cwd registration/live native queue. Closing that TUI can
-leave the thread loaded and its writer held; it neither authorizes stopping the
-shared daemon nor proves the history safe to checkpoint. Observe the native
-writer state and retain uncertainty; use the scoped managed route for controlled
-resume/finalization. Direct End has no managed receipt for bulk checkpointing.
+Managed Codex `run` attaches a remote TUI to a Native-owned backend. Core observes
+the actual frontend separately from the action backend and finalizes the captured
+original source. Closing a view can leave its thread loaded and writer held; it
+does not authorize stopping the daemon. Finalization reads the supported stable
+prefix. For an absent zero-turn source, a live backend must supply an explicit
+complete empty legacy-history read; omitted or paginated turns are not empty
+proof. Known nonempty or corrupt history remains an error. Fresh relaunch retains
+its separate inactive-writer requirement. Direct End has no captured managed
+source for bulk checkpointing. Changed Native modes require TASK-108 execution.
 
 ## Portable metadata and local checkpoints
 

@@ -15,16 +15,18 @@ from ...errors import GitHarnessError
 from ...history import HistoryConflict
 from ...processes import ProcessIdentity
 from ...runtime import Budget, peer_identity
-from ...session import NativeSession, process_alive
+from ...session import NativeSession, process_alive, process_descends
 from ...validation import duration
 from ..base import Activity, DiscoverResult, MissingHistory, ProbeResult, ReadHistoryRequest
-from . import api, owned, read_context, storage
+from . import api, owned, read_context, registration, storage
 from .adapter import Adapter
 from .history import session_id
 
 
 def discover(request):
     """Locate the existing Native daemon from a read origin and current kernel peer."""
+    if request.launch_process is not None:
+        return _launched(request)
     budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
     selected = NativeSession(
         "codex",
@@ -44,7 +46,7 @@ def discover(request):
     budget.remaining()
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
         connection.settimeout(budget.remaining())
-        connection.connect(str(endpoint))
+        connection.connect(str(captured.physical))
         pid, uid = peer_identity(connection)
         if uid != os.getuid():
             raise api.APIError("Codex native daemon belongs to another user")
@@ -66,7 +68,7 @@ def discover(request):
         )
         if peer_identity(connection) != (pid, uid):
             raise api.APIError("Codex native daemon changed during discovery")
-    with api.Client(endpoint, identity, home, budget.remaining()) as client:
+    with api.Client(captured.physical, identity, home, budget.remaining()) as client:
         row = owned.root(client, selected.launch_directory, selected.session_id)
         if row is None:
             raise api.APIError("Codex selected native root is not ready")
@@ -77,6 +79,58 @@ def discover(request):
         result = replace(result, history_context=selected.history_context)
     budget.remaining()
     return DiscoverResult(result, ("native daemon peer", "selected native direct root"))
+
+
+def _launched(request):
+    """Observe the exact remote TUI in this command's actual process tree.
+
+    The returned frontend is launch association only. Actions retain the separately
+    verified backend owner; no process or observation is persisted here.
+    """
+    budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
+    parent = request.launch_process
+    if process_alive(parent) is not True or request.registration_path is None:
+        raise api.APIError("Codex launched frontend is unverified")
+    candidates = []
+    for process in psutil.Process(parent.pid).children(recursive=True):
+        budget.remaining()
+        try:
+            facts = registration._snapshot(process)
+            identity, uid, binary, args, cwd, environment = facts
+            if (
+                uid != os.getuid() or cwd != request.launch_directory.resolve()
+                or len(args) != 5 or args[1] != "--remote" or args[3] != "resume"
+                or not args[2].startswith("unix:///")
+                or not registration.entry_matches(binary, args, cwd, environment)
+                or environment.get(registration.REGISTRATION) is None
+                or registration.selected_file(environment[registration.REGISTRATION])
+                != request.registration_path.resolve()
+            ):
+                continue
+            sid = session_id(args[4])
+            if request.session_id not in (None, sid):
+                continue
+            if not process_descends(identity, parent):
+                continue
+            candidates.append((process, facts, args[2][len("unix://"):], sid))
+        except (OSError, ValueError, GitHarnessError, psutil.Error):
+            continue
+    if len(candidates) != 1:
+        raise api.APIError("Codex launched frontend is absent or ambiguous")
+    process, facts, endpoint, sid = candidates[0]
+    identity, _, _, _, cwd, environment = facts
+    result = discover(replace(
+        request, launch_process=None, session_id=sid, endpoints={"socket": endpoint},
+        history_context=request.history_context if request.session_id == sid else None,
+        timeout=budget.remaining(),
+    ))
+    if (
+        read_context.home(result.session) != storage.native_home(environment)
+        or registration._snapshot(process) != facts
+        or not process_descends(identity, parent)
+    ):
+        raise api.APIError("Codex launched frontend changed during discovery")
+    return replace(result, frontend=identity)
 
 
 @contextmanager

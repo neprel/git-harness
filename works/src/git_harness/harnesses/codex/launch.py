@@ -1,17 +1,15 @@
-"""Private foreground supervisor for one native server and its remote TUI.
+"""Remote TUI attachment using Native-owned backend lifetime.
 
-Not selected by the public adapter until native composition has been verified.
-No backend is launched by metadata checks or message delivery.
+Metadata checks and delivery never start a backend. Only an explicit managed
+launch may request Native daemon startup or zero-turn fresh thread creation.
 """
 
 import os
-import queue
 import shutil
 import signal
+import socket
 import subprocess
 import sys
-import tempfile
-import threading
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass, replace
@@ -25,7 +23,7 @@ from ...errors import ExitCode, GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...invocation import installed_invocation
 from ...processes import ProcessIdentity
-from ...runtime import Budget
+from ...runtime import Budget, peer_identity
 from ...session import (
     NativeSession,
     RuntimeOwner,
@@ -138,6 +136,90 @@ def _identity(child):
     return ProcessIdentity(child.pid, process.create_time())
 
 
+@contextmanager
+def _native_backend(binary, target, cwd, environment, budget, *, endpoint=None):
+    """Join an existing server or ask Native to own its normal daemon lifetime.
+
+    No backend Popen, stop, update, restart or socket removal belongs to this
+    context. Native start prepares only a missing local CLI package; it can refuse.
+    """
+    home = storage.native_home(environment)
+    version = None
+    if endpoint is None:
+        try:
+            result = subprocess.run(
+                (str(binary), "app-server", "daemon", "start"),
+                cwd=cwd, env=dict(environment), stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE, stderr=sys.stderr, timeout=budget.remaining(),
+                check=False, close_fds=True,
+            )
+        except subprocess.TimeoutExpired as error:
+            raise api.APIError("Codex Native daemon startup result is unknown") from error
+        if result.returncode != 0 or len(result.stdout) > api.LIMIT:
+            raise api.APIError("Codex Native daemon startup failed")
+        value = _json(result.stdout.decode("utf-8"))
+        endpoint = home / "app-server-control/app-server-control.sock"
+        if (
+            not isinstance(value, dict)
+            or value.get("status") not in {"started", "alreadyRunning"}
+            or value.get("socketPath") != str(endpoint)
+            or not isinstance(value.get("appServerVersion"), str)
+            or not value["appServerVersion"]
+        ):
+            raise api.APIError("Codex Native daemon startup result is unverified")
+        version = value["appServerVersion"]
+    endpoint = Path(endpoint)
+    captured = owned.endpoint_identity(endpoint)
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+        connection.settimeout(budget.remaining())
+        connection.connect(str(captured.physical))
+        pid, uid = peer_identity(connection)
+        if uid != os.getuid():
+            raise api.APIError("Codex Native backend belongs to another user")
+        process = psutil.Process(pid)
+        identity = ProcessIdentity(pid, process.create_time())
+        owned.server(identity, endpoint, cwd, home, budget, selected=target.path)
+        if peer_identity(connection) != (pid, uid):
+            raise api.APIError("Codex Native backend changed during connection")
+    with api.Client(captured.physical, identity, home, budget.remaining()) as client:
+        if version is not None and client.client_version != version:
+            raise api.APIError("Codex Native backend version changed during connection")
+        if owned.endpoint_identity(endpoint) != captured:
+            raise api.APIError("Codex Native endpoint changed during connection")
+        _provider_environment(client, identity, cwd, environment)
+        yield client, identity, endpoint, home
+
+
+def _provider_environment(client, identity, cwd, environment):
+    """A warm daemon keeps its own environment; never silently replace credentials."""
+    config = client.configuration(cwd)
+    provider = config.get("model_provider")
+    if provider is None:
+        provider = "openai"
+    providers = config.get("model_providers", {})
+    if not isinstance(provider, str) or not isinstance(providers, dict):
+        raise api.APIError("Codex receiving provider configuration is unverified")
+    selected = providers.get(provider, {})
+    if not isinstance(selected, dict):
+        raise api.APIError("Codex receiving provider configuration is unverified")
+    headers = selected.get("env_http_headers", {})
+    if headers is None:
+        headers = {}
+    if not isinstance(headers, dict):
+        raise api.APIError("Codex receiving provider headers are unverified")
+    names = list(headers.values())
+    if selected.get("env_key") is not None:
+        names.append(selected["env_key"])
+    if any(not isinstance(key, str) or not key or "\0" in key for key in names):
+        raise api.APIError("Codex receiving provider environment is unverified")
+    keys = {"HOME", *names}
+    if provider == "openai":
+        keys.update(("OPENAI_API_KEY", "OPENAI_BASE_URL"))
+    actual = psutil.Process(identity.pid).environ()
+    if any(actual.get(key) != environment.get(key) for key in keys):
+        raise api.APIError("Codex receiving backend environment differs")
+
+
 def _wait_ready(child, identity, endpoint, home, budget):
     while True:
         if child.poll() is not None:
@@ -151,7 +233,7 @@ def _wait_ready(child, identity, endpoint, home, budget):
 def _bootstrap(client, tui, backend, cwd, requested, budget):
     while True:
         budget.remaining()
-        if tui.poll() is not None or backend.poll() is not None:
+        if tui.poll() is not None or (backend is not None and backend.poll() is not None):
             raise api.APIError("Codex native child exited before registration")
         row = owned.root(client, cwd, requested)
         if row is not None:
@@ -217,6 +299,13 @@ def _empty_final_sync(receipt, adapters, environment, budget):
     from ...launch import guard
     from ..base import LaunchRequest
 
+    if receipt.native is not None and (
+        receipt.native.harness != "codex"
+        or receipt.native.session_id != receipt.session_id
+        or receipt.native.launch_directory != receipt.target.launch_directory
+        or receipt.native.owner != receipt.owner
+    ):
+        raise HistoryConflict("Codex final source differs from captured recipient")
     store = HistoryStore(receipt.target, Environment.from_environ(environment))
     if not store.index_path.exists():
         return False  # Preserve ordinary disabled/non-enabling synchronization.
@@ -246,15 +335,25 @@ def _empty_final_sync(receipt, adapters, environment, budget):
             or data["agent_id"] != receipt.owner.agent_id
         ):
             return False
-        guard(
-            receipt.target,
-            data,
-            adapters,
-            budget.remaining(),
-            ("codex", receipt.session_id),
-            store=store,
-            expected_history=pin,
-        )
+    guard(
+        receipt.target,
+        data,
+        adapters,
+        budget.remaining(),
+        ("codex", receipt.session_id),
+        store=store,
+        expected_history=pin,
+    )
+    from .runtime import connection, writer_active
+
+    live_empty = False
+    if receipt.native is not None and writer_active(receipt.native, budget) is True:
+        if storage.absent_source(receipt.native, budget.remaining()):
+            with connection(receipt.native, budget, selected=receipt.target.path) as client:
+                live_empty = client.empty(receipt.session_id, receipt.target.launch_directory)
+        if not live_empty:
+            return False
+    else:
         if not _fresh_session(
             LaunchRequest(
                 receipt.target.launch_directory,
@@ -265,6 +364,10 @@ def _empty_final_sync(receipt, adapters, environment, budget):
             budget=budget, source=receipt.native,
         ):
             return False
+    with (
+        mutation_lock(store.lock_target, budget.remaining()),
+        mutation_lock(receipt.target, budget.remaining()),
+    ):
         store.check_pin(pin)
         if (
             not same_registration(read_registration(receipt.target), data)
@@ -366,156 +469,101 @@ def _cleanup_signals():
             signal.signal(signum, handler)
 
 
-def _wait_native(tui, backend):
-    """Wait on the two owned children without polling their lifetime.
-
-    Each waiter reaps only its captured Popen child. A backend exit wakes the
-    supervisor even while the TUI is still running; no unrelated child is reaped.
-    The normal finally path stops and reaps any surviving child.
-    """
-    ended = queue.Queue()
-
-    def wait(child):
-        while True:
-            try:
-                ended.put((child, child.wait(timeout=None), None))
-                return
-            except KeyboardInterrupt:
-                continue
-            except Exception as error:
-                ended.put((child, None, error))
-                return
-
-    for child in (tui, backend):
-        threading.Thread(target=wait, args=(child,), daemon=True).start()
+def _wait_native(tui):
+    """Wait only for our remote frontend; Native owns the backend lifetime."""
     while True:
         try:
-            child, code, error = ended.get()
+            return tui.wait()
         except KeyboardInterrupt:
-            # Native Ctrl+C cancels a turn; the children own that behavior.
-            continue
-        if error is not None:
-            raise error
-        if child is tui:
-            return code
-        if tui.poll() is None:
-            raise api.APIError("Codex owned backend exited before its TUI")
+            continue  # Native owns Ctrl+C turn cancellation.
 
 
 def run(target, cwd, environment, requested, adapters):
-    """Startup bounded; native interactive lifetime unbounded; cleanup bounded."""
+    """Bounded attachment to a Native-owned backend; no shared-backend cleanup."""
     budget = Budget(duration(DEFAULTS.timeout))
+    before = read_registration(target) if target.path.exists() else None
     fresh_request = None
-    if requested is None and target.path.exists():
+    if requested is None and before is not None and before["harness"] == "codex":
         from ..base import LaunchRequest
 
-        data = read_registration(target)
-        if data["harness"] == "codex":
-            fresh_request = LaunchRequest(
-                cwd, target.path, environment, data["codex"]["session_id"]
-            )
-            if not _fresh_session(fresh_request):
-                raise api.APIError("Codex empty-session launch conditions changed")
+        fresh_request = LaunchRequest(cwd, target.path, environment, before["codex"]["session_id"])
+        if not _fresh_session(fresh_request):
+            raise api.APIError("Codex empty-session launch conditions changed")
     candidate = shutil.which("codex", path=environment.get("PATH", ""))
     if candidate is None:
         raise api.APIError("Codex native executable is unavailable")
     binary = owned.executable(candidate, budget)
-    home = storage.native_home(environment)
-    directory = Path(tempfile.mkdtemp(prefix="gh-codex-", dir="/tmp")).resolve()
-    endpoint = directory / "control.sock"
-    backend = tui = receipt = endpoint_identity = None
-    tui_stop = backend_stop = final_sync = None
+    endpoint = None
+    if requested is not None and before is not None and before["harness"] == "codex":
+        saved = native_session(target, before)
+        address = saved.endpoints.get("socket")
+        if saved.session_id == requested and isinstance(address, str):
+            hint = Path(address)
+            if hint.exists() or hint.is_symlink():
+                endpoint = hint
+    tui = receipt = None
     code, clean = int(ExitCode.UNCERTAIN), True
     try:
-        backend = subprocess.Popen(
-            (str(binary), "app-server", "--listen", "unix://" + str(endpoint)),
-            cwd=cwd,
-            env=dict(environment),
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL,
-            stderr=sys.stderr,
-            start_new_session=True,
-            close_fds=True,
-        )
-        identity = _identity(backend)
-        owned.server(identity, endpoint, cwd, home, budget, selected=target.path)
-        with _wait_ready(backend, identity, endpoint, home, budget) as client:
+        with _native_backend(binary, target, cwd, environment, budget, endpoint=endpoint) as (
+            client, identity, endpoint, home
+        ):
             endpoint_identity = _endpoint_identity(endpoint)
-            argv = (str(binary), "--remote", "unix://" + str(endpoint))
-            if requested is not None:
-                argv += ("resume", session_id(requested))
+            # Explicit fresh intent only; Continue/resume never creates a thread.
+            sid = client.start(cwd) if requested is None else session_id(requested)
+            argv = (str(binary), "--remote", "unix://" + str(endpoint), "resume", sid)
             tui = subprocess.Popen(argv, cwd=cwd, env=dict(environment), close_fds=True)
-            row = _bootstrap(client, tui, backend, cwd, requested, budget)
+            row = _bootstrap(client, tui, None, cwd, sid, budget)
             owned.server(identity, endpoint, cwd, home, budget, selected=target.path)
             if _endpoint_identity(endpoint) != endpoint_identity:
-                raise api.APIError("Codex owned endpoint changed during bootstrap")
+                raise api.APIError("Codex Native endpoint changed during bootstrap")
             if fresh_request is not None and not _fresh_session(fresh_request):
                 raise api.APIError("Codex empty-session source changed during startup")
             native = owned.native(row, endpoint, identity, home)
-            native = replace(
-                native,
-                endpoints={
-                    **native.endpoints,
-                    **_visible_endpoints(native, tui, environment, budget),
-                },
-            )
+            native = replace(native, endpoints={
+                **native.endpoints, **_visible_endpoints(native, tui, environment, budget)
+            })
+            from ...session import current_session, same_native_recipient
             from .runtime import OwnedAdapter
 
-            registration_adapter = adapters.get("codex", OwnedAdapter())
-            registered = register(
-                target,
-                native,
-                registration_adapter,
-                budget.remaining(),
-                adapters={**adapters, "codex": registration_adapter},
-            )
-            receipt = Receipt(
-                target,
-                row.session_id,
-                replace(native.owner, agent_id=registered["agent_id"]),
-                native=replace(native, owner=replace(
+            adapter = adapters.get("codex", OwnedAdapter())
+            latest = read_registration(target) if target.path.exists() else None
+            publish = same_registration(latest, before)
+            if not publish and latest is not None:
+                try:
+                    current = current_session(target, {**adapters, "codex": adapter},
+                                              budget.remaining(), data=latest,
+                                              environment=environment)
+                    publish = same_native_recipient(
+                        replace(native, owner=replace(
+                            native.owner, agent_id=current.owner.agent_id
+                        )),
+                        current,
+                    )
+                except (GitHarnessError, OSError, ValueError, psutil.Error):
+                    publish = False
+            if publish:
+                registered = register(
+                    target, native, adapter, budget.remaining(),
+                    adapters={**adapters, "codex": adapter}, expected_registration=latest,
+                )
+                captured = replace(native, owner=replace(
                     native.owner, agent_id=registered["agent_id"]
-                )),
-            )
-        code = _wait_native(tui, backend)
+                ))
+                receipt = Receipt(target, sid, captured.owner, native=captured)
+        code = _wait_native(tui)
         code = code if code >= 0 else 128 - code
     finally:
         with _cleanup_signals():
-            # Native graceful shutdown flushes threads before the final history read.
-            # A forced/failed shutdown is explicitly uncertain, even if sync can read.
+            # Only the exact foreground child is ours. No daemon stop, endpoint
+            # unlink, conversation deletion or assumption of backend exclusivity.
             try:
-                tui_stop = _stop(tui, duration(DEFAULTS.stop_timeout))
-                clean = tui_stop and clean
+                clean = _stop(tui, duration(DEFAULTS.stop_timeout)) and clean
             finally:
-                try:
-                    backend_stop = _stop(backend, duration(DEFAULTS.stop_timeout))
-                    clean = backend_stop and clean
-                    if backend is not None and backend.returncode != 0:
-                        clean = False
-                finally:
-                    try:
-                        if receipt is not None:
-                            final_sync = finalize(receipt, adapters, environment)
-                            clean = final_sync and clean
-                    finally:
-                        if all(
-                            child is None or child.poll() is not None for child in (tui, backend)
-                        ):
-                            try:
-                                _cleanup_endpoint(directory, endpoint, endpoint_identity)
-                            except (OSError, api.APIError):
-                                clean = False
-                        else:
-                            clean = False
+                if receipt is not None:
+                    clean = finalize(receipt, adapters, environment) and clean
             if not clean:
-                returncode = backend.returncode if backend is not None else None
-                print(
-                    "git-harness: Codex shutdown is uncertain"
-                    f" (tui_stop={tui_stop}, backend_stop={backend_stop}, "
-                    f"final_sync={final_sync}, backend_reaped={returncode is not None}, "
-                    f"backend_returncode={returncode if returncode is not None else 'unknown'})",
-                    file=sys.stderr,
-                )
+                print("git-harness: Codex frontend cleanup or final history sync failed",
+                      file=sys.stderr)
     return code if clean else int(ExitCode.UNCERTAIN)
 
 

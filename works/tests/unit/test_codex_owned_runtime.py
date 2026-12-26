@@ -2,6 +2,7 @@
 
 import fcntl
 import json
+import os
 import subprocess
 import sys
 from dataclasses import replace
@@ -15,12 +16,14 @@ from git_harness import runtime as activation
 from git_harness.delivery import DeliveryStatus
 from git_harness.harnesses.base import (
     Activity,
+    DiscoverRequest,
+    DiscoverResult,
     ProbeRequest,
     ReadHistoryRequest,
     SendRequest,
     WriteHistoryRequest,
 )
-from git_harness.harnesses.codex import api, owned, read_context, runtime, storage
+from git_harness.harnesses.codex import api, owned, read_context, registration, runtime, storage
 from git_harness.harnesses.codex.api import Client as ProtocolClient
 from git_harness.harnesses.codex.owned import server as NativeServer
 from git_harness.history import HistoryConflict, ProjectionBoundary
@@ -34,6 +37,58 @@ pytestmark = pytest.mark.usefixtures("codex_import_provider")
 def current():
     process = psutil.Process()
     return ProcessIdentity(process.pid, process.create_time())
+
+
+@pytest.mark.parametrize("change", [None, "target", "sid", "profile", "replaced", "duplicate"])
+def test_launched_remote_view_is_separate_from_backend_and_uses_exact_process_tree(
+    native, workspace, processes, monkeypatch, change
+):
+    child = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+    frontend = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    target = workspace.work / "chosen.json"
+    environment = {**workspace.environment, registration.REGISTRATION: str(target)}
+    if change == "target":
+        environment[registration.REGISTRATION] = str(workspace.work / "foreign.json")
+    if change == "profile":
+        environment["CODEX_HOME"] = str(workspace.work / "foreign-profile")
+    args = (sys.executable, "--remote", "unix:///exact/native.sock", "resume", native.session_id)
+    facts = (frontend, os.getuid(), Path(sys.executable), args, workspace.work, environment)
+    original_snapshot = registration._snapshot
+    calls = []
+
+    def snapshot(process):
+        if process.pid != child.pid:
+            return original_snapshot(process)
+        calls.append("snapshot")
+        if change == "replaced" and len(calls) > 1:
+            return (*facts[:4], workspace.root, environment)
+        return facts
+
+    monkeypatch.setattr(registration, "_snapshot", snapshot)
+    if change == "duplicate":
+        original_children = psutil.Process.children
+        monkeypatch.setattr(psutil.Process, "children", lambda process, **kw: (
+            [psutil.Process(child.pid), psutil.Process(child.pid)]
+            if process.pid == os.getpid() else original_children(process, **kw)
+        ))
+    def backend(request):
+        assert request.launch_process is None and request.session_id == native.session_id
+        assert request.endpoints == {"socket": "/exact/native.sock"}
+        assert request.registration_path == target
+        return DiscoverResult(native, ("separately checked backend",))
+    monkeypatch.setattr(runtime, "discover", backend)
+    request = DiscoverRequest(
+        workspace.work, workspace.environment, native.session_id if change != "sid" else
+        "01900000-0000-7000-8000-000000000099", registration_path=target,
+        launch_process=current(), timeout=1,
+    )
+    if change is None:
+        result = runtime._launched(request)
+        assert result.frontend == frontend and result.session.owner == native.owner
+        assert result.session.owner.process != frontend
+    else:
+        with pytest.raises(api.APIError):
+            runtime._launched(request)
 
 
 @pytest.fixture

@@ -318,10 +318,10 @@ Interactive runs append Git Harness Python warnings and diagnostics to
 The path uses the resolved target, including `GIT_HARNESS_DIR`,
 `GIT_HARNESS_FILE` and explicit registration-file paths. For the default layout,
 read `.harness/diagnostics.log`; for `.sessions/cycle.json`,
-read `.sessions/diagnostics.log`. Core and the owned Codex/Claude
-helpers use the same private file. The owned Codex app-server also sends its
-stderr to that already-open file; its stdin/stdout and the TUI terminal I/O stay
-unchanged. Native stderr is private, unsanitized diagnostic content and can contain
+read `.sessions/diagnostics.log`. Core and the Codex/Claude
+helpers use the same private file. Codex Native lifecycle command errors use that
+file; the daemon owns its backend log, while the remote TUI keeps terminal I/O.
+Native stderr is private, unsanitized diagnostic content and can contain
 sensitive data. Direct child-FD writes retain native I/O behavior; they do not use
 the Python deferred-write-loss detection described below.
 Nonfatal warnings from `run --print` and other ordinary commands stay quiet.

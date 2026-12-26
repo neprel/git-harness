@@ -73,6 +73,39 @@ def test_helper_already_published_same_child_is_captured_without_republication(s
     assert len(sdk.requests) == 1 and sdk.requests[0].launch_process is None
 
 
+@pytest.mark.parametrize("published", [False, True])
+def test_remote_frontend_association_keeps_distinct_backend_owner(sdk, monkeypatch, published):
+    backend = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+    sdk.native = replace(sdk.native, owner=session.RuntimeOwner("", backend))
+    def discover(request):
+        return DiscoverResult(sdk.native, ("actual owned Python frontend",),
+                              sdk.identity if request.launch_process is not None else None)
+    sdk.adapter.discover = discover
+    if published:
+        session.register(sdk.target, sdk.native, sdk.adapter, 1)
+        before = sdk.target.path.read_bytes()
+        monkeypatch.setattr(session, "register", lambda *a, **kw: pytest.fail("republished"))
+    observed = observe(sdk)
+    assert observed.owner.process == backend and observed.owner.process != sdk.identity
+    assert observed.session_id == sdk.native.session_id
+    if published:
+        assert sdk.target.path.read_bytes() == before
+    assert not (sdk.target.runtime_directory / "owners.json").exists()
+    assert not (sdk.target.runtime_directory / "launch.json").exists()
+
+
+def test_foreign_frontend_cannot_borrow_same_backend_selection(sdk, monkeypatch):
+    backend = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+    native = replace(sdk.native, owner=session.RuntimeOwner("", backend))
+    def discover(request):
+        sdk.child.stdin.close()
+        sdk.child.stdin = None
+        return DiscoverResult(native, ("foreign frontend",), backend)
+    sdk.adapter.discover = discover
+    monkeypatch.setattr(session, "register", lambda *a, **kw: pytest.fail("foreign publication"))
+    assert observe(sdk) is None and not sdk.target.path.exists()
+
+
 def test_child_exit_before_confirmation_never_fabricates_native_identity(sdk):
     sdk.child.stdin.close()
     sdk.child.stdin = None

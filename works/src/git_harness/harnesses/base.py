@@ -58,6 +58,9 @@ class DiscoverRequest:
 class DiscoverResult:
     session: NativeSession
     evidence: tuple[str, ...]
+    # Owning discovery may observe a remote frontend distinct from its backend.
+    # Launch association only; never serialized or substituted for Native owner.
+    frontend: ProcessIdentity | None = None
 
 
 @dataclass(frozen=True)

@@ -2,7 +2,7 @@
 
 Adapted from Git Harness's verified TASK-011 API2 client. Protocol checked against
 native remote.rs at 360319d8dee62d87e2d59fc0c21805d79519cfed; no native code copied.
-Never starts or resumes a native thread.
+Thread creation is restricted to the explicit fresh managed launch workflow.
 Metadata does not attest a TUI activation. Queue admission uses a separate exact
 thread preflight and echo-checked receipt; never starts a backend or retries.
 """
@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ... import __version__
+from ...history import HistoryConflict
 from ...processes import ProcessIdentity
 from ...session import process_alive
 from .history import _json, _warn_fields, release, session_id
@@ -288,24 +289,82 @@ class Client:
             return result["result"]
         raise APIError("Codex RPC notification limit exceeded")
 
-    def configured_provider(self, cwd: Path) -> str:
-        """Native effective layers/requirements; no thread or model request.
-
-        Matches pinned TUI provider_selection::history_model_provider, including
-        its native default when config/read omits model_provider.
-        """
+    def configuration(self, cwd: Path) -> dict:
+        """Read effective receiving configuration without a thread or model request."""
         self._current()
         result = self._request("config/read", {"cwd": str(cwd.resolve()), "includeLayers": False})
         config = result.get("config")
         if not isinstance(config, dict):
             raise APIError("Codex native configuration is unverified")
+        self._current()
+        return config
+
+    def configured_provider(self, cwd: Path) -> str:
+        """Match Native history_model_provider, including its configured default."""
+        config = self.configuration(cwd)
         provider = config.get("model_provider")
         if provider is None:
             provider = "openai"
         if not isinstance(provider, str) or not provider or "\0" in provider:
             raise APIError("Codex configured provider is unverified")
-        self._current()
         return provider
+
+    def start(self, cwd: Path) -> str:
+        """Create one zero-turn root using the receiving Native configuration.
+
+        Pinned thread/start loads configuration for cwd and applies Native project
+        trust policy. No permission, model, provider or trust override is supplied.
+        A lost response is unknown creation; callers must not retry or infer an ID.
+        """
+        self._current()
+        directory = cwd.resolve()
+        result = self._request("thread/start", {"cwd": str(directory)})
+        row = result.get("thread")
+        if not isinstance(row, dict):
+            raise APIError("Codex created thread is unverified")
+        identifier = row.get("id")
+        try:
+            session_id(identifier)
+        except HistoryConflict as error:
+            raise APIError("Codex created thread identity is unverified") from error
+        if (
+            _path(result.get("cwd")) != directory
+            or _path(row.get("cwd")) != directory
+            or row.get("sessionId", identifier) != identifier
+            or row.get("parentThreadId", "missing") is not None
+            or row.get("ephemeral") is not False
+            or row.get("canAcceptDirectInput") is not True
+            or row.get("turns") != []
+            or not isinstance(row.get("status"), dict)
+            or row["status"] != {"type": "idle"}
+            or any(
+                not isinstance(result.get(key), str) or not result[key]
+                for key in ("model", "modelProvider")
+            )
+        ):
+            raise APIError("Codex created thread configuration is unverified")
+        return identifier
+
+    def empty(self, identifier: str, cwd: Path) -> bool:
+        """Prove a complete empty legacy history, never infer omitted/page contents."""
+        session_id(identifier)
+        self._current()
+        result = self._request("thread/read", {"threadId": identifier, "includeTurns": True})
+        row = result.get("thread")
+        if not isinstance(row, dict):
+            return False
+        complete = (
+            row.get("id") == identifier and row.get("sessionId") == identifier
+            and _path(row.get("cwd")) == cwd.resolve()
+            and row.get("historyMode") == "legacy" and row.get("turns") == []
+            and "path" in row and row["path"] is None
+            and row.get("parentThreadId", "missing") is None
+            and row.get("ephemeral") is False
+            and row.get("canAcceptDirectInput") is True
+            and row.get("status") == {"type": "idle"}
+        )
+        self._current()
+        return complete
 
     def thread(self, identifier: str, cwd: Path) -> Thread:
         """Read one exact thread; unloaded is metadata, never a view-generation proof."""

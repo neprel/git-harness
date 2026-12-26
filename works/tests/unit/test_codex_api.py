@@ -14,8 +14,10 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness.harnesses.codex import api
+from git_harness.harnesses.codex import api, launch, owned
 from git_harness.processes import ProcessIdentity
+from git_harness.runtime import Budget
+from git_harness.session import Target
 from tests.support.clock import FakeClock
 
 pytestmark = pytest.mark.unit
@@ -84,6 +86,8 @@ def server(workspace, monkeypatch):
             listener = socket.socket(socket.AF_UNIX)
             listener.bind(str(path))
             listener.listen()
+            if mode == "preflight":
+                listener.settimeout(2)
             state = SimpleNamespace(calls=[], errors=[], closed=False)
             row = {
                 "id": SID,
@@ -100,6 +104,9 @@ def server(workspace, monkeypatch):
 
             def run():
                 try:
+                    if mode == "preflight":
+                        with listener.accept()[0] as connection:
+                            assert connection.recv(1) == b""
                     with listener.accept()[0] as connection:
                         header = bytearray()
                         while not header.endswith(b"\r\n\r\n"):
@@ -163,6 +170,16 @@ def server(workspace, monkeypatch):
                                 )
                             elif method == "thread/read":
                                 result = {"thread": row}
+                            elif method == "thread/start":
+                                assert request["params"] == {"cwd": str(workspace.work)}
+                                if mode == "start_drop":
+                                    return
+                                result = overrides.get("creation", {
+                                    "thread": {"turns": [], **row},
+                                    "cwd": str(workspace.work),
+                                    "model": "receiving-model",
+                                    "modelProvider": "receiving-provider",
+                                })
                             elif method == "thread/loaded/list":
                                 result = {
                                     "data": [] if mode in {"unloaded", "incomplete"} else [SID],
@@ -199,6 +216,10 @@ def server(workspace, monkeypatch):
                             else:
                                 raise AssertionError("unexpected RPC method")
                             response = {"id": request["id"], "result": result}
+                            if mode == "start_wrong_id" and method == "thread/start":
+                                response["id"] += 1
+                            if mode == "start_error" and method == "thread/start":
+                                response = {"id": request["id"], "error": {"code": -1}}
                             if mode == "wrong_id":
                                 response["id"] += 1
                             if mode == "boolean_id":
@@ -261,6 +282,161 @@ def server(workspace, monkeypatch):
 
 def client(path, backend, workspace, timeout=1):
     return api.Client(path, backend, Path(workspace.environment["CODEX_HOME"]), timeout)
+
+
+def test_explicit_fresh_creation_uses_receiving_configuration_without_overrides(server, workspace):
+    with server() as (path, backend, state):
+        with client(path, backend, workspace) as native:
+            assert native.start(workspace.work) == SID
+        assert state.calls[-1] == {
+            "id": 2, "method": "thread/start", "params": {"cwd": str(workspace.work)}
+        }
+        assert [call["method"] for call in state.calls] == [
+            "initialize", "initialized", "thread/start"
+        ]
+
+
+@pytest.mark.parametrize("changes,expected", [
+    ({}, True), ({"historyMode": "paginated"}, False), ({"historyMode": None}, False),
+    ({"turns": [{}]}, False), ({"turns": None}, False),
+    ({"parentThreadId": SID}, False), ({"ephemeral": True}, False),
+    ({"sessionId": "foreign"}, False), ({"status": {"type": "active"}}, False),
+])
+def test_complete_empty_native_read_never_infers_missing_or_paginated_history(
+    server, workspace, changes, expected
+):
+    fields = {"path": None, "historyMode": "legacy", "turns": [], **changes}
+    with server(**fields) as (path, backend, state):
+        with client(path, backend, workspace) as native:
+            assert native.empty(SID, workspace.work) is expected
+        assert state.calls[-1]["params"] == {"threadId": SID, "includeTurns": True}
+        assert not any(call["method"].startswith("turn/") for call in state.calls)
+
+
+@pytest.mark.parametrize("changes", [
+    {"id": "invented"}, {"cwd": "/tmp/other"}, {"sessionId": "foreign"},
+    {"parentThreadId": SID}, {"ephemeral": True}, {"canAcceptDirectInput": False},
+    {"turns": [{}]}, {"status": {"type": "active"}},
+])
+def test_fresh_creation_refuses_unverified_root_without_retry(server, workspace, changes):
+    with server(**changes) as (path, backend, state):
+        with client(path, backend, workspace) as native, pytest.raises(api.APIError):
+            native.start(workspace.work)
+        assert sum(call["method"] == "thread/start" for call in state.calls) == 1
+
+
+@pytest.mark.parametrize("mode,creation", [
+    ("start_drop", None), ("normal", {}),
+    ("normal", {"thread": []}),
+    ("start_wrong_id", None), ("start_error", None),
+])
+def test_unknown_creation_never_retries_or_starts_turn(server, workspace, mode, creation):
+    with server(mode, creation=creation) as (path, backend, state):
+        with client(path, backend, workspace) as native, pytest.raises(api.APIError):
+            native.start(workspace.work)
+        assert [call["method"] for call in state.calls] == [
+            "initialize", "initialized", "thread/start"
+        ]
+
+
+@pytest.mark.parametrize("fresh", [False, True])
+def test_native_lifetime_joins_real_peer_without_backend_cleanup(
+    server, workspace, monkeypatch, fresh
+):
+    home = Path(workspace.environment["CODEX_HOME"])
+    address = home / "app-server-control/app-server-control.sock"
+    address.parent.mkdir(parents=True)
+    target = Target(workspace.work / "chosen.json", workspace.work)
+    calls = []
+    environment = {**workspace.environment, "FIXTURE_API_KEY": "fixture", "CODEX_CUSTOM": "kept"}
+    monkeypatch.setattr(psutil.Process, "environ", lambda process: dict(environment))
+
+    def verify(identity, endpoint, cwd, actual_home, budget, *, selected):
+        assert identity.pid == os.getpid()
+        assert (endpoint, cwd, actual_home, selected) == (
+            address, workspace.work, home, target.path
+        )
+        calls.append("verify")
+
+    monkeypatch.setattr(owned, "server", verify)
+
+    def lifecycle(argv, **kwargs):
+        assert argv == ("/chosen/codex", "app-server", "daemon", "start")
+        assert kwargs["env"] == environment and kwargs["cwd"] == workspace.work
+        calls.append("start")
+        return SimpleNamespace(returncode=0, stdout=json.dumps({
+            "status": "alreadyRunning", "socketPath": str(address),
+            "appServerVersion": "0.165.0",
+        }).encode())
+
+    monkeypatch.setattr(launch.subprocess, "run", lifecycle)
+    monkeypatch.setattr(launch, "_stop", lambda *args: pytest.fail("shared backend stop"))
+    monkeypatch.setattr(owned, "remove_endpoint", lambda *args: pytest.fail("socket removal"))
+    with server("preflight") as (path, backend, state):
+        monkeypatch.setattr(owned, "endpoint_identity", lambda endpoint: SimpleNamespace(
+            physical=path
+        ))
+        address.symlink_to(path)
+        with launch._native_backend(
+            Path("/chosen/codex"), target, workspace.work, environment, Budget(10),
+            endpoint=None if fresh else address,
+        ) as (native, identity, selected_endpoint, selected_home):
+            assert (identity, selected_endpoint, selected_home) == (backend, address, home)
+            assert native.thread(SID, workspace.work).session_id == SID
+        assert address.is_symlink()
+    assert calls == (["start", "verify"] if fresh else ["verify"])
+
+
+@pytest.mark.parametrize("result", [
+    {"status": "restarted"}, {"status": "started", "socketPath": "/foreign"},
+    {"status": "started", "socketPath": None}, {},
+])
+def test_daemon_unknown_result_does_not_retry_connect_or_stop(workspace, monkeypatch, result):
+    calls = []
+    def lifecycle(*args, **kwargs):
+        calls.append("start")
+        return SimpleNamespace(returncode=0, stdout=json.dumps(result).encode())
+    monkeypatch.setattr(launch.subprocess, "run", lifecycle)
+    monkeypatch.setattr(owned, "endpoint_identity", lambda *args: pytest.fail("unverified connect"))
+    monkeypatch.setattr(launch, "_stop", lambda *args: pytest.fail("shared stop"))
+    target = Target(workspace.work / "chosen.json", workspace.work)
+    with pytest.raises(api.APIError), launch._native_backend(
+        Path("/chosen/codex"), target, workspace.work, workspace.environment, Budget(10)
+    ):
+        pytest.fail("unknown startup accepted")
+    assert calls == ["start"]
+
+
+@pytest.mark.parametrize("change", [None, "key", "header", "home", "bad-header"])
+def test_warm_backend_provider_environment_is_preserved_or_refused_without_values(
+    workspace, monkeypatch, capsys, change
+):
+    config = {"model_provider": "fixture", "model_providers": {"fixture": {
+        "env_key": "FIXTURE_KEY", "env_http_headers": {"X-Fixture": "FIXTURE_HEADER"},
+    }}}
+    environment = {**workspace.environment, "FIXTURE_KEY": "private-key",
+                   "FIXTURE_HEADER": "private-header"}
+    actual = dict(environment)
+    if change == "key":
+        actual["FIXTURE_KEY"] = "other-private-key"
+    elif change == "header":
+        actual.pop("FIXTURE_HEADER")
+    elif change == "home":
+        actual["HOME"] = "/foreign"
+    elif change == "bad-header":
+        config["model_providers"]["fixture"]["env_http_headers"]["X-Fixture"] = []
+    monkeypatch.setattr(psutil.Process, "environ", lambda process: actual)
+    backend = psutil.Process()
+    identity = ProcessIdentity(backend.pid, backend.create_time())
+    native = SimpleNamespace(configuration=lambda cwd: config)
+    if change is None:
+        launch._provider_environment(native, identity, workspace.work, environment)
+    else:
+        with pytest.raises(api.APIError) as caught:
+            launch._provider_environment(native, identity, workspace.work, environment)
+        assert "private-" not in str(caught.value)
+    captured = capsys.readouterr()
+    assert captured.out == captured.err == ""
 
 
 @pytest.mark.parametrize("mode", ["normal", "fragmented", "unloaded"])

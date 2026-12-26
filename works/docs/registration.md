@@ -11,6 +11,50 @@ launch veto. Caller environment endpoints do not enrich an explicit other SID.
 Adapters still require their supported Native startup/configuration modes.
 See the [CLI reference](cli.md#init) and [configured modes](../README.md#five-harnesses-explicit-boundaries).
 
+## Native resume modes
+
+Continue retains the requested Native SID and uses that client's supported
+resume or attachment behavior. It does not silently fork, merge independent
+writers or bypass a Native refusal. A shared backend and an independent runtime
+can use the same SID while having different lifecycle rules.
+
+Claude's [session guide](https://code.claude.com/docs/en/sessions) warns that two
+independent foreground processes can write one transcript and lose conversation
+visibility on a later resume. Running background-session attachment is a distinct
+Native mode; it does not prove independent foreground contexts stay synchronized.
+A separate conversation or Native fork is an explicit user choice.
+
+Pi resumes its exact saved session file. Separate processes can retain different
+in-memory leaves; matching SID/cwd does not imply shared views or a merged tree.
+Keep Native branches and report a conflicting continuation. Antigravity's
+standalone and documented shared-server modes are also distinct. Its shared mode
+has Native login/provider restrictions; the private custom-provider fixture does
+not qualify an authenticated shared mode. Missing Native authentication or an
+unprovable current view is an operation limitation, not permission to borrow
+credentials, force a feature flag or invent a frontend registry.
+
+OpenCode views can use one server-owned session. Closing a managed view does not
+send a SID-wide interrupt or stop shared work/backend; explicit Native session
+interruption remains session-wide. Codex similarly distinguishes joining a server
+from creating an independent writer; preserve Native writer-lock refusals. A
+shared server PID/socket alone is not the current visible frontend. Changed
+shared-view modes require their own actual TASK-108 qualification; source and
+synthetic controls do not establish synchronized terminal rendering.
+
+Managed Codex joins the validated selected backend when it is available, or asks
+the Native daemon lifecycle to start/reuse the selected profile's backend. Closing
+the remote TUI does not stop that backend or remove its socket. Explicit fresh
+creation uses Native `thread/start` without a prompt, keeps its actual returned
+SID in memory and resumes that SID. Continue and imported/saved SID paths do not
+create a replacement thread. Unknown creation is not retried. Native loads the
+receiving project configuration and applies its own trust policy; Git Harness
+supplies no model, provider, permission or trust override. Native may record
+project trust implied by the effective receiving permissions. An existing
+explicit untrusted setting or restrictive managed policy is not overwritten by
+Git Harness. A warm backend must retain the requested provider environment.
+
+## Target lookup
+
 Target lookup resolves relative to the command launch directory, in order:
 the explicit file, `TARGET/agent.json`, `TARGET/.harness/agent.json`. An invalid
 first file fails without falling back. `GIT_HARNESS_DIR` and `GIT_HARNESS_FILE`

@@ -27,6 +27,7 @@ from .session import (
     Target,
     mutation_lock,
     native_session,
+    process_descends,
     read_registration,
     same_registration,
 )
@@ -334,8 +335,6 @@ def wait_registration(target, before, prepared, child, identity, *, adapters, en
                     and (prepared.session_id is None or current.session_id == prepared.session_id)
                 ):
                     return current
-            if not same_registration(data, before):
-                return None  # A superseded parent never restores or republishes itself.
             origin = None
             if (data is not None and data["harness"] == prepared.harness
                     and data[data["harness"]].get("session_id") is not None):
@@ -353,11 +352,23 @@ def wait_registration(target, before, prepared, child, identity, *, adapters, en
                 if (
                     native.harness != prepared.harness
                     or native.launch_directory.resolve() != target.launch_directory
-                    or not _associated(native.owner, identity)
+                    or not (
+                        _associated(native.owner, identity) if result.frontend is None
+                        else process_descends(result.frontend, identity)
+                    )
                     or (prepared.session_id is not None
                         and native.session_id != prepared.session_id)
                 ):
                     raise failure("uncertain_owner", "launched Native selection differs")
+                if not same_registration(data, before):
+                    if (current is not None and current.owner is not None
+                            and native.owner is not None):
+                        native = replace(native, owner=replace(
+                            native.owner, agent_id=current.owner.agent_id
+                        ))
+                    if current is not None and same_native_recipient(native, current):
+                        return current  # Our helper already published this actual frontend.
+                    return None  # Never republish a superseded launch.
                 committed = register(target, native, adapter, budget.remaining(), adapters=adapters,
                                      expected_registration=before)
                 native = replace(native, owner=replace(
@@ -367,6 +378,8 @@ def wait_registration(target, before, prepared, child, identity, *, adapters, en
                                            environment=environment)
                 if same_native_recipient(native, selected):
                     return selected
+                return None
+            if not same_registration(data, before):
                 return None
         except (OSError, ValueError, GitHarnessError, psutil.Error):
             if not same_registration(registration(target), before):
