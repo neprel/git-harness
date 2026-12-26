@@ -267,7 +267,9 @@ def read(request, environment):
                 raise HistoryConflict("Claude missing source has an invalid cursor") from None
             _cursor_record(cursor)
             if ((cursor.harness, cursor.session_id) != ("claude", native.session_id)
-                    or cursor.format_version not in {history.FORMAT, history._PREVIOUS_FORMAT}
+                    or cursor.format_version not in {
+                        history.FORMAT, history._CHANNEL_FORMAT, history._PREVIOUS_FORMAT
+                    }
                     or type(cursor.byte_offset) is not int):
                 raise HistoryConflict("Claude missing source has a foreign cursor") from None
             if native.history_context is not None and read_context.home(native) == home:

@@ -73,6 +73,11 @@ class Adapter:
 
         return ManagedAdapter().read_history(request)
 
+    def cursor_lineage(self, previous, current) -> bool:
+        from .history import cursor_lineage
+
+        return cursor_lineage(previous, current)
+
     def write_history(self, request: WriteHistoryRequest) -> WriteHistoryResult | Unsupported:
         from .managed import ManagedAdapter
 

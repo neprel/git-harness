@@ -546,33 +546,47 @@ normal finalization are verified with a file-only canonical fixture. That fixtur
 is not a running source harness or proof of all twenty ordered native routes. Native
 metadata omissions and projection transformations remain explicit loss counters.
 
-The Claude reader recognizes the required user/isMeta channel envelope
-from the managed git-harness server as literal user text. It keeps the normal
-active graph, sidechain and metadata rules. Fresh cursors use graph-v3.
-In graph-v3, an older `last-prompt` leaf anchors the selected parent chain; it
-need not be the final completed Channel turn. The reader can extend that anchor
-through one unambiguous appended chain beginning with a recognized Channel user
-and reaching a completed assistant (`stop_reason=end_turn`). Required parent
-links, complete tool pairs and supported metadata remain validated. Ordinary
-USER turns still require their existing selection; this rule does not generalize
-bookmark inference beyond recognized Channel turns and their tool results. A newer
-explicit selection, competing continuation, compaction or unsupported ancestry
-cannot be replaced by a file-tail guess. Pending suffixes remain outside the
-stable cursor. Full, incremental and later live reads use the same rule; process
-exit is not branch-selection authority. Existing physical-prefix hashes, graph
-heads, canonical event identities and provenance must still agree before a new
-suffix is published. No Native transcript, bookmark or saved cursor is repaired.
-Existing graph-v2 history keeps its original selection and v2 lineage for ordinary no-ops and
-appends. It cannot automatically become v3. A selected channel user in either an
-old prefix or new suffix reports a history conflict before canonical publication;
-unselected metadata alone does not cause blanket refusal. The Native bytes and
-committed canonical prefix remain unchanged. There is no implicit migration,
-relabeling or backfill of legacy history.
-The verified native graph connects the channel user through four attachment
-parents to its assistant; the reader retains those actual edges. Normal direct
-End appends a previously unsynced assistant and advances the original cursor
-before any manual sync. Other native metadata and pending command-tail rows keep
-their existing exclusion/prefix rules.
+The Claude reader preserves supported Channel USER text and persisted Native
+Inbox peer USER text, including the complete Native decoration. Inbox recognition
+uses the observed2.1.358 USER/role/isMeta, peer-origin/turnOrigin/promptSource and
+plain-text shape; it does not promote arbitrary metadata or interpret historical
+peer fields as current process or permission authority. Fresh reads/imports use
+graph-v4. Native UUIDs, text, source identity and provenance remain unchanged.
+
+An older `last-prompt` leaf anchors the selected parent chain. The reader may
+extend it through one unambiguous appended chain beginning with a recognized
+Channel or Inbox USER and reaching a completed assistant (`stop_reason=end_turn`).
+Parent links, complete tool pairs and supported metadata remain validated.
+Ordinary USER turns retain their existing selection rules. A newer explicit
+selection, competing continuation, compaction or unsupported ancestry cannot be
+replaced by a file-tail guess. Pending suffixes remain outside the stable cursor;
+incomplete physical records refuse without cursor advancement. Full, incremental
+and later live reads use the same interpretation. Process exit is not branch
+selection authority. No Native transcript, bookmark or saved cursor is repaired.
+
+Existing graph-v3 ordinary/Channel reads keep their exact format on ordinary
+append and repeat. Before a first unread Inbox suffix can move to v4, the owning
+reader validates the saved physical prefix under both interpretations: graph,
+events/provenance and omission/loss accounting must agree exactly. Only then may
+new suffix events append. A previously consumed omitted Inbox USER refuses before
+canonical publication; it is never inserted before committed events or silently
+removed from recorded losses. The narrow owning format relation also permits
+storage reload with an original imported-v3 cursor and current-v4 checkpoint.
+That original imported cursor, canonical projection and import identity stay
+unchanged. Other adapters/formats retain default exact-format refusal.
+
+Graph-v2 keeps its original ordinary selection and lineage. Selected Channel or
+Inbox input refuses under that older interpretation; unrelated inactive metadata
+does not cause blanket refusal. Native bytes and committed canonical prefixes
+remain unchanged. There is no cursor reset or general history normalizer.
+
+Retained Native graphs connect external USER input through attachment parents to
+its assistant. The reader preserves those edges. Managed parent periodic/final
+checkpoints provide automatic durability; direct Native lifecycle callbacks do
+not bulk-sync history. Direct-session verification uses explicit sync. The old
+Channel End behavior is historical evidence, not the current export mechanism.
+Changed actual Native receiving/persistence/resume/busy and bothOS qualification
+remain TASK-108 gates; codec controls alone do not establish them.
 
 
 ## Pi captured tree history

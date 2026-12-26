@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from git_harness.diagnostics import run_with_diagnostics
-from git_harness.harnesses.claude.history import decode, project_directory_name
+from git_harness.harnesses.claude.history import FORMAT, decode, project_directory_name
 from git_harness.history import EventKind, HistoryConflict, Role, encode_event
 from git_harness.session import Target
 
@@ -464,7 +464,7 @@ def test_observed_295_graph_accepts_legacy_prefix_and_fresh_mixed_version_append
             item["version"] = "2.1.295"
     current = decode(initial + raw(addition), SID, CWD, old.cursor)
     assert len(current.events) == 2 and not current.losses
-    assert current.cursor.format_version == "claude-2.1.209+2.1.295-graph-v3"
+    assert current.cursor.format_version == FORMAT
     all_current = records()
     for item in all_current:
         if "version" in item:

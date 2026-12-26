@@ -603,6 +603,17 @@ def _empty_index() -> dict:
     }
 
 
+def _same_cursor_lineage(previous: NativeCursor, current: NativeCursor) -> bool:
+    if previous.format_version == current.format_version:
+        return True
+    # Only owning adapters define their version relation. Prefix qualification
+    # remains part of read_history; storage never interprets native records.
+    from .harnesses import HARNESSES
+
+    relation = getattr(HARNESSES.get(current.harness), "cursor_lineage", None)
+    return relation is not None and relation(previous, current) is True
+
+
 def _checkpoint(value: dict) -> SessionCheckpoint:
     _shape(
         value,
@@ -628,7 +639,7 @@ def _checkpoint(value: dict) -> SessionCheckpoint:
     if imported is not None:
         if (
             (imported.harness, imported.session_id) != (source.harness, source.session_id)
-            or imported.format_version != cursor.format_version
+            or not _same_cursor_lineage(imported, cursor)
             or imported.record_count > cursor.record_count
             or projection is None
         ):
@@ -1677,7 +1688,7 @@ class HistoryWriter:
                 raise HistoryConflict("native checkpoint did not validate its exact saved cursor")
             old = previous.cursor
             if (
-                cursor.format_version != old.format_version
+                not _same_cursor_lineage(old, cursor)
                 or cursor.record_count < old.record_count
                 or (
                     old.byte_offset is not None

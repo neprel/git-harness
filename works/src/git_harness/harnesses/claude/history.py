@@ -39,8 +39,9 @@ from ...history import (
 )
 
 VERSION = "2.1.209"
-READ_VERSIONS = frozenset({"2.1.209", "2.1.295"})
-FORMAT = "claude-2.1.209+2.1.295-graph-v3"
+READ_VERSIONS = frozenset({"2.1.209", "2.1.295", "2.1.358"})
+FORMAT = "claude-2.1.209+2.1.295+2.1.358-graph-v4"
+_CHANNEL_FORMAT = "claude-2.1.209+2.1.295-graph-v3"
 _PREVIOUS_FORMAT = "claude-2.1.209+2.1.295-graph-v2"
 
 
@@ -108,9 +109,55 @@ def _channel_user(record):
     )
 
 
-def _conversation(record, legacy=False):
+def _inbox_user(record):
+    """Persisted Native peer input, not permission or current-process authority."""
+    message, origin = record.get("message"), record.get("origin")
+    return (
+        record.get("type") == "user"
+        and record.get("isMeta") is True
+        and not any(record.get(flag) is True for flag in (
+            "isSidechain", "isCompactSummary", "isVisibleInTranscriptOnly"
+        ))
+        and isinstance(message, dict)
+        and message.get("role") == "user"
+        and isinstance(message.get("content"), str)
+        and bool(message["content"].strip())
+        and isinstance(origin, dict)
+        and origin.get("kind") == "peer"
+        and isinstance(origin.get("from"), str)
+        and bool(origin["from"].strip())
+        and "\0" not in origin["from"]
+        and type(origin.get("verifiedPeerPid")) is int
+        and origin["verifiedPeerPid"] > 0
+        and isinstance(origin.get("verifiedPeerProcStart"), str)
+        and origin["verifiedPeerProcStart"].isascii()
+        and origin["verifiedPeerProcStart"].isdecimal()
+        and record.get("turnOrigin") == "peer"
+        and record.get("promptSource") == "system"
+    )
+
+
+def _external_user(record, inbox=True):
+    return _channel_user(record) or (inbox and _inbox_user(record))
+
+
+def _conversation(record, legacy=False, inbox=True):
     return record.get("type") in {"user", "assistant"} and (
-        record.get("isMeta") is not True or (not legacy and _channel_user(record))
+        record.get("isMeta") is not True or (not legacy and _external_user(record, inbox))
+    )
+
+
+def cursor_lineage(previous, current):
+    """The owning format relation; exact-prefix qualification occurs in decode."""
+    return (
+        previous.harness == current.harness == "claude"
+        and previous.session_id == current.session_id
+        and previous.format_version == _CHANNEL_FORMAT
+        and current.format_version == FORMAT
+        and current.record_count > previous.record_count
+        and type(previous.byte_offset) is int
+        and type(current.byte_offset) is int
+        and current.byte_offset > previous.byte_offset
     )
 
 
@@ -195,8 +242,8 @@ def _turn_metadata(record, native_id, cwd):
     )
 
 
-def _channel_continuation(records, by_uuid, candidates, anchor, marker, native_id, cwd):
-    """A preceding bookmark does not veto an unambiguous completed Channel turn."""
+def _channel_continuation(records, by_uuid, candidates, anchor, marker, native_id, cwd, inbox):
+    """A preceding bookmark does not veto a completed supported external turn."""
     paths = []
     for candidate in candidates:
         path, seen, key = [], set(), candidate
@@ -214,14 +261,16 @@ def _channel_continuation(records, by_uuid, candidates, anchor, marker, native_i
             key = record.get("parentUuid")
             if key is None and record.get("subtype") == "compact_boundary":
                 key = record.get("logicalParentUuid")
-    if not any(any(_channel_user(records[by_uuid[node]]) for node in path) for path in paths):
+    if not any(
+        any(_external_user(records[by_uuid[node]], inbox) for node in path) for path in paths
+    ):
         return ()
     longest = max(paths, key=len)
     if any(path != longest[: len(path)] for path in paths):
         raise HistoryConflict("Claude Channel continuation has competing branches")
     if any(records[by_uuid[node]].get("subtype") == "compact_boundary" for node in longest):
         raise HistoryConflict("Claude Channel continuation crosses a compaction boundary")
-    if not _channel_user(records[by_uuid[longest[0]]]):
+    if not _external_user(records[by_uuid[longest[0]]], inbox):
         return ()
     previous = by_uuid[anchor]
     completed = None
@@ -241,7 +290,7 @@ def _channel_continuation(records, by_uuid, candidates, anchor, marker, native_i
             and not _conversation(record)
         ):
             raise HistoryConflict("Claude Channel continuation has unsupported ancestry")
-        if record.get("type") == "user" and not _channel_user(record):
+        if record.get("type") == "user" and not _external_user(record, inbox):
             blocks = record["message"].get("content")
             if not (
                 isinstance(blocks, list)
@@ -282,7 +331,7 @@ def _channel_continuation(records, by_uuid, candidates, anchor, marker, native_i
     return tuple(path)
 
 
-def _all(raw, native_id, cwd, *, legacy=False):
+def _all(raw, native_id, cwd, *, legacy=False, inbox=True):
     if not raw:
         return _Decoded((), (), (), None, ())
     if not raw.endswith(b"\n"):
@@ -318,7 +367,7 @@ def _all(raw, native_id, cwd, *, legacy=False):
                 raise HistoryConflict("Claude history reuses a record UUID")
             by_uuid[key] = index
             last_record = key
-        if _conversation(record, legacy):
+        if _conversation(record, legacy, inbox):
             if record.get("isSidechain") is True:
                 continue
             if not isinstance(record.get("message"), dict) or "uuid" not in record:
@@ -356,7 +405,7 @@ def _all(raw, native_id, cwd, *, legacy=False):
     path.reverse()
     if marker is not None and not legacy:
         continuation = _channel_continuation(
-            records, by_uuid, candidates, path[-1], marker, native_id, cwd
+            records, by_uuid, candidates, path[-1], marker, native_id, cwd, inbox
         )
         path.extend(continuation)
         seen.update(continuation)
@@ -379,7 +428,7 @@ def _all(raw, native_id, cwd, *, legacy=False):
         boundary = min(deferred)
         if boundary <= max(by_uuid[node] for node in path):
             raise HistoryConflict("Claude pending branch has no stable physical prefix")
-        stable = _all(b"".join(lines[:boundary]), native_id, cwd, legacy=legacy)
+        stable = _all(b"".join(lines[:boundary]), native_id, cwd, legacy=legacy, inbox=inbox)
         if stable.graph != tuple(path):
             raise HistoryConflict("Claude branch selection is not durable in the stable prefix")
         return stable
@@ -418,7 +467,7 @@ def _all(raw, native_id, cwd, *, legacy=False):
             if metadata.get("preservedSegment"):
                 raise HistoryConflict("Claude preserved-segment compaction is not supported")
             continue
-        if not _conversation(record, legacy):
+        if not _conversation(record, legacy, inbox):
             loss(index, "claude.native_metadata")
             continue
         _warn_fields(
@@ -566,7 +615,9 @@ def _all(raw, native_id, cwd, *, legacy=False):
     if pending:
         # No call becomes canonical before its matching completed result. A late
         # parent/tool record can change logical ordering, so hold the whole prefix.
-        return _all(b"".join(lines[: min(pending.values())]), native_id, cwd, legacy=legacy)
+        return _all(
+            b"".join(lines[: min(pending.values())]), native_id, cwd, legacy=legacy, inbox=inbox
+        )
     selected = {by_uuid[key] for key in path}
     for index, record in enumerate(records):
         if index not in selected:
@@ -586,7 +637,6 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
     session_id(native_id)
     if not raw or not cwd.is_absolute():
         raise HistoryConflict("Claude history is empty or launch directory is relative")
-    # A v2 checkpoint fixes historical selection as well as cursor lineage.
     legacy = cursor is not None and cursor.format_version == _PREVIOUS_FORMAT
     current = _all(raw, native_id, cwd, legacy=legacy)
     start = 0
@@ -600,26 +650,35 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
         if (
             cursor.harness != "claude"
             or cursor.session_id != native_id
-            or cursor.format_version not in {FORMAT, _PREVIOUS_FORMAT}
+            or cursor.format_version not in {FORMAT, _CHANNEL_FORMAT, _PREVIOUS_FORMAT}
             or type(cursor.byte_offset) is not int
             or cursor.byte_offset != len(prefix)
             or cursor.prefix_sha256 != hashlib.sha256(prefix).hexdigest()
         ):
             raise HistoryConflict("Claude physical history prefix changed")
-        if cursor.format_version == _PREVIOUS_FORMAT:
-            # Core preserves cursor format lineage. Keep ordinary legacy reads
-            # on v2; a v3 return would fail even for a valid no-op. A selected
-            # channel USER changes interpretation, but the old cursor cannot
-            # attest whether it was previously omitted. Never relabel or backfill
-            # that prefix. Unrelated inactive metadata does not change it.
-            selected = set(current.graph)
+        selected = set(current.graph)
+        if legacy:
             if any(
-                _channel_user(record) and record.get("uuid") in selected
+                _external_user(record) and record.get("uuid") in selected
                 for record in (_json(line) for line in current.lines)
             ):
                 raise HistoryConflict("Claude graph-v2 cursor cannot adopt channel user history")
             output_format = _PREVIOUS_FORMAT
-        previous = _all(prefix, native_id, cwd, legacy=legacy)
+        previous = _all(
+            prefix, native_id, cwd, legacy=legacy,
+            inbox=cursor.format_version != _CHANNEL_FORMAT,
+        )
+        if cursor.format_version == _CHANNEL_FORMAT:
+            peer_prefix = _all(prefix, native_id, cwd)
+            if peer_prefix != previous:
+                raise HistoryConflict("Claude graph-v3 cursor consumed incompatible Inbox history")
+            # No format-only writes. The first complete selected unread Inbox
+            # suffix is the only reason to move a qualified v3 cursor to v4.
+            if not any(
+                _inbox_user(record) and record.get("uuid") in selected
+                for record in (_json(line) for line in current.lines[start:])
+            ):
+                output_format = _CHANNEL_FORMAT
         if (
             cursor.branch_head != (previous.graph[-1] if previous.graph else None)
             or cursor.last_record_id != previous.last_record
