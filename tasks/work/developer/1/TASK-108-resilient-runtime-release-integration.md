@@ -131,6 +131,16 @@ Inspected the two TEST-file delta and supplied logs:3 focused passes,89 affected
 
 Mind: recalled the shared optional-callback/Native-lifetime lesson captured from this actual control in [owning discovery inputs](../../../../agents/developer/.notes/native-checkpoint-discovery-inputs.md); no duplicate capture.
 
+
+### Hosted macOS correction — 2026-12-27
+**RETURN to developer/1. BLOCKER: macOS Python3.12 portable job160854736713 in CI52024026192 has27 failures/7,784 passes.** The resolved Linux callback-lifetime finding at48695537 remains separate. Current task/code history and both prior local-readiness assessments are preserved; this is a new hosted blocker, not a reclassification of passing local evidence.
+
+Bounded log/source triage identifies three assertion families plus distinct lifecycle symptoms: nine run/setup failures (including concurrent launch expected6/got0 and two ordinary-parent-wait failures), current-helper positives in Claude/Codex returning no match, and sixteen Pi saved-choice variants failing actual process.cmdline equality with requested argv at controller289. In the Pi history-negative case, this earlier assertion prevents the intended history guard from being exercised. Exact observed executable/argv pairs are not retained, so Framework Python rewriting is a candidate, not an established common cause. Product-versus-TEST classification remains UNKNOWN per affected boundary; no blanket TEST label is accepted.
+
+Minimum correction work: use actual owned Python processes to reproduce the hosted Framework executable/argv form and determine whether each owning matcher or synthetic launcher assumption is wrong. Preserve exact PID/birth, executable identity, UID, cwd/profile/target, ancestry and full non-executable entry arguments, with foreign/reused/extra-argument negatives. Do not substitute process names, version allowlists, wildcard argv acceptance or removed identity guards. Independently establish why the lease case admitted a second launch and why ordinary parent waiting was not reached; no timeout increase, skip, lowered expected status or timing-based workaround. Group only causes proved by these controls. Existing actual-signal/CAS/foreign-selection correction and other adequate evidence need not be replayed for freshness. Return pinned affected corrections directly to reviewer/1; manager owns unchanged remaining CI jobs and subsequent pushes. No Native execution or owner-profile access is requested.
+
+Mind: reused actual-process versus fixture-invocation and result-classification lessons. No new shared cause is established yet; capture follows any proved reusable mechanism.
+
 ## Decisions and history
 Owner's operative goals include runtime-family removal, Claude socket and five-second timestamp-oriented collection WITHOUT persistent source checkpoints. Preserve behavior/data rather than restoring the removed owner ledger. Chronological common merge does not alter native files or guarantee native shared-view synchronization.
 
