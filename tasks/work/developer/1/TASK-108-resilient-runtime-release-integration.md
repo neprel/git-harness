@@ -107,6 +107,14 @@ Evidence limits remain mandatory: Codex's actual controller/capsule pass plus of
 
 Mind: recalled [native result/retention separation](../../../../notes/native-result-retention.md) and reused the applicable owning discovery/presentation lesson and prior affected findings. No new concept capture: existing shared lessons already cover these results. Historical component verdicts retain their exact revision/scope.
 
+
+### Hosted correction — 2026-12-27
+**RETURN to developer/1. BLOCKER: hosted Linux Python3.12 signal oracle fails before the signal.** Preserve the preceding c5 local-readiness verdict as historical; AC4 remains unfulfilled. CI52024026192/job160854736735 reports1 failure/7,797 passes: `test_native_signal_exit_status_is_returned` expected143 but got1. The captured child traceback is `tests/support/run_program.py:33` → `session.register` → publication conflict at `session.py:661`; the program never reaches its later SIGTERM action. This does not establish a signal-status mapping product defect. Exact hosted publisher ordering remains UNKNOWN.
+
+Source shows two possible publishers: `RunHarness.discover` can qualify the actual child's argv/process before that child completes its own registration; Core may publish while the child's outside-lock preparation still holds the previous descriptor. Minimum correction work: reproduce that actual parent/child registration interleaving deterministically, classify TEST versus PRODUCT using the resulting evidence, then correct only the owning cause. Preserve expected143, strict publication CAS/foreign-recipient refusals, actual signal execution, child-init/mutation-lock and short-lived capture oracles. No ignored SID-only conflict, blind retry, sleep-based ordering, guard weakening or unchanged CI rerun substitutes for that proof. Return the correction directly to reviewer/1 with its pin and affected checks; manager continues the other existing CI jobs and owns any subsequent push/watch. No additional Native execution is requested by this finding.
+
+Mind: reused native-result/retention separation; child startup failure and later intended signal are separate observations. No novel lesson is established before the controlled interleaving.
+
 ## Decisions and history
 Owner's operative goals include runtime-family removal, Claude socket and five-second timestamp-oriented collection WITHOUT persistent source checkpoints. Preserve behavior/data rather than restoring the removed owner ledger. Chronological common merge does not alter native files or guarantee native shared-view synchronization.
 
