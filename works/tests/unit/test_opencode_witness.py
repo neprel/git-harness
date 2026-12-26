@@ -708,3 +708,117 @@ def test_actual_check_entry_preserves_closed_reason_and_private_capture_without_
         private = json.loads((retained / "controller.json").read_text())
         assert json.loads(private["readiness"]["stdout"])["reason"] == result["reason"]
         assert calls == expected_calls
+
+
+@pytest.mark.parametrize("publication", ["parent", "callback", "foreign"])
+def test_managed_parent_captures_actual_frontend_across_callback_publication(
+    workspace, processes, monkeypatch, publication
+):
+    from git_harness import launch
+    from git_harness.harnesses.base import DiscoverRequest
+    from git_harness.harnesses.opencode import origin
+    from git_harness.harnesses.opencode.adapter import Adapter
+    from git_harness.session import Target, read_registration, register
+
+    backend = processes.spawn(
+        [sys.executable, "-I", "-c", "import time;print('READY',flush=True);time.sleep(60)"]
+    )
+    assert backend.stdout.readline() == b"READY\n"
+    backend_identity = ProcessIdentity(backend.pid, psutil.Process(backend.pid).create_time())
+    target = Target(workspace.work / "agent.json", workspace.work)
+    adapter = Adapter()
+    captures = []
+
+    def actual_backend(process, url):
+        assert process == backend_identity and url == "http://127.0.0.1:12345"
+        peer = psutil.Process(process.pid)
+        assert peer.create_time() == process.created_at and peer.uids().real == os.getuid()
+        assert Path(peer.cwd()) == workspace.work
+        assert peer.environ()["HOME"] == workspace.environment["HOME"]
+        captures.append(process)
+        return None  # Controlled no-history Native backend boundary, not a persistent origin.
+
+    monkeypatch.setattr(origin, "capture", actual_backend)
+    program = """
+import json,os,socket,sys
+from pathlib import Path
+path=Path(sys.argv[1]);source=Path(sys.argv[2])
+with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as server:
+ server.bind(str(path));path.chmod(0o600);server.listen(8)
+ print('READY',flush=True)
+ while True:
+  connection,_=server.accept()
+  with connection:
+   raw=b''
+   while b'\\n' not in raw:raw+=connection.recv(4096)
+   assert json.loads(raw)=={'operation':'current'}
+   row=json.loads(source.read_text());row['pid']=os.getpid()
+   connection.sendall(json.dumps(row).encode()+b'\\n')
+"""
+    with tempfile.TemporaryDirectory(prefix="gh-opencode-") as local:
+        selected = Path(local)
+        selected.chmod(0o700)
+
+        def frontend(name, sid):
+            # child_sockets requires the ordinary resource directory prefix.
+            directory = selected / ("gh-opencode-" + name)
+            directory.mkdir(mode=0o700)
+            response = directory / "response.json"
+            response.write_text(
+                json.dumps(
+                    {
+                        "state": "root",
+                        "session_id": sid,
+                        "cwd": str(workspace.work),
+                        "target": str(target.path),
+                        "backend_pid": backend.pid,
+                        "url": "http://127.0.0.1:12345",
+                    }
+                )
+            )
+            child = processes.spawn(
+                [sys.executable, "-I", "-c", program, str(directory / "view.sock"), str(response)]
+            )
+            assert child.stdout.readline() == b"READY\n"
+            identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+            return child, identity, directory / "view.sock"
+
+        child, identity, endpoint = frontend("owned", "ses_owned")
+        if publication in {"callback", "foreign"}:
+            chosen_identity, chosen_endpoint = identity, endpoint
+            if publication == "foreign":
+                _, chosen_identity, chosen_endpoint = frontend("foreign", "ses_foreign")
+            observed = service.discover(
+                DiscoverRequest(
+                    workspace.work,
+                    workspace.environment,
+                    registration_path=target.path,
+                    launch_process=chosen_identity,
+                    timeout=3,
+                )
+            )
+            assert observed.session.owner.process == chosen_identity
+            assert observed.session.endpoints["socket"] == str(chosen_endpoint)
+            register(target, observed.session, adapter, 3, select=False)
+        previous = target.path.read_bytes() if target.path.exists() else None
+        captured = launch.wait_registration(
+            target,
+            None,
+            SimpleNamespace(harness="opencode", session_id=None),
+            child,
+            identity,
+            adapters={"opencode": adapter},
+            environment=workspace.environment,
+            timeout=3,
+        )
+        if publication == "foreign":
+            assert captured is None and target.path.read_bytes() == previous
+        else:
+            assert captured.owner.process == identity and captured.session_id == "ses_owned"
+            assert captured.endpoints["socket"] == str(endpoint)
+            assert captured.launch_directory == workspace.work
+            assert service.reference(captured)[1] == backend_identity
+            assert read_registration(target)["opencode"]["socket"] == str(endpoint)
+            if publication == "callback":
+                assert target.path.read_bytes() == previous
+        assert captures and all(process == backend_identity for process in captures)
