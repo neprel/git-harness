@@ -19,13 +19,17 @@ Make all GitHarness-generated normal human results short/common and consistent w
 Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1e. Use proposed change contracts during execution, recordedbase for unaffected clauses; current specs apply only after readinessclosure. Preserve logical identity, existinghistory/userconfig/index and acceptedhistoricalevidence. No productwork until managerverifies ONE scopedimplementationestimatebatch and activateseligibleassignment.
 
 ## Acceptance criteria
-- [ ] Actual completed supportednative submissions show Message sent/exit0 evenwithout extraack; knownfailure never prints success and partial/failedunknown remains5/no retry.
-- [ ] Timer/watcher/sync andcommonerrors are concise; useful names/counts/explicitplans/setupchoices preserved withoutpaths/backenddetail or normalreceiptsermon.
-- [ ] Existingverbose/quiet/checksyncJSON/MCP fields/exitcategories remain truthful; acceptedsemanticchange consistentlydocumented and nativeoutput untouched.
-- [ ] Focused meaningful command/result/streamtests and CLI/help/manualexamples pass; no Native/rebuild/CI freshnessrun merelyforwording.
+- [x] Actual completed supportednative submissions show Message sent/exit0 evenwithout extraack; knownfailure never prints success and partial/failedunknown remains5/no retry.
+- [x] Timer/watcher/sync andcommonerrors are concise; useful names/counts/explicitplans/setupchoices preserved withoutpaths/backenddetail or normalreceiptsermon.
+- [x] Existingverbose/quiet/checksyncJSON/MCP fields/exitcategories remain truthful; acceptedsemanticchange consistentlydocumented and nativeoutput untouched.
+- [x] Focused meaningful command/result/streamtests and CLI/help/manualexamples pass; no Native/rebuild/CI freshnessrun merelyforwording.
 
 ## Progress
-ACTIVE2026-12-26 after successful103-106 closures (106 closurebe45dfda) and settled batch34452e13. Existing accepted transports/lifecycle/history remain the baseline; no107 product changes are yet claimed. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
+Implemented at **ce4096d7c0166c39999c209a0a404c591fa373e7**. Existing typed presentation now reports completed submission as `Message sent.`, brief known failures/unknown outcomes, verified timer/watcher initialization or duplicate-running status, and synchronized event counts. Names/UUID selectors and explicit plans remain. Transport/lifecycle algorithms and structured fields/exits are unchanged; accepted103–106 semantics are reused. Pi's Native fixture source now expects completed supported SDK submission0 while retaining independent receiving/provider/history/normal-exit checks; no Native client was executed.
+
+Final coherent affected verification: **598 passed**, global Ruff passed. Scope includes command/result/error consumers, actual owned Python process streams, quiet/verbose, JSON/MCP, worker readiness/duplicates/failure, saved definitions, sync singular/plural and Native fixture output oracles. CLI and message help/manual checks and affected local Markdown links passed. Earlier smaller focused checks are superseded by this final scope; no full-suite, Native, package, build or CI freshness run. Final bothOS/receiving/persistence/shared-mode/release qualification remains TASK108.
+
+Mind: reused TASK098 presentation and TASK102 submission decisions plus accepted103–106 boundaries. No novel reusable knowledge required capture; ordinary wording changes add no new lifecycle or acknowledgement contract. Real shared index and owner bytes preserved; source FS equals committed selected paths.
 
 ## Estimation
 Initial manager proposal **2 points** is preserved. Developer/1 proposes **2 points**. TASK-098 (5) already built the common typed human presentation and compatibility controls. This narrower follow-through applies the approved completed-submission semantics and short phrases after the transports and lifecycle/history components land, preserving existing machine fields, quiet/verbose and Native streams. Focused command/result tests and docs are sufficient; no Native run solely for wording. Accepted TASK-098 work is not estimated again.
@@ -35,7 +39,9 @@ This is the single approved CHANGE-023 batch proposal. It adds no scope and gran
 Reviewer/1 agrees **2 points**, 2026-12-25, in the single six-task CHANGE-023 response. Agree2:098 already established common presentation; this is the remaining explicit submission-semantic/output compatibility work. Reuse focused results/streams/docs checks rather than recounting completed presentation work. Initial manager/developer proposal and scope history above remain. This settles estimation only; manager verifies the committed batch before activation, with no implementation, Native or product acceptance implied.
 
 ## Review request
-Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.
+Initial normal component submission, exact **ce4096d7**. Review the short common phrases and actual success boundaries in [presentation](../../../works/src/git_harness/presentation.py), [worker initialization](../../../works/src/git_harness/processes.py), commands and typed delivery overrides. [Human result/stream controls](../../../works/tests/unit/test_human_results.py), [Native output oracles](../../../works/tests/unit/test_native_message_output_oracles.py) and affected integration/worker/MCP tests own the compatibility claims. [Delivery documentation](../../../works/docs/delivery.md) and affected proof-map/manual guides explicitly distinguish completed submission from policy acceptance, reply or model completion. Unknown remains5/no retry; Native bytes remain literal.
+
+Direct affected-source discussion requested from original reviewer/1. All four owning criteria are submitted with focused598P/Ruff/help/link evidence; actual Native/release gates are108-held, not claimed here. No new receipt, protocol, process framework, dependency or public field was introduced.
 
 ## Review
 Pending.
