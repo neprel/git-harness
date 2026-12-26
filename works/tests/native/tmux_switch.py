@@ -163,7 +163,7 @@ class Pane(Renderer):
                 self.temporary.cleanup()
 
 
-def visible_owner(native, pane, binary, target):
+def visible_owner(native, pane, binary, target, observe=None):
     """Verify current ancestry/TTY against the real pane, never backend-as-TUI."""
     budget = Budget(15)
     assert native.owner is not None
@@ -215,7 +215,23 @@ def visible_owner(native, pane, binary, target):
         assert selected["agent_id"] == native.owner.agent_id
         assert selected["harness"] == native.harness
         assert selected[native.harness]["session_id"] == native.session_id
-        assert action_endpoints(selected[native.harness]) == action_endpoints(native.endpoints)
+        actions = action_endpoints(selected[native.harness])
+        declared_tmux = selected.get("tmux", {})
+        expected_actions = {
+            **actions,
+            **{f"tmux_{key}": value for key, value in declared_tmux.items()},
+        }
+        if observe is not None:
+            with suppress(Exception):
+                observe(
+                    {
+                        "harness_actions": actions,
+                        "declared_tmux": declared_tmux,
+                        "expected": expected_actions,
+                        "actual": dict(native.endpoints),
+                    }
+                )
+        assert expected_actions == dict(native.endpoints)
         return environment
 
     environment = observed_environment()

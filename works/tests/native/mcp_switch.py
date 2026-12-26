@@ -18,6 +18,7 @@ from git_harness.history import EventKind
 from git_harness.history_origins import import_metadata
 from git_harness.processes import ProcessIdentity, read_workers, stop_workers
 from git_harness.session import (
+    atomic_json,
     current_session,
     process_alive,
     read_registration,
@@ -26,7 +27,7 @@ from git_harness.session import (
 from git_harness.tmux import TmuxTransport
 from git_harness.triggers import summaries as saved_summaries
 from tests.native.claude.capsule import TITLE_TOOLS_PREFIX
-from tests.native.claude.controller import Scenario, owned_startup_failed
+from tests.native.claude.controller import DIAGNOSTIC_LIMIT, Scenario, owned_startup_failed
 from tests.native.cycle_controller import Cycle
 from tests.native.cycle_protocol import CLAUDE, REPLIES, TITLE_FORMAT, USERS, State, controlled
 from tests.native.mcp_tools import ARGUMENTS, NAME, config_tool, result_matches, standard_reply
@@ -252,6 +253,11 @@ class Switch(Cycle):
         self.report["stage"] = phase
         (self.out / "controller.json").write_text(json.dumps(self.report))
 
+    def visible_selection(self, facts):
+        assert len(json.dumps(facts).encode()) <= DIAGNOSTIC_LIMIT
+        self.report["visible_selection"] = facts
+        atomic_json(self.out / "controller.json", self.report)
+
     def trust_disposable_project(self):
         """Same exact-project prerequisite as the accepted Codex fixture."""
         root, cwd = self.workspace.root.resolve(), self.cwd.resolve()
@@ -326,7 +332,11 @@ class Switch(Cycle):
             )
             stable_runtime(previous_native, native)
             visible = visible_owner(
-                native, self.pane, self.manifest["clients"][client]["executable"], self.target
+                native,
+                self.pane,
+                self.manifest["clients"][client]["executable"],
+                self.target,
+                self.visible_selection,
             )
             if predecessor:
                 assert process_alive(predecessor.owner.process) is False

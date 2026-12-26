@@ -229,9 +229,27 @@ def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, m
             {
                 "agent_id": owner.agent_id,
                 "harness": "claude",
+                "tmux": {"pane_id": pane.pane},
                 "claude": {"session_id": native.session_id, **native.endpoints},
             },
         )
+        from types import SimpleNamespace
+
+        from git_harness.harnesses.base import DiscoverResult
+        from git_harness.session import current_session
+
+        native = current_session(
+            target,
+            {
+                "claude": SimpleNamespace(
+                    name="claude",
+                    discover=lambda request: DiscoverResult(native, ("controlled SDK",)),
+                )
+            },
+            5,
+            environment=environment,
+        )
+        assert native.endpoints["tmux_pane_id"] == pane.pane
         descriptor = target.path.read_bytes()
         bound = replace(
             native,
@@ -245,8 +263,64 @@ def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, m
             bound, owner=replace(owner, process=replace(first, created_at=first.created_at + 1))
         )
         assert TmuxTransport()._pane(stale, 5) is None
-        assert visible_owner(native, pane, sys.executable, target) == bound
-        assert native.endpoints == {"socket": str(workspace.root / "native-inbox.sock")}
+        observations = []
+        assert visible_owner(native, pane, sys.executable, target, observations.append) == bound
+        assert observations[-1]["expected"] == observations[-1]["actual"] == native.endpoints
+        assert observations[-1]["declared_tmux"] == {"pane_id": pane.pane}
+        with pytest.raises(AssertionError):
+            visible_owner(
+                replace(native, endpoints={**native.endpoints, "tmux_unknown": "foreign"}),
+                pane,
+                sys.executable,
+                target,
+                observations.append,
+            )
+        assert observations[-1]["actual"]["tmux_unknown"] == "foreign"
+        from git_harness.session import read_registration
+
+        changed = read_registration(target)
+        changed["tmux"]["pane_id"] = "%999999"
+        atomic_json(target.path, changed)
+        with pytest.raises(AssertionError):
+            visible_owner(native, pane, sys.executable, target, observations.append)
+        changed = read_registration(target)
+        changed["tmux"]["pane_id"] = pane.pane
+        changed["claude"]["foreign_action"] = "unexpected"
+        atomic_json(target.path, changed)
+        with pytest.raises(AssertionError):
+            visible_owner(native, pane, sys.executable, target, observations.append)
+        target.path.write_bytes(descriptor)
+
+        def observer_error(facts):
+            raise OSError("private observer failed")
+
+        assert visible_owner(native, pane, sys.executable, target, observer_error) == bound
+        with pytest.raises(AssertionError):
+            visible_owner(
+                replace(native, endpoints={**native.endpoints, "foreign_action": "unexpected"}),
+                pane,
+                sys.executable,
+                target,
+                observer_error,
+            )
+        actual_discover = TmuxTransport.discover_current
+
+        def changed_top(transport, current, environment, timeout):
+            result = actual_discover(transport, current, environment, timeout)
+            changed = read_registration(target)
+            changed["tmux"]["pane_id"] = "%999999"
+            atomic_json(target.path, changed)
+            return result
+
+        with monkeypatch.context() as scoped:
+            scoped.setattr(TmuxTransport, "discover_current", changed_top)
+            with pytest.raises(AssertionError):
+                visible_owner(native, pane, sys.executable, target, observations.append)
+        target.path.write_bytes(descriptor)
+        assert native.endpoints == {
+            "socket": str(workspace.root / "native-inbox.sock"),
+            "tmux_pane_id": pane.pane,
+        }
         assert target.path.read_bytes() == descriptor
         with pytest.raises(AssertionError):
             visible_owner(replace(native, owner=stale.owner), pane, sys.executable, target)
@@ -1112,3 +1186,25 @@ def test_current_claude_result_accepts_only_observed_native_token_envelope(
     assert current_result(body, "messages", "foreign", tmp_path) is False
     block["is_error"] = True
     assert current_result(body, "messages", "call_1", tmp_path) is False
+
+
+def test_visible_selection_is_bounded_private_and_excluded_from_public_report(tmp_path):
+    import json
+    import stat
+
+    from tests.native.mcp_switch import DIAGNOSTIC_LIMIT, Switch
+    from tests.support.native_isolation import record_failure
+
+    case = object.__new__(Switch)
+    case.out, case.report = tmp_path, {"result": "failed", "phases": []}
+    facts = {"expected": {"socket": "/private/SECRET"}, "actual": {"socket": "different"}}
+    case.visible_selection(facts)
+    path = tmp_path / "controller.json"
+    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    assert json.loads(path.read_text())["visible_selection"] == facts
+    public = record_failure(tmp_path, "native-mcp-tmux", {"controller": case.report})
+    assert "SECRET" not in json.dumps(public) and "visible_selection" not in json.dumps(public)
+    before = path.read_bytes()
+    with pytest.raises(AssertionError):
+        case.visible_selection({"actual": "x" * DIAGNOSTIC_LIMIT})
+    assert path.read_bytes() == before
