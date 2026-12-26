@@ -555,7 +555,7 @@ def exercise(request, monkeypatch, out, workspace_root, *, comparison=False, ord
             for key in (
                 "source_absent",
                 "fresh_sid",
-                "new_owner",
+                "new_frontend",
                 "same_registration",
                 "no_inference",
                 "warning_recorded",

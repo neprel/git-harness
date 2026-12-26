@@ -1844,10 +1844,16 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
         view.close()
 
 
-@pytest.mark.parametrize("published", [False, True])
-def test_managed_common_turns_are_required_before_explicit_sync(tmp_path, published):
+@pytest.mark.parametrize(
+    "published", [False, True, "publishing", "publishing-outer", "corrupt", "identity-conflict"]
+)
+def test_managed_common_turns_are_required_before_explicit_sync(tmp_path, monkeypatch, published):
+    from dataclasses import replace
+
+    from git_harness.errors import GitHarnessError
     from git_harness.history import (
         EventKind,
+        HistoryConflict,
         HistoryStore,
         MessageContent,
         PortableEvent,
@@ -1855,6 +1861,7 @@ def test_managed_common_turns_are_required_before_explicit_sync(tmp_path, publis
         Role,
         SourceIdentity,
         canonical_event_id,
+        encode_event,
     )
     from git_harness.session import Target
 
@@ -1891,11 +1898,41 @@ def test_managed_common_turns_are_required_before_explicit_sync(tmp_path, publis
             for i, text in enumerate(texts)
         )
         with store.writer(create=True) as writer:
-            writer.collect(SourceIdentity("pi", sid), events)
+            writer.collect(
+                SourceIdentity("pi", sid),
+                events[:2] if published in {"publishing", "publishing-outer"} else events,
+            )
+    publisher = store
+    store = HistoryStore(target)
+    observation = {"calls": 0, "published": False}
+    if published in {"publishing", "publishing-outer"}:
+        original_observation = store._observation
+
+        def concurrent_publication():
+            observation["calls"] += 1
+            boundary = 2 if published == "publishing-outer" else 3
+            if observation["calls"] == boundary:
+                with publisher.writer(create=True) as writer:
+                    writer.collect(SourceIdentity("pi", sid), events)
+                observation["published"] = True
+            return original_observation()
+
+        monkeypatch.setattr(store, "_observation", concurrent_publication)
+    elif published == "corrupt":
+        next(store.index_path.parent.glob("*.jsonl")).write_bytes(b"{corrupt\n")
+    elif published == "identity-conflict":
+        path = next(store.index_path.parent.glob("*.jsonl"))
+        with path.open("ab") as stream:
+            stream.write(
+                encode_event(replace(events[0], content=MessageContent("changed payload")))
+            )
     calls = []
 
     def wait(callback):
         value = callback()
+        if published in {"publishing", "publishing-outer"}:
+            assert value is None and observation["published"]
+            value = callback()
         if value is None:
             raise TimeoutError("managed publication never arrived")
         return value
@@ -1913,9 +1950,17 @@ def test_managed_common_turns_are_required_before_explicit_sync(tmp_path, publis
         a=SimpleNamespace(wait=wait),
         core=core,
         report={},
+        HistoryConflict=HistoryConflict,
     )
     program = compile(ast.Module(body=main.body[start:end], type_ignores=[]), str(path), "exec")
-    if published:
+    if published in {"corrupt", "identity-conflict"}:
+        with pytest.raises(GitHarnessError) as caught:
+            exec(program, namespace)
+        assert caught.value.code == (
+            "invalid_history" if published == "corrupt" else "history_conflict"
+        )
+        assert not calls
+    elif published:
         exec(program, namespace)
         assert (
             calls == ["explicit-repeat"]

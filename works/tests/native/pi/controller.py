@@ -29,7 +29,7 @@ from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ReadHistoryRequest
 from git_harness.harnesses.pi import managed, native, protocol, read_context, registration
-from git_harness.history import EventKind, HistoryStore, SourceIdentity
+from git_harness.history import EventKind, HistoryConflict, HistoryStore, SourceIdentity
 from git_harness.history_origins import import_metadata
 from git_harness.processes import (
     ProcessIdentity,
@@ -702,7 +702,15 @@ try:
     a.wait(idle)
 
     def managed_completed_turns():
-        snapshot = store.snapshot()
+        try:
+            snapshot = store.snapshot()
+        except HistoryConflict as error:
+            if str(error) in {
+                "history changed while reading saved events",
+                "history changed during read-only inspection",
+            }:
+                return None
+            raise
         if snapshot is None:
             return None
         expected = [

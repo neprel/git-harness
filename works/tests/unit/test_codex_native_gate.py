@@ -2460,3 +2460,74 @@ def test_private_view_capture_keeps_backend_distinct_without_resume_only_assumpt
     else:
         assert observed is None
     assert backend.poll() is None and not target.path.exists()
+
+
+@pytest.mark.parametrize("shape", ["actual", "missing-frontend", "integer-frontend"])
+def test_actual_reopen_producer_matches_capsule_closed_observation(tmp_path, shape):
+    controller = Path(__file__).parents[1] / "native/codex/controller.py"
+    tree = ast.parse(controller.read_text())
+    produced = next(
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Assign)
+        and any(
+            isinstance(t, ast.Subscript)
+            and isinstance(t.slice, ast.Constant)
+            and t.slice.value == "zero_turn_same_target_reopen"
+            for t in n.targets
+        )
+    )
+    scope = dict(
+        report={},
+        absent_b=True,
+        replace_empty=True,
+        b=SimpleNamespace(native=SimpleNamespace(session_id="new")),
+        first_b=SimpleNamespace(session_id="old"),
+    )
+    exec(compile(ast.Module(body=[produced], type_ignores=[]), str(controller), "exec"), scope)
+    reopen = scope["report"]["zero_turn_same_target_reopen"]
+    if shape == "missing-frontend":
+        del reopen["new_frontend"]
+    elif shape == "integer-frontend":
+        reopen["new_frontend"] = 1
+    source = Path(capsule.__file__)
+    tree = ast.parse(source.read_text())
+    projection = next(
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.If)
+        and any(
+            isinstance(x, ast.Assign)
+            and any(isinstance(t, ast.Name) and t.id == "reopen" for t in x.targets)
+            for x in n.body
+        )
+    )
+    out = tmp_path / "evidence"
+    out.mkdir()
+    scope = dict(
+        report={"result": "passed", "controller": scope["report"]},
+        ordinary=False,
+        out=out,
+        json=json,
+    )
+    program = compile(ast.Module(body=[projection], type_ignores=[]), str(source), "exec")
+    path = tmp_path / "native-observation.json"
+    if shape == "actual":
+        exec(program, scope)
+        assert json.loads(path.read_text()) == reopen
+        assert set(reopen) == {
+            "source_absent",
+            "fresh_sid",
+            "new_frontend",
+            "same_registration",
+            "no_inference",
+            "warning_recorded",
+        }
+    elif shape == "missing-frontend":
+        with pytest.raises(KeyError, match="new_frontend"):
+            exec(program, scope)
+        assert not path.exists()
+    else:
+        with pytest.raises(AssertionError):
+            exec(program, scope)
+        assert not path.exists()
