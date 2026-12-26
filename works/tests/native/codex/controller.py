@@ -707,6 +707,7 @@ class View:
                 "--background",
                 "--name",
                 name,
+                "--save",
             )
         rows = []
 

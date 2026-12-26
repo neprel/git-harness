@@ -110,6 +110,7 @@ def test_managed_fixture_cleanup_never_stops_preexisting_or_foreign_daemon(
 def test_native_timer_oracle_distinguishes_external_and_actual_parent_restored_resource(
     processes, tmp_path, kind
 ):
+    from git_harness.cli import build_parser
     from git_harness.processes import WorkerRecord
     from git_harness.session import RuntimeOwner
 
@@ -134,14 +135,24 @@ def test_native_timer_oracle_distinguishes_external_and_actual_parent_restored_r
         "command": [sys.executable],
         "status": "running",
     }
-    proof = {"owner": asdict(owner), "definition": {"name": name}, "state": "running"}
+    proof = {"owner": asdict(owner), "state": "running"}
+    if kind != "external":
+        proof["definition"] = {"name": name}
     state = {}
     calls = []
+
+    def cli(*args):
+        calls.append(args)
+        parsed = build_parser().parse_args(args)
+        assert parsed.command == "timer" and parsed.name == name and parsed.background
+        if parsed.save:
+            proof["definition"] = {"name": parsed.name}
+
     scope = dict(
         checkpoint=lambda *args: None,
         OUT=tmp_path,
         identity=lambda pid: ident,
-        cli=lambda *args: calls.append(args),
+        cli=cli,
         psutil=psutil,
         report={"views": [{"timer": {"id": "old"}}, state]},
         read_workers=lambda *args: [row],
