@@ -380,6 +380,23 @@ def owned_startup_failed(target, state=None):
     return False
 
 
+def refuse_foreign_capture(target, native, timeout, *, pump=None):
+    """Actual current lookup, then an intentionally mismatched expected recipient."""
+    from dataclasses import replace
+
+    from git_harness.delivery import DeliveryStatus, deliver
+
+    foreign = native.session_id[:-1] + ("0" if native.session_id[-1] != "0" else "1")
+    before = read_registration(target)
+    result = _with_pty_pump(pump, lambda: deliver(
+        target, "FOREIGN_RECIPIENT_MUST_NOT_SUBMIT", HARNESSES, timeout,
+        expected_session=replace(native, session_id=foreign),
+    ))
+    assert result.status is DeliveryStatus.UNAVAILABLE
+    assert result.reason == "captured Native recipient changed"
+    assert read_registration(target) == before
+
+
 def require_channel_pair(
     events, native, payload, reply, *, source, output=None, prefix_matches=True
 ):
@@ -1656,7 +1673,8 @@ class Scenario:
         assert (self.output / "main-seen").exists(), "expected main request not received"
         native, busy = self.wait_busy(first)
         assert busy.available is True and busy.status == "busy" and not busy.safe_terminal
-        assert self.cli("message", "BUSY_MUST_NOT_SUBMIT", expected=None).returncode != 0
+        refuse_foreign_capture(self.target, first, self.remaining(5), pump=self.client)
+        self.state["busy_probe_foreign_recipient_refused"] = True
         (self.output / "allow-response").touch()
         while FIXED not in self.screen()["text"]:
             time.sleep(0.1)

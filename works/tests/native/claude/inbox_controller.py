@@ -16,6 +16,7 @@ from tests.native.claude import capsule  # noqa: E402
 from tests.native.claude.channel_controller import Scenario, View  # noqa: E402
 from tests.native.claude.channel_fixture import SID  # noqa: E402
 from tests.native.claude.controller import (  # noqa: E402
+    refuse_foreign_capture,
     require_channel_pair,
     retain_closed_native_history,
 )
@@ -74,11 +75,19 @@ class DirectInbox(Scenario):
             assert sent.stdout == "Message sent.\n" and not sent.stderr
             self.wait(lambda: (self.output / "main-seen").exists())
             self.wait_ready(native, expected_status="busy")
-            assert self.core("message", "BUSY_MUST_NOT_SUBMIT", expected=None).returncode != 0
+            refuse_foreign_capture(self.target, native, 5, pump=self.view)
+            self.report["busy_probe_foreign_recipient_refused"] = True
+            busy_sent = self.core("message", capsule.RESUME_PAYLOAD)
+            assert busy_sent.stdout == "Message sent.\n" and not busy_sent.stderr
+            self.report["busy_inbox_submission"] = 0
             before = HistoryStore(self.target).snapshot()
             assert before is None or not before.events
             (self.output / "allow-response").touch()
             self.wait(lambda: capsule.FIXED in self.view.renderer.capture())
+            self.wait(lambda: (self.output / "resume-main-seen").exists())
+            self.report["busy_receiving_context"] = True
+            (self.output / "allow-resume-response").touch()
+            self.wait(lambda: capsule.RESUME_FIXED in self.view.renderer.capture())
             self.wait_ready(native)
             # Direct callbacks neither export bulk history nor own this CLI timer.
             after = HistoryStore(self.target).snapshot()
@@ -97,8 +106,12 @@ class DirectInbox(Scenario):
             store = HistoryStore(self.target)
             snapshot = store.snapshot()
             try:
-                require_channel_pair(snapshot.events if snapshot else (), native,
+                require_channel_pair(snapshot.events[:2] if snapshot else (), native,
                                      capsule.PAYLOAD, capsule.FIXED,
+                                     source=snapshot.source if snapshot else None,
+                                     output=self.output)
+                require_channel_pair(snapshot.events[2:] if snapshot else (), native,
+                                     capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED,
                                      source=snapshot.source if snapshot else None,
                                      output=self.output)
             except AssertionError:
@@ -114,6 +127,7 @@ class DirectInbox(Scenario):
                                stale_recipient_refused=True)
         finally:
             (self.output / "allow-response").touch()
+            (self.output / "allow-resume-response").touch()
             primary = sys.exc_info()[0]
             cleanup_error = None
             try:

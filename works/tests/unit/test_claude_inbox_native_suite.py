@@ -7,6 +7,9 @@ import pytest
 from git_harness.processes import ProcessIdentity
 from git_harness.session import Target
 from tests.native.claude import capsule, inbox_controller
+from tests.unit.test_current_native_session import current as current_fixture
+
+current = current_fixture
 
 
 @pytest.mark.parametrize("text", [None, "", "literal", capsule.channel_payload("literal"),
@@ -52,7 +55,7 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
         def __init__(self, argv, environment, cwd):
             calls.append(("launch", argv, cwd))
             self.status = None
-            self.renderer = SimpleNamespace(capture=lambda: capsule.FIXED)
+            self.renderer = SimpleNamespace(capture=lambda: capsule.FIXED + capsule.RESUME_FIXED)
         def screen(self):
             return "❯/exit"
         def close(self):
@@ -62,11 +65,15 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
         calls.append(("core", args, case.view.status))
         if args[0] == "sync":
             assert case.view.status == 0
-            state["snapshot"] = SimpleNamespace(events=("strict-pair",), source=native)
+            state["snapshot"] = SimpleNamespace(
+                events=("first-user", "first-reply", "busy-user", "busy-reply"), source=native
+            )
             state["pin"] = 1
         if args[:2] == ("stop", "--timer"):
             assert args[2] == timer["id"]
-        refused = args[0] == "message" and args[1] != capsule.PAYLOAD
+        if args[:2] == ("message", capsule.RESUME_PAYLOAD):
+            assert not (tmp_path / "allow-response").exists() and case.view.status is None
+        refused = args[0] == "message" and args[1] not in (capsule.PAYLOAD, capsule.RESUME_PAYLOAD)
         return SimpleNamespace(returncode=5 if refused else 0,
                                stdout="Message sent.\n" if not refused else "", stderr="")
 
@@ -76,14 +83,21 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
             case.view.status = 0
     def start_timer():
         case.report.update(timer=timer, workers=1, timers=1)
+    monkeypatch.setattr(module, "refuse_foreign_capture", lambda *a, **kw: calls.append(
+        ("foreign-capture-negative",)
+    ))
     monkeypatch.setattr(module, "View", View)
     monkeypatch.setattr(module, "read_registration", lambda target: descriptor)
     monkeypatch.setattr(module, "process_alive", lambda _: case.view.status is None)
     monkeypatch.setattr(module, "HistoryStore", lambda _: SimpleNamespace(
         snapshot=lambda: state["snapshot"], pin=lambda: state["pin"]))
     def pair(events, observed, payload, reply, *, source, output):
-        assert events == ("strict-pair",) and observed is native and source is native
-        assert payload == capsule.PAYLOAD and reply == capsule.FIXED
+        assert observed is native and source is native
+        if payload == capsule.PAYLOAD:
+            assert events == ("first-user", "first-reply") and reply == capsule.FIXED
+        else:
+            assert events == ("busy-user", "busy-reply") and reply == capsule.RESUME_FIXED
+            assert payload == capsule.RESUME_PAYLOAD
         calls.append(("pair", case.view.status))
     monkeypatch.setattr(module, "require_channel_pair", pair)
     case.onboard = lambda **kwargs: calls.append(("onboard", kwargs))
@@ -95,6 +109,7 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
     case.action = action
     case.save = lambda: None
     (tmp_path / "main-seen").touch()
+    (tmp_path / "resume-main-seen").touch()
     case.run()
     assert calls[0] == ("launch", ["/actual/native", "--session-id", module.SID], tmp_path)
     assert [c for c in calls if c[0] == "core" and c[1][0] == "sync"] == [
@@ -104,3 +119,15 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
     assert case.report["external_timer_explicit_cleanup"]
     assert not case.report["forced_fixture_cleanup"]
     assert calls[-2:] == [("core", ("stop", "--timer", "captured-uuid"), 0), ("close", 0)]
+
+
+def test_busy_fixture_foreign_capture_runs_real_core_guard_without_probe_or_send(
+    current, monkeypatch,
+):
+    from tests.native.claude import controller
+
+    monkeypatch.setattr(controller, "HARNESSES", {"fixture": current.adapter})
+    current.adapter.probe = lambda _: pytest.fail("foreign capture reached Native probe")
+    current.adapter.send = lambda _: pytest.fail("foreign capture reached Native write")
+    controller.refuse_foreign_capture(current.target, current.native, 1)
+    assert len(current.calls) == 1

@@ -235,9 +235,17 @@ Inbox and the shared nested cycle remain separate required cases.
 The direct existing-TUI node retains its historical collection name
 `test_channels_existing_tui`, but now uses `inbox_controller.py` and the common
 fixed-gateway capsule. It checks one actual Inbox consumer with flags off, held
-busy refusal/no extra main request, literal receiving context and reply,
+busy-state observation and an actual second Inbox submission, literal receiving context and reply,
 normal Native0, then **explicit** post-exit sync/repeat and exact timer cleanup.
 Direct callbacks do not claim automatic bulk history or borrowed worker cleanup.
+While the first main reply is held, the direct case observes BUSY and submits
+exactly one distinct follow-up. Its completed CLI submission and exact second
+receiving context/reply are separate assertions; after Native0 explicit sync must
+contain all four exact events. Two main classes plus at most one unique known
+title for each have the same finite total quota4 used by the ordinary case.
+Unknown shapes, refusal/drop/no receiving or missing history fail rather than
+claiming a universal Native queue/policy guarantee. The managed ordinary busy
+probe retains a separate foreign-recipient zero-write negative.
 Managed periodic/final history and parent-created worker cleanup are checked in
 the ordinary/other existing managed cases. The exact TASK102 Native peer-envelope
 digests are a finite TEST oracle; provider exposure does not prove transcript

@@ -424,7 +424,7 @@ def exercise(request, monkeypatch, output, root, *, direct=False):
         monkeypatch.setattr(Handler, "_messages", messages)
         with (
             offline_provider(
-                steps=(Step(),) * (2 if direct else 4), max_requests=2 if direct else 4
+                steps=(Step(),) * 4, max_requests=4
             ) as provider,
             startup(output, root, environment, monkeypatch, mac_confined=mac),
         ):
@@ -490,8 +490,9 @@ def exercise(request, monkeypatch, output, root, *, direct=False):
                     "explicit_history_pair", "explicit_repeat_noop", "callbacks_no_bulk_history",
                     "stale_recipient_refused", "external_timer_explicit_cleanup",
                 ))
-                assert set(classes) in ({"main"}, {"main", "title"})
-                assert len(classes) == len(provider.requests)
+                assert state["busy_inbox_submission"] == 0
+                assert state["busy_receiving_context"] is True
+                require_channel_requests(classes, len(provider.requests))
                 report["result"] = "passed"
                 report["scope"] = "direct existing TUI Inbox; explicit sync/resource cleanup"
                 return report
