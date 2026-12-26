@@ -103,6 +103,10 @@ def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path)
                     )
                     for row in state["phases"]
                 )
+                assert [row["worker_cleanup"] for row in state["phases"]] == [
+                    "external_fixture",
+                    "parent_restored",
+                ]
                 assert state["phases"][1]["backend_is_distinct"]
                 assert current_runtime() == before
                 report["result"] = "passed"

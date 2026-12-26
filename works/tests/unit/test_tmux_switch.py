@@ -822,6 +822,17 @@ def test_switch_checks_durable_history_after_normal_managed_exit(tmp_path, monke
         assert value, "actual tool/reply/idle did not permit normal exit"
         return value
 
+    cleanup_calls = []
+
+    def cleanup(_case, current, worker, original, captured, parent_created):
+        assert closed and "postexit-history" in timeline and not parent_created
+        cleanup_calls.append(worker)
+        return "external_fixture"
+
+    monkeypatch.setattr(
+        mcp_switch.Switch, "capture_saved_worker", lambda *args: (object(), object())
+    )
+    monkeypatch.setattr(mcp_switch.Switch, "finish_saved_worker", cleanup)
     monkeypatch.setattr(mcp_switch, "ORDER", ("claude",))
     monkeypatch.setattr(mcp_switch, "visible_owner", lambda *args: native)
     monkeypatch.setattr(mcp_switch, "process_alive", lambda *args: False)
@@ -868,6 +879,7 @@ def test_switch_checks_durable_history_after_normal_managed_exit(tmp_path, monke
     else:
         case.run()
         assert timeline == ["initial-history", "normal-exit", "postexit-history"]
+    assert bool(cleanup_calls) is (damage is None)
 
 
 def test_existing_closed_startup_reason_is_captured_before_cleanup(tmp_path):
@@ -1208,3 +1220,178 @@ def test_visible_selection_is_bounded_private_and_excluded_from_public_report(tm
     with pytest.raises(AssertionError):
         case.visible_selection({"actual": "x" * DIAGNOSTIC_LIMIT})
     assert path.read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    "state",
+    [
+        "active",
+        "ended",
+        "unknown-worker",
+        "unknown-native",
+        "replacement",
+        "foreign-row",
+        "refused",
+        "restored-survived",
+        "foreign-selection",
+    ],
+)
+def test_mcp_external_timer_cleanup_uses_actual_saved_handle(
+    workspace,
+    processes,
+    monkeypatch,
+    state,
+):
+    import copy
+    import json
+    import select
+    import subprocess
+    from types import SimpleNamespace
+
+    import psutil
+
+    from git_harness import processes as service
+    from git_harness.errors import GitHarnessError
+    from git_harness.history import HistoryStore
+    from git_harness.session import read_registration, register
+    from tests.native import mcp_switch
+    from tests.support.fake_harness import FakeHarness
+    from tests.support.worker_program import native_arguments
+    from tests.unit.test_trigger_definitions import timer
+
+    native_child = processes.spawn(
+        [sys.executable, "-c", "import threading;threading.Event().wait()"]
+    )
+    native = NativeSession(
+        "fake",
+        "A",
+        workspace.work,
+        owner=RuntimeOwner(
+            "", ProcessIdentity(native_child.pid, psutil.Process(native_child.pid).create_time())
+        ),
+    )
+    target = Target(workspace.work / "record.json", workspace.work)
+    data = register(target, native, FakeHarness(), 5)
+    native = replace(native, owner=replace(native.owner, agent_id=data["agent_id"]))
+    definition = timer(every=3600, check_interval=3600)
+    data["triggers"] = {"timers": {mcp_switch.SAVED_TIMER: definition}}
+    atomic_json(target.path, data)
+    script = """import json,sys
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+from git_harness.processes import WorkerSpec,worker
+from git_harness.session import Target
+from tests.support.worker_program import native_from_capture
+native=native_from_capture(json.loads(sys.argv[3])); definition=json.loads(sys.argv[4])
+target=Target(Path(sys.argv[2]),native.launch_directory)
+name=sys.argv[5]
+spec=WorkerSpec(target,'timers',native.owner,definition,('owned-saved-worker',),name,
+ {'name':name,'configuration':definition},native)
+with worker(spec,lambda:None) as (record,duplicate):
+ print(json.dumps(record.public()),flush=True)
+ sys.stdin.buffer.read(1)
+"""
+    child = processes.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            script,
+            str(Path(__file__).parents[2]),
+            str(target.path),
+            native_arguments(native)[1],
+            json.dumps(definition),
+            mcp_switch.SAVED_TIMER,
+        ],
+        stdin=subprocess.PIPE,
+    )
+    assert select.select([child.stdout], [], [], 3)[0]
+    child.stdout.readline()
+    worker = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    case = object.__new__(mcp_switch.Switch)
+    case.target, case.store = target, HistoryStore(target)
+    case.out, case.report = workspace.root, {"phases": []}
+    original, captured = case.capture_saved_worker(native, worker, definition, False)
+    case.pane = SimpleNamespace(pid=os.getpid(), birth=psutil.Process().create_time())
+    assert case.capture_saved_worker(native, worker, definition, True) == (original, captured)
+    case.pane.birth += 1
+    with pytest.raises(AssertionError):
+        case.capture_saved_worker(native, worker, definition, True)
+    captured = (captured[0], copy.deepcopy(captured[1]))
+    native_child.terminate()
+    native_child.wait(timeout=3)
+    assert process_alive(native.owner.process) is False
+    path = service._record_path(target, captured[0])
+    if state == "ended":
+        child.terminate()
+        child.wait(timeout=3)
+    elif state == "replacement":
+        value = json.loads(path.read_text())
+        value["created_at"] += 1
+        atomic_json(path, value)
+    elif state == "foreign-row":
+        atomic_json(
+            path.with_name("22222222222242228222222222222222.pid"), json.loads(path.read_text())
+        )
+    elif state == "foreign-selection":
+        data = read_registration(target)
+        data["fake"]["session_id"] = "B"
+        atomic_json(target.path, data)
+    actual_alive = mcp_switch.process_alive
+    if state in {"unknown-worker", "unknown-native"}:
+        unknown = worker if state == "unknown-worker" else native.owner.process
+        monkeypatch.setattr(
+            mcp_switch,
+            "process_alive",
+            lambda current: None if current == unknown else actual_alive(current),
+        )
+    before, pin = target.path.read_bytes(), case.store.pin()
+    records = {p: p.read_bytes() for p in path.parent.glob("*.pid")}
+    stop = mcp_switch.stop_captured_workers
+    calls = []
+    primary = GitHarnessError("controlled", "captured cleanup refused")
+
+    def cleanup(selected, handles, timeout):
+        facts = json.loads((case.out / "controller.json").read_text())["worker_observation"]
+        assert type(facts["worker_alive"]) is bool and facts["native_alive"] is False
+        assert selected == target and handles == [captured]
+        calls.append(handles)
+        if state == "refused":
+            raise primary
+        return stop(selected, handles, timeout)
+
+    monkeypatch.setattr(mcp_switch, "stop_captured_workers", cleanup)
+    if state in {"active", "ended"}:
+        assert (
+            case.finish_saved_worker(native, worker, original, captured, False)
+            == "external_fixture"
+        )
+        assert calls == [[captured]] and actual_alive(worker) is False
+        assert service.read_workers(target, "timers") == []
+        calls.clear()
+        assert (
+            case.finish_saved_worker(native, worker, original, captured, True) == "parent_restored"
+        )
+        assert calls == []
+    else:
+        with pytest.raises((AssertionError, GitHarnessError)) as error:
+            case.finish_saved_worker(
+                native, worker, original, captured, state == "restored-survived"
+            )
+        if state == "refused":
+            assert error.value is primary and calls == [[captured]]
+        else:
+            assert calls == []
+        assert all(p.read_bytes() == raw for p, raw in records.items())
+    assert target.path.read_bytes() == before and case.store.pin() == pin
+    assert (case.out / "controller.json").stat().st_mode & 0o777 == 0o600
+    if state == "unknown-worker":
+
+        def observer_error(*args):
+            raise OSError("private observer failed")
+
+        monkeypatch.setattr(mcp_switch, "atomic_json", observer_error)
+        with pytest.raises(AssertionError):
+            case.finish_saved_worker(native, worker, original, captured, False)
+        assert calls == []
+    assert read_registration(target)["triggers"]["timers"][mcp_switch.SAVED_TIMER] == definition

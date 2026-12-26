@@ -16,8 +16,17 @@ from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.claude.storage import native_home
 from git_harness.history import EventKind
 from git_harness.history_origins import import_metadata
-from git_harness.processes import ProcessIdentity, read_workers, stop_workers
+from git_harness.processes import (
+    ProcessIdentity,
+    _record,
+    _resource_owner,
+    _worker_state,
+    read_workers,
+    stop_captured_workers,
+    stop_workers,
+)
 from git_harness.session import (
+    action_endpoints,
     atomic_json,
     current_session,
     process_alive,
@@ -258,6 +267,82 @@ class Switch(Cycle):
         self.report["visible_selection"] = facts
         atomic_json(self.out / "controller.json", self.report)
 
+    def capture_saved_worker(self, native, worker, definition, parent_created):
+        rows = read_workers(self.target, "timers")
+        assert len(rows) == 1 and rows[0]["status"] == "running"
+        original = rows[0]
+        assert ProcessIdentity(original["pid"], original["created_at"]) == worker
+        record = _record(original, "timers")
+        proof = _worker_state(self.target, record)
+        assert _resource_owner(proof["owner"]) == native.owner
+        assert proof["definition"] == {"name": SAVED_TIMER, "configuration": definition}
+        assert proof["recipient"] == {
+            "harness": native.harness,
+            "session_id": native.session_id,
+            "endpoints": {
+                key: value
+                for key, value in native.endpoints.items()
+                if key in {"socket", "url", "api_address"}
+            },
+        }
+        if parent_created:
+            core = ProcessIdentity(self.pane.pid, self.pane.birth)
+            assert process_alive(core) is True and process_alive(worker) is True
+            process = psutil.Process(worker.pid)
+            assert process.create_time() == worker.created_at and process.ppid() == core.pid
+        return original, (record, proof)
+
+    def finish_saved_worker(self, native, worker, original, captured, parent_created):
+        descriptor, pin = self.target.path.read_bytes(), self.store.pin()
+        facts = {
+            "original": original,
+            "original_proof": captured[1],
+            "parent_created": parent_created,
+            "worker_alive": process_alive(worker),
+            "native_alive": process_alive(native.owner.process),
+        }
+        try:
+            rows = read_workers(self.target, "timers")
+            facts.update(current=rows[:2], row_count=len(rows))
+            if rows:
+                facts["current_proof"] = _worker_state(self.target, captured[0])
+        finally:
+            with suppress(Exception):
+                assert len(json.dumps(facts).encode()) <= DIAGNOSTIC_LIMIT
+                self.report["worker_observation"] = facts
+                atomic_json(self.out / "controller.json", self.report)
+        assert type(facts["worker_alive"]) is bool and facts["native_alive"] is False
+        data = read_registration(self.target)
+        assert data["agent_id"] == native.owner.agent_id and data["harness"] == native.harness
+        assert data[native.harness]["session_id"] == native.session_id
+        assert dict(native.endpoints) == {
+            **action_endpoints(data[native.harness]),
+            **{f"tmux_{key}": value for key, value in data.get("tmux", {}).items()},
+        }
+        assert _resource_owner(captured[1]["owner"]) == native.owner
+        assert self.target.path.read_bytes() == descriptor and self.store.pin() == pin
+        if parent_created:
+            assert facts["worker_alive"] is False and rows == [], "restored worker survived parent"
+            return "parent_restored"
+        assert len(rows) <= 1 and all(
+            {key: value for key, value in row.items() if key != "status"}
+            == {key: value for key, value in original.items() if key != "status"}
+            for row in rows
+        ), "captured fixture worker record changed"
+        assert rows or facts["worker_alive"] is False
+        if rows:
+            proof = facts["current_proof"]
+            assert rows[0]["status"] == ("running" if facts["worker_alive"] else "stale")
+            assert proof["state"] in {"running", "closed"}
+            assert {key: value for key, value in proof.items() if key != "state"} == {
+                key: value for key, value in captured[1].items() if key != "state"
+            }
+        assert self.target.path.read_bytes() == descriptor and self.store.pin() == pin
+        assert stop_captured_workers(self.target, [captured], 15) == [original["id"]]
+        assert process_alive(worker) is False and read_workers(self.target, "timers") == []
+        assert self.target.path.read_bytes() == descriptor and self.store.pin() == pin
+        return "external_fixture"
+
     def trust_disposable_project(self):
         """Same exact-project prerequisite as the accepted Codex fixture."""
         root, cwd = self.workspace.root.resolve(), self.cwd.resolve()
@@ -379,6 +464,9 @@ class Switch(Cycle):
                     self.target, native, definition
                 ),
             )
+            original_worker, worker_handle = self.capture_saved_worker(
+                native, worker, timer_definition, phase > 0
+            )
             if previous_worker is not None:
                 assert worker != previous_worker and process_alive(previous_worker) is False
                 with suppress(GitHarnessError):
@@ -409,8 +497,6 @@ class Switch(Cycle):
             self.close_normally(client, actions, seen)
             assert process_alive(native.owner.process) is False
             assert process_alive(visible.owner.process) is False
-            assert process_alive(worker) is False
-            assert read_workers(self.target, "timers") == []
             assert (
                 read_registration(self.target)["triggers"]["timers"][SAVED_TIMER]
                 == timer_definition
@@ -432,6 +518,9 @@ class Switch(Cycle):
                 event.provenance.harness == client
                 and event.provenance.session_id == native.session_id
                 for event in after.events[len(prior) :]
+            )
+            row["worker_cleanup"] = self.finish_saved_worker(
+                native, worker, original_worker, worker_handle, phase > 0
             )
             prior, predecessor = after.events, visible
             previous_worker, previous_native = worker, native
