@@ -310,16 +310,21 @@ def test_other_frontend_selection_without_new_history_skips_old_write(closed_fro
     assert json.loads(case.target.path.read_bytes()) == data
 
 
-def test_different_frontend_during_read_cannot_commit_old_source(closed_frontend, capsys):
+@pytest.mark.parametrize("change", ["endpoint", "presentation"])
+def test_different_frontend_during_read_cannot_commit_old_source(closed_frontend, capsys, change):
     case = closed_frontend
     original = case.fake_harness.read_history
     other = case.endpoint.with_name("other-frontend.sock")
-    case.listen(other)
+    if change == "endpoint":
+        case.listen(other)
 
     def changed(request):
         result = original(request)
         data = json.loads(case.descriptor)
-        data["claude"]["socket"] = str(other)
+        if change == "endpoint":
+            data["claude"]["socket"] = str(other)
+        else:
+            data["tmux"] = {"pane_id": "%999"}
         case.session.atomic_json(case.target.path, data)
         return result
 
@@ -449,3 +454,24 @@ def test_new_frontend_published_before_commit_is_caught_by_target_cas(closed_fro
         is False
     )
     assert interleaved == [True] and case.store.snapshot() == case.before
+
+
+def test_endpointless_closed_guard_keeps_legacy_presentation_and_sid_checks(closed_frontend):
+    from git_harness.runtime import Budget
+
+    case = closed_frontend
+    data = json.loads(case.descriptor)
+    data["claude"].pop("socket")
+    data["claude"]["session_id"] = case.native.session_id
+    data["tmux"] = {"pane_id": "%0"}
+    case.session.atomic_json(case.target.path, data)
+    receipt = replace(case.receipt, native=replace(case.native, endpoints={}))
+    with pytest.raises(case.supervisor.Superseded):
+        case.supervisor.closed_selection_guard(receipt, Budget(1))
+    receipt = replace(receipt, native=replace(receipt.native, endpoints={"tmux_pane_id": "%0"}))
+    guard = case.supervisor.closed_selection_guard(receipt, Budget(1))
+    guard()
+    data["claude"]["session_id"] = "30000000-0000-4000-8000-000000000003"
+    case.session.atomic_json(case.target.path, data)
+    with pytest.raises(case.supervisor.OwnedUnknown):
+        case.supervisor.closed_selection_guard(receipt, Budget(1))

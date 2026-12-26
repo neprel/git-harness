@@ -1405,7 +1405,7 @@ with worker(spec,lambda:None) as (record,duplicate):
 
 
 @pytest.fixture
-def closed_mcp_tool_graph(workspace, processes, monkeypatch):
+def closed_mcp_tool_graph(workspace, processes, monkeypatch, request):
     """Actual owning read/final collection; no Native SDK/model process."""
     import copy
     import subprocess
@@ -1462,6 +1462,28 @@ def closed_mcp_tool_graph(workspace, processes, monkeypatch):
             },
         },
     )
+    if getattr(request, "param", None) == "callback-drop":
+        from git_harness.session import read_registration, register
+        from tests.unit.test_claude_channel_history import CodecHarness
+
+        native = replace(
+            native,
+            endpoints={
+                **native.endpoints,
+                "tmux_pane_id": "%0",
+                "tmux_socket": str(workspace.root / "presentation.sock"),
+            },
+        )
+        data = read_registration(target)
+        data["tmux"] = {"pane_id": "%0", "socket": native.endpoints["tmux_socket"]}
+        atomic_json(target.path, data)
+        callback = replace(native, endpoints={"socket": native.endpoints["socket"]})
+        registered = register(
+            target, callback, CodecHarness(workspace.environment), 5, select=False
+        )
+        assert registered["claude"]["session_id"] == native.session_id
+        assert registered["claude"]["socket"] == native.endpoints["socket"]
+        assert "tmux" not in registered
     store = HistoryStore(target)
     with store.writer(create=True) as writer:
         writer.collect(None, ())
@@ -1596,3 +1618,15 @@ def test_mcp_postexit_guard_captures_existing_dtos_and_selected_file_before_clea
                 json.loads((evidence / "basis.json").read_text())["current"]["checkpoint"] is None
             )
     assert not Path(temporary).exists()
+
+
+@pytest.mark.parametrize("closed_mcp_tool_graph", ["callback-drop"], indirect=True)
+def test_actual_inbox_finalization_survives_same_frontend_presentation_callback(
+    closed_mcp_tool_graph,
+):
+    from tests.native.cycle_protocol import REPLIES, USERS
+    from tests.native.mcp_switch import known_pairs
+
+    native, store, baseline, path, home, calls = closed_mcp_tool_graph
+    assert len(calls) == 1 and baseline.events == ()
+    assert known_pairs(store.snapshot().events) == [("user", USERS[1]), ("assistant", REPLIES[1])]

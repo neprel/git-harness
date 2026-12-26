@@ -89,12 +89,15 @@ def closed_selection_guard(receipt, budget):
             data["agent_id"] != native.owner.agent_id
             or data["harness"] != "claude"
             or data["claude"].get("socket") != endpoint
-            or data.get("tmux", {})
-            != {
-                key.removeprefix("tmux_"): value
-                for key, value in native.endpoints.items()
-                if key.startswith("tmux_")
-            }
+            or (
+                endpoint is None
+                and data.get("tmux", {})
+                != {
+                    key.removeprefix("tmux_"): value
+                    for key, value in native.endpoints.items()
+                    if key.startswith("tmux_")
+                }
+            )
         ):
             raise Superseded("Claude final checkpoint was superseded by another frontend")
         if endpoint is None:
