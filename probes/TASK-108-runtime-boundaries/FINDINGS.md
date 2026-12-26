@@ -319,3 +319,8 @@ The TEST controller adds only read-only snapshot/pump under existing900 budget/t
 Existing Unix frontend/backend scaffolding is reused with actual Core interactive. Callback/receiving precedes delayed parent observation: old immediate quit gives captureNone/no history; held child passes normal periodic publication then the actual barrier permits quit. Foreign current recipient cannot publish expected pair/overwrite descriptor. Removing the barrier reproduces1RED. Source/API response is controlled and cold-finalizer acknowledgement lies outside this no-persistent-origin control; it creates no events, which come from real checkpoint_running. Actual Native finalization remains mandatory in the unchanged node. Synchronous callback in Popen initially contended with the parent lock; asynchronous child timing fixed test setup, not a Native cause.
 
 109 affected checks, six Python3.12 controls and Ruff/format pass. Current product157/wheel unchanged; R1/parity and d13's single-case bound precede any changed Native result.
+
+
+## OC parent-ordering changed case actual PASS
+
+After R1 affected556 no additional issue and current-wheel/source115/TEST365/script7/helper parity, d13's same failed launch/config node native-opencode-parent556 reports1test/0failures/0errors/exit0/no private archive. Existing four launches now require exact normal-parent common receiving history before quit; all startup/config/target/nested-directory/pending cancellation/Other preservation/resource/normal0 assertions pass unchanged. Exact successful d8d087306441 removed and absence verified. Original905/157 failures/timing limits remain; this is not a retrospective cause or final CI claim. Remaining send/cold/MCP nodes are necessary unexecuted scopes, no passing-case replay.
