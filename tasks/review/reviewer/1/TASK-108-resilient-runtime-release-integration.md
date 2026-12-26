@@ -121,6 +121,16 @@ Source shows two possible publishers: `RunHarness.discover` can qualify the actu
 
 Mind: reused native-result/retention separation; child startup failure and later intended signal are separate observations. No novel lesson is established before the controlled interleaving.
 
+
+### Affected hosted correction review — 2026-12-27
+**Finding resolved at4869553709371ae335f918b8b41350e389cb695f. READY for manager-owned corrected-source CI; no remaining blocker in this affected correction. This is not formal108 acceptance or a hosted green.**
+
+Independent source/log review confirms a **TEST modeling defect**: the inline optional synthetic registration callback could abort the simulated Native before its intended signal. The deterministic existing file/flock control pauses child registration after its old-descriptor read, proves the original parent wait_registration actually captured that child, then releases the child into strict CAS refusal. Both unchanged/foreign-successor variants reproduce RED before the correction. The helper now catches ONLY owner_changed, records refusal without retry/reselection/publication success, and proceeds to actual SIGTERM. Tests assert Popen returncode -SIGTERM/Core143, unchanged foreign bytes and propagation of unrelated malformed-registration errors as child1. Product CAS and signal handling are unchanged. This establishes the fixture boundary; exact ordering of the original hosted run remains unobserved.
+
+Inspected the two TEST-file delta and supplied logs:3 focused passes,89 affected lifecycle/launch/diagnostic/handoff passes,6 MCP caller passes,3 Python3.12 macOS passes and3 isolated Linux Python3.12 passes. Confirmed product/docs/workflow/package-configuration trees equal c5. Earlier full coverage/distribution/Native evidence remains scoped to unchanged product; these checks are not a new full-suite or hosted-CI result. Preserve the original CI failure. Manager may push and qualify the corrected final SHA through the existing gates; no unchanged retry, Native replay or gate waiver is requested. Task stays in review pending manager disposition and final readiness.
+
+Mind: recalled the shared optional-callback/Native-lifetime lesson captured from this actual control in [owning discovery inputs](../../../../agents/developer/.notes/native-checkpoint-discovery-inputs.md); no duplicate capture.
+
 ## Decisions and history
 Owner's operative goals include runtime-family removal, Claude socket and five-second timestamp-oriented collection WITHOUT persistent source checkpoints. Preserve behavior/data rather than restoring the removed owner ledger. Chronological common merge does not alter native files or guarantee native shared-view synchronization.
 
