@@ -561,3 +561,102 @@ def test_send_cleanup_uses_only_actual_original_fixture_handle(
         assert "external_timer_explicit_fixture_cleanup" not in scope["report"]
     assert worker_spec.target.path.read_bytes() == descriptor and store.pin() == pin
     assert (tmp_path / "external-timer.private.json").stat().st_mode & 0o777 == 0o600
+
+
+@pytest.mark.parametrize(
+    "label,code,cleanup_error",
+    [
+        ("initial", 0, None),
+        ("initial", 7, None),
+        ("resumed", 0, None),
+        ("initial", 7, "join"),
+        ("initial", 0, "write"),
+    ],
+)
+def test_cold_exit_retains_actual_status_and_only_available_bounded_tail(
+    tmp_path, processes, monkeypatch, label, code, cleanup_error
+):
+    import contextlib
+    import errno
+    import select
+    import sys
+    import threading
+
+    source = Path(__file__).parents[1] / "native/opencode/cold_controller.py"
+    function = next(
+        n
+        for n in ast.parse(source.read_text()).body
+        if isinstance(n, ast.FunctionDef) and n.name == "finish_view"
+    )
+    reader, writer = os.pipe()
+    child = processes.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            "import os,sys;os.write(1,b'PRIVATE_FINAL_TAIL');sys.exit(int(sys.argv[1]))",
+            str(code),
+        ],
+        stdout=writer,
+    )
+    os.close(writer)
+    drainer = threading.Thread(target=lambda: None)
+    drainer.start()
+    drainer.join()
+    scope = dict(
+        os=os,
+        select=select,
+        errno=errno,
+        contextlib=contextlib,
+        report={},
+        out=tmp_path,
+        transcript=bytearray(b"x" * 2_000_000),
+        stop_io=threading.Event(),
+        drainer=drainer,
+        pid=child.pid,
+        master=reader,
+        progress=lambda phase: None,
+        FAILURE_REPORT_LIMIT=FAILURE_REPORT_LIMIT,
+    )
+
+    def exit_tui():
+        assert child.wait(timeout=3) == code
+        scope["status"] = code << 8  # Actual owned child's exit represented as waitstatus.
+
+    scope["exit_tui"] = exit_tui
+    if cleanup_error == "join":
+
+        def broken_join():
+            raise RuntimeError("PRIVATE_CLEANUP")
+
+        scope["drainer"] = SimpleNamespace(join=broken_join)
+    elif cleanup_error == "write":
+        original_write = Path.write_bytes
+
+        def broken_write(path, value):
+            if path == tmp_path / (label + ".tui.bin"):
+                raise OSError("PRIVATE_CLEANUP")
+            return original_write(path, value)
+
+        monkeypatch.setattr(Path, "write_bytes", broken_write)
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), scope)
+    try:
+        if code or cleanup_error:
+            with pytest.raises(AssertionError if code else OSError) as error:
+                scope["finish_view"](label)
+            if code:
+                assert error.value.args == (code,)
+        else:
+            assert scope["finish_view"](label) == 0
+        field = "first_exit" if label == "initial" else "second_exit"
+        retained = json.loads((tmp_path / "controller.json").read_text())
+        assert retained[field] == code and "result" not in retained
+        assert (tmp_path / "controller.json").stat().st_mode & 0o777 == 0o600
+        if cleanup_error is None:
+            tail = (tmp_path / (label + ".tui.bin")).read_bytes()
+            assert len(tail) == FAILURE_REPORT_LIMIT * 64
+            assert tail.endswith(b"PRIVATE_FINAL_TAIL")
+        assert child.poll() == code
+    finally:
+        with contextlib.suppress(OSError):
+            os.close(reader)

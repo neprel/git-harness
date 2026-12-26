@@ -849,7 +849,9 @@ def test_managed_parent_captures_actual_frontend_across_callback_publication(
     assert case.captures and all(process == case.backend_identity for process in case.captures)
 
 
-@pytest.mark.parametrize("ordering", ["early-quit", "parent-history", "foreign"])
+@pytest.mark.parametrize(
+    "ordering", ["early-quit", "parent-history", "foreign", "cold-initial", "cold-resumed"]
+)
 def test_actual_controller_quit_waits_for_owning_parent_history(
     workspace, owning_frontends, monkeypatch, ordering
 ):
@@ -874,6 +876,7 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
         PortableEvent,
         Provenance,
         Role,
+        SourceIdentity,
         canonical_event_id,
     )
     from git_harness.session import action_endpoints, process_alive, read_registration, register
@@ -893,12 +896,22 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
             timeout=3,
         )
     ).session
+    cold = ordering.startswith("cold-")
     literals = (
         "LAUNCH_INPUT_control",
         "LAUNCH_CASE_FIXED_REPLY",
         "LAUNCH_CORE_MESSAGE_control",
         "LAUNCH_CASE_FIXED_REPLY",
     )
+    if cold:
+        literals = (
+            "COLD_SCOPE_OLD_CONTEXT",
+            "COLD_SCOPE_FIXED_REPLY",
+            "COLD_SCOPE_NEW_TURN",
+            "COLD_SCOPE_FIXED_REPLY",
+        )
+        if ordering == "cold-initial":
+            literals = literals[:2]
     events = []
     for index, literal in enumerate(literals):
         provenance = Provenance("opencode", "ses_owned", index, "message-" + str(index))
@@ -914,7 +927,12 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
     events = tuple(events)
     store = HistoryStore(target)
     assert store.snapshot() is None
-    read_calls, warnings = [], []
+    baseline = events[:2] if ordering == "cold-resumed" else ()
+    if baseline:
+        store.enable()
+        with store.writer(timeout=1) as writer:
+            writer.collect(SourceIdentity("opencode", "ses_owned"), baseline)
+    read_calls, warnings, verification_reads = [], [], []
     gate = {"ready": False, "tick": False}
     native_discovery = adapter.discover
 
@@ -925,21 +943,41 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
 
     def completed_receiving(request):
         assert request.session.session_id == "ses_owned" and case.backend.poll() is None
+        if request.session.owner is None:
+            # No persistent Native origin exists in this Unix-only control.
+            # Prelaunch verification may reread only the already saved prefix.
+            assert ordering == "cold-resumed" and not gate["ready"]
+            verification_reads.append(request)
+            return ReadHistoryResult(
+                request.session,
+                baseline,
+                NativeCursor("opencode", "ses_owned", "controlled-api-v1", len(baseline), "0" * 64),
+            )
         assert service.reference(request.session)[1] == case.backend_identity
         read_calls.append(request)
         return ReadHistoryResult(
             request.session,
             events,
-            NativeCursor("opencode", "ses_owned", "controlled-api-v1", 4, "0" * 64),
+            NativeCursor("opencode", "ses_owned", "controlled-api-v1", len(events), "0" * 64),
         )
 
     adapter.discover = delayed_discovery
     adapter.read_history = completed_receiving
-    plan = LaunchPlan(tuple(child.args), workspace.work, workspace.environment, fresh_session=True)
+    plan = LaunchPlan(
+        tuple(child.args),
+        workspace.work,
+        workspace.environment,
+        fresh_session=ordering != "cold-resumed",
+    )
 
     def prepared(*args, **kwargs):
         store.enable()
-        return None, launch.PreparedLaunch("opencode", None, plan, history_pin=store.pin())
+        return None, launch.PreparedLaunch(
+            "opencode",
+            "ses_owned" if ordering == "cold-resumed" else None,
+            plan,
+            history_pin=store.pin(),
+        )
 
     monkeypatch.setattr(launch, "prepare", prepared)
     finalizations = []
@@ -975,6 +1013,26 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
             and n.value.args[0].id == "managed_history"
         )
     ]
+    synchronized = []
+    if cold:
+        cold_path = Path(__file__).parents[1] / "native/opencode/cold_controller.py"
+        cold_tree = ast.parse(cold_path.read_text())
+        predicate = next(
+            n
+            for n in cold_tree.body
+            if isinstance(n, ast.FunctionDef) and n.name == "managed_history"
+        )
+        lifecycle = next(n for n in cold_tree.body if isinstance(n, ast.Try))
+        name = "checkpointed" if ordering == "cold-initial" else "current_sync"
+        sync_index = next(
+            i
+            for i, n in enumerate(lifecycle.body)
+            if isinstance(n, ast.Assign) and ast.unparse(n.targets[0]) == name
+        )
+        barrier, sync = lifecycle.body[sync_index - 1 : sync_index + 1]
+        assert "managed_history" in ast.unparse(barrier)
+        calls = [barrier, sync, next(n for n in calls if n.value.func.id == "exit_tui")]
+        path = cold_path
     if ordering == "early-quit":
         # Prior consumer: receiving/idle alone allowed immediate /exit.
         calls = [n for n in calls if n.value.func.id == "exit_tui"]
@@ -991,7 +1049,7 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
         target=target,
         sid="ses_owned",
         text=literals[0],
-        message=literals[2],
+        message=literals[2] if len(literals) > 2 else "unused",
     )
     pending = threading.Event()
     actor_errors = []
@@ -1010,7 +1068,21 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
         quit_file.touch()
         pending.set()
 
-    namespace.update(wait_for=wait_for, exit_tui=exit_tui)
+    def explicit_sync(arguments, environment, cwd):
+        assert arguments[0] == "sync" and cwd == workspace.work
+        assert gate["tick"] and read_calls and store.snapshot().events == events
+        synchronized.append(arguments)
+        return SimpleNamespace(returncode=0)
+
+    namespace.update(
+        wait_for=wait_for,
+        exit_tui=exit_tui,
+        cli=explicit_sync,
+        base=workspace.environment,
+        launch=workspace.work,
+        original=SimpleNamespace(events=events),
+        after=SimpleNamespace(events=events),
+    )
 
     callback_data = []
 
@@ -1019,6 +1091,10 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
             published = register(target, callback, adapter, 3, select=False)
             callback_data.append(target.path.read_bytes())
             namespace["data"] = published
+            if cold:
+                namespace["old" if ordering == "cold-initial" else "new"] = replace(
+                    callback, owner=RuntimeOwner(published["agent_id"], callback.owner.process)
+                )
             gate["ready"] = ordering == "foreign"
             exec(
                 compile(ast.Module(body=[predicate, *calls], type_ignores=[]), str(path), "exec"),
@@ -1043,12 +1119,12 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
             assert pending.wait(3)
             if quit_file.exists():
                 return original_wait(timeout=3)
-            assert not store.snapshot().events and not read_calls
+            assert store.snapshot().events == baseline and not read_calls
             gate["ready"] = True
             raise subprocess.TimeoutExpired("controlled SDK observation", timeout)
-        if timeout == 5 and ordering == "parent-history" and not gate["tick"]:
+        if timeout == 5 and (ordering == "parent-history" or cold) and not gate["tick"]:
             gate["tick"] = True
-            assert not store.snapshot().events
+            assert store.snapshot().events == baseline
             raise subprocess.TimeoutExpired("normal five-second parent opportunity", timeout)
         return original_wait(timeout=3)
 
@@ -1067,7 +1143,7 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
         if actor.ident is not None:
             actor.join(3)
         assert not actor.is_alive() and child.poll() == 0
-        if ordering == "parent-history":
+        if ordering == "parent-history" or cold:
             assert result == 0 and not actor_errors, (
                 result,
                 warnings,
@@ -1077,6 +1153,9 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
             )
             assert store.snapshot().events == events and read_calls and gate["tick"]
             assert all(request.session.session_id == "ses_owned" for request in read_calls)
+            assert len(synchronized) == int(cold)
+            assert len(verification_reads) == int(ordering == "cold-resumed")
+            assert store.snapshot().events[: len(baseline)] == baseline
         else:
             assert (
                 result == 1 and not store.snapshot().events and not read_calls and not finalizations

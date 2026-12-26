@@ -367,3 +367,10 @@ Actual Python worker publication/process/stop and actual Unix owning send consum
 ### 1fa corrected SAME SEND actual PASS
 
 After R1 0f3dd025 affected no issue and source157 current-wheel parity115/365/7/helper, native-opencode-send0f3 reports1test/0failure/0error/exit0/no private archive. All actual current controller/consumer assertions pass: completed idle/busy and exactly-one transition admission, real revoked-route zeroqueue, explicit exact external fixture cleanup, three exact inputs/receiving and normal TUI/backend0/no forced. Public summary contains no observation payload, so no raw/pass receipt is reconstructed. Exact success3f2739bd6ac7 removed/absence verified. Prior b136/5188 failure facts remain scoped; cold14dc is separate remaining work.
+
+
+## 14dc cold normal-parent barrier and bounded exit evidence
+
+Initial2 and resumed4 exact Native export events/prefix must now exist in common via normalparent BEFORE existing Sync. Observer retains captured Core/Native PIDbirth, selected logical/SID/action identity, provenance/IDs/payload and finite two consistency refusals; no additional API/turn. Actual Core+owning Unix frontend scaffold keeps earlyquit/held/foreign cases and exercises both source callsites before Sync. Resumed prelaunch read returns only already saved2 in this explicitly no-persistent-origin control, never the new pair; actual checkpoint_running publishes new2. Bypassed predicate2RED, corrected5P. Initial writer API argument errors were setup only.
+
+Same first/second exit fields now save actual parent Core waitstatus before assert. After joining drainer, finite nonblocking reads retain at most existing1MiB tail before close; no EOFwait or extra input. Actual owned Python exit0/7, first/resumed field and late cleanup/write controls: old5RED/corrected5P with bounded final tail and nonzero primary preserved. No invented Nativechild status, new report field, collector/deadline/grace or source change. Broader581P/globalRuff403, ten Python3.12 lifecycle/exit controlsP; existing package157 reused within unchanged product. This does not establish originald1 cause; changed Native only under14dc/R1/parity.

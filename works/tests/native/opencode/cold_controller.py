@@ -26,6 +26,7 @@ import psutil
 sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
 from scripts.run_native import write_incomplete_report
 from tests.native.opencode.readiness import registration_bytes
+from tests.support.native_isolation import FAILURE_REPORT_LIMIT
 
 progress_report = (
     Path(sys.argv[sys.argv.index("--progress-report") + 1])
@@ -42,6 +43,7 @@ out = Path(os.environ["TASK013_EVIDENCE"])
 client = sys.argv[1]
 root = Path.cwd()
 pid = None
+launcher = None
 master = None
 status = None
 drainer = None
@@ -213,7 +215,9 @@ def exit_tui():
 
 
 def start_view(label, target, resume=False):
-    global pid, master, status, drainer, transcript, closed, stop_io
+    from git_harness.processes import ProcessIdentity
+
+    global pid, launcher, master, status, drainer, transcript, closed, stop_io
     env = {**base, "TASK013_LAUNCH_CASE": label}
     args = ["run", "--target", str(target.path)] + ([] if resume else ["--harness", "opencode"])
     transcript = bytearray()
@@ -225,6 +229,7 @@ def start_view(label, target, resume=False):
     if pid == 0:
         os.chdir(target.launch_directory)
         os.execve(sys.executable, [sys.executable, "-I", "-m", "git_harness", *args], env)
+    launcher = ProcessIdentity(pid, psutil.Process(pid).create_time())
     fcntl.ioctl(master, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
     drainer = threading.Thread(target=drain)
     drainer.start()
@@ -259,19 +264,85 @@ def start_view(label, target, resume=False):
     return native, rows
 
 
+def managed_history(target, native, expected):
+    """Observe normal-parent collection before any explicit sync can create it."""
+    from git_harness.history import EventKind, HistoryConflict, HistoryStore
+    from git_harness.session import action_endpoints, process_alive, read_registration
+
+    assert process_alive(launcher) is True
+    assert native.owner is not None and process_alive(native.owner.process) is True
+    selected = read_registration(target)
+    assert selected["agent_id"] == native.owner.agent_id and selected["harness"] == "opencode"
+    assert selected["opencode"]["session_id"] == native.session_id
+    assert action_endpoints(selected["opencode"]) == action_endpoints(native.endpoints)
+    try:
+        saved = HistoryStore(target).snapshot()
+    except HistoryConflict as error:
+        if str(error) in {
+            "history changed while reading saved events",
+            "history changed during read-only inspection",
+        }:
+            return None
+        raise
+    if saved is None or len(saved.events) < len(expected):
+        return None
+    assert saved.events == tuple(expected)
+    assert len({event.event_id for event in saved.events}) == len(expected)
+    assert all(
+        event.kind is EventKind.MESSAGE
+        and event.provenance.harness == "opencode"
+        and event.provenance.session_id == native.session_id
+        for event in saved.events
+    )
+    after = read_registration(target)
+    assert after["agent_id"] == selected["agent_id"] and after["harness"] == selected["harness"]
+    assert after["opencode"]["session_id"] == native.session_id
+    assert action_endpoints(after["opencode"]) == action_endpoints(selected["opencode"])
+    assert process_alive(launcher) is True and process_alive(native.owner.process) is True
+    return saved
+
+
 def finish_view(label):
     global pid, master, drainer
+    from git_harness.session import atomic_json
+
     exit_tui()
     code = os.waitstatus_to_exitcode(status)
-    assert code == 0
-    progress("cleanup-io")
-    stop_io.set()
-    drainer.join()
-    os.close(master)
-    (out / (label + ".tui.bin")).write_bytes(transcript)
-    pid = None
-    master = None
-    drainer = None
+    assert label in {"initial", "resumed"}
+    report["first_exit" if label == "initial" else "second_exit"] = code
+    with contextlib.suppress(Exception):
+        atomic_json(out / "controller.json", report)
+    try:
+        progress("cleanup-io")
+        stop_io.set()
+        drainer.join()
+        # The child has ended. Drain only already available bytes, with the
+        # existing tail bound; no EOF wait or second input action.
+        remaining = FAILURE_REPORT_LIMIT * 64
+        os.set_blocking(master, False)
+        while remaining and select.select([master], [], [], 0)[0]:
+            try:
+                chunk = os.read(master, min(65536, remaining))
+            except BlockingIOError:
+                break
+            except OSError as error:
+                if error.errno != errno.EIO:
+                    raise
+                break
+            if not chunk:
+                break
+            transcript.extend(chunk)
+            remaining -= len(chunk)
+        (out / (label + ".tui.bin")).write_bytes(transcript[-FAILURE_REPORT_LIMIT * 64 :])
+        os.close(master)
+        pid = None
+        master = None
+        drainer = None
+    except Exception as error:
+        if code != 0:
+            raise AssertionError(code) from error
+        raise
+    assert code == 0, code
     return code
 
 
@@ -354,6 +425,7 @@ try:
         ),
     )
     original = api.export(sid, launch, 5)
+    wait_for(lambda: managed_history(target, old, original.events))
     checkpointed = cli(["sync", "--target", str(target.path), "--json"], base, launch)
     assert checkpointed.returncode == 0, (checkpointed.stdout, checkpointed.stderr)
     store = HistoryStore(target)
@@ -569,6 +641,7 @@ try:
         "available": old_state.available,
         "status": old_state.status.value,
     }
+    wait_for(lambda: managed_history(target, new, after.events))
     current_sync = cli(["sync", "--target", str(target.path), "--json"], base, launch)
     assert current_sync.returncode == 0, (current_sync.stdout, current_sync.stderr)
     updated = store.snapshot()
@@ -619,7 +692,7 @@ finally:
     report["native_service_stop_exit"] = stopped.returncode
     (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
     if master is not None:
-        (out / "failed-case.tui.bin").write_bytes(transcript)
+        (out / "failed-case.tui.bin").write_bytes(transcript[-FAILURE_REPORT_LIMIT * 64 :])
 progress("controller-return")
 print(json.dumps(report, indent=2))
 raise SystemExit(
