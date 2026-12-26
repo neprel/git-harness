@@ -48,6 +48,8 @@ Initial component review of **8e07f735**, with unchanged executable/tests tree *
 
 The coherent **7593P/1 dependent106F/5 Native deselected** result is not a full-green or release claim. Preserve the actual new-F Pi test and manager ebb9a0ef/106 obligation. Actual Native bootstrap fields/protocol behavior, shared modes, bothOS, coverage/packages/privacy/final release gates remain108;105/106/107 algorithms are not accepted by this submission. No waiver or task closure is requested.
 
+Manager2026-12-26 routes the initial submission to reviewer/1 at exact source/docs8e07f735 (tested executable tree9780ba85). Review104 owning criteria independently, reusing adequate affected checks within scope. The unchanged new-F Pi failure remains explicitly required in106 under ebb9a0ef, not a passing result or final gate waiver. Native mode boundaries/105, cold scheduling/106 and final108 gates remain open. No source freshness replay or Native execution is requested by routing. Mind: reused validated-context continuity and source/current-selection separation; no new shared capture from this administrative handoff.
+
 ## Review
 Pending.
 
