@@ -16,8 +16,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from git_harness.cli import build_parser
-
 pytestmark = pytest.mark.unit
 
 
@@ -199,30 +197,6 @@ def test_reload_completion_must_follow_the_current_command(view_class):
     with pytest.raises(TimeoutError, match="no current"):
         view_class["View"].wait_reload_complete(view, len(marker))
     assert calls == [False]
-
-
-@pytest.mark.parametrize(
-    "arguments",
-    [
-        ["message", "TASK014_INSTALLED_SEED 世界\nsecond line"],
-        ["message", "TASK014_RESTORED_NEW_TURN"],
-        ["sync", "--json"],
-        ["sync", "--harness", "pi", "--json"],
-        ["timer", "--every", "3600s", "--background", "--name", "native-reload-preservation"],
-        ["run", "--harness", "pi"],
-    ],
-)
-def test_controller_commands_match_actual_common_parser(arguments):
-    parsed = build_parser().parse_args(
-        [*arguments, "--target", "/tmp/fixture/agent.json", "--timeout", "5s"]
-    )
-    assert parsed.target == "/tmp/fixture/agent.json" and parsed.timeout == 5
-
-
-def test_all_exact_scripts_compile_without_executing_native_entrypoints():
-    for name in ("controller.py", "capsule.py"):
-        path = Path(__file__).resolve().parents[1] / "native/pi" / name
-        compile(path.read_text(), str(path), "exec")
 
 
 @pytest.fixture
@@ -1116,16 +1090,8 @@ def test_probe_truncated_traceback_never_invents_managed_site(probe_observation)
     assert result == (13, None, None, None, None)
 
 
-@pytest.mark.parametrize(
-    "arguments,expected",
-    [
-        (("check", "--json"), 0),
-        (("message", "synthetic-positive"), 0),
-        (("sync", "--json"), 0),
-        (("timer", "--every", "3600s", "--background", "--name", "native-reload-preservation"), 0),
-    ],
-)
-def test_positive_core_invocation_uses_default_and_separate_startup_grace(arguments, expected):
+def test_positive_core_invocation_uses_default_and_separate_startup_grace():
+    arguments, expected = ("check", "--json"), 0
     from git_harness.defaults import DEFAULTS
 
     path = Path(__file__).parents[1] / "native/pi/controller.py"

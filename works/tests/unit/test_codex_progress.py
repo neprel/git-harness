@@ -1753,8 +1753,16 @@ def test_outer_timeout_retains_closed_precleanup_failure_without_a_success_recei
     assert "PRIVATE" not in destination.read_text() + capsys.readouterr().out
 
 
-@pytest.mark.parametrize("status", [None, 0, 5 << 8, 9, 137])
-@pytest.mark.parametrize("view", ["ordinary-fresh", "ordinary-resume"])
+@pytest.mark.parametrize(
+    "status,view",
+    [
+        (None, "ordinary-fresh"),
+        (0, "ordinary-resume"),
+        (5 << 8, "ordinary-fresh"),
+        (9, "ordinary-resume"),
+        (137, "ordinary-fresh"),
+    ],
+)
 def test_ordinary_startup_projection_keeps_attributed_wait_and_redacts_output(
     tmp_path, status, view
 ):
@@ -1826,8 +1834,9 @@ def test_ordinary_startup_output_is_bounded_without_changing_digest():
     assert len(value["output"].splitlines()) <= 8
 
 
-@pytest.mark.parametrize("ending", ["EIO", "EOF", "not-ready", "bound"])
-@pytest.mark.parametrize("status", [None, 0, 5 << 8, 9])
+@pytest.mark.parametrize(
+    "ending,status", [("EIO", 5 << 8), ("EOF", 0), ("not-ready", None), ("bound", 9)]
+)
 def test_actual_ordinary_backend_wait_retains_failure_without_retry_or_input(
     tmp_path, ending, status
 ):

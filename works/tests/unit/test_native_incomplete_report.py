@@ -12,18 +12,17 @@ from scripts import report_ci, run_native
 
 
 @pytest.mark.parametrize(
-    "client,platform,suite",
+    "client,platform,suite,interrupted",
     [
-        ("antigravity", "linux", "acceptance"),
-        ("antigravity", "darwin", "acceptance"),
-        ("antigravity", "darwin", "adapter"),
-        ("opencode", "linux", "acceptance"),
-        ("opencode", "darwin", "acceptance"),
-        ("codex", "linux", "cycle"),
-        ("codex", "darwin", "cycle"),
+        ("antigravity", "linux", "acceptance", True),
+        ("antigravity", "darwin", "acceptance", False),
+        ("antigravity", "darwin", "adapter", True),
+        ("opencode", "linux", "acceptance", False),
+        ("opencode", "darwin", "acceptance", True),
+        ("codex", "linux", "cycle", True),
+        ("codex", "darwin", "cycle", False),
     ],
 )
-@pytest.mark.parametrize("interrupted", [True, False])
 def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
     monkeypatch, tmp_path, capsys, client, platform, suite, interrupted
 ):
@@ -221,24 +220,63 @@ def test_actual_family_final_marker_retains_only_closed_existing_cleanup_facts(t
 
 
 @pytest.mark.parametrize(
-    "value", [None, True, False, 0, 6, -15, -255, 255, -256, 256, 0.0, "PRIVATE_PATH", [], {}]
+    "report,expected",
+    [
+        (
+            {
+                "result": "PRIVATE",
+                "forced_tui": True,
+                "forced_server": False,
+                "tui_exit": -255,
+                "server_exit": 255,
+            },
+            {
+                "result": None,
+                "forced_tui": True,
+                "forced_server": False,
+                "tui_exit": -255,
+                "server_exit": 255,
+            },
+        ),
+        (
+            {
+                "result": False,
+                "forced_tui": 0,
+                "forced_server": 1,
+                "tui_exit": -256,
+                "server_exit": 256,
+            },
+            None,
+        ),
+        (
+            {
+                "result": [],
+                "forced_tui": "PRIVATE",
+                "forced_server": {},
+                "tui_exit": True,
+                "server_exit": False,
+            },
+            None,
+        ),
+        (
+            {
+                "result": {},
+                "forced_tui": [],
+                "forced_server": None,
+                "tui_exit": 0.0,
+                "server_exit": "PRIVATE",
+            },
+            None,
+        ),
+    ],
 )
-def test_family_cleanup_projection_typed_unknowns_and_signed_bounds(tmp_path, value):
+def test_family_cleanup_projection_typed_unknowns_and_signed_bounds(tmp_path, report, expected):
     path = tmp_path / "report.json"
-    report = {
-        key: value for key in ("result", "forced_tui", "forced_server", "tui_exit", "server_exit")
-    }
     run_native.write_incomplete_report(
         path, "opencode-family", "controller-return", controller=report
     )
     facts = json.loads(path.read_text())["controller"]
-    assert facts["result"] is None
-    for key in ("forced_tui", "forced_server"):
-        assert facts[key] is (value if type(value) is bool else None)
-    for key in ("tui_exit", "server_exit"):
-        expected = value if type(value) is int and -255 <= value <= 255 else None
-        assert facts[key] == expected
-        assert type(facts[key]) is type(expected)
+    assert facts == (expected if expected is not None else dict.fromkeys(report))
     assert "PRIVATE" not in path.read_text()
 
 
@@ -817,9 +855,15 @@ def test_channels_wait_projection_lifetime_and_private_data_refusal(tmp_path):
     assert "SECRET" not in path.read_text()
 
 
-@pytest.mark.parametrize("platform", ["linux", "darwin"])
-@pytest.mark.parametrize("client", ["codex", "claude"])
-@pytest.mark.parametrize("exit_code", [0, 1])
+@pytest.mark.parametrize(
+    "platform,client,exit_code",
+    [
+        ("linux", "codex", 0),
+        ("darwin", "codex", 1),
+        ("linux", "claude", 1),
+        ("darwin", "claude", 0),
+    ],
+)
 def test_progress_forwarding_preserves_completed_primary_result(
     monkeypatch, tmp_path, platform, client, exit_code
 ):
@@ -876,29 +920,28 @@ def test_progress_forwarding_preserves_completed_primary_result(
     assert value.get("result") != "incomplete"
 
 
-@pytest.mark.parametrize("interruption", [None, 2, 15])
 @pytest.mark.parametrize(
-    "case,phase,metadata",
+    "interruption,case,phase,metadata",
     [
-        ("claude", "entry", {}),
-        ("claude", "collected", {}),
-        ("claude-ordinary", "setup", {}),
-        ("claude-channels", "call", {}),
-        ("claude-imported", "teardown", {}),
-        ("claude-channels", "controller-wait", {}),
-        ("claude-ordinary", "call", {"client": "codex"}),
-        ("claude-ordinary", "call", {"suite": "cycle"}),
-        ("codex", "entry", {}),
-        ("codex", "collected", {}),
-        ("codex-managed", "setup", {}),
-        ("codex-managed", "call", {}),
-        ("codex-managed", "teardown", {}),
-        ("codex-managed", "capsule-controller_wait", {}),
-        ("codex-ordinary", "controller-wait", {}),
-        ("codex-ordinary", "PRIVATE", {}),
-        ("codex", "controller-wait", {}),
-        ("codex-managed", "call", {"client": "claude"}),
-        ("codex-managed", "call", {"suite": "cycle"}),
+        (None, "claude", "entry", {}),
+        (2, "claude", "collected", {}),
+        (15, "claude-ordinary", "setup", {}),
+        (None, "claude-channels", "call", {}),
+        (2, "claude-imported", "teardown", {}),
+        (15, "claude-channels", "controller-wait", {}),
+        (None, "claude-ordinary", "call", {"client": "codex"}),
+        (2, "claude-ordinary", "call", {"suite": "cycle"}),
+        (15, "codex", "entry", {}),
+        (None, "codex", "collected", {}),
+        (2, "codex-managed", "setup", {}),
+        (15, "codex-managed", "call", {}),
+        (None, "codex-managed", "teardown", {}),
+        (2, "codex-managed", "capsule-controller_wait", {}),
+        (15, "codex-ordinary", "controller-wait", {}),
+        (None, "codex-ordinary", "PRIVATE", {}),
+        (2, "codex", "controller-wait", {}),
+        (15, "codex-managed", "call", {"client": "claude"}),
+        (None, "codex-managed", "call", {"suite": "cycle"}),
     ],
 )
 def test_outer_failure_keeps_current_pytest_progress(

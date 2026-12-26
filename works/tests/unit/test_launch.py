@@ -8,7 +8,7 @@ import pytest
 
 import git_harness.launch as launch
 from git_harness.errors import GitHarnessError
-from git_harness.harnesses.base import Activity, Capability, LaunchPlan, ProbeResult, Unsupported
+from git_harness.harnesses.base import Capability, LaunchPlan, Unsupported
 from git_harness.history import HistoryStore
 from git_harness.processes import ProcessIdentity
 from git_harness.session import (
@@ -74,28 +74,13 @@ def test_shared_planning_passes_selected_file_separately_from_cwd(workspace):
     assert all(request.launch_directory == workspace.work for request in requests)
 
 
-@pytest.mark.parametrize(
-    "state,code",
-    [
-        (ProbeResult(True, Activity.BUSY, "active"), 6),
-        (ProbeResult(None, Activity.UNKNOWN, "unknown"), 5),
-        (Unsupported(Capability.PROBE, "no proof"), 5),
-        (object(), 5),
-        (OSError("secret"), 5),
-        (ValueError("secret"), 5),
-    ],
-)
-def test_preview_does_not_turn_old_activity_into_launch_admission(context, state, code):
+def test_preview_does_not_query_activity_for_launch_admission(context):
     target, adapters = context
-
-    def probe(_):
-        if isinstance(state, Exception):
-            raise state
-        return state
-
-    adapters["alpha"].probe = probe
+    before = target.path.read_bytes()
+    adapters["alpha"].probe = lambda _: pytest.fail("preview queried activity")
     _, planned = prepare(context)
     assert planned.session_id == "A" and planned.plan.argv[-1] == "A"
+    assert target.path.read_bytes() == before
 
 
 @pytest.mark.parametrize(

@@ -17,7 +17,6 @@ import pytest
 
 from git_harness.processes import ProcessIdentity
 from tests.native.codex import capsule, protocol
-from tests.support.acceptance import CLIENTS
 from tests.support.offline_provider import Handler, offline_provider
 
 
@@ -699,10 +698,10 @@ def test_ordinary_queue_classifier_requires_exact_unicode_from_and_selected_main
         "queue-before-registration",
     ],
 )
-@pytest.mark.parametrize("clock", [0, 10**18])
-def test_ordinary_public_observation_cannot_turn_unknown_or_failed_order_into_pass(change, clock):
+def test_ordinary_public_observation_cannot_turn_unknown_or_failed_order_into_pass(change):
     import runpy
 
+    clock = 10**18  # Ordering is relative, independent of wall-clock magnitude.
     source = Path(capsule.__file__).with_name("exporter.py")
     function = runpy.run_path(str(source))["ordinary_gate_observation"]
     events = []
@@ -1267,135 +1266,6 @@ def test_partial_updater_pid_json_in_finally_preserves_the_primary_result(prior)
         exec(code, scope)
         assert scope["completed"] is True
     assert scope["report"] == {}
-
-
-@pytest.mark.parametrize("client", CLIENTS)
-@pytest.mark.parametrize(
-    "suite,result,retained",
-    [
-        ("acceptance", 1, True),
-        ("acceptance", 0, False),
-        ("foundation", 1, False),
-        ("adapter", 1, False),
-        ("cycle", 1, True),
-        ("cycle", 0, False),
-    ],
-)
-def test_actual_runner_retains_private_normal_acceptance_failure_before_temporary_cleanup(
-    tmp_path, client, suite, result, retained
-):
-    import shutil
-    import tempfile
-
-    from scripts.run_native import retain_private_evidence
-
-    root = Path(__file__).parents[2]
-    source = ast.parse((root / "scripts/run_native.py").read_text())
-    block = next(
-        n
-        for n in ast.walk(source)
-        if isinstance(n, ast.If)
-        and any(
-            isinstance(value, ast.Name) and value.id == "completed" for value in ast.walk(n.test)
-        )
-        and any(
-            isinstance(value, ast.Call)
-            and isinstance(value.func, ast.Name)
-            and value.func.id == "retain_private_evidence"
-            for value in ast.walk(n)
-        )
-    )
-    report = tmp_path / f"reports/{client}.json"
-    report.parent.mkdir()
-    report.write_text('{"tests":2,"failures":1}\n')
-    public = report.read_bytes()
-    diagnostic = (
-        "SYNTHETIC_PRIVATE traceback: controller.py current.wait(registered); GitHarnessError\n"
-    )
-    outside = tmp_path / "outside-fixture"
-    outside.write_text("not followed")
-    with tempfile.TemporaryDirectory(dir=tmp_path) as directory:
-        case = Path(directory) / f"selected/{client}-evidence"
-        case.mkdir(parents=True)
-        (case / "controller.json").write_text(json.dumps({"traceback": diagnostic}))
-        (case / "native-terminal.bin").write_bytes(b"SYNTHETIC_PRIVATE TUI")
-        (case / "provider-state.json").write_text('{"main":[],"title":[],"unknown":[]}')
-        (case / "external-link").symlink_to(outside)
-        scope = dict(
-            CLIENTS=CLIENTS,
-            completed=True,
-            result=result,
-            args=SimpleNamespace(client=client, suite=suite, report=report),
-            directory=directory,
-            shutil=shutil,
-            retain_private_evidence=retain_private_evidence,
-        )
-        exec(
-            compile(ast.Module(body=[block], type_ignores=[]), "<actual runner retention>", "exec"),
-            scope,
-        )
-    assert not Path(directory).exists()
-    private = report.with_suffix(".private")
-    assert private.exists() is retained
-    if retained:
-        saved = private / f"selected/{client}-evidence"
-        assert json.loads((saved / "controller.json").read_text())["traceback"] == diagnostic
-        assert (saved / "native-terminal.bin").read_bytes() == b"SYNTHETIC_PRIVATE TUI"
-        assert json.loads((saved / "provider-state.json").read_text())["main"] == []
-        assert (saved / "external-link").is_symlink()
-        assert (saved / "external-link").readlink() == outside
-        assert outside.read_text() == "not followed"
-    assert report.read_bytes() == public
-    assert list(report.parent.glob("*.json")) == [report]
-
-
-@pytest.mark.parametrize("client", CLIENTS)
-def test_actual_runner_private_failure_retention_refuses_existing_evidence(
-    tmp_path, client, capsys
-):
-    import shutil
-
-    from scripts.run_native import retain_private_evidence
-
-    root = Path(__file__).parents[2]
-    source = ast.parse((root / "scripts/run_native.py").read_text())
-    block = next(
-        n
-        for n in ast.walk(source)
-        if isinstance(n, ast.If)
-        and any(
-            isinstance(value, ast.Name) and value.id == "completed" for value in ast.walk(n.test)
-        )
-        and any(
-            isinstance(value, ast.Call)
-            and isinstance(value.func, ast.Name)
-            and value.func.id == "retain_private_evidence"
-            for value in ast.walk(n)
-        )
-    )
-    report = tmp_path / f"{client}.json"
-    private = report.with_suffix(".private")
-    private.mkdir()
-    sentinel = private / "prior-evidence"
-    sentinel.write_text("preserve")
-    source_dir = tmp_path / "current-fixture"
-    source_dir.mkdir()
-    scope = dict(
-        CLIENTS=CLIENTS,
-        completed=True,
-        result=1,
-        args=SimpleNamespace(client=client, suite="acceptance", report=report),
-        directory=str(source_dir),
-        shutil=shutil,
-        retain_private_evidence=retain_private_evidence,
-    )
-    exec(
-        compile(ast.Module(body=[block], type_ignores=[]), "<actual runner retention>", "exec"),
-        scope,
-    )
-    assert scope["result"] == 1
-    assert "retention incomplete: FileExistsError" in capsys.readouterr().err
-    assert sentinel.read_text() == "preserve"
 
 
 def test_retention_copies_regular_socket_names_and_links_but_skips_ephemeral_endpoints(

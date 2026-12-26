@@ -9,14 +9,29 @@ from scripts import report_ci, run_native
 
 
 @pytest.mark.parametrize(
-    "outcome", ["success", "nonzero", "interrupt", "native_interrupt", "exception"]
+    "outcome,suite,copy_error",
+    [
+        ("success", "acceptance", False),
+        ("success", "cycle", False),
+        ("nonzero", "acceptance", False),
+        ("nonzero", "cycle", False),
+        ("nonzero", "foundation", False),
+        ("nonzero", "adapter", False),
+        ("interrupt", "acceptance", False),
+        ("native_interrupt", "acceptance", False),
+        ("exception", "acceptance", False),
+        ("nonzero", "acceptance", True),
+        ("native_interrupt", "acceptance", True),
+        ("exception", "acceptance", True),
+        ("existing", "acceptance", False),
+    ],
 )
-@pytest.mark.parametrize("copy_error", [False, True])
 def test_actual_runner_retains_once_before_temp_cleanup_and_preserves_primary(
     tmp_path,
     monkeypatch,
     capsys,
     outcome,
+    suite,
     copy_error,
 ):
     monkeypatch.chdir(run_native.ROOT)
@@ -48,6 +63,11 @@ def test_actual_runner_retains_once_before_temp_cleanup_and_preserves_primary(
     )
     public = tmp_path / "report.json"
     selected, copies = [], []
+    eligible = suite in {"acceptance", "cycle"}
+    archive = public.with_suffix(".private")
+    if outcome == "existing":
+        archive.mkdir()
+        (archive / "prior").write_text("preserve")
     if outcome == "native_interrupt":
         primary = run_native.NativeInterrupted(15)
     elif outcome == "interrupt":
@@ -65,7 +85,7 @@ def test_actual_runner_retains_once_before_temp_cleanup_and_preserves_primary(
         (out / "tui.bin").write_bytes(b"PRIVATE_TUI")
         if outcome in {"interrupt", "native_interrupt", "exception"}:
             raise primary
-        return 2 if outcome == "nonzero" else 0
+        return 2 if outcome in {"nonzero", "existing"} else 0
 
     monkeypatch.setattr(pytest, "main", exercise)
     actual_copy = run_native.retain_private_evidence
@@ -83,7 +103,7 @@ def test_actual_runner_retains_once_before_temp_cleanup_and_preserves_primary(
         "--client",
         "opencode",
         "--suite",
-        "acceptance",
+        suite,
         "--manifest",
         str(manifest),
         "--report",
@@ -95,12 +115,15 @@ def test_actual_runner_retains_once_before_temp_cleanup_and_preserves_primary(
         assert failure.value is primary
     else:
         assert run_native.main(arguments) == (
-            143 if outcome == "native_interrupt" else 2 if outcome == "nonzero" else 0
+            143 if outcome == "native_interrupt" else 2 if outcome in {"nonzero", "existing"} else 0
         )
     assert len(selected) == 1 and not selected[0].exists()
-    assert copies == ([] if outcome == "success" else selected)
+    assert copies == (selected if eligible and outcome != "success" else [])
     archive = public.with_suffix(".private")
-    if outcome == "success" or copy_error:
+    if outcome == "existing":
+        assert (archive / "prior").read_text() == "preserve"
+        assert list(archive.iterdir()) == [archive / "prior"]
+    elif outcome == "success" or copy_error or not eligible:
         assert not archive.exists()
     else:
         retained = archive / "test-case/opencode-evidence"

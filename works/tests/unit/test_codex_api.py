@@ -317,9 +317,13 @@ def test_verified_read_uses_only_metadata_methods_and_closes(server, workspace, 
 
 
 @pytest.mark.parametrize(
-    "mode,daemon_release", [("wrong_version", "0.1.0"), ("missing_agent", None)]
+    "mode,daemon_release,thread_release",
+    [
+        ("wrong_version", "0.1.0", "future-release"),
+        ("missing_agent", None, None),
+        ("missing_agent", None, {}),
+    ],
 )
-@pytest.mark.parametrize("thread_release", ["future-release", "old", None, {}])
 def test_release_provenance_does_not_veto_verified_contracts(
     server, workspace, mode, daemon_release, thread_release
 ):

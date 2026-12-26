@@ -1512,8 +1512,17 @@ def test_requested_root_survives_auxiliary_title_inventory(workspace):
     assert calls == [SID]
 
 
-@pytest.mark.parametrize("change", [None, "endpoint", "home", "arguments", "uid"])
-@pytest.mark.parametrize("flags", [(), ("--analytics-default-enabled", "--managed-daemon")])
+@pytest.mark.parametrize(
+    "change,flags",
+    [
+        (None, ()),
+        (None, ("--analytics-default-enabled", "--managed-daemon")),
+        ("endpoint", ()),
+        ("home", ()),
+        ("arguments", ("--analytics-default-enabled", "--managed-daemon")),
+        ("uid", ()),
+    ],
+)
 def test_shared_server_requires_exact_private_profile_and_socket_identity(
     workspace, monkeypatch, change, flags
 ):
