@@ -117,8 +117,9 @@ def test_session_replacement_check_launch_and_import_receive_exact_custom_file(
         workspace.environment,
         SyncRequest(2, harness="beta", enable=True),
     )
-    assert result.target_session_id is not None and len(beta.probes) == 1
-    assert beta.probes[0].session.owner is None
+    assert result.target_session_id is not None and beta.probes == []
+    # Verified owning readback, not a Core post-import availability lookup.
+    assert beta.reads[-1].session.session_id == result.target_session_id
     assert not (workspace.work / ".harness/agent.json").exists()
 
 

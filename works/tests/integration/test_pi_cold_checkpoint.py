@@ -105,18 +105,20 @@ def test_legacy_ended_writer_checkpoint_preserves_branch_and_gates_cold_resume(
     target = Target(workspace.work / "selected.json", workspace.work)
     from git_harness.session import local_boot
 
-    session = replace(
-        session, history_context=legacy_backend(session, process, local_boot())
-    )
+    session = replace(session, history_context=legacy_backend(session, process, local_boot()))
     data = register_legacy_origin(target, session, adapter)
     owner = replace(session.owner, agent_id=data["agent_id"])
     session = native_session(target, data, owner)
-    from git_harness.harnesses.base import DiscoverResult
+    from git_harness.harnesses.base import Capability, DiscoverResult, Unsupported
 
     monkeypatch.setattr(
         adapter,
         "discover",
-        lambda request: DiscoverResult(session, ("captured actual Python SDK owner",)),
+        lambda request: (
+            DiscoverResult(session, ("captured actual Python SDK owner",))
+            if child.poll() is None
+            else Unsupported(Capability.DISCOVER, "actual child ended")
+        ),
     )
     store = HistoryStore(target)
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
@@ -161,20 +163,22 @@ def test_former_backend_survives_b_registration_and_reload(
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     session = replace(session, owner=replace(session.owner, process=identity))
     if backend_state != "missing":
-        session = replace(
-            session, history_context=legacy_backend(session, identity, local_boot())
-        )
+        session = replace(session, history_context=legacy_backend(session, identity, local_boot()))
     value["pid"] = child.pid
     adapter = HARNESSES["pi"]
     target = Target(workspace.work / "selected.json", workspace.work)
     data = register_legacy_origin(target, session, adapter)
     session = native_session(target, data, replace(session.owner, agent_id=data["agent_id"]))
-    from git_harness.harnesses.base import DiscoverResult
+    from git_harness.harnesses.base import Capability, DiscoverResult, Unsupported
 
     monkeypatch.setattr(
         adapter,
         "discover",
-        lambda request: DiscoverResult(session, ("captured actual Python SDK owner",)),
+        lambda request: (
+            DiscoverResult(session, ("captured actual Python SDK owner",))
+            if child.poll() is None
+            else Unsupported(Capability.DISCOVER, "actual child ended")
+        ),
     )
     store = HistoryStore(target)
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
@@ -230,19 +234,21 @@ def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
     )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     session = replace(session, owner=replace(session.owner, process=identity))
-    session = replace(
-        session, history_context=legacy_backend(session, identity, local_boot())
-    )
+    session = replace(session, history_context=legacy_backend(session, identity, local_boot()))
     value["pid"] = child.pid
     target = Target(workspace.work / "selected.json", workspace.work)
     data = register_legacy_origin(target, session, adapter)
     session = native_session(target, data, replace(session.owner, agent_id=data["agent_id"]))
-    from git_harness.harnesses.base import DiscoverResult
+    from git_harness.harnesses.base import Capability, DiscoverResult, Unsupported
 
     monkeypatch.setattr(
         adapter,
         "discover",
-        lambda request: DiscoverResult(session, ("captured actual Python SDK owner",)),
+        lambda request: (
+            DiscoverResult(session, ("captured actual Python SDK owner",))
+            if child.poll() is None
+            else Unsupported(Capability.DISCOVER, "actual child ended")
+        ),
     )
     store = HistoryStore(target)
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
@@ -314,18 +320,20 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
     )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     session = replace(session, owner=replace(session.owner, process=identity))
-    session = replace(
-        session, history_context=legacy_backend(session, identity, local_boot())
-    )
+    session = replace(session, history_context=legacy_backend(session, identity, local_boot()))
     value["pid"] = child.pid
     adapter = HARNESSES["pi"]
     register_legacy_origin(target, session, adapter)
-    from git_harness.harnesses.base import DiscoverResult
+    from git_harness.harnesses.base import Capability, DiscoverResult, Unsupported
 
     monkeypatch.setattr(
         adapter,
         "discover",
-        lambda request: DiscoverResult(session, ("captured actual Python SDK owner",)),
+        lambda request: (
+            DiscoverResult(session, ("captured actual Python SDK owner",))
+            if child.poll() is None
+            else Unsupported(Capability.DISCOVER, "actual child ended")
+        ),
     )
     store = HistoryStore(target)
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
@@ -393,8 +401,11 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
         leaf_id=leaf,
     )
     register(target, receiving, adapter, 2)
-    monkeypatch.setattr(adapter, "discover", lambda request: DiscoverResult(
-        receiving, ("captured actual receiving SDK owner",)))
+    monkeypatch.setattr(
+        adapter,
+        "discover",
+        lambda request: DiscoverResult(receiving, ("captured actual receiving SDK owner",)),
+    )
     assert main(command) == 0
     settled = store.snapshot()
     original_ids = {event.event_id for event in snapshot.events}

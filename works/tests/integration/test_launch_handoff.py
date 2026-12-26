@@ -63,7 +63,7 @@ def test_real_descendant_discovery_rejects_sibling_and_preserves_previous_ids(
     assert session.read_registration(target) == {
         **before,
         "harness": "beta",
-        "beta": {"session_id": "B"},
+        "beta": {"session_id": "B", "history_cwd": str(native.launch_directory)},
     }
     assert calls[0].launch_process == root and calls[-1].launch_process is None
     assert not (target.runtime_directory / "owners.json").exists()

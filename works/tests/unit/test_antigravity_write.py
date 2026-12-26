@@ -104,20 +104,26 @@ def destination(tmp_path, monkeypatch):
     return request, profile, client
 
 
-
 def legacy_receipt(native, request, client):
     from git_harness.history import _cursor_record
 
     path = read_context.receipt_path(native, Path(request.environment["HOME"]))
     exported = storage.read(ReadHistoryRequest(native, 2))
     path.parent.mkdir(parents=True, exist_ok=True)
-    atomic_json(path, {
-        "version": 1, "session_id": native.session_id,
-        "launch_directory": str(native.launch_directory), "client": str(client),
-        "target": str(runtime.selected(request.launch_directory, request.environment).path),
-        "projection": asdict(request.projection), "cursor": _cursor_record(exported.cursor),
-    })
+    atomic_json(
+        path,
+        {
+            "version": 1,
+            "session_id": native.session_id,
+            "launch_directory": str(native.launch_directory),
+            "client": str(client),
+            "target": str(runtime.selected(request.launch_directory, request.environment).path),
+            "projection": asdict(request.projection),
+            "cursor": _cursor_record(exported.cursor),
+        },
+    )
     return path
+
 
 def test_writer_origin_projection_old_history_and_offline_probe(destination, monkeypatch):
     request, profile, _ = destination
@@ -213,6 +219,9 @@ def test_core_recovers_recorded_import_and_reuses_without_another_write(
 ):
     request, profile, _ = destination
     source = HistoryHarness("source", profile.parent / "synthetic-source")
+    from git_harness.harnesses.base import Capability, Unsupported
+
+    source.discover = lambda _: Unsupported(Capability.DISCOVER, "file-only source")
     source.create("original", request.events)
     target = runtime.selected(request.launch_directory, request.environment)
     # Restored offline descriptor supplies history, not native ownership.
@@ -251,7 +260,8 @@ def test_core_recovers_recorded_import_and_reuses_without_another_write(
             def unavailable(request):
                 if request.session.session_id == sid:
                     raise GitHarnessError(
-                        "native_history_unavailable", "candidate read unavailable",
+                        "native_history_unavailable",
+                        "candidate read unavailable",
                     )
                 return original_read(request)
 
@@ -286,11 +296,11 @@ def test_core_recovers_recorded_import_and_reuses_without_another_write(
     with store.writer(timeout=2) as writer:
         assert writer.pending_import is None and len(writer.snapshot.events) == 2
     (profile / "conversations" / (reused.target_session_id + ".db")).unlink()
-    restored = synchronize(
-        store, adapters, request.environment, SyncRequest(2, harness="antigravity")
-    )
-    assert restored.target_session_id != reused.target_session_id
-    assert len(list((profile / "conversations").glob("*.db"))) == 2
+    before = store.pin(), target.path.read_bytes()
+    with pytest.raises(GitHarnessError, match="copied context.*absent"):
+        synchronize(store, adapters, request.environment, SyncRequest(2, harness="antigravity"))
+    assert (store.pin(), target.path.read_bytes()) == before
+    assert len(list((profile / "conversations").glob("*.db"))) == 1
     with store.writer(timeout=2) as writer:
         assert writer.pending_import is None and len(writer.snapshot.events) == 2
 
@@ -335,6 +345,9 @@ def test_core_unknown_import_result_remains_pending_without_duplicate_write(
 ):
     request, profile, _ = destination
     source = HistoryHarness("source", profile.parent / "synthetic-source")
+    from git_harness.harnesses.base import Capability, Unsupported
+
+    source.discover = lambda _: Unsupported(Capability.DISCOVER, "file-only source")
     source.create("original", request.events)
     target = runtime.selected(request.launch_directory, request.environment)
     # Restored offline descriptor supplies history, not native ownership.
@@ -368,6 +381,9 @@ def test_native_enrollment_keeps_import_read_context_and_core_sync_mapping(
 ):
     request, profile, client = destination
     source = HistoryHarness("source", profile.parent / "synthetic-source")
+    from git_harness.harnesses.base import Capability, Unsupported
+
+    source.discover = lambda _: Unsupported(Capability.DISCOVER, "file-only source")
     source.create("original", request.events)
     target = runtime.selected(request.launch_directory, request.environment)
     store = HistoryStore(target)
@@ -478,6 +494,9 @@ def test_core_recovers_saved_result_from_file_alias_with_different_caller_direct
 
     request, profile, _ = destination
     source = HistoryHarness("source", profile.parent / "synthetic-source")
+    from git_harness.harnesses.base import Capability, Unsupported
+
+    source.discover = lambda _: Unsupported(Capability.DISCOVER, "file-only source")
     source.create("original", request.events)
     target = runtime.selected(request.launch_directory, request.environment)
     store = HistoryStore(target)
@@ -637,6 +656,9 @@ def test_preflight_names_setup_without_initializing_profile(destination, monkeyp
 def test_core_keeps_named_preflight_reason_and_aborts_import_intent(destination):
     request, profile, client = destination
     source = HistoryHarness("source", profile.parent / "synthetic-source")
+    from git_harness.harnesses.base import Capability, Unsupported
+
+    source.discover = lambda _: Unsupported(Capability.DISCOVER, "file-only source")
     source.create("original", request.events)
     target = runtime.selected(request.launch_directory, request.environment)
     target.path.parent.mkdir(parents=True, exist_ok=True)
@@ -925,7 +947,9 @@ def test_actual_association_probe_never_consults_old_import_progress(destination
         ),
     )
     monkeypatch.setattr(
-        read_context, "origin", lambda *_: pytest.fail("old import receipt admission"),
+        read_context,
+        "origin",
+        lambda *_: pytest.fail("old import receipt admission"),
     )
     expected = ProbeResult(True, Activity.IDLE, "owning current association", safe_queue=True)
     calls = []

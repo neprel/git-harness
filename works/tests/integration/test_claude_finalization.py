@@ -8,7 +8,6 @@ import psutil
 import pytest
 
 from git_harness.defaults import Environment
-from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import LaunchRequest
 from git_harness.harnesses.claude import history, launch, read_context, storage, supervisor
 from git_harness.harnesses.claude.adapter import Adapter
@@ -36,9 +35,7 @@ def captured(workspace):
     target = Target(workspace.work / "exact.json", workspace.work)
     adapter = Adapter()
     process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
-    native = NativeSession(
-        "claude", SID, workspace.work, owner=RuntimeOwner("", process)
-    )
+    native = NativeSession("claude", SID, workspace.work, owner=RuntimeOwner("", process))
     home = storage.native_home(environment)
     native = replace(native, history_context=read_context.encode(native, home))
     committed = register(target, native, adapter, 2)
@@ -121,6 +118,7 @@ def test_real_sync_failure_never_borrows_worker_cleanup(captured, monkeypatch):
     before = store.snapshot()
     captured.file.write_bytes(b"malformed native JSONL")
     stopped = []
+
     def forbidden(*args, **options):
         stopped.append(options)
         pytest.fail("helper borrowed worker cleanup")
@@ -149,9 +147,5 @@ def test_saved_route_reads_actual_snapshot_and_validates_captured_environment(ca
     assert cwd == captured.target.launch_directory
     assert environment["CLAUDE_CONFIG_DIR"] == captured.environment["CLAUDE_CONFIG_DIR"]
     assert environment[launch.REGISTRATION] == str(captured.target.path)
-    bad = replace(
-        request, environment={**captured.environment, "GIT_HARNESS_HISTORY_MAX_SIZE": "invalid"}
-    )
-    with pytest.raises(GitHarnessError) as error:
-        launch.route(bad)
-    assert error.value.code == "invalid_environment"
+    # Core validates common history settings before adapter routing. Native route
+    # owns only the captured launch/profile inputs, without checkpoint admission.

@@ -276,9 +276,7 @@ def test_unpaired_end_reaches_stop_guard_after_sync_refusal(startup, monkeypatch
     target = Target(
         startup.request.launch_directory / ".harness/agent.json", startup.request.launch_directory
     )
-    before = {
-        path: path.read_bytes() for path in target.runtime_directory.iterdir() if path.is_file()
-    }
+    before = {path: path.read_bytes() for path in target.path.parent.iterdir() if path.is_file()}
     operations = []
     guard = bridge._unpaired_end_guard
 
@@ -384,7 +382,11 @@ def test_actual_shared_start_entry_uses_discovery_without_helper_ack_or_takeover
     for key, value in startup.environment.items():
         monkeypatch.setenv(key, value)
     startup.parent.cmdline = lambda: [
-        str(startup.executable), "app-server", "--listen", "unix://", *flags
+        str(startup.executable),
+        "app-server",
+        "--listen",
+        "unix://",
+        *flags,
     ]
     monkeypatch.setattr(owned, "server", lambda *args: None)
     if kind == "cross-sid":
@@ -396,9 +398,11 @@ def test_actual_shared_start_entry_uses_discovery_without_helper_ack_or_takeover
         assert refusal.value.code == "owner_changed"
     elif kind == "unverified":
         startup.parent.uids = lambda: SimpleNamespace(real=os.getuid() + 1)
-    monkeypatch.setattr(bridge.sys, "stdin", io.TextIOWrapper(
-        io.BytesIO(json.dumps(startup.request.hook_payload).encode())
-    ))
+    monkeypatch.setattr(
+        bridge.sys,
+        "stdin",
+        io.TextIOWrapper(io.BytesIO(json.dumps(startup.request.hook_payload).encode())),
+    )
     assert bridge.main() == (5 if kind == "unverified" else 0)
     if kind == "first":
         assert read_registration(target)["codex"]["session_id"] == startup.meta["id"]
@@ -680,9 +684,9 @@ def test_shared_end_entry_acknowledges_only_native_observation_without_state_acc
         monkeypatch.setattr(bridge, "process_alive", lambda *args: False)
     monkeypatch.setattr(bridge, "read_registration", lambda *args: pytest.fail("borrowed target"))
     monkeypatch.setattr(bridge, "end", lambda: pytest.fail("retired End guard"))
-    monkeypatch.setattr(bridge.sys, "stdin", io.TextIOWrapper(
-        io.BytesIO(b'{"hook_event_name":"SessionEnd"}')
-    ))
+    monkeypatch.setattr(
+        bridge.sys, "stdin", io.TextIOWrapper(io.BytesIO(b'{"hook_event_name":"SessionEnd"}'))
+    )
     assert bridge.main() == (0 if change is None else 5)
     assert case.target.read_bytes() == b"unrelated current target must not be parsed"
     assert capsys.readouterr().out == ""

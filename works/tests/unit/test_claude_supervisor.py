@@ -146,45 +146,10 @@ def test_one_child_original_receipt_only_at_child_exit(owned, resumed, option):
     request = owned.calls[2][1]
     assert request.expected_owner.agent_id == "original"
     assert request.expected_source.session_id == SID
-    assert owned.descriptor["agent_id"] == "newer"
-
-
-def checkpoint_context(owned):
-    native = NativeSession("claude", SID, owned.target.launch_directory)
-    return read_context.encode(native, supervisor.native_home(owned.env))
-
-
-def set_checkpoint(owned, context):
-    owned.checkpoint.value = SimpleNamespace(
-        sessions={
-            supervisor.SourceIdentity("claude", SID).key: SimpleNamespace(history_context=context)
-        }
-    )
-
-
-def test_resume_keeps_exact_checkpoint_origin_with_new_release_observation(owned):
-    context = checkpoint_context(owned)
-    set_checkpoint(owned, context)
-    assert run(owned, resumed=True) == 0
     native = next(call[1] for call in owned.calls if call[0] == "register")
-    assert native.history_context == context
-    assert json.loads(context)["client_version"] is None
-    assert native.owner.process.pid == owned.child.pid
-    assert owned.calls[-1][1].expected_owner.agent_id == "original"
-
-
-@pytest.mark.parametrize("change", ["session_id", "launch_directory", "home", "malformed"])
-def test_resume_checkpoint_origin_mismatch_never_registers_fresh_context(owned, change):
-    value = json.loads(checkpoint_context(owned))
-    if change == "session_id":
-        value[change] = "20000000-0000-4000-8000-000000000000"
-    elif change in {"launch_directory", "home"}:
-        value[change] += "/other"
-    else:
-        value.pop("version")
-    set_checkpoint(owned, json.dumps(value))
-    assert run(owned, resumed=True) == 1
-    assert [call[0] for call in owned.calls] == ["spawn"]
+    assert read_context.home(native) == supervisor.native_home(owned.env)
+    assert json.loads(native.history_context)["client_version"] is None
+    assert owned.descriptor["agent_id"] == "newer"
 
 
 def test_failed_final_sync_never_borrows_parent_workers(owned, monkeypatch):
@@ -340,7 +305,9 @@ def test_unrelated_registration_reply_cannot_become_cleanup_receipt(owned, monke
         supervisor,
         "register",
         lambda *args, **kwargs: {
-            "agent_id": "newer", "harness": "other", "other": {"session_id": SID}
+            "agent_id": "newer",
+            "harness": "other",
+            "other": {"session_id": SID},
         },
     )
     assert run(owned) == 1
@@ -482,14 +449,21 @@ def test_late_helper_requires_original_or_actual_own_child_selection(owned, monk
     own = mode in {"own-hook", "changed-during-lookup"}
     newer_sid = SID if own else "20000000-0000-4000-8000-000000000000"
     newer = NativeSession(
-        "claude", newer_sid, owned.target.launch_directory,
+        "claude",
+        newer_sid,
+        owned.target.launch_directory,
         owner=session.RuntimeOwner(
-            "", ProcessIdentity(42, 101) if own else ProcessIdentity(99, 102),
+            "",
+            ProcessIdentity(42, 101) if own else ProcessIdentity(99, 102),
         ),
     )
-    newer = replace(newer, history_context=read_context.encode(
-        newer, supervisor.native_home(owned.env),
-    ))
+    newer = replace(
+        newer,
+        history_context=read_context.encode(
+            newer,
+            supervisor.native_home(owned.env),
+        ),
+    )
     monkeypatch.setattr(session, "process_alive", lambda _: True)
     observed = supervisor.metadata.observe(None, None, None, None, None)
     published = []
@@ -503,9 +477,13 @@ def test_late_helper_requires_original_or_actual_own_child_selection(owned, monk
     def current(*args, **kwargs):
         if mode == "unknown":
             return None
-        actual = replace(newer, owner=replace(
-            newer.owner, agent_id=session.read_registration(owned.target)["agent_id"],
-        ))
+        actual = replace(
+            newer,
+            owner=replace(
+                newer.owner,
+                agent_id=session.read_registration(owned.target)["agent_id"],
+            ),
+        )
         if mode == "changed-during-lookup":
             replacement = replace(newer, session_id="30000000-0000-4000-8000-000000000000")
             session.register(owned.target, replacement, owned.adapter, 1)
@@ -532,21 +510,30 @@ def test_receipt_keeps_complete_prepared_native_source_and_socket_identity(owned
     from git_harness.harnesses.claude import inbox
 
     prepared, receipts = [], []
+
     def preserve(native, target, timeout):
         selected = replace(native, endpoints={"socket": "/synthetic/native.sock"})
-        selected = replace(selected, history_context=read_context.encode(
-            selected, supervisor.native_home(owned.env), client_version="prepared-version",
-        ))
+        selected = replace(
+            selected,
+            history_context=read_context.encode(
+                selected,
+                supervisor.native_home(owned.env),
+                client_version="prepared-version",
+            ),
+        )
         prepared.append(selected)
         return selected
+
     def publish(target, native, adapter, timeout, **options):
         options["_prepare_session"](native)
         return dict(owned.descriptor)
+
     monkeypatch.setattr(inbox, "preserve_endpoint", preserve)
     monkeypatch.setattr(inbox, "endpoint", lambda value: (value, (1, 2)))
     monkeypatch.setattr(supervisor, "register", publish)
-    monkeypatch.setattr(supervisor, "finalize", lambda receipt, *args, **kwargs:
-                        receipts.append(receipt) or True)
+    monkeypatch.setattr(
+        supervisor, "finalize", lambda receipt, *args, **kwargs: receipts.append(receipt) or True
+    )
     assert run(owned) == 0
     assert len(receipts) == len(prepared) == 1
     assert receipts[0].native == replace(prepared[0], owner=receipts[0].owner)

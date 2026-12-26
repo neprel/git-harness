@@ -293,8 +293,19 @@ raise SystemExit(result)
         else:
             assert facts["error_type"] == "NativeInterrupted"
             assert facts["interrupted_signal"] == signal.SIGTERM
-            assert facts["inner_progress"]["phase"] == "before-pytest"
-            assert facts["inner_progress"]["case"] == "inner-runner"
+            assert facts["exit"] == 143
+            assert facts["client"] == "codex" and facts["suite"] == "acceptance"
+            if "inner_progress" in facts:
+                assert facts["inner_progress"]["phase"] == "before-pytest"
+                assert facts["inner_progress"]["case"] == "inner-runner"
+            else:
+                assert facts["error_scope"] == "inner_entrypoint"
+                assert facts["phase"] == "before-pytest"
+                outer = facts["outer_interruption"]
+                assert outer["error_type"] == "NativeInterrupted"
+                assert outer["error_scope"] == "outer_runner"
+                assert outer["interrupted_signal"] == signal.SIGTERM and outer["exit"] == 143
+                assert outer["client"] == "codex" and outer["suite"] == "acceptance"
             assert b"native_interrupted" in err
         try:
             process = psutil.Process(observed["pid"])
