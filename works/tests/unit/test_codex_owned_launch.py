@@ -1497,14 +1497,19 @@ def test_empty_store_with_saved_native_source_uses_real_sync(empty_finalizer):
 
 
 @pytest.mark.parametrize("code,expected", [(-15, 143), (7, 7)])
+@pytest.mark.parametrize("failure", [None, "sync", "cleanup"])
 def test_native_frontend_nonzero_exit_is_preserved_without_stopping_backend(
-    supervisor, workspace, monkeypatch, code, expected
+    supervisor, workspace, monkeypatch, code, expected, failure
 ):
     state = supervisor
     def wait(child):
         child.returncode = code
         return code
     monkeypatch.setattr(launch, "_wait_native", wait)
+    if failure == "sync":
+        monkeypatch.setattr(launch, "finalize", lambda *args: False)
+    elif failure == "cleanup":
+        monkeypatch.setattr(launch, "_stop", lambda *args: False)
     assert launch.run(
         state.target, workspace.work, state.environment, SID, {"codex": object()}
     ) == expected

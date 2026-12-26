@@ -564,7 +564,7 @@ def run(target, cwd, environment, requested, adapters):
             if not clean:
                 print("git-harness: Codex frontend cleanup or final history sync failed",
                       file=sys.stderr)
-    return code if clean else int(ExitCode.UNCERTAIN)
+    return code if code != 0 or clean else int(ExitCode.UNCERTAIN)
 
 
 class _Termination(BaseException):
