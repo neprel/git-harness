@@ -1,7 +1,7 @@
 """File-only Pi projections reuse the accepted codec and existing opaque context."""
 
 import json
-from dataclasses import replace
+from dataclasses import asdict, replace
 
 import pytest
 
@@ -104,6 +104,13 @@ def test_import_receipt_never_repairs_a_changed_or_malformed_origin(incoming, ch
     written = storage.materialize(incoming)
     session = written.session
     value = json.loads(session.history_context)
+    exported = storage.read_checkpoint(ReadHistoryRequest(session, 2))
+    value["import"] = {
+        "projection": asdict(incoming.projection),
+        "byte_offset": exported.cursor.byte_offset,
+        "prefix_sha256": exported.cursor.prefix_sha256,
+        "leaf_id": exported.cursor.branch_head,
+    }
     if change == "prefix":
         session.history_path.write_bytes(
             session.history_path.read_bytes().replace(b"repeated", b"modified", 1)
@@ -117,8 +124,8 @@ def test_import_receipt_never_repairs_a_changed_or_malformed_origin(incoming, ch
     else:
         value["import"]["extra"] = "no"
     with pytest.raises(GitHarnessError):
-        storage.read_import(
-            ReadHistoryRequest(replace(session, history_context=json.dumps(value)), 2)
+        storage.legacy_import_evidence(
+            replace(session, history_context=json.dumps(value)), 2,
         )
 
 
@@ -127,27 +134,25 @@ def test_extended_ownerless_file_does_not_guess_a_native_active_leaf(incoming):
     path = result.session.history_path
     path.write_bytes(path.read_bytes() + b"\n")
     with pytest.raises(HistoryConflict, match="divergent branch"):
-        storage.read_import(ReadHistoryRequest(result.session, 2))
+        storage.read_checkpoint(ReadHistoryRequest(result.session, 2))
 
 
 def test_ended_import_checkpoints_linear_suffix_without_duplicates(incoming, monkeypatch):
     written = storage.materialize(incoming)
-    before = storage.read_import(ReadHistoryRequest(written.session, 2))
+    before = storage.read_checkpoint(ReadHistoryRequest(written.session, 2))
     path = written.session.history_path
-    origin = read_context.decode(written.session)
     record = {
         "type": "message",
         "id": "1234abcd",
-        "parentId": origin["import"]["leaf_id"],
+        "parentId": before.cursor.branch_head,
         "timestamp": "2026-12-18T00:00:00Z",
         "message": {"role": "user", "content": [{"type": "text", "text": "new native turn"}]},
     }
     with path.open("ab") as stream:
         stream.write((json.dumps(record) + "\n").encode())
-    monkeypatch.setattr(storage, "ended", lambda native: True)
     delta = storage.read_checkpoint(ReadHistoryRequest(written.session, 2, before.cursor))
     assert [event.content.text for event in delta.events] == ["new native turn"]
-    assert delta.projection == incoming.projection
+    assert delta.projection is None
     repeated = storage.read_checkpoint(ReadHistoryRequest(written.session, 2, delta.cursor))
     assert repeated.events == () and repeated.cursor == delta.cursor
 
@@ -155,7 +160,7 @@ def test_ended_import_checkpoints_linear_suffix_without_duplicates(incoming, mon
 @pytest.mark.parametrize("change", ["divergent", "partial", "unknown-owner"])
 def test_cold_suffix_preserves_branch_and_waits_for_complete_records(incoming, monkeypatch, change):
     written = storage.materialize(incoming)
-    before = storage.read_import(ReadHistoryRequest(written.session, 2))
+    before = storage.read_checkpoint(ReadHistoryRequest(written.session, 2))
     path = written.session.history_path
     parent = before.cursor.branch_head
     record = {
@@ -172,7 +177,6 @@ def test_cold_suffix_preserves_branch_and_waits_for_complete_records(incoming, m
         suffix = suffix[:-1]
     path.write_bytes(path.read_bytes() + suffix)
     retained = path.read_bytes()
-    monkeypatch.setattr(storage, "ended", lambda native: change != "unknown-owner")
     request = ReadHistoryRequest(written.session, 2, before.cursor)
     if change == "divergent":
         with pytest.raises(HistoryConflict):
@@ -193,7 +197,7 @@ def test_ended_import_empty_error_edit_checkpoints_without_rewriting_or_duplicat
     incoming, monkeypatch
 ):
     written = storage.materialize(incoming)
-    before = storage.read_import(ReadHistoryRequest(written.session, 2))
+    before = storage.read_checkpoint(ReadHistoryRequest(written.session, 2))
     path = written.session.history_path
     original = path.read_bytes()
     seen = {json.loads(line).get("id") for line in original.splitlines()}
@@ -226,7 +230,6 @@ def test_ended_import_empty_error_edit_checkpoints_without_rewriting_or_duplicat
     ]
     path.write_bytes(original + b"".join((json.dumps(row) + "\n").encode() for row in appended))
     retained = path.read_bytes()
-    monkeypatch.setattr(storage, "ended", lambda native: True)
     delta = storage.read_checkpoint(ReadHistoryRequest(written.session, 2, before.cursor))
     assert delta.events == () and delta.cursor.branch_head == edit_id
     assert delta.cursor.byte_offset == len(retained)
@@ -249,7 +252,7 @@ def test_sdk_empty_edit_cold_read_is_independent_of_original_owner(
 
     written = storage.materialize(incoming)
     selected = written.session
-    original = storage.read_import(ReadHistoryRequest(selected, 2))
+    original = storage.read_checkpoint(ReadHistoryRequest(selected, 2))
     path = selected.history_path
     prefix = path.read_bytes()
     stamp = "2026-12-24T00:00:00Z"
@@ -294,7 +297,7 @@ def test_sdk_empty_edit_cold_read_is_independent_of_original_owner(
             child.terminate()
             child.wait(timeout=2)
         if owner_state == "unknown":
-            monkeypatch.setattr(storage, "process_alive", lambda _: None)
+            monkeypatch.setattr("git_harness.session.process_alive", lambda _: None)
     request = ReadHistoryRequest(selected, 2, original.cursor)
     result = storage.read_checkpoint(request)
     assert result.events == () and result.cursor.record_count == original.cursor.record_count + 2
@@ -308,7 +311,7 @@ def test_sdk_empty_edit_cold_read_is_independent_of_original_owner(
 def test_cold_read_never_hides_sealed_or_checkpoint_prefix_changes(incoming, change):
     written = storage.materialize(incoming)
     request = ReadHistoryRequest(written.session, 2)
-    before = storage.read_import(request)
+    before = storage.read_checkpoint(request)
     path = written.session.history_path
     raw = path.read_bytes()
     if change == "short-import":
@@ -335,7 +338,7 @@ def test_cold_read_never_hides_sealed_or_checkpoint_prefix_changes(incoming, cha
 def test_cold_source_without_import_or_old_process_uses_exact_saved_header(incoming):
     written = storage.materialize(incoming)
     context = json.loads(written.session.history_context)
-    del context["import"]
+    assert "import" not in context
     selected = replace(written.session, history_context=json.dumps(context))
     result = managed.ManagedAdapter().read_history(ReadHistoryRequest(selected, 2))
     assert [value.content for value in result.events] == [
@@ -370,16 +373,17 @@ def test_known_missing_pi_source_reaches_core_choice_without_old_process(incomin
     )
     store = HistoryStore(target)
     with store.writer(create=True) as writer:
-        writer.checkpoint(
-            SourceIdentity("pi", native_session.session_id),
-            exported.events,
-            exported.cursor,
-            initialize_source=True,
-            history_context=native_session.history_context,
-        )
+        writer.collect(SourceIdentity("pi", native_session.session_id), exported.events)
+    from git_harness.history_origins import preserve
+
+    session.atomic_json(
+        target.path, preserve(target, native_session, data=session.read_registration(target)),
+    )
     native_session.history_path.unlink()
     before = store.pin()
-    monkeypatch.setattr(storage, "ended", lambda _: pytest.fail("old-process read admission"))
+    monkeypatch.setattr(
+        "git_harness.session.process_alive", lambda _: pytest.fail("old-process read admission"),
+    )
     result = adapter.read_history(ReadHistoryRequest(native_session, 2, exported.cursor))
     assert result.reason == "not_found"
     monkeypatch.setattr(sys.stdin, "isatty", lambda: True)

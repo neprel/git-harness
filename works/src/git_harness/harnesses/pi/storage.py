@@ -1,4 +1,4 @@
-"""Fresh file-only Pi projections; immutable receipt uses existing Core context.
+"""Fresh file-only Pi projections and legacy import recovery.
 
 No new sidecar, native backend, writer store or inactivity attestation. Common
 import activity admission remains separate from publication/readback validity.
@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 
 from ...history import HistoryConflict, _boundary
 from ...runtime import Budget
-from ...session import NativeSession, local_boot, process_alive
+from ...session import NativeSession
 from ..base import ReadHistoryResult, WriteHistoryResult
 from . import history, native, read_context
 
@@ -79,48 +79,6 @@ def _continued_leaf(raw, cursor):
         ) from error
 
 
-def read_import(request):
-    """Read the sealed file projection, never infer a live SDK branch or activity."""
-    budget = Budget(request.timeout)
-    session = request.session
-    origin = read_context.decode(session)
-    receipt = origin.get("import")
-    if (session.owner is not None and not ended(session)) or receipt is None:
-        raise HistoryConflict("Pi sealed projection needs an ownerless import receipt")
-    path = origin["session_file"]
-    raw = native.raw_file(path, 256 * 1024**2)
-    prefix(session, raw)
-    leaf = receipt["leaf_id"]
-    if len(raw) != receipt["byte_offset"]:
-        return read_checkpoint(request)
-    value = history.decode(
-        raw,
-        session.session_id,
-        session.launch_directory,
-        native_version=origin["client_version"],
-        leaf_id=leaf,
-        cursor=request.cursor,
-    )
-    budget.remaining()
-    return ReadHistoryResult(
-        replace(session, history_path=path),
-        value.events,
-        value.cursor,
-        value.losses,
-        _boundary(receipt["projection"]) if len(raw) == receipt["byte_offset"] else None,
-    )
-
-
-def ended(session):
-    origin = read_context.decode(session)
-    if session.owner is not None:
-        return process_alive(session.owner.process) is False
-    backend = origin.get("backend")
-    return backend is not None and (
-        backend["boot"] != local_boot() or process_alive(backend["process"]) is False
-    )
-
-
 def read_checkpoint(request):
     """Stable linear cold-load prefix; never a writer-inactivity or SEND claim.
 
@@ -136,7 +94,6 @@ def read_checkpoint(request):
     # A writer may be midway through one JSONL append. Decode only LF-complete
     # records; their physical hash/cursor remains the next read's exact basis.
     raw = raw[: raw.rfind(b"\n") + 1]
-    imported = None
     anchor = cursor
     if anchor is None:
         anchor = history.decode(
@@ -161,7 +118,6 @@ def read_checkpoint(request):
         value.events,
         value.cursor,
         value.losses,
-        _boundary(origin["import"]["projection"]) if imported else None,
     )
 
 

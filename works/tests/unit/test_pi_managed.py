@@ -13,7 +13,13 @@ import pytest
 
 from git_harness import runtime as activation
 from git_harness.delivery import DeliveryStatus
-from git_harness.harnesses.base import Activity, ProbeRequest, ReadHistoryRequest, SendRequest
+from git_harness.harnesses.base import (
+    Activity,
+    MissingHistory,
+    ProbeRequest,
+    ReadHistoryRequest,
+    SendRequest,
+)
 from git_harness.harnesses.pi import managed, native, protocol, read_context
 from git_harness.history import HistoryConflict
 from git_harness.processes import ProcessIdentity
@@ -267,14 +273,18 @@ def test_native_read_protocol_uncertainty_becomes_common_history_conflict(scope,
 
 
 @pytest.mark.parametrize("alive", [True, None])
-def test_missing_transcript_with_live_or_unresolved_owner_is_not_missing_history(
+def test_missing_transcript_distinguishes_live_sdk_uncertainty_from_cold_absence(
     scope, monkeypatch, alive
 ):
     session, _, file, _ = scope
     file.unlink()
-    monkeypatch.setattr(managed.storage, "process_alive", lambda _: alive)
-    with pytest.raises(HistoryConflict):
-        managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))
+    monkeypatch.setattr(managed, "process_alive", lambda _: alive)
+    if alive is True:
+        with pytest.raises(HistoryConflict):
+            managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))
+    else:
+        result = managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))
+        assert isinstance(result, MissingHistory) and result.reason == "not_found"
 
 
 def test_socket_loss_during_owner_exit_does_not_hide_existing_transcript(scope, monkeypatch):
@@ -289,7 +299,7 @@ def test_socket_loss_during_owner_exit_does_not_hide_existing_transcript(scope, 
     file.write_bytes(file.read_bytes() + json.dumps(suffix).encode() + b"\n")
     original = file.read_bytes()
     ended = False
-    monkeypatch.setattr(managed.storage, "process_alive", lambda _: not ended)
+    monkeypatch.setattr(managed, "process_alive", lambda _: not ended)
 
     def retired_socket(*args, **kwargs):
         nonlocal ended
