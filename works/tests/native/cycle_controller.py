@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 import unicodedata
+from collections import Counter
 from contextlib import suppress
 from pathlib import Path
 
@@ -33,6 +34,9 @@ from git_harness.harnesses.pi import read_context as pi_context
 from git_harness.history import (
     EventKind,
     HistoryStore,
+    SourceIdentity,
+    _payload_digest,
+    chronological_union,
     event_record,
 )
 from git_harness.history_origins import import_metadata
@@ -166,6 +170,72 @@ def pairs(phase):
 def neutral(events):
     assert all(event.kind == EventKind.MESSAGE for event in events), "unexpected cycle event kind"
     return [(event.role, event.content.text) for event in events]
+
+
+def verify_common_events(prior, after, readback, native, identity, phase):
+    """Verify identity union independently of canonical display positions."""
+    old = {event.event_id: event for event in prior}
+    observed = {event.event_id: event for event in readback}
+    saved = {event.event_id: event for event in after}
+    assert len(old) == len(prior) and len(observed) == len(readback) and len(saved) == len(after)
+    copied = identity["native"] if identity is not None else {}
+    if identity is not None:
+        assert identity["canonical"] == [event.event_id for event in prior]
+        assert copied and all(
+            key in observed and _payload_digest(observed[key]) == digest
+            for key, digest in copied.items()
+        ), "copied Native identity or payload changed"
+    new = tuple(event for event in readback if event.event_id not in copied)
+    assert len(new) == 2 and neutral(new) == pairs(phase)[-2:]
+    assert all(
+        event.event_id not in old
+        and event.provenance.harness == native.harness
+        and event.provenance.session_id == native.session_id
+        for event in new
+    ), "new receiving identities or provenance differ"
+    assert saved == {**old, **{event.event_id: event for event in new}}, (
+        "common event identity changed"
+    )
+    assert after == chronological_union(prior, new), "common chronological order differs"
+    assert Counter(neutral(after)) == Counter(pairs(phase)), "cycle literal multiplicity differs"
+    return new
+
+
+def verify_common_losses(before, after, native):
+    """Preserve other sources and account exactly for this source's loss delta."""
+    key = SourceIdentity(native.harness, native.session_id).key
+    assert before["version"] == after["version"]
+    assert set(after) == set(before)
+    old, current = before["sessions"], after["sessions"]
+    assert set(current) - set(old) <= {key}
+    assert all(current.get(k) == row for k, row in old.items() if k != key)
+    empty = {"source_losses": [], "projection_losses": []}
+    previous, row = old.get(key, empty), current.get(key, empty)
+    assert row["projection_losses"] == previous["projection_losses"]
+    if key in current:
+        assert row["source"] == {"harness": native.harness, "session_id": native.session_id}
+
+    def counts(values):
+        return Counter({v["reason"]: v["count"] for v in values})
+
+    prior_counts, now_counts = counts(previous["source_losses"]), counts(row["source_losses"])
+    assert all(now_counts[reason] >= count for reason, count in prior_counts.items())
+    assert counts(after["losses"]) == counts(before["losses"]) + (now_counts - prior_counts)
+
+
+def retain_union_inputs(out, phase, after, readback):
+    """Bounded same-computation DTOs stay private until the union is verified."""
+    paths = []
+    for name, events in (("canonical", after), ("native", readback)):
+        with suppress(Exception):
+            raw = json.dumps([event_record(event) for event in events], ensure_ascii=False).encode()
+            assert len(raw) <= DIAGNOSTIC_LIMIT
+            path = out / f"{name}-{phase}.private.json"
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(raw)
+            paths.append(path)
+    return paths
 
 
 def mcp_region(frame):
@@ -477,6 +547,22 @@ class Cycle:
             )
         )
         return "" if blocked else frame
+
+    def verify_saved_union(self, phase, prior, after, readback, native, identity, loss_basis):
+        private_inputs = retain_union_inputs(self.out, phase, after.events, readback.events)
+        new = verify_common_events(prior, after.events, readback.events, native, identity, phase)
+        verify_common_losses(loss_basis, json.loads(self.store.index_path.read_text()), native)
+        if identity is not None:
+            assert (
+                import_metadata(read_registration(self.target)[native.harness])["imports"][
+                    native.session_id
+                ]
+                == identity
+            )
+        for path in private_inputs:
+            with suppress(OSError):
+                path.unlink()
+        return new
 
     def _retain_failed_core(self):
         """Existing owned PTY bytes, private and failure-only; never affect failure."""
@@ -1040,7 +1126,7 @@ class Cycle:
         for phase, name in enumerate(ORDER):
             before = self.store.snapshot()
             prior = before.events if before is not None else ()
-            assert neutral(prior) == pairs(phase - 1)
+            assert Counter(neutral(prior)) == Counter(pairs(phase - 1))
             row = {
                 "phase": phase,
                 "harness": name,
@@ -1084,6 +1170,7 @@ class Cycle:
             self.progress("registered")
             current = self.store.snapshot()
             assert current is not None, "normal run did not enable history"
+            identity = None
             if phase == 0:
                 first_sid = native.session_id
                 assert not current.events, "fresh registration invented context"
@@ -1092,6 +1179,7 @@ class Cycle:
                 identity = copied[native.session_id]
                 assert identity["canonical"] == [event.event_id for event in prior]
                 assert identity["native"], "Core import has no verified copied identities"
+            loss_basis = json.loads(self.store.index_path.read_text())
             row["native_origin_captured"] = native.history_context is not None
             self.server.state.begin(phase, native.session_id)
             receiving_path = receiving_prefix = None
@@ -1156,23 +1244,17 @@ class Cycle:
             row["known_original_owner_gone"] = process_alive(native.owner.process) is False
             assert row["known_original_owner_gone"], "original Native owner did not end"
             after = self.store.snapshot()
-            assert after.events[: len(prior)] == prior
+            new = self.verify_saved_union(
+                phase, prior, after, readback, native, identity, loss_basis
+            )
             row["lifecycle_history_before_explicit_sync"] = True
             if phase == 1:
-                assert len(after.events) == len(prior) + 2
-                assert all(
-                    event.provenance.harness == name
-                    and event.provenance.session_id == native.session_id
-                    for event in after.events[len(prior) :]
-                )
+                assert len(new) == 2
                 self.report["git_handoff"].update(
                     receiving_new_turn_reexported=True,
                     receiving_provenance_verified=True,
-                    canonical_prefix_preserved=True,
+                    canonical_prior_events_preserved=True,
                 )
-            assert neutral(after.events) == pairs(phase) and len(
-                {v.event_id for v in after.events}
-            ) == len(after.events)
             index = self.store.index_path.read_bytes()
             self.cli("sync", "--target", str(self.cwd), "--json")
             assert self.store.index_path.read_bytes() == index
@@ -1189,7 +1271,7 @@ class Cycle:
             row.update(
                 canonical_events=len(after.events),
                 native_events=len(readback.events),
-                prefix_preserved=True,
+                prior_events_preserved=True,
                 repeat_noop=True,
                 consent_actions=actions,
                 stage="checkpointed",

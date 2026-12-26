@@ -199,13 +199,14 @@ def exercise(
                         "receiving_native_prefix_preserved",
                         "receiving_new_turn_reexported",
                         "receiving_provenance_verified",
-                        "canonical_prefix_preserved",
+                        "canonical_prior_events_preserved",
                     )
                 )
                 report["git_handoff"] = handoff
                 assert state["initial_history_disabled"]
                 assert state["default_profile_selectors_unset"]
                 assert all(row["lifecycle_history_before_explicit_sync"] for row in state["phases"])
+                assert all(row["prior_events_preserved"] is True for row in state["phases"])
                 assert all(
                     row["foreground_exit"] == 0 and row["known_original_owner_gone"]
                     for row in state["phases"]

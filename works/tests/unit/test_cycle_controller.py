@@ -1586,3 +1586,222 @@ def test_cycle_trust_modal_stays_closed_after_consumed_action(tmp_path, header):
 )
 def test_cycle_unknown_or_incomplete_workspace_consent_receives_no_key(tmp_path, frame):
     assert claude_consent(frame, [], tmp_path) is None
+
+
+@pytest.fixture
+def returned_cycle_union(workspace, fake_clock):
+    """Real Core import→new source→return; earlier clocks change display order."""
+    import json
+
+    from git_harness.harnesses.base import Capability, ReadHistoryRequest, Unsupported
+    from git_harness.history import (
+        EventKind,
+        HistoryStore,
+        MessageContent,
+        PortableEvent,
+        Provenance,
+        Role,
+        SyncRequest,
+        synchronize,
+    )
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import NativeSession, Target, atomic_json, read_registration
+    from tests.native.cycle_controller import pairs
+    from tests.support.history_harness import HistoryHarness
+
+    a = HistoryHarness("codex", workspace.root / "native")
+    b = HistoryHarness("claude", workspace.root / "native")
+    adapters = {a.name: a, b.name: b}
+    for adapter in adapters.values():
+        adapter.discover = lambda _: Unsupported(Capability.DISCOVER, "file-only source")
+
+    def event(role, text, clock="2026-12-01T12:00:00Z"):
+        return PortableEvent(
+            "incoming",
+            Provenance("fixture", "seed", 0),
+            EventKind.MESSAGE,
+            MessageContent(text),
+            Role(role),
+            clock,
+        )
+
+    a.create("initial", [event(role, text) for role, text in pairs(1)] + ["original_metadata"])
+    target = Target(workspace.work / "agent.json", workspace.work)
+    atomic_json(
+        target.path,
+        {"agent_id": "cycle-union", "harness": a.name, a.name: {"session_id": "initial"}},
+    )
+    store = HistoryStore(target, clock=fake_clock.now)
+    to_b = synchronize(store, adapters, workspace.environment, SyncRequest(5, harness=b.name))
+    for role, text in pairs(4)[4:]:
+        b.append(to_b.target_session_id, event(role, text))
+    returned = synchronize(store, adapters, workspace.environment, SyncRequest(5, harness=a.name))
+    sid = returned.target_session_id
+    assert sid != "initial" and len(a.writes) == len(b.writes) == 1
+    native = NativeSession(a.name, sid, workspace.work)
+    prior = store.snapshot().events
+    identity = import_metadata(read_registration(target)[a.name])["imports"][sid]
+    before_losses = json.loads(store.index_path.read_text())
+    for role, text in pairs(5)[-2:]:
+        a.append(sid, event(role, text, "2025-12-01T12:00:00Z"))
+    data = a.data(sid)
+    data["records"].append({"omitted": "new_metadata"})
+    a.save(sid, data)
+    readback = a.read_history(ReadHistoryRequest(native, 5))
+    synchronize(
+        store, adapters, workspace.environment, SyncRequest(5, harness=a.name, session_id=sid)
+    )
+    after = store.snapshot().events
+    assert len(after) == len(prior) + 2 and after[: len(prior)] != prior
+    assert [(e.role, e.content.text) for e in after[:2]] == pairs(5)[-2:]
+    repeated = synchronize(
+        store, adapters, workspace.environment, SyncRequest(5, harness=a.name, session_id=sid)
+    )
+    assert repeated.changed is False and len(a.writes) == len(b.writes) == 1
+    return SimpleNamespace(
+        prior=prior,
+        after=after,
+        readback=readback.events,
+        native=native,
+        identity=identity,
+        before_losses=before_losses,
+        after_losses=json.loads(store.index_path.read_text()),
+        store=store,
+        target=target,
+        read_result=readback,
+    )
+
+
+def test_actual_core_return_union_retains_events_and_accounts_for_loss_growth(returned_cycle_union):
+    from tests.native.cycle_controller import verify_common_losses
+
+    value = returned_cycle_union
+    case = object.__new__(Cycle)
+    case.out = value.store.root.parent / "private-evidence"
+    case.out.mkdir()
+    case.store, case.target = value.store, value.target
+    new = case.verify_saved_union(
+        5,
+        value.prior,
+        value.store.snapshot(),
+        value.read_result,
+        value.native,
+        value.identity,
+        value.before_losses,
+    )
+    assert not tuple(case.out.iterdir())
+    assert value.after[:2] == new and len(value.prior) == 10
+    verify_common_losses(value.before_losses, value.after_losses, value.native)
+
+
+@pytest.mark.parametrize(
+    "damage", ["missing", "mutation", "duplicate", "order", "copied_payload", "provenance"]
+)
+def test_cycle_union_refuses_changed_identity_or_order(returned_cycle_union, damage):
+    from dataclasses import replace
+
+    from git_harness.history import MessageContent
+    from tests.native.cycle_controller import verify_common_events
+
+    value = returned_cycle_union
+    after, readback = value.after, value.readback
+    if damage == "missing":
+        after = after[:-1]
+    elif damage == "mutation":
+        after = (*after[:-1], replace(after[-1], content=MessageContent("mutated")))
+    elif damage == "duplicate":
+        after = (*after, after[-1])
+    elif damage == "order":
+        after = tuple(reversed(after))
+    elif damage == "copied_payload":
+        readback = (replace(readback[0], content=MessageContent("mutated copy")), *readback[1:])
+    else:
+        event = readback[-1]
+        readback = (
+            *readback[:-1],
+            replace(event, provenance=replace(event.provenance, session_id="foreign")),
+        )
+    with pytest.raises(AssertionError):
+        verify_common_events(value.prior, after, readback, value.native, value.identity, 5)
+
+
+@pytest.mark.parametrize(
+    "damage", ["other_source", "aggregate", "projection", "decrease", "foreign_source"]
+)
+def test_cycle_loss_guard_preserves_authoritative_rows(returned_cycle_union, damage):
+    import copy
+
+    from git_harness.history import SourceIdentity
+    from tests.native.cycle_controller import verify_common_losses
+
+    value = returned_cycle_union
+    after = copy.deepcopy(value.after_losses)
+    key = SourceIdentity(value.native.harness, value.native.session_id).key
+    if damage == "other_source":
+        other = next(k for k in value.before_losses["sessions"] if k != key)
+        after["sessions"][other]["source_losses"] = []
+    elif damage == "aggregate":
+        after["losses"] = []
+    elif damage == "projection":
+        after["sessions"][key]["projection_losses"] = [{"reason": "invented", "count": 1}]
+    elif damage == "decrease":
+        before = copy.deepcopy(value.before_losses)
+        before["sessions"][key] = copy.deepcopy(after["sessions"][key])
+        before["sessions"][key]["source_losses"][0]["count"] += 1
+        value = SimpleNamespace(**{**vars(value), "before_losses": before})
+    else:
+        after["sessions"]["foreign"] = copy.deepcopy(after["sessions"][key])
+    with pytest.raises(AssertionError):
+        verify_common_losses(value.before_losses, after, value.native)
+
+
+def test_failed_cycle_guard_retains_same_computed_inputs_privately(
+    returned_cycle_union, monkeypatch
+):
+    import json
+    import stat
+
+    from tests.native import cycle_controller
+    from tests.native.test_cross_harness_cycle import record_cycle_failure
+
+    value = returned_cycle_union
+    case = object.__new__(Cycle)
+    case.out = value.store.root.parent / "failure-evidence"
+    case.out.mkdir()
+    case.store, case.target = value.store, value.target
+    after = SimpleNamespace(events=value.after[:-1])
+    with pytest.raises(AssertionError, match="common event identity changed"):
+        case.verify_saved_union(
+            5,
+            value.prior,
+            after,
+            value.read_result,
+            value.native,
+            value.identity,
+            value.before_losses,
+        )
+    for name, events in (("canonical", after.events), ("native", value.readback)):
+        path = case.out / f"{name}-5.private.json"
+        assert stat.S_IMODE(path.stat().st_mode) == 0o600
+        assert json.loads(path.read_text()) == [
+            cycle_controller.event_record(event) for event in events
+        ]
+        assert not (case.out / f"{name}-5.json").exists()
+    report = {}
+    record_cycle_failure(case.out, report, {"result": "failed", "phases": []})
+    assert "events" not in json.dumps(report)
+
+    def observer_error(*args, **kwargs):
+        raise OSError("private observer failed")
+
+    monkeypatch.setattr(cycle_controller.os, "open", observer_error)
+    with pytest.raises(AssertionError, match="common event identity changed"):
+        case.verify_saved_union(
+            5,
+            value.prior,
+            after,
+            value.read_result,
+            value.native,
+            value.identity,
+            value.before_losses,
+        )
