@@ -46,6 +46,18 @@ class Adapter:
         identity_environment=IDENTITY_ENVIRONMENT,
     )
 
+    def prepare_read_origin(self, selected, target, timeout):
+        from dataclasses import replace
+
+        from . import read_context
+
+        if selected.history_context is None:
+            return selected, lambda: None
+        # Client release is observation data, not part of a source location.
+        return replace(
+            selected, history_context=read_context.encode(selected, read_context.home(selected))
+        ), lambda: None
+
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:
         from .managed import ManagedAdapter
 
@@ -65,6 +77,11 @@ class Adapter:
         from .managed import ManagedAdapter
 
         return ManagedAdapter().send(request)
+
+    def legacy_import_evidence(self, native, timeout):
+        from .storage import legacy_import_evidence
+
+        return legacy_import_evidence(native, timeout)
 
     def read_history(
         self, request: ReadHistoryRequest

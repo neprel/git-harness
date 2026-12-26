@@ -197,7 +197,9 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
             if candidate.fresh_session or candidate.empty_resume:
                 plan = candidate
 
-    def before_materialize(source, destination):
+    def before_materialize(source, destination, selected_data):
+        nonlocal data
+        data = selected_data  # Exact own metadata publication, not another selection.
         guard(
             target,
             data,

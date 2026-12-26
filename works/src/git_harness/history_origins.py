@@ -121,6 +121,16 @@ def load(target):
                     item = location(imported["location"])
                     result.append({**item, "harness": harness, "session_id": sid})
                     preferred.add((harness, sid))
+    if target.path.exists():
+        for harness, record in data.items():
+            if not isinstance(record, dict) or harness in {"tmux", "triggers"}:
+                continue
+            for sid, values in saved_sources(record).items():
+                for value in values:
+                    item = {**location(value), "harness": harness, "session_id": sid}
+                    if item not in result:
+                        result.append(item)
+                preferred.add((harness, sid))
     result.extend(
         record
         for record in _new_records(target)
@@ -149,7 +159,7 @@ def load(target):
             # Keep every old byte. Unreadable/foreign authority is not a new read
             # basis, and must not hide independently recorded valid locations.
             warn_exception("warning: legacy Native read locations could not be recovered", error)
-    return tuple(
+    return distinct(
         NativeSession(
             item["harness"],
             item["session_id"],
@@ -185,6 +195,25 @@ def preserve(target, native, *, data=None):
     if record.get("session_id") != native.session_id:
         raise HistoryConflict("Native read location differs from the saved harness session")
     source = _native_record(native)
+    if record.get("history_cwd"):
+        previous = {
+            "cwd": record["history_cwd"],
+            "context": record.get("history_context"),
+            "path": record.get("history_path"),
+        }
+        incoming = {
+            "cwd": source["launch_directory"],
+            "context": source["history_context"],
+            "path": source["history_path"],
+        }
+        if not same_location(previous, incoming):
+            from .history import _encode
+
+            sources = saved_sources(record)
+            known = sources.setdefault(native.session_id, [])
+            if previous not in known:
+                known.append(previous)
+            record["history_sources"] = _encode(sources).decode("utf-8")
     record["history_cwd"] = source["launch_directory"]
     if source["history_context"] is not None:
         record["history_context"] = source["history_context"]
@@ -277,3 +306,116 @@ def import_identity(record, session_id):
 def pending_record(record):
     """A narrow SID-absent unknown creation, never a fabricated Native session."""
     return set(record) == {"history_import"} and import_metadata(record)["unresolved"] is not None
+
+
+def saved_sources(record):
+    """Only older non-derivable source locations from this harness descriptor."""
+    from .history import _decode, _text
+
+    raw = record.get("history_sources")
+    if raw is None:
+        return {}
+    try:
+        sources = _decode(raw.encode("utf-8"))
+        for sid, values in sources.items():
+            _text(sid)
+            if not isinstance(values, list) or not values:
+                raise ValueError
+            for value in values:
+                location(value)
+        return sources
+    except (AttributeError, TypeError, ValueError, GitHarnessError) as error:
+        raise HistoryConflict("saved Native source coordinates are invalid") from error
+
+
+def retain_previous(record, previous):
+    """A new Native SID does not erase the sole coordinates of the old source."""
+    from .history import _encode
+
+    sources = saved_sources(previous)
+    sid = previous.get("session_id")
+    if sid and sid == record.get("session_id"):
+        for field in ("history_cwd", "history_context", "history_path"):
+            if field in previous:
+                record.setdefault(field, previous[field])
+    if (
+        sid
+        and sid != record.get("session_id")
+        and previous.get("history_cwd")
+        and sid not in import_metadata(previous)["imports"]
+    ):
+        old = {
+            "cwd": previous["history_cwd"],
+            "context": previous.get("history_context"),
+            "path": previous.get("history_path"),
+        }
+        location(old)
+        known = sources.setdefault(sid, [])
+        if old not in known:
+            known.append(old)
+    if sources:
+        record["history_sources"] = _encode(sources).decode("utf-8")
+    if "history_import" in previous:
+        record["history_import"] = previous["history_import"]
+    return record
+
+
+def retain(data, native):
+    """Keep a recovered old source's necessary location without selecting it."""
+    from .history import _encode
+
+    record = dict(data.get(native.harness, {}))
+    if not record.get("session_id"):
+        record["session_id"] = native.session_id
+    data = {**data, native.harness: record}
+    if record["session_id"] == native.session_id:
+        return preserve(None, native, data=data)
+    if native.session_id not in import_metadata(record)["imports"]:
+        sources = saved_sources(record)
+        known = sources.setdefault(native.session_id, [])
+        value = native_location(native)
+        if value not in known:
+            known.append(value)
+        record["history_sources"] = _encode(sources).decode("utf-8")
+    return data
+
+
+def same_location(left, right):
+    if left["cwd"] != right["cwd"]:
+        return False
+    if left["context"] == right["context"] and left["context"] is not None:
+        return True
+    if left["path"] is not None and left["path"] == right["path"]:
+        return True
+    if (left["context"] is None and left["path"] is None) or (
+        right["context"] is None and right["path"] is None
+    ):
+        return True  # No non-derivable information in the unbound alternative.
+    return (
+        left["context"] is None
+        and right["context"] is None
+        and (left["path"] is None or right["path"] is None)
+    )
+
+
+def distinct(native_sessions):
+    """Coalesce redundant coordinates, keeping actual file paths when available."""
+    result = []
+    for native in native_sessions:
+        for position, previous in enumerate(result):
+            if (previous.harness, previous.session_id) == (
+                native.harness,
+                native.session_id,
+            ) and same_location(native_location(previous), native_location(native)):
+                previous_score = int(previous.history_context is not None) + int(
+                    previous.history_path is not None
+                )
+                incoming_score = int(native.history_context is not None) + int(
+                    native.history_path is not None
+                )
+                if incoming_score > previous_score:
+                    result[position] = native
+                break
+        else:
+            result.append(native)
+    return tuple(result)

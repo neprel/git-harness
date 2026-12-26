@@ -3,7 +3,6 @@
 import hashlib
 import json
 import math
-import os
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -61,12 +60,7 @@ def encode(native, *, agent_dir, session_file, session_dir, client_version=None)
 
 def read_locator(native):
     """Resolve only an unbound former-read locator; confer no runtime authority."""
-    if (
-        native.owner is not None
-        or native.endpoints
-        or native.history_path is not None
-        or native.history_context is None
-    ):
+    if native.owner is not None or native.history_context is None:
         return native
     try:
         value = _load(native.history_context.encode("utf-8"))
@@ -196,37 +190,20 @@ def validate_match(native_session, canonical, timeout):
 
 
 def prepare_publication(selected, target, timeout):
-    """Qualify data-only export; old canonical/legacy bytes remain in place."""
-    from ... import history_origins
-    from ...defaults import Environment
-    from ...history import HistoryStore, SourceIdentity
-    from ...runtime import Budget
-    from . import activity
+    """Pure source-data export; no process receipt or checkpoint is published."""
+    return data_only(selected), lambda: None
 
-    budget = Budget(timeout)
-    origins = history_origins.load(target)
-    store = HistoryStore(target, Environment.from_environ(os.environ))
-    pin = store.pin()
-    snapshot = store.snapshot()
-    key = SourceIdentity("pi", selected.session_id).key
-    entry = snapshot.sessions.get(key) if snapshot else None
-    candidates = list(origins)
-    if entry is not None and entry.history_context is not None:
-        candidates.append(replace(selected, history_context=entry.history_context))
-    export = selected
-    if decode(selected).get("backend") is not None:
-        export = None
-    for candidate in candidates:
-        if (candidate.harness, candidate.session_id) != ("pi", selected.session_id):
-            continue
-        value = decode(candidate)
-        if (value.get("backend") is not None
-                and activity.origin(candidate) == activity.origin(selected)):
-            validate_match(selected, candidate.history_context, budget.remaining())
-            export = None
-    store.check_pin(pin)
-    def recheck():
-        store.check_pin(pin)
-        if history_origins.load(target) != origins:
-            raise HistoryConflict("Pi read origins changed during publication")
-    return export, recheck
+
+def data_only(native):
+    """Keep the file/profile coordinates; discard old process and prefix receipts."""
+    value = decode(native)
+    return replace(
+        native,
+        history_context=encode(
+            native,
+            agent_dir=value["agent_directory"],
+            session_file=value["session_file"],
+            session_dir=value["session_directory"],
+            client_version=None,
+        ),
+    )

@@ -1433,7 +1433,7 @@ class HistoryStore:
             _losses(entry.get("projection_losses"))
         return value
 
-    def _scan(self, files=None, index=None, *, complete=True):
+    def _scan(self, files=None, index=None, *, complete=True, physical=False):
         self._layout()
         files = files or {}
         index = self._index() if index is None else index
@@ -1466,7 +1466,9 @@ class HistoryStore:
                     position < len(ordered) - 1 or len(raw) >= self.environment.history_max_size,
                 )
             )
-        merged = chronological_union(tuple(events), _complete=complete)
+        merged = (
+            tuple(events) if physical else chronological_union(tuple(events), _complete=complete)
+        )
         losses = _losses(index["losses"]) if index else ()
         source = (
             SourceIdentity(merged[-1].provenance.harness, merged[-1].provenance.session_id)
@@ -1565,6 +1567,7 @@ class HistoryStore:
         from .session import mutation_lock
 
         self._layout()
+        self._observation()  # Refuse nonregular old metadata before recovery opens it.
         if (
             not create
             and not self.index_path.exists()
@@ -1583,6 +1586,27 @@ class HistoryStore:
             finally:
                 writer.closed = True
 
+    def retire_legacy(self):
+        if not self.runtime.exists():
+            return
+        self._layout()
+        known = {"checkpoints.json", "mutation.lock", ".gitignore"}
+        paths = tuple(self.runtime.iterdir())
+        if any(path.name not in known or path.is_symlink() or not path.is_file() for path in paths):
+            raise HistoryConflict("legacy history storage still contains unresolved data")
+        for path in paths:
+            if path.name == "mutation.lock":
+                adjacent = self.index_path.with_name("." + self.index_path.name + ".lock")
+                old, current = path.stat(), adjacent.stat()
+                if (old.st_dev, old.st_ino) != (current.st_dev, current.st_ino) or old.st_size != 0:
+                    raise HistoryConflict("legacy history lock has another kernel identity")
+            if path.name == ".gitignore" and path.read_bytes() != b"*\n":
+                raise HistoryConflict("legacy history directory contains an unknown ignore file")
+        for path in paths:
+            path.unlink()
+        self.runtime.rmdir()
+        _fsync_directory(self.root)
+
     @contextmanager
     def preview(self):
         writer = HistoryWriter(self, preview=True)
@@ -1599,8 +1623,11 @@ class HistoryStore:
 class HistoryWriter:
     """Short lock-scoped event union and adjacent atomic publication; no Native IO."""
 
-    def __init__(self, store, *, preview=False):
+    def __init__(self, store, *, preview=False, recovered_pending=False):
+        if recovered_pending and not preview:
+            raise HistoryConflict("only read-only planning may simulate recovered pending data")
         self.store, self.preview, self.closed = store, preview, False
+        self._recovered_pending = recovered_pending
         self._observation = store._observation()
         # A failed multi-file publication may leave a complete call in one
         # segment before its result's segment was replaced. Keep those raw IDs
@@ -1627,11 +1654,11 @@ class HistoryWriter:
     @property
     def pending_import(self):
         self._open()
-        return self.store._pending()
+        return None if self._recovered_pending else self.store._pending()
 
     def collect(self, source, events, *, losses=(), projection_losses=None):
         self._open()
-        if self._index and self._index.get("version") == 1:
+        if not self.preview and self._index and self._index.get("version") == 1:
             # Version 1 could keep the only local source/import coordinates in
             # the index itself. Never discard them as though they were merely
             # derived summaries; orchestration must recover them first.
@@ -1907,6 +1934,8 @@ class _Synchronization:
         self.origins = {}
         self.resolved_imports = set()
         self.recovered_imports = {}
+        self.legacy_recovered = False
+        self.recovered_legacy_pending = False
         self.was_enabled = store.index_path.exists()
         self.initial = store._scan(complete=False) or HistorySnapshot(0, 0, (), (), None, {}, ())
         self.saved = self.initial
@@ -1964,7 +1993,14 @@ class _Synchronization:
                 except (OSError, ValueError, GitHarnessError):
                     pass  # A persisted read needs no live recipient or previous process.
             return native_session(self.store.target, self.data, self.request.expected_owner)
-        known = retained_native_sessions(self.store.target, source.harness, source.session_id)
+        from .history_origins import distinct
+
+        known = distinct(
+            self.data_origin(previous)
+            for previous in retained_native_sessions(
+                self.store.target, source.harness, source.session_id
+            )
+        )
         if len(known) > 1:
             raise HistoryConflict("saved Native source has ambiguous read locations")
         return (
@@ -2067,7 +2103,9 @@ class _Synchronization:
         self.origins[source.key] = result.session
         if self.request.dry_run:
             if self.virtual is None:
-                self.virtual = HistoryWriter(self.store, preview=True)
+                self.virtual = HistoryWriter(
+                    self.store, preview=True, recovered_pending=self.recovered_legacy_pending
+                )
             self.saved = self.virtual.collect(
                 source, events, losses=result.losses, projection_losses=projection_losses
             )
@@ -2131,7 +2169,7 @@ class _Synchronization:
                 copied = {
                     "canonical": pending["canonical"],
                     "native": {event.event_id: _payload_digest(event) for event in result.events},
-                    "location": native_location(result.session),
+                    "location": native_location(self.data_origin(result.session)),
                 }
                 self.recovered_imports[(source.harness, source.session_id)] = copied
             observed = {event.event_id: _payload_digest(event) for event in result.events}
@@ -2160,12 +2198,16 @@ class _Synchronization:
             raise HistoryConflict("imported context has no saved canonical originals")
         from .history_origins import native_location
 
-        observed = native_location(result.session)
+        observed = native_location(self.data_origin(result.session))
         location = identity["location"]
         if (
             observed["cwd"] != location["cwd"]
             or (location["path"] is not None and observed["path"] != location["path"])
-            or (location["path"] is None and observed["context"] != location["context"])
+            or (
+                location["path"] is None
+                and location["context"] is not None
+                and observed["context"] != location["context"]
+            )
         ):
             raise HistoryConflict(
                 "imported event identities belong to another Native source location"
@@ -2210,9 +2252,30 @@ class _Synchronization:
             sid = data[data["harness"]].get("session_id")
             self.current = SourceIdentity(data["harness"], sid) if sid else None
 
+    def data_origin(self, native):
+        """Reuse the owning pure/data preparation seam, outside publication locks."""
+        prepare = getattr(self.adapter(native.harness), "prepare_read_origin", None)
+        if not callable(prepare):
+            return native
+        prepared, recheck = prepare(native, self.store.target, self.budget.remaining())
+        if prepared is None:
+            # Legacy proof bytes remain on disk for conversion; never export
+            # their process/boot contents as a replacement read authority.
+            return replace(native, history_context=None)
+        if (
+            not callable(recheck)
+            or replace(prepared, history_context=native.history_context) != native
+        ):
+            raise HistoryConflict("Native source-data preparation changed its association")
+        recheck()
+        return prepared
+
     def save_import(self, value, *, native=None):
         from . import history_origins
         from .session import _new_id
+
+        if native is not None:
+            native = self.data_origin(native)
 
         def update(data):
             if data is None:
@@ -2273,7 +2336,7 @@ class _Synchronization:
                 "Review privacy and costs."
             )
         if self.before_materialize is not None:
-            self.before_materialize(self.saved.source, previous)
+            self.before_materialize(self.saved.source, previous, copy.deepcopy(self.data))
         else:
             from .launch import guard
 
@@ -2356,7 +2419,9 @@ class _Synchronization:
             or source.key in self.reads
         ):
             raise HistoryConflict("Native writer returned a reused or different destination")
-        attempt.update(candidate=source.session_id, location=native_location(written.session))
+        attempt.update(
+            candidate=source.session_id, location=native_location(self.data_origin(written.session))
+        )
         # Save known actual identity even if later validation/readback fails.
         if written.verified is not True:
             self.save_import(metadata, native=written.session)
@@ -2378,7 +2443,7 @@ class _Synchronization:
             metadata["imports"][source.session_id] = {
                 "canonical": attempt["canonical"],
                 "native": {event.event_id: _payload_digest(event) for event in copied},
-                "location": native_location(written.session),
+                "location": native_location(self.data_origin(written.session)),
             }
         self.save_import(metadata, native=written.session)
         result = self.read(source, native=written.session)
@@ -2392,7 +2457,7 @@ class _Synchronization:
             metadata["imports"][source.session_id] = {
                 "canonical": attempt["canonical"],
                 "native": {event.event_id: _payload_digest(event) for event in copied},
-                "location": native_location(result.session),
+                "location": native_location(self.data_origin(result.session)),
             }
         observed = {event.event_id: _payload_digest(event) for event in result.events}
         if any(observed.get(event.event_id) != _payload_digest(event) for event in copied):
@@ -2425,7 +2490,9 @@ class _Synchronization:
             and self.data is not None
             and self.origins
         ):
-            from .history_origins import import_metadata, preserve
+            from .history_origins import import_metadata, retain
+
+            origins = tuple(self.data_origin(native) for native in self.origins.values())
 
             def update(data):
                 for harness in self.resolved_imports:
@@ -2435,13 +2502,21 @@ class _Synchronization:
                         if name == harness:
                             metadata["imports"][sid] = recovered
                     data[harness]["history_import"] = _encode(metadata).decode("utf-8")
-                for native in self.origins.values():
-                    if data.get(native.harness, {}).get("session_id") == native.session_id:
-                        data = preserve(self.store.target, native, data=data)
+                for native in origins:
+                    data = retain(data, native)
                 return data
 
             self.save_data(update)
         self.guard()
+        if not self.request.dry_run and self.legacy_recovered and self.store.runtime.exists():
+            from .session import mutation_lock
+
+            with (
+                self.store.writer(create=self.request.enable, timeout=self.budget.remaining()),
+                mutation_lock(self.store.target, self.budget.remaining()),
+            ):
+                self.guard()
+                self.store.retire_legacy()
         snapshot = self.saved
         _links(snapshot.events)
         pin = self.store.pin()
@@ -2468,11 +2543,221 @@ class _Synchronization:
             copy.deepcopy(self.data),
         )
 
-    def execute(self):
-        if self.store._pending() is not None:
-            raise HistoryConflict(
-                "legacy native import needs verified recovery; do not repeat its write"
+    def recover_legacy(self):
+        """Recover old source/import data before retiring its progress representation."""
+        from .harnesses.base import MissingHistory
+        from .history_origins import import_metadata, retain
+        from .session import NativeSession, _new_id, retained_native_sessions
+
+        index = self.store._index()
+        entries = {}
+        if index and index.get("version") == 1:
+            entries.update(index["sessions"])
+        local = None
+        if self.store.local_path.exists():
+            local = _decode(_read_regular(self.store.local_path))
+            _shape(local, {"version", "shared_sha256", "boundary", "canonical_sha256", "sessions"})
+            if local.get("version") != 1 or not isinstance(local.get("sessions"), dict):
+                raise HistoryConflict("legacy source coordinates cannot be recovered")
+            entries.update(local["sessions"])
+        pending = self.store._pending()
+        if not entries and pending is None:
+            self.legacy_recovered = True
+            return
+        # Only recovery interprets the old saved prefix. Physical event bytes
+        # remain unchanged even when the new presentation sorts late arrivals.
+        physical = self.store._scan(complete=False, physical=True)
+        events = physical.events if physical else ()
+        if local and any(value.get("imported_cursor") is not None for value in entries.values()):
+            boundary = _boundary(local["boundary"])
+            prefix = events[: boundary.event_count]
+            if (
+                len(prefix) != boundary.event_count
+                or boundary.last_event_id != (prefix[-1].event_id if prefix else None)
+                or _hash(b"".join(encode_event(event) for event in prefix))
+                != local["canonical_sha256"]
+            ):
+                raise HistoryConflict(
+                    "legacy import identity has a different saved canonical prefix"
+                )
+        updates, imports = [], {}
+        for value in entries.values():
+            source = _source(value["source"])
+            context = value.get("history_context")
+            imported = value.get("imported_cursor")
+            if context is None and imported is None:
+                continue  # No non-derivable location or import identity to move.
+            known = retained_native_sessions(self.store.target, source.harness, source.session_id)
+            match = [native for native in known if native.history_context == context]
+            if len(match) > 1:
+                raise HistoryConflict("legacy Native source location is ambiguous")
+            native = (
+                match[0]
+                if match
+                else NativeSession(
+                    source.harness,
+                    source.session_id,
+                    self.store.target.launch_directory,
+                    history_context=context,
+                )
             )
+            result = self.read(source, native=native)
+            if isinstance(result, MissingHistory):
+                raise HistoryConflict("legacy Native source is missing; retain its recovery data")
+            location = self.data_origin(result.session)
+            updates.append(location)
+            if imported is not None:
+                cursor = _cursor(imported)
+                projection = _boundary(value["projection"])
+                prefix = events[: projection.event_count]
+                if len(prefix) != projection.event_count or projection.last_event_id != (
+                    prefix[-1].event_id if prefix else None
+                ):
+                    raise HistoryConflict(
+                        "legacy import does not identify a saved canonical prefix"
+                    )
+                imports[(source.harness, source.session_id)] = self.recover_copied_ids(
+                    source,
+                    result,
+                    cursor,
+                    projection,
+                    prefix,
+                    _losses(value.get("projection_losses", [])),
+                )
+        if pending is not None:
+            # Pending creation has a separate exact readback recovery below;
+            # never reinterpret it as an ordinary empty source or re-create it.
+            self.recover_pending(pending, events, updates, imports)
+            self.recovered_legacy_pending = True
+        if not updates and not imports:
+            self.legacy_recovered = True
+            return
+        if self.request.dry_run:
+            self.recovered_imports.update(imports)
+            self.origins.update({SourceIdentity(n.harness, n.session_id).key: n for n in updates})
+            return
+
+        def update(data):
+            if data is None:
+                first = updates[0]
+                data = {
+                    "agent_id": _new_id(None),
+                    "harness": first.harness,
+                    first.harness: {"session_id": first.session_id},
+                }
+            for native in updates:
+                data = retain(data, native)
+            for (harness, sid), imported in imports.items():
+                metadata = import_metadata(data[harness])
+                previous = metadata["imports"].get(sid)
+                if previous is not None and previous != imported:
+                    raise HistoryConflict("legacy import conflicts with a known saved identity")
+                metadata["imports"][sid] = imported
+                data[harness]["history_import"] = _encode(metadata).decode("utf-8")
+            return data
+
+        self.save_data(update)
+        self.recovered_imports.update(imports)
+        self.origins.update({SourceIdentity(n.harness, n.session_id).key: n for n in updates})
+        if pending is not None:
+            # The exact known candidate and copied IDs are now durable in the
+            # descriptor before removing the old intent. No Native write ran.
+            from .session import mutation_lock
+
+            with (
+                self.store.writer(create=self.request.enable, timeout=self.budget.remaining()),
+                mutation_lock(self.store.target, self.budget.remaining()),
+            ):
+                self.guard()
+                if self.store._pending() != pending:
+                    raise HistoryConflict("legacy pending import changed during readback")
+                self.store.import_path.unlink()
+                _fsync_directory(self.store.runtime)
+        self.legacy_recovered = True
+
+    def recover_copied_ids(self, source, full, cursor, projection, expected, losses):
+        from .harnesses.base import ReadHistoryRequest, ReadHistoryResult
+        from .history_origins import native_location
+
+        _cursor_record(cursor)
+        if (cursor.harness, cursor.session_id) != (source.harness, source.session_id):
+            raise HistoryConflict("legacy copied prefix identifies another Native source")
+        self.guard()
+        suffix = self.adapter(source.harness).read_history(
+            ReadHistoryRequest(full.session, self.budget.remaining(), cursor, self.read_dry_run)
+        )
+        self.guard()
+        if (
+            not isinstance(suffix, ReadHistoryResult)
+            or suffix.cursor != full.cursor
+            or (suffix.session.harness, suffix.session.session_id)
+            != (source.harness, source.session_id)
+        ):
+            raise HistoryConflict("legacy Native source changed during import identity recovery")
+        suffix_ids = {event.event_id for event in suffix.events}
+        if not suffix_ids <= {event.event_id for event in full.events}:
+            raise HistoryConflict("legacy suffix has unknown copied-event identities")
+        copied = tuple(event for event in full.events if event.event_id not in suffix_ids)
+        if not losses and tuple(_payload_digest(event) for event in copied) != tuple(
+            _payload_digest(event) for event in expected
+        ):
+            raise HistoryConflict("legacy imported context changed before recovery")
+        return {
+            "canonical": [event.event_id for event in expected],
+            "native": {event.event_id: _payload_digest(event) for event in copied},
+            "location": native_location(self.data_origin(full.session)),
+        }
+
+    def recover_pending(self, pending, events, updates, imports):
+        from .harnesses.base import MissingHistory
+
+        projection = _boundary(pending["boundary"])
+        expected = events[: projection.event_count]
+        if len(expected) != projection.event_count or projection.last_event_id != (
+            expected[-1].event_id if expected else None
+        ):
+            raise HistoryConflict("legacy pending import has another canonical context")
+        candidate = pending.get("candidate")
+        if candidate is None:
+            if self.request.harness != pending["harness"] or self.request.session_id is None:
+                raise HistoryConflict(
+                    "Native import outcome is unknown; do not repeat its creation"
+                )
+            source = SourceIdentity(pending["harness"], self.request.session_id)
+            native = self.native(source)
+            losses = ()
+        else:
+            source = _source(candidate["source"])
+            if source.harness != pending["harness"] or candidate.get("verified") is not True:
+                raise HistoryConflict("legacy Native import candidate is not exact")
+            native = self.native(source)
+            native = replace(
+                native,
+                owner=None,
+                endpoints={},
+                runtime_context=None,
+                history_context=candidate.get("history_context"),
+            )
+            losses = _losses(candidate["losses"])
+        result = self.read(source, native=native)
+        if isinstance(result, MissingHistory):
+            raise HistoryConflict("legacy Native import readback is missing; retain its intent")
+        evidence = getattr(self.adapter(source.harness), "legacy_import_evidence", None)
+        if not callable(evidence):
+            raise HistoryConflict("legacy Native import has no supported prefix recovery")
+        cursor, recorded_projection = evidence(result.session, self.budget.remaining())
+        if recorded_projection != projection:
+            raise HistoryConflict("legacy Native import has another recorded projection")
+        imports[(source.harness, source.session_id)] = self.recover_copied_ids(
+            source, result, cursor, projection, expected, losses
+        )
+        updates.append(self.data_origin(result.session))
+
+    def execute(self):
+        if self.request.expected_source is None:
+            self.recover_legacy()
+        elif self.store._pending() is not None:
+            raise HistoryConflict("legacy Native import needs recovery outside a managed tick")
         if self.request.expected_source is not None:
             self.collect(self.request.expected_source)
             return self.finish("checkpoint", self.request.expected_source)
@@ -2526,7 +2811,7 @@ def synchronize(
     request: SyncRequest,
     *,
     warning: Callable[[str], None] | None = None,
-    before_materialize: Callable[[SourceIdentity | None, SourceIdentity | None], None]
+    before_materialize: Callable[[SourceIdentity | None, SourceIdentity | None, dict | None], None]
     | None = None,
     _read_dry_run: bool | None = None,
     _checkpoint_guard: Callable[[], None] | None = None,

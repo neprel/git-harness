@@ -17,7 +17,7 @@ import tempfile
 import time
 import uuid
 from collections.abc import Iterator, Mapping
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass, field
 from dataclasses import replace as dataclass_replace
 from functools import lru_cache
@@ -64,7 +64,9 @@ class Target:
         return self.path.parent / f".{self.path.name}.runtime"
 
 
-HISTORY_FIELDS = frozenset({"history_context", "history_cwd", "history_import", "history_path"})
+HISTORY_FIELDS = frozenset(
+    {"history_context", "history_cwd", "history_import", "history_path", "history_sources"}
+)
 
 
 def action_endpoints(record):
@@ -74,6 +76,14 @@ def action_endpoints(record):
         for key, value in record.items()
         if key != "session_id" and key not in HISTORY_FIELDS
     }
+
+
+def pending_address(harness, record):
+    return (
+        harness == "antigravity"
+        and "api_address" in record
+        and set(record) <= {"api_address", "history_import", "history_sources"}
+    )
 
 
 def invalid(message: str, *, user_message: str | None = None) -> GitHarnessError:
@@ -188,9 +198,7 @@ def validate_registration(data: dict) -> dict:
                 continue
             if not isinstance(record, dict):
                 raise ValueError("invalid harness record")
-            if not (
-                pending_record(record) or key == "antigravity" and set(record) == {"api_address"}
-            ):
+            if not (pending_record(record) or pending_address(key, record)):
                 nonempty(record["pane_id"] if key == "tmux" else record["session_id"])
             for name, value in record.items():
                 nonempty(value)
@@ -233,26 +241,24 @@ def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None
     contexts = {(native.launch_directory, native.history_context) for native in matches}
     if len(contexts) > 1:
         from .harnesses import HARNESSES
-        from .history import HistoryStore, SourceIdentity
-        from .validation import duration
 
-        snapshot = HistoryStore(target).snapshot()
-        key = SourceIdentity(data["harness"], record["session_id"]).key
-        entry = snapshot.sessions.get(key) if snapshot else None
-        if entry is None or entry.history_context is None:
-            raise invalid("saved Native source has ambiguous local read origins")
-        from .runtime import Budget
-
-        budget = Budget(duration(DEFAULTS.timeout))
-        contexts = set()
+        adapter = HARNESSES.get(data["harness"])
+        prepare = getattr(adapter, "prepare_read_origin", None)
+        normalized = []
         for item in matches:
-            selected = validated_read_context(
-                item,
-                entry.history_context,
-                HARNESSES.get(item.harness),
-                budget.remaining(),
-            )
-            contexts.add((selected.launch_directory, selected.history_context))
+            if callable(prepare):
+                from .validation import duration
+
+                item, recheck = prepare(item, target, duration(DEFAULTS.timeout))
+                if item is None or not callable(recheck):
+                    raise invalid("saved Native source has ambiguous local read origins")
+                recheck()
+            if item not in normalized:
+                normalized.append(item)
+        from .history_origins import distinct
+
+        matches = distinct(normalized)
+        contexts = {(native.launch_directory, native.history_context) for native in matches}
         if len(contexts) != 1:
             raise invalid("saved Native source has ambiguous local read origins")
     cwd, context = next(iter(contexts)) if contexts else (target.launch_directory, None)
@@ -428,6 +434,20 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
                 **{f"tmux_{key}": value for key, value in captured.get("tmux", {}).items()},
             },
         )
+        prepare = getattr(adapter, "prepare_read_origin", None)
+        if callable(prepare):
+            try:
+                observed, recheck = prepare(native, target, budget.remaining())
+                if (
+                    observed is not None
+                    and callable(recheck)
+                    and dataclass_replace(observed, history_context=native.history_context)
+                    == native
+                ):
+                    recheck()
+                    native = observed
+            except (OSError, ValueError, GitHarnessError):
+                pass  # Read-location cleanup cannot veto an actual Native recipient.
         if native not in results:
             results.append(native)
     if not same_registration(read_registration(target), captured):
@@ -508,25 +528,30 @@ def atomic_json(path: Path, data: dict) -> None:
         Path(name).unlink(missing_ok=True)
 
 
-def _runtime_directory(target: Target) -> Path:
-    folder = target.runtime_directory
-    folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-    ignore = folder / ".gitignore"
-    try:
-        descriptor = os.open(ignore, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    except FileExistsError:
-        pass
-    else:
-        with os.fdopen(descriptor, "w") as stream:
-            stream.write("*\n")
-    return folder
-
-
 @contextmanager
 def mutation_lock(target: Target, timeout: float) -> Iterator[None]:
     """OS lock releases on process death; no stale PID can remove a live lock."""
     target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     anchor = target.path.with_name("." + target.path.name + ".lock")
+    legacy = target.runtime_directory / "mutation.lock"
+    if legacy.exists() or legacy.is_symlink():
+        before = legacy.lstat()
+        if (
+            not stat.S_ISREG(before.st_mode)
+            or before.st_size != 0
+            or os.name != "nt"
+            and (before.st_uid != os.getuid() or before.st_mode & 0o077)
+        ):
+            raise invalid("legacy publication lock is not an empty private regular file")
+        with suppress(FileExistsError):
+            os.link(legacy, anchor, follow_symlinks=False)
+        current = legacy.lstat()
+        linked = anchor.lstat()
+        if (current.st_dev, current.st_ino) != (before.st_dev, before.st_ino) or (
+            linked.st_dev,
+            linked.st_ino,
+        ) != (before.st_dev, before.st_ino):
+            raise invalid("legacy and adjacent publication locks have different identities")
     descriptor = os.open(
         anchor,
         os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0),
@@ -648,7 +673,11 @@ def register(
     if callable(prepare_origin):
         try:
             read_origin, recheck_origin = prepare_origin(session, target, budget.remaining())
-            if read_origin is not None and read_origin != session:
+            if (
+                read_origin is not None
+                and dataclass_replace(read_origin, history_context=session.history_context)
+                != session
+            ):
                 raise invalid("Native read-origin preparation changed its source")
             if not callable(recheck_origin):
                 raise invalid("Native read-origin preparation has no context recheck")
@@ -701,6 +730,10 @@ def _registration_data(previous, session):
     old = (previous or {}).get(session.harness, {})
     if old.get("session_id") == session.session_id:
         record.update({key: old[key] for key in HISTORY_FIELDS if key in old})
+    else:
+        from .history_origins import retain_previous
+
+        record = retain_previous(record, old)
     for key in ("socket", "url", "api_address", "model_id", "agent_state"):
         if key in session.endpoints:
             record[key] = nonempty(session.endpoints[key])

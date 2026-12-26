@@ -51,17 +51,31 @@ class Adapter:
         probe_after_exit=True,
     )
 
+    def prepare_read_origin(self, selected, target, timeout):
+        from .read_context import data_only
+
+        return data_only(selected), lambda: None
+
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:
-        if (request.registration_path is not None or request.history_context is not None
-                or request.launch_process is not None):
+        if (
+            request.registration_path is not None
+            or request.history_context is not None
+            or request.launch_process is not None
+        ):
             from . import witness
 
             try:
                 return witness.discover(request)
             except (
-                OSError, ValueError, TypeError, KeyError, RuntimeError, NotImplementedError,
+                OSError,
+                ValueError,
+                TypeError,
+                KeyError,
+                RuntimeError,
+                NotImplementedError,
                 GitHarnessError,
-                witness.APIError, witness.psutil.Error,
+                witness.APIError,
+                witness.psutil.Error,
             ):
                 return Unsupported(Capability.DISCOVER, "OpenCode current frontend is unavailable")
         if request.session_id and self.capabilities.supported:
@@ -88,6 +102,11 @@ class Adapter:
         from .send import send
 
         return send(request)
+
+    def legacy_import_evidence(self, native, timeout):
+        from .read_context import legacy_import_evidence
+
+        return legacy_import_evidence(native, timeout)
 
     def read_history(
         self, request: ReadHistoryRequest

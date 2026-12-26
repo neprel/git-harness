@@ -14,13 +14,14 @@ from git_harness.history import HistoryConflict
 def selected(tmp_path):
     target = session.Target(tmp_path.resolve() / "agent.json", tmp_path.resolve())
     previous = {
-        "agent_id": "keep-logical", "harness": "claude",
+        "agent_id": "keep-logical",
+        "harness": "claude",
         "claude": {"session_id": "keep-other-native"},
     }
     session.atomic_json(target.path, previous)
     target.runtime_directory.mkdir()
     old = target.runtime_directory / "owners.json"
-    old.write_text('old read-origin bytes; not parsed as process admission')
+    old.write_text("old read-origin bytes; not parsed as process admission")
     return target, previous, old
 
 
@@ -28,21 +29,25 @@ def test_first_addressing_then_native_sid_and_empty_withdrawal_preserve_legacy(s
     target, previous, old = selected
     old_bytes = old.read_bytes()
     pinned = addressing.pin(target, "localhost:12345", timeout=1)
-    assert pinned == {**previous, "harness": "antigravity",
-                      "antigravity": {"api_address": "localhost:12345"}}
+    assert pinned == {
+        **previous,
+        "harness": "antigravity",
+        "antigravity": {"api_address": "localhost:12345"},
+    }
     sid = str(uuid4())
     confirmed = addressing.refresh(
         target, "localhost:12345", sid, "selected-model", "idle", timeout=1
     )
     assert confirmed["antigravity"] == {
-        "session_id": sid, "api_address": "localhost:12345",
-        "model_id": "selected-model", "agent_state": "idle",
+        "session_id": sid,
+        "api_address": "localhost:12345",
+        "model_id": "selected-model",
+        "agent_state": "idle",
     }
     assert addressing.refresh(target, "localhost:12345", "", None, None, timeout=1) == pinned
     assert old.read_bytes() == old_bytes
-    assert {p.name for p in target.runtime_directory.iterdir()} == {
-        "owners.json", ".gitignore", "mutation.lock",
-    }
+    assert {p.name for p in target.runtime_directory.iterdir()} == {"owners.json"}
+    assert target.path.with_name("." + target.path.name + ".lock").read_bytes() == b""
 
 
 def test_new_endpoint_clears_action_data_and_old_live_callback_cannot_take_over(selected):
@@ -64,10 +69,17 @@ def test_new_endpoint_clears_action_data_and_old_live_callback_cannot_take_over(
     assert changed["agent_id"] == pinned_b["agent_id"]
 
 
-@pytest.mark.parametrize("model, state", [
-    (None, "idle"), ("", "idle"), ("bad\0model", "idle"),
-    ("model", None), ("model", "unknown"), ("model", {}),
-])
+@pytest.mark.parametrize(
+    "model, state",
+    [
+        (None, "idle"),
+        ("", "idle"),
+        ("bad\0model", "idle"),
+        ("model", None),
+        ("model", "unknown"),
+        ("model", {}),
+    ],
+)
 def test_invalid_status_never_inherits_previous_model_or_activity(selected, model, state):
     target, _, _ = selected
     sid = str(uuid4())

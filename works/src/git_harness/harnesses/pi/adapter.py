@@ -63,6 +63,11 @@ class Adapter:
 
         return ManagedAdapter().send(request)
 
+    def legacy_import_evidence(self, native, timeout):
+        from .storage import legacy_import_evidence
+
+        return legacy_import_evidence(native, timeout)
+
     def read_history(
         self, request: ReadHistoryRequest
     ) -> ReadHistoryResult | MissingHistory | Unsupported:

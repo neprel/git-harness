@@ -61,6 +61,12 @@ def test_foreground_lease_private_record_and_ctrl_c_cleanup(worker_spec, tmp_pat
     assert service._worker_state(worker_spec.target, observed[0])["state"] == "closed"
     assert log.read_text().startswith("previous\n") and "event count 1" in log.read_text()
     assert "event count 1" in capsys.readouterr().out
+    assert not worker_spec.target.runtime_directory.exists()
+    lease = service._lease_path(
+        worker_spec.target, worker_spec.kind, service._fingerprint(worker_spec)
+    )
+    assert lease.parent == worker_spec.target.path.parent / worker_spec.kind
+    assert lease.read_bytes() == b""
 
 
 def test_failed_initialization_has_no_success_record(worker_spec):
@@ -70,6 +76,7 @@ def test_failed_initialization_has_no_success_record(worker_spec):
     with pytest.raises(OSError), service.worker(worker_spec, initialize):
         pytest.fail("failed worker entered run phase")
     assert service.read_workers(worker_spec.target, "timers") == []
+    assert not worker_spec.target.runtime_directory.exists()
     with service.worker(worker_spec, lambda: None) as (record, duplicate):
         assert not duplicate and uuid.UUID(hex=record.identifier).version == 4
         assert service.worker_is_current(worker_spec)
@@ -574,8 +581,8 @@ def empty_command_worker(worker_spec):
     path = service._record_path(target, record)
     path.parent.mkdir(exist_ok=True)
     atomic_json(path, {**record.public(), "runtime": proof})
-    lease = target.runtime_directory / ("worker-" + proof["fingerprint"] + ".lock")
-    lease.touch()
+    lease = service._lease_path(target, record.kind, proof["fingerprint"], create=True)
+    lease.touch(mode=0o600)
     return target, record, proof, lease
 
 
@@ -687,7 +694,7 @@ def test_sigterm_during_closed_publication_always_releases_lease_and_handler(
         assert not duplicate
         proof = service._worker_state(worker_spec.target, record)
     assert signal.getsignal(signal.SIGTERM) == previous
-    path = worker_spec.target.runtime_directory / ("worker-" + proof["fingerprint"] + ".lock")
+    path = service._lease_path(worker_spec.target, record.kind, proof["fingerprint"])
     with service._lease(path):
         pass
     assert service.worker_status(worker_spec.target, record) == "unknown"

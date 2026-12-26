@@ -66,7 +66,8 @@ def child_sockets(child, budget, *, directory_prefix, filename):
                     continue
                 path = Path(address)
                 if (
-                    path.is_absolute() and path.name == filename
+                    path.is_absolute()
+                    and path.name == filename
                     and path.parent.name.startswith(directory_prefix)
                 ):
                     if process_alive(identity) is not True:
@@ -107,26 +108,6 @@ def namespace():
     if sys.platform == "darwin":
         return "host-process-namespace-v1"
     raise uncertain("local process namespace is unsupported")
-
-
-def private_runtime(target) -> None:
-    """Refuse unsafe existing runtime paths; never chmod user configuration."""
-    path = target.runtime_directory
-    if not path.exists() and not path.is_symlink():
-        return
-    try:
-        info = path.lstat()
-        if (
-            not stat.S_ISDIR(info.st_mode)
-            or path.is_symlink()
-            or (
-                os.name != "nt"
-                and (info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077)
-            )
-        ):
-            raise ValueError
-    except (OSError, ValueError) as error:
-        raise uncertain("local runtime directory is not private and owned") from error
 
 
 def _private_read(path: Path, *, private: bool | None = True) -> dict:

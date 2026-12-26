@@ -221,3 +221,13 @@ def materialize(request):
     verified = history.decode(observed, sid, cwd, native_version=None, leaf_id=projected.leaf_id)
     budget.remaining()
     return WriteHistoryResult(session, projection, True, projected.losses, verified.events)
+
+
+def legacy_import_evidence(session, timeout):
+    """Validate an old copied prefix only while recovering its import identity."""
+    origin = read_context.decode(session)
+    imported = origin.get("import")
+    if imported is None:
+        raise HistoryConflict("legacy Pi import has no recorded copied prefix")
+    value = prefix(session, native.raw_file(origin["session_file"], 256 * 1024**2))
+    return value.cursor, _boundary(imported["projection"])

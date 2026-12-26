@@ -34,12 +34,20 @@ def pin(target, endpoint, sid=None, *, timeout, expected_registration=...):
         record["session_id"] = session_id(sid)
     with mutation_lock(target, timeout):
         before = read_registration(target) if target.path.exists() else None
-        if (expected_registration is not ...
-                and not same_registration(before, expected_registration)):
+        if expected_registration is not ... and not same_registration(
+            before, expected_registration
+        ):
             raise HistoryConflict("Antigravity selection changed before endpoint publication")
         previous = before or {}
-        data = {**previous, "agent_id": previous.get("agent_id") or _new_id(None),
-                "harness": "antigravity", "antigravity": record}
+        from ...history_origins import retain_previous
+
+        record = retain_previous(record, previous.get("antigravity", {}))
+        data = {
+            **previous,
+            "agent_id": previous.get("agent_id") or _new_id(None),
+            "harness": "antigravity",
+            "antigravity": record,
+        }
         atomic_json(target.path, validate_registration(data))
     return data
 
@@ -54,8 +62,11 @@ def refresh(target, endpoint, sid, model_id, agent_state, *, timeout):
     if sid != "":
         record["session_id"] = session_id(sid)
         if (
-            isinstance(model_id, str) and model_id and "\0" not in model_id
-            and isinstance(agent_state, str) and agent_state in STATES
+            isinstance(model_id, str)
+            and model_id
+            and "\0" not in model_id
+            and isinstance(agent_state, str)
+            and agent_state in STATES
         ):
             record.update(model_id=model_id, agent_state=agent_state)
     with mutation_lock(target, timeout):
@@ -65,6 +76,9 @@ def refresh(target, endpoint, sid, model_id, agent_state, *, timeout):
             or previous["antigravity"].get("api_address") != endpoint
         ):
             raise HistoryConflict("Antigravity callback is from another selected frontend")
+        from ...history_origins import retain_previous
+
+        record = retain_previous(record, previous["antigravity"])
         data = {**previous, "antigravity": record}
         atomic_json(target.path, validate_registration(data))
     return data

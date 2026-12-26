@@ -220,3 +220,10 @@ def origin(session):
         )
     except (OSError, ValueError, TypeError, KeyError, RecursionError) as error:
         raise HistoryConflict("Antigravity import receipt cannot be verified") from error
+
+
+def legacy_import_evidence(native, timeout):
+    value = origin(native)
+    if value is None:
+        raise HistoryConflict("legacy Antigravity import has no copied prefix")
+    return value.cursor, value.projection

@@ -694,3 +694,185 @@ def test_conversion_never_discards_only_v1_source_or_import_coordinates(store):
     with pytest.raises(HistoryConflict, match="import identities need recovery"):
         collect(store, A, (event(0, 1),))
     assert files(store) == before
+
+
+class LegacySourceAdapter(SourceAdapter):
+    def __init__(self, directory):
+        super().__init__((event(0, 1), event(1, 3)))
+        self.path = directory / "legacy-native.jsonl"
+        self.path.write_bytes(b"".join(history.encode_event(value) for value in self.events))
+        self.prefix = history.NativeCursor(
+            "synthetic", "A", "synthetic-v1", 1, history._hash(b"prefix")
+        )
+        self.full = replace(self.prefix, record_count=2, prefix_sha256=history._hash(b"full"))
+        self.projection = history.ProjectionBoundary(1, 1, event(0, 1, B).event_id)
+        self.bad_prefix = False
+        self.reads_with_cursor = 0
+
+    def read_history(self, request):
+        from git_harness.harnesses.base import ReadHistoryResult
+
+        self.calls += 1
+        values = self.events
+        if request.cursor is not None:
+            self.reads_with_cursor += 1
+            if self.bad_prefix or request.cursor != self.prefix:
+                raise HistoryConflict("legacy Native prefix changed")
+            values = values[1:]
+        native = replace(request.session, history_path=self.path)
+        return ReadHistoryResult(native, values, self.full, projection=None)
+
+    def legacy_import_evidence(self, native, timeout):
+        return self.prefix, self.projection
+
+
+def legacy_import_layout(store, adapter, *, pending=False):
+    from git_harness.session import atomic_json
+
+    selected_source(store)
+    original = event(0, 1, B)
+    raw = history.encode_event(original)
+    boundary = adapter.projection
+    name = "2026-12-26.001.jsonl"
+    store.root.mkdir(parents=True)
+    (store.root / name).write_bytes(raw)
+    original_cursor = replace(adapter.prefix, session_id=B.session_id)
+    entries = {
+        B.key: history._checkpoint_record(
+            history.SessionCheckpoint(B, original_cursor, boundary, generation=1)
+        )
+    }
+    if not pending:
+        entries[A.key] = history._checkpoint_record(
+            history.SessionCheckpoint(
+                A,
+                adapter.full,
+                boundary,
+                imported_cursor=adapter.prefix,
+                projection=boundary,
+                generation=1,
+                history_context="legacy Native location",
+            )
+        )
+    index = history._empty_index()
+    index.update(
+        revision=1,
+        event_count=1,
+        source=history.asdict(B if pending else A),
+        sessions=entries,
+        segments=[history.asdict(history.Segment(name, len(raw), history._hash(raw), 1, False))],
+        identities={original.event_id: history._payload_digest(original)},
+        last_date="2026-12-26",
+    )
+    store.index_path.write_bytes(history._encode(index) + b"\n")
+    if pending:
+        store.runtime.mkdir(mode=0o700)
+        atomic_json(
+            store.import_path,
+            {
+                "version": 1,
+                "id": "123456781234423483451234567890ab",
+                "harness": "synthetic",
+                "boundary": history.asdict(boundary),
+                "candidate": {
+                    "source": history.asdict(A),
+                    "losses": [],
+                    "verified": True,
+                    "history_context": "legacy Native location",
+                },
+            },
+        )
+    return original
+
+
+@pytest.mark.parametrize("pending", [False, True])
+@pytest.mark.parametrize("local_pair", [False, True])
+def test_real_sync_recovers_old_import_ids_and_collects_own_suffix_once(
+    store, tmp_path, pending, local_pair
+):
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    adapter = LegacySourceAdapter(tmp_path)
+    original = legacy_import_layout(store, adapter, pending=pending)
+    if local_pair:
+        make_legacy_pair(store)
+    result = history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5))
+    assert result.added_count == 1 and adapter.reads_with_cursor == 1
+    assert store.snapshot().events == (original, adapter.events[1])
+    imported = import_metadata(read_registration(store.target)["synthetic"])
+    assert imported["imports"]["A"]["native"] == {
+        adapter.events[0].event_id: history._payload_digest(adapter.events[0])
+    }
+    assert imported["imports"]["A"]["canonical"] == [original.event_id]
+    assert not store.runtime.exists() and not store.target.runtime_directory.exists()
+    assert (
+        "cursor" not in store.index_path.read_text()
+        and "prefix_sha256" not in store.target.path.read_text()
+    )
+    before = files(store)
+    assert (
+        history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5)).added_count
+        == 0
+    )
+    assert files(store) == before and adapter.reads_with_cursor == 1
+
+
+def test_changed_legacy_import_prefix_preserves_all_old_recovery_bytes(store, tmp_path):
+    adapter = LegacySourceAdapter(tmp_path)
+    legacy_import_layout(store, adapter)
+    adapter.bad_prefix = True
+    before = files(store)
+    registration = store.target.path.read_bytes()
+    with pytest.raises(HistoryConflict, match="prefix changed"):
+        history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5))
+    assert store.target.path.read_bytes() == registration
+    # The only permitted addition is the empty adjacent kernel anchor.
+    assert {path: files(store)[path] for path in before} == before
+    assert json.loads(store.index_path.read_bytes())["version"] == 1
+
+
+def make_legacy_pair(store):
+    old = json.loads(store.index_path.read_bytes())
+    entries = old["sessions"]
+    shared = {
+        **old,
+        "version": 2,
+        "sessions": {key: history._portable_record(entry) for key, entry in entries.items()},
+    }
+    raw = history._encode(shared) + b"\n"
+    store.runtime.mkdir(mode=0o700, exist_ok=True)
+    store.index_path.write_bytes(raw)
+    source_events = tuple(
+        history.decode_event(line)
+        for path in sorted(store.root.glob("*.jsonl"))
+        for line in path.read_bytes().splitlines(keepends=True)
+    )
+    local = {
+        "version": 1,
+        "shared_sha256": history._hash(raw),
+        "boundary": history.asdict(
+            history.ProjectionBoundary(1, len(source_events), source_events[-1].event_id)
+        ),
+        "canonical_sha256": history._hash(
+            b"".join(history.encode_event(event) for event in source_events)
+        ),
+        "sessions": entries,
+    }
+    store.local_path.write_bytes(history._encode(local) + b"\n")
+
+
+@pytest.mark.parametrize("pending", [False, True])
+def test_legacy_preview_validates_recovery_but_changes_no_descriptor_or_runtime_bytes(
+    store, tmp_path, pending
+):
+    adapter = LegacySourceAdapter(tmp_path)
+    legacy_import_layout(store, adapter, pending=pending)
+    make_legacy_pair(store)
+    before, descriptor = files(store), store.target.path.read_bytes()
+    result = history.synchronize(
+        store, {"synthetic": adapter}, {}, history.SyncRequest(5, dry_run=True)
+    )
+    assert result.dry_run and result.added_count == 1 and adapter.reads_with_cursor == 1
+    assert files(store) == before and store.target.path.read_bytes() == descriptor
+    assert store.runtime.exists()

@@ -8,6 +8,7 @@ import math
 import os
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import tempfile
@@ -183,7 +184,6 @@ def _worker_state(target: Target, record: WorkerRecord) -> dict:
     return _load(_proof_path(target, record.identifier))
 
 
-
 def _resource_owner(value):
     """Legacy/new worker recipient process only; ignore old activation metadata."""
     from .session import RuntimeOwner
@@ -191,22 +191,62 @@ def _resource_owner(value):
     process = ProcessIdentity(**value["process"])
     agent = value["agent_id"]
     if (
-        not isinstance(agent, str) or not agent
-        or type(process.pid) is not int or process.pid <= 0
+        not isinstance(agent, str)
+        or not agent
+        or type(process.pid) is not int
+        or process.pid <= 0
         or type(process.created_at) not in {int, float}
-        or not math.isfinite(process.created_at) or process.created_at <= 0
+        or not math.isfinite(process.created_at)
+        or process.created_at <= 0
     ):
         raise ValueError("worker Native process association is invalid")
     return RuntimeOwner(agent, process)
+
 
 def _record_path(target: Target, record: WorkerRecord) -> Path:
     return target.path.parent / record.kind / f"{record.identifier}.pid"
 
 
+def _lease_path(target, kind, fingerprint, *, create=False):
+    folder = target.path.parent / kind
+    path = folder / f".worker-{fingerprint}.lock"
+    legacy = target.runtime_directory / f"worker-{fingerprint}.lock"
+    if not create:
+        return path if path.exists() else legacy
+    if folder.is_symlink():
+        raise ValueError("worker tracking directory is an unsafe alias")
+    folder.mkdir(mode=0o700, exist_ok=True)
+    if legacy.exists() or legacy.is_symlink():
+        info = legacy.lstat()
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or info.st_size != 0
+            or os.name != "nt"
+            and (info.st_uid != os.getuid() or info.st_mode & 0o077)
+        ):
+            raise ValueError("legacy worker lock is not an empty private regular file")
+        with suppress(FileExistsError):
+            os.link(legacy, path, follow_symlinks=False)
+        if not legacy.samefile(path):
+            raise ValueError("worker lock has different kernel identities")
+    return path
+
+
 @contextmanager
 def _lease(path: Path) -> Iterator[None]:
     """Nonblocking equivalence lock, automatically released on worker death."""
-    descriptor = os.open(path, os.O_RDWR | os.O_CREAT, 0o600)
+    descriptor = os.open(
+        path, os.O_RDWR | os.O_CREAT | os.O_NONBLOCK | getattr(os, "O_NOFOLLOW", 0), 0o600
+    )
+    info = os.fstat(descriptor)
+    if (
+        not stat.S_ISREG(info.st_mode)
+        or info.st_size != 0
+        or os.name != "nt"
+        and (info.st_uid != os.getuid() or info.st_mode & 0o077)
+    ):
+        os.close(descriptor)
+        raise ValueError("worker lock is not an empty private regular file")
     try:
         if os.name == "nt":
             import msvcrt
@@ -239,10 +279,15 @@ def _unique_identifier(target: Target, kind: str) -> str:
 
 
 def _recipient_endpoints(native):
-    return {
-        key: value for key, value in native.endpoints.items()
-        if key in {"socket", "url", "api_address"}
-    } if native is not None else {}
+    return (
+        {
+            key: value
+            for key, value in native.endpoints.items()
+            if key in {"socket", "url", "api_address"}
+        }
+        if native is not None
+        else {}
+    )
 
 
 def worker_is_current(spec: WorkerSpec) -> bool:
@@ -530,7 +575,7 @@ def worker_status(target: Target, record: WorkerRecord) -> str:
         if proof["state"] == "closed":
             # Closed is a publication state, not positive process exit.
             return "unknown" if empty else "running"
-        path = target.runtime_directory / f"worker-{fingerprint}.lock"
+        path = _lease_path(target, record.kind, fingerprint)
         # Read-only inspection: do not create a missing lock.
         if not path.is_file():
             return "unknown"
@@ -666,7 +711,7 @@ def worker(
             for report in read_workers(spec.target, spec.kind):
                 if report["status"] == "stale":
                     _remove(spec.target, _record(report, spec.kind))
-            lease = _lease(spec.target.runtime_directory / f"worker-{fingerprint}.lock")
+            lease = _lease(_lease_path(spec.target, spec.kind, fingerprint, create=True))
             try:
                 lease.__enter__()
             except (BlockingIOError, PermissionError):
@@ -692,7 +737,8 @@ def worker(
                 initialize()
                 current = read_registration(spec.target)
                 if (
-                    not same_registration(current, data) or not worker_is_current(spec)
+                    not same_registration(current, data)
+                    or not worker_is_current(spec)
                     or process_alive(spec.owner.process) is not True
                 ):
                     raise GitHarnessError(
@@ -717,11 +763,18 @@ def worker(
                 folder.mkdir(mode=0o700, exist_ok=True)
                 ignore = folder / ".gitignore"
                 existing = ignore.read_text() if ignore.exists() else ""
-                if "*.pid" not in existing.splitlines() and "*" not in existing.splitlines():
+                missing = [
+                    rule
+                    for rule in ("*.pid", ".worker-*.lock")
+                    if rule not in existing.splitlines() and "*" not in existing.splitlines()
+                ]
+                if missing:
                     descriptor = os.open(ignore, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
                     with os.fdopen(descriptor, "w") as stream:
                         stream.write(
-                            ("\n" if existing and not existing.endswith("\n") else "") + "*.pid\n"
+                            ("\n" if existing and not existing.endswith("\n") else "")
+                            + "\n".join(missing)
+                            + "\n"
                         )
                 _exclusive_json(
                     _record_path(spec.target, record),
@@ -733,7 +786,8 @@ def worker(
                             "argv": process.cmdline(),
                             "fingerprint": fingerprint,
                             "owner": {
-                                "agent_id": owner.agent_id, "process": asdict(owner.process),
+                                "agent_id": owner.agent_id,
+                                "process": asdict(owner.process),
                             },
                             "recipient": {
                                 "harness": spec.native.harness,
@@ -938,10 +992,16 @@ def _prepare_worker_stop(
                         stopped.append(record.identifier)
                         continue
                     raise conflict("captured worker record missing before confirmed exit") from None
-                selection.append((record.kind, {
-                    **record.public(), "id": record.identifier,
-                    "status": worker_status(target, record),
-                }))
+                selection.append(
+                    (
+                        record.kind,
+                        {
+                            **record.public(),
+                            "id": record.identifier,
+                            "status": worker_status(target, record),
+                        },
+                    )
+                )
         else:
             for kind, selector in (("watchers", watcher), ("timers", timer)):
                 if (watcher is not None or timer is not None) and selector is None:
@@ -1033,9 +1093,13 @@ def _prepare_worker_stop(
                 with mutation_lock(target, remaining):
                     latest = callback_proof()
                     definition = proof.get("definition")
-                    if _captured is None and definition is not None and (
-                        latest.get("triggers", {}).get(kind, {}).get(definition["name"])
-                        != data.get("triggers", {}).get(kind, {}).get(definition["name"])
+                    if (
+                        _captured is None
+                        and definition is not None
+                        and (
+                            latest.get("triggers", {}).get(kind, {}).get(definition["name"])
+                            != data.get("triggers", {}).get(kind, {}).get(definition["name"])
+                        )
                     ):
                         raise conflict("saved definition changed during cleanup")
                     path = _record_path(target, record)
@@ -1072,13 +1136,13 @@ def _prepare_worker_stop(
                         if agent_id is not None and record.agent_id != agent_id:
                             continue
                         try:
-                            if (
-                                expected_owner is not None
-                                and _resource_owner(_worker_state(target, record)["owner"])
-                                != _resource_owner({
+                            if expected_owner is not None and _resource_owner(
+                                _worker_state(target, record)["owner"]
+                            ) != _resource_owner(
+                                {
                                     "agent_id": expected_owner.agent_id,
                                     "process": asdict(expected_owner.process),
-                                })
+                                }
                             ):
                                 continue
                         except (OSError, GitHarnessError, KeyError, TypeError, ValueError):
@@ -1281,8 +1345,12 @@ def run_foreground(
                 if not quiet:
                     from .presentation import worker_message
 
-                    print(worker_message(spec.kind, record.name, record.identifier,
-                                         existing=duplicate), flush=True)
+                    print(
+                        worker_message(
+                            spec.kind, record.name, record.identifier, existing=duplicate
+                        ),
+                        flush=True,
+                    )
                     if verbose:
                         print(f"worker {record.identifier} PID {record.pid}", flush=True)
                 if not duplicate:

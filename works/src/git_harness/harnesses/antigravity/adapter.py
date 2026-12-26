@@ -27,6 +27,18 @@ class Adapter:
         ),
     )
 
+    def prepare_read_origin(self, selected, target, timeout):
+        from dataclasses import replace
+
+        from . import read_context
+
+        if selected.history_context is None:
+            return selected, lambda: None
+        # Client release is observation data, not part of a source location.
+        return replace(
+            selected, history_context=read_context.encode(selected, read_context.home(selected))
+        ), lambda: None
+
     def discover(self, request):
         if not native.SUPPORTED:
             return Unsupported(Capability.DISCOVER, "Antigravity native platform is unverified")
@@ -161,6 +173,11 @@ class Adapter:
             sid,
             settings,
         )
+
+    def legacy_import_evidence(self, native, timeout):
+        from .read_context import legacy_import_evidence
+
+        return legacy_import_evidence(native, timeout)
 
     def read_history(self, request):
         if not native.SUPPORTED:

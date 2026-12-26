@@ -208,7 +208,10 @@ def _locate(native, home, relative):
 def read(request, environment):
     deadline = _deadline(request.timeout)
     _budget(deadline)
-    native = request.session
+    from . import read_context
+
+    native = read_context.resolve(request.session)
+    request = replace(request, session=native)
     if native.harness != "claude":
         raise HistoryConflict("Claude history request identifies another harness")
     session_id(native.session_id)
@@ -396,3 +399,29 @@ def materialize(request):
     ):
         raise HistoryConflict("Claude fresh import could not be verified")
     return WriteHistoryResult(verified.session, projection, True, losses, verified.events)
+
+
+def legacy_import_evidence(native, timeout):
+    """Validate old bytes for one import conversion, never normal read admission."""
+    from . import read_context
+
+    native = read_context.resolve(native)
+    home = read_context.home(native)
+    relative = _relative(
+        {"CLAUDE_CONFIG_DIR": str(home)}, native.launch_directory, native.session_id
+    )
+    evidence = _sidecar(home, native.session_id, relative)
+    path = _locate(native, home, relative)
+    if evidence is None:
+        raise HistoryConflict("legacy Native import has no recorded copied prefix")
+    with _regular_file(path) as stream:
+        raw = stream.read(evidence["byte_offset"])
+    if (
+        len(raw) != evidence["byte_offset"]
+        or hashlib.sha256(raw).hexdigest() != evidence["prefix_sha256"]
+    ):
+        raise HistoryConflict("legacy Native import prefix changed")
+    copied = decode(raw, native.session_id, native.launch_directory)
+    if copied.cursor.record_count != evidence["record_count"]:
+        raise HistoryConflict("legacy Native import record count differs")
+    return copied.cursor, ProjectionBoundary(**evidence["projection"])

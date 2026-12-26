@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 from ...history import NativeCursor, ProjectionBoundary, _boundary, _cursor, _cursor_record, _shape
@@ -93,3 +93,23 @@ def bound_client(native):
     if selected is not None and origin.capture(backend, client.endpoint.url) != selected:
         raise APIError("captured native history origin changed")
     return client, backend
+
+
+def data_only(native):
+    """Persistent coordinates only; an in-memory instance has no cold locator."""
+    if native.history_context is None:
+        return native
+    value = json.loads(native.history_context, object_pairs_hook=_object)
+    selected = origin.validate(value["origin"])
+    cwd = origin.canonical(value["launch_directory"])
+    if cwd != native.launch_directory:
+        raise ValueError("native read directory differs")
+    context = None if selected["database"] == ":memory:" else encode(selected, cwd)
+    return replace(native, history_context=context)
+
+
+def legacy_import_evidence(native, timeout):
+    value = parse(native.history_context, native.session_id)
+    if value.imported_cursor is None or value.projection is None:
+        raise ValueError("legacy Native import has no exact copied prefix")
+    return value.imported_cursor, value.projection

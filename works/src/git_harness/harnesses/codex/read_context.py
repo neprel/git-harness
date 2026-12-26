@@ -52,3 +52,15 @@ def home(native):
         return _path(record["home"])
     except (OSError, ValueError, TypeError, RuntimeError) as error:
         raise HistoryConflict("Codex history origin cannot be verified") from error
+
+
+def resolve(native):
+    """A saved read location does not need a former process or caller cwd."""
+    from dataclasses import replace
+
+    if native.owner is not None or native.history_context is None:
+        return native
+    value = _json(native.history_context)
+    restored = replace(native, launch_directory=_path(value["launch_directory"]))
+    home(restored)
+    return restored

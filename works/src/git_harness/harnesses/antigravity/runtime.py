@@ -150,9 +150,19 @@ def _observe(payload, timeout=1.0):
         raise HistoryConflict("Antigravity status payload is unverified")
     _warn_fields(
         payload,
-        {"cwd", "conversation_id", "session_id", "agent_state", "model", "version",
-         "cost", "context_window", "workspace"},
-        ("version", "model", "agent_state"), operation="status observation",
+        {
+            "cwd",
+            "conversation_id",
+            "session_id",
+            "agent_state",
+            "model",
+            "version",
+            "cost",
+            "context_window",
+            "workspace",
+        },
+        ("version", "model", "agent_state"),
+        operation="status observation",
     )
     process, cwd, home, environment = parent(payload)
     sid = payload.get("conversation_id")
@@ -175,17 +185,29 @@ def _observe(payload, timeout=1.0):
     model = payload.get("model")
     model_id = model.get("id") if isinstance(model, dict) else None
     state = payload.get("agent_state")
-    if (isinstance(model_id, str) and model_id and "\0" not in model_id
-            and isinstance(state, str) and state in STATES):
+    if (
+        isinstance(model_id, str)
+        and model_id
+        and "\0" not in model_id
+        and isinstance(state, str)
+        and state in STATES
+    ):
         endpoints.update(model_id=model_id, agent_state=state)
     observed = NativeSession(
-        "antigravity", sid, cwd, endpoints,
+        "antigravity",
+        sid,
+        cwd,
+        endpoints,
         history_path=home / ".gemini/antigravity-cli/conversations" / (sid + ".db"),
         owner=RuntimeOwner("", identity),
         history_context=read_context.encode(
-            NativeSession("antigravity", sid, cwd), home,
-            client_version=payload.get("version") if isinstance(payload.get("version"), str)
-            and payload["version"] and "\0" not in payload["version"] else None,
+            NativeSession("antigravity", sid, cwd),
+            home,
+            client_version=payload.get("version")
+            if isinstance(payload.get("version"), str)
+            and payload["version"]
+            and "\0" not in payload["version"]
+            else None,
         ),
         runtime_context=json.dumps({"target": str(target.path)}, separators=(",", ":")),
     )
@@ -198,14 +220,21 @@ def _observe(payload, timeout=1.0):
     if environment.get("TMUX_PANE"):
         from ...tmux import TmuxTransport
 
-        observed = replace(observed, endpoints={
-            **observed.endpoints, **TmuxTransport().discover_current(
-                observed, environment, min(0.1, budget.remaining() / 4),
-            ),
-        })
+        observed = replace(
+            observed,
+            endpoints={
+                **observed.endpoints,
+                **TmuxTransport().discover_current(
+                    observed,
+                    environment,
+                    min(0.1, budget.remaining() / 4),
+                ),
+            },
+        )
     budget.remaining()
     return (
-        DiscoverResult(observed, ("Native statusLine SID", "actual originating endpoint")), origin,
+        DiscoverResult(observed, ("Native statusLine SID", "actual originating endpoint")),
+        origin,
     )
 
 
@@ -323,7 +352,7 @@ def require_inactive_profile(target, home, owners=(), *, executable=None, budget
 
 def _selected_data(session, registration_path=None):
     """Ephemeral target association only; no saved PID/generation/view file."""
-    from ...session import _object, read_registration
+    from ...session import _object, action_endpoints, read_registration
 
     value = json.loads(session.runtime_context, object_pairs_hook=_object)
     if not isinstance(value, dict) or set(value) != {"target"}:
@@ -338,10 +367,10 @@ def _selected_data(session, registration_path=None):
     if (
         data["harness"] != "antigravity"
         or data["antigravity"].get("session_id") != session.session_id
-        or {key: value for key, value in data["antigravity"].items() if key != "session_id"}
-        != {key: value for key, value in session.endpoints.items()
-            if not key.startswith("tmux_")}
-        or session.owner is None or data["agent_id"] != session.owner.agent_id
+        or action_endpoints(data["antigravity"])
+        != {key: value for key, value in session.endpoints.items() if not key.startswith("tmux_")}
+        or session.owner is None
+        or data["agent_id"] != session.owner.agent_id
     ):
         raise HistoryConflict("Antigravity selected conversation changed")
     return data
@@ -371,8 +400,11 @@ def current_selected(session, timeout):
     status = effective_status(process, session.launch_directory, home)
     arguments = managed_arguments(status.get("command")) if isinstance(status, dict) else None
     if (
-        not isinstance(status, dict) or status.get("enabled", True) is not True
-        or arguments is None or len(arguments) != 2 or arguments[0] != "--delegate"
+        not isinstance(status, dict)
+        or status.get("enabled", True) is not True
+        or arguments is None
+        or len(arguments) != 2
+        or arguments[0] != "--delegate"
     ):
         raise HistoryConflict("Antigravity current-ID integration is disabled or changed")
     budget.remaining()
@@ -380,11 +412,14 @@ def current_selected(session, timeout):
         raise HistoryConflict("Antigravity selected conversation changed")
     state = session.endpoints.get("agent_state")
     activity = {
-        "idle": Activity.IDLE, "working": Activity.BUSY,
-        "tool_use": Activity.BUSY, "reviewing": Activity.WAITING,
+        "idle": Activity.IDLE,
+        "working": Activity.BUSY,
+        "tool_use": Activity.BUSY,
+        "reviewing": Activity.WAITING,
     }.get(state, Activity.UNKNOWN)
     return ProbeResult(
-        True if activity != Activity.UNKNOWN else None, activity,
+        True if activity != Activity.UNKNOWN else None,
+        activity,
         "current Native endpoint and last status observation",
         safe_queue=state in {"idle", "working"},
     )
@@ -392,7 +427,7 @@ def current_selected(session, timeout):
 
 def discover_current(request):
     """Find the Native listener for the selected standalone endpoint/profile."""
-    from ...session import read_registration
+    from ...session import action_endpoints, read_registration
     from .addressing import address
 
     budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
@@ -403,8 +438,10 @@ def discover_current(request):
         raise HistoryConflict("Antigravity selected conversation changed")
     endpoint = address(record.get("api_address"))
     candidate = NativeSession(
-        "antigravity", session_id(request.session_id), request.launch_directory,
-        endpoints={key: value for key, value in record.items() if key != "session_id"},
+        "antigravity",
+        session_id(request.session_id),
+        request.launch_directory,
+        endpoints=action_endpoints(record),
         history_context=request.history_context,
     )
     try:
@@ -415,10 +452,9 @@ def discover_current(request):
     for process in psutil.process_iter(["exe", "name", "uids"]):
         budget.remaining()
         info = process.info
-        if (
-            str(info.get("name", "")).lower() not in {"agy", "antigravity"}
-            and Path(info.get("exe") or "").name not in {"agy", "antigravity"}
-        ):
+        if str(info.get("name", "")).lower() not in {"agy", "antigravity"} and Path(
+            info.get("exe") or ""
+        ).name not in {"agy", "antigravity"}:
             continue
         if info.get("uids") is None or info["uids"].real != os.geteuid():
             continue
@@ -437,8 +473,11 @@ def discover_current(request):
                 continue
             found = replace(
                 candidate,
-                history_context=(candidate.history_context if hint_home is not None
-                                 else read_context.encode(candidate, home)),
+                history_context=(
+                    candidate.history_context
+                    if hint_home is not None
+                    else read_context.encode(candidate, home)
+                ),
                 owner=RuntimeOwner(data["agent_id"], identity),
                 runtime_context=json.dumps({"target": str(target.path)}, separators=(",", ":")),
             )
