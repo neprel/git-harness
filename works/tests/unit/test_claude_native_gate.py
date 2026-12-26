@@ -803,7 +803,9 @@ def test_fresh_preparation_requires_native_decision_normal_exit_and_no_product_c
         def remaining(self, *args):
             pass
 
-        def action(self, name, raw):
+        def action(self, name, raw, expected=None):
+            if expected is not None:
+                assert expected("❯/exit") and not expected("permission modal")
             actions.append((name, raw))
             if name == "submit-native-exit":
                 self.view.status = 5 if failure == "exit" else 0

@@ -631,7 +631,9 @@ def prepare_native_project(target, home, output):
         assert observation.status == "idle"
         case.action("type-native-exit", b"/exit")
         case.wait(lambda: "❯/exit" in "".join(case.view.screen().split()))
-        case.action("submit-native-exit", b"\r")
+        case.action("submit-native-exit", b"\r", expected=lambda frame: (
+            "❯/exit" in "".join(frame.split())
+        ))
         while case.view.status is None:
             remaining()
             case.view.pump()

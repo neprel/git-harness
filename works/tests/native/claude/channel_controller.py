@@ -698,7 +698,24 @@ class Scenario:
 
     def action(self, name, raw, expected=None):
         frame = self.view.screen()
-        if not frame or expected is not None and not expected(frame):
+        if not frame:
+            identity = self.view.pid, self.view.birth
+
+            def owned():
+                if (
+                    (self.view.pid, self.view.birth) != identity
+                    or self.view.status is not None
+                    or process_alive(*identity) is not True
+                ):
+                    raise RuntimeError("fixture Native association changed before input")
+
+            while not frame:
+                self.remaining()
+                owned()
+                self.view.pump()
+                frame = self.view.screen()
+            owned()
+        if expected is not None and not expected(frame):
             raise RuntimeError("no stable fresh screen for fixture input")
         self.output.joinpath("screen-" + name + ".txt").write_text(frame)
         self.view.write(raw)

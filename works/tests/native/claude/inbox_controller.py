@@ -95,7 +95,9 @@ class DirectInbox(Scenario):
             assert read_registration(self.target) == descriptor
             self.action("type-native-exit", b"/exit")
             self.wait(lambda: "❯/exit" in "".join(self.view.screen().split()))
-            self.action("submit-native-exit", b"\r")
+            self.action("submit-native-exit", b"\r", expected=lambda frame: (
+                "❯/exit" in "".join(frame.split())
+            ))
             while self.view.status is None:
                 self.view.pump()
             assert self.view.status == 0 and process_alive(native.owner.process) is False

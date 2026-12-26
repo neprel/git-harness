@@ -77,7 +77,9 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
         return SimpleNamespace(returncode=5 if refused else 0,
                                stdout="Message sent.\n" if not refused else "", stderr="")
 
-    def action(name, raw):
+    def action(name, raw, expected=None):
+        if expected is not None:
+            assert expected("❯/exit") and not expected("permission modal")
         calls.append(("action", name, raw))
         if raw == b"\r":
             case.view.status = 0
