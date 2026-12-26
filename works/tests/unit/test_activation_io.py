@@ -108,10 +108,19 @@ def test_legacy_plain_read_map_permissions_preserve_data_without_owner(workspace
     native = NativeSession("fake", "A", workspace.work, owner=owner, history_context="read-origin")
     original = session.register(target, native, fake_harness, 1)
     path = target.runtime_directory / "owners.json"
-    value = {"old digest": {"native_contexts": {"fake": {
-        "descriptor": original, "launch_directory": str(workspace.work),
-        "history_context": native.history_context, "owner": "unusable legacy proof",
-    }}}}
+    path.parent.mkdir(mode=0o700)
+    value = {
+        "old digest": {
+            "native_contexts": {
+                "fake": {
+                    "descriptor": original,
+                    "launch_directory": str(workspace.work),
+                    "history_context": native.history_context,
+                    "owner": "unusable legacy proof",
+                }
+            }
+        }
+    }
     path.write_text(json.dumps(value))
     path.chmod(0o644)
     before = path.read_bytes()

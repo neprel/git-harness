@@ -16,7 +16,13 @@ import pytest
 from git_harness import runtime as activation
 from git_harness.defaults import DEFAULTS
 from git_harness.errors import GitHarnessError
-from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest, WriteHistoryRequest
+from git_harness.harnesses.base import (
+    Capability,
+    ProbeRequest,
+    ReadHistoryRequest,
+    Unsupported,
+    WriteHistoryRequest,
+)
 from git_harness.harnesses.opencode import (
     adapter,
     cold,
@@ -417,6 +423,7 @@ def test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once(
 
     _, request, _, log = native
     source = HistoryHarness("alpha", workspace.root / "synthetic")
+    source.discover = lambda _: Unsupported(Capability.DISCOVER, "file-only source")
     source.create("A", request.events)
     target = Target(workspace.work / "agent.json", workspace.work)
     original = processes.spawn(
@@ -479,8 +486,8 @@ def test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once(
     assert plan.argv == ("opencode", "--session", report["target_session_id"])
     assert plan.environment["OPENCODE_DB"] == str(Path(plan.environment["OPENCODE_DB"]).resolve())
     assert calls(log) == before
-    assert main(["run", "--target", str(target.path), "--harness", "opencode", "--print"]) == 0
-    assert "materialize revision" in capsys.readouterr().out
+    assert main(["run", "--target", str(target.path), "--harness", "opencode", "--print"]) == 6
+    assert "materialize revision" not in capsys.readouterr().out
     assert calls(log) == before and not (workspace.work / ".opencode").exists()
 
 
@@ -600,6 +607,7 @@ def test_internal_actual_read_override_keeps_canonical_preview_no_import(
 
     _, request, _, log = native
     source = HistoryHarness("alpha", workspace.root / "source")
+    source.discover = lambda _: Unsupported(Capability.DISCOVER, "file-only source")
     source.create("A", request.events)
     target = Target(workspace.work / "agent.json", workspace.work)
     original = processes.spawn(
@@ -628,8 +636,10 @@ def test_internal_actual_read_override_keeps_canonical_preview_no_import(
     before = store.index_path.read_bytes()
     before_commands = calls(log)
     request = SyncRequest(3, harness="opencode", session_id=sid, dry_run=True, enable=False)
-    planned = synchronize(store, HARNESSES, workspace.environment, request)
-    assert planned.dry_run and planned.would_materialize
+    from git_harness.history import HistoryConflict
+
+    with pytest.raises(HistoryConflict, match="copied context.*unavailable"):
+        synchronize(store, HARNESSES, workspace.environment, request)
     assert calls(log) == before_commands and store.index_path.read_bytes() == before
     result = synchronize(store, HARNESSES, workspace.environment, request, _read_dry_run=False)
     assert result.changed is False and result.target_session_id == sid

@@ -30,6 +30,9 @@ pytestmark = pytest.mark.integration
 @pytest.fixture
 def materialization(workspace, monkeypatch):
     source = HistoryHarness("alpha", workspace.root / "native")
+    from git_harness.harnesses.base import Capability, Unsupported
+
+    source.discover = lambda _: Unsupported(Capability.DISCOVER, "file-only source")
     source.create(
         "A",
         (
@@ -145,25 +148,26 @@ def test_cli_known_no_write_retires_intent_and_unknown_write_preserves_it(
     state["overrides"]["POST", "/api/experimental/session/import"] = (200, {"data": {}})
     assert command(target) == 5
     capsys.readouterr()
-    assert import_metadata(read_registration(target)["opencode"])["unresolved"]["candidate"] is None
+    metadata = import_metadata(read_registration(target).get("opencode", {}))
+    assert metadata["unresolved"]["candidate"] is None
     assert command(target) == 6 and len(posts(state)) == 1
 
 
-def test_cli_missing_native_history_restores_canonical_copy_then_reuses_it(materialization, capsys):
+def test_cli_missing_known_import_preserves_copy_without_automatic_recreation(
+    materialization, capsys
+):
     from tests.unit.test_opencode_missing import absence
 
     target, store, state, _ = materialization
     assert command(target) == 0
     first = json.loads(capsys.readouterr().out)["target_session_id"]
     canonical = store.snapshot().events
+    before = target.path.read_bytes(), store.index_path.read_bytes()
     del state["sessions"][first]
     for path in ("/api/session/" + first, "/api/experimental/session/" + first + "/export"):
         state["overrides"]["GET", path] = (404, absence(first))
-    assert command(target) == 0
-    restored = json.loads(capsys.readouterr().out)
-    assert restored["direction"] == "materialize" and restored["target_session_id"] != first
-    assert restored["added_count"] == 0 and store.snapshot().events == canonical
-    assert len(posts(state)) == 2
-    assert command(target) == 0
-    assert json.loads(capsys.readouterr().out)["target_session_id"] == restored["target_session_id"]
-    assert len(posts(state)) == 2 and store.snapshot().events == canonical
+    assert command(target) == 6
+    assert store.snapshot().events == canonical and len(posts(state)) == 1
+    assert (target.path.read_bytes(), store.index_path.read_bytes()) == before
+    assert command(target) == 6 and len(posts(state)) == 1
+    assert import_metadata(read_registration(target)["opencode"])["unresolved"] is None

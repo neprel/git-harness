@@ -124,13 +124,25 @@ def test_late_no_channel_start_keeps_complete_managed_context_without_ingress(na
     )
     assert hooks.handle(json.dumps(native.payload).encode()) is None
     data = read_registration(native.target)
-    assert data["harness"] == "claude" and data["claude"] == {"session_id": SID}
-    assert data["codex"] == {"session_id": "previous"}
+    from git_harness.session import action_endpoints
+
+    assert data["harness"] == "claude" and data["claude"]["session_id"] == SID
+    assert action_endpoints(data["claude"]) == {}
+    assert data["codex"] == {
+        "session_id": "previous",
+        "history_cwd": str(current.launch_directory),
+    }
     assert native_session(native.target, data).owner is None
-    assert native_session(native.target, data).history_context == current.history_context
+    assert native_session(native.target, data).history_context == read_context.encode(
+        current,
+        native.home,
+    )
     assert hooks.handle(json.dumps(native.payload).encode()) is None
     assert read_registration(native.target) == data
-    assert native_session(native.target, data).history_context == current.history_context
+    assert native_session(native.target, data).history_context == read_context.encode(
+        current,
+        native.home,
+    )
 
 
 def test_actual_metadata_sid_change_keeps_label_and_old_end_cannot_borrow_resources(native):

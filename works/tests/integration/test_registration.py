@@ -33,8 +33,7 @@ def registration_harness(fake_harness, monkeypatch):
                 "native-A",
                 request.launch_directory,
                 {"socket": "/verified/current"},
-                owner=RuntimeOwner(
-                    "", ProcessIdentity(process.pid, process.create_time())),
+                owner=RuntimeOwner("", ProcessIdentity(process.pid, process.create_time())),
             ),
             ("synthetic process identity",),
         )
@@ -86,7 +85,10 @@ def test_builtins_explicit_init_and_unknown_check(workspace, capsys, monkeypatch
     monkeypatch.setenv("TMUX_PANE", "%123")
     assert main(["init", "--harness", "codex", "--session", "explicit-other"]) == 0
     data = json.loads((workspace.work / ".harness/agent.json").read_text())
-    assert data["codex"] == {"session_id": "explicit-other"}
+    assert data["codex"] == {
+        "session_id": "explicit-other",
+        "history_cwd": str(workspace.work),
+    }
     assert "tmux" not in data
     capsys.readouterr()
     before = snapshot(workspace.work)
@@ -191,7 +193,7 @@ def test_explicit_other_session_never_inherits_discovered_endpoints(
 ):
     assert main(["init", "--harness", "fake", "--session", "different"]) == 0
     data = json.loads((workspace.work / ".harness/agent.json").read_text())
-    assert data["fake"] == {"session_id": "different"}
+    assert data["fake"] == {"session_id": "different", "history_cwd": str(workspace.work)}
 
 
 def test_hook_requires_matching_harness_and_runtime_evidence(

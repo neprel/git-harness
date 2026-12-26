@@ -79,7 +79,9 @@ def test_status_refresh_keeps_frontend_selection_and_delegates_exact_input(
         assert '"stage": "register"' in output.err
         assert '"result": "complete"' not in output.err
     elif source == "empty":
-        assert descriptor["antigravity"] == {"api_address": selected_address}
+        assert core.action_endpoints(descriptor["antigravity"]) == {"api_address": selected_address}
+        assert "session_id" not in descriptor["antigravity"]
+        assert core.retained_native_sessions(target, "antigravity", selected.session_id)
         assert not captured and not maps
         assert '"result": "complete"' in output.err
     else:
@@ -101,7 +103,7 @@ def test_actual_module_entry_dispatches_status_and_old_stop(workspace, event):
     if event == "retired-stop":
         argv = [sys.executable, "-I", "-B", "-m", registration.__name__, "--completed-turn"]
     else:
-        script = '''
+        script = """
 import os, runpy, sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -120,7 +122,7 @@ runtime._observe = lambda payload, timeout: (SimpleNamespace(session=native), or
 runtime._parent_from_origin = lambda captured: identity
 sys.argv = ["native-status", "--delegate", "/bin/cat"]
 runpy.run_module("git_harness.harnesses.antigravity.registration", run_name="__main__")
-'''
+"""
         argv = [sys.executable, "-I", "-B", "-c", script, str(target)]
     result = subprocess.run(argv, input=payload, capture_output=True, timeout=3, check=False)
     assert result.returncode == 0

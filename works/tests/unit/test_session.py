@@ -207,8 +207,11 @@ def test_same_recipient_publication_is_idempotent_without_runtime_proof(workspac
     assert set(first) == {"agent_id", "harness", "fake", "tmux"}
     assert service.process_alive(current.owner.process) is True
     assert not (target.runtime_directory / "owners.json").exists()
-    assert (target.runtime_directory / ".gitignore").read_text() == "*\n"
-    assert stat.S_IMODE(target.runtime_directory.stat().st_mode) == 0o700
+    assert not target.runtime_directory.exists()
+    assert (
+        stat.S_IMODE(target.path.with_name("." + target.path.name + ".lock").stat().st_mode)
+        == 0o600
+    )
     assert stat.S_IMODE(target.path.stat().st_mode) == 0o600
 
 
@@ -296,7 +299,9 @@ def test_failure_keeps_descriptor_and_no_runtime_proof(workspace, fake_harness, 
     assert target.path.read_bytes() == original
     assert service.read_registration(target) == first
     assert not (target.runtime_directory / "owners.json").exists()
-    assert list(target.path.parent.glob(".agent.json.*")) == [target.runtime_directory]
+    assert list(target.path.parent.glob(".agent.json.*")) == [
+        target.path.parent / ".agent.json.lock"
+    ]
 
 
 def test_explicit_publication_needs_no_saved_owner_admission_probe(
