@@ -25,7 +25,7 @@ Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1
 - [ ] Focused meaningful command/result/streamtests and CLI/help/manualexamples pass; no Native/rebuild/CI freshnessrun merelyforwording.
 
 ## Progress
-Queued for the single approved023 estimate batch; not an implementation activation. Dependencies must be completed successful closures. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
+ACTIVE2026-12-26 after successful103-106 closures (106 closurebe45dfda) and settled batch34452e13. Existing accepted transports/lifecycle/history remain the baseline; no107 product changes are yet claimed. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
 
 ## Estimation
 Initial manager proposal **2 points** is preserved. Developer/1 proposes **2 points**. TASK-098 (5) already built the common typed human presentation and compatibility controls. This narrower follow-through applies the approved completed-submission semantics and short phrases after the transports and lifecycle/history components land, preserving existing machine fields, quiet/verbose and Native streams. Focused command/result tests and docs are sufficient; no Native run solely for wording. Accepted TASK-098 work is not estimated again.
@@ -42,3 +42,11 @@ Pending.
 
 ## Decisions
 Ownerapprovedexact023packet; task-estimate/activation remains separate. No duplicateproof/receipt/substituteframework or silentrequirement/gate waiver.
+
+
+## Manager activation
+Finish the narrowly scoped common human output and documentation using existing typed results/presentation boundaries. Preserve the already accepted actual completed-submission boundary in103-105; do not reopen transport algorithms or demand a new acknowledgement. Success wording describes actual supported submission/initialization/sync; known errors and genuinely partial/unknown outcomes remain short and truthful with their established exits. Keep useful trigger names/counts, explicit plans and required setup choices.
+
+Preserve Native UI/streams unchanged, existing quiet/verbose behavior, JSON/MCP named fields and documented semantic changes. No stream filter/logger/framework, Native run, rebuild or external CI freshness run merely for wording. Necessary focused command/result/stream/help/manual checks and direct concrete reviewer discussion are authorized. No owner profile, real credentials/paid inference, new dependency, publication or108 version/release operation. Escalate only material scope/behavior/method gaps, not routine file decisions.
+
+Commit meaningful source/task outcomes and submit normally; stop after acceptance. Preserve accepted component evidence, user files/history and real shared index using actualbytes/explicit trees. Mind: reuse098 presentation and102 submission-boundary decisions; capture only a novel reusable failure, no routine note quota.
