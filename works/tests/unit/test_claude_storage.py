@@ -459,3 +459,23 @@ def test_full_read_does_not_require_old_import_prefix_receipt(tmp_path):
     readback = storage.read(ReadHistoryRequest(written.session, 2), source.environment)
     assert readback.events == written.imported_events
     assert (written.session.history_path.read_bytes(), old.read_bytes()) == before
+
+
+def test_managed_unchanged_source_reuses_actual_decoder_only_in_parent_ram(tmp_path, monkeypatch):
+    source = request(tmp_path)
+    written = storage.materialize(source)
+    decoded = []
+    original = storage.decode
+
+    def decode(*args, **kwargs):
+        decoded.append(None)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(storage, "decode", decode)
+    incoming = ReadHistoryRequest(written.session, 2, poll=True, cache={})
+    first = storage.read(incoming, source.environment)
+    assert storage.read(incoming, source.environment) is first and len(decoded) == 1
+    before = written.session.history_path.read_bytes()
+    written.session.history_path.write_bytes(before)
+    assert storage.read(incoming, source.environment) == first and len(decoded) == 2
+    assert written.session.history_path.read_bytes() == before

@@ -452,3 +452,25 @@ def test_known_nonphysical_branch_can_only_noop_cold(scope, change):
         with pytest.raises(HistoryConflict):
             managed.storage.read_checkpoint(request)
     assert path.read_bytes() == retained
+
+
+def test_managed_ram_cache_reuses_decode_but_never_hides_sdk_branch_switch(scope, monkeypatch):
+    session, value, file, calls = scope
+    decoded = []
+    original = managed.history.decode
+
+    def decode(*args, **kwargs):
+        decoded.append(kwargs["leaf_id"])
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(managed.history, "decode", decode)
+    request = ReadHistoryRequest(session, 1, poll=True, cache={})
+    first = managed.live_read(request)
+    original_file = file.read_bytes()
+    assert managed.live_read(request) is first
+    assert decoded == ["00000005"] and len(calls) == 5
+    value["leaf_id"] = "00000001"
+    changed = managed.live_read(request)
+    assert changed.cursor.branch_head == "00000001" and changed is not first
+    assert decoded == ["00000005", "00000001"] and len(calls) == 8
+    assert file.read_bytes() == original_file

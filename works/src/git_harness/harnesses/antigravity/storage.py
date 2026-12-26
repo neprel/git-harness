@@ -30,6 +30,10 @@ def read(request):
     )
     if request.session.history_path is not None and request.session.history_path != path:
         raise HistoryConflict("Antigravity captured history path differs")
+    if request.cache is not None:
+        from ..base import cached_history
+
+        return cached_history(request, path, lambda: read(replace(request, cache=None)))
     try:
         fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | getattr(os, "O_NOFOLLOW", 0))
     except FileNotFoundError:

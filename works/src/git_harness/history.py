@@ -1398,6 +1398,9 @@ class HistoryStore:
         self.lock_target = Target(self.index_path, target.launch_directory)
         self.environment = environment or Environment.from_environ(os.environ)
         self.clock = clock or (lambda: datetime.now(UTC))
+        self.read_cache = {}
+        self._collection_cache = None
+        self._scan_cache = None
         # These locations are read only for recovery of older installed versions.
         self.runtime = self.lock_target.runtime_directory
         self.journal = self.runtime / "transaction.json"
@@ -1435,6 +1438,10 @@ class HistoryStore:
 
     def _scan(self, files=None, index=None, *, complete=True, physical=False):
         self._layout()
+        cacheable = files is None and index is None and not physical
+        before = self._observation() if cacheable else None
+        if cacheable and self._scan_cache is not None and self._scan_cache[0] == before:
+            return self._scan_cache[1]
         files = files or {}
         index = self._index() if index is None else index
         names = {p.name for p in self.root.glob("*.jsonl")} | set(files)
@@ -1475,7 +1482,7 @@ class HistoryStore:
             if merged
             else None
         )
-        return HistorySnapshot(
+        result = HistorySnapshot(
             len(merged),
             len(merged),
             merged,
@@ -1486,6 +1493,11 @@ class HistoryStore:
             self._pending() is not None,
             version=2,
         )
+        if cacheable and complete:
+            if before != self._observation():
+                raise HistoryConflict("history changed while reading saved events")
+            self._scan_cache = before, result
+        return result
 
     def _observation(self):
         self._layout()
@@ -1933,6 +1945,7 @@ class _Synchronization:
         self.budget = Budget(request.timeout)
         self.poll = poll
         self.warnings, self.reads, self.missing = [], {}, set()
+        self.raw_reads = {}
         self.origins = {}
         self.resolved_imports = set()
         self.recovered_imports = {}
@@ -2045,6 +2058,7 @@ class _Synchronization:
                         and self.request.expected_source == source
                     ),
                     poll=self.poll,
+                    cache=self.store.read_cache if self.poll else None,
                 )
             )
         except (OSError, subprocess.SubprocessError) as error:
@@ -2054,6 +2068,16 @@ class _Synchronization:
         except (ValueError, TypeError) as error:
             raise HistoryConflict("native history could not be validated") from error
         self.guard()
+        self.raw_reads[source.key] = result
+        previous = self.store._collection_cache
+        imported = self.data.get(source.harness, {}).get("history_import") if self.data else None
+        if (
+            self.poll and previous is not None and previous[0] == source
+            and previous[1] is result and previous[2] == imported
+            and previous[3] == self.store._observation()
+        ):
+            self.reads[source.key] = previous[4]
+            return previous[4]  # Identical immutable input and saved union already validated.
         if isinstance(result, Unsupported):
             raise GitHarnessError(
                 "unsupported", "native history reading is unsupported", ExitCode.UNSUPPORTED
@@ -2106,8 +2130,17 @@ class _Synchronization:
         from .session import mutation_lock
 
         self.guard()
-        events = self.exported(source, result)
         self.origins[source.key] = result.session
+        previous = self.store._collection_cache
+        imported = self.data.get(source.harness, {}).get("history_import") if self.data else None
+        if (
+            self.poll and previous is not None and previous[0] == source
+            and previous[4] is result and previous[2] == imported
+            and previous[3] == self.store._observation()
+        ):
+            self.saved = self.store.snapshot()
+            return
+        events = self.exported(source, result)
         if self.request.dry_run:
             if self.virtual is None:
                 self.virtual = HistoryWriter(
@@ -2126,6 +2159,10 @@ class _Synchronization:
             self.selection_guard()
             self.saved = writer.collect(
                 source, events, losses=result.losses, projection_losses=projection_losses
+            )
+        if self.poll:
+            self.store._collection_cache = (
+                source, self.raw_reads.get(source.key), imported, self.store._observation(), result,
             )
 
     def collect(self, source):
@@ -2538,7 +2575,8 @@ class _Synchronization:
                 self.selection_guard()
                 self.store.retire_legacy()
         snapshot = self.saved
-        _links(snapshot.events)
+        if self.store._scan_cache is None or self.store._scan_cache[1] is not snapshot:
+            _links(snapshot.events)
         pin = self.store.pin()
         return SyncResult(
             direction,

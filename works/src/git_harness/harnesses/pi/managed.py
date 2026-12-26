@@ -206,9 +206,23 @@ def _stamp(node):
 
 
 def live_read(request):
+    from ..base import cached_history
+
     budget = Budget(request.timeout)
+    first = current(request.session, budget)
+    path = read_context.decode(request.session)["session_file"]
+
+    def verify():
+        if current(request.session, budget) != first:
+            raise HistoryConflict("Pi SDK branch changed during cached observation")
+
+    return cached_history(
+        request, path, lambda: _read_live(request, first, budget), branch=first, verify=verify,
+    )
+
+
+def _read_live(request, first, budget):
     session = request.session
-    first = current(session, budget)
     path = read_context.decode(session)["session_file"]
     try:
         fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)

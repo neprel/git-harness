@@ -429,3 +429,29 @@ def test_other_boot_binding_never_inspects_or_revives_historical_backend_pid(
     else:
         assert read_context.bound_client(native)[0] is sentinel
         assert calls == [selected]
+
+
+def test_managed_poll_cache_skips_export_only_for_unchanged_actual_origin(managed, monkeypatch):
+    from git_harness.harnesses.opencode import read, read_context
+    from tests.unit.test_opencode_api import history_request, server
+
+    backend, _, state, _, _, _, info = managed
+    with server() as (wire, client):
+        info["url"] = client.endpoint.url
+        atomic_json(state / "service.json", info)
+        selected = origin.capture(backend, client.endpoint.url)
+        request = history_request()
+        metadata = json.loads(request.session.runtime_context)
+        metadata.update(origin=selected, backend=asdict(backend), url=client.endpoint.url)
+        request = replace(
+            request, poll=True, cache={}, session=replace(
+                request.session, runtime_context=json.dumps(metadata),
+                history_context=read_context.encode(selected, request.session.launch_directory),
+            ),
+        )
+        monkeypatch.setattr(read, "native_client", lambda _: (client, backend))
+        first = read.read(request)
+        count = len(wire["requests"])
+        assert read.read(request) is first and len(wire["requests"]) == count
+        Path(selected["database"] + "-wal").write_bytes(b"new Native database state")
+        assert read.read(request).events == first.events and len(wire["requests"]) > count

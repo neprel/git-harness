@@ -997,3 +997,71 @@ def test_actual_pi_writer_core_import_append_and_repeat_need_no_persisted_prefix
         and "prefix_sha256" not in store.target.path.read_text()
     )
     assert not store.runtime.exists() and not store.target.runtime_directory.exists()
+
+
+def test_saved_scan_cache_avoids_body_reads_until_actual_segment_changes(store, monkeypatch):
+    first = collect(store, A, (event(0, 1),))
+    assert store.snapshot().events == first.events
+    original = history._read_regular
+    reads = []
+
+    def read(path):
+        reads.append(path)
+        return original(path)
+
+    monkeypatch.setattr(history, "_read_regular", read)
+    assert store.snapshot() == store.snapshot() and reads == []
+    segment = next(store.root.glob("*.jsonl"))
+    segment.write_bytes(segment.read_bytes() + history.encode_event(event(1, 2)))
+    assert len(store.snapshot().events) == 2 and reads == [segment]
+
+
+@pytest.mark.parametrize("change", ["common", "import"])
+def test_unchanged_native_cache_never_hides_changed_common_data_or_import_identity(
+    store, monkeypatch, change
+):
+    from git_harness.session import atomic_json, read_registration
+
+    selected_source(store)
+    adapter = SourceAdapter((event(0, 1),))
+    original_read = adapter.read_history
+    retained = []
+
+    def read(request):
+        if not retained:
+            retained.append(original_read(request))
+        return retained[0]
+
+    monkeypatch.setattr(adapter, "read_history", read)
+    arguments = (store, {"synthetic": adapter}, {}, history.SyncRequest(5))
+    history.synchronize(*arguments, _poll=True)
+    calls = []
+    original_collect = history.HistoryWriter.collect
+
+    def merge(*args, **kwargs):
+        calls.append(None)
+        return original_collect(*args, **kwargs)
+
+    monkeypatch.setattr(history.HistoryWriter, "collect", merge)
+    assert history.synchronize(*arguments, _poll=True).added_count == 0 and calls == []
+    if change == "common":
+        segment = next(store.root.glob("*.jsonl"))
+        segment.write_bytes(segment.read_bytes() + history.encode_event(event(0, 2, B)))
+        assert history.synchronize(*arguments, _poll=True).added_count == 0
+        assert calls and len(store.snapshot().events) == 2
+    else:
+        data = read_registration(store.target)
+        data["synthetic"]["history_import"] = json.dumps({
+            "imports": {"A": {
+                "canonical": [event(0, 1).event_id],
+                "native": {event(0, 1).event_id: "0" * 64},
+                "location": {
+                    "cwd": str(store.target.launch_directory), "context": None, "path": None,
+                },
+            }}, "unresolved": None,
+        })
+        atomic_json(store.target.path, data)
+        before = files(store)
+        with pytest.raises(HistoryConflict, match="changed its contents"):
+            history.synchronize(*arguments, _poll=True)
+        assert files(store) == before

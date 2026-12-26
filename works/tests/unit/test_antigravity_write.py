@@ -844,3 +844,25 @@ def test_native_database_read_ignores_old_progress_receipt_without_modifying_it(
         old.read_bytes(),
         (profile / "conversations" / (written.session.session_id + ".db")).read_bytes(),
     ) == before
+
+
+def test_managed_sqlite_cache_rechecks_wal_before_reusing_decoded_source(destination, monkeypatch):
+    request, _, _ = destination
+    written = Adapter().write_history(request)
+    decoded = []
+    original = storage.decode
+
+    def decode(*args, **kwargs):
+        decoded.append(None)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(storage, "decode", decode)
+    incoming = ReadHistoryRequest(written.session, 2, poll=True, cache={})
+    first = storage.read(incoming)
+    assert storage.read(incoming) is first and len(decoded) == 1
+    with sqlite3.connect(first.session.history_path) as db:
+        db.execute("PRAGMA journal_mode=WAL")
+        db.execute("CREATE TABLE cache_test(value TEXT)")
+        db.execute("INSERT INTO cache_test VALUES('new committed Native state')")
+        db.commit()
+        assert storage.read(incoming).events == first.events and len(decoded) == 2

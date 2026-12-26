@@ -219,6 +219,12 @@ def read(request, environment):
     relative = _relative(environment, native.launch_directory, native.session_id)
     evidence = None  # Old prefix receipts are recovery data, never read admission.
     path = _locate(native, home, relative)
+    if request.cache is not None:
+        from ..base import cached_history
+
+        return cached_history(
+            request, path, lambda: read(replace(request, cache=None), environment),
+        )
     resolved = replace(native, history_path=path)
     try:
         with _regular_file(path) as stream:

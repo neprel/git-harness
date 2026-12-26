@@ -143,6 +143,8 @@ class ReadHistoryRequest:
     allow_empty: bool = False
     # Managed opportunities never spawn a CLI helper as a fallback reader.
     poll: bool = False
+    # Parent-lifetime decoded source data only; never serialized or action authority.
+    cache: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -155,6 +157,53 @@ class ReadHistoryResult:
     losses: tuple[LossCounter, ...] = ()
     projection: ProjectionBoundary | None = None
     losses_cumulative: bool = False
+
+
+def cached_history(request, path, load, *, branch=None, verify=None):
+    """Reuse a decoded source only at unchanged file/WAL and owning branch facts."""
+    import copy
+    import stat
+
+    def observation():
+        result = []
+        for candidate in (path, Path(str(path) + "-wal"), Path(str(path) + "-shm")):
+            try:
+                info = candidate.lstat()
+            except FileNotFoundError:
+                result.append(None)
+                continue
+            if not stat.S_ISREG(info.st_mode):
+                return None  # The actual reader retains its precise refusal.
+            result.append((info.st_dev, info.st_ino, info.st_size,
+                           info.st_mtime_ns, info.st_ctime_ns))
+        return tuple(result) if result[0] is not None else None
+
+    cache = (
+        request.cache if request.poll and request.cursor is None and not request.dry_run else None
+    )
+    if cache is None:
+        return load()
+    before = observation()
+    key = request.session, path, branch
+    previous = cache.get("source")
+    if before is not None and previous is not None and previous[:2] == (key, before):
+        try:
+            if verify is not None:
+                verify()
+            if observation() != before:
+                from ..history import HistoryConflict
+
+                raise HistoryConflict("Native history changed during cached observation")
+        except BaseException:
+            cache.clear()
+            raise
+        return previous[2]
+    cache.clear()
+    result = load()
+    if before is not None and observation() == before and isinstance(result, ReadHistoryResult):
+        cache.clear()  # One selected managed source, bounded by parent lifetime.
+        cache["source"] = copy.deepcopy(key), before, result
+    return result
 
 
 @dataclass(frozen=True)

@@ -313,6 +313,12 @@ def read(request, environment):
     )
     evidence = None  # Source location may use an old record; progress never does.
     path = _locate(native, home, evidence, deadline)
+    if request.cache is not None:
+        from ..base import cached_history
+
+        return cached_history(
+            request, path, lambda: read(replace(request, cache=None), environment),
+        )
     resolved = replace(
         native,
         history_path=path,

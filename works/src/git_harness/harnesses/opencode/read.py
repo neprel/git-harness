@@ -53,6 +53,16 @@ def read(request):
             else None
         )
         selected_origin = context.origin if context else None
+        if request.cache is not None and selected_origin is not None:
+            from pathlib import Path
+
+            from ..base import cached_history
+
+            if selected_origin["database"] != ":memory:":
+                return cached_history(
+                    replace(request, session=native), Path(selected_origin["database"]),
+                    lambda: read(replace(request, cache=None)),
+                )
         if native.harness != "opencode":
             raise ValueError("native history context differs")
         if native.runtime_context is not None:
