@@ -3,7 +3,7 @@ id: TASK-109
 title: Preserve Claude Inbox USER history and validated cursor continuity
 priority: 1
 points: 8
-estimate_status: pending
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -31,6 +31,8 @@ Queued for ONE affected109/remaining108 estimate batch, not implementation activ
 
 ## Estimation
 Initial manager proposal8. This couples an owning Native USER family with versioned full/incremental semantics, historical consumed-prefix/loss validation and a narrow Core/import format-continuity boundary. TASK1018 and TASK1068 are useful completed comparables for cursor/branch/legacy and atomic preservation. This excludes108 Native fixture/package/CI effort, elapsed diagnostics and any new general migration framework. Developer proposes with bounded design assumptions, reviewer gives ONE agreement/counter, then normal resolution; no number may waive valid legacy unread-Inbox continuity or permit backfill.
+
+Developer/1 proposes **8 points**, preserving initial8. This scope includes strict persisted Inbox USER mapping, full/incremental graph-v4 consistency, exact old-prefix event/provenance/loss equivalence, compatible v3 unread-suffix transition and consumed-omission refusal. Core default exact format stays; the narrow owning seam also covers unchanged historical imported cursor/projection and storage reload/repeat, without a new registry or Core Claude parsing. Completed TASK-101 (8) and TASK-106 (8) are proportional cursor/branch/legacy/atomic comparables. The earlier informal5 excluded required legacy continuity and is superseded, never settled. Existing selected graph code is reused;108 Native/packages/CI and elapsed prior work are excluded. This is the ONE affected109/108 proposal, not implementation authority. Mind: recalled101 format lineage,106 prefix/import guards and retained43 evidence; [bounded findings/design](../../../../probes/TASK-108-inbox-history/FINDINGS.md) records the actual gap and superseded alternative.
 
 ## Review request
 Pending normal component submission after activation and owning criteria. Existing private retained bytes must not be copied into Git; cite source/outcomes and safe controls.

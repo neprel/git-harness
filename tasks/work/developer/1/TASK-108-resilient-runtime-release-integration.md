@@ -3,7 +3,7 @@ id: TASK-108
 title: Integrate and qualify resilient native runtime patch release readiness
 priority: 1
 points: 8
-estimate_status: pending
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -45,6 +45,8 @@ Initial manager proposal **8 points** is preserved. Developer/1 proposes **8 poi
 This is the single approved CHANGE-023 batch proposal. It adds no scope and grants no implementation or Native authority. Reviewer/1 has one agreement/counter response; manager verifies the settled full batch before activation. Mind: recalled TASK-102 source/mode limits, NORM-001 and the completed comparables; no new knowledge capture is needed for estimation.
 
 Reviewer/1 agrees **8 points**, 2026-12-25, in the single six-task CHANGE-023 response. Agree8: changed-property fixture integration, bothOS Native qualification and the established package/privacy/exact-source readiness route are comparable to100/095. Component algorithms and elapsed CI/acquisition time are excluded; material new gaps require disposition. Initial manager/developer proposal and scope history above remain. This settles estimation only; manager verifies the committed batch before activation, with no implementation, Native or product acceptance implied.
+
+Affected batch after TASK-109 creation95c457be: developer/1 proposes **8 points** for remaining TASK-108 integration, preserving initial8 and the earlier agreed8 history. Consume accepted103–107 plus future109; retain existing fixture receiving/history/normal-exit, bothOS/modes, portable85%, fresh29, privacy and manager-owned exact-source delivery gates. TASK-100/TASK-095 (8 each) remain completed integration comparables. TASK-109 owns the newly split Inbox codec/lineage algorithm and its controls; no accepted component or elapsed diagnostic/CI work is re-estimated. This ONE109/108 proposal settles prerequisites only;108 is paused pending109 closure and manager activation.
 
 ## Review request
 Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.
