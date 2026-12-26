@@ -1,7 +1,7 @@
 ---
 id: CHANGE-023
 title: Simple native history collection and Claude Inbox messaging
-status: draft
+status: approved
 base: f37e7c339d6d9930b2ed5def5bcfce7f996cecca
 ---
 # Owner direction and current authority
@@ -94,3 +94,9 @@ Two concrete issues raised during this review are resolved by **797ac1c3**: FEAT
 Verified all21 application artifacts against recorded base/current bytes, add-only scenario absence and stable feature R IDs. Reused unchanged, previously reviewed clauses/scenarios while inspecting all affected requirement/interface/data/verification couplings. Existing portable/four-cell/85% branch, native cycle/bothOS, fresh29/package/privacy, three final-SHA seven-job greens and manager-owned release gates remain. No product edits, tests, Native runs, broad inventories or new verification framework were performed or required for this static verdict.
 
 Mind: reused NORM-001, the recorded owner scope correction and prior history/import/atomicity decisions; the superseded c38/345 record-restoration basis is not current authority. The two resolved data/locking lessons are recorded here; no duplicate note capture is needed. Owner's latest instruction permits implementation after this review and settled estimation, subject to manager prerequisite verification/assignment rather than another generic approval question.
+
+# Manager prerequisite verification and implementation activation
+
+At c073fd3490ff17580997a8dfa89ce6a464cfa6bf independent full21-artifact review passes the exact84b08cdf/f06121ff/797ac1c3 packet with no remaining findings. The stable-lock/non-derivable-loss corrections are included. ONE affected batch settles TASK110=13 and108=8, initial/prior estimates preserved. Manager verified closed103/104/106/109 prerequisites, live artifact equality and unchanged product bytes/shared index.13 is retained as one cohesive implementation outcome because imported event identity, safe saves and old-store retirement must agree; this is not elapsed-work inflation.
+
+The owner's latest explicit instruction to optimize/discard drift and then start implementation is the authority for this reconciled packet; no generic owner reconfirmation is required. TASK110 is activated for developer/1. TASK108 waits for110, with final qualification/delivery requirements unchanged. Current specs and published1.0.9 remain unchanged until normal accepted application/release. Earlier stopped diagnostic grants are not restored.

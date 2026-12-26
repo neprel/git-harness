@@ -27,7 +27,11 @@ Remove generation/owner/receipt/progress machinery and both generated runtime fa
 - [ ]Owning causal tests, relevant common regressions, lint/docs and realistic unchanged/changed/large-source performance measurements pass; no Native/package/release acceptance claimed from synthetic results alone.
 
 ## Progress
-Planning only. Product snapshotd8a9bc63 contains earlier accepted components and unqualified wider-candidate changes. No110 implementation or Native work executed. Await independent revised packet review and ONE110/108 estimate batch; then manager activates existing developer. Known old Native handles ended; preserve stopped evidence/resources.
+Active: manager verified full revised023 static PASSc073fd34, settled11013/1088 and closed dependencies, and assigned110 to developer/1 under the owner's explicit review-then-implement instruction. Begin the selective source reconciliation and no-checkpoint history implementation; product snapshot before workd8a9bc63.108 remains dependency-blocked on110.
+
+Use meaningful owning/common tests and realistic source performance measurements. Necessary verification uses only existing approved isolated/mock methods; no old diagnostic/retry grant is revived and108 final Native/package/CI readiness is not claimed here. Do not mutate owner history/profiles or the shared real index. Preserve prior stopped-case evidence. Routine corrections need no per-file grants; escalate only a concrete material scope/data/capability gap.
+
+Next: implement the included source/store changes, retire obsolete interfaces/tests, verify behavior/data/performance, then normal initial component submission. No readiness/publication or current-spec application is implied by activation.
 
 ## Estimation
 Manager provisional8: coupled history storage/orchestration, legacy-data preservation and minimum runtime/source reconciliation; comparable1068 and1098, but this is replacement scope, not re-estimation of accepted components.108 separately owns integrated Native/package/release gates. Developer must propose complexity/uncertainty with comparables; reviewer gives one response. Split only a concrete independently deliverable gap if needed, not artificial administrative stages.

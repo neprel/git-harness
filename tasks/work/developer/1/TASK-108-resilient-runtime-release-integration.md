@@ -33,7 +33,7 @@ Remaining:110 implementation followed by the integration criteria above. Runtime
 
 Authority: owner stopped prior broader work, then explicitly requested full manager spec/task optimization and implementation afterward. Old Native/retry directions are superseded. Current prerequisite is independent revised-packet review and one remaining-scope estimate batch;110 activation follows once settled. No active known owned Native handles; stopped case containers/private evidence retained, no broad cleanup.
 
-Next: reviewer scope check; developer110/108 estimate proposal; one reviewer response; manager verification/activation. No product edits/reverts or Native before that prerequisite. Manager may perform this administrative reconciliation.
+Next: TASK110 implementation is active after full packet PASSc073fd34 and settled11013/1088 verified by manager.108 waits for110 acceptance, then receives integrated qualification activation; do not resume old diagnostic routes. Required release gates remain unchanged.
 
 Evidence: [runtime findings](../../../../probes/TASK-108-runtime-boundaries/FINDINGS.md), [Inbox mapping](../../../../probes/TASK-108-inbox-history/FINDINGS.md). Native partial successes, timeouts, exact source/fixture corrections and unknown causes remain there and in original task Git history; none is retrospectively passed.
 
