@@ -527,3 +527,29 @@ def test_selected_ancestor_can_collect_without_crediting_missing_copied_context(
     with pytest.raises(HistoryConflict, match="copied context"):
         history.synchronize(store, {"pi": adapter}, {}, history.SyncRequest(2, harness="pi"))
     assert store.snapshot().events == original and file.read_bytes() == before_native
+
+
+def test_full_live_read_ignores_old_import_progress_but_recovery_validates_it(scope):
+    from dataclasses import asdict
+
+    from git_harness.harnesses.pi import storage
+    from git_harness.history import ProjectionBoundary
+
+    selected, _, file, _ = scope
+    full = managed.live_read(ReadHistoryRequest(selected, 2))
+    context = json.loads(selected.history_context)
+    context["import"] = {
+        "projection": asdict(ProjectionBoundary(1, len(full.events), full.events[-1].event_id)),
+        "byte_offset": full.cursor.byte_offset,
+        "prefix_sha256": full.cursor.prefix_sha256,
+        "leaf_id": full.cursor.branch_head,
+    }
+    legacy = replace(selected, history_context=json.dumps(context))
+    original = file.read_bytes()
+    file.write_bytes(original.replace(b"SYNTHETIC_USER_MARKER", b"CHANGED_NATIVE_USER"))
+    assert file.read_bytes() != original
+    result = managed.live_read(ReadHistoryRequest(legacy, 2))
+    assert result.projection is None and len(result.events) == len(full.events)
+    assert result.events != full.events
+    with pytest.raises(HistoryConflict, match="prefix changed"):
+        storage.legacy_import_evidence(legacy, 2)

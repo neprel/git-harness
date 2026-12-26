@@ -10,7 +10,7 @@ import psutil
 from ...defaults import DEFAULTS, Environment
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
-from ...history import HistoryConflict, NativeCursor, _boundary, _cursor_record
+from ...history import HistoryConflict, NativeCursor, _cursor_record
 from ...processes import ProcessIdentity
 from ...runtime import Budget
 from ...session import (
@@ -270,7 +270,6 @@ def _read_live(request, first, budget):
     ):
         raise HistoryConflict("Pi native branch or file changed while reading")
     raw = b"".join(chunks)
-    imported = storage.prefix(session, raw)
     result = history.decode(
         raw,
         session.session_id,
@@ -279,15 +278,6 @@ def _read_live(request, first, budget):
         leaf_id=first["leaf_id"],
         cursor=request.cursor,
     )
-    if imported is not None:
-        history.decode(
-            raw,
-            session.session_id,
-            session.launch_directory,
-            native_version=first["client_version"],
-            leaf_id=first["leaf_id"],
-            cursor=imported.cursor,
-        )
     final = current(session, budget)
     if any(first[key] != final[key] for key in stable_fields) or _stamp(path.stat()) != _stamp(
         before
@@ -299,7 +289,6 @@ def _read_live(request, first, budget):
         result.events,
         result.cursor,
         result.losses,
-        _boundary(read_context.decode(session)["import"]["projection"]) if imported else None,
     )
 
 
