@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -89,6 +90,32 @@ def channel_payload(text):
     return '<channel source="git-harness">\n' + text + "\n</channel>"
 
 
+def inbox_user(text, payload):
+    """Exact .358 peer envelope observed in TASK102; lengths count Unicode chars.
+
+    Digests cover the WHOLE Native prefix/suffix, without copying private peer
+    instructions. This is a finite fixture oracle, never a runtime normalizer.
+    """
+    if not isinstance(text, str) or not payload or text.count(payload) != 1:
+        return False
+    prefix, suffix = text.split(payload)
+    return (
+        len(prefix) == 39 and len(suffix) == 543
+        and hashlib.sha256(prefix.encode()).hexdigest()
+        == "175c160f7750b0d6af1a569b23a6822b33e6d7bb6e5d27bc355c7a5edbf889bc"
+        and hashlib.sha256(suffix.encode()).hexdigest()
+        == "cf678e57e50d5b586186df5ef480e35a155feab2915acb2e0644c5a81484b881"
+    )
+
+
+def capture_request(output, sequence, request):
+    """Private evidence BEFORE classification, through existing failure archive."""
+    path = output / f"request-{sequence}.private.json"
+    with open(path, "x", encoding="utf-8",
+              opener=lambda name, flags: os.open(name, flags, 0o600)) as f:
+        json.dump(request, f, ensure_ascii=False)
+
+
 def without_channel_context(blocks, fixture):
     remaining, seen = [], False
     for block in blocks:
@@ -153,8 +180,8 @@ def classify(request, fixture):
         for prefixes in inventories
     ):
         raise ValueError("unrecognized fixed request context")
-    if content[-1].get("text") != channel_payload(RESUME_PAYLOAD if resumed else PAYLOAD):
-        raise ValueError("unrecognized fixed channel request")
+    if not inbox_user(content[-1].get("text"), RESUME_PAYLOAD if resumed else PAYLOAD):
+        raise ValueError("unrecognized fixed Inbox request")
     return "resume-main" if resumed else "main"
 
 
@@ -222,7 +249,7 @@ def configure_managed_project(directory, environment):
     )
 
 
-def exercise(request, monkeypatch, output, root):
+def exercise(request, monkeypatch, output, root, *, direct=False):
     mac = sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"}
     assert mac or (
         sys.platform == "linux"
@@ -243,10 +270,10 @@ def exercise(request, monkeypatch, output, root):
     report = {
         "scope": (
             "actual installed public Core; native-owned zero-turn preparation, "
-            "fresh/resumed Channel receiving turns and clear/finalization"
+            "fresh/resumed Inbox receiving turns and clear/finalization"
         ),
         "audited_root_invocations": 0,
-        "native_foreground_limit": 3,
+        "native_foreground_limit": 1 if direct else 3,
     }
     proxy = proxy_thread = None
     proxy_requests = []
@@ -361,7 +388,8 @@ def exercise(request, monkeypatch, output, root):
             self.body(b"", "application/json", 200)
 
         def messages(self, request, step, sequence):
-            if not native_preparation_finished(output):
+            capture_request(output, sequence, request)
+            if not direct and not native_preparation_finished(output):
                 return reject(self, 400, "model_request_before_prepared_managed_session")
             try:
                 with self.server.lock:
@@ -395,10 +423,26 @@ def exercise(request, monkeypatch, output, root):
         monkeypatch.setattr(Handler, "do_HEAD", head, raising=False)
         monkeypatch.setattr(Handler, "_messages", messages)
         with (
-            offline_provider(steps=(Step(),) * 4, max_requests=4) as provider,
+            offline_provider(
+                steps=(Step(),) * (2 if direct else 4), max_requests=2 if direct else 4
+            ) as provider,
             startup(output, root, environment, monkeypatch, mac_confined=mac),
         ):
+            environment["DISABLE_TELEMETRY"] = "1"
+            environment["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
             environment["ANTHROPIC_BASE_URL"] = provider.url
+            if direct:
+                from git_harness.harnesses import HARNESSES
+                from git_harness.harnesses.base import ConfigureRequest
+                from git_harness.invocation import installed_invocation
+
+                environment.update(GIT_HARNESS_CHANNEL_CASE_ROOT=str(root),
+                                   GIT_HARNESS_DIR="selected", GIT_HARNESS_FILE="channel.json")
+                configure_managed_project(workspace.work, environment)
+                HARNESSES["claude"].configure(ConfigureRequest(
+                    workspace.work, workspace.work, environment,
+                    installed_invocation(module="git_harness"),
+                ))
             home = Path(environment["CLAUDE_CONFIG_DIR"])
             merge_fixture_settings(
                 home / "settings.json",
@@ -408,7 +452,9 @@ def exercise(request, monkeypatch, output, root):
                 report["audited_root_invocations"] += 1
                 try:
                     result = run_audited_client(
-                        [sys.executable, "-I", "-B", str(support / "controller.py"), str(output)],
+                        [sys.executable, "-I", "-B", str(support / (
+                            "inbox_controller.py" if direct else "controller.py"
+                        )), str(output), *([str(client)] if direct else [])],
                         environment=environment,
                         cwd=workspace.work,
                     )
@@ -431,9 +477,24 @@ def exercise(request, monkeypatch, output, root):
                 report["provider_rejections"] = provider.rejections
                 report["classified_requests"] = classes
                 provider.assert_clean()
-            state = json.loads((output / "owned-controller.json").read_text())
+            state = json.loads((output / (
+                "controller.json" if direct else "owned-controller.json"
+            )).read_text())
             report["controller"] = state
             assert result.returncode == 0
+            if direct:
+                assert state["result"] == "passed" and state["native_exit"] == 0
+                assert not state["forced_fixture_cleanup"]
+                assert state["native_tuis"] == state["workers"] == state["timers"] == 1
+                assert all(state[key] is True for key in (
+                    "explicit_history_pair", "explicit_repeat_noop", "callbacks_no_bulk_history",
+                    "stale_recipient_refused", "external_timer_explicit_cleanup",
+                ))
+                assert set(classes) in ({"main"}, {"main", "title"})
+                assert len(classes) == len(provider.requests)
+                report["result"] = "passed"
+                report["scope"] = "direct existing TUI Inbox; explicit sync/resource cleanup"
+                return report
             assert state["native_preparation"] == {
                 "normal_exit": 0,
                 "forced_cleanup": False,
@@ -449,7 +510,7 @@ def exercise(request, monkeypatch, output, root):
             report["configuration_preserved_user_entries"] = True
             report["configuration_scope"] = (
                 "native-owned project trust preparation then scoped MCP approval; "
-                "managed fresh/resume Channels"
+                "managed fresh/resume Inbox"
             )
             report["fixture_mcp_approval"] = {
                 "file": ".claude/settings.json",

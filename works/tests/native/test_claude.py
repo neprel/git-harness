@@ -21,9 +21,8 @@ def test_owned_core_ordinary(request, monkeypatch, tmp_path):
     assert report["controller"]["clear_sid"] != report["controller"]["first_sid"]
     assert report["controller"]["known_remaining"] == []
     assert 2 <= report["provider_requests"] <= 4
-    assert report["controller"]["managed_resume_channel_turn"]
-    assert report["controller"]["managed_channels_selected"] == ["fresh", "resume"]
-    assert set(report["controller"].get("managed_channels_consent", [])) <= {"fresh", "resume"}
+    assert report["controller"]["managed_resume_inbox_turn"]
+    assert set(report["controller"]["managed_inbox"]) == {"fresh", "resume"}
 
 
 def test_imported_core_context(request, monkeypatch, tmp_path):
@@ -45,24 +44,12 @@ def test_imported_core_context(request, monkeypatch, tmp_path):
 
 
 def test_channels_existing_tui(request, monkeypatch, tmp_path):
-    from tests.native.claude.channel_capsule import exercise
-
-    with tempfile.TemporaryDirectory(prefix="gh-claude-channel-", dir="/tmp") as directory:
-        report = exercise(
-            request, monkeypatch, tmp_path / "channels-evidence", Path(directory) / "native"
-        )
+    # Stable existing node identity; Channels is the superseded fixture transport.
+    with tempfile.TemporaryDirectory(prefix="gh-claude-inbox-", dir="/tmp") as directory:
+        report = exercise(request, monkeypatch, tmp_path / "inbox-evidence",
+                          Path(directory) / "native", direct=True)
     assert report["result"] == "passed", report
-    lifecycle = report["managed_lifecycle"]
-    if lifecycle.get("mode") == "darwin_functional_automatic_end":
-        assert lifecycle["original_worker_exit_status"] in (0, 6)
-        assert lifecycle["original_worker_exit_zero"] is (
-            lifecycle["original_worker_exit_status"] == 0
-        )
-        assert lifecycle["automatic_end_before_manual_sync"]
-        assert lifecycle["normal_native_exit_before_fixture_cleanup"]
-        assert lifecycle["signal_sender"] == "not observed"
-        assert lifecycle["kernel_exit_order"] == "not inferred"
-    else:
-        assert lifecycle["original_worker_signalled_by_hook"]
-        assert lifecycle["hook_exit_zero_before_parent"]
-    assert report["controller"]["history"]["after_automatic_end"]["events"]
+    assert report["controller"]["native_exit"] == 0
+    assert report["controller"]["explicit_history_pair"]
+    assert report["controller"]["callbacks_no_bulk_history"]
+    assert report["controller"]["external_timer_explicit_cleanup"]

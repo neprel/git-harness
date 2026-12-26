@@ -383,11 +383,15 @@ def owned_startup_failed(target, state=None):
 def require_channel_pair(
     events, native, payload, reply, *, source, output=None, prefix_matches=True
 ):
-    from tests.native.claude.capsule import channel_payload
+    from tests.native.claude.capsule import inbox_user
 
+    user = (
+        events[0].content.text if events and isinstance(events[0].content, MessageContent) else ""
+    )
+    user_matches = inbox_user(user, payload)
     expected = tuple(
         (EventKind.MESSAGE, role, MessageContent(text), "claude", native.session_id)
-        for role, text in ((Role.USER, channel_payload(payload)), (Role.ASSISTANT, reply))
+        for role, text in ((Role.USER, user), (Role.ASSISTANT, reply))
     )
     actual = tuple(
         (
@@ -405,6 +409,7 @@ def require_channel_pair(
     try:
         assert (
             native.harness == "claude"
+            and user_matches
             and source_matches
             and prefix_matches is True
             and actual == expected
@@ -437,6 +442,7 @@ def require_channel_pair(
                             "expected_count": len(expected),
                             "actual_count": len(actual),
                             "source_matches": source_matches,
+                            "user_matches": user_matches,
                             "prefix_matches": prefix_matches is True,
                             "rows": rows,
                         }
@@ -1446,6 +1452,8 @@ class Scenario:
             argument.startswith("--dangerously-load-development-channels")
             for argument in psutil.Process(native.owner.process.pid).cmdline()
         )
+        assert all(psutil.Process(native.owner.process.pid).environ().get(name) == "1"
+                   for name in ("DISABLE_TELEMETRY", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"))
         assert isinstance(native.endpoints.get("socket"), str) and native.endpoints["socket"]
         original = read_registration(self.target)
         assert current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=original) == native
@@ -1707,7 +1715,7 @@ class Scenario:
         # Current addressing follows Native; the captured original scope remains refused.
         self.exit_cleared_native(resumed, changed)
         final = self.closed_channel_history(resumed, RESUME_PAYLOAD, RESUME_FIXED, baseline=prefix)
-        self.state["managed_resume_channel_turn"] = True
+        self.state["managed_resume_inbox_turn"] = True
         assert final.source.session_id == first.session_id
         assert read_registration(self.target)["agent_id"] == resumed.owner.agent_id
         self.state["result"] = "passed"

@@ -223,17 +223,26 @@ current package and the finite controller/provider in `tests/native/claude/`.
 The existing Claude verification uses a checked Node prerequisite on Linux ARM64 in
 private unmounted Docker, and on disposable hosted macOS ARM64 with its native
 artifact and inherited sandbox. The respective egress/ownership controls apply.
-The historical ordinary case checked Unicode/multiline tmux submission and unsent/busy refusal.
-That terminal-messaging oracle is superseded by native-only Channels; TASK-100
-must reconcile the existing managed fresh/resume case before release qualification.
-Its remaining lifecycle boundaries include
-history checkpoint, original timer cleanup, cold resume, clear identity refusal
-and normal original-owner finalization. Exactly one user turn plus one title
-auxiliary uses two fixed mock responses. Current finite controller/capsule/runner
-limits come from `claude_timing` in `tests/support/acceptance.py`; earlier timings
-remain historical evidence. Native queue admission and busy queuing remain outside
-this case. Imported context, Channels and the shared nested cycle are separate
-required cases; ordinary success does not substitute for them.
+The current ordinary case uses native Inbox submissions with telemetry and
+nonessential traffic disabled, no Channels/development flag. It retains exact
+fresh/resume receiving context, fixed replies, canonical prefix/provenance,
+original timer cleanup, clear recipient refusal and normal Core exits. Exactly
+one fresh and one resumed main turn are required; each may have one unique known
+title auxiliary (two to four requests total). Native queue/policy behavior is
+separate from completed CLI submission. Imported context, direct existing-TUI
+Inbox and the shared nested cycle remain separate required cases.
+
+The direct existing-TUI node retains its historical collection name
+`test_channels_existing_tui`, but now uses `inbox_controller.py` and the common
+fixed-gateway capsule. It checks one actual Inbox consumer with flags off, held
+busy refusal/no extra main request, literal receiving context and reply,
+normal Native0, then **explicit** post-exit sync/repeat and exact timer cleanup.
+Direct callbacks do not claim automatic bulk history or borrowed worker cleanup.
+Managed periodic/final history and parent-created worker cleanup are checked in
+the ordinary/other existing managed cases. The exact TASK102 Native peer-envelope
+digests are a finite TEST oracle; provider exposure does not prove transcript
+representation. A differing selected persisted USER fails with private selected
+source retention; no runtime peer-text normalization is performed.
 
 To run only this case in that already confined container after provisioning:
 
@@ -280,8 +289,10 @@ and its negative/slow/stuck controls remain independently unit tested.
 | FEATURE-006 config | `unit/test_claude_configuration.py`, ordinary native case, clean installed-wheel check | Python-generated selective hooks, preserved unrelated entries, installed helper origin; native trust remains manual |
 | FEATURE-011 platform | `unit/test_claude_support.py`, `unit/test_claude_native_gate.py` | Configured Linux/macOS interfaces; existing CI CPU selection; unsupported native test environments refuse before lookup |
 
-The maintained Channels case is `tests/native/test_claude.py::test_channels_existing_tui`,
-with `tests/native/claude/channel_*.py`. It uses the current Python package and
+## Historical Channels evidence through 1.0.9
+
+The former Channels case was `tests/native/test_claude.py::test_channels_existing_tui`,
+with `tests/native/claude/channel_*.py`. Its retained historical controls used the then-current Python package and
 fresh workspace, never a frozen product/wheel or prior report as an execution
 source. It combines accepted r7 idle/busy/no-extra-MAIN and r8 graph/finalization
 oracles. One ordinary explicit-opt-in TUI, one held fixed MAIN/at most one known
@@ -303,7 +314,7 @@ argv/environment payloads and unrelated system/private text are not exported.
 Inside that confined provisioned environment, from works/, invoke the individual
 case through uv/pytest with `-o addopts= -m native --native-client claude
 --native-manifest /path/manifest.json tests/native/test_claude.py::test_channels_existing_tui`.
-The native map uses this case for required busy handling: confirmed busy returns
+The historical native map used this case for busy handling: confirmed busy returned
 DEFERRED3 with no extra MAIN, per FEATURE-003 R2/FEATURE-008 R2. This proves safe
 refusal, not queue admission. Nested receiving and registration map to the single
 shared five-client cycle, dispatched only in the global run. This does not prove

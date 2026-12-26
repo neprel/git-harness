@@ -9,6 +9,15 @@ import pytest
 from tests.native.claude import capsule, import_capsule
 
 
+@pytest.fixture(autouse=True)
+def synthetic_native_envelope(monkeypatch):
+    # Controlled Native boundary only. Legacy Channel graph rows below still
+    # exercise the historical codec; actual Inbox bytes have a private replay.
+    monkeypatch.setattr(
+        capsule, "inbox_user", lambda text, payload: text == capsule.channel_payload(payload)
+    )
+
+
 @pytest.fixture(params=[capsule, import_capsule], ids=["ordinary", "imported"])
 def request_case(request):
     module = request.param

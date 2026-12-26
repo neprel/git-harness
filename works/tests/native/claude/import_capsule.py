@@ -36,9 +36,9 @@ def controller_report(path, returncode):
 def classify(request, fixture):
     from tests.native.claude.capsule import (
         TITLE_TOOLS_PREFIX,
-        channel_payload,
         complete_system_reminder,
         deferred_tools_reminder,
+        inbox_user,
         without_channel_context,
         without_project_instructions,
     )
@@ -98,7 +98,7 @@ def classify(request, fixture):
         or not content
         or not context_matches
         or any(not isinstance(block, dict) or block.get("type") != "text" for block in content)
-        or content[-1].get("text") != channel_payload(PAYLOAD)
+        or not inbox_user(content[-1].get("text"), PAYLOAD)
     ):
         raise ValueError("unrecognized imported new-turn shape")
     return "main"
@@ -287,6 +287,9 @@ def exercise(request, monkeypatch, output, root):
             self.body(b"", "application/json", 200)
 
         def messages(self, request, step, sequence):
+            from tests.native.claude.capsule import capture_request
+
+            capture_request(output, sequence, request)
             try:
                 with self.server.lock:
                     kind = admit(request, fixture, classes)
@@ -352,6 +355,8 @@ def exercise(request, monkeypatch, output, root):
             offline_provider(steps=(Step(), Step()), max_requests=2) as provider,
             startup(output, root, environment, monkeypatch, mac_confined=mac),
         ):
+            environment["DISABLE_TELEMETRY"] = "1"
+            environment["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
             environment["ANTHROPIC_BASE_URL"] = provider.url
             home = native_home(environment)
             home.joinpath("settings.json").write_text(

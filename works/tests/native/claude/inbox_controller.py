@@ -1,0 +1,151 @@
+"""Existing direct-TUI case migrated to Inbox; history and cleanup are explicit."""
+
+import os
+import sys
+from contextlib import suppress
+from pathlib import Path
+
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses import HARNESSES
+from git_harness.history import HistoryStore
+from git_harness.processes import ProcessIdentity, read_workers
+from git_harness.session import current_session, process_alive, read_registration
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tests.native.claude import capsule  # noqa: E402
+from tests.native.claude.channel_controller import Scenario, View  # noqa: E402
+from tests.native.claude.channel_fixture import SID  # noqa: E402
+from tests.native.claude.controller import (  # noqa: E402
+    require_channel_pair,
+    retain_closed_native_history,
+)
+
+
+class DirectInbox(Scenario):
+    def selected(self):
+        try:
+            native = current_session(self.target, HARNESSES, 15)
+        except (GitHarnessError, OSError, ValueError):
+            return None
+        if (
+            native.owner is None or native.session_id != SID
+            or native.owner.process != ProcessIdentity(self.view.pid, self.view.birth)
+            or process_alive(native.owner.process) is not True
+            or not native.endpoints.get("socket")
+        ):
+            return None
+        return native
+
+    def start_timer(self):
+        self.core("timer", "--every", "1h", "--check-interval", "1h", "--background",
+                  "--name", "inbox-never-fires")
+        records = read_workers(self.target, "timers")
+        assert len(records) == 1 and records[0]["status"] == "running"
+        record = records[0]
+        assert record["agent_id"] == self.report["original_owner"]["agent_id"]
+        self.report.update(workers=1, timers=1, timer=record)
+        self.save()
+
+    def run(self):
+        assert all(os.environ.get(key) == "1" for key in (
+            "DISABLE_TELEMETRY", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+        ))
+        assert not self.target.path.exists()
+        self.report.update(scope="direct configured Inbox; explicit history/resource cleanup",
+                           forced_fixture_cleanup=False, forced_worker_cleanup=False)
+        timer = None
+        try:
+            self.view = View([self.client, "--session-id", SID], dict(os.environ),
+                             self.target.launch_directory)
+            self.report["native_tuis"] = 1
+            self.onboard(ordinary=True)
+            native = self.wait(self.selected)
+            descriptor = read_registration(self.target)
+            self.report["original_descriptor"] = descriptor
+            self.report["original_owner"] = {
+                "agent_id": native.owner.agent_id,
+                "process": {"pid": native.owner.process.pid,
+                            "created_at": native.owner.process.created_at},
+            }
+            self.wait_ready(native)
+            self.start_timer()
+            timer = self.report["timer"]
+            sent = self.core("message", capsule.PAYLOAD)
+            assert sent.stdout == "Message sent.\n" and not sent.stderr
+            self.wait(lambda: (self.output / "main-seen").exists())
+            self.wait_ready(native, expected_status="busy")
+            assert self.core("message", "BUSY_MUST_NOT_SUBMIT", expected=None).returncode != 0
+            before = HistoryStore(self.target).snapshot()
+            assert before is None or not before.events
+            (self.output / "allow-response").touch()
+            self.wait(lambda: capsule.FIXED in self.view.renderer.capture())
+            self.wait_ready(native)
+            # Direct callbacks neither export bulk history nor own this CLI timer.
+            after = HistoryStore(self.target).snapshot()
+            assert after is None or not after.events
+            assert read_registration(self.target) == descriptor
+            self.action("type-native-exit", b"/exit")
+            self.wait(lambda: "❯/exit" in "".join(self.view.screen().split()))
+            self.action("submit-native-exit", b"\r")
+            while self.view.status is None:
+                self.view.pump()
+            assert self.view.status == 0 and process_alive(native.owner.process) is False
+            self.report["native_exit"] = 0
+            stale = self.core("message", "MUST_NOT_SUBMIT_AFTER_EXIT", expected=None)
+            assert stale.returncode != 0 and read_registration(self.target) == descriptor
+            self.core("sync", "--json")
+            store = HistoryStore(self.target)
+            snapshot = store.snapshot()
+            try:
+                require_channel_pair(snapshot.events if snapshot else (), native,
+                                     capsule.PAYLOAD, capsule.FIXED,
+                                     source=snapshot.source if snapshot else None,
+                                     output=self.output)
+            except AssertionError:
+                with suppress(Exception):
+                    retain_closed_native_history(native, snapshot, None,
+                                                 Path(os.environ["CLAUDE_CONFIG_DIR"]), self.output)
+                raise
+            pin = store.pin()
+            self.core("sync", "--json")
+            assert store.pin() == pin
+            self.report.update(result="passed", explicit_history_pair=True,
+                               explicit_repeat_noop=True, callbacks_no_bulk_history=True,
+                               stale_recipient_refused=True)
+        finally:
+            (self.output / "allow-response").touch()
+            primary = sys.exc_info()[0]
+            cleanup_error = None
+            try:
+                if timer is not None:
+                    self.core("stop", "--timer", timer["id"])
+                    assert process_alive(
+                        ProcessIdentity(timer["pid"], timer["created_at"])
+                    ) is False
+                    self.report["external_timer_explicit_cleanup"] = True
+            except Exception as error:
+                cleanup_error = error
+                self.report["worker_cleanup_error"] = type(error).__name__
+            finally:
+                if self.view is not None:
+                    if self.view.status is None:
+                        self.report["forced_fixture_cleanup"] = True
+                    self.view.close()
+                self.save()
+            if cleanup_error is not None and primary is None:
+                raise cleanup_error
+
+
+def main():
+    case = DirectInbox(sys.argv[1], sys.argv[2])
+    try:
+        case.run()
+    except Exception as error:
+        case.report.update(result="failed", error_type=type(error).__name__)
+        case.save()
+        raise
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
