@@ -272,9 +272,10 @@ def idle_mcp_case(tmp_path, monkeypatch):
         controller.psutil,
         "Process",
         lambda pid: SimpleNamespace(
-            cmdline=lambda: [
-                "claude",
-            ]
+            cmdline=lambda: ["claude"],
+            environ=lambda: {
+                "DISABLE_TELEMETRY": "1", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+            },
         ),
     )
     actions = []
@@ -1205,3 +1206,19 @@ def test_clear_refusal_targets_captured_recipient_before_adapter_write(
             case.refuse_captured_recipient(old, "changed")
         assert not case.state
     adapter.send.assert_not_called()
+
+
+@pytest.mark.parametrize("flag", ["DISABLE_TELEMETRY", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"])
+def test_inbox_native_gate_requires_actual_child_flags_off(idle_mcp_case, monkeypatch, flag):
+    from tests.native.claude import controller
+
+    monkeypatch.setattr(controller.psutil, "Process", lambda pid: SimpleNamespace(
+        cmdline=lambda: ["claude"], environ=lambda: {
+            name: "0" if name == flag else "1" for name in (
+                "DISABLE_TELEMETRY", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+            )
+        },
+    ))
+    with pytest.raises(AssertionError):
+        idle_mcp_case.case.verify_managed_inbox(idle_mcp_case.native)
+    assert not idle_mcp_case.actions
