@@ -303,3 +303,8 @@ Actual Core+Pi thinking_level_change append makes the old equality RED; normal p
 After R1 c30 no additional issue and current-wheel/source115/TEST365/script7/active helper parity, db4's same managed-composition case native-pi-bounded-c30 reports1test/0failures/0errors/exit0/no private archive. All unchanged current SDK/receiving/prior context+NEW/provider3/history-prefix+union/loss catch-up+repeat/worker/normal A+B0/no forced oracles pass, including actual managed4 BEFORE first explicit sync. Exact successful6bf5ea00 removed and absence verified. Original338/905/cdd/82e remain failures with their limits; no failed local DTO timing or old cause is retroactively reconstructed.
 
 This supplies the actual Pi parent publication/UI progress component selected by d462, composed with existing generated10k reader/Core and echo/source-isolation measurements; no10k live-Native UI/latency/bothOS or release-readiness claim. Pi MCP remains the necessary unexecuted node; no passing-case replay is needed.
+
+
+### Necessary unexecuted Pi MCP PASS
+
+Current wheel/source/scripts/tests parity precedes native-pi-mcp157:1test/0failures/0errors/exit0/no private archive. Public closed facts record actual tool result/nested discovery, Native/audited0, fixed mock2/reject0 and preview no writes. Disposable generated-project approval is not consent-menu coverage. Exact success e8971091 removed and absence verified. No managed-case replay or final-SHA/bothOS inference; source157 package/coherent scope unchanged.
