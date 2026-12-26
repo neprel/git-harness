@@ -79,13 +79,13 @@ Latest observed prepared clients: Codex0.180.0, Claude2.1.358, OC2.6.7, Pi1.12.0
 
 **Next action belongs to manager delivery:** external bothOS Native/four hosted portable cells/seven required jobs/three exact-final-SHA greens/build-only/independent readiness, then manager-only spec application/archive/tag/publication/PyPI provenance. Current local results do not waive them. No self-push/dispatch/watch/publish authority;108 remains incomplete pending those gates.111's global1.91% reduction/no speedup did not satisfy broad aggressive reduction; bdd selected stop, no new task/gate/audit.
 
-Mind: recalled root native-result-retention and [owning discovery/input lesson](../../../../agents/developer/.notes/native-checkpoint-discovery-inputs.md). Captures063ed57d and6e121e99 preserve nested retention and presentation/read causal lessons with actual-Native limits. Existing Git/probe pins carry details; no new archive/inventory/transcript store.
+Mind: recalled root native-result-retention and [owning discovery/input lesson](../../../../agents/developer/.notes/native-checkpoint-discovery-inputs.md). Captures063ed57d/6e121e99 and the48695537 callback-lifetime lesson preserve causal and actual-Native limits. Existing Git/probe pins carry details; no new archive/inventory/transcript store.
 
 
 ## Review request
 Correction to original reviewer/1 after RETURN8d17311e. The hosted failure is classified **TEST** by deterministic real-child/parent CAS reproduction: optional inline hook failure killed the synthetic Native before its intended signal. Current correction preserves actual signal/143, real parent capture, foreign selection, registration CAS and unrelated error propagation; it changes only two TEST files. No product, workflow, docs, package or actual Native source change.
 
-Review the affected correction and existing evidence above. Product remains c5 and packages remain byte-equal. Current TEST/source pin is the correction commit; no hosted green/full-run claim is made for it. Manager owns ongoing CI and any integration push. No duplicate watch, Native replay, new matrix/dependency/protocol or signal timeout/grace change. Exact failed hosted log stays local; no raw credentials/profile data were copied into Git. Worker returns directly to original R1 and stops after handoff absent another finding.
+Review the affected correction and existing evidence above. Product remains c5 and packages remain byte-equal. Current TEST/source pin is4869553709371ae335f918b8b41350e389cb695f; no hosted green/full-run claim is made for it. Manager owns ongoing CI and any integration push. No duplicate watch, Native replay, new matrix/dependency/protocol or signal timeout/grace change. Exact failed hosted log stays local; no raw credentials/profile data were copied into Git. Worker returns directly to original R1 and stops after this committed handoff absent another finding. Product/tests/workflows/docs are frozen; no active handle remains.
 
 
 ## Estimation

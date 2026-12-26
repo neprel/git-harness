@@ -6,6 +6,7 @@ generated:
   by: developer/1
   at: "2026-12-26T02:25:17.802622+00:00"
 x-workspace-sources:
+  - {task: TASK-108, revision: 4869553709371ae335f918b8b41350e389cb695f, path: works/tests/support/run_program.py}
   - {task: TASK-108, revision: c5e9c9d82abf380c3f28308c6b99762e2d96d5b1, path: works/src/git_harness/harnesses/claude/supervisor.py}
   - {task: TASK-108, revision: 2b2069b20952382b85e64e1aca95e1c3b6def533, path: works/tests/unit/test_native_failure_retention.py}
   - {task: TASK-106, revision: 16510852ce1bc66cad2c0366ad5dcb60b0ff80a6, path: works/src/git_harness/launch.py}
@@ -52,3 +53,6 @@ For failure evidence, test the complete lifetime chain rather than only a blocke
 
 
 Captured terminal presentation is not Inbox history-read authority. At TASK108 c5e9c9d8, an actual same-child/socket/SID callback dropped top-level tmux hints; the original ended receipt still carried them. The owning finalizer treated their mismatch as supersession, returned clean success and made no history read. Keep Inbox closed reads bound to ended process, exact endpoint/source/profile and current descriptor CAS, while leaving endpoint-less legacy presentation rules strict. The real file/Core USER-tool graph control reproduces and corrects this seam without additional SDK queries; it does not prove which branch the earlier Native failure took. Retaining the computed common DTO before its guard and the exact closed source before cleanup distinguished populated Native history from empty common history.
+
+
+A simulated Native program must not confuse an optional registration callback's exit with its own process exit. Hosted TASK108 showed child register conflict before an intended SIGTERM; controlled real parent/child publication at48695537 reproduced that pre-signal failure deterministically. Keep the product CAS refusal intact. In the TEST simulator only, owner_changed from the optional callback may be recorded as refused without retry/publication, while the Native lifetime continues. Verify actual Popen -SIGTERM/Core143, original wait_registration capture and foreign-selection byte preservation; other registration failures still propagate. Existing file/flock gates establish the interleaving without timing sleeps or a new authority store. This classifies the fixture boundary, not a product signal-mapping defect.
