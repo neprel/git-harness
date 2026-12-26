@@ -19,11 +19,11 @@ import json
 import math
 import os
 import re
-import shutil
+import stat
 import tempfile
 import uuid
-from collections.abc import Callable, Iterator, Mapping
-from contextlib import contextmanager, suppress
+from collections.abc import Callable, Mapping
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field, replace
 from datetime import UTC, datetime
 from enum import StrEnum
@@ -363,7 +363,9 @@ def canonical_event_id(provenance: Provenance) -> str:
     return "evt-" + hashlib.sha256(_encode(values)).hexdigest()
 
 
-def chronological_union(*sources: tuple[PortableEvent, ...]) -> tuple[PortableEvent, ...]:
+def chronological_union(
+    *sources: tuple[PortableEvent, ...], _complete: bool = True
+) -> tuple[PortableEvent, ...]:
     """Merge identities, preserving Native ties, missing-time order and tool links.
 
     Missing/invalid clocks have no invented timestamp. Their immediate Native
@@ -397,8 +399,13 @@ def chronological_union(*sources: tuple[PortableEvent, ...]) -> tuple[PortableEv
 
     def native_key(event):
         origin = event.provenance
-        return (origin.harness, origin.session_id, origin.record_index,
-                -1 if origin.block_index is None else origin.block_index, event.event_id)
+        return (
+            origin.harness,
+            origin.session_id,
+            origin.record_index,
+            -1 if origin.block_index is None else origin.block_index,
+            event.event_id,
+        )
 
     edges = {identity: set() for identity in events}
     counts = dict.fromkeys(events, 0)
@@ -422,18 +429,28 @@ def chronological_union(*sources: tuple[PortableEvent, ...]) -> tuple[PortableEv
                 before(left, right)
         for event in ordered:
             if isinstance(event.content, ToolResultContent):
-                call = calls.get((event.provenance.harness, event.provenance.session_id,
-                                  event.content.call_id))
+                call = calls.get(
+                    (event.provenance.harness, event.provenance.session_id, event.content.call_id)
+                )
                 if call is None:
-                    raise HistoryConflict("portable tool result has no preceding call")
-                before(call, event)
+                    if _complete:
+                        raise HistoryConflict("portable tool result has no preceding call")
+                else:
+                    before(call, event)
 
     ready = []
 
     def enqueue(identity):
         stamp = clocks[identity]
-        heappush(ready, (stamp is None, stamp or datetime.max.replace(tzinfo=UTC),
-                        native_key(events[identity]), identity))
+        heappush(
+            ready,
+            (
+                stamp is None,
+                stamp or datetime.max.replace(tzinfo=UTC),
+                native_key(events[identity]),
+                identity,
+            ),
+        )
 
     for identity, count in counts.items():
         if count == 0:
@@ -449,7 +466,8 @@ def chronological_union(*sources: tuple[PortableEvent, ...]) -> tuple[PortableEv
     if len(merged) != len(events):
         raise HistoryConflict("native event ordering dependencies are cyclic")
     result = tuple(merged)
-    _links(result)
+    if _complete:
+        _links(result)
     return result
 
 
@@ -634,6 +652,26 @@ def _fsync_directory(path: Path) -> None:
         os.fsync(descriptor)
     finally:
         os.close(descriptor)
+
+
+def _read_regular(path: Path) -> bytes:
+    """One stable regular-file observation, without blocking on replaced FIFOs."""
+    descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | getattr(os, "O_NOFOLLOW", 0))
+    with os.fdopen(descriptor, "rb") as stream:
+        before = os.fstat(stream.fileno())
+        if not stat.S_ISREG(before.st_mode):
+            raise HistoryConflict("history storage entry is not a regular file")
+        raw = stream.read()
+        after = os.fstat(stream.fileno())
+    current = path.lstat()
+    fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
+    if any(
+        getattr(before, name) != getattr(after, name)
+        or getattr(after, name) != getattr(current, name)
+        for name in fields
+    ):
+        raise HistoryConflict("history changed during its file read")
+    return raw
 
 
 def _private_write(path: Path, raw: bytes, *, exclusive=False) -> None:
@@ -886,8 +924,8 @@ def _validate_publication(
     return previous_segments
 
 
-class HistoryStore:
-    """One opt-in canonical stream. Readers do not acquire mutation locks or write."""
+class _LegacyRecovery:
+    """Validate/finish old pending saves only; never create progress or transactions."""
 
     def __init__(
         self,
@@ -1133,210 +1171,6 @@ class HistoryStore:
             result["sessions"][key] = copy.deepcopy(value)
         return result
 
-    def _pair(self, index, snapshot):
-        shared = copy.deepcopy(index)
-        shared["version"] = 2
-        shared["sessions"] = {
-            key: _portable_record(value) for key, value in index["sessions"].items()
-        }
-        for value in shared["sessions"].values():
-            value["generation"] = min(value["generation"], shared["generation"])
-        local = {
-            "version": 1,
-            "shared_sha256": _hash(_encode(shared) + b"\n"),
-            "boundary": asdict(snapshot.boundary),
-            "canonical_sha256": _hash(b"".join(encode_event(event) for event in snapshot.events)),
-            "sessions": {
-                key: _checkpoint_record(entry) for key, entry in snapshot.sessions.items()
-            },
-        }
-        return shared, local
-
-    def snapshot(self) -> HistorySnapshot | None:
-        try:
-            if self.journal.exists():
-                raise HistoryConflict("history transaction needs recovery")
-            if self.runtime.exists() and any(
-                p.name.startswith("stage-") for p in self.runtime.iterdir()
-            ):
-                raise HistoryConflict("unresolved history staging requires inspection")
-            before = self.index_path.read_bytes() if self.index_path.exists() else None
-            local = self.local_path.read_bytes() if self.local_path.exists() else None
-            pending = self.import_path.read_bytes() if self.import_path.exists() else None
-            if before is None and (self.import_path.exists() or local is not None):
-                raise HistoryConflict("local history state has no canonical history")
-            result = (
-                self._read(_decode(before), local=_decode(local) if local is not None else None)
-                if before is not None
-                else self._read()
-            )
-            after = self.index_path.read_bytes() if self.index_path.exists() else None
-            if (
-                before != after
-                or self.journal.exists()
-                or local != (self.local_path.read_bytes() if self.local_path.exists() else None)
-                or pending != (self.import_path.read_bytes() if self.import_path.exists() else None)
-            ):
-                raise HistoryConflict("history changed during read-only inspection")
-            return result
-        except (OSError, GitHarnessError) as exc:
-            if isinstance(exc, HistoryConflict):
-                raise
-            raise HistoryConflict("canonical history cannot be validated") from exc
-
-    def pin(self) -> HistoryPin:
-        self._layout()
-        before = self.index_path.read_bytes() if self.index_path.exists() else None
-        pending = self.import_path.read_bytes() if self.import_path.exists() else None
-        local = self.local_path.read_bytes() if self.local_path.exists() else None
-        self.snapshot()
-        after = self.index_path.read_bytes() if self.index_path.exists() else None
-        current = self.import_path.read_bytes() if self.import_path.exists() else None
-        if (
-            before != after
-            or pending != current
-            or local != (self.local_path.read_bytes() if self.local_path.exists() else None)
-        ):
-            raise HistoryConflict("history changed while binding launch state")
-        return HistoryPin(
-            _hash(before) if before is not None else None,
-            _hash(pending) if pending is not None else None,
-            _hash(local) if local is not None else None,
-        )
-
-    def check_pin(self, expected: HistoryPin) -> None:
-        if not isinstance(expected, HistoryPin) or self.pin() != expected:
-            raise HistoryConflict("prepared history changed; run synchronization again")
-
-    @contextmanager
-    def unchanged(self, expected: HistoryPin, timeout=15) -> Iterator[None]:
-        """Serialize final spawn against writers, without enabling or recovering."""
-        from .session import mutation_lock
-
-        self._layout()
-        with mutation_lock(self.lock_target, timeout):
-            self.check_pin(expected)
-            if expected.import_sha256 is not None:
-                raise HistoryConflict("unresolved native import cannot authorize launch")
-            yield
-
-    def status(self) -> dict:
-        if self.journal.exists():
-            return {"status": "recovery_required"}
-        try:
-            snapshot = self.snapshot()
-            if snapshot is None:
-                return {"status": "disabled"}
-            return {
-                "status": "import_pending" if snapshot.pending_import else "enabled",
-                "revision": snapshot.revision,
-                "events": len(snapshot.events),
-                "segments": len(snapshot.segments),
-            }
-        except HistoryConflict:
-            return {"status": "conflict"}
-
-    @contextmanager
-    def writer(
-        self, *, create=False, timeout=15, guard: Callable[[], None] | None = None
-    ) -> Iterator[HistoryWriter]:
-        from .session import mutation_lock
-
-        self._layout()
-        if not create and not self.index_path.exists() and not self.journal.exists():
-            raise HistoryConflict("history is not enabled")
-        self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
-        # Persist the history directory itself before publishing its opt-in index.
-        _fsync_directory(self.root.parent)
-        with mutation_lock(self.lock_target, timeout):
-            # The lease can create the runtime directory holding recovery records.
-            _fsync_directory(self.root)
-            if guard is not None:
-                guard()
-            self._recover()
-            snapshot = self.snapshot()
-            if snapshot is None:
-                if not create:
-                    raise HistoryConflict("history is not enabled")
-                self._commit(None, _empty_index(), {})
-            writer = HistoryWriter(self)
-            try:
-                yield writer
-                writer.pair()
-            finally:
-                writer.closed = True
-
-    @contextmanager
-    def preview(self) -> Iterator[HistoryWriter]:
-        """Validate and simulate the same storage operations without any writes."""
-        self.snapshot()
-        writer = HistoryWriter(self, preview=True)
-        try:
-            yield writer
-        finally:
-            writer.closed = True
-
-    def enable(self, timeout=15) -> HistorySnapshot:
-        with self.writer(create=True, timeout=timeout) as writer:
-            return writer.snapshot
-
-    def _commit(self, base: bytes | None, index: dict, files: Mapping[str, bytes]) -> None:
-        if self.journal.exists():
-            raise HistoryConflict("history transaction is already pending")
-        if base is None:
-            if self.index_path.exists():
-                raise HistoryConflict("history was enabled by another writer")
-            old = None
-        else:
-            if self.index_path.read_bytes() != base:
-                raise HistoryConflict("history index changed during publication")
-            old = self._read(_decode(base))
-        future = self._read(index, files, operational=True)
-        previous_segments = _validate_publication(old, future, files)
-        index, local = self._pair(index, future)
-        base_local = self.local_path.read_bytes() if self.local_path.exists() else None
-        identifier = uuid.uuid4().hex
-        directory = self.runtime / f"stage-{identifier}"
-        directory.mkdir(mode=0o700)
-        journal_written = False
-        try:
-            publications = []
-            for number, (name, raw) in enumerate(files.items()):
-                _segment_name(name)
-                previous = previous_segments.get(name)
-                stage = f"{number:06d}.data"
-                _private_write(directory / stage, raw, exclusive=True)
-                publications.append(
-                    {
-                        "name": name,
-                        "stage": stage,
-                        "old_size": previous.size if previous else 0,
-                        "old_sha256": previous.sha256 if previous else None,
-                        "new_size": len(raw),
-                        "new_sha256": _hash(raw),
-                    }
-                )
-            _fsync_directory(directory)
-            journal = {
-                "version": 2,
-                "id": identifier,
-                "base_sha256": _hash(base) if base is not None else None,
-                "index": index,
-                "files": publications,
-                "base_local_sha256": _hash(base_local) if base_local is not None else None,
-                "local": local,
-            }
-            _private_write(self.journal, _encode(journal) + b"\n", exclusive=True)
-            journal_written = True
-            self._finish(journal)
-        except BaseException:
-            if not journal_written and not self.journal.exists():
-                # A journal link can succeed just before its directory fsync fails.
-                # Preserve staged data whenever the recovery fence may be visible.
-                with suppress(OSError):
-                    shutil.rmtree(directory)
-            raise
-
     def _journal(self) -> dict:
         value = _decode(self.journal.read_bytes())
         _shape(
@@ -1509,7 +1343,9 @@ class HistoryStore:
         try:
             if self.journal.exists():
                 self._finish(self._journal())
-            elif any(p.name.startswith("stage-") for p in self.runtime.iterdir()):
+            elif self.runtime.exists() and any(
+                p.name.startswith("stage-") for p in self.runtime.iterdir()
+            ):
                 raise HistoryConflict("unresolved history staging requires inspection")
             pending = self._pending()
             if pending and self.index_path.exists():
@@ -1550,480 +1386,368 @@ class HistoryStore:
             raise HistoryConflict("history transaction cannot be recovered safely") from exc
 
 
+class HistoryStore:
+    """Existing event files are authoritative; the index summarizes and retains losses."""
+
+    def __init__(self, target, environment=None, *, clock=None):
+        from .session import Target
+
+        self.target = target
+        self.root = target.path.parent / "history"
+        self.index_path = self.root / "index.json"
+        self.lock_target = Target(self.index_path, target.launch_directory)
+        self.environment = environment or Environment.from_environ(os.environ)
+        self.clock = clock or (lambda: datetime.now(UTC))
+        # These locations are read only for recovery of older installed versions.
+        self.runtime = self.lock_target.runtime_directory
+        self.journal = self.runtime / "transaction.json"
+        self.import_path = self.runtime / "import.json"
+        self.local_path = self.runtime / "checkpoints.json"
+
+    def _legacy(self):
+        return _LegacyRecovery(self.target, self.environment, clock=self.clock)
+
+    def _layout(self):
+        if self.root.is_symlink() or self.index_path.is_symlink() or self.runtime.is_symlink():
+            raise HistoryConflict("ambiguous history storage layout")
+
+    def _pending(self):
+        return self._legacy()._pending()
+
+    def _index(self):
+        if not self.index_path.exists():
+            return None
+        value = _decode(self.index_path.read_bytes())
+        if type(value.get("version")) is not int or value["version"] not in (1, 2):
+            raise _invalid("unsupported history index version")
+        if not isinstance(value.get("sessions"), dict):
+            raise _invalid("invalid history loss identities")
+        _losses(value.get("losses"))
+        # Old progress fields are not admission requirements. Retain only the
+        # non-derivable loss identity/counts from either index representation.
+        for key, entry in value["sessions"].items():
+            source = _source(entry.get("source"))
+            if source.key != key:
+                raise _invalid("history loss identity is inconsistent")
+            _losses(entry.get("source_losses"))
+            _losses(entry.get("projection_losses"))
+        return value
+
+    def _scan(self, files=None, index=None, *, complete=True):
+        self._layout()
+        files = files or {}
+        index = self._index() if index is None else index
+        names = {p.name for p in self.root.glob("*.jsonl")} | set(files)
+        if index is None and not names:
+            return None
+        events, segments = [], []
+        ordered = sorted(names, key=_segment_name)
+        for position, name in enumerate(ordered):
+            path = self.root / name
+            if path.is_symlink():
+                raise HistoryConflict("history segment aliases are unsafe")
+            raw = files[name] if name in files else _read_regular(path)
+            lines = raw.splitlines(keepends=True)
+            if not lines:
+                raise HistoryConflict("empty history segment is not a published record")
+            for line in lines:
+                event = decode_event(line)
+                if encode_event(event) != line or event.event_id != canonical_event_id(
+                    event.provenance
+                ):
+                    raise HistoryConflict("history record is not canonical")
+                events.append(event)
+            segments.append(
+                Segment(
+                    name,
+                    len(raw),
+                    _hash(raw),
+                    len(lines),
+                    position < len(ordered) - 1 or len(raw) >= self.environment.history_max_size,
+                )
+            )
+        merged = chronological_union(tuple(events), _complete=complete)
+        losses = _losses(index["losses"]) if index else ()
+        source = (
+            SourceIdentity(merged[-1].provenance.harness, merged[-1].provenance.session_id)
+            if merged
+            else None
+        )
+        return HistorySnapshot(
+            len(merged),
+            len(merged),
+            merged,
+            tuple(segments),
+            source,
+            {},
+            losses,
+            self._pending() is not None,
+            version=2,
+        )
+
+    def _observation(self):
+        self._layout()
+        paths = [self.index_path, self.import_path, self.local_path, self.journal]
+        paths.extend(sorted(self.root.glob("*.jsonl")))
+        result = []
+        for path in paths:
+            try:
+                stat = path.lstat()
+            except FileNotFoundError:
+                continue
+            if path.is_symlink() or not path.is_file():
+                raise HistoryConflict("history storage entry is not a regular file")
+            result.append(
+                (
+                    path.name,
+                    stat.st_dev,
+                    stat.st_ino,
+                    stat.st_size,
+                    stat.st_mtime_ns,
+                    stat.st_ctime_ns,
+                )
+            )
+        return tuple(result)
+
+    def snapshot(self):
+        before = self._observation()
+        if self.journal.exists() or (
+            self.runtime.exists()
+            and any(p.name.startswith("stage-") for p in self.runtime.iterdir())
+        ):
+            raise HistoryConflict("history transaction needs recovery")
+        result = self._scan()
+        if before != self._observation():
+            raise HistoryConflict("history changed during read-only inspection")
+        return result
+
+    def pin(self):
+        before = self._observation()
+        self.snapshot()
+        if before != self._observation():
+            raise HistoryConflict("history changed while binding launch state")
+        return HistoryPin(
+            _hash(_encode(list(before))) if before else None,
+            _hash(self.import_path.read_bytes()) if self.import_path.exists() else None,
+        )
+
+    def check_pin(self, expected):
+        if not isinstance(expected, HistoryPin) or self.pin() != expected:
+            raise HistoryConflict("prepared history changed; run synchronization again")
+
+    @contextmanager
+    def unchanged(self, expected, timeout=15):
+        from .session import mutation_lock
+
+        with mutation_lock(self.lock_target, timeout):
+            self.check_pin(expected)
+            if expected.import_sha256 is not None:
+                raise HistoryConflict("unresolved native import cannot authorize launch")
+            yield
+
+    def status(self):
+        try:
+            snapshot = self.snapshot()
+            if snapshot is None:
+                return {"status": "disabled"}
+            return {
+                "status": "import_pending" if snapshot.pending_import else "enabled",
+                "revision": snapshot.revision,
+                "events": len(snapshot.events),
+                "segments": len(snapshot.segments),
+            }
+        except HistoryConflict:
+            return {"status": "recovery_required" if self.journal.exists() else "conflict"}
+
+    @contextmanager
+    def writer(self, *, create=False, timeout=15, guard=None):
+        # Native IO belongs outside this short publication context.
+        from .session import mutation_lock
+
+        self._layout()
+        if (
+            not create
+            and not self.index_path.exists()
+            and not self.journal.exists()
+            and not any(self.root.glob("*.jsonl"))
+        ):
+            raise HistoryConflict("history is not enabled")
+        self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with mutation_lock(self.lock_target, timeout):
+            if guard:
+                guard()
+            self._legacy()._recover()
+            writer = HistoryWriter(self)
+            try:
+                if create and writer._snapshot is None:
+                    writer.collect(None, ())
+                yield writer
+            finally:
+                writer.closed = True
+
+    @contextmanager
+    def preview(self):
+        writer = HistoryWriter(self, preview=True)
+        try:
+            yield writer
+        finally:
+            writer.closed = True
+
+    def enable(self, timeout=15):
+        with self.writer(create=True, timeout=timeout) as writer:
+            return writer.snapshot
+
+
 class HistoryWriter:
-    """A lock-scoped canonical writer; never parses or writes native history."""
+    """Short lock-scoped event union and adjacent atomic publication; no Native IO."""
 
-    def __init__(self, store: HistoryStore, *, preview: bool = False):
-        self.store = store
-        self.closed = False
-        self.preview = preview
-        self._virtual_files = {}
-        self._disk_raw = (
-            self.store.index_path.read_bytes() if self.store.index_path.exists() else None
-        )
-        self._disk_pending = (
-            self.store.import_path.read_bytes() if self.store.import_path.exists() else None
-        )
-        self._disk_local = (
-            self.store.local_path.read_bytes() if self.store.local_path.exists() else None
-        )
-        self._local_raw = self._disk_local
-        self._virtual_pending = copy.deepcopy(self.store._pending())
-        if preview:
-            self._raw = self._disk_raw or (_encode(_empty_index()) + b"\n")
-        self._refresh()
+    def __init__(self, store, *, preview=False):
+        self.store, self.preview, self.closed = store, preview, False
+        self._observation = store._observation()
+        # A failed multi-file publication may leave a complete call in one
+        # segment before its result's segment was replaced. Keep those raw IDs
+        # for repair by the next full Native read; never expose an incomplete
+        # conversation as a successful snapshot.
+        if store.journal.exists():
+            raise HistoryConflict("history transaction needs recovery")
+        self._snapshot = store._scan(complete=False)
+        self._index = store._index()
+        self._open()
+        self._files = {}
 
-    def _refresh(self) -> None:
-        if not self.preview:
-            self._raw = self.store.index_path.read_bytes()
-            self._local_raw = (
-                self.store.local_path.read_bytes() if self.store.local_path.exists() else None
-            )
-        self._index = _decode(self._raw)
-        self._snapshot = self.store._read(
-            self._index,
-            self._virtual_files,
-            local=_decode(self._local_raw) if self._local_raw is not None else None,
-        )
-        self._index["sessions"].update(
-            {key: _checkpoint_record(entry) for key, entry in self._snapshot.sessions.items()}
-        )
-
-    def _open(self) -> None:
-        if self.closed:
-            raise HistoryConflict("history writer lease is closed")
-        self.store._layout()
-        if self.store.journal.exists():
-            raise HistoryConflict("history writer requires transaction recovery")
-        actual = self.store.index_path.read_bytes() if self.store.index_path.exists() else None
-        expected = self._disk_raw if self.preview else self._raw
-        if actual != expected:
-            raise HistoryConflict("history index changed outside its writer lease")
-        actual_local = (
-            self.store.local_path.read_bytes() if self.store.local_path.exists() else None
-        )
-        if actual_local != (self._disk_local if self.preview else self._local_raw):
-            raise HistoryConflict("local history checkpoint changed outside its writer lease")
-        if self.preview:
-            pending = (
-                self.store.import_path.read_bytes() if self.store.import_path.exists() else None
-            )
-            if pending != self._disk_pending:
-                raise HistoryConflict("native import changed during read-only planning")
+    def _open(self):
+        if self.closed or self._observation != self.store._observation():
+            raise HistoryConflict("history changed outside its publication lock")
 
     @property
-    def snapshot(self) -> HistorySnapshot:
+    def snapshot(self):
         self._open()
-        return replace(
-            copy.deepcopy(self._snapshot), pending_import=self.pending_import is not None
-        )
+        if self._snapshot is not None:
+            _links(self._snapshot.events)
+        return self._snapshot
 
     @property
-    def pending_import(self) -> dict | None:
+    def pending_import(self):
         self._open()
-        return copy.deepcopy(self._virtual_pending) if self.preview else self.store._pending()
+        return self.store._pending()
 
-    def _write_pending(self, value: dict | None, *, exclusive=False) -> None:
-        self._open()
-        if self.preview:
-            self._virtual_pending = copy.deepcopy(value)
-        elif value is None:
-            self.store.import_path.unlink()
-            _fsync_directory(self.store.runtime)
-        else:
-            _private_write(self.store.import_path, _encode(value) + b"\n", exclusive=exclusive)
-
-    def _no_import(self) -> None:
+    def collect(self, source, events, *, losses=()):
         self._open()
         if self.pending_import is not None:
             raise HistoryConflict("native import needs verified recovery before another mutation")
-
-    def pair(self) -> None:
-        """Finish a normal write's legacy conversion or compatible-pull pairing."""
-        if self.preview or self.store.journal.exists():
-            return
-        unpaired = self._local_raw is None or (
-            _decode(self._local_raw)["shared_sha256"] != _hash(self._raw)
+        if source is not None:
+            _source(asdict(source))
+            if any(
+                (e.provenance.harness, e.provenance.session_id)
+                != (source.harness, source.session_id)
+                for e in events
+            ):
+                raise HistoryConflict("portable provenance differs from its Native source")
+        elif events or losses:
+            raise HistoryConflict("collected events require an exact source")
+        old = self._snapshot
+        existing = old.events if old else ()
+        merged = chronological_union(existing, events)
+        identities = {event.event_id for event in existing}
+        additions = tuple(event for event in merged if event.event_id not in identities)
+        index = (
+            copy.deepcopy(self._index)
+            if self._index
+            else {"version": 2, "sessions": {}, "losses": []}
         )
-        if self._index["version"] == 1 or unpaired:
-            self._open()
-            if self.pending_import is not None:
-                return
-            index = copy.deepcopy(self._index)
-            index["generation"] += 1
-            self._save(index, {})
-
-    def _save(self, index: dict, files: Mapping[str, bytes]) -> HistorySnapshot:
-        self._open()
-        if self.preview:
-            future_files = {**self._virtual_files, **files}
-            future = self.store._read(index, future_files, operational=True)
-            _validate_publication(self._snapshot, future, files)
-            self._virtual_files = future_files
-            if index["version"] == 2:
-                index, local = self.store._pair(index, future)
-                self._local_raw = _encode(local) + b"\n"
-            self._raw = _encode(index) + b"\n"
-        else:
-            self.store._commit(self._raw, index, files)
-        self._refresh()
-        return self.snapshot
-
-    def _append(self, index: dict, additions: tuple[PortableEvent, ...]) -> dict[str, bytes]:
-        if not additions:
-            return {}
-        now = self.store.clock()
-        if not isinstance(now, datetime) or now.tzinfo is None:
-            raise _invalid("history publication clock must be timezone aware")
-        day = now.astimezone(UTC).date().isoformat()
-        if index["last_date"] is not None and day < index["last_date"]:
-            raise HistoryConflict("history publication clock moved to an earlier UTC date")
-        limit = self.store.environment.history_max_size
-        files = {}
-        segments = index["segments"]
-        for event in additions:
-            line = encode_event(event)
-            active = segments[-1] if segments else None
-            if active is not None and (
-                active["closed"]
-                or _segment_name(active["name"])[0] != day
-                or active["size"] + len(line) > limit
-            ):
-                active["closed"] = True
-                active = None
-            if active is None:
-                sequence = 1
-                if segments and _segment_name(segments[-1]["name"])[0] == day:
-                    sequence = _segment_name(segments[-1]["name"])[1] + 1
-                name = f"{day}.{sequence:03d}.jsonl"
-                active = {
-                    "name": name,
-                    "size": 0,
-                    "sha256": _hash(b""),
-                    "events": 0,
-                    "closed": False,
-                }
-                segments.append(active)
-                files[name] = b""
-            name = active["name"]
-            if name not in files:
-                files[name] = (
-                    self._virtual_files[name]
-                    if name in self._virtual_files
-                    else (self.store.root / name).read_bytes()
-                )
-            files[name] += line
-            active["size"] = len(files[name])
-            active["sha256"] = _hash(files[name])
-            active["events"] += 1
-            active["closed"] = active["size"] >= limit
-            index["identities"][event.event_id] = _payload_digest(event)
-        index["last_date"] = day
-        index["event_count"] += len(additions)
-        index["revision"] += 1
-        return files
-
-    def checkpoint(
-        self,
-        source: SourceIdentity,
-        events: tuple[PortableEvent, ...],
-        cursor: NativeCursor,
-        *,
-        validated_from: NativeCursor | None = None,
-        losses: tuple[LossCounter, ...] = (),
-        losses_cumulative: bool = False,
-        initialize_source: bool = False,
-        history_context: str | None = None,
-    ) -> HistorySnapshot:
-        """Checkpoint a validated source, with deliberate first-source selection.
-
-        initialize_source permits a new source only while canonical history is
-        empty. Prior source cursors/losses remain intact; it invents no events.
-        It never bypasses pending imports, cursor validation or divergence guards.
-        """
-        self._no_import()
-        if type(losses_cumulative) is not bool:
-            raise _invalid("loss counter mode must be an explicit boolean")
-        if type(initialize_source) is not bool:
-            raise _invalid("first-source initialization must be an explicit boolean")
-        if initialize_source and self._snapshot.events:
-            raise HistoryConflict("first-source initialization requires empty canonical history")
-        _source(asdict(source))
-        _cursor_record(cursor)
-        _losses([asdict(item) for item in losses])
-        if (cursor.harness, cursor.session_id) != (source.harness, source.session_id):
-            raise HistoryConflict("native cursor does not identify the checkpoint source")
-        previous = self._snapshot.sessions.get(source.key)
-        if history_context is not None:
-            _text(history_context)
-            if previous and previous.history_context not in (None, history_context):
-                raise HistoryConflict("native checkpoint changed its saved read context")
-        if (
-            previous is not None
-            and losses_cumulative
-            and previous.history_context is not None
-            and history_context != previous.history_context
-        ):
-            raise HistoryConflict("cumulative losses require the exact saved read context")
-        stale_boundary = False
-        if previous is None:
-            if validated_from is not None or (
-                self._snapshot.source is not None and not initialize_source
-            ):
-                raise HistoryConflict("unmapped native history is not the authoritative source")
-            start = 0
-            imported_count = 0
-        else:
-            stale_boundary = previous.boundary != self._snapshot.boundary
-            if validated_from != previous.cursor:
-                raise HistoryConflict("native checkpoint did not validate its exact saved cursor")
-            old = previous.cursor
-            if (
-                not _same_cursor_lineage(old, cursor)
-                or cursor.record_count < old.record_count
-                or (
-                    old.byte_offset is not None
-                    and (cursor.byte_offset is None or cursor.byte_offset < old.byte_offset)
-                )
-                or (cursor.record_count == old.record_count and cursor != old)
-            ):
-                raise HistoryConflict("native cursor was rewound, replaced or changed lineage")
-            start = old.record_count
-            imported_count = (
-                previous.imported_cursor.record_count if previous.imported_cursor else 0
+        # Keep loss identities; discard all obsolete progress and derived fields.
+        records = {
+            key: {
+                field: copy.deepcopy(entry[field])
+                for field in ("source", "source_losses", "projection_losses")
+            }
+            for key, entry in index["sessions"].items()
+        }
+        if source is not None:
+            current = {item.reason: item.count for item in _losses([asdict(v) for v in losses])}
+            previous = records.get(
+                source.key, {"source": asdict(source), "source_losses": [], "projection_losses": []}
             )
-        additions = []
-        observed = set()
-        order = None
-        for incoming in events:
-            # Round-trip validates and snapshots mutable argument dictionaries.
-            event = event_from_record(event_record(incoming))
-            provenance = event.provenance
-            if (provenance.harness, provenance.session_id) != (
-                source.harness,
-                source.session_id,
-            ) or provenance.record_index >= cursor.record_count:
-                raise HistoryConflict("portable provenance is outside its exact native checkpoint")
-            position = (
-                provenance.record_index,
-                -1 if provenance.block_index is None else provenance.block_index,
-            )
-            if order is not None and position < order:
-                raise HistoryConflict("portable source event order is inconsistent")
-            order = position
-            event = replace(event, event_id=canonical_event_id(provenance))
-            digest = _payload_digest(event)
-            if provenance.record_index < imported_count:
-                continue
-            if provenance.record_index < start:
-                if self._index["identities"].get(event.event_id) != digest:
-                    raise HistoryConflict("validated native prefix changed portable payload")
-                continue
-            if event.event_id in observed or event.event_id in self._index["identities"]:
-                raise HistoryConflict("native identity was reused after its checkpoint")
-            observed.add(event.event_id)
-            additions.append(event)
-        incremental_losses = losses if not previous or cursor != previous.cursor else ()
-        if losses_cumulative:
-            recorded = (
-                {item.reason: item.count for item in previous.source_losses} if previous else {}
-            )
-            current = {item.reason: item.count for item in losses}
-            if any(current.get(reason, 0) < count for reason, count in recorded.items()):
-                raise HistoryConflict("native cumulative loss count decreased")
-            incremental_losses = tuple(
+            recorded = {item.reason: item.count for item in _losses(previous["source_losses"])}
+            extra = tuple(
                 LossCounter(reason, count - recorded.get(reason, 0))
-                for reason, count in sorted(current.items())
+                for reason, count in current.items()
                 if count > recorded.get(reason, 0)
             )
-        if stale_boundary:
-            if cursor == previous.cursor and not additions and not incremental_losses:
-                return self.snapshot
-            raise HistoryConflict(
-                "native histories independently extended an older canonical boundary"
-            )
-        _links((*self._snapshot.events, *additions))
-        if (
-            previous
-            and cursor == previous.cursor
-            and not additions
-            and not incremental_losses
-            and not initialize_source
-            and history_context in (None, previous.history_context)
-        ):
-            return self.snapshot
-        index = copy.deepcopy(self._index)
-        files = self._append(index, tuple(additions))
-        index["generation"] += 1
-        boundary = ProjectionBoundary(
-            index["revision"],
-            index["event_count"],
-            additions[-1].event_id if additions else self._snapshot.boundary.last_event_id,
-        )
-        source_losses = _merge_losses(
-            previous.source_losses if previous else (), incremental_losses
-        )
-        index["losses"] = _merge_losses(self._snapshot.losses, incremental_losses)
-        if not losses_cumulative or previous is None or additions or initialize_source:
-            index["source"] = asdict(source)
-        entry = copy.deepcopy(
-            index["sessions"].get(
-                source.key,
-                {
-                    "source": asdict(source),
-                    "imported_cursor": None,
-                    "projection": None,
-                    "projection_losses": [],
-                    "import_id": None,
-                },
-            )
-        )
-        entry.update(
-            cursor=_cursor_record(cursor),
-            boundary=asdict(boundary),
-            source_losses=source_losses,
-            generation=index["generation"],
-        )
-        if history_context is not None:
-            entry["history_context"] = history_context
-        index["sessions"][source.key] = entry
-        return self._save(index, files)
-
-    def begin_import(self, harness: str) -> dict:
-        self._no_import()
-        _text(harness)
-        if not self._snapshot.events:
-            raise HistoryConflict("no canonical history to materialize")
-        intent = {
-            "version": 1,
-            "id": uuid.uuid4().hex,
-            "harness": harness,
-            "boundary": asdict(self._snapshot.boundary),
+            previous["source_losses"] = _merge_losses(_losses(previous["source_losses"]), extra)
+            records[source.key] = previous
+            index["losses"] = _merge_losses(_losses(index["losses"]), extra)
+        files = dict(self._files)
+        segments = [asdict(segment) for segment in old.segments] if old else []
+        if additions:
+            now = self.store.clock()
+            if not isinstance(now, datetime) or now.tzinfo is None:
+                raise _invalid("history publication clock must be timezone aware")
+            day = now.astimezone(UTC).date().isoformat()
+            for event in additions:
+                line = encode_event(event)
+                active = segments[-1] if segments else None
+                if active and (
+                    active["closed"]
+                    or _segment_name(active["name"])[0] != day
+                    or active["size"] + len(line) > self.store.environment.history_max_size
+                ):
+                    active["closed"] = True
+                    active = None
+                if active is None:
+                    number = (
+                        max(
+                            (
+                                _segment_name(v["name"])[1]
+                                for v in segments
+                                if _segment_name(v["name"])[0] == day
+                            ),
+                            default=0,
+                        )
+                        + 1
+                    )
+                    name = f"{day}.{number:03d}.jsonl"
+                    active = {
+                        "name": name,
+                        "size": 0,
+                        "sha256": _hash(b""),
+                        "events": 0,
+                        "closed": False,
+                    }
+                    segments.append(active)
+                    files[name] = b""
+                name = active["name"]
+                if name not in files:
+                    files[name] = (self.store.root / name).read_bytes()
+                files[name] += line
+                active.update(
+                    size=len(files[name]),
+                    sha256=_hash(files[name]),
+                    events=active["events"] + 1,
+                    closed=len(files[name]) >= self.store.environment.history_max_size,
+                )
+        index = {
+            "version": 2,
+            "event_count": len(merged),
+            "segments": segments,
+            "sessions": records,
+            "losses": index["losses"],
         }
-        self._write_pending(intent, exclusive=True)
-        self._refresh()
-        return copy.deepcopy(intent)
-
-    def record_import_result(
-        self,
-        identifier: str,
-        source: SourceIdentity,
-        *,
-        verified: bool,
-        losses: tuple[LossCounter, ...] = (),
-        history_context: str | None = None,
-    ) -> dict:
-        """Retain a verified native result before readback; never record transcript data."""
-        self._open()
-        _uuid(identifier)
-        _source(asdict(source))
-        pending = self.pending_import
-        if (
-            verified is not True
-            or pending is None
-            or pending["id"] != identifier
-            or pending["harness"] != source.harness
-            or pending["boundary"] != asdict(self._snapshot.boundary)
-            or source.key in self._snapshot.sessions
-        ):
-            raise HistoryConflict("native import result does not match its pending destination")
-        candidate = {
-            "source": asdict(source),
-            "losses": _merge_losses((), losses),
-            "verified": True,
-        }
-        if history_context is not None:
-            candidate["history_context"] = _text(history_context)
-        if "candidate" in pending:
-            if pending["candidate"] != candidate:
-                raise HistoryConflict("native import already has a different verified result")
-            return copy.deepcopy(pending)
-        pending["candidate"] = candidate
-        self._write_pending(pending)
-        return copy.deepcopy(pending)
-
-    def complete_import(
-        self,
-        identifier: str,
-        source: SourceIdentity,
-        cursor: NativeCursor,
-        projection: ProjectionBoundary,
-        *,
-        verified: bool,
-        losses: tuple[LossCounter, ...] = (),
-        native_losses: tuple[LossCounter, ...] = (),
-        history_context: str | None = None,
-    ) -> HistorySnapshot:
-        self._open()
-        _uuid(identifier)
-        _source(asdict(source))
-        _cursor_record(cursor)
-        _boundary(asdict(projection))
-        _losses([asdict(item) for item in losses])
-        _losses([asdict(item) for item in native_losses])
-        if verified is not True:
-            raise HistoryConflict("native materialization was not verified")
-        if history_context is not None:
-            _text(history_context)
-        previous = self._snapshot.sessions.get(source.key)
-        pending = self.pending_import
-        if pending is None:
-            if (
-                previous
-                and previous.import_id == identifier
-                and previous.projection == projection
-                and previous.imported_cursor == cursor
-                and previous.history_context == history_context
-            ):
-                return self.snapshot
-            raise HistoryConflict("native import has no matching intent")
-        if (
-            pending["id"] != identifier
-            or pending["harness"] != source.harness
-            or pending["boundary"] != asdict(projection)
-            or projection != self._snapshot.boundary
-            or (cursor.harness, cursor.session_id) != (source.harness, source.session_id)
-        ):
-            raise HistoryConflict("native import result does not match its exact intent")
-        candidate = pending.get("candidate")
-        if candidate is not None and (
-            candidate["source"] != asdict(source)
-            or candidate["losses"] != _merge_losses((), losses)
-            or candidate.get("history_context") != history_context
-        ):
-            raise HistoryConflict("native import resolution differs from its verified result")
-        if previous is not None:
-            raise HistoryConflict(
-                "native materialization would replace an existing session mapping"
-            )
-        index = copy.deepcopy(self._index)
-        index["generation"] += 1
-        index["losses"] = _merge_losses(self._snapshot.losses, native_losses)
-        index["sessions"][source.key] = {
-            "source": asdict(source),
-            "cursor": _cursor_record(cursor),
-            "boundary": asdict(projection),
-            "imported_cursor": _cursor_record(cursor),
-            "projection": asdict(projection),
-            "source_losses": _merge_losses((), native_losses),
-            "projection_losses": _merge_losses((), losses),
-            "import_id": identifier,
-            "generation": index["generation"],
-        }
-        if history_context is not None:
-            index["sessions"][source.key]["history_context"] = history_context
-        self._save(index, {})
-        self._write_pending(None)
-        self._refresh()
-        return self.snapshot
-
-    def abort_import(self, identifier: str, *, definite_failure: bool) -> None:
-        self._open()
-        pending = self.pending_import
-        if definite_failure is not True or pending is None or pending["id"] != identifier:
-            raise HistoryConflict("unresolved native import cannot be guessed or retried")
-        self._write_pending(None)
-        self._refresh()
+        if self.preview:
+            self._files = files
+            self._index = index
+            self._snapshot = self.store._scan(files, index)
+            return self._snapshot
+        for name, raw in files.items():
+            path = self.store.root / name
+            if not path.exists() or path.read_bytes() != raw:
+                _private_write(path, raw, exclusive=not path.exists())
+        raw = _encode(index) + b"\n"
+        if not self.store.index_path.exists() or self.store.index_path.read_bytes() != raw:
+            _private_write(self.store.index_path, raw, exclusive=not self.store.index_path.exists())
+        self._observation = self.store._observation()
+        self._snapshot, self._index = self.store.snapshot(), index
+        return self._snapshot
 
 
 @dataclass(frozen=True)
@@ -2085,7 +1809,10 @@ class SyncResult:
 
 
 def _sync_guard(
-    store: HistoryStore, data: dict | None, request: SyncRequest, adapters=None,
+    store: HistoryStore,
+    data: dict | None,
+    request: SyncRequest,
+    adapters=None,
     captured_read_source: NativeSession | None = None,
 ) -> None:
     from .session import NativeSession, read_registration, same_registration
@@ -2153,9 +1880,7 @@ class _Synchronization:
                 "invalid_environment", "adapter environment is invalid", ExitCode.INVALID
             ) from error
         sid = data[data["harness"]].get("session_id") if data else None
-        self.current = (
-            SourceIdentity(data["harness"], sid) if sid is not None else None
-        )
+        self.current = SourceIdentity(data["harness"], sid) if sid is not None else None
         from .session import portable_predecessor
 
         if portable_predecessor(store.target, data, snapshot=self.initial):
@@ -2175,8 +1900,13 @@ class _Synchronization:
                 self.warning(message)
 
     def guard(self) -> None:
-        _sync_guard(self.store, self.data, self.request, self.adapters,
-                    getattr(self, "captured_read_source", None))
+        _sync_guard(
+            self.store,
+            self.data,
+            self.request,
+            self.adapters,
+            getattr(self, "captured_read_source", None),
+        )
 
     def observe_checkpoint(self):
         if self.checkpoint_guard is not None:
@@ -2207,7 +1937,9 @@ class _Synchronization:
                 from .session import validated_read_context
 
                 return validated_read_context(
-                    native, entry.history_context, self.adapters.get(source.harness),
+                    native,
+                    entry.history_context,
+                    self.adapters.get(source.harness),
                     self.request.timeout,
                 )
             return native
@@ -2220,17 +1952,25 @@ class _Synchronization:
             if owner is None:
                 try:
                     actual = current_session(
-                        self.store.target, self.adapters, self.request.timeout,
-                        data=self.data, environment=self.environment,
+                        self.store.target,
+                        self.adapters,
+                        self.request.timeout,
+                        data=self.data,
+                        environment=self.environment,
                     )
                 except (OSError, ValueError, GitHarnessError):
                     pass  # A durable read locator does not require a living recipient.
                 else:
                     return captured(actual)
             return captured(native_session(self.store.target, self.data, owner))
-        retained = tuple(captured(native) for native in retained_native_sessions(
-            self.store.target, source.harness, source.session_id,
-        ))
+        retained = tuple(
+            captured(native)
+            for native in retained_native_sessions(
+                self.store.target,
+                source.harness,
+                source.session_id,
+            )
+        )
         if retained:
             contexts = {
                 (
@@ -2400,11 +2140,13 @@ class _Synchronization:
         try:
             result = self.read(source, previous.cursor if previous else None)
         except GitHarnessError as error:
-            if (error.code != "native_history_unavailable"
-                    or self.before_saved_context is None
-                    or self.request.expected_source is not None
-                    or not self.writer.snapshot.events
-                    or self.initial.pending_import):
+            if (
+                error.code != "native_history_unavailable"
+                or self.before_saved_context is None
+                or self.request.expected_source is not None
+                or not self.writer.snapshot.events
+                or self.initial.pending_import
+            ):
                 raise
             # A run may explicitly choose this validated saved snapshot. The
             # caller makes that choice outside storage locks, never here.
@@ -2417,8 +2159,11 @@ class _Synchronization:
             return
         self.processed.add(source.key)
         if isinstance(result, MissingHistory):
-            if (self.before_saved_context is not None and self.writer.snapshot.events
-                    and self.request.expected_source is None):
+            if (
+                self.before_saved_context is not None
+                and self.writer.snapshot.events
+                and self.request.expected_source is None
+            ):
                 self.before_saved_context(source)
             if self.request.expected_source is not None and (
                 previous is not None
@@ -2570,8 +2315,11 @@ class _Synchronization:
             if source.key in snapshot.portable_sessions and source.key not in snapshot.sessions:
                 raise HistoryConflict("requested native session has no receiving local binding")
             return source
-        if (self.data is not None and self.data["harness"] == self.target_harness
-                and self.data[self.target_harness].get("session_id") is None):
+        if (
+            self.data is not None
+            and self.data["harness"] == self.target_harness
+            and self.data[self.target_harness].get("session_id") is None
+        ):
             return None
         snapshot = self.writer.snapshot
         current = snapshot.sessions.get(self.current.key) if self.current else None
@@ -2712,8 +2460,11 @@ class _Synchronization:
         if source.harness != self.target_harness or written.projection != snapshot.boundary:
             raise HistoryConflict("native import result disagrees with its requested projection")
         forbidden = set(snapshot.portable_sessions) | set(snapshot.sessions) | set(self.reads)
-        if (self.data and self.target_harness in self.data
-                and self.data[self.target_harness].get("session_id") is not None):
+        if (
+            self.data
+            and self.target_harness in self.data
+            and self.data[self.target_harness].get("session_id") is not None
+        ):
             forbidden.add(
                 SourceIdentity(
                     self.target_harness, self.data[self.target_harness]["session_id"]
@@ -2835,7 +2586,9 @@ def synchronize(
             or _captured_read_source.owner != request.expected_owner
             or SourceIdentity(_captured_read_source.harness, _captured_read_source.session_id)
             != request.expected_source
-            or not callable(_checkpoint_guard) or request.enable or request.dry_run
+            or not callable(_checkpoint_guard)
+            or request.enable
+            or request.dry_run
         ):
             raise _invalid("captured checkpoint needs its original source and selection guard")
         _checkpoint_guard()
