@@ -343,3 +343,134 @@ def test_opencode_failure_retains_selected_workspace_before_its_private_root_cle
     public = tmp_path / "native-failure.json"
     if public.exists():
         assert "PRIVATE" not in public.read_text()
+
+
+@pytest.mark.parametrize("copy_error", [False, True])
+def test_owned_sigterm_unwinds_held_opencode_provider_and_both_private_copies(tmp_path, copy_error):
+    """Exercise real nested capture/provider cleanup, not a blocked pytest stub."""
+    import sys
+    import textwrap
+
+    from tests.support.workspace import Processes, Workspace
+
+    workspace = Workspace(tmp_path / "nested")
+    temporary = workspace.root / "tmp"
+    temporary.mkdir()
+    workspace.environment["TMPDIR"] = str(temporary)
+    program = textwrap.dedent('''
+        import ast,json,os,signal,sys,threading,time
+        from pathlib import Path
+        from types import SimpleNamespace
+        sys.path.insert(0,sys.argv[1])
+        import pytest
+        from scripts import run_native
+        from tests.native import test_opencode as fixture
+        from tests.support.provisioning import NODE_VERSION
+        from tests.support.workspace import Processes,Workspace
+        run_native.sys.platform='linux'
+        os.chdir(run_native.ROOT)
+        run_native.enable_loopback=lambda:None
+        run_native.verify_isolation=lambda:{}
+        fixture.verify_isolation=lambda:{}
+        fixture.verify_client=lambda pin:None
+        fixture.sha256=lambda path:'known'
+        root=Path(sys.argv[2])
+        manifest=root/'manifest.json'
+        manifest.write_text(json.dumps({'schema_version':1,
+            'clients':{'opencode':{'executable':'/never-executed/opencode'}},
+            'node':{'directory':'/never-executed/node','version':NODE_VERSION,'sha256':'known'}}))
+        previous=signal.getsignal(signal.SIGTERM)
+        original_copy=run_native.retain_private_evidence
+        def retain(directory,destination):
+            if sys.argv[3]=='copy-error' and destination.name=='native-workspace.private':
+                raise OSError('PRIVATE_COPY_ERROR')
+            return original_copy(directory,destination)
+        run_native.retain_private_evidence=retain
+        def controller(argv,*,environment,cwd):
+            selected=Path(environment['TASK013_WORKSPACE'])
+            (root/'selected-workspace').write_text(str(selected))
+            code="""
+        import ast,json,os,sys,urllib.request
+        from pathlib import Path
+        from tests.support.native_isolation import FAILURE_REPORT_LIMIT
+        source=Path(sys.argv[1])
+        nodes=[n for n in ast.parse(source.read_text()).body
+            if isinstance(n,ast.FunctionDef) and n.name in {'write_private','private_opener'}]
+        out=Path(os.environ['TASK013_EVIDENCE'])
+        report={'forced_tui':False,'forced_server':False,'transition_native_api_attempts':1}
+        transcript=bytearray(b'PRIVATE_TUI')
+        exec(compile(ast.Module(body=nodes,type_ignores=[]),str(source),'exec'))
+        write_private()
+        Path(os.environ['TASK013_WORKSPACE'],'selected-private').write_text('PRIVATE_CONTEXT')
+        config=json.loads(Path(os.environ['OPENCODE_CONFIG']).read_text())
+        url=config['providers']['fixture']['settings']['baseURL']+'/chat/completions'
+        body={'model':'fixture/test','messages':[{'role':'user','content':'SEND_IDLE'}],'tools':[{}]}
+        with urllib.request.urlopen(urllib.request.Request(url,data=json.dumps(body).encode(),
+            headers={'Content-Type':'application/json'})) as response: response.read()
+        """
+            # Isolated controller has the same capture/TERM cleanup boundary;
+            # only the official Native executable is replaced by owned Python.
+            code='import sys;sys.path.insert(0,'+repr(str(run_native.ROOT))+')\\n'+code
+            def held():
+                path=Path(environment['TASK013_EVIDENCE'])/'provider-held'
+                while not path.exists(): time.sleep(.01)
+                print('HELD',flush=True)
+            threading.Thread(target=held,daemon=True).start()
+            owned=Processes(SimpleNamespace(work=cwd,environment=environment))
+            return owned.capture([sys.executable,'-I','-c',code,
+                str(fixture.SUPPORT/'send_controller.py')])
+        fixture.run_audited_client=controller
+        def exercise(arguments):
+            base=Path(arguments[arguments.index('--basetemp')+1])
+            (root/'selected-basetemp').write_text(str(base))
+            case=base/'test-case';case.mkdir()
+            request=SimpleNamespace(config=SimpleNamespace(getoption=lambda key,default=None:{
+                '--native-manifest':manifest,'--native-client':'opencode'}.get(key,default)),
+                getfixturevalue=lambda name:case)
+            fixture._exercise(request,pytest.MonkeyPatch(),'send')
+        pytest.main=exercise
+        result=run_native.main(['--inside','--client','opencode','--suite','acceptance',
+            '--manifest',str(manifest),'--report',str(root/'report.json')])
+        (root/'status.json').write_text(json.dumps({'exit':result,
+            'restored':signal.getsignal(signal.SIGTERM)==previous}))
+        raise SystemExit(result)
+    ''')
+    owned = Processes(workspace)
+    child = owned.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            "-c",
+            program,
+            str(run_native.ROOT),
+            str(workspace.root),
+            "copy-error" if copy_error else "copy-success",
+        ]
+    )
+    try:
+        while child.stdout.readline() != b"HELD\n":
+            assert child.poll() is None, child.stderr.read().decode()
+        selected = Path((workspace.root / "selected-workspace").read_text())
+        base = Path((workspace.root / "selected-basetemp").read_text())
+        owned.close()  # Same TERM→one second→KILL boundary as the real watchdog.
+        assert child.returncode == 143
+        assert json.loads((workspace.root / "status.json").read_text()) == {
+            "exit": 143,
+            "restored": True,
+        }
+        assert not selected.exists() and not base.exists()
+        archive = workspace.root / "report.private/test-case/opencode-evidence"
+        if copy_error:
+            assert not (archive / "native-workspace.private").exists()
+        else:
+            assert (
+                archive / "native-workspace.private/selected-private"
+            ).read_text() == "PRIVATE_CONTEXT"
+        state = json.loads((archive / "controller.json").read_text())
+        assert state["transition_native_api_attempts"] == 1 and "result" not in state
+        assert (archive / "tui.bin").read_bytes() == b"PRIVATE_TUI"
+        assert (archive / "controller.json").stat().st_mode & 0o777 == 0o600
+        assert "PRIVATE" not in (workspace.root / "report.json").read_text()
+    finally:
+        owned.close()

@@ -89,6 +89,18 @@ def private_opener(path, flags):
     return os.open(path, flags, 0o600)
 
 
+def write_private():
+    """Atomically replace only the existing bounded private observation files."""
+    temporary = out / ".controller.json"
+    with open(temporary, "w", encoding="utf-8", opener=private_opener) as stream:
+        json.dump(report, stream, ensure_ascii=False, indent=2)
+    os.replace(temporary, out / "controller.json")
+    temporary = out / ".tui.bin"
+    with open(temporary, "wb", opener=private_opener) as stream:
+        stream.write(transcript[-FAILURE_REPORT_LIMIT * 64 :])
+    os.replace(temporary, out / "tui.bin")
+
+
 def capture_readiness(result, target, captured):
     """Overwrite only the last private observation before any state validation."""
 
@@ -119,10 +131,7 @@ def capture_readiness(result, target, captured):
                 "endpoints": dict(captured.endpoints),
             },
         }
-        with open(out / "controller.json", "w", encoding="utf-8", opener=private_opener) as stream:
-            json.dump(report, stream, ensure_ascii=False)
-        with open(out / "tui.bin", "wb", opener=private_opener) as stream:
-            stream.write(transcript[-FAILURE_REPORT_LIMIT * 64 :])
+        write_private()
     except Exception as error:
         report["readiness_observer_error_type"] = type(error).__name__
 
@@ -279,6 +288,9 @@ def exercise(url, sid, target, environment):
                 result = real.queue(*args)
                 attempts.append(result.status.value)
                 assert result.status.value == "accepted", "actual native receipt absent"
+                report["transition_native_api_attempts"] = len(attempts)
+                with contextlib.suppress(Exception):
+                    write_private()
                 Path(os.environ["TASK013_ROUTE_HOME"]).write_text(
                     "retire the actual native view after its real receipt"
                 )
@@ -314,6 +326,8 @@ def exercise(url, sid, target, environment):
     report["transition_cli_exit"] = exit_code
     report["transition_native_api_attempts"] = len(attempts)
     timer_process = ProcessIdentity(timer_record.pid, timer_record.created_at)
+    with contextlib.suppress(Exception):
+        write_private()
     while process_alive(timer_process) is True:
         pump()
     assert process_alive(timer_process) is False
@@ -442,6 +456,8 @@ except Exception as exc:
     report["error"] = repr(exc)
     report["traceback"] = traceback.format_exc()
 finally:
+    with contextlib.suppress(Exception):
+        write_private()
     progress("cleanup")
     Path(os.environ["TASK013_RELEASE"]).write_text(
         "always release own fixed response during cleanup"
@@ -474,10 +490,7 @@ finally:
                 server.kill()
                 server.wait()
         server.stdout.close()
-    with open(out / "controller.json", "w", encoding="utf-8", opener=private_opener) as stream:
-        json.dump(report, stream, indent=2)
-    with open(out / "tui.bin", "wb", opener=private_opener) as stream:
-        stream.write(transcript[-FAILURE_REPORT_LIMIT * 64 :])
+    write_private()
 progress("controller-return")
 print(json.dumps(report, indent=2))
 raise SystemExit(

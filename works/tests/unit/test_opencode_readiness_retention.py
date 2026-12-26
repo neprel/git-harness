@@ -23,7 +23,8 @@ def observer(tmp_path):
     functions = [
         x
         for x in tree.body
-        if isinstance(x, ast.FunctionDef) and x.name in {"capture_readiness", "private_opener"}
+        if isinstance(x, ast.FunctionDef)
+        and x.name in {"capture_readiness", "private_opener", "write_private"}
     ]
     descriptor = {
         "agent_id": "logical",
@@ -280,3 +281,130 @@ def test_family_timer_retirement_requires_exact_ended_fixture_resource(
             pid_path.exists() and "external_timer_explicit_fixture_cleanup" not in scope["report"]
         )
     assert worker_spec.target.path.read_bytes() == descriptor
+
+
+@pytest.mark.parametrize("observer_error", [False, True])
+def test_real_receipt_is_retained_before_the_controller_view_wait(
+    tmp_path, monkeypatch, observer_error
+):
+    import contextlib
+
+    scope, _, _, native = observer(tmp_path)
+    source = Path(__file__).parents[1] / "native/opencode/send_controller.py"
+    tree = ast.parse(source.read_text())
+    exercise = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "exercise")
+    wrapped = next(
+        n for n in exercise.body if isinstance(n, ast.FunctionDef) and n.name == "wrapped_client"
+    )
+    primary = RuntimeError("controlled blocked view")
+
+    def interrupted():
+        raise primary
+
+    def broken():
+        raise OSError("PRIVATE_OBSERVER")
+
+    attempts = []
+    scope.update(
+        original=lambda captured: (
+            SimpleNamespace(
+                queue=lambda *args: SimpleNamespace(status=SimpleNamespace(value="accepted"))
+            ),
+            object(),
+        ),
+        attempts=attempts,
+        Path=Path,
+        contextlib=contextlib,
+        pump=interrupted,
+    )
+    if observer_error:
+        scope["write_private"] = broken
+    monkeypatch.setenv("TASK013_ROUTE_HOME", str(tmp_path / "route-home"))
+    exec(compile(ast.Module(body=[wrapped], type_ignores=[]), str(source), "exec"), scope)
+    client, _ = scope["wrapped_client"](native)
+    with pytest.raises(RuntimeError) as failure:
+        client.queue("literal payload")
+    assert failure.value is primary and attempts == ["accepted"]
+    if not observer_error:
+        report = json.loads((tmp_path / "controller.json").read_text())
+        assert report["transition_native_api_attempts"] == 1
+        assert "actual_view_revoked_after_real_receipt" not in report
+        assert "result" not in report
+
+
+def test_observed_retirement_is_retained_before_exact_worker_end_wait(tmp_path):
+    import contextlib
+    import io
+
+    from git_harness.processes import ProcessIdentity
+
+    scope, _, _, _ = observer(tmp_path)
+    source = Path(__file__).parents[1] / "native/opencode/send_controller.py"
+    tree = ast.parse(source.read_text())
+    exercise = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "exercise")
+    first = next(
+        i
+        for i, n in enumerate(exercise.body)
+        if isinstance(n, ast.Assert) and "exit_code" in ast.unparse(n)
+    )
+    last = next(
+        i
+        for i, n in enumerate(exercise.body)
+        if isinstance(n, ast.While) and "process_alive" in ast.unparse(n.test)
+    )
+    primary = RuntimeError("controlled worker wait")
+
+    def interrupted(process):
+        raise primary
+
+    scope["report"]["actual_view_revoked_after_real_receipt"] = True
+    scope.update(
+        contextlib=contextlib,
+        exit_code=0,
+        attempts=["accepted"],
+        output=io.StringIO("Message sent.\n"),
+        error=io.StringIO(),
+        count=lambda: 1,
+        before_count=1,
+        timer_record=SimpleNamespace(pid=os.getpid(), created_at=1),
+        ProcessIdentity=ProcessIdentity,
+        process_alive=interrupted,
+    )
+    with pytest.raises(RuntimeError) as failure:
+        exec(
+            compile(
+                ast.Module(body=exercise.body[first : last + 1], type_ignores=[]),
+                str(source),
+                "exec",
+            ),
+            scope,
+        )
+    assert failure.value is primary
+    report = json.loads((tmp_path / "controller.json").read_text())
+    assert report["actual_view_revoked_after_real_receipt"] is True
+    assert report["transition_cli_exit"] == 0 and report["transition_native_api_attempts"] == 1
+    assert "external_timer_ended_and_fixture_cleaned" not in report and "result" not in report
+
+
+def test_original_controller_failure_is_retained_before_cleanup_can_fail(tmp_path):
+    import contextlib
+
+    scope, _, _, _ = observer(tmp_path)
+    source = Path(__file__).parents[1] / "native/opencode/send_controller.py"
+    tree = ast.parse(source.read_text())
+    lifecycle = next(n for n in reversed(tree.body) if isinstance(n, ast.Try))
+    primary = RuntimeError("controlled cleanup failure")
+
+    def broken(stage):
+        assert stage == "cleanup"
+        raise primary
+
+    scope.update(contextlib=contextlib, progress=broken)
+    scope["report"].update(result="failed", error="PRIVATE_ORIGINAL")
+    with pytest.raises(RuntimeError) as failure:
+        exec(
+            compile(ast.Module(body=lifecycle.finalbody, type_ignores=[]), str(source), "exec"),
+            scope,
+        )
+    assert failure.value is primary
+    assert json.loads((tmp_path / "controller.json").read_text())["error"] == "PRIVATE_ORIGINAL"

@@ -198,6 +198,12 @@ def _exercise(request, monkeypatch, scenario):
                     # the existing outer failure archive then preserves it.
                     with suppress(Exception):
                         retain_private_evidence(workspace.root, out / "native-workspace.private")
+                # This fixture's held handlers wait on the same file as the
+                # controller, independently of the provider's release event.
+                with suppress(Exception):
+                    Path(environment["TASK013_RELEASE"]).write_text(
+                        "release own fixed response before provider cleanup"
+                    )
                 checkpoint("provider-teardown")
         checkpoint("provider-closed")
         checkpoint("workspace-teardown")
