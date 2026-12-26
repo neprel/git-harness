@@ -1119,7 +1119,7 @@ def test_probe_truncated_traceback_never_invents_managed_site(probe_observation)
     "arguments,expected",
     [
         (("check", "--json"), 0),
-        (("message", "synthetic-positive"), 5),
+        (("message", "synthetic-positive"), 0),
         (("sync", "--json"), 0),
         (("timer", "--every", "3600s", "--background", "--name", "native-reload-preservation"), 0),
     ],
@@ -1591,3 +1591,36 @@ def test_current_state_requires_one_actual_captured_core_tree(workspace, process
     if requests:
         assert requests[0].session is selected
     assert not (workspace.work / ".selected.json.runtime").exists()
+
+
+@pytest.mark.parametrize("payload", ["SEED", "NEW"])
+@pytest.mark.parametrize("exit_code,text", [(0, "Message sent.\n"), (5, ""), (0, "unknown\n")])
+def test_seed_and_resumed_message_consume_actual_completed_cli_output(payload, exit_code, text):
+    from git_harness.defaults import DEFAULTS
+
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    tree = ast.parse(path.read_text())
+    core = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "core")
+    assertion = next(n for n in ast.walk(tree) if isinstance(n, ast.Assert)
+                     and isinstance(n.test, ast.Compare)
+                     and isinstance(n.test.left, ast.Call)
+                     and isinstance(n.test.left.func, ast.Name) and n.test.left.func.id == "core"
+                     and len(n.test.left.args) == 2
+                     and isinstance(n.test.left.args[1], ast.Name)
+                     and n.test.left.args[1].id == payload)
+    calls = []
+
+    def run(argv, **options):
+        calls.append((argv, options))
+        return SimpleNamespace(returncode=exit_code, stdout=text, stderr="")
+
+    namespace = {"sys": SimpleNamespace(executable="/synthetic/python"),
+                 "target": SimpleNamespace(path="/synthetic/target"), "DEFAULTS": DEFAULTS,
+                 "run_process": run, "report": {"actions": []}, payload: "literal-" + payload}
+    program = compile(ast.Module(body=[core, assertion], type_ignores=[]), str(path), "exec")
+    if exit_code == 0 and text == "Message sent.\n":
+        exec(program, namespace)
+    else:
+        with pytest.raises(AssertionError):
+            exec(program, namespace)
+    assert len(calls) == 1 and calls[0][0][4:6] == ["message", "literal-" + payload]

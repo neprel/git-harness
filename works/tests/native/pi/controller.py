@@ -627,7 +627,7 @@ try:
         deliver(target, SEED, HARNESSES, budget(5), expected_owner=wrong).status
         is DeliveryStatus.UNAVAILABLE
     )
-    core("message", SEED, expected=5)
+    assert core("message", SEED) == "Message sent.\n"
     a.wait(lambda: (OUT / "provider-held").exists())
     busy = state()
     assert busy and busy[1].status == "busy" and busy[1].safe_queue
@@ -757,7 +757,7 @@ try:
     assert receiving.session_id == sid_b
     assert read_context.decode(receiving)["session_file"] == prefix_path
     assert (OUT / "provider-count").read_text() == "2"
-    core("message", NEW, expected=5)
+    assert core("message", NEW) == "Message sent.\n"
     b.wait(lambda: (OUT / "provider-count").read_text() == "3")
     b.wait(idle)
     assert prefix_path.read_bytes().startswith(prefix)
