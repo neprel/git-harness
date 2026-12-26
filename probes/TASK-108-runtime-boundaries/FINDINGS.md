@@ -60,3 +60,30 @@ Awaited shutdown then fresh same-address binding could leave the descriptor and 
 The e173/c38bbec3 baseline-record restoration plan is superseded. Its exact proposal remains recoverable at c38bbec3:probes/TASK-108-runtime-boundaries/FINDINGS.md; no rollback was applied. Owner reaffirmed literal removal of both generated runtime families, then selected the full revised CHANGE-023 at84b08cdf/f06121ff. Current authority is that packet, TASK110 implementation and TASK108 integration, after packet review and the corrected estimate batch. The historical findings above are source/case-scoped observations, not permission to resume discarded daemon/thread/detach diagnostics or restore owner/checkpoint ledgers.
 
 The operative storage outcome is record-identity union/time ordering, RAM-only source-change detection, no persistent checkpoints/progress or replacement runtime tree, adjacent atomic saving/rescanning and validated recovery of real old pending content before retirement. Native event content/IDs and actual recipient/resource safety remain. This probe does not choose another saving layout or weaken recovery guarantees; TASK110 owns the implementation under the reviewed packet.
+
+## Current generated SQLite/WAL collection measurement
+
+At product `2fc0d950` (common collector/AG reader unchanged from accepted `b54379de`), run from `works/`:
+
+```sh
+uv run --locked python ../probes/TASK-108-runtime-boundaries/sqlite-performance.py
+```
+
+The reproducer uses the existing owning serializer to generate isolated real SQLite databases, the actual Antigravity read-only backup/decoder and common collector with its parent-lifetime RAM cache. One ordinary generated writer remains open after its first table read. It appends only verified prefix-preserving rows through SQLite WAL, with automatic checkpointing disabled; both changes leave main-database mtime unchanged. There is no Native executable, SDK/model/provider, owner profile or new benchmark framework. Work is serial; no elapsed-time quota is asserted. Byte counts are serialized backup/common-file logical reads, not physical disk throughput.
+
+| Initial events | Operation | Elapsed seconds | CPU seconds | Backup / common bytes read |
+| --- | --- | ---: | ---: | ---: |
+| 100 | Initial collection | 0.0204 | 0.0204 | 118,784 / 73,530 |
+| 100 | Five unchanged opportunities | 0.0115 | 0.0115 | 0 / 0 |
+| 100 | Two-event WAL append | 0.0187 | 0.0186 | 118,784 / 75,005 |
+| 100 | 1,000-event WAL catch-up | 0.1951 | 0.1945 | 827,392 / 812,709 |
+| 100 | Three unchanged afterward | 0.0087 | 0.0087 | 0 / 0 |
+| 10,000 | Initial collection | 1.8219 | 1.8193 | 7,094,272 / 7,392,780 |
+| 10,000 | Five unchanged opportunities | 0.0485 | 0.0485 | 0 / 0 |
+| 10,000 | Two-event WAL append | 1.1796 | 1.1793 | 7,094,272 / 7,394,263 |
+| 10,000 | 1,000-event WAL catch-up | 1.7244 | 1.4482 | 7,798,784 / 8,135,763 |
+| 10,000 | Three unchanged afterward | 0.0307 | 0.0307 | 0 / 0 |
+
+Final canonical counts are exactly1,102/11,002 with both runtime families absent. Each unchanged collection adds zero. Changed sources still require a full owning snapshot and event scan; this is not an incremental-progress protocol or proof that all changed reads are cheap. Actual Native terminal responsiveness remains unmeasured here and is still TASK108 qualification work.
+
+The first probe enabled WAL without ever reading the generated writer's tables. Every subsequent reader changed SHM mtime/ctime and could not retain a source cache; five unchanged100-event opportunities serialized593,920 bytes. A normal first writer table read initializes its shared-index state, after which the existing product passes the measurements above. This is a cold/uninitialized-SHM setup sensitivity, not a demonstrated required live-Native workload defect. The preliminary SHM guard-change proposal was withdrawn; the conservative existing main/WAL/SHM stat checks remain unchanged. R1's conditional source-fit advice is not an optimization requirement or Native performance verdict.
