@@ -205,9 +205,9 @@ def test_launch_configuration_and_nested_targets(request, monkeypatch):
 def test_send_queue_and_retirement(request, monkeypatch):
     report = _exercise(request, monkeypatch, "send")
     assert report["idle_cli_admission_exit"] == report["busy_cli_admission"]["exit"] == 0
-    assert report["transition_cli_exit"] == 5
+    assert report["transition_cli_exit"] == 0
     assert report["transition_native_api_attempts"] == 1
-    assert report["retired_activation_cleaned_own_timer"]
+    assert report["external_timer_ended_and_fixture_cleaned"]
     assert report["three_inputs_exactly_once"]
 
 

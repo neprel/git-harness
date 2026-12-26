@@ -414,6 +414,8 @@ class WorkerSession:
             expected_owner=self.spec.owner,
             expected_session=self.spec.native,
         )
+        if result.status == DeliveryStatus.ACCEPTED:
+            return result
         self._current()
         if result.status == DeliveryStatus.UNCERTAIN:
             raise GitHarnessError(

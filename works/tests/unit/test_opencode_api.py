@@ -407,7 +407,7 @@ def test_matching_acknowledgement_is_admitted_once_with_queue_body():
         assert client.queue(SID, CWD, "hello", 1).status == DeliveryStatus.ACCEPTED
         posts = [row for row in state["requests"] if row[0] == "POST"]
         assert len(posts) == 1 and posts[0][2] == {"text": "hello", "delivery": "queue"}
-        assert state["info_count"] == 2
+        assert state["info_count"] == 1
 
 
 def test_queue_receipt_timestamp_is_optional_but_admission_identity_is_not(capsys):
@@ -617,7 +617,7 @@ def test_acknowledgement_fields_cannot_claim_acceptance(change):
         assert sum(row[0] == "POST" for row in state["requests"]) == 1
 
 
-def test_changed_peer_after_post_is_uncertain_without_retry():
+def test_changed_peer_after_complete_queue_does_not_erase_success_and_next_read_refuses():
     def info(handler):
         state["info_count"] += 1
         raw = json.dumps(
@@ -630,8 +630,10 @@ def test_changed_peer_after_post_is_uncertain_without_retry():
 
     with server() as (state, client):
         state["overrides"]["GET", "/api/info"] = info
-        assert client.queue(SID, CWD, "hello", 1).status == DeliveryStatus.UNCERTAIN
+        assert client.queue(SID, CWD, "hello", 1).status == DeliveryStatus.ACCEPTED
         assert sum(row[0] == "POST" for row in state["requests"]) == 1
+        with pytest.raises(APIError, match="peer PID changed"):
+            client.busy(SID, CWD, 1)
 
 
 @pytest.mark.parametrize("change", ["json", "pending", "wrong-cwd"])
@@ -744,3 +746,55 @@ def test_interrupt_missing_session_or_wrong_peer_never_sends_mutation():
                 client.interrupt(SID, CWD, 2)
             assert not found.value.ambiguous
             assert all(row[0] == "GET" for row in state["requests"])
+
+
+@pytest.mark.parametrize("mode", ["complete", "wrong-sid", "primary-error"])
+def test_queue_http_cleanup_cannot_replace_valid_response_or_primary(monkeypatch, mode):
+    original = api.http.client.HTTPConnection
+    class CloseFailsAfterBody(original):
+        completed_body = False
+        mutation = False
+        def request(self, method, *args, **kwargs):
+            self.mutation = method == "POST"
+            return super().request(method, *args, **kwargs)
+        def getresponse(self):
+            response = super().getresponse()
+            read = response.read
+            def complete(*args, **kwargs):
+                value = read(*args, **kwargs)
+                self.completed_body = True
+                return value
+            response.read = complete
+            return response
+        def close(self):
+            super().close()
+            if self.mutation and self.completed_body:
+                raise OSError("controlled post-response close failure")
+    monkeypatch.setattr(api.http.client, "HTTPConnection", CloseFailsAfterBody)
+    with server() as (state, client):
+        if mode == "wrong-sid":
+            state["overrides"]["POST", "/api/session/" + SID + "/prompt"] = (200, {"data": {
+                "id": "msg_known", "sessionID": "ses_foreign", "type": "user",
+                "delivery": "queue", "payload": {"text": "hello"},
+            }})
+        if mode == "primary-error":
+            primary = APIError("controlled validation error")
+            parse = api._load
+            def invalid(raw):
+                value = parse(raw)
+                if (
+                    isinstance(value, dict) and isinstance(value.get("data"), dict)
+                    and value["data"].get("type") == "user"
+                ):
+                    raise primary
+                return value
+            monkeypatch.setattr(api, "_load", invalid)
+            with pytest.raises(APIError) as caught:
+                client._request("/api/session/" + SID + "/prompt", api._deadline(1),
+                                {"text": "hello", "delivery": "queue"})
+            assert caught.value is primary and primary.ambiguous
+        else:
+            result = client.queue(SID, CWD, "hello", 1)
+            assert result.status is (DeliveryStatus.ACCEPTED if mode == "complete"
+                                     else DeliveryStatus.UNCERTAIN)
+        assert sum(row[0] == "POST" for row in state["requests"]) == 1

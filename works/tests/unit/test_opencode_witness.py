@@ -291,7 +291,7 @@ def test_dead_view_still_requires_live_backend_and_remaining_deadline(
         "request-error",
     ],
 )
-def test_send_has_one_real_boundary_attempt_and_fresh_post_view(workspace, monkeypatch, after):
+def test_completed_send_survives_late_view_or_backend_change(workspace, monkeypatch, after):
     from git_harness.delivery import DeliveryResult, DeliveryStatus
     from git_harness.harnesses.opencode import send as operation
     from git_harness.harnesses.opencode.adapter import Adapter
@@ -338,7 +338,8 @@ def test_send_has_one_real_boundary_attempt_and_fresh_post_view(workspace, monke
         text = "Unicode 世界\nquotes ' and $(data)\n"
         result = Adapter().send(SendRequest(native, text, 1, owner))
         assert result.status == (
-            DeliveryStatus.ACCEPTED if after == "current" else DeliveryStatus.UNCERTAIN
+            DeliveryStatus.UNCERTAIN if after in {"request-error", "ambiguous-receipt"}
+            else DeliveryStatus.ACCEPTED
         )
         assert attempts == [(native.session_id, workspace.work, text)]
 

@@ -205,10 +205,13 @@ class Client:
                 ambiguous=mutation and started,
             ) from error
         finally:
-            if timer is not None:
-                timer.cancel()
-                timer.join()
-            connection.close()
+            # Cleanup cannot replace a consumed response or its primary error.
+            with suppress(Exception):
+                if timer is not None:
+                    timer.cancel()
+                    timer.join()
+            with suppress(Exception):
+                connection.close()
 
     def _info(self, deadline):
         value = self._request("/api/info", deadline)
@@ -340,7 +343,6 @@ class Client:
                 _warn_fields(value["time"], {"created"}, ("created",), operation="queue")
                 if "created" in value["time"]:
                     _clock(value["time"]["created"])
-            self._info(deadline)
         except (APIError, HistoryConflict):
             return DeliveryResult(
                 DeliveryStatus.UNCERTAIN, "OpenCode queued admission is unverified", "native"

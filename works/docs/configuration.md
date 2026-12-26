@@ -8,7 +8,7 @@ summary; verbose and dry-run retain selected edit paths/descriptions. Dry-run
 reports required actions without writes.
 Normal `run` uses the same selective setup operation for its explicit or saved
 harness at the resolved target launch directory. Other adapters remain untouched;
-native trust is never granted automatically. Run previews plan setup without
+`config` grants no Native trust; launch retains Native-owned policy and prompts. Run previews plan setup without
 writes, and interactive setup diagnostics use the existing target log.
 
 Configured modes depend on actual native process, entry, session and transport
@@ -52,26 +52,25 @@ SessionEnd commands into `.codex/hooks.json`. It preserves unrelated commands,
 group settings, file modes and native configuration. Enable the native hooks
 feature and grant normal native trust yourself. Where Codex asks to review new or
 changed hooks, use its normal Review hooks dialog or `/hooks` for the exact
-definitions. Config does not grant that trust. In an owned run, managed hooks
-acknowledge the verified foreground context without registering or cleaning up;
-Core retains its original startup/finalization receipt. Direct ordinary shared-daemon registration and live queue delivery are verified
-separately from scoped managed run/resume/finalization. A manual shell's CODEX_THREAD_ID alone
-is insufficient discovery. Same-location package upgrades keep configured callback
-commands valid. If the executable moves, rerun config for its new location;
-do not edit live registration
-or history to repair hooks. Direct native sessions require `git-harness stop`
-for trigger cleanup because SessionEnd does not carry an original Core receipt.
+definitions. Config does not grant that trust. Callbacks publish only verified Native observations; they do no bulk history work
+or borrowed worker cleanup. Shared-daemon callbacks can refresh the same selected
+SID; changing it requires an explicit managed/user selection. A shell's
+`CODEX_THREAD_ID` alone is insufficient discovery. Same-location package updates
+keep configured commands valid; if the executable moves, rerun config.
 
-Codex `run`, native queue and history require the actual backend/TUI and history
-contracts. Each run starts an owned native backend and remote
-TUI, then attempts
-final history checkpoint and original-session trigger cleanup on exit. It preserves
-the selected native home, settings and trust. It accepts only the directly provisioned
-native executable on PATH; unverified wrappers and direct managed
-shared-daemon association are unsupported. This is a native interface/identity
-requirement, not a release-number or CPU allowlist. It does not stop a global daemon or
-start a backend during check/message. Native queue receipts mean admission, not
-model processing. No terminal fallback is enabled from visible composer text.
+Codex managed run uses the supported Native-owned local daemon and remote TUI,
+or joins an already validated selected backend. The foreground view detaches on
+exit; Git Harness does not stop that shared backend or other views. Check/message
+do not start a backend. Fresh intent may create a real zero-turn Native root;
+Continue/resume retains its exact saved SID. Receiving cwd/HOME/profile, loader,
+model/gateway and Native policy remain in effect. Native may apply its own project
+trust rule during root creation; Git Harness supplies no trust/permission override.
+Actual mode/platform results remain version-scoped in the verification guide.
+Unknown interfaces refuse rather than select a substitute client or conversation.
+Completed queue submission is distinct from model processing; no terminal fallback
+is enabled from visible composer text. Managed cleanup covers exact workers the
+parent created. For later external CLI workers, use their exact selectors/normal
+stop or GC; a callback does not acquire them from today's SID.
 
 A real Codex history import uses a bounded temporary native backend to read the
 destination's effective configuration before writing a new rollout. It records
@@ -101,25 +100,26 @@ plugin trust requirements.
 Public checks verify the captured native view and independent backend activity.
 Shell `init` cannot reconstruct the plugin's current frontend association from a
 manual session ID. Native queued send is also verified on Linux ARM64, including
-idle/busy admission and uncertainty when the view retires after the actual receipt.
+idle/busy admission. A validated completed queue response remains success when
+the view later retires; future operations must revalidate the current recipient.
 Installed Linux first-start `run` is verified for two explicit files with one cwd,
 default names and a custom non-JSON FILE in nested project directories. Each has
 native parent binding, fresh public check and actual Core message delivery.
 Saved-session `run` is verified after normal view exit while the same captured
 backend remains alive and reports the session inactive. Preview preserves target
-proofs; the resumed native TUI loads prior context and adds a turn under a fresh
-Core activation. Busy backends and live or unknown views with lost endpoints
-still block a new launch. Linux live-backend history checkpoint/repeat and former
+configuration; the resumed Native TUI uses the saved SID and context. A verified
+live session gets the common continue/cancel choice; stale or unconfirmed
+addressing is not an independent launch veto. Native writer/attach refusals remain
+real refusals, with existing conversation bytes preserved. Linux live-backend history checkpoint/repeat and former
 session reads are verified. Linux imports create a fresh native session on a
 verified running managed service through the official import API and exact
 readback. Installed public CLI import, interrupted candidate recovery and a
 receiving native TUI with prior context plus one new turn are verified with a
 synthetic source. This is not a native cross-harness Core migration result.
-After normal backend stop, installed Core run is verified to resume the same SID
-and context, then accept a new turn under a fresh activation. Actual cold history
-uses bounded native standalone CLI helpers for the exact saved persistent database
-only after known backends and named replacements are positively absent or ended.
-The ordinary foreground client starts its normal replacement managed service.
+Earlier release observations after backend stop retain their original scope.
+Current cold history uses the exact saved persistent origin through the supported
+read interface; historical process records are not current action authority.
+The foreground client retains its normal Native service/attach behavior.
 Cold import and interrupted candidate recovery are verified with a synthetic
 source; it does not itself prove native cross-harness routes. Current configured-mode
 evidence also covers the all-five native cycle on hosted macOS ARM64; see the configured modes above.
@@ -139,7 +139,7 @@ actual cold history leaves no persistent managed service or scoped helper.
 Conflicting receiving profile/database settings remain uncertain.
 Messages keep their original backend instance binding. Backend credentials come
 fresh from the verified native process/profile and stay in memory; registration
-and ownership records contain no credential.
+and durable read-origin records contain no credential.
 Plugin cleanup callbacks do not look up successor worker handles or do bulk history work.
 Managed `run` checkpoints after its foreground child exits. After an ordinary
 direct launch, use explicit `sync` or the next managed run to checkpoint retained
@@ -216,13 +216,13 @@ normal configuration of its actual location; an upgrade alone does not require
 regenerating callbacks.
 
 Review and grant native hook/plugin trust yourself. Config grants no trust and
-changes no approval policy or existing file modes. Native adapters must budget
-registration and original-worker stop within their verified native timeout and
-preserve native stdout protocols; diagnostics use stderr. Bulk checkpoints run on
-explicit sync, before managed resume/switch and after normal managed exit; owned
-foreground cleanup still attempts stop after a checkpoint failure. Native
-lifecycle behavior, timeout values and ownership proof require the corresponding
-adapter acceptance tests before support can be advertised.
+changes no approval policy or existing file modes. Native callbacks preserve their stdout protocols and perform lightweight
+publication/delegation. The managed parent serially checkpoints supported stable
+history on a five-second cadence, before resume/switch and after exit. It keeps
+its exact created worker handles for cleanup even after a history failure or
+selection change. Direct sessions use explicit sync or later startup catch-up;
+SID-only callbacks do not borrow current worker handles. Native stderr/diagnostics
+and actual mode/lifecycle limits are described in the verification guide.
 
 ## Nested directories and files
 
@@ -291,8 +291,9 @@ there is no MCP helper or endpoint registry. The managed supervisor preserves an
 endpoint published by the same child. Missing socket metadata does not manufacture
 a connection or require a model prompt. Check/send re-observe the current selected
 session and exact socket; an old URL, file or another session is not a receiver.
-Current lifecycle ownership internals are changed separately by CHANGE-023; this
-transport change does not claim reboot/periodic-sync qualification.
+The same Native association supports managed periodic/final history and cold
+catch-up without a persisted activation ledger. Actual receiving, transcript,
+restart and bothOS results require the release's matching qualification evidence.
 
 Delivery sends one newline-delimited Native user frame over that local Unix socket.
 Unicode/multiline text and the existing JSON `--from` envelope remain literal.

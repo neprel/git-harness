@@ -30,6 +30,8 @@ def send(request):
         result = client.queue(
             native.session_id, native.launch_directory, request.message, budget.remaining()
         )
+        if result.status is DeliveryStatus.ACCEPTED:
+            return result
         after = current(native, budget.remaining(), target=target)
         if process_alive(backend) is not True or after != before:
             return uncertain

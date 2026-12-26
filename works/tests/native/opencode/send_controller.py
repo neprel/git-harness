@@ -131,13 +131,20 @@ def pump(delay=0.02):
 
 def exercise(url, sid, target, environment):
     from git_harness.cli import main
+    from git_harness.errors import GitHarnessError
     from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.opencode import send as operation
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.harnesses.opencode.witness import current
     from git_harness.history import EventKind, Role
-    from git_harness.processes import read_workers
-    from git_harness.session import current_session, read_registration
+    from git_harness.processes import (
+        ProcessIdentity,
+        _record,
+        _worker_state,
+        read_workers,
+        stop_captured_workers,
+    )
+    from git_harness.session import current_session, process_alive, read_registration
 
     data = read_registration(target)
     readiness = registration_bytes(target)
@@ -203,6 +210,8 @@ def exercise(url, sid, target, environment):
     workers = read_workers(target, "timers")
     assert len(workers) == 1 and workers[0]["status"] == "running", workers
     report["owned_timer_before_retirement"] = workers[0]["id"]
+    timer_record = _record(workers[0], "timers")
+    timer_handle = (timer_record, _worker_state(target, timer_record))
     before_count = count()
     started = time.monotonic()
     admitted = cli(["message", "--target", str(target.path), busy_text], caller)
@@ -249,20 +258,40 @@ def exercise(url, sid, target, environment):
             exit_code = main(["message", "--target", str(target.path), transition_text])
     finally:
         operation.native_client = original
-    assert exit_code == 5 and attempts == ["accepted"], (
+    assert exit_code == 0 and attempts == ["accepted"], (
         exit_code,
         output.getvalue(),
         error.getvalue(),
         attempts,
     )
+    assert output.getvalue() == "Message sent.\n" and not error.getvalue()
     assert report.get("actual_view_revoked_after_real_receipt")
     assert count() == before_count
     report["transition_cli_exit"] = exit_code
     report["transition_native_api_attempts"] = len(attempts)
-    while read_workers(target, "timers"):
+    timer_process = ProcessIdentity(timer_record.pid, timer_record.created_at)
+    while process_alive(timer_process) is True:
         pump()
-    assert not read_workers(target, "timers"), "retired activation did not clean its own timer"
-    report["retired_activation_cleaned_own_timer"] = True
+    assert process_alive(timer_process) is False
+    # Preserve only this exact fixture resource, privately before guarded cleanup.
+    timer_facts = {"original_record": workers[0], "original_proof": timer_handle[1]}
+    try:
+        timer_facts["current"] = [
+            row for row in read_workers(target, "timers")
+            if row.get("id") == timer_record.identifier
+        ]
+        timer_facts["current_proof"] = _worker_state(target, timer_record)
+    except (OSError, ValueError, KeyError, GitHarnessError) as failure:
+        timer_facts["read_error_type"] = type(failure).__name__
+    try:
+        with open(out / "external-timer.private.json", "x", encoding="utf-8",
+                  opener=lambda name, flags: os.open(name, flags, 0o600)) as capture:
+            json.dump(timer_facts, capture)
+    except OSError as failure:
+        report["timer_capture_error_type"] = type(failure).__name__
+    assert stop_captured_workers(target, (timer_handle,), 15) == [timer_record.identifier]
+    assert not read_workers(target, "timers")
+    report["external_timer_ended_and_fixture_cleaned"] = True
     Path(os.environ["TASK013_RELEASE"]).write_text("release fixed local response")
     progress("reply")
     api = Client(Endpoint(url, password="local-dummy"), server.pid)
