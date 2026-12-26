@@ -6,9 +6,7 @@ Run the ordinary interactive Claude child in the selected directory/profile and
 canonical registration target. Use Native resume/attachment for the requested SID
 after the FEATURE-003 advisory; no automatic fork, duplicate-start veto based on
 old proof files or silent conversation replacement. Explain the documented risk
-of independent foreground processes writing the same transcript. Native background
-attachment is a distinct supported mode; do not promise synchronized independent
-contexts or merged branches. An independent fork is an explicit user choice.
+of independent foreground processes writing the same transcript. Existing native launch/resume modes remain; no new background/shared attachment implementation is required. Common-history merge does not synchronize native in-memory contexts. An independent fork is an explicit user choice.
 
 Use lightweight hooks/native metadata for actual SID/process/cwd/profile and the
 selected target, with current in-process launch association where managed. Missing
@@ -53,20 +51,17 @@ remain in FEATURE-003 R3 and do not apply as a built-in fallback.
 
 Hooks perform lightweight registration/actual-worker cleanup, not bulk history.
 The managed parent synchronizes under FEATURE-005 R5, retaining its captured source
-read context for final checkpoint even after process death or detach. Attempt
-original-worker cleanup even if checkpoint fails; never clean a successor's workers.
+read context for final collection even after process death or detach. Attempt
+original-worker cleanup even if collection fails; never clean a successor's workers.
 A superseded parent follows the common current-selection sync guard and does not
 adopt or publish on behalf of the newer selection.
 Native clear/fork/root changes update the selected session through actual Native
-events; delayed old callbacks cannot adopt the newest selection. Detaching a shared
-view does not stop/reset other views or their shared execution. Preserve visible
+events; delayed old callbacks cannot adopt the newest selection. Cleanup must preserve other sessions and resources outside the captured managed launch. Preserve visible
 Native failure/zero-turn/normal-exit semantics without an exit-proof ledger.
 
 Read/write Native JSONL with owning codecs. Preserve completed supported turns,
-literal Native message content, branch/compaction/loss semantics, cursor/prefix
-continuity and interrupted-import no-duplicate recovery. Durable reads use saved
-source/profile context, not old process liveness/owner proof. A valid grown import
-can checkpoint appended turns without whole-file creation-seal equality. Actual
+literal Native message content, branch/compaction/loss semantics, event identity/time ordering and no-duplicate import behavior under FEATURE-005. Durable reads use saved
+source/profile context, not old process liveness/owner proof. An appended import contributes only new native events, not another copy of its imported context. Actual
 writers and changed required imported content still prevent unsafe mutation;
 missing source is a scoped history limitation, not permission to rewrite Native
 history or block an unrelated requested launch forever.
@@ -93,11 +88,10 @@ behavior is not proved by synthetic fixtures alone.
 
 Verify exact Native envelope/history behavior through portable export/import,
 prior-context loading, completed mocked reply, appended suffix/no duplicates,
-scheduled/final checkpoint and actual-worker cleanup. Cover stale callback/current
+scheduled/final collection and actual-worker cleanup. Cover stale callback/current
 selection isolation, cold read after killed process, inactive grown imports, real
 writer conflict, changed prefix and legacy owned-Channel cleanup preserving user
-MCP/hooks/profile settings. Same-SID concurrency limitations and shared-view detach
-must remain truthful; no generic lossless multi-writer promise. Historical failures
+MCP/hooks/profile settings. Native same-SID concurrency limitations remain truthful; common-history merging does not promise native shared execution. Historical failures
 remain evidence, not retroactive claims of repair.
 
 ## R3 - Package boundary

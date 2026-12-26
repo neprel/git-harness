@@ -145,7 +145,7 @@ Reject empty or invalid values. Explicit file targets bypass the directory and f
 | History rotation timezone | UTC |
 | History retention | Unlimited; no automatic deletion |
 | History compression | None |
-| History synchronization | Enabled automatically by normal managed run; one incremental checkpoint every5s, startup catch-up and best-effort final sync; explicit sync also enables it |
+| History synchronization | Enabled automatically by normal managed run; one incremental collection every5s, startup catch-up and best-effort final sync; explicit sync also enables it |
 | Transport priority | Native only for all built-ins; shared safe tmux fallback only for future no-native-SEND adapters |
 | Agent identifier | unique-namer animal category, four alphanumeric suffix characters |
 
@@ -157,4 +157,4 @@ Define shared defaults once in code. Test actual behavior with omitted arguments
 
 ## R8 - Readable public overview
 
-Keep root README concise and scannable with quickstart near the top, accurate five-client/setup references and links to detailed guides. Provide one informative overview diagram plus a compact Mermaid flow for each messaging, watcher, timer and history feature; each feature has one working command and a concrete outcome/important limit. Show directory-addressed existing conversations, change/inactivity behavior, interval/cron with saved restoration, and periodic-checkpoint/restart-catch-up/destination continuation respectively. Do not imply universal delivery, completed work from admission, lossless history or Git auto-commit. Reuse available Mermaid rendering/link/CLI checks, add no dependency/site/framework. Native/internal implementation tables do not replace readable user flows. Use current published-release references and distinguish unreleased behavior truthfully.
+Keep root README concise and scannable with quickstart near the top, accurate five-client/setup references and links to detailed guides. Provide one informative overview diagram plus a compact Mermaid flow for each messaging, watcher, timer and history feature; each feature has one working command and a concrete outcome/important limit. Show directory-addressed existing conversations, change/inactivity behavior, interval/cron with saved restoration, and periodic-collection/restart-catch-up/destination continuation respectively. Do not imply universal delivery, completed work from admission, lossless history or Git auto-commit. Reuse available Mermaid rendering/link/CLI checks, add no dependency/site/framework. Native/internal implementation tables do not replace readable user flows. Use current published-release references and distinguish unreleased behavior truthfully.

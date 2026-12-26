@@ -19,7 +19,7 @@ prior failed results. Synthetic route coverage and native context/consumption
 are distinct claims. A smaller test suite must still detect wrong recipient,
 lost/duplicated history, stale cleanup and broken ordinary TUI startup.
 
-Add owning resilience checks: previous boot and missing private ownership files cannot veto launch; no renamed owner/generation/activation registry; bare/explicit/missing selection and real-live continue/cancel/noninteractive choices; current selection wins over delayed callbacks/finalizers; managed5s checkpoints, parent kill/native survives, subsequent cold catch-up, incomplete native records, faulted atomic saves, cursor cache loss/idempotence and preserved legacy history. Controlled clocks and exact process/resource events prove scheduling and cleanup; no extra monitoring/report framework or native replay for wording alone.
+Add owning resilience checks: previous boot and missing private ownership files cannot veto launch; no renamed owner/generation/activation registry; bare/explicit/missing selection and real-live continue/cancel/noninteractive choices; current selection wins over delayed callbacks/finalizers; managed5s collections, parent kill/native survives, subsequent cold catch-up, incomplete native records, faulted atomic saves, RAM cache loss/restart rescanning/idempotence and preserved legacy history. Controlled clocks and exact process/resource events prove scheduling and cleanup; no extra monitoring/report framework or native replay for wording alone.
 
 ## R2 - Documentation
 
@@ -137,7 +137,7 @@ not redundant universal matrices.
 
 Verify the reported user failures as regression outcomes: current harness changes
 after actual init, ordinary Claude MCP without Channels is valid idle, zero-turn
-exit/relaunch works, an inactive appended import can checkpoint/switch, and
+exit/relaunch works, an inactive appended import can collection/switch, and
 Codex auxiliary title threads do not alone invalidate the associated main TUI.
 No original failure is declared fixed from a fixture assertion or synthetic pass.
 

@@ -43,15 +43,15 @@ Feature: A local fleet helper preserves ordinary TUI and conversation workflows
     Given a verified imported prefix followed by normally appended native turns
     And the source native session is positively inactive
     When I switch to another harness
-    Then the new turns are checkpointed once before the switch
+    Then the new turns are collected once before the switch
     And whole-file growth alone is not an activity conflict
 
-  @FEATURE005_R4
-  Scenario: Changed required imported content remains a conflict
-    Given imported conversation whose required prefix no longer matches
+  @FEATURE005_R3 @FEATURE005_R4
+  Scenario: Conflicting content for an existing event identity is preserved as an error
+    Given a saved event and a native event have the same identity but different content
     When I synchronize history
-    Then the command reports a content continuity conflict
-    And it neither overwrites source history nor silently starts fresh
+    Then the command reports the content conflict
+    And neither source is overwritten or treated as empty
 
   @FEATURE007_R1 @FEATURE011_R7
   Scenario: Codex title generation does not invalidate the selected user session

@@ -10,8 +10,8 @@ Use a small explicit registry in harnesses/__init__.py. Define one common typed 
 | probe | Check native session identity, reachability and activity without launching a harness or invoking inference. |
 | launch | Return native executable arguments, working directory and environment for a new or saved session. Do not launch in this method. |
 | send | Submit a message and return a defined delivery result. |
-| read_history | Read native history into the common portable event model. Return validated cursor, provenance and loss information. |
-| write_history | Materialize portable events as a new native session. Return verified session ID, projection boundary and loss information. |
+| read_history | Read native history into the common portable event model. Return supported complete records, their native identities/times, provenance and losses; no persistent read collection. |
+| write_history | Materialize portable events as a new native session. Return the verified native session ID, imported event identity information needed for deduplication, and losses; no read-progress checkpoint. |
 | configure | Plan and install native integration resources. Preserve unrelated user configuration. Support dry-run. |
 | configure_options | Declare additional harness-specific CLI options where necessary. Return no options if none are needed. |
 
@@ -38,7 +38,7 @@ snapshot without a receiving local binding is input for a new local materializat
 it is not a request to read or resume the remote native source. Core passes the
 current receiving target/profile to the owning writer and leaves native origin
 validation and native formats inside the adapter. Local bindings and
-incomplete imports retain content/provenance validation and no-duplicate recovery.
+imports retain content/provenance validation and no-duplicate behavior under FEATURE-005 R4; no persistent import-progress framework is introduced.
 ReadHistoryRequest.dry_run defaults to false and conveys strict preview intent.
 Propagate public sync/run preview intent through reads and recovery. Actual run's
 internal canonical verification may explicitly permit scoped native reading while
@@ -93,7 +93,7 @@ Definite errors name the problem briefly, for example "Cannot send: no running s
 
 Use current native discovery and the command's in-memory captured association. Remove duplicated Git Harness ownership generations/epochs, owner/activation ledgers, predecessor/launch/exit receipts and session-long launch leases. No renamed substitute file/registry or nonce protocol. Stable agent_id identifies the target; nativeSID/current endpoint/process association identifies the action recipient. Native shared backend views and independent native writers remain distinct.
 
-Before delivery, callback mutation or worker cleanup, verify only the current operation-critical native selection and actual resource. Saved endpoints, copied descriptors, pane existence and old transcripts are not live proof. A changed recipient prevents that action, not future ordinary launch forever. Check remains read-only/observational. Short publication locks may serialize actual file writes; do not hold them while waiting for native exit, export/API calls or another worker's final checkpoint.
+Before delivery, callback mutation or worker cleanup, verify only the current operation-critical native selection and actual resource. Saved endpoints, copied descriptors, pane existence and old transcripts are not live proof. A changed recipient prevents that action, not future ordinary launch forever. Check remains read-only/observational. Short publication locks may serialize actual file writes; do not hold them while waiting for native exit, export/API calls or another worker's final collection.
 
 Callbacks must not adopt today's selection or cleanup handles from logical agent_id/SID equality. Capture exact worker IDs/process handles created for that invocation; terminate/remove only those actual workers after identity/exit checks. An old callback cannot reselect an old view or stop successor workers, including A-to-B-to-A. Use native current selection and existing resource association, not another persistent epoch scheme. Preserve stopped/reused-PID and unknown-resource refusal for actual signals.
 
@@ -105,11 +105,13 @@ Keep the direct declared npm-entry route and also support the observed managed i
 
 Launch the verified wrapper as an argv executable, forwarding explicit extension/resume arguments so its own managed Node/PATH/install-root choices remain effective. Independently verify the actual resulting Node/package/parent/UID/cwd/profile/extension using the existing native checks. Wrapper pathname or installer metadata alone is not runtime authority. Direct-entry installations and custom target/profile selection retain behavior.
 
-### Shared frontend and backend lifetime
+### Existing native lifecycle
 
-Use each native client's supported resume/attach/exit mode. Multiple frontend views of one server-owned session are not separate native conversations. A shared frontend closing must detach without Git Harness sending a SID-wide interrupt or stopping a backend still used by another view. This explicitly supersedes the former unconditional OpenCode managed cancel-on-quit rule for shared attachment. Never infer exclusive ownership from logical agent_id, a matching SID or having launched the latest view.
+Preserve each client's established launch, resume and exit behavior while removing redundant Git Harness ownership files. A selected SID or saved endpoint is not liveness. Retain exact current recipient checks before sends and exact process/resource checks before signals. Keep the current command's native association in memory. No new shared-daemon, backend census, thread-creation or cross-view arbitration architecture is required.
 
-For an exclusively created backend, cleanup may stop only that backend when no other attached native view uses it. If exclusive lifetime cannot be established, do not kill it to make finalization pass; leave native lifecycle in control and report only a real cleanup problem. A dropped connection is distinct from native explicit stop/shutdown; reflect that distinction in Codex/OpenCode/Antigravity adapters. Closing one view does not assert writer inactivity; checkpoint supported stable persisted content and catch up later. No hidden interrupt retry, global kill, takeover of retained writers or native transcript rewrite.
+The existing scoped Codex managed backend route remains; do not require the native daemon or an API-created zero-turn conversation. OpenCode normal managed exit retains the existing bounded, captured-session interruption with resume=false before its final collection when necessary; it is SID-wide, not view-local, and never stops the shared service or other SIDs. Keep actual target/SID/backend association, one bounded call, actual inactivity confirmation and no retry after unknown admission. A superseding selection cannot authorize an old finalizer to interrupt its successor. Direct launch, ordinary stop/GC and later history reads acquire no cancellation authority. Do not reintroduce receipts/generations to implement these checks.
+
+Supported read-only history collection is independent of current writer liveness under FEATURE-005. Removing an old process record does not justify changing native cancellation or inventing a new attachment mode.
 
 ## R6 - Contract-based harness compatibility
 
@@ -132,9 +134,8 @@ and existing verbose output. Required config setup actions are concise normal
 results under FEATURE-006, not a dump of adapter warnings. Read-only commands and
 previews do not create or modify logs.
 
-During interactive run, append Git Harness Python diagnostics to the selected
-the selected registration directory's diagnostics.log from Core and every owning helper,
-including Codex, Claude and Antigravity. Honor configured directory/file names
+During interactive run, append Git Harness Python diagnostics to the selected registration directory's diagnostics.log from Core and every owning helper,
+including existing owning helpers. Honor configured directory/file names
 and explicit registration-file targets. Keep private file permissions, append
 preservation and readability during/after run. Do not redirect native terminal
 file descriptors or filter native UI output. If an adapter still owns a backend,

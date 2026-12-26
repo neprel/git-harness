@@ -39,19 +39,19 @@ Feature: Stable logical identity without duplicated ownership machinery
     When the user chooses Continue
     Then the requested client uses supported native resume or attach
     And it does not silently fork or bypass native refusal
-    And the latest Git Harness selection receives subsequent messages and history checkpoints
-
-  @FEATURE003_R5 @FEATURE009_R1
-  Scenario: Shared OpenCode view exit does not cancel another view
-    Given two frontends share one native OpenCode conversation
-    When one managed frontend closes
-    Then Git Harness does not interrupt that conversation
-    And the other frontend and server remain running
-    And the original native conversation remains available
+    And the latest Git Harness selection receives subsequent messages and history collection
 
   @FEATURE003_R5 @FEATURE007_R1
-  Scenario: A joined Codex backend is not owned by the new view
-    Given a managed frontend joined an existing Codex backend
-    When that frontend closes
-    Then only its connection and captured resources are cleaned up
-    And the shared backend and other views remain running
+  Scenario: Runtime simplification preserves established client launch behavior
+    Given a working managed native launcher
+    When duplicate runtime bookkeeping is removed
+    Then its ordinary launch and resume mode is preserved
+    And no new daemon or pre-created API thread is required
+    And cleanup only acts on captured resources
+
+  @FEATURE002_R2 @FEATURE005_R4
+  Scenario: Removed runtime families stay removed
+    Given valid native and portable history
+    When a fresh or resumed managed run collects history
+    Then no agent-runtime or index-runtime directory family is generated
+    And no persistent source collection replaces those directories

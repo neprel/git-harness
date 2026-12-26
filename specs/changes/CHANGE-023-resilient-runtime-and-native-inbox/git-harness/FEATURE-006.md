@@ -65,7 +65,7 @@ its source/read context for FEATURE-005 R5 scheduled and final synchronization a
 attempts cleanup of its actual workers even if synchronization fails. Durable
 history reads do not require a still-live or positively ended historical process.
 Ordinary direct launch uses explicit sync/next managed run where no completed
-checkpoint was available. A superseded parent stops selected-source periodic publication and follows the
+collection was available. A superseded parent stops selected-source periodic publication and follows the
 common current-selection guard for final sync; it cannot adopt the newer selection.
 No detached observer or daemon is introduced.
 

@@ -22,22 +22,17 @@ registration; a delayed old callback cannot touch new workers. Follow Native
 discovery/current in-process association, without activation
 enrollment, persistent ownership generations, lease admission or replacement proof
 ledger. Verify current session discovery and ordinary nested extension loading.
-After the live-session advisory, use Native same-file/session resume semantics;
-do not automatically fork or invent synchronized multi-process contexts. Separate
-Pi processes can retain different in-memory leaves; preserve Native branch data
-and report conflicts rather than merge them silently. Native refusal is not
-bypassed. A shared-view mode, where supported, detaches without stopping other
-views; do not advertise such a mode from unverified same-SID launches.
+Preserve the existing native launch/resume semantics. Common history collects supported native branches under FEATURE-005 without changing Pi's files or in-memory session behavior. No new shared-view mode is introduced.
 
 Verify import/export through the common history model, native prior context and
 new completed turn, canonical suffix/projection/no-op, normal managed post-exit
-checkpoint and captured actual-worker cleanup. Scheduled/final/cold synchronization
+collection and captured actual-worker cleanup. Scheduled/final/cold synchronization
 follows FEATURE-005 R5; a superseded managed parent cannot overwrite selection or
 continue publishing another selected source. Normal appended imported history is
 not a liveness failure. Capture required native origin locally; endpoint loss
 or unavailable old process/boot proof alone is not proof history is absent and
 does not veto a requested launch. Durable source reads use saved native origin
-and branch/cursor/provenance context independently of live action eligibility.
+and native source identity and provenance independently of live action eligibility.
 Missing essential context remains a clear command error. Exact build/hash/module observations are report provenance, not
 runtime allowlists. Preserve TASK-014/028's historical evidence unchanged.
 

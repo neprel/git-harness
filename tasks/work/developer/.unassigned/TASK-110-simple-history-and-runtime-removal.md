@@ -1,0 +1,42 @@
+---
+id: TASK-110
+title: Simplify native history collection and remove runtime bookkeeping
+priority: 1
+points: 8
+estimate_status: pending
+worker: developer/1
+reviewer: reviewer/1
+change: CHANGE-023
+specs: ["git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-005", "git-harness/FEATURE-006", "git-harness/FEATURE-008"]
+depends_on: ["TASK-103", "TASK-104", "TASK-106", "TASK-109"]
+---
+# Objective
+Implement revised023's timestamp-oriented common-history collection and literal runtime-family removal while preserving the clients' established behavior.
+
+## Scope
+Follow the full CHANGE-023 code inclusion/discard table and FEATURE005. Replace persistent cursors/checkpoints/strict divergent-tail admission with source-change detection, RAM cache, existing event identity deduplication and a chronological union. Keep existing event content/serialization, native readers/writers, source branch selection and necessary import event identity. Use SQLite/WAL-aware reads. Recover valid old pending data before retiring obsolete bookkeeping; no native deletion or forced public-format migration.
+
+Remove generation/owner/receipt/progress machinery and both generated runtime families, without moving them into another container. Keep minimum actual source locations with existing descriptor/native metadata, short atomic saves and actual worker PID records. Preserve true current recipient checks for sends/signals. Reconcile drifted candidate source selectively against released5d080849/Claude1bfd behavior anchors; discard the unrelated Codex daemon/API-created-thread and shared-detach changes. Keep only required Pi resource fixes to preserve existing reload/workers. No baseline ledger restoration, generic framework, new dependencies, transport redesign or owner-state mutation.
+
+## Acceptance criteria
+- [ ]Supported native events collect/merge in time order with deterministic ties and existing identity deduplication; repeated text, late arrivals, two continuations, tool linkage and missing timestamps retain correct content/order under005.
+- [ ]One five-second managed loop, cheap unchanged detection/RAM cache, startup/final catch-up and consistent active-file/SQLite-WAL reading replace checkpoint dependence. No overlap/backlog, UI-hook bulk work or added service.
+- [ ]Fresh/resume/reboot operation generates neither runtime family nor persistent source cursor/offset/hash/owner/progress replacement. Existing portable/native data, usable origins and real pending recovery survive; preview stays read-only.
+- [ ]Atomic publication/rescanning and native import/readback prevent lost/duplicate conversation without another transaction tree. Conflicting identity content and unknown native creation remain explicit errors.
+- [ ]Established non-Claude launch/message/normal-exit/worker behavior is preserved with minimal dependencies; discarded daemon/thread/shared-detach mechanisms and dead interfaces/tests are removed. Claude Inbox/USER content/general MCP remain.
+- [ ]Owning causal tests, relevant common regressions, lint/docs and realistic unchanged/changed/large-source performance measurements pass; no Native/package/release acceptance claimed from synthetic results alone.
+
+## Progress
+Planning only. Product snapshotd8a9bc63 contains earlier accepted components and unqualified wider-candidate changes. No110 implementation or Native work executed. Await independent revised packet review and ONE110/108 estimate batch; then manager activates existing developer. Known old Native handles ended; preserve stopped evidence/resources.
+
+## Estimation
+Manager provisional8: coupled history storage/orchestration, legacy-data preservation and minimum runtime/source reconciliation; comparable1068 and1098, but this is replacement scope, not re-estimation of accepted components.108 separately owns integrated Native/package/release gates. Developer must propose complexity/uncertainty with comparables; reviewer gives one response. Split only a concrete independently deliverable gap if needed, not artificial administrative stages.
+
+## Review request
+Pending implementation and scoped verification.
+
+## Review
+Pending.
+
+## Decisions
+Latest owner explicitly authorizes simpler timestamp/no-checkpoint history and literal runtime removal, then implementation after full spec/task review. Existing closed verdicts remain historical evidence. Do not continue old diagnostic routes for discarded architecture. Manager owns external CI/release; Native verification requires the approved isolated/mock method and scoped current necessity, not an inherited failed-case retry grant.

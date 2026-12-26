@@ -18,14 +18,7 @@ changing selection and reconcile only the captured prior session's actual worker
 public agent_id stays stable. Unknown ancestry is unknown for that action, not an
 arbitrary root choice or a permanent launch prohibition.
 
-After the FEATURE-003 advisory/Continue, use the chosen server's supported Native
-same-SID resume/attachment. Multiple views of one server-owned session are distinct
-from independent servers opening the same ID. No automatic fork or manufactured
-new SID; an independent conversation is explicit. Closing/detaching one shared view
-MUST NOT invoke SID-wide interruption/cancellation, stop the backend or terminate
-other views. This replaces the previous managed normal-quit cancellation rule for
-shared-view exit. Explicit user session interruption is separate and retains its
-actual SID-wide Native scope; do not label it view-local cleanup.
+Preserve the established native frontend/backend launch mode and managed normal-exit preparation in FEATURE-003 R5. This change does not introduce shared-view detach/cancel semantics. History polling does not create, interrupt or stop a native backend.
 
 Use the existing native prompt/follow-up API for delivery to that root. Preserve
 real admission results, idle/busy semantics and uncertainty without retry. Root
@@ -41,7 +34,7 @@ the old process, endpoint, boot or exit receipt to remain provable. Endpoint fai
 is not proof of absent durable history. Resume/export/import using the actual
 receiving profile and official APIs/standalone export/import as appropriate.
 Verify readback, imported context/new turn and suffix. Preserve prior source data
-and report unsupported or conflicting branches without silently merging them; a
+and report malformed/unsupported source records; merge supported common events under FEATURE-005 without modifying native branches; a
 superseded parent cannot republish itself or synchronize a different selection.
 A scoped history helper is allowed only for an actual sync/materialization; it is
 not a persistent service or a runtime started by probe/message. Distinguish absent history from generic CLI/
@@ -49,7 +42,7 @@ HTTP failure, and preserve strict read-only preview limitations.
 
 ## R2 - Acceptance
 
-Record exact tested harness version, OS, supported features, commands and reproducible evidence. Use sanitized fixtures and isolated native sessions. Test register, check, message, run, stop and history import/export. Refuse an action when its required current identity, liveness or delivery safety cannot be established; do not reuse historical uncertainty as launch/durable-read admission. Cover same-server shared-view detach preserving another view/session, explicit interruption scope, cold reads, current-selection isolation and Native resume/refusal without automatic fork. Document unsupported features; do not advertise unverified behavior.
+Record exact tested harness version, OS, supported features, commands and reproducible evidence. Use sanitized fixtures and isolated native sessions. Test register, check, message, run, stop and history import/export. Refuse an action when its required current identity, liveness or delivery safety cannot be established; do not reuse historical uncertainty as launch/durable-read admission. Cover existing managed exit scope, cold reads, current-selection isolation and native resume/refusal. Document unsupported features; do not advertise unverified behavior.
 ## R3 - Package boundary
 
 Implement the common Harness interface in harnesses/opencode/adapter.py. Keep native discovery, probe, launch, delivery, history read/write and configuration inside this package. Include plugin.ts and any required harness-specific helper resources in the same package. Use the common portable event model. Do not modify the common services to handle this harness. Verify that the wheel contains the resources and the configure method installs them at the native paths specified above.

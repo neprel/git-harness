@@ -1,67 +1,48 @@
-Feature: Automatic managed history and quiet warning output
+Feature: Five-second native history collection without runtime progress files
 
-  @FEATURE005 @R1 @R5
-  Scenario Outline: Normal run enables shared history without manual sync
-    Given <target> has no common history index
-    When a normal managed run completes a conversation and exits normally
-    Then common history contains its canonical conversation
-    And a later unchanged synchronization adds no duplicate events
+  @FEATURE005_R1 @FEATURE005_R5
+  Scenario: Unchanged source is cheap
+    Given a selected managed native frontend and saved common history
+    When five-second collection opportunities occur without native changes
+    Then cheap native change detection avoids repeated full parsing
+    And no unchanged history or progress file is written
+    And native input and output remain responsive
 
-    Examples:
-      | target                        |
-      | a fresh target                |
-      | an existing configured target |
+  @FEATURE005_R3 @FEATURE005_R5
+  Scenario: Changed source merges records rather than collection positions
+    Given saved events and a native source containing older and newer additions
+    When the changed source is collected twice
+    Then all supported complete events appear once in chronological common order
+    And repeated identical text with distinct native identities remains distinct
+    And no cursor or consumed-prefix file is required
 
-  @FEATURE005 @R1 @FEATURE002 @R5
-  Scenario Outline: Inspection does not enable history
-    Given a target has no common history index
-    When <inspection> completes
-    Then no common history or diagnostic log is created
+  @FEATURE005_R4 @FEATURE005_R5
+  Scenario: Restart catches up after the parent was killed
+    Given native storage has persisted turns after the last collection
+    And the managed parent was killed or the computer rebooted
+    When the next managed run collects the known source
+    Then supported saved turns are merged without duplicates
+    And no previous process or clean-exit receipt is required
 
-    Examples:
-      | inspection             |
-      | check                  |
-      | run --print            |
-      | sync --dry-run         |
-      | configuration dry-run  |
+  @FEATURE005_R5
+  Scenario: Partial data waits without freezing the client
+    Given a selected native source contains a partial streaming record
+    When a collection opportunity occurs
+    Then only complete supported records are saved
+    And a later opportunity collects the completed record
+    And reads do not overlap or accumulate
 
-  @FEATURE003 @R6 @FEATURE001 @R3
-  Scenario: Compatible optional native fields do not flood command output
-    Given a supported operation encounters additional nonessential native fields
-    When the normal command completes successfully
-    Then ordinary output contains no nonfatal warning lines
-    And existing structured warning fields retain their contract
-    And available existing diagnostic logging retains the warning
+  @FEATURE005_R5
+  Scenario: SQLite changes can be in the WAL
+    Given new native history committed to a SQLite WAL
+    And the main database file timestamp is unchanged
+    When collection checks the selected native database
+    Then the new supported records are found using a consistent database read
 
-  @FEATURE003 @R6 @FEATURE001 @R3
-  Scenario: Essential missing data remains an actionable command error
-    Given the operation lacks essential recipient data with no verified substitute
-    When the command executes
-    Then that command fails with its clear error and existing exit status
-    And the native session and unrelated workers remain running
-
-  @FEATURE005 @R4 @R5
-  Scenario: Periodic history does not depend on normal exit
-    Given a managed native conversation has persisted a completed message and reply
-    When a five-second checkpoint opportunity occurs
-    Then the supported completed pair appears once in common history
-    When the managed parent is killed and later run starts
-    Then startup catch-up imports any later persisted suffix once
-    And no previous clean-exit receipt is required
-
-  @FEATURE005 @R4 @R5
-  Scenario: A partial native record waits without losing committed history
-    Given common history contains a valid canonical prefix
-    And the native writer has only partly written its next record
-    When a scheduled checkpoint runs
-    Then common history retains the valid prefix
-    And the incomplete record is not published as completed conversation
-    And the next supported complete checkpoint can catch it up
-
-  @FEATURE005 @R4 @R5
-  Scenario: An older parent cannot publish itself as current
-    Given the user continued with a newer managed selection
-    When an older parent's tick or finalizer runs
-    Then it cannot replace the latest selection
-    And it cannot append a divergent conversation into the common linear history
-    And its native transcript is not deleted or rewritten
+  @FEATURE005_R3
+  Scenario: Time merge retains distinct continuations
+    Given two saved supported continuations have interleaving record timestamps
+    When common history is merged
+    Then their event union is ordered by time with deterministic ties
+    And no native branch file is rewritten
+    And conflicting content for one identity is reported without overwriting it

@@ -2,73 +2,77 @@
 
 ## R1 - Native integration
 
-Use Native app-server/remote-TUI interfaces for managed launch, resume and
-attachment in the selected canonical directory/profile. After the FEATURE-003
-live-session advisory and Continue, use supported Native resume/attachment for the
-selected conversation; do not automatically fork or replace its SID. A Native
-active-writer refusal remains a clear Native result, not permission to bypass its
-lock or create a replacement conversation. Distinguish an embedded/independent
-runtime from multiple clients of one app-server. Same cwd/SID alone does not prove
-shared execution or safe independent writing.
+For this release, keep the proven scoped native app-server/remote-TUI launcher
+for `git-harness run --harness codex`. Preserve canonical custom-target binding,
+the actual launched session/child association, captured-original exit history
+collection and worker cleanup. Do not replace this launcher with the ordinary
+shared-daemon path as part of this release. The scoped backend is a launch and
+lifecycle implementation choice, not a prerequisite for native messaging.
 
-Discover SID, native process, launch directory/profile, endpoint and actual existing
-conversation through hooks/native metadata. Bind current actions to that observed
-session and the managed parent's in-process association. Do not retain a duplicate
-owner/activation ledger, admission lease, launch/exit receipt or attachment registry.
-A historical absent/unknown process does not veto a chosen launch or durable history
-read. An unknown operation-essential current endpoint/session remains an error for
-that action. No arbitrary loaded-thread selection or exact loaded-thread count is
-an eligibility rule; auxiliary title threads do not invalidate the selected user
-conversation. Register on actual Native identity, without an initialization/model
-prompt, endpoint-ready handshake or per-turn process attestation.
+Support a directly user-launched ordinary Codex TUI through cwd-resolved
+registration using the configured DIR/FILE values and live official native queue
+delivery to its selected session. Verify actual registration, queue admission and
+receiving turn, first/later prompt progress, history, normal exits and same-session
+resume on both Linux and macOS with isolated mocks. This direct-TUI proof does not
+qualify an ordinary shared-daemon implementation of Git Harness run.
 
-Support direct ordinary Codex TUI registration through cwd-resolved configured
-DIR/FILE and live official queue delivery. Keep this mode distinct from managed
-attachment. A surviving server, loaded thread or queue capability alone does not
-prove an attached TUI or inactive writer. Do not start, stop or reconfigure a user's
-shared daemon during probe/message, and do not present offline queue storage as a
-live receiving turn. No sender-side model invocation is introduced.
+Document direct-native post-exit and writer limitations explicitly. A surviving
+daemon, loaded thread or direct-input capability alone is not proof of an attached
+TUI or an inactive native writer. Direct-native history uses its supported
+collection/manual-sync limits; explicit stop/GC remains available for trigger
+cleanup. Do not promise automatic managed-run finalization for a direct launch.
 
-Queue exact Unicode/multiline/from text to the selected existing session using the
-official supported command/API, including its explicit session UUID and actual
-endpoint. Preserve Native idle/busy/admission behavior. Report completed submission
-and failures under FEATURE-003; submission is not model completion. Unknown/partial
-submission is not retried. No automatic start/resume to manufacture a receiver, no
-terminal fallback, broker or process census. Shared tmux remains reserved for future
-adapters without native SEND. Preserve no-daemon/custom-profile limitations.
+For definite native non-delivery, report the supported unavailable/unsupported
+result without terminal fallback or a replacement conversation. Codex is a
+native-SEND built-in; shared tmux is reserved for future no-native-SEND adapters. Preserve native uncertainty and existing required identity/source
+checks. Add no attachment registry, broker or process census to bridge the
+shared-daemon lifecycle gaps.
 
-Distinguish a frontend/view from the backend it uses. Closing an attached managed
-view MUST NOT stop/reset its shared server, interrupt another view's work or close
-other clients. Stop a backend only when it belongs exclusively to this managed
-launch and is not reused by another view; otherwise detach this view and preserve
-Native execution. Explicit session-stop semantics remain distinct from view exit.
-Native signals/status remain visible. After exit/detach, checkpoint the captured
-source/read context and clean only this launch's workers under FEATURE-005 R5;
-a superseded parent cannot overwrite the latest selection. Do not require the old
-process to remain live or provide an exit receipt to read durable history.
+Do not start, stop or reconfigure the user's shared daemon during probe/message.
+No sender-side model invocation or replacement conversation is introduced.
+Ordinary no-daemon/custom-profile modes retain their native behavior and explicit
+native-delivery limitations; never turn offline queue storage into a live-TUI claim.
 
-Preserve native codecs, source/cursor/provenance validation, compaction handling,
-new-session import/readback and branch-conflict reporting. Use the actual receiving
-provider configuration, not copied source provider/model or test settings. A
-positively ended zero-turn session with no persisted conversation may start fresh
-only when no canonical or previously known nonempty conversation would be lost.
-Known missing/corrupt history remains a clear scoped limitation under FEATURE-005,
-not authority to erase it or permanently veto an unrelated requested launch.
+Discover SID, native process, launch directory/profile and actual existing
+conversation through hooks/native session metadata. Do not send an initialization/model prompt to register; use the actual native
+SessionStart event, including first-user-turn dispatch where that is native behavior. Use the selected canonical registration_path. No exact count of loaded
+threads is an eligibility rule: unrelated auxiliary title threads do not by
+themselves invalidate the positively associated selected user conversation.
+Do not select an arbitrary loaded thread or infer the main session from SID
+text alone. Missing operation-essential association remains a clear error.
 
-Verify ordinary first/later prompt progress, native queue receiving turn, same-SID
-resume/attachment, history and normal exits on both Linux and macOS with isolated
-mocks. Verify shared-view detach separately from independent-writer refusal and
-exclusive-backend cleanup; no new all-pairs concurrency matrix is required. Two
-ordinary prompts with a pending mock response prove functional UI progress without
-a runner-speed threshold. Existing direct callback/configuration rules remain.
+Native delivery queues text to that same existing session using the official
+queue command/API. Bind the target's actual session and native endpoint before
+submission; preserve exact Unicode/multiline/from text. Use the documented
+queue form supported by the installed client, including explicit session UUID.
+Never use automatic resume/start to make a nonexistent receiving TUI look live.
+Distinguish queue admission from observed receiving turn; partial or unknown submission stays uncertain with no retry or tmux fallback. Verify idle
+wake, busy behavior and unsupported no-daemon/profile cases with local mocks.
+
+The foreground helper performs lightweight registration and ordinary child
+waiting. Hooks are direct one-line module launches under FEATURE-006; preserve
+native trust and stdout. No per-turn history work or process attestation in
+startup/turn hooks. On native exit, use the captured original native session for lazy
+history collection and worker cleanup under FEATURE-005 R5. Direct native launch
+uses its supported collection/manual-sync limits. Do not kill a shared server or
+unrelated children on wrapper exit. Native signals/status remain visible.
+
+Preserve native read/write codecs, source validation, compaction handling
+and new-session import/readback. Use actual receiving provider configuration;
+do not copy a source provider/model or hardcode test settings. A positively ended
+zero-turn session with no persisted conversation may start fresh only when no
+canonical or previously known nonempty conversation would be lost. Known missing/
+corrupt history still fails clearly. Verify two ordinary user prompts with a
+pending mock response and observable UI progress; this is a functional ordering
+check without a runner-speed threshold.
 
 Reference: [official queue command](https://learn.chatgpt.com/docs/developer-commands#codex-queue).
-Document actual tested mode/version limits; source documentation alone is not
-receiving-turn or lifecycle qualification.
+The documented surface is a design source, not proof it passed TASK-059's
+unreached ordinary-TUI test. Actual implementation/acceptance remains required.
 
 ## R2 - Acceptance
 
-Record exact tested harness version, OS, supported features, commands and reproducible evidence. Use sanitized fixtures and isolated native sessions. Test register, check, message, run, stop and history import/export. Refuse an action when its required current identity, liveness or delivery safety cannot be established; do not turn historical process uncertainty into launch or durable-read admission. Document unsupported features; do not advertise unverified behavior.
+Record exact tested harness version, OS, supported features, commands and reproducible evidence. Use sanitized fixtures and isolated native sessions. Test register, check, message, run, stop and history import/export. Fail closed when identity, liveness or delivery safety cannot be established. Document unsupported features; do not advertise unverified behavior.
 
 Historical TASK-011 and TASK-028 reports record tested native builds and OSes.
 Keep their evidence unchanged. Current acceptance uses the latest published
@@ -79,3 +83,5 @@ capability gates. Unsupported attachment/terminal modes remain explicit limits.
 ## R3 - Package boundary
 
 Implement the common Harness interface in harnesses/codex/adapter.py. Keep native discovery, probe, launch, delivery, history read/write and configuration inside this package. Construct managed hook entries as Python dictionaries in the adapter. Merge them into the user's hooks.json; do not package a JSON template. Keep any necessary executable helper resources in the same package. Use the common portable event model. Do not modify the common services to handle this harness. Test the configure method from an installed wheel. Verify that it preserves unrelated user settings and hooks at the native path specified above.
+
+History collection and reboot handling follow FEATURE-005. Remove duplicated owner receipts under FEATURE-002 without changing the proven scoped launcher into a shared daemon or pre-creating a zero-turn thread through an API. Latest versions are verification inputs, never product gates.

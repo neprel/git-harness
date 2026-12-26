@@ -2,7 +2,7 @@ Feature: Continue common history across computers and harnesses
 
   @R2 @R4 @R5
   Scenario: Git handoff needs no native files from the source computer
-    Given a completed conversation was checkpointed when the first harness exited
+    Given a completed conversation was collected when the first harness exited
     And its shared history was committed and pushed
     And another computer pulled that history without ignored runtime or native files
     And the receiving target has no conflicting actual native writer
@@ -20,12 +20,12 @@ Feature: Continue common history across computers and harnesses
     And no duplicate canonical events are appended
 
   @R4 @R5
-  Scenario: Local unresolved import cannot be overwritten by a snapshot
-    Given the receiving target has an unresolved local import
-    When the user runs with a valid portable snapshot
-    Then the command reports the existing local conflict or uncertainty
-    And it does not repeat the uncertain import or erase its recoverable candidate
-    And it can offer a disclosed valid saved-history continuation where supported
+  Scenario: Unknown native import is not blindly repeated
+    Given a native import result is unknown
+    When the user repeats the operation
+    Then existing native identity and saved content are inspected first
+    And an unresolved creation result remains a short error
+    And native or common history is not overwritten
 
   @R2 @R4
   Scenario: Preview preserves legacy and local state
@@ -36,6 +36,6 @@ Feature: Continue common history across computers and harnesses
   @R2 @R3
   Scenario: Shared metadata excludes native origins
     Given a native conversation contains user text mentioning an absolute path
-    When the conversation is checkpointed in the portable format
+    When the conversation is collected in the portable format
     Then its shared metadata contains no machine-local native origin or process data
     And the original conversation text and provenance are preserved

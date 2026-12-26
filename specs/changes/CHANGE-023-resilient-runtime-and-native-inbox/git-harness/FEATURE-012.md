@@ -31,8 +31,6 @@ record which native events change identity or only change the current turn.
 [Official CLI reference](https://antigravity.google/docs/cli/reference/),
 [resume guide](https://antigravity.google/docs/cli/commands/resume).
 
-Native mode matters: distinguish standalone invocation from documented shared-server attachment. Use the supported mode's resume/attach semantics; don't silently fork or pretend two independent writers are synchronized. Closing a shared frontend detaches and does not authorize stopping its backend or conversation. A dedicated backend may be stopped only when exclusive lifetime is established. Native refusal and missing authentication for a shared mode stay short operation errors, not new Git Harness proof ledgers.
-
 ## R2 - Lifecycle and configuration
 
 Keep selectively merged local Antigravity settings/status command and verified
@@ -50,10 +48,10 @@ or heavy hashing in status-line callbacks.
 
 SessionStart, turn-end Stop and actual native exit are distinct. A turn-end Stop
 never terminates current workers. Capture the actual native selection and exact created worker handles for cleanup; late callbacks do not adopt today's workers or reselect an old view. Managed foreground run waits normally
-for native exit, then checkpoints retained native history and stops its original
+for native exit, then collections retained native history and stops its original
 workers under FEATURE-005. Direct-native history uses the explicit-sync/next-run
-rule and any existing small enabled-history completed-turn checkpoint that does
-not disrupt the TUI. The managed parent performs FEATURE-005 five-second incremental checkpoints; no detached observer or fictional exit callback.
+rule and any existing small enabled-history completed-turn collection that does
+not disrupt the TUI. The managed parent performs FEATURE-005 five-second history collection; no detached observer or fictional exit callback.
 
 ## R3 - Delivery to the open TUI
 
@@ -78,7 +76,7 @@ named send_message with an external control interface.
 ## R4 - History and native continuation
 
 Use the common portable conversation model, rotation, source/event provenance,
-projection/cursor validation and reported losses. Keep native SQLite/WAL and
+native identity/imported-event deduplication and reported losses. Keep native SQLite/WAL and
 receiving-session materialization in this adapter; never overwrite an existing
 native conversation. Adapt session-migrate approaches with license notices;
 do not invoke it at runtime. Hook transcriptPath/cache metadata alone is not
@@ -89,7 +87,7 @@ native origin belongs in portable history. Initialize any required executor
 metadata locally from the receiving launch. Verify native import/readback/reuse,
 actual prior context plus one new mocked turn, and re-exported suffix without
 duplicating the imported prefix. Inactive normal suffix growth is valid new
-history; actual branch/prefix mismatch is a conflict. Live read-only SQLite/WAL snapshots and cold catch-up use validated source origin/prefix, not a prior process receipt; do not mistake growth for liveness. Mutating native import must preserve existing conversations.
+history; invalid or unsupported native records remain errors; supported common events merge under FEATURE-005. Live read-only SQLite/WAL snapshots and cold catch-up use validated source origin/prefix, not a prior process receipt; do not mistake growth for liveness. Mutating native import must preserve existing conversations.
 
 Preserve actual native persistence limits: displayed replies can be absent from
 stored history in a native delivery mode. Export what Native persisted, report
