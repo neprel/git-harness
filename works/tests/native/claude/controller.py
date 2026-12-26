@@ -28,7 +28,13 @@ from git_harness.harnesses.base import ProbeRequest
 from git_harness.harnesses.claude.storage import _regular_file, native_home
 from git_harness.history import EventKind, HistoryStore, MessageContent, Role
 from git_harness.invocation import installed_invocation
-from git_harness.processes import ProcessIdentity, read_workers
+from git_harness.processes import (
+    ProcessIdentity,
+    _record,
+    _worker_state,
+    read_workers,
+    stop_captured_workers,
+)
 from git_harness.session import (
     Target,
     current_session,
@@ -1547,15 +1553,64 @@ class Scenario:
         assert timer["agent_id"] == native.owner.agent_id
         assert same_process(timer["pid"], timer["created_at"]) is True
         self.track(timer["pid"])
+        record = _record(timer, "timers")
+        proof = _worker_state(self.target, record)
+        self._external_timer_handle = (record, proof)
+        self.state["external_timer_original_proof"] = proof
         self.state["fresh_timer"] = timer
         return timer
 
+    def observe_external_timer(self, timer):
+        """Only this fixture UUID's facts, through the existing private controller."""
+        observation = {
+            "original": timer,
+            "process_alive": same_process(timer["pid"], timer["created_at"]),
+        }
+        self.state["external_timer_observation"] = observation
+        try:
+            rows = read_workers(self.target, "timers")
+            selected = [row for row in rows if row["id"] == timer["id"]]
+            observation.update(current=selected, other_count=len(rows) - len(selected))
+            observation["proof"] = (
+                _worker_state(self.target, self._external_timer_handle[0]) if selected else None
+            )
+            error = None
+        except (OSError, ValueError, KeyError, TypeError, GitHarnessError) as failure:
+            rows, error = None, failure
+            observation["error_type"] = type(failure).__name__
+        try:
+            (self.output / "owned-controller.json").write_text(json.dumps(self.state) + "\n")
+        except (OSError, ValueError) as failure:
+            self.state["timer_observer_error_type"] = type(failure).__name__
+        return rows, error
+
     def verify_timer_stopped(self, timer):
         while same_process(timer["pid"], timer["created_at"]) is True:
+            self.remaining(1)
             time.sleep(0.05)
+        rows, error = self.observe_external_timer(timer)
+        if error is not None:
+            raise error
+        assert same_process(timer["pid"], timer["created_at"]) is False
+        assert len(rows) <= 1 and all(
+            row["id"] == timer["id"] and row["status"] == "stale" for row in rows
+        )
+        assert all(
+            {key: value for key, value in row.items() if key != "status"}
+            == {key: value for key, value in timer.items() if key != "status"}
+            for row in rows
+        ), "captured fixture timer record changed"
+        store = HistoryStore(self.target)
+        pin = store.pin()
+        if rows:
+            assert stop_captured_workers(
+                self.target, (self._external_timer_handle,), self.remaining(DEFAULT_TIMEOUT)
+            ) == [timer["id"]]
         assert same_process(timer["pid"], timer["created_at"]) is False
         assert read_workers(self.target, "timers") == []
+        assert store.pin() == pin, "external cleanup changed proven history"
         self.state["fresh_timer_exited_after_native_exit"] = True
+        self.state["external_timer_explicit_cleanup"] = bool(rows)
 
     def cleared_native_idle(self, original, changed_sid, *, timeout=DEFAULT_TIMEOUT):
         """Fixture lifecycle proof only; never turn the old product scope positive."""
@@ -1712,9 +1767,10 @@ class Scenario:
         self.wait_empty()
         self.cli("sync", "--json")
         self.exit()
-        self.verify_timer_stopped(timer)
+        self.observe_external_timer(timer)
         prefix = self.closed_channel_history(first, PAYLOAD, FIXED)
         self.state["canonical_event_count"] = len(prefix.events)
+        self.verify_timer_stopped(timer)
         assert not (self.target.runtime_directory / "owners.json").exists()
         assert not (self.target.runtime_directory / "launch.json").exists()
         # Resume must use captured native home, not this deliberately wrong ambient home.
