@@ -3,7 +3,7 @@ id: TASK-111
 title: Reduce redundant tests while preserving observable coverage
 priority: 2
 points: 8
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -52,6 +52,8 @@ The85% branch margin is only0.00153 percentage points. No concrete contract conf
 Initial manager8: cross-layer redundancy/parameter reduction while preserving independent behavior/coverage and classifying gate conflicts. Comparable110 test migration is only an uncertainty reference, not completed work to charge twice; choose completed test simplification comparables if available. Proposal/one reviewer response remains pending. No hours/LOC-based estimate or unbounded all-test audit.
 
 Developer/1 proposes **8 points** in ONE TASK111/remaining108 batch, retaining initial manager8. The bounded three-family reduction crosses entrypoint/process/transport and history failure oracles; uncertainty is separating genuinely duplicate products from unique behavior while retaining the very narrow85% branch margin and comparable measurements. Completed [TASK-086](../../../close/developer/TASK-086-reduce-macos-python-ci-matrix.md) (3 points) is a smaller fixed matrix reduction with retained gates; completed [TASK-052](../../../close/developer/TASK-052-simple-compatible-hooks.md) (5 points) simplified five consumer contracts with configuration and lifecycle compatibility.111 is broader in oracle consolidation and coherent verification, so8 is proportional. No accepted110 migration, elapsed diagnostics, new product feature or exhaustive all-test audit is included. One reviewer response agrees/counters; implementation still requires110 closure and manager activation.
+
+Reviewer/1 agrees **8 points** in the ONE TASK111/remaining108 response, 2026-12-26. The three proposed families are bounded, but consolidation crosses actual entry/signal/private-retention, selected-recipient/process races and distinct transport/import failure oracles. Completed086 (3) is a substantially narrower fixed matrix reduction; completed052 (5) is a useful simplification comparison, while111 must reconcile independent oracles across layers and preserve the existing tight branch gate with comparable before/after evidence. Eight is proportional to that uncertainty and verification. No independently useful split has been demonstrated beyond the already bounded families; do not turn the work into an exhaustive census, abstraction or extra acceptance stage. Accepted110 work and elapsed migration/diagnostics are excluded. Preserve the stated meaningful failures and existing thresholds/Native/package contracts; a number authorizes no waiver. Estimate agreement is not implementation or reduction acceptance. Manager verifies scope/dependency and activates under the existing owner instruction.
 
 ## Review request
 Pending concrete plan, settled estimate and implementation.
