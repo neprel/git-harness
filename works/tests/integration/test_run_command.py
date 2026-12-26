@@ -540,10 +540,81 @@ def test_missing_integration_warns_once_without_bounding_child_lifetime(context,
     assert not (target.runtime_directory / "launch.json").exists()
 
 
-def test_native_signal_exit_status_is_returned(context):
+@pytest.mark.parametrize("replacement", [False, True])
+def test_native_signal_exit_status_is_returned(context, monkeypatch, replacement):
+    import fcntl
+    import signal
+    from threading import Event
+
+    from git_harness import launch
+
     target, a, _ = context
-    a.settings["signal"] = True
-    assert invoke(target, "--harness", "alpha") == 143
+    release = a.root / "release-publication"
+    release.parent.mkdir(parents=True, exist_ok=True)
+    a.settings.update(signal=True, release=str(release), publication_gate=True)
+    captured, registered, children = [], Event(), []
+    discover = a.discover
+    waiting = launch.wait_registration
+    popen = launch.subprocess.Popen
+
+    def discover_after_child_prepared(request):
+        wait_for(a.capture)
+        return discover(request)
+
+    def capture(*args, **kwargs):
+        native = waiting(*args, **kwargs)
+        captured.append(native)
+        registered.set()
+        return native
+
+    def spawn(*args, **kwargs):
+        child = popen(*args, **kwargs)
+        children.append(child)
+        return child
+
+    monkeypatch.setattr(a, "discover", discover_after_child_prepared)
+    monkeypatch.setattr(launch, "wait_registration", capture)
+    native_spawn(monkeypatch, launch, spawn)
+    with release.open("wb") as gate:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+        with ThreadPoolExecutor(1) as executor:
+            running = executor.submit(invoke, target, "--harness", "alpha")
+            try:
+                assert registered.wait(5), "parent did not capture the gated actual Native child"
+                assert len(captured) == len(children) == 1 and captured[0] is not None
+                assert captured[0].owner.process.pid == children[0].pid
+                assert json.loads(a.capture.read_text()) == {"publication_pending": True}
+                data = read_registration(target)
+                assert data["alpha"]["session_id"] == captured[0].session_id
+                if replacement:
+                    data["agent_id"] = "explicit-foreign-selection"
+                    data["alpha"]["session_id"] = "explicit-successor"
+                    atomic_json(target.path, data)
+                before = target.path.read_bytes()
+            finally:
+                fcntl.flock(gate, fcntl.LOCK_UN)
+            assert running.result() == 143
+    assert children[0].returncode == -signal.SIGTERM
+    observed = json.loads(a.capture.read_text())
+    assert observed["session_id"] == captured[0].session_id
+    assert observed["publication_refused"] is True
+    assert target.path.read_bytes() == before
+
+
+def test_other_native_callback_registration_errors_still_propagate(context, workspace):
+    from git_harness.harnesses.base import LaunchRequest
+
+    target, adapter, _ = context
+    adapter.settings["signal"] = True
+    plan = adapter.launch(
+        LaunchRequest(target.launch_directory, target.path, workspace.environment)
+    )
+    original = b"invalid selected descriptor"
+    target.path.write_bytes(original)
+    result = subprocess.run(plan.argv, cwd=plan.cwd, env=plan.environment, capture_output=True)
+    assert result.returncode == 1 and b"GitHarnessError" in result.stderr
+    assert b"synthetic Native callback publication refused" not in result.stderr
+    assert not adapter.capture.exists() and target.path.read_bytes() == original
 
 
 def test_restored_descriptor_launch_uses_live_handoff_and_old_adapter_recheck(context):
