@@ -1480,3 +1480,161 @@ def test_damaged_actual_import_identity_preserves_data_without_native_recreation
         sync_to_destination(reopened, adapters)
     assert (files(store), store.target.path.read_bytes()) == before
     assert (tmp_path / "created-1.jsonl").read_bytes() == native and len(destination.created) == 1
+
+
+def test_unknown_legacy_import_holds_until_exact_candidate_can_be_proven(store, tmp_path):
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    adapter = LegacySourceAdapter(tmp_path)
+    original = legacy_import_layout(store, adapter, pending=True)
+    pending = json.loads(store.import_path.read_bytes())
+    pending.pop("candidate")  # Released unknown intents omit this optional field.
+    store.import_path.write_bytes(history._encode(pending) + b"\n")
+    before = files(store)
+    adapters = {adapter.name: adapter}
+    with pytest.raises(HistoryConflict, match="outcome is unknown"):
+        history.synchronize(store, adapters, {}, history.SyncRequest(5, harness=adapter.name))
+    assert {path: files(store)[path] for path in before} == before
+    # An explicit wrong SID is a read selector, never permission to substitute
+    # the candidate returned for another source or repeat the old creation.
+    with pytest.raises(HistoryConflict, match="another source"):
+        history.synchronize(
+            store,
+            adapters,
+            {},
+            history.SyncRequest(5, harness=adapter.name, session_id="wrong"),
+        )
+    assert {path: files(store)[path] for path in before} == before
+    result = history.synchronize(
+        store,
+        adapters,
+        {},
+        history.SyncRequest(5, harness=adapter.name, session_id="A"),
+    )
+    assert result.direction == "reuse" and result.target_session_id == "A"
+    assert store.snapshot().events == (original, adapter.events[1])
+    imported = import_metadata(read_registration(store.target)[adapter.name])
+    assert imported["imports"]["A"]["canonical"] == [original.event_id]
+    assert imported["unresolved"] is None and adapter.reads_with_cursor == 1
+    assert not store.runtime.exists() and not store.target.runtime_directory.exists()
+    assert history.synchronize(store, adapters, {}, history.SyncRequest(5)).added_count == 0
+
+
+@pytest.mark.parametrize(
+    "evidence",
+    [
+        "unverified-candidate",
+        "no-owning-proof",
+        "other-canonical-projection",
+        "source-changes",
+    ],
+)
+def test_legacy_import_without_owning_copy_proof_preserves_all_data(
+    store,
+    tmp_path,
+    monkeypatch,
+    evidence,
+):
+    adapter = LegacySourceAdapter(tmp_path)
+    original = legacy_import_layout(store, adapter, pending=True)
+    changed = []
+    if evidence == "unverified-candidate":
+        pending = json.loads(store.import_path.read_bytes())
+        pending["candidate"]["verified"] = False
+        store.import_path.write_bytes(history._encode(pending) + b"\n")
+    elif evidence == "no-owning-proof":
+        adapter.legacy_import_evidence = None
+    elif evidence == "other-canonical-projection":
+        adapter.projection = replace(adapter.projection, last_event_id="different-original")
+    else:
+        read = adapter.read_history
+
+        def changing(request):
+            if request.cursor is not None and not changed:
+                adapter.events += (event(2, 4),)
+                adapter.path.write_bytes(
+                    b"".join(history.encode_event(value) for value in adapter.events)
+                )
+                adapter.full = replace(
+                    adapter.full,
+                    record_count=3,
+                    prefix_sha256=history._hash(adapter.path.read_bytes()),
+                )
+                changed.append(True)
+            return read(request)
+
+        monkeypatch.setattr(adapter, "read_history", changing)
+    before = files(store), store.target.path.read_bytes(), adapter.path.read_bytes()
+    with pytest.raises(
+        HistoryConflict,
+        match=(
+            "cannot be recovered safely|no supported prefix recovery|another recorded projection|"
+            "source changed during import identity recovery"
+        ),
+    ):
+        history.synchronize(store, {adapter.name: adapter}, {}, history.SyncRequest(5))
+    assert {path: files(store)[path] for path in before[0]} == before[0]
+    assert store.target.path.read_bytes() == before[1]
+    if evidence == "source-changes":
+        assert changed and adapter.path.read_bytes() != before[2]
+        actual_native = adapter.path.read_bytes()
+        recovered = history.synchronize(store, {adapter.name: adapter}, {}, history.SyncRequest(5))
+        assert recovered.added_count == 2
+        assert store.snapshot().events == (original, *adapter.events[1:])
+        assert adapter.path.read_bytes() == actual_native
+        assert (
+            history.synchronize(
+                store, {adapter.name: adapter}, {}, history.SyncRequest(5)
+            ).added_count
+            == 0
+        )
+    else:
+        assert adapter.path.read_bytes() == before[2]
+
+
+@pytest.mark.parametrize("readback", ["ready", "different-contents"])
+def test_known_unverified_creation_is_retained_then_only_exact_readback_can_complete(
+    store,
+    tmp_path,
+    monkeypatch,
+    readback,
+):
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    original, destination, adapters = import_setup(store, tmp_path)
+    create = destination.write_history
+
+    def unverified(request):
+        written = create(request)
+        return replace(written, verified=False, imported_events=None)
+
+    monkeypatch.setattr(destination, "write_history", unverified)
+    with pytest.raises(history.GitHarnessError, match="not verified"):
+        sync_to_destination(store, adapters)
+    metadata = import_metadata(read_registration(store.target)["destination"])
+    assert metadata["imports"] == {} and metadata["unresolved"]["candidate"] == "created-1"
+    path = tmp_path / "created-1.jsonl"
+    correct = path.read_bytes()
+    assert len(destination.created) == 1 and store.snapshot().events == original.events
+    if readback == "different-contents":
+        copied = history.decode_event(correct)
+        path.write_bytes(
+            history.encode_event(replace(copied, content=MessageContent("not the copy")))
+        )
+        before = files(store), store.target.path.read_bytes(), path.read_bytes()
+        with pytest.raises(HistoryConflict, match="cannot yet verify"):
+            sync_to_destination(HistoryStore(store.target), adapters)
+        assert (files(store), store.target.path.read_bytes(), path.read_bytes()) == before
+        path.write_bytes(correct)
+    monkeypatch.setattr(destination, "write_history", lambda _: pytest.fail("repeated creation"))
+    result = sync_to_destination(HistoryStore(store.target), adapters)
+    completed = import_metadata(read_registration(store.target)["destination"])
+    assert result.direction == "reuse" and result.target_session_id == "created-1"
+    assert completed["unresolved"] is None
+    assert completed["imports"]["created-1"]["canonical"] == [original.events[0].event_id]
+    assert completed["imports"]["created-1"]["native"]
+    assert store.snapshot().events == original.events and path.read_bytes() == correct
+    assert sync_to_destination(HistoryStore(store.target), adapters).direction == "reuse"
+    assert len(destination.created) == 1
