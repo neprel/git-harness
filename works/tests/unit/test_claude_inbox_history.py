@@ -352,3 +352,15 @@ def test_core_transition_rechecks_selection_and_context_before_publication(
     after = store.snapshot()
     assert after.events == before.events and path.read_bytes() == content
     assert after == before
+
+
+def test_complete_user_prefix_then_assistant_has_same_identity_as_full_read(tmp_path):
+    rows = inbox(tmp_path)
+    first = codec.decode(raw(rows[:1]), SID, tmp_path)
+    suffix = codec.decode(raw(rows), SID, tmp_path, first.cursor)
+    full = codec.decode(raw(rows), SID, tmp_path)
+    assert [x.role.value for x in first.events] == ["user"]
+    assert [x.role.value for x in suffix.events] == ["assistant"]
+    assert tuple(map(encode_event, (*first.events, *suffix.events))) == tuple(
+        map(encode_event, full.events)
+    )
