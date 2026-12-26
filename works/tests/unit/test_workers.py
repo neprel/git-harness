@@ -1237,14 +1237,32 @@ def test_new_uuid_is_never_adopted_by_captured_cleanup(worker_spec, closed_worke
         assert not path.exists() and service._record_path(worker_spec.target, successor).exists()
 
 
+@pytest.mark.parametrize("saved_kind", [None, "timers", "watchers"])
 def test_legacy_resource_proof_consolidates_in_exact_pid_record_without_stopping_worker(
-    worker_spec,
+    worker_spec, saved_kind,
 ):
     import os
 
     from git_harness import history_origins, session
 
     target = worker_spec.target
+    if saved_kind is not None:
+        from tests.unit.test_trigger_definitions import timer
+
+        configuration = timer()
+        if saved_kind == "watchers":
+            for field in ("cron", "every", "timezone"):
+                configuration.pop(field)
+            configuration.update(
+                path=["."], ignore=[], events=["modified"],
+                debounce=1, max_wait=5, inactive_for=None,
+            )
+        definition = {"name": "saved", "configuration": configuration}
+        data = read_registration(target)
+        atomic_json(target.path, {**data, "triggers": {saved_kind: {"saved": configuration}}})
+        worker_spec = replace(
+            worker_spec, kind=saved_kind, configuration=configuration, definition=definition,
+        )
     with service.worker(worker_spec, lambda: None) as (record, duplicate):
         assert not duplicate
         path = service._record_path(target, record)
@@ -1269,6 +1287,8 @@ def test_legacy_resource_proof_consolidates_in_exact_pid_record_without_stopping
         clean = service._worker_state(target, record)
         assert set(clean["owner"]) == {"agent_id", "process"}
         assert clean["owner"]["process"] == proof["owner"]["process"]
+        if saved_kind is not None:
+            assert clean["definition"] == definition
 
 
 def test_orphan_legacy_resource_proof_is_preserved_without_pid_adoption(worker_spec):
@@ -1285,3 +1305,32 @@ def test_orphan_legacy_resource_proof_is_preserved_without_pid_adoption(worker_s
         history_origins.retire_legacy(target)
     assert unknown.read_bytes() == before and target.runtime_directory.is_dir()
     assert service.read_workers(target, "timers") == []
+
+
+@pytest.mark.parametrize("change", ["malformed", "foreign"])
+def test_legacy_worker_definition_error_preserves_exact_evidence(worker_spec, change):
+    from git_harness import history_origins, session
+    from git_harness.history import HistoryConflict
+    from tests.unit.test_trigger_definitions import timer
+
+    target = worker_spec.target
+    with service.worker(worker_spec, lambda: None) as (record, _):
+        path = service._record_path(target, record)
+        public = service._load(path)
+        proof = public["runtime"]
+        definition = {"name": "saved", "configuration": timer()}
+        proof["definition"] = definition if change == "foreign" else {"name": "broken"}
+        atomic_json(path, public)
+        folder = target.runtime_directory / "workers"
+        folder.mkdir(parents=True, mode=0o700)
+        legacy = folder / (record.identifier + ".json")
+        old = (
+            {**proof, "definition": {**definition, "name": "other"}}
+            if change == "foreign" else proof
+        )
+        atomic_json(legacy, old)
+        before = path.read_bytes(), legacy.read_bytes()
+        with pytest.raises(HistoryConflict), session.mutation_lock(target, 1):
+            history_origins.retire_legacy(target)
+        assert (path.read_bytes(), legacy.read_bytes()) == before
+        assert service.worker_status(target, record) == "running"

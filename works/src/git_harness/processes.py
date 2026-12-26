@@ -1397,7 +1397,9 @@ def migrate_legacy_workers(target):
                 continue
             if (
                 not isinstance(proof, dict)
-                or set(proof) - {"boot", "state", "argv", "fingerprint", "owner", "recipient"}
+                or set(proof) - {
+                    "boot", "state", "argv", "fingerprint", "owner", "recipient", "definition"
+                }
                 or not valid_boot_proof(proof.get("boot"))
                 or proof.get("state") not in {"running", "closed"}
                 or not isinstance(proof.get("argv"), list)
@@ -1405,6 +1407,15 @@ def migrate_legacy_workers(target):
                 or any(not isinstance(arg, str) or not arg for arg in proof["argv"])
             ):
                 raise ValueError("legacy worker resource data is invalid")
+            if "definition" in proof:
+                from .triggers import validate_definition
+                from .validation import nonempty
+
+                definition = proof["definition"]
+                if not isinstance(definition, dict) or set(definition) != {"name", "configuration"}:
+                    raise ValueError("legacy worker definition association is invalid")
+                nonempty(definition["name"]).encode("utf-8")
+                validate_definition(kind, definition["configuration"])
             fingerprint = proof.get("fingerprint")
             if (
                 not isinstance(fingerprint, str)
