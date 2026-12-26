@@ -1,6 +1,6 @@
 ---
 id: TASK-108
-title: Reconcile and qualify history sync and Claude Inbox release
+title: Reconcile history-runtime simplicity and Claude Inbox release
 priority: 1
 points: 8
 estimate_status: proposed
@@ -16,12 +16,12 @@ Integrate and qualify resilient native runtime patch release readiness.
 ## Scope
 The owner narrowed this release to history synchronization and Claude native messaging. Compare the candidate with published1.0.9 source5d080849, retain those two outcomes/only required dependencies, and restore working non-Claude launch/discovery/messaging/lifecycle disturbed by the broader refactor. Accepted historical verdicts remain; current delivery inclusion is separate.
 
-History: managed5s sync/startup catch-up, stable complete Native records, existing events/losses/import projection and crash recovery. Claude: native Inbox with normal policy, receiving/reply/complete USER history, general MCP/settings preservation. Exclude broad owner deletion/shared daemon/thread creation/detach/Pi address redesign/unrelated CLI-output semantics. Latest-client tests use actual capabilities, never version pins.
+History: managed5s sync/startup catch-up, stable complete Native records, existing events/losses/import projection and crash recovery. Claude: native Inbox with normal policy, receiving/reply/complete USER history, general MCP/settings preservation. Runtime-family/duplicated ownership removal remains REQUIRED. Exclude unrelated daemon/thread creation/shared-detach/new CLI-output expansion; any resource adjustment must be a minimum dependency preserving existing behavior. Latest-client tests use actual capabilities, never version pins.
 
 Current work is read-only reconciliation. Propose concrete keep/restore/minimal dependencies; manager reconciles FULL artifacts and ONE affected remaining estimate before implementation/revert/Native. No new deps/workflows/matrix/owner profiles/paid inference. Manager retains external CI/build/spec/tag/PyPI/cleanup.
 
 ## Acceptance criteria
-- [ ] Coherent candidate contains only the two selected outcomes/justified dependencies; working non-Claude behavior restored/preserved, old release/user/native/history state immutable.
+- [ ] Coherent candidate delivers history/runtime simplification and Claude Inbox: both generated runtime families/duplicate ownership machinery removed, necessary history/recovery data retained minimally, working non-Claude behavior preserved and old release/user state immutable.
 - [ ] Claude Inbox submission/receiving/reply/fresh/resume/clear/imported/busy and complete USER/history qualify under normal policy/approved isolation; general MCP remains.
 - [ ] Managed periodic/startup/final history covers active/cold/missed-exit suffixes, branch/import/loss/idempotence/atomic recovery without redesigning other messaging/lifetimes.
 - [ ] Existing portable/four cells85%branch/Native regressions/fresh29 packages-parity-licenses/privacy pass without extra matrix or version gates.
@@ -33,7 +33,7 @@ READ-ONLY scope reconciliation after owner stop/continue. Current checkpointd8a9
 
 Broader candidate has scoped local Claude3/AG2 passes and Pi/Codex/OC failures affected by wider redesign. They do not mandate further repair of excluded architecture. Exact prior outcomes remain Git/probes/private evidence, not retrospective qualification. Verify the narrowed candidate at its actual source.
 
-Developer: bounded source/dependency comparison, keep selected history/Claude changes, restore unrelated baseline behavior, justify unavoidable shared seams. Reviewer: assess that concrete plan for scope/behavior/dependencies. Manager: reconcile full proposed artifacts and settle remaining estimate before product action. No blanket reset/framework or new Native diagnostic loop.
+Developer: bounded source/dependency comparison, keep history/Claude AND runtime-family removal, restore unrelated baseline behavior, justify only minimum shared seams. The e173 instruction excluding all ownership deletion is superseded by the explicit owner reaffirmation. Reviewer: assess that concrete plan for scope/behavior/dependencies. Manager: reconcile full proposed artifacts and settle remaining estimate before product action. No blanket reset/framework or new Native diagnostic loop.
 
 Mind: recalled NORM001 and the intended Native route lesson. Captured the owner scope correction in [the existing shared role note](../../../../agents/developer/.notes/native-view-and-empty-resume.md); accepted work is historical evidence, not excluded behavior authority. Read-only source plan is ready for independent scope/dependency review; no product bytes changed.
 
@@ -199,3 +199,9 @@ Owner561 simplicity clarification also applies to active Codex bootstrap: exact 
 
 ## Owner scope reconciliation after stop
 Owner clarified two release activities and authorized continue on that boundary. Earlier108 broader Native-case/product permissions are superseded until reconciliation. Preserve initial/prior estimates and all closed task history; reopen only remaining108 for this material scope change, not elapsed work. Read-only audit/proposal authorized now; product changes require the reviewed concrete plan and settled affected estimate.
+
+
+## Owner reaffirmation - runtime files still removed
+Owner explicitly asks that the agent-runtime/index-runtime families be removed as part of simplification. Correct the e173 audit boundary: preserve existing client behavior, NOT its duplicate runtime bookkeeping. Remove generated families and redundant owner/generation/activation/receipt machinery rather than moving it; preserve actual history/cursors/import origins/atomic recovery with minimal purpose-specific data. The history journal cannot simply be deleted before replacement crash-safe saving is established; no public format change is presumed necessary.
+
+Read-only plan must identify exactly which minimal104/shared/owning changes are required for this outcome, without keeping unrelated daemon/thread creation/shared-detach or restarting excluded diagnostics.1bfd remains a useful working-behavior/Claude anchor, not a mandate to restore old runtime records. Known Pi resource/OC discovery couplings may be necessary corrections only if the plan demonstrates that dependency and simpler alternatives. No product or Native permission is restored by this clarification; concrete reviewed plan/remaining estimate still precede execution.
