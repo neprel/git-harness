@@ -27,7 +27,7 @@ A peer-aware default cursor/mapping may distinguish new semantics. Preserve qual
 - [ ] Meaningful retained-source/owning synthetic/Core controls and docs pass with bounded affected verification; actual changed Native ordinary/direct/busy/resume/bothOS/final qualification remains108.
 
 ## Progress
-Queued for ONE affected109/remaining108 estimate batch, not implementation activation. Actual source and private transcript/basis are retained from108; no additional Native observation is needed to establish the omitted family. Prepare the smallest strict mapping and validated unread-suffix transition proposal/read-only controls. No product edits before settled estimates and manager activation. Mind: reuse101 graph cursor/prefix and106 opaque-context/atomic preservation lessons; old process authority is not a mapping proof.
+ACTIVE2026-12-26 after manager verification of settled ONE109/108 batcha1609707, closed103/106 and unchanged21 approved artifacts.108 remains paused pending109 closure; no109 product result is yet claimed. Actual source and private transcript/basis are retained from108; no additional Native observation is needed to establish the omitted family. Prepare the smallest strict mapping and validated unread-suffix transition proposal/read-only controls. No product edits before settled estimates and manager activation. Mind: reuse101 graph cursor/prefix and106 opaque-context/atomic preservation lessons; old process authority is not a mapping proof.
 
 ## Estimation
 Initial manager proposal8. This couples an owning Native USER family with versioned full/incremental semantics, historical consumed-prefix/loss validation and a narrow Core/import format-continuity boundary. TASK1018 and TASK1068 are useful completed comparables for cursor/branch/legacy and atomic preservation. This excludes108 Native fixture/package/CI effort, elapsed diagnostics and any new general migration framework. Developer proposes with bounded design assumptions, reviewer gives ONE agreement/counter, then normal resolution; no number may waive valid legacy unread-Inbox continuity or permit backfill.
@@ -45,3 +45,13 @@ Pending.
 
 ## Decisions
 Required by already approved023 Inbox and actual-history outcome; no new product intent or owner questionnaire.109 closure is required before108 readiness. Further material unsupported lineage semantics or architectural scope must be dispositioned before expansion.
+
+
+## Manager activation
+Implement the smallest strict owning Inbox mapping and qualified v3-to-peer-aware cursor continuity described in the settled proposal. Keep selected graph/branch/pending pair/ordinary metadata, literal Native text/event/provenance/loss rules. Validate old consumed physical prefix under both interpretations before allowing a FIRST unread Inbox suffix; already consumed omissions or changed prefix/loss/source/context/import basis refuse without canonical/native mutation. Existing v2 policy remains as approved; do not silently claim unsupported transition.
+
+Core default exact format stays. Use only the necessary owning-qualified transition and historical imported-cursor relation; preserve original imported v3 cursor/projection rather than relabelling it. Cover storage reload/repeat, normal/imported sources, atomic/no-publication failures and foreign/malformed format pairs. Core must not parse Claude transcript internals; no general migration/normalizer registry, body digest ledger, live-owner proof or new portable format. Keep Native/file work outside publication locks and final source/context/selection/CAS guards.
+
+Necessary retained-source read-only checks and meaningful owning/Core codec/import/cursor/loss tests/docs are authorized. No further Native run, new source hunt, owner state/profile/credential, paid inference, dependency, CI/push/package freshness or108 qualification action. Product code may proceed now without per-file grants; direct concrete reviewer source discussion applies. Escalate material semantics/framework/effort gaps before expansion. Preserve accepted103-107 and108's committed checkpoint plus real shared index.
+
+Submit normally when all six owning criteria pass, preserving private retained transcript locally and safe synthetic controls in Git. Actual fresh/resume/direct-busy/history/bothOS qualifications resume only in108 after successful109 closure and manager disposition. Mind: recall101 graph-prefix/format and106 context/import atomicity lessons; evaluate capture at the real format-boundary failure/correction, not each routine step.
