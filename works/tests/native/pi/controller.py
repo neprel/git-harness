@@ -317,6 +317,7 @@ class View:
         original = import_metadata(previous["pi"])
         candidate = None
         projection_losses = None
+        source_baseline = None
 
         def common(sid, actual_losses=None):
             observation = store._observation()
@@ -347,8 +348,15 @@ class View:
                 assert set(added) == {"source", "source_losses", "projection_losses"}
                 assert added["source"] == asdict(source)
                 assert added["projection_losses"] == [asdict(loss) for loss in projection_losses]
+                recorded = {loss["reason"]: loss["count"] for loss in added["source_losses"]}
+                assert all(
+                    recorded.get(reason, 0) >= count for reason, count in source_baseline.items()
+                )
                 if actual_losses is not None:
-                    assert added["source_losses"] == [asdict(loss) for loss in actual_losses]
+                    observed = {loss.reason: loss.count for loss in actual_losses}
+                    assert all(
+                        count <= observed.get(reason, 0) for reason, count in recorded.items()
+                    )
                 expected.update({loss["reason"]: loss["count"] for loss in added["source_losses"]})
             else:
                 assert actual_losses is None
@@ -356,7 +364,7 @@ class View:
             return observation
 
         def ready():
-            nonlocal candidate, projection_losses
+            nonlocal candidate, projection_losses, source_baseline
             self.current_process()
             data = read_registration(target)
             assert {k: v for k, v in data.items() if k != "pi"} == {
@@ -385,9 +393,18 @@ class View:
             assert metadata["imports"] == {**original["imports"], sid: copied}
             if candidate is None:
                 candidate = (sid, copied)
-                projection_losses = pi_history.serialize(
-                    before.events, sid, target.launch_directory
-                ).losses
+                projected = pi_history.serialize(before.events, sid, target.launch_directory)
+                projection_losses = projected.losses
+                source_baseline = {
+                    loss.reason: loss.count
+                    for loss in pi_history.decode(
+                        projected.data,
+                        sid,
+                        target.launch_directory,
+                        leaf_id=projected.leaf_id,
+                        native_version=None,
+                    ).losses
+                }
             assert candidate == (sid, copied)
             observation = common(sid)
             if observation is None:
@@ -425,7 +442,7 @@ class View:
             assert common(sid, actual.losses) == observation
             assert read_registration(target) == data
             self.current_process()
-            return receiving, result[1]
+            return receiving, result[1], actual.losses
 
         return self.wait(ready)
 
@@ -960,7 +977,7 @@ try:
     )
     views.append(b)
     b.choose_saved_history(chosen, choice_pin)
-    receiving, _ = b.wait_receiving(chosen, choice_pin, snapshot, choice_index)
+    receiving, _, receiving_losses = b.wait_receiving(chosen, choice_pin, snapshot, choice_index)
     sid_b = receiving.session_id
     assert sid_b != initial.session_id
     prefix_path = read_context.decode(receiving)["session_file"]
@@ -968,6 +985,15 @@ try:
     restored = json.loads(core("sync", "--harness", "pi", "--json"))
     repeated = json.loads(core("sync", "--harness", "pi", "--json"))
     assert restored["target_session_id"] == repeated["target_session_id"] == sid_b
+    assert store._index()["sessions"][SourceIdentity("pi", sid_b).key]["source_losses"] == [
+        asdict(loss) for loss in receiving_losses
+    ]
+    assert repeated["source_omissions"] == [asdict(loss) for loss in store.snapshot().losses]
+    assert all(
+        store._index()["sessions"].get(key) == row for key, row in choice_index["sessions"].items()
+    )
+    assert restored["added_count"] == repeated["added_count"] == 0
+    assert repeated["changed"] is False
     checked = json.loads(core("check", "--json"))
     assert checked["available"] is True and checked["session_id"] == sid_b
     b.record["native_pid"] = receiving.owner.process.pid

@@ -1771,6 +1771,11 @@ def test_postexit_pair_precedes_exact_external_fixture_cleanup(mode):
         "receiving-foreign-loss",
         "receiving-canonical",
         "receiving-read-map",
+        "receiving-parent-catchup",
+        "receiving-underbaseline",
+        "receiving-overread",
+        "receiving-unknown-loss",
+        "receiving-projection-loss",
     ],
 )
 def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, workspace, change):
@@ -1909,7 +1914,7 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
         elif change == "process":
             view.birth += 1
         if change is None or change.startswith("receiving-"):
-            from dataclasses import replace
+            from dataclasses import asdict, replace
 
             from git_harness import launch
             from git_harness.errors import GitHarnessError
@@ -1946,7 +1951,9 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 result = owning_read(
                     replace(request, session=replace(request.session, owner=None, endpoints={}))
                 )
-                assert isinstance(result, ReadHistoryResult) and result.losses
+                if not isinstance(result, ReadHistoryResult):
+                    return result
+                assert result.losses
                 if change == "receiving-read-map":
                     changed = original_read(target)
                     metadata = import_metadata(changed["pi"])
@@ -2004,6 +2011,19 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     return
                 selected = original_read(target)
                 sid = selected["pi"]["session_id"]
+                # Native may append context after Core's import readback, before its next tick.
+                native_path = Path(selected["pi"]["history_path"])
+                records = [json.loads(line) for line in native_path.read_text().splitlines()]
+                assert all(record.get("id") != "c0ffee01" for record in records)
+                context = {
+                    "type": "thinking_level_change",
+                    "id": "c0ffee01",
+                    "parentId": records[-1]["id"],
+                    "timestamp": records[-1]["timestamp"],
+                    "thinkingLevel": "low",
+                }
+                with native_path.open("ab") as stream:
+                    stream.write((json.dumps(context) + "\n").encode())
                 observed = discovery(
                     SimpleNamespace(launch_process=ProcessIdentity(view.pid, born))
                 )
@@ -2025,6 +2045,16 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 )
                 assert captured.session_id == sid and captured.owner.process.pid == view.pid
                 calls["published"] = True
+                if change == "receiving-parent-catchup":
+                    launch.checkpoint_running(
+                        target,
+                        store,
+                        {"pi": adapter},
+                        environment,
+                        captured,
+                        ProcessIdentity(view.pid, born),
+                        3,
+                    )
                 changed = original_read(target)
                 if change == "receiving-foreign":
                     changed["pi"]["session_id"] = "third"
@@ -2046,6 +2076,35 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                             (),
                             losses=(LossCounter("unexpected", 1),),
                         )
+                elif change in {
+                    "receiving-underbaseline",
+                    "receiving-overread",
+                    "receiving-unknown-loss",
+                    "receiving-projection-loss",
+                }:
+                    from collections import Counter
+
+                    index = store._index()
+                    current = index["sessions"][SourceIdentity("pi", sid).key]
+                    if change == "receiving-projection-loss":
+                        current["projection_losses"][0]["count"] += 1
+                    elif change == "receiving-unknown-loss":
+                        current["source_losses"].append({"reason": "pi.unknown_loss", "count": 1})
+                    else:
+                        current["source_losses"][0]["count"] += (
+                            -1 if change == "receiving-underbaseline" else 1
+                        )
+                    counters = Counter(
+                        {loss["reason"]: loss["count"] for loss in baseline_index["losses"]}
+                    )
+                    counters.update(
+                        {loss["reason"]: loss["count"] for loss in current["source_losses"]}
+                    )
+                    index["losses"] = [
+                        {"reason": reason, "count": count}
+                        for reason, count in sorted(counters.items())
+                    ]
+                    atomic_json(store.index_path, index)
                 elif change == "receiving-canonical":
                     from git_harness.history import (
                         EventKind,
@@ -2089,7 +2148,7 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
 
             view.pump = publish_after_observation
             view_class["idle"] = actual_idle
-            if change is None:
+            if change in {None, "receiving-parent-catchup"}:
                 receiving_call = next(
                     n
                     for n in ast.walk(ast.parse(path.read_text()))
@@ -2119,8 +2178,26 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     "copied": True,
                     "published": True,
                     "sdk": 1,
-                    "read": 1,
+                    "read": 2 if change == "receiving-parent-catchup" else 1,
                 }
+                from git_harness.history import SyncRequest, synchronize
+
+                adapter.write_history = lambda request: pytest.fail("receiving B recreated")
+                synced = synchronize(
+                    store, {"pi": adapter}, environment, SyncRequest(3, harness="pi")
+                )
+                settled, settled_pin = store.snapshot(), store.pin()
+                repeated = synchronize(
+                    store, {"pi": adapter}, environment, SyncRequest(3, harness="pi")
+                )
+                assert (
+                    synced.target_session_id == repeated.target_session_id == receiving.session_id
+                )
+                assert synced.added_count == repeated.added_count == 0 and not repeated.changed
+                assert store.snapshot() == settled and store.pin() == settled_pin
+                assert store._index()["sessions"][SourceIdentity("pi", receiving.session_id).key][
+                    "source_losses"
+                ] == [asdict(loss) for loss in consumer["receiving_losses"]]
                 with pytest.raises(HistoryConflict):
                     store.check_pin(pin)  # Actual required Pi omission losses changed the index.
                 rows = store._index()["sessions"]
@@ -2140,9 +2217,22 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     view.wait_receiving(data, pin, baseline, baseline_index)
                 assert calls["published"]
                 assert calls["sdk"] == (
-                    1 if change in {"receiving-sdk-error", "receiving-read-map"} else 0
+                    1
+                    if change
+                    in {
+                        "receiving-sdk-error",
+                        "receiving-read-map",
+                        "receiving-overread",
+                        "receiving-unknown-loss",
+                    }
+                    else 0
                 )
-                assert calls["read"] == (1 if change == "receiving-read-map" else 0)
+                assert calls["read"] == (
+                    1
+                    if change
+                    in {"receiving-read-map", "receiving-overread", "receiving-unknown-loss"}
+                    else 0
+                )
             assert view_class["report"]["actions"] == [
                 {"saved-history-choice": "B", "answer": "yes"}
             ]
