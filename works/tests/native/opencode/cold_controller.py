@@ -350,8 +350,9 @@ progress("configure")
 try:
     import git_harness
     from git_harness.harnesses import HARNESSES
-    from git_harness.harnesses.base import ProbeRequest
-    from git_harness.harnesses.opencode.api import Client, Endpoint
+    from git_harness.harnesses.base import LaunchRequest, ProbeRequest
+    from git_harness.harnesses.opencode import read_context as opencode_read_context
+    from git_harness.harnesses.opencode.api import APIError, Client, Endpoint
     from git_harness.history import EventKind, HistoryStore, Role
     from git_harness.session import (
         NativeSession,
@@ -506,31 +507,59 @@ try:
         store.index_path.read_bytes(),
     )
     progress("history-read")
-    repeated = cli(["sync", "--target", str(target.path), "--json"], base, launch)
-    assert repeated.returncode == 0, (repeated.stdout, repeated.stderr)
-    assert json.loads(repeated.stdout)["added_count"] == 0
-    assert proof == (
-        *registration_bytes(target),
-        store.index_path.read_bytes(),
+    # Attest the actual receiving environment of each existing standalone
+    # export, inside the same fixture wrapper before Native execution.
+    selected_database = opencode_read_context.parse(old.history_context, sid).origin["database"]
+    header, body = wrapper.read_text().split("\n", 1)
+    wrapper.write_text(
+        header
+        + "\nimport os,sys\n"
+        + "if sys.argv[1:3]==['session','export']: assert os.environ.get('OPENCODE_DB')=="
+        + repr(selected_database)
+        + "\n"
+        + body
     )
-    assert service_bytes() == absent_service and not native_processes()
-    assert any(
-        row[:2] == ["session", "export"] and row[-1] == "--standalone"
-        for row in commands()[len(before_commands) :]
-    )
-    # Actual receiving-profile mismatch refuses before any helper is invoked.
     config_file = Path(base["XDG_CONFIG_HOME"]) / "opencode/service.json"
     config_before = config_file.read_bytes() if config_file.exists() else None
     settings = json.loads(config_before) if config_before is not None else {}
-    settings["env"] = {
-        **settings.get("env", {}),
-        "OPENCODE_DB": str(Path(os.environ["TASK013_WORKSPACE"]) / "unrequested-cold.sqlite"),
-    }
+    wrong_database = Path(os.environ["TASK013_WORKSPACE"]) / "unrequested-cold.sqlite"
+    settings["env"] = {**settings.get("env", {}), "OPENCODE_DB": str(wrong_database)}
     atomic_json(config_file, settings)
     before_commands = commands()
-    rejected = cli(["sync", "--target", str(target.path), "--json"], base, launch)
-    assert rejected.returncode == 5 and commands() == before_commands
-    assert not Path(str(Path(os.environ["TASK013_WORKSPACE"]) / "unrequested-cold.sqlite")).exists()
+    for _ in range(2):
+        # The historical read stays bound to its captured database. Reuse the
+        # two existing sync calls; this adds no Native command or model turn.
+        repeated = cli(["sync", "--target", str(target.path), "--json"], base, launch)
+        observation = (
+            repeated.returncode,
+            repeated.stdout,
+            repeated.stderr,
+            commands()[len(before_commands) :],
+        )
+        assert repeated.returncode == 0, observation
+        assert json.loads(repeated.stdout)["added_count"] == 0, observation
+        assert proof == (*registration_bytes(target), store.index_path.read_bytes()), observation
+        assert service_bytes() == absent_service and not native_processes(), observation
+        assert not wrong_database.exists(), observation
+    assert (
+        commands()[len(before_commands) :]
+        == [
+            ["--version"],
+            ["session", "export", sid, "--standalone"],
+        ]
+        * 2
+    )
+    report["captured_source_read_under_receiving_profile_change"] = True
+    # Receiving launch is a distinct admission boundary: it may not resume
+    # this saved SID against a different current profile or start a helper.
+    before_commands = commands()
+    try:
+        HARNESSES["opencode"].launch(LaunchRequest(launch, target.path, base, sid, 3))
+    except APIError as error:
+        assert str(error) == "native receiving profile differs from saved origin"
+    else:
+        raise AssertionError("receiving profile mismatch was admitted")
+    assert commands() == before_commands and not wrong_database.exists()
     if config_before is None:
         config_file.unlink()
     else:

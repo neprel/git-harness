@@ -239,6 +239,7 @@ def test_cold_history_and_core_resume(request, monkeypatch):
     assert report["cold_preview_no_initialization_or_native_command"]
     assert report["official_cold_export_no_managed_service_or_helpers_left"]
     assert report["actual_cold_import_candidate_alias_recovery_once"]
+    assert report["captured_source_read_under_receiving_profile_change"]
     assert report["profile_mismatch_refused_before_helper"]
     assert report["normal_native_foreground_started_replacement"]
     assert report["old_prefix_preserved_and_one_new_turn"]

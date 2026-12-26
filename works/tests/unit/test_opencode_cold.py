@@ -717,13 +717,14 @@ def test_cold_import_keeps_positive_inactivity_guard(native, monkeypatch):
     assert calls(log) == []
 
 
-def test_plain_cold_source_prints_only_future_plan_without_native_calls_or_mutation(
+def test_plain_cold_source_preview_and_saved_read_survive_receiving_profile_change(
     native, workspace, monkeypatch, capsys
 ):
     import ast
 
     from git_harness.cli import main
     from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import LaunchRequest
     from git_harness.history import HistoryStore, SourceIdentity
     from git_harness.history_origins import import_metadata
     from git_harness.session import Target, read_registration, register
@@ -748,6 +749,9 @@ def test_plain_cold_source_prints_only_future_plan_without_native_calls_or_mutat
     identity = import_metadata(read_registration(target)["opencode"])
     assert not identity["imports"] and identity["unresolved"] is None
     basis = store.snapshot()
+    # Match the already initialized Native case's configuration parent; this
+    # fixture's standalone writer initializes only its data directory.
+    (Path(workspace.environment["XDG_CONFIG_HOME"]) / "opencode").mkdir(parents=True, exist_ok=True)
     before_commands = calls(log)
 
     def files():
@@ -765,13 +769,17 @@ def test_plain_cold_source_prints_only_future_plan_without_native_calls_or_mutat
     def forbidden(*args, **kwargs):
         pytest.fail("preview attempted Native command, creation or prompt")
 
+    original_call = cold._call
     monkeypatch.setattr(cold, "_call", forbidden)
     monkeypatch.setattr(destination, "write_history", forbidden)
     monkeypatch.setattr("builtins.input", forbidden)
     calls_to_main = []
 
     def cli(arguments, environment, cwd):
-        assert arguments == ["run", "--target", str(target.path), "--print"]
+        assert arguments in (
+            ["run", "--target", str(target.path), "--print"],
+            ["sync", "--target", str(target.path), "--json"],
+        )
         assert cwd == workspace.work and environment == workspace.environment
         calls_to_main.append(arguments)
         code = main(arguments)
@@ -815,3 +823,57 @@ def test_plain_cold_source_prints_only_future_plan_without_native_calls_or_mutat
         scope,
     )
     assert len(calls_to_main) == 1 and calls(log) == before_commands
+
+    exports = []
+
+    def attested_call(cli, arguments, environment, cwd, output, budget):
+        assert environment["OPENCODE_DB"] == str(Path(native[0]["database"]).resolve())
+        if arguments[:2] == ["session", "export"]:
+            exports.append(arguments)
+        return original_call(cli, arguments, environment, cwd, output, budget)
+
+    monkeypatch.setattr(cold, "_call", attested_call)
+    service = Path(native[0]["service_file"])
+
+    def service_bytes():
+        return service.read_bytes() if service.exists() else None
+
+    start = next(
+        i
+        for i, n in enumerate(lifecycle.body)
+        if isinstance(n, ast.Expr)
+        and isinstance(n.value, ast.Call)
+        and ast.unparse(n.value.func) == "progress"
+        and n.value.args
+        and isinstance(n.value.args[0], ast.Constant)
+        and n.value.args[0].value == "history-read"
+    )
+    end = next(
+        i
+        for i, n in enumerate(lifecycle.body)
+        if isinstance(n, ast.Assign) and ast.unparse(n.targets[0]) == "import_launch"
+    )
+    scope.update(
+        opencode_read_context=read_context,
+        old=written.session,
+        sid=written.session.session_id,
+        wrapper=workspace.bin / "opencode",
+        Path=Path,
+        os=SimpleNamespace(environ={"TASK013_WORKSPACE": str(workspace.root)}),
+        json=json,
+        atomic_json=atomic_json,
+        HARNESSES=HARNESSES,
+        LaunchRequest=LaunchRequest,
+        APIError=APIError,
+        service_bytes=service_bytes,
+        absent_service=service_bytes(),
+        progress=lambda stage: None,
+        report={},
+    )
+    exec(
+        compile(ast.Module(body=lifecycle.body[start:end], type_ignores=[]), str(source), "exec"),
+        scope,
+    )
+    assert len(calls_to_main) == 3 and len(exports) == 2
+    assert scope["report"]["captured_source_read_under_receiving_profile_change"] is True
+    assert proof == (*registration_bytes(target), store.index_path.read_bytes())
