@@ -20,8 +20,6 @@ from git_harness.harnesses.pi.adapter import Adapter
 from git_harness.processes import ProcessIdentity
 from git_harness.runtime import Budget
 from git_harness.session import (
-    NativeSession,
-    RuntimeOwner,
     Target,
     read_registration,
 )
@@ -131,59 +129,6 @@ def test_same_sid_reload_keeps_core_label_and_captured_origin(runtime, tmp_path)
     assert read_registration(target)["agent_id"] == first["agent_id"]
     assert not (target.runtime_directory / "owners.json").exists()
     assert not registration.read_context.path(context["session_file"]).exists()
-
-
-@pytest.mark.parametrize(
-    "change", [None, "session_id", "launch_directory", "agent_directory", "session_file"]
-)
-def test_captured_origin_ignores_release_observation_only(runtime, monkeypatch, change):
-    context, identity, environment = runtime
-    target = Target(Path(environment[native.REGISTRATION]), Path(context["launch_directory"]))
-    session = NativeSession(
-        "pi",
-        context["session_id"],
-        target.launch_directory,
-        owner=RuntimeOwner("fresh-owner", identity),
-    )
-    saved = registration.read_context.encode(
-        session,
-        agent_dir=context["agent_directory"],
-        session_file=context["session_file"],
-        session_dir=context["session_directory"],
-        client_version=None,
-    )
-    live_context = json.loads(saved)
-    live_context["client_version"] = "observed-current-release"
-    session = replace(session, history_context=json.dumps(live_context))
-    if change:
-        saved_context = json.loads(saved)
-        saved_context[change] = (
-            "20000000-0000-4000-8000-000000000000"
-            if change == "session_id"
-            else saved_context[change] + "/other"
-        )
-        saved = json.dumps(saved_context)
-    checks = []
-    store = SimpleNamespace(
-        pin=lambda: "pin",
-        _pending=lambda: None,
-        snapshot=lambda: SimpleNamespace(
-            sessions={
-                registration.SourceIdentity("pi", session.session_id).key: SimpleNamespace(
-                    history_context=saved
-                )
-            }
-        ),
-        check_pin=lambda pin: checks.append(pin),
-    )
-    monkeypatch.setattr(registration, "HistoryStore", lambda *args: store)
-    if change:
-        with pytest.raises((ValueError, GitHarnessError)):
-            registration.captured_origin(target, session, Budget(1))
-    else:
-        result = registration.captured_origin(target, session, Budget(1))
-        assert result.history_context == saved and result.owner == session.owner
-        assert result.owner.agent_id == "fresh-owner" and checks == ["pin"]
 
 
 def test_same_frontend_native_sid_update_keeps_logical_label(runtime, tmp_path):
@@ -523,9 +468,9 @@ def test_core_origin_failure_is_publication_only_after_verified_sdk(
         "io": OSError("synthetic selected Core failure"),
         "origin": ValueError("synthetic captured import mismatch"),
     }[kind]
-    def refused(*args):
+    def refused(*args, **kwargs):
         raise error
-    monkeypatch.setattr(registration, "captured_origin", refused)
+    monkeypatch.setattr(registration, "register", refused)
     with pytest.raises(registration.PublicationRefused) as caught:
         register_scope(runtime, tmp_path, "first")
     assert caught.value.__cause__ is error

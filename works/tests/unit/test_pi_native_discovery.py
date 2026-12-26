@@ -251,12 +251,13 @@ def test_selection_change_while_sdk_probe_returns_cannot_be_reported_ready(curre
     assert len(current.calls) == 1 and current.calls[0][1] == "probe"
 
 
-def test_sdk_refresh_preserves_complete_compatible_read_context(current, scope):
+def test_sdk_refresh_uses_actual_context_without_copying_old_progress(current, scope):
     historical = scope[0].history_context
     assert native.read_context.decode(scope[0])["client_version"] is None
     assert current.value["client_version"] == "0.80.6"
     result = managed.discover_current(replace(current.request, history_context=historical))
-    assert result.session.history_context == historical
+    assert native.read_context.decode(result.session)["client_version"] == "0.80.6"
+    assert native.read_context.data_only(result.session).history_context == historical
 
 
 def test_direct_native_caller_discovers_sdk_without_core_publication(launched, monkeypatch):

@@ -67,19 +67,16 @@ def test_unbound_former_read_uses_complete_unchanged_captured_origin(captured, w
     fallback = replace(captured, launch_directory=workspace.root)
     with pytest.raises(HistoryConflict):
         read_context.decode(fallback)
-    restored = read_context.read_locator(fallback)
+    restored = read_context.data_only(fallback)
     assert restored == captured
     assert fallback.launch_directory == workspace.root
     assert restored.history_context == fallback.history_context
 
 
-@pytest.mark.parametrize("binding", ["owner", "endpoints", "history_path"])
-def test_bound_history_locator_is_never_reconstructed(captured, workspace, binding):
-    value = {"socket": "/bound"} if binding == "endpoints" else object()
-    fallback = replace(captured, launch_directory=workspace.root, **{binding: value})
-    assert read_context.read_locator(fallback) is fallback
+def test_actual_owner_cannot_borrow_a_different_captured_cwd(captured, workspace):
+    fallback = replace(captured, launch_directory=workspace.root, owner=object())
     with pytest.raises(HistoryConflict):
-        read_context.decode(fallback)
+        read_context.data_only(fallback)
 
 
 @pytest.mark.parametrize(
@@ -88,12 +85,9 @@ def test_bound_history_locator_is_never_reconstructed(captured, workspace, bindi
         ("version", True),
         ("session_id", "20000000-0000-4000-8000-000000000000"),
         ("harness", "other"),
-        ("client_version", {}),
         ("launch_directory", "relative"),
         ("agent_directory", "relative"),
         ("session_directory", "/other"),
-        ("backend", {"process": {"pid": True, "created_at": 1}, "boot": "invalid"}),
-        ("import", {"byte_offset": 1}),
         ("unexpected", "extra"),
     ],
 )
@@ -101,7 +95,7 @@ def test_former_read_never_repairs_invalid_captured_fields(captured, workspace, 
     context = json.loads(captured.history_context)
     context[field] = value
     with pytest.raises(HistoryConflict):
-        read_context.read_locator(
+        read_context.data_only(
             replace(captured, launch_directory=workspace.root, history_context=json.dumps(context))
         )
 
@@ -109,14 +103,13 @@ def test_former_read_never_repairs_invalid_captured_fields(captured, workspace, 
 @pytest.mark.parametrize("context", ["broken", "[]", "null", "{}", 1])
 def test_former_read_malformed_context_stays_unknown(captured, context):
     with pytest.raises(HistoryConflict):
-        read_context.read_locator(replace(captured, history_context=context))
+        read_context.data_only(replace(captured, history_context=context))
 
 
 def test_former_read_missing_context_keeps_existing_missing_origin_error(captured):
     native = replace(captured, history_context=None)
-    assert read_context.read_locator(native) is native
     with pytest.raises(HistoryConflict):
-        read_context.decode(native)
+        read_context.data_only(native)
 
 
 def test_native_profile_selection_never_replaces_invalid_override(workspace):
@@ -140,4 +133,12 @@ def test_release_is_observation_and_captured_receipt_is_preserved(captured, vers
     value["client_version"] = version
     selected = replace(captured, history_context=json.dumps(value))
     assert read_context.decode(selected)["client_version"] == version
-    assert read_context.read_locator(selected).history_context == selected.history_context
+    assert read_context.decode(read_context.data_only(selected))["client_version"] is None
+
+
+def test_data_only_discards_obsolete_process_and_progress_fields(captured):
+    value = json.loads(captured.history_context)
+    value["backend"] = {"unusable": "prior process"}
+    value["import"] = {"byte_offset": "obsolete"}
+    selected = read_context.data_only(replace(captured, history_context=json.dumps(value)))
+    assert selected == captured

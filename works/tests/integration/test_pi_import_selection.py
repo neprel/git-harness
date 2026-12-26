@@ -11,7 +11,7 @@ import pytest
 from git_harness.defaults import Environment
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.base import ProbeRequest
+from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest
 from git_harness.harnesses.pi import (
     native,
     protocol,
@@ -26,12 +26,11 @@ from git_harness.history import (
     PortableEvent,
     Provenance,
     Role,
-    SourceIdentity,
     SyncRequest,
     synchronize,
 )
+from git_harness.history_origins import import_metadata
 from git_harness.processes import ProcessIdentity
-from git_harness.runtime import Budget
 from git_harness.session import (
     NativeSession,
     RuntimeOwner,
@@ -39,6 +38,7 @@ from git_harness.session import (
     read_registration,
     register,
     resolve_target,
+    retained_native_sessions,
 )
 from tests.support.history_harness import HistoryHarness
 
@@ -100,15 +100,8 @@ def imported(pi_source, workspace):
         workspace.environment,
         SyncRequest(2, harness="pi", enable=True),
     )
-    checkpoint = (
-        HistoryStore(target).snapshot().sessions[SourceIdentity("pi", result.target_session_id).key]
-    )
-    session = NativeSession(
-        "pi",
-        result.target_session_id,
-        workspace.work,
-        history_context=checkpoint.history_context,
-    )
+    (session,) = retained_native_sessions(target, "pi", result.target_session_id)
+    assert session.session_id == result.target_session_id
     return target, session, adapters
 
 
@@ -135,7 +128,7 @@ def native_reference(target, session, adapters, *, sid=None, process=None):
             session_dir=origin["session_directory"],
         ),
     )
-    captured = registration.captured_origin(target, bare, Budget(2))
+    captured = bare
     data = register(target, captured, adapters["pi"], 2, adapters=adapters)
     return replace(captured, owner=replace(captured.owner, agent_id=data["agent_id"]))
 
@@ -208,7 +201,7 @@ def sdk_value(session, reference):
         "agent_directory": str(origin["agent_directory"]),
         "session_directory": str(origin["session_directory"]),
         "session_file": str(origin["session_file"]),
-        "leaf_id": origin["import"]["leaf_id"],
+        "leaf_id": storage.read_checkpoint(ReadHistoryRequest(session, 2)).cursor.branch_head,
         "idle": True,
         "pending": False,
         "closing": False,
@@ -337,7 +330,7 @@ def test_ownerless_import_without_origin_or_with_altered_receipt_stays_unknown(i
         is None
     )
 
-    changed = session.history_context.replace('"canonical_revision":1', '"canonical_revision":2')
+    changed = json.dumps({**json.loads(session.history_context), "harness": "foreign"})
     assert changed != session.history_context
     assert (
         adapters["pi"]
@@ -374,7 +367,10 @@ def test_configured_directory_and_filename_flow_to_actual_import_selection(impor
 
 @pytest.mark.parametrize("missing_candidate", [False, True])
 def test_uncertain_import_recovers_same_candidate_without_republishing(
-    pi_source, workspace, monkeypatch, missing_candidate,
+    pi_source,
+    workspace,
+    monkeypatch,
+    missing_candidate,
 ):
     target, adapters = pi_source
     publish, read = storage.materialize, storage.read_checkpoint
@@ -402,8 +398,8 @@ def test_uncertain_import_recovers_same_candidate_without_republishing(
             SyncRequest(2, harness="pi", enable=True),
         )
     assert error.value.code == "native_history_unavailable" and len(calls) == 1
-    pending = HistoryStore(target)._pending()
-    assert pending["candidate"]["source"]["session_id"] == calls[0].session_id
+    pending = import_metadata(read_registration(target)["pi"])["unresolved"]
+    assert pending["candidate"] == calls[0].session_id
     path = calls[0].history_path
     prefix = path.read_bytes()
     if missing_candidate:
@@ -414,10 +410,24 @@ def test_uncertain_import_recovers_same_candidate_without_republishing(
         store = HistoryStore(target)
         pin = store.pin()
         monkeypatch.setattr("builtins.input", lambda _: pytest.fail("pending import fallback"))
-        with pytest.raises(HistoryConflict, match="materialized native history is missing"):
-            launch.prepare(target, store, adapters, workspace.environment, "pi", 2,
-                           preview=False, warning=lambda _: None)
-        assert store.pin() == pin and store._pending() == pending and len(calls) == 1
+        with pytest.raises(
+            HistoryConflict, match="known Native import candidate history is missing"
+        ):
+            launch.prepare(
+                target,
+                store,
+                adapters,
+                workspace.environment,
+                "pi",
+                2,
+                preview=False,
+                warning=lambda _: None,
+            )
+        assert (
+            store.pin() == pin
+            and import_metadata(read_registration(target)["pi"])["unresolved"] == pending
+            and len(calls) == 1
+        )
         return
     result = synchronize(
         HistoryStore(target),

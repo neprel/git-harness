@@ -31,22 +31,8 @@ from ..base import (
     ReadHistoryResult,
     Unsupported,
 )
-from . import activity, configuration, history, native, protocol, read_context, storage
+from . import configuration, history, native, protocol, read_context, storage
 from .adapter import Adapter
-
-
-def preserve_read_context(selected, context):
-    """Compatible opaque import data is not replaced by a release observation."""
-    if context is not None:
-        try:
-            saved = replace(selected, history_context=context)
-            if activity.origin(saved) == activity.origin(selected):
-                if read_context.decode(saved).get("backend") is not None:
-                    return selected
-                return saved
-        except (OSError, ValueError, GitHarnessError):
-            pass
-    return selected
 
 
 def discover_launch(request):
@@ -113,7 +99,6 @@ def _discover_peer(request, identity, endpoint, budget):
             client_version=value["client_version"],
         ),
     )
-    selected = preserve_read_context(selected, request.history_context)
     budget.remaining()
     return DiscoverResult(selected, ("actual SDK process/socket", "current Native SDK snapshot"))
 
@@ -171,7 +156,6 @@ def discover_current(request):
             client_version=value["client_version"],
         ),
     )
-    selected = preserve_read_context(selected, request.history_context)
     budget.remaining()
     return DiscoverResult(selected, ("native SDK peer", "current SDK session/profile/target"))
 
