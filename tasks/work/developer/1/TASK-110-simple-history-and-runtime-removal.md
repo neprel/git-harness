@@ -31,7 +31,9 @@ Active: manager verified full revised023 static PASSc073fd34, settled11013/1088 
 
 Use meaningful owning/common tests and realistic source performance measurements. Necessary verification uses only existing approved isolated/mock methods; no old diagnostic/retry grant is revived and108 final Native/package/CI readiness is not claimed here. Do not mutate owner history/profiles or the shared real index. Preserve prior stopped-case evidence. Routine corrections need no per-file grants; escalate only a concrete material scope/data/capability gap.
 
-Next: implement the included source/store changes, retire obsolete interfaces/tests, verify behavior/data/performance, then normal initial component submission. No readiness/publication or current-spec application is implied by activation.
+Implemented the first pure chronological-union primitive in history.py: existing event IDs deduplicate rescans; conflicting content/provenance refuses; late/two-continuation events merge by Native time; equal clocks use Native/source identity order; missing/invalid clocks keep Native neighbor order without fabricated time; tool dependencies override reversed clocks. Five focused causal tests pass. This primitive is not yet wired into saving/sync, and the old checkpoint/transaction path remains implementation work, not an accepted parallel design. No Native/package or completed AC claim.
+
+Next: replace authoritative store/checkpoint collection and connect existing callers, then retire obsolete interfaces/tests, verify legacy recovery/data/performance and submit normally. No readiness/publication or current-spec application is implied by activation.
 
 ## Estimation
 Manager provisional8: coupled history storage/orchestration, legacy-data preservation and minimum runtime/source reconciliation; comparable1068 and1098, but this is replacement scope, not re-estimation of accepted components.108 separately owns integrated Native/package/release gates. Developer must propose complexity/uncertainty with comparables; reviewer gives one response. Split only a concrete independently deliverable gap if needed, not artificial administrative stages.

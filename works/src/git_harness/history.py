@@ -27,6 +27,7 @@ from contextlib import contextmanager, suppress
 from dataclasses import asdict, dataclass, field, replace
 from datetime import UTC, datetime
 from enum import StrEnum
+from heapq import heappop, heappush
 from pathlib import Path
 from typing import TYPE_CHECKING, TypeAlias
 
@@ -360,6 +361,96 @@ def canonical_event_id(provenance: Provenance) -> str:
         provenance.block_index,
     ]
     return "evt-" + hashlib.sha256(_encode(values)).hexdigest()
+
+
+def chronological_union(*sources: tuple[PortableEvent, ...]) -> tuple[PortableEvent, ...]:
+    """Merge identities, preserving Native ties, missing-time order and tool links.
+
+    Missing/invalid clocks have no invented timestamp. Their immediate Native
+    neighbors constrain order; otherwise known clocks precede unknown clocks.
+    Tool dependencies take precedence over clock order. No source cursor or
+    previous common tail participates in admission.
+    """
+    events, clocks, groups = {}, {}, {}
+    for source in sources:
+        for event in source:
+            stamp = None
+            if isinstance(event.timestamp, str):
+                try:
+                    parsed = datetime.fromisoformat(event.timestamp.replace("Z", "+00:00"))
+                    if "T" in event.timestamp and parsed.tzinfo is not None:
+                        stamp = parsed.astimezone(UTC)
+                except (ValueError, OverflowError):
+                    pass
+            if event.timestamp is not None and stamp is None:
+                event = replace(event, timestamp=None)
+            # Reuse the public record validator; conversation content is unchanged.
+            event_record(event)
+            previous = events.get(event.event_id)
+            if previous is not None:
+                if previous != event:
+                    raise HistoryConflict("event identity has conflicting content or provenance")
+                continue
+            events[event.event_id], clocks[event.event_id] = event, stamp
+            key = (event.provenance.harness, event.provenance.session_id)
+            groups.setdefault(key, []).append(event)
+
+    def native_key(event):
+        origin = event.provenance
+        return (origin.harness, origin.session_id, origin.record_index,
+                -1 if origin.block_index is None else origin.block_index, event.event_id)
+
+    edges = {identity: set() for identity in events}
+    counts = dict.fromkeys(events, 0)
+
+    def before(left, right):
+        if right.event_id not in edges[left.event_id]:
+            edges[left.event_id].add(right.event_id)
+            counts[right.event_id] += 1
+
+    calls = {}
+    for event in events.values():
+        if isinstance(event.content, ToolCallContent):
+            key = (event.provenance.harness, event.provenance.session_id, event.content.call_id)
+            if key in calls:
+                raise HistoryConflict("native tool identity is reused")
+            calls[key] = event
+    for group in groups.values():
+        ordered = sorted(group, key=native_key)
+        for left, right in zip(ordered, ordered[1:], strict=False):
+            if clocks[left.event_id] is None or clocks[right.event_id] is None:
+                before(left, right)
+        for event in ordered:
+            if isinstance(event.content, ToolResultContent):
+                call = calls.get((event.provenance.harness, event.provenance.session_id,
+                                  event.content.call_id))
+                if call is None:
+                    raise HistoryConflict("portable tool result has no preceding call")
+                before(call, event)
+
+    ready = []
+
+    def enqueue(identity):
+        stamp = clocks[identity]
+        heappush(ready, (stamp is None, stamp or datetime.max.replace(tzinfo=UTC),
+                        native_key(events[identity]), identity))
+
+    for identity, count in counts.items():
+        if count == 0:
+            enqueue(identity)
+    merged = []
+    while ready:
+        *_, identity = heappop(ready)
+        merged.append(events[identity])
+        for successor in edges[identity]:
+            counts[successor] -= 1
+            if counts[successor] == 0:
+                enqueue(successor)
+    if len(merged) != len(events):
+        raise HistoryConflict("native event ordering dependencies are cyclic")
+    result = tuple(merged)
+    _links(result)
+    return result
 
 
 def _payload_digest(event: PortableEvent) -> str:
