@@ -14,20 +14,20 @@ depends_on: ["TASK-103", "TASK-107", "TASK-109", "TASK-110"]
 Qualify and deliver the coherent simple-history/Claude-Inbox candidate after TASK-110.
 
 ## Scope
-Use the fully revised [CHANGE-023](../../../../specs/changes/CHANGE-023-resilient-runtime-and-native-inbox/CHANGE.md), including the code inclusion/discard table. Consume110's no-checkpoint chronological collector/runtime-family elimination, accepted103/109 Inbox content and107 short outputs. Preserve ordinary non-Claude behavior; no new daemon/shared-mode/thread bootstrap or repair work for discarded architecture.
+Use the fully revised [CHANGE-023](../../../specs/changes/CHANGE-023-resilient-runtime-and-native-inbox/CHANGE.md), including the code inclusion/discard table. Consume110's no-checkpoint chronological collector/runtime-family elimination, accepted103/109 Inbox content and107 short outputs. Preserve ordinary non-Claude behavior; no new daemon/shared-mode/thread bootstrap or repair work for discarded architecture.
 
 Own integrated meaningful portable/coverage, actual Native receiving/history/normal-exit, bothOS/package/privacy/performance and exact-source readiness.110 owns storage/orchestration/source reconciliation algorithms and their causal tests. Reuse unchanged evidence at its real scope. No new dependencies/workflows/matrix, owner profiles, credentials or paid inference. Manager owns external CI and publication; reviewer owns technical verdict.
 
 ## Acceptance criteria
-- [ ]110 is accepted and the integrated candidate meets revised023: no generated agent-runtime/index-runtime or replacement ownership/read-progress store; native/common history and ordinary other-client behavior preserved.
-- [ ]Claude Inbox fresh/resume/clear/imported/busy submission, actual receiving/reply and complete saved USER history qualify; native consent, user settings/general MCP remain intact.
-- [ ]Actual unchanged/small-change/large-history measurements demonstrate inexpensive unchanged polling, serial bounded collection and responsive native I/O; restart/cold catch-up, chronological union/dedup/import/legacy recovery pass.
+- [x]110 is accepted and the integrated candidate meets revised023: no generated agent-runtime/index-runtime or replacement ownership/read-progress store; native/common history and ordinary other-client behavior preserved.
+- [x]Claude Inbox fresh/resume/clear/imported/busy submission, actual receiving/reply and complete saved USER history qualify; native consent, user settings/general MCP remain intact.
+- [x]Actual unchanged/small-change/large-history measurements demonstrate inexpensive unchanged polling, serial bounded collection and responsive native I/O; restart/cold catch-up, chronological union/dedup/import/legacy recovery pass.
 - [ ]Existing portable four cells/85% branch,20 codec routes, five-client native cycle/bothOS regressions, fresh offline29 distributions, source/resources/licenses parity and bounded privacy pass without extra matrix/version gates.
 - [ ]Existing seven-job/three-final-SHA greens/build-only/independent-readiness requirements pass on the actual final candidate; no old/source-mismatched credit.
 - [ ]Manager-only spec application/archive, tag/publication/PyPI provenance and exact owned cleanup are checked only after actual delivery.
 
 ## Progress
-Local qualification is complete within the recorded scopes; external delivery gates remain open. Current product/TEST source is **c5e9c9d8**. It includes accepted110 storage/runtime removal, Inbox/USER support and earlier157 corrections, plus the minimum Inbox closed-read presentation correction. No additional architecture or Native matrix was introduced. Detailed material findings and failed-run limits are in the [probe](../../../../probes/TASK-108-runtime-boundaries/FINDINGS.md); prior progress remains in Git, including `856f01d19b2db267c2dd38f68cf410de71d7c7e8`.
+Local qualification is complete within the recorded scopes; external delivery gates remain open. Current product/TEST source is **c5e9c9d8**. It includes accepted110 storage/runtime removal, Inbox/USER support and earlier157 corrections, plus the minimum Inbox closed-read presentation correction. No additional architecture or Native matrix was introduced. Detailed material findings and failed-run limits are in the [probe](../../../probes/TASK-108-runtime-boundaries/FINDINGS.md); prior progress remains in Git, including `856f01d19b2db267c2dd38f68cf410de71d7c7e8`.
 
 ### Current checks and package
 - Frozen c5 default: **7,811 passed, 32 Native deselected**, 228.59s. Actual branch coverage **5,583/6,552 = 85.2106%**; combined90.3577%. Logs `/tmp/task108-c5e-final-default.txt` and `/tmp/task108-c5e-final-coverage.json`.
@@ -67,7 +67,17 @@ Latest observed prepared clients: Codex0.180.0, Claude2.1.358, OC2.6.7, Pi1.12.0
 
 **Next action belongs to manager delivery:** external bothOS Native/four hosted portable cells/seven required jobs/three exact-final-SHA greens/build-only/independent readiness, then manager-only spec application/archive/tag/publication/PyPI provenance. Current local results do not waive them. No self-push/dispatch/watch/publish authority;108 stays work pending those gates.111's global1.91% reduction/no speedup did not satisfy broad aggressive reduction; bdd selected stop, no new task/gate/audit.
 
-Mind: recalled root native-result-retention and [owning discovery/input lesson](../../../../agents/developer/.notes/native-checkpoint-discovery-inputs.md). Captures063ed57d and6e121e99 preserve nested retention and presentation/read causal lessons with actual-Native limits. Existing Git/probe pins carry details; no new archive/inventory/transcript store.
+Mind: recalled root native-result-retention and [owning discovery/input lesson](../../../agents/developer/.notes/native-checkpoint-discovery-inputs.md). Captures063ed57d and6e121e99 preserve nested retention and presentation/read causal lessons with actual-Native limits. Existing Git/probe pins carry details; no new archive/inventory/transcript store.
+
+
+## Review request
+Initial **readiness** submission requested by manager after local qualification. Product/tests/workflows/docs are frozen. R1 should assess the coherent candidate and existing local evidence for concrete blockers before manager-owned hosted integration and delivery; this is not a claim that external gates have passed.
+
+- Tested source: c5e9c9d82abf380c3f28308c6b99762e2d96d5b1. Final499 tracked product/test/doc/script/workflow bytes equal HEAD; five Git tree groups equal tested c5. Current wheel/sdist parity and fresh offline29 checks are recorded above.
+- Latest local result:7811 passed/32 Native deselected, actual branch85.2106%; affected139/27 Python3.12; actual corrected MCP1 pass plus cycle and client scopes above. Source-specific earlier results are reused honestly; no unchanged Native replay.
+- AC1–3 local criteria are checked. AC4's hosted four cells/bothOS and AC5–6 hosted CI/build/readiness/delivery remain **open**, per the manager's normal readiness route. Original Codex outer pytest failure plus offline projection is not a real corrected-node pass; final CI must execute it.
+- Privacy: only bounded closed pass observations/structural failure facts are public. Exact selected raw failure trees remain private under the existing report root; package checks exclude private/fleet/task/probe material. No raw requests/transcripts were copied into Git. Known active Native/build handles: **none**. Exact successful resources were removed; failed stopped containers/archives remain preserved, without global GC.
+- Next actor: manager routes this initial submission to the original R1, then owns push/hosted CI/build/delivery after no concrete readiness blocker. Worker stops component work unless a finding is returned.
 
 ## Estimation
 Initial8 and all prior agreements are preserved. Original103–107 batch:8 agreed; affected109/108 batch3757a820/a1609707:8 agreed, excludes109 algorithm. Narrowed c38 proposal/34553d16 agreement:8, INVALID current basis because it restored excluded RuntimeOwner records;844c89af set pending. The earlier8 responses do not settle the newer no-checkpoint/time-merge scope.
