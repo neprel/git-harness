@@ -1106,3 +1106,34 @@ def test_collection_cache_never_binds_a_post_unlock_unvalidated_common_observati
     assert replaced
     with pytest.raises(HistoryConflict, match="identity"):
         history.synchronize(*arguments, _poll=True)
+
+
+def test_copied_context_missing_from_actual_pi_source_cannot_count_as_unchanged_reuse(
+    store, workspace
+):
+    from pathlib import Path
+
+    from git_harness.harnesses.pi.adapter import Adapter
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    selected_source(store)
+    original = SourceAdapter((event(0, 1),))
+    adapters = {"synthetic": original, "pi": Adapter()}
+    request = history.SyncRequest(5, harness="pi")
+    first = history.synchronize(
+        store, adapters, workspace.environment, request, before_materialize=lambda *_: None,
+    )
+    identity = import_metadata(read_registration(store.target)["pi"])["imports"][
+        first.target_session_id
+    ]
+    path = Path(identity["location"]["path"])
+    raw = path.read_bytes()
+    path.write_bytes(raw.split(b"\n", 1)[0] + b"\n")
+    before = files(store)
+    with pytest.raises(HistoryConflict, match="import|identity|copied"):
+        history.synchronize(
+            store, adapters, workspace.environment, request,
+            before_materialize=lambda *_: pytest.fail("silent replacement of changed import"),
+        )
+    assert files(store) == before

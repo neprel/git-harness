@@ -2287,6 +2287,8 @@ class _Synchronization:
         identity = self.import_for(source)
         imported = set(identity["canonical"]) if identity else set()
         copied = set(identity["native"]) if imported else set()
+        if not copied <= {event.event_id for event in result.events}:
+            return False  # A prior copy is not proof of the selected Native context today.
         available = imported | {
             event.event_id for event in result.events if event.event_id not in copied
         }
@@ -2370,7 +2372,12 @@ class _Synchronization:
     def materialize(self, previous):
         import subprocess
 
-        from .harnesses.base import Unsupported, WriteHistoryRequest, WriteHistoryResult
+        from .harnesses.base import (
+            ReadHistoryResult,
+            Unsupported,
+            WriteHistoryRequest,
+            WriteHistoryResult,
+        )
         from .history_origins import import_metadata, native_location
         from .session import NativeSession
 
@@ -2386,6 +2393,15 @@ class _Synchronization:
                 metadata["imports"][sid] = recovered
         if metadata["unresolved"] is not None:
             raise HistoryConflict("Native import outcome is unresolved; do not repeat its creation")
+        if previous is not None:
+            identity = self.import_for(previous)
+            observed = self.reads.get(previous.key)
+            if identity is not None and isinstance(observed, ReadHistoryResult) and not set(
+                identity["native"]
+            ) <= {event.event_id for event in observed.events}:
+                raise HistoryConflict(
+                    "copied context is absent from the selected Native branch; no automatic import"
+                )
         expected = self.saved.events
         projection = self.saved.boundary
         if any(event.provenance.harness != self.target_harness for event in expected):

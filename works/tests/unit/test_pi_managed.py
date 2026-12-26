@@ -474,3 +474,46 @@ def test_managed_ram_cache_reuses_decode_but_never_hides_sdk_branch_switch(scope
     assert changed.cursor.branch_head == "00000001" and changed is not first
     assert decoded == ["00000005", "00000001"] and len(calls) == 8
     assert file.read_bytes() == original_file
+
+
+def test_selected_ancestor_can_collect_without_crediting_missing_copied_context(scope, monkeypatch):
+    from git_harness import history, history_origins
+    from git_harness.session import Target, atomic_json
+
+    session, value, file, _ = scope
+    adapter = managed.ManagedAdapter()
+    full = adapter.read_history(ReadHistoryRequest(session, 2))
+    target = Target(session.launch_directory / "selected-branch.json", session.launch_directory)
+    record = {"agent_id": session.owner.agent_id, "harness": "pi",
+              "pi": {"session_id": SID, **session.endpoints}}
+    record = history_origins.preserve(target, session, data=record)
+    record["pi"]["history_import"] = json.dumps({
+        "imports": {SID: {
+            "canonical": [event.event_id for event in full.events],
+            "native": {event.event_id: history._payload_digest(event) for event in full.events},
+            "location": history_origins.native_location(session),
+        }}, "unresolved": None,
+    })
+    atomic_json(target.path, record)
+    store = history.HistoryStore(target)
+    with store.writer(create=True) as writer:
+        writer.collect(history.SourceIdentity("pi", SID), full.events)
+    original = store.snapshot().events
+    before_native = file.read_bytes()
+    value["leaf_id"] = "00000001"
+    monkeypatch.setattr(adapter, "write_history", lambda *_: pytest.fail("automatic replacement"))
+    history.synchronize(
+        store, {"pi": adapter}, {}, history.SyncRequest(
+            2, expected_owner=session.owner, expected_source=history.SourceIdentity("pi", SID),
+            require_owner=True,
+        ),
+    )
+    assert store.snapshot().events == original and file.read_bytes() == before_native
+    from git_harness import session as core_session
+
+    # This seam supplies the already owning-validated live association; the
+    # actual SDK reader still observes the changed leaf and unchanged file.
+    monkeypatch.setattr(core_session, "current_session", lambda *a, **k: session)
+    with pytest.raises(HistoryConflict, match="copied context"):
+        history.synchronize(store, {"pi": adapter}, {}, history.SyncRequest(2, harness="pi"))
+    assert store.snapshot().events == original and file.read_bytes() == before_native
