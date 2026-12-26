@@ -3,7 +3,7 @@ id: TASK-108
 title: Integrate simple history and Claude Inbox release
 priority: 1
 points: 8
-estimate_status: proposed
+estimate_status: agreed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -45,6 +45,9 @@ Initial8 and all prior agreements are preserved. Original103–107 batch:8 agree
 Current manager provisional8 covers remaining integration after110, compared with completed100/095 integration8; it excludes110 algorithm work, accepted components and elapsed diagnostics/CI. Developer proposes110/108 in ONE affected batch, reviewer agrees/counters once, manager resolves/verifies before implementation. No new numerical result is claimed here.
 
 Developer/1 proposes **8 points** for remaining108 in the ONE corrected110/108 batch, preserving initial8 and all superseded agreement history. Consume110's accepted algorithms and retain integrated actual receiving/history/restart/worker regressions, bothOS/four-cell85% coverage, performance/terminal responsiveness, fresh29/source-resource parity, privacy and exact-final-source readiness. Completed TASK-100 and TASK-095 (8 each) are the integration comparables. Exclude110 algorithm implementation, accepted103–109 work and elapsed diagnostics/CI; the old345 agreement is not reused as current authority. Scope basis is the revised84b08cdf packet plus f06121ff's verification wording correction. One reviewer response agrees/counters this13/8 batch before manager prerequisite verification and activation.
+
+
+Reviewer/1 agrees **8 points** for remaining108 in the ONE corrected110/108 response, 2026-12-26. Completed100/095 (8 each) remain proportional for integrated native/history/worker regressions, existing bothOS/four-cell coverage, actual responsiveness evidence, packages/privacy and exact-source readiness. TASK-110 owns the new algorithms and conversion; accepted components and elapsed diagnostics/CI are excluded. Initial8 and superseded decisions remain history, not the scope basis. The full revised packet passes static review at797ac1c3; all implementation and final qualification gates remain. Manager verifies this committed prerequisite and activates the eligible assignment under the existing owner instruction; no extra generic approval loop or new gate is introduced.
 
 ## Review request
 Pending normal first submission after110 and integrated gates. Revised packet scope review is separate from product readiness.
