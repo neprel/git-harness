@@ -213,8 +213,6 @@ def _native_backend(binary, target, cwd, environment, budget, *, endpoint=None):
             not isinstance(value, dict)
             or value.get("status") not in {"started", "alreadyRunning"}
             or value.get("socketPath") != str(endpoint)
-            or not isinstance(value.get("appServerVersion"), str)
-            or not value["appServerVersion"]
         ):
             raise api.APIError("Codex Native daemon startup result is unverified")
     endpoint = Path(endpoint)

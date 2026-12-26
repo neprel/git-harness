@@ -340,7 +340,7 @@ def test_unknown_creation_never_retries_or_starts_turn(server, workspace, mode, 
 
 
 @pytest.mark.parametrize("fresh", [False, True])
-@pytest.mark.parametrize("reported_version", ["0.165.0", "0.180.1"])
+@pytest.mark.parametrize("reported_version", ["0.165.0", "0.180.1", None, "", 0])
 def test_native_lifetime_joins_real_peer_without_backend_cleanup(
     server, workspace, monkeypatch, fresh, reported_version
 ):
@@ -365,10 +365,10 @@ def test_native_lifetime_joins_real_peer_without_backend_cleanup(
         assert argv == ("/chosen/codex", "app-server", "daemon", "start")
         assert kwargs["env"] == environment and kwargs["cwd"] == workspace.work
         calls.append("start")
-        return SimpleNamespace(returncode=0, stdout=json.dumps({
-            "status": "alreadyRunning", "socketPath": str(address),
-            "appServerVersion": reported_version,
-        }).encode())
+        metadata = {"status": "alreadyRunning", "socketPath": str(address)}
+        if reported_version is not None:
+            metadata["appServerVersion"] = reported_version
+        return SimpleNamespace(returncode=0, stdout=json.dumps(metadata).encode())
 
     monkeypatch.setattr(launch.subprocess, "run", lifecycle)
     monkeypatch.setattr(launch, "_stop", lambda *args: pytest.fail("shared backend stop"))
