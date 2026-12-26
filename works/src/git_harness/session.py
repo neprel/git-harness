@@ -64,6 +64,18 @@ class Target:
         return self.path.parent / f".{self.path.name}.runtime"
 
 
+HISTORY_FIELDS = frozenset({"history_context", "history_cwd", "history_import"})
+
+
+def action_endpoints(record):
+    """History locations/import identities are never Native action inputs."""
+    return {
+        key: value
+        for key, value in record.items()
+        if key != "session_id" and key not in HISTORY_FIELDS
+    }
+
+
 def invalid(message: str, *, user_message: str | None = None) -> GitHarnessError:
     return GitHarnessError(
         "invalid_registration", message, ExitCode.INVALID, user_message=user_message
@@ -191,8 +203,11 @@ def validated_read_context(native, context, adapter, timeout):
     if not callable(validate):
         raise HistoryConflict("native proof and checkpoint contexts disagree")
     result = validate(native, context, timeout)
-    if (not isinstance(result, NativeSession) or result.history_context != context
-            or dataclass_replace(result, history_context=native.history_context) != native):
+    if (
+        not isinstance(result, NativeSession)
+        or result.history_context != context
+        or dataclass_replace(result, history_context=native.history_context) != native
+    ):
         raise HistoryConflict("Native read-context validation changed its source association")
     return result
 
@@ -224,16 +239,20 @@ def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None
         contexts = set()
         for item in matches:
             selected = validated_read_context(
-                item, entry.history_context, HARNESSES.get(item.harness), budget.remaining(),
+                item,
+                entry.history_context,
+                HARNESSES.get(item.harness),
+                budget.remaining(),
             )
             contexts.add((selected.launch_directory, selected.history_context))
         if len(contexts) != 1:
             raise invalid("saved Native source has ambiguous local read origins")
     cwd, context = next(iter(contexts)) if contexts else (target.launch_directory, None)
-    endpoints = {key: value for key, value in record.items() if key != "session_id"}
+    endpoints = action_endpoints(record)
     endpoints.update({f"tmux_{k}": v for k, v in data.get("tmux", {}).items()})
-    return NativeSession(data["harness"], record["session_id"], cwd, endpoints,
-                         owner=owner, history_context=context)
+    return NativeSession(
+        data["harness"], record["session_id"], cwd, endpoints, owner=owner, history_context=context
+    )
 
 
 def retained_native_sessions(
@@ -242,9 +261,12 @@ def retained_native_sessions(
     """All saved read locations survive process replacement without reviving it."""
     from . import history_origins
 
-    return tuple(native for native in history_origins.load(target)
-                 if (harness is None or native.harness == harness)
-                 and (session_id is None or native.session_id == session_id))
+    return tuple(
+        native
+        for native in history_origins.load(target)
+        if (harness is None or native.harness == harness)
+        and (session_id is None or native.session_id == session_id)
+    )
 
 
 def local_boot() -> str:
@@ -337,7 +359,8 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
         )
     try:
         origins = tuple(
-            native for native in history_origins.load(target)
+            native
+            for native in history_origins.load(target)
             if (native.harness, native.session_id) == (harness, sid)
         )
     except (OSError, ValueError, GitHarnessError):
@@ -348,12 +371,17 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
         origins = (NativeSession(harness, sid, target.launch_directory),)
     results = []
     for origin in origins:
-        result = adapter.discover(DiscoverRequest(
-            origin.launch_directory, dict(os.environ if environment is None else environment), sid,
-            {key: value for key, value in captured[harness].items() if key != "session_id"},
-            history_context=origin.history_context, registration_path=target.path,
-            timeout=budget.remaining(),
-        ))
+        result = adapter.discover(
+            DiscoverRequest(
+                origin.launch_directory,
+                dict(os.environ if environment is None else environment),
+                sid,
+                action_endpoints(captured[harness]),
+                history_context=origin.history_context,
+                registration_path=target.path,
+                timeout=budget.remaining(),
+            )
+        )
         budget.remaining()
         if isinstance(result, Unsupported):
             continue
@@ -365,8 +393,10 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
             or not isinstance(native.launch_directory, Path)
             or not native.launch_directory.is_absolute()
             or native.launch_directory.resolve() != native.launch_directory
-            or (origin.history_context is not None
-                and native.launch_directory != origin.launch_directory)
+            or (
+                origin.history_context is not None
+                and native.launch_directory != origin.launch_directory
+            )
             or not isinstance(native.owner, RuntimeOwner)
             or not isinstance(native.owner.process, ProcessIdentity)
             or type(native.owner.process.pid) is not int
@@ -377,9 +407,12 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
                 "uncertain_owner", "selected Native association changed", ExitCode.UNCERTAIN
             )
         native = dataclass_replace(
-            native, owner=dataclass_replace(native.owner, agent_id=captured["agent_id"]),
-            endpoints={**native.endpoints,
-                       **{f"tmux_{key}": value for key, value in captured.get("tmux", {}).items()}},
+            native,
+            owner=dataclass_replace(native.owner, agent_id=captured["agent_id"]),
+            endpoints={
+                **native.endpoints,
+                **{f"tmux_{key}": value for key, value in captured.get("tmux", {}).items()},
+            },
         )
         if native not in results:
             results.append(native)
@@ -387,26 +420,34 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
         raise GitHarnessError("owner_changed", "selected conversation changed", ExitCode.CONFLICT)
     if len(results) != 1:
         raise GitHarnessError(
-            "native_unavailable", "current Native session is unavailable or ambiguous",
+            "native_unavailable",
+            "current Native session is unavailable or ambiguous",
             ExitCode.UNCERTAIN,
         )
     return results[0]
 
 
-
 def same_native_recipient(left: NativeSession, right: NativeSession) -> bool:
     """Compare only the captured Native action target, never history or activation epochs."""
     return (
-        left.owner is not None and right.owner is not None
+        left.owner is not None
+        and right.owner is not None
         and left.owner.agent_id == right.owner.agent_id
         and left.owner.process == right.owner.process
         and (left.harness, left.session_id, left.launch_directory)
         == (right.harness, right.session_id, right.launch_directory)
-        and {key: value for key, value in left.endpoints.items()
-             if key in {"socket", "url", "api_address"}}
-        == {key: value for key, value in right.endpoints.items()
-            if key in {"socket", "url", "api_address"}}
+        and {
+            key: value
+            for key, value in left.endpoints.items()
+            if key in {"socket", "url", "api_address"}
+        }
+        == {
+            key: value
+            for key, value in right.endpoints.items()
+            if key in {"socket", "url", "api_address"}
+        }
     )
+
 
 def portable_predecessor(target: Target, data: dict | None, *, snapshot=None) -> bool:
     """A copied provenance-only descriptor is not a local native binding."""
@@ -473,12 +514,17 @@ def mutation_lock(target: Target, timeout: float) -> Iterator[None]:
     target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     anchor = target.path.with_name("." + target.path.name + ".lock")
     descriptor = os.open(
-        anchor, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0)
-        | getattr(os, "O_NONBLOCK", 0), 0o600,
+        anchor,
+        os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0),
+        0o600,
     )
     info = os.fstat(descriptor)
-    if (not stat.S_ISREG(info.st_mode) or info.st_size != 0
-            or os.name != "nt" and (info.st_uid != os.getuid() or info.st_mode & 0o077)):
+    if (
+        not stat.S_ISREG(info.st_mode)
+        or info.st_size != 0
+        or os.name != "nt"
+        and (info.st_uid != os.getuid() or info.st_mode & 0o077)
+    ):
         os.close(descriptor)
         raise invalid("publication lock is not an empty private regular file")
     deadline = time.monotonic() + timeout
@@ -561,7 +607,8 @@ def register(
     nonempty(session.session_id)
     nonempty(session.harness)
     if (
-        adapter.name != session.harness or not session.launch_directory.is_absolute()
+        adapter.name != session.harness
+        or not session.launch_directory.is_absolute()
         or session.launch_directory.resolve() != session.launch_directory
     ):
         raise invalid("Native adapter or launch directory differs")
@@ -574,11 +621,12 @@ def register(
         raise conflict("selected conversation changed before publication")
     if _prepare_session is not None:
         prepared = _prepare_session(session)
-        if (
-            not isinstance(prepared, NativeSession)
-            or (prepared.harness, prepared.session_id, prepared.launch_directory, prepared.owner)
-            != (session.harness, session.session_id, session.launch_directory, session.owner)
-        ):
+        if not isinstance(prepared, NativeSession) or (
+            prepared.harness,
+            prepared.session_id,
+            prepared.launch_directory,
+            prepared.owner,
+        ) != (session.harness, session.session_id, session.launch_directory, session.owner):
             raise conflict("Native context preparation changed its selected process/session")
         session = prepared
     read_origin, recheck_origin = session, None
@@ -602,12 +650,14 @@ def register(
         if not select and latest is not None:
             record = latest.get(session.harness, {})
             addresses = {
-                key: session.endpoints[key] for key in ("socket", "url", "api_address")
+                key: session.endpoints[key]
+                for key in ("socket", "url", "api_address")
                 if key in session.endpoints
             }
             chosen = {key: record[key] for key in ("socket", "url", "api_address") if key in record}
             if (
-                latest["harness"] != session.harness or addresses != chosen
+                latest["harness"] != session.harness
+                or addresses != chosen
                 or (not addresses and record.get("session_id") != session.session_id)
             ):
                 raise conflict("Native callback belongs to another selected frontend")
@@ -618,7 +668,7 @@ def register(
             if read_origin is not None:
                 if recheck_origin is not None:
                     recheck_origin()
-                history_origins.preserve(target, read_origin)
+                data = history_origins.preserve(target, read_origin, data=data)
         except (OSError, ValueError, KeyError, TypeError, GitHarnessError) as error:
             warn_exception("warning: Native read location could not be saved", error)
         budget.remaining()
@@ -634,6 +684,9 @@ def _registration_data(previous, session):
     data["agent_id"] = previous["agent_id"] if previous else _new_id(None)
     data["harness"] = session.harness
     record = {"session_id": session.session_id}
+    old = (previous or {}).get(session.harness, {})
+    if old.get("session_id") == session.session_id:
+        record.update({key: old[key] for key in HISTORY_FIELDS if key in old})
     for key in ("socket", "url", "api_address", "model_id", "agent_state"):
         if key in session.endpoints:
             record[key] = nonempty(session.endpoints[key])
@@ -770,7 +823,8 @@ def check_registration(
             adapter = adapters.get(data["harness"])
             if (
                 error.code not in {"native_unavailable", "uncertain_owner"}
-                or adapter is None or adapter.name != data["harness"]
+                or adapter is None
+                or adapter.name != data["harness"]
                 or not adapter.capabilities.probe_after_exit
             ):
                 raise

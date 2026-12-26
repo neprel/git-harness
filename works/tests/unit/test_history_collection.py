@@ -268,3 +268,148 @@ def test_interrupted_tool_pair_cannot_be_exposed_but_next_full_read_repairs_once
         store.snapshot()
     assert collect(store, A, (call, result)).events == (call, result)
     assert sum(p.read_bytes().count(b"\n") for p in store.root.glob("*.jsonl")) == 2
+
+
+class SourceAdapter:
+    name = "synthetic"
+
+    def __init__(self, events):
+        from git_harness.harnesses.base import Capabilities
+
+        self.events = events
+        self.capabilities = Capabilities()
+        self.calls = 0
+        self.before_read = lambda: None
+
+    def discover(self, request):
+        from git_harness.harnesses.base import Capability, Unsupported
+
+        return Unsupported(Capability.DISCOVER, "no living recipient is required for a saved read")
+
+    def read_history(self, request):
+        from git_harness.harnesses.base import ReadHistoryResult
+
+        assert request.cursor is None
+        self.calls += 1
+        self.before_read()
+        return ReadHistoryResult(
+            request.session,
+            self.events,
+            history.NativeCursor(
+                "synthetic", "A", "synthetic-v1", len(self.events), history._hash(b"native")
+            ),
+        )
+
+
+def selected_source(store):
+    from git_harness.session import atomic_json
+
+    store.target.path.parent.mkdir(parents=True, exist_ok=True)
+    data = {"agent_id": "owned-synthetic", "harness": "synthetic", "synthetic": {"session_id": "A"}}
+    atomic_json(store.target.path, data)
+    return data
+
+
+def test_real_sync_entry_reads_outside_locks_and_saves_origin_in_descriptor(store, monkeypatch):
+    from contextlib import contextmanager
+
+    from git_harness import session
+
+    selected_source(store)
+    adapter = SourceAdapter((event(0, 1), event(1, 2)))
+    original = session.mutation_lock
+    held = []
+
+    @contextmanager
+    def observe(target, timeout):
+        with original(target, timeout):
+            held.append(target)
+            try:
+                yield
+            finally:
+                held.pop()
+
+    def read_unlocked():
+        assert not held
+
+    adapter.before_read = read_unlocked
+    monkeypatch.setattr(session, "mutation_lock", observe)
+    result = history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5))
+    assert result.added_count == 2 and adapter.calls == 1
+    record = session.read_registration(store.target)["synthetic"]
+    assert record == {"session_id": "A", "history_cwd": str(store.target.launch_directory)}
+    assert session.action_endpoints(record) == {}
+    assert not store.runtime.exists() and not store.target.runtime_directory.exists()
+    before = files(store)
+    assert (
+        history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5)).added_count
+        == 0
+    )
+    assert files(store) == before
+
+
+def test_actual_sync_repairs_interrupted_tool_pair_without_strict_snapshot_admission(
+    store, monkeypatch
+):
+    call = replace(
+        event(0, 1),
+        kind=EventKind.TOOL_CALL,
+        role=None,
+        content=history.ToolCallContent("tool-A", "tool", {}),
+    )
+    result = replace(
+        event(1, 2),
+        kind=EventKind.TOOL_RESULT,
+        role=Role.TOOL,
+        content=history.ToolResultContent("tool-A", "result"),
+    )
+    selected_source(store)
+    store.environment = replace(store.environment, history_max_size=1)
+    write = history._private_write
+    published = []
+
+    def fail_after_call(path, raw, **kwargs):
+        if path.suffix == ".jsonl":
+            if published:
+                raise OSError("interrupted after call segment")
+            published.append(path)
+        return write(path, raw, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(history, "_private_write", fail_after_call)
+        with pytest.raises(OSError, match="after call"):
+            collect(store, A, (call, result))
+    adapter = SourceAdapter((call, result))
+    synced = history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5))
+    assert synced.added_count == 1 and adapter.calls == 1
+    assert store.snapshot().events == (call, result)
+    assert (
+        history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5)).added_count
+        == 0
+    )
+
+
+def test_selection_changed_during_native_read_never_publishes_old_source(store):
+    from git_harness.session import atomic_json, read_registration
+
+    data = selected_source(store)
+    adapter = SourceAdapter((event(0, 1),))
+    newer = {**data, "synthetic": {"session_id": "B"}}
+    adapter.before_read = lambda: atomic_json(store.target.path, newer)
+    with pytest.raises(HistoryConflict, match="changed"):
+        history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5))
+    assert not list(store.root.glob("*.jsonl")) and not store.index_path.exists()
+    assert read_registration(store.target) == newer
+
+
+def test_real_sync_preview_does_not_save_descriptor_or_create_history(store):
+    from git_harness.session import read_registration
+
+    selected = selected_source(store)
+    adapter = SourceAdapter((event(0, 1),))
+    result = history.synchronize(
+        store, {"synthetic": adapter}, {}, history.SyncRequest(5, dry_run=True)
+    )
+    assert result.added_count == 1 and result.dry_run and adapter.calls == 1
+    assert read_registration(store.target) == selected
+    assert not store.root.exists() and not store.target.runtime_directory.exists()

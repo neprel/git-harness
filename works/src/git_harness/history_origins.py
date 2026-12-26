@@ -4,19 +4,33 @@ from pathlib import Path
 
 from .errors import GitHarnessError
 from .history import HistoryConflict
-from .session import NativeSession, _read_json, _runtime_directory, atomic_json
+from .session import (
+    NativeSession,
+    _read_json,
+    atomic_json,
+    read_registration,
+    validate_registration,
+)
 
 
 def _record(value):
     """Keep only the fields needed to select native persisted history."""
     try:
         harness, sid, cwd, context = (
-            value["harness"], value["session_id"],
-            value["launch_directory"], value["history_context"],
+            value["harness"],
+            value["session_id"],
+            value["launch_directory"],
+            value["history_context"],
         )
         if (
-            any(not isinstance(item, str) or not item or "\0" in item
-                for item in (harness, sid, cwd, context))
+            any(
+                not isinstance(item, str) or not item or "\0" in item
+                for item in (harness, sid, cwd)
+            )
+            or (
+                context is not None
+                and (not isinstance(context, str) or not context or "\0" in context)
+            )
             or not Path(cwd).is_absolute()
             or str(Path(cwd).resolve()) != cwd
         ):
@@ -66,7 +80,29 @@ def _new_records(target):
 
 def load(target):
     """Retain all distinct origins; the owning reader resolves source ambiguity."""
-    result = _new_records(target)
+    result = []
+    if target.path.exists():
+        data = read_registration(target)
+        for harness, record in data.items():
+            if not isinstance(record, dict) or harness in {"tmux", "triggers"}:
+                continue
+            if "history_context" in record or "history_cwd" in record:
+                result.append(
+                    _record(
+                        {
+                            "harness": harness,
+                            "session_id": record["session_id"],
+                            "launch_directory": record.get("history_cwd"),
+                            "history_context": record.get("history_context"),
+                        }
+                    )
+                )
+    preferred = {(r["harness"], r["session_id"]) for r in result}
+    result.extend(
+        record
+        for record in _new_records(target)
+        if (record["harness"], record["session_id"]) not in preferred
+    )
     legacy = target.runtime_directory / "owners.json"
     if legacy.exists() or legacy.is_symlink():
         try:
@@ -77,7 +113,11 @@ def load(target):
             for item in _legacy(value):
                 if item.get("history_context") is not None:
                     record = _record(item)
-                    if record not in result and record not in recovered:
+                    if (
+                        (record["harness"], record["session_id"]) not in preferred
+                        and record not in result
+                        and record not in recovered
+                    ):
                         recovered.append(record)
             result.extend(recovered)
         except (OSError, ValueError, KeyError, TypeError, AttributeError, GitHarnessError) as error:
@@ -88,7 +128,9 @@ def load(target):
             warn_exception("warning: legacy Native read locations could not be recovered", error)
     return tuple(
         NativeSession(
-            item["harness"], item["session_id"], Path(item["launch_directory"]),
+            item["harness"],
+            item["session_id"],
+            Path(item["launch_directory"]),
             history_context=item["history_context"],
         )
         for item in result
@@ -96,23 +138,35 @@ def load(target):
 
 
 def _native_record(native):
-    return _record({
-        "harness": native.harness, "session_id": native.session_id,
-        "launch_directory": str(native.launch_directory),
-        "history_context": native.history_context,
-    })
+    return _record(
+        {
+            "harness": native.harness,
+            "session_id": native.session_id,
+            "launch_directory": str(native.launch_directory),
+            "history_context": native.history_context,
+        }
+    )
 
 
-def preserve(target, native):
-    """Called under the short target publication lock; never remove legacy bytes."""
-    origins = _new_records(target)
-    if native.history_context is not None:
-        record = _native_record(native)
-        if record not in origins:
-            origins.append(record)
-    if origins:
-        _runtime_directory(target)
-        atomic_json(
-            target.runtime_directory / "history-origins.json",
-            {"version": 1, "target": str(target.path), "origins": origins},
-        )
+def preserve(target, native, *, data=None):
+    """Save one actual source in its existing harness record, never a side map.
+
+    Registration passes its pending descriptor so addressing and read location
+    publish in one atomic replacement. Other callers hold the target lock.
+    """
+    supplied = data is not None
+    data = dict(read_registration(target) if data is None else data)
+    record = dict(data.get(native.harness, {}))
+    if record.get("session_id") != native.session_id:
+        raise HistoryConflict("Native read location differs from the saved harness session")
+    source = _native_record(native)
+    record["history_cwd"] = source["launch_directory"]
+    if source["history_context"] is not None:
+        record["history_context"] = source["history_context"]
+    else:
+        record.pop("history_context", None)
+    data[native.harness] = record
+    validate_registration(data)
+    if not supplied:
+        atomic_json(target.path, data)
+    return data
