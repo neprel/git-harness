@@ -2,22 +2,49 @@
 
 For command parameters, JSON fields and errors, see [sync and run](cli.md#sync).
 
-Normal managed runs checkpoint completed conversation before resume/switch and
-after foreground exit through the same operation as explicit `sync`. Native
-startup callbacks can refresh their actual selected frontend. SID-only End/reload
-callbacks do not borrow worker handles or perform bulk history work. Existing supported completed-turn checkpoints apply only to enabled targets;
-there is no background history observer. After an ordinary direct launch, use
-explicit `sync` or the next managed run. Abrupt death cannot guarantee that every
-displayed turn reached native storage.
+Normal managed runs enable history, catch up supported persisted conversation
+before resume/switch, checkpoint once every five seconds while waiting for their
+frontend, and attempt a final checkpoint on observable exit. The parent uses one
+bounded child wait followed by one synchronous operation; a slow export finishes
+before another five-second wait starts. There is no backlog, extra process,
+background observer or public interval. Native UI and model calls remain Native.
+Killing the parent stops this loop even if the Native process survives. The next
+invocation reads the exact saved Native origin; it does not need a clean-exit
+receipt, old PID or boot proof. Bytes Native never persisted remain unrecoverable.
 
-A validated imported prefix may grow by normal appended native turns. Once the
-captured writer is positively ended, checkpoint the suffix once while retaining
-the imported projection, cursor, provenance and losses. Unknown/live writers,
-modified prefixes and divergent branches remain errors. A verified fresh
-zero-turn managed session may have no transcript; its normal exit succeeds without
-inventing a turn. Missing previously known nonempty history remains an error at
-managed exit. An uncertain import retains its identified recovery record and is
-never repeated blindly.
+Only the selected frontend/source publishes. Ticks use fresh owning discovery and
+validate the selected descriptor around reads and publication, without registering
+or adopting another view. A changed selection stops the old parent's publication.
+Two views sharing the same backend and SID are not claimed distinguishable; they
+read the same canonical source. Transient read failures retain the last valid
+prefix and leave the UI running, with a bounded notice rather than repeated
+terminal warnings. Exact created-worker cleanup and nonzero Native status remain
+independent of history success.
+
+A validated imported prefix may grow by completed Native turns while its writer
+is live or after its process disappears. Owning readers retain branch, physical
+prefix, projection, provenance and loss checks. Incomplete records/tool pairs wait;
+rewinds, changed prefixes and divergent branches refuse. A verified fresh
+zero-turn source adds no fabricated cursor or event. Known missing nonempty history
+remains an error. Uncertain imports retain their identified recovery record and
+are never repeated blindly.
+
+If latest Native data is missing or a typed read operation is unavailable but a
+valid canonical snapshot exists, interactive run offers an explicit saved-history
+choice before creating a destination. This choice happens outside storage locks
+and is bound to the selected source, descriptor and history pin. Cancel or
+noninteractive execution does not silently restore stale context. Yes continues
+from the saved snapshot, without claiming it is current or deleting the unavailable
+Native source. Corrupt history/Native prefixes and changed selection remain errors.
+`--print` never asks or writes. Explicit `sync` retains its structured restoration
+semantics.
+
+Native status/start callbacks update selection; they do not perform bulk exports
+or borrow worker handles. Configuration removes only the recognized obsolete
+Antigravity bulk-checkpoint Stop command and preserves user hooks/general MCP.
+After an ordinary direct launch, use explicit `sync` or the next managed run.
+These changed parent/cold-read paths have controlled Python/SQLite/socket proofs;
+actual Native persistence, restart and bothOS qualification remain TASK-108.
 
 Managed Codex `run` attaches a remote TUI to a Native-owned backend. Core observes
 the actual frontend separately from the action backend and finalizes the captured
@@ -139,9 +166,10 @@ Keep full local SessionCheckpoint values in the operational sessions view and
 retain the portable projection map separately in the same HistorySnapshot. A
 portable source-at-tip may therefore have no operational local checkpoint; Core
 must not checkpoint or resume that remote source merely because source is set.
-Local records do not confer owner authority: live resume, cleanup and callbacks
-still require the exact existing target/owner/boot/process/native proofs. Losing
-or copying proof cannot revive a registration. Known local references and pending
+Local records are read origins, not runtime authority. Native actions and cleanup
+require a fresh actual Native association or exact captured resource, respectively.
+Cold history reads do not depend on an old process or boot proof. Copying a local
+origin does not authorize messaging or revive a registration. Known local references and pending
 imports cannot be discarded to manufacture the unbound-snapshot path.
 
 A missing local checkpoint file is valid for a complete version2 snapshot only
@@ -580,8 +608,17 @@ native prefixes. Rich/tool and compaction conversions have separate qualified
 fixtures and explicit loss accounting; no unchanged token-cost or universal
 context-restoration promise is made.
 
-An ended view can read only its exact saved full checkpoint/known branch. An
-unsaved native tail cannot be cold-resumed through Core by guessing its leaf or
-repairing its cursor. Resume that same native session normally with its configured
-extension to obtain a fresh SDK view before sync. Other versions/platforms,
-unsupported record types, mismatched prefixes and unknown writers remain guarded.
+Cold Pi reads use the exact saved profile/file/cwd and validate its import or
+checkpoint prefix. The supported suffix is one linear parent-linked chain; no
+last-file-leaf tie-break resolves a fork. This bounded rule follows the pinned
+[Pi1.11 SessionManager load/append behavior](https://github.com/earendil-works/pi/blob/968e93846beaa5c881d32ed95dd8b7be072e323f/packages/coding-agent/src/core/session-manager.ts#L1046).
+A current SDK leaf remains authoritative for live exports. Without that SDK,
+completed LF records can be read independently of old owner liveness, while a
+partial final line waits without cursor advancement. The same new data-only
+import origin is retained; no legacy PID authority is restored. Rewind, competing
+branches, changed sealed/cursor prefixes and unsupported edits refuse. An exact
+unchanged historical SDK checkpoint may no-op even with a previously known inactive
+branch; that does not relax the separate cold-resume branch guard. Native files
+are never repaired, and this read does not prove inactivity or authorize SEND.
+The source/controlled cold-import regression is covered independently of actual
+Native restart qualification, which remains TASK-108.

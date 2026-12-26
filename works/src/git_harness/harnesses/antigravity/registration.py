@@ -5,7 +5,6 @@ import os
 import sys
 import tempfile
 import time
-from dataclasses import replace
 
 import psutil
 
@@ -44,19 +43,14 @@ def delegate(command, raw):
     os.execve("/bin/sh", ("sh", "-c", command), dict(os.environ))
 
 
-def report_checkpoint(result):
-    if result is not None:
-        print(
-            "git-harness: Antigravity checkpoint synchronized: added=" + str(result.added_count),
-            file=sys.stderr,
-        )
-
-
 @warning_scope(new=True)
 def main(arguments=None):
     arguments = sys.argv[1:] if arguments is None else arguments
     if arguments == ["--completed-turn"]:
-        return completed_turn()
+        # A previous installation may still invoke its owned Stop command
+        # until config removes it. It has no history/worker authority.
+        print("{}")
+        return 0
     if len(arguments) != 2 or arguments[0] != "--delegate":
         return 4
     raw = sys.stdin.buffer.read(runtime.LIMIT + 1)
@@ -78,23 +72,17 @@ def main(arguments=None):
             else:
                 from .. import HARNESSES
                 from .adapter import Adapter
-                from .checkpoint import after_status
 
                 stage = "register"
                 def prepare(selected):
                     runtime._parent_from_origin(origin)
                     return selected
                 adapter = Adapter()
-                committed = register(
+                register(
                     target, result.session, adapter, budget.remaining(),
                     adapters={**HARNESSES, adapter.name: adapter}, select=False,
                     _prepare_session=prepare,
                 )
-                observed = replace(result.session, owner=replace(
-                    result.session.owner, agent_id=committed["agent_id"],
-                ))
-                stage = "after_status"
-                report_checkpoint(after_status(observed, budget.remaining(), origin=origin))
         print(
             "git-harness: Antigravity status callback: "
             + json.dumps({"pid": os.getpid(), "stage": stage, "result": "complete"}),
@@ -125,26 +113,3 @@ def main(arguments=None):
             file=sys.stderr,
         )
     return delegate(arguments[1], raw)
-
-
-def completed_turn():
-    from .checkpoint import on_stop
-
-    try:
-        raw = sys.stdin.buffer.read(runtime.LIMIT + 1)
-        if len(raw) > runtime.LIMIT:
-            raise ValueError
-        result = on_stop(json.loads(raw), min(duration(DEFAULTS.timeout), 3.0))
-        report_checkpoint(result)
-    except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError) as error:
-        print(
-            "git-harness: Antigravity completed-turn checkpoint is unverified: "
-            + type(error).__name__,
-            file=sys.stderr,
-        )
-    print("{}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

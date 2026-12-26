@@ -423,3 +423,29 @@ def test_live_zero_turn_waits_for_exact_empty_sdk_without_fabricated_cursor(
         with pytest.raises(HistoryConflict):
             managed.live_read(request)
     assert not path.exists()
+
+
+@pytest.mark.parametrize("change", [None, "suffix", "prefix"])
+def test_known_nonphysical_branch_can_only_noop_cold(scope, change):
+    selected, _, path, _ = scope
+    inactive = dict(type="message", id="00000006", parentId=None,
+                    timestamp="2026-01-01T00:00:00Z",
+                    message=dict(role="user", content="inactive branch"))
+    path.write_bytes(path.read_bytes() + (json.dumps(inactive) + "\n").encode())
+    live = managed.live_read(ReadHistoryRequest(selected, 1))
+    assert live.cursor.branch_head == "00000005" and live.cursor.last_record_id == "00000006"
+    cold = replace(selected, owner=None, endpoints={})
+    if change == "suffix":
+        row = {**inactive, "id": "00000007", "parentId": "00000005"}
+        path.write_bytes(path.read_bytes() + (json.dumps(row) + "\n").encode())
+    elif change == "prefix":
+        path.write_bytes(path.read_bytes().replace(b'"cwd":', b'"cwd": ', 1))
+    retained = path.read_bytes()
+    request = ReadHistoryRequest(cold, 1, live.cursor)
+    if change is None:
+        result = managed.storage.read_checkpoint(request)
+        assert result.cursor == live.cursor and result.events == result.losses == ()
+    else:
+        with pytest.raises(HistoryConflict):
+            managed.storage.read_checkpoint(request)
+    assert path.read_bytes() == retained

@@ -1424,7 +1424,9 @@ try:
             ),
         )
         cli("sync", "--target", str(target_a.path), "--json")
-        with api.Client(a.endpoint.physical, a.owner.process, HOME, remaining()) as other_connection:
+        with api.Client(
+            a.endpoint.physical, a.owner.process, HOME, remaining(),
+        ) as other_connection:
             a.finish()
             # Holding a connection across human/UI lifetime is not one RPC budget.
             other_connection.deadline = time.monotonic() + remaining()

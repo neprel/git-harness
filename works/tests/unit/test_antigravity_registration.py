@@ -10,7 +10,7 @@ import pytest
 
 import git_harness.session as core
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.antigravity import checkpoint, registration
+from git_harness.harnesses.antigravity import registration
 from git_harness.harnesses.antigravity.adapter import Adapter
 from git_harness.processes import ProcessIdentity
 
@@ -47,7 +47,9 @@ def test_status_refresh_keeps_frontend_selection_and_delegates_exact_input(
 
     def publish(*args, **kwargs):
         maps.append((args[2], kwargs["adapters"]))
-        return actual_register(*args, **kwargs)
+        result = actual_register(*args, **kwargs)
+        captured.append(args[1])
+        return result
 
     def parent(actual):
         assert (
@@ -60,7 +62,9 @@ def test_status_refresh_keeps_frontend_selection_and_delegates_exact_input(
     monkeypatch.setattr(registration.runtime, "_parent_from_origin", parent)
     raw = b'{"unchanged":"user status input"}\n'
     monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(raw)))
-    monkeypatch.setattr(checkpoint, "after_status", lambda *args, **kwargs: captured.append(args))
+    monkeypatch.setattr(
+        "git_harness.history.synchronize", lambda *args: pytest.fail("bulk callback export")
+    )
     monkeypatch.setattr(registration, "delegate", lambda *args: (delegated.append(args), 0)[1])
     assert registration.main(["--delegate", "fixture-status"]) == 0
     assert delegated == [("fixture-status", raw)]
@@ -81,7 +85,7 @@ def test_status_refresh_keeps_frontend_selection_and_delegates_exact_input(
     else:
         assert descriptor["antigravity"]["session_id"] == native.session_id
         assert len(captured) == len(maps) == 1
-        assert captured[0][0].owner.process == identity
-        assert captured[0][0].owner.agent_id == descriptor["agent_id"]
+        assert captured[0].owner.process == identity
+        assert captured[0].owner.agent_id == ""
         assert maps[0][1]["antigravity"] is maps[0][0]
         assert '"result": "complete"' in output.err

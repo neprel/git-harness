@@ -137,10 +137,10 @@ module commands without version/origin/digest binding. Same-location upgrades ke
 supported callback contracts; a moved executable needs config for its new location.
 Managed direct callbacks use the exact `-I -B -m` signature with
 `git_harness.harnesses.codex.registration`, `git_harness.harnesses.claude.hooks`,
-`git_harness.harnesses.antigravity.registration`. Antigravity also matches its
-supported `--delegate <original>` or `--completed-turn` arguments. These signatures
-let config replace its own old Python path while preserving unrelated commands
-and the original Antigravity status delegate.
+`git_harness.harnesses.antigravity.registration`. Antigravity uses `--delegate <original>` for status selection. Configuration also
+recognizes the old `--completed-turn` signature to remove only its obsolete bulk
+checkpoint hook. These signatures preserve unrelated commands and the original
+Antigravity status delegate during same-location upgrades.
 The interpreter path must be absolute and use a Python or PyPy basename, optionally
 with a numeric version and `.exe` suffix (`pythonw` is also recognized). A missing
 old path can still match this form. Arbitrarily renamed interpreter commands are

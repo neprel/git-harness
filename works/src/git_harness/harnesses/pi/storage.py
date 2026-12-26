@@ -60,8 +60,9 @@ def _continued_leaf(raw, cursor):
     """Qualify a linear cold continuation; never guess a changed native branch."""
     try:
         leaf = cursor.branch_head
-        if cursor.record_count > 1 and leaf != cursor.last_record_id:
-            raise ValueError
+        if (cursor.record_count > 1 and leaf != cursor.last_record_id
+                and len(raw) != cursor.byte_offset):
+            raise ValueError  # An unchanged historical branch can only no-op.
         records = raw.splitlines()
         for line in records[cursor.record_count :]:
             record = history._load(line)

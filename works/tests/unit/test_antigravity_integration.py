@@ -260,14 +260,13 @@ def test_native_parent_loss_still_delegates_original_status_command(source, monk
     assert '"budget_expired": false' in diagnostic
 
 
-@pytest.mark.parametrize("stage", ["register", "after_status"])
 def test_status_pipeline_failure_identifies_stage_without_exception_text(
-    source, monkeypatch, capsys, stage
+    source, monkeypatch, capsys
 ):
     import io
 
     import git_harness.session as sessions
-    from git_harness.harnesses.antigravity import checkpoint, registration
+    from git_harness.harnesses.antigravity import registration
 
     monkeypatch.setattr(sessions, "process_alive", lambda identity: True)
     raw = json.dumps(source.payload).encode()
@@ -280,13 +279,13 @@ def test_status_pipeline_failure_identifies_stage_without_exception_text(
     def failed(*args, **kwargs):
         raise ValueError("PRIVATE transcript/auth/path must not appear")
 
-    monkeypatch.setattr(registration if stage == "register" else checkpoint, stage, failed)
+    monkeypatch.setattr(registration, "register", failed)
     registration.main(["--delegate", "original"])
     assert seen == [("original", raw)]
     captured = capsys.readouterr()
     assert captured.out == ""
     fact = json.loads(captured.err.split("is unverified: ", 1)[1])
-    assert fact["stage"] == stage
+    assert fact["stage"] == "register"
     assert fact["error"] == "ValueError"
     assert fact["site"][0] == "failed"
     assert fact["budget_expired"] is False
@@ -413,7 +412,10 @@ def test_reconfigure_after_interpreter_relocation_keeps_one_original_delegate(wo
     configuration.configure(older)
     local = workspace.work / configuration.LOCAL_SETTINGS
     hooks = workspace.work / configuration.LOCAL_HOOKS
-    value = json.loads(hooks.read_text())
+    value = {"git-harness": {"Stop": [{
+        "type": "command", "command": "exec " + shlex.join(
+            (*configuration.invocation(older.executable), "--completed-turn")), "timeout": 3,
+    }]}}
     foreign = {
         "type": "command",
         "command": value["git-harness"]["Stop"][0]["command"] + " --user-option",
@@ -440,13 +442,7 @@ def test_reconfigure_after_interpreter_relocation_keeps_one_original_delegate(wo
     current_hooks = json.loads(hooks.read_text())
     assert current_hooks["user"] == value["user"]
     stop = current_hooks["git-harness"]["Stop"]
-    assert len(stop) == 2 and stop[0] == foreign
-    assert shlex.split(stop[1]["command"]) == [
-        "exec",
-        *req.executable[:4],
-        configuration.ENTRY,
-        "--completed-turn",
-    ]
+    assert stop == [foreign]
     assert native.read_bytes() == native_before
     before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in (local, hooks)}
     assert all(c.action == "unchanged" for c in configuration.configure(req).changes)
@@ -654,7 +650,8 @@ def test_native_fixture_keeps_configured_status_for_actual_runtime_probe(source,
             ConfigureRequest(cwd, cwd, env, installed_invocation(module="git_harness"))
         )
         generated["settings"] = (cwd / configuration.LOCAL_SETTINGS).read_bytes()
-        generated["hooks"] = json.loads((cwd / ".agents/hooks.json").read_text())
+        hooks_path = cwd / ".agents/hooks.json"
+        generated["hooks"] = json.loads(hooks_path.read_text()) if hooks_path.exists() else {}
 
     monkeypatch.setattr(controller, "call", configure)
     assert controller.DIAGNOSTIC_MANAGED_WRAPPER is False
@@ -665,7 +662,7 @@ def test_native_fixture_keeps_configured_status_for_actual_runtime_probe(source,
     command = json.loads(settings.read_text())["statusLine"]["command"]
     assert configuration.managed_arguments(command) == ["--delegate", user_command]
     hooks = json.loads((source.work / ".agents/hooks.json").read_text())
-    assert hooks["git-harness"] == generated["hooks"]["git-harness"]
+    assert "git-harness" not in hooks and generated["hooks"] == {}
     assert set(hooks["current-native-test"]) == {"SessionStart", "Stop"}
     source.parent.cmdline = lambda: [str(source.executable), "--settings", str(settings)]
     session = source.publish()
@@ -1030,7 +1027,7 @@ def test_status_shares_remaining_budget_after_mandatory_work_over_one_second(
     import io
 
     from git_harness import runtime as activation
-    from git_harness.harnesses.antigravity import checkpoint, registration
+    from git_harness.harnesses.antigravity import registration
 
     session = source.publish()
     _, origin = runtime._observe(source.payload, 1)
@@ -1053,20 +1050,15 @@ def test_status_shares_remaining_budget_after_mandatory_work_over_one_second(
         assert kwargs["_prepare_session"](observed) == observed
         return {"agent_id": session.owner.agent_id}
 
-    def after_status(observed, timeout, *, origin=None):
-        assert observed == session and observed.owner == session.owner
-        remaining.append(timeout)
-
     monkeypatch.setattr(runtime, "_observe", observe)
     monkeypatch.setattr(registration, "register", register)
-    monkeypatch.setattr(checkpoint, "after_status", after_status)
     delegated = []
     monkeypatch.setattr(
         registration, "delegate", lambda command, data: delegated.append((command, data)) or 7
     )
     assert registration.main(["--delegate", "original"]) == 7
     cap = 3.0 if default == "15s" else 0.5
-    assert remaining == pytest.approx([cap, cap - elapsed, cap - elapsed - 0.1])
+    assert remaining == pytest.approx([cap, cap - elapsed])
     assert delegated == [("original", raw)]
     assert "unverified" not in capsys.readouterr().err
 

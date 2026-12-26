@@ -246,12 +246,10 @@ def test_selective_config_matches_only_absolute_python_callback_signature(
         assert shlex.split(status["command"]) == [*expected, "--delegate", delegate]
         assert status["keep"] == "literal" and status["enabled"] is True
     elif case == "antigravity-stop":
-        stop = result["git-harness"]["Stop"]
         if relocated:
-            assert len(stop) == 1
-            assert shlex.split(stop[0]["command"]) == [*expected, "--completed-turn"]
+            assert "git-harness" not in result  # Remove only the recognized obsolete hook.
         else:
-            assert stop[0] == entry and len(stop) == 2
+            assert result["git-harness"]["Stop"] == [entry]
     else:
         groups = result["hooks"]["SessionStart"]
         assert len(groups) == 2

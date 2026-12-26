@@ -14,11 +14,12 @@ process, workspace and HOME independently of later callers. Configuration merges
 only the statusLine definition in local `.agents/git-harness-antigravity-settings.json`,
 preserves other settings and the user's original status command/output, and leaves
 native HOME settings unchanged. Native `--settings` is a session-only JSON overlay,
-not a saved change or replacement of the HOME configuration. It selectively adds a managed completed-turn
-Stop command in the launch directory's `.agents/hooks.json`, preserving user hooks. Launch Native with the exact absolute
+not a saved change or replacement of the HOME configuration. Configuration removes
+only its recognized obsolete bulk-checkpoint Stop command from `.agents/hooks.json`,
+preserving user hooks and other events; it does not create a new hook file. Launch Native with the exact absolute
 `agy --settings PATH` command printed by configuration; use that same path from
 nested directories. Run configuration in each actual Native launch directory
-so its local completed-turn hook is installed. Optional run selects the closest configured ancestor file.
+so its local status integration is selected. Optional run selects the closest configured ancestor file.
 The local session-settings path is verified from regular and nested Native launch
 directories. Disabled status-line
 configuration stays disabled and cannot attest an active conversation.
@@ -60,13 +61,13 @@ workers it created. Exact-ID resume uses the saved read origin's workspace/HOME.
 Old callbacks cannot fetch today's worker handles, including same-process A→B→A.
 Explicit `sync`, `stop` and `stop --gc` remain available.
 
-For direct Native sessions without live workers, an actual selected fully idle
-status or completed-turn callback can attempt a checkpoint when history is
-already enabled. It rechecks the current Native endpoint/SID and read origin;
-there is no persisted Stop-pair receipt. Unknown/busy/changed observations refuse.
-These callback attempts remain best effort; an incomplete abrupt-exit turn can
-remain only in Native history. Use explicit `sync` for retained context. Regular
-history catchup and broader Native qualification are separate pending work.
+Managed run exports a stable completed prefix every five seconds and on observable
+exit, without stopping the UI or a shared backend to force inactivity. Startup
+catches up persisted records after a missed exit. Status callbacks only publish
+actual same-frontend selection/model/state; they perform no bulk history or worker
+lookup. For direct Native sessions use explicit `sync` or a later managed run.
+An incomplete abrupt-exit turn may remain unavailable if Native did not persist it.
+The changed parent/callback paths require actual Native TASK-108 qualification.
 
 History reads use complete coherent SQLite backups, exact native-row cursors,
 portable provenance and explicit losses. Strict WAL previews remain unsupported.

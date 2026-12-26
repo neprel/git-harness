@@ -202,3 +202,66 @@ def test_claude_parent_tick_uses_real_inbox_dispatch_with_fresh_endpoint(
         )
         assert result.added_count == 0 and len(reads) == 1 and len(requests) == 2
     assert case.store.pin() == before
+
+
+def test_transient_read_keeps_prefix_then_recovers_once_without_ending_ui(running):
+    case = running
+    case.adapter.append("A", event("stable suffix after temporary read failure"))
+    before = case.store.pin()
+    case.adapter.fail_reads.add("A")
+    with pytest.raises(GitHarnessError) as error:
+        tick(case)
+    assert error.value.code == "native_history_unavailable"
+    assert case.store.pin() == before and case.child.poll() is None
+    case.adapter.fail_reads.clear()
+    assert tick(case).added_count == 1 and tick(case).changed is False
+    assert case.child.poll() is None
+
+
+@pytest.mark.parametrize("elapsed", [0.3, 2.1])
+def test_tick_discovery_and_read_share_one_budget(running, monkeypatch, fake_clock, elapsed):
+    from git_harness import runtime
+
+    case = running
+    before = case.store.pin()
+    monkeypatch.setattr(runtime, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+    actual = case.adapter.discover
+    def discover(request):
+        result = actual(request)
+        fake_clock.advance(elapsed)
+        return result
+    case.adapter.discover = discover
+    if elapsed > 2:
+        with pytest.raises(GitHarnessError, match="budget"):
+            tick(case)
+        assert case.store.pin() == before
+    else:
+        tick(case)
+        assert case.adapter.reads[-1].timeout == pytest.approx(2 - 2 * elapsed)
+
+
+def test_valid_address_only_native_selection_has_no_history_source_or_fabricated_sid(workspace):
+    target = session.Target(workspace.work / "pending.json", workspace.work)
+    session.atomic_json(target.path, {
+        "agent_id": "pending-logical", "harness": "antigravity",
+        "antigravity": {"api_address": "localhost:12345"},
+    })
+    adapter = HistoryHarness("antigravity", workspace.work / "synthetic-native")
+    store = HistoryStore(target)
+    result = synchronize(store, {"antigravity": adapter}, workspace.environment, SyncRequest(1))
+    assert result.direction == "no_history" and result.target_session_id is None
+    assert store.snapshot().source is None and store.snapshot().events == ()
+    assert not adapter.reads and not adapter.writes
+    from git_harness.harnesses.base import LaunchPlan
+
+    requested = []
+    def plan(request):
+        requested.append(request.session_id)
+        return LaunchPlan(("synthetic-native",), workspace.work, workspace.environment)
+    adapter.launch = plan
+    before = target.path.read_bytes()
+    _, prepared = launch.prepare(target, store, {"antigravity": adapter}, workspace.environment,
+                                 None, 1, preview=False, warning=lambda _: None)
+    assert requested == [None] and prepared.session_id is None
+    assert target.path.read_bytes() == before
+    assert session.read_registration(target)["antigravity"] == {"api_address": "localhost:12345"}

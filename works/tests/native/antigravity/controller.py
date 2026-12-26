@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from git_harness.defaults import DEFAULTS, Environment  # noqa: E402
 from git_harness.errors import GitHarnessError  # noqa: E402
 from git_harness.harnesses import HARNESSES  # noqa: E402
-from git_harness.harnesses.antigravity import runtime  # noqa: E402
+from git_harness.harnesses.antigravity import configuration, runtime  # noqa: E402
 from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest  # noqa: E402
 from git_harness.history import (  # noqa: E402
     CompactionContent,
@@ -227,7 +227,6 @@ class Actor:
             ]
         )
         if managed:
-            assert sid is None
             assert (
                 not {"ANTIGRAVITY_SERVER_CSRF_TOKEN", "ANTIGRAVITY_CSRF_TOKEN"} & environment.keys()
             )
@@ -605,11 +604,9 @@ def configure(root, cwd, environment):
     call(cwd, environment, ["config", "--harness", "antigravity", "--config-dir", str(cwd)])
     assert original.read_bytes() == before
     hooks = cwd / ".agents/hooks.json"
-    value = json.loads(hooks.read_text())
-    assert len(value["git-harness"]["Stop"]) == 1
-    if DIAGNOSTIC_MANAGED_WRAPPER:
-        original = value["git-harness"]["Stop"][0]["command"]
-        value["git-harness"]["Stop"][0]["command"] = diagnostic_command(original, root)
+    value = json.loads(hooks.read_text()) if hooks.exists() else {}
+    assert not any(configuration.checkpoint_hook(item.get("command")) for item in
+                   value.get("git-harness", {}).get("Stop", []))
     value["current-native-test"] = {
         event: [
             {
@@ -921,14 +918,21 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                     if (
                         provider.main != (2 if checkpoint_only else 3)
                         or not actor.replied(wire.IDLE_REPLY, session)
-                        or not delivery_only
-                        and len(events(actor)) != (4 if checkpoint_only else 6)
                     ):
                         continue
+                    if not delivery_only:
+                        # Direct Native callbacks are lightweight. Explicit sync
+                        # owns this direct-session export; the receiving managed
+                        # view below proves automatic parent checkpoints.
+                        call(cwd, caller, [
+                            "sync", "--target", str(target.path), "--timeout", "3s",
+                        ])
+                        if len(events(actor)) != (4 if checkpoint_only else 6):
+                            continue
                     if delivery_only:
                         assert store_for(actor).index_path.exists()
                     else:
-                        report["nested_automatic_checkpoint_before_explicit_sync"] = True
+                        report["nested_explicit_checkpoint_before_repeat_sync"] = True
                     if checkpoint_only:
                         before = store_for(actor).index_path.read_bytes()
                         call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
@@ -1079,7 +1083,12 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                     sid, prefix = install_history(root, receive, environment)
                     assert sid != report["primary_sid"]
                 provider.allowed = 2 if checkpoint_only else 5
-                actor = Actor(root, binary, environment, receive, sid)
+                managed_environment = {
+                    key: value for key, value in environment.items() if key not in {
+                        "ANTIGRAVITY_SERVER_CSRF_TOKEN", "ANTIGRAVITY_CSRF_TOKEN",
+                    }
+                }
+                actor = Actor(root, binary, managed_environment, receive, sid, managed=True)
                 report["stage"] = "receiving-checkpoint"
                 write_incomplete_report(progress_report, progress_case, report["stage"])
                 regular_enabled = False
@@ -1112,13 +1121,9 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                                 or not actor.same_source(session)
                             ):
                                 continue
-                            assert not store_for(actor).index_path.exists()
-                            call(
-                                receive,
-                                caller,
-                                ["sync", "--target", str(actor.target.path), "--timeout", "3s"],
-                            )
-                            assert len(events(actor)) == 2
+                            assert store_for(actor).index_path.exists()
+                            if len(events(actor)) != 2:
+                                continue
                             report["regular_original_owner_before_checkpoint_turn"] = True
                             provider.allowed = 3
                             actor.submission = {}

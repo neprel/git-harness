@@ -1999,13 +1999,14 @@ def _sync_guard(
     if expected is not None:
         if actual is None or actual["agent_id"] != expected.agent_id:
             raise HistoryConflict("synchronization belongs to another logical agent")
-        current = SourceIdentity(actual["harness"], actual[actual["harness"]]["session_id"])
+        sid = actual[actual["harness"]].get("session_id")
+        current = SourceIdentity(actual["harness"], sid) if sid is not None else None
         original = (
             isinstance(captured_read_source, NativeSession)
             and captured_read_source.owner == expected
             and SourceIdentity(captured_read_source.harness, captured_read_source.session_id)
             == request.expected_source
-            and captured_read_source.harness == current.harness
+            and captured_read_source.harness == actual["harness"]
         )
         if (request.expected_source != current and not original) or not expected.agent_id:
             raise HistoryConflict("synchronization hook has no exact current owner")
@@ -2049,8 +2050,9 @@ class _Synchronization:
             raise GitHarnessError(
                 "invalid_environment", "adapter environment is invalid", ExitCode.INVALID
             ) from error
+        sid = data[data["harness"]].get("session_id") if data else None
         self.current = (
-            SourceIdentity(data["harness"], data[data["harness"]]["session_id"]) if data else None
+            SourceIdentity(data["harness"], sid) if sid is not None else None
         )
         from .session import portable_predecessor
 
@@ -2466,6 +2468,9 @@ class _Synchronization:
             if source.key in snapshot.portable_sessions and source.key not in snapshot.sessions:
                 raise HistoryConflict("requested native session has no receiving local binding")
             return source
+        if (self.data is not None and self.data["harness"] == self.target_harness
+                and self.data[self.target_harness].get("session_id") is None):
+            return None
         snapshot = self.writer.snapshot
         current = snapshot.sessions.get(self.current.key) if self.current else None
         if (
@@ -2605,7 +2610,8 @@ class _Synchronization:
         if source.harness != self.target_harness or written.projection != snapshot.boundary:
             raise HistoryConflict("native import result disagrees with its requested projection")
         forbidden = set(snapshot.portable_sessions) | set(snapshot.sessions) | set(self.reads)
-        if self.data and self.target_harness in self.data:
+        if (self.data and self.target_harness in self.data
+                and self.data[self.target_harness].get("session_id") is not None):
             forbidden.add(
                 SourceIdentity(
                     self.target_harness, self.data[self.target_harness]["session_id"]

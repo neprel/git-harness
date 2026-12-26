@@ -410,7 +410,7 @@ def same_native_recipient(left: NativeSession, right: NativeSession) -> bool:
 
 def portable_predecessor(target: Target, data: dict | None, *, snapshot=None) -> bool:
     """A copied provenance-only descriptor is not a local native binding."""
-    if data is None:
+    if data is None or data[data["harness"]].get("session_id") is None:
         return False
     from .history import HistoryStore, SourceIdentity
 

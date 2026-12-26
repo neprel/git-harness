@@ -1173,3 +1173,68 @@ def test_self_finalizing_child_exit_during_restore_cleans_only_original_workers(
     assert (
         processes.read_workers(target, "watchers") == processes.read_workers(target, "timers") == []
     )
+
+
+def test_killed_parent_leaves_no_observer_and_next_run_catches_persisted_suffix(
+    context, processes,
+):
+    import fcntl
+
+    from git_harness import launch
+    from git_harness.session import process_alive
+
+    target, adapter, other = context
+    release = target.launch_directory / "owned-native-gate"
+    release.touch()
+    script = '''
+import os, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[3])
+from git_harness import launch
+from git_harness.history import HistoryStore
+from git_harness.session import Target
+from tests.integration.test_run_command import RunHarness
+target = Target(Path(sys.argv[1]), Path.cwd())
+adapters = {name: RunHarness(name, Path(sys.argv[2]), target) for name in ("alpha", "beta")}
+adapters["alpha"].settings.update(release=sys.argv[4], duration=0)
+raise SystemExit(launch.interactive(target, HistoryStore(target), adapters, dict(os.environ),
+                                   "alpha", 2, warning=lambda message: None))
+'''
+    with release.open("rb") as gate:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+        core = processes.spawn([
+            sys.executable, "-c", script, str(target.path), str(adapter.root.parent),
+            str(Path(__file__).parents[2]), str(release),
+        ])
+        wait_for(adapter.capture)
+        children = [p for p in psutil.Process(core.pid).children(recursive=True)
+                    if len(p.cmdline()) == 4 and Path(p.cmdline()[1]) == PROGRAM]
+        assert len(children) == 1
+        native = children[0]
+        identity = ProcessIdentity(native.pid, native.create_time())
+        sid = read_registration(target)["alpha"]["session_id"]
+        store = HistoryStore(target)
+        before = store.pin()
+        core.kill()
+        assert core.wait(timeout=3) < 0 and process_alive(identity) is True
+        adapter.append(sid, new_turn("persisted after parent death; no hook"))
+        assert store.pin() == before
+        fcntl.flock(gate, fcntl.LOCK_UN)
+    native.wait(timeout=3)
+    assert process_alive(identity) is False
+    # The receiving invocation has neither a live SDK observation nor an old
+    # owner record. It reads the exact Native file through the existing origin.
+    assert adapter.observed is None
+    _, prepared = launch.prepare(
+        target, store, {adapter.name: adapter, other.name: other}, dict(os.environ),
+        "alpha", 2, preview=False, warning=lambda _: None,
+    )
+    assert prepared.session_id == sid and not adapter.writes
+    snapshot = store.snapshot()
+    assert [event.content.text for event in snapshot.events] == [
+        "persisted after parent death; no hook"
+    ]
+    pin = store.pin()
+    launch.prepare(target, store, {adapter.name: adapter, other.name: other}, dict(os.environ),
+                   "alpha", 2, preview=False, warning=lambda _: None)
+    assert store.pin() == pin

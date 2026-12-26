@@ -62,14 +62,14 @@ def merge_hooks(value, executable):
     if not isinstance(stop, list) or not all(isinstance(item, dict) for item in stop):
         raise invalid("Antigravity Stop hooks must be a list of objects")
     retained = [item for item in stop if not checkpoint_hook(item.get("command"))]
-    retained.append(
-        {
-            "type": "command",
-            "command": "exec " + shlex.join((*invocation(executable), "--completed-turn")),
-            "timeout": 3,
-        }
-    )
-    result["git-harness"] = {**namespace, "Stop": retained}
+    if retained:
+        namespace = {**namespace, "Stop": retained}
+    else:
+        namespace = {key: item for key, item in namespace.items() if key != "Stop"}
+    if namespace:
+        result["git-harness"] = namespace
+    else:
+        result.pop("git-harness", None)
     return result
 
 
@@ -105,10 +105,13 @@ def configure(request):
     path = request.config_directory / LOCAL_SETTINGS
     edit = json_edit(path, merge)
     edit.validate()
-    hooks = json_edit(
-        request.config_directory / LOCAL_HOOKS, lambda value: merge_hooks(value, request.executable)
+    hooks_path = request.config_directory / LOCAL_HOOKS
+    hooks = (
+        json_edit(hooks_path, lambda value: merge_hooks(value, request.executable))
+        if hooks_path.exists() or hooks_path.is_symlink() else None
     )
-    hooks.validate()
+    if hooks is not None:
+        hooks.validate()
     tools = json_edit(
         request.config_directory / ".agents/mcp_config.json", lambda v: merge_json(v, request)
     )
@@ -119,12 +122,14 @@ def configure(request):
             ConfigurationChange(
                 edit.path, edit.action, "Antigravity local session-only current-ID settings"
             ),
-            ConfigurationChange(
-                hooks.path, hooks.action, "Antigravity completed-turn enabled-history checkpoint"
+            *(
+                (ConfigurationChange(
+                    hooks.path, hooks.action, "Remove owned obsolete bulk-checkpoint hook"
+                ),) if hooks is not None else ()
             ),
         ),
         (
-            "Antigravity local configuration uses native status and completed-turn hooks; "
+            "Antigravity local configuration uses native status selection; "
             "remaining integration capabilities are under verification.",
             "Launch the native TUI with "
             + shlex.join(("agy", "--settings", str(path)))
@@ -135,11 +140,9 @@ def configure(request):
             "no discovery prompt is manufactured.",
             "Native HOME settings are not modified. Existing status output/settings are preserved; "
             "a disabled native status command must be enabled in the CLI.",
-            "Configure each Native launch directory to install its local completed-turn hook. "
-            "Fully-idle Stop checkpoints enabled history when no workers run; "
-            "it never stops live workers or enables history. No separate manual-exit "
-            "checkpoint is guaranteed; an incomplete abruptly closed turn may be absent. "
-            "Owned run and existing stop --gc cleanup remain available.",
+            "Managed run checkpoints completed history every five seconds and on exit; "
+            "the next run catches up persisted records after a missed exit. "
+            "Native callbacks update selection without bulk export or worker cleanup.",
         ),
         setup_actions=(
             setup("Antigravity"),
@@ -147,13 +150,14 @@ def configure(request):
             + shlex.join(("agy", "--settings", str(path)))
             + "; use this absolute settings path for nested launches.",
             "Enable a disabled native status command through the native CLI. "
-            "For each launch directory's local completed-turn hook, run "
-            "git-harness config --harness antigravity there.",
+            "Configure each launch directory's Native status integration with "
+            "git-harness config --harness antigravity.",
         ),
     )
     if not request.dry_run:
         edit.apply()
-        hooks.apply()
+        if hooks is not None:
+            hooks.apply()
         tools.apply()
     return result
 
