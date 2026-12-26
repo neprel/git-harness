@@ -229,7 +229,8 @@ def test_send_queue_and_retirement(request, monkeypatch):
     assert report["idle_cli_admission_exit"] == report["busy_cli_admission"]["exit"] == 0
     assert report["transition_cli_exit"] == 0
     assert report["transition_native_api_attempts"] == 1
-    assert report["external_timer_ended_and_fixture_cleaned"]
+    assert report["retired_route_refused_without_queue"]
+    assert report["external_timer_explicit_fixture_cleanup"]
     assert report["three_inputs_exactly_once"]
 
 

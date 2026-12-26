@@ -355,3 +355,10 @@ Current2b/source157 installed/source115/365TEST/7script parity in fresh d1e8bd4a
 ### Independent OC MCP actual PASS
 
 Fresh current-wheel parity115/365/7 precedes native-opencode-mcp2b:1test/0failure/0error/exit0/no private archive. Observed tool result/nested discovery/native+audited0/mock2/reject0/preview no writes. Exact successful84004767b84d removed/absence verified. No consent-menu, SEND/cold or final-SHA/bothOS credit.
+
+
+## 1fa SEND: external resource lifetime versus completed submission
+
+R1/manager classify unconditional external1h timer-death wait unsupported when route has left root but actual registered frontend/descriptor survive. Revised TEST requires real postretirement owning send guard zero native_client/queue, preserving prior actual completed ACCEPTED0. Only actual original record/proof plus workerPIDbirth positiveTrue/False, still-live Nativefrontend and unchanged selected actions/history permit existing exact captured stop. Active original and positively ended original are separate; unknown/replaced/foreign/refused preserve/fail. This is explicit fixture cleanup, never parent retirement credit; after stop require original end/record absence and frontend/descriptor/common preservation. No product/query service/model turn added.
+
+Actual Python worker publication/process/stop and actual Unix owning send consume the emitted controller block/helper:70 focused/70Python3.12 and574 broader affectedP/globalRuff403. Old2b source's existing AST retirement scope missed newcontextlib/write_private (4NameError setup failures), now corrected to known partial accepted count while unknown/same-root still cannot claim retirement. Initial Ruff unused-import/order failures are corrected, not product evidence. Native966a facts retain their actual scope; next SAME SEND run only under1fa/R1/parity.

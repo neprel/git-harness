@@ -332,11 +332,18 @@ def test_real_receipt_is_retained_before_the_controller_view_wait(
         assert "result" not in report
 
 
-def test_observed_retirement_is_retained_before_exact_worker_end_wait(tmp_path):
+@pytest.mark.parametrize("retired", [True, False])
+def test_actual_retired_send_guard_and_snapshot_precede_fixture_cleanup(
+    tmp_path, workspace, monkeypatch, retired
+):
     import contextlib
     import io
 
-    from git_harness.processes import ProcessIdentity
+    from git_harness.delivery import DeliveryStatus
+    from git_harness.harnesses.base import SendRequest
+    from git_harness.harnesses.opencode import send as operation
+    from git_harness.session import Target
+    from tests.unit.test_opencode_witness import native_witness
 
     scope, _, _, _ = observer(tmp_path)
     source = Path(__file__).parents[1] / "native/opencode/send_controller.py"
@@ -350,40 +357,60 @@ def test_observed_retirement_is_retained_before_exact_worker_end_wait(tmp_path):
     last = next(
         i
         for i, n in enumerate(exercise.body)
-        if isinstance(n, ast.While) and "process_alive" in ast.unparse(n.test)
+        if isinstance(n, ast.Expr)
+        and isinstance(n.value, ast.Call)
+        and ast.unparse(n.value.func) == "cleanup_external_timer"
     )
-    primary = RuntimeError("controlled worker wait")
+    primary = RuntimeError("controlled cleanup entry")
+    handle = (object(), {})
+    original_row = {}
+    entered = []
 
-    def interrupted(process):
+    def cleanup(target, original, captured, native):
+        assert original is original_row and captured is handle
+        retained = json.loads((tmp_path / "controller.json").read_text())
+        assert retained["transition_cli_exit"] == 0
+        assert retained["retired_route_refused_without_queue"] is True
+        entered.append(native)
         raise primary
 
-    scope["report"]["actual_view_revoked_after_real_receipt"] = True
-    scope.update(
-        contextlib=contextlib,
-        exit_code=0,
-        attempts=["accepted"],
-        output=io.StringIO("Message sent.\n"),
-        error=io.StringIO(),
-        count=lambda: 1,
-        before_count=1,
-        timer_record=SimpleNamespace(pid=os.getpid(), created_at=1),
-        ProcessIdentity=ProcessIdentity,
-        process_alive=interrupted,
-    )
-    with pytest.raises(RuntimeError) as failure:
-        exec(
-            compile(
-                ast.Module(body=exercise.body[first : last + 1], type_ignores=[]),
-                str(source),
-                "exec",
-            ),
-            scope,
+    with native_witness(workspace, monkeypatch) as (native, state):
+        state["value"] = "revoked" if retired else "current"
+        scope["report"]["actual_view_revoked_after_real_receipt"] = True
+        scope.update(
+            contextlib=contextlib,
+            exit_code=0,
+            attempts=["accepted"],
+            output=io.StringIO("Message sent.\n"),
+            error=io.StringIO(),
+            count=lambda: 1,
+            before_count=1,
+            operation=operation,
+            original=operation.native_client,
+            SendRequest=SendRequest,
+            DeliveryStatus=DeliveryStatus,
+            captured=native,
+            target=Target(workspace.work / "agent.json", workspace.work),
+            cleanup_external_timer=cleanup,
+            workers=[original_row],
+            timer_handle=handle,
         )
-    assert failure.value is primary
-    report = json.loads((tmp_path / "controller.json").read_text())
-    assert report["actual_view_revoked_after_real_receipt"] is True
-    assert report["transition_cli_exit"] == 0 and report["transition_native_api_attempts"] == 1
-    assert "external_timer_ended_and_fixture_cleaned" not in report and "result" not in report
+        with pytest.raises(RuntimeError if retired else AssertionError) as failure:
+            exec(
+                compile(
+                    ast.Module(body=exercise.body[first : last + 1], type_ignores=[]),
+                    str(source),
+                    "exec",
+                ),
+                scope,
+            )
+        if retired:
+            assert failure.value is primary and entered == [native]
+        else:
+            assert "retired route reached native queue client" in str(failure.value)
+            assert not entered
+    retained = json.loads((tmp_path / "controller.json").read_text()) if retired else {}
+    assert "external_timer_explicit_fixture_cleanup" not in retained and "result" not in retained
 
 
 def test_original_controller_failure_is_retained_before_cleanup_can_fail(tmp_path):
@@ -408,3 +435,129 @@ def test_original_controller_failure_is_retained_before_cleanup_can_fail(tmp_pat
         )
     assert failure.value is primary
     assert json.loads((tmp_path / "controller.json").read_text())["error"] == "PRIVATE_ORIGINAL"
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "active",
+        "ended",
+        "unknown-worker",
+        "unknown-native",
+        "replacement",
+        "foreign-row",
+        "refused",
+    ],
+)
+def test_send_cleanup_uses_only_actual_original_fixture_handle(
+    worker_spec, processes, tmp_path, monkeypatch, change
+):
+    import contextlib
+    import copy
+    import select
+    import sys
+
+    from git_harness import processes as service
+    from git_harness import session
+    from git_harness.errors import GitHarnessError
+    from git_harness.history import HistoryStore
+    from tests.support.worker_program import native_arguments
+
+    script = (
+        "import sys;sys.path.insert(0,sys.argv.pop(1));"
+        "from tests.support.worker_program import main;main()"
+    )
+    child = processes.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            script,
+            str(Path(__file__).parents[2]),
+            "--target",
+            str(worker_spec.target.path),
+            "--kind",
+            "timers",
+            "--configuration",
+            '{"every":3600}',
+            *native_arguments(worker_spec.native),
+        ]
+    )
+    assert select.select([child.stdout], [], [], 3)[0]
+    public = json.loads(child.stdout.readline())
+    original = service.read_workers(worker_spec.target, "timers")[0]
+    record = service._record(original, "timers")
+    assert public["id"] == record.identifier and original["status"] == "running"
+    proof = copy.deepcopy(service._worker_state(worker_spec.target, record))
+    assert proof["state"] == "running"
+    captured = (record, proof)
+    path = service._record_path(worker_spec.target, record)
+    if change == "ended":
+        child.terminate()
+        child.wait(timeout=2)
+    elif change == "replacement":
+        value = json.loads(path.read_text())
+        value["created_at"] += 1
+        session.atomic_json(path, value)
+    elif change == "foreign-row":
+        session.atomic_json(
+            path.with_name("22222222222242228222222222222222.pid"), json.loads(path.read_text())
+        )
+    actual_alive = session.process_alive
+    if change in {"unknown-worker", "unknown-native"}:
+        unknown = record.pid if change == "unknown-worker" else worker_spec.owner.process.pid
+        monkeypatch.setattr(
+            session,
+            "process_alive",
+            lambda process: None if process.pid == unknown else actual_alive(process),
+        )
+    source = Path(__file__).parents[1] / "native/opencode/send_controller.py"
+    function = next(
+        n
+        for n in ast.parse(source.read_text()).body
+        if isinstance(n, ast.FunctionDef) and n.name == "cleanup_external_timer"
+    )
+    scope = dict(
+        contextlib=contextlib, registration_bytes=registration_bytes, out=tmp_path, report={}
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), scope)
+    descriptor = worker_spec.target.path.read_bytes()
+    store = HistoryStore(worker_spec.target)
+    pin = store.pin()
+    before = {p: p.read_bytes() for p in path.parent.glob("*.pid")}
+    stop = service.stop_captured_workers
+    calls = []
+    primary = GitHarnessError("controlled", "fixture stop refused")
+
+    def cleanup(target, handles, timeout):
+        facts = json.loads((tmp_path / "external-timer.private.json").read_text())
+        assert type(facts["process_alive"]) is bool and facts["native_process_alive"] is True
+        assert handles == [captured]
+        calls.append(handles)
+        if change == "refused":
+            raise primary
+        return stop(target, handles, timeout)
+
+    monkeypatch.setattr(service, "stop_captured_workers", cleanup)
+    if change in {"active", "ended"}:
+        scope["cleanup_external_timer"](worker_spec.target, original, captured, worker_spec.native)
+        assert (
+            calls == [[captured]]
+            and actual_alive(service.ProcessIdentity(record.pid, record.created_at)) is False
+        )
+        assert service.read_workers(worker_spec.target, "timers") == []
+        assert scope["report"]["external_timer_explicit_fixture_cleanup"] is True
+        assert actual_alive(worker_spec.native.owner.process) is True
+    else:
+        with pytest.raises((AssertionError, GitHarnessError)) as error:
+            scope["cleanup_external_timer"](
+                worker_spec.target, original, captured, worker_spec.native
+            )
+        if change == "refused":
+            assert error.value is primary and calls == [[captured]]
+        else:
+            assert not calls
+        assert all(p.read_bytes() == data for p, data in before.items())
+        assert "external_timer_explicit_fixture_cleanup" not in scope["report"]
+    assert worker_spec.target.path.read_bytes() == descriptor and store.pin() == pin
+    assert (tmp_path / "external-timer.private.json").stat().st_mode & 0o777 == 0o600

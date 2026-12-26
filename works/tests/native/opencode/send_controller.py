@@ -181,22 +181,83 @@ def pump(delay=0.02):
         time.sleep(delay)
 
 
+def cleanup_external_timer(target, original, captured, native):
+    """Explicitly close only this fixture resource, preserving the live frontend."""
+    from git_harness.history import HistoryStore
+    from git_harness.processes import (
+        ProcessIdentity,
+        _resource_owner,
+        _worker_state,
+        read_workers,
+        stop_captured_workers,
+    )
+    from git_harness.session import action_endpoints, atomic_json, process_alive, read_registration
+
+    descriptor = registration_bytes(target)
+    store = HistoryStore(target)
+    pin = store.pin()
+    identity = ProcessIdentity(original["pid"], original["created_at"])
+    alive = process_alive(identity)
+    rows = read_workers(target, "timers")
+    assert native.owner is not None
+    native_alive = process_alive(native.owner.process)
+    facts = {
+        "original_record": original,
+        "original_proof": captured[1],
+        "current": rows[:2],
+        "row_count": len(rows),
+        "process_alive": alive,
+        "native_process_alive": native_alive,
+    }
+    try:
+        if rows:
+            facts["current_proof"] = _worker_state(target, captured[0])
+    finally:
+        with contextlib.suppress(Exception):
+            atomic_json(out / "external-timer.private.json", facts)
+    assert type(alive) is bool and native_alive is True
+    data = read_registration(target)
+    assert data["agent_id"] == native.owner.agent_id and data["harness"] == native.harness
+    selected = data[native.harness]
+    assert selected["session_id"] == native.session_id
+    assert action_endpoints(selected) == action_endpoints(native.endpoints)
+    assert _resource_owner(captured[1]["owner"]) == native.owner
+    assert len(rows) <= 1 and all(
+        {k: v for k, v in row.items() if k != "status"}
+        == {k: v for k, v in original.items() if k != "status"}
+        for row in rows
+    ), "captured fixture worker record changed"
+    assert rows or alive is False
+    if rows:
+        assert rows[0]["status"] == ("running" if alive else "stale")
+        proof = facts["current_proof"]
+        assert proof["state"] in {"running", "closed"}
+        assert {k: v for k, v in proof.items() if k != "state"} == {
+            k: v for k, v in captured[1].items() if k != "state"
+        }
+    assert registration_bytes(target) == descriptor and store.pin() == pin
+    assert stop_captured_workers(target, [captured], 15) == [original["id"]]
+    assert process_alive(identity) is False and read_workers(target, "timers") == []
+    assert process_alive(native.owner.process) is True
+    assert registration_bytes(target) == descriptor and store.pin() == pin
+    report["external_timer_explicit_fixture_cleanup"] = True
+
+
 def exercise(url, sid, target, environment):
     from git_harness.cli import main
-    from git_harness.errors import GitHarnessError
+    from git_harness.delivery import DeliveryStatus
     from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import SendRequest
     from git_harness.harnesses.opencode import send as operation
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.harnesses.opencode.witness import current
     from git_harness.history import EventKind, Role
     from git_harness.processes import (
-        ProcessIdentity,
         _record,
         _worker_state,
         read_workers,
-        stop_captured_workers,
     )
-    from git_harness.session import current_session, process_alive, read_registration
+    from git_harness.session import current_session, read_registration
 
     data = read_registration(target)
     readiness = registration_bytes(target)
@@ -325,36 +386,28 @@ def exercise(url, sid, target, environment):
     assert count() == before_count
     report["transition_cli_exit"] = exit_code
     report["transition_native_api_attempts"] = len(attempts)
-    timer_process = ProcessIdentity(timer_record.pid, timer_record.created_at)
+
+    def forbidden_client(native):
+        raise AssertionError("retired route reached native queue client")
+
+    operation.native_client = forbidden_client
+    try:
+        refused = operation.send(
+            SendRequest(
+                captured,
+                "RETIRED_ROUTE_MUST_NOT_SUBMIT",
+                15,
+                expected_owner=captured.owner,
+                registration_path=target.path,
+            )
+        )
+    finally:
+        operation.native_client = original
+    assert refused.status is DeliveryStatus.UNCERTAIN
+    report["retired_route_refused_without_queue"] = True
     with contextlib.suppress(Exception):
         write_private()
-    while process_alive(timer_process) is True:
-        pump()
-    assert process_alive(timer_process) is False
-    # Preserve only this exact fixture resource, privately before guarded cleanup.
-    timer_facts = {"original_record": workers[0], "original_proof": timer_handle[1]}
-    try:
-        timer_facts["current"] = [
-            row
-            for row in read_workers(target, "timers")
-            if row.get("id") == timer_record.identifier
-        ]
-        timer_facts["current_proof"] = _worker_state(target, timer_record)
-    except (OSError, ValueError, KeyError, GitHarnessError) as failure:
-        timer_facts["read_error_type"] = type(failure).__name__
-    try:
-        with open(
-            out / "external-timer.private.json",
-            "x",
-            encoding="utf-8",
-            opener=lambda name, flags: os.open(name, flags, 0o600),
-        ) as capture:
-            json.dump(timer_facts, capture)
-    except OSError as failure:
-        report["timer_capture_error_type"] = type(failure).__name__
-    assert stop_captured_workers(target, (timer_handle,), 15) == [timer_record.identifier]
-    assert not read_workers(target, "timers")
-    report["external_timer_ended_and_fixture_cleaned"] = True
+    cleanup_external_timer(target, workers[0], timer_handle, captured)
     Path(os.environ["TASK013_RELEASE"]).write_text("release fixed local response")
     progress("reply")
     api = Client(Endpoint(url, password="local-dummy"), server.pid)

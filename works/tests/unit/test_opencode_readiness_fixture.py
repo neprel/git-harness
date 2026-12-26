@@ -575,6 +575,7 @@ def test_retirement_after_real_receipt_queries_current_root_without_retrying_que
     tmp_path, monkeypatch, state
 ):
     import ast
+    import contextlib
     import os
     from pathlib import Path
 
@@ -616,13 +617,15 @@ def test_retirement_after_real_receipt_queries_current_root_without_retrying_que
         target=target,
         Path=Path,
         os=os,
+        contextlib=contextlib,
+        write_private=lambda: None,
     )
     exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), scope)
     client, backend = scope["wrapped_client"](captured)
     if state in {"same-root", "unknown"}:
         with pytest.raises(RuntimeError, match="without verified retirement"):
             client.queue("exact 世界\ntext")
-        assert not report
+        assert report == {"transition_native_api_attempts": 1}
     else:
         assert client.queue("exact 世界\ntext") is result
         assert report["actual_view_revoked_after_real_receipt"] is True
