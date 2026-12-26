@@ -37,6 +37,7 @@ from git_harness.processes import (
 )
 from git_harness.session import (
     Target,
+    action_endpoints,
     current_session,
     process_alive,
     process_descends,
@@ -1693,7 +1694,7 @@ class Scenario:
             assert data["agent_id"] == original.owner.agent_id and data["harness"] == "claude"
             selected = data["claude"]
             assert selected.get("socket") == original.endpoints["socket"]
-            assert set(selected) == {"session_id", "socket"}
+            assert action_endpoints(selected) == {"socket": original.endpoints["socket"]}
             self.state["clear_publication"] = {
                 "old_selected": selected["session_id"] == original.session_id,
                 "new_selected": selected["session_id"] == changed_sid,
