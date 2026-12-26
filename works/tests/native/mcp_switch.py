@@ -267,7 +267,7 @@ class Switch(Cycle):
         self.report["visible_selection"] = facts
         atomic_json(self.out / "controller.json", self.report)
 
-    def capture_saved_worker(self, native, worker, definition, parent_created):
+    def capture_saved_worker(self, native, worker, definition, parent_created, previous_id=None):
         rows = read_workers(self.target, "timers")
         assert len(rows) == 1 and rows[0]["status"] == "running"
         original = rows[0]
@@ -286,6 +286,7 @@ class Switch(Cycle):
             },
         }
         if parent_created:
+            assert previous_id and original["id"] != previous_id, "restored worker UUID was reused"
             core = ProcessIdentity(self.pane.pid, self.pane.birth)
             assert process_alive(core) is True and process_alive(worker) is True
             process = psutil.Process(worker.pid)
@@ -390,7 +391,7 @@ class Switch(Cycle):
         )
         self.trust_disposable_project()
         prior, predecessor = (), None
-        timer_definition = previous_worker = previous_native = None
+        timer_definition = previous_worker = previous_native = previous_worker_id = None
         for phase, client in enumerate(ORDER):
             row = {"harness": client, "stage": "starting"}
             self.report["phases"].append(row)
@@ -465,7 +466,7 @@ class Switch(Cycle):
                 ),
             )
             original_worker, worker_handle = self.capture_saved_worker(
-                native, worker, timer_definition, phase > 0
+                native, worker, timer_definition, phase > 0, previous_worker_id
             )
             if previous_worker is not None:
                 assert worker != previous_worker and process_alive(previous_worker) is False
@@ -524,6 +525,7 @@ class Switch(Cycle):
             )
             prior, predecessor = after.events, visible
             previous_worker, previous_native = worker, native
+            previous_worker_id = original_worker["id"]
             row.update(
                 stage="closed",
                 foreground_exit=0,

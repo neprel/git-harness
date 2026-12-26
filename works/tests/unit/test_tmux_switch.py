@@ -830,7 +830,9 @@ def test_switch_checks_durable_history_after_normal_managed_exit(tmp_path, monke
         return "external_fixture"
 
     monkeypatch.setattr(
-        mcp_switch.Switch, "capture_saved_worker", lambda *args: (object(), object())
+        mcp_switch.Switch,
+        "capture_saved_worker",
+        lambda *args: ({"id": "controlled-worker"}, object()),
     )
     monkeypatch.setattr(mcp_switch.Switch, "finish_saved_worker", cleanup)
     monkeypatch.setattr(mcp_switch, "ORDER", ("claude",))
@@ -1313,10 +1315,15 @@ with worker(spec,lambda:None) as (record,duplicate):
     case.out, case.report = workspace.root, {"phases": []}
     original, captured = case.capture_saved_worker(native, worker, definition, False)
     case.pane = SimpleNamespace(pid=os.getpid(), birth=psutil.Process().create_time())
-    assert case.capture_saved_worker(native, worker, definition, True) == (original, captured)
+    assert case.capture_saved_worker(native, worker, definition, True, "previous-worker") == (
+        original,
+        captured,
+    )
+    with pytest.raises(AssertionError, match="restored worker UUID was reused"):
+        case.capture_saved_worker(native, worker, definition, True, original["id"])
     case.pane.birth += 1
     with pytest.raises(AssertionError):
-        case.capture_saved_worker(native, worker, definition, True)
+        case.capture_saved_worker(native, worker, definition, True, "previous-worker")
     captured = (captured[0], copy.deepcopy(captured[1]))
     native_child.terminate()
     native_child.wait(timeout=3)
