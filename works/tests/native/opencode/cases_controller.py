@@ -257,12 +257,13 @@ def launch_case(label, cwd, argument, selected, names):
     record["backend_alive_after_view"] = psutil.Process(connection["pid"]).is_running()
     assert record["backend_alive_after_view"]
     if other is not None:
-        assert not api.busy(sid, cwd, 3)
-        assert api.busy(other, cwd, 3), "managed quit interrupted another session"
-        record["pending_quit_settled_original_only"] = True
-        # Fixture cleanup only, after proving production preserved the other SID.
+        assert api.busy(sid, cwd, 3), "view detach interrupted shared session work"
+        assert api.busy(other, cwd, 3), "view detach interrupted another session"
+        record["pending_quit_preserved_shared_work"] = True
+        # Explicit fixture cleanup only, after proving both executions survived.
+        api.interrupt(sid, cwd, 3)
         api.interrupt(other, cwd, 3)
-        wait_for(lambda: not api.busy(other, cwd, 3))
+        wait_for(lambda: not api.busy(sid, cwd, 3) and not api.busy(other, cwd, 3))
         Path(env["TASK013_RELEASE"]).write_text("release fixture-only pending responses")
     assert b"native integration did not confirm init" not in transcript
     progress("cleanup-io")

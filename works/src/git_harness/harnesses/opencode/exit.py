@@ -1,6 +1,4 @@
-"""Settle only the captured managed SID before Core's guarded checkpoint."""
-
-import time
+"""Validate a detached frontend before checkpointing its retained source."""
 
 import psutil
 
@@ -17,31 +15,35 @@ from .api import APIError
 
 
 def prepare(request):
-    """One optional interrupt, then read-only guards; never pause a shared server."""
+    """Read-only guards; view exit never interrupts server-owned session work."""
     native = request.session
     budget = Budget(request.timeout)
 
     def unavailable():
         return GitHarnessError(
             "native_exit_unavailable",
-            "original native session could not be settled for checkpoint",
+            "original native view could not be verified for checkpoint",
             ExitCode.UNCERTAIN,
         )
 
     try:
         if (
             request.registration_path is None
-            or native.harness != "opencode" or native.owner is None
+            or native.harness != "opencode"
+            or native.owner is None
             or process_alive(native.owner.process) is not False
         ):
             raise unavailable()
         target = Target(request.registration_path, native.launch_directory)
         before = read_registration(target)
         if (
-            before["agent_id"] != native.owner.agent_id or before["harness"] != "opencode"
+            before["agent_id"] != native.owner.agent_id
+            or before["harness"] != "opencode"
             or before["opencode"].get("session_id") != native.session_id
-            or any(before["opencode"].get(key) != native.endpoints.get(key)
-                   for key in ("socket", "url"))
+            or any(
+                before["opencode"].get(key) != native.endpoints.get(key)
+                for key in ("socket", "url")
+            )
         ):
             raise unavailable()
         value, backend = witness.reference(native)
@@ -62,25 +64,14 @@ def prepare(request):
             ):
                 raise unavailable()
             origin.recheck(selected, backend, client)
-
-        def busy():
-            associated()
-            active = client.busy(native.session_id, native.launch_directory, budget.remaining())
-            associated()
-            if type(active) is not bool:
+            if not same_registration(read_registration(target), before):
                 raise unavailable()
-            return active
 
-        if busy():
-            # Acceptance is not settlement. Never retry an ambiguous POST.
-            client.interrupt(native.session_id, native.launch_directory, budget.remaining())
-            while busy():
-                time.sleep(min(0.01, budget.remaining()))
+        associated()
 
         def guard():
             try:
-                if busy():
-                    raise unavailable()  # Observed restart never gets a second interrupt.
+                associated()
             except (APIError, OSError, ValueError, psutil.Error) as error:
                 raise unavailable() from error
 

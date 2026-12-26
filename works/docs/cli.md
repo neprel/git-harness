@@ -110,7 +110,7 @@ or pane alone does not prove availability. Check is an observation, not a promis
 that the next send will succeed. For OpenCode, `check` can report verified
 backend activity after the foreground TUI has ended. This does not prove a
 current TUI or permit delivery; unknown backend state stays unknown. Normal
-managed quit settles only the original SID before checkpointing; see
+managed view exit detaches without interrupting its shared session or backend; see
 [OpenCode history boundaries](history.md).
 
 ## config

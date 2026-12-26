@@ -144,9 +144,10 @@ nested target/configuration/launch checks, and cold history import/recovery/Core
 resume. They run the current Python environment's product, with the existing
 fixed loopback provider and per-test private paths. Historical frozen probe
 archives and passing reports are not their execution source. One existing managed-launch
-subcase holds work in two fixture SIDs on the same backend. Normal Core quit must
-settle only the selected SID while the other remains active and the shared
-backend survives, before explicit fixture cleanup. No new job or pair is added.
+subcase holds work in two fixture SIDs on the same backend. Normal Core view
+exit must leave both executions and the shared backend alive, before explicit
+fixture-only interruption/cleanup. Owning Python/API detach controls do not
+qualify that changed Native path; its actual execution remains TASK-108. No new job or pair is added.
 
 Codex's reusable acceptance test is `tests/native/test_codex.py`, with the reviewed
 controller, protocol and export helpers in `tests/native/codex/`. It runs the

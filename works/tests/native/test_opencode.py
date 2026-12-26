@@ -168,7 +168,7 @@ def _exercise(request, monkeypatch, scenario):
                 report = json.loads((out / "controller.json").read_text())
                 assert report["result"] == "passed" and not report["forced_tui"]
                 if scenario == "cases":
-                    assert report["cases"][0]["pending_quit_settled_original_only"] is True
+                    assert report["cases"][0]["pending_quit_preserved_shared_work"] is True
                 if scenario in {"family", "send"}:
                     assert not report["forced_server"] and report["server_exit"] == 0
                 else:
