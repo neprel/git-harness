@@ -236,3 +236,10 @@ No counterexample reproduces905's unconfirmed-parent result. Its generic warning
 ### Exact candidate map before completed Core readback
 
 Before spending manager74e23554's next same-node allowance, the actual Core control was strengthened to pause read_history after the durable candidate/map update.682's unresolved-is-None assertion gives1RED on this real intermediate state. The fixture now permits only matching canonical IDs, actual candidate SID, unchanged copied map/location and absent action endpoint to remain pending until Core finishes its verification. No SDK query or readiness follows from that candidate; changed/foreign/map/action/process/error paths still fail.181 affected checks/nine Python3.12 controls/Ruff pass. This is a controlled Core publication fact, not a retrospective905 cause claim or new Native pass.
+
+
+### Canceled all-client preparation, selected Pi parity
+
+The corrected existing Dockerfile build completed dependencies and Codex/Claude/OC/Pi provisioning, then AG download emitted no new phase for over14min. Bounded source inspection confirms existing download() has a200MiB byte bound and no wall timeout; no slow-versus-stalled conclusion is supported. Manager selected cancellation of only owned28724, retaining its log; exit130 and explicit build CANCELED/context canceled confirm cancellation. No image success, global prune, timeout/tool/downloader change or Native client invocation occurred during preparation. All-client build follows d76 product diagnostics when actually needed.
+
+Already prepared selected Pi image still matches current source115/TEST365/script7/installed115 and loads actual a02 helper through the read-only same-path overlay. R1 refinement has no additional finding. The existing74e same-node Native allowance remains one corrected case, no added turns/query/policy/watchdog. No resulting Pi pass is claimed at this checkpoint.
