@@ -31,83 +31,60 @@ adapters never import argparse or use CLI exit codes. The test-only FakeHarness
 provides discovery, probe, launch planning, delivery, portable history read/write,
 configuration and an extra option without modifying common code.
 
-NativeSession.history_context is optional opaque noncredential adapter metadata.
-Common history storage preserves it in verified import candidates and checkpoints,
-with exact candidate equality and unchanged promotion; None stays omitted on disk.
-The owning adapter must verify the actual origin/SID/native prefix, not just
-context equality. A persisted read without enrollment can reconstruct its captured canonical
-directory; selected/enrolled reads and new write results retain their exact
-directory checks. Context grants no current owner authority and cannot repair a
-missing selected proof. Old-shaped records remain valid; older binaries can reject
-records that use the new optional field.
+`NativeSession` carries the actual Native SID, cwd, action endpoints and an
+optional process association captured in memory. A PID and creation time bind
+that process; constructing the dataclass does not verify it. Current actions
+must pass the owning adapter's process, profile, target and recipient checks.
+Saved addressing or history data grants no current process authority.
 
-ProbeRequest has optional registration_path after expected_input, defaulting to
-None. Core forwards its already selected canonical Target.path through session,
-delivery, worker, launch and import-activity checks. It does not complete a suffix
-again or infer a target from the cwd. Existing constructors retain their meaning;
-dataclass equality and asdict include the additional field. Other adapters may
-ignore it. A harness uses this path only to select independently validated
-pending/checkpoint/owner records; it is not ownership or inactivity evidence.
-Internal calls with no selected target retain None. Ambiguous Pi associations
-remain unknown, including a foreign file sharing the canonical history directory.
+`history_context` is optional opaque, noncredential source metadata. Core does
+not parse Native schemas. Existing per-harness descriptor fields retain necessary
+read coordinates and exact import identity. An owning reader validates those
+coordinates against the selected environment, Native SID and source. A first
+unbound lookup can establish the actual cwd; later reads with captured context
+or path must keep that cwd. No runtime generation or saved owner is reconstructed.
 
-LaunchRequest carries the selected canonical registration_path separately from
-launch_directory, environment and optional session_id. Each target folder uses
-one configured registration; directory and filename follow GIT_HARNESS_DIR and
-GIT_HARNESS_FILE. Preserve explicit file selection and canonical aliases without
-another suffix completion. Launch planning is read-only. It produces an argument tuple, cwd and environment;
-it does not spawn or write native configuration/history. A saved session ID means
-resume that exact session; never silently fall back to a fresh one. Common launch
-code validates the plan, inherits terminal I/O and returns the child status.
-Capabilities.identity_environment declares verified identity variable names owned
-by the adapter. Common code removes the declared union before planning, preserves
-other auth/configuration variables and never prints environment values. An adapter
-may explicitly supply identity for the requested launch. OpenCode declares its
-private child-startup file selection so inherited selections are removed before
-a fresh one is supplied; it is not a public environment setting or owner proof.
-Send requires a native session, timeout and expected runtime owner. Discovery
-receives an explicitly scoped environment/hook payload. A process ID plus its
-creation time and a runtime identifier distinguish same-ID resumes. These typed
-values carry evidence; a dataclass constructor does not verify OS ownership.
-Adapters must validate liveness/identity before admitting operations.
+`ProbeRequest.registration_path` and `SendRequest.registration_path` carry the
+canonical selected file. Native target validation remains inside the adapter;
+Core does not append a filename again. `LaunchRequest` separately carries cwd,
+registration path, environment and an optional exact requested SID. Launch
+planning is read-only and returns argv/cwd/environment. Common code inherits
+Native terminal streams, spawns the plan and preserves the child's nonzero status.
+A saved SID must not silently become a new conversation.
 
-`history.py` owns the version1 event model, version2 shared index, version1 local
-checkpoint record, native cursor, projection and loss contracts. Valid legacy
-version1 indexes remain readable under their existing local guards. Kinds admit
-user/assistant text, linked tools/results, supported images
-and compaction summaries. The types intentionally omit arbitrary reasoning,
-system/developer context and raw native payloads. `HistoryStore` implements strict
-versioned JSONL, index validation, source checkpoints, verified projection mapping,
-rotation and journal recovery. Use its lock-scoped writer for history mutations;
-read-only status does not enable storage. See [history](history.md) for the storage
-contract. `synchronize` is the shared sync/run operation; neither command invokes
-another CLI parser or process for synchronization. `HistoryStore.preview()` uses
-the same checkpoint/rotation/publication validation in memory, with no temporary
-files, lock creation, recovery or native writes. Concurrent snapshot changes fail
-with conflict. `launch.py` owns generic interactive process/lease orchestration. The accepted TASK-001 mapping is
-in the [probe report](../../probes/TASK-001/report.md).
+`Capabilities.identity_environment` declares the adapter's identity variables.
+Core removes the declared union before launch planning and preserves unrelated
+model, provider, auth and configuration values. An adapter may supply verified
+identity for its requested child. Versions reported by capability metadata are
+test evidence, not a version-number admission list.
 
-HistorySnapshot.portable_sessions contains provenance/projection metadata;
-HistorySnapshot.sessions contains complete operational local SessionCheckpoint
-values. A portable source-at-tip can have no local cursor or Native binding.
-Never construct a receiving NativeSession or inspect source-machine paths from
-that provenance alone. Retain all older local references and exact opaque context
-in the existing ignored HistoryStore runtime, with paired shared/local journal
-recovery under its existing lease. Normal durable version1 conversion changes
-metadata only; preview performs no conversion. See the versioned
-[serialization mapping](history.md#portable-metadata-and-local-checkpoints).
+`history.py` owns the portable event model, chronological event-ID union, existing
+JSONL/index storage, loss accounting and short locked saves. Native cursors are
+reader-local RAM values; ordinary full-source collection never saves a cursor,
+offset, source hash or graph checkpoint. Existing legacy cursor/journal readers
+serve guarded recovery only. See [history](history.md#portable-history-and-local-source-data).
 
-`session.py` implements target resolution, registration, local runtime proof and
-read-only inspection; see [registration](registration.md). `processes.py` owns
-worker leases/startup/records/stop; see [workers](workers.md). `delivery.py`
-defines common delivery outcomes. `delivery.py` also owns
-serialized native-first delivery, and `tmux.py` owns guarded terminal fallback;
-see [delivery](delivery.md). Native formats, hooks,
-configuration merge and resources remain inside each harness package. Load
-resources with `importlib.resources`; the wheel contains the reserved OpenCode
-`plugin.ts` and Pi `extension.ts`. No Codex/Claude JSON templates are shipped.
-Future implementation must preserve this boundary and verify supported native
-versions before enabling a capability.
+`HistoryStore` reads actual segments and rebuilds derived summaries. The existing
+index retains authoritative content-free loss metadata. Its writer validates
+identity/content and tool links before publishing additions through adjacent
+atomic files. A later full scan completes interrupted saves by ID. Preview
+performs validation in memory without locks, recovery, temporary files or Native
+writes. Read-only status never enables storage.
+
+`synchronize` is the common sync/run operation; it invokes owning readers directly,
+not another CLI process. Native I/O happens outside short history/target locks.
+Selection and history pins are rechecked before collection or launch publication.
+`launch.py` owns the serial five-second parent loop, startup/final collection and
+exact resources created by that parent. There is no detached collector or durable
+read-progress tree. Direct callbacks remain lightweight.
+
+`session.py` owns target resolution, selected addressing and fresh Native
+discovery; see [registration](registration.md). `processes.py` owns actual worker
+records, resource locks/startup/stop; see [workers](workers.md). `delivery.py`
+owns typed delivery outcomes and guarded dispatch. `tmux.py` owns separately
+attested terminal fallback; see [delivery](delivery.md). Native formats, hooks,
+configuration and resources remain in each harness package. Packaged OpenCode
+`plugin.ts` and Pi `extension.ts` use `importlib.resources`.
 
 ProbeResult.safe_queue attests that the native transport can safely admit queued
 messages in the reported state. ProbeResult.safe_terminal defaults to false;
@@ -120,49 +97,39 @@ Pane presence is insufficient. Delivery requires this separate attestation plus
 OS foreground and bracketed-paste checks before tmux submission. No built-in
 adapter currently attests a safe native terminal state.
 
-Native readers return either validated ReadHistoryResult, Unsupported or exact
-MissingHistory(session, reason). MissingHistory attests absence of that requested
-native history. Transport errors and empty event tuples are not missing evidence.
-Readers must bind events to exact session/cursor/provenance, validate the entire
-consumed prefix and return new portable events with incremental source omissions.
-An adapter can explicitly set internal `losses_cumulative=True` for full validated
-prefix totals. Core compares those totals with the exact same-source loss ledger,
-adds only nonnegative differences and refuses a decreased or missing prior count.
-Loss-only updates preserve conversation events and do not select another source;
-other readers retain incremental behavior. This flag is not a CLI or JSON field.
-An imported prefix must carry the verified canonical ProjectionBoundary needed to
-resolve an interrupted import; never infer lineage from text equality.
+Native readers return validated `ReadHistoryResult`, `Unsupported` or exact
+`MissingHistory(session, reason)`. An empty event tuple or transport error does
+not prove missing history. Full reads bind SID/cwd/profile/provenance and preserve
+complete supported events, Native clocks, branch selection and omission totals.
+Core reconciles full-source loss totals by source/reason. Missing/invalid ordering
+clocks use deterministic Native order; writers still require valid serialized
+clocks where their Native format requires them.
 
-Native writers create a new inactive native session and return a verified exact
-identity, requested canonical projection and transformation/omission counts. They
-must not edit an active or existing native history. Shared code persists a private
-content-free known candidate before readback, reads its exact cursor/projection,
-checks ordered portable payload digests when no transformations were reported,
-then probes inactivity before completing the mapping. Lossy projection verification
-requires trustworthy adapter-native prefix/projection evidence. An uncertain writer
-or readback leaves the import unresolved. Retrying synchronization reads a known
-candidate; it never repeats a potentially completed native write. An unknown
-candidate requires an explicit exact session and verified full projection proof.
+Native writers create a new inactive destination without editing an existing
+conversation. They return its actual SID, requested projection, losses and exact
+copied Native events after owning validation. Core stores copied IDs/content
+identities and original canonical IDs, then validates readback. Only proven copied
+events are excluded from export; new own turns in the same read remain collectable.
+Missing copies cannot count as coverage or silently cause a replacement import.
 
-Run supplies a neutral pre-materialization guard to the shared synchronization
-operation; direct sync uses that same activity guard at the common boundary.
-Both check every exact retained local source/destination/writer, including older
-projections when agent.json is absent, before creating another import intent or
-Native write. Portable-only source IDs require no source-machine query. Explicit
-sync retains its independent checkpoint behavior. Native probes remain
-inside their adapters; the guard introduces no native format or name logic.
+One unresolved creation outcome is saved in the existing descriptor before the
+Native call. Unknown outcomes block only automatic recreation of that import.
+Known candidate readback can complete identity mapping without another write;
+older verified SID maps survive later attempts. There is no new import broker,
+progress file or global launch/message veto. Owning mutation inactivity checks
+remain separate from ordinary read availability.
 
-SyncResult.history_pin is private launch metadata and excluded from public JSON.
-HistoryPin binds physical shared-index, local-checkpoint and import digests,
-including absence. A missing index is disabled only when no conflicting local
-checkpoint/import/recovery evidence survives. Normal run enables storage under the existing writer lease;
-the positively verified empty-session plan also binds its empty store under that
-lease. The pin is captured before the lease ends; preview pins
-its physical initial state while computing planned changes in memory.
-HistoryStore.unchanged(pin) acquires the same OS lease as all history writers and
-validates the pinned state without enable/recovery. Launch nests the target lock
-inside that lease only for final proof/spawn, then releases both before waiting.
+Portable receiving preparation uses actual receiving environment/target and
+existing materialization outcomes. Copied provenance alone does not establish a
+local source. Same-context lost-source continuation requires the saved-history
+choice; corruption and unresolved imports cannot bypass it. Disclosure distinguishes
+saved context from latest source catch-up. See [handoff](history.md#git-handoff).
 
+`SyncResult.history_pin` is internal launch data, excluded from public JSON. It
+binds current common files and any legacy recovery data; selected descriptor
+identity is checked independently. Final spawn briefly holds the same history
+serialization and target lock, then releases both before waiting. Native reads,
+terminal prompts and child exit waits never run under those locks.
 
 ConfigureRequest separates the fixed launch directory (for legacy instruction cleanup and ignores)
 from the selected integration directory. Its executable tuple is an installed,

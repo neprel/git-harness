@@ -10,7 +10,7 @@ import pytest
 from git_harness import history, session
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import Activity, Capabilities, Capability, ProbeResult, Unsupported
-from git_harness.history import HistoryConflict, SourceIdentity
+from git_harness.history import SourceIdentity
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner, Target
 
@@ -63,16 +63,20 @@ def sources(workspace, processes):
     )
 
 
-
-def route(sources, data, source, *, context=None):
-    service = object.__new__(history._Synchronization)
-    service.store = SimpleNamespace(target=sources.target)
-    entries = {} if context is None else {source.key: SimpleNamespace(history_context=context)}
-    service.writer = SimpleNamespace(snapshot=SimpleNamespace(sessions=entries))
-    service.data = data
-    service.current = SourceIdentity(data["harness"], data[data["harness"]]["session_id"])
-    service.request = SimpleNamespace(expected_owner=None, timeout=2)
-    service.adapters, service.environment = sources.adapters, {}
+def route(sources, data, source):
+    service = history._Synchronization(
+        history.HistoryStore(sources.target),
+        sources.adapters,
+        {},
+        history.SyncRequest(2),
+        data,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+    )
     return service.native(source)
 
 
@@ -99,7 +103,7 @@ def test_switches_keep_former_cwd_read_origin_and_public_saved_id(sources, works
         data, child, _ = sources.register(name, name + "-SID", None)
         sources.end(child)
     assert data["alpha"]["session_id"] == "SID-A"
-    restored, = session.retained_native_sessions(sources.target, "alpha", "SID-A")
+    (restored,) = session.retained_native_sessions(sources.target, "alpha", "SID-A")
     assert (restored.launch_directory, restored.history_context) == (actual, native.history_context)
     assert not restored.endpoints and restored.owner is None
     selected = route(sources, data, SourceIdentity("alpha", "SID-A"))
@@ -107,20 +111,12 @@ def test_switches_keep_former_cwd_read_origin_and_public_saved_id(sources, works
     assert data["agent_id"] == original["agent_id"]
 
 
-def test_checkpoint_cannot_erase_or_contradict_saved_read_origin(sources):
-    data, _, native = sources.register()
-    source = SourceIdentity(native.harness, native.session_id)
-    assert route(sources, data, source).history_context == native.history_context
-    with pytest.raises(HistoryConflict, match="contexts disagree"):
-        route(sources, data, source, context="contradictory-origin")
-
-
 def test_new_sid_keeps_older_data_only_source(sources):
     _, child, _ = sources.register()
     sources.end(child)
     data, _, native = sources.register("alpha", "SID-NEW", "origin-new")
     assert data["alpha"]["session_id"] == "SID-NEW"
-    prior, = session.retained_native_sessions(sources.target, "alpha", "SID-A")
+    (prior,) = session.retained_native_sessions(sources.target, "alpha", "SID-A")
     assert prior.history_context == "opaque-origin-A" and prior.owner is None
     assert session.native_session(sources.target, data).history_context == native.history_context
 
@@ -141,6 +137,8 @@ def test_only_caller_memory_can_supply_original_process(sources):
     assert session.native_session(sources.target, data).owner is None
     owner = replace(native.owner, agent_id=data["agent_id"])
     assert session.native_session(sources.target, data, owner).owner == owner
-    assert session.retained_native_sessions(sources.target, "alpha", "SID-A") == ()
+    (retained,) = session.retained_native_sessions(sources.target, "alpha", "SID-A")
+    assert retained.owner is None and retained.runtime_context is None
+    assert retained.launch_directory == native.launch_directory
     with pytest.raises(GitHarnessError, match="captured owner"):
         session.native_session(sources.target, data, replace(owner, agent_id="foreign"))

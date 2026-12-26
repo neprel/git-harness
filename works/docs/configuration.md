@@ -58,15 +58,12 @@ SID; changing it requires an explicit managed/user selection. A shell's
 `CODEX_THREAD_ID` alone is insufficient discovery. Same-location package updates
 keep configured commands valid; if the executable moves, rerun config.
 
-Codex managed run uses the supported Native-owned local daemon and remote TUI,
-or joins an already validated selected backend. The foreground view detaches on
-exit; Git Harness does not stop that shared backend or other views. Check/message
-do not start a backend. Fresh intent may create a real zero-turn Native root;
-Continue/resume retains its exact saved SID. Receiving cwd/HOME/profile, loader,
-model/gateway and Native policy remain in effect. Native may apply its own project
-trust rule during root creation; Git Harness supplies no trust/permission override.
-Actual mode/platform results remain version-scoped in the verification guide.
-Unknown interfaces refuse rather than select a substitute client or conversation.
+Codex managed run uses its ordinary private backend and remote TUI children.
+Continue/resume retains the exact requested SID. Receiving cwd/HOME/profile,
+loader, model/gateway and Native policy remain in effect. Git Harness does not
+create threads through an API, manage a shared daemon, or override trust and
+permissions. Check/message do not start a backend. Actual current-client/platform
+qualification is separate from source controls; unknown interfaces refuse.
 Completed queue submission is distinct from model processing; no terminal fallback
 is enabled from visible composer text. Managed cleanup covers exact workers the
 parent created. For later external CLI workers, use their exact selectors/normal

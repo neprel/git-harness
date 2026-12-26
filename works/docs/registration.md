@@ -33,38 +33,18 @@ not qualify an authenticated shared mode. Missing Native authentication or an
 unprovable current view is an operation limitation, not permission to borrow
 credentials, force a feature flag or invent a frontend registry.
 
-OpenCode views can use one server-owned session. Closing a managed view does not
-send a SID-wide interrupt or stop shared work/backend; explicit Native session
-interruption remains session-wide. Codex similarly distinguishes joining a server
-from creating an independent writer; preserve Native writer-lock refusals. A
-shared server PID/socket alone is not the current visible frontend. Changed
-shared-view modes require their own actual TASK-108 qualification; source and
-synthetic controls do not establish synchronized terminal rendering.
+Managed OpenCode uses the existing captured frontend/backend/session association.
+On view exit, its owning adapter can settle that captured SID through the existing
+Native interrupt API; it must not retarget a successor selection. Managed Codex
+uses its ordinary private app-server and remote TUI children, with the selected
+profile, cwd and configuration. The parent cleans only its exact private children.
+There is no Git Harness daemon, API-created fresh thread or subscriber registry.
+Native writer-lock and authentication refusals remain Native limitations.
 
-Managed Codex joins the validated selected backend when it is available, or asks
-the Native daemon lifecycle to start/reuse the selected profile's backend. Closing
-the remote TUI does not stop that backend or remove its socket. Explicit fresh
-creation uses Native `thread/start` without a prompt, keeps its actual returned
-SID in memory and resumes that SID. Before attaching a fresh root, the actual
-Native mode must support its complete history read and persistence operation.
-For Native-chosen Paginated history, the complete read materializes initial
-metadata; the existing exact-session index and JSONL reader must then verify a
-complete empty canonical source. Git Harness does not force a mode or create a
-rollout file. Unsupported actual modes, unknown reads and mismatched sources
-refuse without another creation attempt. Continue and imported/saved SID paths do not
-create a replacement thread. Unknown creation is not retried. Native loads the
-receiving project configuration and applies its own trust policy; Git Harness
-supplies no model, provider, permission or trust override. Native may record
-project trust implied by the effective receiving permissions. An existing
-explicit untrusted setting or restrictive managed policy is not overwritten by
-Git Harness. A warm backend must retain the requested provider environment.
-
-A positively verified current zero-turn legacy root may resume the same saved
-SID even while its shared backend retains the writer. This requires a complete
-Native empty read and absent supported transcript, with unchanged empty canonical
-history. It does not authorize a replacement ID or manufacture a checkpoint.
-Missing, paginated or conflicting evidence remains a refusal. Eligibility is
-checked again before launch; fresh replacement still requires an inactive writer.
+A backend PID/socket alone does not prove which shared frontend is visible.
+These controls do not promise synchronized rendering or independent-writer branch
+merging. Actual current-client receiving, persistence and lifecycle qualification
+remain TASK-108 work.
 
 ## Target lookup
 
@@ -124,17 +104,18 @@ successor cleanup authority. Reboot or missing old runtime files does not requir
 a manual reset. Owning Native adapters still refuse unsupported or ambiguous
 current observations, without terminating the user's TUI.
 
-Ignored `.FILENAME.runtime/` state contains short OS mutation locks, data-only
-`history-origins.json` read/import locations and exact worker resource state.
-Legacy owner files remain unchanged and can supply validated old read locations;
-their PID/boot/generation fields do not authorize current Native actions. A read
-location is not proof of liveness. Worker records retain their own actual PID,
-birth, arguments and boot checks to prevent signaling unrelated processes.
-New private files/directories have owner-only permissions. Do not force-add
-runtime files. Descriptor/history tracking is opt-in; this CLI does not commit
-or push. History may contain private code or credentials, and Git retains deleted
-data. Diagnostics use the target directory's `diagnostics.log`; logging failure
-does not veto startup.
+Neither `.FILENAME.runtime/` nor `history/.index.json.runtime/` is generated.
+Necessary source coordinates and copied-event import identity stay in existing
+per-harness descriptor fields. Actual timer/watcher PID records retain their
+resource association and saved-definition data. Adjacent empty lock files provide
+short kernel serialization only; they contain no activation, owner or progress
+state. Valid old saves/imports recover before guarded conversion/retirement;
+unknown or damaged legacy bytes are preserved and refused rather than deleted.
+
+Files/directories use private permissions. Descriptor/history tracking is opt-in;
+this CLI does not commit or push. History may contain private code or credentials,
+and Git retains deleted data. Diagnostics use the target directory's
+`diagnostics.log`; logging failure does not veto startup.
 
 Publication prepares Native/context observations outside the short target lock,
 then rechecks the captured selection and merges the latest saved configuration.

@@ -2209,7 +2209,10 @@ class _Synchronization:
 
         if (
             self.request.harness is None
-            or self.request.session_id is not None
+            or (
+                self.request.session_id is not None
+                and source == SourceIdentity(self.target_harness, self.request.session_id)
+            )
             or self.request.expected_source is not None
             or not self.initial.events
         ):

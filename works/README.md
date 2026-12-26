@@ -104,8 +104,8 @@ Use returned check/attach information rather than relaunching a starting window.
 
 ## Continue context and keep state local
 
-Normal managed runs checkpoint supported history after exit and before resume or
-switch. Exit the source TUI before changing harnesses. To continue on another
+Normal managed runs collect supported persisted history before launch, on serial
+five-second opportunities and on observable exit. To continue on another
 computer, review and explicitly include intended portable index/JSONL files
 (`git add -f` when untracked), commit/push, pull and run the chosen harness.
 Generated `.harness/` rules ignore the whole local state directory by default;
@@ -116,8 +116,9 @@ Do not force-add an entire runtime/history tree or copy native account files.
 The descriptor, normally `.harness/agent.json`, retains native IDs and optional
 saved definitions. `GIT_HARNESS_DIR`/`GIT_HARNESS_FILE` support custom names;
 prefer directory targets for conventional layouts. Copied configuration/history
-does not confer live process ownership. Direct-native checkpoints are narrower
-than managed-run finalization; a closed Codex TUI can leave its daemon/writer alive.
+does not confer live process ownership. Direct callbacks remain lightweight; use explicit sync or the next managed run
+for history collection. Both generated runtime families are removed; source/import
+identity stays in existing descriptor fields.
 Read [registration](https://github.com/neprel/git-harness/blob/main/works/docs/registration.md)
 and [history](https://github.com/neprel/git-harness/blob/main/works/docs/history.md).
 
@@ -125,11 +126,11 @@ and [history](https://github.com/neprel/git-harness/blob/main/works/docs/history
 
 | Harness | Configured mode / important limit |
 |---|---|
-| Codex | Scoped backend/remote TUI for managed run; ordinary shared-daemon registration/queue separately |
-| Claude Code | Managed fresh/resume selects native Channels; normal trust, MCP consent and development confirmation remain |
+| Codex | Ordinary private backend/remote TUI for managed run; actual Native queue/recipient checks |
+| Claude Code | Native Inbox for managed or configured existing TUI; normal Native trust/policy remains |
 | OpenCode | Native TUI plugin and captured service/API |
-| Pi | Native extension; follow-up send can remain uncertain even when a reply appears |
-| Antigravity | Native status/Stop hooks and local API; history has explicit persistence losses |
+| Pi | Native extension; completed supported submission is distinct from a later model reply |
+| Antigravity | Native status callback and local API; parent history collection retains explicit losses |
 
 Current native qualification uses private Linux ARM64 Docker and disposable
 hosted macOS ARM64. Historical Intel results retain their recorded scope.

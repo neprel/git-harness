@@ -71,11 +71,12 @@ package settings. Running workers keep their startup environment.
 
 ### Local operational state
 
-The descriptor/history are separate from ignored `.FILENAME.runtime/` state.
-Data-only history origins retain source/import locations. Exact worker records
-and short OS locks track actual resources; there is no duplicate Native owner,
-activation generation or launch receipt. Legacy runtime bytes are preserved,
-not repaired into action authority. Current Native discovery supplies actions.
+Neither `.FILENAME.runtime/` nor `history/.index.json.runtime/` is generated.
+Existing descriptor fields retain required data-only source/import identity.
+Actual worker PID records and adjacent short kernel locks track resources;
+there is no duplicate Native owner, activation generation or read progress.
+Valid old saves/imports recover before guarded retirement; unknown legacy bytes
+are preserved, never repaired into action authority. Current Native discovery supplies actions.
 Config, check and print/dry-run do not enroll or poll agents in the background.
 Do not edit or delete history/import files to bypass a conflict.
 See [registration](registration.md) and [history](history.md).
@@ -110,7 +111,8 @@ or pane alone does not prove availability. Check is an observation, not a promis
 that the next send will succeed. For OpenCode, `check` can report verified
 backend activity after the foreground TUI has ended. This does not prove a
 current TUI or permit delivery; unknown backend state stays unknown. Normal
-managed view exit detaches without interrupting its shared session or backend; see
+managed view exit can settle only its captured SID through the existing owning
+Native API; a later selection cannot retarget that action. See
 [OpenCode history boundaries](history.md).
 
 ## config
@@ -313,8 +315,8 @@ Managed parents attempt enabled-history final sync for their captured original
 source and clean only their exact created workers after child exit. SID-only End
 callbacks cannot borrow the latest selection or worker handles. Worker self-exit
 and explicit GC remain available; explicit sync or the next managed run reads
-retained Native history. Ordinary shared-daemon Codex can retain a loaded thread/writer
-after TUI exit; do not infer offline/checkpoint safety from the visible exit.
+retained Native history. Managed Codex retains and cleans its actual private
+backend/TUI children. Visible exit is not general Native inactivity proof.
 
 Interactive runs append Git Harness Python warnings and diagnostics to
 `<registration-parent>/diagnostics.log`.
@@ -322,8 +324,8 @@ The path uses the resolved target, including `GIT_HARNESS_DIR`,
 `GIT_HARNESS_FILE` and explicit registration-file paths. For the default layout,
 read `.harness/diagnostics.log`; for `.sessions/cycle.json`,
 read `.sessions/diagnostics.log`. Core and the Codex/Claude
-helpers use the same private file. Codex Native lifecycle command errors use that
-file; the daemon owns its backend log, while the remote TUI keeps terminal I/O.
+helpers use the same private file. Private Codex backend diagnostics use that
+file, while the remote TUI keeps terminal I/O.
 Native stderr is private, unsanitized diagnostic content and can contain
 sensitive data. Direct child-FD writes retain native I/O behavior; they do not use
 the Python deferred-write-loss detection described below.
