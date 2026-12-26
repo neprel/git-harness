@@ -41,7 +41,9 @@ def recipient(tmp_path, monkeypatch):
                 history_context=read_context.encode(native, home, "0.180.0"),
                 timeout=1,
             )
-            monkeypatch.setattr(owned, "endpoint_identity", lambda endpoint: ("actual alias", 1))
+            monkeypatch.setattr(owned, "endpoint_identity", lambda endpoint: owned.Endpoint(
+                (1, 1), path, (2, 2)
+            ))
 
             def verify(identity, endpoint, cwd, profile, budget, *, selected=None):
                 assert identity.pid == os.getpid()
@@ -117,7 +119,7 @@ def test_changed_or_unverified_native_root_never_becomes_current(recipient, monk
 
         def replaced(endpoint):
             calls.append(endpoint)
-            return ("alias", len(calls))
+            return owned.Endpoint((1, len(calls)), endpoint, (2, 2))
 
         monkeypatch.setattr(owned, "endpoint_identity", replaced)
     with pytest.raises(api.APIError):

@@ -119,6 +119,24 @@ def test_idle_root_does_not_require_history_file_prompt_or_turn(workspace):
     assert calls == [SID]
 
 
+def test_shared_startup_waits_for_requested_sid_without_selecting_other_loaded_root(
+    workspace, fake_clock
+):
+    calls = []
+    loaded = [(OTHER,), (OTHER, SID)]
+    def identities():
+        calls.append("loaded")
+        return loaded.pop(0)
+    def thread(sid, cwd):
+        assert sid == SID
+        calls.append("requested")
+        return row(cwd)
+    client = SimpleNamespace(loaded=identities, thread=thread)
+    tui = SimpleNamespace(poll=lambda: None)
+    result = launch._bootstrap(client, tui, None, workspace.work, SID, Budget(1))
+    assert result.session_id == SID and calls == ["loaded", "loaded", "requested"]
+
+
 @pytest.mark.parametrize("change", ["identity", "uid", "arguments", "cwd", "home", "selected"])
 def test_standalone_server_process_context_is_exact(workspace, monkeypatch, change):
     selected, endpoint, cwd = (
@@ -765,6 +783,98 @@ def test_explicit_fresh_helper_creates_then_resumes_exact_new_root(
     assert supervisor.events.count("thread-start") == 1
     assert supervisor.receipts[0].session_id == OTHER
     assert supervisor.receipts[0].target == target
+
+
+@pytest.mark.parametrize("change", [None, "lost-empty", "history-pin", "selection", "budget"])
+def test_continue_live_zero_turn_root_keeps_exact_sid_without_creating_replacement(
+    ended_empty, workspace, monkeypatch, fake_clock, change
+):
+    from contextlib import contextmanager
+
+    from git_harness.harnesses.base import DiscoverResult
+
+    target, native, _ = ended_empty
+    store = HistoryStore(target)
+    store.enable()
+    live = replace(native, owner=replace(native.owner, process=identity()))
+    observations = []
+    monkeypatch.setattr(runtime, "writer_active", lambda *args: True)
+    monkeypatch.setattr(runtime, "discover", lambda request: DiscoverResult(live, ("current SDK",)))
+    @contextmanager
+    def connection(*args, **kwargs):
+        def empty(sid, cwd):
+            for locked in (store.lock_target, target):
+                with session.mutation_lock(locked, 0):
+                    pass
+            observations.append((sid, cwd))
+            if len(observations) == 3:
+                if change == "lost-empty":
+                    return False
+                if change == "budget":
+                    fake_clock.advance(3)
+                if change == "history-pin":
+                    store.index_path.write_bytes(store.index_path.read_bytes() + b"\n")
+                elif change == "selection":
+                    data = session.read_registration(target)
+                    session.atomic_json(target.path, {**data, "codex": {"session_id": OTHER}})
+            return True
+        yield SimpleNamespace(empty=empty)
+    monkeypatch.setattr(runtime, "connection", connection)
+    _, prepared = core_launch.prepare(
+        target, store, {"codex": runtime.OwnedAdapter()}, workspace.environment,
+        None, 2, preview=False, warning=lambda _: None,
+    )
+    assert prepared.session_id == native.session_id and not prepared.plan.fresh_session
+    assert prepared.plan.empty_resume
+    assert prepared.plan.argv[-1] == native.session_id
+    before = {p: p.read_bytes() for p in (store.index_path, store.local_path, target.path)}
+    spawn = subprocess.Popen
+    created = []
+    def child(argv, **kwargs):
+        assert change is None, "lost eligibility must refuse before spawning"
+        assert argv[-1] == SID
+        value = spawn([sys.executable, "-I", "-c", "pass"], close_fds=True)
+        created.append(value)
+        return value
+    monkeypatch.setattr(core_launch.subprocess, "Popen", child)
+    def run():
+        return core_launch.interactive(
+            target, store, {"codex": runtime.OwnedAdapter()}, workspace.environment,
+            None, 2, warning=lambda _: None,
+        )
+    if change is None:
+        assert run() == 0
+        assert created and all(p.poll() == 0 for p in created)
+        assert all(path.read_bytes() == raw for path, raw in before.items())
+    else:
+        with pytest.raises(GitHarnessError):
+            run()
+        assert not created
+    assert len(observations) >= 3 and all(sid == SID for sid, _ in observations)
+    assert not store.snapshot().events and store.snapshot().source is None
+
+
+@pytest.mark.parametrize("flags", [
+    {"fresh_session": True, "empty_resume": True}, {"empty_resume": "yes"},
+    {"fresh_session": 1},
+])
+def test_invalid_empty_plan_flags_cannot_change_selected_basis(
+    ended_empty, workspace, monkeypatch, flags
+):
+    from git_harness.harnesses.base import LaunchPlan
+
+    target, _, _ = ended_empty
+    store = HistoryStore(target)
+    store.enable()
+    before = {p: p.read_bytes() for p in (target.path, store.index_path, store.local_path)}
+    adapter = runtime.OwnedAdapter()
+    monkeypatch.setattr(adapter, "launch", lambda request: LaunchPlan(
+        (sys.executable,), workspace.work, workspace.environment, **flags
+    ))
+    with pytest.raises(GitHarnessError, match="contradictory"):
+        core_launch.prepare(target, store, {"codex": adapter}, workspace.environment,
+                            None, 2, preview=False, warning=lambda _: None)
+    assert all(p.read_bytes() == raw for p, raw in before.items())
 
 
 def test_source_appearing_during_bootstrap_refuses_registration_and_cleans_owned_children(
@@ -1449,8 +1559,10 @@ def test_empty_finalizer_never_borrows_current_or_unknown_authority(
 @pytest.mark.parametrize("available", [True, None])
 def test_empty_finalizer_refuses_current_native_writer(empty_finalizer, monkeypatch, available):
     monkeypatch.setattr(runtime, "writer_active", lambda *args: available)
+    before = empty_finalizer.store.index_path.read_bytes()
     assert empty_finalizer.run() is False
-    assert not empty_finalizer.synced and not empty_finalizer.stopped
+    assert len(empty_finalizer.synced) == 1 and not empty_finalizer.stopped
+    assert empty_finalizer.store.index_path.read_bytes() == before
 
 
 def test_older_read_origin_does_not_veto_readonly_empty_finalization(empty_finalizer):

@@ -248,7 +248,10 @@ def test_installed_interpreter_prefix_preserves_utf8_under_legacy_locale(facade)
     assert value["text"] == message and value["encoding"].replace("-", "").lower() == "utf8"
 
 
-@pytest.mark.parametrize("mode", ["current-descendant", "unrelated-pane", "unavailable"])
+@pytest.mark.parametrize("mode", [
+    "current-descendant", "unrelated-pane", "unavailable", "remote-view",
+    "remote-wrong-sid", "remote-foreign-view", "remote-selection-changed",
+])
 def test_window_registration_uses_fresh_native_association_only(
     facade, processes, monkeypatch, mode,
 ):
@@ -266,6 +269,8 @@ def test_window_registration_uses_fresh_native_association_only(
     ])
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     pane_pid = os.getpid()
+    if mode.startswith("remote"):
+        pane_pid = child.pid
     if mode == "unrelated-pane":
         sibling = processes.spawn([
             sys.executable, "-I", "-c", "import threading;threading.Event().wait()",
@@ -288,21 +293,47 @@ def test_window_registration_uses_fresh_native_association_only(
         return {"exit_code": 0, "stdout": stdout, "stderr": ""}
     facade.execute = execute
     captures = []
+    native = None
     def current(selected, adapters, timeout, **kwargs):
-        assert selected == target and timeout == 1
+        nonlocal native
+        assert selected == target and 0 < timeout <= 1
         assert kwargs["data"] == data and kwargs["environment"] == facade.environment
         captures.append(selected)
         if mode == "unavailable":
             raise GitHarnessError("native_unavailable", "synthetic unavailable Native")
-        return session.NativeSession(
+        backend = (ProcessIdentity(os.getpid(), psutil.Process().create_time())
+                   if mode.startswith("remote") else identity)
+        native = session.NativeSession(
             "claude", "native", facade.directory,
-            owner=session.RuntimeOwner(data["agent_id"], identity),
+            owner=session.RuntimeOwner(data["agent_id"], backend),
         )
+        return native
     monkeypatch.setattr(session, "current_session", current)
+    if mode.startswith("remote"):
+        from dataclasses import replace
+
+        from git_harness.harnesses import HARNESSES
+        from git_harness.harnesses.base import DiscoverResult
+        def discover(request):
+            assert request.launch_process == identity and request.registration_path == target.path
+            assert request.session_id == "native" and 0 < request.timeout <= 1
+            observed = native
+            frontend = identity
+            if mode == "remote-wrong-sid":
+                observed = replace(native, session_id="other")
+            elif mode == "remote-foreign-view":
+                frontend = native.owner.process
+            elif mode == "remote-selection-changed":
+                session.atomic_json(target.path, {**data, "claude": {"session_id": "new"}})
+            return DiscoverResult(observed, ("owning observed remote view",), frontend)
+        monkeypatch.setattr(HARNESSES["claude"], "discover", discover)
     result = asyncio.run(facade.run_window(["git-harness", "run"], {
         "target": str(target.path), "timeout": "1s",
     }))
-    assert result["exit_code"] == (0 if mode == "current-descendant" else 5)
-    assert result["status"] == ("registered" if mode == "current-descendant" else "starting")
+    confirmed = mode in {"current-descendant", "remote-view"}
+    assert result["exit_code"] == (0 if confirmed else 5)
+    assert result["status"] == ("registered" if confirmed else "starting")
     assert len(captures) == 1 and len(calls) == 2
-    assert session.read_registration(target) == data
+    assert session.read_registration(target) == (
+        {**data, "claude": {"session_id": "new"}} if mode == "remote-selection-changed" else data
+    )

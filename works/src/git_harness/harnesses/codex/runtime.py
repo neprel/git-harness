@@ -150,7 +150,7 @@ def connection(native, budget, *, selected=None):
     endpoint = Path(endpoint)
     owned.server(owner.process, endpoint, native.launch_directory, home, budget, selected=selected)
     captured = owned.endpoint_identity(endpoint)
-    with api.Client(endpoint, owner.process, home, budget.remaining()) as client:
+    with api.Client(captured.physical, owner.process, home, budget.remaining()) as client:
         yield client
         # Metadata and admission must still belong to the exact pinned process,
         # not merely a PID which has exec'd another program during the request.

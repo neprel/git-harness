@@ -407,7 +407,7 @@ def test_daemon_unknown_result_does_not_retry_connect_or_stop(workspace, monkeyp
     assert calls == ["start"]
 
 
-@pytest.mark.parametrize("change", [None, "key", "header", "home", "bad-header"])
+@pytest.mark.parametrize("change", [None, "key", "header", "unrelated-home", "bad-header"])
 def test_warm_backend_provider_environment_is_preserved_or_refused_without_values(
     workspace, monkeypatch, capsys, change
 ):
@@ -421,7 +421,7 @@ def test_warm_backend_provider_environment_is_preserved_or_refused_without_value
         actual["FIXTURE_KEY"] = "other-private-key"
     elif change == "header":
         actual.pop("FIXTURE_HEADER")
-    elif change == "home":
+    elif change == "unrelated-home":
         actual["HOME"] = "/foreign"
     elif change == "bad-header":
         config["model_providers"]["fixture"]["env_http_headers"]["X-Fixture"] = []
@@ -429,7 +429,7 @@ def test_warm_backend_provider_environment_is_preserved_or_refused_without_value
     backend = psutil.Process()
     identity = ProcessIdentity(backend.pid, backend.create_time())
     native = SimpleNamespace(configuration=lambda cwd: config)
-    if change is None:
+    if change in {None, "unrelated-home"}:
         launch._provider_environment(native, identity, workspace.work, environment)
     else:
         with pytest.raises(api.APIError) as caught:

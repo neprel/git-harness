@@ -153,11 +153,20 @@ Codex's reusable acceptance test is `tests/native/test_codex.py`, with the revie
 controller, protocol and export helpers in `tests/native/codex/`. It runs the
 current Python package; it does not execute an archived product, frozen wheel or
 prior passing report. Installed-wheel provenance and configuration checks remain
-separate distribution gates. The four-view oracle covers owned-run root discovery,
+separate distribution gates. The five-view oracle covers explicit fresh-root creation,
 configuration preservation, idle wake/busy queue, uncertain admission, a nested
-target with failed sync, same-SID resume/stale receipt refusal, and fresh native
+target with failed sync, same-SID resume/stale finalizer refusal, and fresh native
 import with context, prefix and normal finalization. Direct native hook limitations
-remain documented in configuration.md.
+remain documented in configuration.md. TASK-105 source alignment observes the
+actual remote frontend independently of its Native-owned backend and requires
+that backend/socket and another Native API connection to survive view exit.
+Parent-restored workers must close while the backend remains alive. An external
+CLI timer is not borrowed by the parent; a surviving timer receives exact fixture
+cleanup. Otherwise its exact closed record and current Native result are recorded
+without inferring why it ended. Only
+fixture-created private daemon processes are cleaned after all views.
+Complete empty same-SID resume and genuine
+fresh replacement remain distinct. Changed Native execution is TASK-108-held.
 
 Codex execution requires private Linux ARM64 Docker or the disposable hosted
 macOS ARM64 environment described below. Other native test environments refuse

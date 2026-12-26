@@ -731,9 +731,10 @@ def test_history_mutation_during_or_after_planning_refuses_spawn(context, monkey
 
         monkeypatch.setattr(launch, "prepare", enable)
     native_spawn(monkeypatch, launch, lambda *a, **k: pytest.fail("disabled plan spawned"))
-    assert invoke(target) == (5 if phase == "planning" else 6)
+    assert invoke(target) == 6
     if phase == "planning":
-        assert not store.index_path.exists()  # Existing history lease prevents mutation.
+        assert store.index_path.exists()  # Concurrent metadata remains; changed pin refuses launch.
+        assert not store.snapshot().events and store.snapshot().source is None
     else:
         assert store.snapshot().revision == 2
     assert target.path.read_bytes() == before and not a.writes
@@ -850,7 +851,8 @@ def test_history_writer_timeout_is_not_reported_as_duplicate_launch(context):
     before = store.index_path.read_bytes()
     with store.writer(timeout=1):
         assert invoke(target, "--timeout", "10ms") == 5
-    assert not a.requests and not b.requests and not a.writes and not b.writes
+    assert len(a.requests) == 1 and a.requests[0].session_id == "A"
+    assert not b.requests and not a.writes and not b.writes
     assert store.index_path.read_bytes() == before
 
 

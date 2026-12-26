@@ -376,6 +376,8 @@ def _owned_callback(payload):
     parent = _parent()
     facts = _snapshot(parent)
     identity, uid, binary, arguments, cwd, environment = facts
+    if shared_mode(arguments):
+        return False  # Shared callbacks use ordinary discovery, never helper authority.
     if len(arguments) < 2 or arguments[1] not in {"app-server", "--remote"}:
         return False
     if len(arguments) == 4 and arguments[1:3] == ("app-server", "--listen"):
@@ -430,6 +432,30 @@ def _owned_callback(payload):
     return True
 
 
+def _shared_end():
+    """Acknowledge a verified Native lifecycle observation without state access."""
+    parent = _parent()
+    facts = _snapshot(parent)
+    identity, uid, binary, arguments, cwd, environment = facts
+    if not shared_mode(arguments):
+        return False
+    if environment.get(REGISTRATION) is not None:
+        selected_file(environment[REGISTRATION])
+    if (
+        not _supported_platform() or uid != os.getuid()
+        or process_alive(identity) is not True
+        or not entry_matches(binary, arguments, cwd, environment)
+        or native_home(environment) != native_home(os.environ)
+        or environment.get(REGISTRATION) != os.environ.get(REGISTRATION)
+    ):
+        raise uncertain()
+    with _regular_file(binary):
+        pass
+    if _snapshot(parent) != facts or process_alive(identity) is not True:
+        raise uncertain()
+    return True
+
+
 @warning_scope(new=True)
 def main():
     """Installed private hook entry. No stdout, user text or native client launches."""
@@ -474,8 +500,16 @@ def main():
         if _owned_callback(payload):
             return 0
         if payload.get("hook_event_name") == "SessionEnd":
+            if _shared_end():
+                return 0  # No descriptor lookup, history sync or worker cleanup.
             return end()
-        register_start(DiscoverRequest(Path.cwd(), dict(os.environ), hook_payload=payload))
+        try:
+            register_start(DiscoverRequest(Path.cwd(), dict(os.environ), hook_payload=payload))
+        except GitHarnessError as error:
+            if error.code != "owner_changed":
+                raise
+            print("git-harness: select this Codex conversation explicitly.", file=sys.stderr)
+            return 0  # Optional publication declined; Native startup itself remains successful.
     except (GitHarnessError, OSError, ValueError, RuntimeError, psutil.Error) as error:
         # Do not print exceptions from JSON/filesystem/native payload parsing.
         print("git-harness: Codex hook registration refused", file=sys.stderr)

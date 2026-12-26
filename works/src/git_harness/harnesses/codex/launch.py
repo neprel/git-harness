@@ -91,6 +91,7 @@ def _fresh_session(request, *, budget=None, source=None):
         snapshot.source is not None
         or snapshot.events
         or snapshot.sessions
+        or snapshot.portable_sessions
         or snapshot.losses
         or snapshot.revision
         or snapshot.pending_import
@@ -110,14 +111,15 @@ def _fresh_session(request, *, budget=None, source=None):
         return False
     from .runtime import writer_active
 
-    if writer_active(native, budget) is not False:
-        raise HistoryConflict("Codex previous native writer is not inactive")
-    return True
+    # Never replace a potentially live SID; Native may attach it instead.
+    return writer_active(native, budget) is False
 
 
 def plan(request):
     cwd, environment = _route(request)
-    fresh = _fresh_session(request)
+    budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
+    fresh = _fresh_session(request, budget=budget)
+    empty_resume = not fresh and _empty_resume(request, budget)
     invocation = installed_invocation(module="git_harness.harnesses.codex.launch")
     argv = (
         *invocation,
@@ -127,8 +129,49 @@ def plan(request):
     )
     # Core owns the outer cwd; the captured native cwd is an explicit helper arg.
     return LaunchPlan(
-        argv, request.launch_directory, environment, fresh_session=fresh, finalizes_history=True
+        argv, request.launch_directory, environment, fresh_session=fresh,
+        finalizes_history=True, empty_resume=empty_resume,
     )
+
+
+def _empty_resume(request, budget):
+    """Qualify only a current, complete zero-turn root at the requested SID."""
+    if request.session_id is None:
+        return False
+    target = Target(request.registration_path, request.launch_directory)
+    if not target.path.exists():
+        return False
+    data = read_registration(target)
+    if data["harness"] != "codex" or data["codex"]["session_id"] != request.session_id:
+        return False
+    snapshot = HistoryStore(target, Environment.from_environ(request.environment)).snapshot()
+    if snapshot is not None and (
+        snapshot.source is not None or snapshot.events or snapshot.sessions or snapshot.losses
+        or snapshot.revision or snapshot.pending_import or snapshot.portable_sessions
+    ):
+        return False
+    native = native_session(target, data)
+    if native.history_context is None or not storage.absent_source(native, budget.remaining()):
+        return False
+    from ..base import DiscoverRequest
+    from .runtime import connection, discover
+
+    try:
+        result = discover(DiscoverRequest(
+            target.launch_directory, request.environment, request.session_id, native.endpoints,
+            history_context=native.history_context, registration_path=target.path,
+            timeout=budget.remaining(),
+        ))
+        current = replace(result.session, owner=replace(
+            result.session.owner, agent_id=data["agent_id"]
+        ))
+        with connection(current, budget, selected=target.path) as client:
+            empty = client.empty(request.session_id, target.launch_directory)
+        if not same_registration(read_registration(target), data):
+            raise HistoryConflict("Codex selected empty root changed during planning")
+        return empty and storage.absent_source(native, budget.remaining())
+    except (api.APIError, OSError, psutil.Error):
+        return False  # Ordinary Native launch/history handling keeps its refusal.
 
 
 def _identity(child):
@@ -212,7 +255,7 @@ def _provider_environment(client, identity, cwd, environment):
         names.append(selected["env_key"])
     if any(not isinstance(key, str) or not key or "\0" in key for key in names):
         raise api.APIError("Codex receiving provider environment is unverified")
-    keys = {"HOME", *names}
+    keys = set(names)
     if provider == "openai":
         keys.update(("OPENAI_API_KEY", "OPENAI_BASE_URL"))
     actual = psutil.Process(identity.pid).environ()
@@ -235,7 +278,7 @@ def _bootstrap(client, tui, backend, cwd, requested, budget):
         budget.remaining()
         if tui.poll() is not None or (backend is not None and backend.poll() is not None):
             raise api.APIError("Codex native child exited before registration")
-        row = owned.root(client, cwd, requested)
+        row = owned.root(client, cwd, requested, pending=True)
         if row is not None:
             return row
         time.sleep(min(0.02, budget.remaining()))

@@ -2,7 +2,7 @@
 
 import subprocess
 from collections.abc import Callable, Mapping
-from contextlib import nullcontext, suppress
+from contextlib import suppress
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -152,6 +152,7 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         snapshot.source is not None
         or snapshot.events
         or snapshot.sessions
+        or snapshot.portable_sessions
         or snapshot.losses
         or snapshot.revision
         or snapshot.pending_import
@@ -159,22 +160,28 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
     if empty and saved is not None and data["harness"] == selected:
         pin = store.pin()
         try:
-            with nullcontext() if preview else store.unchanged(pin, timeout):
-                candidate = adapter.launch(
-                    LaunchRequest(
-                        target.launch_directory,
-                        target.path,
-                        clean_environment(adapters, environment),
-                        saved,
-                    )
+            candidate = adapter.launch(
+                LaunchRequest(
+                    target.launch_directory,
+                    target.path,
+                    clean_environment(adapters, environment),
+                    saved,
+                    timeout=timeout,
                 )
-                store.check_pin(pin)
+            )
+            store.check_pin(pin)
         except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
             raise failure(
                 "launch_unavailable", "native launch plan could not be prepared"
             ) from error
-        if isinstance(candidate, LaunchPlan) and candidate.fresh_session is True:
-            plan = candidate
+        if isinstance(candidate, LaunchPlan):
+            if (type(candidate.fresh_session) is not bool
+                    or type(candidate.empty_resume) is not bool
+                    or (candidate.fresh_session and candidate.empty_resume)):
+                raise failure("invalid_launch", "adapter returned contradictory empty launch modes",
+                              ExitCode.CONFLICT)
+            if candidate.fresh_session or candidate.empty_resume:
+                plan = candidate
 
     def before_materialize(source, destination):
         guard(
@@ -206,13 +213,14 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
                 current.source is not None
                 or current.events
                 or current.sessions
+                or current.portable_sessions
                 or current.losses
                 or current.revision
                 or current.pending_import
             ):
                 raise failure("history_changed", "empty-session history changed during planning")
             history_pin = store.pin()
-        session_id = None
+        session_id = None if plan.fresh_session else saved
     else:
         result = synchronize(
             store,
@@ -257,7 +265,8 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         if plan is None:
             cleaned = clean_environment(adapters, environment)
             plan = adapter.launch(
-                LaunchRequest(target.launch_directory, target.path, cleaned, session_id)
+                LaunchRequest(target.launch_directory, target.path, cleaned, session_id,
+                              timeout=timeout)
             )
     except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
         raise failure("launch_unavailable", "native launch plan could not be prepared") from error
@@ -266,6 +275,8 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
     if (
         not isinstance(plan, LaunchPlan)
         or type(plan.fresh_session) is not bool
+        or type(plan.empty_resume) is not bool
+        or (plan.fresh_session and plan.empty_resume)
         or type(plan.finalizes_history) is not bool
         or (
             plan.prepare_exit is not None
@@ -285,6 +296,11 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         if not verified_empty_launch or migration or saved is None or data["harness"] != selected:
             raise failure("invalid_launch", "fresh launch cannot replace shared history")
         session_id = None
+    if plan.empty_resume and (
+        not verified_empty_launch or migration or saved is None or session_id != saved
+        or data["harness"] != selected
+    ):
+        raise failure("invalid_launch", "empty resume cannot replace or import shared history")
     try:
         # Validate without removing intentional identity freshly supplied by the adapter.
         clean_environment({}, plan.environment)
@@ -455,7 +471,17 @@ def interactive(
         target, store, adapters, environment, harness, timeout, preview=False, warning=warning
     )
     guard(target, data, adapters, timeout, store=store, expected_history=prepared.history_pin)
-    if prepared.history_pin.index_sha256 is not None and not prepared.plan.fresh_session:
+    if prepared.plan.empty_resume:
+        # Fresh owning IO is outside all publication locks; pin/CAS follows it.
+        rechecked = adapters[prepared.harness].launch(LaunchRequest(
+            target.launch_directory, target.path, clean_environment(adapters, environment),
+            prepared.session_id,
+            timeout=timeout,
+        ))
+        if rechecked != prepared.plan or not rechecked.empty_resume or rechecked.fresh_session:
+            raise failure("history_changed", "empty Native resume changed before launch")
+        store.check_pin(prepared.history_pin)
+    elif prepared.history_pin.index_sha256 is not None and not prepared.plan.fresh_session:
         verification = synchronize(
             store, adapters, environment,
             SyncRequest(timeout, harness=prepared.harness, session_id=prepared.session_id,

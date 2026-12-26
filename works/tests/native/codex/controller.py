@@ -17,7 +17,8 @@ import subprocess
 import sys
 import termios
 import time
-from dataclasses import asdict
+from contextlib import suppress
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import psutil
@@ -28,6 +29,8 @@ from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import (
     Activity,
+    DiscoverRequest,
+    DiscoverResult,
     ProbeRequest,
     ReadHistoryRequest,
     SendRequest,
@@ -52,7 +55,13 @@ from git_harness.history import (
     event_record,
 )
 from git_harness.invocation import installed_invocation
-from git_harness.processes import ProcessIdentity, WorkerRecord, _worker_state, read_workers
+from git_harness.processes import (
+    ProcessIdentity,
+    WorkerRecord,
+    _worker_state,
+    read_workers,
+    stop_captured_workers,
+)
 from git_harness.runtime import Budget
 from git_harness.session import (
     Target,
@@ -60,6 +69,7 @@ from git_harness.session import (
     native_session,
     process_alive,
     read_registration,
+    same_native_recipient,
 )
 
 # Test helpers only; product modules already resolve from the installed package.
@@ -108,6 +118,7 @@ report = {
     "native_turn_limit": 6,
 }
 active = None
+CONTROLLER_STARTED = psutil.Process().create_time()
 
 
 def remaining(cap=DEFAULT_TIMEOUT):
@@ -142,6 +153,29 @@ def capture_private_updater(started):
         record = json.load(stream)
     assert type(record["pid"]) is int and record["pid"] > 0
     return capture_private_daemon(record["pid"], started, updater=True)
+
+
+def stop_managed_fixture_daemons():
+    """Fixture cleanup only, after every view; never a product detach action."""
+    with suppress(FileNotFoundError, psutil.NoSuchProcess, json.JSONDecodeError):
+        capture_private_updater(CONTROLLER_STARTED)
+    captured = []
+    for row in reversed(report["known_native"]):
+        ident = ProcessIdentity(**row)
+        if process_alive(ident) is False:
+            continue
+        process = psutil.Process(ident.pid)
+        facts = registration._snapshot(process)
+        actual, _, _, args, _, _ = facts
+        updater = args[1:] == ("app-server", "daemon", "pid-update-loop")
+        assert updater or registration.shared_mode(args)
+        assert capture_private_daemon(ident.pid, CONTROLLER_STARTED, updater=updater) == ident
+        assert actual == ident and registration._snapshot(process) == facts
+        process.terminate()
+        process.wait(timeout=remaining())
+        assert process_alive(ident) is False
+        captured.append(row)
+    report["fixture_daemon_cleanup"] = {"processes": captured, "signal": "SIGTERM"}
 
 
 def cli(*arguments, environment=None, expected=0):
@@ -351,8 +385,21 @@ class View:
                     and process_alive(self.helper) is True
                 )
                 if owner and alive is True and helper_current:
+                    observed = ADAPTER.discover(DiscoverRequest(
+                        target.launch_directory, environment or dict(os.environ), expected_sid,
+                        registration_path=target.path, launch_process=self.core,
+                        timeout=min(DEFAULT_TIMEOUT, remaining()),
+                    ))
+                    if not isinstance(observed, DiscoverResult) or observed.frontend is None:
+                        continue
+                    associated = replace(observed.session, owner=replace(
+                        observed.session.owner, agent_id=owner.agent_id
+                    ))
+                    if not same_native_recipient(associated, selected):
+                        continue
                     self.data, self.owner = data, owner
                     self.native = selected
+                    self.tui = observed.frontend
                     if expected_sid is None or self.native.session_id == expected_sid:
                         if comparison and not self.state.get("comparison_first_submitted"):
                             continue
@@ -386,22 +433,14 @@ class View:
         assert self.helper is not None, "actual Core child handoff was not captured"
         helper = self.helper
         backend = psutil.Process(self.owner.process.pid)
-        assert backend.ppid() == helper.pid
-        assert Path(backend.exe()) == CLIENT
-        assert backend.cmdline() == [
-            str(CLIENT),
-            "app-server",
-            "--listen",
-            "unix://" + self.native.endpoints["socket"],
-        ]
-        children = psutil.Process(helper.pid).children()
-        tuis = [p for p in children if p.pid != backend.pid and Path(p.exe()) == CLIENT]
-        assert len(tuis) == 1
-        self.tui = identity(tuis[0].pid)
-        argv = [str(CLIENT), "--remote", "unix://" + self.native.endpoints["socket"]]
-        if expected_sid is not None:
-            argv += ["resume", expected_sid]
-        assert tuis[0].cmdline() == argv
+        capture_private_daemon(self.owner.process.pid, CONTROLLER_STARTED)
+        owned.server(self.owner.process, Path(self.native.endpoints["socket"]), self.cwd,
+                     HOME, Budget(remaining()), selected=target.path)
+        tui = psutil.Process(self.tui.pid)
+        assert tui.ppid() == helper.pid and Path(tui.exe()) == CLIENT
+        argv = [str(CLIENT), "--remote", "unix://" + self.native.endpoints["socket"],
+                "resume", self.native.session_id]
+        assert tui.cmdline() == argv and identity(tui.pid) == self.tui
         for process in (self.owner.process, self.tui):
             if asdict(process) not in report["known_native"]:
                 report["known_native"].append(asdict(process))
@@ -411,12 +450,8 @@ class View:
             assert self.state.get("comparison_first_submitted")
         else:
             assert http_count() == before, "initialization unexpectedly made a provider request"
-        assert (
-            runtime.writer_active(
-                self.native, Budget(remaining()), expected_process=self.owner.process
-            )
-            is True
-        )
+        writer = runtime.writer_active(self.native, Budget(remaining()))
+        assert type(writer) is bool
         with runtime.connection(self.native, Budget(remaining())) as peer:
             root = peer.thread(self.native.session_id, self.cwd)
             if comparison:
@@ -448,16 +483,15 @@ class View:
             else:
                 assert root.status == "idle"
             self.path = root.path
-        assert self.path is not None
         self.state.update(
             descriptor=data,
             original_owner=asdict(self.owner),
-            launch_intent=self.helper,
+            launch_process=asdict(self.helper),
             tui=asdict(self.tui),
             native_argv=backend.cmdline(),
             tui_argv=argv,
             loaded_root_before_inference=True,
-            known_native_writer_fd=True,
+            native_writer_at_registration=writer,
         )
         if comparison:
             self.state["loaded_root_before_inference"] = False
@@ -476,6 +510,7 @@ class View:
         if imported_setup.get("fresh_sid") == self.native.session_id:
             assert name == "imported-c" and expected_sid == self.native.session_id
             seal = imported_setup["seal"]
+            assert self.path is not None
             prefix = self.path.read_bytes()[: seal["byte_offset"]]
             assert len(prefix) == seal["byte_offset"]
             assert hashlib.sha256(prefix).hexdigest() == seal["prefix_sha256"]
@@ -606,24 +641,41 @@ class View:
 
     def timer_start(self):
         checkpoint(OUT, "controller", "timer_start")
-        cli(
-            "timer",
-            "--target",
-            str(self.target.path),
-            "--every",
-            "1h",
-            "--background",
-            "--name",
-            self.name,
-        )
-        rows = [
-            r
-            for r in read_workers(self.target, "timers")
-            if r["agent_id"] == self.owner.agent_id and r["status"] == "running"
-        ]
+        definitions = self.data.get("triggers", {}).get("timers", {})
+        if definitions:
+            assert len(definitions) == 1
+            name = next(iter(definitions))
+            self.timer_scope = "parent-restored"
+        else:
+            name = self.name
+            self.timer_scope = "fixture-external"
+            cli("timer", "--target", str(self.target.path), "--every", "1h",
+                "--background", "--name", name)
+        rows = []
+        def worker_ready():
+            rows[:] = [r for r in read_workers(self.target, "timers")
+                       if r["agent_id"] == self.owner.agent_id and r["status"] == "running"
+                       and r.get("name") == name]
+            assert len(rows) <= 1
+            return bool(rows)
+        self.wait(worker_ready)
         assert len(rows) == 1
         self.timer = ProcessIdentity(rows[0]["pid"], rows[0]["created_at"])
+        proof = captured_worker_state(self.target, rows[0])
+        assert proof["definition"]["name"] == name
+        assert proof["owner"] == asdict(self.owner)
+        if self.timer_scope == "parent-restored":
+            assert psutil.Process(self.timer.pid).ppid() == self.core.pid
+            assert all(view.get("timer", {}).get("id") != rows[0]["id"]
+                       for view in report["views"] if view is not self.state)
+        else:
+            row = rows[0]
+            self.fixture_worker = (WorkerRecord(
+                row["id"], "timers", row["pid"], row["created_at"], row["agent_id"],
+                row["cwd"], tuple(row["command"]), row.get("name"),
+            ), proof)
         self.state["timer"] = rows[0]
+        self.state["timer_scope"] = self.timer_scope
         report.setdefault("known_workers", []).append(asdict(self.timer))
 
     def finish(self, expected=0):
@@ -711,7 +763,23 @@ class View:
                 b"codex hook registration refused",
             )
         ), "configured managed hook failed"
-        assert process_alive(self.owner.process) is False and process_alive(self.tui) is False
+        assert process_alive(self.owner.process) is True and process_alive(self.tui) is False
+        if self.timer is not None and self.timer_scope == "fixture-external":
+            definitions = read_registration(self.target).get("triggers", {})
+            if process_alive(self.timer) is True:
+                try:
+                    stop_captured_workers(self.target, [self.fixture_worker], remaining())
+                except GitHarnessError:
+                    # Intentional corrupt history can fail the worker's checkpoint.
+                    assert expected != 0 and process_alive(self.timer) is False
+                self.state["external_worker_preserved_then_fixture_cleaned"] = True
+            else:
+                assert process_alive(self.timer) is False
+                assert captured_worker_state(self.target, self.state["timer"])["state"] == "closed"
+                self.state["external_worker_closed_before_fixture_cleanup"] = True
+                self.state["native_probe_after_external_worker_closed"] = asdict(self.probe())
+            assert process_alive(self.timer) is False
+            assert read_registration(self.target).get("triggers", {}) == definitions
         timer_alive = process_alive(self.timer) if self.timer is not None else False
         if timer_alive is not False:
             worker = {"pid": self.timer.pid, "alive": timer_alive, "birth_matches": None}
@@ -762,10 +830,13 @@ class View:
             observed["post_failure_wait_milliseconds"] = int((time.monotonic() - started) * 1000)
             report["failure_observation"] = observed
         assert timer_alive is False or observed["worker_ended_after_root_exit"] is True
-        assert not Path(self.native.endpoints["socket"]).is_symlink()
-        assert not self.endpoint.physical.exists()
-        assert not Path(self.native.endpoints["socket"]).parent.exists()
-        self.state["normal_exit_and_original_worker_stopped"] = True
+        assert owned.endpoint_identity(Path(self.native.endpoints["socket"])) == self.endpoint
+        owned.server(self.owner.process, Path(self.native.endpoints["socket"]), self.cwd,
+                     HOME, Budget(remaining()), selected=self.target.path)
+        self.state["shared_backend_preserved"] = True
+        self.state["normal_exit_and_owned_resources_closed"] = True
+        if self.timer is not None and self.timer_scope == "parent-restored":
+            self.state["parent_restored_worker_stopped_with_backend_alive"] = True
         (OUT / (self.name + "-terminal.bin")).write_bytes(self.transcript)
         os.close(self.master)
         active = None
@@ -828,7 +899,11 @@ def read_with_caller(native, environment, timeout=DEFAULT_TIMEOUT):
 
 
 def completed(view, markers, *, users=None):
+    if storage.absent_source(view.native, remaining()):
+        return False  # Known zero-turn absence is pending, never fabricated history.
     result = ADAPTER.read_history(ReadHistoryRequest(view.native, remaining()))
+    view.path = result.session.history_path
+    assert view.path is not None
     events = result.events
     counts = {}
     for marker in markers:
@@ -1349,11 +1424,17 @@ try:
             ),
         )
         cli("sync", "--target", str(target_a.path), "--json")
-        a.finish()
+        with runtime.connection(a.native, Budget(remaining())) as other_connection:
+            a.finish()
+            continued = other_connection.thread(a.native.session_id, a.cwd)
+            assert continued.session_id == a.native.session_id
+            report["other_native_connection_survives_view_exit"] = True
         prefix_a = a.path.read_bytes()
         before_a = read_registration(target_a)
         cold_a = native_session(target_a, before_a)
-        assert ADAPTER.probe(ProbeRequest(cold_a, remaining())).available is False
+        report["post_view_native_probe"] = asdict(
+            ADAPTER.probe(ProbeRequest(cold_a, remaining()))
+        )  # View exit does not establish backend/writer inactivity.
         wrong = dict(os.environ)
         for key in ("HOME", "CODEX_HOME"):
             path = WORK / ("unrelated-" + key.lower())
@@ -1368,30 +1449,35 @@ try:
         assert b.native.session_id != a.native.session_id
         first_b = b.native
         first_b_owner = b.owner
+        first_b_tui = b.tui
         zero_turn_requests = http_count()
         b.finish()
         cold_first_b = native_session(target_b, read_registration(target_b))
         absent_b = storage.absent_source(cold_first_b, remaining())
+        replace_empty = absent_b and (
+            runtime.writer_active(cold_first_b, Budget(remaining())) is False
+        )
         if not absent_b:
             assert not read_with_caller(cold_first_b, wrong).events
         b = View(
-            target_b, "reopen-zero-turn-b", expected_sid=None if absent_b else first_b.session_id
+            target_b, "reopen-zero-turn-b",
+            expected_sid=None if replace_empty else first_b.session_id
         )
-        assert (b.native.session_id != first_b.session_id) is absent_b
+        assert (b.native.session_id != first_b.session_id) is replace_empty
         assert (
             b.owner.agent_id == first_b_owner.agent_id
-            and b.owner.process != first_b_owner.process
+            and b.tui != first_b_tui
         )
         warning = "codex has no saved native history; starting a new empty session"
-        assert (warning in (target_b.path.parent / "diagnostics.log").read_text()) is absent_b
+        assert (warning in (target_b.path.parent / "diagnostics.log").read_text()) is replace_empty
         assert b.target.path == target_b.path and http_count() == zero_turn_requests
         report["zero_turn_same_target_reopen"] = {
             "source_absent": absent_b,
             "fresh_sid": b.native.session_id != first_b.session_id,
-            "new_owner": True,
+            "new_frontend": True,
             "same_registration": True,
             "no_inference": True,
-            "warning_recorded": absent_b,
+            "warning_recorded": replace_empty,
         }
         b.timer_start()
         store_b = HistoryStore(target_b)
@@ -1426,7 +1512,7 @@ try:
         resumed = View(target_a, "resume-a", expected_sid=a.native.session_id, environment=wrong)
         assert (
             resumed.owner.agent_id == a.owner.agent_id
-            and resumed.owner.process != a.owner.process
+            and resumed.tui != a.tui
         )
         resumed.timer_start()
         canonical_before_stale = HistoryStore(target_a).snapshot()
@@ -1503,6 +1589,9 @@ try:
         assert read_registration(target_a) == resumed.data
         report["A_C_same_native_cwd_intentionally_shared_canonical_distinct_descriptors"] = True
         assert len(report["views"]) == 5 and request_count() == 6
+        assert all(view["shared_backend_preserved"] for view in report["views"])
+        assert resumed.state["parent_restored_worker_stopped_with_backend_alive"]
+        stop_managed_fixture_daemons()
         assert all(process_alive(ProcessIdentity(**row)) is False for row in report["known_native"])
         report["result"] = "passed"
 except Exception as error:

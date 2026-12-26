@@ -11,6 +11,7 @@ import stat
 import subprocess
 import uuid
 from contextlib import suppress
+from dataclasses import replace
 from pathlib import Path
 
 from . import __version__
@@ -357,6 +358,8 @@ class Facade:
                 process_descends,
                 read_registration,
                 resolve_target,
+                same_native_recipient,
+                same_registration,
             )
 
             if (
@@ -396,16 +399,37 @@ class Facade:
             try:
                 data = read_registration(target)
                 from .defaults import DEFAULTS
+                from .harnesses.base import DiscoverRequest, DiscoverResult
+                from .runtime import Budget
                 from .validation import duration
 
+                budget = Budget(duration(values.get("timeout", DEFAULTS.timeout)))
                 current = await asyncio.to_thread(
                     current_session, target, HARNESSES,
-                    duration(values.get("timeout", DEFAULTS.timeout)), data=data,
+                    budget.remaining(), data=data,
                     environment=self.environment,
                 )
                 confirmed = current.owner is not None and process_descends(
                     current.owner.process, identity,
                 )
+                adapter = HARNESSES.get(current.harness)
+                if not confirmed and current.owner is not None and adapter is not None:
+                    observed = await asyncio.to_thread(adapter.discover, DiscoverRequest(
+                        target.launch_directory, self.environment, current.session_id,
+                        current.endpoints, history_context=current.history_context,
+                        registration_path=target.path, timeout=budget.remaining(),
+                        launch_process=identity,
+                    ))
+                    if (isinstance(observed, DiscoverResult) and observed.frontend is not None
+                            and observed.session.owner is not None):
+                        candidate = replace(observed.session, owner=replace(
+                            observed.session.owner, agent_id=current.owner.agent_id
+                        ))
+                        confirmed = process_descends(observed.frontend, identity) and (
+                            same_native_recipient(candidate, current)
+                        )
+                if not same_registration(read_registration(target), data):
+                    confirmed = False
             except (OSError, ValueError, GitHarnessError):
                 pass
             return operation_result(

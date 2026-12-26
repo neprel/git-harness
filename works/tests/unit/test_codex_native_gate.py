@@ -43,6 +43,110 @@ def test_ordinary_private_profile_endpoint_fits_resolved_darwin_unix_address(mon
     assert calls == [(request, monkeypatch, tmp_path / "codex-ordinary-evidence", True)]
 
 
+@pytest.mark.parametrize("kind", ["fresh", "predates-case", "foreign-profile"])
+def test_managed_fixture_cleanup_never_stops_preexisting_or_foreign_daemon(
+    tmp_path, processes, monkeypatch, kind
+):
+    import os
+    from contextlib import suppress
+
+    from git_harness.harnesses.codex import registration, storage
+    from git_harness.session import process_alive
+
+    home = tmp_path.resolve() / "native-home"
+    home.mkdir()
+    monkeypatch.setitem(processes.workspace.environment, "CODEX_HOME", str(home))
+    child = processes.spawn(
+        [sys.executable, "-c", "import threading;threading.Event().wait()"],
+    )
+    ident = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    original = registration._snapshot
+    def snapshot(process):
+        facts = list(original(process))
+        facts[3] = (str(facts[2]), "app-server", "--listen", "unix://")
+        return tuple(facts)
+    monkeypatch.setattr(registration, "_snapshot", snapshot)
+    tree = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in {
+        "capture_private_daemon", "stop_managed_fixture_daemons"
+    }]
+    report = {"known_native": [asdict(ident)]}
+    def no_updater(*args):
+        raise FileNotFoundError
+    scope = dict(
+        psutil=psutil, os=os, json=json, registration=registration, storage=storage,
+        ProcessIdentity=ProcessIdentity, asdict=asdict, suppress=suppress,
+        process_alive=process_alive, report=report, remaining=lambda: 2,
+        capture_private_updater=no_updater,
+        HOME=home if kind != "foreign-profile" else tmp_path,
+        CONTROLLER_STARTED=ident.created_at + (1 if kind == "predates-case" else -1),
+    )
+    exec(compile(ast.Module(body=functions, type_ignores=[]), "<fixture cleanup>", "exec"), scope)
+    if kind == "fresh":
+        scope["stop_managed_fixture_daemons"]()
+        assert process_alive(ident) is False
+        assert report["fixture_daemon_cleanup"]["processes"] == [asdict(ident)]
+    else:
+        with pytest.raises(AssertionError):
+            scope["stop_managed_fixture_daemons"]()
+        assert child.poll() is None and "fixture_daemon_cleanup" not in report
+
+
+@pytest.mark.parametrize("kind", ["external", "restored", "old-uuid", "foreign-parent"])
+def test_native_timer_oracle_distinguishes_external_and_actual_parent_restored_resource(
+    processes, tmp_path, kind
+):
+    from git_harness.processes import WorkerRecord
+    from git_harness.session import RuntimeOwner
+
+    tree = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    view = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "View")
+    method = next(
+        n for n in view.body if isinstance(n, ast.FunctionDef) and n.name == "timer_start"
+    )
+    child = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+    process = psutil.Process(child.pid)
+    ident = ProcessIdentity(child.pid, process.create_time())
+    core = ProcessIdentity(psutil.Process().pid, psutil.Process().create_time())
+    owner = RuntimeOwner("fixture-agent", core)
+    name = "new-timer" if kind == "external" else "saved-timer"
+    row = {"id": "old" if kind == "old-uuid" else "new", "pid": ident.pid,
+           "created_at": ident.created_at, "agent_id": owner.agent_id, "name": name,
+           "cwd": str(tmp_path), "command": [sys.executable], "status": "running"}
+    proof = {"owner": asdict(owner), "definition": {"name": name}, "state": "running"}
+    state = {}
+    calls = []
+    scope = dict(
+        checkpoint=lambda *args: None, OUT=tmp_path, identity=lambda pid: ident,
+        cli=lambda *args: calls.append(args), psutil=psutil, report={"views": [
+            {"timer": {"id": "old"}}, state
+        ]},
+        read_workers=lambda *args: [row], captured_worker_state=lambda *args: proof,
+        ProcessIdentity=ProcessIdentity, WorkerRecord=WorkerRecord, asdict=asdict,
+    )
+    exec(compile(ast.Module(body=[method], type_ignores=[]), "<timer oracle>", "exec"), scope)
+    case = SimpleNamespace(
+        data={} if kind == "external" else {"triggers": {"timers": {name: {}}}},
+        name="new-timer", owner=owner, target=SimpleNamespace(path=tmp_path / "selected.json"),
+        state=state, core=ident if kind == "foreign-parent" else core,
+    )
+    def wait(predicate):
+        assert predicate()
+    case.wait = wait
+    if kind in {"old-uuid", "foreign-parent"}:
+        with pytest.raises(AssertionError):
+            scope["timer_start"](case)
+    else:
+        scope["timer_start"](case)
+        assert case.timer == ident
+        assert state["timer_scope"] == ("fixture-external" if kind == "external" else
+                                        "parent-restored")
+        assert bool(calls) is (kind == "external")
+        if kind == "external":
+            assert case.fixture_worker[0].identifier == "new"
+            assert case.fixture_worker[1] is proof
+
+
 def test_actual_capsule_projects_only_already_exported_target_diagnostics(tmp_path):
     import runpy
 

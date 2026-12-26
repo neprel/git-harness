@@ -109,6 +109,7 @@ class LaunchRequest:
     registration_path: Path
     environment: Mapping[str, str]
     session_id: str | None = None
+    timeout: float | None = None
 
 
 @dataclass(frozen=True)
@@ -122,6 +123,8 @@ class LaunchPlan:
     finalizes_history: bool = False
     # One captured-session exit step; returns a read-only checkpoint guard.
     prepare_exit: Callable[[ProbeRequest], Callable[[], None]] | None = None
+    # Owning verified zero-turn SAME-SID attach, distinct from fresh replacement.
+    empty_resume: bool = False
 
 
 @dataclass(frozen=True)

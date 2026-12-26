@@ -150,7 +150,7 @@ def remove_endpoint(endpoint, captured):
         captured.physical.unlink()
 
 
-def root(client, cwd, requested=None):
+def root(client, cwd, requested=None, *, pending=False):
     """None means the native root is not ready; ambiguity refuses."""
     identities = client.loaded()
     if not identities:
@@ -160,6 +160,8 @@ def root(client, cwd, requested=None):
             raise api.APIError("Codex selected native root is unassociated")
         selected = identities[0]
     else:
+        if pending and requested not in identities:
+            return None  # Other shared roots cannot veto a TUI still attaching this SID.
         if identities.count(requested) != 1:
             raise api.APIError("Codex requested native root is absent or ambiguous")
         selected = requested

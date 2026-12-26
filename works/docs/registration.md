@@ -53,6 +53,13 @@ project trust implied by the effective receiving permissions. An existing
 explicit untrusted setting or restrictive managed policy is not overwritten by
 Git Harness. A warm backend must retain the requested provider environment.
 
+A positively verified current zero-turn legacy root may resume the same saved
+SID even while its shared backend retains the writer. This requires a complete
+Native empty read and absent supported transcript, with unchanged empty canonical
+history. It does not authorize a replacement ID or manufacture a checkpoint.
+Missing, paginated or conflicting evidence remains a refusal. Eligibility is
+checked again before launch; fresh replacement still requires an inactive writer.
+
 ## Target lookup
 
 Target lookup resolves relative to the command launch directory, in order:

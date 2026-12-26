@@ -135,11 +135,15 @@ def live(native, workspace, monkeypatch):
             raise api.APIError("process changed")
 
     monkeypatch.setattr(owned, "server", facts)
-    monkeypatch.setattr(owned, "endpoint_identity", lambda endpoint: ("private", 1))
+    physical = Path("/tmp/verified-native.sock")
+    monkeypatch.setattr(owned, "endpoint_identity", lambda endpoint: owned.Endpoint(
+        (1, 1), physical, (2, 2)
+    ))
 
     class Client:
         def __init__(self, endpoint, process, home, timeout):
             calls.append("connect")
+            assert endpoint == physical
             assert process == native.owner.process
             assert home == Path(workspace.environment["CODEX_HOME"])
             assert 0 < timeout <= 1

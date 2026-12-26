@@ -366,6 +366,51 @@ def test_private_start_entry_dispatches_request_without_stdout(startup, monkeypa
     assert capsys.readouterr().out == ""
 
 
+@pytest.mark.parametrize("flags", [(), ("--managed-daemon",)])
+@pytest.mark.parametrize("kind", ["first", "cross-sid", "unverified"])
+def test_actual_shared_start_entry_uses_discovery_without_helper_ack_or_takeover(
+    startup, monkeypatch, capsys, flags, kind
+):
+    import io
+
+    from git_harness.harnesses.codex import owned
+    from git_harness.session import atomic_json
+
+    target = Target(
+        startup.request.launch_directory / "chosen.json", startup.request.launch_directory
+    )
+    startup.environment.update(HOME=os.environ["HOME"], **{bridge.REGISTRATION: str(target.path)})
+    monkeypatch.chdir(startup.request.launch_directory)
+    for key, value in startup.environment.items():
+        monkeypatch.setenv(key, value)
+    startup.parent.cmdline = lambda: [
+        str(startup.executable), "app-server", "--listen", "unix://", *flags
+    ]
+    monkeypatch.setattr(owned, "server", lambda *args: None)
+    if kind == "cross-sid":
+        data = bridge.register_start(startup.request)
+        atomic_json(target.path, {**data, "codex": {"session_id": str(uuid4())}})
+        before = target.path.read_bytes()
+        with pytest.raises(GitHarnessError) as refusal:
+            bridge.register_start(startup.request)
+        assert refusal.value.code == "owner_changed"
+    elif kind == "unverified":
+        startup.parent.uids = lambda: SimpleNamespace(real=os.getuid() + 1)
+    monkeypatch.setattr(bridge.sys, "stdin", io.TextIOWrapper(
+        io.BytesIO(json.dumps(startup.request.hook_payload).encode())
+    ))
+    assert bridge.main() == (5 if kind == "unverified" else 0)
+    if kind == "first":
+        assert read_registration(target)["codex"]["session_id"] == startup.meta["id"]
+    elif kind == "cross-sid":
+        assert target.path.read_bytes() == before
+    else:
+        assert not target.path.exists()
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert ("select this Codex conversation explicitly" in output.err) is (kind == "cross-sid")
+
+
 def test_global_no_daemon_flag_does_not_make_native_app_server_a_tui(startup):
     startup.parent.cmdline = lambda: [str(startup.executable), "--no-daemon", "app-server"]
     with pytest.raises(GitHarnessError):
@@ -616,6 +661,31 @@ def test_owned_callbacks_acknowledge_without_reading_or_changing_current_state(
     assert case.target.read_bytes() == b"previous descriptor must remain untouched"
     assert not list(workspace.work.rglob("diagnostics.log"))
     assert capsys.readouterr() == ("", "")
+
+
+@pytest.mark.parametrize("change", [None, "uid", "profile", "dead"])
+def test_shared_end_entry_acknowledges_only_native_observation_without_state_access(
+    owned_hook, monkeypatch, capsys, change
+):
+    import io
+
+    case = owned_hook
+    case.facts[3] = (str(case.facts[2]), "app-server", "--listen", "unix://", "--managed-daemon")
+    case.target.write_bytes(b"unrelated current target must not be parsed")
+    if change == "uid":
+        case.facts[1] += 1
+    elif change == "profile":
+        case.facts[5] = {**case.facts[5], "CODEX_HOME": "/foreign"}
+    elif change == "dead":
+        monkeypatch.setattr(bridge, "process_alive", lambda *args: False)
+    monkeypatch.setattr(bridge, "read_registration", lambda *args: pytest.fail("borrowed target"))
+    monkeypatch.setattr(bridge, "end", lambda: pytest.fail("retired End guard"))
+    monkeypatch.setattr(bridge.sys, "stdin", io.TextIOWrapper(
+        io.BytesIO(b'{"hook_event_name":"SessionEnd"}')
+    ))
+    assert bridge.main() == (0 if change is None else 5)
+    assert case.target.read_bytes() == b"unrelated current target must not be parsed"
+    assert capsys.readouterr().out == ""
 
 
 @pytest.mark.parametrize(
