@@ -33,11 +33,6 @@ class Adapter:
         identity_environment=(native.REGISTRATION,),
     )
 
-    def validate_read_context(self, selected, canonical, timeout):
-        from .read_context import validate_match
-
-        return validate_match(selected, canonical, timeout)
-
     def prepare_read_origin(self, selected, target, timeout):
         from .read_context import prepare_publication
 

@@ -2,7 +2,7 @@
 
 import json
 import sys
-from dataclasses import replace
+from dataclasses import asdict, replace
 
 import psutil
 import pytest
@@ -13,15 +13,21 @@ from git_harness.harnesses.pi import launch
 from git_harness.history import (
     HistoryConflict,
     HistoryStore,
-    SourceIdentity,
     SyncRequest,
     synchronize,
 )
 from git_harness.processes import ProcessIdentity
-from git_harness.session import Target, atomic_json, native_session, register
+from git_harness.session import Target, atomic_json, native_session, read_registration, register
 from tests.unit.test_pi_managed import scope as scope
 
 pytestmark = pytest.mark.integration
+
+
+def legacy_backend(native, identity, boot):
+    """Released opaque source data only; no product backend writer remains."""
+    value = json.loads(native.history_context)
+    value["backend"] = {"process": asdict(identity), "boot": boot}
+    return json.dumps(value)
 
 
 def register_legacy_origin(target, session, adapter):
@@ -97,11 +103,10 @@ def test_legacy_ended_writer_checkpoint_preserves_branch_and_gates_cold_resume(
         )
     adapter = HARNESSES["pi"]
     target = Target(workspace.work / "selected.json", workspace.work)
-    from git_harness.harnesses.pi import read_context
     from git_harness.session import local_boot
 
     session = replace(
-        session, history_context=read_context.with_backend(session, process, local_boot())
+        session, history_context=legacy_backend(session, process, local_boot())
     )
     data = register_legacy_origin(target, session, adapter)
     owner = replace(session.owner, agent_id=data["agent_id"])
@@ -116,7 +121,9 @@ def test_legacy_ended_writer_checkpoint_preserves_branch_and_gates_cold_resume(
     store = HistoryStore(target)
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
     snapshot = store.snapshot()
-    cursor = snapshot.sessions[SourceIdentity("pi", session.session_id).key].cursor
+    selected_read = adapter.read_history(ReadHistoryRequest(session, 2))
+    cursor = selected_read.cursor
+    assert snapshot.events == selected_read.events
     assert cursor.branch_head == "00000005"
     assert cursor.last_record_id == ("00000006" if inactive_branch else "00000005")
     original = file.read_bytes(), store.index_path.read_bytes()
@@ -127,7 +134,7 @@ def test_legacy_ended_writer_checkpoint_preserves_branch_and_gates_cold_resume(
     assert cold.cursor == cursor and not cold.events
     request = LaunchRequest(workspace.work, target.path, workspace.environment, session.session_id)
     if inactive_branch:
-        with pytest.raises(HistoryConflict, match="captured active branch"):
+        with pytest.raises(HistoryConflict, match="divergent branch"):
             launch.route(request)
     else:
         cwd, environment, selected_file = launch.route(request)
@@ -143,9 +150,8 @@ def test_former_backend_survives_b_registration_and_reload(
 ):
     from git_harness.errors import GitHarnessError
     from git_harness.harnesses.base import ProbeRequest
-    from git_harness.harnesses.pi import read_context, registration
+    from git_harness.harnesses.pi import read_context
     from git_harness.launch import inactive
-    from git_harness.runtime import Budget
     from git_harness.session import local_boot, retained_native_sessions
 
     session, value, file, _ = scope
@@ -156,7 +162,7 @@ def test_former_backend_survives_b_registration_and_reload(
     session = replace(session, owner=replace(session.owner, process=identity))
     if backend_state != "missing":
         session = replace(
-            session, history_context=read_context.with_backend(session, identity, local_boot())
+            session, history_context=legacy_backend(session, identity, local_boot())
         )
     value["pid"] = child.pid
     adapter = HARNESSES["pi"]
@@ -172,25 +178,8 @@ def test_former_backend_survives_b_registration_and_reload(
     )
     store = HistoryStore(target)
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
-    checkpoint = store.snapshot().sessions[SourceIdentity("pi", session.session_id).key]
     child.terminate()
     child.wait()
-
-    # Same-SID resume must keep the original opaque context, including its first
-    # backend. Current replacement evidence is separate from that stable value.
-    replacement = replace(
-        session, owner=replace(session.owner, process=ProcessIdentity(12345, 2.0))
-    )
-    replacement = replace(
-        replacement,
-        history_context=read_context.with_backend(
-            replacement, replacement.owner.process, local_boot()
-        ),
-    )
-    assert (
-        registration.captured_origin(target, replacement, Budget(2)).history_context
-        == checkpoint.history_context
-    )
 
     # A different Pi SID takes the one configured target, then reloads. The Core
     # per-harness context and immediate prior owner now both describe B, not A.
@@ -215,10 +204,10 @@ def test_former_backend_survives_b_registration_and_reload(
     value.update(
         session_id=sid_b, pid=base_b.owner.process.pid, session_file=str(file.parent / "b.jsonl")
     )
-    former = replace(session, owner=None, history_context=checkpoint.history_context)
+    former = replace(session, owner=None)
     if backend_state == "malformed":
         context = json.loads(former.history_context)
-        context["backend"]["process"]["created_at"] = True
+        context["backend"] = {"process": {"pid": 1, "created_at": True}, "boot": "old"}
         former = replace(former, history_context=json.dumps(context))
     result = adapter.probe(ProbeRequest(former, 2, registration_path=target.path))
     # A saved old backend, including a positively ended one, is no live action query.
@@ -242,7 +231,7 @@ def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     session = replace(session, owner=replace(session.owner, process=identity))
     session = replace(
-        session, history_context=read_context.with_backend(session, identity, local_boot())
+        session, history_context=legacy_backend(session, identity, local_boot())
     )
     value["pid"] = child.pid
     target = Target(workspace.work / "selected.json", workspace.work)
@@ -257,33 +246,31 @@ def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
     )
     store = HistoryStore(target)
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
-    checkpoint = store.snapshot().sessions[SourceIdentity("pi", session.session_id).key]
+    captured = adapter.read_history(ReadHistoryRequest(session, 2))
     original = file.read_bytes()
     child.terminate()
     child.wait()
     observed = len(calls)
     former = replace(session, owner=None)
     assert (
-        adapter.read_history(ReadHistoryRequest(former, 2, checkpoint.cursor)).cursor
-        == checkpoint.cursor
+        adapter.read_history(ReadHistoryRequest(former, 2, captured.cursor)).cursor
+        == captured.cursor
     )
     preserved = file.with_suffix(".preserved")
     file.rename(preserved)  # Keep fixture bytes; emulate a missing exact native source.
     assert isinstance(
-        adapter.read_history(ReadHistoryRequest(session, 2, checkpoint.cursor)), MissingHistory
+        adapter.read_history(ReadHistoryRequest(session, 2, captured.cursor)), MissingHistory
     )
     assert isinstance(
-        adapter.read_history(ReadHistoryRequest(former, 2, checkpoint.cursor)), MissingHistory
+        adapter.read_history(ReadHistoryRequest(former, 2, captured.cursor)), MissingHistory
     )
     result = synchronize(
         store, {"pi": adapter}, workspace.environment, SyncRequest(2, harness="pi")
     )
     assert result.target_session_id != session.session_id
-    snapshot = store.snapshot()
-    imported = snapshot.sessions[SourceIdentity("pi", result.target_session_id).key]
-    receiving = replace(
-        former, session_id=result.target_session_id, history_context=imported.history_context
-    )
+    assert store.snapshot().events == captured.events
+    receiving = native_session(target, read_registration(target))
+    assert receiving.session_id == result.target_session_id
     receiving_file = read_context.decode(receiving)["session_file"]
     assert receiving_file != file and receiving_file.is_file()
     assert (
@@ -300,7 +287,6 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
     cold_scope, workspace, processes, monkeypatch, registered_turn
 ):
     from dataclasses import replace
-    from pathlib import Path
 
     import psutil
 
@@ -310,12 +296,11 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
     from git_harness.history import (
         HistoryConflict,
         HistoryStore,
-        SourceIdentity,
         SyncRequest,
         synchronize,
     )
     from git_harness.processes import ProcessIdentity
-    from git_harness.session import NativeSession, Target, local_boot, register
+    from git_harness.session import Target, local_boot, register
 
     session, value, file, calls = cold_scope
     monkeypatch.chdir(workspace.work)
@@ -330,7 +315,7 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     session = replace(session, owner=replace(session.owner, process=identity))
     session = replace(
-        session, history_context=read_context.with_backend(session, identity, local_boot())
+        session, history_context=legacy_backend(session, identity, local_boot())
     )
     value["pid"] = child.pid
     adapter = HARNESSES["pi"]
@@ -351,35 +336,31 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
     command = ["sync", "--harness", "pi", "--target", str(target.path), "--timeout", "5s"]
     assert main(command) == 0
     snapshot = store.snapshot()
-    checkpoint = next(v for v in snapshot.sessions.values() if v.import_id is not None)
-    sid = checkpoint.source.session_id
+    receiving = native_session(target, read_registration(target))
+    sid = receiving.session_id
     assert sid != session.session_id
-    origin = json.loads(checkpoint.history_context)
-    receiving = NativeSession(
-        "pi", sid, Path(origin["launch_directory"]), history_context=checkpoint.history_context
-    )
     prefix = read_context.decode(receiving)["session_file"]
     assert receiving.launch_directory == selected != session.launch_directory
     assert prefix.is_file()
     with pytest.raises(HistoryConflict):
         read_context.decode(
-            replace(session, session_id=sid, history_context=checkpoint.history_context)
+            replace(session, session_id=sid, history_context=receiving.history_context)
         )
     index = store.index_path.read_bytes()
     assert main(command) == 0
     assert store.index_path.read_bytes() == index
-    assert store.snapshot().sessions[SourceIdentity("pi", sid).key] == checkpoint
+    assert store.snapshot().events == snapshot.events
     assert len(calls) == observed
     if not registered_turn:
         return
     # Simulate only SDK replies/native file records, then use actual Core register
     # and sync. The original A backend and checkpoint stay unchanged.
+    leaf = adapter.read_history(ReadHistoryRequest(receiving, 2)).cursor.branch_head
     receiving = replace(
         receiving,
         endpoints=cold_scope[0].endpoints,
         owner=cold_scope[0].owner,
     )
-    leaf = checkpoint.cursor.branch_head
     with prefix.open("ab") as stream:
         for ident, role, text in [
             ("bbbb0001", "user", "restored new turn"),
@@ -416,9 +397,9 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
         receiving, ("captured actual receiving SDK owner",)))
     assert main(command) == 0
     settled = store.snapshot()
-    assert settled.events[: len(snapshot.events)] == snapshot.events
-    assert [event.content.text for event in settled.events[len(snapshot.events) :]] == [
-        "restored new turn",
-        "restored reply",
-    ]
-    assert settled.source == SourceIdentity("pi", sid)
+    original_ids = {event.event_id for event in snapshot.events}
+    added = tuple(event for event in settled.events if event.event_id not in original_ids)
+    assert [event.content.text for event in added] == ["restored new turn", "restored reply"]
+    assert {event.provenance.session_id for event in added} == {sid}
+    # These later-arriving records carry earlier Native clocks than the fixture.
+    assert settled.events == added + snapshot.events

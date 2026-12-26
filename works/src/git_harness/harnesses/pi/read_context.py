@@ -1,9 +1,8 @@
 """Captured Pi file/profile origin; never cleanup or writer-inactivity authority."""
 
-import hashlib
 import json
 import math
-from dataclasses import asdict, replace
+from dataclasses import replace
 from pathlib import Path
 
 from ...history import HistoryConflict, _boundary
@@ -146,47 +145,6 @@ def decode(native):
         return value
     except (ValueError, TypeError, KeyError, OSError, RuntimeError) as error:
         raise HistoryConflict("Pi captured native origin cannot be verified") from error
-
-
-def with_import(native, projected, projection):
-    """Existing opaque Core context carries this immutable projection receipt."""
-    value = _load(native.history_context.encode())
-    value["import"] = {
-        "projection": asdict(_boundary(asdict(projection))),
-        "byte_offset": len(projected.data),
-        "prefix_sha256": hashlib.sha256(projected.data).hexdigest(),
-        "leaf_id": projected.leaf_id,
-    }
-    return json.dumps(value, separators=(",", ":"), sort_keys=True)
-
-
-def with_backend(native, identity, boot):
-    """Capture only the bridge's verified parent, before its first checkpoint."""
-    value = _load(native.history_context.encode())
-    value["backend"] = {"process": asdict(identity), "boot": boot}
-    return json.dumps(value, separators=(",", ":"), sort_keys=True)
-
-
-def validate_match(native_session, canonical, timeout):
-    """Retain exact canonical bytes only after locator and import-prefix checks."""
-    from ...runtime import Budget
-    from . import activity, native, storage
-
-    budget = Budget(timeout)
-    captured = replace(native_session, history_context=canonical)
-    if activity.origin(native_session) != activity.origin(captured):
-        raise HistoryConflict("Pi canonical and Native read origins differ")
-    current, previous = decode(native_session), decode(captured)
-    if current.get("import") is not None and current["import"] != previous.get("import"):
-        raise HistoryConflict("Pi canonical and Native import bases differ")
-    if previous.get("import") is not None:
-        raw = native.raw_file(previous["session_file"], 256 * 1024**2)
-        prefix = storage.prefix(captured, raw)
-        projected = _boundary(previous["import"]["projection"])
-        if len(prefix.events) != projected.event_count:
-            raise HistoryConflict("Pi canonical import projection differs from its Native prefix")
-    budget.remaining()
-    return captured
 
 
 def prepare_publication(selected, target, timeout):
