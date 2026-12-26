@@ -32,11 +32,24 @@ Implemented first bounded test-only consolidation; product source remains byte-i
 
 Reduced independent parameter products rather than hiding checks in loops: retain all19 progress schema/phase cases with representative outer error/INT/TERM mappings, both OS/client entry paths, all four PTY drain endings and each wait-status category; advisory metadata and shared-server flags no longer cross every unrelated case. Cleanup projection now pairs typed/boundary fields in four realistic reports instead of applying each scalar to every field. HTTP queue negatives retain redirect/auth/server groups and all exact receipt, lost/partial, target, process and import guards. Unique Native receiving/history/package gates are unchanged and unexecuted.
 
-Frozen comparison: accepted product b54379de, tests62664dde, coherent7848 collected/7816P/32Native-deselected,204.40s default coverage on local macOS ARM64/Python3.13; actualbranch5554/6534=85.00153045607591%. Same AST counting method over frozen tracked tests gives2776 test functions (284 Python test/support files), replacing the historical approximate inventory. Current four-function removal is2772; expanded count and comparable runtime/branch result await the coherent run, rather than an estimated improvement.
+Frozen comparison: accepted product b54379de, tests62664dde, coherent7848 collected/7816P/32Native-deselected,204.40s default coverage on local macOS ARM64/Python3.13; actualbranch5554/6534=85.00153045607591%. Same AST counting method over frozen tracked tests gives2776 test functions (284 Python test/support files), replacing the historical approximate inventory. Current count is2772 functions. Full0cfdf6af run collected7698 (7666P/32Native-deselected),150 fewer expanded cases; actual branch5554/6534=85.00153045607591%, and comparison of executed product branch edges with110 shows zero removed/added edges. That run took208.98s including an extra JSON coverage report; it establishes no speed improvement. Final exact-default-command timing follows the assertion correction below.
 
-Affected checks:422P runner/Codex progress/gate/common launch;409P actual progress/Pi consumer/Codex+OC APIs;160P owning Codex launch/selection/real descendant-sibling handoff. These are no-coverage functional scopes, not coverage acceptance. All changed files pass Ruff. Next: commit this test revision, run unchanged coherent coverage, classify any actual loss/conflict, then normal component handoff. No product repair, Native case, package, CI or new selection/exclusion authority follows.110 remains closed; no active Native handles or owner/shared-index mutation.
+Affected checks:422P runner/Codex progress/gate/common launch;409P actual progress/Pi consumer/Codex+OC APIs;160P owning Codex launch/selection/real descendant-sibling handoff. These are no-coverage functional scopes, not coverage acceptance. All changed files pass Ruff. Reviewer found one TEST regression in consolidation: dict equality accepted integer1/0 for bool fields and float signed exits. Restore exact bool identity/int types in the four-report test, without restoring the Cartesian product; all four corrected cases pass. Next: final exact-default coherent run on the corrected revision, then normal component handoff. No product repair, Native case, package, CI or new selection/exclusion authority follows.110 remains closed; no active Native handles or owner/shared-index mutation.
 
-Mind: recalled task111's retained-oracle plan and NORM001/QUALITY; bounded role/project note-name search had no test-reduction hit. No new reusable lesson yet; capture after actual gate outcome if needed.
+Mind: recalled task111's retained-oracle plan and NORM001/QUALITY; bounded role/project note-name search had no test-reduction hit. Capture: none; the standard Python equality/type issue is recorded with its correction here, without a duplicate knowledge/report artifact.
+
+### Measured reduction
+
+Current nine-file collection is968 cases versus1118 from frozen62664 parameter rows; whole-suite collected count independently confirms150 removed. No rows moved into hidden loops. Function counts use the same AST definition count before/after, including Native/support test functions.
+
+| Family (disjoint file groups) | Expanded cases before → after | Functions before → after |
+| --- | --- | --- |
+| Runner/progress/gate/Pi consumer (`codex_native_gate`, `native_failure_retention`, `codex_progress`, `native_incomplete_report`, `pi_native_suite`) | 737 →606 | 175 →171 |
+| Launch (`launch`, `codex_owned_launch`) | 180 →171 | 77 →77 |
+| Advisory/HTTP outcomes (`codex_api`, `opencode_api`) | 201 →191 | 68 →68 |
+| Entire suite | 7848 →7698 | 2776 →2772 |
+
+This removes13.42% of the bounded families and1.91% of whole-suite expanded cases. It is a bounded reduction, not a claim that the rest of the suite is irreducible. Required Native nodes, gates, source denominator and configuration are unchanged. Counts do not prove Native/package execution or faster runtime.
 
 ### Bounded family reductions proposed for implementation
 

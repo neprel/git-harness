@@ -277,6 +277,9 @@ def test_family_cleanup_projection_typed_unknowns_and_signed_bounds(tmp_path, re
     )
     facts = json.loads(path.read_text())["controller"]
     assert facts == (expected if expected is not None else dict.fromkeys(report))
+    if expected is not None:
+        assert facts["forced_tui"] is True and facts["forced_server"] is False
+        assert type(facts["tui_exit"]) is int and type(facts["server_exit"]) is int
     assert "PRIVATE" not in path.read_text()
 
 
