@@ -3,7 +3,7 @@ id: TASK-108
 title: Integrate simple history and Claude Inbox release
 priority: 1
 points: 8
-estimate_status: pending
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -43,6 +43,8 @@ Mind: NORM001, behavior-versus-bookkeeping and scope drift lessons applied. No n
 Initial8 and all prior agreements are preserved. Original103–107 batch:8 agreed; affected109/108 batch3757a820/a1609707:8 agreed, excludes109 algorithm. Narrowed c38 proposal/34553d16 agreement:8, INVALID current basis because it restored excluded RuntimeOwner records;844c89af set pending. The earlier8 responses do not settle the newer no-checkpoint/time-merge scope.
 
 Current manager provisional8 covers remaining integration after110, compared with completed100/095 integration8; it excludes110 algorithm work, accepted components and elapsed diagnostics/CI. Developer proposes110/108 in ONE affected batch, reviewer agrees/counters once, manager resolves/verifies before implementation. No new numerical result is claimed here.
+
+Developer/1 proposes **8 points** for remaining108 in the ONE corrected110/108 batch, preserving initial8 and all superseded agreement history. Consume110's accepted algorithms and retain integrated actual receiving/history/restart/worker regressions, bothOS/four-cell85% coverage, performance/terminal responsiveness, fresh29/source-resource parity, privacy and exact-final-source readiness. Completed TASK-100 and TASK-095 (8 each) are the integration comparables. Exclude110 algorithm implementation, accepted103–109 work and elapsed diagnostics/CI; the old345 agreement is not reused as current authority. Scope basis is the revised84b08cdf packet plus f06121ff's verification wording correction. One reviewer response agrees/counters this13/8 batch before manager prerequisite verification and activation.
 
 ## Review request
 Pending normal first submission after110 and integrated gates. Revised packet scope review is separate from product readiness.

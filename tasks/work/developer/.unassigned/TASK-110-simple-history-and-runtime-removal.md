@@ -2,8 +2,8 @@
 id: TASK-110
 title: Simplify native history collection and remove runtime bookkeeping
 priority: 1
-points: 8
-estimate_status: pending
+points: 13
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -31,6 +31,8 @@ Planning only. Product snapshotd8a9bc63 contains earlier accepted components and
 
 ## Estimation
 Manager provisional8: coupled history storage/orchestration, legacy-data preservation and minimum runtime/source reconciliation; comparable1068 and1098, but this is replacement scope, not re-estimation of accepted components.108 separately owns integrated Native/package/release gates. Developer must propose complexity/uncertainty with comparables; reviewer gives one response. Split only a concrete independently deliverable gap if needed, not artificial administrative stages.
+
+Developer/1 proposes **13 points**, preserving initial manager8. The revised84b08cdf/f06121ff scope replaces authoritative checkpoint/index/transaction storage with event-identity union, dependency-aware chronological presentation, RAM-only change detection and adjacent atomic saves/rescans. It also requires validated old pending-save/import recovery before retiring both runtime families and minimum behavior restoration without reinstating ownership records. Completed TASK-106 (8) preserved the existing checkpoint/storage protocol; TASK-109 (8) coupled one owning mapping with that protocol. This remaining replacement crosses both of those boundaries plus legacy saving/import identity and source reconciliation, so13 is proportional. Reuse accepted native parsing/content and actual recipient/resource controls; do not count accepted work, elapsed failures or108 Native/package/CI effort. Keep110 cohesive because source identity/import reuse, saved union recovery and removal of progress storage must agree; no new framework or artificial verification-stage split is proposed. Material independently deliverable gaps still go to manager rather than expanding silently. This is the ONE corrected110/108 proposal, not implementation authority.
 
 ## Review request
 Pending implementation and scoped verification.
