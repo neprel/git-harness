@@ -35,3 +35,10 @@ This supports assessing a fresh-only actual-mode route, distinct from forcing Pa
 ## Pi actual listener validator
 
 The e693 diagnostic retained ProtocolError at protocol._exchange129: the response did not contain exactly one LF frame. The Node resource calls undefined same() in its request-key validator; no definition/import exists. A controlled actual listen extraction with real Python protocol.inspect reproduces the same EOF failure. The manager-authorized inline ordered-array comparison removes that undefined call without changing accepted keys/order/canonical JSON/version/operation. The controlled listener then accepts observation/bound probe/SEND and refuses malformed, missing, extra, reordered, duplicate, invalid UTF8 and multiple/oversize frames without reaching the callback. The SDK callback is synthetic; corrected Native receiving remains unverified until the one authorized case.
+
+
+## Pi reload endpoint continuity boundary
+
+The corrected 2e case passes the existing Native reload-completion wait, then fails current-session discovery. Its first retained exception is FileNotFoundError/errno2 in protocol._endpoint; Native reports publication failure. Two provider calls/replies and earlier explicit sync remain scoped positives; reload completion is not current SDK readiness.
+
+The owning callback publishes with select=False. Core requires that callback action addresses match selected addresses, but reload creates a new private UDS after closing the old one. The callback therefore cannot refresh that selected endpoint. A parent-only descriptor refresh would additionally conflict with captured worker endpoint equality, so it is not a complete resource-preserving correction. No safe callback takeover, unavailable-owner inference or persistent proof scheme is selected. This supported boundary needs a bounded lifecycle/resource design disposition; no retry or product fix is inferred from it.

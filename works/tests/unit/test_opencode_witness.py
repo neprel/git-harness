@@ -574,3 +574,87 @@ def test_send_honors_provided_native_target_before_client_or_queue(
             assert result.status is DeliveryStatus.ACCEPTED
             client.assert_called_once_with(native)
             queue.assert_called_once()
+
+
+@pytest.mark.parametrize("failure", ["unknown", "api", "os", "selection-change", "deadline"])
+def test_actual_check_entry_preserves_closed_reason_and_private_capture_without_log(
+    workspace, monkeypatch, capsys, tmp_path, failure
+):
+    from git_harness import session
+    from git_harness.cli import main
+    from git_harness.commands import check
+    from git_harness.harnesses.opencode import read_context
+    from tests.unit.test_opencode_readiness_retention import observer
+
+    with native_witness(workspace, monkeypatch) as (enrolled, state):
+        state["value"] = "unknown"
+        monkeypatch.setattr(session, "time", activation.time)
+        calls = []
+
+        class Client:
+            def busy(self, sid, cwd, timeout):
+                calls.append("busy")
+                if failure == "deadline":
+                    activation.time.monotonic.__self__.advance(16)
+                return False
+
+        monkeypatch.setattr(
+            read_context, "bound_client", lambda native: (Client(), enrolled.owner.process)
+        )
+        actual = service.current
+        primary = service.APIError("PRIVATE_BODY_AUTH_PATH") if failure == "api" else OSError(
+            13, "PRIVATE_BODY_AUTH_PATH"
+        )
+
+        def current(*args, **kwargs):
+            calls.append("current")
+            if failure in {"api", "os"}:
+                raise primary
+            if failure == "selection-change":
+                session.atomic_json(target.path, {"agent_id": enrolled.owner.agent_id,
+                                    "harness": "opencode", "opencode": {"session_id": "ses_new"}})
+            return actual(*args, **kwargs)
+
+        monkeypatch.setattr(service, "current", current)
+        monkeypatch.setattr(session, "current_session", lambda *args, **kwargs: enrolled)
+        monkeypatch.setattr(check, "HARNESSES", {"opencode": service.WitnessAdapter()})
+        monkeypatch.chdir(workspace.work)
+        for key, value in workspace.environment.items():
+            monkeypatch.setenv(key, value)
+        target = session.Target(workspace.work / "agent.json", workspace.work)
+        session.atomic_json(target.path, {"agent_id": enrolled.owner.agent_id,
+                            "harness": "opencode", "opencode": {"session_id": enrolled.session_id}})
+        before = {p.relative_to(workspace.root):p.read_bytes() for p in workspace.root.rglob("*")
+                  if p.is_file()}
+        code = main(["check", "--json", "--target", str(target.path)])
+        captured = capsys.readouterr()
+        result = json.loads(captured.out)
+        assert code == 5 and result["available"] is None and result["status"] == "unknown"
+        if failure in {"selection-change", "deadline"}:
+            assert result["reason"] is None
+        else:
+            expected = {"unknown": "view-state: unknown", "api": "view-current: api-error",
+                        "os": "view-current: permission"}[failure]
+            assert expected in result["reason"]
+        assert captured.err == "" and "PRIVATE" not in captured.out
+        expected_calls = ["busy"] if failure == "deadline" else ["busy", "current"]
+        assert calls == expected_calls
+        after = {p.relative_to(workspace.root):p.read_bytes()
+                 for p in workspace.root.rglob("*") if p.is_file()}
+        if failure == "selection-change":
+            assert set(before) == set(after)
+            key = target.path.relative_to(workspace.root)
+            assert {k:v for k,v in before.items() if k != key} == {
+                k:v for k,v in after.items() if k != key
+            }
+        else:
+            assert before == after
+        assert not (target.path.parent / "diagnostics.log").exists()
+        retained = tmp_path / "retained"
+        retained.mkdir()
+        scope, _, _, _ = observer(retained)
+        scope["capture_readiness"](SimpleNamespace(
+            returncode=code, stdout=captured.out, stderr=captured.err), target, enrolled)
+        private = json.loads((retained / "controller.json").read_text())
+        assert json.loads(private["readiness"]["stdout"])["reason"] == result["reason"]
+        assert calls == expected_calls

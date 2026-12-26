@@ -240,8 +240,19 @@ class WitnessAdapter(Adapter):
     def probe(self, request):
         from . import origin, read_context
 
-        unknown = ProbeResult(None, Activity.UNKNOWN, "native root or backend is unknown")
+        def unknown(stage, error=None):
+            # Finite producer facts use the existing reason field, never error text.
+            category = next((name for kind, name in (
+                (APIError, "api-error"), (GitHarnessError, "core-error"),
+                (FileNotFoundError, "missing"), (PermissionError, "permission"),
+                (TimeoutError, "timeout"), (OSError, "os-error"),
+                (psutil.Error, "process-error"),
+            ) if isinstance(error, kind)), "invalid" if error is not None else "unknown")
+            return ProbeResult(None, Activity.UNKNOWN,
+                               f"native root or backend is unknown ({stage}: {category})")
+
         native = request.session
+        stage = "history-context"
         try:
             budget = Budget(request.timeout)
             context = (
@@ -251,6 +262,7 @@ class WitnessAdapter(Adapter):
             )
             selected = context.origin if context else None
             if native.runtime_context is not None:
+                stage = "runtime-reference"
                 value, backend = reference(native)
                 if (
                     context is not None
@@ -260,8 +272,9 @@ class WitnessAdapter(Adapter):
                     raise ValueError("native history origin differs")
                 selected = value.get("origin") or selected
                 try:
+                    stage = "bound-client"
                     client, backend = read_context.bound_client(native)
-                except (OSError, APIError, psutil.Error):
+                except (OSError, APIError, psutil.Error) as error:
                     if selected is None or not origin.offline(selected):
                         raise
                     if (
@@ -269,6 +282,7 @@ class WitnessAdapter(Adapter):
                         and process_alive(native.owner.process) is not False
                     ):
                         if process_alive(native.owner.process) is True:
+                            stage = "retired-view"
                             row = current(
                                 native, budget.remaining(), target=request.registration_path
                             )
@@ -278,42 +292,49 @@ class WitnessAdapter(Adapter):
                                 return ProbeResult(
                                     False, Activity.OFFLINE, "named native backend has ended"
                                 )
-                        return unknown
+                        return unknown("retired-view", error)
                     return ProbeResult(False, Activity.OFFLINE, "named native backend has ended")
             elif context is not None:
                 native = replace(native, launch_directory=context.launch_directory)
                 try:
+                    stage = "origin-connect"
                     client, backend = origin.connect(selected, instance=context.instance)
                 except (OSError, APIError, psutil.Error):
                     if context.instance is not None or not origin.offline(selected):
                         raise
                     return ProbeResult(False, Activity.OFFLINE, "named native backend has ended")
             else:
-                return unknown
+                return unknown("history-context")
             if context is not None and context.instance is not None and context.instance != backend:
-                return unknown
+                return unknown("backend-instance")
+            stage = "backend-process"
             if process_alive(backend) is not True:
-                return unknown
+                return unknown(stage)
+            stage = "backend-activity"
             busy = client.busy(native.session_id, native.launch_directory, budget.remaining())
             budget.remaining()
             if process_alive(backend) is not True:
-                return unknown
+                return unknown("backend-after-query")
             if selected is not None:
+                stage = "origin-recheck"
                 origin.recheck(selected, backend, client)
+            stage = "view-process"
             view_alive = process_alive(native.owner.process) if native.owner is not None else False
             if view_alive is None:
-                return ProbeResult(True, Activity.BUSY, BACKEND_ACTIVE_REASON) if busy else unknown
+                return (ProbeResult(True, Activity.BUSY, BACKEND_ACTIVE_REASON)
+                        if busy else unknown(stage))
             if native.owner is not None and view_alive is True:
                 try:
+                    stage = "view-current"
                     row = current(native, budget.remaining(), target=request.registration_path)
-                except (OSError, ValueError, APIError, psutil.Error):
+                except (OSError, ValueError, APIError, psutil.Error) as error:
                     if busy:
                         return ProbeResult(True, Activity.BUSY, BACKEND_ACTIVE_REASON)
-                    return unknown
+                    return unknown(stage, error)
                 if row["state"] == "unknown":
                     if busy:
                         return ProbeResult(True, Activity.BUSY, BACKEND_ACTIVE_REASON)
-                    return unknown
+                    return unknown("view-state")
                 if row["state"] == "root" and row["session_id"] == native.session_id:
                     return ProbeResult(
                         True,
@@ -338,5 +359,5 @@ class WitnessAdapter(Adapter):
             GitHarnessError,
             RecursionError,
             OverflowError,
-        ):
-            return unknown
+        ) as error:
+            return unknown(stage, error)
