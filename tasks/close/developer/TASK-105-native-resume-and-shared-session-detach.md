@@ -4,6 +4,7 @@ title: Use native resume and preserve shared sessions when views exit
 priority: 1
 points: 5
 estimate_status: agreed
+outcome: completed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -26,7 +27,7 @@ Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1
 - [x] Owning lifecyclescenarios/source/docs and meaningful sharedconnection/exit/refusal controls pass; fullrequired nativebothOS routes belong108, with any essential componentNative verification confined toexistingapproved mocks.
 
 ## Progress
-Ready for owning component review. Final source **400b2c05** consumes the reviewed **65f4523a** shared-lifecycle bundle; OpenCode detach was introduced in **783c061b**. Accepted103/104 source/history and settled5-point scope remain preserved. No Native coding client/model, owner profile, credential, dependency, external CI or publication operation ran.
+CLOSED successfully after independent105 acceptance2b419ddc. Final source **400b2c05** consumes the reviewed **65f4523a** shared-lifecycle bundle; OpenCode detach was introduced in **783c061b**. Accepted103/104 source/history and settled5-point scope remain preserved. No Native coding client/model, owner profile, credential, dependency, external CI or publication operation ran.
 
 Codex uses Native-owned daemon start/reuse or the validated selected endpoint, then closes only its remote TUI/client. Fresh creation uses supported zero-turn thread/start with the receiving cwd/config and actual returned SID; requested/saved/imported SID paths do not create a replacement. Native's own effective permission/trust policy remains unchanged. Exact protected endpoint/kernel process/profile/version and named provider environment are checked. Unknown creation is not retried; no shared daemon stop, endpoint removal, conversation deletion, subscriber census or GH daemon is introduced.
 
@@ -95,3 +96,9 @@ Manager2026-12-26 permits the smallest supported Native thread/start bootstrap O
 Preserve selected cwd/HOME/profile/config/model/gateway/policy inputs through the supported Native request; no hidden default substitution, prompt/model turn, invented ID, registry or new public selector. Existing requested/saved/imported SID paths attach without creating another thread. Validate exact backend endpoint/process/profile/version and strict correlated creation response; an unknown/partial creation result must not cause blind duplicate creation or fallback. TUI failure does not authorize deleting an existing conversation or stopping a shared daemon.
 
 Proceed within105 after the bounded pinned-source fit and owning RPC/launch/config/refusal controls; no additional routine grant is needed. If required configuration or zero-turn semantics are unsupported, report that exact limitation before changing behavior. No Native experiment, new framework/daemon, broad source hunt or106 history algorithm is authorized by this clarification; actual Native qualification remains108.
+
+
+## Manager closure
+Closed successfully2026-12-26 after independent2b419ddc ACCEPT/all five105 owning criteria/zero remaining component findings at exact400b2c05. The reviewed native-owned backend lifecycle, exact SID attachment, same-SID empty-root precedence, frontend/backend separation, shared detach and exact resource/status guards satisfy component scope. Reused65 coherent7670P/1 explicitly required106PiF/5 Native deselected and final1457/Ruff/docs evidence; no actual Native execution, full-green or release claim. No debt or extra gate created.
+
+TASK106 remains active underd120ad96, including the unchanged new-F Pi cold-import case; TASK107 and108 remain queued by dependencies. Actual changed-mode Native/shared-visible behavior, bothOS, package/coverage/privacy/final gates remain required in108 and are not accepted here. No further105 work absent a concrete finding. Preserve accepted source/evidence, user/history/config, Native policy and real shared index. Mind: reused Native view lifetime and empty-resume note; no new duplicate capture needed.
