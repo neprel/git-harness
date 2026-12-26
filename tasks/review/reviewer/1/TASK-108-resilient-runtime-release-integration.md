@@ -14,7 +14,7 @@ depends_on: ["TASK-103", "TASK-107", "TASK-109", "TASK-110"]
 Qualify and deliver the coherent simple-history/Claude-Inbox candidate after TASK-110.
 
 ## Scope
-Use the fully revised [CHANGE-023](../../../specs/changes/CHANGE-023-resilient-runtime-and-native-inbox/CHANGE.md), including the code inclusion/discard table. Consume110's no-checkpoint chronological collector/runtime-family elimination, accepted103/109 Inbox content and107 short outputs. Preserve ordinary non-Claude behavior; no new daemon/shared-mode/thread bootstrap or repair work for discarded architecture.
+Use the fully revised [CHANGE-023](../../../../specs/changes/CHANGE-023-resilient-runtime-and-native-inbox/CHANGE.md), including the code inclusion/discard table. Consume110's no-checkpoint chronological collector/runtime-family elimination, accepted103/109 Inbox content and107 short outputs. Preserve ordinary non-Claude behavior; no new daemon/shared-mode/thread bootstrap or repair work for discarded architecture.
 
 Own integrated meaningful portable/coverage, actual Native receiving/history/normal-exit, bothOS/package/privacy/performance and exact-source readiness.110 owns storage/orchestration/source reconciliation algorithms and their causal tests. Reuse unchanged evidence at its real scope. No new dependencies/workflows/matrix, owner profiles, credentials or paid inference. Manager owns external CI and publication; reviewer owns technical verdict.
 
@@ -27,7 +27,7 @@ Own integrated meaningful portable/coverage, actual Native receiving/history/nor
 - [ ]Manager-only spec application/archive, tag/publication/PyPI provenance and exact owned cleanup are checked only after actual delivery.
 
 ## Progress
-Local qualification is complete within the recorded scopes; external delivery gates remain open. Current product/TEST source is **c5e9c9d8**. It includes accepted110 storage/runtime removal, Inbox/USER support and earlier157 corrections, plus the minimum Inbox closed-read presentation correction. No additional architecture or Native matrix was introduced. Detailed material findings and failed-run limits are in the [probe](../../../probes/TASK-108-runtime-boundaries/FINDINGS.md); prior progress remains in Git, including `856f01d19b2db267c2dd38f68cf410de71d7c7e8`.
+Local qualification is complete within the recorded scopes; external delivery gates remain open. Current product/TEST source is **c5e9c9d8**. It includes accepted110 storage/runtime removal, Inbox/USER support and earlier157 corrections, plus the minimum Inbox closed-read presentation correction. No additional architecture or Native matrix was introduced. Detailed material findings and failed-run limits are in the [probe](../../../../probes/TASK-108-runtime-boundaries/FINDINGS.md); prior progress remains in Git, including `856f01d19b2db267c2dd38f68cf410de71d7c7e8`.
 
 ### Current checks and package
 - Frozen c5 default: **7,811 passed, 32 Native deselected**, 228.59s. Actual branch coverage **5,583/6,552 = 85.2106%**; combined90.3577%. Logs `/tmp/task108-c5e-final-default.txt` and `/tmp/task108-c5e-final-coverage.json`.
@@ -65,9 +65,9 @@ Generated JSONL/Core and real SQLite/WAL100/10k-source probes cover initial/chan
 
 Latest observed prepared clients: Codex0.180.0, Claude2.1.358, OC2.6.7, Pi1.12.0, AG1.6.4. Fresh owned network-none/capability-restricted containers used unchanged900s/finite mocks/turn quotas. Prepared all-image `sha256:784ddd31fbcd5b13eb13d2106ed9207f755cce10ffbc505c9cd33d4b00186d23` plus fresh verified wheels follows7b; no executed-profile reuse/shared-image mutation. Build28724 was canceled130 at AG download; slow versus stalled remains unknown.
 
-**Next action belongs to manager delivery:** external bothOS Native/four hosted portable cells/seven required jobs/three exact-final-SHA greens/build-only/independent readiness, then manager-only spec application/archive/tag/publication/PyPI provenance. Current local results do not waive them. No self-push/dispatch/watch/publish authority;108 stays work pending those gates.111's global1.91% reduction/no speedup did not satisfy broad aggressive reduction; bdd selected stop, no new task/gate/audit.
+**Next action belongs to manager delivery:** external bothOS Native/four hosted portable cells/seven required jobs/three exact-final-SHA greens/build-only/independent readiness, then manager-only spec application/archive/tag/publication/PyPI provenance. Current local results do not waive them. No self-push/dispatch/watch/publish authority;108 remains incomplete pending those gates.111's global1.91% reduction/no speedup did not satisfy broad aggressive reduction; bdd selected stop, no new task/gate/audit.
 
-Mind: recalled root native-result-retention and [owning discovery/input lesson](../../../agents/developer/.notes/native-checkpoint-discovery-inputs.md). Captures063ed57d and6e121e99 preserve nested retention and presentation/read causal lessons with actual-Native limits. Existing Git/probe pins carry details; no new archive/inventory/transcript store.
+Mind: recalled root native-result-retention and [owning discovery/input lesson](../../../../agents/developer/.notes/native-checkpoint-discovery-inputs.md). Captures063ed57d and6e121e99 preserve nested retention and presentation/read causal lessons with actual-Native limits. Existing Git/probe pins carry details; no new archive/inventory/transcript store.
 
 
 ## Review request
@@ -92,9 +92,6 @@ Reviewer/1 agrees **8 points** for remaining108 in the ONE corrected110/108 resp
 Developer/1 proposes **8 points unchanged** for remaining108 in the ONE TASK111/remaining108 batch. Preserve initial8 and every prior scoped agreement above.110 is now submitted at product b54379de/tests62664dde with7816P/32 Native deselected,204.40s and85.00153045607591% actual branch coverage; independent component ACCEPT53d33ab1 reports all six criteria pass with no remaining finding, pending normal manager closure. Remaining108 still owns integrated Native receiving/history/restart/responsiveness, bothOS/four portable cells, packages/privacy and exact-source readiness under the current contract. Completed TASK-100/TASK-095 (8 each) remain the comparables.111 owns only the bounded test reduction; neither accepted110 implementation nor prior diagnostics/elapsed work is counted again. No new integration scope, dependency, gate or revival of previous Native retry authority is proposed. One response settles this8/8 batch; existing qualification obligations remain.
 
 Reviewer/1 agrees **8 points unchanged** for remaining108 in the ONE TASK111/remaining108 response, 2026-12-26. The scope remains actual integrated receiving/history/restart/responsiveness, bothOS/four-cell coverage, offline packages/privacy and exact-source readiness, comparable with completed100/095 (8 each). Exclude accepted110 implementation and earlier diagnostics or elapsed execution;111 owns only its bounded test reduction and adds no108 dependency/gate by this estimate. No product or qualification obligation is removed, and old Native retry routes are not reactivated. This is the single response to befabe3b, not a second vote on completed work or deliverable acceptance. Manager verifies the settled prerequisites before activation.
-
-## Review request
-Pending normal first readiness/preparation submission at the coherent current source after required local integration. Component acceptance and revised packet review remain separate from actual Native/final release readiness.
 
 ## Review
 No formal108 acceptance. Historical closed103–107/109 verdicts remain scoped to their revisions. Unresolved current implementation and qualification criteria are above.
