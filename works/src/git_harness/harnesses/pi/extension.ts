@@ -208,7 +208,7 @@ export default function (pi: ExtensionAPI) {
             request.session_id === undefined
           const keys = observation ? ["version", "operation"] : ["version", "operation", "agent_id", "session_id"]
           if (request.operation === "send") keys.push("message")
-          if (JSON.stringify(request) !== raw || !same(Object.keys(request), keys) ||
+          if (JSON.stringify(request) !== raw || JSON.stringify(Object.keys(request)) !== JSON.stringify(keys) ||
               request.version !== 1 || !["probe", "send"].includes(request.operation) ||
               !observation && (typeof request.agent_id !== "string" || !request.agent_id ||
                 typeof request.session_id !== "string" || !request.session_id) ||

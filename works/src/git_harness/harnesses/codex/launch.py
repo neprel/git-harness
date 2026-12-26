@@ -193,7 +193,6 @@ def _native_backend(binary, target, cwd, environment, budget, *, endpoint=None):
     context. Native start prepares only a missing local CLI package; it can refuse.
     """
     home = storage.native_home(environment)
-    version = None
     if endpoint is None:
         if binary is None:
             raise api.APIError("Codex Native startup requires an explicit executable")
@@ -218,7 +217,6 @@ def _native_backend(binary, target, cwd, environment, budget, *, endpoint=None):
             or not value["appServerVersion"]
         ):
             raise api.APIError("Codex Native daemon startup result is unverified")
-        version = value["appServerVersion"]
     endpoint = Path(endpoint)
     captured = owned.endpoint_identity(endpoint)
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
@@ -233,8 +231,6 @@ def _native_backend(binary, target, cwd, environment, budget, *, endpoint=None):
         if peer_identity(connection) != (pid, uid):
             raise api.APIError("Codex Native backend changed during connection")
     with api.Client(captured.physical, identity, home, budget.remaining()) as client:
-        if version is not None and client.client_version != version:
-            raise api.APIError("Codex Native backend version changed during connection")
         if owned.endpoint_identity(endpoint) != captured:
             raise api.APIError("Codex Native endpoint changed during connection")
         _provider_environment(client, identity, cwd, environment)

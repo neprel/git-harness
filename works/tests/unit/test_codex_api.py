@@ -340,8 +340,9 @@ def test_unknown_creation_never_retries_or_starts_turn(server, workspace, mode, 
 
 
 @pytest.mark.parametrize("fresh", [False, True])
+@pytest.mark.parametrize("reported_version", ["0.165.0", "0.180.1"])
 def test_native_lifetime_joins_real_peer_without_backend_cleanup(
-    server, workspace, monkeypatch, fresh
+    server, workspace, monkeypatch, fresh, reported_version
 ):
     home = Path(workspace.environment["CODEX_HOME"])
     address = home / "app-server-control/app-server-control.sock"
@@ -366,7 +367,7 @@ def test_native_lifetime_joins_real_peer_without_backend_cleanup(
         calls.append("start")
         return SimpleNamespace(returncode=0, stdout=json.dumps({
             "status": "alreadyRunning", "socketPath": str(address),
-            "appServerVersion": "0.165.0",
+            "appServerVersion": reported_version,
         }).encode())
 
     monkeypatch.setattr(launch.subprocess, "run", lifecycle)

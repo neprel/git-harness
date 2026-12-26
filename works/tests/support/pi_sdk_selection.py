@@ -120,3 +120,88 @@ console.log(JSON.stringify(results))
             "published-without-enable", "possible-submission",
         }:
             assert row["status"] in {"unknown", "revoked"} and row["writes"] == 0, name
+
+
+def verify_listener(node: str, tmp_path: Path):
+    """Real Python producer and actual Node listener; SDK callbacks are synthetic."""
+    import socket
+    import tempfile
+    from contextlib import suppress
+
+    import psutil
+
+    from git_harness.harnesses.pi import protocol
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import NativeSession, RuntimeOwner
+
+    source = Path(configuration.__file__).with_name("extension.ts").read_text()
+    listener = source.split("  const listen = ", 1)[1].split('  pi.on("session_start"', 1)[0]
+    listener = "const listen = " + listener.replace(
+        "(scope: Scope) => new Promise<void>", "(scope) => new Promise"
+    )
+    with tempfile.TemporaryDirectory(prefix="gh-pi-listen-", dir="/tmp") as directory:
+        root = Path(directory).resolve()
+        root.chmod(0o700)
+        endpoint = root / "rpc.sock"
+        script = tmp_path / "listener.cjs"
+        script.write_text(r'''const {createServer} = require('node:net')
+const {chmodSync,lstatSync} = require('node:fs')
+const {TextDecoder} = require('node:util')
+const MAX_FRAME = 65536, FRAME_MS = 2000
+let calls = 0
+const respond = (scope,socket,request) => {
+  calls++
+  const base = Object.fromEntries(Object.entries(request).filter(([k])=>k!=='message'))
+  socket.end(JSON.stringify({...base,status:request.operation==='send'?'submitted':'current',
+    native:{pid:process.pid,calls}})+'\n')
+}
+LISTENER
+const scope = {server:createServer(),endpoint:ENDPOINT,connections:new Set()}
+listen(scope).then(()=>console.log('ready'))
+'''.replace("LISTENER", listener).replace("ENDPOINT", json.dumps(str(endpoint))))
+        process = subprocess.Popen(
+            [node, str(script)], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, env={"HOME": str(tmp_path), "LANG": "C.UTF-8"},
+        )
+        try:
+            import selectors
+
+            with selectors.DefaultSelector() as selector:
+                selector.register(process.stdout, selectors.EVENT_READ)
+                assert selector.select(3), "Node listener did not start"
+                assert process.stdout.readline() == b"ready\n"
+            identity = ProcessIdentity(process.pid, psutil.Process(process.pid).create_time())
+            native = NativeSession("pi", "10000000-0000-4000-8000-000000000000", root,
+                                   {"socket": str(endpoint)},
+                                   owner=RuntimeOwner("selected-logical", identity))
+            reply = protocol.inspect(str(endpoint), identity, 2)
+            assert reply["status"] == "current" and reply["native"]["calls"] == 1
+            reply = protocol.exchange(native, "probe", 2)
+            assert reply["status"] == "current" and reply["native"]["calls"] == 2
+            reply = protocol.exchange(native, "send", 2, message="literal \u03bb")
+            assert reply["status"] == "submitted" and reply["native"]["calls"] == 3
+            invalid = [
+                b'{"version":1,"operation":"probe","extra":true}\n',
+                b'{"operation":"probe","version":1}\n',
+                b'{"version":1,"version":1,"operation":"probe"}\n',
+                b'{"version":1}\n', b'{"version":2,"operation":"probe"}\n',
+                b'{"version":1,"operation":"unknown"}\n',
+                b'{"version":1,"operation":"send","agent_id":"a","session_id":"s"}\n',
+                b'{"version":1,"operation":"probe","agent_id":null,"session_id":"s"}\n',
+                b'{"version":1, "operation":"probe"}\n', b'not-json\n',
+                b'{"version":1,"operation":"probe"}\n{}\n', b'\xff\n',
+                b'x' * 65537 + b'\n',
+            ]
+            for raw in invalid:
+                with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+                    connection.settimeout(3)
+                    connection.connect(str(endpoint))
+                    connection.sendall(raw)
+                    with suppress(ConnectionResetError):
+                        assert connection.recv(4096) == b""
+            reply = protocol.exchange(native, "probe", 2)
+            assert reply["native"]["calls"] == 4, "invalid frame reached SDK callback"
+        finally:
+            process.terminate()
+            _, errors = process.communicate(timeout=3)
+            assert errors == b"", errors
