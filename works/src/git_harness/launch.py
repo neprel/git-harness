@@ -289,7 +289,7 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         )
         with context as writer:
             current = writer.snapshot
-            if (
+            if current is not None and (
                 current.source is not None
                 or current.events
                 or current.sessions
@@ -299,6 +299,8 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
                 or current.pending_import
             ):
                 raise failure("history_changed", "empty-session history changed during planning")
+            if not preview and current is None:
+                writer.collect(None, ())
             history_pin = store.pin()
         session_id = None if plan.fresh_session else saved
     else:

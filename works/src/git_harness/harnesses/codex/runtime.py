@@ -310,7 +310,14 @@ class OwnedAdapter(Adapter):
     def read_history(self, request):
         if request.session.history_context is None:
             raise HistoryConflict("Codex captured history origin is missing")
+        budget = Budget(request.timeout)
         native = request.session
+        if (
+            request.allow_empty and request.cursor is None and native.owner is not None
+            and process_alive(native.owner.process) is False
+            and storage.absent_source(native, budget.remaining())
+        ):
+            return MissingHistory(native, "empty")
         if (
             native.history_path is None
             and native.owner is not None
@@ -321,7 +328,6 @@ class OwnedAdapter(Adapter):
             # or another server. Storage still corroborates any existing index
             # and validates the exact rollout header and captured origin.
             try:
-                budget = Budget(request.timeout)
                 with connection(native, budget) as client:
                     row = client.thread(native.session_id, native.launch_directory)
                     if (
@@ -348,7 +354,7 @@ class OwnedAdapter(Adapter):
                 psutil.Error,
             ) as error:
                 raise HistoryConflict("Codex live history path is unverified") from error
-        return storage.read(request, {})
+        return storage.read(replace(request, timeout=budget.remaining()), {})
 
     def write_history(self, request):
         return storage.materialize(request)

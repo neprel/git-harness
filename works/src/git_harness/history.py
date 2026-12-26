@@ -2195,6 +2195,7 @@ class _Synchronization:
                     or self.initial.events
                     or self.initial.losses
                     or self.initial.pending_import
+                    or self.import_for(source) is not None
                 ):
                     raise HistoryConflict(
                         "captured Native history is missing; final collection failed"

@@ -21,6 +21,7 @@ from git_harness.history import (
     ProjectionBoundary,
     Provenance,
     ToolResultContent,
+    canonical_event_id,
     event_from_record,
     event_record,
 )
@@ -62,7 +63,9 @@ class HistoryHarness(FakeHarness):
             else:
                 event = replace(
                     copy.deepcopy(value),
-                    event_id=f"native-{index}",
+                    event_id=canonical_event_id(
+                        Provenance(self.name, session_id, index, f"record-{index}")
+                    ),
                     provenance=Provenance(self.name, session_id, index, f"record-{index}"),
                 )
                 result.append(event_record(event))
@@ -83,7 +86,9 @@ class HistoryHarness(FakeHarness):
         index = len(value["records"])
         native = replace(
             copy.deepcopy(event),
-            event_id=f"native-{index}",
+            event_id=canonical_event_id(
+                Provenance(self.name, session_id, index, f"record-{index}")
+            ),
             provenance=Provenance(self.name, session_id, index, f"record-{index}"),
         )
         value["records"].append(event_record(native))
@@ -170,6 +175,7 @@ class HistoryHarness(FakeHarness):
         }
         self.save(session_id, value)
         self.writes.append(session_id)
+        copied = tuple(event_from_record(row) for row in self.data(session_id)["records"])
         if self.fail_readback:
             self.fail_reads.add(session_id)
         if self.corrupt_readback and records:
@@ -182,4 +188,5 @@ class HistoryHarness(FakeHarness):
             request.projection,
             True,
             tuple(LossCounter(key, count) for key, count in sorted(losses.items())),
+            copied,
         )

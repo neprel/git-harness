@@ -41,10 +41,6 @@ class QueueReceipt:
     client_message_id: str
 
 
-
-
-
-
 def _path(value):
     try:
         if not isinstance(value, str) or not value or "\0" in value:

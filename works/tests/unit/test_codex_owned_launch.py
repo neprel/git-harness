@@ -1,6 +1,5 @@
 """Private supervisor checks use Python/fake RPC only, never native clients."""
 
-import hashlib
 import json
 import os
 import signal
@@ -10,7 +9,7 @@ import sys
 import tempfile
 import threading
 import time
-from dataclasses import asdict, replace
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -31,7 +30,7 @@ from git_harness.harnesses.codex import (
     runtime,
     storage,
 )
-from git_harness.history import HistoryConflict, HistoryStore
+from git_harness.history import HistoryStore
 from git_harness.processes import ProcessIdentity
 from git_harness.runtime import Budget
 from git_harness.session import NativeSession, RuntimeOwner, Target, register
@@ -119,7 +118,7 @@ def test_idle_root_does_not_require_history_file_prompt_or_turn(workspace):
     assert calls == [SID]
 
 
-def test_shared_startup_waits_for_requested_sid_without_selecting_other_loaded_root(
+def test_private_startup_refuses_other_loaded_root_without_selecting_it(
     workspace, fake_clock
 ):
     calls = []
@@ -133,8 +132,9 @@ def test_shared_startup_waits_for_requested_sid_without_selecting_other_loaded_r
         return row(cwd)
     client = SimpleNamespace(loaded=identities, thread=thread)
     tui = SimpleNamespace(poll=lambda: None)
-    result = launch._bootstrap(client, tui, None, workspace.work, SID, Budget(1))
-    assert result.session_id == SID and calls == ["loaded", "loaded", "requested"]
+    with pytest.raises(api.APIError, match="absent or ambiguous"):
+        launch._bootstrap(client, tui, tui, workspace.work, SID, Budget(1))
+    assert calls == ["loaded"]
 
 
 @pytest.mark.parametrize("change", ["identity", "uid", "arguments", "cwd", "home", "selected"])
@@ -519,7 +519,6 @@ def test_final_sync_failure_keeps_closed_origin_without_borrowed_cleanup(
         calls.append("stop")
         assert kwargs["expected_owner"] == receipt.owner
 
-    monkeypatch.setattr(launch, "_empty_final_sync", lambda *args: False)
     monkeypatch.setattr(launch, "synchronize", sync)
     monkeypatch.setattr("git_harness.processes.stop_workers", stop)
     assert launch.finalize(receipt, {}, workspace.environment) is False
@@ -818,176 +817,6 @@ def test_fresh_plan_is_refused_before_spawn_when_source_appears(
         launch.run(
             target, workspace.work, workspace.environment, None, {"codex": runtime.OwnedAdapter()}
         )
-
-
-def test_explicit_fresh_helper_creates_then_resumes_exact_new_root(
-    ended_empty, supervisor, workspace, monkeypatch
-):
-    target, _, _ = ended_empty
-    supervisor.fresh_sid = OTHER
-    assert (
-        launch.run(
-            target, workspace.work, workspace.environment, None, {"codex": runtime.OwnedAdapter()}
-        )
-        == 0
-    )
-    assert supervisor.argv[0][0][-2:] == ("resume", OTHER)
-    assert supervisor.events.count("thread-start") == 1
-    assert supervisor.receipts[0].session_id == OTHER
-    assert supervisor.receipts[0].target == target
-
-
-@pytest.mark.parametrize(("change", "writer"), [
-    (None, True), (None, False), (None, None), ("lost-empty", True),
-    ("history-pin", True), ("selection", True), ("budget", True),
-])
-def test_continue_live_zero_turn_root_keeps_exact_sid_without_creating_replacement(
-    ended_empty, workspace, monkeypatch, fake_clock, change, writer
-):
-    from contextlib import contextmanager
-
-    target, native, home = ended_empty
-    store = HistoryStore(target)
-    store.enable()
-    live = replace(native, owner=replace(native.owner, process=identity()))
-    endpoint = home / "app-server-control/app-server-control.sock"
-    endpoint.parent.mkdir(parents=True)
-    endpoint.touch()  # Metadata producer below is synthetic, never a Native listener.
-    observations = []
-    monkeypatch.setattr(runtime, "writer_active", lambda *args: writer)
-    @contextmanager
-    def connection(binary, selected, cwd, environment, budget, *, endpoint):
-        assert binary is None and selected == target and endpoint.parent.parent == home
-        assert cwd == native.launch_directory and environment["CODEX_HOME"] == str(home)
-        def empty(sid, cwd):
-            for locked in (store.lock_target, target):
-                with session.mutation_lock(locked, 0):
-                    pass
-            observations.append((sid, cwd))
-            if len(observations) == 3:
-                if change == "lost-empty":
-                    return False
-                if change == "budget":
-                    fake_clock.advance(3)
-                if change == "history-pin":
-                    store.index_path.write_bytes(store.index_path.read_bytes() + b"\n")
-                elif change == "selection":
-                    data = session.read_registration(target)
-                    session.atomic_json(target.path, {**data, "codex": {"session_id": OTHER}})
-            return True
-        yield (SimpleNamespace(empty=empty, loaded=lambda: (SID,)),
-               live.owner.process, endpoint, home)
-    monkeypatch.setattr(launch, "_native_backend", connection)
-    _, prepared = core_launch.prepare(
-        target, store, {"codex": runtime.OwnedAdapter()}, workspace.environment,
-        None, 2, preview=False, warning=lambda _: None,
-    )
-    assert prepared.session_id == native.session_id and not prepared.plan.fresh_session
-    assert prepared.plan.empty_resume
-    assert prepared.plan.argv[-1] == native.session_id
-    before = {p: p.read_bytes() for p in (store.index_path, store.local_path, target.path)}
-    spawn = subprocess.Popen
-    created = []
-    def child(argv, **kwargs):
-        assert change is None, "lost eligibility must refuse before spawning"
-        assert argv[-1] == SID
-        value = spawn([sys.executable, "-I", "-c", "pass"], close_fds=True)
-        created.append(value)
-        return value
-    monkeypatch.setattr(core_launch.subprocess, "Popen", child)
-    def run():
-        return core_launch.interactive(
-            target, store, {"codex": runtime.OwnedAdapter()}, workspace.environment,
-            None, 2, warning=lambda _: None,
-        )
-    if change is None:
-        assert run() == 0
-        assert created and all(p.poll() == 0 for p in created)
-        assert all(path.read_bytes() == raw for path, raw in before.items())
-    else:
-        with pytest.raises(GitHarnessError):
-            run()
-        assert not created
-    assert len(observations) >= 3 and all(sid == SID for sid, _ in observations)
-    assert not store.snapshot().events and store.snapshot().source is None
-
-
-@pytest.mark.parametrize("flags", [
-    {"fresh_session": True, "empty_resume": True}, {"empty_resume": "yes"},
-    {"fresh_session": 1},
-])
-def test_invalid_empty_plan_flags_cannot_change_selected_basis(
-    ended_empty, workspace, monkeypatch, flags
-):
-    from git_harness.harnesses.base import LaunchPlan
-
-    target, _, _ = ended_empty
-    store = HistoryStore(target)
-    store.enable()
-    before = {p: p.read_bytes() for p in (target.path, store.index_path, store.local_path)}
-    adapter = runtime.OwnedAdapter()
-    monkeypatch.setattr(adapter, "launch", lambda request: LaunchPlan(
-        (sys.executable,), workspace.work, workspace.environment, **flags
-    ))
-    with pytest.raises(GitHarnessError, match="contradictory"):
-        core_launch.prepare(target, store, {"codex": adapter}, workspace.environment,
-                            None, 2, preview=False, warning=lambda _: None)
-    assert all(p.read_bytes() == raw for p, raw in before.items())
-
-
-@pytest.mark.parametrize("kind", [
-    "missing-endpoint", "not-loaded", "present", "paginated", "rpc-unknown", "refused",
-    "bad-alias", "duplicate-root",
-])
-def test_existing_zero_root_uncertainty_cannot_fall_through_to_fresh_replacement(
-    ended_empty, workspace, monkeypatch, kind
-):
-    from contextlib import contextmanager
-
-    target, native, home = ended_empty
-    endpoint = home / "app-server-control/app-server-control.sock"
-    endpoint.parent.mkdir(parents=True)
-    if kind == "bad-alias":
-        endpoint.symlink_to(endpoint.parent / "missing-physical")
-    elif kind != "missing-endpoint":
-        endpoint.touch()
-    calls, fresh_calls = [], []
-    original = launch._fresh_session
-    def fresh(*args, **kwargs):
-        fresh_calls.append(True)
-        return original(*args, **kwargs)
-    monkeypatch.setattr(launch, "_fresh_session", fresh)
-    monkeypatch.setattr(runtime, "writer_active", lambda *args: False)
-    @contextmanager
-    def metadata(binary, selected, cwd, environment, budget, *, endpoint):
-        assert binary is None and selected == target and endpoint.parent.parent == home
-        calls.append("readonly")
-        if kind == "refused":
-            raise ConnectionRefusedError
-        if kind == "bad-alias":
-            raise FileNotFoundError
-        def loaded():
-            if kind == "rpc-unknown":
-                raise api.APIError("unknown Native response")
-            return (OTHER,) if kind == "not-loaded" else (
-                (SID, SID) if kind == "duplicate-root" else (SID, OTHER)
-            )
-        yield (SimpleNamespace(loaded=loaded, empty=lambda *args: kind == "present"),
-               identity(), endpoint, home)
-    monkeypatch.setattr(launch, "_native_backend", metadata)
-    before = target.path.read_bytes()
-    request = LaunchRequest(workspace.work, target.path, workspace.environment, SID)
-    if kind in {"paginated", "rpc-unknown", "refused", "bad-alias", "duplicate-root"}:
-        with pytest.raises(HistoryConflict):
-            launch.plan(request)
-        assert not fresh_calls
-    else:
-        plan = launch.plan(request)
-        assert plan.empty_resume is (kind == "present")
-        assert plan.fresh_session is (kind != "present")
-        assert bool(fresh_calls) is (kind != "present")
-    assert target.path.read_bytes() == before
-    assert len(calls) == (0 if kind == "missing-endpoint" else 1)
 
 
 def test_source_appearing_during_bootstrap_refuses_registration_and_cleans_owned_children(
@@ -1596,138 +1425,13 @@ def test_normal_empty_handoff_enables_storage_without_inventing_source(
     assert warnings == ["codex has no saved native history; starting a new empty session"]
 
 
-@pytest.fixture
-def empty_finalizer(ended_empty, workspace, monkeypatch):
-    target, native, home = ended_empty
-    store = HistoryStore(target)
-    store.enable()
-    receipt = launch.Receipt(target, SID, native.owner)
-    stopped, synced = [], []
-    adapters = {"codex": runtime.OwnedAdapter()}
-    original_sync = launch.synchronize
-
-    def stop(*args, **kwargs):
-        stopped.append(kwargs)
-        pytest.fail("helper must not borrow worker cleanup")
-
-    def sync(*args, **kwargs):
-        synced.append(args[3])
-        return original_sync(*args, **kwargs)
-
-    monkeypatch.setattr("git_harness.processes.stop_workers", stop)
-    monkeypatch.setattr(launch, "synchronize", sync)
-    return SimpleNamespace(
-        target=target,
-        native=native,
-        home=home,
-        store=store,
-        receipt=receipt,
-        adapters=adapters,
-        stopped=stopped,
-        synced=synced,
-        run=lambda: launch.finalize(receipt, adapters, workspace.environment),
-    )
-
-
-@pytest.mark.parametrize("enabled", [True, False])
-def test_zero_turn_finalizer_preserves_empty_storage_without_worker_lookup(
-    empty_finalizer,
-    enabled,
-):
-    state = empty_finalizer
-    if not enabled:
-        state.store.index_path.unlink()
-        state.store.local_path.unlink()
-    paths = [state.target.path, state.target.runtime_directory / "history-origins.json"]
-    paths += [state.store.index_path, state.store.local_path] if enabled else []
-    before = {path: path.read_bytes() for path in paths}
-    assert state.run() is True
-    assert all(path.read_bytes() == raw for path, raw in before.items())
-    assert state.store.index_path.exists() is enabled
-    assert state.store.local_path.exists() is enabled
-    assert len(state.synced) == (0 if enabled else 1)
-    assert state.stopped == []
-    if enabled:
-        snapshot = state.store.snapshot()
-        assert not snapshot.events and not snapshot.sessions and not snapshot.portable_sessions
-        assert snapshot.source is None
-
-
-@pytest.mark.parametrize("kind", ["label", "sid"])
-def test_empty_finalizer_never_borrows_current_or_unknown_authority(
-    empty_finalizer, workspace, monkeypatch, kind
-):
-    state = empty_finalizer
-    receipt = state.receipt
-    if kind == "label":
-        receipt = replace(receipt, owner=replace(receipt.owner, agent_id="stale-label"))
-    else:
-        receipt = replace(receipt, session_id=OTHER)
-    before = state.target.path.read_bytes()
-    assert launch.finalize(receipt, state.adapters, workspace.environment) is False
-    assert state.target.path.read_bytes() == before
-    assert state.stopped == []
-
-
-@pytest.mark.parametrize("available", [True, None])
-def test_empty_finalizer_refuses_current_native_writer(empty_finalizer, monkeypatch, available):
-    monkeypatch.setattr(runtime, "writer_active", lambda *args: available)
-    before = empty_finalizer.store.index_path.read_bytes()
-    assert empty_finalizer.run() is False
-    assert len(empty_finalizer.synced) == 1 and not empty_finalizer.stopped
-    assert empty_finalizer.store.index_path.read_bytes() == before
-
-
-def test_older_read_origin_does_not_veto_readonly_empty_finalization(empty_finalizer):
-    from git_harness.history_origins import preserve
-
-    state = empty_finalizer
-    retained = replace(state.native, session_id=OTHER, owner=None)
-    retained = replace(retained, history_context=read_context.encode(retained, state.home))
-    with session.mutation_lock(state.target, 1):
-        preserve(state.target, retained)
-    paths = [
-        state.target.path,
-        state.target.runtime_directory / "history-origins.json",
-        state.store.index_path,
-        state.store.local_path,
-    ]
-    before = {path: path.read_bytes() for path in paths}
-    assert state.run() is True
-    assert not state.synced and not state.stopped
-    assert all(path.read_bytes() == data for path, data in before.items())
-
-
-def test_empty_store_with_saved_native_source_uses_real_sync(empty_finalizer):
-    import sqlite3
-
-    from git_harness.harnesses.codex.history import serialize
-
-    state = empty_finalizer
-    directory = state.home / "sessions"
-    directory.mkdir()
-    path = directory / ("rollout-2026-12-12T00-00-00-" + SID + ".jsonl")
-    raw, _ = serialize((), SID, state.target.launch_directory, "2026-12-12T00:00:00Z")
-    path.write_bytes(raw)
-    with sqlite3.connect(state.home / "state_5.sqlite") as db:
-        db.execute("CREATE TABLE threads(id TEXT,rollout_path TEXT,cwd TEXT)")
-        db.execute(
-            "INSERT INTO threads VALUES(?,?,?)",
-            (SID, str(path), str(state.target.launch_directory)),
-        )
-    assert state.run() is True
-    assert len(state.synced) == 1 and len(state.stopped) == 0
-    assert state.store.snapshot().sessions and state.store.snapshot().source is not None
-    assert path.read_bytes() == raw
-
-
 @pytest.mark.parametrize("code,expected", [(-15, 143), (7, 7)])
 @pytest.mark.parametrize("failure", [None, "sync", "cleanup"])
-def test_native_frontend_nonzero_exit_is_preserved_without_stopping_backend(
+def test_native_frontend_nonzero_exit_is_preserved_with_owned_backend_cleanup(
     supervisor, workspace, monkeypatch, code, expected, failure
 ):
     state = supervisor
-    def wait(child):
+    def wait(child, backend):
         child.returncode = code
         return code
     monkeypatch.setattr(launch, "_wait_native", wait)
@@ -1738,196 +1442,11 @@ def test_native_frontend_nonzero_exit_is_preserved_without_stopping_backend(
     assert launch.run(
         state.target, workspace.work, state.environment, SID, {"codex": object()}
     ) == expected
-    assert "server-term" not in state.events and "thread-start" not in state.events
-    assert state.endpoint[0].is_symlink()
-
-
-@pytest.mark.parametrize("portable_only", [False, True])
-def test_empty_finalizer_keeps_previously_verified_zero_event_reference(
-    empty_finalizer, portable_only
-):
-    from git_harness.history import NativeCursor, SourceIdentity
-
-    state = empty_finalizer
-    with state.store.writer() as writer:
-        writer.checkpoint(
-            SourceIdentity("codex", SID),
-            (),
-            NativeCursor("codex", SID, "fixture", 0, hashlib.sha256(b"").hexdigest()),
-        )
-    if portable_only:
-        state.store.local_path.unlink()  # Valid origin-free shared reference, not an empty store.
-    before = state.store.index_path.read_bytes()
-    assert state.store.snapshot().portable_sessions
-    assert state.run() is False
-    assert len(state.synced) == 1
-    assert state.store.index_path.read_bytes() == before
-
-
-@pytest.mark.parametrize("kind", ["index", "orphan-local", "pending", "journal", "stage"])
-def test_empty_finalizer_never_turns_invalid_or_unsettled_history_into_empty(empty_finalizer, kind):
-    state = empty_finalizer
-    if kind == "index":
-        state.store.index_path.write_text("{}")
-    elif kind == "orphan-local":
-        state.store.index_path.unlink()
-    elif kind == "pending":
-        state.store.import_path.write_text(
-            json.dumps(
-                {
-                    "version": 1,
-                    "id": OTHER,
-                    "harness": "codex",
-                    "boundary": asdict(state.store.snapshot().boundary),
-                }
-            )
-        )
-    elif kind == "journal":
-        state.store.journal.write_text("{}")
+    assert "thread-start" not in state.events
+    if failure == "cleanup":
+        assert state.endpoint[0].is_symlink()
     else:
-        (state.store.runtime / "stage-unresolved").mkdir()
-    before = {path: path.read_bytes() for path in state.store.root.rglob("*") if path.is_file()}
-    assert state.run() is False
-    assert all(path.read_bytes() == raw for path, raw in before.items())
-    assert len(state.stopped) == 0
-
-
-@pytest.mark.parametrize("kind", ["orphan", "archived", "index", "corrupt-index", "symlink"])
-def test_empty_finalizer_refuses_known_ambiguous_or_corrupt_native_source(empty_finalizer, kind):
-    import sqlite3
-
-    state = empty_finalizer
-    if kind in {"orphan", "archived"}:
-        directory = state.home / ("sessions" if kind == "orphan" else "archived_sessions")
-        directory.mkdir()
-        (directory / (SID + ".jsonl")).write_text("{}\n")
-    elif kind == "index":
-        with sqlite3.connect(state.home / "state_5.sqlite") as db:
-            db.execute("CREATE TABLE threads(id TEXT,rollout_path TEXT,cwd TEXT)")
-            db.execute(
-                "INSERT INTO threads VALUES(?,?,?)",
-                (SID, str(state.home / "missing"), str(state.target.launch_directory)),
-            )
-    elif kind == "corrupt-index":
-        (state.home / "state_5.sqlite").write_bytes(b"not a database")
-    else:
-        (state.home / "sessions").symlink_to(
-            state.target.launch_directory, target_is_directory=True
-        )
-    before = state.store.index_path.read_bytes()
-    assert state.run() is False
-    assert state.store.index_path.read_bytes() == before
-    assert len(state.stopped) == 0
-
-
-@pytest.mark.parametrize("kind", ["descriptor", "history", "native-source"])
-def test_empty_finalizer_rechecks_owner_pin_and_source_during_proof(
-    empty_finalizer, monkeypatch, kind
-):
-    state = empty_finalizer
-    original = launch._fresh_session
-
-    def changed(request, **kwargs):
-        if kind == "descriptor":
-            data = session.read_registration(state.target)
-            session.atomic_json(state.target.path, {**data, "agent_id": "successor"})
-        elif kind == "history":
-            data = json.loads(state.store.index_path.read_text())
-            data["generation"] += 1
-            state.store.index_path.write_text(json.dumps(data))
-        else:
-            directory = state.home / "sessions"
-            directory.mkdir()
-            (directory / (SID + ".jsonl")).write_text("{}\n")
-        return original(request, **kwargs)
-
-    monkeypatch.setattr(launch, "_fresh_session", changed)
-    assert state.run() is False
-    assert len(state.stopped) == 0
-
-
-def test_empty_final_sync_success_does_not_call_global_worker_cleanup(
-    empty_finalizer, monkeypatch, capsys
-):
-    def failed(*args, **kwargs):
-        raise GitHarnessError("test", "SECRET worker stop refused")
-
-    monkeypatch.setattr("git_harness.processes.stop_workers", failed)
-    assert empty_finalizer.run() is True
-    assert not empty_finalizer.synced
-    assert capsys.readouterr().err == ""
-
-
-@pytest.mark.parametrize("exhausted", [False, True])
-def test_empty_finalizer_shares_original_sync_budget_through_proof_and_fallback(
-    empty_finalizer, monkeypatch, fake_clock, exhausted
-):
-    state = empty_finalizer
-    observed = []
-
-    def proof(request, *, budget, source):
-        assert source is state.receipt.native
-        for target in (state.store.lock_target, state.target):
-            with session.mutation_lock(target, 0):
-                pass  # Native IO must not hold either publication lock.
-        fake_clock.advance(launch.duration(launch.DEFAULTS.timeout) + 1 if exhausted else 3)
-        if exhausted:
-            budget.remaining()
-        observed.append(budget.remaining())
-        return False
-
-    monkeypatch.setattr(launch, "_fresh_session", proof)
-    assert state.run() is False  # Ordinary source read remains a refusal in this control.
-    assert len(state.stopped) == 0
-    if exhausted:
-        assert not state.synced and not observed
-    else:
-        assert len(state.synced) == 1
-        assert (
-            state.synced[0].timeout == observed[0] == launch.duration(launch.DEFAULTS.timeout) - 3
-        )
-
-
-@pytest.mark.parametrize("change", [None, "unknown", "selection", "history-pin", "foreign-source"])
-def test_live_daemon_empty_prefix_needs_complete_read_and_short_final_recheck(
-    empty_finalizer, workspace, monkeypatch, change
-):
-    from contextlib import contextmanager
-
-    state = empty_finalizer
-    native = replace(state.native, owner=replace(state.native.owner, process=identity()))
-    if change == "foreign-source":
-        native = replace(native, session_id=OTHER)
-    receipt = replace(state.receipt, native=native, owner=native.owner)
-    paths = [state.target.path, state.store.index_path, state.store.local_path]
-    before = {path: path.read_bytes() for path in paths}
-    observed = []
-    monkeypatch.setattr(runtime, "writer_active", lambda *args: True)
-    def empty(sid, cwd):
-        assert (sid, cwd) == (SID, state.target.launch_directory)
-        for target in (state.store.lock_target, state.target):
-            with session.mutation_lock(target, 0):
-                pass
-        observed.append("complete-read")
-        if change == "selection":
-            data = session.read_registration(state.target)
-            session.atomic_json(state.target.path, {**data, "codex": {"session_id": OTHER}})
-        elif change == "history-pin":
-            state.store.index_path.write_bytes(before[state.store.index_path] + b"\n")
-        return change != "unknown"
-    @contextmanager
-    def connection(captured, budget, *, selected):
-        assert captured is native and selected == state.target.path
-        yield SimpleNamespace(empty=empty)
-    monkeypatch.setattr(runtime, "connection", connection)
-    result = launch.finalize(receipt, state.adapters, workspace.environment)
-    assert result is (change is None)
-    assert observed == ([] if change == "foreign-source" else ["complete-read"])
-    assert not state.stopped
-    if change is None:
-        assert not state.synced
-        assert all(path.read_bytes() == raw for path, raw in before.items())
-    assert not state.store.snapshot().events
+        assert "server-term" in state.events and not state.endpoint[0].parent.exists()
 
 
 def test_failed_frontend_cleanup_never_removes_native_endpoint(supervisor, workspace, monkeypatch):
@@ -1941,57 +1460,7 @@ def test_failed_frontend_cleanup_never_removes_native_endpoint(supervisor, works
     assert state.events[-1] == "finalize"
 
 
-def test_empty_handoff_cannot_replace_a_previously_verified_empty_source(ended_empty, workspace):
-    import hashlib
-
-    from git_harness.history import NativeCursor, SourceIdentity
-
-    target, _, _ = ended_empty
-    store = HistoryStore(target)
-    with store.writer(create=True) as writer:
-        writer.checkpoint(
-            SourceIdentity("codex", SID),
-            (),
-            NativeCursor("codex", SID, "fixture", 0, hashlib.sha256(b"").hexdigest()),
-            initialize_source=True,
-        )
-    before = store.index_path.read_bytes()
-    plan = launch.plan(LaunchRequest(workspace.work, target.path, workspace.environment, SID))
-    assert not plan.fresh_session
-    with pytest.raises(GitHarnessError):
-        core_launch.prepare(
-            target,
-            store,
-            {"codex": runtime.OwnedAdapter()},
-            workspace.environment,
-            None,
-            2,
-            preview=False,
-            warning=lambda _: None,
-        )
-    assert store.index_path.read_bytes() == before
-
-
-def test_ordinary_wait_reaps_only_own_frontend_and_preserves_backend_and_unrelated_child():
-    command = [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"]
-    children = [subprocess.Popen(command, stdin=subprocess.PIPE) for _ in range(3)]
-    tui, backend, unrelated = children
-    try:
-        tui.stdin.close()
-        assert launch._wait_native(tui) == 0
-        assert backend.poll() is None and unrelated.returncode is None
-        unrelated.stdin.close()
-        assert unrelated.wait(timeout=5) == 0
-    finally:
-        for child in children:
-            if child.poll() is None:
-                child.terminate()
-            child.wait(timeout=5)
-            if not child.stdin.closed:
-                child.stdin.close()
-
-
-@pytest.mark.parametrize("operation", ["route", "snapshot", "empty-final-sync", "final-sync"])
+@pytest.mark.parametrize("operation", ["snapshot", "final-sync"])
 def test_history_store_uses_supplied_environment_when_ambient_differs(
     workspace, monkeypatch, operation
 ):
@@ -2013,19 +1482,9 @@ def test_history_store_uses_supplied_environment_when_ambient_differs(
     monkeypatch.setattr(launch, "synchronize", lambda *args: None)
     monkeypatch.setattr("git_harness.processes.stop_workers", lambda *args, **kwargs: None)
     request = LaunchRequest(workspace.work, target.path, supplied, SID)
-    if operation == "route":
-        native = NativeSession("codex", SID, workspace.work)
-        native = replace(
-            native, history_context=read_context.encode(native, Path(supplied["CODEX_HOME"]))
-        )
-        monkeypatch.setattr(launch, "retained_native_sessions", lambda *args: (native,))
-        assert launch._route(request)[0] == workspace.work
-    elif operation == "snapshot":
+    if operation == "snapshot":
         assert launch._fresh_session(request) is False
-    elif operation == "empty-final-sync":
-        assert launch._empty_final_sync(receipt, {}, supplied, Budget(1)) is False
     else:
-        monkeypatch.setattr(launch, "_empty_final_sync", lambda *args: False)
         assert launch.finalize(receipt, {}, supplied) is True
     assert stores and all(store.environment.history_max_size == 512 * 1024 for store in stores)
     assert all(store.target == target for store in stores)
@@ -2196,7 +1655,6 @@ def test_finalizer_serializes_nonempty_snapshot_after_same_owner_timer_commit(
             yield
 
     monkeypatch.setattr(session, "mutation_lock", before_first_history_lock)
-    monkeypatch.setattr(launch, "mutation_lock", before_first_history_lock)
     timer.start()
     try:
         actual = launch.finalize(
@@ -2324,3 +1782,166 @@ def test_real_owned_pty_association_uses_visible_child_not_headless_backend(
                 os.kill(pid, signal.SIGKILL)
             os.waitpid(pid, 0)
         os.close(master)
+
+
+def test_backend_and_finalizer_cleanup_still_run_if_tui_cleanup_raises(
+    supervisor, workspace, monkeypatch
+):
+    state = supervisor
+    original = launch._stop
+
+    def stop(child, timeout):
+        if child.kind == "tui":
+            state.events.append("tui-stop-error")
+            raise OSError("test cleanup failure")
+        return original(child, timeout)
+
+    monkeypatch.setattr(launch, "_stop", stop)
+    with pytest.raises(OSError):
+        launch.run(state.target, workspace.work, state.environment, None, {"codex": object()})
+    assert (
+        state.events.index("tui-stop-error")
+        < state.events.index("server-term")
+        < state.events.index("finalize")
+    )
+    assert all(child.poll() is not None for child in state.children)
+    assert not state.endpoint[0].parent.exists()
+
+
+@pytest.mark.parametrize("code", [-15, 7])
+def test_nonzero_backend_exit_stays_uncertain_with_bounded_existing_facts(
+    supervisor, workspace, monkeypatch, capsys, code
+):
+    original = Child.terminate
+
+    def terminate(child):
+        original(child)
+        if child.kind == "server":
+            child.returncode = code
+
+    monkeypatch.setattr(Child, "terminate", terminate)
+    state = supervisor
+    assert (
+        launch.run(state.target, workspace.work, state.environment, None, {"codex": object()}) == 5
+    )
+    assert state.events[-3:] == ["tui-exit", "server-term", "finalize"]
+    assert capsys.readouterr().err.strip() == (
+        "git-harness: Codex shutdown is uncertain"
+        " (tui_stop=True, backend_stop=True, final_sync=True, backend_reaped=True, "
+        f"backend_returncode={code})"
+    )
+
+
+def test_unreaped_backend_remains_uncertain_and_reports_unknown_exit(
+    supervisor, workspace, monkeypatch, capsys
+):
+    original_wait, original_terminate = Child.wait, Child.terminate
+
+    def wait(child, timeout):
+        if child.kind == "server":
+            raise subprocess.TimeoutExpired("controlled unreaped server", timeout)
+        return original_wait(child, timeout)
+
+    def terminate(child):
+        if child.kind == "server":
+            child.events.append("server-term")
+        else:
+            original_terminate(child)
+
+    monkeypatch.setattr(Child, "wait", wait)
+    monkeypatch.setattr(Child, "terminate", terminate)
+    monkeypatch.setattr(Child, "kill", lambda child: child.events.append("server-kill"))
+    state = supervisor
+    try:
+        assert (
+            launch.run(state.target, workspace.work, state.environment, SID, {"codex": object()})
+            == 5
+        )
+        assert (
+            capsys.readouterr()
+            .err.strip()
+            .endswith(
+                "(tui_stop=True, backend_stop=False, final_sync=True, backend_reaped=False, "
+                "backend_returncode=unknown)"
+            )
+        )
+        assert state.endpoint[0].is_symlink()  # No uncertain endpoint removal.
+        assert state.events.index("server-kill") < state.events.index("finalize")
+    finally:
+        # Only a fake child exists; remove the test-owned alias after the assertion.
+        state.endpoint[0].unlink()
+        state.endpoint[0].parent.rmdir()
+
+
+@pytest.mark.parametrize("first", ["tui", "backend"])
+def test_ordinary_wait_reaps_only_owned_children_and_detects_backend_loss(first):
+    command = [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"]
+    children = [subprocess.Popen(command, stdin=subprocess.PIPE) for _ in range(3)]
+    tui, backend, unrelated = children
+    try:
+        selected = tui if first == "tui" else backend
+        selected.stdin.close()
+        if first == "tui":
+            assert launch._wait_native(tui, backend) == 0
+            assert backend.poll() is None
+        else:
+            with pytest.raises(api.APIError, match="backend exited before its TUI"):
+                launch._wait_native(tui, backend)
+            assert tui.poll() is None
+        assert unrelated.returncode is None
+        unrelated.stdin.close()
+        assert unrelated.wait(timeout=5) == 0
+    finally:
+        for child in children:
+            if child.poll() is None:
+                child.terminate()
+            child.wait(timeout=5)
+            if not child.stdin.closed:
+                child.stdin.close()
+
+
+@pytest.mark.parametrize("basis", ["empty", "saved-content", "import-identity"])
+def test_stopped_zero_turn_final_collection_does_not_need_a_checkpoint_or_hide_saved_data(
+    ended_empty, workspace, monkeypatch, basis
+):
+    from git_harness.history import (
+        EventKind,
+        MessageContent,
+        PortableEvent,
+        Provenance,
+        Role,
+        SourceIdentity,
+        canonical_event_id,
+    )
+
+    target, native, home = ended_empty
+    store = HistoryStore(target)
+    store.enable()
+    provenance = Provenance("codex", SID, 0)
+    if basis == "saved-content":
+        event = PortableEvent(
+            canonical_event_id(provenance), provenance, EventKind.MESSAGE,
+            MessageContent("known saved contents"), Role.USER,
+        )
+        with store.writer(create=True) as writer:
+            writer.collect(SourceIdentity("codex", SID), (event,))
+    elif basis == "import-identity":
+        data = session.read_registration(target)
+        data["codex"]["history_import"] = json.dumps({
+            "imports": {SID: {
+                "canonical": [canonical_event_id(provenance)], "native": {"copied": "a" * 64},
+                "location": {"cwd": str(workspace.work), "context": None, "path": None},
+            }}, "unresolved": None,
+        })
+        session.atomic_json(target.path, data)
+    before = store.snapshot().events
+    monkeypatch.setattr(
+        "git_harness.processes.stop_workers", lambda *a, **k: pytest.fail("borrowed workers"),
+    )
+    assert launch.finalize(
+        launch.Receipt(target, SID, native.owner, native=native),
+        {"codex": runtime.OwnedAdapter()}, workspace.environment,
+    ) is (basis == "empty")
+    assert store.snapshot().events == before
+    assert not list(home.iterdir())
+    assert not target.runtime_directory.exists() and not store.runtime.exists()

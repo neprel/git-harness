@@ -401,7 +401,7 @@ def test_captured_history_routing_ignores_later_wrong_home_and_requires_context(
 def test_live_history_path_precedes_native_index(native, live):
     home = read_context.home(native)
     assert not (home / "state_5.sqlite").exists()
-    storage._sidecar_path(home, native.session_id).unlink()
+    assert not storage._sidecar_path(home, native.session_id).exists()
     original = native.history_path.read_bytes()
     result = runtime.OwnedAdapter().read_history(
         ReadHistoryRequest(replace(native, history_path=None), 1)
@@ -414,7 +414,7 @@ def test_live_history_path_precedes_native_index(native, live):
 @pytest.mark.parametrize("changed_prefix", [False, True], ids=["delta-repeat", "changed-prefix"])
 def test_live_path_preserves_cursor_dry_run_and_prefix(native, live, monkeypatch, changed_prefix):
     home = read_context.home(native)
-    storage._sidecar_path(home, native.session_id).unlink()
+    assert not storage._sidecar_path(home, native.session_id).exists()
     assert not (home / "state_5.sqlite").exists()
     original_read = storage.read
     before = original_read(ReadHistoryRequest(native, 1), {})
@@ -494,7 +494,7 @@ def test_live_history_rechecks_original_owner_and_peer(native, live, changed):
 
 def test_cold_history_does_not_infer_path_or_start_backend(native, live, monkeypatch):
     home = read_context.home(native)
-    storage._sidecar_path(home, native.session_id).unlink()
+    assert not storage._sidecar_path(home, native.session_id).exists()
     monkeypatch.setattr(runtime, "process_alive", lambda process: False)
     with pytest.raises(HistoryConflict, match="no verified path"):
         runtime.OwnedAdapter().read_history(
@@ -602,7 +602,7 @@ def test_live_absent_rollout_needs_complete_sdk_empty_and_fresh_request(
 
     before = storage.read(ReadHistoryRequest(native, 1), {})
     native.history_path.unlink()
-    storage._sidecar_path(read_context.home(native), native.session_id).unlink()
+    assert not storage._sidecar_path(read_context.home(native), native.session_id).exists()
     live.row = replace(live.row, path=None)
     selected = replace(native, history_path=None)
     checks = []
@@ -620,6 +620,10 @@ def test_live_absent_rollout_needs_complete_sdk_empty_and_fresh_request(
         result = runtime.OwnedAdapter().read_history(request)
         assert isinstance(result, MissingHistory) and result.reason == "empty"
         assert checks == [(native.session_id, native.launch_directory)]
+    elif change == "known-source":
+        result = runtime.OwnedAdapter().read_history(request)
+        assert isinstance(result, MissingHistory) and result.reason == "not_found"
+        assert not checks and not live.calls
     else:
         with pytest.raises(HistoryConflict):
             runtime.OwnedAdapter().read_history(request)

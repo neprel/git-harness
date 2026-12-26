@@ -119,15 +119,9 @@ def plan(request):
     )
 
 
-
-
 def _identity(child):
     process = psutil.Process(child.pid)
     return ProcessIdentity(child.pid, process.create_time())
-
-
-
-
 
 
 def _wait_ready(child, identity, endpoint, home, budget):
@@ -202,8 +196,6 @@ def _cleanup_endpoint(directory, endpoint, identity):
         owned.remove_endpoint(endpoint, identity)
     # Never recursively remove native/user files in the private directory.
     directory.rmdir()
-
-
 
 
 def _final_sync_failure(error):
@@ -327,8 +319,6 @@ def _wait_native(tui, backend):
             return code
         if tui.poll() is None:
             raise api.APIError("Codex owned backend exited before its TUI")
-
-
 
 
 def run(target, cwd, environment, requested, adapters):
