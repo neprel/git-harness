@@ -113,3 +113,7 @@ def main(arguments=None):
             file=sys.stderr,
         )
     return delegate(arguments[1], raw)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

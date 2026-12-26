@@ -89,3 +89,46 @@ def test_status_refresh_keeps_frontend_selection_and_delegates_exact_input(
         assert captured[0].owner.agent_id == ""
         assert maps[0][1]["antigravity"] is maps[0][0]
         assert '"result": "complete"' in output.err
+
+
+@pytest.mark.parametrize("event", ["status", "retired-stop"])
+def test_actual_module_entry_dispatches_status_and_old_stop(workspace, event):
+    import json
+    import subprocess
+
+    target = workspace.work / "module-entry.json"
+    payload = b'{"synthetic":"exact unchanged Native input"}\n'
+    if event == "retired-stop":
+        argv = [sys.executable, "-I", "-B", "-m", registration.__name__, "--completed-turn"]
+    else:
+        script = '''
+import os, runpy, sys
+from pathlib import Path
+from types import SimpleNamespace
+import psutil
+from git_harness.harnesses.antigravity import runtime
+from git_harness.processes import ProcessIdentity
+from git_harness.session import NativeSession, RuntimeOwner
+cwd = Path.cwd()
+identity = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+origin = SimpleNamespace(target=Path(sys.argv[1]), cwd=cwd, api_address="localhost:12345")
+native = NativeSession("antigravity", "11111111-1111-4111-8111-111111111111", cwd,
+                       {"api_address":"localhost:12345", "model_id":"fixture",
+                        "agent_state":"idle"},
+                       owner=RuntimeOwner("", identity))
+runtime._observe = lambda payload, timeout: (SimpleNamespace(session=native), origin)
+runtime._parent_from_origin = lambda captured: identity
+sys.argv = ["native-status", "--delegate", "/bin/cat"]
+runpy.run_module("git_harness.harnesses.antigravity.registration", run_name="__main__")
+'''
+        argv = [sys.executable, "-I", "-B", "-c", script, str(target)]
+    result = subprocess.run(argv, input=payload, capture_output=True, timeout=3, check=False)
+    assert result.returncode == 0
+    if event == "retired-stop":
+        assert result.stdout == b"{}\n" and result.stderr == b"" and not target.exists()
+    else:
+        assert result.stdout == payload
+        assert json.loads(target.read_bytes())["antigravity"]["session_id"] == (
+            "11111111-1111-4111-8111-111111111111"
+        )
+        assert b'"stage": "register", "result": "complete"' in result.stderr
