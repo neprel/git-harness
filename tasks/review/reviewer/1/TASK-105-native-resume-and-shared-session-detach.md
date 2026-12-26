@@ -40,7 +40,7 @@ Verification: coherent65 unit/integration **7670 PASS /1 unchanged required TASK
 
 R1 affected65 and400 source checks found no additional issue; these are scoped discussion, not formal component acceptance. Actual changed-mode Native/bothOS, packages/CI and final qualification remain108. Codex shared callback/current-visible discrimination remains limited to actual Native evidence and explicit GH selection;104's cross-SID guard remains. AG authenticated/shared modes remain distinct from the standalone custom-provider fixture. No profile/feature workaround or silent qualification claim is added.
 
-Mind: reused102 mode/source and104 resource/context decisions; semtools selected binding/helper/runtime-identity notes. Captured the novel view-lifetime/current-empty-root precedence lesson in [native-view-and-empty-resume.md](../../../agents/developer/.notes/native-view-and-empty-resume.md), with pinned source, synthetic evidence and Native108 limits. Shared alias/index and direct committed source parity remain preserved.
+Mind: reused102 mode/source and104 resource/context decisions; semtools selected binding/helper/runtime-identity notes. Captured the novel view-lifetime/current-empty-root precedence lesson in [native-view-and-empty-resume.md](../../../../agents/developer/.notes/native-view-and-empty-resume.md), with pinned source, synthetic evidence and Native108 limits. Shared alias/index and direct committed source parity remain preserved.
 
 ## Estimation
 Initial manager proposal **5 points** is preserved. Developer/1 proposes **5 points**. Native mode-aware resume and frontend/backend lifetime changes reuse existing adapter APIs after TASK-104 replaces old shared state. The bounded work distinguishes Codex exclusive backend from shared attachment and replaces OpenCode shared-view cancellation with detach while preserving explicit stop scope and truthful AG/Pi/Claude limits. TASK-093 (8) was broader coupled cancellation, startup and status work; TASK-092 (5) is a useful bounded native-launch compatibility comparison. No new daemon, lifetime registry or unqualified authenticated-mode proof is included. Final bothOS qualification belongs to TASK-108.
@@ -55,6 +55,8 @@ Initial owning component review requested for final runtime **400b2c05c4cf03faa4
 Evidence is scoped:65 full unit/integration7670P plus ONE unchanged required106 Pi failure/5 Native deselected; final affected1457P, global Ruff and document links. Reuse prior affected assessments only for unchanged paths. The dependent fresh-F Pi input/test and strict suffix/prefix/projection checks remain intact;106 owns its correction, with no skip/waiver/full-green claim.105 does not include106 cold/periodic algorithm or107 common presentation.108 retains required actual Native/bothOS/packages/CI/final gates and unqualified shared-visible modes. No acceptance or release/publication is asserted by this submission.
 
 Mind capture/source limits are recorded above; real shared index and owner files remain preserved. Task administration commit is distinct from tested product source. No extra Native/test/package freshness replay is requested by this handoff.
+
+Manager2026-12-26 assigns initial105 review to reviewer/1 at exact400b2c05, preserving the scoped coherent65 and final affected1457 evidence. Reuse existing affected assessments; no Native/freshness replay is requested. The unchanged required106 Pi failure and actual108 mode/bothOS/final gates remain open, not waived.
 
 ## Review
 Pending.
