@@ -281,7 +281,7 @@ try:
     from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.base import ProbeRequest
     from git_harness.harnesses.opencode.api import Client, Endpoint
-    from git_harness.history import EventKind, HistoryStore, Role, SourceIdentity
+    from git_harness.history import EventKind, HistoryStore, Role
     from git_harness.session import (
         NativeSession,
         Target,
@@ -501,20 +501,27 @@ try:
 
     child("import", imported_target)
     imported_store = HistoryStore(imported_target)
-    pending = json.loads(imported_store.import_path.read_text())
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    metadata = import_metadata(read_registration(imported_target)["opencode"])
+    pending = metadata["unresolved"]
+    assert pending is not None and pending["candidate"] is not None
     candidate = pending["candidate"]
     before_commands = commands()
-    pending_bytes = imported_store.import_path.read_bytes()
+    pending_bytes = imported_target.path.read_bytes()
     child("preview", imported_target)
     assert commands() == before_commands
-    assert imported_store.import_path.read_bytes() == pending_bytes
+    assert imported_target.path.read_bytes() == pending_bytes
     recovered = child("recover", Target(imported_target.path, import_launch.parent))
-    assert recovered["direction"] == "recover" and recovered["added_count"] == 0
-    saved = imported_store.snapshot().sessions[
-        SourceIdentity("opencode", candidate["source"]["session_id"]).key
-    ]
-    assert saved.history_context == candidate["history_context"]
-    assert not imported_store.import_path.exists() and source.path("A").read_bytes() == source_bytes
+    assert recovered["direction"] == "reuse" and recovered["added_count"] == 0
+    assert recovered["target_session_id"] == candidate
+    metadata = import_metadata(read_registration(imported_target)["opencode"])
+    saved = metadata["imports"][candidate]
+    assert saved["canonical"] == pending["canonical"] and saved["native"]
+    assert saved["location"] == pending["location"]
+    assert metadata["unresolved"] is None and source.path("A").read_bytes() == source_bytes
+    assert not imported_target.runtime_directory.exists() and not imported_store.runtime.exists()
     assert json.loads((out / "import-attempt.json").read_text())["attempts"] == 1
     assert service_bytes() == absent_service and not native_processes()
     assert json.loads((out / "provider-count.json").read_text())["requests"] == before_provider

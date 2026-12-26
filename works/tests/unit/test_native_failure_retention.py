@@ -221,3 +221,125 @@ def test_actual_owned_sigterm_reaches_runner_finally_and_restores_handler(tmp_pa
         assert "PRIVATE" not in public.read_text()
     finally:
         owned.close()
+
+
+@pytest.mark.parametrize(
+    "outcome,copy_error",
+    [
+        ("success", False),
+        ("controller", False),
+        ("oracle", False),
+        ("interrupt", False),
+        ("controller", True),
+        ("interrupt", True),
+    ],
+)
+def test_opencode_failure_retains_selected_workspace_before_its_private_root_cleanup(
+    tmp_path, monkeypatch, outcome, copy_error
+):
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+
+    from tests.native import test_opencode as fixture
+    from tests.support.provisioning import NODE_VERSION
+
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "clients": {"opencode": {"executable": "/never-executed/opencode"}},
+                "node": {
+                    "directory": "/never-executed/node",
+                    "version": NODE_VERSION,
+                    "sha256": "known",
+                },
+            }
+        )
+    )
+    request = SimpleNamespace(
+        config=SimpleNamespace(
+            getoption=lambda key, default=None: {
+                "--native-manifest": manifest,
+                "--native-client": "opencode",
+            }.get(key, default)
+        ),
+        getfixturevalue=lambda name: tmp_path,
+    )
+    monkeypatch.setattr(fixture, "verify_isolation", lambda: {})
+    monkeypatch.setattr(fixture, "verify_client", lambda pin: None)
+    monkeypatch.setattr(fixture, "sha256", lambda path: "known")
+
+    events = []
+
+    @contextmanager
+    def provider(**kwargs):
+        try:
+            yield SimpleNamespace(
+                url="http://127.0.0.1:1", requests=[{}], assert_clean=lambda: None
+            )
+        finally:
+            events.append("provider-cleanup")
+
+    monkeypatch.setattr(fixture, "offline_provider", provider)
+    primary = run_native.NativeInterrupted(15)
+    roots, copies = [], []
+
+    def controller(*arguments, environment, cwd):
+        root = Path(environment["TASK013_WORKSPACE"])
+        roots.append(root)
+        selected = root / "selected-private-context.json"
+        selected.write_text('{"basis":"PRIVATE_SELECTED"}')
+        selected.chmod(0o600)
+        report = {
+            "result": "failed" if outcome == "oracle" else "passed",
+            "forced_tui": False,
+            "forced_server": False,
+            "server_exit": 0,
+        }
+        (Path(environment["TASK013_EVIDENCE"]) / "controller.json").write_text(json.dumps(report))
+        if outcome == "interrupt":
+            raise primary
+        return SimpleNamespace(returncode=int(outcome == "controller"), stderr=b"PRIVATE_STDERR")
+
+    monkeypatch.setattr(fixture, "run_audited_client", controller)
+    actual = run_native.retain_private_evidence
+
+    def retain(root, destination):
+        assert Path(root).exists()
+        copies.append(Path(root))
+        events.append("copy")
+        if copy_error:
+            raise OSError("PRIVATE_OBSERVER")
+        actual(root, destination)
+
+    monkeypatch.setattr(run_native, "retain_private_evidence", retain)
+    if outcome == "success":
+        assert fixture._exercise(request, monkeypatch, "family")["result"] == "passed"
+    else:
+        expected = (
+            run_native.NativeInterrupted
+            if outcome == "interrupt"
+            else AssertionError
+            if outcome == "oracle"
+            else pytest.fail.Exception
+        )
+        with pytest.raises(expected) as error:
+            fixture._exercise(request, monkeypatch, "family")
+        if outcome == "interrupt":
+            assert error.value is primary
+    assert len(roots) == 1 and not roots[0].exists()
+    assert copies == ([] if outcome == "success" else roots)
+    if outcome != "success":
+        assert events == ["copy", "provider-cleanup"]
+    archive = tmp_path / "opencode-evidence/native-workspace.private"
+    if outcome == "success" or copy_error:
+        assert not archive.exists()
+    else:
+        assert json.loads((archive / "selected-private-context.json").read_text()) == {
+            "basis": "PRIVATE_SELECTED"
+        }
+        assert (archive / "selected-private-context.json").stat().st_mode & 0o777 == 0o600
+    public = tmp_path / "native-failure.json"
+    if public.exists():
+        assert "PRIVATE" not in public.read_text()

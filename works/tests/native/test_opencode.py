@@ -11,6 +11,7 @@ import sys
 import tempfile
 import threading
 import time
+from contextlib import suppress
 from pathlib import Path
 
 import pytest
@@ -110,6 +111,7 @@ def _exercise(request, monkeypatch, scenario):
             "family": "ROOT_FAMILY_FIXED_REPLY",
         }[scenario]
         maximum = 16 if scenario == "cases" else 8
+        completed = False
         with offline_provider(steps=(Step(text=reply),) * maximum) as provider:
             try:
                 config = workspace.work / "opencode.json"
@@ -168,7 +170,12 @@ def _exercise(request, monkeypatch, scenario):
                 report = json.loads((out / "controller.json").read_text())
                 assert report["result"] == "passed" and not report["forced_tui"]
                 if scenario == "cases":
-                    assert report["cases"][0]["pending_quit_preserved_shared_work"] is True
+                    assert (
+                        report["cases"][0][
+                            "pending_quit_cancelled_selected_sid_and_preserved_other"
+                        ]
+                        is True
+                    )
                 if scenario in {"family", "send"}:
                     assert not report["forced_server"] and report["server_exit"] == 0
                 else:
@@ -181,7 +188,16 @@ def _exercise(request, monkeypatch, scenario):
                     assert counter["new_turn_requests"] == 1
                     assert counter["new_turn_has_imported_context"]
                     assert report["infrastructure_inference_delta"] == 0
+                completed = True
             finally:
+                if not completed:
+                    from scripts.run_native import retain_private_evidence
+
+                    # The short socket-safe root is outside pytest's basetemp.
+                    # Retain it before provider and TemporaryDirectory cleanup;
+                    # the existing outer failure archive then preserves it.
+                    with suppress(Exception):
+                        retain_private_evidence(workspace.root, out / "native-workspace.private")
                 checkpoint("provider-teardown")
         checkpoint("provider-closed")
         checkpoint("workspace-teardown")

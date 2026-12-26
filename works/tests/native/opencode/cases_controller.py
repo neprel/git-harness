@@ -257,11 +257,15 @@ def launch_case(label, cwd, argument, selected, names):
     record["backend_alive_after_view"] = psutil.Process(connection["pid"]).is_running()
     assert record["backend_alive_after_view"]
     if other is not None:
-        assert api.busy(sid, cwd, 3), "view detach interrupted shared session work"
-        assert api.busy(other, cwd, 3), "view detach interrupted another session"
-        record["pending_quit_preserved_shared_work"] = True
-        # Explicit fixture cleanup only, after proving both executions survived.
-        api.interrupt(sid, cwd, 3)
+        selected_busy, other_busy = api.busy(sid, cwd, 3), api.busy(other, cwd, 3)
+        record["pending_quit_observation"] = {
+            "selected_busy": selected_busy,
+            "other_busy": other_busy,
+        }
+        assert selected_busy is False, "managed exit did not cancel the selected Native SID"
+        assert other_busy is True, "managed exit interrupted another Native SID"
+        record["pending_quit_cancelled_selected_sid_and_preserved_other"] = True
+        # Only the unrelated held execution needs explicit fixture cleanup.
         api.interrupt(other, cwd, 3)
         wait_for(lambda: not api.busy(sid, cwd, 3) and not api.busy(other, cwd, 3))
         Path(env["TASK013_RELEASE"]).write_text("release fixture-only pending responses")

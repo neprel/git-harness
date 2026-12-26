@@ -2192,3 +2192,99 @@ def test_offline_proxy_denies_every_connect_and_keeps_exact_observed_hosts(desti
         server.shutdown()
         server.server_close()
         thread.join()
+
+
+@pytest.mark.parametrize(
+    "requested,change",
+    [
+        (None, None),
+        ("selected", None),
+        (None, "sibling"),
+        (None, "profile"),
+        ("selected", "target"),
+        ("other", "sid"),
+        (None, "birth"),
+        (None, "duplicate"),
+    ],
+)
+def test_private_view_capture_keeps_backend_distinct_without_resume_only_assumption(
+    workspace, processes, monkeypatch, requested, change
+):
+    import os
+
+    from git_harness.errors import GitHarnessError
+    from git_harness.harnesses.codex import registration, storage
+    from git_harness.session import NativeSession, RuntimeOwner, Target, process_alive
+
+    parent = psutil.Process()
+    helper = ProcessIdentity(parent.pid, parent.create_time())
+    backend = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+    owner = ProcessIdentity(backend.pid, psutil.Process(backend.pid).create_time())
+    target = Target(workspace.work / "selected.json", workspace.work)
+    endpoint = workspace.root / "control.sock"
+    client = workspace.bin / "codex"
+    home = Path(workspace.environment["CODEX_HOME"])
+    native = NativeSession(
+        "codex",
+        "selected",
+        workspace.work,
+        {"socket": str(endpoint)},
+        owner=RuntimeOwner("chosen", owner),
+    )
+    children = [
+        processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+    ]
+    if change == "duplicate":
+        children.append(
+            processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+        )
+    if change == "sibling":
+        helper = ProcessIdentity(children[0].pid, psutil.Process(children[0].pid).create_time())
+    if change == "birth":
+        helper = ProcessIdentity(helper.pid, helper.created_at + 1)
+    original = registration._snapshot
+
+    def snapshot(process):
+        if process.pid not in {child.pid for child in children}:
+            return original(process)
+        identity = ProcessIdentity(process.pid, process.create_time())
+        args = (str(client), "--remote", "unix://" + str(endpoint))
+        if requested is not None:
+            args += ("resume", "selected")
+        environment = {
+            **workspace.environment,
+            registration.REGISTRATION: str(target.path) + (".other" if change == "target" else ""),
+        }
+        if change == "profile":
+            environment["CODEX_HOME"] = str(workspace.root / "other-home")
+        return identity, os.getuid(), client, args, workspace.work, environment
+
+    monkeypatch.setattr(registration, "_snapshot", snapshot)
+    function = next(
+        n
+        for n in ast.parse((capsule.SUPPORT / "controller.py").read_text()).body
+        if isinstance(n, ast.FunctionDef) and n.name == "captured_private_tui"
+    )
+    namespace = dict(
+        psutil=psutil,
+        process_alive=process_alive,
+        os=os,
+        CLIENT=client,
+        storage=storage,
+        registration=registration,
+        HOME=home,
+        GitHarnessError=GitHarnessError,
+    )
+    exec(
+        compile(ast.Module(body=[function], type_ignores=[]), "<actual private capture>", "exec"),
+        namespace,
+    )
+    observed = namespace["captured_private_tui"](target, helper, native, requested)
+    if change is None:
+        assert observed == ProcessIdentity(
+            children[0].pid, psutil.Process(children[0].pid).create_time()
+        )
+        assert observed != native.owner.process
+    else:
+        assert observed is None
+    assert backend.poll() is None and not target.path.exists()

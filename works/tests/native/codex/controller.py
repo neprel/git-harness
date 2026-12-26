@@ -18,7 +18,7 @@ import sys
 import termios
 import time
 from contextlib import suppress
-from dataclasses import asdict, replace
+from dataclasses import asdict
 from pathlib import Path
 
 import psutil
@@ -29,12 +29,9 @@ from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import (
     Activity,
-    DiscoverRequest,
-    DiscoverResult,
     ProbeRequest,
     ReadHistoryRequest,
     SendRequest,
-    WriteHistoryRequest,
 )
 from git_harness.harnesses.codex import (
     api,
@@ -69,7 +66,6 @@ from git_harness.session import (
     native_session,
     process_alive,
     read_registration,
-    same_native_recipient,
 )
 
 # Test helpers only; product modules already resolve from the installed package.
@@ -339,6 +335,50 @@ def captured_launch(target, core, expected_sid=None):
     )
 
 
+def captured_private_tui(target, helper, native, requested):
+    """Associate the one private TUI with its already verified backend/root."""
+    if native.owner is None or process_alive(helper) is not True:
+        return None
+    backend = native.owner.process
+    if process_alive(backend) is not True:
+        return None
+    if psutil.Process(backend.pid).ppid() != helper.pid:
+        return None
+    if requested is not None and native.session_id != requested:
+        return None
+    expected = (str(CLIENT), "--remote", "unix://" + native.endpoints["socket"])
+    if requested is not None:
+        expected += ("resume", requested)
+    matches = []
+    for child in psutil.Process(helper.pid).children():
+        if child.pid == backend.pid:
+            continue
+        try:
+            facts = registration._snapshot(child)
+            actual, uid, binary, arguments, cwd, environment = facts
+            if (
+                uid != os.getuid()
+                or binary != CLIENT
+                or arguments != expected
+                or cwd != target.launch_directory
+                or storage.native_home(environment) != HOME
+                or environment.get(registration.REGISTRATION) is None
+                or registration.selected_file(environment[registration.REGISTRATION])
+                != target.path.resolve()
+            ):
+                continue
+            if (
+                registration._snapshot(child) != facts
+                or child.ppid() != helper.pid
+                or process_alive(actual) is not True
+            ):
+                continue
+            matches.append(actual)
+        except (OSError, ValueError, GitHarnessError, psutil.Error):
+            continue
+    return matches[0] if len(matches) == 1 and process_alive(helper) is True else None
+
+
 def captured_worker_state(target, value):
     """Read the existing worker API, including the current single PID record."""
     record = WorkerRecord(
@@ -393,27 +433,11 @@ class View:
                 alive = process_alive(owner.process) if owner is not None else None
                 helper_current = self.helper is not None and process_alive(self.helper) is True
                 if owner and alive is True and helper_current:
-                    observed = ADAPTER.discover(
-                        DiscoverRequest(
-                            target.launch_directory,
-                            environment or dict(os.environ),
-                            expected_sid,
-                            registration_path=target.path,
-                            launch_process=self.core,
-                            timeout=min(DEFAULT_TIMEOUT, remaining()),
-                        )
-                    )
-                    if not isinstance(observed, DiscoverResult) or observed.frontend is None:
-                        continue
-                    associated = replace(
-                        observed.session,
-                        owner=replace(observed.session.owner, agent_id=owner.agent_id),
-                    )
-                    if not same_native_recipient(associated, selected):
+                    frontend = captured_private_tui(target, self.helper, selected, expected_sid)
+                    if frontend is None or read_registration(target) != data:
                         continue
                     self.data, self.owner = data, owner
-                    self.native = selected
-                    self.tui = observed.frontend
+                    self.native, self.tui = selected, frontend
                     if expected_sid is None or self.native.session_id == expected_sid:
                         if comparison and not self.state.get("comparison_first_submitted"):
                             continue
@@ -458,13 +482,9 @@ class View:
         )
         tui = psutil.Process(self.tui.pid)
         assert tui.ppid() == helper.pid and Path(tui.exe()) == CLIENT
-        argv = [
-            str(CLIENT),
-            "--remote",
-            "unix://" + self.native.endpoints["socket"],
-            "resume",
-            self.native.session_id,
-        ]
+        argv = [str(CLIENT), "--remote", "unix://" + self.native.endpoints["socket"]]
+        if expected_sid is not None:
+            argv += ["resume", self.native.session_id]
         assert tui.cmdline() == argv and identity(tui.pid) == self.tui
         for process in (self.owner.process, self.tui):
             if asdict(process) not in report["known_native"]:
@@ -817,7 +837,7 @@ class View:
                 b"codex hook registration refused",
             )
         ), "configured managed hook failed"
-        assert process_alive(self.owner.process) is True and process_alive(self.tui) is False
+        assert process_alive(self.owner.process) is False and process_alive(self.tui) is False
         if self.timer is not None and self.timer_scope == "fixture-external":
             definitions = read_registration(self.target).get("triggers", {})
             if process_alive(self.timer) is True:
@@ -884,19 +904,12 @@ class View:
             observed["post_failure_wait_milliseconds"] = int((time.monotonic() - started) * 1000)
             report["failure_observation"] = observed
         assert timer_alive is False or observed["worker_ended_after_root_exit"] is True
-        assert owned.endpoint_identity(Path(self.native.endpoints["socket"])) == self.endpoint
-        owned.server(
-            self.owner.process,
-            Path(self.native.endpoints["socket"]),
-            self.cwd,
-            HOME,
-            Budget(remaining()),
-            selected=self.target.path,
-        )
-        self.state["shared_backend_preserved"] = True
+        assert not Path(self.native.endpoints["socket"]).exists()
+        assert not self.endpoint.physical.exists()
+        self.state["private_backend_closed"] = True
         self.state["normal_exit_and_owned_resources_closed"] = True
         if self.timer is not None and self.timer_scope == "parent-restored":
-            self.state["parent_restored_worker_stopped_with_backend_alive"] = True
+            self.state["parent_restored_worker_closed"] = True
         (OUT / (self.name + "-terminal.bin")).write_bytes(self.transcript)
         os.close(self.master)
         active = None
@@ -1490,33 +1503,15 @@ try:
             ),
         )
         cli("sync", "--target", str(target_a.path), "--json")
-        with api.Client(
-            a.endpoint.physical,
-            a.owner.process,
-            HOME,
-            remaining(),
-        ) as other_connection:
-            a.finish()
-            # Holding a connection across human/UI lifetime is not one RPC budget.
-            other_connection.deadline = time.monotonic() + remaining()
-            continued = other_connection.thread(a.native.session_id, a.cwd)
-            assert continued.session_id == a.native.session_id
-            owned.server(
-                a.owner.process,
-                Path(a.native.endpoints["socket"]),
-                a.cwd,
-                HOME,
-                Budget(remaining()),
-                selected=target_a.path,
-            )
-            assert owned.endpoint_identity(Path(a.native.endpoints["socket"])) == a.endpoint
-            report["other_native_connection_survives_view_exit"] = True
+        a.finish()
+        assert process_alive(a.owner.process) is False
+        report["original_private_backend_closed"] = True
         prefix_a = a.path.read_bytes()
         before_a = read_registration(target_a)
         cold_a = native_session(target_a, before_a)
         report["post_view_native_probe"] = asdict(
             ADAPTER.probe(ProbeRequest(cold_a, remaining()))
-        )  # View exit does not establish backend/writer inactivity.
+        )  # Cold availability remains distinct from the positively ended private child.
         wrong = dict(os.environ)
         for key in ("HOME", "CODEX_HOME"):
             path = WORK / ("unrelated-" + key.lower())
@@ -1536,12 +1531,9 @@ try:
         b.finish()
         cold_first_b = native_session(target_b, read_registration(target_b))
         absent_b = storage.absent_source(cold_first_b, remaining())
-        with runtime.connection(first_b, Budget(remaining())) as reader:
-            still_loaded_b = first_b.session_id in reader.loaded()
-        replace_empty = (
-            absent_b
-            and not still_loaded_b
-            and (runtime.writer_active(cold_first_b, Budget(remaining())) is False)
+        assert process_alive(first_b.owner.process) is False
+        replace_empty = absent_b and (
+            runtime.writer_active(cold_first_b, Budget(remaining())) is False
         )
         if not absent_b:
             assert not read_with_caller(cold_first_b, wrong).events
@@ -1613,44 +1605,31 @@ try:
         store_c = HistoryStore(target_c)
         assert store_c.index_path == HistoryStore(target_a).index_path
         full_A_after_resume = a.path.read_bytes()
-        with store_c.writer() as writer:
-            snapshot = writer.snapshot
-            assert snapshot.events and snapshot.source == SourceIdentity(
-                "codex", source.session.session_id
-            )
-            intent = writer.begin_import("codex")
-            imported = write_import(
-                WriteHistoryRequest(
-                    WORK, dict(os.environ), snapshot.events, snapshot.boundary, remaining()
-                )
-            )
-            assert imported.verified and imported.session.session_id != source.session.session_id
-            imported_read = read_with_caller(imported.session, wrong)
-            destination = SourceIdentity("codex", imported.session.session_id)
-            writer.record_import_result(
-                intent["id"],
-                destination,
-                verified=True,
-                losses=imported.losses,
-                history_context=imported.session.history_context,
-            )
-            writer.complete_import(
-                intent["id"],
-                destination,
-                imported_read.cursor,
-                imported.projection,
-                verified=True,
-                losses=imported.losses,
-                native_losses=imported_read.losses,
-                history_context=imported.session.history_context,
-            )
+        import copy
+
+        from git_harness.history import SyncRequest, synchronize
+
+        snapshot = store_c.snapshot()
+        assert snapshot.events and snapshot.source == SourceIdentity(
+            "codex", source.session.session_id
+        )
+        importer = copy.copy(ADAPTER)
+        importer.write_history = write_import
+        result = synchronize(
+            store_c,
+            {**HARNESSES, "codex": importer},
+            dict(os.environ),
+            SyncRequest(remaining(), harness="codex"),
+        )
+        assert result.target_session_id != source.session.session_id
+        imported_native = native_session(target_c, read_registration(target_c))
+        assert imported_native.session_id == result.target_session_id
+        imported_read = read_with_caller(imported_native, wrong)
+        assert store_c.snapshot().events == snapshot.events
         report["import_setup"] = {
-            "method": (
-                "public adapter read then write/read plus existing shared canonical "
-                "HistoryWriter import; fixture setup"
-            ),
+            "method": "public Core sync plus actual owning write/read; fixture setup",
             "source_sid": source.session.session_id,
-            "fresh_sid": imported.session.session_id,
+            "fresh_sid": imported_native.session_id,
             "seal": {
                 "byte_offset": imported_read.cursor.byte_offset,
                 "prefix_sha256": imported_read.cursor.prefix_sha256,
@@ -1660,7 +1639,7 @@ try:
         assert imported_path is not None
         imported_prefix = imported_path.read_bytes()
         checkpoint(OUT, "controller", "view_import_c")
-        c = View(target_c, "imported-c", expected_sid=imported.session.session_id)
+        c = View(target_c, "imported-c", expected_sid=imported_native.session_id)
         c.timer_start()
         c.message("TASK011_CORE_IMPORTED")
         c.wait(lambda: completed(c, ["TASK011_CORE_IMPORTED"]))
@@ -1670,9 +1649,8 @@ try:
         assert read_registration(target_a) == resumed.data
         report["A_C_same_native_cwd_intentionally_shared_canonical_distinct_descriptors"] = True
         assert len(report["views"]) == 5 and request_count() == 6
-        assert all(view["shared_backend_preserved"] for view in report["views"])
-        assert resumed.state["parent_restored_worker_stopped_with_backend_alive"]
-        stop_managed_fixture_daemons()
+        assert all(view["private_backend_closed"] for view in report["views"])
+        assert resumed.state["parent_restored_worker_closed"]
         assert all(process_alive(ProcessIdentity(**row)) is False for row in report["known_native"])
         report["result"] = "passed"
 except Exception as error:
