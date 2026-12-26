@@ -1384,3 +1384,99 @@ def test_import_readback_precedes_receiving_alias_without_current_origin_discove
             sync_to_destination(alias, adapters)
         assert (files(store), store.target.path.read_bytes()) == before
     assert reads and len(destination.created) == 1
+
+
+@pytest.mark.parametrize("coordinate", ["context", "path"])
+def test_cached_read_never_bypasses_changed_captured_coordinates(
+    store, tmp_path, monkeypatch, coordinate
+):
+    from git_harness.session import atomic_json, read_registration
+
+    selected_source(store)
+    adapter = SourceAdapter((event(0, 1),))
+    original = adapter.read_history
+    cached = []
+
+    def read(request):
+        if not cached:
+            cached.append(original(request))
+        return cached[0]
+
+    monkeypatch.setattr(adapter, "read_history", read)
+    arguments = (store, {"synthetic": adapter}, {}, history.SyncRequest(5))
+    history.synchronize(*arguments, _poll=True)
+    data = read_registration(store.target)
+    if coordinate == "context":
+        data["synthetic"]["history_context"] = "another owning source location"
+    else:
+        alternate = tmp_path / "another-native.jsonl"
+        alternate.write_bytes(b"another exact Native location\n")
+        data["synthetic"]["history_path"] = str(alternate)
+    atomic_json(store.target.path, data)
+    before = files(store), store.target.path.read_bytes()
+    with pytest.raises(HistoryConflict, match="captured read location"):
+        history.synchronize(*arguments, _poll=True)
+    assert (files(store), store.target.path.read_bytes()) == before
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "malformed",
+        "future-field",
+        "import-shape",
+        "duplicate-original",
+        "bad-copied-digest",
+        "unknown-with-location",
+        "relative-location",
+    ],
+)
+def test_damaged_actual_import_identity_preserves_data_without_native_recreation(
+    store,
+    tmp_path,
+    monkeypatch,
+    damage,
+):
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import atomic_json, read_registration
+
+    _, destination, adapters = import_setup(store, tmp_path)
+    sync_to_destination(store, adapters)
+    data = read_registration(store.target)
+    metadata = import_metadata(data["destination"])
+    identity = metadata["imports"]["created-1"]
+    if damage == "future-field":
+        metadata["future-data"] = {"preserve": True}
+    elif damage == "import-shape":
+        identity.pop("native")
+    elif damage == "duplicate-original":
+        identity["canonical"] *= 2
+    elif damage == "bad-copied-digest":
+        key = next(iter(identity["native"]))
+        identity["native"][key] = "not a verified digest"
+    elif damage == "unknown-with-location":
+        metadata["unresolved"] = {
+            "canonical": identity["canonical"],
+            "candidate": None,
+            "location": identity["location"],
+        }
+    elif damage == "relative-location":
+        identity["location"]["cwd"] = "relative"
+    data["destination"]["history_import"] = (
+        "{malformed" if damage == "malformed" else json.dumps(metadata)
+    )
+    atomic_json(store.target.path, data)
+    before = files(store), store.target.path.read_bytes()
+    native = (tmp_path / "created-1.jsonl").read_bytes()
+    for adapter in adapters.values():
+        monkeypatch.setattr(
+            adapter, "read_history", lambda _: pytest.fail("corrupt-map Native read")
+        )
+    monkeypatch.setattr(
+        destination, "write_history", lambda _: pytest.fail("corrupt-map recreation")
+    )
+    reopened = HistoryStore(store.target)
+    with pytest.raises(HistoryConflict, match="import identity is invalid"):
+        sync_to_destination(reopened, adapters)
+    assert (files(store), store.target.path.read_bytes()) == before
+    assert (tmp_path / "created-1.jsonl").read_bytes() == native and len(destination.created) == 1

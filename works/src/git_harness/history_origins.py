@@ -387,14 +387,9 @@ def same_location(left, right):
         return True
     if left["path"] is not None and left["path"] == right["path"]:
         return True
-    if (left["context"] is None and left["path"] is None) or (
+    # An unbound alternative carries no additional non-derivable coordinates.
+    return (left["context"] is None and left["path"] is None) or (
         right["context"] is None and right["path"] is None
-    ):
-        return True  # No non-derivable information in the unbound alternative.
-    return (
-        left["context"] is None
-        and right["context"] is None
-        and (left["path"] is None or right["path"] is None)
     )
 
 

@@ -898,32 +898,6 @@ def _index_header(value: dict) -> None:
     _losses(value["losses"])
 
 
-def _validate_publication(
-    old: HistorySnapshot | None, future: HistorySnapshot | None, files: Mapping[str, bytes]
-) -> dict[str, Segment]:
-    if future is None or future.generation != (old.generation + 1 if old else 1):
-        raise HistoryConflict("history publication generation is invalid")
-    previous_events = old.events if old else ()
-    if len(future.events) < len(previous_events) or any(
-        encode_event(left) != encode_event(right)
-        for left, right in zip(previous_events, future.events, strict=False)
-    ):
-        raise HistoryConflict("history publication would replace canonical content")
-    added = len(future.events) - len(previous_events)
-    if future.revision != ((old.revision if old else 0) + bool(added)):
-        raise HistoryConflict("history revision does not match its extension")
-    previous_segments = {item.name: item for item in old.segments} if old else {}
-    for name, previous in previous_segments.items():
-        current = next((item for item in future.segments if item.name == name), None)
-        if current is None:
-            raise HistoryConflict("history publication would remove a segment")
-        if previous.closed and current != previous:
-            raise HistoryConflict("closed history segments are immutable")
-        if name in files and _hash(files[name][: previous.size]) != previous.sha256:
-            raise HistoryConflict("history append does not preserve its original prefix")
-    return previous_segments
-
-
 class _LegacyRecovery:
     """Validate/finish old pending saves only; never create progress or transactions."""
 
@@ -2082,16 +2056,6 @@ class _Synchronization:
         self.raw_reads[source.key] = result
         previous = self.store._collection_cache
         imported = self.data.get(source.harness, {}).get("history_import") if self.data else None
-        if (
-            self.poll
-            and previous is not None
-            and previous[0] == source
-            and previous[1] is result
-            and previous[2] == imported
-            and previous[3] == self.store._observation()
-        ):
-            self.reads[source.key] = previous[4]
-            return previous[4]  # Identical immutable input and saved union already validated.
         if isinstance(result, Unsupported):
             raise GitHarnessError(
                 "unsupported", "native history reading is unsupported", ExitCode.UNSUPPORTED
@@ -2129,6 +2093,18 @@ class _Synchronization:
                 and normalized.history_path != observed.history_path
             ):
                 raise HistoryConflict("native history result changed its captured read location")
+        if (
+            self.poll
+            and previous is not None
+            and previous[0] == source
+            and previous[1] is result
+            and previous[2] == imported
+            and previous[3] == self.store._observation()
+        ):
+            self.reads[source.key] = previous[4]
+            return previous[
+                4
+            ]  # Input union is cached; current source coordinates were checked above.
         if isinstance(result, MissingHistory):
             self.missing.add(source.key)
         else:

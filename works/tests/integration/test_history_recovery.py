@@ -80,7 +80,9 @@ def test_existing_interrupted_save_recovers_then_converts_once(store, version, p
     assert files(store) == before and not store.runtime.exists()
 
 
-@pytest.mark.parametrize("defect", ["version", "prefix", "boundary", "cursor"])
+@pytest.mark.parametrize(
+    "defect", ["version", "prefix", "boundary", "cursor", "binding", "local-base"]
+)
 def test_malformed_future_local_pair_preserves_all_recovery_bytes(store, defect):
     _, journal = existing_journal(store, 2)
     if defect == "version":
@@ -89,8 +91,12 @@ def test_malformed_future_local_pair_preserves_all_recovery_bytes(store, defect)
         journal["local"]["canonical_sha256"] = "0" * 64
     elif defect == "boundary":
         journal["local"]["boundary"]["event_count"] = 999
-    else:
+    elif defect == "cursor":
         journal["local"]["sessions"][A.key]["cursor"]["record_count"] = 0
+    elif defect == "binding":
+        journal["local"]["shared_sha256"] = "0" * 64
+    else:
+        store.local_path.write_bytes(b"unrelated old local checkpoint")
     store.journal.write_bytes(history._encode(journal) + b"\n")
     before = files(store)
     with pytest.raises(HistoryConflict), store.writer(create=True):
@@ -173,3 +179,62 @@ with HistoryStore(Target(path,path.parent)).writer():
     assert child.returncode == 0
     with store.writer() as writer:
         assert writer.collect(A, (event(0, 1),)).events == (event(0, 1),)
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [None, "missing-original", "changed-stage-prefix", "published-prefix", "closed-segment"],
+)
+def test_real_old_append_recovery_preserves_original_or_refuses_unsafe_basis(store, damage):
+    import copy
+
+    stage, journal = existing_journal(store, 1)
+    name = journal["files"][0]["name"]
+    old_raw = (stage / "000000.data").read_bytes()
+    old_index = copy.deepcopy(journal["index"])
+    old_index["segments"][0]["closed"] = damage == "closed-segment"
+    old_bytes = history._encode(old_index) + b"\n"
+    store.index_path.write_bytes(old_bytes)
+    new_event = event(1, 2)
+    future_raw = old_raw + history.encode_event(new_event)
+    if damage in {"changed-stage-prefix", "published-prefix"}:
+        future_raw = future_raw.replace(b"same literal", b"changed text", 1)
+    future = copy.deepcopy(old_index)
+    future.update(revision=2, generation=2, event_count=2)
+    entry = future["sessions"][A.key]
+    entry.update(
+        generation=2, boundary=asdict(history.ProjectionBoundary(2, 2, new_event.event_id))
+    )
+    entry["cursor"].update(record_count=2)
+    future["identities"][new_event.event_id] = history._payload_digest(new_event)
+    future["segments"][0].update(
+        size=len(future_raw),
+        sha256=history._hash(future_raw),
+        events=2,
+        closed=False,
+    )
+    journal.update(index=future, base_sha256=history._hash(old_bytes))
+    journal["files"][0].update(
+        old_size=len(old_raw),
+        old_sha256=history._hash(old_raw),
+        new_size=len(future_raw),
+        new_sha256=history._hash(future_raw),
+    )
+    (stage / "000000.data").write_bytes(future_raw)
+    store.journal.write_bytes(history._encode(journal) + b"\n")
+    target = store.root / name
+    if damage != "missing-original":
+        target.write_bytes(future_raw if damage == "published-prefix" else old_raw)
+    before = files(store)
+    if damage is None:
+        with store.writer(create=True) as writer:
+            assert writer.snapshot.events == (event(0, 1), new_event)
+            writer.collect(None, ())
+        assert not store.journal.exists() and not stage.exists()
+        assert store.snapshot().events == (event(0, 1), new_event)
+        assert store.snapshot().losses == (history.LossCounter("unsupported.synthetic", 2),)
+    else:
+        with pytest.raises(HistoryConflict), store.writer(create=True):
+            pytest.fail("unsafe old append recovery overwrote a source")
+        assert {path: files(store)[path] for path in before} == before
+        assert store.journal.exists() and stage.exists()
