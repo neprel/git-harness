@@ -1137,3 +1137,42 @@ def test_copied_context_missing_from_actual_pi_source_cannot_count_as_unchanged_
             before_materialize=lambda *_: pytest.fail("silent replacement of changed import"),
         )
     assert files(store) == before
+
+
+def test_known_candidate_survives_descriptor_fsync_failure_without_recreation(
+    store,
+    tmp_path,
+    monkeypatch,
+):
+    from git_harness import session
+    from git_harness.history_origins import import_metadata
+
+    original, destination, adapters = import_setup(store, tmp_path)
+    atomic = session.atomic_json
+    fail = [True]
+
+    def interrupted(path, data):
+        atomic(path, data)
+        record = data.get("destination", {})
+        pending = import_metadata(record)["unresolved"]
+        if fail[0] and path == store.target.path and pending and pending["candidate"] is not None:
+            fail[0] = False
+            raise OSError("after actual candidate descriptor replacement")
+
+    monkeypatch.setattr(session, "atomic_json", interrupted)
+    with pytest.raises(OSError):
+        sync_to_destination(store, adapters)
+    metadata = import_metadata(session.read_registration(store.target)["destination"])
+    assert metadata["unresolved"]["candidate"] == "created-1"
+    assert metadata["imports"]["created-1"]["native"]
+    assert len(destination.created) == 1
+    # Reopen with only durable descriptor/Native/common bytes, no old service object.
+    reopened = HistoryStore(store.target, clock=store.clock)
+    result = sync_to_destination(reopened, adapters)
+    assert result.target_session_id == "created-1" and result.direction == "reuse"
+    assert reopened.snapshot().events == original.events and len(destination.created) == 1
+    assert (
+        import_metadata(session.read_registration(store.target)["destination"])["unresolved"]
+        is None
+    )
+    assert not reopened.runtime.exists() and not reopened.target.runtime_directory.exists()
