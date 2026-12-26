@@ -10,7 +10,14 @@ from pathlib import Path
 import pytest
 
 from git_harness.processes import ProcessIdentity
-from git_harness.session import NativeSession, RuntimeOwner, process_alive
+from git_harness.session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    _new_id,
+    atomic_json,
+    process_alive,
+)
 from git_harness.tmux import TmuxTransport
 from tests.native.tmux_switch import Pane, visible_owner
 
@@ -20,7 +27,9 @@ pytestmark = pytest.mark.unit
 @pytest.mark.parametrize(
     "form", ["fresh", "resume", "wrong_sid", "wrong_endpoint", "wrong_binary", "extra", "duplicate"]
 )
-def test_visible_codex_tui_requires_exact_fresh_or_current_resume_argv(monkeypatch, form):
+def test_visible_codex_tui_requires_exact_fresh_or_current_resume_argv(
+    workspace, monkeypatch, form
+):
     from types import SimpleNamespace
 
     from tests.native import tmux_switch
@@ -32,15 +41,30 @@ def test_visible_codex_tui_requires_exact_fresh_or_current_resume_argv(monkeypat
     native = NativeSession(
         "codex",
         sid,
-        Path("/fixture"),
-        owner=RuntimeOwner("fixture", backend),
+        workspace.work,
+        owner=RuntimeOwner(_new_id(None), backend),
         endpoints={
             "tmux_pane_id": "%0",
             "tmux_socket": "/tmp/owned-fixture/tmux",
             "socket": socket,
         },
     )
-    pane = SimpleNamespace(pid=100, birth=1, pane="%0", socket=Path("/tmp/owned-fixture/tmux"))
+    pane = SimpleNamespace(
+        pid=100,
+        birth=1,
+        pane="%0",
+        socket=Path("/tmp/owned-fixture/tmux"),
+        environment=workspace.environment,
+    )
+    target = Target(workspace.work / "agent.json", workspace.work)
+    atomic_json(
+        target.path,
+        {
+            "agent_id": native.owner.agent_id,
+            "harness": "codex",
+            "codex": {"session_id": sid, **native.endpoints},
+        },
+    )
     argv = [sys.executable, "--remote", "unix://" + socket]
     if form != "fresh":
         argv += ["resume", sid if form != "wrong_sid" else "20000000-0000-4000-8000-000000000000"]
@@ -58,23 +82,36 @@ def test_visible_codex_tui_requires_exact_fresh_or_current_resume_argv(monkeypat
     monkeypatch.setattr(
         tmux_switch.psutil,
         "Process",
-        lambda pid: SimpleNamespace(children=lambda **kwargs: children),
+        lambda pid: SimpleNamespace(
+            children=lambda **kwargs: children,
+            create_time=lambda: 1 if pid == pane.pid else remote.created_at,
+            exe=lambda: sys.executable,
+            uids=lambda: SimpleNamespace(real=os.geteuid()),
+            cwd=lambda: str(workspace.work),
+            environ=lambda: workspace.environment,
+        ),
     )
     monkeypatch.setattr(tmux_switch, "process_alive", lambda identity: True)
+    monkeypatch.setattr(tmux_switch, "process_descends", lambda child, parent: child == remote)
+    monkeypatch.setattr(
+        TmuxTransport,
+        "discover_current",
+        lambda *args: {"tmux_pane_id": pane.pane, "tmux_socket": str(pane.socket.resolve())},
+    )
     verified = []
 
     def foreground(_self, current, timeout):
         verified.append(current.owner.process)
-        return pane.pane, str(pane.socket)
+        return pane.pane, str(pane.socket.resolve())
 
     monkeypatch.setattr(TmuxTransport, "_pane", foreground)
     if form in {"fresh", "resume"}:
-        visible = visible_owner(native, pane, sys.executable)
+        visible = visible_owner(native, pane, sys.executable, target)
         assert visible.owner.process == remote and native.owner.process == backend
         assert verified == [remote]
     else:
         with pytest.raises(AssertionError, match="no unique actual Codex remote TUI"):
-            visible_owner(native, pane, sys.executable)
+            visible_owner(native, pane, sys.executable, target)
         assert not verified
 
 
@@ -178,24 +215,87 @@ def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, m
         pane.start(program, workspace.work)
         asyncio.run(wait(lambda: "OWNED_READY" in pane.capture()))
         first = ProcessIdentity(pane.pid, pane.birth)
-        owner = RuntimeOwner("fixture", first)
+        owner = RuntimeOwner(_new_id(None), first)
+        target = Target(workspace.work / "agent.json", workspace.work)
         native = NativeSession(
             "claude",
-            "fixture",
+            "10000000-0000-4000-8000-000000000000",
             workspace.work,
             owner=owner,
-            endpoints={"tmux_pane_id": pane.pane, "tmux_socket": str(pane.socket)},
+            endpoints={"socket": str(workspace.root / "native-inbox.sock")},
+        )
+        atomic_json(
+            target.path,
+            {
+                "agent_id": owner.agent_id,
+                "harness": "claude",
+                "claude": {"session_id": native.session_id, **native.endpoints},
+            },
+        )
+        descriptor = target.path.read_bytes()
+        bound = replace(
+            native,
+            endpoints={
+                **native.endpoints,
+                "tmux_pane_id": pane.pane,
+                "tmux_socket": str(pane.socket),
+            },
         )
         stale = replace(
-            native, owner=replace(owner, process=replace(first, created_at=first.created_at + 1))
+            bound, owner=replace(owner, process=replace(first, created_at=first.created_at + 1))
         )
         assert TmuxTransport()._pane(stale, 5) is None
-        assert visible_owner(native, pane, sys.executable) == native
+        assert visible_owner(native, pane, sys.executable, target) == bound
+        assert native.endpoints == {"socket": str(workspace.root / "native-inbox.sock")}
+        assert target.path.read_bytes() == descriptor
+        with pytest.raises(AssertionError):
+            visible_owner(replace(native, owner=stale.owner), pane, sys.executable, target)
+        from types import SimpleNamespace
+
+        wrong_pane = SimpleNamespace(**{**vars(pane), "pane": "%999999"})
+        with pytest.raises(AssertionError):
+            visible_owner(native, wrong_pane, sys.executable, target)
+        wrong_socket = SimpleNamespace(
+            **{**vars(pane), "socket": workspace.root / "foreign.socket"}
+        )
+        with pytest.raises(AssertionError):
+            visible_owner(native, wrong_socket, sys.executable, target)
+        wrong_profile = SimpleNamespace(
+            **{
+                **vars(pane),
+                "environment": {
+                    **environment,
+                    "CLAUDE_CONFIG_DIR": str(workspace.root / "foreign-profile"),
+                },
+            }
+        )
+        with pytest.raises(AssertionError):
+            visible_owner(native, wrong_profile, sys.executable, target)
+        from tests.native import tmux_switch
+
+        actual_environ = tmux_switch.psutil.Process.environ
+        observations = []
+
+        def changed_environ(process):
+            result = actual_environ(process)
+            if process.pid == native.owner.process.pid:
+                observations.append(process.pid)
+                if len(observations) > 1:
+                    result["TMUX_PANE"] = "%999999"
+            return result
+
+        with monkeypatch.context() as scoped:
+            scoped.setattr(tmux_switch.psutil.Process, "environ", changed_environ)
+            with pytest.raises(AssertionError):
+                visible_owner(native, pane, sys.executable, target)
+        assert len(observations) >= 2 and target.path.read_bytes() == descriptor
+        assert process_alive(first) is True and pane.status is None
         with pytest.raises(AssertionError):
             visible_owner(
                 replace(native, endpoints={**native.endpoints, "tmux_pane_id": "%999999"}),
                 pane,
                 sys.executable,
+                target,
             )
         with pytest.raises(ValueError):
             pane.write(b"unapproved text")

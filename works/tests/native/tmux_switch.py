@@ -13,7 +13,8 @@ from pathlib import Path
 import psutil
 
 from git_harness.processes import ProcessIdentity
-from git_harness.session import process_alive
+from git_harness.runtime import Budget
+from git_harness.session import action_endpoints, process_alive, process_descends, read_registration
 from git_harness.tmux import TmuxTransport
 from tests.native.claude.channel_controller import Renderer, View
 from tests.native.cycle_protocol import USERS
@@ -162,11 +163,13 @@ class Pane(Renderer):
                 self.temporary.cleanup()
 
 
-def visible_owner(native, pane, binary):
+def visible_owner(native, pane, binary, target):
     """Verify current ancestry/TTY against the real pane, never backend-as-TUI."""
-    assert native.endpoints.get("tmux_pane_id") == pane.pane
-    assert Path(native.endpoints.get("tmux_socket", "")).resolve() == pane.socket.resolve()
-    assert process_alive(ProcessIdentity(pane.pid, pane.birth)) is True
+    budget = Budget(15)
+    assert native.owner is not None
+    pane_identity = ProcessIdentity(pane.pid, pane.birth)
+    expected = {"tmux_pane_id": pane.pane, "tmux_socket": str(pane.socket.resolve())}
+    assert process_alive(pane_identity) is True
     visible = native
     if native.harness == "codex":
         matches = []
@@ -183,5 +186,57 @@ def visible_owner(native, pane, binary):
         assert len(matches) == 1, "no unique actual Codex remote TUI"
         assert matches[0] != native.owner.process, "backend is not the visible TUI"
         visible = replace(native, owner=replace(native.owner, process=matches[0]))
-    assert TmuxTransport()._pane(visible, 15) == (pane.pane, str(pane.socket))
+    child = visible.owner.process
+
+    def observed_environment():
+        assert ProcessIdentity(pane.pid, pane.birth) == pane_identity
+        assert pane.pane == expected["tmux_pane_id"]
+        assert str(pane.socket.resolve()) == expected["tmux_socket"]
+        assert process_alive(pane_identity) is True and process_alive(child) is True
+        assert process_alive(native.owner.process) is True
+        process = psutil.Process(child.pid)
+        assert process.create_time() == child.created_at
+        assert Path(process.exe()).resolve(strict=True) == Path(binary).resolve(strict=True)
+        assert process.uids().real == os.geteuid()
+        assert Path(process.cwd()).resolve(strict=True) == native.launch_directory
+        assert native.launch_directory == target.launch_directory
+        assert process_descends(child, pane_identity)
+        environment = process.environ()
+        assert Path(environment["HOME"]).resolve(strict=True) == Path(
+            pane.environment["HOME"]
+        ).resolve(strict=True)
+        if native.harness == "claude":
+            from git_harness.harnesses.claude.storage import native_home
+        else:
+            assert native.harness == "codex"
+            from git_harness.harnesses.codex.storage import native_home
+        assert native_home(environment) == native_home(pane.environment)
+        selected = read_registration(target)
+        assert selected["agent_id"] == native.owner.agent_id
+        assert selected["harness"] == native.harness
+        assert selected[native.harness]["session_id"] == native.session_id
+        assert action_endpoints(selected[native.harness]) == action_endpoints(native.endpoints)
+        return environment
+
+    environment = observed_environment()
+    transport = TmuxTransport()
+    observed = transport.discover_current(visible, environment, budget.remaining())
+    assert observed == expected
+    for key, value in expected.items():
+        if key in native.endpoints:
+            assert (
+                str(Path(native.endpoints[key]).resolve())
+                if key == "tmux_socket"
+                else native.endpoints[key]
+            ) == value
+    # Pane fields qualify only this RAM presentation copy, never the Native
+    # action recipient, saved descriptor or SDK readiness.
+    visible = replace(visible, endpoints={**native.endpoints, **observed})
+    assert transport._pane(visible, budget.remaining()) == (
+        expected["tmux_pane_id"],
+        expected["tmux_socket"],
+    )
+    after = observed_environment()
+    assert all(after.get(key) == environment.get(key) for key in ("TMUX", "TMUX_PANE"))
+    budget.remaining()
     return visible

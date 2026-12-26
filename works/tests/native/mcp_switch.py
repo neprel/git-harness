@@ -326,7 +326,7 @@ class Switch(Cycle):
             )
             stable_runtime(previous_native, native)
             visible = visible_owner(
-                native, self.pane, self.manifest["clients"][client]["executable"]
+                native, self.pane, self.manifest["clients"][client]["executable"], self.target
             )
             if predecessor:
                 assert process_alive(predecessor.owner.process) is False
