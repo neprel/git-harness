@@ -710,15 +710,11 @@ def test_actual_check_entry_preserves_closed_reason_and_private_capture_without_
         assert calls == expected_calls
 
 
-@pytest.mark.parametrize("publication", ["parent", "callback", "foreign"])
-def test_managed_parent_captures_actual_frontend_across_callback_publication(
-    workspace, processes, monkeypatch, publication
-):
-    from git_harness import launch
-    from git_harness.harnesses.base import DiscoverRequest
+@pytest.fixture
+def owning_frontends(workspace, processes, monkeypatch):
     from git_harness.harnesses.opencode import origin
     from git_harness.harnesses.opencode.adapter import Adapter
-    from git_harness.session import Target, read_registration, register
+    from git_harness.session import Target
 
     backend = processes.spawn(
         [sys.executable, "-I", "-c", "import time;print('READY',flush=True);time.sleep(60)"]
@@ -742,12 +738,13 @@ def test_managed_parent_captures_actual_frontend_across_callback_publication(
     program = """
 import json,os,socket,sys
 from pathlib import Path
-path=Path(sys.argv[1]);source=Path(sys.argv[2])
+path=Path(sys.argv[1]);source=Path(sys.argv[2]);quit_file=Path(sys.argv[3])
 with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as server:
- server.bind(str(path));path.chmod(0o600);server.listen(8)
+ server.bind(str(path));path.chmod(0o600);server.listen(8);server.settimeout(.05)
  print('READY',flush=True)
- while True:
-  connection,_=server.accept()
+ while not quit_file.exists():
+  try:connection,_=server.accept()
+  except TimeoutError:continue
   with connection:
    raw=b''
    while b'\\n' not in raw:raw+=connection.recv(4096)
@@ -777,48 +774,319 @@ with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as server:
                 )
             )
             child = processes.spawn(
-                [sys.executable, "-I", "-c", program, str(directory / "view.sock"), str(response)]
+                [
+                    sys.executable,
+                    "-I",
+                    "-c",
+                    program,
+                    str(directory / "view.sock"),
+                    str(response),
+                    str(directory / "quit"),
+                ]
             )
             assert child.stdout.readline() == b"READY\n"
             identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
-            return child, identity, directory / "view.sock"
+            return child, identity, directory / "view.sock", directory / "quit"
 
-        child, identity, endpoint = frontend("owned", "ses_owned")
-        if publication in {"callback", "foreign"}:
-            chosen_identity, chosen_endpoint = identity, endpoint
-            if publication == "foreign":
-                _, chosen_identity, chosen_endpoint = frontend("foreign", "ses_foreign")
-            observed = service.discover(
-                DiscoverRequest(
-                    workspace.work,
-                    workspace.environment,
-                    registration_path=target.path,
-                    launch_process=chosen_identity,
-                    timeout=3,
-                )
+        yield SimpleNamespace(
+            target=target,
+            adapter=adapter,
+            backend=backend,
+            backend_identity=backend_identity,
+            captures=captures,
+            frontend=frontend,
+        )
+
+
+@pytest.mark.parametrize("publication", ["parent", "callback", "foreign"])
+def test_managed_parent_captures_actual_frontend_across_callback_publication(
+    workspace, owning_frontends, publication
+):
+    from git_harness import launch
+    from git_harness.harnesses.base import DiscoverRequest
+    from git_harness.session import read_registration, register
+
+    case = owning_frontends
+    target, adapter = case.target, case.adapter
+    child, identity, endpoint, _ = case.frontend("owned", "ses_owned")
+    if publication in {"callback", "foreign"}:
+        chosen_identity, chosen_endpoint = identity, endpoint
+        if publication == "foreign":
+            _, chosen_identity, chosen_endpoint, _ = case.frontend("foreign", "ses_foreign")
+        observed = service.discover(
+            DiscoverRequest(
+                workspace.work,
+                workspace.environment,
+                registration_path=target.path,
+                launch_process=chosen_identity,
+                timeout=3,
             )
-            assert observed.session.owner.process == chosen_identity
-            assert observed.session.endpoints["socket"] == str(chosen_endpoint)
-            register(target, observed.session, adapter, 3, select=False)
-        previous = target.path.read_bytes() if target.path.exists() else None
-        captured = launch.wait_registration(
-            target,
-            None,
-            SimpleNamespace(harness="opencode", session_id=None),
-            child,
-            identity,
-            adapters={"opencode": adapter},
-            environment=workspace.environment,
+        )
+        assert observed.session.owner.process == chosen_identity
+        assert observed.session.endpoints["socket"] == str(chosen_endpoint)
+        register(target, observed.session, adapter, 3, select=False)
+    previous = target.path.read_bytes() if target.path.exists() else None
+    captured = launch.wait_registration(
+        target,
+        None,
+        SimpleNamespace(harness="opencode", session_id=None),
+        child,
+        identity,
+        adapters={"opencode": adapter},
+        environment=workspace.environment,
+        timeout=3,
+    )
+    if publication == "foreign":
+        assert captured is None and target.path.read_bytes() == previous
+    else:
+        assert captured.owner.process == identity and captured.session_id == "ses_owned"
+        assert captured.endpoints["socket"] == str(endpoint)
+        assert captured.launch_directory == workspace.work
+        assert service.reference(captured)[1] == case.backend_identity
+        assert read_registration(target)["opencode"]["socket"] == str(endpoint)
+        if publication == "callback":
+            assert target.path.read_bytes() == previous
+    assert case.captures and all(process == case.backend_identity for process in case.captures)
+
+
+@pytest.mark.parametrize("ordering", ["early-quit", "parent-history", "foreign"])
+def test_actual_controller_quit_waits_for_owning_parent_history(
+    workspace, owning_frontends, monkeypatch, ordering
+):
+    import ast
+    import subprocess
+    import time
+
+    from git_harness import launch
+    from git_harness.harnesses.base import (
+        Capability,
+        DiscoverRequest,
+        LaunchPlan,
+        ReadHistoryResult,
+        Unsupported,
+    )
+    from git_harness.history import (
+        EventKind,
+        HistoryConflict,
+        HistoryStore,
+        MessageContent,
+        NativeCursor,
+        PortableEvent,
+        Provenance,
+        Role,
+        canonical_event_id,
+    )
+    from git_harness.session import action_endpoints, process_alive, read_registration, register
+
+    case = owning_frontends
+    target, adapter = case.target, case.adapter
+    child, identity, _, quit_file = case.frontend("owned", "ses_owned")
+    callback_identity = identity
+    if ordering == "foreign":
+        _, callback_identity, _, _ = case.frontend("foreign", "ses_foreign")
+    callback = service.discover(
+        DiscoverRequest(
+            workspace.work,
+            workspace.environment,
+            registration_path=target.path,
+            launch_process=callback_identity,
             timeout=3,
         )
-        if publication == "foreign":
-            assert captured is None and target.path.read_bytes() == previous
+    ).session
+    literals = (
+        "LAUNCH_INPUT_control",
+        "LAUNCH_CASE_FIXED_REPLY",
+        "LAUNCH_CORE_MESSAGE_control",
+        "LAUNCH_CASE_FIXED_REPLY",
+    )
+    events = []
+    for index, literal in enumerate(literals):
+        provenance = Provenance("opencode", "ses_owned", index, "message-" + str(index))
+        events.append(
+            PortableEvent(
+                canonical_event_id(provenance),
+                provenance,
+                EventKind.MESSAGE,
+                MessageContent(literal),
+                Role.USER if index % 2 == 0 else Role.ASSISTANT,
+            )
+        )
+    events = tuple(events)
+    store = HistoryStore(target)
+    assert store.snapshot() is None
+    read_calls, warnings = [], []
+    gate = {"ready": False, "tick": False}
+    native_discovery = adapter.discover
+
+    def delayed_discovery(request):
+        if not gate["ready"]:
+            return Unsupported(Capability.DISCOVER, "controlled parent observation pending")
+        return native_discovery(request)
+
+    def completed_receiving(request):
+        assert request.session.session_id == "ses_owned" and case.backend.poll() is None
+        assert service.reference(request.session)[1] == case.backend_identity
+        read_calls.append(request)
+        return ReadHistoryResult(
+            request.session,
+            events,
+            NativeCursor("opencode", "ses_owned", "controlled-api-v1", 4, "0" * 64),
+        )
+
+    adapter.discover = delayed_discovery
+    adapter.read_history = completed_receiving
+    plan = LaunchPlan(tuple(child.args), workspace.work, workspace.environment, fresh_session=True)
+
+    def prepared(*args, **kwargs):
+        store.enable()
+        return None, launch.PreparedLaunch("opencode", None, plan, history_pin=store.pin())
+
+    monkeypatch.setattr(launch, "prepare", prepared)
+    finalizations = []
+
+    def completed_exit(*args, **kwargs):
+        # This fixture has no persistent Native origin. Cold finalization is outside this control.
+        assert args[4].session_id == "ses_owned" and child.poll() == 0
+        assert store.snapshot().events == events and read_calls
+        finalizations.append(args[4])
+        return True
+
+    monkeypatch.setattr(launch, "checkpoint_exit", completed_exit)
+    path = Path(__file__).parents[1] / "native/opencode/cases_controller.py"
+    function = next(
+        n
+        for n in ast.parse(path.read_text()).body
+        if isinstance(n, ast.FunctionDef) and n.name == "launch_case"
+    )
+    predicate = next(
+        n for n in function.body if isinstance(n, ast.FunctionDef) and n.name == "managed_history"
+    )
+    calls = [
+        n
+        for n in function.body
+        if isinstance(n, ast.Expr)
+        and isinstance(n.value, ast.Call)
+        and isinstance(n.value.func, ast.Name)
+        and (
+            n.value.func.id == "exit_tui"
+            or n.value.func.id == "wait_for"
+            and n.value.args
+            and isinstance(n.value.args[0], ast.Name)
+            and n.value.args[0].id == "managed_history"
+        )
+    ]
+    if ordering == "early-quit":
+        # Prior consumer: receiving/idle alone allowed immediate /exit.
+        calls = [n for n in calls if n.value.func.id == "exit_tui"]
+    namespace = dict(
+        HistoryStore=HistoryStore,
+        HistoryConflict=HistoryConflict,
+        EventKind=EventKind,
+        Role=Role,
+        process_alive=process_alive,
+        action_endpoints=action_endpoints,
+        read_registration=read_registration,
+        launcher=ProcessIdentity(os.getpid(), psutil.Process().create_time()),
+        owner=RuntimeOwner("", identity),
+        target=target,
+        sid="ses_owned",
+        text=literals[0],
+        message=literals[2],
+    )
+    pending = threading.Event()
+    actor_errors = []
+
+    def wait_for(predicate):
+        deadline = time.monotonic() + 3
+        pending.set()
+        while True:
+            value = predicate()
+            if value:
+                return value
+            assert not quit_file.exists() and time.monotonic() < deadline
+            time.sleep(0.01)
+
+    def exit_tui():
+        quit_file.touch()
+        pending.set()
+
+    namespace.update(wait_for=wait_for, exit_tui=exit_tui)
+
+    callback_data = []
+
+    def user_view():
+        try:
+            published = register(target, callback, adapter, 3, select=False)
+            callback_data.append(target.path.read_bytes())
+            namespace["data"] = published
+            gate["ready"] = ordering == "foreign"
+            exec(
+                compile(ast.Module(body=[predicate, *calls], type_ignores=[]), str(path), "exec"),
+                namespace,
+            )
+        except BaseException as error:
+            actor_errors.append(error)
+            exit_tui()
+
+    actor = threading.Thread(target=user_view)
+
+    def popen(*args, **kwargs):
+        assert args[0] == plan.argv and kwargs["cwd"] == workspace.work
+        # Like the real child callback, publication waits until Popen's parent lock is released.
+        actor.start()
+        return child
+
+    original_wait = child.wait
+
+    def wait(timeout=None):
+        if timeout == 1:
+            assert pending.wait(3)
+            if quit_file.exists():
+                return original_wait(timeout=3)
+            assert not store.snapshot().events and not read_calls
+            gate["ready"] = True
+            raise subprocess.TimeoutExpired("controlled SDK observation", timeout)
+        if timeout == 5 and ordering == "parent-history" and not gate["tick"]:
+            gate["tick"] = True
+            assert not store.snapshot().events
+            raise subprocess.TimeoutExpired("normal five-second parent opportunity", timeout)
+        return original_wait(timeout=3)
+
+    monkeypatch.setattr(child, "wait", wait)
+    monkeypatch.setattr(launch.subprocess, "Popen", popen)
+    try:
+        result = launch.interactive(
+            target,
+            store,
+            {"opencode": adapter},
+            workspace.environment,
+            "opencode",
+            3,
+            warning=warnings.append,
+        )
+        if actor.ident is not None:
+            actor.join(3)
+        assert not actor.is_alive() and child.poll() == 0
+        if ordering == "parent-history":
+            assert result == 0 and not actor_errors, (
+                result,
+                warnings,
+                [(type(error).__name__, str(error)) for error in actor_errors],
+                len(read_calls),
+                gate,
+            )
+            assert store.snapshot().events == events and read_calls and gate["tick"]
+            assert all(request.session.session_id == "ses_owned" for request in read_calls)
         else:
-            assert captured.owner.process == identity and captured.session_id == "ses_owned"
-            assert captured.endpoints["socket"] == str(endpoint)
-            assert captured.launch_directory == workspace.work
-            assert service.reference(captured)[1] == backend_identity
-            assert read_registration(target)["opencode"]["socket"] == str(endpoint)
-            if publication == "callback":
-                assert target.path.read_bytes() == previous
-        assert captures and all(process == backend_identity for process in captures)
+            assert (
+                result == 1 and not store.snapshot().events and not read_calls and not finalizations
+            )
+            assert target.path.read_bytes() == callback_data[0]
+            if ordering == "foreign":
+                assert isinstance(actor_errors[0], AssertionError)
+            else:
+                assert not actor_errors
+    finally:
+        quit_file.touch()
+        if actor.ident is not None:
+            actor.join(3)

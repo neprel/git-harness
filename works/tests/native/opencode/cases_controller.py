@@ -115,8 +115,15 @@ def launch_case(label, cwd, argument, selected, names):
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.harnesses.opencode.launch import REGISTRATION
     from git_harness.harnesses.opencode.witness import reference
-    from git_harness.history import EventKind, HistoryStore, Role
-    from git_harness.session import Target, current_session, read_registration
+    from git_harness.history import EventKind, HistoryConflict, HistoryStore, Role
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import (
+        Target,
+        action_endpoints,
+        current_session,
+        process_alive,
+        read_registration,
+    )
 
     cwd.mkdir(parents=True, exist_ok=True)
     env = {**base, **names, "TASK013_LAUNCH_CASE": label, REGISTRATION: "/inherited/wrong.json"}
@@ -151,6 +158,7 @@ def launch_case(label, cwd, argument, selected, names):
             ],
             env,
         )
+    launcher = ProcessIdentity(pid, psutil.Process(pid).create_time())
     fcntl.ioctl(master, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
     drainer = threading.Thread(target=drain)
     drainer.start()
@@ -230,6 +238,42 @@ def launch_case(label, cwd, argument, selected, names):
     wait_for(lambda: texts() == [text, message])
     wait_for(lambda: not api.busy(sid, cwd, 3))
     assert env == before and not any("error" in row for row in rows()), rows()
+
+    def managed_history():
+        assert process_alive(launcher) is True and process_alive(owner.process) is True
+        selected_now = read_registration(target)
+        assert selected_now["agent_id"] == data["agent_id"]
+        assert selected_now["harness"] == "opencode"
+        assert selected_now["opencode"]["session_id"] == sid
+        assert action_endpoints(selected_now["opencode"]) == action_endpoints(data["opencode"])
+        try:
+            saved = HistoryStore(target).snapshot()
+        except HistoryConflict as error:
+            if str(error) in {
+                "history changed while reading saved events",
+                "history changed during read-only inspection",
+            }:
+                return None
+            raise
+        if saved is None or len(saved.events) < 4:
+            return None
+        assert len(saved.events) == 4 and len({event.event_id for event in saved.events}) == 4
+        assert all(
+            event.kind is EventKind.MESSAGE
+            and event.provenance.harness == "opencode"
+            and event.provenance.session_id == sid
+            for event in saved.events
+        )
+        assert [(event.role, event.content.text) for event in saved.events] == [
+            (Role.USER, text),
+            (Role.ASSISTANT, "LAUNCH_CASE_FIXED_REPLY"),
+            (Role.USER, message),
+            (Role.ASSISTANT, "LAUNCH_CASE_FIXED_REPLY"),
+        ]
+        return saved
+
+    progress("managed-history")
+    wait_for(managed_history)
     other = None
     if label == "first-explicit":
         from git_harness.delivery import DeliveryStatus

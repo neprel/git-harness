@@ -308,3 +308,14 @@ This supplies the actual Pi parent publication/UI progress component selected by
 ### Necessary unexecuted Pi MCP PASS
 
 Current wheel/source/scripts/tests parity precedes native-pi-mcp157:1test/0failures/0errors/exit0/no private archive. Public closed facts record actual tool result/nested discovery, Native/audited0, fixed mock2/reject0 and preview no writes. Disposable generated-project approval is not consent-menu coverage. Exact success e8971091 removed and absence verified. No managed-case replay or final-SHA/bothOS inference; source157 package/coherent scope unchanged.
+
+
+## OC parent-publication-before-quit ordering (d13)
+
+157 retained data has no timestamped parent-capture-at-quit or actual child exit status; no early-quit/root-mismatch cause is asserted retrospectively. Manager d13 selects existing normal-parent common history as the barrier before /exit. The node starts without history and uses no explicit sync; exact selectedSID/provenance/four receiving messages prove parent capture+read, whereas independent idle does not.
+
+The TEST controller adds only read-only snapshot/pump under existing900 budget/two exact consistency refusals. Core/native PID birth, logical/SID/action selection, four distinct messages/roles/literals/provenance and existing startup/config/delivery/cancellation/resource/normal0 checks remain. No extra API query, turn, sync, side-store, receipt or product change.
+
+Existing Unix frontend/backend scaffolding is reused with actual Core interactive. Callback/receiving precedes delayed parent observation: old immediate quit gives captureNone/no history; held child passes normal periodic publication then the actual barrier permits quit. Foreign current recipient cannot publish expected pair/overwrite descriptor. Removing the barrier reproduces1RED. Source/API response is controlled and cold-finalizer acknowledgement lies outside this no-persistent-origin control; it creates no events, which come from real checkpoint_running. Actual Native finalization remains mandatory in the unchanged node. Synchronous callback in Popen initially contended with the parent lock; asynchronous child timing fixed test setup, not a Native cause.
+
+109 affected checks, six Python3.12 controls and Ruff/format pass. Current product157/wheel unchanged; R1/parity and d13's single-case bound precede any changed Native result.
