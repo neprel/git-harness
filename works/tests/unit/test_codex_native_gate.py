@@ -2462,7 +2462,9 @@ def test_private_view_capture_keeps_backend_distinct_without_resume_only_assumpt
     assert backend.poll() is None and not target.path.exists()
 
 
-@pytest.mark.parametrize("shape", ["actual", "missing-frontend", "integer-frontend"])
+@pytest.mark.parametrize(
+    "shape", ["actual", "existing-empty", "missing-frontend", "integer-frontend"]
+)
 def test_actual_reopen_producer_matches_capsule_closed_observation(tmp_path, shape):
     controller = Path(__file__).parents[1] / "native/codex/controller.py"
     tree = ast.parse(controller.read_text())
@@ -2484,6 +2486,9 @@ def test_actual_reopen_producer_matches_capsule_closed_observation(tmp_path, sha
         b=SimpleNamespace(native=SimpleNamespace(session_id="new")),
         first_b=SimpleNamespace(session_id="old"),
     )
+    if shape == "existing-empty":
+        scope["absent_b"] = scope["replace_empty"] = False
+        scope["b"].native.session_id = scope["first_b"].session_id
     exec(compile(ast.Module(body=[produced], type_ignores=[]), str(controller), "exec"), scope)
     reopen = scope["report"]["zero_turn_same_target_reopen"]
     if shape == "missing-frontend":
@@ -2512,9 +2517,12 @@ def test_actual_reopen_producer_matches_capsule_closed_observation(tmp_path, sha
     )
     program = compile(ast.Module(body=[projection], type_ignores=[]), str(source), "exec")
     path = tmp_path / "native-observation.json"
-    if shape == "actual":
+    if shape in {"actual", "existing-empty"}:
         exec(program, scope)
         assert json.loads(path.read_text()) == reopen
+        if shape == "existing-empty":
+            assert reopen["source_absent"] is False and reopen["fresh_sid"] is False
+            assert reopen["warning_recorded"] is False and reopen["new_frontend"] is True
         assert set(reopen) == {
             "source_absent",
             "fresh_sid",
