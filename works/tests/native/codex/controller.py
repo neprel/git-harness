@@ -62,6 +62,7 @@ from git_harness.processes import (
 from git_harness.runtime import Budget
 from git_harness.session import (
     Target,
+    atomic_json,
     current_session,
     native_session,
     process_alive,
@@ -1658,6 +1659,8 @@ except Exception as error:
 
     report.update(result="failed", error=repr(error), traceback=traceback.format_exc())
 finally:
+    with suppress(Exception):
+        atomic_json(OUT / "controller.json", json.loads(json.dumps(report, default=str)))
     (OUT / "release-busy-provider").touch()
     try:
         checkpoint(OUT, "controller", "before_cleanup_export", report=report)

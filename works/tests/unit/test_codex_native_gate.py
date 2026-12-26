@@ -1268,6 +1268,167 @@ def test_partial_updater_pid_json_in_finally_preserves_the_primary_result(prior)
     assert scope["report"] == {}
 
 
+@pytest.mark.parametrize(
+    "main_failed,cleanup_state,observer_failed",
+    [
+        (True, "ended", False),
+        (True, "unknown", False),
+        (True, None, True),
+        (False, "ended", False),
+        (False, None, False),
+    ],
+)
+def test_actual_controller_report_precedes_cleanup_and_exit_remains_authoritative(
+    tmp_path, main_failed, cleanup_state, observer_failed
+):
+    import copy
+    import os
+    from contextlib import suppress
+    from unittest.mock import Mock
+
+    from git_harness.session import atomic_json
+    from tests.native.codex import exporter
+
+    tree = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    actual = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.Try)
+        and any(
+            isinstance(item, ast.For)
+            and isinstance(item.iter, ast.Name)
+            and item.iter.id == "candidates"
+            for item in node.finalbody
+        )
+    )
+    body = ast.parse(
+        "raise RuntimeError('PRIMARY_FIXTURE_FAILURE')"
+        if main_failed
+        else "report['result']='passed'"
+    ).body
+    guarded = ast.Try(
+        body=body,
+        handlers=copy.deepcopy(actual.handlers),
+        orelse=[],
+        finalbody=copy.deepcopy(actual.finalbody),
+    )
+    final_exit = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.Raise)
+        and isinstance(node.exc, ast.Call)
+        and isinstance(node.exc.func, ast.Name)
+        and node.exc.func.id == "SystemExit"
+    )
+    out, work, home = (
+        tmp_path / name for name in ("report-evidence", "report-work", "report-home")
+    )
+    for path in (out, work, home):
+        path.mkdir(mode=0o700)
+    (work / "original.txt").write_bytes(b"unchanged private Native fixture")
+    report = {
+        "result": "failed",
+        "views": [],
+        "known_native": [{"pid": 99999999, "created_at": 1.0}],
+        "forced_cleanup": [],
+    }
+    publication, observed_before_cleanup, identity_checks = [], [], []
+    signals = Mock(side_effect=AssertionError("unconfirmed resource must not be signaled"))
+
+    def publish(path, data):
+        publication.append(path)
+        if observer_failed:
+            raise PermissionError("OBSERVER_PRIVATE")
+        atomic_json(path, data)
+
+    def export(roots, destination):
+        if destination.name == "before-cleanup":
+            path = out / "controller.json"
+            observed_before_cleanup.append(json.loads(path.read_text()) if path.exists() else None)
+        return exporter.export_roots(roots, destination)
+
+    def alive(identity):
+        identity_checks.append(identity)
+        if cleanup_state is None:
+            return False
+        return True if len(identity_checks) == 1 else False if cleanup_state == "ended" else None
+
+    scope = dict(
+        OUT=out,
+        WORK=work,
+        HOME=home,
+        report=report,
+        json=json,
+        active=None,
+        atomic_json=publish,
+        suppress=suppress,
+        checkpoint=lambda *args, **kwargs: None,
+        export_roots=export,
+        ProcessIdentity=ProcessIdentity,
+        process_alive=alive,
+        sys=SimpleNamespace(platform="linux"),
+        os=SimpleNamespace(
+            pidfd_open=lambda pid: os.open(work / "original.txt", os.O_RDONLY), close=os.close
+        ),
+        signal=SimpleNamespace(pidfd_send_signal=signals),
+    )
+    code = compile(
+        ast.fix_missing_locations(
+            ast.Module(body=[guarded, copy.deepcopy(final_exit)], type_ignores=[])
+        ),
+        "<actual controller report and cleanup>",
+        "exec",
+    )
+    if cleanup_state is not None:
+        with pytest.raises(AssertionError):
+            exec(code, scope)
+        status = 1  # Actual uncaught controller assertion is a nonzero process exit.
+    else:
+        with pytest.raises(SystemExit) as ended:
+            exec(code, scope)
+        status = ended.value.code
+    assert len(publication) == 1
+    assert len(observed_before_cleanup) == 1
+    if observer_failed:
+        assert observed_before_cleanup == [None]
+    else:
+        early = observed_before_cleanup[0]
+        assert early["result"] == ("failed" if main_failed else "passed")
+        assert "after_cleanup_export" not in early
+        if main_failed:
+            assert "PRIMARY_FIXTURE_FAILURE" in early["error"]
+    saved = json.loads((out / "controller.json").read_text())
+    assert "OBSERVER_PRIVATE" not in json.dumps(saved)
+    if main_failed:
+        assert "PRIMARY_FIXTURE_FAILURE" in saved["error"]
+        assert "RuntimeError" in saved["traceback"] and status != 0
+    if cleanup_state is None:
+        assert saved["after_cleanup_export"]["complete_regular_files"]
+        assert status == (1 if main_failed else 0)
+    signals.assert_not_called()
+    assert (work / "original.txt").read_bytes() == b"unchanged private Native fixture"
+
+    wrapper = ast.parse(Path(capsule.__file__).read_text())
+    actual_assertion = next(
+        node
+        for node in ast.walk(wrapper)
+        if isinstance(node, ast.Assert)
+        and isinstance(node.test, ast.BoolOp)
+        and ast.unparse(node.test).startswith("result.returncode == 0 and report['controller']")
+    )
+    check = compile(
+        ast.Module(body=[actual_assertion], type_ignores=[]),
+        "<actual capsule completion guard>",
+        "exec",
+    )
+    completed = dict(result=SimpleNamespace(returncode=status), report={"controller": saved})
+    if main_failed or cleanup_state is not None:
+        with pytest.raises(AssertionError):
+            exec(check, completed)
+    else:
+        exec(check, completed)
+
+
 def test_retention_copies_regular_socket_names_and_links_but_skips_ephemeral_endpoints(
     tmp_path, monkeypatch, capsys
 ):

@@ -1276,10 +1276,12 @@ def test_actual_finally_preserves_prior_while_ordinary_cleanup_blocks_then_fails
     root = Path(__file__).resolve().parents[2]
     code = r"""
 import ast,copy,json,sys
+from contextlib import suppress
 from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0,sys.argv[1])
 from tests.support import codex_progress as progress
+from git_harness.session import atomic_json
 progress.sys=SimpleNamespace(platform='darwin')
 source=Path(sys.argv[1])/'tests/native/codex/controller.py'
 tree=ast.parse(source.read_text())
@@ -1302,6 +1304,7 @@ def process_alive(_identity):
  raise RuntimeError('controlled cleanup failure')
 scope={
  'operation':operation,'report':report,
+ 'atomic_json':atomic_json,'json':json,'suppress':suppress,
  'OUT':Path(sys.argv[2]),'WORK':Path(sys.argv[2]),'HOME':Path(sys.argv[2]),
  'checkpoint':progress.checkpoint,
  'export_roots':lambda *args:{'complete_regular_files':True},
