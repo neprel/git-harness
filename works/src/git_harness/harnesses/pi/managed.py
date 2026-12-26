@@ -348,7 +348,7 @@ class ManagedAdapter(Adapter):
             if ended:
                 return storage.read_checkpoint(request)
             if request.session.owner is None:
-                return storage.read_import(request)
+                return storage.read_checkpoint(request)
             return live_read(request)
         except FileNotFoundError as error:
             # A socket can disappear while its owner exits. That does not say

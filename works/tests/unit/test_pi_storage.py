@@ -128,7 +128,7 @@ def test_extended_ownerless_file_does_not_guess_a_native_active_leaf(incoming):
     result = storage.materialize(incoming)
     path = result.session.history_path
     path.write_bytes(path.read_bytes() + b"\n")
-    with pytest.raises(HistoryConflict, match="verified SDK branch"):
+    with pytest.raises(HistoryConflict, match="divergent branch"):
         storage.read_import(ReadHistoryRequest(result.session, 2))
 
 
@@ -155,7 +155,7 @@ def test_ended_import_checkpoints_linear_suffix_without_duplicates(incoming, mon
 
 
 @pytest.mark.parametrize("change", ["divergent", "partial", "unknown-owner"])
-def test_cold_suffix_never_bypasses_branch_completeness_or_actual_owner(
+def test_cold_suffix_preserves_branch_and_waits_for_complete_records(
     incoming, monkeypatch, change
 ):
     written = storage.materialize(incoming)
@@ -177,9 +177,20 @@ def test_cold_suffix_never_bypasses_branch_completeness_or_actual_owner(
     path.write_bytes(path.read_bytes() + suffix)
     retained = path.read_bytes()
     monkeypatch.setattr(storage, "ended", lambda native: change != "unknown-owner")
-    with pytest.raises(HistoryConflict):
-        storage.read_checkpoint(ReadHistoryRequest(written.session, 2, before.cursor))
-    assert path.read_bytes() == retained
+    request = ReadHistoryRequest(written.session, 2, before.cursor)
+    if change == "divergent":
+        with pytest.raises(HistoryConflict):
+            storage.read_checkpoint(request)
+    else:
+        value = storage.read_checkpoint(request)
+        if change == "partial":
+            assert value.events == () and value.cursor == before.cursor
+            path.write_bytes(retained + b"\n")
+            value = storage.read_checkpoint(request)
+        assert [event.content.text for event in value.events] == ["new"]
+        again = storage.read_checkpoint(replace(request, cursor=value.cursor))
+        assert again.events == again.losses == () and again.cursor == value.cursor
+    assert path.read_bytes() == retained + (b"\n" if change == "partial" else b"")
 
 
 def test_ended_import_empty_error_edit_checkpoints_without_rewriting_or_duplication(
@@ -230,7 +241,7 @@ def test_ended_import_empty_error_edit_checkpoints_without_rewriting_or_duplicat
 
 
 @pytest.mark.parametrize("owner_state", ["unowned-import", "live", "unknown", "ended"])
-def test_sdk_empty_edit_needs_original_ended_owner_before_cold_checkpoint(
+def test_sdk_empty_edit_cold_read_is_independent_of_original_owner(
     incoming, processes, monkeypatch, owner_state
 ):
     import sys
@@ -289,20 +300,49 @@ def test_sdk_empty_edit_needs_original_ended_owner_before_cold_checkpoint(
         if owner_state == "unknown":
             monkeypatch.setattr(storage, "process_alive", lambda _: None)
     request = ReadHistoryRequest(selected, 2, original.cursor)
-    if owner_state == "unowned-import":
-        with pytest.raises(
-            HistoryConflict, match="extended native file needs a verified SDK branch"
-        ):
-            storage.read_import(request)
-    elif owner_state != "ended":
-        with pytest.raises(HistoryConflict, match="ended owner"):
-            storage.read_checkpoint(request)
-    else:
-        result = storage.read_checkpoint(request)
-        assert (
-            result.events == () and result.cursor.record_count == original.cursor.record_count + 2
-        )
-        assert any(loss.reason == "pi.empty_error_context_edit" for loss in result.losses)
-        repeated = storage.read_checkpoint(replace(request, cursor=result.cursor))
-        assert repeated.events == repeated.losses == ()
+    result = storage.read_checkpoint(request)
+    assert result.events == () and result.cursor.record_count == original.cursor.record_count + 2
+    assert any(loss.reason == "pi.empty_error_context_edit" for loss in result.losses)
+    repeated = storage.read_checkpoint(replace(request, cursor=result.cursor))
+    assert repeated.events == repeated.losses == ()
     assert path.read_bytes().startswith(prefix)
+
+
+@pytest.mark.parametrize("change", ["short-import", "cursor-shrink", "rewind", "malformed"])
+def test_cold_read_never_hides_sealed_or_checkpoint_prefix_changes(incoming, change):
+    written = storage.materialize(incoming)
+    request = ReadHistoryRequest(written.session, 2)
+    before = storage.read_import(request)
+    path = written.session.history_path
+    raw = path.read_bytes()
+    if change == "short-import":
+        path.write_bytes(raw[:-1])
+    elif change == "cursor-shrink":
+        path.write_bytes(raw.split(b"\n", 1)[0] + b"\n")
+    elif change == "rewind":
+        row = dict(type="message", id="1234abcd", parentId=None,
+                   timestamp="2026-12-18T00:00:00Z",
+                   message=dict(role="user", content="other branch"))
+        path.write_bytes(raw + (json.dumps(row) + "\n").encode())
+    else:
+        path.write_bytes(raw + b'{"complete but invalid":true}\n')
+    retained = path.read_bytes()
+    with pytest.raises(HistoryConflict):
+        storage.read_checkpoint(replace(request, cursor=before.cursor))
+    assert path.read_bytes() == retained
+
+
+def test_cold_source_without_import_or_old_process_uses_exact_saved_header(incoming):
+    written = storage.materialize(incoming)
+    context = json.loads(written.session.history_context)
+    del context["import"]
+    selected = replace(written.session, history_context=json.dumps(context))
+    result = managed.ManagedAdapter().read_history(ReadHistoryRequest(selected, 2))
+    assert [value.content for value in result.events] == [
+        value.content for value in incoming.events
+    ]
+    repeated = managed.ManagedAdapter().read_history(
+        ReadHistoryRequest(selected, 2, result.cursor)
+    )
+    assert repeated.events == repeated.losses == () and repeated.cursor == result.cursor
+    assert managed.ManagedAdapter().probe(ProbeRequest(selected, 2)).available is None

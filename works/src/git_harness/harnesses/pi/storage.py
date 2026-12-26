@@ -59,9 +59,9 @@ def prefix(session, raw):
 def _continued_leaf(raw, cursor):
     """Qualify a linear cold continuation; never guess a changed native branch."""
     try:
-        if not raw.endswith(b"\n"):
-            raise ValueError
         leaf = cursor.branch_head
+        if cursor.record_count > 1 and leaf != cursor.last_record_id:
+            raise ValueError
         records = raw.splitlines()
         for line in records[cursor.record_count :]:
             record = history._load(line)
@@ -85,12 +85,10 @@ def read_import(request):
         raise HistoryConflict("Pi sealed projection needs an ownerless import receipt")
     path = origin["session_file"]
     raw = native.raw_file(path, 256 * 1024**2)
-    imported = prefix(session, raw)
+    prefix(session, raw)
     leaf = receipt["leaf_id"]
     if len(raw) != receipt["byte_offset"]:
-        if not ended(session):
-            raise HistoryConflict("Pi extended native file needs a verified SDK branch")
-        leaf = _continued_leaf(raw, imported.cursor)
+        return read_checkpoint(request)
     value = history.decode(
         raw,
         session.session_id,
@@ -120,14 +118,20 @@ def ended(session):
 
 
 def read_checkpoint(request):
-    """Ended view's validated prefix and linear suffix; no replacement activity claim."""
+    """Stable linear cold-load prefix; never a writer-inactivity or SEND claim.
+
+    Pinned Pi1.11 SessionManager._buildIndex loads the persisted entries, while
+    _appendEntry links each new entry to its leaf. Require that single chain;
+    unlike Native cold loading, never resolve competing branches by file order.
+    """
     budget = Budget(request.timeout)
     session, cursor = request.session, request.cursor
-    if not ended(session):
-        raise HistoryConflict("Pi cold read needs an ended owner")
     origin = read_context.decode(session)
     path = origin["session_file"]
     raw = native.raw_file(path, 256 * 1024**2)
+    # A writer may be midway through one JSONL append. Decode only LF-complete
+    # records; their physical hash/cursor remains the next read's exact basis.
+    raw = raw[: raw.rfind(b"\n") + 1]
     imported = prefix(session, raw)
     anchor = cursor or (imported.cursor if imported is not None else None)
     if anchor is None:
@@ -156,8 +160,6 @@ def read_checkpoint(request):
             leaf_id=leaf,
             cursor=imported.cursor,
         )
-    if not ended(session):
-        raise HistoryConflict("Pi ended native view lifetime became unverified")
     budget.remaining()
     return ReadHistoryResult(
         replace(session, history_path=path),
