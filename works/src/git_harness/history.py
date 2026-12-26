@@ -2083,8 +2083,11 @@ class _Synchronization:
         previous = self.store._collection_cache
         imported = self.data.get(source.harness, {}).get("history_import") if self.data else None
         if (
-            self.poll and previous is not None and previous[0] == source
-            and previous[1] is result and previous[2] == imported
+            self.poll
+            and previous is not None
+            and previous[0] == source
+            and previous[1] is result
+            and previous[2] == imported
             and previous[3] == self.store._observation()
         ):
             self.reads[source.key] = previous[4]
@@ -2103,8 +2106,11 @@ class _Synchronization:
             or not actual.launch_directory.is_absolute()
             or actual.launch_directory.resolve() != actual.launch_directory
             or (
-                (expected.owner is not None or expected.history_context is not None
-                 or expected.history_path is not None)
+                (
+                    expected.owner is not None
+                    or expected.history_context is not None
+                    or expected.history_path is not None
+                )
                 and actual.launch_directory != expected.launch_directory
             )
         ):
@@ -2160,15 +2166,19 @@ class _Synchronization:
             return
         with (
             self.store.writer(
-                create=self.request.enable, timeout=self.budget.remaining(),
+                create=self.request.enable,
+                timeout=self.budget.remaining(),
                 guard=self.selection_guard,
             ) as writer,
             mutation_lock(self.store.target, self.budget.remaining()),
         ):
             self.selection_guard()
             if (
-                self.poll and previous is not None and previous[0] == source
-                and previous[4] is result and previous[2] == imported
+                self.poll
+                and previous is not None
+                and previous[0] == source
+                and previous[4] is result
+                and previous[2] == imported
                 and previous[3] == self.store._observation()
             ):
                 self.saved = writer.snapshot
@@ -2186,16 +2196,23 @@ class _Synchronization:
             if self.poll:
                 # Bind only the union observed while this save remains serialized.
                 self.store._collection_cache = (
-                    source, self.raw_reads.get(source.key), imported,
-                    self.store._observation(), result,
+                    source,
+                    self.raw_reads.get(source.key),
+                    imported,
+                    self.store._observation(),
+                    result,
                 )
 
     def receiving_context(self, source, metadata):
         """Classify explicit receiving intent; copied locations confer no local binding."""
         from .session import current_session, retained_native_sessions
 
-        if (self.request.harness is None or self.request.session_id is not None
-                or self.request.expected_source is not None or not self.initial.events):
+        if (
+            self.request.harness is None
+            or self.request.session_id is not None
+            or self.request.expected_source is not None
+            or not self.initial.events
+        ):
             return False, None
         known = retained_native_sessions(self.store.target, source.harness, source.session_id)
         if any(native.launch_directory == self.store.target.launch_directory for native in known):
@@ -2203,15 +2220,22 @@ class _Synchronization:
         if source == self.current:
             try:
                 native = current_session(
-                    self.store.target, self.adapters, self.budget.remaining(), data=self.data,
-                    environment=self.environment, _use_saved_origins=False,
+                    self.store.target,
+                    self.adapters,
+                    self.budget.remaining(),
+                    data=self.data,
+                    environment=self.environment,
+                    _use_saved_origins=False,
                 )
                 return True, native  # Actual receiving association wins over copied hints.
             except GitHarnessError as error:
                 if error.code != "native_unavailable":
                     raise  # Invalid Native data/target/selection is not a snapshot fallback.
-        if (metadata and metadata["unresolved"] is not None
-                and source.harness not in self.resolved_imports):
+        if (
+            metadata
+            and metadata["unresolved"] is not None
+            and source.harness not in self.resolved_imports
+        ):
             raise HistoryConflict("Native import outcome is unresolved; do not repeat its creation")
         self.missing.add(source.key)
         self.warn(
@@ -2227,9 +2251,24 @@ class _Synchronization:
         metadata = import_metadata(self.data.get(source.harness, {})) if self.data else None
         pending = metadata["unresolved"] if metadata else None
         candidate = pending is not None and pending["candidate"] == source.session_id
-        receiving, native = self.receiving_context(source, metadata)
-        if receiving and native is None:
-            return
+        identity = self.import_for(source)
+        if candidate or identity is not None:
+            # Actual materialization readback precedes caller-cwd relocation hints.
+            # This supplies read coordinates, never discovery or process authority.
+            from .session import NativeSession
+
+            location = identity["location"] if identity is not None else pending["location"]
+            native = NativeSession(
+                source.harness,
+                source.session_id,
+                Path(location["cwd"]),
+                history_context=location["context"],
+                history_path=Path(location["path"]) if location["path"] is not None else None,
+            )
+        else:
+            receiving, native = self.receiving_context(source, metadata)
+            if receiving and native is None:
+                return
         try:
             result = self.read(source, native=native)
         except GitHarnessError as error:
@@ -2446,11 +2485,13 @@ class _Synchronization:
         if previous is not None:
             identity = self.import_for(previous)
             observed = self.reads.get(previous.key)
-            if identity is not None and isinstance(observed, ReadHistoryResult) and not set(
-                identity["native"]
-            ) <= {event.event_id for event in observed.events}:
+            if identity is not None and (
+                not isinstance(observed, ReadHistoryResult)
+                or not set(identity["native"]) <= {event.event_id for event in observed.events}
+            ):
                 raise HistoryConflict(
-                    "copied context is absent from the selected Native branch; no automatic import"
+                    "copied context is absent or unavailable in the selected Native branch; "
+                    "no automatic import"
                 )
         expected = self.saved.events
         projection = self.saved.boundary
@@ -3020,7 +3061,8 @@ def synchronize(
     # reads and receiving creation never run inside this context.
     if not request.dry_run:
         with store.writer(
-            create=request.enable, timeout=request.timeout,
+            create=request.enable,
+            timeout=request.timeout,
             guard=lambda: _sync_guard(store, data, request, adapters, _captured_read_source),
         ):
             pass

@@ -1051,15 +1051,22 @@ def test_unchanged_native_cache_never_hides_changed_common_data_or_import_identi
         assert calls and len(store.snapshot().events) == 2
     else:
         data = read_registration(store.target)
-        data["synthetic"]["history_import"] = json.dumps({
-            "imports": {"A": {
-                "canonical": [event(0, 1).event_id],
-                "native": {event(0, 1).event_id: "0" * 64},
-                "location": {
-                    "cwd": str(store.target.launch_directory), "context": None, "path": None,
+        data["synthetic"]["history_import"] = json.dumps(
+            {
+                "imports": {
+                    "A": {
+                        "canonical": [event(0, 1).event_id],
+                        "native": {event(0, 1).event_id: "0" * 64},
+                        "location": {
+                            "cwd": str(store.target.launch_directory),
+                            "context": None,
+                            "path": None,
+                        },
+                    }
                 },
-            }}, "unresolved": None,
-        })
+                "unresolved": None,
+            }
+        )
         atomic_json(store.target.path, data)
         before = files(store)
         with pytest.raises(HistoryConflict, match="changed its contents"):
@@ -1094,7 +1101,8 @@ def test_collection_cache_never_binds_a_post_unlock_unvalidated_common_observati
             segments = tuple(store.root.glob("*.jsonl"))
             if segments:
                 row = replace(
-                    event(0, 1), content=MessageContent("other writer's conflicting body"),
+                    event(0, 1),
+                    content=MessageContent("other writer's conflicting body"),
                 )
                 segments[0].write_bytes(history.encode_event(row))
                 replaced.append(True)
@@ -1122,7 +1130,11 @@ def test_copied_context_missing_from_actual_pi_source_cannot_count_as_unchanged_
     adapters = {"synthetic": original, "pi": Adapter()}
     request = history.SyncRequest(5, harness="pi")
     first = history.synchronize(
-        store, adapters, workspace.environment, request, before_materialize=lambda *_: None,
+        store,
+        adapters,
+        workspace.environment,
+        request,
+        before_materialize=lambda *_: None,
     )
     identity = import_metadata(read_registration(store.target)["pi"])["imports"][
         first.target_session_id
@@ -1133,7 +1145,10 @@ def test_copied_context_missing_from_actual_pi_source_cannot_count_as_unchanged_
     before = files(store)
     with pytest.raises(HistoryConflict, match="import|identity|copied"):
         history.synchronize(
-            store, adapters, workspace.environment, request,
+            store,
+            adapters,
+            workspace.environment,
+            request,
             before_materialize=lambda *_: pytest.fail("silent replacement of changed import"),
         )
     assert files(store) == before
@@ -1179,7 +1194,9 @@ def test_known_candidate_survives_descriptor_fsync_failure_without_recreation(
 
 
 def test_unbound_read_establishes_actual_cwd_then_known_ownerless_source_stays_exact(
-    store, tmp_path, monkeypatch,
+    store,
+    tmp_path,
+    monkeypatch,
 ):
     from git_harness import session
 
@@ -1195,10 +1212,14 @@ def test_unbound_read_establishes_actual_cwd_then_known_ownerless_source_stays_e
         if adapter.calls == 1:
             assert request.session.history_context is None and request.session.owner is None
             assert request.session.launch_directory != actual
-        return replace(result, session=replace(
-            result.session, launch_directory=observed_cwd[0],
-            history_context="owning source location",
-        ))
+        return replace(
+            result,
+            session=replace(
+                result.session,
+                launch_directory=observed_cwd[0],
+                history_context="owning source location",
+            ),
+        )
 
     monkeypatch.setattr(adapter, "read_history", source)
     history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5))
@@ -1214,7 +1235,10 @@ def test_unbound_read_establishes_actual_cwd_then_known_ownerless_source_stays_e
 
 @pytest.mark.parametrize("mode", ["ready", "foreign-cwd", "selection"])
 def test_actual_receiving_association_wins_over_copied_origin_without_import(
-    store, tmp_path, monkeypatch, mode,
+    store,
+    tmp_path,
+    monkeypatch,
+    mode,
 ):
     import os
 
@@ -1238,36 +1262,125 @@ def test_actual_receiving_association_wins_over_copied_origin_without_import(
         assert request.history_context is None
         assert request.launch_directory == store.target.launch_directory
         if mode == "selection":
-            session.atomic_json(store.target.path, {
-                **session.read_registration(store.target), "synthetic": {"session_id": "B"},
-            })
-        cwd = (store.target.launch_directory if mode != "foreign-cwd"
-               else store.target.launch_directory.parent)
-        return DiscoverResult(session.NativeSession(
-            "synthetic", "A", cwd,
-            history_context="actual receiving location", owner=session.RuntimeOwner("", identity),
-        ), ("actual owned Python association",))
+            session.atomic_json(
+                store.target.path,
+                {
+                    **session.read_registration(store.target),
+                    "synthetic": {"session_id": "B"},
+                },
+            )
+        cwd = (
+            store.target.launch_directory
+            if mode != "foreign-cwd"
+            else store.target.launch_directory.parent
+        )
+        return DiscoverResult(
+            session.NativeSession(
+                "synthetic",
+                "A",
+                cwd,
+                history_context="actual receiving location",
+                owner=session.RuntimeOwner("", identity),
+            ),
+            ("actual owned Python association",),
+        )
 
     monkeypatch.setattr(adapter, "discover", discover)
     read = adapter.read_history
+
     def local(request):
         assert request.session.owner.process == identity
         assert request.session.history_context == "actual receiving location"
         return read(request)
+
     monkeypatch.setattr(adapter, "read_history", local)
     before = files(store), store.target.path.read_bytes()
     if mode != "ready":
         with pytest.raises(session.GitHarnessError) as error:
-            history.synchronize(store, {"synthetic": adapter}, {},
-                                history.SyncRequest(5, harness="synthetic"))
+            history.synchronize(
+                store, {"synthetic": adapter}, {}, history.SyncRequest(5, harness="synthetic")
+            )
         assert error.value.code == ("owner_changed" if mode == "selection" else "uncertain_owner")
         assert adapter.calls == 0 and len(observed) == 1 and files(store) == before[0]
         if mode == "foreign-cwd":
             assert store.target.path.read_bytes() == before[1]
         return
-    result = history.synchronize(store, {"synthetic": adapter}, {},
-                                 history.SyncRequest(5, harness="synthetic"))
+    result = history.synchronize(
+        store, {"synthetic": adapter}, {}, history.SyncRequest(5, harness="synthetic")
+    )
     assert result.direction == "reuse" and result.target_session_id == "A"
     assert len(observed) == 1 and adapter.calls == 1
     assert store.snapshot().events == adapter.events
     assert not store.runtime.exists() and not store.target.runtime_directory.exists()
+
+
+@pytest.mark.parametrize("pending", [False, True])
+@pytest.mark.parametrize("outcome", ["ready", "unavailable", "missing", "foreign-cwd", "mutated"])
+def test_import_readback_precedes_receiving_alias_without_current_origin_discovery(
+    store,
+    tmp_path,
+    monkeypatch,
+    pending,
+    outcome,
+):
+    _, destination, adapters = import_setup(store, tmp_path)
+    destination.fail_readback = pending
+    if pending:
+        with pytest.raises(history.GitHarnessError, match="could not be read"):
+            sync_to_destination(store, adapters)
+    else:
+        sync_to_destination(store, adapters)
+    destination.fail_readback = outcome == "unavailable"
+    if outcome == "mutated":
+        path = tmp_path / "created-1.jsonl"
+        copied = history.decode_event(path.read_bytes())
+        path.write_bytes(
+            history.encode_event(
+                replace(
+                    copied,
+                    content=MessageContent("changed imported payload"),
+                )
+            )
+        )
+    original_read = destination.read_history
+    reads = []
+
+    def read(request):
+        reads.append(request.session)
+        assert request.session.launch_directory == store.target.launch_directory
+        assert request.session.history_path == tmp_path / "created-1.jsonl"
+        if outcome == "missing":
+            from git_harness.harnesses.base import MissingHistory
+
+            return MissingHistory(request.session)
+        result = original_read(request)
+        if outcome == "foreign-cwd":
+            return replace(
+                result,
+                session=replace(
+                    result.session,
+                    launch_directory=store.target.launch_directory.parent,
+                ),
+            )
+        return result
+
+    monkeypatch.setattr(destination, "read_history", read)
+    monkeypatch.setattr(
+        destination,
+        "discover",
+        lambda _: pytest.fail(
+            "known import readback must not discover using copied origins",
+        ),
+    )
+    alias = HistoryStore(Target(store.target.path, store.target.launch_directory.parent))
+    before = files(store), store.target.path.read_bytes()
+    if outcome == "ready":
+        result = sync_to_destination(alias, adapters)
+        assert result.direction == "reuse" and result.target_session_id == "created-1"
+        assert alias.snapshot().events == store.snapshot().events
+        assert sync_to_destination(alias, adapters).direction == "reuse"
+    else:
+        with pytest.raises(history.GitHarnessError):
+            sync_to_destination(alias, adapters)
+        assert (files(store), store.target.path.read_bytes()) == before
+    assert reads and len(destination.created) == 1
