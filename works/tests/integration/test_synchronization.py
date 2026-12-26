@@ -23,7 +23,8 @@ from git_harness.history import (
     SyncRequest,
     synchronize,
 )
-from git_harness.session import Target, atomic_json, read_registration
+from git_harness.history_origins import import_metadata
+from git_harness.session import Target, atomic_json, read_registration, retained_native_sessions
 from tests.support.history_harness import HistoryHarness
 
 pytestmark = pytest.mark.integration
@@ -99,6 +100,7 @@ def test_receiving_run_plan_imports_shared_copy_then_reuses_local_context(
     }
     environments = []
     for adapter in adapters.values():
+        adapter.discover = lambda _: Unsupported(Capability.DISCOVER, "no receiving Native process")
         read = adapter.read_history
 
         def local_read(request, read=read):
@@ -149,10 +151,10 @@ def test_receiving_run_plan_imports_shared_copy_then_reuses_local_context(
                 preview=False,
                 warning=lambda message: None,
             )
-        receipt = store.import_path.read_bytes()
+        receipt = import_metadata(read_registration(target)[selected])["unresolved"]
         assert store.snapshot().events == original.events
         if failure == "unknown":
-            with pytest.raises(HistoryConflict, match="outcome is unknown"):
+            with pytest.raises(HistoryConflict, match="outcome is unresolved"):
                 prepare(
                     target,
                     store,
@@ -163,7 +165,7 @@ def test_receiving_run_plan_imports_shared_copy_then_reuses_local_context(
                     preview=False,
                     warning=lambda message: None,
                 )
-            assert store.import_path.read_bytes() == receipt
+            assert import_metadata(read_registration(target)[selected])["unresolved"] == receipt
             assert not destination.writes and len(environments) == 1
             return
         assert len(destination.writes) == 1
@@ -183,9 +185,15 @@ def test_receiving_run_plan_imports_shared_copy_then_reuses_local_context(
     assert receiving_id and receiving_id != "A"
     assert prepared.plan.cwd == receiving_cwd
     assert prepared.plan.environment["FIXTURE_MODEL"] == "receiving-model"
+    if descriptor:
+        (prior,) = retained_native_sessions(target, "alpha", "A")
+        assert prior.launch_directory == original_store.target.launch_directory
+        assert prior.owner is None and prior.runtime_context is None
     assert environments == [environment]
     assert store.snapshot().events == original.events
-    assert set(store.snapshot().sessions) == {SourceIdentity(selected, receiving_id).key}
+    copied = import_metadata(read_registration(target)[selected])["imports"][receiving_id]
+    assert copied["canonical"] == [event.event_id for event in original.events]
+    assert not store.runtime.exists() and not target.runtime_directory.exists()
     _, repeated = prepare(
         target,
         store,
@@ -756,4 +764,5 @@ def test_native_read_failure_and_unsupported_are_distinct_from_missing(context):
     with pytest.raises(GitHarnessError) as error:
         sync(context, harness="beta")
     assert error.value.exit_code == 4 and not adapters["beta"].writes
-    assert not store.snapshot().events
+    snapshot = store.snapshot()
+    assert snapshot is None or not snapshot.events

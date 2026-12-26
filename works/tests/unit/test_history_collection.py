@@ -1210,3 +1210,64 @@ def test_unbound_read_establishes_actual_cwd_then_known_ownerless_source_stays_e
     with pytest.raises(HistoryConflict, match="another source or launch target"):
         history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5))
     assert (files(store), store.target.path.read_bytes()) == before
+
+
+@pytest.mark.parametrize("mode", ["ready", "foreign-cwd", "selection"])
+def test_actual_receiving_association_wins_over_copied_origin_without_import(
+    store, tmp_path, monkeypatch, mode,
+):
+    import os
+
+    import psutil
+
+    from git_harness import session
+    from git_harness.harnesses.base import DiscoverResult
+
+    data = selected_source(store)
+    old = tmp_path / "original-computer-cwd"
+    old.mkdir()
+    data["synthetic"].update(history_cwd=str(old), history_context="copied old context")
+    session.atomic_json(store.target.path, data)
+    adapter = SourceAdapter((event(0, 1),))
+    collect(store, A, adapter.events)
+    identity = session.ProcessIdentity(os.getpid(), psutil.Process().create_time())
+    observed = []
+
+    def discover(request):
+        observed.append(request)
+        assert request.history_context is None
+        assert request.launch_directory == store.target.launch_directory
+        if mode == "selection":
+            session.atomic_json(store.target.path, {
+                **session.read_registration(store.target), "synthetic": {"session_id": "B"},
+            })
+        cwd = (store.target.launch_directory if mode != "foreign-cwd"
+               else store.target.launch_directory.parent)
+        return DiscoverResult(session.NativeSession(
+            "synthetic", "A", cwd,
+            history_context="actual receiving location", owner=session.RuntimeOwner("", identity),
+        ), ("actual owned Python association",))
+
+    monkeypatch.setattr(adapter, "discover", discover)
+    read = adapter.read_history
+    def local(request):
+        assert request.session.owner.process == identity
+        assert request.session.history_context == "actual receiving location"
+        return read(request)
+    monkeypatch.setattr(adapter, "read_history", local)
+    before = files(store), store.target.path.read_bytes()
+    if mode != "ready":
+        with pytest.raises(session.GitHarnessError) as error:
+            history.synchronize(store, {"synthetic": adapter}, {},
+                                history.SyncRequest(5, harness="synthetic"))
+        assert error.value.code == ("owner_changed" if mode == "selection" else "uncertain_owner")
+        assert adapter.calls == 0 and len(observed) == 1 and files(store) == before[0]
+        if mode == "foreign-cwd":
+            assert store.target.path.read_bytes() == before[1]
+        return
+    result = history.synchronize(store, {"synthetic": adapter}, {},
+                                 history.SyncRequest(5, harness="synthetic"))
+    assert result.direction == "reuse" and result.target_session_id == "A"
+    assert len(observed) == 1 and adapter.calls == 1
+    assert store.snapshot().events == adapter.events
+    assert not store.runtime.exists() and not store.target.runtime_directory.exists()

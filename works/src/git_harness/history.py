@@ -2190,6 +2190,36 @@ class _Synchronization:
                     self.store._observation(), result,
                 )
 
+    def receiving_context(self, source, metadata):
+        """Classify explicit receiving intent; copied locations confer no local binding."""
+        from .session import current_session, retained_native_sessions
+
+        if (self.request.harness is None or self.request.session_id is not None
+                or self.request.expected_source is not None or not self.initial.events):
+            return False, None
+        known = retained_native_sessions(self.store.target, source.harness, source.session_id)
+        if any(native.launch_directory == self.store.target.launch_directory for native in known):
+            return False, None  # Same-context recovery/known materialization keeps its guards.
+        if source == self.current:
+            try:
+                native = current_session(
+                    self.store.target, self.adapters, self.budget.remaining(), data=self.data,
+                    environment=self.environment, _use_saved_origins=False,
+                )
+                return True, native  # Actual receiving association wins over copied hints.
+            except GitHarnessError as error:
+                if error.code != "native_unavailable":
+                    raise  # Invalid Native data/target/selection is not a snapshot fallback.
+        if (metadata and metadata["unresolved"] is not None
+                and source.harness not in self.resolved_imports):
+            raise HistoryConflict("Native import outcome is unresolved; do not repeat its creation")
+        self.missing.add(source.key)
+        self.warn(
+            "Using saved portable history in the receiving context; "
+            "latest source data was not collected."
+        )
+        return True, None
+
     def collect(self, source):
         from .harnesses.base import MissingHistory
         from .history_origins import import_metadata, native_location
@@ -2197,13 +2227,17 @@ class _Synchronization:
         metadata = import_metadata(self.data.get(source.harness, {})) if self.data else None
         pending = metadata["unresolved"] if metadata else None
         candidate = pending is not None and pending["candidate"] == source.session_id
+        receiving, native = self.receiving_context(source, metadata)
+        if receiving and native is None:
+            return
         try:
-            result = self.read(source)
+            result = self.read(source, native=native)
         except GitHarnessError as error:
             if (
                 error.code != "native_history_unavailable"
                 or self.request.expected_source is not None
                 or candidate
+                or not self.initial.events
             ):
                 raise
             self.unavailable(source)
@@ -2360,7 +2394,7 @@ class _Synchronization:
             if native is not None:
                 # This is the actual returned inactive destination, never a
                 # fabricated session or an action-owner publication.
-                record = {"session_id": native.session_id}
+                record = history_origins.retain_previous({"session_id": native.session_id}, record)
             record["history_import"] = _encode(value).decode("utf-8")
             history_origins.import_metadata(record)
             data[self.target_harness] = record

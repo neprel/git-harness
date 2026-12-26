@@ -211,3 +211,45 @@ def test_read_location_normalization_failure_does_not_veto_actual_native_action(
     native = session.current_session(current.target, {"fixture": current.adapter}, 1)
     assert native.owner.process == current.identity
     assert native.endpoints == current.native.endpoints
+
+
+@pytest.mark.parametrize("mode", ["ready", "unknown", "foreign-cwd", "selection"])
+def test_unhinted_receiving_lookup_reuses_actual_association_validation(current, mode):
+    before = current.target.path.read_bytes()
+    calls = []
+    receiving = {"HOME": "/receiving/profile"}
+
+    def discover(request):
+        calls.append(request)
+        assert request.history_context is None
+        assert request.launch_directory == current.target.launch_directory
+        assert request.environment == receiving and request.registration_path == current.target.path
+        if mode == "unknown":
+            return Unsupported(Capability.DISCOVER, "no actual receiving association")
+        if mode == "selection":
+            session.atomic_json(current.target.path, {
+                **session.read_registration(current.target), "fixture": {"session_id": "B"},
+            })
+        native = replace(current.native, owner=session.RuntimeOwner("", current.identity),
+                         history_context="actual receiving context")
+        if mode == "foreign-cwd":
+            native = replace(native, launch_directory=current.target.launch_directory.parent)
+        return DiscoverResult(native, ("actual owned Python association",))
+
+    current.adapter.discover = discover
+    if mode == "ready":
+        result = session.current_session(current.target, {"fixture": current.adapter}, 1,
+                                         environment=receiving, _use_saved_origins=False)
+        assert result.owner.process == current.identity
+        assert result.history_context == "actual receiving context"
+    else:
+        with pytest.raises(GitHarnessError) as error:
+            session.current_session(current.target, {"fixture": current.adapter}, 1,
+                                    environment=receiving, _use_saved_origins=False)
+        assert error.value.code == {
+            "unknown": "native_unavailable", "foreign-cwd": "uncertain_owner",
+            "selection": "owner_changed",
+        }[mode]
+    assert len(calls) == 1
+    if mode != "selection":
+        assert current.target.path.read_bytes() == before

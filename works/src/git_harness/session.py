@@ -336,7 +336,9 @@ def same_registration(left: dict | None, right: dict | None) -> bool:
     return registration_identity(left) == registration_identity(right)
 
 
-def current_session(target, adapters, timeout, *, data=None, environment=None):
+def current_session(
+    target, adapters, timeout, *, data=None, environment=None, _use_saved_origins=True,
+):
     """Capture one fresh Native association; saved origins supply location only."""
     from . import history_origins
     from .harnesses.base import DiscoverRequest, DiscoverResult, Unsupported
@@ -357,16 +359,18 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
         raise GitHarnessError(
             "unsupported", "selected harness is unsupported", ExitCode.UNSUPPORTED
         )
-    try:
-        origins = tuple(
-            native
-            for native in history_origins.load(target)
-            if (native.harness, native.session_id) == (harness, sid)
-        )
-    except (OSError, ValueError, GitHarnessError):
-        # Preserve unreadable old data unchanged. A Native-owned live endpoint
-        # may still provide its current context without that historical hint.
-        origins = ()
+    origins = ()
+    if _use_saved_origins:
+        try:
+            origins = tuple(
+                native
+                for native in history_origins.load(target)
+                if (native.harness, native.session_id) == (harness, sid)
+            )
+        except (OSError, ValueError, GitHarnessError):
+            # Preserve unreadable old data unchanged. A Native-owned live endpoint
+            # may still provide its current context without that historical hint.
+            origins = ()
     if not origins:
         origins = (NativeSession(harness, sid, target.launch_directory),)
     results = []
@@ -394,7 +398,7 @@ def current_session(target, adapters, timeout, *, data=None, environment=None):
             or not native.launch_directory.is_absolute()
             or native.launch_directory.resolve() != native.launch_directory
             or (
-                origin.history_context is not None
+                (origin.history_context is not None or not _use_saved_origins)
                 and native.launch_directory != origin.launch_directory
             )
             or not isinstance(native.owner, RuntimeOwner)
