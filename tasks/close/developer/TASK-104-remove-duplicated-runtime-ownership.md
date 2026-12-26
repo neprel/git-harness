@@ -4,6 +4,7 @@ title: Remove duplicated runtime ownership and make launch reboot resilient
 priority: 1
 points: 8
 estimate_status: agreed
+outcome: completed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -26,7 +27,7 @@ Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1
 - [x] Focused realistic lifecycle/CLI/legacy/current-action tests/docs pass; no owner sessions/Native model/CI work or final qualification is claimed by synthetic controls.
 
 ## Progress
-READY for initial component review. Submitted source/docs **8e07f735**; executable/tests tree **9780ba85**. The coherent unit+integration run included the unchanged fresh-Pi failure: **7593 PASS / 1 dependent TASK106 FAIL / 5 Native deselected**, 182.81s, with15 Python forkpty deprecation warnings. No other failure/setup error occurred. Command: `uv run pytest --no-cov --tb=short tests/unit tests/integration -q --maxfail=10`. Global `uv run ruff check src tests` PASS; changed-document local links and alternate-index diff checks PASS. Coverage/packages/actual bothOS/release are not claimed here.
+CLOSED successfully after independent component acceptance4417361b. Submitted source/docs **8e07f735**; executable/tests tree **9780ba85**. The coherent unit+integration run included the unchanged fresh-Pi failure: **7593 PASS / 1 dependent TASK106 FAIL / 5 Native deselected**, 182.81s, with15 Python forkpty deprecation warnings. No other failure/setup error occurred. Command: `uv run pytest --no-cov --tb=short tests/unit tests/integration -q --maxfail=10`. Global `uv run ruff check src tests` PASS; changed-document local links and alternate-index diff checks PASS. Coverage/packages/actual bothOS/release are not claimed here.
 
 The sole failure is `test_cross_harness_routes.py::test_ended_import_with_appended_native_turn_checkpoints_once_and_switches[pi]`: a new data-only context F has no captured SDK source after the test ends its child; `storage.read_import` refuses an extended file without a verified branch. Manager **ebb9a0ef** explicitly assigns this cold-reader obligation to106 and permits104 owning submission with that dependent limitation. Its input/assertions remain intact, with no skip/xfail, legacy-L substitution, branch/prefix relaxation or false full-green claim. Sealed UNLAUNCHED import and released legacy-L compatibility remain separately proved.
 
@@ -331,3 +332,9 @@ This is104 current-action correctness and the same approved rule already applied
 Manager2026-12-26 classifies the concrete cross-route gap after reviewer source assessment. test_ended_import_with_appended_native_turn_checkpoints_once_and_switches creates a NEW data-only import context F, appends a Native turn, then discards the live captured SDK source. Its ownerless extended-file reconstruction is TASK106's cold-reader obligation, distinct from104's sealed UNLAUNCHED candidate and released legacy L compatibility. Preserve the failing case and actual new-F basis; substituting legacy L would be different coverage, not a fix. Do not weaken the selected-branch/prefix refusal or report this case as passing.
 
 The case is explicitly tracked in106 before104 submission. Report104 owning results with this dependent106 limitation; retain existing captured-source normal-finalizer and released-legacy controls as separate proofs. Final common-route/release gates remain required after106 and cannot pass over this failure. No new cold algorithm, test deletion, expected-failure success label, legacy context reexport or Native execution is authorized in104 by this classification.
+
+
+## Manager closure
+Closed successfully2026-12-26 after independent4417361b ACCEPT/all five104 owning criteria/zero remaining component findings at source/docs8e07f735 and executable/tests9780ba85. Reused coherent7593P/1 explicitly dependent106F/5 Native deselected, Ruff/docs and affected owning proofs. No full-green, Native qualification, coverage/package or release claim. The real fresh-F Pi cold-import failure remains intact and required in106 under ebb9a0ef;105 shared-mode selection/lifecycle and108 actual bothOS/final gates remain mandatory. No debt or extra gate is created.
+
+Manager verified the six settled estimates and all21 approved artifacts unchanged frome3c70b8e before next activation. Stop104 work absent a concrete new finding. Preserve current source, logical identity/history/config, real shared index and owner state. TASK105 may now activate;106 remains queued for the same developer until the current assignment is submitted/closed as appropriate. Mind: reused source/current-selection separation and existing compatibility decisions; no duplicate knowledge capture needed.
