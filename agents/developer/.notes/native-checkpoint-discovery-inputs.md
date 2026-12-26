@@ -6,6 +6,7 @@ generated:
   by: developer/1
   at: "2026-12-26T02:25:17.802622+00:00"
 x-workspace-sources:
+  - {task: TASK-108, revision: 2b2069b20952382b85e64e1aca95e1c3b6def533, path: works/tests/unit/test_native_failure_retention.py}
   - {task: TASK-106, revision: 16510852ce1bc66cad2c0366ad5dcb60b0ff80a6, path: works/src/git_harness/launch.py}
   - {task: TASK-106, revision: 2c7261d29d12e3e1c3900dabb9f0752adec10667, path: works/tests/unit/test_launch_periodic.py}
   - {task: TASK-106, revision: 2c7261d29d12e3e1c3900dabb9f0752adec10667, path: works/tests/unit/test_antigravity_native_discovery.py}
@@ -44,3 +45,6 @@ Loss counters from the last Core publication and a later Native read are distinc
 
 
 Independent callback/current-SDK/receiving readiness does not prove a parent captured its child. TASK108's controlled OC lifecycle reproduces receiving then early quit before observation; holding that real frontend through normal periodic common publication succeeds. A read-only exact-source receiving-prefix barrier in the existing fixture proves the required path before exit without explicit sync/receipt/new queries. Preserve foreign/action/process refusal and actual Native exit checks. The controlled no-persistent backend needs a scoped finalizer boundary; it does not establish prior Native timing/cold-finalization cause.
+
+
+For failure evidence, test the complete lifetime chain rather than only a blocked pytest stub (see root notes/native-result-retention.md). TASK108 send retirement had two waits under one public phase and private JSON/TUI only at cleanup end. A real ownedPython control with nested capture and actual held counted_chat showed that the generic provider release event does not open a fixture-specific file latch: without wrapper release, TERM cleanup reached a non-daemon provider join and outer archive was preempted (-9). Releasing the same file after inner private copy and before provider teardown preserved143, handler restoration, both archives and temporary cleanup under the unchanged one-second grace. Early same-file observations distinguish actual accepted receipt, observed revocation and later worker wait without inventing completion. Copy-error controls preserve the primary and truthfully omit unavailable evidence. This is causal retention/source evidence at2b2069b2; it does not identify the earlier Native timeout cause or guarantee capture after SIGKILL.
