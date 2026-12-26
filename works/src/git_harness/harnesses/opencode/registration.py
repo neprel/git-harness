@@ -161,7 +161,7 @@ def _native(context, target):
         owner=RuntimeOwner("", process),
         runtime_context=json.dumps(runtime, separators=(",", ":")),
     )
-    if selected is not None:
+    if selected is not None and selected["database"] != ":memory:":
         native = replace(
             native, history_context=read_context.encode(selected, target.launch_directory),
         )

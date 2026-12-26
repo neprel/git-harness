@@ -10,12 +10,10 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from git_harness.defaults import DEFAULTS
 from git_harness.harnesses.opencode import origin
 from git_harness.harnesses.opencode.api import APIError
 from git_harness.processes import ProcessIdentity
 from git_harness.session import atomic_json
-from git_harness.validation import duration
 
 
 @pytest.fixture
@@ -147,10 +145,9 @@ def test_in_memory_opaque_context_reuses_exact_backend_boot_and_namespace(manage
 
 @pytest.mark.parametrize("saved", ["same", "birth", "pid"])
 @pytest.mark.parametrize("operation", ["read", "probe"])
-def test_enrolled_memory_read_and_activity_require_saved_exact_instance(
+def test_memory_read_uses_actual_backend_while_activity_checks_saved_instance(
     managed, monkeypatch, saved, operation
 ):
-    from git_harness.errors import GitHarnessError
     from git_harness.harnesses.base import ProbeRequest
     from git_harness.harnesses.opencode import read, read_context, witness
     from tests.unit.test_opencode_api import history_request, server
@@ -179,28 +176,23 @@ def test_enrolled_memory_read_and_activity_require_saved_exact_instance(
         )
         monkeypatch.setattr(read, "native_client", lambda captured: (client, backend))
         monkeypatch.setattr(read_context, "bound_client", lambda captured: (client, backend))
-        if saved == "same":
-            if operation == "read":
-                result = read.read(request)
-                assert result.events and result.session.history_context == context
-            else:
-                assert (
-                    witness.WitnessAdapter()
-                    .probe(ProbeRequest(request.session, duration(DEFAULTS.timeout)))
-                    .available
-                    is False
-                )
+        if operation == "read":
+            result = read.read(request)
+            assert result.events
+            observed = read_context.parse(result.session.history_context, result.session.session_id)
+            assert observed.instance == backend
+            assert read_context.data_only(result.session).history_context is None
+            assert result.session.runtime_context == captured
+            assert api_state["requests"]  # Actual current backend, not saved PID, bound the read.
+        elif saved == "same":
+            assert (
+                witness.WitnessAdapter().probe(ProbeRequest(request.session, 1)).available is False
+            )
             assert api_state["requests"]
         else:
-            if operation == "read":
-                with pytest.raises(GitHarnessError) as error:
-                    read.read(request)
-                assert error.value.exit_code == 5
-            else:
-                assert (
-                    witness.WitnessAdapter().probe(ProbeRequest(request.session, 1)).available
-                    is None
-                )
+            assert (
+                witness.WitnessAdapter().probe(ProbeRequest(request.session, 1)).available is None
+            )
             assert not api_state["requests"]
 
 
@@ -356,7 +348,7 @@ def test_activity_uses_verified_replacement_or_import_context_without_token_auth
     assert calls == ["ses_origin"]
 
 
-@pytest.mark.parametrize("bad", ["format", "extra", "origin", "partial-prefix"])
+@pytest.mark.parametrize("bad", ["format", "extra", "origin"])
 def test_provided_unknown_read_context_never_redirects_to_default_profile(
     managed, workspace, monkeypatch, bad
 ):
@@ -374,8 +366,6 @@ def test_provided_unknown_read_context_never_redirects_to_default_profile(
         value["future"] = True
     elif bad == "origin":
         value["origin"]["database"] = "relative"
-    else:
-        value["projection"] = {}
     calls = []
     monkeypatch.setattr(origin, "connect", lambda *args, **kwargs: calls.append(args))
     native = NativeSession(
@@ -444,8 +434,12 @@ def test_managed_poll_cache_skips_export_only_for_unchanged_actual_origin(manage
         metadata = json.loads(request.session.runtime_context)
         metadata.update(origin=selected, backend=asdict(backend), url=client.endpoint.url)
         request = replace(
-            request, poll=True, cache={}, session=replace(
-                request.session, runtime_context=json.dumps(metadata),
+            request,
+            poll=True,
+            cache={},
+            session=replace(
+                request.session,
+                runtime_context=json.dumps(metadata),
                 history_context=read_context.encode(selected, request.session.launch_directory),
             ),
         )

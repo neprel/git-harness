@@ -124,15 +124,19 @@ def calls(log):
     return [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
 
 
-def test_real_writer_scoped_import_then_cold_reader_validates_receipt_and_delta(native):
+def test_real_writer_returns_copied_ids_and_full_cold_reader_supports_ram_delta(native):
     selected, request, _, log = native
     written = adapter.Adapter().write_history(request)
     assert written.verified and written.session.owner is None
     context = read_context.parse(written.session.history_context, written.session.session_id)
-    assert context.origin == selected and context.projection == request.projection
+    assert (
+        context.origin == selected
+        and context.projection is None
+        and context.imported_cursor is None
+    )
     loaded = read.read(ReadHistoryRequest(written.session, 3))
     assert loaded.events[0].content.text == request.events[0].content.text
-    assert loaded.projection == request.projection
+    assert loaded.projection is None
     repeated = read.read(ReadHistoryRequest(written.session, 3, loaded.cursor))
     assert not repeated.events
     assert sum(row[:2] == ["session", "import"] for row in calls(log)) == 1
@@ -149,7 +153,7 @@ def test_ended_bound_view_reads_cold_prefix_without_reviving_backend(native, wor
     before = calls(log)
     loaded = read.read(ReadHistoryRequest(session, 3))
     assert loaded.events[0].content.text == request.events[0].content.text
-    assert loaded.projection == request.projection
+    assert loaded.projection is None
     assert loaded.session.owner == bound.owner
     assert loaded.session.runtime_context == bound.runtime_context
     repeated = read.read(ReadHistoryRequest(loaded.session, 3, loaded.cursor))
@@ -166,7 +170,7 @@ def test_ended_bound_view_reads_cold_prefix_without_reviving_backend(native, wor
 
 
 @pytest.mark.parametrize("change", ["preview", "live-view", "unknown-view", "profile"])
-def test_bound_cold_read_preserves_writer_preview_and_profile_guards(
+def test_cold_read_preserves_preview_and_captured_profile_without_writer_admission(
     native, workspace, processes, monkeypatch, change
 ):
     selected, request, _, log = native
@@ -191,9 +195,18 @@ def test_bound_cold_read_preserves_writer_preview_and_profile_guards(
         atomic_json(config / "service.json", {"env": {"OPENCODE_DB": "/other.sqlite"}})
     session = replace(written.session, owner=owner, runtime_context=bound.runtime_context)
     before = calls(log)
-    with pytest.raises(GitHarnessError) as error:
-        read.read(ReadHistoryRequest(session, 3, dry_run=change == "preview"))
-    assert error.value.exit_code == 5 and calls(log) == before
+    if change == "preview":
+        with pytest.raises(GitHarnessError) as error:
+            read.read(ReadHistoryRequest(session, 3, dry_run=True))
+        assert error.value.exit_code == 5 and calls(log) == before
+    else:
+        loaded = read.read(ReadHistoryRequest(session, 3))
+        assert loaded.events == written.imported_events and loaded.projection is None
+        assert loaded.session.launch_directory == request.launch_directory
+        assert calls(log)[len(before) :] == [
+            ["--version"],
+            ["session", "export", session.session_id, "--standalone"],
+        ]
 
 
 def test_cold_preview_refuses_before_any_native_command_or_metadata_write(native):
@@ -219,12 +232,15 @@ def test_unknown_import_is_not_returned_as_verified_or_retried(native, mode):
     assert sum(row[:2] == ["session", "import"] for row in calls(log)) == 1
 
 
-def test_imported_prefix_replacement_is_conflict_not_a_new_projection(native):
+def test_full_read_accepts_changed_source_but_ram_cursor_refuses_changed_prefix(native):
     _, request, control, _ = native
     written = adapter.Adapter().write_history(request)
+    original = read.read(ReadHistoryRequest(written.session, 3))
     atomic_json(control, {"replace": True})
+    changed = read.read(ReadHistoryRequest(written.session, 3))
+    assert changed.events != original.events and changed.projection is None
     with pytest.raises(GitHarnessError) as error:
-        read.read(ReadHistoryRequest(written.session, 3))
+        read.read(ReadHistoryRequest(written.session, 3, original.cursor))
     assert error.value.exit_code == 6
 
 
@@ -432,19 +448,25 @@ def test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once(
     assert main(args) == 5
     capsys.readouterr()
     store = HistoryStore(target)
-    pending = store.import_path.read_bytes()
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    pending = import_metadata(read_registration(target)["opencode"])["unresolved"]
     before = calls(log)
     monkeypatch.setattr(destination, "read_history", original)
     assert main([*args, "--dry-run"]) == 5
     capsys.readouterr()
-    assert calls(log) == before and store.import_path.read_bytes() == pending
+    assert (
+        calls(log) == before
+        and import_metadata(read_registration(target)["opencode"])["unresolved"] == pending
+    )
     assert main(args) == 0
     report = json.loads(capsys.readouterr().out)
-    assert report["direction"] == "recover" and report["added_count"] == 0
+    assert report["direction"] == "reuse" and report["added_count"] == 0
     assert not store.import_path.exists()
     assert sum(row[:2] == ["session", "import"] for row in calls(log)) == 1
     assert len(store.snapshot().events) == 1
-    # Pure launch validation reuses the saved receipt and metadata, with no
+    # Pure launch validation reuses source coordinates and metadata, with no
     # standalone invocation or profile initialization.
     from git_harness.harnesses.base import LaunchRequest
 
@@ -457,9 +479,9 @@ def test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once(
     assert plan.argv == ("opencode", "--session", report["target_session_id"])
     assert plan.environment["OPENCODE_DB"] == str(Path(plan.environment["OPENCODE_DB"]).resolve())
     assert calls(log) == before
-    assert main(["run", "--target", str(target.path), "--harness", "opencode", "--print"]) == 5
-    capsys.readouterr()
-    assert calls(log) == before
+    assert main(["run", "--target", str(target.path), "--harness", "opencode", "--print"]) == 0
+    assert "materialize revision" in capsys.readouterr().out
+    assert calls(log) == before and not (workspace.work / ".opencode").exists()
 
 
 def test_metadata_reads_committed_wal_without_writing_database_or_wal(native):
@@ -606,8 +628,8 @@ def test_internal_actual_read_override_keeps_canonical_preview_no_import(
     before = store.index_path.read_bytes()
     before_commands = calls(log)
     request = SyncRequest(3, harness="opencode", session_id=sid, dry_run=True, enable=False)
-    with pytest.raises(GitHarnessError):
-        synchronize(store, HARNESSES, workspace.environment, request)
+    planned = synchronize(store, HARNESSES, workspace.environment, request)
+    assert planned.dry_run and planned.would_materialize
     assert calls(log) == before_commands and store.index_path.read_bytes() == before
     result = synchronize(store, HARNESSES, workspace.environment, request, _read_dry_run=False)
     assert result.changed is False and result.target_session_id == sid
@@ -675,7 +697,11 @@ def test_cold_import_keeps_positive_inactivity_guard(native, monkeypatch):
     monkeypatch.setattr(origin, "offline", lambda *_: False)
     with pytest.raises(APIError, match="before cold import"):
         cold.transfer(
-            selected, request.launch_directory, request.environment, Budget(3), "ses_uncreated",
+            selected,
+            request.launch_directory,
+            request.environment,
+            Budget(3),
+            "ses_uncreated",
             payload=b"{}",
         )
     assert calls(log) == []

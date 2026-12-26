@@ -42,8 +42,10 @@ def bridge(workspace, monkeypatch):
             metadata = json.loads(native.runtime_context)
             metadata["session_id"] = context["session_id"]
             return replace(
-                native, session_id=context["session_id"], runtime_context=json.dumps(metadata),
-                endpoints={"socket": metadata["endpoint"], "url": metadata["url"]}
+                native,
+                session_id=context["session_id"],
+                runtime_context=json.dumps(metadata),
+                endpoints={"socket": metadata["endpoint"], "url": metadata["url"]},
             )
 
         def probe(request):
@@ -98,7 +100,16 @@ def test_repeat_root_switch_and_return_preserve_logical_identity_without_receipt
     bridge.context["session_id"] = bridge.native.session_id
     bridge.view["value"] = "current"
     third = bridge.execute()["descriptor"]
-    assert third == first["descriptor"]
+    from git_harness.session import HISTORY_FIELDS
+
+    def addressing(data):
+        return {
+            **data,
+            "opencode": {k: v for k, v in data["opencode"].items() if k not in HISTORY_FIELDS},
+        }
+
+    assert addressing(third) == addressing(first["descriptor"])
+    assert "ses_other" in third["opencode"]["history_sources"]
 
 
 @pytest.mark.parametrize("root", ["current", "unknown", "other-root"])
@@ -107,8 +118,10 @@ def test_old_cleanup_cannot_fetch_same_sid_successor_workers(bridge, monkeypatch
 
     first = bridge.execute()["descriptor"]
     bridge.view["value"] = root
+
     def forbidden(*a, **kw):
         pytest.fail("callback borrowed process/history/worker authority")
+
     monkeypatch.setattr(service, "_native", forbidden)
     monkeypatch.setattr(session, "registered_owner", forbidden, raising=False)
     monkeypatch.setattr(processes, "stop_workers", forbidden)
@@ -248,19 +261,21 @@ try:
     target=registration._target(context)
     saved=None
     if selected is not None:
-        store=HistoryStore(target)
-        store.enable()
-        cursor=NativeCursor("opencode",context["session_id"],VERSION,0,hashlib.sha256(b"").hexdigest())
         captured=dict(selected)
         launch=target.launch_directory
         backend=ProcessIdentity(context["backend_pid"],psutil.Process(context["backend_pid"]).create_time())
         if change=="imported-origin":captured["database"]+=".other"
         if change=="imported-cwd":launch=launch.parent
         if change=="imported-instance":backend=ProcessIdentity(backend.pid,backend.created_at+1)
-        saved=read_context.encode(captured,launch,backend=backend,imported_cursor=cursor,projection=store.snapshot().boundary)
-        with store.writer() as writer:
-            writer.checkpoint(SourceIdentity("opencode",context["session_id"]),(),cursor,history_context=saved)
+        saved=read_context.encode(captured,launch,backend=backend)
+        target.runtime_directory.mkdir(mode=0o700)
+        old=target.runtime_directory/"owners.json"
+        old.write_text(json.dumps({"version":2,"target":str(target.path),"bindings":[{
+            "harness":"opencode","session_id":context["session_id"],
+            "launch_directory":str(launch),"history_context":saved}]}))
+        before=old.read_bytes()
     native=registration._native(context,target)
+    if selected is not None:assert old.read_bytes()==before
     print(json.dumps({"owner":asdict(native.owner),"session_id":native.session_id,"cwd":str(native.launch_directory),"history_context":native.history_context,"saved":saved,"endpoints":dict(native.endpoints)}))
 except (ValueError,psutil.Error):
     print(json.dumps({"refused":True}))
@@ -290,11 +305,17 @@ print(json.dumps({{"parent_pid":os.getpid(),"result":json.loads(result.stdout)}}
     assert completed.returncode == 0, completed.stderr
     response = json.loads(completed.stdout)
     result = response["result"]
-    if change in {"valid", "imported", "imported-memory"}:
+    if change == "valid" or change.startswith("imported"):
         assert result["owner"]["process"]["pid"] == response["parent_pid"]
         assert result["owner"]["process"]["created_at"] > 0
         assert result["session_id"] == "ses_parent" and result["cwd"] == str(workspace.work)
-        assert result["history_context"] == result["saved"]
+        if change == "valid" or change in {"imported-memory", "imported-instance"}:
+            assert result["history_context"] is None
+        else:
+            origin_context = json.loads(result["history_context"])
+            assert origin_context["launch_directory"] == str(workspace.work)
+            assert origin_context["origin"]["database"] == str(workspace.work / "opencode.db")
+            assert "instance" not in origin_context and "imported_cursor" not in origin_context
         assert result["endpoints"]["tmux_pane_id"] == "%7"
         assert result["endpoints"]["tmux_socket"] == "/private/verified.sock"
     else:
@@ -305,9 +326,11 @@ print(json.dumps({{"parent_pid":os.getpid(),"result":json.loads(result.stdout)}}
 def test_closed_old_cleanup_reply_preserves_refusal_without_actions(bridge, monkeypatch):
     channel = bridge.Channel("cleanup", {"owner": {"generation": "old"}})
     calls = []
+
     def write(value):
         calls.append(value["operation"])
         raise BrokenPipeError("closed original bridge")
+
     channel.write = write
     monkeypatch.setattr(service, "Pipe", lambda: channel)
     monkeypatch.setattr(service, "_native", lambda *a: pytest.fail("cleanup inspected Native"))
@@ -318,10 +341,12 @@ def test_closed_old_cleanup_reply_preserves_refusal_without_actions(bridge, monk
 
 def test_registration_refuses_actual_native_root_change_during_publication(bridge, monkeypatch):
     real = service.register
+
     def interleave(*args, **kwargs):
         result = real(*args, **kwargs)
         bridge.view["value"] = "other-root"
         return result
+
     monkeypatch.setattr(service, "register", interleave)
     with pytest.raises(ValueError, match="changed during registration"):
         bridge.execute()

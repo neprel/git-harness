@@ -17,8 +17,8 @@ from git_harness.history import (
     PortableEvent,
     Provenance,
     Role,
-    SourceIdentity,
 )
+from git_harness.history_origins import import_metadata
 from git_harness.processes import ProcessIdentity
 from git_harness.session import Target, atomic_json, read_registration
 from tests.support.history_harness import HistoryHarness
@@ -88,15 +88,20 @@ def test_cli_materializes_once_with_loss_receipt_and_reuses_saved_native_prefix(
     assert report["direction"] == "materialize" and report["added_count"] == 1
     assert report["projection_omissions"] == [{"reason": "opencode.added_timestamp", "count": 1}]
     snapshot = store.snapshot()
-    saved = snapshot.sessions[SourceIdentity("opencode", sid).key]
-    context = read_context.parse(saved.history_context, sid)
-    assert context.projection.event_count == 1 and context.imported_cursor.record_count == 1
+    record = read_registration(target)["opencode"]
+    identity = import_metadata(record)["imports"][sid]
+    context = read_context.parse(record["history_context"], sid)
+    assert context.projection is None and context.imported_cursor is None
+    assert identity["canonical"] == [event.event_id for event in snapshot.events]
+    assert len(identity["native"]) == 1
     assert state["sessions"][sid]["messages"][0]["text"] == snapshot.events[0].content.text
     before = store.index_path.read_bytes()
     assert command(target) == 0
     assert json.loads(capsys.readouterr().out)["target_session_id"] == sid
     assert store.index_path.read_bytes() == before and len(posts(state)) == 1
-    assert target.path.read_bytes() == proof and read_registration(target)["harness"] == "alpha"
+    data = read_registration(target)
+    assert (data["agent_id"], data["harness"]) == (json.loads(proof)["agent_id"], "alpha")
+    assert not target.runtime_directory.exists() and not store.runtime.exists()
     # A saved context does not excuse replacement of the actual native prefix.
     state["sessions"][sid]["messages"][0]["text"] += " replaced"
     assert command(target) == 6
@@ -113,17 +118,16 @@ def test_cli_recovers_known_context_candidate_without_calling_writer_again(
     )
     assert command(target) == 5
     capsys.readouterr()
-    pending = json.loads(store.import_path.read_text())
-    candidate = pending["candidate"]
-    sid = candidate["source"]["session_id"]
-    assert candidate["history_context"] and len(posts(state)) == 1
+    pending = import_metadata(read_registration(target)["opencode"])["unresolved"]
+    sid = pending["candidate"]
+    assert pending["location"]["context"] and len(posts(state)) == 1
     monkeypatch.setattr(destination, "read_history", original)
     assert command(target) == 0
     report = json.loads(capsys.readouterr().out)
-    assert report["direction"] == "recover" and report["target_session_id"] == sid
-    saved = store.snapshot().sessions[SourceIdentity("opencode", sid).key]
-    assert saved.history_context == candidate["history_context"]
-    assert not store.import_path.exists() and len(posts(state)) == 1
+    assert report["direction"] == "reuse" and report["target_session_id"] == sid
+    identity = import_metadata(read_registration(target)["opencode"])
+    assert identity["imports"][sid]["location"] == pending["location"]
+    assert identity["unresolved"] is None and len(posts(state)) == 1
 
 
 def test_cli_known_no_write_retires_intent_and_unknown_write_preserves_it(
@@ -141,7 +145,7 @@ def test_cli_known_no_write_retires_intent_and_unknown_write_preserves_it(
     state["overrides"]["POST", "/api/experimental/session/import"] = (200, {"data": {}})
     assert command(target) == 5
     capsys.readouterr()
-    assert "candidate" not in json.loads(store.import_path.read_text())
+    assert import_metadata(read_registration(target)["opencode"])["unresolved"]["candidate"] is None
     assert command(target) == 6 and len(posts(state)) == 1
 
 
@@ -157,7 +161,7 @@ def test_cli_missing_native_history_restores_canonical_copy_then_reuses_it(mater
         state["overrides"]["GET", path] = (404, absence(first))
     assert command(target) == 0
     restored = json.loads(capsys.readouterr().out)
-    assert restored["direction"] == "restore" and restored["target_session_id"] != first
+    assert restored["direction"] == "materialize" and restored["target_session_id"] != first
     assert restored["added_count"] == 0 and store.snapshot().events == canonical
     assert len(posts(state)) == 2
     assert command(target) == 0

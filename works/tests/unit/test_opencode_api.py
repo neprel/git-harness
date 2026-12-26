@@ -88,7 +88,7 @@ def test_bound_history_read_uses_real_export_prefix_and_propagates_conflict(
         assert all(method == "GET" for method, *_ in state["requests"])
 
 
-def test_saved_context_checks_original_import_prefix_after_later_turns(monkeypatch):
+def test_full_read_ignores_old_projection_and_explicit_legacy_prefix_stays_strict(monkeypatch):
     from git_harness.harnesses.base import ReadHistoryRequest
     from git_harness.harnesses.opencode import read as operation
     from git_harness.harnesses.opencode import read_context
@@ -122,8 +122,11 @@ def test_saved_context_checks_original_import_prefix_after_later_turns(monkeypat
             NativeSession("opencode", SID, Path("/different/caller"), history_context=context), 2
         )
         loaded = operation.read(request)
-        assert loaded.projection == projection and loaded.events == first.events
-        assert loaded.session.launch_directory == CWD and loaded.session.history_context == context
+        assert loaded.projection is None and loaded.events == first.events
+        assert (
+            loaded.session.launch_directory == CWD
+            and loaded.session.history_context == read_context.encode(selected, CWD)
+        )
         changed = copy.deepcopy(PAYLOAD)
         appended = copy.deepcopy(changed["messages"][0])
         appended["id"] = "msg_appended"
@@ -133,14 +136,14 @@ def test_saved_context_checks_original_import_prefix_after_later_turns(monkeypat
             {"data": changed},
         )
         delta = operation.read(replace(request, cursor=first.cursor))
-        assert len(delta.events) == 1 and delta.projection == projection
+        assert len(delta.events) == 1 and delta.projection is None
         assert operation.read(replace(request, cursor=delta.cursor)).events == ()
         assert len(checks) == 3
         # A matching newer cursor cannot excuse replacement of the imported prefix.
         changed["messages"][0]["text"] += " replaced"
         newer = decode(json.dumps(changed).encode(), SID, CWD, native_version=VERSION)
         with pytest.raises(HistoryConflict, match="prefix changed"):
-            operation.read(replace(request, cursor=newer.cursor))
+            client.export(SID, CWD, 2, cursor=newer.cursor, imported_cursor=first.cursor)
         assert all(method == "GET" for method, *_ in state["requests"])
 
 
@@ -751,50 +754,72 @@ def test_interrupt_missing_session_or_wrong_peer_never_sends_mutation():
 @pytest.mark.parametrize("mode", ["complete", "wrong-sid", "primary-error"])
 def test_queue_http_cleanup_cannot_replace_valid_response_or_primary(monkeypatch, mode):
     original = api.http.client.HTTPConnection
+
     class CloseFailsAfterBody(original):
         completed_body = False
         mutation = False
+
         def request(self, method, *args, **kwargs):
             self.mutation = method == "POST"
             return super().request(method, *args, **kwargs)
+
         def getresponse(self):
             response = super().getresponse()
             read = response.read
+
             def complete(*args, **kwargs):
                 value = read(*args, **kwargs)
                 self.completed_body = True
                 return value
+
             response.read = complete
             return response
+
         def close(self):
             super().close()
             if self.mutation and self.completed_body:
                 raise OSError("controlled post-response close failure")
+
     monkeypatch.setattr(api.http.client, "HTTPConnection", CloseFailsAfterBody)
     with server() as (state, client):
         if mode == "wrong-sid":
-            state["overrides"]["POST", "/api/session/" + SID + "/prompt"] = (200, {"data": {
-                "id": "msg_known", "sessionID": "ses_foreign", "type": "user",
-                "delivery": "queue", "payload": {"text": "hello"},
-            }})
+            state["overrides"]["POST", "/api/session/" + SID + "/prompt"] = (
+                200,
+                {
+                    "data": {
+                        "id": "msg_known",
+                        "sessionID": "ses_foreign",
+                        "type": "user",
+                        "delivery": "queue",
+                        "payload": {"text": "hello"},
+                    }
+                },
+            )
         if mode == "primary-error":
             primary = APIError("controlled validation error")
             parse = api._load
+
             def invalid(raw):
                 value = parse(raw)
                 if (
-                    isinstance(value, dict) and isinstance(value.get("data"), dict)
+                    isinstance(value, dict)
+                    and isinstance(value.get("data"), dict)
                     and value["data"].get("type") == "user"
                 ):
                     raise primary
                 return value
+
             monkeypatch.setattr(api, "_load", invalid)
             with pytest.raises(APIError) as caught:
-                client._request("/api/session/" + SID + "/prompt", api._deadline(1),
-                                {"text": "hello", "delivery": "queue"})
+                client._request(
+                    "/api/session/" + SID + "/prompt",
+                    api._deadline(1),
+                    {"text": "hello", "delivery": "queue"},
+                )
             assert caught.value is primary and primary.ambiguous
         else:
             result = client.queue(SID, CWD, "hello", 1)
-            assert result.status is (DeliveryStatus.ACCEPTED if mode == "complete"
-                                     else DeliveryStatus.UNCERTAIN)
+            assert result.status is (
+                DeliveryStatus.ACCEPTED if mode == "complete" else DeliveryStatus.UNCERTAIN
+            )
         assert sum(row[0] == "POST" for row in state["requests"]) == 1
