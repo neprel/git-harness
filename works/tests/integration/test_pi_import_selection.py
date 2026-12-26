@@ -376,7 +376,7 @@ def test_uncertain_import_recovers_same_candidate_without_republishing(
     pi_source, workspace, monkeypatch
 ):
     target, adapters = pi_source
-    publish, read = storage.materialize, storage.read_import
+    publish, read = storage.materialize, storage.read_checkpoint
     calls, fail = [], [False]
 
     def published(request):
@@ -392,7 +392,7 @@ def test_uncertain_import_recovers_same_candidate_without_republishing(
         return read(request)
 
     monkeypatch.setattr(storage, "materialize", published)
-    monkeypatch.setattr(storage, "read_import", readback)
+    monkeypatch.setattr(storage, "read_checkpoint", readback)
     with pytest.raises(GitHarnessError) as error:
         synchronize(
             HistoryStore(target),

@@ -352,3 +352,72 @@ def test_fresh_live_absence_needs_actual_same_native_metadata(tmp_path, monkeypa
             storage.read(selected_request, source.environment)
     assert len(observations) == (change not in {"no-opt-in", "unknown"})
     assert not (storage.native_home(source.environment) / "projects").exists()
+
+
+def test_known_missing_cold_source_reaches_core_saved_choice_without_old_owner(
+    tmp_path, monkeypatch,
+):
+    import sys
+
+    from git_harness import launch, session
+    from git_harness.harnesses.claude import read_context
+    from git_harness.harnesses.claude.adapter import Adapter
+    from git_harness.history import HistoryStore, SourceIdentity
+
+    incoming = request(tmp_path)
+    native = storage.materialize(incoming).session
+    home = storage.native_home(incoming.environment)
+    native = replace(native, history_context=read_context.encode(native, home))
+    adapter = Adapter()
+    exported = adapter.read_history(ReadHistoryRequest(native, 2))
+    target = session.Target(tmp_path / "selected.json", tmp_path)
+    session.atomic_json(target.path, {
+        "agent_id": "known-source", "harness": "claude",
+        "claude": {"session_id": native.session_id},
+    })
+    store = HistoryStore(target)
+    with store.writer(create=True) as writer:
+        writer.checkpoint(SourceIdentity("claude", native.session_id), exported.events,
+                          exported.cursor, initialize_source=True,
+                          history_context=native.history_context)
+    native.history_path.unlink()
+    storage._sidecar_path(home, native.session_id).unlink()
+    before = store.pin()
+    with monkeypatch.context() as proof:
+        proof.setattr(session, "process_alive", lambda _: pytest.fail("old-owner read admission"))
+        missing = adapter.read_history(ReadHistoryRequest(native, 2, exported.cursor))
+    assert isinstance(missing, MissingHistory) and missing.reason == "not_found"
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+    questions = []
+    monkeypatch.setattr("builtins.input", lambda prompt: questions.append(prompt) or "no")
+    from git_harness.errors import GitHarnessError
+    with pytest.raises(GitHarnessError) as error:
+        launch.prepare(target, store, {"claude": adapter}, incoming.environment, None, 2,
+                       preview=False, warning=lambda _: None)
+    assert error.value.code == "cancelled" and len(questions) == 1
+    assert store.pin() == before and not native.history_path.exists()
+
+
+@pytest.mark.parametrize("change", ["sid", "format", "hash", "no-origin"])
+def test_missing_claude_source_does_not_accept_foreign_or_unbound_cursor(tmp_path, change):
+    from git_harness.harnesses.claude import read_context
+
+    incoming = request(tmp_path)
+    native = storage.materialize(incoming).session
+    home = storage.native_home(incoming.environment)
+    native = replace(native, history_context=read_context.encode(native, home))
+    cursor = storage.read(ReadHistoryRequest(native, 2), incoming.environment).cursor
+    native.history_path.unlink()
+    storage._sidecar_path(home, native.session_id).unlink()
+    if change == "sid":
+        cursor = replace(cursor, session_id="another")
+    elif change == "format":
+        cursor = replace(cursor, format_version="unknown")
+    elif change == "hash":
+        cursor = replace(cursor, prefix_sha256="invalid")
+    else:
+        native = replace(native, history_context=None)
+    from git_harness.errors import GitHarnessError
+    with pytest.raises(GitHarnessError):
+        storage.read(ReadHistoryRequest(native, 2, cursor), incoming.environment)

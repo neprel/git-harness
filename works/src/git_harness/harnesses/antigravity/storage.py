@@ -7,11 +7,11 @@ from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
 
-from ...history import HistoryConflict
+from ...history import HistoryConflict, NativeCursor, _cursor_record
 from ...runtime import Budget
 from ..base import Capability, MissingHistory, ReadHistoryResult, Unsupported
 from . import read_context, runtime
-from .history import MAX_DATABASE, decode
+from .history import FORMAT, MAX_DATABASE, decode
 
 
 def read(request):
@@ -33,11 +33,18 @@ def read(request):
     try:
         fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | getattr(os, "O_NOFOLLOW", 0))
     except FileNotFoundError:
-        if imported:
-            runtime.require_inactive_profile(
-                imported.target, imported.home, executable=imported.client, budget=budget
-            )
-            return MissingHistory(request.session)
+        cursor = request.cursor
+        if cursor is not None:
+            if not isinstance(cursor, NativeCursor):
+                raise HistoryConflict("Antigravity missing source has an invalid cursor") from None
+            _cursor_record(cursor)
+            if ((cursor.harness, cursor.session_id, cursor.format_version)
+                    != ("antigravity", request.session.session_id, FORMAT)
+                    or any(value is not None for value in
+                           (cursor.byte_offset, cursor.last_record_id, cursor.branch_head))):
+                raise HistoryConflict("Antigravity missing source has a foreign cursor") from None
+        if imported or (cursor is not None and request.session.history_context is not None):
+            return MissingHistory(request.session)  # Absence is not writer inactivity.
         from ...session import process_alive
 
         if (request.allow_empty and request.cursor is None and request.session.owner

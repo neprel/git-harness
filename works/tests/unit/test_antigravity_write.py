@@ -39,6 +39,7 @@ from git_harness.history import (
     ProjectionBoundary,
     Provenance,
     Role,
+    SourceIdentity,
     SyncRequest,
     canonical_event_id,
     synchronize,
@@ -171,7 +172,10 @@ def test_failed_readback_is_uncertain_and_never_overwrites_old_history(destinati
     assert len(list((profile / "conversations").glob("*.db"))) == 2
 
 
-def test_core_recovers_recorded_import_and_reuses_without_another_write(destination, monkeypatch):
+@pytest.mark.parametrize("missing_candidate", [False, True])
+def test_core_recovers_recorded_import_and_reuses_without_another_write(
+    destination, monkeypatch, missing_candidate,
+):
     request, profile, _ = destination
     source = HistoryHarness("source", profile.parent / "synthetic-source")
     source.create("original", request.events)
@@ -196,6 +200,20 @@ def test_core_recovers_recorded_import_and_reuses_without_another_write(destinat
     with pytest.raises(OSError, match="interrupted"):
         synchronize(store, adapters, request.environment, SyncRequest(2, harness="antigravity"))
     assert len(list((profile / "conversations").glob("*.db"))) == 2
+    if missing_candidate:
+        from git_harness import launch
+
+        pending = store._pending()
+        sid = pending["candidate"]["source"]["session_id"]
+        (profile / "conversations" / (sid + ".db")).unlink()
+        pin = store.pin()
+        monkeypatch.setattr("builtins.input", lambda _: pytest.fail("pending import fallback"))
+        with pytest.raises(HistoryConflict, match="materialized native history is missing"):
+            launch.prepare(target, store, adapters, request.environment, "antigravity", 2,
+                           preview=False, warning=lambda _: None)
+        assert store.pin() == pin and store._pending() == pending
+        assert len(list((profile / "conversations").glob("*.db"))) == 1
+        return
     recovered = synchronize(
         store, adapters, request.environment, SyncRequest(2, harness="antigravity")
     )
@@ -696,3 +714,62 @@ def test_successful_import_has_no_failure_diagnostic(destination):
         "Antigravity native import unverified"
         not in (target.path.parent / "diagnostics.log").read_text()
     )
+
+
+def test_known_missing_source_reaches_core_saved_choice_without_inactivity(
+    destination, monkeypatch,
+):
+    import sys
+
+    from git_harness import launch
+    from git_harness.session import atomic_json
+
+    request, profile, _ = destination
+    adapter = Adapter()
+    native_session = adapter.write_history(request).session
+    exported = adapter.read_history(ReadHistoryRequest(native_session, 2))
+    target = read_context.origin(native_session).target
+    target.path.parent.mkdir(exist_ok=True)
+    atomic_json(target.path, {"agent_id": "known-source", "harness": "antigravity",
+                              "antigravity": {"session_id": native_session.session_id}})
+    store = HistoryStore(target)
+    with store.writer(create=True) as writer:
+        writer.checkpoint(SourceIdentity("antigravity", native_session.session_id), exported.events,
+                          exported.cursor, initialize_source=True,
+                          history_context=native_session.history_context)
+    native_session.history_path.unlink()
+    before = store.pin()
+    monkeypatch.setattr(runtime, "require_inactive_profile", lambda *a, **k: pytest.fail(
+        "read absence must not require inactive Native writers"))
+    result = adapter.read_history(ReadHistoryRequest(native_session, 2, exported.cursor))
+    assert isinstance(result, MissingHistory) and result.reason == "not_found"
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+    questions = []
+    monkeypatch.setattr("builtins.input", lambda prompt: questions.append(prompt) or "no")
+    with pytest.raises(GitHarnessError) as error:
+        launch.prepare(target, store, {"antigravity": adapter}, request.environment, None, 2,
+                       preview=False, warning=lambda _: None)
+    assert error.value.code == "cancelled" and len(questions) == 1
+    assert store.pin() == before and not native_session.history_path.exists()
+
+
+@pytest.mark.parametrize("change", ["sid", "format", "hash", "offset", "no-origin"])
+def test_missing_ag_source_does_not_accept_foreign_or_unbound_cursor(destination, change):
+    request, _, _ = destination
+    adapter = Adapter()
+    native_session = adapter.write_history(request).session
+    cursor = adapter.read_history(ReadHistoryRequest(native_session, 2)).cursor
+    native_session.history_path.unlink()
+    if change == "sid":
+        cursor = replace(cursor, session_id="another")
+    elif change == "format":
+        cursor = replace(cursor, format_version="unknown")
+    elif change == "hash":
+        cursor = replace(cursor, prefix_sha256="invalid")
+    elif change == "offset":
+        cursor = replace(cursor, byte_offset=1)
+    else:
+        native_session = replace(native_session, history_context=None, runtime_context=None)
+    with pytest.raises(GitHarnessError):
+        adapter.read_history(ReadHistoryRequest(native_session, 2, cursor))

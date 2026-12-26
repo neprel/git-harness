@@ -20,7 +20,7 @@ from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
-from ...history import HistoryConflict, ProjectionBoundary
+from ...history import HistoryConflict, NativeCursor, ProjectionBoundary, _cursor_record
 from ...session import NativeSession
 from ..base import MissingHistory, ReadHistoryResult, WriteHistoryResult
 from .history import _json, decode, project_directory_name, serialize, session_id
@@ -259,8 +259,24 @@ def read(request, environment):
                         and observed.status in {"idle", "busy"}
                         and not path.exists()):
                     return MissingHistory(resolved, "empty")
+        cursor = request.cursor
+        if cursor is not None:
+            from . import history, read_context
+
+            if not isinstance(cursor, NativeCursor):
+                raise HistoryConflict("Claude missing source has an invalid cursor") from None
+            _cursor_record(cursor)
+            if ((cursor.harness, cursor.session_id) != ("claude", native.session_id)
+                    or cursor.format_version not in {history.FORMAT, history._PREVIOUS_FORMAT}
+                    or type(cursor.byte_offset) is not int):
+                raise HistoryConflict("Claude missing source has a foreign cursor") from None
+            if native.history_context is not None and read_context.home(native) == home:
+                if _locate(native, home, relative) != path:
+                    raise HistoryConflict("Claude history path changed while reading") from None
+                return MissingHistory(resolved)
         # An arbitrary UUID or supplied path does not attest native absence.
-        # Only this implementation's validated fresh-import record does so.
+        # A recorded import or exact saved context/cursor does; neither is
+        # writer inactivity or permission for another Native publication.
         if evidence is None:
             raise HistoryConflict("Claude history absence cannot be verified") from None
         if _locate(native, home, relative) != path:
