@@ -870,10 +870,12 @@ def test_plain_cold_source_preview_and_saved_read_survive_receiving_profile_chan
         progress=lambda stage: None,
         report={},
     )
+    wrapper_before = (workspace.bin / "opencode").read_bytes()
     exec(
         compile(ast.Module(body=lifecycle.body[start:end], type_ignores=[]), str(source), "exec"),
         scope,
     )
+    assert (workspace.bin / "opencode").read_bytes() == wrapper_before
     assert len(calls_to_main) == 3 and len(exports) == 2
     assert scope["report"]["captured_source_read_under_receiving_profile_change"] is True
     assert proof == (*registration_bytes(target), store.index_path.read_bytes())

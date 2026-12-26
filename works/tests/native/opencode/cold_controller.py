@@ -507,10 +507,11 @@ try:
         store.index_path.read_bytes(),
     )
     progress("history-read")
-    # Attest the actual receiving environment of each existing standalone
-    # export, inside the same fixture wrapper before Native execution.
+    # Attest the two historical reads below inside the same fixture wrapper.
+    # Later imports retain their own receiving-profile selection.
     selected_database = opencode_read_context.parse(old.history_context, sid).origin["database"]
-    header, body = wrapper.read_text().split("\n", 1)
+    wrapper_before = wrapper.read_text()
+    header, body = wrapper_before.split("\n", 1)
     wrapper.write_text(
         header
         + "\nimport os,sys\n"
@@ -565,6 +566,7 @@ try:
     else:
         config_file.write_bytes(config_before)
     assert service_bytes() == absent_service and not native_processes()
+    wrapper.write_text(wrapper_before)
     # Separate ordinary CLI target with explicit synthetic source, real cold writer.
     import_launch = root / "agents/cold-import/1"
     import_launch.mkdir(parents=True)
