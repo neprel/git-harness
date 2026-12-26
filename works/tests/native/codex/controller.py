@@ -1424,10 +1424,15 @@ try:
             ),
         )
         cli("sync", "--target", str(target_a.path), "--json")
-        with runtime.connection(a.native, Budget(remaining())) as other_connection:
+        with api.Client(a.endpoint.physical, a.owner.process, HOME, remaining()) as other_connection:
             a.finish()
+            # Holding a connection across human/UI lifetime is not one RPC budget.
+            other_connection.deadline = time.monotonic() + remaining()
             continued = other_connection.thread(a.native.session_id, a.cwd)
             assert continued.session_id == a.native.session_id
+            owned.server(a.owner.process, Path(a.native.endpoints["socket"]), a.cwd,
+                         HOME, Budget(remaining()), selected=target_a.path)
+            assert owned.endpoint_identity(Path(a.native.endpoints["socket"])) == a.endpoint
             report["other_native_connection_survives_view_exit"] = True
         prefix_a = a.path.read_bytes()
         before_a = read_registration(target_a)
@@ -1454,7 +1459,9 @@ try:
         b.finish()
         cold_first_b = native_session(target_b, read_registration(target_b))
         absent_b = storage.absent_source(cold_first_b, remaining())
-        replace_empty = absent_b and (
+        with runtime.connection(first_b, Budget(remaining())) as reader:
+            still_loaded_b = first_b.session_id in reader.loaded()
+        replace_empty = absent_b and not still_loaded_b and (
             runtime.writer_active(cold_first_b, Budget(remaining())) is False
         )
         if not absent_b:

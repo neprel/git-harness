@@ -31,7 +31,7 @@ from git_harness.harnesses.codex import (
     runtime,
     storage,
 )
-from git_harness.history import HistoryStore
+from git_harness.history import HistoryConflict, HistoryStore
 from git_harness.processes import ProcessIdentity
 from git_harness.runtime import Budget
 from git_harness.session import NativeSession, RuntimeOwner, Target, register
@@ -785,23 +785,28 @@ def test_explicit_fresh_helper_creates_then_resumes_exact_new_root(
     assert supervisor.receipts[0].target == target
 
 
-@pytest.mark.parametrize("change", [None, "lost-empty", "history-pin", "selection", "budget"])
+@pytest.mark.parametrize(("change", "writer"), [
+    (None, True), (None, False), (None, None), ("lost-empty", True),
+    ("history-pin", True), ("selection", True), ("budget", True),
+])
 def test_continue_live_zero_turn_root_keeps_exact_sid_without_creating_replacement(
-    ended_empty, workspace, monkeypatch, fake_clock, change
+    ended_empty, workspace, monkeypatch, fake_clock, change, writer
 ):
     from contextlib import contextmanager
 
-    from git_harness.harnesses.base import DiscoverResult
-
-    target, native, _ = ended_empty
+    target, native, home = ended_empty
     store = HistoryStore(target)
     store.enable()
     live = replace(native, owner=replace(native.owner, process=identity()))
+    endpoint = home / "app-server-control/app-server-control.sock"
+    endpoint.parent.mkdir(parents=True)
+    endpoint.touch()  # Metadata producer below is synthetic, never a Native listener.
     observations = []
-    monkeypatch.setattr(runtime, "writer_active", lambda *args: True)
-    monkeypatch.setattr(runtime, "discover", lambda request: DiscoverResult(live, ("current SDK",)))
+    monkeypatch.setattr(runtime, "writer_active", lambda *args: writer)
     @contextmanager
-    def connection(*args, **kwargs):
+    def connection(binary, selected, cwd, environment, budget, *, endpoint):
+        assert binary is None and selected == target and endpoint.parent.parent == home
+        assert cwd == native.launch_directory and environment["CODEX_HOME"] == str(home)
         def empty(sid, cwd):
             for locked in (store.lock_target, target):
                 with session.mutation_lock(locked, 0):
@@ -818,8 +823,9 @@ def test_continue_live_zero_turn_root_keeps_exact_sid_without_creating_replaceme
                     data = session.read_registration(target)
                     session.atomic_json(target.path, {**data, "codex": {"session_id": OTHER}})
             return True
-        yield SimpleNamespace(empty=empty)
-    monkeypatch.setattr(runtime, "connection", connection)
+        yield (SimpleNamespace(empty=empty, loaded=lambda: (SID,)),
+               live.owner.process, endpoint, home)
+    monkeypatch.setattr(launch, "_native_backend", connection)
     _, prepared = core_launch.prepare(
         target, store, {"codex": runtime.OwnedAdapter()}, workspace.environment,
         None, 2, preview=False, warning=lambda _: None,
@@ -875,6 +881,61 @@ def test_invalid_empty_plan_flags_cannot_change_selected_basis(
         core_launch.prepare(target, store, {"codex": adapter}, workspace.environment,
                             None, 2, preview=False, warning=lambda _: None)
     assert all(p.read_bytes() == raw for p, raw in before.items())
+
+
+@pytest.mark.parametrize("kind", [
+    "missing-endpoint", "not-loaded", "present", "paginated", "rpc-unknown", "refused",
+    "bad-alias", "duplicate-root",
+])
+def test_existing_zero_root_uncertainty_cannot_fall_through_to_fresh_replacement(
+    ended_empty, workspace, monkeypatch, kind
+):
+    from contextlib import contextmanager
+
+    target, native, home = ended_empty
+    endpoint = home / "app-server-control/app-server-control.sock"
+    endpoint.parent.mkdir(parents=True)
+    if kind == "bad-alias":
+        endpoint.symlink_to(endpoint.parent / "missing-physical")
+    elif kind != "missing-endpoint":
+        endpoint.touch()
+    calls, fresh_calls = [], []
+    original = launch._fresh_session
+    def fresh(*args, **kwargs):
+        fresh_calls.append(True)
+        return original(*args, **kwargs)
+    monkeypatch.setattr(launch, "_fresh_session", fresh)
+    monkeypatch.setattr(runtime, "writer_active", lambda *args: False)
+    @contextmanager
+    def metadata(binary, selected, cwd, environment, budget, *, endpoint):
+        assert binary is None and selected == target and endpoint.parent.parent == home
+        calls.append("readonly")
+        if kind == "refused":
+            raise ConnectionRefusedError
+        if kind == "bad-alias":
+            raise FileNotFoundError
+        def loaded():
+            if kind == "rpc-unknown":
+                raise api.APIError("unknown Native response")
+            return (OTHER,) if kind == "not-loaded" else (
+                (SID, SID) if kind == "duplicate-root" else (SID, OTHER)
+            )
+        yield (SimpleNamespace(loaded=loaded, empty=lambda *args: kind == "present"),
+               identity(), endpoint, home)
+    monkeypatch.setattr(launch, "_native_backend", metadata)
+    before = target.path.read_bytes()
+    request = LaunchRequest(workspace.work, target.path, workspace.environment, SID)
+    if kind in {"paginated", "rpc-unknown", "refused", "bad-alias", "duplicate-root"}:
+        with pytest.raises(HistoryConflict):
+            launch.plan(request)
+        assert not fresh_calls
+    else:
+        plan = launch.plan(request)
+        assert plan.empty_resume is (kind == "present")
+        assert plan.fresh_session is (kind != "present")
+        assert bool(fresh_calls) is (kind != "present")
+    assert target.path.read_bytes() == before
+    assert len(calls) == (0 if kind == "missing-endpoint" else 1)
 
 
 def test_source_appearing_during_bootstrap_refuses_registration_and_cleans_owned_children(

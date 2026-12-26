@@ -384,7 +384,7 @@ def test_native_lifetime_joins_real_peer_without_backend_cleanup(
             assert (identity, selected_endpoint, selected_home) == (backend, address, home)
             assert native.thread(SID, workspace.work).session_id == SID
         assert address.is_symlink()
-    assert calls == (["start", "verify"] if fresh else ["verify"])
+    assert calls == (["start", "verify", "verify"] if fresh else ["verify", "verify"])
 
 
 @pytest.mark.parametrize("result", [

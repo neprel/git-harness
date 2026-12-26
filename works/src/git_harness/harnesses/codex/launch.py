@@ -118,8 +118,8 @@ def _fresh_session(request, *, budget=None, source=None):
 def plan(request):
     cwd, environment = _route(request)
     budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
-    fresh = _fresh_session(request, budget=budget)
-    empty_resume = not fresh and _empty_resume(request, budget)
+    empty_resume = _empty_resume(request, budget, cwd=cwd, environment=environment)
+    fresh = not empty_resume and _fresh_session(request, budget=budget)
     invocation = installed_invocation(module="git_harness.harnesses.codex.launch")
     argv = (
         *invocation,
@@ -134,7 +134,7 @@ def plan(request):
     )
 
 
-def _empty_resume(request, budget):
+def _empty_resume(request, budget, *, cwd, environment):
     """Qualify only a current, complete zero-turn root at the requested SID."""
     if request.session_id is None:
         return False
@@ -153,25 +153,31 @@ def _empty_resume(request, budget):
     native = native_session(target, data)
     if native.history_context is None or not storage.absent_source(native, budget.remaining()):
         return False
-    from ..base import DiscoverRequest
-    from .runtime import connection, discover
-
+    address = native.endpoints.get("socket")
+    endpoint = Path(address) if address is not None else (
+        read_context.home(native) / "app-server-control/app-server-control.sock"
+    )
+    if not endpoint.exists() and not endpoint.is_symlink():
+        return False  # Cold addressing only; fresh still requires strict absent/inactive proof.
     try:
-        result = discover(DiscoverRequest(
-            target.launch_directory, request.environment, request.session_id, native.endpoints,
-            history_context=native.history_context, registration_path=target.path,
-            timeout=budget.remaining(),
-        ))
-        current = replace(result.session, owner=replace(
-            result.session.owner, agent_id=data["agent_id"]
-        ))
-        with connection(current, budget, selected=target.path) as client:
-            empty = client.empty(request.session_id, target.launch_directory)
+        # Existing endpoint is mandatory: metadata lookup never starts a daemon.
+        with _native_backend(None, target, cwd, environment, budget, endpoint=endpoint) as (
+            client, _, _, _
+        ):
+            loaded = client.loaded()
+            if request.session_id not in loaded:
+                return False  # Not loaded is not source absence; fresh rechecks the file/lock.
+            if loaded.count(request.session_id) != 1:
+                raise HistoryConflict("Codex selected loaded root is ambiguous")
+            if not client.empty(request.session_id, cwd):
+                raise HistoryConflict("Codex loaded root has no complete empty history proof")
         if not same_registration(read_registration(target), data):
             raise HistoryConflict("Codex selected empty root changed during planning")
-        return empty and storage.absent_source(native, budget.remaining())
-    except (api.APIError, OSError, psutil.Error):
-        return False  # Ordinary Native launch/history handling keeps its refusal.
+        if not storage.absent_source(native, budget.remaining()):
+            raise HistoryConflict("Codex empty Native source changed during planning")
+        return True
+    except (api.APIError, OSError, psutil.Error) as error:
+        raise HistoryConflict("Codex existing empty root could not be verified") from error
 
 
 def _identity(child):
@@ -189,6 +195,8 @@ def _native_backend(binary, target, cwd, environment, budget, *, endpoint=None):
     home = storage.native_home(environment)
     version = None
     if endpoint is None:
+        if binary is None:
+            raise api.APIError("Codex Native startup requires an explicit executable")
         try:
             result = subprocess.run(
                 (str(binary), "app-server", "daemon", "start"),
@@ -231,6 +239,9 @@ def _native_backend(binary, target, cwd, environment, budget, *, endpoint=None):
             raise api.APIError("Codex Native endpoint changed during connection")
         _provider_environment(client, identity, cwd, environment)
         yield client, identity, endpoint, home
+        owned.server(identity, endpoint, cwd, home, budget, selected=target.path)
+        if owned.endpoint_identity(endpoint) != captured:
+            raise api.APIError("Codex Native endpoint changed during lookup")
 
 
 def _provider_environment(client, identity, cwd, environment):
