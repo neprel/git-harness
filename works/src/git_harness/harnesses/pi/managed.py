@@ -10,7 +10,7 @@ import psutil
 from ...defaults import DEFAULTS, Environment
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
-from ...history import HistoryConflict, _boundary
+from ...history import HistoryConflict, NativeCursor, _boundary, _cursor_record
 from ...processes import ProcessIdentity
 from ...runtime import Budget
 from ...session import (
@@ -202,10 +202,13 @@ def live_read(request):
             after = os.fstat(stream.fileno())
         selected = path.stat()
     except FileNotFoundError as error:
-        if request.allow_empty and request.cursor is None and first["leaf_id"] is None:
+        if (request.allow_empty and request.cursor is None and first["leaf_id"] is None
+                and read_context.decode(session).get("import") is None):
             second = current(session, budget)
             if first == second and not path.exists():
                 return MissingHistory(session, "empty")
+        if request.cursor is not None or read_context.decode(session).get("import") is not None:
+            raise  # Classify exact known-file absence in the owning read entrypoint.
         # SDK assigns the path before first persistence. Absence is not an empty
         # branch and must not cause common sync to restore/create another SID.
         raise HistoryConflict("Pi native history has not been verified on disk") from error
@@ -348,19 +351,29 @@ class ManagedAdapter(Adapter):
     def read_history(self, request):
         request = replace(request, session=read_context.read_locator(request.session))
         try:
-            ended = storage.ended(request.session)
-            if ended:
-                return storage.read_checkpoint(request)
-            if request.session.owner is None:
+            if request.session.owner is None or storage.ended(request.session):
                 return storage.read_checkpoint(request)
             return live_read(request)
         except FileNotFoundError as error:
             # A socket can disappear while its owner exits. That does not say
             # whether the exact transcript, including an unsynced suffix, exists.
-            path = read_context.decode(request.session)["session_file"]
+            origin = read_context.decode(request.session)
+            path = origin["session_file"]
             try:
                 path.lstat()
             except FileNotFoundError:
+                cursor = request.cursor
+                if cursor is not None:
+                    if not isinstance(cursor, NativeCursor):
+                        raise HistoryConflict("Pi missing source has an invalid cursor") from None
+                    _cursor_record(cursor)
+                    if ((cursor.harness, cursor.session_id, cursor.format_version)
+                            != ("pi", request.session.session_id, history.FORMAT)
+                            or cursor.record_count < 1 or type(cursor.byte_offset) is not int
+                            or cursor.byte_offset <= 0 or cursor.last_record_id is None):
+                        raise HistoryConflict("Pi missing source has a foreign cursor") from None
+                if origin.get("import") is not None or cursor is not None:
+                    return MissingHistory(request.session)
                 if storage.ended(request.session):
                     return MissingHistory(
                         request.session,

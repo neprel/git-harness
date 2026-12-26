@@ -737,7 +737,8 @@ def test_known_missing_source_reaches_core_saved_choice_without_inactivity(
         writer.checkpoint(SourceIdentity("antigravity", native_session.session_id), exported.events,
                           exported.cursor, initialize_source=True,
                           history_context=native_session.history_context)
-    native_session.history_path.unlink()
+    path = profile / "conversations" / (native_session.session_id + ".db")
+    path.unlink()
     before = store.pin()
     monkeypatch.setattr(runtime, "require_inactive_profile", lambda *a, **k: pytest.fail(
         "read absence must not require inactive Native writers"))
@@ -751,16 +752,16 @@ def test_known_missing_source_reaches_core_saved_choice_without_inactivity(
         launch.prepare(target, store, {"antigravity": adapter}, request.environment, None, 2,
                        preview=False, warning=lambda _: None)
     assert error.value.code == "cancelled" and len(questions) == 1
-    assert store.pin() == before and not native_session.history_path.exists()
+    assert store.pin() == before and not path.exists()
 
 
 @pytest.mark.parametrize("change", ["sid", "format", "hash", "offset", "no-origin"])
 def test_missing_ag_source_does_not_accept_foreign_or_unbound_cursor(destination, change):
-    request, _, _ = destination
+    request, profile, _ = destination
     adapter = Adapter()
     native_session = adapter.write_history(request).session
     cursor = adapter.read_history(ReadHistoryRequest(native_session, 2)).cursor
-    native_session.history_path.unlink()
+    (profile / "conversations" / (native_session.session_id + ".db")).unlink()
     if change == "sid":
         cursor = replace(cursor, session_id="another")
     elif change == "format":

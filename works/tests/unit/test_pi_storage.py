@@ -346,3 +346,55 @@ def test_cold_source_without_import_or_old_process_uses_exact_saved_header(incom
     )
     assert repeated.events == repeated.losses == () and repeated.cursor == result.cursor
     assert managed.ManagedAdapter().probe(ProbeRequest(selected, 2)).available is None
+
+
+def test_known_missing_pi_source_reaches_core_choice_without_old_process(incoming, monkeypatch):
+    import sys
+
+    from git_harness import launch, session
+    from git_harness.harnesses.pi.adapter import Adapter
+    from git_harness.history import HistoryStore, SourceIdentity
+
+    native_session = storage.materialize(incoming).session
+    adapter = Adapter()
+    exported = adapter.read_history(ReadHistoryRequest(native_session, 2))
+    target = session.Target(
+        incoming.launch_directory / "missing-pi.json", incoming.launch_directory,
+    )
+    session.atomic_json(target.path, {"agent_id": "known-source", "harness": "pi",
+                                      "pi": {"session_id": native_session.session_id}})
+    store = HistoryStore(target)
+    with store.writer(create=True) as writer:
+        writer.checkpoint(SourceIdentity("pi", native_session.session_id), exported.events,
+                          exported.cursor, initialize_source=True,
+                          history_context=native_session.history_context)
+    native_session.history_path.unlink()
+    before = store.pin()
+    monkeypatch.setattr(storage, "ended", lambda _: pytest.fail("old-process read admission"))
+    result = adapter.read_history(ReadHistoryRequest(native_session, 2, exported.cursor))
+    assert result.reason == "not_found"
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+    questions = []
+    monkeypatch.setattr("builtins.input", lambda prompt: questions.append(prompt) or "no")
+    with pytest.raises(GitHarnessError) as error:
+        launch.prepare(target, store, {"pi": adapter}, incoming.environment, None, 2,
+                       preview=False, warning=lambda _: None)
+    assert error.value.code == "cancelled" and len(questions) == 1
+    assert store.pin() == before and not native_session.history_path.exists()
+
+
+@pytest.mark.parametrize("change", ["sid", "format", "hash", "offset", "count", "last"])
+def test_missing_pi_source_does_not_accept_a_foreign_cursor(incoming, change):
+    native_session = storage.materialize(incoming).session
+    adapter = managed.ManagedAdapter()
+    exported = adapter.read_history(ReadHistoryRequest(native_session, 2))
+    cursor = exported.cursor
+    native_session.history_path.unlink()
+    altered = {
+        "sid": {"session_id": "other"}, "format": {"format_version": "unknown"},
+        "hash": {"prefix_sha256": "invalid"}, "offset": {"byte_offset": None},
+        "count": {"record_count": 0}, "last": {"last_record_id": None},
+    }[change]
+    with pytest.raises(GitHarnessError):
+        adapter.read_history(ReadHistoryRequest(native_session, 2, replace(cursor, **altered)))

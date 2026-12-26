@@ -372,8 +372,9 @@ def test_configured_directory_and_filename_flow_to_actual_import_selection(impor
     assert not (workspace.work / ".harness").exists()
 
 
+@pytest.mark.parametrize("missing_candidate", [False, True])
 def test_uncertain_import_recovers_same_candidate_without_republishing(
-    pi_source, workspace, monkeypatch
+    pi_source, workspace, monkeypatch, missing_candidate,
 ):
     target, adapters = pi_source
     publish, read = storage.materialize, storage.read_checkpoint
@@ -405,6 +406,19 @@ def test_uncertain_import_recovers_same_candidate_without_republishing(
     assert pending["candidate"]["source"]["session_id"] == calls[0].session_id
     path = calls[0].history_path
     prefix = path.read_bytes()
+    if missing_candidate:
+        from git_harness import launch
+        from git_harness.history import HistoryConflict
+
+        path.unlink()
+        store = HistoryStore(target)
+        pin = store.pin()
+        monkeypatch.setattr("builtins.input", lambda _: pytest.fail("pending import fallback"))
+        with pytest.raises(HistoryConflict, match="materialized native history is missing"):
+            launch.prepare(target, store, adapters, workspace.environment, "pi", 2,
+                           preview=False, warning=lambda _: None)
+        assert store.pin() == pin and store._pending() == pending and len(calls) == 1
+        return
     result = synchronize(
         HistoryStore(target),
         adapters,

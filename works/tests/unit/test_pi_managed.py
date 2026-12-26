@@ -419,6 +419,9 @@ def test_live_zero_turn_waits_for_exact_empty_sdk_without_fabricated_cursor(
         result = managed.live_read(request)
         assert isinstance(result, MissingHistory) and result.reason == "empty"
         assert len(calls) == 5  # Initial stable read3 + exact empty SDK before/after2.
+    elif change == "prior-cursor":
+        result = managed.ManagedAdapter().read_history(request)
+        assert isinstance(result, MissingHistory) and result.reason == "not_found"
     else:
         with pytest.raises(HistoryConflict):
             managed.live_read(request)
