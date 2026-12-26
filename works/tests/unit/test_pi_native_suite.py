@@ -1830,6 +1830,13 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
             while not (root/'allow-import').exists():time.sleep(.01)
             return original_write(request)
         adapter.write_history=delayed_write
+        original_read=adapter.read_history
+        def delayed_read(request):
+            if request.session.session_id!='A':
+                (root/'readback-entered').touch()
+                while not (root/'allow-readback').exists():time.sleep(.01)
+            return original_read(request)
+        adapter.read_history=delayed_read
         print('CHOICE_READY',flush=True)
         arguments=build_parser().parse_args(sys.argv[2:])
         requested=resolve_target(arguments.target,root,Environment.from_environ(os.environ))
@@ -1893,7 +1900,13 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
             view.choose_saved_history(data, pin)
             view.wait(lambda: (workspace.work / "import-entered").exists())
             canonical = [event.event_id for event in store.snapshot().events]
-            calls = {"old": False, "copied": False, "published": False, "sdk": 0}
+            calls = {
+                "old": False,
+                "candidate": False,
+                "copied": False,
+                "published": False,
+                "sdk": 0,
+            }
             original_read = read_registration
             original_pump = view.pump
             adapter = HistoryHarness("pi", workspace.work / "native")
@@ -1902,6 +1915,8 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 selected = original_read(target)
                 if selected["pi"]["session_id"] == "A":
                     calls["old"] = True
+                elif import_metadata(selected["pi"])["unresolved"] is not None:
+                    calls["candidate"] = True
                 else:
                     calls["copied"] = True
                 return selected
@@ -1929,6 +1944,8 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 original_pump()
                 if calls["old"]:
                     (workspace.work / "allow-import").touch()
+                if calls["candidate"]:
+                    (workspace.work / "allow-readback").touch()
                 if not calls["copied"] or calls["published"]:
                     return
                 selected = original_read(target)
@@ -2002,7 +2019,13 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 )
                 receiving, result = consumer["receiving"], consumer["_"]
                 assert receiving.owner.process.pid == view.pid and result.available is True
-                assert calls == {"old": True, "copied": True, "published": True, "sdk": 1}
+                assert calls == {
+                    "old": True,
+                    "candidate": True,
+                    "copied": True,
+                    "published": True,
+                    "sdk": 1,
+                }
                 result = json.loads((workspace.work / "result.json").read_text())
                 assert result["sid"] == receiving.session_id != "A" and result["writes"] == 1
                 (workspace.work / "finish").touch()

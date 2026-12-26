@@ -335,13 +335,20 @@ class View:
                     and pending["location"] is None
                 )
                 return None  # Never query the known ended A endpoint during import.
-            assert metadata["unresolved"] is None
             copied = metadata["imports"].get(sid)
             assert copied is not None and copied["canonical"] == canonical and copied["native"]
             assert metadata["imports"] == {**original["imports"], sid: copied}
             if candidate is None:
                 candidate = (sid, copied)
             assert candidate == (sid, copied)
+            pending = metadata["unresolved"]
+            if pending is not None:
+                assert (
+                    pending
+                    == {"canonical": canonical, "candidate": sid, "location": copied["location"]}
+                    and not addresses
+                )
+                return None  # Core still owes its exact readback, not an SDK-ready import.
             if not addresses:
                 return None  # Verified copied data is not an action association.
             assert addresses == {"socket": section.get("socket")} and section["socket"]
