@@ -27,7 +27,6 @@ from git_harness.history import (
     PortableEvent,
     Provenance,
     Role,
-    SourceIdentity,
     SyncRequest,
     ToolCallContent,
     ToolResultContent,
@@ -48,6 +47,7 @@ from git_harness.session import (
     native_session,
     read_registration,
     register,
+    retained_native_sessions,
 )
 from tests.integration.test_worker_lifecycle import arguments as worker_arguments
 from tests.integration.test_worker_lifecycle import spawn as spawn_worker
@@ -188,16 +188,7 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
     adapters = {**adapters, "fixture": seed}
     # Seed materialization is setup, not the tested cross-harness route.
     initial = synchronize(store, adapters, request.environment, SyncRequest(5, harness=source))
-    with store.writer(timeout=5) as writer:
-        initial_session = writer.snapshot.sessions[
-            SourceIdentity(source, initial.target_session_id).key
-        ]
-    native = NativeSession(
-        source,
-        initial.target_session_id,
-        request.launch_directory,
-        history_context=initial_session.history_context,
-    )
+    native = mapped_session(store, source, initial.target_session_id)
     observed = adapters[source].read_history(ReadHistoryRequest(native, 5))
     assert meaningful(observed.events) == meaningful(values, source)
     native = observed.session
@@ -211,19 +202,15 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
     assert after.events == before.events and len({event.event_id for event in after.events}) == len(
         values
     )
-    with store.writer(timeout=5) as writer:
-        entry = writer.snapshot.sessions[
-            SourceIdentity(destination, imported.target_session_id).key
-        ]
-    receiving = NativeSession(
-        destination,
-        imported.target_session_id,
-        request.launch_directory,
-        history_context=entry.history_context,
-    )
+    receiving = mapped_session(store, destination, imported.target_session_id)
     readback = adapters[destination].read_history(ReadHistoryRequest(receiving, 5))
     assert meaningful(readback.events) == meaningful(values, destination)
-    assert readback.projection.event_count == len(values)
+    from git_harness.history_origins import import_metadata
+    identity = import_metadata(read_registration(target)[destination])["imports"][
+        receiving.session_id
+    ]
+    assert identity["canonical"] == [event.event_id for event in before.events]
+    assert readback.projection is None
     for name, result in ((source, initial), (destination, imported)):
         if name == "opencode":
             losses = {loss.reason: loss.count for loss in result.projection_losses}
@@ -256,14 +243,12 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
 
 
 def mapped_session(store, name, sid):
-    entry = store.snapshot().sessions[SourceIdentity(name, sid).key]
-    return NativeSession(
-        name, sid, store.target.launch_directory, history_context=entry.history_context
-    )
+    (native,) = retained_native_sessions(store.target, name, sid)
+    return native
 
 
 def register_ended_model(target, native, adapters, processes):
-    """Model a native owner receipt using a real disposable local process.
+    """Model actual callback process association with a disposable Python process.
 
     This supplies only synthetic callback authority. Native ancestry, executable
     verification and live enrollment remain the separate accepted adapter tests.
@@ -364,18 +349,22 @@ def test_ended_import_with_appended_native_turn_checkpoints_once_and_switches(
             },
         }
     before = store.snapshot()
-    entry = before.sessions[SourceIdentity(name, native.session_id).key]
+    from git_harness.history_origins import import_metadata
+    identity = import_metadata(read_registration(target)[name])["imports"][native.session_id]
+    physical = {store.root / part.name: (store.root / part.name).read_bytes()
+                for part in before.segments}
     with path.open("ab") as stream:
         stream.write((json.dumps(record) + "\n").encode())
     first = synchronize(store, adapters, request.environment, SyncRequest(5))
     after = store.snapshot()
-    assert first.added_count == 1 and after.events[:-1] == before.events
-    assert after.events[-1].content.text == "one new native suffix"
-    updated = after.sessions[entry.source.key]
-    assert updated.projection == entry.projection
-    assert updated.imported_cursor == entry.imported_cursor
-    assert updated.projection_losses == entry.projection_losses
-    assert updated.source_losses == entry.source_losses
+    old_ids = {event.event_id for event in before.events}
+    added = tuple(event for event in after.events if event.event_id not in old_ids)
+    assert first.added_count == 1 and len(added) == 1
+    assert added[0].content.text == "one new native suffix"
+    assert tuple(event for event in after.events if event.event_id in old_ids) == before.events
+    assert all(path.read_bytes().startswith(raw) for path, raw in physical.items())
+    retained = import_metadata(read_registration(target)[name])["imports"][native.session_id]
+    assert retained == identity
     repeated = synchronize(store, adapters, request.environment, SyncRequest(5))
     assert repeated.added_count == 0 and store.snapshot() == after
     switched = synchronize(store, adapters, request.environment, SyncRequest(5, harness="codex"))
