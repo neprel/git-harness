@@ -538,3 +538,39 @@ def test_parent_refuses_missing_ambiguous_or_changed_frontend(workspace, monkeyp
         )
         with pytest.raises(service.APIError):
             service.discover(request)
+
+
+@pytest.mark.parametrize("selection", ["captured", "explicit", "alias", "foreign"])
+def test_send_honors_provided_native_target_before_client_or_queue(
+    workspace, monkeypatch, selection,
+):
+    from unittest.mock import Mock
+
+    from git_harness.delivery import DeliveryResult, DeliveryStatus
+    from git_harness.harnesses.opencode import send as operation
+
+    with native_witness(workspace, monkeypatch) as (native, state):
+        target = workspace.work / "agent.json"
+        target.write_text("{}")
+        if selection == "captured":
+            supplied = None
+        elif selection == "alias":
+            supplied = workspace.work / "alias.json"
+            supplied.symlink_to(target)
+        elif selection == "foreign":
+            supplied = workspace.work / "foreign.json"
+            supplied.write_text("{}")
+        else:
+            supplied = target
+        queue = Mock(return_value=DeliveryResult(DeliveryStatus.ACCEPTED, "complete", "native"))
+        client = Mock(return_value=(SimpleNamespace(queue=queue), native.owner.process))
+        monkeypatch.setattr(operation, "native_client", client)
+        result = operation.send(SendRequest(native, "literal", 1, native.owner, supplied))
+        if selection == "foreign":
+            assert result.status is DeliveryStatus.UNCERTAIN
+            client.assert_not_called()
+            queue.assert_not_called()
+        else:
+            assert result.status is DeliveryStatus.ACCEPTED
+            client.assert_called_once_with(native)
+            queue.assert_called_once()

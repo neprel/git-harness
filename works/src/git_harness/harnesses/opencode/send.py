@@ -22,7 +22,10 @@ def send(request):
         if native.owner is None or native.owner != request.expected_owner:
             return uncertain
         value, _ = reference(native)
-        target = Path(value["target"])
+        target = (
+            request.registration_path.resolve()
+            if request.registration_path is not None else Path(value["target"])
+        )
         before = current(native, budget.remaining(), target=target)
         if before["state"] != "root" or before["session_id"] != native.session_id:
             return uncertain
