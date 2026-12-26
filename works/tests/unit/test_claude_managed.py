@@ -257,4 +257,5 @@ def test_history_wrapper_preserves_captured_origin_without_caller_profile(worksp
     result = adapter.read_history(ReadHistoryRequest(written.session, 5))
     assert result.events[0].content.text == "captured 世界"
     assert captured == managed.storage.native_home(workspace.environment)
-    assert result.projection == request.projection
+    assert result.projection is None and written.projection == request.projection
+    assert result.events == written.imported_events

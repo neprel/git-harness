@@ -371,6 +371,7 @@ def test_current_discovery_probe_and_submission_ignore_unusable_legacy_authority
         if saved_origin:
             history_origins.preserve(target, recipient.native)
     legacy = target.runtime_directory / "owners.json"
+    legacy.parent.mkdir(mode=0o700, exist_ok=True)
     raw = json.dumps(
         {
             "version": 2,

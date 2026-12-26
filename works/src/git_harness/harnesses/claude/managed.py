@@ -1,4 +1,4 @@
-"""Owned runtime operations and sealed fresh-history import observations."""
+"""Current Native association and ordinary managed operations."""
 
 import os
 from dataclasses import replace
@@ -20,17 +20,19 @@ from ...session import (
 )
 from ...validation import duration
 from ..base import Activity, Capabilities, Capability, DiscoverResult, ProbeResult, Unsupported
-from . import import_activity, inbox, launch, metadata, read_context, storage, supervisor
+from . import inbox, launch, metadata, read_context, storage, supervisor
 from .adapter import Adapter
 from .history import session_id
 
 _process = psutil.Process
+
+
 def _metadata_probe(request, budget):
     native = request.session
     if native.owner is None:
-        active = import_activity.active(replace(request, timeout=budget.remaining()))
-        return ProbeResult(active, Activity.BUSY if active else Activity.OFFLINE,
-                           "Native-published writer observation for the sealed projection")
+        return ProbeResult(
+            None, Activity.UNKNOWN, "Claude current Native association is unverified"
+        )
     identity = native.owner.process
     if process_alive(identity) is False:
         return ProbeResult(False, Activity.OFFLINE, "captured Native frontend has ended")
@@ -38,7 +40,8 @@ def _metadata_probe(request, budget):
     environment = process.environ()
     home = read_context.home(native)
     if (
-        process.create_time() != identity.created_at or process.uids().real != os.geteuid()
+        process.create_time() != identity.created_at
+        or process.uids().real != os.geteuid()
         or Path(process.cwd()).resolve() != native.launch_directory
         or storage.native_home(environment) != home
     ):
@@ -51,22 +54,29 @@ def _metadata_probe(request, budget):
     target = Target(launch.selected_file(str(path)), native.launch_directory) if path else None
     data = read_registration(target) if target else None
     if data is not None and (
-        data["agent_id"] != native.owner.agent_id or data["harness"] != "claude"
+        data["agent_id"] != native.owner.agent_id
+        or data["harness"] != "claude"
         or data["claude"]["session_id"] != native.session_id
         or data["claude"].get("socket") != native.endpoints.get("socket")
     ):
         raise supervisor.OwnedUnknown("Claude selected Native recipient differs")
-    state = metadata.observe(home, identity.pid, native.session_id,
-                             native.launch_directory, budget.remaining())
+    state = metadata.observe(
+        home, identity.pid, native.session_id, native.launch_directory, budget.remaining()
+    )
     if (
-        state.pid != identity.pid or state.created_at != identity.created_at
-        or state.session_id != native.session_id or state.status not in {"idle", "busy"}
+        state.pid != identity.pid
+        or state.created_at != identity.created_at
+        or state.session_id != native.session_id
+        or state.status not in {"idle", "busy"}
         or process.create_time() != identity.created_at
         or (data is not None and not same_registration(read_registration(target), data))
     ):
         raise supervisor.OwnedUnknown("Claude Native selection changed during observation")
-    return ProbeResult(True, Activity.BUSY if state.status == "busy" else Activity.UNKNOWN,
-                       "Claude native Inbox Socket is unavailable")
+    return ProbeResult(
+        True,
+        Activity.BUSY if state.status == "busy" else Activity.UNKNOWN,
+        "Claude native Inbox Socket is unavailable",
+    )
 
 
 def probe(request, transport=None):
@@ -87,8 +97,10 @@ def discover_caller(request):
     payload = request.hook_payload
     if payload is not None and payload.get("hook_event_name") != "SessionStart":
         raise supervisor.OwnedUnknown("Claude hook is not a Native startup observation")
-    sid = request.session_id or (payload or {}).get("session_id") or request.environment.get(
-        "CLAUDE_CODE_SESSION_ID"
+    sid = (
+        request.session_id
+        or (payload or {}).get("session_id")
+        or request.environment.get("CLAUDE_CODE_SESSION_ID")
     )
     sid = session_id(sid)
     if payload is not None and payload.get("cwd") != str(request.launch_directory):
@@ -106,25 +118,38 @@ def discover_caller(request):
                 or "CLAUDE_CODE_PROJECT_DIR_NAME" in environment
             ):
                 continue
-            state = metadata.observe(home, identity.pid, sid, request.launch_directory,
-                                     budget.remaining())
+            state = metadata.observe(
+                home, identity.pid, sid, request.launch_directory, budget.remaining()
+            )
             if (
-                state.pid != identity.pid or state.created_at != identity.created_at
-                or state.session_id != sid or state.cwd != request.launch_directory
+                state.pid != identity.pid
+                or state.created_at != identity.created_at
+                or state.session_id != sid
+                or state.cwd != request.launch_directory
                 or state.status not in {"idle", "busy"}
             ):
                 continue
             selected = environment.get(launch.REGISTRATION)
-            if (request.registration_path is not None and selected is not None
-                    and launch.selected_file(selected) != request.registration_path):
+            if (
+                request.registration_path is not None
+                and selected is not None
+                and launch.selected_file(selected) != request.registration_path
+            ):
                 continue
             native = NativeSession(
-                "claude", sid, request.launch_directory,
+                "claude",
+                sid,
+                request.launch_directory,
                 owner=RuntimeOwner("", identity),
             )
-            native = replace(native, history_context=read_context.encode(
-                native, home, client_version=state.client_version,
-            ))
+            native = replace(
+                native,
+                history_context=read_context.encode(
+                    native,
+                    home,
+                    client_version=state.client_version,
+                ),
+            )
             endpoints = inbox.hook_endpoint(request.environment)
             if endpoints:
                 endpoints = inbox.bind_endpoint(native, endpoints["socket"], budget.remaining())
