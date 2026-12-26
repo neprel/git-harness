@@ -265,7 +265,7 @@ def supervisor(workspace, monkeypatch):
             events.append("thread-start")
             if state.start_error:
                 raise api.APIError("unknown creation")
-            return state.fresh_sid
+            return api.CreatedThread(state.fresh_sid, None)
 
         def loaded(self):
             return (SID, OTHER)  # Unrelated shared roots do not select this TUI's SID.
@@ -282,9 +282,9 @@ def supervisor(workspace, monkeypatch):
             events.append("rpc-close")
 
     def start_fresh(client, cwd, home, budget):
-        sid = client.start(cwd)
+        created = client.start(cwd)
         events.append("persisted-source-verified")
-        return sid
+        return created.session_id
 
     monkeypatch.setattr(launch, "_start_fresh", start_fresh)
     monkeypatch.setattr(launch, "_native_backend", backend)

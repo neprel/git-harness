@@ -1624,3 +1624,43 @@ def test_seed_and_resumed_message_consume_actual_completed_cli_output(payload, e
         with pytest.raises(AssertionError):
             exec(program, namespace)
     assert len(calls) == 1 and calls[0][0][4:6] == ["message", "literal-" + payload]
+
+
+@pytest.mark.parametrize("ready", [True, False])
+def test_reload_completion_precedes_new_sdk_query_and_is_not_readiness(ready):
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    main = next(n for n in ast.parse(path.read_text()).body if isinstance(n, ast.Try))
+    start = next(i for i,n in enumerate(main.body) if isinstance(n, ast.Assign)
+                 and any(isinstance(t,ast.Name) and t.id == "reload_offset" for t in n.targets))
+    end = next(i for i,n in enumerate(main.body[start:],start)
+               if isinstance(n,ast.Expr) and isinstance(n.value,ast.Call)
+               and isinstance(n.value.func,ast.Attribute) and n.value.func.attr == "quit")
+    events = []
+    native = SimpleNamespace(session_id="same", owner="same", endpoints={"socket":"new"})
+
+    def completion(offset):
+        assert events == ["command"] and offset == 3
+        events.append("complete")
+
+    def idle():
+        assert events == ["command", "complete"]
+        events.append("sdk")
+        if not ready:
+            raise RuntimeError("actual SDK unavailable after completion")
+        return native, object()
+
+    namespace = {"a": SimpleNamespace(
+                 output=b"old", command=lambda command: events.append("command"),
+                 wait_reload_complete=completion, wait=lambda callback: callback()),
+                 "initial": SimpleNamespace(
+                     session_id="same", owner="same", endpoints={"socket":"old"}),
+                 "idle": idle, "original_endpoint": SimpleNamespace(exists=lambda: False),
+                 "read_workers": lambda *args: ["exact-worker"], "target": object(),
+                 "workers": ["exact-worker"], "asdict": lambda value: {}, "report": {}}
+    program = compile(ast.Module(body=main.body[start:end],type_ignores=[]), str(path), "exec")
+    if ready:
+        exec(program,namespace)
+    else:
+        with pytest.raises(RuntimeError,match="actual SDK unavailable"):
+            exec(program,namespace)
+    assert events == ["command", "complete", "sdk"]

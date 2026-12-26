@@ -45,6 +45,12 @@ class QueueReceipt:
     client_message_id: str
 
 
+@dataclass(frozen=True)
+class CreatedThread:
+    session_id: str
+    path: Path | None
+
+
 def _fresh_observation(stage, row):
     """Closed already-computed facts; diagnostic failure never affects creation."""
     with suppress(Exception):
@@ -329,7 +335,7 @@ class Client:
             raise APIError("Codex configured provider is unverified")
         return provider
 
-    def start(self, cwd: Path) -> str:
+    def start(self, cwd: Path) -> CreatedThread:
         """Create one zero-turn root using the receiving Native configuration.
 
         Pinned thread/start loads configuration for cwd and applies Native project
@@ -384,10 +390,9 @@ class Client:
             or "path" not in complete
         ):
             raise APIError("Codex fresh complete history is unverified")
-        if complete["path"] is not None:
-            _path(complete["path"])
+        persisted_path = _path(complete["path"]) if complete["path"] is not None else None
         self._current()
-        return identifier
+        return CreatedThread(identifier, persisted_path)
 
     def empty(self, identifier: str, cwd: Path) -> bool:
         """Prove a complete empty legacy history, never infer omitted/page contents."""

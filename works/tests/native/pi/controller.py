@@ -434,13 +434,13 @@ def _observe_probe_call(phase, callback):
                         frame = frame.tb_next
                     code = getattr(error, "code", None)
                     errno = getattr(error, "errno", None)
-                    report["discover_failure"] = {
+                    report.setdefault("discover_failure", {
                         "class": type(error).__name__[:64],
                         "code": code if isinstance(code, str) and re.fullmatch(
                             r"[a-zA-Z_][a-zA-Z_0-9]{0,63}", code) else None,
                         "errno": errno if type(errno) is int and 0 <= errno <= 65535 else None,
                         "site": point,
-                    }
+                    })
                 facts = report["failure_observation"]
                 if facts.get("probe_error_phase") is None:
                     metadata = (None,) * 5
@@ -670,6 +670,7 @@ try:
     timer_identity = ProcessIdentity(workers[0]["pid"], workers[0]["created_at"])
     reload_offset = len(a.output)
     a.command("/reload")
+    a.wait_reload_complete(reload_offset)
     reloaded, _ = a.wait(
         lambda: value if (value := idle()) and value[0].endpoints != initial.endpoints else None
     )
@@ -677,7 +678,6 @@ try:
     report["reloaded"] = asdict(reloaded)
     assert not original_endpoint.exists()
     assert read_workers(target, "timers") == workers
-    a.wait_reload_complete(reload_offset)
     a.quit()
     assert not Path(reloaded.endpoints["socket"]).exists()
     assert not any(worker["status"] == "running" for worker in read_workers(target, "timers"))

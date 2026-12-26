@@ -198,7 +198,10 @@ def test_closed_discover_failure_is_observed_before_adapter_suppresses_it(tmp_pa
 
     with pytest.raises(OSError) as error:
         scope["_observe_probe_call"](2, discover_current)(None)
-    assert error.value is primary and report["discover_failure"]["errno"] == errno.EACCES
+    assert error.value is primary
+    # Cleanup/later probes cannot replace the first selected primary failure.
+    assert report["discover_failure"]["class"] == "ValueError"
+    assert report["discover_failure"]["site"]["function"] == "validate_context"
     facts = record_failure(tmp_path, "pi", {"result": "failed", "controller": report})
     assert "PRIVATE_PRIMARY" not in json.dumps(facts) and "discover_failure" not in json.dumps(
         facts
@@ -230,3 +233,28 @@ def test_selected_parser_scope_does_not_capture_another_thread_or_mask_error(tmp
     assert failure.value is primary and result == [{"private": 1}]
     assert base64.b64decode(report["probe_reply"]["raw_base64"]) == b'{"native":1}'
     assert protocol.json is json and scope["_probe_capture"].selected is False
+
+
+def test_first_selected_errno_and_site_survive_later_cleanup_failure(tmp_path):
+    scope, report = observers(tmp_path, {})
+    first = OSError(errno.ECONNRESET, "PRIVATE_FIRST")
+    later = FileNotFoundError(errno.ENOENT, "PRIVATE_CLEANUP")
+
+    def discover_current(request):
+        raise first
+
+    observed = scope["_observe_probe_call"](2, discover_current)
+    with pytest.raises(OSError) as error:
+        observed(None)
+    assert error.value is first
+    captured = dict(report["discover_failure"])
+
+    def discover_current(request):
+        raise later
+
+    with pytest.raises(FileNotFoundError) as error:
+        scope["_observe_probe_call"](2, discover_current)(None)
+    assert error.value is later
+    assert report["discover_failure"] == captured
+    assert captured["class"] == "ConnectionResetError" and captured["errno"] == errno.ECONNRESET
+    assert "PRIVATE" not in json.dumps(report)

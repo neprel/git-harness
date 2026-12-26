@@ -298,7 +298,7 @@ def client(path, backend, workspace, timeout=1):
 def test_explicit_fresh_creation_uses_receiving_configuration_without_overrides(server, workspace):
     with server() as (path, backend, state):
         with client(path, backend, workspace) as native:
-            assert native.start(workspace.work) == SID
+            assert native.start(workspace.work).session_id == SID
         assert state.calls[-2] == {
             "id": 2, "method": "thread/start", "params": {"cwd": str(workspace.work)}
         }
@@ -975,7 +975,7 @@ def test_created_root_requires_supported_complete_unchanged_read(server, workspa
 
 @pytest.mark.parametrize("change", [
     None, "missing", "wrong-sid", "ordinal", "corrupt", "legacy",
-    "event", "loss", "alias", "pending",
+    "event", "loss", "alias", "pending", "wrong-path", "valid-path",
 ])
 def test_complete_read_native_persistence_precedes_exact_source_attach(
     server, workspace, change
@@ -995,6 +995,8 @@ def test_complete_read_native_persistence_precedes_exact_source_attach(
         events.append("complete-read")
         if change == "missing":
             return
+        if change in {"wrong-path", "valid-path"}:
+            row["path"] = str(rollout if change == "valid-path" else home / "different.jsonl")
         rollout.parent.mkdir(parents=True)
         metadata = {"type": "session_meta", "ordinal": 0,
                     "payload": {"id": SID, "cwd": str(workspace.work),
@@ -1033,7 +1035,7 @@ def test_complete_read_native_persistence_precedes_exact_source_attach(
 
     with server(on_read=persist, path=None) as (path, backend, state):
         with client(path, backend, workspace) as native:
-            if change is not None:
+            if change not in {None, "valid-path"}:
                 with pytest.raises((api.APIError, HistoryConflict)):
                     launch._start_fresh(native, workspace.work, home, Budget(10))
             else:
@@ -1083,7 +1085,7 @@ def test_fresh_observation_is_closed_active_only_and_cannot_change_primary(
     assert "PRIVATE" not in text
     monkeypatch.setattr(api, "warn", lambda *args: (_ for _ in ()).throw(OSError("observer")))
     with server() as (path, backend, _), client(path, backend, workspace) as native:
-        assert native.start(workspace.work) == SID
+        assert native.start(workspace.work).session_id == SID
     with (
         server(historyMode="legacy") as (path, backend, _),
         client(path, backend, workspace) as native,

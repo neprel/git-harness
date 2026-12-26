@@ -528,8 +528,9 @@ def _wait_native(tui):
 
 def _start_fresh(client, cwd, home, budget):
     """Verify Native's persisted zero-turn source before independent remote attach."""
-    sid = client.start(cwd)
-    native = NativeSession("codex", sid, cwd)
+    created = client.start(cwd)
+    sid = created.session_id
+    native = NativeSession("codex", sid, cwd, history_path=created.path)
     native = replace(native, history_context=read_context.encode(native, home))
     result = storage.read(ReadHistoryRequest(native, budget.remaining()), {"CODEX_HOME": str(home)})
     if (
