@@ -136,8 +136,8 @@ def read_checkpoint(request):
     # A writer may be midway through one JSONL append. Decode only LF-complete
     # records; their physical hash/cursor remains the next read's exact basis.
     raw = raw[: raw.rfind(b"\n") + 1]
-    imported = prefix(session, raw)
-    anchor = cursor or (imported.cursor if imported is not None else None)
+    imported = None
+    anchor = cursor
     if anchor is None:
         anchor = history.decode(
             raw.split(b"\n", 1)[0] + b"\n",
@@ -155,15 +155,6 @@ def read_checkpoint(request):
         leaf_id=leaf,
         cursor=cursor,
     )
-    if imported is not None:
-        history.decode(
-            raw,
-            session.session_id,
-            session.launch_directory,
-            native_version=origin["client_version"],
-            leaf_id=leaf,
-            cursor=imported.cursor,
-        )
     budget.remaining()
     return ReadHistoryResult(
         replace(session, history_path=path),

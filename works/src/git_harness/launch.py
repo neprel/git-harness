@@ -637,6 +637,7 @@ def checkpoint_running(
         ),
         _checkpoint_guard=guard,
         _captured_read_source=selected,
+        _poll=True,
     )
 
 

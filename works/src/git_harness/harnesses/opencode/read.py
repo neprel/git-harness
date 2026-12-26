@@ -8,25 +8,17 @@ import psutil
 from ...errors import ExitCode, GitHarnessError
 from ...runtime import Budget
 from ...session import process_alive
-from ..base import MissingHistory, ProbeRequest, ReadHistoryResult
-from . import cold, origin, profile, read_context
+from ..base import MissingHistory, ReadHistoryResult
+from . import cold, origin, read_context
 from .api import APIError, SessionAbsent
 from .read_context import bound_client as native_client
 from .witness import reference
 
 
 def _cold(request, native, selected, context, budget):
-    from .witness import WitnessAdapter
-
-    if (
-        request.dry_run
-        or selected is None
-        or selected["database"] == ":memory:"
-        or not origin.offline(selected)
-        or WitnessAdapter().probe(ProbeRequest(native, budget.remaining())).available is not False
-    ):
+    if request.dry_run or request.poll or selected is None or selected["database"] == ":memory:":
         raise APIError("native cold read is not authorized or inactive")
-    _, environment = profile.selected(os.environ, selected)
+    environment = dict(os.environ)
     snapshot = cold.transfer(
         selected,
         native.launch_directory,
@@ -36,7 +28,6 @@ def _cold(request, native, selected, context, budget):
         cursor=request.cursor,
         imported_cursor=context.imported_cursor if context else None,
     )
-    profile.selected(os.environ, selected)
     if native.history_context is None:
         native = replace(
             native, history_context=read_context.encode(selected, native.launch_directory)
@@ -52,6 +43,8 @@ def _cold(request, native, selected, context, budget):
 
 def read(request):
     native = request.session
+    if native.history_context is not None:
+        native = read_context.data_only(native)
     try:
         budget = Budget(request.timeout)
         context = (

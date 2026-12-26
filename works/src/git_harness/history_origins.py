@@ -419,3 +419,91 @@ def distinct(native_sessions):
         else:
             result.append(native)
     return tuple(result)
+
+
+def legacy_sources(target):
+    """Strict retirement input, unlike best-effort hints for ordinary actions."""
+    result = _new_records(target)
+    path = target.runtime_directory / "owners.json"
+    if path.exists() or path.is_symlink():
+        if path.is_symlink():
+            raise HistoryConflict("legacy source metadata is an unsafe alias")
+        value = _read_json(path)
+        if value.get("version") == 2 and (
+            value.get("target") != str(target.path)
+            or set(value) - {"version", "target", "current", "previous", "bindings", "launch"}
+        ):
+            raise HistoryConflict("legacy source metadata is foreign or has unknown data")
+        for item in _legacy(value):
+            if item.get("history_context") is not None:
+                record = _record(item)
+                if record not in result:
+                    result.append(record)
+    return tuple(
+        NativeSession(
+            item["harness"],
+            item["session_id"],
+            Path(item["launch_directory"]),
+            history_context=item["history_context"],
+            history_path=Path(item["history_path"]) if item.get("history_path") else None,
+        )
+        for item in result
+    )
+
+
+def retire_legacy(target):
+    """Remove only recovered generated metadata, keeping adjacent kernel anchors."""
+    import os
+    import re
+    import stat
+
+    from .processes import migrate_legacy_workers
+
+    root = target.runtime_directory
+    if not root.exists():
+        return
+    if root.is_symlink():
+        raise HistoryConflict("legacy source directory is an unsafe alias")
+    paths = tuple(root.iterdir())
+    known = {"owners.json", "history-origins.json", "mutation.lock", ".gitignore", "workers"}
+    if any(
+        path.name not in known and re.fullmatch(r"worker-[0-9a-f]{64}\.lock", path.name) is None
+        for path in paths
+    ):
+        raise HistoryConflict("legacy runtime contains unresolved or unknown data")
+    for path in paths:
+        if (
+            path.is_symlink()
+            or (path.name == "workers" and not path.is_dir())
+            or (path.name != "workers" and not path.is_file())
+        ):
+            raise HistoryConflict("legacy runtime contains an unsafe resource")
+        if path.name == ".gitignore" and path.read_bytes() != b"*\n":
+            raise HistoryConflict("legacy runtime contains an unknown ignore file")
+        if path.name == "mutation.lock":
+            adjacent = target.path.with_name("." + target.path.name + ".lock")
+            if not path.samefile(adjacent) or path.stat().st_size != 0:
+                raise HistoryConflict("legacy runtime lock has another kernel identity")
+        if path.name.startswith("worker-"):
+            info = path.stat()
+            if (
+                not stat.S_ISREG(info.st_mode)
+                or info.st_size != 0
+                or os.name != "nt"
+                and (info.st_uid != os.getuid() or info.st_mode & 0o077)
+            ):
+                raise HistoryConflict("legacy worker lock is not an empty private file")
+    # Actual PID records keep their exact resource association. This does not
+    # discover processes, signal them, or adopt today's Native owner.
+    try:
+        migrate_legacy_workers(target)
+    except (OSError, ValueError, GitHarnessError) as error:
+        raise HistoryConflict("legacy worker resources could not be recovered safely") from error
+    for path in paths:
+        if path.name == "workers":
+            if any(path.iterdir()):
+                raise HistoryConflict("legacy worker records still need recovery")
+            path.rmdir()
+        else:
+            path.unlink()
+    root.rmdir()

@@ -196,14 +196,26 @@ def prepare_publication(selected, target, timeout):
 
 def data_only(native):
     """Keep the file/profile coordinates; discard old process and prefix receipts."""
-    value = decode(native)
-    return replace(
-        native,
-        history_context=encode(
+    try:
+        value = _load(native.history_context.encode("utf-8"))
+        value.pop("backend", None)
+        value.pop("import", None)
+        value["client_version"] = None
+        if native.owner is None:
+            native = replace(native, launch_directory=path(value["launch_directory"]))
+        clean = replace(
+            native, history_context=json.dumps(value, sort_keys=True, separators=(",", ":"))
+        )
+        value = decode(clean)
+        return replace(
             native,
-            agent_dir=value["agent_directory"],
-            session_file=value["session_file"],
-            session_dir=value["session_directory"],
-            client_version=None,
-        ),
-    )
+            history_context=encode(
+                native,
+                agent_dir=value["agent_directory"],
+                session_file=value["session_file"],
+                session_dir=value["session_directory"],
+                client_version=None,
+            ),
+        )
+    except (AttributeError, KeyError, TypeError, ValueError, OSError) as error:
+        raise HistoryConflict("Pi source coordinates cannot be validated") from error

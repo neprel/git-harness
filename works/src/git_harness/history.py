@@ -1919,6 +1919,7 @@ class _Synchronization:
         checkpoint_guard,
         captured_read_source,
         before_saved_context,
+        poll=False,
     ):
         from .harnesses.base import clean_environment
         from .runtime import Budget
@@ -1930,12 +1931,14 @@ class _Synchronization:
         self.read_dry_run = request.dry_run if read_dry_run is None else read_dry_run
         self.checkpoint_guard, self.captured_read_source = checkpoint_guard, captured_read_source
         self.budget = Budget(request.timeout)
+        self.poll = poll
         self.warnings, self.reads, self.missing = [], {}, set()
         self.origins = {}
         self.resolved_imports = set()
         self.recovered_imports = {}
         self.legacy_recovered = False
         self.recovered_legacy_pending = False
+        self.agent_legacy_origins = ()
         self.was_enabled = store.index_path.exists()
         self.initial = store._scan(complete=False) or HistorySnapshot(0, 0, (), (), None, {}, ())
         self.saved = self.initial
@@ -2038,6 +2041,7 @@ class _Synchronization:
                         and self.request.expected_owner
                         and self.request.expected_source == source
                     ),
+                    poll=self.poll,
                 )
             )
         except (OSError, subprocess.SubprocessError) as error:
@@ -2508,6 +2512,17 @@ class _Synchronization:
 
             self.save_data(update)
         self.guard()
+        if (
+            not self.request.dry_run
+            and self.legacy_recovered
+            and self.store.target.runtime_directory.exists()
+        ):
+            from .history_origins import retire_legacy
+            from .session import mutation_lock
+
+            with mutation_lock(self.store.target, self.budget.remaining()):
+                self.guard()
+                retire_legacy(self.store.target)
         if not self.request.dry_run and self.legacy_recovered and self.store.runtime.exists():
             from .session import mutation_lock
 
@@ -2546,9 +2561,18 @@ class _Synchronization:
     def recover_legacy(self):
         """Recover old source/import data before retiring its progress representation."""
         from .harnesses.base import MissingHistory
-        from .history_origins import import_metadata, retain
+        from .history_origins import distinct, import_metadata, legacy_sources, retain
         from .session import NativeSession, _new_id, retained_native_sessions
 
+        self.agent_legacy_origins = distinct(
+            self.data_origin(native) for native in legacy_sources(self.store.target)
+        )
+        identities = set()
+        for native in self.agent_legacy_origins:
+            identity = (native.harness, native.session_id)
+            if identity in identities:
+                raise HistoryConflict("legacy Native source has ambiguous profile locations")
+            identities.add(identity)
         index = self.store._index()
         entries = {}
         if index and index.get("version") == 1:
@@ -2561,7 +2585,7 @@ class _Synchronization:
                 raise HistoryConflict("legacy source coordinates cannot be recovered")
             entries.update(local["sessions"])
         pending = self.store._pending()
-        if not entries and pending is None:
+        if not entries and pending is None and not self.agent_legacy_origins:
             self.legacy_recovered = True
             return
         # Only recovery interprets the old saved prefix. Physical event bytes
@@ -2580,7 +2604,7 @@ class _Synchronization:
                 raise HistoryConflict(
                     "legacy import identity has a different saved canonical prefix"
                 )
-        updates, imports = [], {}
+        updates, imports = list(self.agent_legacy_origins), {}
         for value in entries.values():
             source = _source(value["source"])
             context = value.get("history_context")
@@ -2745,7 +2769,7 @@ class _Synchronization:
         evidence = getattr(self.adapter(source.harness), "legacy_import_evidence", None)
         if not callable(evidence):
             raise HistoryConflict("legacy Native import has no supported prefix recovery")
-        cursor, recorded_projection = evidence(result.session, self.budget.remaining())
+        cursor, recorded_projection = evidence(native, self.budget.remaining())
         if recorded_projection != projection:
             raise HistoryConflict("legacy Native import has another recorded projection")
         imports[(source.harness, source.session_id)] = self.recover_copied_ids(
@@ -2817,6 +2841,7 @@ def synchronize(
     _checkpoint_guard: Callable[[], None] | None = None,
     _captured_read_source: NativeSession | None = None,
     _before_saved_context: Callable[[SourceIdentity], None] | None = None,
+    _poll: bool = False,
 ) -> SyncResult:
     """Shared command/run synchronization, with exact read-only preview semantics."""
     from .session import NativeSession, read_registration
@@ -2829,6 +2854,7 @@ def synchronize(
         or type(request.enable) is not bool
         or type(request.require_owner) is not bool
         or type(request.allow_empty) is not bool
+        or type(_poll) is not bool
         or (_read_dry_run is not None and type(_read_dry_run) is not bool)
     ):
         raise _invalid("synchronization requires valid explicit options")
@@ -2884,4 +2910,5 @@ def synchronize(
         _checkpoint_guard,
         _captured_read_source,
         _before_saved_context,
+        _poll,
     ).execute()

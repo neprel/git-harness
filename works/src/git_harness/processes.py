@@ -1369,3 +1369,74 @@ def run_foreground(
                 log.write(text + "\n")
                 log.flush()
             raise
+
+
+def migrate_legacy_workers(target):
+    """Consolidate only known old resource proof into its actual PID record."""
+    from .session import atomic_json, valid_boot_proof
+
+    old_folder = target.runtime_directory / "workers"
+    old_records = {path.name: path for path in old_folder.iterdir()} if old_folder.exists() else {}
+    matched = set()
+    linked = set()
+    for kind in ("watchers", "timers"):
+        for report in read_workers(target, kind):
+            if not report.get("id") or report.get("pid") is None:
+                continue  # An unrelated unknown public file is never modified.
+            record = _record(report, kind)
+            path = _record_path(target, record)
+            before = _load(path)
+            legacy = old_records.get(record.identifier + ".json")
+            if "runtime" in before:
+                proof = before["runtime"]
+            elif legacy is not None:
+                if legacy.is_symlink() or not legacy.is_file():
+                    raise ValueError("legacy worker record is an unsafe alias")
+                proof = _load(legacy)
+            else:
+                continue
+            if (
+                not isinstance(proof, dict)
+                or set(proof) - {"boot", "state", "argv", "fingerprint", "owner", "recipient"}
+                or not valid_boot_proof(proof.get("boot"))
+                or proof.get("state") not in {"running", "closed"}
+                or not isinstance(proof.get("argv"), list)
+                or not proof["argv"]
+                or any(not isinstance(arg, str) or not arg for arg in proof["argv"])
+            ):
+                raise ValueError("legacy worker resource data is invalid")
+            fingerprint = proof.get("fingerprint")
+            if (
+                not isinstance(fingerprint, str)
+                or len(fingerprint) != 64
+                or any(c not in "0123456789abcdef" for c in fingerprint)
+            ):
+                raise ValueError("legacy worker fingerprint is invalid")
+            owner = _resource_owner(proof["owner"])
+            if set(proof["owner"]) - {"agent_id", "process", "generation", "runtime_id"}:
+                raise ValueError("legacy worker owner contains unknown data")
+            cleaned = {**proof, "owner": asdict(owner)}
+            if legacy is not None:
+                old = _load(legacy)
+                old["owner"] = asdict(_resource_owner(old["owner"]))
+                if old != cleaned:
+                    raise ValueError("legacy and public worker records disagree")
+                matched.add(legacy.name)
+            old_lease = target.runtime_directory / f"worker-{fingerprint}.lock"
+            if old_lease.exists():
+                linked.add(old_lease.name)
+                _lease_path(target, kind, fingerprint, create=True)
+            if _load(path) != before:
+                raise ValueError("worker PID record changed during recovery")
+            if before.get("runtime") != cleaned:
+                atomic_json(path, {**before, "runtime": cleaned})
+    if set(old_records) != matched:
+        raise ValueError("legacy worker proof has no exact corresponding PID record")
+    # A lock without a published PID may still be an initializing worker. Never
+    # remove a held unknown kernel resource; empty released caches can retire.
+    for path in target.runtime_directory.glob("worker-*.lock"):
+        if path.name not in linked:
+            with _lease(path):
+                pass
+    for name in matched:
+        old_records[name].unlink()

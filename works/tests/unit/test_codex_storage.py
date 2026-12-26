@@ -591,3 +591,15 @@ def test_preview_read_and_collision_do_not_resolve_native_config(tmp_path, monke
     with pytest.raises(HistoryConflict, match="already exists"):
         storage.materialize(source)
     assert native.history_path.read_bytes() == original
+
+
+def test_actual_path_or_native_index_read_does_not_require_old_prefix_progress(tmp_path):
+    source = request(tmp_path)
+    written = storage.materialize(source)
+    old = storage._sidecar_path(storage.native_home(source.environment), written.session.session_id)
+    old.parent.mkdir()
+    old.write_bytes(b"{unparseable old progress")
+    before = written.session.history_path.read_bytes(), old.read_bytes()
+    readback = storage.read(ReadHistoryRequest(written.session, 2), source.environment)
+    assert readback.events == written.imported_events
+    assert (written.session.history_path.read_bytes(), old.read_bytes()) == before

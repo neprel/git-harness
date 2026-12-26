@@ -99,13 +99,26 @@ def data_only(native):
     """Persistent coordinates only; an in-memory instance has no cold locator."""
     if native.history_context is None:
         return native
-    value = json.loads(native.history_context, object_pairs_hook=_object)
-    selected = origin.validate(value["origin"])
-    cwd = origin.canonical(value["launch_directory"])
-    if cwd != native.launch_directory:
-        raise ValueError("native read directory differs")
-    context = None if selected["database"] == ":memory:" else encode(selected, cwd)
-    return replace(native, history_context=context)
+    try:
+        value = json.loads(native.history_context, object_pairs_hook=_object)
+        if (
+            not isinstance(value, dict)
+            or set(value) - {"imported_cursor", "projection", "instance"}
+            != {"version", "origin", "launch_directory"}
+            or type(value["version"]) is not int
+            or value["version"] != 1
+        ):
+            raise ValueError("invalid source schema")
+        selected = origin.validate(value["origin"])
+        cwd = origin.canonical(value["launch_directory"])
+        if native.owner is not None and cwd != native.launch_directory:
+            raise ValueError("native read directory differs")
+        context = None if selected["database"] == ":memory:" else encode(selected, cwd)
+        return replace(native, launch_directory=cwd, history_context=context)
+    except (AttributeError, KeyError, TypeError, ValueError, OSError) as error:
+        from ...history import HistoryConflict
+
+        raise HistoryConflict("OpenCode source coordinates cannot be validated") from error
 
 
 def legacy_import_evidence(native, timeout):

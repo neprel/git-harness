@@ -217,7 +217,7 @@ def read(request, environment):
     session_id(native.session_id)
     home = native_home(environment)
     relative = _relative(environment, native.launch_directory, native.session_id)
-    evidence = _sidecar(home, native.session_id, relative)
+    evidence = None  # Old prefix receipts are recovery data, never read admission.
     path = _locate(native, home, relative)
     resolved = replace(native, history_path=path)
     try:
@@ -283,8 +283,8 @@ def read(request, environment):
         # An arbitrary UUID or supplied path does not attest native absence.
         # A recorded import or exact saved context/cursor does; neither is
         # writer inactivity or permission for another Native publication.
-        if evidence is None:
-            raise HistoryConflict("Claude history absence cannot be verified") from None
+        # This exact supported SID/cwd/profile path is absent. That is not an
+        # empty-history or writer-inactivity claim and grants no Native action.
         if _locate(native, home, relative) != path:
             raise HistoryConflict("Claude history path changed while reading") from None
         return MissingHistory(resolved)
@@ -298,17 +298,6 @@ def read(request, environment):
     raw = b"".join(parts)
     snapshot = decode(raw, native.session_id, native.launch_directory, request.cursor)
     projection = None
-    if evidence is not None and path.resolve() == (home / evidence["relative_path"]).resolve():
-        prefix = raw[: evidence["byte_offset"]]
-        if (
-            len(prefix) != evidence["byte_offset"]
-            or hashlib.sha256(prefix).hexdigest() != evidence["prefix_sha256"]
-        ):
-            raise HistoryConflict("Claude imported native prefix changed")
-        if len(raw) == evidence["byte_offset"]:
-            if snapshot.cursor.record_count != evidence["record_count"]:
-                raise HistoryConflict("Claude import cursor is inconsistent")
-            projection = ProjectionBoundary(**evidence["projection"])
     if _locate(native, home, relative).resolve() != path.resolve():
         raise HistoryConflict("Claude history path changed while reading")
     _budget(deadline)

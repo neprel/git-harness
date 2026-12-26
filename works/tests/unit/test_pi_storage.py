@@ -418,3 +418,27 @@ def test_missing_pi_source_does_not_accept_a_foreign_cursor(incoming, change):
     }[change]
     with pytest.raises(GitHarnessError):
         adapter.read_history(ReadHistoryRequest(native_session, 2, replace(cursor, **altered)))
+
+
+def test_full_read_ignores_obsolete_process_and_prefix_proof_but_keeps_native_source_checks(
+    incoming,
+):
+    written = storage.materialize(incoming)
+    value = json.loads(written.session.history_context)
+    value.update(
+        backend={"invalid old process": "not read authority"},
+        **{"import": {"invalid old prefix": "not read progress"}},
+    )
+    native = replace(written.session, history_context=json.dumps(value))
+    result = managed.ManagedAdapter().read_history(ReadHistoryRequest(native, 2))
+    assert result.events == written.imported_events
+    assert (
+        "backend" not in result.session.history_context
+        and '"import"' not in result.session.history_context
+    )
+    assert written.session.history_path.read_bytes()
+    value["session_id"] = "10000000-0000-4000-8000-000000000000"
+    with pytest.raises(HistoryConflict):
+        managed.ManagedAdapter().read_history(
+            ReadHistoryRequest(replace(native, history_context=json.dumps(value)), 2)
+        )

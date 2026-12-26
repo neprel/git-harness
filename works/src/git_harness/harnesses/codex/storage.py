@@ -259,6 +259,26 @@ def absent_source(native, timeout):
     return True
 
 
+def _legacy_locator(home, native_id):
+    path = _sidecar_path(home, native_id)
+    if not path.exists() and not path.is_symlink():
+        return None
+    if path.is_symlink():
+        raise HistoryConflict("legacy Codex source location is an unsafe alias")
+    with _regular_file(path) as stream:
+        value = _json(stream.read())
+    relative = Path(value["relative_path"])
+    if (
+        value.get("session_id") != native_id
+        or relative.is_absolute()
+        or ".." in relative.parts
+        or relative.parts[:1] != ("sessions",)
+        or not relative.name.endswith("-" + native_id + ".jsonl")
+    ):
+        raise HistoryConflict("legacy Codex source location is invalid")
+    return {"relative_path": str(relative)}
+
+
 def _locate(native, home, evidence, deadline):
     indexed = _index(home, native.session_id, native.launch_directory, deadline)
     supplied = native.history_path
@@ -270,6 +290,7 @@ def _locate(native, home, evidence, deadline):
         return _rollout_path(home, supplied)
     if indexed is not None:
         return _rollout_path(home, indexed)
+    evidence = evidence or _legacy_locator(home, native.session_id)
     if evidence is not None:
         return _rollout_path(home, home / evidence["relative_path"])
     raise HistoryConflict("Codex history has no verified path or exact-session index entry")
@@ -290,7 +311,7 @@ def read(request, environment):
         if native.history_context is not None
         else native_home(environment)
     )
-    evidence = _sidecar(home, native.session_id)
+    evidence = None  # Source location may use an old record; progress never does.
     path = _locate(native, home, evidence, deadline)
     resolved = replace(
         native,
@@ -315,12 +336,6 @@ def read(request, environment):
         # attests absence. An unknown UUID does not invent missing history.
         if _locate(native, home, evidence, deadline).resolve() != path.resolve():
             raise HistoryConflict("Codex native index changed while reading") from None
-        indexed = _index(home, native.session_id, native.launch_directory, deadline)
-        imported = (
-            evidence is not None and path.resolve() == (home / evidence["relative_path"]).resolve()
-        )
-        if indexed is None and not imported:
-            raise HistoryConflict("Codex history absence cannot be verified") from None
         return MissingHistory(resolved)
     _budget(deadline)
     if (
@@ -341,17 +356,6 @@ def read(request, environment):
         or read_context.encode(native, home, observed_version),
     )
     projection = None
-    if evidence is not None and path.resolve() == (home / evidence["relative_path"]).resolve():
-        prefix = raw[: evidence["byte_offset"]]
-        if (
-            len(prefix) != evidence["byte_offset"]
-            or hashlib.sha256(prefix).hexdigest() != evidence["prefix_sha256"]
-        ):
-            raise HistoryConflict("Codex imported native prefix changed")
-        if len(raw) == evidence["byte_offset"]:
-            if snapshot.cursor.record_count != evidence["record_count"]:
-                raise HistoryConflict("Codex import cursor is inconsistent")
-            projection = ProjectionBoundary(**evidence["projection"])
     if _locate(native, home, evidence, deadline).resolve() != path.resolve():
         raise HistoryConflict("Codex native index changed while reading")
     _budget(deadline)

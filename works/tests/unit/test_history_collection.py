@@ -876,3 +876,124 @@ def test_legacy_preview_validates_recovery_but_changes_no_descriptor_or_runtime_
     assert result.dry_run and result.added_count == 1 and adapter.reads_with_cursor == 1
     assert files(store) == before and store.target.path.read_bytes() == descriptor
     assert store.runtime.exists()
+
+
+def test_successful_sync_recovers_old_source_data_and_retires_agent_runtime_without_old_liveness(
+    store, tmp_path, monkeypatch
+):
+    from git_harness import session
+
+    selected_source(store)
+    adapter = LegacySourceAdapter(tmp_path)
+    root = store.target.runtime_directory
+    root.mkdir(mode=0o700)
+    (root / "mutation.lock").touch(mode=0o600)
+    inode = (root / "mutation.lock").stat().st_ino
+    (root / ".gitignore").write_bytes(b"*\n")
+    (root / "owners.json").write_text(
+        json.dumps(
+            {
+                "version": 2,
+                "target": str(store.target.path),
+                "current": {"entry": {"owner": "invalid obsolete proof", "boot": "prior boot"}},
+                "previous": None,
+                "launch": {"obsolete generation": "never admission"},
+                "bindings": [
+                    {
+                        "harness": "synthetic",
+                        "session_id": "A",
+                        "launch_directory": str(store.target.launch_directory),
+                        "history_context": "legacy Native location",
+                        "owner": "unusable old PID",
+                    }
+                ],
+            }
+        )
+    )
+    monkeypatch.setattr(
+        session, "process_alive", lambda *_: pytest.fail("old Native liveness admission")
+    )
+    result = history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5))
+    assert result.added_count == 2 and store.snapshot().events == adapter.events
+    assert not root.exists() and not store.runtime.exists()
+    assert (
+        store.target.path.with_name("." + store.target.path.name + ".lock").stat().st_ino == inode
+    )
+    saved = session.read_registration(store.target)["synthetic"]
+    assert saved["history_context"] == "legacy Native location"
+    assert (
+        "generation" not in store.target.path.read_text()
+        and "PID" not in store.index_path.read_text()
+    )
+
+
+def test_unknown_old_runtime_data_is_retained_even_after_current_events_are_collected(store):
+    selected_source(store)
+    root = store.target.runtime_directory
+    root.mkdir(mode=0o700)
+    pending = root / "activation-intent.json"
+    pending.write_bytes(b"unknown old data; never delete or treat as empty")
+    original = pending.read_bytes()
+    adapter = SourceAdapter((event(0, 1),))
+    with pytest.raises(HistoryConflict, match="unresolved or unknown"):
+        history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5))
+    assert pending.read_bytes() == original and root.is_dir()
+    assert (
+        store.snapshot().events == adapter.events
+    )  # truthful partial operation, not universal no-write
+
+
+def test_actual_pi_writer_core_import_append_and_repeat_need_no_persisted_prefix(store, workspace):
+    from git_harness.harnesses.pi.adapter import Adapter
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    selected_source(store)
+    original = SourceAdapter((event(0, 1),))
+    adapters = {"synthetic": original, "pi": Adapter()}
+    request = history.SyncRequest(5, harness="pi")
+    first = history.synchronize(
+        store, adapters, workspace.environment, request, before_materialize=lambda *_: None
+    )
+    record = read_registration(store.target)["pi"]
+    identity = import_metadata(record)["imports"][first.target_session_id]
+    from pathlib import Path
+
+    path = Path(identity["location"]["path"])
+    raw = path.read_bytes()
+    native_records = [json.loads(line) for line in raw.splitlines()]
+    occupied = {row.get("id") for row in native_records}
+    actual_id = next(f"{number:08x}" for number in range(100) if f"{number:08x}" not in occupied)
+    own = {
+        "type": "message",
+        "id": actual_id,
+        "parentId": native_records[-1]["id"],
+        "timestamp": "2026-12-26T02:00:00Z",
+        "message": {
+            "role": "user",
+            "content": [{"type": "text", "text": "new own turn"}],
+            "timestamp": 1798250400000,
+        },
+    }
+    path.write_bytes(raw + (json.dumps(own) + "\n").encode())
+    second = history.synchronize(
+        store,
+        adapters,
+        workspace.environment,
+        request,
+        before_materialize=lambda *_: pytest.fail("unchanged materialization must reuse"),
+    )
+    assert second.direction == "reuse" and second.target_session_id == first.target_session_id
+    assert second.added_count == 1
+    assert [event.content.text for event in store.snapshot().events] == [
+        "same literal",
+        "new own turn",
+    ]
+    before, native_bytes = files(store), path.read_bytes()
+    assert history.synchronize(store, adapters, workspace.environment, request).added_count == 0
+    assert files(store) == before and path.read_bytes() == native_bytes
+    assert (
+        "cursor" not in store.target.path.read_text()
+        and "prefix_sha256" not in store.target.path.read_text()
+    )
+    assert not store.runtime.exists() and not store.target.runtime_directory.exists()

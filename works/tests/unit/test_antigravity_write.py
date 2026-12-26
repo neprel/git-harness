@@ -826,3 +826,21 @@ def test_actual_readback_identities_return_without_creating_prefix_receipt(desti
         written.session, Path(request.environment["HOME"])
     ).exists()
     assert (profile / "conversations" / (OLD + ".db")).read_bytes() == previous
+
+
+def test_native_database_read_ignores_old_progress_receipt_without_modifying_it(destination):
+    request, profile, _ = destination
+    written = Adapter().write_history(request)
+    old = read_context.receipt_path(written.session, Path(request.environment["HOME"]))
+    old.parent.mkdir()
+    old.write_bytes(b"{old progress, no longer admission")
+    before = (
+        old.read_bytes(),
+        (profile / "conversations" / (written.session.session_id + ".db")).read_bytes(),
+    )
+    actual = storage.read(ReadHistoryRequest(written.session, 2))
+    assert actual.events == written.imported_events
+    assert (
+        old.read_bytes(),
+        (profile / "conversations" / (written.session.session_id + ".db")).read_bytes(),
+    ) == before

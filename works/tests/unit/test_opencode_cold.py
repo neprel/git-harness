@@ -637,3 +637,45 @@ def test_cold_contract_and_exact_prefix_do_not_depend_on_release(native, release
     loaded = read.read(ReadHistoryRequest(written.session, 3))
     assert loaded.events[0].content == request.events[0].content
     assert sum(row[:2] == ["session", "import"] for row in calls(log)) == 1
+
+
+def test_full_cold_read_ignores_obsolete_activity_and_import_progress(native, monkeypatch):
+    selected, request, _, log = native
+    written = adapter.Adapter().write_history(request)
+    context = json.loads(written.session.history_context)
+    context.update(imported_cursor={"obsolete": "not a read checkpoint"}, projection="obsolete")
+    session = replace(written.session, history_context=json.dumps(context))
+    monkeypatch.setattr(origin, "offline", lambda *_: pytest.fail("READ used inactivity admission"))
+    monkeypatch.setattr(
+        witness.WitnessAdapter, "probe", lambda *_: pytest.fail("READ used action probe")
+    )
+    before = calls(log)
+    loaded = read.read(ReadHistoryRequest(session, 3))
+    assert loaded.events == written.imported_events
+    assert loaded.projection is None
+    assert calls(log)[len(before) :] == [
+        ["--version"],
+        ["session", "export", session.session_id, "--standalone"],
+    ]
+    assert not Path(selected["service_file"]).exists()
+
+
+def test_managed_poll_never_starts_cold_cli(native):
+    _, request, _, log = native
+    written = adapter.Adapter().write_history(request)
+    before = calls(log)
+    with pytest.raises(GitHarnessError) as error:
+        read.read(ReadHistoryRequest(written.session, 3, poll=True))
+    assert error.value.code == "native_history_unavailable"
+    assert calls(log) == before
+
+
+def test_cold_import_keeps_positive_inactivity_guard(native, monkeypatch):
+    selected, request, _, log = native
+    monkeypatch.setattr(origin, "offline", lambda *_: False)
+    with pytest.raises(APIError, match="before cold import"):
+        cold.transfer(
+            selected, request.launch_directory, request.environment, Budget(3), "ses_uncreated",
+            payload=b"{}",
+        )
+    assert calls(log) == []

@@ -131,8 +131,8 @@ def transfer(
     imported_cursor=None,
 ):
     """One import at most, official export and exact-prefix verification."""
-    if not origin.offline(selected):
-        raise APIError("native named backend changed before cold IO")
+    if payload is not None and not origin.offline(selected):
+        raise APIError("native named backend changed before cold import")
     values = {
         **environment,
         "OPENCODE_DB": selected["database"],
@@ -176,8 +176,8 @@ def transfer(
                 expected = decode(payload, session_id, cwd, native_version=observed)
                 if snapshot.cursor != expected.cursor:
                     raise APIError("native CLI import readback prefix changed", ambiguous=True)
-            if not origin.offline(selected):
-                raise APIError("native named backend changed during cold IO")
+            if payload is not None and not origin.offline(selected):
+                raise APIError("native named backend changed during cold import")
             budget.remaining()
             return snapshot
         except (OSError, ValueError, APIError, HistoryConflict) as error:

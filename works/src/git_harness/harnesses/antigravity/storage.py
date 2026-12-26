@@ -16,7 +16,7 @@ from .history import FORMAT, MAX_DATABASE, decode
 
 def read(request):
     request = replace(request, session=read_context.resolve(request.session))
-    imported = read_context.origin(request.session)
+    imported = None  # Legacy import evidence is consulted only for conversion.
     origin = {"home": str(read_context.home(request.session))}
     if request.dry_run:
         return Unsupported(
@@ -38,26 +38,34 @@ def read(request):
             if not isinstance(cursor, NativeCursor):
                 raise HistoryConflict("Antigravity missing source has an invalid cursor") from None
             _cursor_record(cursor)
-            if ((cursor.harness, cursor.session_id, cursor.format_version)
-                    != ("antigravity", request.session.session_id, FORMAT)
-                    or any(value is not None for value in
-                           (cursor.byte_offset, cursor.last_record_id, cursor.branch_head))):
+            if (cursor.harness, cursor.session_id, cursor.format_version) != (
+                "antigravity",
+                request.session.session_id,
+                FORMAT,
+            ) or any(
+                value is not None
+                for value in (cursor.byte_offset, cursor.last_record_id, cursor.branch_head)
+            ):
                 raise HistoryConflict("Antigravity missing source has a foreign cursor") from None
         if imported or (cursor is not None and request.session.history_context is not None):
             return MissingHistory(request.session)  # Absence is not writer inactivity.
         from ...session import process_alive
 
-        if (request.allow_empty and request.cursor is None and request.session.owner
-                and process_alive(request.session.owner.process) is True
-                and runtime.current(request.session, budget.remaining()).available is True
-                and not path.exists()):
+        if (
+            request.allow_empty
+            and request.cursor is None
+            and request.session.owner
+            and process_alive(request.session.owner.process) is True
+            and runtime.current(request.session, budget.remaining()).available is True
+            and not path.exists()
+        ):
             return MissingHistory(request.session, "empty")
         if request.session.owner and process_alive(request.session.owner.process) is False:
             return MissingHistory(
                 request.session,
                 "empty" if request.allow_empty and request.cursor is None else "not_found",
             )
-        raise HistoryConflict("Antigravity current history is not yet available") from None
+        return MissingHistory(request.session)
     try:
         info = os.fstat(fd)
         if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= MAX_DATABASE:
@@ -83,13 +91,9 @@ def read(request):
             raise HistoryConflict("Antigravity history file was replaced")
         budget.remaining()
         projection = None
-        if imported:
-            verified = decode(raw, request.session.session_id, imported.cursor)
-            if verified.cursor == imported.cursor:
-                projection = imported.projection
         snapshot = decode(raw, request.session.session_id, request.cursor)
         return ReadHistoryResult(
-            request.session,
+            replace(request.session, history_path=path),
             snapshot.events,
             snapshot.cursor,
             snapshot.losses,

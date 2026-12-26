@@ -17,6 +17,7 @@ from ...session import (
     NativeSession,
     RuntimeOwner,
     Target,
+    process_alive,
     read_registration,
     resolve_target,
 )
@@ -70,20 +71,25 @@ def _discover_peer(request, identity, endpoint, budget):
     value = native.validate_context(reply["native"])
     process = psutil.Process(identity.pid)
     observed, environment = native.observe(value, process, request.launch_directory)
-    if observed != identity or value["closing"] or (
-        request.session_id is not None and request.session_id != value["session_id"]
+    if (
+        observed != identity
+        or value["closing"]
+        or (request.session_id is not None and request.session_id != value["session_id"])
     ):
         raise HistoryConflict("Pi launched SDK selection changed")
     target = target_for(value, environment)
     expected = (
         Target(request.registration_path, request.launch_directory)
-        if request.registration_path is not None else (
+        if request.registration_path is not None
+        else (
             Target(
                 read_context.path(request.environment[native.REGISTRATION]),
                 request.launch_directory,
             )
-            if native.REGISTRATION in request.environment else resolve_target(
-                DEFAULTS.target, request.launch_directory,
+            if native.REGISTRATION in request.environment
+            else resolve_target(
+                DEFAULTS.target,
+                request.launch_directory,
                 Environment.from_environ(request.environment),
             )
         )
@@ -91,13 +97,22 @@ def _discover_peer(request, identity, endpoint, budget):
     if target != expected:
         raise HistoryConflict("Pi SDK target differs")
     selected = NativeSession(
-        "pi", value["session_id"], request.launch_directory, {"socket": str(endpoint)},
+        "pi",
+        value["session_id"],
+        request.launch_directory,
+        {"socket": str(endpoint)},
         owner=RuntimeOwner("", identity),
     )
-    selected = replace(selected, history_context=read_context.encode(
-        selected, agent_dir=value["agent_directory"], session_file=value["session_file"],
-        session_dir=value["session_directory"], client_version=value["client_version"],
-    ))
+    selected = replace(
+        selected,
+        history_context=read_context.encode(
+            selected,
+            agent_dir=value["agent_directory"],
+            session_file=value["session_file"],
+            session_dir=value["session_directory"],
+            client_version=value["client_version"],
+        ),
+    )
     selected = preserve_read_context(selected, request.history_context)
     budget.remaining()
     return DiscoverResult(selected, ("actual SDK process/socket", "current Native SDK snapshot"))
@@ -128,7 +143,10 @@ def discover_current(request):
         process = psutil.Process(pid)
         identity = ProcessIdentity(pid, process.create_time())
     selected = NativeSession(
-        "pi", sid, cwd, {"socket": str(endpoint)},
+        "pi",
+        sid,
+        cwd,
+        {"socket": str(endpoint)},
         owner=RuntimeOwner(data["agent_id"], identity),
     )
     reply = protocol.exchange(selected, "probe", budget.remaining())
@@ -137,15 +155,22 @@ def discover_current(request):
     value = native.validate_context(reply["native"])
     observed, environment = native.observe(value, process, cwd)
     if (
-        observed != identity or value["session_id"] != sid
+        observed != identity
+        or value["session_id"] != sid
         or target_for(value, environment) != target
         or protocol._endpoint(endpoint) != captured
     ):
         raise HistoryConflict("Pi SDK current process/session/target changed")
-    selected = replace(selected, history_context=read_context.encode(
-        selected, agent_dir=value["agent_directory"], session_file=value["session_file"],
-        session_dir=value["session_directory"], client_version=value["client_version"],
-    ))
+    selected = replace(
+        selected,
+        history_context=read_context.encode(
+            selected,
+            agent_dir=value["agent_directory"],
+            session_file=value["session_file"],
+            session_dir=value["session_directory"],
+            client_version=value["client_version"],
+        ),
+    )
     selected = preserve_read_context(selected, request.history_context)
     budget.remaining()
     return DiscoverResult(selected, ("native SDK peer", "current SDK session/profile/target"))
@@ -202,8 +227,12 @@ def live_read(request):
             after = os.fstat(stream.fileno())
         selected = path.stat()
     except FileNotFoundError as error:
-        if (request.allow_empty and request.cursor is None and first["leaf_id"] is None
-                and read_context.decode(session).get("import") is None):
+        if (
+            request.allow_empty
+            and request.cursor is None
+            and first["leaf_id"] is None
+            and read_context.decode(session).get("import") is None
+        ):
             second = current(session, budget)
             if first == second and not path.exists():
                 return MissingHistory(session, "empty")
@@ -271,7 +300,9 @@ class ManagedAdapter(Adapter):
             if request.session.owner is None and not request.session.endpoints:
                 activity.unlaunched_import(request, budget)
                 return ProbeResult(
-                    False, Activity.OFFLINE, "Pi pending sealed import is unlaunched",
+                    False,
+                    Activity.OFFLINE,
+                    "Pi pending sealed import is unlaunched",
                 )
             selected = None
             if request.registration_path is not None:
@@ -291,7 +322,8 @@ class ManagedAdapter(Adapter):
                 from .registration import target_for
 
                 identity, environment = native.observe(
-                    value, psutil.Process(request.session.owner.process.pid),
+                    value,
+                    psutil.Process(request.session.owner.process.pid),
                     request.session.launch_directory,
                 )
                 if (
@@ -302,12 +334,20 @@ class ManagedAdapter(Adapter):
                     raise HistoryConflict("Pi Native target changed during observation")
             budget.remaining()
             return ProbeResult(
-                True, Activity.IDLE if value["idle"] and not value["pending"] else Activity.BUSY,
-                "Pi SDK confirms the current Native session", safe_queue=not value["closing"],
+                True,
+                Activity.IDLE if value["idle"] and not value["pending"] else Activity.BUSY,
+                "Pi SDK confirms the current Native session",
+                safe_queue=not value["closing"],
             )
         except (
-            OSError, ValueError, TypeError, KeyError, RuntimeError, GitHarnessError,
-            psutil.Error, protocol.ProtocolError,
+            OSError,
+            ValueError,
+            TypeError,
+            KeyError,
+            RuntimeError,
+            GitHarnessError,
+            psutil.Error,
+            protocol.ProtocolError,
         ):
             return ProbeResult(None, Activity.UNKNOWN, "Pi current Native SDK is unavailable")
 
@@ -349,9 +389,12 @@ class ManagedAdapter(Adapter):
         )
 
     def read_history(self, request):
-        request = replace(request, session=read_context.read_locator(request.session))
+        request = replace(request, session=read_context.data_only(request.session))
         try:
-            if request.session.owner is None or storage.ended(request.session):
+            if (
+                request.session.owner is None
+                or process_alive(request.session.owner.process) is not True
+            ):
                 return storage.read_checkpoint(request)
             return live_read(request)
         except FileNotFoundError as error:
@@ -367,18 +410,24 @@ class ManagedAdapter(Adapter):
                     if not isinstance(cursor, NativeCursor):
                         raise HistoryConflict("Pi missing source has an invalid cursor") from None
                     _cursor_record(cursor)
-                    if ((cursor.harness, cursor.session_id, cursor.format_version)
-                            != ("pi", request.session.session_id, history.FORMAT)
-                            or cursor.record_count < 1 or type(cursor.byte_offset) is not int
-                            or cursor.byte_offset <= 0 or cursor.last_record_id is None):
+                    if (
+                        (cursor.harness, cursor.session_id, cursor.format_version)
+                        != ("pi", request.session.session_id, history.FORMAT)
+                        or cursor.record_count < 1
+                        or type(cursor.byte_offset) is not int
+                        or cursor.byte_offset <= 0
+                        or cursor.last_record_id is None
+                    ):
                         raise HistoryConflict("Pi missing source has a foreign cursor") from None
-                if origin.get("import") is not None or cursor is not None:
-                    return MissingHistory(request.session)
-                if storage.ended(request.session):
-                    return MissingHistory(
-                        request.session,
-                        "empty" if request.allow_empty and request.cursor is None else "not_found",
-                    )
+                return MissingHistory(
+                    request.session,
+                    "empty"
+                    if request.allow_empty
+                    and request.cursor is None
+                    and request.session.owner is not None
+                    and process_alive(request.session.owner.process) is False
+                    else "not_found",
+                )
             raise HistoryConflict("Pi captured transcript absence is unverified") from error
         except protocol.ProtocolError as error:
             raise HistoryConflict("Pi native branch/endpoint cannot be verified") from error
@@ -407,19 +456,37 @@ class ManagedAdapter(Adapter):
         if request.launch_process is not None:
             try:
                 return discover_launch(request)
-            except (OSError, ValueError, TypeError, KeyError, RuntimeError, NotImplementedError,
-                    GitHarnessError, psutil.Error, protocol.ProtocolError):
+            except (
+                OSError,
+                ValueError,
+                TypeError,
+                KeyError,
+                RuntimeError,
+                NotImplementedError,
+                GitHarnessError,
+                psutil.Error,
+                protocol.ProtocolError,
+            ):
                 return Unsupported(Capability.DISCOVER, "Pi launched Native SDK is unavailable")
         if request.registration_path is not None or request.history_context is not None:
             try:
                 return discover_current(request)
-            except (OSError, ValueError, TypeError, KeyError, RuntimeError,
-                    GitHarnessError, psutil.Error, protocol.ProtocolError):
+            except (
+                OSError,
+                ValueError,
+                TypeError,
+                KeyError,
+                RuntimeError,
+                GitHarnessError,
+                psutil.Error,
+                protocol.ProtocolError,
+            ):
                 return Unsupported(Capability.DISCOVER, "Pi current Native SDK is unavailable")
         unsupported = Unsupported(Capability.DISCOVER, "Pi Native caller SDK is unavailable")
         try:
             if (
-                request.endpoints or request.hook_payload is not None
+                request.endpoints
+                or request.hook_payload is not None
                 or not native.supported_platform()
             ):
                 return unsupported
@@ -446,14 +513,24 @@ class ManagedAdapter(Adapter):
                 except (OSError, ValueError, psutil.Error):
                     continue
                 candidates = child_sockets(
-                    identity, budget, directory_prefix="gh-pi-", filename="native.sock",
+                    identity,
+                    budget,
+                    directory_prefix="gh-pi-",
+                    filename="native.sock",
                 )
                 if len(candidates) != 1 or candidates[0][0] != identity:
                     return unsupported
                 return _discover_peer(request, *candidates[0], budget)
         except (
-            OSError, ValueError, TypeError, KeyError, RuntimeError, NotImplementedError,
-            GitHarnessError, psutil.Error, protocol.ProtocolError,
+            OSError,
+            ValueError,
+            TypeError,
+            KeyError,
+            RuntimeError,
+            NotImplementedError,
+            GitHarnessError,
+            psutil.Error,
+            protocol.ProtocolError,
         ):
             pass
         return unsupported

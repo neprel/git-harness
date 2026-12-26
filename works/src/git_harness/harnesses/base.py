@@ -143,6 +143,8 @@ class ReadHistoryRequest:
     cursor: NativeCursor | None = None
     dry_run: bool = False
     allow_empty: bool = False
+    # Managed opportunities never spawn a CLI helper as a fallback reader.
+    poll: bool = False
 
 
 @dataclass(frozen=True)

@@ -1235,3 +1235,53 @@ def test_new_uuid_is_never_adopted_by_captured_cleanup(worker_spec, closed_worke
             record.identifier,
         ]
         assert not path.exists() and service._record_path(worker_spec.target, successor).exists()
+
+
+def test_legacy_resource_proof_consolidates_in_exact_pid_record_without_stopping_worker(
+    worker_spec,
+):
+    import os
+
+    from git_harness import history_origins, session
+
+    target = worker_spec.target
+    with service.worker(worker_spec, lambda: None) as (record, duplicate):
+        assert not duplicate
+        path = service._record_path(target, record)
+        public = service._load(path)
+        proof = public.pop("runtime")
+        proof["owner"].update(generation="obsolete-not-an-admission-key", runtime_id="old")
+        folder = target.runtime_directory / "workers"
+        folder.mkdir(parents=True, mode=0o700)
+        session.atomic_json(folder / (record.identifier + ".json"), proof)
+        session.atomic_json(path, public)
+        lease = service._lease_path(target, record.kind, proof["fingerprint"])
+        # The currently held new lease and the old name refer to the same actual
+        # kernel resource, as for a process surviving a metadata conversion.
+        os.link(lease, target.runtime_directory / ("worker-" + proof["fingerprint"] + ".lock"))
+        inode = lease.stat().st_ino
+        with session.mutation_lock(target, 1):
+            history_origins.retire_legacy(target)
+        assert not target.runtime_directory.exists()
+        assert service.worker_status(target, record) == "running"
+        assert service.worker_is_current(worker_spec)
+        assert lease.stat().st_ino == inode
+        clean = service._worker_state(target, record)
+        assert set(clean["owner"]) == {"agent_id", "process"}
+        assert clean["owner"]["process"] == proof["owner"]["process"]
+
+
+def test_orphan_legacy_resource_proof_is_preserved_without_pid_adoption(worker_spec):
+    from git_harness import history_origins, session
+    from git_harness.history import HistoryConflict
+
+    target = worker_spec.target
+    folder = target.runtime_directory / "workers"
+    folder.mkdir(parents=True, mode=0o700)
+    unknown = folder / (uuid.uuid4().hex + ".json")
+    unknown.write_bytes(b'{"unresolved":"unknown actual resource"}')
+    before = unknown.read_bytes()
+    with pytest.raises(HistoryConflict, match="worker resources"), session.mutation_lock(target, 1):
+        history_origins.retire_legacy(target)
+    assert unknown.read_bytes() == before and target.runtime_directory.is_dir()
+    assert service.read_workers(target, "timers") == []

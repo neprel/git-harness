@@ -533,6 +533,8 @@ def mutation_lock(target: Target, timeout: float) -> Iterator[None]:
     """OS lock releases on process death; no stale PID can remove a live lock."""
     target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     anchor = target.path.with_name("." + target.path.name + ".lock")
+    if target.runtime_directory.is_symlink():
+        raise invalid("legacy runtime directory is an unsafe alias")
     legacy = target.runtime_directory / "mutation.lock"
     if legacy.exists() or legacy.is_symlink():
         before = legacy.lstat()

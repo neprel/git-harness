@@ -447,3 +447,15 @@ def test_missing_claude_source_does_not_accept_foreign_or_unbound_cursor(tmp_pat
 
     with pytest.raises(GitHarnessError):
         storage.read(ReadHistoryRequest(native, 2, cursor), incoming.environment)
+
+
+def test_full_read_does_not_require_old_import_prefix_receipt(tmp_path):
+    source = request(tmp_path)
+    written = storage.materialize(source)
+    old = storage._sidecar_path(storage.native_home(source.environment), written.session.session_id)
+    old.parent.mkdir()
+    old.write_bytes(b"{obsolete unparseable progress")
+    before = written.session.history_path.read_bytes(), old.read_bytes()
+    readback = storage.read(ReadHistoryRequest(written.session, 2), source.environment)
+    assert readback.events == written.imported_events
+    assert (written.session.history_path.read_bytes(), old.read_bytes()) == before
