@@ -296,3 +296,10 @@ Manager selects the smaller semantic correction instead of another wait. For thi
 Actual Core+Pi thinking_level_change append makes the old equality RED; normal parent catch-up first passes and repeats unchanged. The bounded correction passes both orderings. Existing public sync/repeat then reaches actual B source totals once, with no duplicate events/losses; before sync no latest-metadata claim is made. The real API control also catches an unsupported new assertion: SyncResult.source identifies canonical provenance and source_omissions is aggregate, so it must not be relabeled as the current B source. Per-B authoritative row is compared with the moved receiving observation; aggregate omissions with actual common snapshot. Decoder missing keyword was setup, not causal evidence.
 
 313 affected checks,18 Python3.12 controls and Ruff/format pass, including independent original-loss/foreign-row/canonical/map-during-read, unknown/lower/upper/projection, SDK/process and approval failures. Current product157/wheel bytes unchanged. R1/parity remain before db4's one changed same Native case;82e failure and timing uncertainty remain recorded.
+
+
+## Pi bounded-loss full case actual PASS
+
+After R1 c30 no additional issue and current-wheel/source115/TEST365/script7/active helper parity, db4's same managed-composition case native-pi-bounded-c30 reports1test/0failures/0errors/exit0/no private archive. All unchanged current SDK/receiving/prior context+NEW/provider3/history-prefix+union/loss catch-up+repeat/worker/normal A+B0/no forced oracles pass, including actual managed4 BEFORE first explicit sync. Exact successful6bf5ea00 removed and absence verified. Original338/905/cdd/82e remain failures with their limits; no failed local DTO timing or old cause is retroactively reconstructed.
+
+This supplies the actual Pi parent publication/UI progress component selected by d462, composed with existing generated10k reader/Core and echo/source-isolation measurements; no10k live-Native UI/latency/bothOS or release-readiness claim. Pi MCP remains the necessary unexecuted node; no passing-case replay is needed.
