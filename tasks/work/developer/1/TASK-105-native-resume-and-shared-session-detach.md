@@ -26,7 +26,7 @@ Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1
 - [ ] Owning lifecyclescenarios/source/docs and meaningful sharedconnection/exit/refusal controls pass; fullrequired nativebothOS routes belong108, with any essential componentNative verification confined toexistingapproved mocks.
 
 ## Progress
-Queued for the single approved023 estimate batch; not an implementation activation. Dependencies must be completed successful closures. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
+ACTIVE2026-12-26 after successful104 closure70e9a89e, accepted103 and the settled six-task batch34452e13. Manager verified all21 approved artifacts unchanged frome3c70b8e; no implementation work has yet been claimed for105. Manager owns assignments/delivery; original reviewer directcorrection loops apply. Mind: recall NORM001, TASK102 source/Native/mode limits and relevantrole notes beforework; capture meaningful newfinding only.
 
 ## Estimation
 Initial manager proposal **5 points** is preserved. Developer/1 proposes **5 points**. Native mode-aware resume and frontend/backend lifetime changes reuse existing adapter APIs after TASK-104 replaces old shared state. The bounded work distinguishes Codex exclusive backend from shared attachment and replaces OpenCode shared-view cancellation with detach while preserving explicit stop scope and truthful AG/Pi/Claude limits. TASK-093 (8) was broader coupled cancellation, startup and status work; TASK-092 (5) is a useful bounded native-launch compatibility comparison. No new daemon, lifetime registry or unqualified authenticated-mode proof is included. Final bothOS qualification belongs to TASK-108.
@@ -43,3 +43,11 @@ Pending.
 
 ## Decisions
 Ownerapprovedexact023packet; task-estimate/activation remains separate. No duplicateproof/receipt/substituteframework or silentrequirement/gate waiver.
+
+
+## Manager activation
+Proceed with the smallest Native mode-aware resume/attach and shared-view detach correction. Preserve104 current-action target/recipient guards, completed-submission semantics and exact creator-worker cleanup. Distinguish actual frontend from backend: shared app-server PID/socket alone is not current-view selection. Reconcile the recorded Codex shared cross-SID/clear and AG same-endpoint mode limits through existing Native information; state any unsupported mode honestly and escalate a mandatory unresolved behavior, never silently remove approved scope or invent a frontend proof registry. No unconditional fork/newSID or bypass of Native writer refusal.
+
+Replace OpenCode SID-wide managed-quit cancellation only as approved for shared attachment; retain truthful explicit Native stop scope and exclusively owned resource cleanup. Do not stop a joined backend or another view. Use existing adapters/APIs and necessary owning lifecycle/process/socket controls; actual bothOS/final qualification remains108. Existing approved isolated mock methods apply; no owner session/profile, real credential, paid inference, new dependency, broad process/backend census, CI push or publication. Material unsupported Native method/contract/effort changes escalate before expansion; routine concrete corrections need no per-file grants.
+
+Preserve committed104/103 evidence and the real shared index, use actual filesystem bytes/explicit trees for source parity, and commit meaningful source/task handoffs. Initial submission goes to normalreviewinbox; original reviewer handles direct corrections. No106 periodic/cold algorithm or107 presentation implementation is activated here. Mind: recall102 pinned concurrency findings,104 shared backend and exact resource decisions; capture only a genuinely reusable new fact.
