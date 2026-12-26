@@ -10,14 +10,13 @@ from dataclasses import replace
 from pathlib import Path
 
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest, WriteHistoryRequest
+from git_harness.harnesses.base import ProbeRequest, WriteHistoryResult
 from git_harness.harnesses.claude import read_context, storage
 from git_harness.history import (
     EventKind,
     HistoryStore,
     MessageContent,
     PortableEvent,
-    ProjectionBoundary,
     Provenance,
     Role,
     SourceIdentity,
@@ -37,59 +36,59 @@ FIXED = "TASK012_IMPORTED_FIXED_REPLY"
 
 
 def seed_pending_import(target, environment, timeout):
-    """Seed canonical source through fixture APIs; import candidate uses public adapter."""
-    adapter = HARNESSES["claude"]
-    events = tuple(
-        PortableEvent(
-            f"fixture-{index}",
-            Provenance("fixture", "canonical-seed", index),
-            EventKind.MESSAGE,
-            MessageContent(text),
-            role,
-            "2026-11-29T00:00:00Z",
-        )
-        for index, (text, role) in enumerate(
-            ((PRIOR_USER, Role.USER), (PRIOR_REPLY, Role.ASSISTANT))
-        )
-    )
-    # This file-only source is fixture data, not a launched/native owned source.
-    seed = storage.materialize(
-        WriteHistoryRequest(
-            target.launch_directory,
-            environment,
-            events,
-            ProjectionBoundary(0, 2, "fixture-1"),
-            timeout,
-        )
-    ).session
-    seed = replace(
-        seed, history_context=read_context.encode(seed, storage.native_home(environment))
-    )
-    decoded = adapter.read_history(ReadHistoryRequest(seed, timeout))
-    store = HistoryStore(target)
-    with store.writer(create=True, timeout=timeout) as writer:
-        snapshot = writer.checkpoint(
-            SourceIdentity("claude", seed.session_id),
-            decoded.events,
-            decoded.cursor,
-            initialize_source=True,
-            history_context=seed.history_context,
-        )
-        intent = writer.begin_import("claude")
-        written = adapter.write_history(
-            WriteHistoryRequest(
-                target.launch_directory, environment, snapshot.events, snapshot.boundary, timeout
+    """Leave one real Core candidate for the next invocation's owning readback."""
+    import copy
+
+    from git_harness.errors import GitHarnessError
+    from git_harness.history import SyncRequest, canonical_event_id, synchronize
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    source = SourceIdentity("fixture", "canonical-seed")
+    events = []
+    for index, (text, role) in enumerate(((PRIOR_USER, Role.USER), (PRIOR_REPLY, Role.ASSISTANT))):
+        provenance = Provenance(source.harness, source.session_id, index)
+        events.append(
+            PortableEvent(
+                canonical_event_id(provenance),
+                provenance,
+                EventKind.MESSAGE,
+                MessageContent(text),
+                role,
+                "2026-11-29T00:00:00Z",
             )
         )
+    store = HistoryStore(target)
+    with store.writer(create=True, timeout=timeout) as writer:
+        snapshot = writer.collect(source, tuple(events))
+
+    adapter = copy.copy(HARNESSES["claude"])
+    write = adapter.write_history
+    created = []
+
+    def interrupted_readback(request):
+        written = write(request)
+        if not isinstance(written, WriteHistoryResult):
+            return written  # Preserve Core's definite/unknown failure classification.
         assert written.verified and written.session.owner is None
-        writer.record_import_result(
-            intent["id"],
-            SourceIdentity("claude", written.session.session_id),
-            verified=written.verified,
-            losses=written.losses,
-            history_context=written.session.history_context,
-        )
-    return seed, written, snapshot
+        created.append(written)
+        # The actual Native identity is known, but this invocation cannot claim
+        # successful verification. Core persists the ordinary candidate outcome.
+        return replace(written, verified=False)
+
+    adapter.write_history = interrupted_readback
+    try:
+        synchronize(store, {"claude": adapter}, environment, SyncRequest(timeout, harness="claude"))
+    except GitHarnessError as error:
+        if error.code != "native_import_uncertain" or len(created) != 1:
+            raise
+    else:
+        raise AssertionError("unverified import unexpectedly completed")
+    written = created[0]
+    pending = import_metadata(read_registration(target)["claude"])["unresolved"]
+    assert pending["candidate"] == written.session.session_id
+    assert pending["canonical"] == [event.event_id for event in snapshot.events]
+    return source, written, snapshot
 
 
 class ImportedScenario(base.Scenario):
@@ -134,7 +133,7 @@ class ImportedScenario(base.Scenario):
             "source_owned": False,
             "canonical_events": len(initial.events),
             "pending_sid": native.session_id,
-            "method": "file-only source/checkpoint; public write_history pending candidate",
+            "method": "canonical fixture union; Core known-candidate readback recovery",
         }
         activity = self.adapter.probe(ProbeRequest(native, self.remaining(base.DEFAULT_TIMEOUT)))
         self.state["candidate_before_launch"] = {
@@ -142,11 +141,14 @@ class ImportedScenario(base.Scenario):
             "status": activity.status,
             "reason": activity.reason,
         }
-        assert activity.available is False
+        assert activity.available is None and not activity.safe_queue
         admitted = json.loads(self.cli("sync", "--harness", "claude", "--json").stdout)
         assert admitted["target_session_id"] == native.session_id
         store = HistoryStore(self.target)
-        assert not store.import_path.exists() and not store.snapshot().pending_import
+        from git_harness.history_origins import import_metadata
+        from git_harness.session import read_registration
+
+        assert import_metadata(read_registration(self.target)["claude"])["unresolved"] is None
         before_files = sorted((self.home / "projects").glob("*/*.jsonl"))
         reused = json.loads(self.cli("sync", "--harness", "claude", "--json").stdout)
         assert reused["target_session_id"] == native.session_id

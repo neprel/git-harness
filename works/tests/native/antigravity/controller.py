@@ -727,12 +727,7 @@ def install_history(root, cwd, environment):
     )
     store = HistoryStore(target, Environment.from_environ(environment))
     with store.writer(create=True, timeout=3) as writer:
-        prefix = writer.checkpoint(
-            SourceIdentity("fixture", "controlled-source"),
-            prior.events,
-            prior.cursor,
-            initialize_source=True,
-        ).events
+        prefix = writer.collect(SourceIdentity("fixture", "controlled-source"), prior.events).events
     registry = {"fixture": source, "antigravity": HARNESSES["antigravity"]}
     result = synchronize(store, registry, environment, SyncRequest(5, harness="antigravity"))
     before = store.index_path.read_bytes()

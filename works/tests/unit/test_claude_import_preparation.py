@@ -135,3 +135,55 @@ def test_imported_prep_precedes_actual_configure_then_seed_and_blocks_failures(
         assert case.state["configuration_preserved_user_entries"] is True
         assert case.state["native_preparation"]["descriptor_absent"] is True
     assert not target.path.exists()
+
+
+def test_actual_fixture_candidate_recovers_through_core_once_without_checkpoint(
+    workspace, monkeypatch
+):
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.claude import managed
+    from git_harness.history import HistoryStore, SyncRequest, synchronize
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    client = workspace.executable("claude", "raise SystemExit('must not execute')")
+    monkeypatch.setattr(managed.supervisor, "verify_client", lambda *args: client)
+    target = Target(workspace.work / "imported.json", workspace.work)
+    source, written, initial = import_controller.seed_pending_import(
+        target, workspace.environment, 5
+    )
+    native = written.session
+    assert source.harness == "fixture" and native.harness == "claude"
+    assert native.owner is None and native.session_id != source.session_id
+    assert [event.content.text for event in initial.events] == [
+        import_controller.PRIOR_USER,
+        import_controller.PRIOR_REPLY,
+    ]
+    store = HistoryStore(target)
+    metadata = import_metadata(read_registration(target)["claude"])
+    assert metadata["unresolved"]["candidate"] == native.session_id
+    assert not metadata["imports"]
+    original = native.history_path.read_bytes()
+    monkeypatch.setattr(
+        HARNESSES["claude"],
+        "write_history",
+        lambda request: pytest.fail("duplicate import creation"),
+    )
+    recovered = synchronize(
+        store, HARNESSES, workspace.environment, SyncRequest(5, harness="claude")
+    )
+    assert recovered.target_session_id == native.session_id
+    metadata = import_metadata(read_registration(target)["claude"])
+    assert metadata["unresolved"] is None
+    assert metadata["imports"][native.session_id]["canonical"] == [
+        event.event_id for event in initial.events
+    ]
+    assert store.snapshot().events == initial.events
+    before = store.index_path.read_bytes(), target.path.read_bytes()
+    repeated = synchronize(
+        store, HARNESSES, workspace.environment, SyncRequest(5, harness="claude")
+    )
+    assert repeated.target_session_id == native.session_id and repeated.added_count == 0
+    assert (store.index_path.read_bytes(), target.path.read_bytes()) == before
+    assert native.history_path.read_bytes() == original
+    assert not target.runtime_directory.exists() and not store.runtime.exists()
