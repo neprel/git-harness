@@ -539,3 +539,26 @@ def test_native_verification_failure_is_not_relabelled_publication(runtime, tmp_
     with pytest.raises(ValueError, match="Native SDK") as caught:
         register_scope(runtime, tmp_path, "first")
     assert not isinstance(caught.value, registration.PublicationRefused)
+
+
+def test_prepare_resource_address_is_stable_for_actual_process_and_not_selection(
+    runtime, monkeypatch
+):
+    context, identity, environment = runtime
+
+    def prepare():
+        return registration.handle(
+            "prepare", {"extension": "/synthetic", "native": context}, Budget(1), {}
+        )["directory"]
+
+    first = prepare()
+    assert prepare() == first
+    context["session_id"] = "20000000-0000-4000-8000-000000000000"
+    assert prepare() == first
+    assert not Path(first).exists()  # Address calculation creates no authority/resource.
+    for other in [
+        replace(identity, pid=identity.pid + 1),
+        replace(identity, created_at=identity.created_at + 1),
+    ]:
+        monkeypatch.setattr(native, "verify", lambda *args, value=other: (value, environment))
+        assert prepare() != first

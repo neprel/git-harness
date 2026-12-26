@@ -29,7 +29,13 @@ from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.pi import managed, native, protocol, read_context, registration
 from git_harness.history import EventKind, HistoryStore, SourceIdentity
-from git_harness.processes import ProcessIdentity, read_workers, stop_workers
+from git_harness.processes import (
+    ProcessIdentity,
+    WorkerRecord,
+    _worker_state,
+    read_workers,
+    stop_captured_workers,
+)
 from git_harness.session import (
     NativeSession,
     current_session,
@@ -667,22 +673,41 @@ try:
     workers = read_workers(target, "timers")
     assert len(workers) == 1 and workers[0]["status"] == "running"
     report["timer_before_reload"] = workers
-    timer_identity = ProcessIdentity(workers[0]["pid"], workers[0]["created_at"])
+    row = workers[0]
+    timer_identity = ProcessIdentity(row["pid"], row["created_at"])
+    timer_record = WorkerRecord(
+        row["id"], "timers", row["pid"], row["created_at"], row["agent_id"],
+        row["cwd"], tuple(row["command"]), row.get("name"),
+    )
+    timer_capture = (timer_record, _worker_state(target, timer_record))
     reload_offset = len(a.output)
     a.command("/reload")
     a.wait_reload_complete(reload_offset)
     reloaded, _ = a.wait(
-        lambda: value if (value := idle()) and value[0].endpoints != initial.endpoints else None
+        lambda: value if (value := idle()) and value[0].endpoints == initial.endpoints else None
     )
     assert reloaded.session_id == initial.session_id and reloaded.owner == initial.owner
     report["reloaded"] = asdict(reloaded)
-    assert not original_endpoint.exists()
+    assert original_endpoint.exists()
     assert read_workers(target, "timers") == workers
     a.quit()
     assert not Path(reloaded.endpoints["socket"]).exists()
-    assert not any(worker["status"] == "running" for worker in read_workers(target, "timers"))
+    post_exit = store.snapshot()
+    assert [(str(e.role), e.content.text) for e in post_exit.events] == [
+        ("user", SEED), ("assistant", "TASK014_INSTALLED_REPLY_1"),
+        ("user", FOLLOWUP), ("assistant", "TASK014_INSTALLED_REPLY_2"),
+    ]
+    assert post_exit.source == SourceIdentity("pi", initial.session_id)
     assert ended_timer(timer_identity), "captured timer PID/birth has not positively ended"
     report["timer_process_ended"] = True
+    report["external_timer_before_fixture_cleanup"] = {
+        "record": asdict(timer_record), "proof": timer_capture[1],
+        "rows": read_workers(target, "timers"),
+    }
+    assert stop_captured_workers(target, [timer_capture], budget(3))
+    assert not any(row["id"] == timer_record.identifier for row in read_workers(target, "timers"))
+    assert store.snapshot() == post_exit, "fixture cleanup changed durable history"
+    report["external_timer_fixture_cleanup"] = True
     snapshot = store.snapshot()
     file_a = read_context.decode(initial)["session_file"]
     raw_a = file_a.read_bytes()
@@ -789,9 +814,8 @@ try:
     report["finalizer_warnings"] = [
         warning
         for warning in (
-            "original receipt cleanup incomplete",
-            "Pi original-owner final sync failed",
-            "Pi original-owner worker stop failed",
+            "original native history checkpoint failed",
+            "original restored worker cleanup failed",
         )
         if any(warning in view.output.decode(errors="replace") for view in views)
     ]
@@ -822,10 +846,10 @@ finally:
         except Exception as error:
             report.update(result="failed")
             view.record["cleanup_error"] = repr(error)
-    if "timer_identity" in globals() and process_alive(timer_identity) is not False:
+    if "timer_capture" in globals():
         try:
-            report["timer_failure_cleanup"] = stop_workers(
-                target, budget(3), timer=workers[0]["id"], agent_id=initial.owner.agent_id
+            report["timer_failure_cleanup"] = stop_captured_workers(
+                target, [timer_capture], budget(3)
             )
         except Exception as error:
             report["timer_cleanup_error"] = repr(error)

@@ -1636,7 +1636,7 @@ def test_reload_completion_precedes_new_sdk_query_and_is_not_readiness(ready):
                if isinstance(n,ast.Expr) and isinstance(n.value,ast.Call)
                and isinstance(n.value.func,ast.Attribute) and n.value.func.attr == "quit")
     events = []
-    native = SimpleNamespace(session_id="same", owner="same", endpoints={"socket":"new"})
+    native = SimpleNamespace(session_id="same", owner="same", endpoints={"socket":"old"})
 
     def completion(offset):
         assert events == ["command"] and offset == 3
@@ -1654,7 +1654,7 @@ def test_reload_completion_precedes_new_sdk_query_and_is_not_readiness(ready):
                  wait_reload_complete=completion, wait=lambda callback: callback()),
                  "initial": SimpleNamespace(
                      session_id="same", owner="same", endpoints={"socket":"old"}),
-                 "idle": idle, "original_endpoint": SimpleNamespace(exists=lambda: False),
+                 "idle": idle, "original_endpoint": SimpleNamespace(exists=lambda: True),
                  "read_workers": lambda *args: ["exact-worker"], "target": object(),
                  "workers": ["exact-worker"], "asdict": lambda value: {}, "report": {}}
     program = compile(ast.Module(body=main.body[start:end],type_ignores=[]), str(path), "exec")
@@ -1664,3 +1664,57 @@ def test_reload_completion_precedes_new_sdk_query_and_is_not_readiness(ready):
         with pytest.raises(RuntimeError,match="actual SDK unavailable"):
             exec(program,namespace)
     assert events == ["command", "complete", "sdk"]
+
+
+@pytest.mark.parametrize("mode", ["complete", "bad-pair", "live", "replaced", "history-change"])
+def test_postexit_pair_precedes_exact_external_fixture_cleanup(mode):
+    from git_harness.history import SourceIdentity
+
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    main = next(n for n in ast.parse(path.read_text()).body if isinstance(n, ast.Try))
+    start = next(i for i,n in enumerate(main.body) if isinstance(n, ast.Assign)
+                 and any(isinstance(t, ast.Name) and t.id == "post_exit" for t in n.targets))
+    end = next(i for i,n in enumerate(main.body[start+1:],start+1) if isinstance(n, ast.Assign)
+               and any(isinstance(t, ast.Name) and t.id == "snapshot" for t in n.targets))
+    events = [SimpleNamespace(role=role, content=SimpleNamespace(text=text)) for role,text in [
+        ("user","seed"),("assistant","TASK014_INSTALLED_REPLY_1"),
+        ("user","follow"),("assistant","TASK014_INSTALLED_REPLY_2"),
+    ]]
+    if mode == "bad-pair":
+        events.pop(0)
+    snapshot = SimpleNamespace(events=events,source=SourceIdentity("pi","same"))
+    state = {"snapshot":snapshot,"cleaned":False}
+    calls = []
+    capture = (object(),{"exact":"proof"})
+
+    def ended(identity):
+        calls.append("ended")
+        if mode == "live":
+            raise RuntimeError("original process not ended")
+        return True
+
+    def cleanup(target, captures, timeout):
+        assert captures == [capture] and timeout == 3
+        calls.append("cleanup")
+        if mode == "replaced":
+            raise RuntimeError("captured resource changed")
+        state["cleaned"] = True
+        if mode == "history-change":
+            state["snapshot"] = object()
+        return True
+
+    namespace = {"store":SimpleNamespace(snapshot=lambda:state["snapshot"]),
+                 "SEED":"seed","FOLLOWUP":"follow","SourceIdentity":SourceIdentity,
+                 "initial":SimpleNamespace(session_id="same"),"ended_timer":ended,
+                 "timer_identity":object(),"report":{},"asdict":lambda value:{},
+                 "timer_record":SimpleNamespace(identifier="captured"),"timer_capture":capture,
+                 "read_workers":lambda *args:[] if state["cleaned"] else [{"id":"captured"}],
+                 "stop_captured_workers":cleanup,"target":object(),"budget":lambda seconds:seconds}
+    program = compile(ast.Module(body=main.body[start:end],type_ignores=[]),str(path),"exec")
+    if mode == "complete":
+        exec(program,namespace)
+    else:
+        with pytest.raises((AssertionError,RuntimeError)):
+            exec(program,namespace)
+    assert calls == ([] if mode == "bad-pair" else ["ended"] if mode == "live"
+                     else ["ended","cleanup"])

@@ -146,7 +146,14 @@ def handle(mode, value, budget, adapters):
     identity, environment = native.verify(context, value["extension"])
     target = target_for(context, environment)
     if mode == "prepare":
-        return {"target": str(target.path), "launch_directory": str(target.launch_directory)}
+        # Ordinary IPC address, never process/selection authority. The Native
+        # peer and SDK source must still be verified on every connection.
+        directory = (
+            f"{os.path.realpath('/tmp')}/gh-pi-{os.geteuid()}-{identity.pid}-"
+            f"{int(identity.created_at * 1_000_000)}"
+        )
+        return {"target": str(target.path), "launch_directory": str(target.launch_directory),
+                "directory": directory}
     if mode == "register":
         if value["target"] != str(target.path) or context["closing"]:
             raise ValueError("Pi native registration target/state changed")

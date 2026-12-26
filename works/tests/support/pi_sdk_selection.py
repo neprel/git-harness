@@ -205,3 +205,203 @@ listen(scope).then(()=>console.log('ready'))
             process.terminate()
             _, errors = process.communicate(timeout=3)
             assert errors == b"", errors
+
+
+def verify_resource_reload(node: str, tmp_path: Path):
+    """Actual Node resources and Python registration; synthetic SDK facts only."""
+    import selectors
+    from unittest.mock import patch
+
+    import psutil
+
+    from git_harness.harnesses.pi import native, protocol, registration
+    from git_harness.harnesses.pi.adapter import Adapter
+    from git_harness.processes import ProcessIdentity, WorkerSession, WorkerSpec
+    from git_harness.runtime import Budget
+    from git_harness.session import (
+        NativeSession,
+        RuntimeOwner,
+        read_registration,
+        same_native_recipient,
+    )
+
+    source = Path(configuration.__file__).with_name("extension.ts").read_text()
+    allocation = source.split("function privateDirectory", 1)[1].split("const canonicalFile", 1)[0]
+    allocation = "function privateDirectory" + allocation.replace(
+        "(value: unknown): string", "(value)"
+    )
+    close = source.split("  const close = ", 1)[1].split("  const matchesOrigin", 1)[0]
+    close = "const close = " + close.replace("(scope: Scope)", "(scope)").replace(
+        "new Promise<void>", "new Promise"
+    )
+    listen = source.split("  const listen = ", 1)[1].split('  pi.on("session_start"', 1)[0]
+    listen = "const listen = " + listen.replace(
+        "(scope: Scope) => new Promise<void>", "(scope) => new Promise"
+    )
+    functions = (allocation + close + listen).replace("process.getuid!()", "process.getuid()")
+    script = tmp_path / "resource.cjs"
+    script.write_text(
+        r"""
+const fs=require('node:fs'), {createServer}=require('node:net')
+const {mkdirSync,lstatSync,realpathSync,rmdirSync,chmodSync}=fs
+const {TextDecoder}=require('node:util')
+const MAX_FRAME=65536, FRAME_MS=2000
+const warnings=[], warn=text=>warnings.push(text)
+let calls=0, scope, old
+const respond=(scope,socket,request)=>{
+  calls++
+  const base=Object.fromEntries(Object.entries(request).filter(([key])=>key!=='message'))
+  socket.end(JSON.stringify({...base,status:'current',native:{pid:process.pid,calls}})+'\n')
+}
+FUNCTIONS
+const make=directory=>({directory:privateDirectory(directory),endpoint:directory+'/native.sock',
+  active:true,server:createServer(),connections:new Set()})
+const rl=require('node:readline').createInterface({input:process.stdin})
+rl.on('line',async line=>{
+ try {
+  const request=JSON.parse(line)
+  if(request.op==='start'){scope=make(request.directory);await listen(scope)}
+  if(request.op==='collision'){
+    const other=make(scope.directory)
+    let refused=false
+    try{await listen(other)}catch{refused=true}
+    if(!refused)throw Error('active listener adopted')
+    await close(other)
+    if(!scope.server.listening)throw Error('original listener changed')
+  }
+  if(request.op==='close-only'){old=scope;await close(old)}
+  if(request.op==='rebind'){scope=make(old.directory);await listen(scope)}
+  if(request.op==='late-close'){
+    await close(old);if(!scope.server.listening)throw Error('new listener lost')
+  }
+  if(request.op==='unsafe'){
+    const modes=[['bad-mode',()=>{
+      fs.mkdirSync(request.directory,{mode:0o755});fs.chmodSync(request.directory,0o755)
+    }],
+      ['alias',()=>{fs.symlinkSync(scope.directory,request.directory)}]]
+    for(const [name,create]of modes){
+      create();let refused=false
+      try{privateDirectory(request.directory)}catch{refused=true}
+      if(!refused)throw Error(name+' accepted')
+      if(name==='alias')fs.unlinkSync(request.directory);else fs.rmdirSync(request.directory)
+    }
+  }
+  if(request.op==='exit'){await close(scope)}
+  console.log(JSON.stringify({ok:true,warnings:warnings.length}))
+  if(request.op==='exit')rl.close()
+ }catch(error){console.log(JSON.stringify({error:String(error)}));process.exitCode=1;rl.close()}
+})
+console.log('ready')
+""".replace("FUNCTIONS", functions)
+    )
+    process = subprocess.Popen(
+        [node, str(script)],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        cwd=tmp_path,
+        env={"HOME": str(tmp_path), "LANG": "C.UTF-8"},
+    )
+
+    def receive():
+        with selectors.DefaultSelector() as selector:
+            selector.register(process.stdout, selectors.EVENT_READ)
+            assert selector.select(3), "resource control timed out"
+            return process.stdout.readline()
+
+    def command(**value):
+        process.stdin.write(json.dumps(value).encode() + b"\n")
+        process.stdin.flush()
+        result = json.loads(receive())
+        assert result.get("ok") is True, result
+
+    identity = ProcessIdentity(process.pid, psutil.Process(process.pid).create_time())
+    profile = tmp_path / "profile"
+    folder = profile / "sessions"
+    folder.mkdir(parents=True)
+    context = {
+        "client_version": "synthetic",
+        "client_entry": str(script),
+        "client_executable": node,
+        "explicit_extension": True,
+        "mode": "tui",
+        "pid": process.pid,
+        "session_id": "10000000-0000-4000-8000-000000000000",
+        "launch_directory": str(tmp_path),
+        "agent_directory": str(profile),
+        "session_directory": str(folder),
+        "session_file": str(folder / "native.jsonl"),
+        "leaf_id": None,
+        "idle": True,
+        "pending": False,
+        "closing": False,
+    }
+    environment = {"HOME": str(tmp_path), native.REGISTRATION: str(tmp_path / "agent.json")}
+    endpoint = None
+    try:
+        assert receive() == b"ready\n"
+        with patch.object(native, "verify", return_value=(identity, environment)):
+            prepared = registration.handle(
+                "prepare", {"extension": "/synthetic", "native": context}, Budget(2), {}
+            )
+            directory = prepared["directory"]
+            command(op="start", directory=directory)
+            endpoint = Path(directory) / "native.sock"
+            target = registration.target_for(context, environment)
+            request = {
+                "extension": "/synthetic",
+                "native": context,
+                "target": str(target.path),
+                "socket": str(endpoint),
+            }
+            first = registration.handle("register", request, Budget(2), {"pi": Adapter()})
+            selected = read_registration(target)
+            captured = NativeSession(
+                "pi",
+                context["session_id"],
+                tmp_path,
+                {"socket": str(endpoint)},
+                owner=RuntimeOwner(first["agent_id"], identity),
+            )
+            assert protocol.exchange(captured, "probe", 2)["status"] == "current"
+            command(op="collision")
+            command(op="unsafe", directory=directory + "1")
+            spec = WorkerSpec(
+                target,
+                "timers",
+                captured.owner,
+                {"every": 3600},
+                ("synthetic-worker",),
+                native=captured,
+            )
+            worker = WorkerSession(spec, {}, 2, None)
+            worker.check_owner()
+            command(op="close-only")
+            # The real cheap worker guard retains this exact recipient while
+            # SDK availability is temporarily unknown; it does not adopt one.
+            worker.check_owner()
+            command(op="rebind")
+            second = registration.handle("register", request, Budget(2), {"pi": Adapter()})
+            assert second["agent_id"] == first["agent_id"] and read_registration(target) == selected
+            assert same_native_recipient(
+                captured,
+                NativeSession(
+                    "pi",
+                    context["session_id"],
+                    tmp_path,
+                    {"socket": str(endpoint)},
+                    owner=RuntimeOwner(second["agent_id"], identity),
+                ),
+            )
+            worker.check_owner()
+            command(op="late-close")
+            assert protocol.exchange(captured, "probe", 2)["status"] == "current"
+            command(op="exit")
+            assert not endpoint.exists() and not endpoint.parent.exists()
+        process.wait(timeout=3)
+        assert process.returncode == 0
+    finally:
+        if process.poll() is None:
+            process.terminate()
+        _, errors = process.communicate(timeout=3)
+        assert errors == b"", errors

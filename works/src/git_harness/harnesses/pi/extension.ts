@@ -3,7 +3,7 @@ import { type ExtensionAPI, type ExtensionContext, getAgentDir } from "@earendil
 import * as sdk from "@earendil-works/pi-coding-agent"
 import { createServer, type Server, type Socket } from "node:net"
 import { spawn } from "node:child_process"
-import { chmodSync, closeSync, constants, fstatSync, lstatSync, mkdtempSync, openSync, readSync, realpathSync, rmdirSync } from "node:fs"
+import { chmodSync, closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readSync, realpathSync, rmdirSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { TextDecoder } from "node:util"
@@ -60,6 +60,18 @@ function canonicalPath(value: string): string {
     }
   }
 }
+function privateDirectory(value: unknown): string {
+  const prefix = realpathSync("/tmp") + "/gh-pi-" + process.getuid!() + "-" + process.pid + "-"
+  if (typeof value !== "string" || !value.startsWith(prefix) ||
+      !/^[0-9]+$/.test(value.slice(prefix.length))) throw Error("native_resource")
+  try { mkdirSync(value, { mode: 0o700 }) }
+  catch (error) { if (!(error instanceof Error) || !("code" in error) || error.code !== "EEXIST") throw error }
+  const node = lstatSync(value)
+  if (!node.isDirectory() || node.uid !== process.getuid!() ||
+      (node.mode & 0o777) !== 0o700 || realpathSync(value) !== value) throw Error("native_resource")
+  return value
+}
+
 const canonicalFile = (value: string) => join(canonicalPath(dirname(value)), resolve(value).split("/").at(-1)!)
 const warn = (reason: string) => console.error("git-harness Pi: " + reason)
 
@@ -126,6 +138,8 @@ export default function (pi: ExtensionAPI) {
   const close = async (scope: Scope) => {
     scope.active = false
     for (const socket of scope.connections) socket.destroy()
+    // A completed old handle must never touch a newly bound listener.
+    if (!scope.server.listening) { scope.server.unref(); return }
     try {
       const node = lstatSync(scope.endpoint, { bigint: true })
       if (!node.isSocket() || node.ino !== scope.inode) {
@@ -230,17 +244,18 @@ export default function (pi: ExtensionAPI) {
     }
     const file = ctx.sessionManager.getSessionFile()
     if (!file) { warn("nonpersistent native session is unverified"); return }
-    const directory = realpathSync(mkdtempSync("/tmp/gh-pi-")); chmodSync(directory, 0o700)
     const scope: Scope = { ctx, sid: ctx.sessionManager.getSessionId(), file: canonicalFile(file),
-      launch: realpathSync(ctx.cwd), directory, endpoint: directory + "/native.sock",
+      launch: realpathSync(ctx.cwd), directory: "", endpoint: "",
       server: createServer(), active: true, closing: false, connections: new Set() }
     current = scope
     try {
-      await listen(scope)
       const native = snapshot(scope)
       if (!native) throw Error("native startup context changed")
       const prepared = await invoke("prepare", { extension, native }, scope.launch)
       if (prepared.launch_directory !== scope.launch || typeof prepared.target !== "string") throw Error("target resolution mismatch")
+      scope.directory = privateDirectory(prepared.directory)
+      scope.endpoint = scope.directory + "/native.sock"
+      await listen(scope)
       scope.target = prepared.target
       scope.origin = native
       const registration = await invoke("register", { extension, native: snapshot(scope), socket: scope.endpoint, target: prepared.target }, scope.launch)
