@@ -1842,3 +1842,86 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
         view.birth = born
         view_class["cleaning_up"] = True
         view.close()
+
+
+@pytest.mark.parametrize("published", [False, True])
+def test_managed_common_turns_are_required_before_explicit_sync(tmp_path, published):
+    from git_harness.history import (
+        EventKind,
+        HistoryStore,
+        MessageContent,
+        PortableEvent,
+        Provenance,
+        Role,
+        SourceIdentity,
+        canonical_event_id,
+    )
+    from git_harness.session import Target
+
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    main = next(n for n in ast.parse(path.read_text()).body if isinstance(n, ast.Try))
+    start = next(
+        i
+        for i, n in enumerate(main.body)
+        if isinstance(n, ast.FunctionDef) and n.name == "managed_completed_turns"
+    )
+    end = next(
+        i
+        for i, n in enumerate(main.body[start:], start)
+        if isinstance(n, ast.Expr)
+        and isinstance(n.value, ast.Call)
+        and isinstance(n.value.func, ast.Name)
+        and n.value.func.id == "core"
+        and n.value.args[0].value == "timer"
+    )
+    target = Target(tmp_path / "agent.json", tmp_path)
+    store = HistoryStore(target)
+    store.enable()
+    sid = "10000000-0000-4000-8000-000000000001"
+    texts = ("seed", "TASK014_INSTALLED_REPLY_1", "followup", "TASK014_INSTALLED_REPLY_2")
+    if published:
+        events = tuple(
+            PortableEvent(
+                canonical_event_id(Provenance("pi", sid, i)),
+                Provenance("pi", sid, i),
+                EventKind.MESSAGE,
+                MessageContent(text),
+                Role.USER if i % 2 == 0 else Role.ASSISTANT,
+            )
+            for i, text in enumerate(texts)
+        )
+        with store.writer(create=True) as writer:
+            writer.collect(SourceIdentity("pi", sid), events)
+    calls = []
+
+    def wait(callback):
+        value = callback()
+        if value is None:
+            raise TimeoutError("managed publication never arrived")
+        return value
+
+    def core(*args):
+        assert args == ("sync", "--json")
+        assert len(store.snapshot().events) == 4
+        calls.append("explicit-repeat")
+
+    namespace = dict(
+        store=store,
+        initial=SimpleNamespace(session_id=sid),
+        SEED="seed",
+        FOLLOWUP="followup",
+        a=SimpleNamespace(wait=wait),
+        core=core,
+        report={},
+    )
+    program = compile(ast.Module(body=main.body[start:end], type_ignores=[]), str(path), "exec")
+    if published:
+        exec(program, namespace)
+        assert (
+            calls == ["explicit-repeat"]
+            and namespace["report"]["managed_history_before_explicit_sync"] == 4
+        )
+    else:
+        with pytest.raises(TimeoutError, match="managed publication"):
+            exec(program, namespace)
+        assert not calls

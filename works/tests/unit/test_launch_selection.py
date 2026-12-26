@@ -96,6 +96,120 @@ def test_helper_already_published_same_child_is_captured_without_republication(s
     assert len(sdk.requests) == 1 and sdk.requests[0].launch_process is None
 
 
+@pytest.mark.parametrize("transient", ["unsupported", "read-error"])
+def test_own_callback_publication_waits_for_actual_same_child_sdk_readiness(
+    sdk, transient, monkeypatch
+):
+    from git_harness import triggers
+    from git_harness.cli import build_parser
+    from git_harness.harnesses.base import LaunchPlan
+    from git_harness.history import (
+        EventKind,
+        HistoryStore,
+        MessageContent,
+        PortableEvent,
+        Provenance,
+        Role,
+    )
+    from git_harness.options import trigger_definition
+    from tests.support.history_harness import HistoryHarness
+
+    adapter = HistoryHarness("fixture", sdk.target.launch_directory / "native")
+    adapter.create(
+        "new-SID",
+        (
+            PortableEvent(
+                "fixture",
+                Provenance("fixture", "native", 0),
+                EventKind.MESSAGE,
+                MessageContent("managed completed input"),
+                Role.USER,
+            ),
+        ),
+    )
+    discover = sdk.adapter.discover
+    attempts, calls = [], []
+
+    def pending_then_current(request):
+        attempts.append(request)
+        if len(attempts) <= 2:
+            if transient == "read-error":
+                raise OSError("SDK initialization is pending")
+            return Unsupported(Capability.DISCOVER, "SDK initialization is pending")
+        if request.launch_process is not None and request.session_id is not None:
+            assert request.launch_process == sdk.identity
+            assert request.session_id == sdk.native.session_id
+            assert request.endpoints == sdk.native.endpoints
+            return DiscoverResult(sdk.native, ("actual owned Python process; synthetic SDK",))
+        return discover(request)
+
+    adapter.discover = pending_then_current
+    before = session.register(sdk.target, replace(sdk.native, session_id="before"), adapter, 1)
+    args = build_parser().parse_args(["timer", "--every", "1h", "--name", "named", "--save"])
+    configuration = trigger_definition(args, "timers", sdk.target.launch_directory)
+    before["triggers"] = {"timers": {"named": configuration}}
+    session.atomic_json(sdk.target.path, before)
+    store = HistoryStore(sdk.target)
+    store.enable()
+    prepared = launch.PreparedLaunch(
+        "fixture",
+        None,
+        LaunchPlan(("synthetic",), sdk.target.launch_directory, {}, fresh_session=True),
+        history_pin=store.pin(),
+    )
+    monkeypatch.setattr(launch, "prepare", lambda *a, **kw: (before, prepared))
+    published = []
+
+    monkeypatch.setattr(launch.subprocess, "Popen", lambda *a, **kw: sdk.child)
+    actual_wait = launch.wait_registration
+
+    def callback_before_observation(*args, **kwargs):
+        session.register(sdk.target, sdk.native, adapter, 1)
+        published.append(sdk.target.path.read_bytes())
+        return actual_wait(*args, **kwargs)
+
+    monkeypatch.setattr(launch, "wait_registration", callback_before_observation)
+    handle = object()
+
+    def restore(target, captured, child, *, warning, created):
+        assert target == sdk.target and child is sdk.child and len(attempts) == 3
+        assert captured.owner.process == sdk.identity and captured.session_id == "new-SID"
+        calls.append("restore-actual-recipient")
+        created.append(handle)
+
+    monkeypatch.setattr(triggers, "restore", restore)
+
+    def wait(child, checkpoint, *, warning):
+        assert calls == ["restore-actual-recipient"]
+        checkpoint()  # Actual managed discovery/read/publication, without public sync.
+        assert [event.content.text for event in store.snapshot().events] == [
+            "managed completed input"
+        ]
+        assert adapter.reads and adapter.reads[-1].session.owner.process == sdk.identity
+        calls.append("managed-published")
+        child.stdin.close()
+        child.stdin = None
+        return child.wait(timeout=2)
+
+    monkeypatch.setattr(launch, "wait_with_checkpoints", wait)
+
+    def stop(target, created, timeout):
+        assert target == sdk.target and created == [handle] and sdk.child.poll() == 0
+        calls.append("exact-created-cleanup")
+
+    monkeypatch.setattr("git_harness.processes.stop_captured_workers", stop)
+    warnings = []
+    assert (
+        launch.interactive(
+            sdk.target, store, {"fixture": adapter}, {}, "fixture", 1, warning=warnings.append
+        )
+        == 0
+    )
+    assert sdk.target.path.read_bytes() == published[0] and not warnings
+    assert calls == ["restore-actual-recipient", "managed-published", "exact-created-cleanup"]
+    assert len(store.snapshot().events) == 1
+
+
 @pytest.mark.parametrize("published", [False, True])
 def test_remote_frontend_association_keeps_distinct_backend_owner(sdk, monkeypatch, published):
     backend = ProcessIdentity(os.getpid(), psutil.Process().create_time())
@@ -158,6 +272,33 @@ def test_new_explicit_selection_supersedes_waiting_parent_without_reselection(sd
     sdk.adapter.discover = lambda request: DiscoverResult(successor, ("synthetic other live view",))
     assert observe(sdk, before) is None
     assert session.read_registration(sdk.target) == newer and sdk.child.poll() is None
+
+
+def test_foreign_selection_during_own_child_discovery_is_never_republished(sdk, processes):
+    other = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
+    successor = replace(
+        sdk.native,
+        session_id="successor",
+        owner=session.RuntimeOwner(
+            "", ProcessIdentity(other.pid, psutil.Process(other.pid).create_time())
+        ),
+        endpoints={"socket": "/synthetic/successor.sock"},
+    )
+    newer = session.register(sdk.target, successor, sdk.adapter, 1)
+    sdk.target.path.unlink()
+    reads = []
+
+    def discover(request):
+        reads.append(request)
+        if len(reads) == 1:
+            session.atomic_json(sdk.target.path, newer)
+        native = successor if request.launch_process is None else sdk.native
+        return DiscoverResult(native, ("actual owned Python recipient",))
+
+    sdk.adapter.discover = discover
+    assert observe(sdk) is None
+    assert session.read_registration(sdk.target) == newer and sdk.child.poll() is None
+    assert len(reads) == 3
 
 
 @pytest.mark.parametrize("change", ["process", "sid", "cwd", "harness", "unknown"])

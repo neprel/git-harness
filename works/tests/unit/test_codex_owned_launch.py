@@ -30,7 +30,7 @@ from git_harness.harnesses.codex import (
     runtime,
     storage,
 )
-from git_harness.history import HistoryStore
+from git_harness.history import HistoryConflict, HistoryStore
 from git_harness.processes import ProcessIdentity
 from git_harness.runtime import Budget
 from git_harness.session import NativeSession, RuntimeOwner, Target, register
@@ -859,12 +859,54 @@ def test_empty_exception_allows_newly_enabled_empty_store_but_not_explicit_other
     assert plan.fresh_session and plan.argv[-1] == ""
 
 
-def test_known_missing_path_is_not_absent_unpersisted_source(ended_empty):
+def test_prospective_path_without_native_source_allows_final_collection_and_empty_continue(
+    ended_empty, workspace
+):
+    target, native, home = ended_empty
+    path = home / "sessions" / ("rollout-2026-12-12T00-00-00-" + SID + ".jsonl")
+    data = session.read_registration(target)
+    data["codex"]["history_path"] = str(path)
+    session.atomic_json(target.path, data)
+    native = replace(native, history_path=path)
+    descriptor = target.path.read_bytes()
+    store = HistoryStore(target)
+    store.enable()
+    assert launch.finalize(
+        launch.Receipt(target, SID, native.owner, native=native),
+        {"codex": runtime.OwnedAdapter()},
+        workspace.environment,
+    )
+    _, prepared = core_launch.prepare(
+        target,
+        store,
+        {"codex": runtime.OwnedAdapter()},
+        workspace.environment,
+        None,
+        2,
+        preview=False,
+        warning=lambda _: None,
+    )
+    assert prepared.session_id is None and prepared.plan.fresh_session
+    assert target.path.read_bytes() == descriptor and not path.exists()
+    assert not store.snapshot().events and not store.snapshot().losses
+
+
+@pytest.mark.parametrize("kind", ["foreign-namespace", "foreign-sid", "alias"])
+def test_prospective_rollout_absence_rejects_unbound_paths(ended_empty, kind):
     _, native, home = ended_empty
     path = home / "sessions" / ("rollout-2026-12-12T00-00-00-" + SID + ".jsonl")
-    known = replace(native, history_path=path)
-    assert storage.absent_source(known, 2) is False
-    assert runtime.OwnedAdapter().probe(ProbeRequest(known, 2)).available is None
+    if kind == "foreign-namespace":
+        path = home.parent / path.name
+    elif kind == "foreign-sid":
+        path = path.with_name(path.name.replace(SID, OTHER))
+    else:
+        path.parent.mkdir()
+        path.symlink_to(path.parent / "missing-target")
+    if kind == "alias":
+        assert storage.absent_source(replace(native, history_path=path), 2) is False
+    else:
+        with pytest.raises(HistoryConflict):
+            storage.absent_source(replace(native, history_path=path), 2)
 
 
 def test_persisted_conversation_keeps_exact_sid_and_bytes(ended_empty, workspace):
@@ -1918,12 +1960,13 @@ def test_ordinary_wait_reaps_only_owned_children_and_detects_backend_loss(first)
                 child.stdin.close()
 
 
-@pytest.mark.parametrize("basis", ["empty", "saved-content", "import-identity"])
+@pytest.mark.parametrize("basis", ["empty", "saved-content", "saved-loss", "import-identity"])
 def test_stopped_zero_turn_final_collection_does_not_need_a_checkpoint_or_hide_saved_data(
     ended_empty, workspace, monkeypatch, basis
 ):
     from git_harness.history import (
         EventKind,
+        LossCounter,
         MessageContent,
         PortableEvent,
         Provenance,
@@ -1933,6 +1976,11 @@ def test_stopped_zero_turn_final_collection_does_not_need_a_checkpoint_or_hide_s
     )
 
     target, native, home = ended_empty
+    path = home / "sessions" / ("rollout-2026-12-12T00-00-00-" + SID + ".jsonl")
+    data = session.read_registration(target)
+    data["codex"]["history_path"] = str(path)
+    session.atomic_json(target.path, data)
+    native = replace(native, history_path=path)
     store = HistoryStore(target)
     store.enable()
     provenance = Provenance("codex", SID, 0)
@@ -1946,6 +1994,9 @@ def test_stopped_zero_turn_final_collection_does_not_need_a_checkpoint_or_hide_s
         )
         with store.writer(create=True) as writer:
             writer.collect(SourceIdentity("codex", SID), (event,))
+    elif basis == "saved-loss":
+        with store.writer(create=True) as writer:
+            writer.collect(SourceIdentity("codex", SID), (), losses=(LossCounter("omitted", 1),))
     elif basis == "import-identity":
         data = session.read_registration(target)
         data["codex"]["history_import"] = json.dumps(

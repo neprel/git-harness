@@ -415,10 +415,10 @@ def wait_registration(target, before, prepared, child, identity, *, adapters, en
 
     adapter = adapters[prepared.harness]
     while child.poll() is None:
+        current = None
         try:
             budget = Budget(timeout)
             data = registration(target)
-            current = None
             if data is not None and data["harness"] == prepared.harness:
                 with suppress(OSError, ValueError, GitHarnessError):
                     current = current_session(
@@ -477,28 +477,34 @@ def wait_registration(target, before, prepared, child, identity, *, adapters, en
                         )
                     if current is not None and same_native_recipient(native, current):
                         return current  # Our helper already published this actual frontend.
-                    return None  # Never republish a superseded launch.
-                committed = register(
-                    target,
-                    native,
-                    adapter,
-                    budget.remaining(),
-                    adapters=adapters,
-                    expected_registration=before,
-                )
-                native = replace(
-                    native, owner=replace(native.owner, agent_id=committed["agent_id"])
-                )
-                selected = current_session(
-                    target, adapters, budget.remaining(), data=committed, environment=environment
-                )
-                if same_native_recipient(native, selected):
-                    return selected
-                return None
-            if not same_registration(data, before):
+                    if current is not None:
+                        return None  # Never republish a superseded launch.
+                else:
+                    committed = register(
+                        target,
+                        native,
+                        adapter,
+                        budget.remaining(),
+                        adapters=adapters,
+                        expected_registration=before,
+                    )
+                    native = replace(
+                        native, owner=replace(native.owner, agent_id=committed["agent_id"])
+                    )
+                    selected = current_session(
+                        target,
+                        adapters,
+                        budget.remaining(),
+                        data=committed,
+                        environment=environment,
+                    )
+                    if same_native_recipient(native, selected):
+                        return selected
+                    return None
+            if not same_registration(data, before) and current is not None:
                 return None
         except (OSError, ValueError, GitHarnessError, psutil.Error):
-            if not same_registration(registration(target), before):
+            if not same_registration(registration(target), before) and current is not None:
                 return None
         except KeyboardInterrupt:
             pass  # Native shares terminal signals; no invented exit or repeated submission.

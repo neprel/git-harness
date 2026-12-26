@@ -700,6 +700,27 @@ try:
         )
     )
     a.wait(idle)
+
+    def managed_completed_turns():
+        snapshot = store.snapshot()
+        if snapshot is None:
+            return None
+        expected = [
+            ("user", SEED),
+            ("assistant", "TASK014_INSTALLED_REPLY_1"),
+            ("user", FOLLOWUP),
+            ("assistant", "TASK014_INSTALLED_REPLY_2"),
+        ]
+        actual = [(str(event.role), event.content.text) for event in snapshot.events]
+        assert actual == expected[: len(actual)]
+        assert all(
+            event.provenance.harness == "pi" and event.provenance.session_id == initial.session_id
+            for event in snapshot.events
+        )
+        return snapshot if len(actual) == len(expected) else None
+
+    managed = a.wait(managed_completed_turns)
+    report["managed_history_before_explicit_sync"] = len(managed.events)
     core("sync", "--json")
     core("timer", "--every", "3600s", "--background", "--name", "native-reload-preservation")
     workers = read_workers(target, "timers")

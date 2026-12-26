@@ -222,14 +222,23 @@ def _index(home, native_id, cwd, deadline):
 
 
 def absent_source(native, timeout):
-    """Positive absence only; never interpret a failed read or known missing path as empty."""
+    """Qualify absence across Native locations; a prospective path alone is not content."""
     deadline = _deadline(timeout)
     home = read_context.home(native)
     if not stat.S_ISDIR(home.stat().st_mode):
         raise HistoryConflict("Codex captured home is not a directory")
+    if native.history_path is not None:
+        path = _rollout_path(home, native.history_path)
+        if not path.name.endswith("-" + session_id(native.session_id) + ".jsonl"):
+            raise HistoryConflict("Codex prospective rollout identifies another session")
+        try:
+            path.lstat()
+        except FileNotFoundError:
+            pass  # Native can publish its prospective path before creating a transcript.
+        else:
+            return False
     if (
-        native.history_path is not None
-        or _sidecar(home, native.session_id) is not None
+        _sidecar(home, native.session_id) is not None
         or _index(home, native.session_id, native.launch_directory, deadline) is not None
     ):
         return False
