@@ -95,9 +95,17 @@ class ImportedScenario(base.Scenario):
     case = "imported"
 
     def expected_launch_sid(self):
-        if self.previous is not None or not getattr(self, "import_sid", None):
+        sid = getattr(self, "import_sid", None)
+        if not isinstance(sid, str) or not sid:
             raise RuntimeError("import fixture lacks an exact first-launch candidate")
-        return self.import_sid
+        if self.previous is not None and (
+            not isinstance(self.previous, dict)
+            or self.previous.get("harness") != "claude"
+            or not isinstance(self.previous.get("claude"), dict)
+            or self.previous["claude"].get("session_id") != sid
+        ):
+            raise RuntimeError("import fixture selection differs from the verified candidate")
+        return sid
 
     def run(self):
         self.state["scope"] = "one imported TUI, common pending import admission/reuse and one turn"

@@ -187,3 +187,25 @@ def test_actual_fixture_candidate_recovers_through_core_once_without_checkpoint(
     assert (store.index_path.read_bytes(), target.path.read_bytes()) == before
     assert native.history_path.read_bytes() == original
     assert not target.runtime_directory.exists() and not store.runtime.exists()
+    case = import_controller.ImportedScenario.__new__(import_controller.ImportedScenario)
+    case.previous = read_registration(target)
+    case.import_sid = native.session_id
+    assert case.expected_launch_sid() == native.session_id
+    assert (store.index_path.read_bytes(), target.path.read_bytes()) == before
+
+
+@pytest.mark.parametrize("failure", ["missing", "foreign-sid", "foreign-harness", "malformed"])
+def test_imported_launch_selector_refuses_unconfirmed_or_other_selection(failure):
+    case = import_controller.ImportedScenario.__new__(import_controller.ImportedScenario)
+    case.import_sid = "actual-imported-sid"
+    case.previous = {"harness": "claude", "claude": {"session_id": case.import_sid}}
+    if failure == "missing":
+        case.import_sid = None
+    elif failure == "foreign-sid":
+        case.previous["claude"]["session_id"] = "different-sid"
+    elif failure == "foreign-harness":
+        case.previous["harness"] = "pi"
+    else:
+        case.previous["claude"] = None
+    with pytest.raises(RuntimeError):
+        case.expected_launch_sid()

@@ -656,9 +656,16 @@ def test_pending_launch_matches_exact_actual_helper_without_saved_receipt(
     if change == "ended":
         children[0].terminate()
         children[0].wait(timeout=2)
-    case = controller.Scenario.__new__(controller.Scenario)
+    from tests.native.claude import import_controller
+
+    if change == "current":
+        monkeypatch.setattr(import_controller.base, "installed_invocation", lambda **kwargs: prefix)
+    scenario = import_controller.ImportedScenario if change == "current" else controller.Scenario
+    case = scenario.__new__(scenario)
     case.target, case.state, case.pane, case.home = target, {}, os.getpid(), home
-    case.previous = {"claude": {"session_id": sid}}
+    case.previous = {"harness": "claude", "claude": {"session_id": sid}}
+    if change == "current":
+        case.import_sid = sid
     case.known = {parent.pid: parent.create_time() + (1 if change == "root-birth" else 0)}
     tracked = []
     case.track = lambda pid, birth: tracked.append(ProcessIdentity(pid, birth))
