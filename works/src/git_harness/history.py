@@ -2253,18 +2253,24 @@ class _Synchronization:
         candidate = pending is not None and pending["candidate"] == source.session_id
         identity = self.import_for(source)
         if candidate or identity is not None:
-            # Actual materialization readback precedes caller-cwd relocation hints.
-            # This supplies read coordinates, never discovery or process authority.
-            from .session import NativeSession
-
             location = identity["location"] if identity is not None else pending["location"]
-            native = NativeSession(
-                source.harness,
-                source.session_id,
-                Path(location["cwd"]),
-                history_context=location["context"],
-                history_path=Path(location["path"]) if location["path"] is not None else None,
-            )
+            if (
+                self.request.expected_source is not None
+                or Path(location["cwd"]) == self.store.target.launch_directory
+            ):
+                native = self.native(source)  # Preserve captured/current SDK coordinates.
+            else:
+                # Exact materialization readback precedes caller-cwd relocation hints.
+                # Coordinates grant no discovery or process authority.
+                from .session import NativeSession
+
+                native = NativeSession(
+                    source.harness,
+                    source.session_id,
+                    Path(location["cwd"]),
+                    history_context=location["context"],
+                    history_path=Path(location["path"]) if location["path"] is not None else None,
+                )
         else:
             receiving, native = self.receiving_context(source, metadata)
             if receiving and native is None:

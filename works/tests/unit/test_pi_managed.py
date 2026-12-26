@@ -512,12 +512,26 @@ def test_selected_ancestor_can_collect_without_crediting_missing_copied_context(
     before_native = file.read_bytes()
     value["leaf_id"] = "00000001"
     monkeypatch.setattr(adapter, "write_history", lambda *_: pytest.fail("automatic replacement"))
+    observed = []
+    owning_read = adapter.read_history
+
+    def read(request):
+        result = owning_read(request)
+        observed.append(result)
+        assert request.session.owner == session.owner
+        assert request.session.endpoints == session.endpoints
+        assert result.cursor.branch_head == "00000001"
+        assert len(result.events) < len(full.events)
+        return result
+
+    monkeypatch.setattr(adapter, "read_history", read)
     history.synchronize(
         store, {"pi": adapter}, {}, history.SyncRequest(
             2, expected_owner=session.owner, expected_source=history.SourceIdentity("pi", SID),
             require_owner=True,
-        ),
+        ), _poll=True,
     )
+    assert len(observed) == 1
     assert store.snapshot().events == original and file.read_bytes() == before_native
     from git_harness import session as core_session
 

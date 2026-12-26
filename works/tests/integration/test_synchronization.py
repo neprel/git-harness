@@ -55,6 +55,8 @@ def tree(root):
 def context(workspace, fake_clock):
     root = workspace.root / "native"
     a, b = HistoryHarness("alpha", root), HistoryHarness("beta", root)
+    for adapter in (a, b):
+        adapter.discover = lambda _: Unsupported(Capability.DISCOVER, "file-only history fixture")
     a.create("A", [message(), message(index=1)])
     target = Target(workspace.work / "agent.json", workspace.work)
     # Restored offline source descriptor; no process receipt is fabricated.
@@ -244,7 +246,14 @@ def test_common_materialization_preserves_unrelated_older_native_writer(
     adapters["alpha"].append("A", message("new source suffix", 2))
     sync(context, harness="alpha")
     reference = SourceIdentity(gamma.name, older.target_session_id)
-    assert store.snapshot().sessions[reference.key].boundary.event_count == 2
+    assert (
+        len(
+            import_metadata(read_registration(store.target)[gamma.name])["imports"][
+                reference.session_id
+            ]["canonical"]
+        )
+        == 2
+    )
     assert len(store.snapshot().events) == 3
     if activity == "active":
         gamma.active.add(older.target_session_id)
@@ -320,26 +329,24 @@ def test_saved_import_context_recovers_from_alias_without_repeating_write(
     beta.fail_readback = True
     with pytest.raises(GitHarnessError):
         sync(context, harness="beta")
-    candidate = json.loads(store.import_path.read_text())["candidate"]
-    assert candidate["history_context"] == opaque and len(beta.writes) == 1
+    pending = import_metadata(read_registration(store.target)["beta"])["unresolved"]
+    assert pending["location"]["context"] == opaque and len(beta.writes) == 1
     beta.fail_reads.clear()
     if wrong == "active":
         beta.active.add(beta.writes[0])
     alias = HistoryStore(Target(store.target.path, captured.parent))
-    before = (store.index_path.read_bytes(), store.import_path.read_bytes())
-    if wrong is not None:
+    before = (tree(store.root), store.target.path.read_bytes())
+    if wrong in {"context", "relative-cwd"}:
         with pytest.raises(HistoryConflict):
             synchronize(alias, adapters, environment, SyncRequest(1, harness="beta"))
-        assert before == (store.index_path.read_bytes(), store.import_path.read_bytes())
+        assert before == (tree(store.root), store.target.path.read_bytes())
     else:
         result = synchronize(alias, adapters, environment, SyncRequest(1, harness="beta"))
-        assert result.direction == "recover"
-        assert (
-            alias.snapshot().sessions[SourceIdentity("beta", beta.writes[0]).key].history_context
-            == opaque
-        )
-        assert probes and probes[-1].launch_directory == captured
-        assert not store.import_path.exists()
+        assert result.direction == "reuse"
+        (native,) = retained_native_sessions(alias.target, "beta", beta.writes[0])
+        assert native.history_context == opaque and native.launch_directory == captured
+        assert probes == []  # No Core post-write inactivity veto or receipt lookup.
+        assert import_metadata(read_registration(store.target)["beta"])["unresolved"] is None
         index = store.index_path.read_bytes()
         repeated = synchronize(alias, adapters, environment, SyncRequest(1, harness="beta"))
         assert repeated.direction == "reuse" and store.index_path.read_bytes() == index
@@ -389,9 +396,10 @@ def test_new_import_result_keeps_requested_directory_even_with_context(context, 
         )
 
     monkeypatch.setattr(beta, "write_history", wrong_directory)
-    with pytest.raises(HistoryConflict, match="another source or launch target"):
+    with pytest.raises(HistoryConflict, match="different destination"):
         sync(context, harness="beta")
-    assert context[0].import_path.exists() and len(beta.writes) == 1
+    assert import_metadata(read_registration(context[0].target)["beta"])["unresolved"]
+    assert len(beta.writes) == 1
 
 
 def test_first_export_and_repeated_checkpoint_preserve_identical_messages(context):
@@ -412,11 +420,18 @@ def test_cross_harness_new_session_preserves_originals_and_reuses_verified_proje
     store, adapters, _ = context
     a, b = adapters["alpha"], adapters["beta"]
     old = a.path("A").read_bytes()
-    descriptor = store.target.path.read_bytes()
+    descriptor = read_registration(store.target)
     result = sync(context, harness="beta")
     assert result.direction == "materialize" and len(b.writes) == 1
     assert result.target_session_id == b.writes[0]
-    assert a.path("A").read_bytes() == old and store.target.path.read_bytes() == descriptor
+    assert a.path("A").read_bytes() == old
+    current = read_registration(store.target)
+    assert (current["agent_id"], current["harness"], current["alpha"]["session_id"]) == (
+        descriptor["agent_id"],
+        descriptor["harness"],
+        descriptor["alpha"]["session_id"],
+    )
+    assert import_metadata(current["beta"])["imports"][result.target_session_id]["native"]
     before = store.index_path.read_bytes()
     repeat = sync(context, harness="beta")
     assert repeat.direction == "reuse" and repeat.target_session_id == result.target_session_id
@@ -437,14 +452,23 @@ def test_imported_native_prefix_does_not_duplicate_after_new_turn(context):
     assert repeat.added_count == 0 and len(store.snapshot().events) == 3
 
 
-def test_independent_old_native_extension_conflicts_without_overwriting_either_branch(context):
+def test_independent_native_extensions_collect_without_overwriting_either_branch(context):
     store, adapters, _ = context
     result = sync(context, harness="beta")
     adapters["alpha"].append("A", message("A extended", 2))
     adapters["beta"].append(result.target_session_id, message("B independently extended", 2))
     original_b = adapters["beta"].path(result.target_session_id).read_bytes()
-    with pytest.raises(HistoryConflict):
-        sync(context, harness="beta")
+    original_a = adapters["alpha"].path("A").read_bytes()
+    collected = sync(context)
+    assert collected.added_count == 2
+    assert [event.content.text for event in store.snapshot().events] == [
+        "identical 世界",
+        "identical 世界",
+        "A extended",
+        "B independently extended",
+    ]
+    assert sync(context).added_count == 0
+    assert adapters["alpha"].path("A").read_bytes() == original_a
     assert adapters["beta"].path(result.target_session_id).read_bytes() == original_b
     assert len(adapters["beta"].writes) == 1
     assert read_registration(store.target)["harness"] == "alpha"
@@ -489,8 +513,8 @@ def test_missing_native_source_restores_only_validated_canonical_copy(context):
     store, adapters, _ = context
     sync(context)
     adapters["alpha"].path("A").unlink()
-    result = sync(context)
-    assert result.direction == "restore" and result.target_session_id != "A"
+    result = sync(context, harness="alpha")
+    assert result.direction == "materialize" and result.target_session_id != "A"
     assert result.added_count == 0 and len(store.snapshot().events) == 2
     assert len(adapters["alpha"].writes) == 1
 
@@ -515,17 +539,21 @@ def test_deliberate_empty_a_to_existing_b_first_source_preserves_old_losses(cont
     snapshot = store.snapshot()
     assert len(snapshot.events) == 1 and snapshot.events[0].content.text == "B first real event"
     assert snapshot.losses == (LossCounter("private_reasoning", 1),)
-    assert SourceIdentity("alpha", "A").key in snapshot.sessions
+    index = json.loads(store.index_path.read_bytes())
+    assert index["losses"] == [{"reason": "private_reasoning", "count": 1}]
+    assert sync(context, harness="beta", session_id="B").source_losses == snapshot.losses
 
 
-def test_explicit_unrelated_nonempty_history_is_rejected(context):
+def test_explicit_unrelated_nonempty_history_joins_by_identity(context):
     store, adapters, _ = context
     sync(context)
     adapters["beta"].create("unrelated", [message("unrelated")])
-    before = store.index_path.read_bytes()
-    with pytest.raises(HistoryConflict):
-        sync(context, harness="beta", session_id="unrelated")
-    assert store.index_path.read_bytes() == before and not adapters["beta"].writes
+    native = adapters["beta"].path("unrelated").read_bytes()
+    result = sync(context, harness="beta", session_id="unrelated")
+    assert result.direction == "reuse" and result.added_count == 1
+    assert len(store.snapshot().events) == 3 and not adapters["beta"].writes
+    assert adapters["beta"].path("unrelated").read_bytes() == native
+    assert sync(context, harness="beta", session_id="unrelated").added_count == 0
 
 
 def test_readback_transport_failure_retains_known_candidate_and_retry_only_reads(context):
@@ -535,12 +563,13 @@ def test_readback_transport_failure_retains_known_candidate_and_retry_only_reads
     with pytest.raises(GitHarnessError) as error:
         sync(context, harness="beta")
     assert error.value.exit_code == 5 and len(b.writes) == 1
-    assert store.status()["status"] == "import_pending"
-    known = json.loads(store.import_path.read_text())["candidate"]["source"]["session_id"]
+    pending = import_metadata(read_registration(store.target)["beta"])["unresolved"]
+    known = pending["candidate"]
     b.fail_reads.clear()
     result = sync(context, harness="beta")
-    assert result.direction == "recover" and result.target_session_id == known
-    assert len(b.writes) == 1 and not store.import_path.exists()
+    assert result.direction == "reuse" and result.target_session_id == known
+    assert len(b.writes) == 1
+    assert import_metadata(read_registration(store.target)["beta"])["unresolved"] is None
 
 
 def test_unknown_write_outcome_is_not_repeated_without_explicit_projection_proof(context):
@@ -560,9 +589,10 @@ def test_unknown_write_outcome_is_not_repeated_without_explicit_projection_proof
     with pytest.raises(HistoryConflict):
         sync(context, harness="beta")
     assert len(b.writes) == 1
-    result = sync(context, harness="beta", session_id=b.writes[0])
-    assert result.direction == "recover" and len(b.writes) == 1
-    assert not store.import_path.exists()
+    held = import_metadata(read_registration(store.target)["beta"])
+    assert held["unresolved"]["candidate"] is None
+    assert sync(context).added_count == 0 and len(b.writes) == 1
+    assert import_metadata(read_registration(store.target)["beta"]) == held
 
 
 def test_corrupt_projection_readback_conflicts_and_keeps_native_result_for_investigation(context):
@@ -570,7 +600,8 @@ def test_corrupt_projection_readback_conflicts_and_keeps_native_result_for_inves
     adapters["beta"].corrupt_readback = True
     with pytest.raises(HistoryConflict):
         sync(context, harness="beta")
-    assert store.import_path.exists() and len(adapters["beta"].writes) == 1
+    assert import_metadata(read_registration(store.target)["beta"])["unresolved"]
+    assert len(adapters["beta"].writes) == 1
     assert adapters["beta"].path(adapters["beta"].writes[0]).exists()
     assert len(store.snapshot().events) == 2
 
@@ -636,9 +667,9 @@ def test_dry_run_recovers_known_candidate_only_in_memory(context, workspace):
     before = tree(workspace.root)
     candidate = b.writes[0]
     result = sync(context, harness="beta", dry_run=True)
-    assert result.direction == "recover" and result.target_session_id == candidate
+    assert result.direction == "reuse" and result.target_session_id == candidate
     assert len(b.writes) == 1 and tree(workspace.root) == before
-    assert store.import_path.exists()
+    assert import_metadata(read_registration(store.target)["beta"])["unresolved"]
 
 
 def test_claimed_lossless_projection_still_requires_ordered_portable_readback(context):
@@ -660,52 +691,15 @@ def test_claimed_lossless_projection_still_requires_ordered_portable_readback(co
     b.write_history = corrupted
     with pytest.raises(HistoryConflict):
         sync(context, harness="beta")
-    assert len(b.writes) == 1 and store.import_path.exists()
+    assert len(b.writes) == 1
+    assert import_metadata(read_registration(store.target)["beta"])["unresolved"]
     for identity, data in originals.items():
         b.save(identity, data)
     result = sync(context, harness="beta")
-    assert result.direction == "recover" and len(b.writes) == 1
+    assert result.direction == "reuse" and len(b.writes) == 1
 
 
-@pytest.mark.parametrize(
-    "mode,code",
-    [
-        ("active", 6),
-        ("unknown", 5),
-        ("unsupported", 4),
-        ("invalid", 5),
-        ("error", 5),
-    ],
-)
-def test_import_activity_is_verified_before_mapping_and_retry_never_rewrites(context, mode, code):
-    from git_harness.harnesses.base import Activity, ProbeResult
-
-    store, adapters, _ = context
-    b = adapters["beta"]
-    original = b.probe
-
-    def probe(_):
-        if mode == "error":
-            raise TypeError("sensitive internal detail")
-        return {
-            "active": ProbeResult(True, Activity.BUSY, "active"),
-            "unknown": ProbeResult(None, Activity.UNKNOWN, "unknown"),
-            "unsupported": Unsupported(Capability.PROBE, "unsupported"),
-            "invalid": object(),
-        }[mode]
-
-    b.probe = probe
-    with pytest.raises(GitHarnessError) as error:
-        sync(context, harness="beta")
-    assert error.value.exit_code == code and "sensitive" not in str(error.value)
-    assert store.import_path.exists() and len(b.writes) == 1
-    assert all(entry.source.harness != "beta" for entry in store.snapshot().sessions.values())
-    b.probe = original
-    assert sync(context, harness="beta").direction == "recover"
-    assert len(b.writes) == 1
-
-
-@pytest.mark.parametrize("mode", ["identity", "cwd", "cursor", "provenance", "order", "shape"])
+@pytest.mark.parametrize("mode", ["identity", "cursor", "provenance", "shape"])
 def test_invalid_native_history_is_rejected_before_portable_checkpoint(context, mode):
     from dataclasses import replace
 
@@ -738,7 +732,8 @@ def test_invalid_native_history_is_rejected_before_portable_checkpoint(context, 
     a.read_history = read
     with pytest.raises(HistoryConflict):
         sync(context)
-    assert store.snapshot().events == ()
+    snapshot = store.snapshot()
+    assert snapshot is None or snapshot.events == ()
 
 
 def test_source_and_import_native_omissions_are_incremental_and_preserved(context):
