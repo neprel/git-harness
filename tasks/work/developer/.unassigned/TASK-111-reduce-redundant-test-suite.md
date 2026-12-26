@@ -1,0 +1,45 @@
+---
+id: TASK-111
+title: Reduce redundant tests while preserving observable coverage
+priority: 2
+points: 8
+estimate_status: pending
+worker: developer/1
+reviewer: reviewer/1
+change: CHANGE-023
+specs: ["git-harness/FEATURE-011"]
+depends_on: ["TASK-110"]
+---
+# Objective
+Substantially reduce redundant expanded test cases and maintenance cost without weakening required product behavior or qualification.
+
+## Scope
+Planning record for owner intent relayed by supervisor/1: aggressively optimize/truncate the approximately7700-case suite. NORM001 and FEATURE011 already require sufficient observable tests rather than implementation mirroring. This is NOT extra scope silently added to active110.110 still completes its required removal/migration/coherent baseline; do not count that work again here.
+
+At a safe checkpoint propose a bounded set of test families to reduce: duplicate behavior repeated across layers, redundant parameter cross-products, exact private structure/AST/body assertions and obsolete tests beyond those already retired by110. Favor one common behavior proof plus only owning format/transport-specific differences. Inspect the existing native-suite/gate/progress/launch clusters first; do not create a new audit framework, test abstraction or dependency merely to reduce visible count.
+
+Preserve independent wrong-recipient, partial/unknown submission, data loss/duplication, import/recovery, actual process/cleanup, native receiving/history and package/privacy regressions where they prove distinct required behavior. Keep existing85% branch/four portable cells/seven protected jobs/required Native suites and release gates. Report a concrete conflict with those contracts to manager; no silent threshold reduction, coverage exclusion, skip/xfail, selection trick or metric gaming. Count reduction is an outcome, not an arbitrary numeric test limit.
+
+## Acceptance criteria
+- [ ]Bounded before/after family plan identifies retained observable requirements, duplicates/parameter products removed and unique failures retained; no parallel inventory/report system.
+- [ ]Redundant tests/cases are actually deleted or simplified; retained tests target public behavior and meaningful failures rather than source/body mirroring.
+- [ ]Existing coherent regression, branch coverage, Native/package guarantees remain; any material gate change receives separate explicit disposition before implementation.
+- [ ]Report actual collected expanded cases, test-function count and comparable execution duration before/after using existing pytest/reports; explain changed scope without claiming Native or CI evidence from collection.
+- [ ]Reviewer verifies the reduction preserves meaningful independent oracles; no accepted110 implementation or elapsed test migration is re-estimated.
+
+## Progress
+Queued planning only, no deletions/tests/Native executed for111. Supervisor read-only AST inventory reports2770 functions/220 files and1302 parametrize decorators;7687 is an expanded prior passing count, not a count of distinct functions or the full current collected total. Reuse existing evidence; validate baseline at the coherent110 revision rather than launching another broad run now.
+
+Next: developer supplies a concise bounded reduction proposal at a normal safe110 checkpoint. Then one scoped estimate response/manager verification precedes111 implementation after110, without holding independent110 code or current reviewer corrections. TASK108 is not given a new dependency/release gate by creation of this planning record. No owner approval or blanket authority to remove required tests is inferred from relayed details.
+
+## Estimation
+Initial manager8: cross-layer redundancy/parameter reduction while preserving independent behavior/coverage and classifying gate conflicts. Comparable110 test migration is only an uncertainty reference, not completed work to charge twice; choose completed test simplification comparables if available. Proposal/one reviewer response remains pending. No hours/LOC-based estimate or unbounded all-test audit.
+
+## Review request
+Pending concrete plan, settled estimate and implementation.
+
+## Review
+Pending.
+
+## Decisions
+Preserve110 scope/authority and current candidate data. No fleet hold or new per-test permission loop. Owner's test-minimization intent does not itself waive approved coverage/native/package contracts. Manager resolves actual conflicts and delivery placement from a reviewable plan; no extra final gate is created preemptively.
