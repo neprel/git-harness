@@ -77,7 +77,14 @@ def inactive(
 
 
 def guard(
-    target: Target, data, adapters, timeout, destination=None, *, store=None, sources=(),
+    target: Target,
+    data,
+    adapters,
+    timeout,
+    destination=None,
+    *,
+    store=None,
+    sources=(),
     expected_history=None,
 ) -> None:
     """Recheck publication/data boundaries; old liveness never admits a launch."""
@@ -106,7 +113,9 @@ def confirm_running(target, adapters, environment, timeout):
         raise failure("owner_changed", "selected session changed", ExitCode.CONFLICT)
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise GitHarnessError(
-            "live_session", "a Native session is already open", ExitCode.CONFLICT,
+            "live_session",
+            "a Native session is already open",
+            ExitCode.CONFLICT,
             user_message="This session is open. Run interactively to choose whether to continue.",
         )
     try:
@@ -175,11 +184,16 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
                 "launch_unavailable", "native launch plan could not be prepared"
             ) from error
         if isinstance(candidate, LaunchPlan):
-            if (type(candidate.fresh_session) is not bool
-                    or type(candidate.empty_resume) is not bool
-                    or (candidate.fresh_session and candidate.empty_resume)):
-                raise failure("invalid_launch", "adapter returned contradictory empty launch modes",
-                              ExitCode.CONFLICT)
+            if (
+                type(candidate.fresh_session) is not bool
+                or type(candidate.empty_resume) is not bool
+                or (candidate.fresh_session and candidate.empty_resume)
+            ):
+                raise failure(
+                    "invalid_launch",
+                    "adapter returned contradictory empty launch modes",
+                    ExitCode.CONFLICT,
+                )
             if candidate.fresh_session or candidate.empty_resume:
                 plan = candidate
 
@@ -215,9 +229,12 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         choice_pin = store.pin()
         try:
             synchronize(
-                store, adapters, environment,
+                store,
+                adapters,
+                environment,
                 SyncRequest(timeout, harness=selected, dry_run=True),
-                _read_dry_run=False, _before_saved_context=saved_context,
+                _read_dry_run=False,
+                _before_saved_context=saved_context,
             )
         except GitHarnessError as error:
             if error.code != "saved_history_required":
@@ -231,14 +248,19 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
                 ) from error
             if not (sys.stdin.isatty() and sys.stdout.isatty()):
                 raise GitHarnessError(
-                    "saved_history_required", "latest Native history is unavailable",
+                    "saved_history_required",
+                    "latest Native history is unavailable",
                     ExitCode.UNAVAILABLE,
                     user_message="Run interactively to choose continuation from saved history.",
                 ) from error
             try:
-                answer = input(
-                    "Latest Native history is unavailable. Continue from saved history? [y/N] "
-                ).strip().lower()
+                answer = (
+                    input(
+                        "Latest Native history is unavailable. Continue from saved history? [y/N] "
+                    )
+                    .strip()
+                    .lower()
+                )
             except (EOFError, KeyboardInterrupt):
                 answer = "no"
             if answer not in {"y", "yes"}:
@@ -289,6 +311,8 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
             before_materialize=before_materialize,
             _before_saved_context=saved_context if not preview else None,
         )
+        if not preview and result.registration is not None:
+            data = result.registration
         history_pin = result.history_pin
         if result.history_status != "disabled":
             session_id, migration, revision = (
@@ -324,8 +348,9 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         if plan is None:
             cleaned = clean_environment(adapters, environment)
             plan = adapter.launch(
-                LaunchRequest(target.launch_directory, target.path, cleaned, session_id,
-                              timeout=timeout)
+                LaunchRequest(
+                    target.launch_directory, target.path, cleaned, session_id, timeout=timeout
+                )
             )
     except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
         raise failure("launch_unavailable", "native launch plan could not be prepared") from error
@@ -356,7 +381,10 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
             raise failure("invalid_launch", "fresh launch cannot replace shared history")
         session_id = None
     if plan.empty_resume and (
-        not verified_empty_launch or migration or saved is None or session_id != saved
+        not verified_empty_launch
+        or migration
+        or saved is None
+        or session_id != saved
         or data["harness"] != selected
     ):
         raise failure("invalid_launch", "empty resume cannot replace or import shared history")
@@ -403,23 +431,34 @@ def wait_registration(target, before, prepared, child, identity, *, adapters, en
             current = None
             if data is not None and data["harness"] == prepared.harness:
                 with suppress(OSError, ValueError, GitHarnessError):
-                    current = current_session(target, adapters, budget.remaining(), data=data,
-                                              environment=environment)
+                    current = current_session(
+                        target, adapters, budget.remaining(), data=data, environment=environment
+                    )
                 if (
-                    current is not None and _associated(current.owner, identity)
+                    current is not None
+                    and _associated(current.owner, identity)
                     and (prepared.session_id is None or current.session_id == prepared.session_id)
                 ):
                     return current
             origin = None
-            if (data is not None and data["harness"] == prepared.harness
-                    and data[data["harness"]].get("session_id") is not None):
+            if (
+                data is not None
+                and data["harness"] == prepared.harness
+                and data[data["harness"]].get("session_id") is not None
+            ):
                 with suppress(OSError, ValueError, GitHarnessError):
                     origin = native_session(target, data).history_context
-            result = adapter.discover(DiscoverRequest(
-                target.launch_directory, environment, prepared.session_id,
-                history_context=origin, registration_path=target.path, timeout=budget.remaining(),
-                launch_process=identity,
-            ))
+            result = adapter.discover(
+                DiscoverRequest(
+                    target.launch_directory,
+                    environment,
+                    prepared.session_id,
+                    history_context=origin,
+                    registration_path=target.path,
+                    timeout=budget.remaining(),
+                    launch_process=identity,
+                )
+            )
             if isinstance(result, DiscoverResult) and result.evidence:
                 native = result.session
                 if not isinstance(native, NativeSession):
@@ -428,29 +467,41 @@ def wait_registration(target, before, prepared, child, identity, *, adapters, en
                     native.harness != prepared.harness
                     or native.launch_directory.resolve() != target.launch_directory
                     or not (
-                        _associated(native.owner, identity) if result.frontend is None
+                        _associated(native.owner, identity)
+                        if result.frontend is None
                         else process_descends(result.frontend, identity)
                     )
-                    or (prepared.session_id is not None
-                        and native.session_id != prepared.session_id)
+                    or (
+                        prepared.session_id is not None and native.session_id != prepared.session_id
+                    )
                 ):
                     raise failure("uncertain_owner", "launched Native selection differs")
                 if not same_registration(data, before):
-                    if (current is not None and current.owner is not None
-                            and native.owner is not None):
-                        native = replace(native, owner=replace(
-                            native.owner, agent_id=current.owner.agent_id
-                        ))
+                    if (
+                        current is not None
+                        and current.owner is not None
+                        and native.owner is not None
+                    ):
+                        native = replace(
+                            native, owner=replace(native.owner, agent_id=current.owner.agent_id)
+                        )
                     if current is not None and same_native_recipient(native, current):
                         return current  # Our helper already published this actual frontend.
                     return None  # Never republish a superseded launch.
-                committed = register(target, native, adapter, budget.remaining(), adapters=adapters,
-                                     expected_registration=before)
-                native = replace(native, owner=replace(
-                    native.owner, agent_id=committed["agent_id"]
-                ))
-                selected = current_session(target, adapters, budget.remaining(), data=committed,
-                                           environment=environment)
+                committed = register(
+                    target,
+                    native,
+                    adapter,
+                    budget.remaining(),
+                    adapters=adapters,
+                    expected_registration=before,
+                )
+                native = replace(
+                    native, owner=replace(native.owner, agent_id=committed["agent_id"])
+                )
+                selected = current_session(
+                    target, adapters, budget.remaining(), data=committed, environment=environment
+                )
                 if same_native_recipient(native, selected):
                     return selected
                 return None
@@ -521,8 +572,9 @@ def checkpoint_exit(
     return clean
 
 
-def checkpoint_running(target, store, adapters, environment, captured, identity, timeout, *,
-                       fresh=False):
+def checkpoint_running(
+    target, store, adapters, environment, captured, identity, timeout, *, fresh=False
+):
     """One bounded read from this foreground view, never adopt another selection."""
     from .harnesses.base import DiscoverRequest, DiscoverResult
     from .runtime import Budget
@@ -530,16 +582,27 @@ def checkpoint_running(target, store, adapters, environment, captured, identity,
 
     budget = Budget(timeout)
     before = registration(target)
-    if (before is None or before["harness"] != captured.harness
-            or before["agent_id"] != captured.owner.agent_id):
+    if (
+        before is None
+        or before["harness"] != captured.harness
+        or before["agent_id"] != captured.owner.agent_id
+    ):
         raise failure("owner_changed", "managed history selection was superseded")
-    selected = current_session(target, adapters, budget.remaining(), data=before,
-                               environment=environment)
-    observed = adapters[captured.harness].discover(DiscoverRequest(
-        target.launch_directory, environment, selected.session_id, selected.endpoints,
-        history_context=selected.history_context, registration_path=target.path,
-        timeout=budget.remaining(), launch_process=identity,
-    ))
+    selected = current_session(
+        target, adapters, budget.remaining(), data=before, environment=environment
+    )
+    observed = adapters[captured.harness].discover(
+        DiscoverRequest(
+            target.launch_directory,
+            environment,
+            selected.session_id,
+            selected.endpoints,
+            history_context=selected.history_context,
+            registration_path=target.path,
+            timeout=budget.remaining(),
+            launch_process=identity,
+        )
+    )
     if not isinstance(observed, DiscoverResult) or not observed.evidence:
         raise failure("uncertain_owner", "managed frontend is unavailable for checkpoint")
     native = observed.session
@@ -547,8 +610,7 @@ def checkpoint_running(target, store, adapters, environment, captured, identity,
         raise failure("uncertain_owner", "managed frontend association is unavailable")
     native = replace(native, owner=replace(native.owner, agent_id=before["agent_id"]))
     frontend = observed.frontend or native.owner.process
-    if (not process_descends(frontend, identity)
-            or not same_native_recipient(native, selected)):
+    if not process_descends(frontend, identity) or not same_native_recipient(native, selected):
         raise failure("owner_changed", "another frontend owns the history selection")
 
     def guard():
@@ -560,12 +622,19 @@ def checkpoint_running(target, store, adapters, environment, captured, identity,
 
     guard()
     return synchronize(
-        store, adapters, environment,
-        SyncRequest(budget.remaining(), enable=False, require_owner=True,
-                    expected_owner=selected.owner,
-                    expected_source=SourceIdentity(selected.harness, selected.session_id),
-                    allow_empty=fresh and selected.session_id == captured.session_id),
-        _checkpoint_guard=guard, _captured_read_source=selected,
+        store,
+        adapters,
+        environment,
+        SyncRequest(
+            budget.remaining(),
+            enable=False,
+            require_owner=True,
+            expected_owner=selected.owner,
+            expected_source=SourceIdentity(selected.harness, selected.session_id),
+            allow_empty=fresh and selected.session_id == captured.session_id,
+        ),
+        _checkpoint_guard=guard,
+        _captured_read_source=selected,
     )
 
 
@@ -597,8 +666,13 @@ def wait_with_checkpoints(child, checkpoint, *, warning):
 
 
 def interactive(
-    target: Target, store: HistoryStore, adapters: Mapping[str, Harness],
-    environment: Mapping[str, str], harness: str | None, timeout: float, *,
+    target: Target,
+    store: HistoryStore,
+    adapters: Mapping[str, Harness],
+    environment: Mapping[str, str],
+    harness: str | None,
+    timeout: float,
+    *,
     warning: Callable[[str], None],
 ) -> int:
     try:
@@ -612,29 +686,45 @@ def interactive(
     guard(target, data, adapters, timeout, store=store, expected_history=prepared.history_pin)
     if prepared.plan.empty_resume:
         # Fresh owning IO is outside all publication locks; pin/CAS follows it.
-        rechecked = adapters[prepared.harness].launch(LaunchRequest(
-            target.launch_directory, target.path, clean_environment(adapters, environment),
-            prepared.session_id,
-            timeout=timeout,
-        ))
+        rechecked = adapters[prepared.harness].launch(
+            LaunchRequest(
+                target.launch_directory,
+                target.path,
+                clean_environment(adapters, environment),
+                prepared.session_id,
+                timeout=timeout,
+            )
+        )
         if rechecked != prepared.plan or not rechecked.empty_resume or rechecked.fresh_session:
             raise failure("history_changed", "empty Native resume changed before launch")
         store.check_pin(prepared.history_pin)
     elif prepared.history_pin.index_sha256 is not None and not prepared.plan.fresh_session:
         verification = synchronize(
-            store, adapters, environment,
-            SyncRequest(timeout, harness=prepared.harness, session_id=prepared.session_id,
-                        dry_run=True, enable=False),
+            store,
+            adapters,
+            environment,
+            SyncRequest(
+                timeout,
+                harness=prepared.harness,
+                session_id=prepared.session_id,
+                dry_run=True,
+                enable=False,
+            ),
             _read_dry_run=False,
         )
         if verification.changed or verification.target_session_id != prepared.session_id:
-            raise failure("history_changed", "native context changed after planning",
-                          ExitCode.CONFLICT)
+            raise failure(
+                "history_changed", "native context changed after planning", ExitCode.CONFLICT
+            )
     # Only the final pure checks/spawn are serialized; no Native API under this lock.
     with store.unchanged(prepared.history_pin, timeout), mutation_lock(target, timeout):
         guard(target, data, adapters, timeout, store=store, expected_history=prepared.history_pin)
-        child = subprocess.Popen(prepared.plan.argv, cwd=prepared.plan.cwd,
-                                 env=dict(prepared.plan.environment), close_fds=True)
+        child = subprocess.Popen(
+            prepared.plan.argv,
+            cwd=prepared.plan.cwd,
+            env=dict(prepared.plan.environment),
+            close_fds=True,
+        )
     identity = None
     try:
         process = psutil.Process(child.pid)
@@ -646,11 +736,22 @@ def interactive(
     if identity is not None:
         try:
             captured = wait_registration(
-                target, data, prepared, child, identity,
-                adapters=adapters, environment=environment, timeout=timeout,
+                target,
+                data,
+                prepared,
+                child,
+                identity,
+                adapters=adapters,
+                environment=environment,
+                timeout=timeout,
             )
         except (
-            OSError, ValueError, TypeError, RuntimeError, GitHarnessError, psutil.Error,
+            OSError,
+            ValueError,
+            TypeError,
+            RuntimeError,
+            GitHarnessError,
+            psutil.Error,
         ) as error:
             from .diagnostics import warn_exception
 
@@ -666,10 +767,17 @@ def interactive(
             warning(f"saved triggers restore failed ({code})")
         except KeyboardInterrupt:
             pass
+
     def checkpoint():
         if captured is not None and identity is not None:
             checkpoint_running(
-                target, store, adapters, environment, captured, identity, timeout,
+                target,
+                store,
+                adapters,
+                environment,
+                captured,
+                identity,
+                timeout,
                 fresh=(prepared.session_id is None and not prepared.migration)
                 or prepared.plan.empty_resume,
             )
@@ -682,9 +790,16 @@ def interactive(
             warning("Native integration did not confirm the launched selection")
         else:
             clean = checkpoint_exit(
-                target, store, adapters, environment, captured, timeout, warning=warning,
+                target,
+                store,
+                adapters,
+                environment,
+                captured,
+                timeout,
+                warning=warning,
                 fresh=prepared.session_id is None and not prepared.migration,
-                normal=code == 0, prepare_exit=prepared.plan.prepare_exit,
+                normal=code == 0,
+                prepare_exit=prepared.plan.prepare_exit,
             )
     if created_workers:
         from .processes import stop_captured_workers

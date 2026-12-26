@@ -9,14 +9,13 @@ from __future__ import annotations
 
 import errno
 import hashlib
-import json
 import math
 import os
 import stat
 import time
 import uuid
 from contextlib import contextmanager
-from dataclasses import asdict, replace
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -234,11 +233,7 @@ def read(request, environment):
     except FileNotFoundError:
         from ...session import process_alive
 
-        if (
-            request.allow_empty
-            and request.cursor is None
-            and native.owner is not None
-        ):
+        if request.allow_empty and request.cursor is None and native.owner is not None:
             alive = process_alive(native.owner.process)
             if alive is False:
                 return MissingHistory(resolved, "empty")
@@ -247,17 +242,22 @@ def read(request, environment):
 
                 try:
                     observed = metadata.observe(
-                        home, native.owner.process.pid, native.session_id,
-                        native.launch_directory, deadline - time.monotonic(),
+                        home,
+                        native.owner.process.pid,
+                        native.session_id,
+                        native.launch_directory,
+                        deadline - time.monotonic(),
                     )
                 except metadata.MetadataUnknown as error:
                     raise HistoryConflict("Claude fresh history absence is unverified") from error
-                if (observed.pid == native.owner.process.pid
-                        and observed.created_at == native.owner.process.created_at
-                        and observed.cwd == native.launch_directory
-                        and observed.session_id == native.session_id
-                        and observed.status in {"idle", "busy"}
-                        and not path.exists()):
+                if (
+                    observed.pid == native.owner.process.pid
+                    and observed.created_at == native.owner.process.created_at
+                    and observed.cwd == native.launch_directory
+                    and observed.session_id == native.session_id
+                    and observed.status in {"idle", "busy"}
+                    and not path.exists()
+                ):
                     return MissingHistory(resolved, "empty")
         cursor = request.cursor
         if cursor is not None:
@@ -266,11 +266,12 @@ def read(request, environment):
             if not isinstance(cursor, NativeCursor):
                 raise HistoryConflict("Claude missing source has an invalid cursor") from None
             _cursor_record(cursor)
-            if ((cursor.harness, cursor.session_id) != ("claude", native.session_id)
-                    or cursor.format_version not in {
-                        history.FORMAT, history._CHANNEL_FORMAT, history._PREVIOUS_FORMAT
-                    }
-                    or type(cursor.byte_offset) is not int):
+            if (
+                (cursor.harness, cursor.session_id) != ("claude", native.session_id)
+                or cursor.format_version
+                not in {history.FORMAT, history._CHANNEL_FORMAT, history._PREVIOUS_FORMAT}
+                or type(cursor.byte_offset) is not int
+            ):
                 raise HistoryConflict("Claude missing source has a foreign cursor") from None
             if native.history_context is not None and read_context.home(native) == home:
                 if _locate(native, home, relative) != path:
@@ -339,17 +340,8 @@ def materialize(request):
     home = native_home(request.environment)
     relative = _relative(request.environment, request.launch_directory, native_id)
     path = home / relative
-    evidence = {
-        "version": 1,
-        "session_id": native_id,
-        "relative_path": str(relative),
-        "prefix_sha256": hashlib.sha256(raw).hexdigest(),
-        "byte_offset": len(raw),
-        "record_count": len(raw.splitlines()),
-        "projection": asdict(projection),
-    }
     _budget(deadline)
-    for parent in (path.parent, _sidecar_path(home, native_id).parent):
+    for parent in (path.parent,):
         if (
             parent.is_symlink()
             or parent.resolve() != parent
@@ -386,10 +378,6 @@ def materialize(request):
     _budget(deadline)
     try:
         _create(path, raw)
-        _budget(deadline)
-        _create(
-            _sidecar_path(home, native_id), (json.dumps(evidence, sort_keys=True) + "\n").encode()
-        )
     except FileExistsError as error:
         raise HistoryConflict("fresh Claude native identity already exists") from error
     _budget(deadline)
@@ -403,9 +391,8 @@ def materialize(request):
     )
     if (
         not isinstance(verified, ReadHistoryResult)
-        or verified.projection != projection
-        or verified.cursor.prefix_sha256 != evidence["prefix_sha256"]
+        or verified.cursor.prefix_sha256 != hashlib.sha256(raw).hexdigest()
         or verified.cursor.byte_offset != len(raw)
     ):
         raise HistoryConflict("Claude fresh import could not be verified")
-    return WriteHistoryResult(verified.session, projection, True, losses)
+    return WriteHistoryResult(verified.session, projection, True, losses, verified.events)

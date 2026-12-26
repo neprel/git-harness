@@ -8,7 +8,7 @@ import hashlib
 import os
 import re
 import uuid
-from dataclasses import replace
+from dataclasses import asdict, replace
 from datetime import UTC, datetime
 
 from ...history import HistoryConflict, _boundary
@@ -60,8 +60,11 @@ def _continued_leaf(raw, cursor):
     """Qualify a linear cold continuation; never guess a changed native branch."""
     try:
         leaf = cursor.branch_head
-        if (cursor.record_count > 1 and leaf != cursor.last_record_id
-                and len(raw) != cursor.byte_offset):
+        if (
+            cursor.record_count > 1
+            and leaf != cursor.last_record_id
+            and len(raw) != cursor.byte_offset
+        ):
             raise ValueError  # An unchanged historical branch can only no-op.
         records = raw.splitlines()
         for line in records[cursor.record_count :]:
@@ -175,7 +178,7 @@ def materialize(request):
     if request.dry_run:
         raise HistoryConflict("shared planning must handle Pi native dry-run")
     budget = Budget(request.timeout)
-    projection = request.projection
+    projection = _boundary(asdict(request.projection))
     if projection.event_count != len(request.events) or projection.last_event_id != (
         request.events[-1].event_id if request.events else None
     ):
@@ -198,9 +201,6 @@ def materialize(request):
             session_dir=folder,
         ),
     )
-    session = replace(
-        session, history_context=read_context.with_import(session, projected, projection)
-    )
     read_context.decode(session)  # Validate all metadata before any native write.
     budget.remaining()
     _directory(folder)
@@ -215,8 +215,9 @@ def materialize(request):
     finally:
         os.close(parent)
     budget.remaining()
-    if native.raw_file(path, 256 * 1024**2) != projected.data:
-        raise HistoryConflict("Pi fresh native publication changed during readback")
-    prefix(session, projected.data)
+    observed = native.raw_file(path, 256 * 1024**2)
+    if observed != projected.data:
+        raise HistoryConflict("Pi Native import changed before actual readback")
+    verified = history.decode(observed, sid, cwd, native_version=None, leaf_id=projected.leaf_id)
     budget.remaining()
-    return WriteHistoryResult(session, projection, True, projected.losses)
+    return WriteHistoryResult(session, projection, True, projected.losses, verified.events)

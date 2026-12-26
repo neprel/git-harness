@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import errno
 import hashlib
-import json
 import math
 import os
 import re
@@ -20,7 +19,7 @@ import tempfile
 import time
 import uuid
 from contextlib import closing, contextmanager
-from dataclasses import asdict, replace
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -409,20 +408,8 @@ def materialize(request):
         model_provider=selected_provider,
         client_version=observed_version,
     )
-    evidence = {
-        "version": 1,
-        "session_id": native_id,
-        "relative_path": str(relative),
-        "prefix_sha256": hashlib.sha256(raw).hexdigest(),
-        "byte_offset": len(raw),
-        "record_count": len(raw.splitlines()),
-        "projection": asdict(projection),
-    }
     _budget(deadline)
     try:
-        _create(
-            _sidecar_path(home, native_id), (json.dumps(evidence, sort_keys=True) + "\n").encode()
-        )
         _create(path, raw)
     except FileExistsError as error:
         raise HistoryConflict("fresh Codex native identity already exists") from error
@@ -437,9 +424,8 @@ def materialize(request):
     )
     if (
         not isinstance(verified, ReadHistoryResult)
-        or verified.projection != projection
-        or verified.cursor.prefix_sha256 != evidence["prefix_sha256"]
+        or verified.cursor.prefix_sha256 != hashlib.sha256(raw).hexdigest()
         or verified.cursor.byte_offset != len(raw)
     ):
         raise HistoryConflict("Codex fresh import could not be verified")
-    return WriteHistoryResult(verified.session, projection, True, losses)
+    return WriteHistoryResult(verified.session, projection, True, losses, verified.events)

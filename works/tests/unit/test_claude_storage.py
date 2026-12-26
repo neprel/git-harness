@@ -57,14 +57,15 @@ def test_exclusive_private_fresh_files_and_readback_projection(tmp_path):
     result = storage.read(
         ReadHistoryRequest(replace(first.session, history_path=None), 10), source.environment
     )
-    assert result.projection == source.projection
+    assert first.projection == source.projection and result.projection is None
+    assert first.imported_events == result.events
     assert [e.content.text for e in result.events] == ["same\n世界"] * 2
     assert len({e.event_id for e in result.events}) == 2
     assert path.read_bytes() == before and path.stat().st_mode & 0o777 == 0o600
     sidecar = storage._sidecar_path(
         storage.native_home(source.environment), first.session.session_id
     )
-    assert sidecar.stat().st_mode & 0o777 == 0o600
+    assert not sidecar.exists()
     assert not list(storage.native_home(source.environment).rglob(".git-harness-import-*"))
 
 
@@ -330,16 +331,22 @@ def test_fresh_live_absence_needs_actual_same_native_metadata(tmp_path, monkeypa
     source = request(tmp_path)
     storage.native_home(source.environment).mkdir()
     identity = ProcessIdentity(os.getpid(), psutil.Process().create_time())
-    selected = NativeSession("claude", SID, tmp_path,
-                             owner=RuntimeOwner("fixture-new-launch", identity))
+    selected = NativeSession(
+        "claude", SID, tmp_path, owner=RuntimeOwner("fixture-new-launch", identity)
+    )
     observations = []
+
     def observe(home, pid, sid, cwd, timeout):
         observations.append(pid)
         assert home == storage.native_home(source.environment) and 0 < timeout <= 10
         return SimpleNamespace(
-            pid=identity.pid, created_at=identity.created_at + (change == "other-birth"),
-            session_id="other" if change == "other-sid" else SID, cwd=tmp_path, status="idle",
+            pid=identity.pid,
+            created_at=identity.created_at + (change == "other-birth"),
+            session_id="other" if change == "other-sid" else SID,
+            cwd=tmp_path,
+            status="idle",
         )
+
     monkeypatch.setattr(metadata, "observe", observe)
     if change == "unknown":
         monkeypatch.setattr("git_harness.session.process_alive", lambda _: None)
@@ -355,7 +362,8 @@ def test_fresh_live_absence_needs_actual_same_native_metadata(tmp_path, monkeypa
 
 
 def test_known_missing_cold_source_reaches_core_saved_choice_without_old_owner(
-    tmp_path, monkeypatch,
+    tmp_path,
+    monkeypatch,
 ):
     import sys
 
@@ -371,15 +379,23 @@ def test_known_missing_cold_source_reaches_core_saved_choice_without_old_owner(
     adapter = Adapter()
     exported = adapter.read_history(ReadHistoryRequest(native, 2))
     target = session.Target(tmp_path / "selected.json", tmp_path)
-    session.atomic_json(target.path, {
-        "agent_id": "known-source", "harness": "claude",
-        "claude": {"session_id": native.session_id},
-    })
+    session.atomic_json(
+        target.path,
+        {
+            "agent_id": "known-source",
+            "harness": "claude",
+            "claude": {"session_id": native.session_id},
+        },
+    )
     store = HistoryStore(target)
     with store.writer(create=True) as writer:
-        writer.checkpoint(SourceIdentity("claude", native.session_id), exported.events,
-                          exported.cursor, initialize_source=True,
-                          history_context=native.history_context)
+        writer.checkpoint(
+            SourceIdentity("claude", native.session_id),
+            exported.events,
+            exported.cursor,
+            initialize_source=True,
+            history_context=native.history_context,
+        )
     native.history_path.unlink()
     storage._sidecar_path(home, native.session_id).unlink()
     before = store.pin()
@@ -392,9 +408,18 @@ def test_known_missing_cold_source_reaches_core_saved_choice_without_old_owner(
     questions = []
     monkeypatch.setattr("builtins.input", lambda prompt: questions.append(prompt) or "no")
     from git_harness.errors import GitHarnessError
+
     with pytest.raises(GitHarnessError) as error:
-        launch.prepare(target, store, {"claude": adapter}, incoming.environment, None, 2,
-                       preview=False, warning=lambda _: None)
+        launch.prepare(
+            target,
+            store,
+            {"claude": adapter},
+            incoming.environment,
+            None,
+            2,
+            preview=False,
+            warning=lambda _: None,
+        )
     assert error.value.code == "cancelled" and len(questions) == 1
     assert store.pin() == before and not native.history_path.exists()
 
@@ -419,5 +444,6 @@ def test_missing_claude_source_does_not_accept_foreign_or_unbound_cursor(tmp_pat
     else:
         native = replace(native, history_context=None)
     from git_harness.errors import GitHarnessError
+
     with pytest.raises(GitHarnessError):
         storage.read(ReadHistoryRequest(native, 2, cursor), incoming.environment)

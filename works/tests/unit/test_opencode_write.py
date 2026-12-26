@@ -79,9 +79,10 @@ def test_public_writer_returns_fresh_native_id_exact_projection_and_read_context
     assert first.session.launch_directory == request.launch_directory
     assert first.session.owner is None
     context = read_context.parse(first.session.history_context, first.session.session_id)
-    assert context.origin == selected and context.projection == request.projection
-    assert context.imported_cursor.record_count == 1
-    assert context.imported_cursor.session_id == first.session.session_id
+    assert context.origin == selected and context.projection is None
+    assert context.imported_cursor is None
+    assert len(first.imported_events) == 1
+    assert first.imported_events[0].provenance.session_id == first.session.session_id
     assert len(attempts) == len(seen) == len(checks) == 2
     assert attempts[0]["messages"][0]["text"] == request.events[0].content.text
     assert any(loss.reason == "opencode.added_timestamp" for loss in first.losses)

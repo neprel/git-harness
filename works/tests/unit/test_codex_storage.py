@@ -61,16 +61,15 @@ def test_fresh_native_publication_is_private_verified_and_never_reused(tmp_path)
     path = first.session.history_path
     original = path.read_bytes()
     result = storage.read(ReadHistoryRequest(first.session, 10), source.environment)
-    assert result.projection == source.projection
+    assert first.projection == source.projection and result.projection is None
+    assert first.imported_events == result.events
     assert [e.content.text for e in result.events] == ["same\n世界"] * 2
     assert result.events[0].event_id != result.events[1].event_id
     assert path.read_bytes() == original and path.stat().st_mode & 0o777 == 0o600
     assert not list(storage.native_home(source.environment).rglob(".git-harness-import-*"))
-    no_path = replace(first.session, history_path=None)
-    assert (
-        storage.read(ReadHistoryRequest(no_path, 10), source.environment).projection
-        == source.projection
-    )
+    assert not storage._sidecar_path(
+        storage.native_home(source.environment), first.session.session_id
+    ).exists()
 
 
 def test_append_validates_original_import_prefix_and_does_not_repeat_projection(tmp_path):

@@ -35,7 +35,20 @@ def _record(value):
             or str(Path(cwd).resolve()) != cwd
         ):
             raise ValueError
-        return dict(harness=harness, session_id=sid, launch_directory=cwd, history_context=context)
+        file = value.get("history_path")
+        if file is not None and (
+            not isinstance(file, str)
+            or not Path(file).is_absolute()
+            or str(Path(file).resolve()) != file
+        ):
+            raise ValueError
+        return dict(
+            harness=harness,
+            session_id=sid,
+            launch_directory=cwd,
+            history_context=context,
+            history_path=file,
+        )
     except (KeyError, TypeError, ValueError, OSError) as error:
         raise HistoryConflict("saved native history location is invalid") from error
 
@@ -94,10 +107,20 @@ def load(target):
                             "session_id": record["session_id"],
                             "launch_directory": record.get("history_cwd"),
                             "history_context": record.get("history_context"),
+                            "history_path": record.get("history_path"),
                         }
                     )
                 )
     preferred = {(r["harness"], r["session_id"]) for r in result}
+    if target.path.exists():
+        for harness, record in data.items():
+            if not isinstance(record, dict) or harness in {"tmux", "triggers"}:
+                continue
+            for sid, imported in import_metadata(record)["imports"].items():
+                if (harness, sid) not in preferred:
+                    item = location(imported["location"])
+                    result.append({**item, "harness": harness, "session_id": sid})
+                    preferred.add((harness, sid))
     result.extend(
         record
         for record in _new_records(target)
@@ -132,6 +155,7 @@ def load(target):
             item["session_id"],
             Path(item["launch_directory"]),
             history_context=item["history_context"],
+            history_path=Path(item["history_path"]) if item.get("history_path") else None,
         )
         for item in result
     )
@@ -144,6 +168,7 @@ def _native_record(native):
             "session_id": native.session_id,
             "launch_directory": str(native.launch_directory),
             "history_context": native.history_context,
+            "history_path": str(native.history_path) if native.history_path is not None else None,
         }
     )
 
@@ -165,8 +190,90 @@ def preserve(target, native, *, data=None):
         record["history_context"] = source["history_context"]
     else:
         record.pop("history_context", None)
+    if source.get("history_path") is not None:
+        record["history_path"] = source["history_path"]
+    else:
+        record.pop("history_path", None)
     data[native.harness] = record
     validate_registration(data)
     if not supplied:
         atomic_json(target.path, data)
     return data
+
+
+def import_metadata(record):
+    """Actual copied-event identities plus one unresolved creation, never progress."""
+    from .history import _decode, _digest, _text
+
+    raw = record.get("history_import")
+    if raw is None:
+        return {"imports": {}, "unresolved": None}
+    try:
+        value = _decode(raw.encode("utf-8"))
+        if set(value) != {"imports", "unresolved"} or not isinstance(value["imports"], dict):
+            raise ValueError
+
+        def canonical_ids(ids):
+            if not isinstance(ids, list) or not ids or len(set(ids)) != len(ids):
+                raise ValueError
+            for identity in ids:
+                _text(identity)
+
+        for sid, imported in value["imports"].items():
+            _text(sid)
+            if set(imported) != {"canonical", "native", "location"}:
+                raise ValueError
+            canonical_ids(imported["canonical"])
+            if not isinstance(imported["native"], dict):
+                raise ValueError
+            for identity, digest in imported["native"].items():
+                _text(identity)
+                _digest(digest)
+            location(imported["location"])
+        pending = value["unresolved"]
+        if pending is not None:
+            if set(pending) != {"canonical", "candidate", "location"}:
+                raise ValueError
+            canonical_ids(pending["canonical"])
+            if pending["candidate"] is None:
+                if pending["location"] is not None:
+                    raise ValueError
+            else:
+                _text(pending["candidate"])
+                location(pending["location"])
+        return value
+    except (AttributeError, KeyError, TypeError, ValueError, GitHarnessError) as error:
+        raise HistoryConflict("saved Native import identity is invalid") from error
+
+
+def location(value):
+    """Only non-derivable local source coordinates, no Native activity evidence."""
+    if not isinstance(value, dict) or set(value) != {"cwd", "context", "path"}:
+        raise HistoryConflict("saved import location is invalid")
+    return _record(
+        {
+            "harness": "location",
+            "session_id": "location",
+            "launch_directory": value["cwd"],
+            "history_context": value["context"],
+            "history_path": value["path"],
+        }
+    )
+
+
+def native_location(native):
+    value = _native_record(native)
+    return {
+        "cwd": value["launch_directory"],
+        "context": value["history_context"],
+        "path": value["history_path"],
+    }
+
+
+def import_identity(record, session_id):
+    return import_metadata(record)["imports"].get(session_id)
+
+
+def pending_record(record):
+    """A narrow SID-absent unknown creation, never a fabricated Native session."""
+    return set(record) == {"history_import"} and import_metadata(record)["unresolved"] is not None

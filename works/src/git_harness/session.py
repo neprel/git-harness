@@ -64,7 +64,7 @@ class Target:
         return self.path.parent / f".{self.path.name}.runtime"
 
 
-HISTORY_FIELDS = frozenset({"history_context", "history_cwd", "history_import"})
+HISTORY_FIELDS = frozenset({"history_context", "history_cwd", "history_import", "history_path"})
 
 
 def action_endpoints(record):
@@ -170,8 +170,14 @@ def validate_registration(data: dict) -> dict:
             raise ValueError("unsupported descriptor schema")
         if data["harness"] == "tmux" or not isinstance(data.get(data["harness"]), dict):
             raise ValueError("missing selected harness")
+        from .history_origins import pending_record
+
         selected = data[data["harness"]]
-        if not (data["harness"] == "antigravity" and set(selected) == {"api_address"}):
+        if not (
+            pending_record(selected)
+            or data["harness"] == "antigravity"
+            and set(selected) == {"api_address"}
+        ):
             nonempty(selected["session_id"])
         if "triggers" in data:
             from .triggers import validate_definitions
@@ -182,7 +188,9 @@ def validate_registration(data: dict) -> dict:
                 continue
             if not isinstance(record, dict):
                 raise ValueError("invalid harness record")
-            if not (key == "antigravity" and set(record) == {"api_address"}):
+            if not (
+                pending_record(record) or key == "antigravity" and set(record) == {"api_address"}
+            ):
                 nonempty(record["pane_id"] if key == "tmux" else record["session_id"])
             for name, value in record.items():
                 nonempty(value)
@@ -251,7 +259,13 @@ def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None
     endpoints = action_endpoints(record)
     endpoints.update({f"tmux_{k}": v for k, v in data.get("tmux", {}).items()})
     return NativeSession(
-        data["harness"], record["session_id"], cwd, endpoints, owner=owner, history_context=context
+        data["harness"],
+        record["session_id"],
+        cwd,
+        endpoints,
+        owner=owner,
+        history_context=context,
+        history_path=matches[0].history_path if len(matches) == 1 else None,
     )
 
 

@@ -174,7 +174,9 @@ def test_failed_readback_is_uncertain_and_never_overwrites_old_history(destinati
 
 @pytest.mark.parametrize("missing_candidate", [False, True])
 def test_core_recovers_recorded_import_and_reuses_without_another_write(
-    destination, monkeypatch, missing_candidate,
+    destination,
+    monkeypatch,
+    missing_candidate,
 ):
     request, profile, _ = destination
     source = HistoryHarness("source", profile.parent / "synthetic-source")
@@ -209,8 +211,16 @@ def test_core_recovers_recorded_import_and_reuses_without_another_write(
         pin = store.pin()
         monkeypatch.setattr("builtins.input", lambda _: pytest.fail("pending import fallback"))
         with pytest.raises(HistoryConflict, match="materialized native history is missing"):
-            launch.prepare(target, store, adapters, request.environment, "antigravity", 2,
-                           preview=False, warning=lambda _: None)
+            launch.prepare(
+                target,
+                store,
+                adapters,
+                request.environment,
+                "antigravity",
+                2,
+                preview=False,
+                warning=lambda _: None,
+            )
         assert store.pin() == pin and store._pending() == pending
         assert len(list((profile / "conversations").glob("*.db"))) == 1
         return
@@ -341,9 +351,12 @@ def test_native_enrollment_keeps_import_read_context_and_core_sync_mapping(
         "Language server listening on random port at 12345 for HTTP\n"
     )
     parent.open_files = lambda: [SimpleNamespace(path=str(log))]
-    parent.net_connections = lambda **kwargs: [SimpleNamespace(
-        status=native.psutil.CONN_LISTEN, laddr=SimpleNamespace(port=12345, ip="127.0.0.1"),
-    )]
+    parent.net_connections = lambda **kwargs: [
+        SimpleNamespace(
+            status=native.psutil.CONN_LISTEN,
+            laddr=SimpleNamespace(port=12345, ip="127.0.0.1"),
+        )
+    ]
     callback = SimpleNamespace(pid=123457, create_time=lambda: 6.0)
     monkeypatch.setattr(
         runtime,
@@ -717,7 +730,8 @@ def test_successful_import_has_no_failure_diagnostic(destination):
 
 
 def test_known_missing_source_reaches_core_saved_choice_without_inactivity(
-    destination, monkeypatch,
+    destination,
+    monkeypatch,
 ):
     import sys
 
@@ -730,18 +744,31 @@ def test_known_missing_source_reaches_core_saved_choice_without_inactivity(
     exported = adapter.read_history(ReadHistoryRequest(native_session, 2))
     target = read_context.origin(native_session).target
     target.path.parent.mkdir(exist_ok=True)
-    atomic_json(target.path, {"agent_id": "known-source", "harness": "antigravity",
-                              "antigravity": {"session_id": native_session.session_id}})
+    atomic_json(
+        target.path,
+        {
+            "agent_id": "known-source",
+            "harness": "antigravity",
+            "antigravity": {"session_id": native_session.session_id},
+        },
+    )
     store = HistoryStore(target)
     with store.writer(create=True) as writer:
-        writer.checkpoint(SourceIdentity("antigravity", native_session.session_id), exported.events,
-                          exported.cursor, initialize_source=True,
-                          history_context=native_session.history_context)
+        writer.checkpoint(
+            SourceIdentity("antigravity", native_session.session_id),
+            exported.events,
+            exported.cursor,
+            initialize_source=True,
+            history_context=native_session.history_context,
+        )
     path = profile / "conversations" / (native_session.session_id + ".db")
     path.unlink()
     before = store.pin()
-    monkeypatch.setattr(runtime, "require_inactive_profile", lambda *a, **k: pytest.fail(
-        "read absence must not require inactive Native writers"))
+    monkeypatch.setattr(
+        runtime,
+        "require_inactive_profile",
+        lambda *a, **k: pytest.fail("read absence must not require inactive Native writers"),
+    )
     result = adapter.read_history(ReadHistoryRequest(native_session, 2, exported.cursor))
     assert isinstance(result, MissingHistory) and result.reason == "not_found"
     monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
@@ -749,8 +776,16 @@ def test_known_missing_source_reaches_core_saved_choice_without_inactivity(
     questions = []
     monkeypatch.setattr("builtins.input", lambda prompt: questions.append(prompt) or "no")
     with pytest.raises(GitHarnessError) as error:
-        launch.prepare(target, store, {"antigravity": adapter}, request.environment, None, 2,
-                       preview=False, warning=lambda _: None)
+        launch.prepare(
+            target,
+            store,
+            {"antigravity": adapter},
+            request.environment,
+            None,
+            2,
+            preview=False,
+            warning=lambda _: None,
+        )
     assert error.value.code == "cancelled" and len(questions) == 1
     assert store.pin() == before and not path.exists()
 
@@ -774,3 +809,20 @@ def test_missing_ag_source_does_not_accept_foreign_or_unbound_cursor(destination
         native_session = replace(native_session, history_context=None, runtime_context=None)
     with pytest.raises(GitHarnessError):
         adapter.read_history(ReadHistoryRequest(native_session, 2, cursor))
+
+
+def test_actual_readback_identities_return_without_creating_prefix_receipt(destination):
+    request, profile, _ = destination
+    previous = (profile / "conversations" / (OLD + ".db")).read_bytes()
+    written = Adapter().write_history(request)
+    actual = storage.read(ReadHistoryRequest(written.session, 2))
+    assert written.verified and written.projection == request.projection
+    assert written.imported_events == actual.events and actual.projection is None
+    assert all(
+        event.provenance.session_id == written.session.session_id
+        for event in written.imported_events
+    )
+    assert not read_context.receipt_path(
+        written.session, Path(request.environment["HOME"])
+    ).exists()
+    assert (profile / "conversations" / (OLD + ".db")).read_bytes() == previous

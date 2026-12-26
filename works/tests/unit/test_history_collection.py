@@ -73,7 +73,7 @@ def test_two_continuations_and_late_arrivals_keep_physical_prefix_and_deduplicat
     assert not store.runtime.exists() and not store.target.runtime_directory.exists()
     index = json.loads(store.index_path.read_bytes())
     assert set(index) == {"version", "segments", "event_count", "sessions", "losses"}
-    assert set(index["sessions"][A.key]) == {"source", "source_losses", "projection_losses"}
+    assert index["sessions"] == {}  # no loss-free source registry/progress
 
 
 def test_stale_derived_index_and_unindexed_complete_segment_rebuild_without_loss_reset(store):
@@ -413,3 +413,284 @@ def test_real_sync_preview_does_not_save_descriptor_or_create_history(store):
     assert result.added_count == 1 and result.dry_run and adapter.calls == 1
     assert read_registration(store.target) == selected
     assert not store.root.exists() and not store.target.runtime_directory.exists()
+
+
+class DestinationAdapter:
+    name = "destination"
+
+    def __init__(self, directory):
+        from git_harness.harnesses.base import Capabilities
+
+        self.capabilities = Capabilities()
+        self.directory = directory
+        self.created = []
+        self.fail_creation = False
+        self.fail_readback = False
+        self.own_before_readback = False
+        self.attempt_marker = None
+        self.target = None
+
+    def discover(self, request):
+        from git_harness.harnesses.base import Capability, Unsupported
+
+        return Unsupported(Capability.DISCOVER, "file-only synthetic source")
+
+    def read_history(self, request):
+        from git_harness.harnesses.base import ReadHistoryResult
+
+        if self.fail_readback:
+            raise OSError("injected readback unavailable")
+        path = self.directory / (request.session.session_id + ".jsonl")
+        values = tuple(
+            history.decode_event(line) for line in path.read_bytes().splitlines(keepends=True)
+        )
+        return ReadHistoryResult(
+            replace(request.session, history_path=path),
+            values,
+            history.NativeCursor(
+                self.name,
+                request.session.session_id,
+                "synthetic-v1",
+                len(values),
+                history._hash(path.read_bytes()),
+            ),
+        )
+
+    def write_history(self, request):
+        from git_harness.harnesses.base import WriteHistoryResult
+        from git_harness.history_origins import import_metadata
+        from git_harness.session import NativeSession, read_registration
+
+        self.attempt_marker = import_metadata(read_registration(self.target)[self.name])
+        assert self.attempt_marker["unresolved"]["candidate"] is None
+        sid = f"created-{len(self.created) + 1}"
+        self.created.append(sid)
+        copied = []
+        for position, original in enumerate(request.events):
+            origin = Provenance(self.name, sid, position, f"copy-{position}")
+            copied.append(replace(original, provenance=origin, event_id=canonical_event_id(origin)))
+        copied = tuple(copied)
+        path = self.directory / (sid + ".jsonl")
+        path.write_bytes(b"".join(history.encode_event(event) for event in copied))
+        native = NativeSession(self.name, sid, request.launch_directory, history_path=path)
+        if self.fail_creation:
+            raise OSError("injected unknown after Native creation")
+        if self.own_before_readback:
+            own = event(len(copied), 6, SourceIdentity(self.name, sid))
+            path.write_bytes(path.read_bytes() + history.encode_event(own))
+        return WriteHistoryResult(native, request.projection, True, (), copied)
+
+
+def import_setup(store, tmp_path):
+    selected_source(store)
+    original = SourceAdapter((event(0, 1),))
+    destination = DestinationAdapter(tmp_path)
+    destination.target = store.target
+    adapters = {original.name: original, destination.name: destination}
+    return original, destination, adapters
+
+
+def sync_to_destination(store, adapters, **kwargs):
+    return history.synchronize(
+        store,
+        adapters,
+        {},
+        history.SyncRequest(5, harness="destination", **kwargs),
+        before_materialize=lambda *_: None,
+    )
+
+
+def test_exact_import_identity_reuses_new_own_turn_without_reexporting_copied_context(
+    store, tmp_path
+):
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    original, destination, adapters = import_setup(store, tmp_path)
+    destination.own_before_readback = True
+    first = sync_to_destination(store, adapters)
+    assert first.target_session_id == "created-1" and len(destination.created) == 1
+    saved = store.snapshot()
+    assert len(saved.events) == 2 and saved.events[0] == original.events[0]
+    assert saved.events[1].provenance.session_id == "created-1"
+    metadata = import_metadata(read_registration(store.target)["destination"])
+    imported = metadata["imports"]["created-1"]
+    assert len(imported["native"]) == 1 and imported["canonical"] == [original.events[0].event_id]
+    assert metadata["unresolved"] is None
+    before = files(store)
+    again = sync_to_destination(store, adapters)
+    assert again.direction == "reuse" and again.target_session_id == first.target_session_id
+    assert again.added_count == 0 and len(destination.created) == 1 and files(store) == before
+    assert not store.runtime.exists() and not store.target.runtime_directory.exists()
+
+
+def test_second_unknown_import_preserves_old_alias_map_and_does_not_recreate_on_next_invocation(
+    store, tmp_path
+):
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    original, destination, adapters = import_setup(store, tmp_path)
+    sync_to_destination(store, adapters)
+    original.events += (event(1, 3),)
+    destination.fail_creation = True
+    with pytest.raises(history.GitHarnessError, match="unknown"):
+        sync_to_destination(store, adapters)
+    assert len(destination.created) == 2
+    old_map = import_metadata(read_registration(store.target)["destination"])
+    assert set(old_map["imports"]) == {"created-1"} and old_map["unresolved"]["candidate"] is None
+    assert (tmp_path / "created-2.jsonl").is_file()  # unknown outcome's real data is preserved
+    before = files(store)
+    # Source collection and explicit known-session resume remain usable.
+    history.synchronize(store, adapters, {}, history.SyncRequest(5))
+    explicit = sync_to_destination(store, adapters, session_id="created-1")
+    assert explicit.target_session_id == "created-1" and explicit.direction == "reuse"
+    assert len(store.snapshot().events) == 2 and files(store) == before
+    with pytest.raises(HistoryConflict, match="unresolved"):
+        sync_to_destination(store, adapters)
+    assert (
+        len(destination.created) == 2
+        and import_metadata(read_registration(store.target)["destination"]) == old_map
+    )
+
+
+def test_copied_payload_mutation_refuses_without_changing_saved_history_or_creating_again(
+    store, tmp_path
+):
+    _, destination, adapters = import_setup(store, tmp_path)
+    sync_to_destination(store, adapters)
+    path = tmp_path / "created-1.jsonl"
+    copied = history.decode_event(path.read_bytes())
+    path.write_bytes(history.encode_event(replace(copied, content=MessageContent("changed copy"))))
+    before = files(store)
+    with pytest.raises(HistoryConflict, match="changed its contents"):
+        sync_to_destination(store, adapters)
+    assert files(store) == before and len(destination.created) == 1
+
+
+def test_known_candidate_map_survives_later_core_readback_failure_and_resolves_once(
+    store, tmp_path
+):
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    _, destination, adapters = import_setup(store, tmp_path)
+    destination.fail_readback = True
+    with pytest.raises(history.GitHarnessError, match="could not be read"):
+        sync_to_destination(store, adapters)
+    pending = import_metadata(read_registration(store.target)["destination"])
+    assert pending["unresolved"]["candidate"] == "created-1"
+    assert pending["imports"]["created-1"]["native"]
+    destination.fail_readback = False
+    result = sync_to_destination(store, adapters)
+    assert result.direction == "reuse" and len(destination.created) == 1
+    assert import_metadata(read_registration(store.target)["destination"])["unresolved"] is None
+    assert len(store.snapshot().events) == 1
+
+
+def test_real_process_death_inside_second_creation_preserves_old_import_and_blocks_recreation(
+    store, tmp_path
+):
+    import os
+    import signal
+    import subprocess
+    import sys
+
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    original, destination, adapters = import_setup(store, tmp_path)
+    sync_to_destination(store, adapters)
+    original.events += (event(1, 3),)
+    script = r"""
+import os, signal, sys
+from pathlib import Path
+from git_harness.history import HistoryStore
+from git_harness.session import Target
+from tests.unit.test_history_collection import (
+    SourceAdapter, DestinationAdapter, event, sync_to_destination,
+)
+root, target, cwd = map(Path, sys.argv[1:])
+store = HistoryStore(Target(target, cwd))
+source = SourceAdapter((event(0,1), event(1,3)))
+destination = DestinationAdapter(root)
+destination.target = store.target
+destination.created = ["created-1"]
+create = destination.write_history
+def killed(request):
+    create(request)
+    os.kill(os.getpid(), signal.SIGKILL)
+destination.write_history = killed
+sync_to_destination(store, {source.name:source, destination.name:destination})
+"""
+    child = subprocess.Popen(
+        [
+            sys.executable,
+            "-c",
+            script,
+            str(tmp_path),
+            str(store.target.path),
+            str(store.target.launch_directory),
+        ],
+        env=dict(os.environ),
+        cwd=__import__("pathlib").Path(__file__).resolve().parents[2],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        stdout, stderr = child.communicate(timeout=5)
+    finally:
+        if child.poll() is None:
+            child.kill()
+            child.wait(timeout=5)
+    assert child.returncode == -signal.SIGKILL, (stdout, stderr)
+    pending = import_metadata(read_registration(store.target)["destination"])
+    assert set(pending["imports"]) == {"created-1"}
+    assert pending["unresolved"]["candidate"] is None
+    assert (tmp_path / "created-2.jsonl").is_file()
+    # A new invocation keeps the old copied-ID mapping and cannot automatically
+    # invoke the writer again merely because the killed call returned no SID.
+    destination.write_history = lambda *_: pytest.fail("unknown creation must not be repeated")
+    history.synchronize(store, adapters, {}, history.SyncRequest(5))
+    assert len(store.snapshot().events) == 2
+    with pytest.raises(HistoryConflict, match="unresolved"):
+        sync_to_destination(store, adapters)
+    assert not store.runtime.exists() and not store.target.runtime_directory.exists()
+
+
+def test_definite_noncreation_clears_only_current_uncertainty(store, tmp_path):
+    from git_harness.harnesses.base import Capability, Unsupported
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import read_registration
+
+    original, destination, adapters = import_setup(store, tmp_path)
+    sync_to_destination(store, adapters)
+    previous = import_metadata(read_registration(store.target)["destination"])
+    original.events += (event(1, 3),)
+    destination.write_history = lambda *_: Unsupported(
+        Capability.WRITE_HISTORY, "not representable"
+    )
+    with pytest.raises(history.GitHarnessError, match="not representable"):
+        sync_to_destination(store, adapters)
+    assert import_metadata(read_registration(store.target)["destination"]) == previous
+    assert len(store.snapshot().events) == 2
+
+
+def test_conversion_never_discards_only_v1_source_or_import_coordinates(store):
+    old_pending_save(store)
+    with store.writer(create=True):
+        pass  # validated old save finishes without converting its source metadata
+    old = json.loads(store.index_path.read_bytes())
+    old["sessions"][A.key]["history_context"] = "opaque sole Native location"
+    store.index_path.write_text(json.dumps(old))
+    before = files(store)
+    with pytest.raises(HistoryConflict, match="source location needs recovery"):
+        collect(store, A, (event(0, 1),))
+    assert files(store) == before
+    old["sessions"][A.key]["history_context"] = None
+    old["sessions"][A.key]["imported_cursor"] = old["sessions"][A.key]["cursor"]
+    store.index_path.write_text(json.dumps(old))
+    before = files(store)
+    with pytest.raises(HistoryConflict, match="import identities need recovery"):
+        collect(store, A, (event(0, 1),))
+    assert files(store) == before

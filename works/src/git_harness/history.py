@@ -1629,8 +1629,37 @@ class HistoryWriter:
         self._open()
         return self.store._pending()
 
-    def collect(self, source, events, *, losses=()):
+    def collect(self, source, events, *, losses=(), projection_losses=None):
         self._open()
+        if self._index and self._index.get("version") == 1:
+            # Version 1 could keep the only local source/import coordinates in
+            # the index itself. Never discard them as though they were merely
+            # derived summaries; orchestration must recover them first.
+            from .history_origins import import_metadata
+            from .session import read_registration
+
+            data = read_registration(self.store.target) if self.store.target.path.exists() else {}
+            for entry in self._index["sessions"].values():
+                old_source = _source(entry["source"])
+                record = data.get(old_source.harness, {})
+                imports = import_metadata(record)["imports"]
+                if (
+                    entry.get("imported_cursor") is not None
+                    and old_source.session_id not in imports
+                ):
+                    raise HistoryConflict(
+                        "legacy import identities need recovery before conversion"
+                    )
+                if (
+                    entry.get("history_context") is not None
+                    and old_source.session_id not in imports
+                    and not (
+                        record.get("session_id") == old_source.session_id
+                        and record.get("history_cwd")
+                        and record.get("history_context")
+                    )
+                ):
+                    raise HistoryConflict("legacy source location needs recovery before conversion")
         if self.pending_import is not None:
             raise HistoryConflict("native import needs verified recovery before another mutation")
         if source is not None:
@@ -1673,7 +1702,14 @@ class HistoryWriter:
                 if count > recorded.get(reason, 0)
             )
             previous["source_losses"] = _merge_losses(_losses(previous["source_losses"]), extra)
-            records[source.key] = previous
+            if projection_losses is not None:
+                previous["projection_losses"] = _merge_losses((), tuple(projection_losses))
+            # Zero counters need no source entry; this map retains loss identity,
+            # not a registry of every conversation ever observed.
+            if previous["source_losses"] or previous["projection_losses"]:
+                records[source.key] = previous
+            else:
+                records.pop(source.key, None)
             index["losses"] = _merge_losses(_losses(index["losses"]), extra)
         files = dict(self._files)
         segments = [asdict(segment) for segment in old.segments] if old else []
@@ -1779,6 +1815,7 @@ class SyncResult:
     native_missing: bool = False
     source_missing: bool = False
     history_pin: HistoryPin | None = None
+    registration: dict | None = field(default=None, repr=False)
 
     def public(self) -> dict:
         """Only identities/counts/warnings, never portable contents or environment."""
@@ -1867,6 +1904,9 @@ class _Synchronization:
         self.checkpoint_guard, self.captured_read_source = checkpoint_guard, captured_read_source
         self.budget = Budget(request.timeout)
         self.warnings, self.reads, self.missing = [], {}, set()
+        self.origins = {}
+        self.resolved_imports = set()
+        self.recovered_imports = {}
         self.was_enabled = store.index_path.exists()
         self.initial = store._scan(complete=False) or HistorySnapshot(0, 0, (), (), None, {}, ())
         self.saved = self.initial
@@ -2019,15 +2059,18 @@ class _Synchronization:
         self.missing.add(source.key)
         self.warn("Latest Native data is unavailable; saved history is not current context.")
 
-    def publish(self, source, result):
-        from . import history_origins
-        from .session import atomic_json, mutation_lock, read_registration
+    def publish(self, source, result, *, projection_losses=None):
+        from .session import mutation_lock
 
         self.guard()
+        events = self.exported(source, result)
+        self.origins[source.key] = result.session
         if self.request.dry_run:
             if self.virtual is None:
                 self.virtual = HistoryWriter(self.store, preview=True)
-            self.saved = self.virtual.collect(source, result.events, losses=result.losses)
+            self.saved = self.virtual.collect(
+                source, events, losses=result.losses, projection_losses=projection_losses
+            )
             return
         with (
             self.store.writer(
@@ -2036,24 +2079,9 @@ class _Synchronization:
             mutation_lock(self.store.target, self.budget.remaining()),
         ):
             self.guard()
-            self.saved = writer.collect(source, result.events, losses=result.losses)
-            # A managed tick never edits its selected descriptor. Normal init
-            # already saved its read location; explicit sync may fill it in.
-            if self.request.expected_source is None and self.data is not None:
-                record = self.data.get(source.harness, {})
-                if record.get("session_id") == source.session_id:
-                    updated = history_origins.preserve(
-                        self.store.target, result.session, data=self.data
-                    )
-                    if updated != self.data:
-                        latest = read_registration(self.store.target)
-                        updated["triggers"] = (
-                            latest["triggers"] if "triggers" in latest else updated.get("triggers")
-                        )
-                        if updated.get("triggers") is None:
-                            updated.pop("triggers", None)
-                        atomic_json(self.store.target.path, updated)
-                        self.data = updated
+            self.saved = writer.collect(
+                source, events, losses=result.losses, projection_losses=projection_losses
+            )
 
     def collect(self, source):
         from .harnesses.base import MissingHistory
@@ -2083,9 +2111,336 @@ class _Synchronization:
             elif result.reason != "empty":
                 self.unavailable(source)
             return
+        from .history_origins import import_metadata, native_location
+
+        metadata = import_metadata(self.data.get(source.harness, {})) if self.data else None
+        pending = metadata["unresolved"] if metadata else None
+        if pending and pending["candidate"] == source.session_id:
+            copied = self.import_for(source)
+            if copied is None:
+                by_id = {event.event_id: event for event in self.initial.events}
+                if not set(pending["canonical"]) <= by_id.keys():
+                    raise HistoryConflict("known Native import has no saved canonical originals")
+                expected = tuple(by_id[identity] for identity in pending["canonical"])
+                if tuple(_payload_digest(event) for event in result.events) != tuple(
+                    _payload_digest(event) for event in expected
+                ):
+                    raise HistoryConflict(
+                        "known Native import cannot yet verify its copied-event identities"
+                    )
+                copied = {
+                    "canonical": pending["canonical"],
+                    "native": {event.event_id: _payload_digest(event) for event in result.events},
+                    "location": native_location(result.session),
+                }
+                self.recovered_imports[(source.harness, source.session_id)] = copied
+            observed = {event.event_id: _payload_digest(event) for event in result.events}
+            if copied["canonical"] == pending["canonical"] and all(
+                observed.get(identity) == digest for identity, digest in copied["native"].items()
+            ):
+                self.resolved_imports.add(source.harness)
         self.publish(source, result)
 
+    def import_for(self, source):
+        from .history_origins import import_identity
+
+        recovered = self.recovered_imports.get((source.harness, source.session_id))
+        return recovered or (
+            import_identity(self.data.get(source.harness, {}), source.session_id)
+            if self.data
+            else None
+        )
+
+    def exported(self, source, result):
+        identity = self.import_for(source)
+        if not identity:
+            return result.events
+        saved_ids = {event.event_id for event in self.saved.events}
+        if not set(identity["canonical"]) <= saved_ids:
+            raise HistoryConflict("imported context has no saved canonical originals")
+        from .history_origins import native_location
+
+        observed = native_location(result.session)
+        location = identity["location"]
+        if (
+            observed["cwd"] != location["cwd"]
+            or (location["path"] is not None and observed["path"] != location["path"])
+            or (location["path"] is None and observed["context"] != location["context"])
+        ):
+            raise HistoryConflict(
+                "imported event identities belong to another Native source location"
+            )
+        copied = identity["native"]
+        own = []
+        for event in result.events:
+            if event.event_id not in copied:
+                own.append(event)
+            elif copied[event.event_id] != _payload_digest(event):
+                raise HistoryConflict("imported Native event identity changed its contents")
+        return tuple(own)
+
+    def covered(self, source):
+        from .harnesses.base import MissingHistory
+
+        result = self.reads.get(source.key)
+        if result is None or isinstance(result, MissingHistory):
+            return False
+        identity = self.import_for(source)
+        imported = set(identity["canonical"]) if identity else set()
+        copied = set(identity["native"]) if imported else set()
+        available = imported | {
+            event.event_id for event in result.events if event.event_id not in copied
+        }
+        return {event.event_id for event in self.saved.events} <= available
+
+    def save_data(self, update):
+        from .session import atomic_json, mutation_lock, read_registration, validate_registration
+
+        with mutation_lock(self.store.target, self.budget.remaining()):
+            self.guard()
+            latest = (
+                read_registration(self.store.target) if self.store.target.path.exists() else None
+            )
+            data = update(copy.deepcopy(latest))
+            validate_registration(data)
+            if data != latest:
+                self.store.target.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                atomic_json(self.store.target.path, data)
+            self.data = data
+            sid = data[data["harness"]].get("session_id")
+            self.current = SourceIdentity(data["harness"], sid) if sid else None
+
+    def save_import(self, value, *, native=None):
+        from . import history_origins
+        from .session import _new_id
+
+        def update(data):
+            if data is None:
+                data = {"agent_id": _new_id(None), "harness": self.target_harness}
+            record = dict(data.get(self.target_harness, {}))
+            if native is not None:
+                # This is the actual returned inactive destination, never a
+                # fabricated session or an action-owner publication.
+                record = {"session_id": native.session_id}
+            record["history_import"] = _encode(value).decode("utf-8")
+            history_origins.import_metadata(record)
+            data[self.target_harness] = record
+            if native is not None:
+                data = history_origins.preserve(self.store.target, native, data=data)
+            return data
+
+        self.save_data(update)
+
+    def verify_import(self, source, result, expected, projection, losses):
+        from .harnesses.base import MissingHistory
+
+        if isinstance(result, MissingHistory) or result.projection != projection:
+            raise HistoryConflict("Native import readback has no exact canonical projection")
+        if not losses and tuple(_payload_digest(event) for event in result.events) != tuple(
+            _payload_digest(event) for event in expected
+        ):
+            raise HistoryConflict("Native import readback changed portable contents")
+        if (result.session.harness, result.session.session_id) != (
+            source.harness,
+            source.session_id,
+        ):
+            raise HistoryConflict("Native import readback identifies another destination")
+
+    def materialize(self, previous):
+        import subprocess
+
+        from .harnesses.base import Unsupported, WriteHistoryRequest, WriteHistoryResult
+        from .history_origins import import_metadata, native_location
+        from .session import NativeSession
+
+        metadata = (
+            import_metadata(self.data.get(self.target_harness, {}))
+            if self.data
+            else {"imports": {}, "unresolved": None}
+        )
+        if self.target_harness in self.resolved_imports:
+            metadata["unresolved"] = None
+        for (harness, sid), recovered in self.recovered_imports.items():
+            if harness == self.target_harness:
+                metadata["imports"][sid] = recovered
+        if metadata["unresolved"] is not None:
+            raise HistoryConflict("Native import outcome is unresolved; do not repeat its creation")
+        expected = self.saved.events
+        projection = self.saved.boundary
+        if any(event.provenance.harness != self.target_harness for event in expected):
+            self.warn(
+                "Resuming transferred history can send prior contents to its provider. "
+                "Review privacy and costs."
+            )
+        if self.before_materialize is not None:
+            self.before_materialize(self.saved.source, previous)
+        else:
+            from .launch import guard
+
+            guard(
+                self.store.target,
+                self.data,
+                self.adapters,
+                self.budget.remaining(),
+                (self.target_harness, previous.session_id if previous else None),
+                store=self.store,
+            )
+        self.guard()
+        if self.request.dry_run:
+            self.warn("Destination losses are assessed after verified materialization.")
+            return self.finish("materialize", None, projection_losses=None, would_materialize=True)
+        attempt = {
+            "canonical": [event.event_id for event in expected],
+            "candidate": None,
+            "location": None,
+        }
+        metadata["unresolved"] = attempt
+        # Durable before the call: process death inside Native creation cannot
+        # turn an unknown outcome into an automatic second creation next run.
+        self.save_import(metadata)
+        try:
+            written = self.adapter(self.target_harness).write_history(
+                WriteHistoryRequest(
+                    self.store.target.launch_directory,
+                    self.environment,
+                    expected,
+                    projection,
+                    self.budget.remaining(),
+                )
+            )
+        except (OSError, subprocess.SubprocessError, ValueError, TypeError) as error:
+            raise GitHarnessError(
+                "native_import_uncertain",
+                "Native import outcome is unknown; do not repeat it",
+                ExitCode.UNCERTAIN,
+            ) from error
+        if isinstance(written, Unsupported):
+
+            def definite_failure(data):
+                if metadata["imports"]:
+                    data[self.target_harness]["history_import"] = _encode(
+                        {"imports": metadata["imports"], "unresolved": None}
+                    ).decode("utf-8")
+                else:
+                    data[self.target_harness].pop("history_import", None)
+                if not data[self.target_harness]:
+                    data.pop(self.target_harness)
+                    if data["harness"] == self.target_harness:
+                        # No original descriptor existed; this empty addressing
+                        # cannot claim a Native session. Leave no false success.
+                        return None
+                return data
+
+            # Native Unsupported attests definite noncreation. Preserve an old
+            # descriptor, or remove only our still-exact newly-created marker.
+            self.clear_definite_import(definite_failure)
+            raise GitHarnessError(
+                "unsupported",
+                written.reason,
+                ExitCode.UNSUPPORTED,
+                user_message=written.user_message,
+            )
+        if not isinstance(written, WriteHistoryResult) or not isinstance(
+            written.session, NativeSession
+        ):
+            raise GitHarnessError(
+                "native_import_uncertain", "Native import was not verified", ExitCode.UNCERTAIN
+            )
+        source = SourceIdentity(written.session.harness, written.session.session_id)
+        _source(asdict(source))
+        if (
+            source.harness != self.target_harness
+            or written.projection != projection
+            or not written.session.launch_directory.is_absolute()
+            or written.session.launch_directory != self.store.target.launch_directory
+            or source.key in self.reads
+        ):
+            raise HistoryConflict("Native writer returned a reused or different destination")
+        attempt.update(candidate=source.session_id, location=native_location(written.session))
+        # Save known actual identity even if later validation/readback fails.
+        if written.verified is not True:
+            self.save_import(metadata, native=written.session)
+            raise GitHarnessError(
+                "native_import_uncertain", "Native import was not verified", ExitCode.UNCERTAIN
+            )
+        _losses([asdict(loss) for loss in written.losses])
+        copied = written.imported_events
+        if copied is not None:
+            copied = chronological_union(copied)
+            for event in copied:
+                if (event.provenance.harness, event.provenance.session_id) != (
+                    source.harness,
+                    source.session_id,
+                ) or event.event_id != canonical_event_id(event.provenance):
+                    raise HistoryConflict(
+                        "Native import readback has invalid copied-event identities"
+                    )
+            metadata["imports"][source.session_id] = {
+                "canonical": attempt["canonical"],
+                "native": {event.event_id: _payload_digest(event) for event in copied},
+                "location": native_location(written.session),
+            }
+        self.save_import(metadata, native=written.session)
+        result = self.read(source, native=written.session)
+        if copied is None:
+            # Compatibility for an owning writer with no exact copied-ID return
+            # is limited to complete lossless readback of the requested events.
+            if written.losses:
+                raise HistoryConflict("Native writer did not return exact copied-event identities")
+            self.verify_import(source, result, expected, projection, ())
+            copied = result.events
+            metadata["imports"][source.session_id] = {
+                "canonical": attempt["canonical"],
+                "native": {event.event_id: _payload_digest(event) for event in copied},
+                "location": native_location(result.session),
+            }
+        observed = {event.event_id: _payload_digest(event) for event in result.events}
+        if any(observed.get(event.event_id) != _payload_digest(event) for event in copied):
+            raise HistoryConflict("Native import readback differs from its created projection")
+        metadata["unresolved"] = None
+        self.save_import(metadata, native=result.session)
+        self.origins[source.key] = result.session
+        # The first later read may already contain a new own turn; only the
+        # exact created projection's IDs are excluded from collection.
+        self.publish(source, result, projection_losses=written.losses)
+        return self.finish("materialize", source, projection_losses=written.losses)
+
+    def clear_definite_import(self, update):
+        from .session import atomic_json, mutation_lock, read_registration
+
+        with mutation_lock(self.store.target, self.budget.remaining()):
+            self.guard()
+            latest = read_registration(self.store.target)
+            restored = update(copy.deepcopy(latest))
+            if restored is None:
+                self.store.target.path.unlink()
+            else:
+                atomic_json(self.store.target.path, restored)
+            self.data = restored
+
     def finish(self, direction, target, *, projection_losses=(), would_materialize=False):
+        if (
+            not self.request.dry_run
+            and self.request.expected_source is None
+            and self.data is not None
+            and self.origins
+        ):
+            from .history_origins import import_metadata, preserve
+
+            def update(data):
+                for harness in self.resolved_imports:
+                    metadata = import_metadata(data[harness])
+                    metadata["unresolved"] = None
+                    for (name, sid), recovered in self.recovered_imports.items():
+                        if name == harness:
+                            metadata["imports"][sid] = recovered
+                    data[harness]["history_import"] = _encode(metadata).decode("utf-8")
+                for native in self.origins.values():
+                    if data.get(native.harness, {}).get("session_id") == native.session_id:
+                        data = preserve(self.store.target, native, data=data)
+                return data
+
+            self.save_data(update)
         self.guard()
         snapshot = self.saved
         _links(snapshot.events)
@@ -2110,6 +2465,7 @@ class _Synchronization:
             bool(target and target.key in self.missing),
             bool(self.missing),
             pin,
+            copy.deepcopy(self.data),
         )
 
     def execute(self):
@@ -2147,9 +2503,13 @@ class _Synchronization:
         for source in sources:
             self.collect(source)
         if self.request.harness is not None and self.saved.events:
-            # Materialization is connected in the next import-identity cut; do
-            # not silently create or reuse an unverified destination meanwhile.
-            raise HistoryConflict("receiving import identity adaptation is not complete")
+            if chosen is not None and (
+                self.covered(chosen)
+                or self.request.session_id is not None
+                and chosen.key not in self.missing
+            ):
+                return self.finish("reuse", chosen)
+            return self.materialize(chosen)
         if not self.request.dry_run and not self.store.index_path.exists():
             with self.store.writer(
                 create=self.request.enable, timeout=self.budget.remaining()

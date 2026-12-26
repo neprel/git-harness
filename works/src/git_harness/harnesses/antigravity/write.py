@@ -107,9 +107,8 @@ def write(request):
             session,
             history_context=read_context.encode(session, home),
         )
-        read_context.publish(session, home, executable, target, projection, snapshot.cursor)
         result = storage.read(ReadHistoryRequest(session, budget.remaining()))
-        if result.projection != projection or result.cursor != snapshot.cursor:
+        if result.cursor != snapshot.cursor:
             raise HistoryConflict("Antigravity import readback differs from its projection")
         runtime.require_inactive_profile(target, home, executable=executable, budget=budget)
         budget.remaining()
@@ -121,4 +120,4 @@ def write(request):
             "Antigravity native import outcome is unverified; do not retry",
             ExitCode.UNCERTAIN,
         ) from error
-    return WriteHistoryResult(result.session, projection, True, losses)
+    return WriteHistoryResult(result.session, projection, True, losses, result.events)

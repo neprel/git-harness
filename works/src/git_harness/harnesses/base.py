@@ -181,6 +181,9 @@ class WriteHistoryResult:
     projection: ProjectionBoundary
     verified: bool
     losses: tuple[LossCounter, ...] = ()
+    # Actual owning readback, retained only in RAM until its import identities
+    # are saved with the destination. Never a source-progress checkpoint.
+    imported_events: tuple[PortableEvent, ...] | None = None
 
 
 @dataclass(frozen=True)

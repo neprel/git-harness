@@ -48,19 +48,17 @@ def incoming(workspace):
     )
 
 
-def test_exclusive_publication_and_readback_keep_projection_in_context(incoming):
+def test_exclusive_publication_returns_copied_identities_without_progress_context(incoming):
     first = storage.materialize(incoming)
     path = first.session.history_path
     original = path.read_bytes()
     origin = read_context.decode(first.session)
-    result = storage.read_import(ReadHistoryRequest(first.session, 2))
+    result = storage.read_checkpoint(ReadHistoryRequest(first.session, 2))
     assert [event.content.text for event in result.events] == [
         event.content.text for event in incoming.events
     ]
-    assert (
-        result.projection == incoming.projection
-        and result.cursor.branch_head == origin["import"]["leaf_id"]
-    )
+    assert first.projection == incoming.projection and result.projection is None
+    assert first.imported_events == result.events and "import" not in origin
     assert path.stat().st_mode & 0o777 == 0o600
     assert path.parent.name == "--" + str(incoming.launch_directory)[1:].replace("/", "-") + "--"
     assert not (origin["agent_directory"] / ".git-harness-imports").exists()
@@ -155,9 +153,7 @@ def test_ended_import_checkpoints_linear_suffix_without_duplicates(incoming, mon
 
 
 @pytest.mark.parametrize("change", ["divergent", "partial", "unknown-owner"])
-def test_cold_suffix_preserves_branch_and_waits_for_complete_records(
-    incoming, monkeypatch, change
-):
+def test_cold_suffix_preserves_branch_and_waits_for_complete_records(incoming, monkeypatch, change):
     written = storage.materialize(incoming)
     before = storage.read_import(ReadHistoryRequest(written.session, 2))
     path = written.session.history_path
@@ -291,8 +287,8 @@ def test_sdk_empty_edit_cold_read_is_independent_of_original_owner(
         selected = replace(
             selected,
             owner=RuntimeOwner(
-                "original-fixture",
-                ProcessIdentity(child.pid, process.create_time())),
+                "original-fixture", ProcessIdentity(child.pid, process.create_time())
+            ),
         )
         if owner_state == "ended":
             child.terminate()
@@ -320,9 +316,13 @@ def test_cold_read_never_hides_sealed_or_checkpoint_prefix_changes(incoming, cha
     elif change == "cursor-shrink":
         path.write_bytes(raw.split(b"\n", 1)[0] + b"\n")
     elif change == "rewind":
-        row = dict(type="message", id="1234abcd", parentId=None,
-                   timestamp="2026-12-18T00:00:00Z",
-                   message=dict(role="user", content="other branch"))
+        row = dict(
+            type="message",
+            id="1234abcd",
+            parentId=None,
+            timestamp="2026-12-18T00:00:00Z",
+            message=dict(role="user", content="other branch"),
+        )
         path.write_bytes(raw + (json.dumps(row) + "\n").encode())
     else:
         path.write_bytes(raw + b'{"complete but invalid":true}\n')
@@ -341,9 +341,7 @@ def test_cold_source_without_import_or_old_process_uses_exact_saved_header(incom
     assert [value.content for value in result.events] == [
         value.content for value in incoming.events
     ]
-    repeated = managed.ManagedAdapter().read_history(
-        ReadHistoryRequest(selected, 2, result.cursor)
-    )
+    repeated = managed.ManagedAdapter().read_history(ReadHistoryRequest(selected, 2, result.cursor))
     assert repeated.events == repeated.losses == () and repeated.cursor == result.cursor
     assert managed.ManagedAdapter().probe(ProbeRequest(selected, 2)).available is None
 
@@ -359,15 +357,26 @@ def test_known_missing_pi_source_reaches_core_choice_without_old_process(incomin
     adapter = Adapter()
     exported = adapter.read_history(ReadHistoryRequest(native_session, 2))
     target = session.Target(
-        incoming.launch_directory / "missing-pi.json", incoming.launch_directory,
+        incoming.launch_directory / "missing-pi.json",
+        incoming.launch_directory,
     )
-    session.atomic_json(target.path, {"agent_id": "known-source", "harness": "pi",
-                                      "pi": {"session_id": native_session.session_id}})
+    session.atomic_json(
+        target.path,
+        {
+            "agent_id": "known-source",
+            "harness": "pi",
+            "pi": {"session_id": native_session.session_id},
+        },
+    )
     store = HistoryStore(target)
     with store.writer(create=True) as writer:
-        writer.checkpoint(SourceIdentity("pi", native_session.session_id), exported.events,
-                          exported.cursor, initialize_source=True,
-                          history_context=native_session.history_context)
+        writer.checkpoint(
+            SourceIdentity("pi", native_session.session_id),
+            exported.events,
+            exported.cursor,
+            initialize_source=True,
+            history_context=native_session.history_context,
+        )
     native_session.history_path.unlink()
     before = store.pin()
     monkeypatch.setattr(storage, "ended", lambda _: pytest.fail("old-process read admission"))
@@ -378,8 +387,16 @@ def test_known_missing_pi_source_reaches_core_choice_without_old_process(incomin
     questions = []
     monkeypatch.setattr("builtins.input", lambda prompt: questions.append(prompt) or "no")
     with pytest.raises(GitHarnessError) as error:
-        launch.prepare(target, store, {"pi": adapter}, incoming.environment, None, 2,
-                       preview=False, warning=lambda _: None)
+        launch.prepare(
+            target,
+            store,
+            {"pi": adapter},
+            incoming.environment,
+            None,
+            2,
+            preview=False,
+            warning=lambda _: None,
+        )
     assert error.value.code == "cancelled" and len(questions) == 1
     assert store.pin() == before and not native_session.history_path.exists()
 
@@ -392,9 +409,12 @@ def test_missing_pi_source_does_not_accept_a_foreign_cursor(incoming, change):
     cursor = exported.cursor
     native_session.history_path.unlink()
     altered = {
-        "sid": {"session_id": "other"}, "format": {"format_version": "unknown"},
-        "hash": {"prefix_sha256": "invalid"}, "offset": {"byte_offset": None},
-        "count": {"record_count": 0}, "last": {"last_record_id": None},
+        "sid": {"session_id": "other"},
+        "format": {"format_version": "unknown"},
+        "hash": {"prefix_sha256": "invalid"},
+        "offset": {"byte_offset": None},
+        "count": {"record_count": 0},
+        "last": {"last_record_id": None},
     }[change]
     with pytest.raises(GitHarnessError):
         adapter.read_history(ReadHistoryRequest(native_session, 2, replace(cursor, **altered)))

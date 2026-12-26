@@ -56,8 +56,6 @@ def write(request):
             selected,
             request.launch_directory,
             backend=backend,
-            imported_cursor=snapshot.cursor,
-            projection=request.projection,
         )
     except (OSError, ValueError, TypeError, KeyError, psutil.Error, APIError) as error:
         # A write/readback error can leave an orphan. No retry, delete or fallback.
@@ -71,4 +69,5 @@ def write(request):
         request.projection,
         True,
         losses,
+        snapshot.events,
     )
