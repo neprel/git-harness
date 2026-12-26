@@ -3,7 +3,7 @@ id: TASK-108
 title: Reconcile history-runtime simplicity and Claude Inbox release
 priority: 1
 points: 8
-estimate_status: agreed
+estimate_status: pending
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -55,6 +55,9 @@ Owner-narrowed remaining scope e1739895: developer/1 proposes **8 points**, pres
 Reviewer/1 agrees **8 points** in the ONE owner-narrowed remaining-scope response, 2026-12-26. Read-only scope assessment of proposal **c38bbec3** found no blocking dependency issue: anchor1bfd93d2 keeps103 Inbox on the released common/non-Claude architecture, and the five selected shared seams are tied to history scheduling, validated cold reads,109 lineage/import continuity, original-source final catch-up or explicit saved-context choice. Baseline action/lifecycle safeguards and corresponding tests return; no wider daemon/detach/owner-removal or action-discovery redesign is included. These are implementation boundaries to verify against the narrowed packet, not acceptance of unimplemented behavior.
 
 Completed TASK-106 (8) and TASK-100 (8) are proportional for bounded history re-integration/read compatibility plus existing Native/package/privacy/exact-source qualification. Initial8 and previous agreements remain historical. This estimates remaining adaptation and integration only; accepted algorithms, elapsed diagnostics and repairs to excluded architecture are not re-estimated. No extra matrix or proof gate is added; all required final gates and truthful source-scoped evidence remain. Manager must reconcile the full narrowed artifacts and verify this committed prerequisite before implementation/revert/Native activation. Mind: reused NORM-001,101/106 continuity decisions and the recorded owner scope correction; no duplicate capture.
+
+
+Scope correction after the crossed reviewer response **34553d16**: owner reaffirmation **a5b1052e** keeps removal of the agent-runtime/index-runtime families and redundant owner/generation/receipt machinery. The preceding response relied on the now-superseded c38 baseline-record restoration assumption, so it does **not** settle this corrected scope or authorize implementation. Preserve its history and the initial/prior points; estimate_status is pending until the developer revises the concrete dependency plan/proposal. Reviewer/1 will give the bounded affected response to that revised scope; no new numerical vote is made here. Preserve non-Claude behavior, not the excluded bookkeeping, with necessary data/crash recovery retained purposefully. Product/revert/Native work remains held.
 
 ## Review request
 Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.
