@@ -1188,6 +1188,7 @@ def test_busy_cli_uses_default_grace_literal_stdin_and_completed_submission_orac
 
 def test_receiving_core_launch_uses_default_startup_without_interactive_session_cap():
     from git_harness.defaults import DEFAULTS
+    from git_harness.session import Target
 
     path = Path(__file__).parents[1] / "native/pi/controller.py"
     main = next(n for n in ast.parse(path.read_text()).body if isinstance(n, ast.Try))
@@ -1202,7 +1203,7 @@ def test_receiving_core_launch_uses_default_startup_without_interactive_session_
     calls = []
     namespace = {
         "sys": SimpleNamespace(executable="/synthetic/python"),
-        "target": SimpleNamespace(path="/synthetic/target"),
+        "target": Target(Path("/synthetic/target/record.json"), Path("/synthetic/target")),
         "DEFAULTS": DEFAULTS,
         "View": lambda *arguments: calls.append(arguments),
     }
@@ -1758,14 +1759,35 @@ def test_postexit_pair_precedes_exact_external_fixture_cleanup(mode):
 def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, workspace, change):
     import textwrap
 
-    from git_harness.defaults import Environment
+    from git_harness.cli import build_parser
+    from git_harness.defaults import DEFAULTS, Environment
     from git_harness.history import HistoryConflict, HistoryStore, LossCounter, SourceIdentity
     from git_harness.history_origins import import_metadata
     from git_harness.processes import ProcessIdentity
-    from git_harness.session import Target, atomic_json, process_alive, read_registration
+    from git_harness.session import atomic_json, process_alive, read_registration, resolve_target
 
-    target = Target(workspace.work / "chosen.json", workspace.work)
-    store = HistoryStore(target, Environment.from_environ(workspace.environment))
+    environment = {
+        **workspace.environment,
+        "GIT_HARNESS_DIR": "state",
+        "GIT_HARNESS_FILE": "record.json",
+    }
+    target = resolve_target(".", workspace.work, Environment.from_environ(environment), create=True)
+    store = HistoryStore(target, Environment.from_environ(environment))
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    tree = ast.parse(path.read_text())
+    assignment = next(
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "b" for t in n.targets)
+        and isinstance(n.value, ast.Call)
+        and isinstance(n.value.func, ast.Name)
+        and n.value.func.id == "View"
+    )
+    emitted = dict(View=lambda name, argv: argv, target=target, sys=sys, DEFAULTS=DEFAULTS)
+    exec(compile(ast.Module(body=[assignment], type_ignores=[]), str(path), "exec"), emitted)
+    actual_arguments = emitted["b"][4:]
+    parsed = build_parser().parse_args(actual_arguments)
     program = textwrap.dedent("""
         import json,os,sys
         from pathlib import Path
@@ -1774,20 +1796,25 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
         from git_harness.history import (HistoryStore, SyncRequest, synchronize,
             PortableEvent, Provenance, MessageContent, EventKind, Role)
         from git_harness.harnesses.base import LaunchPlan
-        from git_harness.session import Target,atomic_json
+        from git_harness.cli import build_parser
+        from git_harness.defaults import Environment
+        from git_harness.session import atomic_json,resolve_target
         from tests.support.history_harness import HistoryHarness
         root=Path.cwd()
-        target=Target(root/'chosen.json',root)
+        target=resolve_target('.',root,Environment.from_environ(os.environ),create=True)
         adapter=HistoryHarness('pi',root/'native')
         adapter.launch=lambda req:LaunchPlan((sys.executable,'-c','pass'),root,req.environment)
         adapter.create('A',[PortableEvent('seed',Provenance('fixture','seed',0),
             EventKind.MESSAGE,MessageContent('saved context'),Role.USER)])
+        target.path.parent.mkdir(parents=True,exist_ok=True)
         atomic_json(target.path,{'agent_id':'chosen','harness':'pi','pi':{'session_id':'A'}})
         store=HistoryStore(target)
         synchronize(store,{'pi':adapter},dict(os.environ),SyncRequest(3))
         adapter.path('A').unlink()
         print('CHOICE_READY',flush=True)
-        _,prepared=launch.prepare(target,store,{'pi':adapter},dict(os.environ),
+        arguments=build_parser().parse_args(sys.argv[2:])
+        requested=resolve_target(arguments.target,root,Environment.from_environ(os.environ))
+        _,prepared=launch.prepare(requested,HistoryStore(requested),{'pi':adapter},dict(os.environ),
             'pi',3,preview=False,warning=lambda text:None)
         (root/'result.json').write_text(json.dumps({'sid':prepared.session_id,
             'writes':len(adapter.writes)}))
@@ -1795,7 +1822,7 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
     from git_harness.harnesses.pi import native
 
     view_class.update(
-        env=workspace.environment,
+        env=environment,
         target=target,
         store=store,
         ProcessIdentity=ProcessIdentity,
@@ -1810,10 +1837,18 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
         ),
     )
     root = str(Path(__file__).parents[2])
-    view = view_class["View"]("B", [sys.executable, "-I", "-c", program, root])
+    view = view_class["View"]("B", [sys.executable, "-I", "-c", program, root, *actual_arguments])
     born = view.birth
     try:
         view.wait(lambda: b"CHOICE_READY" in view.output)
+        resolved = resolve_target(
+            parsed.target, workspace.work, Environment.from_environ(environment)
+        )
+        assert (
+            resolved.path == target.path and resolved.launch_directory == target.launch_directory
+        ), "emitted B target changed the Native cwd"
+        prompt = b"Latest Native history is unavailable. Continue from saved history? [y/N] "
+        view.wait(lambda: prompt in view.output)
         data, pin = read_registration(target), store.pin()
         if change == "selection":
             atomic_json(target.path, {**data, "pi": {**data["pi"], "session_id": "foreign"}})
