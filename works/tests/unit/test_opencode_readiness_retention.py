@@ -10,6 +10,11 @@ import pytest
 
 from tests.native.opencode.readiness import registration_bytes, wait_initial
 from tests.support.native_isolation import FAILURE_REPORT_LIMIT
+from tests.unit.test_workers import closed_worker as closed_worker_fixture
+from tests.unit.test_workers import worker_spec as worker_spec_fixture
+
+closed_worker = closed_worker_fixture
+worker_spec = worker_spec_fixture
 
 
 def observer(tmp_path):
@@ -155,3 +160,123 @@ def test_existing_send_readiness_wires_actual_target_and_captured_native(tmp_pat
     )
     capture(result)
     observed.assert_called_once_with(result, target, native)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        None,
+        "unknown-process",
+        "replacement",
+        "foreign-row",
+        "refused",
+        "observer-error",
+        "unclosed",
+    ],
+)
+def test_family_timer_retirement_requires_exact_ended_fixture_resource(
+    worker_spec, closed_worker, tmp_path, monkeypatch, change
+):
+    import contextlib
+    import copy
+
+    from git_harness import processes as service
+    from git_harness import session
+    from git_harness.errors import GitHarnessError
+    from tests.support.native_isolation import record_failure
+
+    source = Path(__file__).parents[1] / "native/opencode/family_controller.py"
+    tree = ast.parse(source.read_text())
+    function = next(
+        n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "retire_external_timer"
+    )
+    child, _, record, pid_path = closed_worker
+    original = service.read_workers(worker_spec.target, "timers")[0]
+    proof = service._worker_state(worker_spec.target, record)
+    captured = (record, copy.deepcopy(proof))
+    descriptor = worker_spec.target.path.read_bytes()
+    private = tmp_path / "family-private"
+    private.mkdir()
+    scope = dict(
+        contextlib=contextlib,
+        time=SimpleNamespace(sleep=None),
+        report={},
+        out=private,
+        closed=False,
+        registration_bytes=registration_bytes,
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), scope)
+    original_bytes = pid_path.read_bytes()
+    if change == "replacement":
+        value = json.loads(original_bytes)
+        value["created_at"] += 1
+        session.atomic_json(pid_path, value)
+    elif change == "foreign-row":
+        session.atomic_json(
+            pid_path.with_name("22222222222242228222222222222222.pid"), json.loads(original_bytes)
+        )
+    if change == "unclosed":
+        value = json.loads(original_bytes)
+        value["runtime"]["state"] = "running"
+        session.atomic_json(pid_path, value)
+    if change == "unknown-process":
+        monkeypatch.setattr(session, "process_alive", lambda _: None)
+    sleeps = []
+
+    def sleep(seconds):
+        sleeps.append(seconds)
+        assert seconds == 0.02
+        child.stdin.write(b"x")
+        child.stdin.flush()
+        child.wait(timeout=2)
+
+    scope["time"].sleep = sleep
+    calls = []
+    stop = service.stop_captured_workers
+    primary = GitHarnessError("controlled", "private fixture primary")
+
+    def cleanup(target, handles, timeout):
+        calls.append(handles)
+        if change != "observer-error":
+            assert (
+                json.loads((private / "controller.json").read_text())["external_timer_observation"][
+                    "process_alive"
+                ]
+                is False
+            )
+        assert handles == [captured] and child.poll() == 0
+        if change in {"refused", "observer-error"}:
+            raise primary
+        return stop(target, handles, timeout)
+
+    if change == "observer-error":
+        monkeypatch.setattr(
+            session,
+            "atomic_json",
+            lambda *a, **kw: (_ for _ in ()).throw(OSError("observer unavailable")),
+        )
+    monkeypatch.setattr(service, "stop_captured_workers", cleanup)
+    if change is None:
+        scope["retire_external_timer"](worker_spec.target, original, captured)
+        assert calls == [[captured]] and sleeps == [0.02]
+        assert (
+            not pid_path.exists()
+            and scope["report"]["external_timer_explicit_fixture_cleanup"] is True
+        )
+        assert session.process_alive(worker_spec.owner.process) is True
+        assert (private / "controller.json").stat().st_mode & 0o777 == 0o600
+        public = record_failure(private, "opencode-family", {"controller": scope["report"]})
+        assert original["id"] not in json.dumps(
+            public
+        ) and "external_timer_observation" not in json.dumps(public)
+    else:
+        with pytest.raises((AssertionError, GitHarnessError)) as caught:
+            scope["retire_external_timer"](worker_spec.target, original, captured)
+        if change in {"refused", "observer-error"}:
+            assert caught.value is primary and calls == [[captured]]
+        else:
+            assert not calls
+        assert (
+            pid_path.exists() and "external_timer_explicit_fixture_cleanup" not in scope["report"]
+        )
+    assert worker_spec.target.path.read_bytes() == descriptor

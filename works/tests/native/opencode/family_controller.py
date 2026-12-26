@@ -116,13 +116,68 @@ def check(target, sid, environment):
     return value
 
 
+def retire_external_timer(target, original, captured):
+    from git_harness.history import HistoryStore
+    from git_harness.processes import (
+        ProcessIdentity,
+        _worker_state,
+        read_workers,
+        stop_captured_workers,
+    )
+    from git_harness.session import atomic_json, process_alive
+
+    identity = ProcessIdentity(original["pid"], original["created_at"])
+    descriptor = registration_bytes(target)
+    store = HistoryStore(target)
+    pin = store.pin()
+    while True:
+        alive = process_alive(identity)
+        rows = read_workers(target, "timers")
+        facts = {
+            "original": original,
+            "current": rows[:2],
+            "row_count": len(rows),
+            "process_alive": alive,
+            "captured": captured[1],
+        }
+        report["external_timer_observation"] = facts
+        try:
+            if rows:
+                facts["current_proof"] = _worker_state(target, captured[0])
+        except Exception as error:
+            facts["proof_error_type"] = type(error).__name__
+            raise
+        finally:
+            with contextlib.suppress(Exception):
+                atomic_json(out / "controller.json", report)
+        assert not closed, "TUI ended before captured worker self-exit"
+        assert registration_bytes(target) == descriptor and store.pin() == pin
+        assert len(rows) <= 1 and all(row["status"] in {"running", "stale"} for row in rows)
+        assert all(
+            {k: v for k, v in row.items() if k != "status"}
+            == {k: v for k, v in original.items() if k != "status"}
+            for row in rows
+        ), "captured fixture worker record changed"
+        if alive is not True:
+            break
+        time.sleep(0.02)
+    assert alive is False, "captured worker process is unknown"
+    assert all(row["status"] == "stale" for row in rows)
+    if rows:
+        assert facts["current_proof"]["state"] == "closed"
+        assert stop_captured_workers(target, [captured], 5) == [original["id"]]
+    assert process_alive(identity) is False and read_workers(target, "timers") == []
+    assert registration_bytes(target) == descriptor and store.pin() == pin
+    report["external_timer_explicit_fixture_cleanup"] = bool(rows)
+
+
 def exercise(url, ids, target, environment):
     from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.opencode.api import Client, Endpoint
     from git_harness.harnesses.opencode.witness import reference
     from git_harness.history import EventKind, Role
-    from git_harness.processes import read_workers
-    from git_harness.session import current_session, process_alive, read_registration
+    from git_harness.processes import WorkerRecord, _worker_state, read_workers
+    from git_harness.session import current_session, read_registration
 
     a, b, c, d = ids
     data = read_registration(target)
@@ -162,6 +217,18 @@ def exercise(url, ids, target, environment):
     initial_workers = read_workers(target, "timers")
     assert len(initial_workers) == 1 and initial_workers[0]["status"] == "running"
     worker_id = initial_workers[0]["id"]
+    row = initial_workers[0]
+    record = WorkerRecord(
+        row["id"],
+        "timers",
+        row["pid"],
+        row["created_at"],
+        row["agent_id"],
+        row["cwd"],
+        tuple(row["command"]),
+        row.get("name"),
+    )
+    timer_capture = (record, _worker_state(target, record))
     report["preserved_timer"] = worker_id
     api = Client(Endpoint(url, password="local-dummy"), server.pid)
     texts = []
@@ -237,13 +304,7 @@ def exercise(url, ids, target, environment):
     second_reference, second_backend = reference(second)
     assert second_backend == first_backend and second_reference["url"] == first_reference["url"]
     assert second_reference.get("view", second_reference.get("endpoint")) == first_endpoint
-    while read_workers(target, "timers"):
-        assert not closed, "TUI ended before captured worker self-exit"
-        time.sleep(0.02)
-    from git_harness.processes import ProcessIdentity
-
-    old_worker = initial_workers[0]
-    assert process_alive(ProcessIdentity(old_worker["pid"], old_worker["created_at"])) is False
+    retire_external_timer(target, initial_workers[0], timer_capture)
     report["unrelated_root_new_recipient_and_old_timer_clean"] = True
     progress("route")
     route("return", a, [a])
