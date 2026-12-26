@@ -1,9 +1,20 @@
 ---
 id: CHANGE-023
 title: Resilient launch and continuous history with native Claude inbox messaging
-status: approved
+status: draft
 base: f37e7c339d6d9930b2ed5def5bcfce7f996cecca
 ---
+# Current owner scope - supersedes the broader release packet
+Owner stopped work, clarified ONLY two release activities (history synchronization and Claude native messaging), then said continue after the manager committed to preserving the working non-Claude baseline. This is the operative correction. Earlier approvals and accepted verdicts remain historical, not a requirement to ship the broader runtime redesign.
+
+Deliver managed periodic history sync/startup catch-up after missed exits, preserving existing complete-prefix/import/loss/idempotence/recovery behavior; and Claude native Inbox submission/receiving with complete USER/reply history and normal policy. Test latest clients; inspected revisions are evidence, not support pins. Preserve Codex/Pi/OpenCode/Antigravity launch, discovery, messaging and lifecycle from published1.0.9 except a justified minimum dependency of those two outcomes.
+
+Exclude broad ownership/activation deletion, shared daemon/thread bootstrap/detach, Pi address redesign, new bare/remembered CLI and unrelated all-client output/semantic changes. Necessary cross-cutting changes need concrete causal justification, not earlier acceptance. No bulk reset, native/user/history mutation, new framework or speculative compatibility work.
+
+Existing21 proposed artifacts describe the superseded packet and are NOT current implementation authority. Reconcile FULL artifacts against current specs and these owner-confirmed outcomes, then affected independent review. No new feature interview or generic approval loop; escalate only a genuinely unresolved behavior. Preserve previous content/approvals in Git. Current step is read-only source/dependency reconciliation under108: no product/revert/Native/CI action until a concrete reviewed keep/restore plan and affected estimate. Existing release quality gates stay.
+
+# Historical broader packet (superseded for delivery inclusion)
+
 # Intent and owner decisions
 Owner2026-12-25 requests a simple local tool that starts the remembered/explicitly chosen harness after reboot, kills and terminal/tmux loss, preserves current conversation history and prints short useful results. Investigate Claude native Inbox Socket using existing single-file client examples rather than retain experimental Channels. Owner confirmed that Continue selects the newest Git Harness session for messages/common-history sync and agreed to REMOVE duplicated ownership machinery rather than relocate it. After comparing all five native clients, owner explicitly said "confirm and approve your recommendations": use supported Native resume/attach after the advisory prompt, no automatic fork or Native refusal bypass, preserve older views without stopping/resetting them, and reconcile shared backend exit. A shared native conversation naturally changes for all views; old-client preservation is not a frozen shared transcript.
 
