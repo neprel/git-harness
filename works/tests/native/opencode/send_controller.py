@@ -24,6 +24,7 @@ from pathlib import Path
 sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
 from scripts.run_native import write_incomplete_report
 from tests.native.opencode.readiness import registration_bytes, wait_initial
+from tests.support.native_isolation import FAILURE_REPORT_LIMIT
 
 progress_report = (
     Path(sys.argv[sys.argv.index("--progress-report") + 1])
@@ -75,13 +76,50 @@ def cli(args, environment):
             text=True,
         )
     finally:
-        report.setdefault("cli_io", []).append(
+        report["cli_io"] = [
             {
                 "command": args[0],
                 "seconds": time.monotonic() - started,
                 "tty_bytes_during_wait": len(transcript) - before,
             }
+        ]
+
+
+def private_opener(path, flags):
+    return os.open(path, flags, 0o600)
+
+
+def capture_readiness(result, target, captured):
+    """Overwrite only the last private observation before any state validation."""
+    def bounded(value):
+        raw = value.encode("utf-8")
+        limit = FAILURE_REPORT_LIMIT // 2
+        return raw[:limit].decode("utf-8", errors="replace"), len(raw) > limit
+
+    try:
+        stdout, stdout_cut = bounded(result.stdout)
+        stderr, stderr_cut = bounded(result.stderr)
+        selected = registration_bytes(target)[0]
+        descriptor, descriptor_cut = bounded(
+            selected.decode("utf-8", errors="replace") if selected is not None else ""
         )
+        report["readiness"] = {
+            "exit": result.returncode, "stdout": stdout, "stderr": stderr,
+            "stdout_truncated": stdout_cut, "stderr_truncated": stderr_cut,
+            "registration": descriptor, "registration_truncated": descriptor_cut,
+            "captured_native": {
+                "session_id": captured.session_id,
+                "pid": captured.owner.process.pid,
+                "created_at": captured.owner.process.created_at,
+                "endpoints": dict(captured.endpoints),
+            },
+        }
+        with open(out / "controller.json", "w", encoding="utf-8", opener=private_opener) as stream:
+            json.dump(report, stream, ensure_ascii=False)
+        with open(out / "tui.bin", "wb", opener=private_opener) as stream:
+            stream.write(transcript[-FAILURE_REPORT_LIMIT * 64:])
+    except Exception as error:
+        report["readiness_observer_error_type"] = type(error).__name__
 
 
 def count():
@@ -171,6 +209,7 @@ def exercise(url, sid, target, environment):
         readiness,
         lambda: cli(["check", "--target", str(target.path), "--json"], caller),
         idle=True,
+        observe=lambda result: capture_readiness(result, target, captured),
     )
     assert check.returncode == 0 and json.loads(check.stdout)["status"] == "idle", (
         check.stdout,
@@ -425,8 +464,10 @@ finally:
                 server.kill()
                 server.wait()
         server.stdout.close()
-    (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
-    (out / "tui.bin").write_bytes(transcript)
+    with open(out / "controller.json", "w", encoding="utf-8", opener=private_opener) as stream:
+        json.dump(report, stream, indent=2)
+    with open(out / "tui.bin", "wb", opener=private_opener) as stream:
+        stream.write(transcript[-FAILURE_REPORT_LIMIT * 64:])
 progress("controller-return")
 print(json.dumps(report, indent=2))
 raise SystemExit(

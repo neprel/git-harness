@@ -2,6 +2,7 @@
 
 import json
 import time
+from contextlib import suppress
 
 
 def registration_bytes(target):
@@ -10,12 +11,15 @@ def registration_bytes(target):
     return tuple(path.read_bytes() if path.exists() else None for path in paths)
 
 
-def wait_initial(target, data, sid, original, check, *, idle=False):
+def wait_initial(target, data, sid, original, check, *, idle=False, observe=None):
     assert json.loads(original[0]) == data
     assert data["harness"] == "opencode" and data["opencode"]["session_id"] == sid
     while True:
         assert registration_bytes(target) == original
         result = check()
+        if observe is not None:
+            with suppress(Exception):
+                observe(result)
         assert registration_bytes(target) == original
         payload = json.loads(result.stdout)
         assert isinstance(payload, dict)

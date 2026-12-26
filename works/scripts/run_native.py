@@ -763,12 +763,12 @@ def main(argv=None):
 
     try:
         if (
-            sys.platform == "darwin"
-            and not args.inside
-            and args.report
-            and not args.isolation_only
-            and args.client == "codex"
-            and args.suite in {"acceptance", "adapter"}
+            args.report and not args.isolation_only
+            and (
+                args.inside and args.suite in {"acceptance", "cycle"}
+                or sys.platform == "darwin" and not args.inside and args.client == "codex"
+                and args.suite in {"acceptance", "adapter"}
+            )
         ):
             for signum in (signal.SIGINT, signal.SIGTERM):
                 previous_signals[signum] = signal.signal(signum, interrupted)
@@ -869,95 +869,117 @@ def main(argv=None):
             with tempfile.TemporaryDirectory(prefix="native-tests-") as directory:
                 if progress_report is None or args.client == "codex" and args.suite != "cycle":
                     runner_progress("before-pytest")
-                result = pytest.main(
-                    [
-                        "-o",
-                        "addopts=",
-                        "-m",
-                        "native",
-                        "--strict-markers",
-                        "-q",
-                        "--junitxml",
-                        str(junit),
-                        "--basetemp",
-                        directory,
-                        "--native-manifest",
-                        str(args.manifest.resolve()),
-                        "--native-client",
-                        args.client,
-                        *(
-                            ["--native-progress-report", str(progress_report)]
-                            if progress_report
-                            else []
-                        ),
-                        *nodes,
-                    ]
-                )
-                if args.report:
-                    from scripts.report_ci import summarize
+                result, completed = None, False
+                try:
+                    result = pytest.main(
+                        [
+                            "-o",
+                            "addopts=",
+                            "-m",
+                            "native",
+                            "--strict-markers",
+                            "-q",
+                            "--junitxml",
+                            str(junit),
+                            "--basetemp",
+                            directory,
+                            "--native-manifest",
+                            str(args.manifest.resolve()),
+                            "--native-client",
+                            args.client,
+                            *(
+                                ["--native-progress-report", str(progress_report)]
+                                if progress_report
+                                else []
+                            ),
+                            *nodes,
+                        ]
+                    )
+                    if args.report:
+                        from scripts.report_ci import summarize
 
-                    report = summarize(junit)
-                    paths = sorted(
-                        {path.resolve() for path in Path(directory).glob("*/native-failure.json")}
-                    )
-                    if len(paths) > 11 or any(
-                        path.stat().st_size > FAILURE_REPORT_LIMIT for path in paths
-                    ):
-                        raise ValueError("native failure summaries exceed the finite case bounds")
-                    report["failure_facts"] = [json.loads(path.read_text()) for path in paths]
-                    observations = sorted(
-                        {
-                            path.resolve()
-                            for path in Path(directory).glob("*/native-observation.json")
-                        }
-                    )
-                    if len(observations) > 11 or any(
-                        path.stat().st_size > 2048 for path in observations
-                    ):
-                        raise ValueError("native observation summaries exceed finite case bounds")
-                    report["observations"] = [json.loads(path.read_text()) for path in observations]
-                    report.update(
-                        client=args.client,
-                        suite=args.suite,
-                        exit=int(result),
-                        platform=sys.platform,
-                        architecture=platform.machine(),
-                        os_release=platform.release(),
-                    )
-                    manifest = json.loads(args.manifest.read_text())
-                    pin = manifest["clients"][args.client]
-                    report["pin"] = {key: pin[key] for key in CLIENT_REPORT_FIELDS if key in pin}
-                    if args.suite == "cycle":
-                        report["diagnostics"] = cycle_diagnostics(directory)
-                        report["clients"] = {
-                            name: {
-                                key: record[key] for key in CLIENT_REPORT_FIELDS if key in record
+                        report = summarize(junit)
+                        paths = sorted(
+                            {
+                                path.resolve()
+                                for path in Path(directory).glob("*/native-failure.json")
                             }
-                            for name, record in manifest["clients"].items()
+                        )
+                        if len(paths) > 11 or any(
+                            path.stat().st_size > FAILURE_REPORT_LIMIT for path in paths
+                        ):
+                            raise ValueError(
+                                "native failure summaries exceed the finite case bounds"
+                            )
+                        report["failure_facts"] = [json.loads(path.read_text()) for path in paths]
+                        observations = sorted(
+                            {
+                                path.resolve()
+                                for path in Path(directory).glob("*/native-observation.json")
+                            }
+                        )
+                        if len(observations) > 11 or any(
+                            path.stat().st_size > 2048 for path in observations
+                        ):
+                            raise ValueError(
+                                "native observation summaries exceed finite case bounds"
+                            )
+                        report["observations"] = [
+                            json.loads(path.read_text()) for path in observations
+                        ]
+                        report.update(
+                            client=args.client,
+                            suite=args.suite,
+                            exit=int(result),
+                            platform=sys.platform,
+                            architecture=platform.machine(),
+                            os_release=platform.release(),
+                        )
+                        manifest = json.loads(args.manifest.read_text())
+                        pin = manifest["clients"][args.client]
+                        report["pin"] = {
+                            key: pin[key] for key in CLIENT_REPORT_FIELDS if key in pin
                         }
-                    report["node"] = {
-                        key: manifest["node"][key]
-                        for key in ("version", "sha256", "archive_sha256")
-                    }
-                    args.report.parent.mkdir(parents=True, exist_ok=True)
-                    args.report.write_text(json.dumps(report, indent=2) + "\n")
+                        if args.suite == "cycle":
+                            report["diagnostics"] = cycle_diagnostics(directory)
+                            report["clients"] = {
+                                name: {
+                                    key: record[key]
+                                    for key in CLIENT_REPORT_FIELDS if key in record
+                                }
+                                for name, record in manifest["clients"].items()
+                            }
+                        report["node"] = {
+                            key: manifest["node"][key]
+                            for key in ("version", "sha256", "archive_sha256")
+                        }
+                        args.report.parent.mkdir(parents=True, exist_ok=True)
+                        args.report.write_text(json.dumps(report, indent=2) + "\n")
+                        if (
+                            sys.platform == "darwin"
+                            and args.client == "claude"
+                            and args.suite in {"acceptance", "adapter"}
+                            and result != 0
+                        ):
+                            emit_claude_failure_facts(report["failure_facts"])
+                    completed = True
+                    return result
+                finally:
                     if (
-                        result != 0
-                        and args.client in CLIENTS
-                        and args.suite in {"acceptance", "cycle"}
+                        args.report and (not completed or result != 0)
+                        and args.client in CLIENTS and args.suite in {"acceptance", "cycle"}
                     ):
-                        # Retain existing private controller/PTY/provider evidence
-                        # before TemporaryDirectory removes the original cases.
-                        # CI uploads only top-level JSON, not this private tree.
-                        retain_private_evidence(directory, args.report.with_suffix(".private"))
-                    if (
-                        sys.platform == "darwin"
-                        and args.client == "claude"
-                        and args.suite in {"acceptance", "adapter"}
-                        and result != 0
-                    ):
-                        emit_claude_failure_facts(report["failure_facts"])
-                return result
+                        # Preserve the existing private bytes before basetemp
+                        # cleanup even when pytest was interrupted. One copy;
+                        # observer failure must not replace the primary result.
+                        try:
+                            retain_private_evidence(directory, args.report.with_suffix(".private"))
+                        except Exception as error:
+                            print(
+                                "native evidence retention incomplete: " + type(error).__name__,
+                                file=sys.stderr,
+                            )
+
         tools = {
             name: path
             for name in ("sandbox-exec", "unshare", "sudo")
