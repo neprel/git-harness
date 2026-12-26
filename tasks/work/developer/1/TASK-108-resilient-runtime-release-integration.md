@@ -3,7 +3,7 @@ id: TASK-108
 title: Reconcile and qualify history sync and Claude Inbox release
 priority: 1
 points: 8
-estimate_status: pending
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -35,7 +35,7 @@ Broader candidate has scoped local Claude3/AG2 passes and Pi/Codex/OC failures a
 
 Developer: bounded source/dependency comparison, keep selected history/Claude changes, restore unrelated baseline behavior, justify unavoidable shared seams. Reviewer: assess that concrete plan for scope/behavior/dependencies. Manager: reconcile full proposed artifacts and settle remaining estimate before product action. No blanket reset/framework or new Native diagnostic loop.
 
-Mind: reused NORM001 and manager lesson on intended native route before expanding repair. Capture the owner scope correction in that existing role note; accepted work is historical evidence, not excluded behavior authority.
+Mind: recalled NORM001 and the intended Native route lesson. Captured the owner scope correction in [the existing shared role note](../../../../agents/developer/.notes/native-view-and-empty-resume.md); accepted work is historical evidence, not excluded behavior authority. Read-only source plan is ready for independent scope/dependency review; no product bytes changed.
 
 ## Estimation
 Initial manager proposal **8 points** is preserved. Developer/1 proposes **8 points**. Consume accepted TASK-103–107 and align their changed-property Native fixtures with the existing bothOS suites and seven-job release route. TASK-100 (8) and TASK-095 (8) are completed comparisons for coupled Native/lifecycle/history integration, fresh offline packages, source/privacy checks and exact-source readiness. This includes meaningful fixture adaptation and actual new-mode qualification but excludes reimplementing the component algorithms, repeated freshness proofs, unbounded diagnostics or a new matrix. A newly exposed material product/method gap requires disposition before expansion; the estimate does not waive any final gate.
@@ -48,6 +48,8 @@ Affected batch after TASK-109 creation95c457be: developer/1 proposes **8 points*
 
 
 Reviewer/1 agrees **8 points** for remaining108 in this ONE affected109/108 response, retaining initial8 and prior agreement. TASK-100/TASK-095 (8 each) remain proportional for changed Native fixtures, bothOS qualification and the established package/privacy/exact-source gates. TASK-109 owns codec/lineage algorithms; accepted component work and elapsed diagnostics/CI are excluded. All existing final gates remain. Estimation is not readiness acceptance or authority to resume the paused Claude route; manager verifies settled records and dependencies.
+
+Owner-narrowed remaining scope e1739895: developer/1 proposes **8 points**, preserving initial8 and all prior settled history. Start from accepted Inbox1bfd93d2/common+non-Claude baseline5d080849; reconcile only selected parent5s/startup/cold history and109 cursor continuity, with minimal original-source/selection and canonical-context read seams. Restore excluded owner-removal/daemon/thread/detach/Pi-address/general-output architecture. Completed106 (8) is the history orchestration/read-compatibility comparison;100 (8) covers integration, bothOS/package/privacy/exact-source gates. This estimate includes the bounded baseline reconciliation and required qualification, not re-estimation of accepted103–109 algorithms, elapsed failures or repairs to excluded architecture. Concrete grouped source boundaries and verification are in the current [reconciliation plan](../../../../probes/TASK-108-runtime-boundaries/FINDINGS.md#current-owner-narrowed-reconciliation-plan). One affected reviewer response settles/counters this remaining task; no product/revert/Native authority follows from this proposal.
 
 ## Review request
 Pending component/integration submission through normal firstreviewinbox; component acceptance doesnot imply finalNative/release qualification.
