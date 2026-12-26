@@ -14,7 +14,8 @@ import psutil
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.claude.storage import native_home
-from git_harness.history import EventKind, SourceIdentity
+from git_harness.history import EventKind
+from git_harness.history_origins import import_metadata
 from git_harness.processes import ProcessIdentity, read_workers, stop_workers
 from git_harness.session import (
     current_session,
@@ -340,10 +341,11 @@ class Switch(Cycle):
             snapshot = self.store.snapshot()
             assert snapshot.events == prior
             if phase:
-                assert (
-                    snapshot.sessions[SourceIdentity(client, native.session_id).key].boundary
-                    == snapshot.boundary
-                )
+                identity = import_metadata(read_registration(self.target)[client])["imports"][
+                    native.session_id
+                ]
+                assert identity["canonical"] == [event.event_id for event in prior]
+                assert identity["native"]
             if phase == 0:
                 self.cli(
                     "timer",

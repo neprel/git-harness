@@ -33,9 +33,9 @@ from git_harness.harnesses.pi import read_context as pi_context
 from git_harness.history import (
     EventKind,
     HistoryStore,
-    SourceIdentity,
     event_record,
 )
+from git_harness.history_origins import import_metadata
 from git_harness.processes import ProcessIdentity
 from git_harness.session import (
     Target,
@@ -1088,10 +1088,10 @@ class Cycle:
                 first_sid = native.session_id
                 assert not current.events, "fresh registration invented context"
             else:
-                mapping = current.sessions[SourceIdentity(name, native.session_id).key]
-                assert mapping.boundary == current.boundary, "Core candidate is not current"
-                assert mapping.boundary.event_count == len(prior)
-                assert mapping.boundary.last_event_id == prior[-1].event_id
+                copied = import_metadata(read_registration(self.target)[name])["imports"]
+                identity = copied[native.session_id]
+                assert identity["canonical"] == [event.event_id for event in prior]
+                assert identity["native"], "Core import has no verified copied identities"
             row["native_origin_captured"] = native.history_context is not None
             self.server.state.begin(phase, native.session_id)
             receiving_path = receiving_prefix = None

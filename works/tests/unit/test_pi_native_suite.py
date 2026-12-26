@@ -1752,3 +1752,93 @@ def test_postexit_pair_precedes_exact_external_fixture_cleanup(mode):
     assert calls == (
         [] if mode == "bad-pair" else ["ended"] if mode == "live" else ["ended", "cleanup"]
     )
+
+
+@pytest.mark.parametrize("change", [None, "selection", "history", "process"])
+def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, workspace, change):
+    import textwrap
+
+    from git_harness.defaults import Environment
+    from git_harness.history import HistoryConflict, HistoryStore, LossCounter, SourceIdentity
+    from git_harness.history_origins import import_metadata
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import Target, atomic_json, process_alive, read_registration
+
+    target = Target(workspace.work / "chosen.json", workspace.work)
+    store = HistoryStore(target, Environment.from_environ(workspace.environment))
+    program = textwrap.dedent("""
+        import json,os,sys
+        from pathlib import Path
+        sys.path.insert(0,sys.argv[1])
+        from git_harness import launch
+        from git_harness.history import (HistoryStore, SyncRequest, synchronize,
+            PortableEvent, Provenance, MessageContent, EventKind, Role)
+        from git_harness.harnesses.base import LaunchPlan
+        from git_harness.session import Target,atomic_json
+        from tests.support.history_harness import HistoryHarness
+        root=Path.cwd()
+        target=Target(root/'chosen.json',root)
+        adapter=HistoryHarness('pi',root/'native')
+        adapter.launch=lambda req:LaunchPlan((sys.executable,'-c','pass'),root,req.environment)
+        adapter.create('A',[PortableEvent('seed',Provenance('fixture','seed',0),
+            EventKind.MESSAGE,MessageContent('saved context'),Role.USER)])
+        atomic_json(target.path,{'agent_id':'chosen','harness':'pi','pi':{'session_id':'A'}})
+        store=HistoryStore(target)
+        synchronize(store,{'pi':adapter},dict(os.environ),SyncRequest(3))
+        adapter.path('A').unlink()
+        print('CHOICE_READY',flush=True)
+        _,prepared=launch.prepare(target,store,{'pi':adapter},dict(os.environ),
+            'pi',3,preview=False,warning=lambda text:None)
+        (root/'result.json').write_text(json.dumps({'sid':prepared.session_id,
+            'writes':len(adapter.writes)}))
+    """)
+    from git_harness.harnesses.pi import native
+
+    view_class.update(
+        env=workspace.environment,
+        target=target,
+        store=store,
+        ProcessIdentity=ProcessIdentity,
+        process_alive=process_alive,
+        read_registration=read_registration,
+        import_metadata=import_metadata,
+        # Reuse the actual process-environment reader, no Native query/input.
+        runtime_environment=lambda identity: (
+            native._darwin_environment(identity.pid)
+            if sys.platform == "darwin"
+            else __import__("psutil").Process(identity.pid).environ()
+        ),
+    )
+    root = str(Path(__file__).parents[2])
+    view = view_class["View"]("B", [sys.executable, "-I", "-c", program, root])
+    born = view.birth
+    try:
+        view.wait(lambda: b"CHOICE_READY" in view.output)
+        data, pin = read_registration(target), store.pin()
+        if change == "selection":
+            atomic_json(target.path, {**data, "pi": {**data["pi"], "session_id": "foreign"}})
+        elif change == "history":
+            with store.writer() as writer:
+                writer.collect(SourceIdentity("pi", "other"), (), losses=(LossCounter("extra", 1),))
+        elif change == "process":
+            view.birth += 1
+        if change is None:
+            view.choose_saved_history(data, pin)
+            view.wait(lambda: (workspace.work / "result.json").exists())
+            result = json.loads((workspace.work / "result.json").read_text())
+            assert result["sid"] != "A" and result["writes"] == 1
+            view.wait(lambda: view.status is not None)
+            assert os.waitstatus_to_exitcode(view.status) == 0
+            assert view_class["report"]["actions"] == [
+                {"saved-history-choice": "B", "answer": "yes"}
+            ]
+        else:
+            with pytest.raises(HistoryConflict if change == "history" else AssertionError):
+                view.choose_saved_history(data, pin)
+            assert not (workspace.work / "result.json").exists()
+            assert view_class["report"]["actions"] == []
+            assert list((workspace.work / "native/pi").iterdir()) == []
+    finally:
+        view.birth = born
+        view_class["cleaning_up"] = True
+        view.close()

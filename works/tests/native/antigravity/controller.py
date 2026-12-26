@@ -28,6 +28,7 @@ from git_harness.history import (  # noqa: E402
     EventKind,
     HistoryConflict,
     HistoryStore,
+    LossCounter,
     MessageContent,
     PortableEvent,
     Provenance,
@@ -1053,11 +1054,14 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                         [wire.WATCH_REPLY, wire.TIMER_REPLY],
                     )
                     assert events(actor) == actual.events
-                    snapshot = store_for(actor).snapshot()
+                    saved_index = json.loads(store_for(actor).index_path.read_bytes())
+                    saved_losses = (
+                        saved_index["sessions"]
+                        .get(SourceIdentity("antigravity", actor.sid).key, {})
+                        .get("source_losses", [])
+                    )
                     assert_source_losses(
-                        snapshot.sessions[
-                            SourceIdentity("antigravity", actor.sid).key
-                        ].source_losses,
+                        tuple(LossCounter(**value) for value in saved_losses),
                         actual.losses,
                         root / "evidence",
                     )

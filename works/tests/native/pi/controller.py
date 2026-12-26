@@ -27,8 +27,10 @@ from git_harness.defaults import DEFAULTS, Environment
 from git_harness.delivery import DeliveryStatus, deliver
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
+from git_harness.harnesses.base import ReadHistoryRequest
 from git_harness.harnesses.pi import managed, native, protocol, read_context, registration
 from git_harness.history import EventKind, HistoryStore, SourceIdentity
+from git_harness.history_origins import import_metadata
 from git_harness.processes import (
     ProcessIdentity,
     WorkerRecord,
@@ -37,7 +39,6 @@ from git_harness.processes import (
     stop_captured_workers,
 )
 from git_harness.session import (
-    NativeSession,
     current_session,
     process_alive,
     process_descends,
@@ -278,6 +279,27 @@ class View:
             if result:
                 return result
             assert self.status is None, "TUI exited before required observation"
+
+    def choose_saved_history(self, data, pin):
+        prompt = b"Latest Native history is unavailable. Continue from saved history? [y/N] "
+        self.wait(lambda: prompt in self.output)
+        identity = ProcessIdentity(self.pid, self.birth)
+        assert self.status is None and process_alive(identity) is True
+        process = psutil.Process(self.pid)
+        assert process.uids().real == os.getuid()
+        assert Path(process.cwd()).resolve() == target.launch_directory
+        assert process.cmdline() == self.record["argv"]
+        actual = runtime_environment(identity)
+        for key in ("HOME", "PI_CODING_AGENT_DIR", "GIT_HARNESS_DIR", "GIT_HARNESS_FILE"):
+            assert actual.get(key) == env.get(key)
+        assert process.create_time() == self.birth
+        assert read_registration(target) == data
+        store.check_pin(pin)
+        metadata = import_metadata(data["pi"])
+        assert metadata["unresolved"] is None
+        assert data["pi"]["session_id"] not in metadata["imports"]
+        assert os.write(self.master, b"yes\r") == 4
+        report["actions"].append({"saved-history-choice": self.name, "answer": "yes"})
 
     def command(self, text):
         assert self.status is None
@@ -751,24 +773,15 @@ try:
     report["native_sdk_context_edit"] = True
     snapshot = store.snapshot()
     (OUT / "canonical-A.json").write_text(json.dumps(asdict(snapshot), default=str, indent=2))
-    checkpoint_a = snapshot.sessions[SourceIdentity("pi", initial.session_id).key]
     raw_a = file_a.read_bytes()
     (OUT / "A-native.jsonl").write_bytes(raw_a)
     file_a.rename(file_a.with_suffix(".preserved"))
-    restored = json.loads(core("sync", "--harness", "pi", "--json"))
-    repeated = json.loads(core("sync", "--harness", "pi", "--json"))
-    assert restored["target_session_id"] == repeated["target_session_id"] != initial.session_id
-    sid_b = restored["target_session_id"]
-    checkpoint_b = store.snapshot().sessions[SourceIdentity("pi", sid_b).key]
-    origin_b = json.loads(checkpoint_b.history_context)
-    bare_b = NativeSession(
-        "pi",
-        sid_b,
-        read_context.path(origin_b["launch_directory"]),
-        history_context=checkpoint_b.history_context,
-    )
-    prefix_path = read_context.decode(bare_b)["session_file"]
-    prefix = prefix_path.read_bytes()
+    chosen = read_registration(target)
+    choice_pin = store.pin()
+    # A was ordinary fresh, never a copied/imported destination. A known import
+    # missing its copied records must retain its no-recreation hold instead.
+    metadata_a = import_metadata(chosen["pi"])
+    assert metadata_a["unresolved"] is None and initial.session_id not in metadata_a["imports"]
     native.client_files(Path(node), Path(entry))
     b = View(
         "B",
@@ -787,7 +800,27 @@ try:
         ],
     )
     views.append(b)
+    b.choose_saved_history(chosen, choice_pin)
     receiving, _ = b.wait(idle)
+    sid_b = receiving.session_id
+    assert sid_b != initial.session_id
+    copied = import_metadata(read_registration(target)["pi"])["imports"][sid_b]
+    assert copied["canonical"] == [event.event_id for event in snapshot.events]
+    actual_b = HARNESSES["pi"].read_history(ReadHistoryRequest(receiving, budget(DEFAULT_TIMEOUT)))
+    assert actual_b.session.session_id == sid_b and actual_b.session.owner == receiving.owner
+    assert set(copied["native"]) == {event.event_id for event in actual_b.events}
+    assert all(
+        event.provenance.harness == "pi" and event.provenance.session_id == sid_b
+        for event in actual_b.events
+    )
+    assert [(event.kind, event.role, event.content) for event in actual_b.events] == [
+        (event.kind, event.role, event.content) for event in snapshot.events
+    ]
+    prefix_path = read_context.decode(receiving)["session_file"]
+    prefix = prefix_path.read_bytes()
+    restored = json.loads(core("sync", "--harness", "pi", "--json"))
+    repeated = json.loads(core("sync", "--harness", "pi", "--json"))
+    assert restored["target_session_id"] == repeated["target_session_id"] == sid_b
     checked = json.loads(core("check", "--json"))
     assert checked["available"] is True and checked["session_id"] == sid_b
     b.record["native_pid"] = receiving.owner.process.pid
@@ -824,10 +857,11 @@ try:
     assert not Path(receiving.endpoints["socket"]).exists()
     assert process_alive(receiving.owner.process) is False
     assert not (target.runtime_directory / "owners.json").exists()
-    assert (
-        final.sessions[SourceIdentity("pi", sid_b).key].cursor.byte_offset
-        == prefix_path.stat().st_size
-    )
+    closed = HARNESSES["pi"].read_history(ReadHistoryRequest(receiving, budget(DEFAULT_TIMEOUT)))
+    assert closed.session.session_id == sid_b
+    assert [(event.kind, event.role, event.content) for event in closed.events] == [
+        (event.kind, event.role, event.content) for event in final.events
+    ]
     core("sync", "--json")
     assert store.snapshot() == final
     report["finalizer_warnings"] = [
@@ -848,7 +882,6 @@ try:
         imported_prefix_bytes=len(prefix),
         canonical_before=len(snapshot.events),
         canonical_after=len(settled.events),
-        a_cursor=repr(checkpoint_a.cursor),
     )
 except Exception as error:
     import traceback
