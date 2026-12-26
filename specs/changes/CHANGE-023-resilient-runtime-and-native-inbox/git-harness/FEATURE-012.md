@@ -48,10 +48,8 @@ or heavy hashing in status-line callbacks.
 
 SessionStart, turn-end Stop and actual native exit are distinct. A turn-end Stop
 never terminates current workers. Capture the actual native selection and exact created worker handles for cleanup; late callbacks do not adopt today's workers or reselect an old view. Managed foreground run waits normally
-for native exit, then collections retained native history and stops its original
-workers under FEATURE-005. Direct-native history uses the explicit-sync/next-run
-rule and any existing small enabled-history completed-turn collection that does
-not disrupt the TUI. The managed parent performs FEATURE-005 five-second history collection; no detached observer or fictional exit callback.
+for native exit, then collects retained native history and stops its original
+workers under FEATURE-005. Direct-native history uses explicit sync/next managed run; hooks stay lightweight and do not read bulk history. The managed parent performs FEATURE-005 five-second history collection; no detached observer or fictional exit callback.
 
 ## R3 - Delivery to the open TUI
 

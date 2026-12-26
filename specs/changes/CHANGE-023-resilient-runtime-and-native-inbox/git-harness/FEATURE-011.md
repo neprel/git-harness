@@ -141,7 +141,7 @@ exit/relaunch works, an inactive appended import can collection/switch, and
 Codex auxiliary title threads do not alone invalidate the associated main TUI.
 No original failure is declared fixed from a fixture assertion or synthetic pass.
 
-Add focused changed-boundary checks for shared native frontend attachment/exit where Codex/OpenCode/AG adapters use it: closing one view must not stop another view or shared backend. Distinguish independent-writer native refusal, Claude same-transcript risk and Pi/AG unqualified modes. Reuse the existing native runner/cases; do not add an all-five/all-pairs concurrency matrix or claim authenticated AG shared mode from a custom-provider mock. Synthetic source/lifecycle controls cover unexercisable modes with explicit limits rather than owner credentials.
+Verify established managed launch/exit behavior while simplifying runtime state. Do not require a new shared-daemon/view-attachment mode or repair discarded thread bootstrap. Existing native multi-writer limitations remain documented; ordinary client behavior and the focused selected-source/worker regressions remain required. Use existing cases, no additional concurrency matrix or authenticated owner-profile tests.
 
 Exact test versions, manifests, failed attempts and bounded results belong in
 technical reports. Sanitized public artifacts must not contain real histories,
