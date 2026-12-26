@@ -211,12 +211,6 @@ def _observe(payload, timeout=1.0):
         ),
         runtime_context=json.dumps({"target": str(target.path)}, separators=(",", ":")),
     )
-    try:
-        observed = read_context.captured(observed, target, environment, budget)
-    except (OSError, ValueError, GitHarnessError) as error:
-        from ...diagnostics import warn_exception
-
-        warn_exception("warning: Antigravity captured read origin is unavailable", error)
     if environment.get("TMUX_PANE"):
         from ...tmux import TmuxTransport
 

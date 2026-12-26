@@ -5,15 +5,14 @@ import shutil
 import sys
 import uuid
 
-from ...defaults import Environment
 from ...diagnostics import run_with_diagnostics, warning_scope
 from ...errors import GitHarnessError
-from ...history import HistoryConflict, HistoryStore, SourceIdentity
+from ...history import HistoryConflict
 from ...invocation import installed_invocation
-from ...session import NativeSession, Target, retained_native_sessions
+from ...session import Target, retained_native_sessions
 from ..base import LaunchPlan
 from . import IDENTITY_ENVIRONMENT, REGISTRATION, read_context, supervisor
-from .history import _json, session_id
+from .history import session_id
 
 ENTRY = "git_harness.harnesses.claude.launch"
 
@@ -47,16 +46,6 @@ def route(request):
         for native in retained_native_sessions(selected, "claude", sid)
         if native.history_context is not None
     ]
-    snapshot = HistoryStore(selected, Environment.from_environ(environment)).snapshot()
-    entry = snapshot.sessions.get(SourceIdentity("claude", sid).key) if snapshot else None
-    if entry is not None and entry.history_context is not None:
-        value = _json(entry.history_context)
-        if not isinstance(value, dict):
-            raise HistoryConflict("Claude saved origin is unverified")
-        directory = read_context._path(value.get("launch_directory"))
-        captured.append(
-            NativeSession("claude", sid, directory, history_context=entry.history_context)
-        )
     origins = {(native.launch_directory, read_context.home(native)) for native in captured}
     if len(origins) != 1:
         raise HistoryConflict("Claude saved origin is missing or disagrees")

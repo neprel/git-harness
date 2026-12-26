@@ -186,15 +186,13 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         if isinstance(candidate, LaunchPlan):
             if (
                 type(candidate.fresh_session) is not bool
-                or type(candidate.empty_resume) is not bool
-                or (candidate.fresh_session and candidate.empty_resume)
             ):
                 raise failure(
                     "invalid_launch",
                     "adapter returned contradictory empty launch modes",
                     ExitCode.CONFLICT,
                 )
-            if candidate.fresh_session or candidate.empty_resume:
+            if candidate.fresh_session:
                 plan = candidate
 
     def before_materialize(source, destination, selected_data):
@@ -361,8 +359,6 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
     if (
         not isinstance(plan, LaunchPlan)
         or type(plan.fresh_session) is not bool
-        or type(plan.empty_resume) is not bool
-        or (plan.fresh_session and plan.empty_resume)
         or type(plan.finalizes_history) is not bool
         or (
             plan.prepare_exit is not None
@@ -382,14 +378,6 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         if not verified_empty_launch or migration or saved is None or data["harness"] != selected:
             raise failure("invalid_launch", "fresh launch cannot replace shared history")
         session_id = None
-    if plan.empty_resume and (
-        not verified_empty_launch
-        or migration
-        or saved is None
-        or session_id != saved
-        or data["harness"] != selected
-    ):
-        raise failure("invalid_launch", "empty resume cannot replace or import shared history")
     try:
         # Validate without removing intentional identity freshly supplied by the adapter.
         clean_environment({}, plan.environment)
@@ -687,21 +675,7 @@ def interactive(
             return 0
         raise
     guard(target, data, adapters, timeout, store=store, expected_history=prepared.history_pin)
-    if prepared.plan.empty_resume:
-        # Fresh owning IO is outside all publication locks; pin/CAS follows it.
-        rechecked = adapters[prepared.harness].launch(
-            LaunchRequest(
-                target.launch_directory,
-                target.path,
-                clean_environment(adapters, environment),
-                prepared.session_id,
-                timeout=timeout,
-            )
-        )
-        if rechecked != prepared.plan or not rechecked.empty_resume or rechecked.fresh_session:
-            raise failure("history_changed", "empty Native resume changed before launch")
-        store.check_pin(prepared.history_pin)
-    elif prepared.history_pin.index_sha256 is not None and not prepared.plan.fresh_session:
+    if prepared.history_pin.index_sha256 is not None and not prepared.plan.fresh_session:
         verification = synchronize(
             store,
             adapters,
@@ -781,8 +755,7 @@ def interactive(
                 captured,
                 identity,
                 timeout,
-                fresh=(prepared.session_id is None and not prepared.migration)
-                or prepared.plan.empty_resume,
+                fresh=(prepared.session_id is None and not prepared.migration),
             )
 
     code = wait_with_checkpoints(child, checkpoint, warning=warning)

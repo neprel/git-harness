@@ -5,13 +5,12 @@ import os
 import subprocess
 from dataclasses import replace
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 
 from git_harness.harnesses.base import LaunchRequest
 from git_harness.harnesses.claude import launch, read_context, supervisor
-from git_harness.history import HistoryConflict, SourceIdentity
+from git_harness.history import HistoryConflict
 from git_harness.session import NativeSession
 
 pytestmark = pytest.mark.unit
@@ -50,7 +49,6 @@ def test_resume_routes_exact_captured_home_and_cwd(launch_request, monkeypatch):
     native = NativeSession("claude", SID, captured_cwd)
     native = replace(native, history_context=read_context.encode(native, home))
     monkeypatch.setattr(launch, "retained_native_sessions", lambda *args: [native])
-    monkeypatch.setattr(launch.HistoryStore, "snapshot", lambda self: None)
     plan = launch.plan(replace(launch_request, session_id=SID))
     assert plan.cwd == launch_request.launch_directory
     assert plan.argv[-4] == str(captured_cwd)
@@ -75,11 +73,8 @@ def test_imported_resume_preserves_current_profile_selector(launch_request, monk
     cwd.mkdir()
     native = NativeSession("claude", SID, cwd)
     context = read_context.encode(native, supervisor.native_home(environment))
-    snapshot = SimpleNamespace(
-        sessions={SourceIdentity("claude", SID).key: SimpleNamespace(history_context=context)}
-    )
-    monkeypatch.setattr(launch, "retained_native_sessions", lambda *args: [])
-    monkeypatch.setattr(launch.HistoryStore, "snapshot", lambda self: snapshot)
+    native = replace(native, history_context=context)
+    monkeypatch.setattr(launch, "retained_native_sessions", lambda *args: [native])
     plan = launch.plan(replace(launch_request, environment=environment, session_id=SID))
     assert ("CLAUDE_CONFIG_DIR" in plan.environment) == ("CLAUDE_CONFIG_DIR" in before)
     if "CLAUDE_CONFIG_DIR" in before:
@@ -101,7 +96,6 @@ def test_resume_keeps_verified_origin_when_caller_profile_is_invalid(
     native = NativeSession("claude", SID, launch_request.launch_directory)
     native = replace(native, history_context=read_context.encode(native, home))
     monkeypatch.setattr(launch, "retained_native_sessions", lambda *args: [native])
-    monkeypatch.setattr(launch.HistoryStore, "snapshot", lambda self: None)
     environment = {**launch_request.environment, "CLAUDE_CONFIG_DIR": selector}
     plan = launch.plan(replace(launch_request, environment=environment, session_id=SID))
     assert plan.environment["CLAUDE_CONFIG_DIR"] == str(home)
@@ -123,14 +117,12 @@ def test_bad_captured_origin_cannot_adopt_current_profile(launch_request, monkey
             replace(native, history_context=read_context.encode(native, home.parent / "other"))
         )
     monkeypatch.setattr(launch, "retained_native_sessions", lambda *args: retained)
-    monkeypatch.setattr(launch.HistoryStore, "snapshot", lambda self: None)
     with pytest.raises(HistoryConflict):
         launch.plan(replace(launch_request, session_id=SID))
 
 
 def test_missing_or_conflicting_origin_never_uses_caller_home(launch_request, monkeypatch):
     monkeypatch.setattr(launch, "retained_native_sessions", lambda *args: [])
-    monkeypatch.setattr(launch.HistoryStore, "snapshot", lambda self: None)
     with pytest.raises(HistoryConflict, match="origin"):
         launch.plan(replace(launch_request, session_id=SID))
 

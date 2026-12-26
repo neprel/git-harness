@@ -1953,8 +1953,11 @@ class _Synchronization:
             raise _invalid("a synchronization target harness is required")
         self.guard()
 
-    def guard(self):
+    def selection_guard(self):
         _sync_guard(self.store, self.data, self.request, self.adapters, self.captured_read_source)
+
+    def guard(self):
+        self.selection_guard()
         if self.checkpoint_guard is not None:
             self.checkpoint_guard()
 
@@ -2120,7 +2123,7 @@ class _Synchronization:
             ) as writer,
             mutation_lock(self.store.target, self.budget.remaining()),
         ):
-            self.guard()
+            self.selection_guard()
             self.saved = writer.collect(
                 source, events, losses=result.losses, projection_losses=projection_losses
             )
@@ -2242,8 +2245,9 @@ class _Synchronization:
     def save_data(self, update):
         from .session import atomic_json, mutation_lock, read_registration, validate_registration
 
+        self.guard()
         with mutation_lock(self.store.target, self.budget.remaining()):
-            self.guard()
+            self.selection_guard()
             latest = (
                 read_registration(self.store.target) if self.store.target.path.exists() else None
             )
@@ -2477,8 +2481,9 @@ class _Synchronization:
     def clear_definite_import(self, update):
         from .session import atomic_json, mutation_lock, read_registration
 
+        self.guard()
         with mutation_lock(self.store.target, self.budget.remaining()):
-            self.guard()
+            self.selection_guard()
             latest = read_registration(self.store.target)
             restored = update(copy.deepcopy(latest))
             if restored is None:
@@ -2521,7 +2526,7 @@ class _Synchronization:
             from .session import mutation_lock
 
             with mutation_lock(self.store.target, self.budget.remaining()):
-                self.guard()
+                self.selection_guard()
                 retire_legacy(self.store.target)
         if not self.request.dry_run and self.legacy_recovered and self.store.runtime.exists():
             from .session import mutation_lock
@@ -2530,7 +2535,7 @@ class _Synchronization:
                 self.store.writer(create=self.request.enable, timeout=self.budget.remaining()),
                 mutation_lock(self.store.target, self.budget.remaining()),
             ):
-                self.guard()
+                self.selection_guard()
                 self.store.retire_legacy()
         snapshot = self.saved
         _links(snapshot.events)
@@ -2692,7 +2697,7 @@ class _Synchronization:
                 self.store.writer(create=self.request.enable, timeout=self.budget.remaining()),
                 mutation_lock(self.store.target, self.budget.remaining()),
             ):
-                self.guard()
+                self.selection_guard()
                 if self.store._pending() != pending:
                     raise HistoryConflict("legacy pending import changed during readback")
                 self.store.import_path.unlink()
@@ -2820,10 +2825,11 @@ class _Synchronization:
                 return self.finish("reuse", chosen)
             return self.materialize(chosen)
         if not self.request.dry_run and not self.store.index_path.exists():
+            self.guard()
             with self.store.writer(
                 create=self.request.enable, timeout=self.budget.remaining()
             ) as writer:
-                self.guard()
+                self.selection_guard()
                 self.saved = writer.collect(None, ())
         return self.finish("checkpoint" if self.saved.events else "no_history", chosen)
 

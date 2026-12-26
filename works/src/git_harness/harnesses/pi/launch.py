@@ -5,12 +5,12 @@ import re
 import shutil
 from pathlib import Path
 
-from ...defaults import DEFAULTS, Environment
-from ...history import HistoryConflict, HistoryStore, SourceIdentity
-from ...session import NativeSession, Target, retained_native_sessions
+from ...defaults import DEFAULTS
+from ...history import HistoryConflict
+from ...session import Target, retained_native_sessions
 from ...validation import duration
 from ..base import LaunchPlan
-from . import configuration, history, native, read_context
+from . import configuration, native, read_context
 from .history import _load, session_id
 from .registration import selected_file
 
@@ -44,16 +44,7 @@ def route(request):
         for session in retained_native_sessions(selected, "pi", sid)
         if session.history_context is not None
     ]
-    snapshot = HistoryStore(selected, Environment.from_environ(environment)).snapshot()
-    entry = snapshot.sessions.get(SourceIdentity("pi", sid).key) if snapshot else None
-    if entry is not None and entry.history_context is not None:
-        value = _load(entry.history_context.encode())
-        directory = read_context.path(value["launch_directory"])
-        captured.append(NativeSession("pi", sid, directory, history_context=entry.history_context))
-    if entry is not None and entry.history_context is not None:
-        captured = [read_context.validate_match(
-            session, entry.history_context, duration(DEFAULTS.timeout),
-        ) for session in captured]
+    captured = [read_context.data_only(session) for session in captured]
     contexts = {session.history_context for session in captured}
     if len(contexts) != 1:
         raise HistoryConflict("Pi saved origin is missing or disagrees")
@@ -76,22 +67,12 @@ def route(request):
         )
     ):
         raise HistoryConflict("Pi captured resume header differs")
-    if entry is not None:
-        cursor = entry.cursor
-        if cursor.byte_offset != len(raw):
-            raise HistoryConflict("Pi saved native file differs from its known checkpoint")
-        history.decode(
-            raw,
-            sid,
-            origin["launch_directory"],
-            native_version=origin["client_version"],
-            leaf_id=cursor.branch_head,
-            cursor=cursor,
-        )
-        # Pinned SessionManager._buildIndex selects the last physical entry on
-        # cold load. A known different active leaf cannot be silently replaced.
-        if cursor.branch_head != cursor.last_record_id:
-            raise HistoryConflict("Pi cold resume cannot restore its captured active branch")
+    # The owning full reader validates the actual persisted linear branch.
+    # No saved source offset selects a different Native cold-load leaf.
+    from ..base import ReadHistoryRequest
+    from . import storage
+
+    storage.read_checkpoint(ReadHistoryRequest(captured[0], duration(DEFAULTS.timeout)))
     return (
         origin["launch_directory"],
         {**environment, "PI_CODING_AGENT_DIR": str(origin["agent_directory"])},

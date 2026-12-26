@@ -218,27 +218,16 @@ def test_resume_restores_one_saved_origin_and_rejects_missing_or_conflicting_con
     native = replace(native, history_context=read_context.encode(native, home))
     candidates = [native]
     monkeypatch.setattr(foreground, "retained_native_sessions", lambda *args: candidates)
-    snapshot = SimpleNamespace(sessions={})
-    monkeypatch.setattr(
-        foreground, "HistoryStore", lambda *args: SimpleNamespace(snapshot=lambda: snapshot)
-    )
     request = LaunchRequest(
         caller, tmp_path / "selected.json", {"HOME": str(caller), "UNCHANGED": "value"}, SID
     )
     cwd, environment = foreground.route(request)
     assert cwd == work and environment == {"HOME": str(home), "UNCHANGED": "value"}
     assert request.environment["HOME"] == str(caller)
-    # Canonical history metadata can preserve origin after registration is absent.
-    candidates.clear()
-    snapshot.sessions[foreground.SourceIdentity("antigravity", SID).key] = SimpleNamespace(
-        history_context=native.history_context
-    )
-    assert foreground.route(request) == (cwd, environment)
     candidates.append(replace(native, history_context=read_context.encode(native, caller)))
     with pytest.raises(HistoryConflict, match="disagrees"):
         foreground.route(request)
     candidates.clear()
-    snapshot.sessions.clear()
     with pytest.raises(HistoryConflict, match="missing"):
         foreground.route(request)
     assert foreground.route(replace(request, session_id=None)) == (

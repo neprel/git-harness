@@ -242,57 +242,51 @@ class Child:
 
 @pytest.fixture
 def supervisor(workspace, monkeypatch):
-    from contextlib import contextmanager
+    events, children, argv, waiters = [], [], [], []
+    thread = threading.Thread
 
-    events, children, argv = [], [], []
+    def waiter(*args, **kwargs):
+        value = thread(*args, **kwargs)
+        waiters.append(value)
+        return value
+
+    monkeypatch.setattr(launch, "threading", SimpleNamespace(Thread=waiter))
+    real_popen = subprocess.Popen
+    endpoint_holder = []
     binary = workspace.executable("codex", "raise AssertionError('must not execute')")
     selected = workspace.work / "selected.json"
     environment = {**workspace.environment, registration.REGISTRATION: str(selected)}
-    endpoint = workspace.work / "control.sock"
-    listener = bind_alias(endpoint)
     monkeypatch.setattr(owned, "executable", lambda path, budget: binary)
-    monkeypatch.setattr(owned, "server", lambda *a, **kw: events.append("verify-server"))
+    monkeypatch.setattr(owned, "server", lambda *args, **kwargs: events.append("verify-server"))
     monkeypatch.setattr(launch, "_identity", lambda child: identity())
-    state = SimpleNamespace(
-        real_popen=subprocess.Popen, events=events, children=children, argv=argv,
-        environment=environment, target=Target(selected, workspace.work), receipts=[],
-        endpoint=[endpoint], fresh_sid=SID,
-        start_error=False,
-    )
 
     class Client:
-        def start(self, cwd):
-            events.append("thread-start")
-            if state.start_error:
-                raise api.APIError("unknown creation")
-            return api.CreatedThread(state.fresh_sid, None)
+        def __enter__(self):
+            return self
 
-        def loaded(self):
-            return (SID, OTHER)  # Unrelated shared roots do not select this TUI's SID.
-
-        def thread(self, sid, cwd):
-            return row(cwd, session_id=sid)
-
-    @contextmanager
-    def backend(*args, **kwargs):
-        events.append("rpc-ready")
-        try:
-            yield Client(), identity(), endpoint, Path(environment["CODEX_HOME"])
-        finally:
+        def __exit__(self, *args):
             events.append("rpc-close")
 
-    def start_fresh(client, cwd, home, budget):
-        created = client.start(cwd)
-        events.append("persisted-source-verified")
-        return created.session_id
+        def loaded(self):
+            return (SID,)
 
-    monkeypatch.setattr(launch, "_start_fresh", start_fresh)
-    monkeypatch.setattr(launch, "_native_backend", backend)
+        def thread(self, sid, cwd):
+            return row(cwd)
+
+    def ready(backend, identity, endpoint, home, budget):
+        endpoint_holder.append(endpoint)
+        with bind_alias(endpoint):
+            pass
+        events.append("rpc-ready")
+        return Client()
+
+    monkeypatch.setattr(launch, "_wait_ready", ready)
 
     def spawn(arguments, **kwargs):
+        kind = "server" if len(children) == 0 else "tui"
         argv.append((arguments, kwargs))
-        events.append("tui-spawn")
-        child = Child(len(children) + 100, events, "tui")
+        events.append(kind + "-spawn")
+        child = Child(len(children) + 100, events, kind)
         children.append(child)
         return child
 
@@ -300,75 +294,120 @@ def supervisor(workspace, monkeypatch):
 
     def enroll(target, native, adapter, timeout, **kwargs):
         events.append("register")
-        assert "return_receipt" not in kwargs and "expected_registration" in kwargs
+        assert "return_receipt" not in kwargs
         assert native.owner.process == identity()
-        assert native.endpoints["socket"] == str(endpoint)
-        return {"agent_id": "captured-original", "harness": "codex",
-                "codex": {"session_id": native.session_id}}
+        assert native.endpoints["socket"] == str(endpoint_holder[0])
+        return {
+            "agent_id": "captured-original",
+            "harness": "codex",
+            "codex": {"session_id": native.session_id},
+        }
 
     monkeypatch.setattr(launch, "register", enroll)
+    receipts = []
+
     def finalize(receipt, *args):
         events.append("finalize")
-        state.receipts.append(receipt)
+        receipts.append(receipt)
         return True
+
     monkeypatch.setattr(launch, "finalize", finalize)
-    yield state
-    listener.close()
-    endpoint.unlink()
-    owned._physical(endpoint).unlink()
+    yield SimpleNamespace(
+        real_popen=real_popen,
+        events=events,
+        children=children,
+        argv=argv,
+        environment=environment,
+        target=Target(selected, workspace.work),
+        receipts=receipts,
+        endpoint=endpoint_holder,
+    )
+    # Even deliberately unreapable fake children must not leave unit waiters
+    # running into unrelated real PTY tests in this pytest process.
+    for child in children:
+        child.stopped.set()
+    for value in waiters:
+        value.join(timeout=1)
+        assert not value.is_alive()
 
 
-def test_supervisor_joins_backend_creates_exact_root_and_only_closes_own_view(
-    supervisor, workspace
-):
+def test_supervisor_exact_two_children_idle_receipt_and_drain_before_sync(supervisor, workspace):
     state = supervisor
-    assert launch.run(
-        state.target, workspace.work, state.environment, None, {"codex": object()}
-    ) == 0
+    assert (
+        launch.run(state.target, workspace.work, state.environment, None, {"codex": object()}) == 0
+    )
     assert state.events == [
-        "rpc-ready", "thread-start", "persisted-source-verified", "tui-spawn", "verify-server",
-        "register", "rpc-close", "tui-exit", "finalize",
+        "server-spawn",
+        "verify-server",
+        "rpc-ready",
+        "tui-spawn",
+        "verify-server",
+        "register",
+        "rpc-close",
+        "tui-exit",
+        "server-term",
+        "finalize",
     ]
-    assert len(state.argv) == 1
-    tui, options = state.argv[0]
-    assert tui[1:] == ("--remote", "unix://" + str(state.endpoint[0]), "resume", SID)
-    assert "stdout" not in options and "stderr" not in options
+    server, tui = state.argv
+    assert server[0][1:] == ("app-server", "--listen", "unix://" + str(state.endpoint[0]))
+    assert tui[0][1:] == ("--remote", "unix://" + str(state.endpoint[0]))
+    assert server[1]["start_new_session"] is True
+    assert all(server[1][key] == subprocess.DEVNULL for key in ("stdin", "stdout"))
+    assert server[1]["stderr"] is sys.stderr
+    assert "stdout" not in tui[1] and "stderr" not in tui[1] and "start_new_session" not in tui[1]
     assert state.receipts[0].owner.agent_id == "captured-original"
-    assert state.endpoint[0].is_symlink()  # Native owns rendezvous lifetime.
+    assert not state.endpoint[0].parent.exists()
 
 
-def test_remote_tui_keeps_terminal_and_native_backend_has_no_child_fd(
+def test_backend_child_fd_reuses_open_diagnostics_and_tui_keeps_terminal(
     supervisor, workspace, monkeypatch, capfd
 ):
     from git_harness.diagnostics import run_with_diagnostics
+
     state = supervisor
     fake_spawn = launch.subprocess.Popen
+    streams = []
+
     def spawn(arguments, **kwargs):
-        assert "--remote" in arguments and "stdout" not in kwargs and "stderr" not in kwargs
-        child = state.real_popen([
-            sys.executable, "-I", "-c",
-            "import os;os.write(1,b'tui-stdout\\n');os.write(2,b'tui-stderr\\n')",
-        ], **kwargs)
+        kind = "backend" if arguments[1] == "app-server" else "tui"
+        if kind == "backend":
+            streams.append(kwargs["stderr"])
+            assert kwargs["stderr"] is sys.stderr
+            assert kwargs["stderr"].fileno() != 2
+        child = state.real_popen(
+            [
+                sys.executable,
+                "-I",
+                "-c",
+                f"import os;os.write(1,b'{kind}-stdout\\n');os.write(2,b'{kind}-stderr\\n')",
+            ],
+            **kwargs,
+        )
         assert child.wait(timeout=5) == 0
         return fake_spawn(arguments, **kwargs)
+
     monkeypatch.setattr(launch.subprocess, "Popen", spawn)
     path = state.target.path.parent / "diagnostics.log"
     path.write_text("previous diagnostic\n")
+
     def operation():
         print("Python diagnostic", file=sys.stderr)
         os.write(2, b"parent-os-fd2\n")
         return launch.run(
             state.target, workspace.work, state.environment, None, {"codex": object()}
         )
+
     assert run_with_diagnostics(state.target, operation) == 0
-    assert path.read_text() == "previous diagnostic\nPython diagnostic\n"
+    assert path.read_text() == "previous diagnostic\nPython diagnostic\nbackend-stderr\n"
     terminal = capfd.readouterr()
     assert terminal.out == "tui-stdout\n"
     assert terminal.err == "parent-os-fd2\ntui-stderr\n"
-    assert state.events[-2:] == ["tui-exit", "finalize"]
+    assert streams[0].failed is False
+    assert streams[0].file.closed
+    assert state.events[-3:] == ["tui-exit", "server-term", "finalize"]
 
 
-@pytest.mark.parametrize("failure", ["ready", "create", "tui_spawn", "root", "register"])
+@pytest.mark.parametrize("failure", ["ready", "tui_spawn", "root", "register"])
 def test_partial_startup_has_bounded_child_cleanup_and_no_invented_receipt(
     supervisor, workspace, monkeypatch, failure
 ):
@@ -378,23 +417,22 @@ def test_partial_startup_has_bounded_child_cleanup_and_no_invented_receipt(
         raise api.APIError("startup failed")
 
     if failure == "ready":
-        monkeypatch.setattr(launch, "_native_backend", fail)
-    elif failure == "create":
-        state.start_error = True
+        monkeypatch.setattr(launch, "_wait_ready", fail)
     elif failure == "root":
         monkeypatch.setattr(owned, "root", fail)
     elif failure == "register":
         monkeypatch.setattr(launch, "register", fail)
     else:
+        original = launch.subprocess.Popen
         monkeypatch.setattr(
             launch.subprocess,
             "Popen",
-            lambda *args, **kwargs: fail(),
+            lambda *args, **kwargs: fail() if state.children else original(*args, **kwargs),
         )
     with pytest.raises(api.APIError):
         launch.run(state.target, workspace.work, state.environment, None, {"codex": object()})
     assert all(child.poll() is not None for child in state.children)
-    assert not state.receipts and "server-term" not in state.events
+    assert not state.receipts and "server-term" in state.events
 
 
 def test_delayed_own_launch_never_republishes_over_new_selected_root(
@@ -416,21 +454,27 @@ def test_delayed_own_launch_never_republishes_over_new_selected_root(
     ) == 0
     assert session.read_registration(state.target) == newer
     assert "register" not in state.events and not state.receipts
-    assert state.events.count("thread-start") == 1 and state.endpoint[0].is_symlink()
+    assert "thread-start" not in state.events and not state.endpoint[0].parent.exists()
 
 
 def test_failed_frontend_cleanup_is_uncertain_even_when_final_sync_succeeds(
     supervisor, workspace, monkeypatch, capsys
 ):
     state = supervisor
-    monkeypatch.setattr(launch, "_stop", lambda *args: False)
+    original = launch._stop
+
+    def stop(child, timeout):
+        actual = original(child, timeout)
+        return actual and child.kind != "tui"
+
+    monkeypatch.setattr(launch, "_stop", stop)
     assert launch.run(
         state.target, workspace.work, state.environment, SID, {"codex": object()}
     ) == 5
-    assert state.argv[0][0][-2:] == ("resume", SID)
-    assert "thread-start" not in state.events
-    assert len(state.receipts) == 1 and state.endpoint[0].is_symlink()
-    assert "frontend cleanup or final history sync failed" in capsys.readouterr().err
+    assert state.argv[1][0][-2:] == ("resume", SID)
+    assert all(child.poll() is not None for child in state.children)
+    assert len(state.receipts) == 1 and not state.endpoint[0].parent.exists()
+    assert "shutdown is uncertain" in capsys.readouterr().err
 
 
 def test_sync_failure_never_borrows_worker_cleanup(workspace, monkeypatch):
@@ -1888,7 +1932,7 @@ def test_live_daemon_empty_prefix_needs_complete_read_and_short_final_recheck(
 
 def test_failed_frontend_cleanup_never_removes_native_endpoint(supervisor, workspace, monkeypatch):
     state = supervisor
-    monkeypatch.setattr(launch, "_wait_native", lambda child: 0)
+    monkeypatch.setattr(launch, "_wait_native", lambda child, backend: 0)
     monkeypatch.setattr(launch, "_stop", lambda *args: False)
     assert launch.run(
         state.target, workspace.work, state.environment, SID, {"codex": object()}

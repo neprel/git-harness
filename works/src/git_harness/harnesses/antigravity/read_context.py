@@ -8,10 +8,8 @@ from pathlib import Path
 
 from ...history import (
     HistoryConflict,
-    HistoryStore,
     NativeCursor,
     ProjectionBoundary,
-    SourceIdentity,
     _boundary,
     _cursor,
     _cursor_record,
@@ -84,39 +82,6 @@ def home(session):
     return _path(_origin(session)["home"])
 
 
-def captured(session, target, environment, budget):
-    """Keep a validated existing opaque receipt instead of rewriting its observation."""
-    from ...defaults import Environment
-
-    store = HistoryStore(target, Environment.from_environ(environment))
-    pin = store.pin()
-    snapshot, pending = store.snapshot(), store._pending()
-    entry = (
-        snapshot.sessions.get(SourceIdentity("antigravity", session.session_id).key)
-        if snapshot
-        else None
-    )
-    contexts = set()
-    if entry is not None and entry.history_context is not None:
-        contexts.add(entry.history_context)
-    candidate = pending.get("candidate") if pending else None
-    if (
-        candidate is not None
-        and candidate["source"] == {"harness": "antigravity", "session_id": session.session_id}
-        and candidate.get("history_context") is not None
-    ):
-        contexts.add(candidate["history_context"])
-    if len(contexts) > 1:
-        raise HistoryConflict("Antigravity selected captured origins disagree")
-    if contexts:
-        retained = replace(session, history_context=contexts.pop())
-        old, fresh = _origin(retained), _origin(session)
-        if any(old[key] != fresh[key] for key in old if key != "client_version"):
-            raise HistoryConflict("Antigravity captured native origin changed")
-        session = retained
-    store.check_pin(pin)
-    budget.remaining()
-    return session
 
 
 def resolve(session):

@@ -2,7 +2,6 @@
 
 Adapted from Git Harness's verified TASK-011 API2 client. Protocol checked against
 native remote.rs at 360319d8dee62d87e2d59fc0c21805d79519cfed; no native code copied.
-Thread creation is restricted to the explicit fresh managed launch workflow.
 Metadata does not attest a TUI activation. Queue admission uses a separate exact
 thread preflight and echo-checked receipt; never starts a backend or retries.
 """
@@ -17,13 +16,10 @@ import socket
 import struct
 import sys
 import time
-from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 
 from ... import __version__
-from ...diagnostics import warn
-from ...history import HistoryConflict
 from ...processes import ProcessIdentity
 from ...session import process_alive
 from .history import _json, _warn_fields, release, session_id
@@ -45,28 +41,8 @@ class QueueReceipt:
     client_message_id: str
 
 
-@dataclass(frozen=True)
-class CreatedThread:
-    session_id: str
-    path: Path | None
 
 
-def _fresh_observation(stage, row):
-    """Closed already-computed facts; diagnostic failure never affects creation."""
-    with suppress(Exception):
-        value = row if isinstance(row, dict) else {}
-        mode = value.get("historyMode")
-        mode = mode if mode in ("legacy", "paginated") else "unknown"
-        path = value.get("path")
-        path_state = "absent" if "path" not in value else "null" if path is None else (
-            "absolute" if isinstance(path, str) and "\0" not in path
-            and Path(path).is_absolute() else "malformed"
-        )
-        turns = value.get("turns")
-        turns_state = "absent" if "turns" not in value else (
-            "empty" if turns == [] else "nonempty" if isinstance(turns, list) else "malformed"
-        )
-        warn(f"Codex fresh {stage}: mode={mode}, path={path_state}, turns={turns_state}")
 
 
 def _path(value):
@@ -335,64 +311,6 @@ class Client:
             raise APIError("Codex configured provider is unverified")
         return provider
 
-    def start(self, cwd: Path) -> CreatedThread:
-        """Create one zero-turn root using the receiving Native configuration.
-
-        Pinned thread/start loads configuration for cwd and applies Native project
-        trust policy. No permission, model, provider or trust override is supplied.
-        A lost response is unknown creation; callers must not retry or infer an ID.
-        """
-        self._current()
-        directory = cwd.resolve()
-        result = self._request("thread/start", {"cwd": str(directory)})
-        row = result.get("thread")
-        _fresh_observation("start", row)
-        if not isinstance(row, dict):
-            raise APIError("Codex created thread is unverified")
-        identifier = row.get("id")
-        try:
-            session_id(identifier)
-        except HistoryConflict as error:
-            raise APIError("Codex created thread identity is unverified") from error
-        if (
-            _path(result.get("cwd")) != directory
-            or _path(row.get("cwd")) != directory
-            or row.get("sessionId", identifier) != identifier
-            or row.get("parentThreadId", "missing") is not None
-            or row.get("ephemeral") is not False
-            or row.get("canAcceptDirectInput") is not True
-            or row.get("turns") != []
-            or row.get("historyMode") != "paginated"
-            or not isinstance(row.get("status"), dict)
-            or row["status"] != {"type": "idle"}
-            or any(
-                not isinstance(result.get(key), str) or not result[key]
-                for key in ("model", "modelProvider")
-            )
-        ):
-            raise APIError("Codex created thread configuration is unverified")
-        # Native's actual Paginated full read persists initial metadata and
-        # exhausts its own full-history pages. Never request another mode.
-        read = self._request("thread/read", {"threadId": identifier, "includeTurns": True})
-        complete = read.get("thread")
-        _fresh_observation("read", complete)
-        if (
-            not isinstance(complete, dict)
-            or complete.get("id") != identifier or complete.get("sessionId") != identifier
-            or _path(complete.get("cwd")) != directory
-            or complete.get("historyMode") != "paginated"
-            or complete.get("parentThreadId", "missing") is not None
-            or complete.get("ephemeral") is not False
-            or complete.get("canAcceptDirectInput") is not True
-            or complete.get("turns") != [] or complete.get("status") != {"type": "idle"}
-            or complete.get("model") != result["model"]
-            or complete.get("modelProvider") != result["modelProvider"]
-            or "path" not in complete
-        ):
-            raise APIError("Codex fresh complete history is unverified")
-        persisted_path = _path(complete["path"]) if complete["path"] is not None else None
-        self._current()
-        return CreatedThread(identifier, persisted_path)
 
     def empty(self, identifier: str, cwd: Path) -> bool:
         """Prove a complete empty legacy history, never infer omitted/page contents."""

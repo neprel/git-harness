@@ -53,19 +53,6 @@ def route(request):
         for session in retained_native_sessions(target, "antigravity", sid)
         if session.history_context is not None
     ]
-    snapshot = HistoryStore(target, Environment.from_environ(request.environment)).snapshot()
-    entry = snapshot.sessions.get(SourceIdentity("antigravity", sid).key) if snapshot else None
-    if entry is not None and entry.history_context is not None:
-        candidates.append(
-            read_context.resolve(
-                NativeSession(
-                    "antigravity",
-                    sid,
-                    request.launch_directory,
-                    history_context=entry.history_context,
-                )
-            )
-        )
     origins = {
         (read_context.resolve(session).launch_directory, read_context.home(session))
         for session in candidates
