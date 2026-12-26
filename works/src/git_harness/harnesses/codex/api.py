@@ -17,10 +17,12 @@ import socket
 import struct
 import sys
 import time
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 
 from ... import __version__
+from ...diagnostics import warn
 from ...history import HistoryConflict
 from ...processes import ProcessIdentity
 from ...session import process_alive
@@ -41,6 +43,24 @@ class AdmissionUncertain(APIError):
 class QueueReceipt:
     submission_id: str
     client_message_id: str
+
+
+def _fresh_observation(stage, row):
+    """Closed already-computed facts; diagnostic failure never affects creation."""
+    with suppress(Exception):
+        value = row if isinstance(row, dict) else {}
+        mode = value.get("historyMode")
+        mode = mode if mode in ("legacy", "paginated") else "unknown"
+        path = value.get("path")
+        path_state = "absent" if "path" not in value else "null" if path is None else (
+            "absolute" if isinstance(path, str) and "\0" not in path
+            and Path(path).is_absolute() else "malformed"
+        )
+        turns = value.get("turns")
+        turns_state = "absent" if "turns" not in value else (
+            "empty" if turns == [] else "nonempty" if isinstance(turns, list) else "malformed"
+        )
+        warn(f"Codex fresh {stage}: mode={mode}, path={path_state}, turns={turns_state}")
 
 
 def _path(value):
@@ -320,6 +340,7 @@ class Client:
         directory = cwd.resolve()
         result = self._request("thread/start", {"cwd": str(directory)})
         row = result.get("thread")
+        _fresh_observation("start", row)
         if not isinstance(row, dict):
             raise APIError("Codex created thread is unverified")
         identifier = row.get("id")
@@ -335,6 +356,7 @@ class Client:
             or row.get("ephemeral") is not False
             or row.get("canAcceptDirectInput") is not True
             or row.get("turns") != []
+            or row.get("historyMode") != "paginated"
             or not isinstance(row.get("status"), dict)
             or row["status"] != {"type": "idle"}
             or any(
@@ -343,6 +365,28 @@ class Client:
             )
         ):
             raise APIError("Codex created thread configuration is unverified")
+        # Native's actual Paginated full read persists initial metadata and
+        # exhausts its own full-history pages. Never request another mode.
+        read = self._request("thread/read", {"threadId": identifier, "includeTurns": True})
+        complete = read.get("thread")
+        _fresh_observation("read", complete)
+        if (
+            not isinstance(complete, dict)
+            or complete.get("id") != identifier or complete.get("sessionId") != identifier
+            or _path(complete.get("cwd")) != directory
+            or complete.get("historyMode") != "paginated"
+            or complete.get("parentThreadId", "missing") is not None
+            or complete.get("ephemeral") is not False
+            or complete.get("canAcceptDirectInput") is not True
+            or complete.get("turns") != [] or complete.get("status") != {"type": "idle"}
+            or complete.get("model") != result["model"]
+            or complete.get("modelProvider") != result["modelProvider"]
+            or "path" not in complete
+        ):
+            raise APIError("Codex fresh complete history is unverified")
+        if complete["path"] is not None:
+            _path(complete["path"])
+        self._current()
         return identifier
 
     def empty(self, identifier: str, cwd: Path) -> bool:

@@ -36,9 +36,9 @@ from ...session import (
     same_registration,
 )
 from ...validation import duration
-from ..base import LaunchPlan
+from ..base import LaunchPlan, ReadHistoryRequest, ReadHistoryResult
 from . import api, owned, read_context, registration, storage
-from .history import _json, session_id
+from .history import FORMATS, _json, session_id
 
 
 @dataclass(frozen=True)
@@ -526,6 +526,26 @@ def _wait_native(tui):
             continue  # Native owns Ctrl+C turn cancellation.
 
 
+def _start_fresh(client, cwd, home, budget):
+    """Verify Native's persisted zero-turn source before independent remote attach."""
+    sid = client.start(cwd)
+    native = NativeSession("codex", sid, cwd)
+    native = replace(native, history_context=read_context.encode(native, home))
+    result = storage.read(ReadHistoryRequest(native, budget.remaining()), {"CODEX_HOME": str(home)})
+    if (
+        not isinstance(result, ReadHistoryResult)
+        or result.session.session_id != sid or result.session.launch_directory != cwd
+        or result.session.history_path is None or result.events or result.losses
+        or result.projection is not None
+        or result.cursor.format_version != FORMATS["paginated"]
+        or result.cursor.record_count <= 0 or not result.cursor.byte_offset
+        or result.cursor.byte_offset != result.session.history_path.stat().st_size
+    ):
+        raise api.APIError("Codex fresh persisted history is unverified")
+    budget.remaining()
+    return sid
+
+
 def run(target, cwd, environment, requested, adapters):
     """Bounded attachment to a Native-owned backend; no shared-backend cleanup."""
     budget = Budget(duration(DEFAULTS.timeout))
@@ -557,7 +577,10 @@ def run(target, cwd, environment, requested, adapters):
         ):
             endpoint_identity = _endpoint_identity(endpoint)
             # Explicit fresh intent only; Continue/resume never creates a thread.
-            sid = client.start(cwd) if requested is None else session_id(requested)
+            sid = (
+                _start_fresh(client, cwd, home, budget)
+                if requested is None else session_id(requested)
+            )
             argv = (str(binary), "--remote", "unix://" + str(endpoint), "resume", sid)
             tui = subprocess.Popen(argv, cwd=cwd, env=dict(environment), close_fds=True)
             row = _bootstrap(client, tui, None, cwd, sid, budget)

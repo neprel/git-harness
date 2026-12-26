@@ -15,6 +15,7 @@ import psutil
 import pytest
 
 from git_harness.harnesses.codex import api, launch, owned
+from git_harness.history import HistoryConflict
 from git_harness.processes import ProcessIdentity
 from git_harness.runtime import Budget
 from git_harness.session import Target
@@ -99,8 +100,10 @@ def server(workspace, monkeypatch):
                 "parentThreadId": None,
                 "ephemeral": False,
                 "canAcceptDirectInput": True,
+                "historyMode": "paginated", "turns": [],
+                "model": "receiving-model", "modelProvider": "receiving-provider",
             }
-            row.update(overrides)
+            row.update({key: value for key, value in overrides.items() if key != "on_read"})
 
             def run():
                 try:
@@ -169,7 +172,11 @@ def server(workspace, monkeypatch):
                                     "configuration", {"config": {"model_provider": "configured"}}
                                 )
                             elif method == "thread/read":
-                                result = {"thread": row}
+                                if mode == "read_drop":
+                                    return
+                                if overrides.get("on_read") is not None:
+                                    overrides["on_read"](request, row)
+                                result = {"thread": overrides.get("read_thread", row)}
                             elif method == "thread/start":
                                 assert request["params"] == {"cwd": str(workspace.work)}
                                 if mode == "start_drop":
@@ -218,8 +225,12 @@ def server(workspace, monkeypatch):
                             response = {"id": request["id"], "result": result}
                             if mode == "start_wrong_id" and method == "thread/start":
                                 response["id"] += 1
-                            if mode == "start_error" and method == "thread/start":
+                            if (mode == "start_error" and method == "thread/start") or (
+                                mode == "read_error" and method == "thread/read"
+                            ):
                                 response = {"id": request["id"], "error": {"code": -1}}
+                            if mode == "read_wrong_id" and method == "thread/read":
+                                response["id"] += 1
                             if mode == "wrong_id":
                                 response["id"] += 1
                             if mode == "boolean_id":
@@ -288,11 +299,12 @@ def test_explicit_fresh_creation_uses_receiving_configuration_without_overrides(
     with server() as (path, backend, state):
         with client(path, backend, workspace) as native:
             assert native.start(workspace.work) == SID
-        assert state.calls[-1] == {
+        assert state.calls[-2] == {
             "id": 2, "method": "thread/start", "params": {"cwd": str(workspace.work)}
         }
+        assert state.calls[-1]["params"] == {"threadId": SID, "includeTurns": True}
         assert [call["method"] for call in state.calls] == [
-            "initialize", "initialized", "thread/start"
+            "initialize", "initialized", "thread/start", "thread/read"
         ]
 
 
@@ -930,3 +942,151 @@ def test_relative_rpc_origins_refuse_before_opening_a_socket(workspace, monkeypa
     monkeypatch.setattr(api.socket, "socket", lambda *a: pytest.fail("relative origin connected"))
     with pytest.raises(api.APIError, match="identity is unsupported"):
         api.Client(path, backend, home, 1)
+
+
+@pytest.mark.parametrize("mode", ["legacy", None, "future"])
+def test_actual_nonpaginated_creation_never_changes_mode_or_retries(server, workspace, mode):
+    with server(historyMode=mode) as (path, backend, state):
+        with client(path, backend, workspace) as native, pytest.raises(api.APIError):
+            native.start(workspace.work)
+        assert [call["method"] for call in state.calls] == [
+            "initialize", "initialized", "thread/start"
+        ]
+
+
+@pytest.mark.parametrize("change", [
+    {"turns": None}, {"turns": [{}]}, {"historyMode": "legacy"},
+    {"id": "foreign"}, {"sessionId": "foreign"}, {"cwd": "/foreign"},
+    {"model": "other"}, {"modelProvider": "other"}, {"ephemeral": True},
+    {"status": {"type": "active"}}, {"path": "relative"},
+])
+def test_created_root_requires_supported_complete_unchanged_read(server, workspace, change):
+    complete = {"id": SID, "sessionId": SID, "cwd": str(workspace.work),
+                "historyMode": "paginated", "parentThreadId": None, "ephemeral": False,
+                "canAcceptDirectInput": True, "turns": [], "status": {"type": "idle"},
+                "model": "receiving-model", "modelProvider": "receiving-provider", "path": None,
+                **change}
+    with server(read_thread=complete) as (path, backend, state):
+        with client(path, backend, workspace) as native, pytest.raises(api.APIError):
+            native.start(workspace.work)
+        assert [call["method"] for call in state.calls].count("thread/start") == 1
+        assert [call["method"] for call in state.calls].count("thread/read") == 1
+
+
+@pytest.mark.parametrize("change", [
+    None, "missing", "wrong-sid", "ordinal", "corrupt", "legacy",
+    "event", "loss", "alias", "pending",
+])
+def test_complete_read_native_persistence_precedes_exact_source_attach(
+    server, workspace, change
+):
+    import sqlite3
+
+    from git_harness.harnesses.base import ReadHistoryRequest
+    from git_harness.harnesses.codex import storage
+    from git_harness.session import NativeSession
+
+    home = Path(workspace.environment["CODEX_HOME"])
+    rollout = home / "sessions/2026/12/26" / ("rollout-2026-12-26T00-00-00-" + SID + ".jsonl")
+    events = []
+
+    def persist(request, row):
+        assert request["params"] == {"threadId": SID, "includeTurns": True}
+        events.append("complete-read")
+        if change == "missing":
+            return
+        rollout.parent.mkdir(parents=True)
+        metadata = {"type": "session_meta", "ordinal": 0,
+                    "payload": {"id": SID, "cwd": str(workspace.work),
+                                "history_mode": "paginated"}}
+        if change == "wrong-sid":
+            metadata["payload"]["id"] = "01900000-0000-7000-8000-000000000002"
+        elif change == "ordinal":
+            metadata["ordinal"] = 1
+        elif change == "legacy":
+            metadata.pop("ordinal")
+            metadata["payload"]["history_mode"] = "legacy"
+        raw = json.dumps(metadata) + "\n"
+        if change in {"event", "loss"}:
+            item = {"type": "item_completed", "thread_id": SID,
+                    "item": {"type": "UserMessage", "content": [
+                        {"type": "text", "text": "unexpected turn"}
+                    ]}}
+            raw += json.dumps({"type": "event_msg" if change == "event" else "unknown",
+                               "ordinal": 1, "timestamp": "2026-12-26T00:00:00Z",
+                               "payload": item}) + "\n"
+        if change == "pending":
+            raw += json.dumps({"type": "response_item", "ordinal": 1,
+                               "payload": {"type": "function_call", "call_id": "pending",
+                                           "name": "tool", "arguments": "{}"}}) + "\n"
+        if change == "alias":
+            actual = rollout.with_suffix(".private")
+            actual.write_text(raw)
+            rollout.symlink_to(actual)
+        else:
+            rollout.write_text("invalid\n" if change == "corrupt" else raw)
+        with sqlite3.connect(home / "state_5.sqlite") as database:
+            database.execute("CREATE TABLE threads(id TEXT,rollout_path TEXT,cwd TEXT)")
+            database.execute("INSERT INTO threads VALUES(?,?,?)",
+                             (SID, str(rollout), str(workspace.work)))
+        events.append("native-persist")
+
+    with server(on_read=persist, path=None) as (path, backend, state):
+        with client(path, backend, workspace) as native:
+            if change is not None:
+                with pytest.raises((api.APIError, HistoryConflict)):
+                    launch._start_fresh(native, workspace.work, home, Budget(10))
+            else:
+                sid = launch._start_fresh(native, workspace.work, home, Budget(10))
+                # An independent source consumer can reopen the exact root before any turn.
+                reopened = storage.read(ReadHistoryRequest(
+                    NativeSession("codex", sid, workspace.work), 1), workspace.environment)
+                assert reopened.events == () and reopened.losses == ()
+                assert reopened.cursor.record_count == 1
+                assert reopened.session.history_path == rollout
+                assert events == ["complete-read", "native-persist"]
+        assert [call["method"] for call in state.calls] == [
+            "initialize", "initialized", "thread/start", "thread/read"
+        ]
+
+
+@pytest.mark.parametrize("mode", ["read_drop", "read_error", "read_wrong_id"])
+def test_fresh_persistence_response_unknown_never_retries_creation_or_read(server, workspace, mode):
+    with server(mode) as (path, backend, state):
+        with client(path, backend, workspace) as native, pytest.raises(api.APIError):
+            native.start(workspace.work)
+        assert [call["method"] for call in state.calls] == [
+            "initialize", "initialized", "thread/start", "thread/read"
+        ]
+
+
+def test_fresh_observation_is_closed_active_only_and_cannot_change_primary(
+    monkeypatch, capsys, server, workspace
+):
+    import io
+
+    from git_harness import diagnostics
+
+    private = {"historyMode": "PRIVATE_MODE", "path": "/PRIVATE_PATH",
+               "turns": [{"PRIVATE": "BODY"}]}
+    api._fresh_observation("start", private)
+    captured = capsys.readouterr()
+    assert captured.out == captured.err == ""
+    output = io.StringIO()
+    with monkeypatch.context() as patch:
+        patch.setattr(api.sys, "stderr", diagnostics._Stream(output))
+        api._fresh_observation("start", private)
+        api._fresh_observation("read", {"historyMode": "paginated", "path": None, "turns": []})
+    text = output.getvalue()
+    assert "mode=unknown, path=absolute, turns=nonempty" in text
+    assert "mode=paginated, path=null, turns=empty" in text
+    assert "PRIVATE" not in text
+    monkeypatch.setattr(api, "warn", lambda *args: (_ for _ in ()).throw(OSError("observer")))
+    with server() as (path, backend, _), client(path, backend, workspace) as native:
+        assert native.start(workspace.work) == SID
+    with (
+        server(historyMode="legacy") as (path, backend, _),
+        client(path, backend, workspace) as native,
+        pytest.raises(api.APIError, match="configuration is unverified"),
+    ):
+        native.start(workspace.work)

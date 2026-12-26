@@ -45,7 +45,13 @@ Managed Codex joins the validated selected backend when it is available, or asks
 the Native daemon lifecycle to start/reuse the selected profile's backend. Closing
 the remote TUI does not stop that backend or remove its socket. Explicit fresh
 creation uses Native `thread/start` without a prompt, keeps its actual returned
-SID in memory and resumes that SID. Continue and imported/saved SID paths do not
+SID in memory and resumes that SID. Before attaching a fresh root, the actual
+Native mode must support its complete history read and persistence operation.
+For Native-chosen Paginated history, the complete read materializes initial
+metadata; the existing exact-session index and JSONL reader must then verify a
+complete empty canonical source. Git Harness does not force a mode or create a
+rollout file. Unsupported actual modes, unknown reads and mismatched sources
+refuse without another creation attempt. Continue and imported/saved SID paths do not
 create a replacement thread. Unknown creation is not retried. Native loads the
 receiving project configuration and applies its own trust policy; Git Harness
 supplies no model, provider, permission or trust override. Native may record

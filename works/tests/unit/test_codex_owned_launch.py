@@ -281,6 +281,12 @@ def supervisor(workspace, monkeypatch):
         finally:
             events.append("rpc-close")
 
+    def start_fresh(client, cwd, home, budget):
+        sid = client.start(cwd)
+        events.append("persisted-source-verified")
+        return sid
+
+    monkeypatch.setattr(launch, "_start_fresh", start_fresh)
     monkeypatch.setattr(launch, "_native_backend", backend)
 
     def spawn(arguments, **kwargs):
@@ -319,8 +325,10 @@ def test_supervisor_joins_backend_creates_exact_root_and_only_closes_own_view(
     assert launch.run(
         state.target, workspace.work, state.environment, None, {"codex": object()}
     ) == 0
-    assert state.events == ["rpc-ready", "thread-start", "tui-spawn", "verify-server",
-                            "register", "rpc-close", "tui-exit", "finalize"]
+    assert state.events == [
+        "rpc-ready", "thread-start", "persisted-source-verified", "tui-spawn", "verify-server",
+        "register", "rpc-close", "tui-exit", "finalize",
+    ]
     assert len(state.argv) == 1
     tui, options = state.argv[0]
     assert tui[1:] == ("--remote", "unix://" + str(state.endpoint[0]), "resume", SID)
