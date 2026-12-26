@@ -285,9 +285,12 @@ def test_concurrent_initialization_and_stop_cannot_miss_publication(
     process = processes.spawn(
         [sys.executable, *arguments(target, captured_native, "--delay", ".15")]
     )
-    while not list(target.runtime_directory.glob("worker-*.lock")):
+    folder = target.path.parent / "watchers"
+    while not list(folder.glob(".worker-*.lock")):
+        assert process.poll() is None, process.stderr.read().decode()
         time.sleep(0.01)
-    assert list(target.runtime_directory.glob("worker-*.lock"))
+    assert list(folder.glob(".worker-*.lock"))
+    assert not target.runtime_directory.exists()
     stopped = stop_workers(target, 2)
     assert len(stopped) == 1
     process.wait()

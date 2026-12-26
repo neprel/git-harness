@@ -209,25 +209,6 @@ def validate_registration(data: dict) -> dict:
     return data
 
 
-def validated_read_context(native, context, adapter, timeout):
-    """Only an owning adapter can reconcile a nonidentical opaque read basis."""
-    from .history import HistoryConflict
-
-    if native.history_context in (None, context):
-        return dataclass_replace(native, history_context=context)
-    validate = getattr(adapter, "validate_read_context", None)
-    if not callable(validate):
-        raise HistoryConflict("native proof and checkpoint contexts disagree")
-    result = validate(native, context, timeout)
-    if (
-        not isinstance(result, NativeSession)
-        or result.history_context != context
-        or dataclass_replace(result, history_context=native.history_context) != native
-    ):
-        raise HistoryConflict("Native read-context validation changed its source association")
-    return result
-
-
 def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None) -> NativeSession:
     """Read selected addressing and durable source data, never saved PID authority."""
     record = data[data["harness"]]
@@ -480,24 +461,6 @@ def same_native_recipient(left: NativeSession, right: NativeSession) -> bool:
             for key, value in right.endpoints.items()
             if key in {"socket", "url", "api_address"}
         }
-    )
-
-
-def portable_predecessor(target: Target, data: dict | None, *, snapshot=None) -> bool:
-    """A copied provenance-only descriptor is not a local native binding."""
-    if data is None or data[data["harness"]].get("session_id") is None:
-        return False
-    from .history import HistoryStore, SourceIdentity
-
-    if snapshot is None:
-        snapshot = HistoryStore(target).snapshot()
-    source = SourceIdentity(data["harness"], data[data["harness"]]["session_id"])
-    return bool(
-        snapshot is not None
-        and snapshot.version == 2
-        and source.key in snapshot.portable_sessions
-        and source.key not in snapshot.sessions
-        and not retained_native_sessions(target, source.harness, source.session_id)
     )
 
 

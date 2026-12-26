@@ -1587,7 +1587,17 @@ class HistoryStore:
             and not any(self.root.glob("*.jsonl"))
         ):
             raise HistoryConflict("history is not enabled")
+        missing, parent = [], self.root
+        while not parent.exists():
+            missing.append(parent)
+            parent = parent.parent
         self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if not self.index_path.exists():
+            # Establish new directory entries before the first opt-in record.
+            # Retry this preflight if an earlier attempt left only directories.
+            for directory in reversed(missing or [self.root]):
+                _fsync_directory(directory.parent)
+                _fsync_directory(directory)
         with mutation_lock(self.lock_target, timeout):
             if guard:
                 guard()
