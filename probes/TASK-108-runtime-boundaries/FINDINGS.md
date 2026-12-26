@@ -350,3 +350,8 @@ Source distinction for R1/manager: external CLI timer is not parent-created. Che
 ## Independent OC cold first-exit failure
 
 Current2b/source157 installed/source115/365TEST/7script parity in fresh d1e8bd4ad3e9 precedes cold1F/exit1; -x leaves MCP unexecuted. Retained controller traceback identifies cold_controller362→finish_view266 (`assert code==0`). `first_exit` is assigned only after that function returns, so numeric failed status is absent. Actual API read/export and explicit CLI sync reached2canonical events first; this is not normal-parent capture proof. forced_tui=false/service-stop0; failed TUI includes /exit and no known Core capture/final-history/worker warning literal even after ANSI stripping. Drainer tail completeness/numeric child exit and causal reason remain unproved. No restart/import/repeat/fullcold pass, no speculative product/capture fix. Exact stopped container/archive retained; affected cold STOP pending bounded source/consumer assessment.
+
+
+### Independent OC MCP actual PASS
+
+Fresh current-wheel parity115/365/7 precedes native-opencode-mcp2b:1test/0failure/0error/exit0/no private archive. Observed tool result/nested discovery/native+audited0/mock2/reject0/preview no writes. Exact successful84004767b84d removed/absence verified. No consent-menu, SEND/cold or final-SHA/bothOS credit.
