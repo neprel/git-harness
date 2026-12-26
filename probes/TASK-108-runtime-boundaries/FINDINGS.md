@@ -255,3 +255,10 @@ After current selected parity/R1 affected no finding,74e's one corrected same-no
 No OC905 product defect was reproduced. Manager d76 selects existing active Run diagnostics only. wait_registration now records static terminal-None reason and closed last caught exception at termination, rather than a recurring read transcript. No action/query/context/proof/file/schema or recipient outcome change. No raw exception message, Native SID/body/path is formatted; inactive calls remain silent and observer exceptions cannot replace original result. KeyboardInterrupt handling is unchanged.
 
 Actual CLI Run entry naturally opens the existing private stream. Old source yields2RED/2P; correction plus owning parent/OC/diagnostics/periodic scope passes130. Active/inactive/observer-error/KeyboardInterrupt controls preserve Native call counts, original5/None and quiet stdout/stderr. No runtime store is created. Fresh coherent/package/installed parity and R1 review are pending before the one authorized same failed launch/config diagnostic; this is not a functional fix or prior cause claim.
+
+
+## Current157 coherent/package result and preparation sequencing
+
+Exact157 default7744P/32Native-deselected/220.95s; actual branch5577/6552=85.11904761904762%, combined90.2883%. Separate local macOSARM64 Python3.12 workflow7744P/32D/239.32s/same branch; globalRuff/403format/Native map pass. Fresh1.0.10 wheel/sdist offline29 pass under3.13 and3.12; all115 source/resource bytes match both artifacts. R1 affected157 has no additional issue. No actual OC diagnostic or new Pi pass follows from these results.
+
+Manager7b permits current-wheel reuse in a fresh owned network-none prepared latest OC container, never an executed profile or shared-image mutation. Source/tests read-only and installed/source/helper parity precede the same d76 failed-node diagnostic. Base image1b61db93ea913a3c1538a75b6151615beafeb76117268ed7698a32ee13d9883f; current verified wheel5e08a193bbcf7ddcb7cee98850e54712fbeee004aae313a33d90e30567380a8b. This changes installation sequencing only; isolation/mocks900/cleanup/stop and final gates remain unchanged.
