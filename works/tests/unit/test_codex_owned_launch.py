@@ -890,6 +890,65 @@ def test_prospective_path_without_native_source_allows_final_collection_and_empt
     assert target.path.read_bytes() == descriptor and not path.exists()
     assert not store.snapshot().events and not store.snapshot().losses
 
+    import ast
+
+    from git_harness.harnesses.base import MissingHistory, ReadHistoryRequest
+
+    source = Path(__file__).parents[1] / "native/codex/controller.py"
+    tree = ast.parse(source.read_text())
+    parent = next(
+        value
+        for node in ast.walk(tree)
+        for _, value in ast.iter_fields(node)
+        if isinstance(value, list)
+        and any(
+            isinstance(n, ast.Assign)
+            and any(isinstance(t, ast.Name) and t.id == "cold_b" for t in n.targets)
+            for n in value
+        )
+    )
+    start = next(
+        i
+        for i, n in enumerate(parent)
+        if isinstance(n, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "cold_b" for t in n.targets)
+    )
+    finish = next(
+        i
+        for i, n in enumerate(parent[start:], start)
+        if isinstance(n, ast.Expr)
+        and isinstance(n.value, ast.Call)
+        and isinstance(n.value.func, ast.Name)
+        and n.value.func.id == "checkpoint"
+    )
+    read = next(
+        n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "read_with_caller"
+    )
+    scope = dict(
+        native_session=session.native_session,
+        read_registration=session.read_registration,
+        target_b=target,
+        HOME=home,
+        failed_cwd=target.launch_directory,
+        b=SimpleNamespace(native=native),
+        storage=storage,
+        remaining=lambda timeout=2: timeout,
+        read_context=read_context,
+        HistoryConflict=HistoryConflict,
+        MissingHistory=MissingHistory,
+        wrong={**workspace.environment, "CODEX_HOME": str(home.parent / "wrong")},
+        report={},
+        checkpoint=lambda *a: None,
+        OUT=workspace.root,
+        os=os,
+        ADAPTER=runtime.OwnedAdapter(),
+        ReadHistoryRequest=ReadHistoryRequest,
+        DEFAULT_TIMEOUT=2,
+    )
+    program = ast.Module(body=[read, *parent[start:finish]], type_ignores=[])
+    exec(compile(program, str(source), "exec"), scope)
+    assert scope["report"]["zero_turn_B_cold_history_absent_context_retained"] is True
+
 
 @pytest.mark.parametrize("kind", ["foreign-namespace", "foreign-sid", "alias"])
 def test_prospective_rollout_absence_rejects_unbound_paths(ended_empty, kind):

@@ -29,6 +29,7 @@ from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import (
     Activity,
+    MissingHistory,
     ProbeRequest,
     ReadHistoryRequest,
     SendRequest,
@@ -1571,17 +1572,21 @@ try:
         cold_b = native_session(target_b, read_registration(target_b))
         assert read_context.home(cold_b) == HOME and cold_b.launch_directory == failed_cwd
         assert cold_b.history_context == b.native.history_context
-        assert cold_b.history_path is None
+        assert b.native.history_path is None or cold_b.history_path == b.native.history_path
         if storage.absent_source(cold_b, remaining()):
             try:
-                read_with_caller(cold_b, wrong, timeout=5)
+                absent = read_with_caller(cold_b, wrong, timeout=5)
             except HistoryConflict as error:
-                assert (
+                assert cold_b.history_path is None and (
                     str(error) == "Codex history has no verified path or exact-session index entry"
                 )
-                report["zero_turn_B_cold_history_absent_context_retained"] = True
             else:
-                raise AssertionError("zero-turn B unexpectedly has persisted native history")
+                assert isinstance(absent, MissingHistory) and absent.reason == "not_found"
+                assert absent.session.session_id == cold_b.session_id
+                assert absent.session.launch_directory == cold_b.launch_directory
+                assert absent.session.history_path == cold_b.history_path
+                assert read_context.home(absent.session) == HOME
+            report["zero_turn_B_cold_history_absent_context_retained"] = True
         else:
             assert not read_with_caller(cold_b, wrong, timeout=5).events
             report["zero_turn_B_persisted_native_history_retained"] = True
