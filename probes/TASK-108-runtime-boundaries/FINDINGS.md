@@ -262,3 +262,10 @@ Actual CLI Run entry naturally opens the existing private stream. Old source yie
 Exact157 default7744P/32Native-deselected/220.95s; actual branch5577/6552=85.11904761904762%, combined90.2883%. Separate local macOSARM64 Python3.12 workflow7744P/32D/239.32s/same branch; globalRuff/403format/Native map pass. Fresh1.0.10 wheel/sdist offline29 pass under3.13 and3.12; all115 source/resource bytes match both artifacts. R1 affected157 has no additional issue. No actual OC diagnostic or new Pi pass follows from these results.
 
 Manager7b permits current-wheel reuse in a fresh owned network-none prepared latest OC container, never an executed profile or shared-image mutation. Source/tests read-only and installed/source/helper parity precede the same d76 failed-node diagnostic. Base image1b61db93ea913a3c1538a75b6151615beafeb76117268ed7698a32ee13d9883f; current verified wheel5e08a193bbcf7ddcb7cee98850e54712fbeee004aae313a33d90e30567380a8b. This changes installation sequencing only; isolation/mocks900/cleanup/stop and final gates remain unchanged.
+
+
+## OC d76 changed diagnostic outcome
+
+Using7b's fresh owned network-none prepared-image/current-wheel sequencing,376a8166beef verifies wheel5e08a193... then installed/source115/scripts7/TEST365 and actual capture-helper parity before Native. native-opencode-capture157 reports1test/1failure/exit1, retained controller first-explicit0/second-explicit1 at cases_controller256. Selected explicit-second diagnostics records exactly terminal child_ended, with no closed last caught exception. This proves parent observation ended without capture but does not identify inner Unsupported/discovery cause or actual Native exit. No backend/version/timeout cause is inferred.
+
+Exact stopped container/private evidence retained; manager/R1 notified and routeSTOP. No further OC attempt/product patch. Source157 coherent/package/source parity remains valid controlled evidence, not a functional Native fix or full gate pass.
