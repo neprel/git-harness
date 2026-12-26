@@ -2115,6 +2115,20 @@ class _Synchronization:
             )
         ):
             raise HistoryConflict("native history result has another source or launch target")
+        if expected.history_context is not None or expected.history_path is not None:
+            normalized = self.data_origin(expected)
+            observed = self.data_origin(actual)
+            if (
+                expected.history_context is not None
+                and (
+                    normalized.history_context is None
+                    or normalized.history_context != observed.history_context
+                )
+            ) or (
+                expected.history_path is not None
+                and normalized.history_path != observed.history_path
+            ):
+                raise HistoryConflict("native history result changed its captured read location")
         if isinstance(result, MissingHistory):
             self.missing.add(source.key)
         else:

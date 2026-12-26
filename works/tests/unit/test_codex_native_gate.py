@@ -61,22 +61,37 @@ def test_managed_fixture_cleanup_never_stops_preexisting_or_foreign_daemon(
     )
     ident = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     original = registration._snapshot
+
     def snapshot(process):
         facts = list(original(process))
         facts[3] = (str(facts[2]), "app-server", "--listen", "unix://")
         return tuple(facts)
+
     monkeypatch.setattr(registration, "_snapshot", snapshot)
     tree = ast.parse((capsule.SUPPORT / "controller.py").read_text())
-    functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in {
-        "capture_private_daemon", "stop_managed_fixture_daemons"
-    }]
+    functions = [
+        n
+        for n in tree.body
+        if isinstance(n, ast.FunctionDef)
+        and n.name in {"capture_private_daemon", "stop_managed_fixture_daemons"}
+    ]
     report = {"known_native": [asdict(ident)]}
+
     def no_updater(*args):
         raise FileNotFoundError
+
     scope = dict(
-        psutil=psutil, os=os, json=json, registration=registration, storage=storage,
-        ProcessIdentity=ProcessIdentity, asdict=asdict, suppress=suppress,
-        process_alive=process_alive, report=report, remaining=lambda: 2,
+        psutil=psutil,
+        os=os,
+        json=json,
+        registration=registration,
+        storage=storage,
+        ProcessIdentity=ProcessIdentity,
+        asdict=asdict,
+        suppress=suppress,
+        process_alive=process_alive,
+        report=report,
+        remaining=lambda: 2,
         capture_private_updater=no_updater,
         HOME=home if kind != "foreign-profile" else tmp_path,
         CONTROLLER_STARTED=ident.created_at + (1 if kind == "predates-case" else -1),
@@ -110,28 +125,45 @@ def test_native_timer_oracle_distinguishes_external_and_actual_parent_restored_r
     core = ProcessIdentity(psutil.Process().pid, psutil.Process().create_time())
     owner = RuntimeOwner("fixture-agent", core)
     name = "new-timer" if kind == "external" else "saved-timer"
-    row = {"id": "old" if kind == "old-uuid" else "new", "pid": ident.pid,
-           "created_at": ident.created_at, "agent_id": owner.agent_id, "name": name,
-           "cwd": str(tmp_path), "command": [sys.executable], "status": "running"}
+    row = {
+        "id": "old" if kind == "old-uuid" else "new",
+        "pid": ident.pid,
+        "created_at": ident.created_at,
+        "agent_id": owner.agent_id,
+        "name": name,
+        "cwd": str(tmp_path),
+        "command": [sys.executable],
+        "status": "running",
+    }
     proof = {"owner": asdict(owner), "definition": {"name": name}, "state": "running"}
     state = {}
     calls = []
     scope = dict(
-        checkpoint=lambda *args: None, OUT=tmp_path, identity=lambda pid: ident,
-        cli=lambda *args: calls.append(args), psutil=psutil, report={"views": [
-            {"timer": {"id": "old"}}, state
-        ]},
-        read_workers=lambda *args: [row], captured_worker_state=lambda *args: proof,
-        ProcessIdentity=ProcessIdentity, WorkerRecord=WorkerRecord, asdict=asdict,
+        checkpoint=lambda *args: None,
+        OUT=tmp_path,
+        identity=lambda pid: ident,
+        cli=lambda *args: calls.append(args),
+        psutil=psutil,
+        report={"views": [{"timer": {"id": "old"}}, state]},
+        read_workers=lambda *args: [row],
+        captured_worker_state=lambda *args: proof,
+        ProcessIdentity=ProcessIdentity,
+        WorkerRecord=WorkerRecord,
+        asdict=asdict,
     )
     exec(compile(ast.Module(body=[method], type_ignores=[]), "<timer oracle>", "exec"), scope)
     case = SimpleNamespace(
         data={} if kind == "external" else {"triggers": {"timers": {name: {}}}},
-        name="new-timer", owner=owner, target=SimpleNamespace(path=tmp_path / "selected.json"),
-        state=state, core=ident if kind == "foreign-parent" else core,
+        name="new-timer",
+        owner=owner,
+        target=SimpleNamespace(path=tmp_path / "selected.json"),
+        state=state,
+        core=ident if kind == "foreign-parent" else core,
     )
+
     def wait(predicate):
         assert predicate()
+
     case.wait = wait
     if kind in {"old-uuid", "foreign-parent"}:
         with pytest.raises(AssertionError):
@@ -139,8 +171,9 @@ def test_native_timer_oracle_distinguishes_external_and_actual_parent_restored_r
     else:
         scope["timer_start"](case)
         assert case.timer == ident
-        assert state["timer_scope"] == ("fixture-external" if kind == "external" else
-                                        "parent-restored")
+        assert state["timer_scope"] == (
+            "fixture-external" if kind == "external" else "parent-restored"
+        )
         assert bool(calls) is (kind == "external")
         if kind == "external":
             assert case.fixture_worker[0].identifier == "new"
@@ -760,12 +793,23 @@ def test_ordinary_public_observation_cannot_turn_unknown_or_failed_order_into_pa
 
 
 @pytest.mark.parametrize(
-    "state", [
-        "current", "absent", "duplicate", "target", "home", "cwd", "sid", "root-birth", "ended",
+    "state",
+    [
+        "current",
+        "absent",
+        "duplicate",
+        "target",
+        "home",
+        "cwd",
+        "sid",
+        "root-birth",
+        "ended",
     ],
 )
 def test_native_fixture_matches_one_actual_helper_in_captured_core_tree(
-    workspace, processes, state,
+    workspace,
+    processes,
+    state,
 ):
     from pathlib import Path
     from types import SimpleNamespace
@@ -773,8 +817,11 @@ def test_native_fixture_matches_one_actual_helper_in_captured_core_tree(
     from git_harness.session import Target, process_alive
 
     source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
-    function = next(node for node in source.body
-                    if isinstance(node, ast.FunctionDef) and node.name == "captured_launch")
+    function = next(
+        node
+        for node in source.body
+        if isinstance(node, ast.FunctionDef) and node.name == "captured_launch"
+    )
     parent = psutil.Process()
     core = ProcessIdentity(parent.pid, parent.create_time())
     home = Path(workspace.environment["CODEX_HOME"])
@@ -785,8 +832,12 @@ def test_native_fixture_matches_one_actual_helper_in_captured_core_tree(
         script += "os.chdir(" + repr(str(workspace.root)) + ");"
     script += "print('ready',flush=True);threading.Event().wait()"
     prefix = (sys.executable, "-I", "-c", script)
-    argv = (*prefix, str(target.path) + (".other" if state == "target" else ""),
-            str(workspace.work), "other" if state == "sid" else "")
+    argv = (
+        *prefix,
+        str(target.path) + (".other" if state == "target" else ""),
+        str(workspace.work),
+        "other" if state == "sid" else "",
+    )
     children = []
     if state != "absent":
         for _ in range(2 if state == "duplicate" else 1):
@@ -803,16 +854,23 @@ def test_native_fixture_matches_one_actual_helper_in_captured_core_tree(
         children[0].wait(timeout=2)
     if state == "root-birth":
         core = ProcessIdentity(core.pid, core.created_at + 1)
+
     class Parent:
         def __getattr__(self, name):
             return getattr(parent, name)
+
         def environ(self):
             return {"CODEX_HOME": str(home)}
+
     observed = SimpleNamespace(**vars(psutil))
     observed.Process = lambda pid: Parent() if pid == parent.pid else psutil.Process(pid)
     scope = dict(
-        ProcessIdentity=ProcessIdentity, process_alive=process_alive, psutil=observed,
-        Path=Path, os=__import__("os"), read_context=None,
+        ProcessIdentity=ProcessIdentity,
+        process_alive=process_alive,
+        psutil=observed,
+        Path=Path,
+        os=__import__("os"),
+        read_context=None,
         installed_invocation=lambda **kwargs: prefix,
     )
     exec(compile(ast.Module(body=[function], type_ignores=[]), "<captured helper>", "exec"), scope)
@@ -823,8 +881,6 @@ def test_native_fixture_matches_one_actual_helper_in_captured_core_tree(
     else:
         assert result is None
     assert not target.runtime_directory.exists() and not target.path.exists()
-
-
 
 
 def test_native_worker_diagnostic_reads_current_single_pid_record(workspace):
@@ -1240,11 +1296,13 @@ def test_actual_runner_retains_private_normal_acceptance_failure_before_temporar
         for n in ast.walk(source)
         if isinstance(n, ast.If)
         and any(
-            isinstance(s, ast.Expr)
-            and isinstance(s.value, ast.Call)
-            and isinstance(s.value.func, ast.Name)
-            and s.value.func.id == "retain_private_evidence"
-            for s in n.body
+            isinstance(value, ast.Name) and value.id == "completed" for value in ast.walk(n.test)
+        )
+        and any(
+            isinstance(value, ast.Call)
+            and isinstance(value.func, ast.Name)
+            and value.func.id == "retain_private_evidence"
+            for value in ast.walk(n)
         )
     )
     report = tmp_path / f"reports/{client}.json"
@@ -1265,6 +1323,7 @@ def test_actual_runner_retains_private_normal_acceptance_failure_before_temporar
         (case / "external-link").symlink_to(outside)
         scope = dict(
             CLIENTS=CLIENTS,
+            completed=True,
             result=result,
             args=SimpleNamespace(client=client, suite=suite, report=report),
             directory=directory,
@@ -1305,11 +1364,13 @@ def test_actual_runner_private_failure_retention_refuses_existing_evidence(
         for n in ast.walk(source)
         if isinstance(n, ast.If)
         and any(
-            isinstance(s, ast.Expr)
-            and isinstance(s.value, ast.Call)
-            and isinstance(s.value.func, ast.Name)
-            and s.value.func.id == "retain_private_evidence"
-            for s in n.body
+            isinstance(value, ast.Name) and value.id == "completed" for value in ast.walk(n.test)
+        )
+        and any(
+            isinstance(value, ast.Call)
+            and isinstance(value.func, ast.Name)
+            and value.func.id == "retain_private_evidence"
+            for value in ast.walk(n)
         )
     )
     report = tmp_path / f"{client}.json"
@@ -1321,6 +1382,7 @@ def test_actual_runner_private_failure_retention_refuses_existing_evidence(
     source_dir.mkdir()
     scope = dict(
         CLIENTS=CLIENTS,
+        completed=True,
         result=1,
         args=SimpleNamespace(client=client, suite="acceptance", report=report),
         directory=str(source_dir),

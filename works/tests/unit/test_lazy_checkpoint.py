@@ -23,12 +23,12 @@ from git_harness.history import (
     HistoryConflict,
     HistoryStore,
     MessageContent,
-    NativeCursor,
     PortableEvent,
     Provenance,
     Role,
     SourceIdentity,
     SyncRequest,
+    canonical_event_id,
     synchronize,
 )
 from git_harness.processes import ProcessIdentity
@@ -126,7 +126,7 @@ def test_missing_or_previously_nonempty_history_is_never_erased_on_exit(
         source_id = "other-source" if known == "other-source" else native.session_id
         adapter.events = (
             PortableEvent(
-                "event",
+                canonical_event_id(Provenance("fake", source_id, 0)),
                 Provenance("fake", source_id, 0),
                 EventKind.MESSAGE,
                 MessageContent("known turn"),
@@ -134,20 +134,14 @@ def test_missing_or_previously_nonempty_history_is_never_erased_on_exit(
             ),
         )
         if known == "other-source":
-            from git_harness.history import NativeCursor
-
             with store.writer() as writer:
-                writer.checkpoint(
-                    SourceIdentity("fake", source_id),
-                    adapter.events,
-                    NativeCursor("fake", source_id, "1", 1, "a" * 64),
-                )
+                writer.collect(SourceIdentity("fake", source_id), adapter.events)
         else:
             synchronize(store, {adapter.name: adapter}, {}, SyncRequest(1))
     before = store.snapshot()
     adapter.read_history = lambda request: MissingHistory(request.session, missing_reason)
     adapter.write_history = lambda request: pytest.fail("lost history triggered native import")
-    with pytest.raises(HistoryConflict, match="captured native history is missing"):
+    with pytest.raises(HistoryConflict, match="captured Native history is missing"):
         synchronize(
             store,
             {adapter.name: adapter},
@@ -172,12 +166,17 @@ def closed_frontend(workspace, processes, fake_harness):
 
     with tempfile.TemporaryDirectory(prefix="gh-close-", dir="/tmp") as directory:
         endpoint = Path(directory).resolve() / "native.sock"
-        child = processes.spawn([
-            sys.executable, "-I", "-c",
-            "import socket,sys; s=socket.socket(socket.AF_UNIX); s.bind(sys.argv[1]);"
-            "s.listen(); print('ready',flush=True); assert input()=='exit'; s.close()",
-            str(endpoint),
-        ], stdin=subprocess.PIPE)
+        child = processes.spawn(
+            [
+                sys.executable,
+                "-I",
+                "-c",
+                "import socket,sys; s=socket.socket(socket.AF_UNIX); s.bind(sys.argv[1]);"
+                "s.listen(); print('ready',flush=True); assert input()=='exit'; s.close()",
+                str(endpoint),
+            ],
+            stdin=subprocess.PIPE,
+        )
         assert child.stdout.readline() == b"ready\n"
         identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
         with socket.socket(socket.AF_UNIX) as peer:
@@ -185,23 +184,37 @@ def closed_frontend(workspace, processes, fake_harness):
             assert peer_identity(peer) == (identity.pid, os.geteuid())
         inode = endpoint.stat().st_dev, endpoint.stat().st_ino
         target = Target(workspace.work / "selected.json", workspace.work)
-        native = NativeSession("claude", "10000000-0000-4000-8000-000000000001",
-                               workspace.work, {"socket": str(endpoint)},
-                               owner=RuntimeOwner("", identity))
-        native = replace(native, history_context=claude_context.encode(
-            native, claude_storage.native_home(workspace.environment),
-        ))
+        native = NativeSession(
+            "claude",
+            "10000000-0000-4000-8000-000000000001",
+            workspace.work,
+            {"socket": str(endpoint)},
+            owner=RuntimeOwner("", identity),
+        )
+        native = replace(
+            native,
+            history_context=claude_context.encode(
+                native,
+                claude_storage.native_home(workspace.environment),
+            ),
+        )
         fake_harness.name = "claude"
         data = register(target, native, fake_harness, 1)
         native = replace(native, owner=replace(native.owner, agent_id=data["agent_id"]))
         source = SourceIdentity(native.harness, native.session_id)
         first = PortableEvent(
-            "first", Provenance("claude", native.session_id, 0), EventKind.MESSAGE,
-            MessageContent("persisted original USER"), Role.USER,
+            canonical_event_id(Provenance("claude", native.session_id, 0)),
+            Provenance("claude", native.session_id, 0),
+            EventKind.MESSAGE,
+            MessageContent("persisted original USER"),
+            Role.USER,
         )
         reply = PortableEvent(
-            "reply", Provenance("claude", native.session_id, 1), EventKind.MESSAGE,
-            MessageContent("persisted original reply"), Role.ASSISTANT,
+            canonical_event_id(Provenance("claude", native.session_id, 1)),
+            Provenance("claude", native.session_id, 1),
+            EventKind.MESSAGE,
+            MessageContent("persisted original reply"),
+            Role.ASSISTANT,
         )
         fake_harness.events = (first,)
         store = HistoryStore(target)
@@ -217,34 +230,48 @@ def closed_frontend(workspace, processes, fake_harness):
         assert child.wait(timeout=2) == 0
         fake_harness.events = (first, reply)
         fake_harness.write_history = lambda request: pytest.fail("exit attempted materialization")
-        receipt = supervisor.Receipt(target, native.session_id, native.owner,
-                                     native=native, socket_identity=inode)
+        receipt = supervisor.Receipt(
+            target, native.session_id, native.owner, native=native, socket_identity=inode
+        )
+
         def listen(path):
-            replacement = processes.spawn([
-                sys.executable, "-I", "-c",
-                "import socket,sys,threading; s=socket.socket(socket.AF_UNIX); s.bind(sys.argv[1]);"
-                "s.listen(); print('ready',flush=True); threading.Event().wait()",
-                str(path),
-            ])
+            replacement = processes.spawn(
+                [
+                    sys.executable,
+                    "-I",
+                    "-c",
+                    "import socket,sys,threading; s=socket.socket(socket.AF_UNIX);"
+                    "s.bind(sys.argv[1]);"
+                    "s.listen(); print('ready',flush=True); threading.Event().wait()",
+                    str(path),
+                ]
+            )
             assert replacement.stdout.readline() == b"ready\n"
             return replacement
+
         yield SimpleNamespace(**locals())
 
 
 @pytest.mark.parametrize("removed", [False, True])
 def test_captured_exit_checkpoints_original_source_after_same_frontend_clear(
-    closed_frontend, removed,
+    closed_frontend,
+    removed,
 ):
     case = closed_frontend
     if removed:
         case.endpoint.unlink()
-    assert case.supervisor.finalize(case.receipt, {"claude": case.fake_harness},
-                                    case.workspace.environment) is True
+    assert (
+        case.supervisor.finalize(
+            case.receipt, {"claude": case.fake_harness}, case.workspace.environment
+        )
+        is True
+    )
     final = case.store.snapshot()
     assert final.source == case.source
-    assert final.events[:len(case.before.events)] == case.before.events
+    assert final.events[: len(case.before.events)] == case.before.events
     assert [event.content.text for event in final.events] == [
-        "persisted original USER", "persisted original reply",
+        "persisted original USER",
+        "persisted original reply",
     ]
     assert case.target.path.read_bytes() == case.descriptor
 
@@ -252,8 +279,13 @@ def test_captured_exit_checkpoints_original_source_after_same_frontend_clear(
 def test_generic_checkpoint_guard_alone_does_not_allow_old_sid_write(closed_frontend):
     case = closed_frontend
     with pytest.raises(HistoryConflict, match="exact current owner"):
-        synchronize(case.store, {"claude": case.fake_harness}, {}, case.request,
-                    _checkpoint_guard=lambda: None)
+        synchronize(
+            case.store,
+            {"claude": case.fake_harness},
+            {},
+            case.request,
+            _checkpoint_guard=lambda: None,
+        )
     assert case.store.snapshot() == case.before
 
 
@@ -268,8 +300,12 @@ def test_other_frontend_selection_without_new_history_skips_old_write(closed_fro
         data["claude"]["session_id"] = case.native.session_id
     case.session.atomic_json(case.target.path, data)
     case.fake_harness.read_history = lambda request: pytest.fail("superseded source was read")
-    assert case.supervisor.finalize(case.receipt, {"claude": case.fake_harness},
-                                    case.workspace.environment) is True
+    assert (
+        case.supervisor.finalize(
+            case.receipt, {"claude": case.fake_harness}, case.workspace.environment
+        )
+        is True
+    )
     assert case.store.snapshot() == case.before
     assert json.loads(case.target.path.read_bytes()) == data
 
@@ -279,21 +315,27 @@ def test_different_frontend_during_read_cannot_commit_old_source(closed_frontend
     original = case.fake_harness.read_history
     other = case.endpoint.with_name("other-frontend.sock")
     case.listen(other)
+
     def changed(request):
         result = original(request)
         data = json.loads(case.descriptor)
         data["claude"]["socket"] = str(other)
         case.session.atomic_json(case.target.path, data)
         return result
+
     case.fake_harness.read_history = changed
-    assert case.supervisor.finalize(case.receipt, {"claude": case.fake_harness},
-                                    case.workspace.environment) is True
+    assert (
+        case.supervisor.finalize(
+            case.receipt, {"claude": case.fake_harness}, case.workspace.environment
+        )
+        is False
+    )
     assert case.store.snapshot() == case.before
 
-    assert "checkpoint skipped" in capsys.readouterr().err
+    assert "final sync failed" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("change", ["inode", "peer", "live", "context", "boundary"])
+@pytest.mark.parametrize("change", ["inode", "peer", "live", "context"])
 def test_closed_source_refuses_changed_endpoint_or_unverifiable_basis(closed_frontend, change):
     case = closed_frontend
     receipt = case.receipt
@@ -303,33 +345,27 @@ def test_closed_source_refuses_changed_endpoint_or_unverifiable_basis(closed_fro
         if change == "peer":
             # Isolate the peer check: even matching the observed inode cannot
             # authorize another actual process as the captured frontend.
-            receipt = replace(receipt, socket_identity=(case.endpoint.stat().st_dev,
-                                                       case.endpoint.stat().st_ino))
+            receipt = replace(
+                receipt, socket_identity=(case.endpoint.stat().st_dev, case.endpoint.stat().st_ino)
+            )
     elif change == "live":
-        receipt = replace(receipt, native=replace(case.native, owner=replace(
-            case.native.owner, process=ProcessIdentity(psutil.Process().pid,
-                                                      psutil.Process().create_time()),
-        )))
+        receipt = replace(
+            receipt,
+            native=replace(
+                case.native,
+                owner=replace(
+                    case.native.owner,
+                    process=ProcessIdentity(psutil.Process().pid, psutil.Process().create_time()),
+                ),
+            ),
+        )
         receipt = replace(receipt, owner=receipt.native.owner)
     elif change == "context":
         receipt = replace(receipt, native=replace(case.native, history_context="different-origin"))
-    else:
-        source = SourceIdentity("claude", json.loads(case.descriptor)["claude"]["session_id"])
-        imported = NativeCursor("claude", source.session_id, "1", 1, "b" * 64)
-        with case.store.writer() as writer:
-            intent = writer.begin_import("claude")
-            writer.complete_import(
-                intent["id"], source, imported, case.before.boundary, verified=True,
-            )
-            event = PortableEvent(
-                "B", Provenance("claude", source.session_id, 1), EventKind.MESSAGE,
-                MessageContent("new canonical boundary"), Role.USER,
-            )
-            writer.checkpoint(source, (event,), replace(imported, record_count=2),
-                              validated_from=imported)
-        case.before = case.store.snapshot()
-    assert case.supervisor.finalize(receipt, {"claude": case.fake_harness},
-                                    case.workspace.environment) is False
+    assert (
+        case.supervisor.finalize(receipt, {"claude": case.fake_harness}, case.workspace.environment)
+        is False
+    )
     assert case.store.snapshot() == case.before
 
 
@@ -350,8 +386,14 @@ def test_captured_read_seam_requires_explicit_original_source_options(closed_fro
     else:
         request = replace(request, dry_run=True)
     with pytest.raises(GitHarnessError, match="original source and selection guard"):
-        synchronize(case.store, {"claude": case.fake_harness}, {}, request,
-                    _checkpoint_guard=guard, _captured_read_source=source)
+        synchronize(
+            case.store,
+            {"claude": case.fake_harness},
+            {},
+            request,
+            _checkpoint_guard=guard,
+            _captured_read_source=source,
+        )
     assert case.store.snapshot() == case.before
 
 
@@ -359,15 +401,21 @@ def test_mutable_trigger_edits_do_not_change_captured_frontend_authority(closed_
     case = closed_frontend
     original = case.fake_harness.read_history
     observed = []
+
     def changed(request):
         observed.append(request.session)
         data = json.loads(case.descriptor)
         data["triggers"] = {}
         case.session.atomic_json(case.target.path, data)
         return original(request)
+
     case.fake_harness.read_history = changed
-    assert case.supervisor.finalize(case.receipt, {"claude": case.fake_harness},
-                                    case.workspace.environment) is True
+    assert (
+        case.supervisor.finalize(
+            case.receipt, {"claude": case.fake_harness}, case.workspace.environment
+        )
+        is True
+    )
     assert len(observed) == 1 and observed[0] == case.native
     assert len(case.store.snapshot().events) == 2
     assert json.loads(case.target.path.read_bytes())["triggers"] == {}
@@ -381,6 +429,7 @@ def test_new_frontend_published_before_commit_is_caught_by_target_cas(closed_fro
     case.listen(other)
     original = case.session.mutation_lock
     interleaved = []
+
     @contextmanager
     def lock(target, timeout=15):
         if target.path == case.target.path and not interleaved:
@@ -391,7 +440,12 @@ def test_new_frontend_published_before_commit_is_caught_by_target_cas(closed_fro
                 interleaved.append(True)
         with original(target, timeout):
             yield
+
     monkeypatch.setattr(case.session, "mutation_lock", lock)
-    assert case.supervisor.finalize(case.receipt, {"claude": case.fake_harness},
-                                    case.workspace.environment) is False
+    assert (
+        case.supervisor.finalize(
+            case.receipt, {"claude": case.fake_harness}, case.workspace.environment
+        )
+        is False
+    )
     assert interleaved == [True] and case.store.snapshot() == case.before

@@ -204,12 +204,9 @@ def seed_source(target, environment, *, prior_turns=1, timeout=10):
     decoded = adapter.read_history(ReadHistoryRequest(written.session, timeout))
     assert [event.content for event in decoded.events] == [event.content for event in values]
     with HistoryStore(target).writer(create=True, timeout=timeout) as writer:
-        snapshot = writer.checkpoint(
+        snapshot = writer.collect(
             SourceIdentity("codex", written.session.session_id),
             decoded.events,
-            decoded.cursor,
-            initialize_source=True,
-            history_context=written.session.history_context,
         )
     assert len(snapshot.events) == len(values)
     return written.session.session_id

@@ -399,7 +399,7 @@ def test_interleaved_calls_hold_crossing_resolved_span_and_commit_complete_suffi
     store = HistoryStore(Target(tmp_path / "agent.json", tmp_path))
     source = SourceIdentity("antigravity", SID)
     with store.writer(create=True) as writer:
-        writer.checkpoint(source, pending.events, pending.cursor)
+        writer.collect(source, pending.events)
     complete = fixture([*prefix_rows, generic(b)])
     suffix = history.decode(complete, SID, pending.cursor)
     assert [e.kind for e in suffix.events] == [
@@ -409,9 +409,7 @@ def test_interleaved_calls_hold_crossing_resolved_span_and_commit_complete_suffi
         EventKind.TOOL_RESULT,
     ]
     with store.writer() as writer:
-        value = writer.checkpoint(
-            source, suffix.events, suffix.cursor, validated_from=pending.cursor
-        )
+        value = writer.collect(source, history.decode(complete, SID).events)
     assert len(value.events) == 5 and suffix.cursor.record_count == 5
     assert history.decode(complete, SID, suffix.cursor).events == ()
 

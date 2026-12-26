@@ -180,14 +180,13 @@ def test_incomplete_physical_tail_does_not_advance_then_complete_suffix(tmp_path
     assert len(codec.decode(initial + addition, SID, tmp_path, previous).events) == 2
 
 
-def test_real_core_v3_unread_transition_reload_and_repeat(workspace):
+def test_real_core_full_unread_inbox_union_reload_and_repeat(workspace):
     adapter, store, path, _ = core_source(workspace)
     initial = raw(ordinary(workspace.work))
     path.write_bytes(initial)
-    old = v3(initial, workspace.work)
     source = SourceIdentity("claude", SID)
     with store.writer(create=True) as writer:
-        writer.checkpoint(source, codec.decode(initial, SID, workspace.work).events, old)
+        writer.collect(source, codec.decode(initial, SID, workspace.work).events)
     before = store.snapshot()
     content = initial + raw(inbox(workspace.work, parent=ASSISTANT, suffix=True))
     path.write_bytes(content)
@@ -195,7 +194,7 @@ def test_real_core_v3_unread_transition_reload_and_repeat(workspace):
     assert result.added_count == 2
     after = HistoryStore(store.target).snapshot()
     assert after.events[:2] == before.events and after.losses == before.losses
-    assert after.sessions[source.key].cursor.format_version == codec.FORMAT
+    assert after.sessions == {} and "cursor" not in store.index_path.read_text()
     assert (
         synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
         == 0
@@ -203,55 +202,104 @@ def test_real_core_v3_unread_transition_reload_and_repeat(workspace):
     assert store.snapshot() == after and path.read_bytes() == content
 
 
-def test_core_consumed_inbox_refusal_keeps_canonical_and_native(workspace):
+def test_old_completed_checkpoint_rescan_recovers_recognized_inbox_by_id(workspace):
+    from dataclasses import asdict
+
+    from git_harness import history
+
     adapter, store, path, _ = core_source(workspace)
     content = raw(inbox(workspace.work))
     path.write_bytes(content)
-    current = codec.decode(content, SID, workspace.work)
+    full = codec.decode(content, SID, workspace.work)
     old = codec._all(content, SID, workspace.work, inbox=False)
     source = SourceIdentity("claude", SID)
+    loss = codec.LossCounter("claude.native_metadata", 1)
     with store.writer(create=True) as writer:
-        writer.checkpoint(
-            source,
-            old.events,
-            replace(current.cursor, format_version=codec._CHANNEL_FORMAT),
-            losses=(codec.LossCounter("claude.native_metadata", 1),),
-        )
-    before = store.snapshot()
-    with pytest.raises(HistoryConflict, match="consumed incompatible Inbox"):
-        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2))
-    assert store.snapshot() == before and path.read_bytes() == content
+        saved = writer.collect(source, old.events, losses=(loss,))
+    # Actual completed v1 index bytes: old cursor is conversion data, not new admission.
+    index = history._empty_index()
+    index.update(
+        revision=1,
+        event_count=len(old.events),
+        source=asdict(source),
+        sessions={
+            source.key: history._checkpoint_record(
+                history.SessionCheckpoint(
+                    source,
+                    replace(full.cursor, format_version=codec._CHANNEL_FORMAT),
+                    saved.boundary,
+                    generation=1,
+                    source_losses=(loss,),
+                )
+            )
+        },
+        segments=[asdict(segment) for segment in saved.segments],
+        identities={event.event_id: history._payload_digest(event) for event in old.events},
+        losses=[asdict(loss)],
+        last_date=saved.segments[-1].name[:10],
+    )
+    store.index_path.write_bytes(history._encode(index) + b"\n")
+    previous = tuple(old.events)
+    result = synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2))
+    assert result.added_count == 1
+    after = HistoryStore(store.target).snapshot()
+    assert after.events == full.events and after.losses == (loss,)
+    assert all(event in after.events for event in previous)
+    assert (
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+        == 0
+    )
+    assert HistoryStore(store.target).snapshot() == after and path.read_bytes() == content
 
 
-def test_core_original_imported_v3_boundary_survives_transition_reload(workspace):
+def test_original_import_identity_survives_full_inbox_collection_reload(workspace):
+    import json
+
+    from git_harness import history, history_origins
+    from git_harness.session import atomic_json, read_registration
+
     adapter, store, path, _ = core_source(workspace)
     content = raw(ordinary(workspace.work))
     path.write_bytes(content)
-    snapshot = codec.decode(content, SID, workspace.work)
-    old = v3(content, workspace.work)
+    full = codec.decode(content, SID, workspace.work)
     source = SourceIdentity("claude", SID)
-    original = SourceIdentity("claude", "50000000-0000-4000-8000-000000000001")
+    original_sid = "50000000-0000-4000-8000-000000000001"
+    events = tuple(
+        replace(event, provenance=replace(event.provenance, session_id=original_sid))
+        for event in full.events
+    )
+    events = tuple(
+        replace(event, event_id=history.canonical_event_id(event.provenance)) for event in events
+    )
     with store.writer(create=True) as writer:
-        events = tuple(
-            replace(x, provenance=replace(x.provenance, session_id=original.session_id))
-            for x in snapshot.events
-        )
-        writer.checkpoint(original, events, replace(old, session_id=original.session_id))
-        intent = writer.begin_import("claude")
-        writer.complete_import(intent["id"], source, old, writer.snapshot.boundary, verified=True)
-    before = store.snapshot()
-    imported = before.sessions[source.key]
+        writer.collect(SourceIdentity("claude", original_sid), events)
+    data = read_registration(store.target)
+    location = {"cwd": str(workspace.work), "context": None, "path": str(path)}
+    identity = {
+        "canonical": [event.event_id for event in events],
+        "native": {event.event_id: history._payload_digest(event) for event in full.events},
+        "location": location,
+    }
+    data["claude"].update(
+        history_cwd=str(workspace.work),
+        history_path=str(path),
+        history_import=json.dumps({"imports": {SID: identity}, "unresolved": None}),
+    )
+    atomic_json(store.target.path, data)
     content += raw(inbox(workspace.work, parent=ASSISTANT, suffix=True))
     path.write_bytes(content)
     request = SyncRequest(2, expected_source=source)
     assert synchronize(store, {"claude": adapter}, workspace.environment, request).added_count == 2
     after = HistoryStore(store.target).snapshot()
-    current = after.sessions[source.key]
-    assert current.imported_cursor == imported.imported_cursor == old
-    assert current.projection == imported.projection
-    assert current.import_id == imported.import_id
-    assert current.cursor.format_version == codec.FORMAT
-    assert after.events[:2] == before.events
+    assert len(after.events) == 4 and all(event in after.events for event in events)
+    copied_ids = {event.event_id for event in events}
+    assert [event.role.value for event in after.events if event.event_id not in copied_ids] == [
+        "user",
+        "assistant",
+    ]
+    assert (
+        history_origins.import_identity(read_registration(store.target)["claude"], SID) == identity
+    )
     assert (
         synchronize(
             HistoryStore(store.target), {"claude": adapter}, workspace.environment, request
@@ -259,44 +307,6 @@ def test_core_original_imported_v3_boundary_survives_transition_reload(workspace
         == 0
     )
     assert HistoryStore(store.target).snapshot() == after and path.read_bytes() == content
-
-
-@pytest.mark.parametrize("change", ["unknown", "reverse", "v2", "same_position", "other_adapter"])
-def test_core_default_or_unqualified_format_change_refuses(workspace, change):
-    _, store, _, _ = core_source(workspace)
-    initial = raw(ordinary(workspace.work))
-    decoded = codec.decode(initial, SID, workspace.work)
-    old = replace(decoded.cursor, format_version=codec._CHANNEL_FORMAT)
-    new = replace(
-        decoded.cursor,
-        record_count=decoded.cursor.record_count + 1,
-        byte_offset=decoded.cursor.byte_offset + 10,
-    )
-    source = SourceIdentity("claude", SID)
-    events = decoded.events
-    if change == "unknown":
-        new = replace(new, format_version="unknown")
-    elif change == "reverse":
-        old, new = (
-            replace(old, format_version=codec.FORMAT),
-            replace(new, format_version=codec._CHANNEL_FORMAT),
-        )
-    elif change == "v2":
-        old = replace(old, format_version=codec._PREVIOUS_FORMAT)
-    elif change == "same_position":
-        new = decoded.cursor
-    elif change == "other_adapter":
-        source = SourceIdentity("other", SID)
-        old, new = replace(old, harness="other"), replace(new, harness="other")
-        events = tuple(
-            replace(x, provenance=replace(x.provenance, harness="other")) for x in events
-        )
-    with store.writer(create=True) as writer:
-        writer.checkpoint(source, events, old)
-    before = store.snapshot()
-    with store.writer() as writer, pytest.raises(HistoryConflict, match="lineage"):
-        writer.checkpoint(source, (), new, validated_from=old)
-    assert store.snapshot() == before
 
 
 @pytest.mark.parametrize("change", ["selection", "context"])

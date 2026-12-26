@@ -142,14 +142,13 @@ def test_ring_uses_existing_core_verbose_not_native_override(tmp_path):
 
 @pytest.fixture
 def git_cycle(tmp_path, monkeypatch):
-    import hashlib
     import json
     import shutil
+    from dataclasses import replace
 
     from git_harness.history import (
         EventKind,
         MessageContent,
-        NativeCursor,
         PortableEvent,
         Provenance,
         Role,
@@ -201,20 +200,13 @@ def git_cycle(tmp_path, monkeypatch):
         )
         for index, (text, role) in enumerate(((USERS[0], Role.USER), (REPLIES[0], Role.ASSISTANT)))
     )
+    from git_harness.history import canonical_event_id
+
+    events = tuple(
+        replace(event, event_id=canonical_event_id(event.provenance)) for event in events
+    )
     with case.store.writer() as writer:
-        writer.checkpoint(
-            SourceIdentity("codex", "source-SID"),
-            events,
-            NativeCursor(
-                "codex",
-                "source-SID",
-                "fixture",
-                2,
-                hashlib.sha256(b"native-prefix").hexdigest(),
-                last_record_id=str(native),
-            ),
-            history_context=str(native),
-        )
+        writer.collect(SourceIdentity("codex", "source-SID"), events)
     return case, source, receiving, native, local_config
 
 
@@ -222,7 +214,6 @@ def git_cycle(tmp_path, monkeypatch):
 def test_actual_git_handoff_whitelists_shared_files_and_archives_closed_source(
     git_cycle, monkeypatch, generated_ignores
 ):
-    from git_harness.history import SourceIdentity
 
     case, source, receiving, native, local_config = git_cycle
     if generated_ignores:
@@ -257,7 +248,7 @@ def test_actual_git_handoff_whitelists_shared_files_and_archives_closed_source(
     assert case.workspace is receiving and Path.cwd() == receiving.work
     assert os.environ["HOME"] == receiving.environment["HOME"]
     assert case.store.snapshot().events == events and not case.store.snapshot().sessions
-    assert SourceIdentity("codex", "source-SID").key in case.store.snapshot().portable_sessions
+    assert {event.provenance.session_id for event in case.store.snapshot().events} == {"source-SID"}
     assert not case.target.runtime_directory.exists() and not case.store.runtime.exists()
     assert local_config.read_bytes() == configured and not (case.cwd / "AGENTS.md").exists()
     assert not (Path(case.env["HOME"]) / ".codex/native.jsonl").exists()
@@ -580,7 +571,8 @@ def test_controlled_codex_seed_round_trips_actual_codec_and_core(
     snapshot = HistoryStore(target).snapshot()
     assert neutral(snapshot.events) == pairs(prior_turns - 1)
     assert len(snapshot.events) == 2 * prior_turns
-    assert any(mapping.source.session_id == sid for mapping in snapshot.sessions.values())
+    assert {event.provenance.session_id for event in snapshot.events} == {sid}
+    assert snapshot.sessions == {} and "cursor" not in HistoryStore(target).index_path.read_text()
 
 
 def test_completion_diagnostic_launches_only_codex_with_ten_fixture_messages(tmp_path, monkeypatch):

@@ -40,7 +40,7 @@ def assert_closed_worker(monitor):
     record = service._record(records[0], "timers")
     proof = service._worker_state(monitor.spec.target, record)
     assert proof["state"] == "closed"
-    path = monitor.spec.target.runtime_directory / f"worker-{proof['fingerprint']}.lock"
+    path = monitor.spec.target.path.parent / "timers" / f".worker-{proof['fingerprint']}.lock"
     with service._lease(path):
         pass  # Context/resource completion is distinct from this test process's exit.
 

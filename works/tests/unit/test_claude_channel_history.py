@@ -192,7 +192,7 @@ def test_actual_codec_core_sync_preserves_user_and_assistant_without_native_rewr
     assert path.read_bytes() == before
 
 
-def test_core_old_omitted_prefix_cannot_rewrite_existing_canonical_history(workspace, monkeypatch):
+def test_core_full_rescan_unions_newly_recognized_channel_identity(workspace, monkeypatch):
     adapter, store, path, before = core_source(workspace)
     actual_read = adapter.read_history
 
@@ -211,9 +211,15 @@ def test_core_old_omitted_prefix_cannot_rewrite_existing_canonical_history(works
     )
     previous = store.snapshot()
     monkeypatch.setattr(adapter, "read_history", actual_read)
-    with pytest.raises(HistoryConflict, match="graph-v2.*channel"):
-        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2))
-    assert store.snapshot() == previous and path.read_bytes() == before
+    result = synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2))
+    assert result.added_count == 1 and all(
+        event in store.snapshot().events for event in previous.events
+    )
+    assert len(store.snapshot().events) == 2 and path.read_bytes() == before
+    assert (
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+        == 0
+    )
 
 
 def legacy_core_source(workspace, monkeypatch):
@@ -238,7 +244,7 @@ def legacy_core_source(workspace, monkeypatch):
     return adapter, store, path, before, store.snapshot()
 
 
-def test_real_core_ordinary_v2_noop_and_append_keep_exact_legacy_lineage(workspace, monkeypatch):
+def test_real_core_full_ordinary_noop_and_append_preserve_event_identity(workspace, monkeypatch):
     adapter, store, path, before, previous = legacy_core_source(workspace, monkeypatch)
     assert (
         synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
@@ -259,10 +265,7 @@ def test_real_core_ordinary_v2_noop_and_append_keep_exact_legacy_lineage(workspa
     )
     after = store.snapshot()
     assert after.events[: len(previous.events)] == previous.events
-    assert all(
-        checkpoint.cursor.format_version == codec._PREVIOUS_FORMAT
-        for checkpoint in after.sessions.values()
-    )
+    assert after.sessions == {} and "cursor" not in store.index_path.read_text()
     assert (
         synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
         == 0
@@ -270,7 +273,7 @@ def test_real_core_ordinary_v2_noop_and_append_keep_exact_legacy_lineage(workspa
     assert store.snapshot() == after and path.read_bytes() == current
 
 
-def test_real_core_v2_selected_channel_refuses_before_any_canonical_publication(
+def test_real_core_full_read_collects_selected_channel_after_ordinary_context(
     workspace, monkeypatch
 ):
     adapter, store, path, before, previous = legacy_core_source(workspace, monkeypatch)
@@ -279,9 +282,11 @@ def test_real_core_v2_selected_channel_refuses_before_any_canonical_publication(
     addition[1].update(uuid="20000000-0000-4000-8000-000000000002", parentUuid=addition[0]["uuid"])
     current = before + raw(addition)
     path.write_bytes(current)
-    with pytest.raises(HistoryConflict, match="graph-v2.*channel"):
-        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2))
-    assert store.snapshot() == previous and path.read_bytes() == current
+    result = synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2))
+    assert result.added_count == 2 and all(
+        event in store.snapshot().events for event in previous.events
+    )
+    assert len(store.snapshot().events) == 4 and path.read_bytes() == current
 
 
 def test_real_core_v2_unselected_channel_metadata_is_not_a_blanket_refusal(workspace, monkeypatch):
@@ -296,10 +301,7 @@ def test_real_core_v2_unselected_channel_metadata_is_not_a_blanket_refusal(works
     )
     after = store.snapshot()
     assert after.events == previous.events
-    assert all(
-        checkpoint.cursor.format_version == codec._PREVIOUS_FORMAT
-        for checkpoint in after.sessions.values()
-    )
+    assert after.sessions == {} and "cursor" not in store.index_path.read_text()
     assert (
         synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
         == 0
@@ -330,9 +332,7 @@ def legacy_prefix_with_inactive_root(cwd):
     return prefix, portable.events, cursor
 
 
-def test_real_core_v2_checkpoint_inactive_root_noop_and_later_leaf_preserve_selection(
-    workspace, monkeypatch
-):
+def test_real_core_full_rescan_keeps_union_when_native_leaf_changes(workspace, monkeypatch):
     adapter, store, path, _ = core_source(workspace)
     prefix, events, cursor = legacy_prefix_with_inactive_root(workspace.work)
     path.write_bytes(prefix)
@@ -354,11 +354,12 @@ def test_real_core_v2_checkpoint_inactive_root_noop_and_later_leaf_preserve_sele
     )
     before = store.snapshot()
     monkeypatch.setattr(adapter, "read_history", actual_read)
-    assert (
-        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
-        == 0
-    )
-    assert store.snapshot() == before
+    full = codec.decode(prefix, SID, workspace.work)
+    result = synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2))
+    assert result.added_count == 1
+    assert all(event in store.snapshot().events for event in before.events)
+    assert all(event in store.snapshot().events for event in full.events)
+    before = store.snapshot()
     current = prefix + raw([{"type": "last-prompt", "leafUuid": ASSISTANT}])
     path.write_bytes(current)
     assert (
@@ -367,10 +368,7 @@ def test_real_core_v2_checkpoint_inactive_root_noop_and_later_leaf_preserve_sele
     )
     after = store.snapshot()
     assert after.events == before.events and after.losses == before.losses
-    assert all(
-        checkpoint.cursor.format_version == codec._PREVIOUS_FORMAT
-        for checkpoint in after.sessions.values()
-    )
+    assert after.sessions == {} and "cursor" not in store.index_path.read_text()
     assert (
         synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
         == 0
