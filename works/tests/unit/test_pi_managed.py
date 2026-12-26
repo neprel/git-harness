@@ -389,3 +389,37 @@ def test_completed_sdk_call_is_submission_without_receipt(scope, monkeypatch):
     result = managed.ManagedAdapter().send(SendRequest(session, "literal", 1, session.owner))
     assert result.status is DeliveryStatus.ACCEPTED
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize("change", [None, "no-opt-in", "has-leaf", "prior-cursor", "changed-sdk"])
+def test_live_zero_turn_waits_for_exact_empty_sdk_without_fabricated_cursor(
+    scope, monkeypatch, change
+):
+    from git_harness.harnesses.base import MissingHistory
+
+    selected, value, path, calls = scope
+    original = managed.live_read(ReadHistoryRequest(selected, 1))
+    path.unlink()
+    value["leaf_id"] = "00000005" if change == "has-leaf" else None
+    if change == "changed-sdk":
+        exchange = protocol.exchange
+        seen = []
+        def changing(*args, **kwargs):
+            reply = exchange(*args, **kwargs)
+            seen.append(True)
+            if len(seen) == 2:
+                reply["native"]["leaf_id"] = "00000005"
+            return reply
+        monkeypatch.setattr(protocol, "exchange", changing)
+    request = ReadHistoryRequest(
+        selected, 1, cursor=original.cursor if change == "prior-cursor" else None,
+        allow_empty=change != "no-opt-in",
+    )
+    if change is None:
+        result = managed.live_read(request)
+        assert isinstance(result, MissingHistory) and result.reason == "empty"
+        assert len(calls) == 5  # Initial stable read3 + exact empty SDK before/after2.
+    else:
+        with pytest.raises(HistoryConflict):
+            managed.live_read(request)
+    assert not path.exists()

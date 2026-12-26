@@ -202,6 +202,10 @@ def live_read(request):
             after = os.fstat(stream.fileno())
         selected = path.stat()
     except FileNotFoundError as error:
+        if request.allow_empty and request.cursor is None and first["leaf_id"] is None:
+            second = current(session, budget)
+            if first == second and not path.exists():
+                return MissingHistory(session, "empty")
         # SDK assigns the path before first persistence. Absence is not an empty
         # branch and must not cause common sync to restore/create another SID.
         raise HistoryConflict("Pi native history has not been verified on disk") from error

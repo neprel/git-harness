@@ -314,3 +314,41 @@ def test_published_session_inventory_is_bounded_and_preserves_other_sessions(tmp
             storage.materialize(source)
         assert not list(home.rglob("*.jsonl"))
     assert path.read_bytes() == raw
+
+
+@pytest.mark.parametrize("change", [None, "no-opt-in", "other-sid", "other-birth", "unknown"])
+def test_fresh_live_absence_needs_actual_same_native_metadata(tmp_path, monkeypatch, change):
+    import os
+    from types import SimpleNamespace
+
+    import psutil
+
+    from git_harness.harnesses.claude import metadata
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import RuntimeOwner
+
+    source = request(tmp_path)
+    storage.native_home(source.environment).mkdir()
+    identity = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+    selected = NativeSession("claude", SID, tmp_path,
+                             owner=RuntimeOwner("fixture-new-launch", identity))
+    observations = []
+    def observe(home, pid, sid, cwd, timeout):
+        observations.append(pid)
+        assert home == storage.native_home(source.environment) and 0 < timeout <= 10
+        return SimpleNamespace(
+            pid=identity.pid, created_at=identity.created_at + (change == "other-birth"),
+            session_id="other" if change == "other-sid" else SID, cwd=tmp_path, status="idle",
+        )
+    monkeypatch.setattr(metadata, "observe", observe)
+    if change == "unknown":
+        monkeypatch.setattr("git_harness.session.process_alive", lambda _: None)
+    selected_request = ReadHistoryRequest(selected, 10, allow_empty=change != "no-opt-in")
+    if change is None:
+        result = storage.read(selected_request, source.environment)
+        assert isinstance(result, MissingHistory) and result.reason == "empty"
+    else:
+        with pytest.raises(HistoryConflict, match="absence"):
+            storage.read(selected_request, source.environment)
+    assert len(observations) == (change not in {"no-opt-in", "unknown"})
+    assert not (storage.native_home(source.environment) / "projects").exists()

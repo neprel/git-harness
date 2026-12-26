@@ -194,6 +194,64 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
             sources=(source,) if source is not None else (),
         )
 
+    saved_pin = None
+    saved_source = None
+
+    def saved_context(source):
+        nonlocal saved_source
+        if saved_pin is None:
+            saved_source = source
+            raise failure("saved_history_required", "latest Native history is unavailable")
+        if source != saved_source:
+            raise failure("history_changed", "unavailable Native source changed after choice")
+        store.check_pin(saved_pin)
+        if not same_registration(registration(target), data):
+            raise failure("owner_changed", "selection changed after saved-history choice")
+
+    # Discover unavailable data with the existing read-only transaction before
+    # asking anything. Neither the choice nor cancellation holds a writer lock
+    # or creates a destination. Actual sync revalidates the chosen snapshot.
+    if not preview and snapshot is not None and snapshot.events:
+        choice_pin = store.pin()
+        try:
+            synchronize(
+                store, adapters, environment,
+                SyncRequest(timeout, harness=selected, dry_run=True),
+                _read_dry_run=False, _before_saved_context=saved_context,
+            )
+        except GitHarnessError as error:
+            if error.code != "saved_history_required":
+                raise
+            import sys
+
+            store.check_pin(choice_pin)
+            if not same_registration(registration(target), data):
+                raise failure(
+                    "owner_changed", "selection changed before saved-history choice"
+                ) from error
+            if not (sys.stdin.isatty() and sys.stdout.isatty()):
+                raise GitHarnessError(
+                    "saved_history_required", "latest Native history is unavailable",
+                    ExitCode.UNAVAILABLE,
+                    user_message="Run interactively to choose continuation from saved history.",
+                ) from error
+            try:
+                answer = input(
+                    "Latest Native history is unavailable. Continue from saved history? [y/N] "
+                ).strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                answer = "no"
+            if answer not in {"y", "yes"}:
+                raise failure(
+                    "cancelled", "saved-history continuation cancelled", ExitCode.SUCCESS
+                ) from error
+            store.check_pin(choice_pin)
+            if not same_registration(registration(target), data):
+                raise failure(
+                    "owner_changed", "selection changed during saved-history choice"
+                ) from error
+            saved_pin = choice_pin
+
     verified_empty_launch = plan is not None
     if verified_empty_launch:
         context = (
@@ -229,6 +287,7 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
             SyncRequest(timeout, harness=selected, dry_run=preview, enable=True),
             warning=warning,
             before_materialize=before_materialize,
+            _before_saved_context=saved_context if not preview else None,
         )
         history_pin = result.history_pin
         if result.history_status != "disabled":
@@ -462,14 +521,93 @@ def checkpoint_exit(
     return clean
 
 
+def checkpoint_running(target, store, adapters, environment, captured, identity, timeout, *,
+                       fresh=False):
+    """One bounded read from this foreground view, never adopt another selection."""
+    from .harnesses.base import DiscoverRequest, DiscoverResult
+    from .runtime import Budget
+    from .session import current_session, process_alive, same_native_recipient
+
+    budget = Budget(timeout)
+    before = registration(target)
+    if (before is None or before["harness"] != captured.harness
+            or before["agent_id"] != captured.owner.agent_id):
+        raise failure("owner_changed", "managed history selection was superseded")
+    selected = current_session(target, adapters, budget.remaining(), data=before,
+                               environment=environment)
+    observed = adapters[captured.harness].discover(DiscoverRequest(
+        target.launch_directory, environment, history_context=selected.history_context,
+        registration_path=target.path, timeout=budget.remaining(), launch_process=identity,
+    ))
+    if not isinstance(observed, DiscoverResult) or not observed.evidence:
+        raise failure("uncertain_owner", "managed frontend is unavailable for checkpoint")
+    native = observed.session
+    if not isinstance(native, NativeSession) or native.owner is None:
+        raise failure("uncertain_owner", "managed frontend association is unavailable")
+    native = replace(native, owner=replace(native.owner, agent_id=before["agent_id"]))
+    frontend = observed.frontend or native.owner.process
+    if (not process_descends(frontend, identity)
+            or not same_native_recipient(native, selected)):
+        raise failure("owner_changed", "another frontend owns the history selection")
+
+    def guard():
+        if not same_registration(registration(target), before):
+            raise failure("owner_changed", "managed history selection changed")
+        if process_alive(frontend) is not True or process_alive(identity) is not True:
+            raise failure("uncertain_owner", "managed frontend lifetime is unavailable")
+        budget.remaining()
+
+    guard()
+    return synchronize(
+        store, adapters, environment,
+        SyncRequest(budget.remaining(), enable=False, require_owner=True,
+                    expected_owner=selected.owner,
+                    expected_source=SourceIdentity(selected.harness, selected.session_id),
+                    allow_empty=fresh and selected.session_id == captured.session_id),
+        _checkpoint_guard=guard, _captured_read_source=selected,
+    )
+
+
+def wait_with_checkpoints(child, checkpoint, *, warning):
+    """Serialized five-second opportunities; slow work never creates a backlog."""
+    stopped, warned = False, False
+    while True:
+        try:
+            return child.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            if stopped:
+                continue
+            try:
+                checkpoint()
+            except (OSError, ValueError, GitHarnessError, psutil.Error) as error:
+                from .diagnostics import warn_exception
+
+                stopped = isinstance(error, GitHarnessError) and error.code == "owner_changed"
+                warn_exception("warning: managed history checkpoint failed", error)
+                if not warned:
+                    warning("managed history checkpoint unavailable; Native UI continues")
+                    warned = True
+            except KeyboardInterrupt:
+                pass  # A terminal signal during a read also belongs to Native.
+            else:
+                warned = False
+        except KeyboardInterrupt:
+            continue  # Native owns the shared terminal signal and exit status.
+
+
 def interactive(
     target: Target, store: HistoryStore, adapters: Mapping[str, Harness],
     environment: Mapping[str, str], harness: str | None, timeout: float, *,
     warning: Callable[[str], None],
 ) -> int:
-    data, prepared = prepare(
-        target, store, adapters, environment, harness, timeout, preview=False, warning=warning
-    )
+    try:
+        data, prepared = prepare(
+            target, store, adapters, environment, harness, timeout, preview=False, warning=warning
+        )
+    except GitHarnessError as error:
+        if error.code == "cancelled":
+            return 0
+        raise
     guard(target, data, adapters, timeout, store=store, expected_history=prepared.history_pin)
     if prepared.plan.empty_resume:
         # Fresh owning IO is outside all publication locks; pin/CAS follows it.
@@ -527,12 +665,15 @@ def interactive(
             warning(f"saved triggers restore failed ({code})")
         except KeyboardInterrupt:
             pass
-    while True:
-        try:
-            code = child.wait()
-            break
-        except KeyboardInterrupt:
-            continue
+    def checkpoint():
+        if captured is not None and identity is not None:
+            checkpoint_running(
+                target, store, adapters, environment, captured, identity, timeout,
+                fresh=(prepared.session_id is None and not prepared.migration)
+                or prepared.plan.empty_resume,
+            )
+
+    code = wait_with_checkpoints(child, checkpoint, warning=warning)
     clean = True
     if not prepared.plan.finalizes_history:
         if captured is None:

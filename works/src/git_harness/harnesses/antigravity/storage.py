@@ -40,6 +40,11 @@ def read(request):
             return MissingHistory(request.session)
         from ...session import process_alive
 
+        if (request.allow_empty and request.cursor is None and request.session.owner
+                and process_alive(request.session.owner.process) is True
+                and runtime.current(request.session, budget.remaining()).available is True
+                and not path.exists()):
+            return MissingHistory(request.session, "empty")
         if request.session.owner and process_alive(request.session.owner.process) is False:
             return MissingHistory(
                 request.session,

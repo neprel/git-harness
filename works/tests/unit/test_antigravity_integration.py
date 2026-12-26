@@ -1128,3 +1128,23 @@ def test_native_callback_cannot_use_observer_path_for_bare_entry(source, monkeyp
     source.parent.parent = lambda: None
     with pytest.raises(HistoryConflict):
         runtime.native_parent()
+
+
+@pytest.mark.parametrize("change", [None, "no-opt-in", "selection", "unknown"])
+def test_fresh_live_zero_turn_requires_current_native_association(source, monkeypatch, change):
+    from git_harness.harnesses.base import MissingHistory
+
+    selected = source.publish()
+    monkeypatch.setattr("git_harness.session.process_alive", lambda _: True)
+    if change == "selection":
+        source.publish({**source.payload, "session_id": OTHER, "conversation_id": OTHER})
+    if change == "unknown":
+        source.alive[0] = None
+    request = ReadHistoryRequest(selected, 1, allow_empty=change != "no-opt-in")
+    if change is None:
+        result = storage.read(request)
+        assert isinstance(result, MissingHistory) and result.reason == "empty"
+    else:
+        with pytest.raises(HistoryConflict):
+            storage.read(request)
+    assert not selected.history_path.exists()

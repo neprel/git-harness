@@ -348,3 +348,117 @@ def test_parent_cleans_only_its_created_workers_after_child_exit(
     ) == native_code
     assert calls == ["created-worker", "child-exited", "closed-exact-workers"]
     assert bool(warnings) == restore_failure
+
+
+@pytest.fixture
+def unavailable_saved(context):
+    from git_harness.history import (
+        EventKind,
+        MessageContent,
+        PortableEvent,
+        Provenance,
+        Role,
+        SyncRequest,
+        synchronize,
+    )
+    target, adapters = context
+    adapter = adapters["alpha"]
+    event = PortableEvent("saved-event", Provenance("fixture", "source", 0),
+                          EventKind.MESSAGE, MessageContent("saved conversation"), Role.USER)
+    adapter.create("A", [event])
+    store = HistoryStore(target)
+    synchronize(store, adapters, {}, SyncRequest(1))
+    return target, adapters, store
+
+
+@pytest.mark.parametrize("kind", ["missing", "unavailable"])
+@pytest.mark.parametrize("answer", ["yes", "no", "noninteractive"])
+def test_saved_context_choice_is_explicit_outside_locks_and_creates_once(
+    unavailable_saved, monkeypatch, kind, answer
+):
+    import sys
+    from concurrent.futures import ThreadPoolExecutor
+
+    from git_harness.session import mutation_lock
+
+    target, adapters, store = unavailable_saved
+    adapter = adapters["alpha"]
+    if kind == "missing":
+        adapter.path("A").unlink()
+    else:
+        adapter.fail_reads.add("A")
+    before, descriptor = store.pin(), target.path.read_bytes()
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: answer != "noninteractive")
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: answer != "noninteractive")
+    questions = []
+    def unlocked():
+        with mutation_lock(store.lock_target, 0.2), mutation_lock(target, 0.2):
+            return True
+    def choose(prompt):
+        questions.append(prompt)
+        assert "saved history" in prompt and "unavailable" in prompt
+        with ThreadPoolExecutor(1) as executor:
+            assert executor.submit(unlocked).result(timeout=1)
+        assert not adapter.writes and store.pin() == before
+        return answer
+    monkeypatch.setattr("builtins.input", choose)
+    if answer == "yes":
+        _, result = launch.prepare(target, store, adapters, {}, None, 1,
+                                   preview=False, warning=lambda _: None)
+        assert result.session_id == adapter.writes[0] != "A"
+        assert len(adapter.writes) == 1 and len(store.snapshot().events) == 1
+    else:
+        with pytest.raises(GitHarnessError) as error:
+            launch.prepare(target, store, adapters, {}, None, 1,
+                           preview=False, warning=lambda _: None)
+        assert error.value.code == ("cancelled" if answer == "no" else "saved_history_required")
+        assert not adapter.writes and store.pin() == before
+    assert len(questions) == (answer != "noninteractive")
+    assert target.path.read_bytes() == descriptor
+
+
+@pytest.mark.parametrize("change", ["canonical", "selection", "corrupt-source"])
+def test_saved_choice_never_overrides_corruption_or_concurrent_selection(
+    unavailable_saved, monkeypatch, change
+):
+    import sys
+
+    from git_harness.history import HistoryConflict
+
+    target, adapters, store = unavailable_saved
+    adapter = adapters["alpha"]
+    if change == "corrupt-source":
+        value = adapter.data("A")
+        value["records"][0]["content"]["text"] = "rewritten prefix"
+        adapter.save("A", value)
+    else:
+        adapter.path("A").unlink()
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+    def choose(prompt):
+        assert change != "corrupt-source"
+        if change == "selection":
+            data = launch.registration(target)
+            atomic_json(target.path, {**data, "harness": "other", "other": {"session_id": "B"}})
+        else:
+            # Exact known history basis changes while the choice is displayed.
+            with store.writer() as writer:
+                writer.pair()
+            store.local_path.write_bytes(store.local_path.read_bytes() + b" ")
+        return "yes"
+    monkeypatch.setattr("builtins.input", choose)
+    with pytest.raises((GitHarnessError, HistoryConflict)):
+        launch.prepare(target, store, adapters, {}, None, 1, preview=False, warning=lambda _: None)
+    assert not adapter.writes
+
+
+def test_saved_context_print_preview_never_prompts_or_materializes(unavailable_saved, monkeypatch):
+    target, adapters, store = unavailable_saved
+    adapter = adapters["alpha"]
+    adapter.path("A").unlink()
+    before = store.pin()
+    monkeypatch.setattr("builtins.input", lambda _: pytest.fail("preview prompt"))
+    _, result = launch.prepare(target, store, adapters, {}, None, 1,
+                               preview=True, warning=lambda _: None)
+    assert result.migration and result.plan is None
+    assert not adapter.writes and store.pin() == before

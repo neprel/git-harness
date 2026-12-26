@@ -2028,6 +2028,7 @@ class _Synchronization:
         read_dry_run=None,
         checkpoint_guard=None,
         captured_read_source=None,
+        before_saved_context=None,
     ):
         from .harnesses.base import clean_environment
 
@@ -2037,6 +2038,7 @@ class _Synchronization:
         self.warnings, self.reads, self.processed, self.missing = [], {}, set(), set()
         self.recovered = False
         self.before_materialize = before_materialize
+        self.before_saved_context = before_saved_context
         self.checkpoint_guard = checkpoint_guard
         self.captured_read_source = captured_read_source
         self.initial = writer.snapshot
@@ -2291,9 +2293,29 @@ class _Synchronization:
         if source.key in self.processed:
             return
         previous = self.writer.snapshot.sessions.get(source.key)
-        result = self.read(source, previous.cursor if previous else None)
+        try:
+            result = self.read(source, previous.cursor if previous else None)
+        except GitHarnessError as error:
+            if (error.code != "native_history_unavailable"
+                    or self.before_saved_context is None
+                    or self.request.expected_source is not None
+                    or not self.writer.snapshot.events
+                    or self.initial.pending_import):
+                raise
+            # A run may explicitly choose this validated saved snapshot. The
+            # caller makes that choice outside storage locks, never here.
+            self.before_saved_context(source)
+            self.processed.add(source.key)
+            self.missing.add(source.key)
+            self.warn(
+                "Latest Native data is unavailable; using saved history, not current context."
+            )
+            return
         self.processed.add(source.key)
         if isinstance(result, MissingHistory):
+            if (self.before_saved_context is not None and self.writer.snapshot.events
+                    and self.request.expected_source is None):
+                self.before_saved_context(source)
             if self.request.expected_source is not None and (
                 previous is not None
                 or self.writer.snapshot.events
@@ -2682,6 +2704,7 @@ def synchronize(
     _read_dry_run: bool | None = None,
     _checkpoint_guard: Callable[[], None] | None = None,
     _captured_read_source: NativeSession | None = None,
+    _before_saved_context: Callable[[SourceIdentity], None] | None = None,
 ) -> SyncResult:
     """Shared command/run synchronization, with exact read-only preview semantics."""
     from .session import NativeSession, read_registration
@@ -2754,4 +2777,5 @@ def synchronize(
             request.dry_run if _read_dry_run is None else _read_dry_run,
             _checkpoint_guard,
             _captured_read_source,
+            _before_saved_context,
         ).execute()

@@ -329,8 +329,13 @@ class OwnedAdapter(Adapter):
                         or not row.direct_input
                         or row.ephemeral
                         or row.parent_id is not None
-                        or row.path is None
                     ):
+                        raise api.APIError("Codex native history root is unavailable")
+                    if row.path is None:
+                        if (request.allow_empty and request.cursor is None
+                                and storage.absent_source(native, budget.remaining())
+                                and client.empty(native.session_id, native.launch_directory)):
+                            return MissingHistory(native, "empty")
                         raise api.APIError("Codex native history root is unavailable")
                 native = replace(native, history_path=row.path)
                 request = replace(request, session=native, timeout=budget.remaining())

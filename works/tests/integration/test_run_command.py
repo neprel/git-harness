@@ -457,11 +457,16 @@ def test_existing_configured_target_automatically_shares_saved_history(context):
     assert len(HistoryStore(target).snapshot().events) == 1
 
 
-def test_missing_enabled_history_restores_context_but_empty_missing_refuses_launch(context):
+def test_missing_enabled_history_requires_explicit_saved_context_choice(context, monkeypatch):
     target, a, b = context
     store = saved(context)
     synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
     a.path("A").unlink()
+    assert invoke(target) == 3
+    assert not a.requests and not a.writes
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+    monkeypatch.setattr("builtins.input", lambda prompt: "yes")
     assert invoke(target) == 0
     assert a.requests[-1].session_id == a.writes[0]
     assert a.requests[-1].session_id != "A"
@@ -1051,8 +1056,8 @@ def test_managed_run_restores_once_after_registration_without_endpoint_then_wait
         original = child.wait
 
         def wait(timeout=None):
-            if timeout is None:
-                observations.append("blocking")
+            if timeout == 5:
+                observations.append("bounded5")
                 ordinary_wait.set()
             return original(timeout=timeout)
 
@@ -1079,7 +1084,8 @@ def test_managed_run_restores_once_after_registration_without_endpoint_then_wait
             )
             stop_workers(target, 2, expected_owner=owner)
             assert read_workers(target, "timers") == read_workers(target, "watchers") == []
-            assert observations == ["blocking"]  # No registered-TUI restore polling.
+            assert observations and set(observations) == {"bounded5"}
+            # Five-second history opportunities never repeat saved-worker restore.
             assert read_registration(target)["triggers"] == definitions
         finally:
             fcntl.flock(gate, fcntl.LOCK_UN)

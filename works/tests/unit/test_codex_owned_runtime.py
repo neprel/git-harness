@@ -592,3 +592,34 @@ def test_managed_action_checks_native_target_before_probe_or_queue(
     else:
         assert ready.available is True and sent.status is DeliveryStatus.ACCEPTED
         assert sum(isinstance(call, tuple) and call[0] == "queue" for call in live.calls) == 1
+
+
+@pytest.mark.parametrize("change", [None, "no-opt-in", "nonempty", "known-source", "prior-cursor"])
+def test_live_absent_rollout_needs_complete_sdk_empty_and_fresh_request(
+    native, live, monkeypatch, change
+):
+    from git_harness.harnesses.base import MissingHistory
+
+    before = storage.read(ReadHistoryRequest(native, 1), {})
+    native.history_path.unlink()
+    storage._sidecar_path(read_context.home(native), native.session_id).unlink()
+    live.row = replace(live.row, path=None)
+    selected = replace(native, history_path=None)
+    checks = []
+    def empty(client, sid, cwd):
+        checks.append((sid, cwd))
+        return change != "nonempty"
+    monkeypatch.setattr(api.Client, "empty", empty, raising=False)
+    if change == "known-source":
+        selected = native
+    request = ReadHistoryRequest(
+        selected, 1, cursor=before.cursor if change == "prior-cursor" else None,
+        allow_empty=change != "no-opt-in",
+    )
+    if change is None:
+        result = runtime.OwnedAdapter().read_history(request)
+        assert isinstance(result, MissingHistory) and result.reason == "empty"
+        assert checks == [(native.session_id, native.launch_directory)]
+    else:
+        with pytest.raises(HistoryConflict):
+            runtime.OwnedAdapter().read_history(request)

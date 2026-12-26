@@ -238,9 +238,27 @@ def read(request, environment):
             request.allow_empty
             and request.cursor is None
             and native.owner is not None
-            and process_alive(native.owner.process) is False
         ):
-            return MissingHistory(resolved, "empty")
+            alive = process_alive(native.owner.process)
+            if alive is False:
+                return MissingHistory(resolved, "empty")
+            if alive is True and evidence is None:
+                from . import metadata
+
+                try:
+                    observed = metadata.observe(
+                        home, native.owner.process.pid, native.session_id,
+                        native.launch_directory, deadline - time.monotonic(),
+                    )
+                except metadata.MetadataUnknown as error:
+                    raise HistoryConflict("Claude fresh history absence is unverified") from error
+                if (observed.pid == native.owner.process.pid
+                        and observed.created_at == native.owner.process.created_at
+                        and observed.cwd == native.launch_directory
+                        and observed.session_id == native.session_id
+                        and observed.status in {"idle", "busy"}
+                        and not path.exists()):
+                    return MissingHistory(resolved, "empty")
         # An arbitrary UUID or supplied path does not attest native absence.
         # Only this implementation's validated fresh-import record does so.
         if evidence is None:
