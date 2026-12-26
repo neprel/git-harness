@@ -1767,6 +1767,10 @@ def test_postexit_pair_precedes_exact_external_fixture_cleanup(mode):
         "receiving-action",
         "receiving-ended",
         "receiving-sdk-error",
+        "receiving-old-loss",
+        "receiving-foreign-loss",
+        "receiving-canonical",
+        "receiving-read-map",
     ],
 )
 def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, workspace, change):
@@ -1812,27 +1816,47 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
         from git_harness.cli import build_parser
         from git_harness.defaults import Environment
         from git_harness.session import atomic_json,resolve_target
-        from tests.support.history_harness import HistoryHarness
+        from git_harness.harnesses.base import Capability,Unsupported
+        from git_harness.harnesses.pi.adapter import Adapter
+        from git_harness.harnesses.pi import history,storage,read_context
+        from git_harness.history_origins import preserve
+        from git_harness.session import NativeSession
         root=Path.cwd()
         target=resolve_target('.',root,Environment.from_environ(os.environ),create=True)
-        adapter=HistoryHarness('pi',root/'native')
+        adapter=Adapter()
+        adapter.discover=lambda req:Unsupported(Capability.DISCOVER,'file-only fixture')
         adapter.launch=lambda req:LaunchPlan((sys.executable,'-c','pass'),root,req.environment)
-        adapter.create('A',[PortableEvent('seed',Provenance('fixture','seed',0),
-            EventKind.MESSAGE,MessageContent('saved context'),Role.USER)])
+        sid_a='10000000-0000-4000-8000-000000000001'
+        events=[PortableEvent('seed',Provenance('fixture','seed',0),
+            EventKind.MESSAGE,MessageContent('saved context'),Role.USER),
+            PortableEvent('reply',Provenance('fixture','seed',1),
+            EventKind.MESSAGE,MessageContent('saved reply'),Role.ASSISTANT)]
+        agent=read_context.agent_directory(os.environ,root)
+        folder=storage.session_directory(agent,root)
+        storage._directory(folder)
+        path=folder/('2026-12-26T00-00-00-000Z_'+sid_a+'.jsonl')
+        path.write_bytes(history.serialize(events,sid_a,root).data);path.chmod(0o600)
+        native=NativeSession('pi',sid_a,root,history_path=path)
+        from dataclasses import replace
+        native=replace(native,history_context=read_context.encode(native,
+            agent_dir=agent,session_file=path,session_dir=folder))
         target.path.parent.mkdir(parents=True,exist_ok=True)
-        atomic_json(target.path,{'agent_id':'chosen','harness':'pi','pi':{'session_id':'A'}})
+        atomic_json(target.path,preserve(target,native,data={
+            'agent_id':'chosen','harness':'pi','pi':{'session_id':sid_a}}))
         store=HistoryStore(target)
         synchronize(store,{'pi':adapter},dict(os.environ),SyncRequest(3))
-        adapter.path('A').unlink()
+        path.unlink()
+        writes=[]
         original_write=adapter.write_history
         def delayed_write(request):
             (root/'import-entered').touch()
             while not (root/'allow-import').exists():time.sleep(.01)
-            return original_write(request)
+            result=original_write(request);writes.append(result.session.session_id)
+            return result
         adapter.write_history=delayed_write
         original_read=adapter.read_history
         def delayed_read(request):
-            if request.session.session_id!='A':
+            if request.session.session_id!=sid_a:
                 (root/'readback-entered').touch()
                 while not (root/'allow-readback').exists():time.sleep(.01)
             return original_read(request)
@@ -1843,7 +1867,7 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
         _,prepared=launch.prepare(requested,HistoryStore(requested),{'pi':adapter},dict(os.environ),
             'pi',3,preview=False,warning=lambda text:None)
         (root/'result.json').write_text(json.dumps({'sid':prepared.session_id,
-            'writes':len(adapter.writes)}))
+            'writes':len(writes)}))
         while not (root/'finish').exists():time.sleep(.01)
     """)
     from git_harness.harnesses.pi import native
@@ -1885,6 +1909,8 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
         elif change == "process":
             view.birth += 1
         if change is None or change.startswith("receiving-"):
+            from dataclasses import replace
+
             from git_harness import launch
             from git_harness.errors import GitHarnessError
             from git_harness.harnesses.base import (
@@ -1892,28 +1918,50 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 Capability,
                 DiscoverResult,
                 ProbeResult,
+                ReadHistoryResult,
                 Unsupported,
             )
+            from git_harness.harnesses.pi.adapter import Adapter
             from git_harness.session import NativeSession, RuntimeOwner, current_session, register
-            from tests.support.history_harness import HistoryHarness
 
+            baseline = store.snapshot()
+            baseline_index = store._index()
             view.choose_saved_history(data, pin)
             view.wait(lambda: (workspace.work / "import-entered").exists())
-            canonical = [event.event_id for event in store.snapshot().events]
             calls = {
                 "old": False,
                 "candidate": False,
                 "copied": False,
                 "published": False,
                 "sdk": 0,
+                "read": 0,
             }
             original_read = read_registration
             original_pump = view.pump
-            adapter = HistoryHarness("pi", workspace.work / "native")
+            adapter = Adapter()
+            owning_read = adapter.read_history
+
+            def read_receiving(request):
+                calls["read"] += 1
+                result = owning_read(
+                    replace(request, session=replace(request.session, owner=None, endpoints={}))
+                )
+                assert isinstance(result, ReadHistoryResult) and result.losses
+                if change == "receiving-read-map":
+                    changed = original_read(target)
+                    metadata = import_metadata(changed["pi"])
+                    copied = metadata["imports"][changed["pi"]["session_id"]]
+                    copied["native"][next(iter(copied["native"]))] = "0" * 64
+                    changed["pi"]["history_import"] = json.dumps(metadata)
+                    atomic_json(target.path, changed)
+                return replace(result, session=request.session)
+
+            adapter.read_history = read_receiving
+            view_class["HARNESSES"] = {"pi": adapter}
 
             def observe(target):
                 selected = original_read(target)
-                if selected["pi"]["session_id"] == "A":
+                if selected["pi"]["session_id"] == data["pi"]["session_id"]:
                     calls["old"] = True
                 elif import_metadata(selected["pi"])["unresolved"] is not None:
                     calls["candidate"] = True
@@ -1934,6 +1982,8 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                         workspace.work,
                         {"socket": str(workspace.work / "current.sock")},
                         owner=RuntimeOwner("chosen", ProcessIdentity(view.pid, born)),
+                        history_context=selected["pi"]["history_context"],
+                        history_path=Path(selected["pi"]["history_path"]),
                     ),
                     ("actual owned Python frontend",),
                 )
@@ -1946,11 +1996,14 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     (workspace.work / "allow-import").touch()
                 if calls["candidate"]:
                     (workspace.work / "allow-readback").touch()
-                if not calls["copied"] or calls["published"]:
+                if (
+                    not calls["copied"]
+                    or calls["published"]
+                    or not (workspace.work / "result.json").exists()
+                ):
                     return
                 selected = original_read(target)
                 sid = selected["pi"]["session_id"]
-                adapter.active.add(sid)
                 observed = discovery(
                     SimpleNamespace(launch_process=ProcessIdentity(view.pid, born))
                 )
@@ -1981,6 +2034,42 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     changed["pi"]["history_import"] = json.dumps(metadata)
                 elif change == "receiving-action":
                     changed["pi"]["unexpected_action"] = "foreign"
+                elif change == "receiving-old-loss":
+                    index = store._index()
+                    original_key = SourceIdentity("pi", data["pi"]["session_id"]).key
+                    index["sessions"][original_key]["source_losses"][0]["count"] += 1
+                    atomic_json(store.index_path, index)
+                elif change == "receiving-foreign-loss":
+                    with store.writer() as writer:
+                        writer.collect(
+                            SourceIdentity("pi", "foreign"),
+                            (),
+                            losses=(LossCounter("unexpected", 1),),
+                        )
+                elif change == "receiving-canonical":
+                    from git_harness.history import (
+                        EventKind,
+                        MessageContent,
+                        PortableEvent,
+                        Provenance,
+                        Role,
+                        canonical_event_id,
+                    )
+
+                    provenance = Provenance("fixture", "foreign", 0)
+                    with store.writer() as writer:
+                        writer.collect(
+                            SourceIdentity("fixture", "foreign"),
+                            (
+                                PortableEvent(
+                                    canonical_event_id(provenance),
+                                    provenance,
+                                    EventKind.MESSAGE,
+                                    MessageContent("foreign"),
+                                    Role.USER,
+                                ),
+                            ),
+                        )
                 elif change == "receiving-ended":
                     (workspace.work / "finish").touch()
                     while view.status is None:
@@ -2011,7 +2100,12 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     )
                 )
                 consumer = dict(
-                    view_class, b=view, chosen=data, choice_pin=pin, snapshot=store.snapshot()
+                    view_class,
+                    b=view,
+                    chosen=data,
+                    choice_pin=pin,
+                    snapshot=baseline,
+                    choice_index=baseline_index,
                 )
                 exec(
                     compile(ast.Module(body=[receiving_call], type_ignores=[]), str(path), "exec"),
@@ -2025,9 +2119,17 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     "copied": True,
                     "published": True,
                     "sdk": 1,
+                    "read": 1,
                 }
+                with pytest.raises(HistoryConflict):
+                    store.check_pin(pin)  # Actual required Pi omission losses changed the index.
+                rows = store._index()["sessions"]
+                assert all(rows[key] == row for key, row in baseline_index["sessions"].items())
                 result = json.loads((workspace.work / "result.json").read_text())
-                assert result["sid"] == receiving.session_id != "A" and result["writes"] == 1
+                assert (
+                    result["sid"] == receiving.session_id != data["pi"]["session_id"]
+                    and result["writes"] == 1
+                )
                 (workspace.work / "finish").touch()
                 view.wait(lambda: view.status is not None)
                 assert os.waitstatus_to_exitcode(view.status) == 0
@@ -2035,9 +2137,12 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 with pytest.raises(
                     RuntimeError if change == "receiving-sdk-error" else AssertionError
                 ):
-                    view.wait_receiving(data, pin, canonical)
+                    view.wait_receiving(data, pin, baseline, baseline_index)
                 assert calls["published"]
-                assert calls["sdk"] == (1 if change == "receiving-sdk-error" else 0)
+                assert calls["sdk"] == (
+                    1 if change in {"receiving-sdk-error", "receiving-read-map"} else 0
+                )
+                assert calls["read"] == (1 if change == "receiving-read-map" else 0)
             assert view_class["report"]["actions"] == [
                 {"saved-history-choice": "B", "answer": "yes"}
             ]
@@ -2046,7 +2151,7 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 view.choose_saved_history(data, pin)
             assert not (workspace.work / "result.json").exists()
             assert view_class["report"]["actions"] == []
-            assert list((workspace.work / "native/pi").iterdir()) == []
+            assert list(Path(data["pi"]["history_path"]).parent.glob("*.jsonl")) == []
     finally:
         view.birth = born
         view_class["cleaning_up"] = True

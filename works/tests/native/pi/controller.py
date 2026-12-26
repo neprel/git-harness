@@ -304,16 +304,60 @@ class View:
         assert os.write(self.master, b"yes\r") == 4
         report["actions"].append({"saved-history-choice": self.name, "answer": "yes"})
 
-    def wait_receiving(self, previous, pin, canonical):
+    def wait_receiving(self, previous, pin, before, original_index):
+        from collections import Counter
+        from dataclasses import asdict
+
+        from git_harness.harnesses.base import ReadHistoryRequest, ReadHistoryResult
+        from git_harness.harnesses.pi import history as pi_history
+        from git_harness.history import HistoryConflict, SourceIdentity
         from git_harness.session import action_endpoints
 
+        canonical = [event.event_id for event in before.events]
         original = import_metadata(previous["pi"])
         candidate = None
+        projection_losses = None
+
+        def common(sid, actual_losses=None):
+            observation = store._observation()
+            try:
+                snapshot = store.snapshot()
+            except HistoryConflict as error:
+                if str(error) in {
+                    "history changed while reading saved events",
+                    "history changed during read-only inspection",
+                }:
+                    return None
+                raise
+            index = store._index()
+            if observation != store._observation():
+                return None
+            assert snapshot.events == before.events and snapshot.segments == before.segments
+            assert {k: v for k, v in index.items() if k not in {"sessions", "losses"}} == {
+                k: v for k, v in original_index.items() if k not in {"sessions", "losses"}
+            }
+            source = SourceIdentity("pi", sid)
+            rows = index["sessions"]
+            assert source.key not in original_index["sessions"]
+            assert set(rows) <= set(original_index["sessions"]) | {source.key}
+            assert all(rows.get(key) == value for key, value in original_index["sessions"].items())
+            expected = Counter({loss.reason: loss.count for loss in before.losses})
+            added = rows.get(source.key)
+            if added is not None:
+                assert set(added) == {"source", "source_losses", "projection_losses"}
+                assert added["source"] == asdict(source)
+                assert added["projection_losses"] == [asdict(loss) for loss in projection_losses]
+                if actual_losses is not None:
+                    assert added["source_losses"] == [asdict(loss) for loss in actual_losses]
+                expected.update({loss["reason"]: loss["count"] for loss in added["source_losses"]})
+            else:
+                assert actual_losses is None
+            assert {loss.reason: loss.count for loss in snapshot.losses} == dict(expected)
+            return observation
 
         def ready():
-            nonlocal candidate
+            nonlocal candidate, projection_losses
             self.current_process()
-            store.check_pin(pin)
             data = read_registration(target)
             assert {k: v for k, v in data.items() if k != "pi"} == {
                 k: v for k, v in previous.items() if k != "pi"
@@ -323,6 +367,7 @@ class View:
             addresses = action_endpoints(section)
             sid = section["session_id"]
             if sid == previous["pi"]["session_id"]:
+                store.check_pin(pin)
                 assert candidate is None and addresses == action_endpoints(previous["pi"])
                 assert metadata["imports"] == original["imports"]
                 assert {k: v for k, v in section.items() if k != "history_import"} == {
@@ -340,7 +385,13 @@ class View:
             assert metadata["imports"] == {**original["imports"], sid: copied}
             if candidate is None:
                 candidate = (sid, copied)
+                projection_losses = pi_history.serialize(
+                    before.events, sid, target.launch_directory
+                ).losses
             assert candidate == (sid, copied)
+            observation = common(sid)
+            if observation is None:
+                return None
             pending = metadata["unresolved"]
             if pending is not None:
                 assert (
@@ -353,11 +404,28 @@ class View:
                 return None  # Verified copied data is not an action association.
             assert addresses == {"socket": section.get("socket")} and section["socket"]
             result = idle()  # Actual current SDK, owner, profile and target checks remain strict.
-            if result is not None:
-                assert result[0].session_id == sid and read_registration(target) == data
-                self.current_process()
-                store.check_pin(pin)
-            return result
+            if result is None:
+                return None
+            receiving = result[0]
+            assert receiving.session_id == sid and read_registration(target) == data
+            self.current_process()
+            actual = HARNESSES["pi"].read_history(
+                ReadHistoryRequest(receiving, budget(DEFAULT_TIMEOUT))
+            )
+            assert isinstance(actual, ReadHistoryResult)
+            assert actual.session.session_id == sid and actual.session.owner == receiving.owner
+            assert set(copied["native"]) == {event.event_id for event in actual.events}
+            assert all(
+                event.provenance.harness == "pi" and event.provenance.session_id == sid
+                for event in actual.events
+            )
+            assert [(event.kind, event.role, event.content) for event in actual.events] == [
+                (event.kind, event.role, event.content) for event in before.events
+            ]
+            assert common(sid, actual.losses) == observation
+            assert read_registration(target) == data
+            self.current_process()
+            return receiving, result[1]
 
         return self.wait(ready)
 
@@ -867,6 +935,8 @@ try:
     file_a.rename(file_a.with_suffix(".preserved"))
     chosen = read_registration(target)
     choice_pin = store.pin()
+    choice_index = store._index()
+    store.check_pin(choice_pin)
     # A was ordinary fresh, never a copied/imported destination. A known import
     # missing its copied records must retain its no-recreation hold instead.
     metadata_a = import_metadata(chosen["pi"])
@@ -890,23 +960,9 @@ try:
     )
     views.append(b)
     b.choose_saved_history(chosen, choice_pin)
-    receiving, _ = b.wait_receiving(
-        chosen, choice_pin, [event.event_id for event in snapshot.events]
-    )
+    receiving, _ = b.wait_receiving(chosen, choice_pin, snapshot, choice_index)
     sid_b = receiving.session_id
     assert sid_b != initial.session_id
-    copied = import_metadata(read_registration(target)["pi"])["imports"][sid_b]
-    assert copied["canonical"] == [event.event_id for event in snapshot.events]
-    actual_b = HARNESSES["pi"].read_history(ReadHistoryRequest(receiving, budget(DEFAULT_TIMEOUT)))
-    assert actual_b.session.session_id == sid_b and actual_b.session.owner == receiving.owner
-    assert set(copied["native"]) == {event.event_id for event in actual_b.events}
-    assert all(
-        event.provenance.harness == "pi" and event.provenance.session_id == sid_b
-        for event in actual_b.events
-    )
-    assert [(event.kind, event.role, event.content) for event in actual_b.events] == [
-        (event.kind, event.role, event.content) for event in snapshot.events
-    ]
     prefix_path = read_context.decode(receiving)["session_file"]
     prefix = prefix_path.read_bytes()
     restored = json.loads(core("sync", "--harness", "pi", "--json"))
