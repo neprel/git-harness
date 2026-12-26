@@ -3,12 +3,12 @@ id: TASK-108
 title: Integrate and qualify resilient native runtime patch release readiness
 priority: 1
 points: 8
-estimate_status: agreed
+estimate_status: pending
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
 specs: ["git-harness", "git-harness/FEATURE-001", "git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-004", "git-harness/FEATURE-005", "git-harness/FEATURE-006", "git-harness/FEATURE-007", "git-harness/FEATURE-008", "git-harness/FEATURE-009", "git-harness/FEATURE-010", "git-harness/FEATURE-011", "git-harness/FEATURE-012", "git-harness/FEATURE-013"]
-depends_on: ["TASK-103", "TASK-104", "TASK-105", "TASK-106", "TASK-107"]
+depends_on: ["TASK-103", "TASK-104", "TASK-105", "TASK-106", "TASK-107", "TASK-109"]
 ---
 # Objective
 Integrate and qualify resilient native runtime patch release readiness.
@@ -90,3 +90,9 @@ Manager2026-12-26 records the independent retained-source finding from43d94f01: 
 Stop further Claude Native execution and codec implementation while preparing the smallest owning design from retained bytes/source only. Define strict supported Inbox recognition and preserved USER representation, full/incremental consistency, cursor-version/consumed-prefix refusal or compatibility, loss accounting and idempotence. Ordinary nonconversation metadata must remain excluded. Do not reset cursors, silently backfill/rewrite canonical history, select by file tail, loosen branch guards or infer a new Native format from an unrelated provider body. No additional Native observation or broad source hunt is needed for the demonstrated family.
 
 This is a material component codec/legacy correctness gap beyond108 fixture integration. Prepare one concise bounded proposal with source/controls and developer/reviewer scope assessment; manager will split and settle only the affected estimate before implementation. Preserve accepted103-107 history and108's original8-point integration scope; no elapsed-work reestimate or gate waiver. Independent OpenCode/other prepared integration work may continue within existing authority, avoiding overlap with the paused Claude source. Actual receiving/reply/Native0 positives remain separate from failed strict canonical history.
+
+
+### Codec split and remaining estimate prerequisite
+Manager2026-12-26 creates109 for the demonstrated Inbox USER mapping/validated cursor-continuity gap. Pause108 product/Native work at its committed checkpoint while ONE affected batch settles109/remaining108; read-only design/estimate is allowed. Initial/prior1088 and accepted103-107 history are preserved. Remaining108 proposal stays8 for fixture/package/actual qualification and delivery preparation, EXCLUDING109 codec/lineage algorithm; no elapsed-work inflation.109 is an explicit new dependency; final release cannot pass without its closure.
+
+Blanket refusal when a valid existing graph-v3 history receives its first unread Inbox USER would defeat the approved latest-history/automatic compatibility outcome.109 must preserve an unchanged validated consumed prefix and append supported unread Inbox through the smallest owning-qualified lineage seam. Already consumed/omitted Inbox USER cannot be silently inserted, backfilled, relabelled or repaired by reset. Such incompatible old bases must refuse precisely. The concrete seam/controls require bounded design assessment before implementation; numbers do not waive this requirement.
