@@ -470,8 +470,17 @@ def _runtime_directory(target: Target) -> Path:
 @contextmanager
 def mutation_lock(target: Target, timeout: float) -> Iterator[None]:
     """OS lock releases on process death; no stale PID can remove a live lock."""
-    folder = _runtime_directory(target)
-    descriptor = os.open(folder / "mutation.lock", os.O_RDWR | os.O_CREAT, 0o600)
+    target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    anchor = target.path.with_name("." + target.path.name + ".lock")
+    descriptor = os.open(
+        anchor, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0)
+        | getattr(os, "O_NONBLOCK", 0), 0o600,
+    )
+    info = os.fstat(descriptor)
+    if (not stat.S_ISREG(info.st_mode) or info.st_size != 0
+            or os.name != "nt" and (info.st_uid != os.getuid() or info.st_mode & 0o077)):
+        os.close(descriptor)
+        raise invalid("publication lock is not an empty private regular file")
     deadline = time.monotonic() + timeout
     locked = False
     try:
@@ -493,9 +502,13 @@ def mutation_lock(target: Target, timeout: float) -> Iterator[None]:
                         "lock_timeout", "target mutation lock is busy", ExitCode.UNCERTAIN
                     ) from None
                 time.sleep(min(0.01, max(0, deadline - time.monotonic())))
+        current = anchor.lstat()
+        if (current.st_dev, current.st_ino) != (info.st_dev, info.st_ino):
+            raise invalid("publication lock changed while waiting")
         yield
     finally:
-        # Closing the handle releases the OS lock, including on failure.
+        # Keep the anchor: unlinking could give an existing waiter a different
+        # kernel lock from a newly arriving writer. No contents grant authority.
         os.close(descriptor)
 
 
