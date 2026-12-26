@@ -100,9 +100,10 @@ def _launched(request):
             if (
                 uid != os.getuid()
                 or cwd != request.launch_directory.resolve()
-                or len(args) != 5
+                or len(args) not in (3, 5)
                 or args[1] != "--remote"
-                or args[3] != "resume"
+                or len(args) == 5
+                and args[3] != "resume"
                 or not args[2].startswith("unix:///")
                 or not registration.entry_matches(binary, args, cwd, environment)
                 or environment.get(registration.REGISTRATION) is None
@@ -110,17 +111,32 @@ def _launched(request):
                 != request.registration_path.resolve()
             ):
                 continue
-            sid = session_id(args[4])
+            endpoint = args[2][len("unix://") :]
+            fresh = len(args) == 3
+            if fresh:
+                address = (request.endpoints or {}).get("socket")
+                if (
+                    request.session_id is None
+                    or not isinstance(address, str)
+                    or not Path(address).is_absolute()
+                    or Path(address).resolve() != Path(endpoint).resolve()
+                ):
+                    continue
+                # Use only the supplied selected SID for existing peer/root
+                # validation, never infer a SID from loaded-root counts.
+                sid = session_id(request.session_id)
+            else:
+                sid = session_id(args[4])
             if request.session_id not in (None, sid):
                 continue
             if not process_descends(identity, parent):
                 continue
-            candidates.append((process, facts, args[2][len("unix://") :], sid))
+            candidates.append((process, facts, endpoint, sid, fresh))
         except (OSError, ValueError, GitHarnessError, psutil.Error):
             continue
     if len(candidates) != 1:
         raise api.APIError("Codex launched frontend is absent or ambiguous")
-    process, facts, endpoint, sid = candidates[0]
+    process, facts, endpoint, sid, fresh = candidates[0]
     identity, _, _, _, cwd, environment = facts
     result = discover(
         replace(
@@ -132,6 +148,17 @@ def _launched(request):
             timeout=budget.remaining(),
         )
     )
+    if fresh:
+        backend = result.session.owner.process if result.session.owner is not None else None
+        if (
+            backend is None
+            or backend in (identity, parent)
+            or not process_descends(backend, parent)
+        ):
+            raise api.APIError("Codex fresh backend is not owned by the captured launch")
+        backend_facts = registration._snapshot(psutil.Process(backend.pid))
+        if backend_facts[0] != backend or registration.shared_mode(backend_facts[3]):
+            raise api.APIError("Codex fresh frontend requires its private backend")
     if (
         read_context.home(result.session) != storage.native_home(environment)
         or registration._snapshot(process) != facts
