@@ -248,3 +248,10 @@ Already prepared selected Pi image still matches current source115/TEST365/scrip
 ### Pi a02 stops at unchanged-history pin
 
 After current selected parity/R1 affected no finding,74e's one corrected same-node run cdd7778a8ca6 fails1/exit1. Private controller primary: HistoryConflict at controller893/wait_receiving362/ready316→history.check_pin1526. Actual A managed4 BEFOREsync/reload/current SDK/worker/context edit/A0/exact external cleanup pass; B forced-9, no NEW receiving. Pin mismatch's basis beyond the retained site remains unclassified, not a reason to reset/loosen the pin. Exact stopped container/private report are preserved; third current Pi failure is returned to manager for intervention, no next attempt. OC d76 diagnostics remains independent authorized work.
+
+
+## Finite terminal capture diagnostics under d76
+
+No OC905 product defect was reproduced. Manager d76 selects existing active Run diagnostics only. wait_registration now records static terminal-None reason and closed last caught exception at termination, rather than a recurring read transcript. No action/query/context/proof/file/schema or recipient outcome change. No raw exception message, Native SID/body/path is formatted; inactive calls remain silent and observer exceptions cannot replace original result. KeyboardInterrupt handling is unchanged.
+
+Actual CLI Run entry naturally opens the existing private stream. Old source yields2RED/2P; correction plus owning parent/OC/diagnostics/periodic scope passes130. Active/inactive/observer-error/KeyboardInterrupt controls preserve Native call counts, original5/None and quiet stdout/stderr. No runtime store is created. Fresh coherent/package/installed parity and R1 review are pending before the one authorized same failed launch/config diagnostic; this is not a functional fix or prior cause claim.

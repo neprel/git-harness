@@ -414,16 +414,30 @@ def wait_registration(target, before, prepared, child, identity, *, adapters, en
     from .session import current_session, register, same_native_recipient
 
     adapter = adapters[prepared.harness]
+    caught = None
+
+    def unconfirmed(reason):
+        from .diagnostics import warn, warn_exception
+
+        # Only a terminal observation is logged; transient reads do not emit a loop transcript.
+        with suppress(Exception):
+            warn(f"warning: launched Native capture unconfirmed [{reason}]")
+            if caught is not None:
+                warn_exception("warning: launched Native last caught read failed", caught)
+        return None
+
     while child.poll() is None:
         current = None
         try:
             budget = Budget(timeout)
             data = registration(target)
             if data is not None and data["harness"] == prepared.harness:
-                with suppress(OSError, ValueError, GitHarnessError):
+                try:
                     current = current_session(
                         target, adapters, budget.remaining(), data=data, environment=environment
                     )
+                except (OSError, ValueError, GitHarnessError) as error:
+                    caught = error
                 if (
                     current is not None
                     and _associated(current.owner, identity)
@@ -478,7 +492,7 @@ def wait_registration(target, before, prepared, child, identity, *, adapters, en
                     if current is not None and same_native_recipient(native, current):
                         return current  # Our helper already published this actual frontend.
                     if current is not None:
-                        return None  # Never republish a superseded launch.
+                        return unconfirmed("different_current_recipient")
                 else:
                     committed = register(
                         target,
@@ -500,17 +514,18 @@ def wait_registration(target, before, prepared, child, identity, *, adapters, en
                     )
                     if same_native_recipient(native, selected):
                         return selected
-                    return None
+                    return unconfirmed("different_registered_recipient")
             if not same_registration(data, before) and current is not None:
-                return None
-        except (OSError, ValueError, GitHarnessError, psutil.Error):
+                return unconfirmed("changed_selection_with_current")
+        except (OSError, ValueError, GitHarnessError, psutil.Error) as error:
+            caught = error
             if not same_registration(registration(target), before) and current is not None:
-                return None
+                return unconfirmed("changed_selection_after_read_error")
         except KeyboardInterrupt:
             pass  # Native shares terminal signals; no invented exit or repeated submission.
         with suppress(subprocess.TimeoutExpired, KeyboardInterrupt):
             child.wait(timeout=1)
-    return None
+    return unconfirmed("child_ended")
 
 
 def checkpoint_exit(

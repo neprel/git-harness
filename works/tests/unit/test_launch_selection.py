@@ -489,3 +489,71 @@ def test_pending_real_endpoint_waits_for_native_sid_without_placeholder(sdk, mon
     assert result.session_id == sid and result.owner.process == sdk.identity
     assert requests[0].session_id is None and requests[-1].session_id == sid
     assert session.read_registration(sdk.target) == published[0]
+
+
+@pytest.mark.parametrize("mode", ["active", "inactive", "observer-error", "keyboard"])
+def test_capture_diagnostic_uses_natural_run_stream_without_extra_native_calls(
+    sdk, monkeypatch, capsys, mode
+):
+    from git_harness import diagnostics
+    from git_harness.cli import main
+    from git_harness.commands import run
+    from git_harness.errors import ExitCode
+
+    requests = []
+    secret = "PRIVATE-NATIVE-SID-BODY-" + str(sdk.target.path)
+
+    def rejected(request):
+        requests.append(request)
+        if mode == "keyboard" and len(requests) == 1:
+            raise KeyboardInterrupt
+        sdk.child.stdin.close()
+        sdk.child.stdin = None
+        sdk.child.wait(timeout=3)
+        raise PermissionError(13, secret)
+
+    sdk.adapter.discover = rejected
+
+    def operation(*args, **kwargs):
+        assert observe(sdk) is None
+        return ExitCode.UNCERTAIN
+
+    if mode == "inactive":
+        assert operation() == ExitCode.UNCERTAIN
+    else:
+        monkeypatch.setattr(
+            run,
+            "configure_selected",
+            lambda *a, **k: SimpleNamespace(setup_actions=(), warnings=()),
+        )
+        monkeypatch.setattr(run, "interactive", operation)
+        if mode == "observer-error":
+
+            def failed_observer(*args, **kwargs):
+                raise RuntimeError(secret)
+
+            monkeypatch.setattr(diagnostics, "warn", failed_observer)
+        assert (
+            main(["run", "--harness", "opencode", "--target", str(sdk.target.path)])
+            == ExitCode.UNCERTAIN
+        )
+    assert len(requests) == (2 if mode == "keyboard" else 1)
+    assert sdk.child.poll() == 0 and not sdk.target.path.exists()
+    path = sdk.target.path.parent / "diagnostics.log"
+    if mode == "inactive":
+        assert not path.exists()
+    elif mode == "observer-error":
+        assert path.read_text() == ""
+    else:
+        text = path.read_text()
+        assert text.count("capture unconfirmed [child_ended]") == 1
+        assert text.count("exception_class=PermissionError") == 1
+        assert "exception_errno=13" in text
+        assert "exception_file=launch.py" in text
+        assert "exception_function=wait_registration" in text
+        assert secret not in text and str(sdk.target.path) not in text
+        assert sdk.native.session_id not in text and sdk.native.endpoints["socket"] not in text
+        assert "KeyboardInterrupt" not in text
+    assert not (sdk.target.runtime_directory).exists()
+    captured = capsys.readouterr()
+    assert captured.out == captured.err == ""
