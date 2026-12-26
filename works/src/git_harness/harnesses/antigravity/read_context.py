@@ -1,9 +1,7 @@
 """Stable captured history origin and per-session import receipt; no runtime authority."""
 
 import json
-import os
-import tempfile
-from dataclasses import asdict, dataclass, replace
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from ...history import (
@@ -12,7 +10,6 @@ from ...history import (
     ProjectionBoundary,
     _boundary,
     _cursor,
-    _cursor_record,
 )
 from ...session import Target, _object
 from .history import FORMAT, session_id
@@ -105,38 +102,6 @@ class Origin:
     cursor: NativeCursor
 
 
-def publish(session, selected_home, client, target, projection, cursor):
-    """Durable whole create-if-absent, as used by existing adapter import receipts."""
-    path = receipt_path(session, selected_home)
-    value = {
-        "version": 1,
-        "session_id": session_id(session.session_id),
-        "launch_directory": str(_path(str(session.launch_directory))),
-        "client": str(_path(str(client))),
-        "target": str(_path(str(target.path))),
-        "projection": asdict(_boundary(asdict(projection))),
-        "cursor": _cursor_record(cursor),
-    }
-    path.parent.mkdir(mode=0o700, exist_ok=True)
-    directory = os.open(path.parent.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
-    try:
-        os.fsync(directory)
-    finally:
-        os.close(directory)
-    fd, temporary = tempfile.mkstemp(prefix=".git-harness-import-", dir=path.parent)
-    try:
-        with os.fdopen(fd, "wb") as stream:
-            stream.write((json.dumps(value, sort_keys=True) + "\n").encode())
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.link(temporary, path)
-        directory = os.open(path.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
-        try:
-            os.fsync(directory)
-        finally:
-            os.close(directory)
-    finally:
-        os.unlink(temporary)
 
 
 def origin(session):

@@ -2176,18 +2176,25 @@ class _Synchronization:
 
     def collect(self, source):
         from .harnesses.base import MissingHistory
+        from .history_origins import import_metadata, native_location
 
+        metadata = import_metadata(self.data.get(source.harness, {})) if self.data else None
+        pending = metadata["unresolved"] if metadata else None
+        candidate = pending is not None and pending["candidate"] == source.session_id
         try:
             result = self.read(source)
         except GitHarnessError as error:
             if (
                 error.code != "native_history_unavailable"
                 or self.request.expected_source is not None
+                or candidate
             ):
                 raise
             self.unavailable(source)
             return
         if isinstance(result, MissingHistory):
+            if candidate:
+                raise HistoryConflict("known Native import candidate history is missing")
             if self.request.expected_source is not None:
                 if (
                     result.reason != "empty"
@@ -2203,11 +2210,7 @@ class _Synchronization:
             elif result.reason != "empty":
                 self.unavailable(source)
             return
-        from .history_origins import import_metadata, native_location
-
-        metadata = import_metadata(self.data.get(source.harness, {})) if self.data else None
-        pending = metadata["unresolved"] if metadata else None
-        if pending and pending["candidate"] == source.session_id:
+        if candidate:
             copied = self.import_for(source)
             if copied is None:
                 by_id = {event.event_id: event for event in self.initial.events}

@@ -30,7 +30,6 @@ class Adapter:
     def prepare_read_origin(self, selected, target, timeout):
         from dataclasses import replace
 
-        from . import read_context
 
         if selected.history_context is None:
             return selected, lambda: None
@@ -71,22 +70,6 @@ class Adapter:
             return Unsupported(Capability.PROBE, "Antigravity native platform is unverified")
         try:
             budget = Budget(request.timeout)
-            imported = read_context.origin(read_context.resolve(request.session))
-            if imported and request.session.owner is None:
-                if (
-                    request.registration_path is not None
-                    and request.registration_path.resolve() != imported.target.path
-                ):
-                    raise ValueError
-                runtime.require_inactive_profile(
-                    imported.target,
-                    imported.home,
-                    executable=imported.client,
-                    budget=Budget(request.timeout),
-                )
-                return ProbeResult(
-                    False, Activity.OFFLINE, "Antigravity imported destination is inactive"
-                )
             if request.registration_path is not None:
                 value = runtime._selected_data(request.session, request.registration_path)
                 if value["harness"] != "antigravity":
