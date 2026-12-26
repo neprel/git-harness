@@ -1,5 +1,6 @@
 """Current-runtime Pi composition port of the reviewed TASK-014 native oracles."""
 
+import base64
 import errno
 import fcntl
 import hashlib
@@ -18,6 +19,7 @@ import time
 from contextlib import suppress
 from dataclasses import asdict, replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import psutil
 
@@ -419,6 +421,26 @@ def _observe_probe_call(phase, callback):
             return callback(*arguments, **options)
         except Exception as error:
             try:
+                if callback.__name__ == "discover_current":
+                    point, frame = None, error.__traceback__
+                    for _ in range(32):
+                        if frame is None:
+                            break
+                        name = frame.tb_frame.f_code.co_filename.replace("\\", "/")
+                        if "/git_harness/" in name and 0 < frame.tb_lineno <= 999999:
+                            point = {"file": Path(name).name,
+                                     "function": frame.tb_frame.f_code.co_name[:80],
+                                     "line": frame.tb_lineno}
+                        frame = frame.tb_next
+                    code = getattr(error, "code", None)
+                    errno = getattr(error, "errno", None)
+                    report["discover_failure"] = {
+                        "class": type(error).__name__[:64],
+                        "code": code if isinstance(code, str) and re.fullmatch(
+                            r"[a-zA-Z_][a-zA-Z_0-9]{0,63}", code) else None,
+                        "errno": errno if type(errno) is int and 0 <= errno <= 65535 else None,
+                        "site": point,
+                    }
                 facts = report["failure_observation"]
                 if facts.get("probe_error_phase") is None:
                     metadata = (None,) * 5
@@ -447,9 +469,59 @@ def _observe_probe_call(phase, callback):
     return observed
 
 
+_probe_capture = threading.local()
+_protocol_json = protocol.json
+
+
+def _observe_probe_json(raw, *arguments, **options):
+    if getattr(_probe_capture, "selected", False):
+        try:
+            if not isinstance(raw, (bytes, bytearray)) or len(raw) > protocol.MAX_FRAME:
+                raise ValueError("selected probe frame exceeds capture bounds")
+            report["probe_reply"] = {
+                "byte_count": len(raw),
+                "raw_base64": base64.b64encode(raw).decode("ascii"),
+            }
+        except Exception as error:
+            report["probe_observer_error_type"] = type(error).__name__
+    return _protocol_json.loads(raw, *arguments, **options)
+
+
+def _observe_probe_exchange(callback):
+    def observed(endpoint, process, request, remaining):
+        selected = False
+        try:
+            if request.get("operation") == "probe" and set(request) == {
+                "version", "operation", "agent_id", "session_id"
+            }:
+                data = read_registration(target)
+                selected = (
+                    data["harness"] == "pi" and data["agent_id"] == request["agent_id"]
+                    and data["pi"]["session_id"] == request["session_id"]
+                    and data["pi"].get("socket") == endpoint
+                )
+        except Exception as error:
+            report["probe_observer_error_type"] = type(error).__name__
+        previous_flag = getattr(_probe_capture, "selected", False)
+        previous_json = protocol.json
+        _probe_capture.selected = selected
+        if selected:
+            report.pop("probe_reply", None)
+            protocol.json = SimpleNamespace(dumps=_protocol_json.dumps, loads=_observe_probe_json)
+        try:
+            return callback(endpoint, process, request, remaining)
+        finally:
+            if selected:
+                protocol.json = previous_json
+            _probe_capture.selected = previous_flag
+    return observed
+
+
 # Observe existing calls only. Native/probe callbacks and their order stay intact.
 managed.read_registration = _observe_probe_call(1, managed.read_registration)
 managed.current = _observe_probe_call(2, managed.current)
+managed.discover_current = _observe_probe_call(2, managed.discover_current)
+protocol._exchange = _observe_probe_exchange(protocol._exchange)
 native.observe = _observe_probe_call(3, native.observe)
 
 
