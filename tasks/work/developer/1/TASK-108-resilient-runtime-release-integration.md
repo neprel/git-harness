@@ -3,7 +3,7 @@ id: TASK-108
 title: Integrate simple history and Claude Inbox release
 priority: 1
 points: 8
-estimate_status: agreed
+estimate_status: proposed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -48,6 +48,8 @@ Developer/1 proposes **8 points** for remaining108 in the ONE corrected110/108 b
 
 
 Reviewer/1 agrees **8 points** for remaining108 in the ONE corrected110/108 response, 2026-12-26. Completed100/095 (8 each) remain proportional for integrated native/history/worker regressions, existing bothOS/four-cell coverage, actual responsiveness evidence, packages/privacy and exact-source readiness. TASK-110 owns the new algorithms and conversion; accepted components and elapsed diagnostics/CI are excluded. Initial8 and superseded decisions remain history, not the scope basis. The full revised packet passes static review at797ac1c3; all implementation and final qualification gates remain. Manager verifies this committed prerequisite and activates the eligible assignment under the existing owner instruction; no extra generic approval loop or new gate is introduced.
+
+Developer/1 proposes **8 points unchanged** for remaining108 in the ONE TASK111/remaining108 batch. Preserve initial8 and every prior scoped agreement above.110 is now submitted at product b54379de/tests62664dde with7816P/32 Native deselected,204.40s and85.00153045607591% actual branch coverage; independent component ACCEPT53d33ab1 reports all six criteria pass with no remaining finding, pending normal manager closure. Remaining108 still owns integrated Native receiving/history/restart/responsiveness, bothOS/four portable cells, packages/privacy and exact-source readiness under the current contract. Completed TASK-100/TASK-095 (8 each) remain the comparables.111 owns only the bounded test reduction; neither accepted110 implementation nor prior diagnostics/elapsed work is counted again. No new integration scope, dependency, gate or revival of previous Native retry authority is proposed. One response settles this8/8 batch; existing qualification obligations remain.
 
 ## Review request
 Pending normal first submission after110 and integrated gates. Revised packet scope review is separate from product readiness.
