@@ -4,6 +4,7 @@ title: Keep common history current across missed exits and reboots
 priority: 1
 points: 8
 estimate_status: agreed
+outcome: completed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -27,7 +28,7 @@ Approved full023 artifact revision e3c70b8e/PASSfc566720; owner approval b000de1
 - [x] Focused controlledclock/process/storagefault/codec/legacy tests anddocs pass with relevant commonroutecoverage; finalactual nativebothOS/persistence/restart qualifications remain108.
 
 ## Progress
-ACTIVE. Implemented candidate **0e4138dfefc5d05e1d0d9d0da3e195564fdeabf7**. TASK105 remains accepted/closed935fb24d at400b2c05; no Native execution, packaging, CI or release claim follows from this task.
+CLOSED successfully after independent09d72f61 acceptance. Implemented candidate **0e4138dfefc5d05e1d0d9d0da3e195564fdeabf7**. TASK105 remains accepted/closed935fb24d at400b2c05; no Native execution, packaging, CI or release claim follows from this task.
 
 The managed parent uses ordinary wait(timeout=5), one bounded synchronous checkpoint, then a fresh five-second wait. There is no overlap, backlog, extra thread/process or interval option. Fresh owning discovery receives the actually observed SID/endpoints/context and captured launch process; ancestry/recipient and descriptor guards surround export/publication without register/reselect. Transient failures preserve the prefix/UI and limit notices; changed selection prevents old publication. Same-backend/same-SID views are not claimed distinguishable. Exact parent-created resource cleanup and Native nonzero status remain independent.
 
@@ -88,3 +89,9 @@ Resolve the retained NEW-F Pi cold-import case with owning supported branch/pref
 Routine existing controlled-clock/process/storage/codec tests and direct reviewer source discussion are authorized; actual Native bothOS/restart/persistence/final release gates remain108. No owner session/profile, real credentials/paid inference, dependency, broad filesystem/backend scan, external CI/push/publication. Preserve immutable105 review source and committed component evidence; if105 receives an actual correction, checkpoint106 safely for the minimum direct correction, then resume. No blanket review hold or per-file grants.
 
 Commit meaningful source/task outcomes and submit normally when owning criteria pass. Real shared index/owner bytes stay unchanged; compare actual filesystem with explicit Git trees. TASK107 presentation remains queued until dependencies close. Mind: reuse102 cold-origin findings,104 opaque legacy/CAS/finalizer decisions and105 Native view-lifetime/empty-resume note; capture only novel reusable facts.
+
+
+## Manager closure
+Closed successfully2026-12-26 after independent09d72f61 ACCEPT/all six106 owning criteria/zero remaining component findings at exact0e4138df. Reused coherent7742P/5 Native deselected, global Ruff/docs and749 affected controls. The previously required fresh-F Pi cold-import case passes unchanged; no remaining dependent test failure is carried to107. Parent route/module findings are resolved; prior failed-run scopes remain historical. No debt/new gate or Native/release claim.
+
+Manager activates eligible107 after successful103-106 closures and the settled batch. Actual Native receiving/persisted format/restart/shared modes/bothOS, packages/coverage/external CI/privacy/final readiness remain108 and are not component acceptance. Stop106 work absent a concrete new finding. Preserve accepted source/portable history/user configuration, approved artifacts and real shared index. Mind: reuse owning checkpoint-discovery/module note; no duplicate capture at administrative closure.
