@@ -1647,11 +1647,35 @@ class Scenario:
         association()
         return True
 
+    def await_clear_publication(self, original, changed_sid):
+        """Observe callback publication; a new Native SID alone is not selection."""
+        from git_harness.runtime import Budget
+
+        budget = Budget(self.remaining(DEFAULT_TIMEOUT))
+        while True:
+            self.cleared_native_idle(original, changed_sid, timeout=budget.remaining())
+            data = read_registration(self.target)
+            assert data["agent_id"] == original.owner.agent_id and data["harness"] == "claude"
+            selected = data["claude"]
+            assert selected.get("socket") == original.endpoints["socket"]
+            assert set(selected) == {"session_id", "socket"}
+            self.state["clear_publication"] = {
+                "old_selected": selected["session_id"] == original.session_id,
+                "new_selected": selected["session_id"] == changed_sid,
+            }
+            if selected["session_id"] == changed_sid:
+                return
+            assert selected["session_id"] == original.session_id
+            if self.client is not None:
+                self.client.pump()
+            time.sleep(min(0.05, budget.remaining()))
+
     def refuse_captured_recipient(self, original, changed_sid):
         """Current addressing can move; the captured former recipient cannot follow it."""
         from git_harness.delivery import DeliveryStatus, deliver
         from git_harness.harnesses.claude import read_context
 
+        self.await_clear_publication(original, changed_sid)
         current, _ = self.view(negative=True)
         assert current.session_id == changed_sid and current.owner == original.owner
         assert current.launch_directory == original.launch_directory

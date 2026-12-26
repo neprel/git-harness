@@ -1195,6 +1195,7 @@ def test_clear_refusal_targets_captured_recipient_before_adapter_write(
     case = controller.Scenario.__new__(controller.Scenario)
     case.target, case.home, case.socket, case.state = target, tmp_path, "private", {}
     case.adapter = adapter
+    case.await_clear_publication = lambda *args: None
     case.view = lambda **kwargs: (current, None)
     case.owned_pane = lambda native, timeout: (
         "%1" if change == "pane" else "%0", "private"
