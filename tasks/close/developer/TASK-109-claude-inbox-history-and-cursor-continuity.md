@@ -4,6 +4,7 @@ title: Preserve Claude Inbox USER history and validated cursor continuity
 priority: 1
 points: 8
 estimate_status: agreed
+outcome: completed
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-023
@@ -27,7 +28,7 @@ A peer-aware default cursor/mapping may distinguish new semantics. Preserve qual
 - [x] Meaningful retained-source/owning synthetic/Core controls and docs pass with bounded affected verification; actual changed Native ordinary/direct/busy/resume/bothOS/final qualification remains108.
 
 ## Progress
-Implemented source **7d44c516**, final single TEST addition **99e3d807**. Native Inbox peer USER recognition is structural and literal; unknown/malformed metadata stays excluded and historical peer fields never grant current authority. Existing selected graph, parent/complete-turn/pending/tool/compaction/branch guards remain. New reads/imports use graph-v4; unchanged v3 ordinary/Channel reads retain v3. A first unread selected Inbox suffix upgrades only after exact old/new consumed-prefix graph/events/provenance/omissions equivalence. Already consumed Inbox omissions refuse before publication. v2 policy stays unchanged.
+CLOSED successfully after independent65c7d7a2 acceptance. Implemented source **7d44c516**, final single TEST addition **99e3d807**. Native Inbox peer USER recognition is structural and literal; unknown/malformed metadata stays excluded and historical peer fields never grant current authority. Existing selected graph, parent/complete-turn/pending/tool/compaction/branch guards remain. New reads/imports use graph-v4; unchanged v3 ordinary/Channel reads retain v3. A first unread selected Inbox suffix upgrades only after exact old/new consumed-prefix graph/events/provenance/omissions equivalence. Already consumed Inbox omissions refuse before publication. v2 policy stays unchanged.
 
 The tiny pure owning cursor_lineage relation permits only same-Claude-source v3→v4 with increasing record/byte positions. Core uses the existing adapter registry only for a mismatched format; default exact remains. Its actual reader still validates bytes/prefix/context; exact validated_from, canonical boundary, pin and target CAS remain. Historical imported-v3 cursor/projection/import identity remain unchanged through current-v4 reload and repeat. No new persisted proof, Core Claude parsing, registry, cursor reset or canonical rewrite.
 
@@ -73,3 +74,9 @@ Core default exact format stays. Use only the necessary owning-qualified transit
 Necessary retained-source read-only checks and meaningful owning/Core codec/import/cursor/loss tests/docs are authorized. No further Native run, new source hunt, owner state/profile/credential, paid inference, dependency, CI/push/package freshness or108 qualification action. Product code may proceed now without per-file grants; direct concrete reviewer source discussion applies. Escalate material semantics/framework/effort gaps before expansion. Preserve accepted103-107 and108's committed checkpoint plus real shared index.
 
 Submit normally when all six owning criteria pass, preserving private retained transcript locally and safe synthetic controls in Git. Actual fresh/resume/direct-busy/history/bothOS qualifications resume only in108 after successful109 closure and manager disposition. Mind: recall101 graph-prefix/format and106 context/import atomicity lessons; evaluate capture at the real format-boundary failure/correction, not each routine step.
+
+
+## Manager closure
+Closed successfully2026-12-26 after independent65c7d7a2 ACCEPT/all six109 owning criteria/zero findings at source7d44c516/final TEST99e3d807. Reused491 scoped/Ruff/docs/private retained-source evidence; first unread-v3 Inbox continuation, consumed-omission refusal and historical imported-cursor reload are accepted with exact default and prefix/loss/context/publication guards. No new ledger, reset/backfill or public format migration. No debt/new gate or actual Native/release claim.
+
+TASK108 may resume only under its manager-controlled integration disposition; actual changed-source receiving/history/resume/direct-busy/bothOS/packages/CI/privacy/readiness remain mandatory. Preserve accepted103-107 history, retained Native evidence and real shared index. Stop109 work absent a concrete finding. Mind: existing consumed-prefix semantic lesson is already captured; no duplicate administrative note.
