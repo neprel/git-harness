@@ -108,9 +108,11 @@ def _load(raw):
     return value
 
 
-def _time(value):
+def _time(value, *, strict=True):
     if not isinstance(value, str) or "T" not in value:
-        raise HistoryConflict("Pi timestamp is invalid")
+        if strict:
+            raise HistoryConflict("Pi timestamp is invalid")
+        return None
     try:
         result = datetime.fromisoformat(value.replace("Z", "+00:00"))
         if result.tzinfo is None:
@@ -118,12 +120,16 @@ def _time(value):
         value.encode("utf-8")
         return result
     except (ValueError, UnicodeError) as error:
-        raise HistoryConflict("Pi timestamp is invalid") from error
+        if strict:
+            raise HistoryConflict("Pi timestamp is invalid") from error
+        return None
 
 
-def _milliseconds(value):
+def _milliseconds(value, *, strict=True):
     if type(value) is not int or value < 0:
-        raise HistoryConflict("Pi message timestamp must be a nonnegative integer")
+        if strict:
+            raise HistoryConflict("Pi message timestamp must be a nonnegative integer")
+        return None
     try:
         return (
             (datetime(1970, 1, 1, tzinfo=UTC) + timedelta(milliseconds=value))
@@ -131,7 +137,9 @@ def _milliseconds(value):
             .replace("+00:00", "Z")
         )
     except (ValueError, OSError, OverflowError) as error:
-        raise HistoryConflict("Pi message timestamp is outside the supported range") from error
+        if strict:
+            raise HistoryConflict("Pi message timestamp is outside the supported range") from error
+        return None
 
 
 def _text(value):
@@ -243,7 +251,7 @@ def _context_edit(entry, indexed):
         raise HistoryConflict("Pi context edit requires targetId and replacement")
     try:
         target_id = _entry_id(entry["targetId"])
-        _time(entry.get("timestamp"))
+        _time(entry.get("timestamp"), strict=False)
     except HistoryConflict as error:
         raise HistoryConflict("Pi context edit target ID or timestamp is invalid") from error
     if entry["replacement"] is not None:
@@ -328,7 +336,7 @@ def decode(
             header, {"type", "version", "id", "cwd", "timestamp", "parentSession"}, ("timestamp",)
         )
         if header.get("timestamp") is not None:
-            _time(header["timestamp"])
+            _time(header["timestamp"], strict=False)
         if header.get("parentSession") is not None:
             raise HistoryConflict("Pi cross-session parent history is not verified")
         indexed, positions = {}, {}
@@ -385,7 +393,7 @@ def decode(
                     "warning: Pi read_history: missing optional native field timestamp",
                 )
             elif entry["timestamp"] is not None:
-                _time(entry["timestamp"])
+                _time(entry["timestamp"], strict=False)
             indexed[key], positions[key] = entry, position
         if leaf_id is not None and leaf_id not in indexed:
             raise ValueError
@@ -451,7 +459,7 @@ def decode(
                 raise HistoryConflict(f"Pi read_history requires native field message.{field}")
         role = message.get("role")
         if "timestamp" in message:
-            _milliseconds(message["timestamp"])
+            _milliseconds(message["timestamp"], strict=False)
         if role == "assistant":
             if not isinstance(message.get("content"), list):
                 raise HistoryConflict("Pi assistant content is malformed")
@@ -510,6 +518,7 @@ def decode(
         counts[reason] += count
 
     def emit(key, block_index, kind, content, role, timestamp):
+        timestamp = timestamp if _time(timestamp, strict=False) is not None else None
         provenance = Provenance("pi", native_session_id, positions[key], key, block_index)
         event = PortableEvent(
             canonical_event_id(provenance), provenance, kind, content, role, timestamp
@@ -575,7 +584,10 @@ def decode(
             },
             ("timestamp",),
         )
-        stamp = _milliseconds(message["timestamp"]) if "timestamp" in message else None
+        stamp = (
+            _milliseconds(message["timestamp"], strict=False)
+            if "timestamp" in message else None
+        )
         loss(
             "pi.native_metadata",
             len(

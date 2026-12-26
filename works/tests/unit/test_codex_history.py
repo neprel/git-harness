@@ -289,7 +289,6 @@ def test_plain_legacy_compaction_appends_but_replacement_requires_proof():
         "envelope",
         "relative_cwd",
         "mode",
-        "invalid_timestamp",
         "other_thread",
         "missing_ordinal",
         "bad_id",
@@ -306,8 +305,6 @@ def test_invalid_native_types_do_not_escape_as_portable_data(mutation):
         records[0]["payload"]["cwd"] = "relative"
     elif mutation == "mode":
         records[0]["payload"]["history_mode"] = "future"
-    elif mutation == "invalid_timestamp":
-        records[8]["timestamp"] = "yesterday"
     elif mutation == "other_thread":
         records[8]["payload"]["thread_id"] = str(uuid4())
     elif mutation == "missing_ordinal":
@@ -432,3 +429,16 @@ def test_tool_ids_are_scoped_by_source_and_collisions_remain_linked(tmp_path):
     assert (
         serialize((first, first_result, second, second_result), native_id, tmp_path, WHEN)[0] == raw
     )
+
+
+@pytest.mark.parametrize("clock", ["yesterday", "2026-01-01T00:00:00", 0, None])
+@pytest.mark.parametrize("mode", ["legacy.jsonl", "paginated.jsonl"])
+def test_unknown_native_clock_preserves_events_and_does_not_invent_now(clock, mode):
+    raw, sid, cwd = load(mode)
+    before = decode(raw, sid, cwd)
+    records = [json.loads(line) for line in raw.splitlines()]
+    for record in records:
+        record["timestamp"] = clock
+    after = decode(pack(records), sid, cwd)
+    assert after.events == tuple(replace(event, timestamp=None) for event in before.events)
+    assert not decode(pack(records), sid, cwd, after.cursor).events

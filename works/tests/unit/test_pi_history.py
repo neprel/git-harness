@@ -272,9 +272,6 @@ def test_reasoning_and_signatures_are_omitted_and_repeated_blocks_remain_distinc
         "parent",
         "duplicate",
         "future-entry",
-        "time",
-        "time-zone",
-        "message-clock",
         "message-role",
         "assistant-block",
         "bad-image",
@@ -303,12 +300,6 @@ def test_invalid_native_records_fail_closed(records, change):
         records[2]["id"] = records[1]["id"]
     elif change == "future-entry":
         records[1]["type"] = "future"
-    elif change == "time":
-        records[1]["timestamp"] = "invalid"
-    elif change == "time-zone":
-        records[1]["timestamp"] = "2026-01-01T00:00:00"
-    elif change == "message-clock":
-        records[1]["message"]["timestamp"] = True
     elif change == "message-role":
         records[1]["message"]["role"] = []
     elif change == "assistant-block":
@@ -825,8 +816,6 @@ def test_empty_error_null_edit_keeps_canonical_prefix_and_idempotent_cursor(
         "target-tool",
         "target-user",
         "target-complete",
-        "timestamp-missing",
-        "timestamp-null",
         "parent-missing",
         "parent-unknown",
         "parent-other-branch",
@@ -860,10 +849,6 @@ def test_context_edit_refuses_unverified_or_semantic_changes(empty_error_edit, c
         target["message"]["role"] = "user"
     elif change == "target-complete":
         target["message"]["stopReason"] = "stop"
-    elif change == "timestamp-missing":
-        edit.pop("timestamp")
-    elif change == "timestamp-null":
-        edit["timestamp"] = None
     elif change == "parent-missing":
         edit.pop("parentId")
     elif change == "parent-unknown":
@@ -920,3 +905,30 @@ def test_unknown_tree_type_has_content_free_named_refusal(empty_error_edit):
     with pytest.raises(HistoryConflict, match="tree record type is unsupported") as error:
         read(empty_error_edit, "00000007")
     assert "PRIVATE_SYNTHETIC" not in str(error.value)
+
+
+@pytest.mark.parametrize("clock", ["invalid", "2026-01-01T00:00:00", True, None])
+def test_unknown_native_record_and_message_clocks_preserve_selected_events(records, clock):
+    before = read(records)
+    for record in records:
+        record["timestamp"] = clock
+        if isinstance(record.get("message"), dict):
+            record["message"]["timestamp"] = clock
+    after = read(records)
+    assert after.events == tuple(replace(event, timestamp=None) for event in before.events)
+    assert not read(records, cursor=after.cursor).events
+
+
+@pytest.mark.parametrize("clock", ["missing", None, "invalid clock"])
+def test_context_edit_clock_does_not_replace_target_and_branch_validation(empty_error_edit, clock):
+    rows = empty_error_edit
+    before = read(rows[:-2])
+    if clock == "missing":
+        rows[-1].pop("timestamp")
+    else:
+        rows[-1]["timestamp"] = clock
+    result = read(rows, "00000007")
+    assert result.events == before.events
+    assert result.cursor.branch_head == "00000007"
+    assert any(loss.reason == "pi.empty_error_context_edit" for loss in result.losses)
+    assert not read(rows, "00000007", cursor=result.cursor).events

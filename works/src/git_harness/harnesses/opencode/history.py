@@ -98,9 +98,11 @@ def _warn_fields(value, known, optional=(), *, operation="read_history"):
     native_fields("OpenCode", value, known, optional, operation=operation)
 
 
-def _clock(value):
+def _clock(value, *, strict=True):
     if type(value) is not int or value < 0:
-        raise HistoryConflict("OpenCode time must be a nonnegative integer")
+        if strict:
+            raise HistoryConflict("OpenCode time must be a nonnegative integer")
+        return None
     try:
         return (
             datetime.fromtimestamp(value / 1000, UTC)
@@ -108,7 +110,9 @@ def _clock(value):
             .replace("+00:00", "Z")
         )
     except (ValueError, OSError, OverflowError) as error:
-        raise HistoryConflict("OpenCode timestamp is outside the supported range") from error
+        if strict:
+            raise HistoryConflict("OpenCode timestamp is outside the supported range") from error
+        return None
 
 
 def _times(record):
@@ -128,18 +132,6 @@ def _times(record):
         {"created", "completed", "streamed", "ran", "updated", "idle", "viewed", "archived"},
         ("created",),
     )
-    for key, item in value.items():
-        if key in {
-            "created",
-            "completed",
-            "streamed",
-            "ran",
-            "updated",
-            "idle",
-            "viewed",
-            "archived",
-        }:
-            _clock(item)
     return value
 
 
@@ -204,7 +196,7 @@ def _content(blocks, loss):
 def _pending(record):
     kind = record["type"]
     if kind == "assistant":
-        if "completed" not in _times(record):
+        if _times(record).get("completed") is None:
             return True
         return any(
             isinstance(b, dict)
@@ -276,8 +268,6 @@ def decode(
                 "time.updated",
                 "warning: OpenCode read_history: missing optional native field time.updated",
             )
-        if "updated" in times and "created" in times and times["updated"] < times["created"]:
-            raise ValueError
         if any(info.get(k) is not None for k in ("parentID", "fork", "revert")):
             raise HistoryConflict("OpenCode branch or subagent history is not verified")
         seen = set()
@@ -358,7 +348,7 @@ def decode(
             kind,
             content,
             role,
-            _clock(value)
+            _clock(value, strict=False)
             if (
                 value := (
                     record.get("time", {}).get("created")

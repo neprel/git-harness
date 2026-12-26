@@ -156,7 +156,6 @@ def test_unfinished_tool_holds_cursor_before_call_then_exports_complete_pair():
         lambda items: items[0].__setitem__("isSidechain", "false"),
         lambda items: items[0].__setitem__("isMeta", 1),
         lambda items: items[0]["message"].__setitem__("role", "system"),
-        lambda items: items[0].__setitem__("timestamp", "not-time"),
         lambda items: items[4].__setitem__("compactMetadata", None),
         lambda items: items[4].__setitem__(
             "compactMetadata", {"preservedSegment": {"headUuid": "unsupported"}}
@@ -516,3 +515,14 @@ def test_changed_release_keeps_graph_schema_and_sealed_prefix(release):
     items[0]["message"]["content"] = "changed prefix"
     with pytest.raises(HistoryConflict, match="prefix"):
         decode(raw(items), SID, CWD, result.cursor)
+
+
+@pytest.mark.parametrize("clock", ["not-time", "2026-01-01T00:00:00", 0, None])
+def test_unknown_native_clock_keeps_exact_content_identity_and_order(clock):
+    items = records()
+    before = decode(raw(items), SID, CWD)
+    for item in items:
+        item["timestamp"] = clock
+    after = decode(raw(items), SID, CWD)
+    assert after.events == tuple(replace(event, timestamp=None) for event in before.events)
+    assert not decode(raw(items), SID, CWD, after.cursor).events

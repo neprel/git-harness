@@ -75,6 +75,12 @@ The shared synthetic file-backed adapter now emits canonical Native event IDs an
 
 Mind: bounded semtools recall found the existing copied-identity lesson but no equivalent cache-publication lesson in selected relevant notes. Captured [validated cache observations](../../../../agents/developer/.notes/validated-cache-observation.md) with the actual12577931 controlled interleaving and applicability limits. Prior copied-identity note remains unchanged.
 
+Owning timestamp reads now fulfill005's missing/invalid clock fallback before events reach the union. Claude/Codex/Pi invalid ordering clocks become None without changing content/identity/provenance or inventing now; serializer validation remains strict. Pi context-edit target, earlier-branch and semantic replacement guards remain independent of the edit clock. OC preserves a non-null completed marker separately from its unusable ordering clock; missing/null completion or running/streaming tools stays pending, and malformed time containers still refuse. Clock-only info.updated-before-created no longer vetoes otherwise valid source contents. AG's existing reader exposes no usable event clock, so its stable Native order remains unchanged.
+
+All317 affected codec controls and Ruff pass, including new unknown-clock/event-identity/repeat and completion/tool/container controls. Initial execution224P/7F reflected old clock-only refusal expectations; replacement controls then exposed five new TEST setup errors (Pi cursor passed as leaf, OC nested tool clocks not mutated) plus the remaining clock-only old expectation. Corrected tests preserve real branch/privilege/tool/writer negatives. No Native, public event-format, protocol or model-completion claim.
+
+The wider five-writer/storage migration execution remains162P/99F, NOT green. It includes obsolete sidecar/projection/checkpoint fixture expectations plus remaining source/import regressions requiring individual classification; it is not blanket TEST-only. The current codec passes do not waive that work.
+
 Next: finish finite obsolete-interface/test migration, coherent common/owning regressions, remaining timestamp/error/legacy edge checks and docs.108 remains blocked. Mind: existing copied-identity/source-data lessons recalled; RAM branch observations remain owning data rather than action/ownership proof. No general lesson beyond those boundaries is claimed from these generated measurements.
 
 ## Estimation

@@ -188,7 +188,7 @@ def _same_cwd(value, expected):
         return False
 
 
-def _timestamp(value):
+def _timestamp(value, *, strict=True):
     if value is None:
         return None
     try:
@@ -197,7 +197,9 @@ def _timestamp(value):
         if datetime.fromisoformat(value.replace("Z", "+00:00")).tzinfo is None:
             raise ValueError
     except ValueError as error:
-        raise HistoryConflict("Claude history has invalid timestamp") from error
+        if strict:
+            raise HistoryConflict("Claude history has invalid timestamp") from error
+        return None
     return value
 
 
@@ -449,7 +451,7 @@ def _all(raw, native_id, cwd, *, legacy=False, inbox=True):
             kind,
             content,
             role,
-            _timestamp(record.get("timestamp")),
+            _timestamp(record.get("timestamp"), strict=False),
         )
         try:
             encode_event(event)

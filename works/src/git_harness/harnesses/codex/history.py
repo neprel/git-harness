@@ -77,15 +77,19 @@ def _text(value):
     return value
 
 
-def _timestamp(value):
+def _timestamp(value, *, strict=True):
     if not isinstance(value, str) or "T" not in value:
-        raise HistoryConflict("Codex history has an invalid timestamp")
+        if strict:
+            raise HistoryConflict("Codex history has an invalid timestamp")
+        return None
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
         if parsed.tzinfo is None:
             raise ValueError
     except ValueError as error:
-        raise HistoryConflict("Codex history has an invalid timestamp") from error
+        if strict:
+            raise HistoryConflict("Codex history has an invalid timestamp") from error
+        return None
     return value
 
 
@@ -223,7 +227,8 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
             kind,
             content,
             role,
-            _timestamp(records[index]["timestamp"]) if "timestamp" in records[index] else None,
+            _timestamp(records[index]["timestamp"], strict=False)
+            if "timestamp" in records[index] else None,
         )
         try:
             encode_event(event)

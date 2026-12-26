@@ -230,7 +230,6 @@ def test_qualified_tool_ids_stay_stable_when_later_native_id_is_reused(data):
         "revert",
         "parent",
         "duplicate-id",
-        "bad-time",
         "bad-assistant",
         "unknown-type",
     ],
@@ -254,8 +253,6 @@ def test_invalid_identity_or_envelope_refuses(data, change):
         data["info"]["parentID"] = TARGET
     elif change == "duplicate-id":
         data["messages"][1]["id"] = data["messages"][0]["id"]
-    elif change == "bad-time":
-        data["messages"][0]["time"]["created"] = True
     elif change == "bad-assistant":
         data["messages"][1]["content"] = None
     elif change == "unknown-type":
@@ -497,3 +494,38 @@ def test_release_observation_does_not_replace_transfer_schema_or_prefix_checks(d
     data["messages"][0]["text"] = "changed prefix"
     with pytest.raises(HistoryConflict, match="prefix"):
         decode(raw(data), SID, CWD, native_version=release, cursor=expected.cursor)
+
+
+@pytest.mark.parametrize("clock", ["invalid clock", True, -1])
+def test_invalid_ordering_clocks_keep_completed_content_but_never_invent_timestamps(data, clock):
+    before = read(data)
+    data["info"]["time"].update(created=1000, updated=0)
+    for record in data["messages"]:
+        if "time" in record:
+            record["time"] = {key: clock for key in record["time"]}
+        for block in record.get("content", []):
+            if isinstance(block, dict) and "time" in block:
+                block["time"] = {key: clock for key in block["time"]}
+    after = read(data)
+    assert after.events == tuple(replace(event, timestamp=None) for event in before.events)
+    assert not read(data, after.cursor).events
+
+
+@pytest.mark.parametrize("state", ["missing", "null", "running-tool", "malformed-container"])
+def test_clock_fallback_keeps_actual_completion_and_tool_boundaries(data, state):
+    data["messages"][1]["time"]["completed"] = "invalid clock"
+    if state == "missing":
+        data["messages"][1]["time"].pop("completed")
+    elif state == "null":
+        data["messages"][1]["time"]["completed"] = None
+    elif state == "running-tool":
+        data["messages"][2]["content"][0]["state"]["status"] = "running"
+    else:
+        data["messages"][1]["time"] = []
+    if state == "malformed-container":
+        with pytest.raises(HistoryConflict):
+            read(data)
+    else:
+        after = read(data)
+        assert after.cursor.record_count == (2 if state == "running-tool" else 1)
+        assert not read(data, after.cursor).events
