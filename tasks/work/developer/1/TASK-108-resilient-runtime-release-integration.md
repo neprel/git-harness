@@ -27,17 +27,17 @@ Own integrated meaningful portable/coverage, actual Native receiving/history/nor
 - [ ]Manager-only spec application/archive, tag/publication/PyPI provenance and exact owned cleanup are checked only after actual delivery.
 
 ## Progress
-Completed:103/109 Inbox component work,106 former periodic/cold reader implementation and107 presentation accepted at earlier scopes. Wider candidate had localClaude3/AG2 passes. No final release accepted/published;1.0.9 source5d080849 remains immutable.
+Dependency-blocked on active TASK110 (13);108 integration estimate8 remains agreed. Full revised023 static PASSc073fd34 and activation43e5762a are settled; no further planning approval is pending. Owner's review-then-implement instruction supersedes the prior STOP, but no old diagnostic/retry route is active.
 
-Remaining:110 implementation followed by the integration criteria above. Runtime trees still exist in current code; no-checkpoint time merge and large-source performance are not implemented/verified. Latest product snapshotd8a9bc63; actual current source inclusion is determined by revised023, not prior component acceptance.
+Implementation versus qualification:110 has implemented chronological event-ID union, no-new-checkpoint saving, descriptor import/source identity and legacy runtime retirement, serial5s RAM caching and restored ordinary Codex/OpenCode lifecycles. Remaining writer/caller/fixture migration and coherent full regression/coverage still prevent component completion. Both runtime families stay absent in focused controlled cases; repository-wide/Native verification is not yet claimed. See110's current Progress for exact source/checks and unresolved findings rather than treating these features as unimplemented.
 
-Authority: owner stopped prior broader work, then explicitly requested full manager spec/task optimization and implementation afterward. Old Native/retry directions are superseded. Current prerequisite is independent revised-packet review and one remaining-scope estimate batch;110 activation follows once settled. No active known owned Native handles; stopped case containers/private evidence retained, no broad cleanup.
+Latest broad classification was7687P/122F/23E/32Native-deselected; subsequent source corrections and focused fixture migrations do not constitute a fresh full-green run. Controlled generated-source performance is recorded in [TASK110 findings](../../../../probes/TASK-110-simple-history/FINDINGS.md); process-only responsiveness is not Native UI qualification. No110 formal acceptance, new Native/package/CI/readiness result or publication exists. Wider prior Claude3/AG2 local passes remain source-scoped historical evidence;1.0.9 source5d080849 remains immutable.
 
-Next: TASK110 implementation is active after full packet PASSc073fd34 and settled11013/1088 verified by manager.108 waits for110 acceptance, then receives integrated qualification activation; do not resume old diagnostic routes. Required release gates remain unchanged.
+Next:110 finishes remaining meaningful source/legacy/import regressions, docs and coherent gates, then normal independent component review. Only after acceptance does108 begin integrated current-source Native/bothOS/package/performance/privacy/exact-source readiness. No need for a wakeup, repeat estimate or per-test grant now. Manager retains external CI/spec/tag/PyPI/provenance/cleanup; preserve stopped private evidence and the shared index.
 
-Evidence: [runtime findings](../../../../probes/TASK-108-runtime-boundaries/FINDINGS.md), [Inbox mapping](../../../../probes/TASK-108-inbox-history/FINDINGS.md). Native partial successes, timeouts, exact source/fixture corrections and unknown causes remain there and in original task Git history; none is retrospectively passed.
+Evidence: [runtime history](../../../../probes/TASK-108-runtime-boundaries/FINDINGS.md), [Inbox mapping](../../../../probes/TASK-108-inbox-history/FINDINGS.md), TASK110 source/task Git history. Detailed prior108 approvals/failures/supersessions remain pinned below. No global resource/profile inventory or cleanup.
 
-Mind: NORM001, behavior-versus-bookkeeping and scope drift lessons applied. No new receipt/archive file.
+Mind: NORM001, behavior-versus-bookkeeping and compact current-record lessons applied; no new receipt/archive.
 
 ## Estimation
 Initial8 and all prior agreements are preserved. Original103–107 batch:8 agreed; affected109/108 batch3757a820/a1609707:8 agreed, excludes109 algorithm. Narrowed c38 proposal/34553d16 agreement:8, INVALID current basis because it restored excluded RuntimeOwner records;844c89af set pending. The earlier8 responses do not settle the newer no-checkpoint/time-merge scope.
