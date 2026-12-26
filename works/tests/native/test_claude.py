@@ -17,7 +17,7 @@ def test_owned_core_ordinary(request, monkeypatch, tmp_path):
         )
     assert report["result"] == "passed", report
     assert report["controller"]["normal_core_exit"] == {"fresh": 0, "resume": 0}
-    assert report["controller"]["fresh_timer_stopped_by_normal_finalizer"]
+    assert report["controller"]["fresh_timer_exited_after_native_exit"]
     assert report["controller"]["clear_sid"] != report["controller"]["first_sid"]
     assert report["controller"]["known_remaining"] == []
     assert 2 <= report["provider_requests"] <= 4

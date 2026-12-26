@@ -224,7 +224,7 @@ def test_actual_view_retains_default_negative_budgets_and_clamps_only_supplied_b
     native = SimpleNamespace(
         owner=owner,
         session_id="controlled",
-        endpoints={"tmux_socket": "controlled", "tmux_pane_id": "%0"},
+        endpoints={"socket": "actual-native-inbox"},
     )
     case = module.Scenario.__new__(module.Scenario)
     case.target, case.socket, case.pane = target, "controlled", 10
@@ -244,9 +244,12 @@ def test_actual_view_retains_default_negative_budgets_and_clamps_only_supplied_b
     monkeypatch.setattr(module, "process_alive", lambda *args: True)
     monkeypatch.setattr(module, "captured_launch", lambda *args: ProcessIdentity(12, 102.0))
     case.home, case.previous = tmp_path, None
+    case.owned_pane = Mock(return_value=("%0", "controlled"))
     monkeypatch.setattr(module, "process_descends", lambda *args: True)
     assert case.view(negative=negative, timeout=timeout)[0] is native
     assert len(requests) == 1 and requests[0].session is native and requests[0].timeout == expected
+    assert requests[0].registration_path == target.path
+    case.owned_pane.assert_called_once_with(native, expected)
 
 
 def test_busy_proof_uses_product_default_without_fixture_clamping(tmp_path, monkeypatch):

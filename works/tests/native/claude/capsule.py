@@ -534,7 +534,7 @@ def exercise(request, monkeypatch, output, root, *, direct=False):
                 )
             report["no_mcp_failure_notice_in_sampled_frames"] = True
             assert state["normal_core_exit"] == {"fresh": 0, "resume": 0}
-            assert state["fresh_timer_stopped_by_normal_finalizer"] is True
+            assert state["fresh_timer_exited_after_native_exit"] is True
             require_channel_requests(classes, len(provider.requests))
             assert not (output / "unexpected-request").exists()
         report["result"] = "passed"

@@ -991,7 +991,6 @@ def test_cleared_native_lifecycle_reuses_original_scope_and_actual_changed_metad
 ):
     from git_harness.harnesses.claude import metadata, read_context, supervisor
     from git_harness.processes import ProcessIdentity
-    from git_harness.tmux import TmuxTransport
     from tests.native.claude import controller
 
     home = tmp_path / "native-profile"
@@ -1032,7 +1031,7 @@ def test_cleared_native_lifecycle_reuses_original_scope_and_actual_changed_metad
             str(tmp_path / "foreign.sock") if change == "socket" else case.socket,
         )
 
-    monkeypatch.setattr(TmuxTransport, "_pane", pane)
+    case.owned_pane = lambda native, timeout: pane(None, native, timeout)
 
     def observe(profile, pid, sid, cwd, timeout):
         assert profile == home and pid == child.pid and sid == "changed" and cwd == tmp_path
@@ -1166,7 +1165,7 @@ def test_clear_refusal_targets_captured_recipient_before_adapter_write(
     from tests.native.claude import controller
 
     old = session.NativeSession(
-        "claude", "old", tmp_path, {"tmux_socket": "private", "tmux_pane_id": "%0"},
+        "claude", "old", tmp_path, {"socket": "actual-native-inbox"},
         owner=session.RuntimeOwner("stable", ProcessIdentity(123, 1)),
     )
     current = replace(old, session_id="changed")
@@ -1176,8 +1175,6 @@ def test_clear_refusal_targets_captured_recipient_before_adapter_write(
         current = replace(
             current, owner=session.RuntimeOwner("stable", ProcessIdentity(123, 2)),
         )
-    if change == "pane":
-        current = replace(current, endpoints={"tmux_socket": "private", "tmux_pane_id": "%1"})
     target = session.Target(tmp_path / "selected.json", tmp_path)
     data = {"agent_id": "stable", "harness": "claude", "claude": {"session_id": "changed"}}
     adapter = SimpleNamespace(probe=Mock(return_value=SimpleNamespace(
@@ -1199,6 +1196,9 @@ def test_clear_refusal_targets_captured_recipient_before_adapter_write(
     case.target, case.home, case.socket, case.state = target, tmp_path, "private", {}
     case.adapter = adapter
     case.view = lambda **kwargs: (current, None)
+    case.owned_pane = lambda native, timeout: (
+        "%1" if change == "pane" else "%0", "private"
+    )
     if change == "none":
         case.refuse_captured_recipient(old, "changed")
         assert case.state["captured_recipient_refused_after_clear"] is True

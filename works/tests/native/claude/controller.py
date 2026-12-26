@@ -1031,6 +1031,36 @@ class Scenario:
             raise RuntimeError("actual common CLI result differs: " + str(args))
         return result
 
+    def owned_pane(self, native, timeout):
+        """Observe the fixture pane separately from the native Inbox action endpoint."""
+        from git_harness.runtime import Budget
+        from git_harness.tmux import TmuxTransport
+
+        budget = Budget(timeout)
+        assert native.owner is not None and self.pane in self.known
+        child = native.owner.process
+        binary = Path(shutil.which("claude")).resolve(strict=True)
+
+        def observed_environment():
+            assert process_alive(child) is True
+            process = psutil.Process(child.pid)
+            assert process.create_time() == child.created_at
+            assert Path(process.exe()).resolve(strict=True) == binary
+            assert process.uids().real == os.geteuid()
+            assert Path(process.cwd()).resolve(strict=True) == native.launch_directory
+            environment = process.environ()
+            assert native_home(environment) == self.home
+            assert native.launch_directory == self.target.launch_directory
+            assert process_descends(child, ProcessIdentity(self.pane, self.known[self.pane]))
+            return environment
+
+        environment = observed_environment()
+        endpoints = TmuxTransport().discover_current(native, environment, budget.remaining())
+        assert endpoints == {"tmux_socket": self.socket, "tmux_pane_id": "%0"}
+        current = observed_environment()
+        assert all(current.get(key) == environment.get(key) for key in ("TMUX", "TMUX_PANE"))
+        return "%0", self.socket
+
     def view(self, *, negative=False, timeout=None):
         limit = 5 if negative else DEFAULT_TIMEOUT
         if timeout is not None:
@@ -1041,15 +1071,16 @@ class Scenario:
         assert owner is not None and process_alive(owner.process) is True
         assert self.pane in self.known
         assert process_descends(owner.process, ProcessIdentity(self.pane, self.known[self.pane]))
-        assert native.endpoints.get("tmux_socket") == self.socket
-        assert native.endpoints.get("tmux_pane_id") == "%0"
+        assert self.owned_pane(native, limit) == ("%0", self.socket)
         watched = (self.target.path, self.target.runtime_directory / "owners.json")
         before = [(p, p.read_bytes() if p.exists() else None,
                    p.stat().st_mtime_ns if p.exists() else None) for p in watched]
         diagnostic = {}
         try:
             state = _probe_observer.observe(
-                lambda: self.adapter.probe(ProbeRequest(native, limit)),
+                lambda: self.adapter.probe(
+                    ProbeRequest(native, limit, registration_path=self.target.path)
+                ),
                 diagnostic,
                 Path(git_harness.__file__).parent,
             )
@@ -1524,13 +1555,12 @@ class Scenario:
             time.sleep(0.05)
         assert same_process(timer["pid"], timer["created_at"]) is False
         assert read_workers(self.target, "timers") == []
-        self.state["fresh_timer_stopped_by_normal_finalizer"] = True
+        self.state["fresh_timer_exited_after_native_exit"] = True
 
     def cleared_native_idle(self, original, changed_sid, *, timeout=DEFAULT_TIMEOUT):
         """Fixture lifecycle proof only; never turn the old product scope positive."""
         from git_harness.harnesses.claude import metadata, read_context
         from git_harness.runtime import Budget
-        from git_harness.tmux import TmuxTransport
 
         budget = Budget(timeout)
         assert isinstance(changed_sid, str) and changed_sid != original.session_id
@@ -1538,7 +1568,6 @@ class Scenario:
         child = original.owner.process
         assert read_context.home(original) == self.home
         binary = Path(shutil.which("claude")).resolve()
-        transport = TmuxTransport()
 
         def association():
             assert process_alive(child) is True and self.pane in self.known
@@ -1549,7 +1578,7 @@ class Scenario:
             assert Path(process.cwd()).resolve() == original.launch_directory
             assert native_home(process.environ()) == self.home
             assert process_descends(child, ProcessIdentity(self.pane, self.known[self.pane]))
-            assert transport._pane(original, budget.remaining()) == ("%0", self.socket)
+            assert self.owned_pane(original, budget.remaining()) == ("%0", self.socket)
 
         association()
         observed = metadata.observe(
@@ -1572,8 +1601,7 @@ class Scenario:
         assert current.session_id == changed_sid and current.owner == original.owner
         assert current.launch_directory == original.launch_directory
         assert read_context.home(current) == self.home
-        assert current.endpoints.get("tmux_socket") == self.socket
-        assert current.endpoints.get("tmux_pane_id") == "%0"
+        assert self.owned_pane(current, 5) == ("%0", self.socket)
         old = self.adapter.probe(ProbeRequest(original, 5, registration_path=self.target.path))
         assert old.available is None and not old.safe_terminal
         before = read_registration(self.target)
