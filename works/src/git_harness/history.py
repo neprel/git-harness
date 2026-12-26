@@ -2133,13 +2133,6 @@ class _Synchronization:
         self.origins[source.key] = result.session
         previous = self.store._collection_cache
         imported = self.data.get(source.harness, {}).get("history_import") if self.data else None
-        if (
-            self.poll and previous is not None and previous[0] == source
-            and previous[4] is result and previous[2] == imported
-            and previous[3] == self.store._observation()
-        ):
-            self.saved = self.store.snapshot()
-            return
         events = self.exported(source, result)
         if self.request.dry_run:
             if self.virtual is None:
@@ -2157,13 +2150,29 @@ class _Synchronization:
             mutation_lock(self.store.target, self.budget.remaining()),
         ):
             self.selection_guard()
-            self.saved = writer.collect(
-                source, events, losses=result.losses, projection_losses=projection_losses
-            )
-        if self.poll:
-            self.store._collection_cache = (
-                source, self.raw_reads.get(source.key), imported, self.store._observation(), result,
-            )
+            if (
+                self.poll and previous is not None and previous[0] == source
+                and previous[4] is result and previous[2] == imported
+                and previous[3] == self.store._observation()
+            ):
+                self.saved = writer.snapshot
+            else:
+                identity = self.import_for(source)
+                if identity is not None:
+                    current = writer.snapshot
+                    if not set(identity["canonical"]) <= {
+                        event.event_id for event in (current.events if current is not None else ())
+                    }:
+                        raise HistoryConflict("imported context has no saved canonical originals")
+                self.saved = writer.collect(
+                    source, events, losses=result.losses, projection_losses=projection_losses
+                )
+            if self.poll:
+                # Bind only the union observed while this save remains serialized.
+                self.store._collection_cache = (
+                    source, self.raw_reads.get(source.key), imported,
+                    self.store._observation(), result,
+                )
 
     def collect(self, source):
         from .harnesses.base import MissingHistory

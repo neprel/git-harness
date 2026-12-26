@@ -1065,3 +1065,44 @@ def test_unchanged_native_cache_never_hides_changed_common_data_or_import_identi
         with pytest.raises(HistoryConflict, match="changed its contents"):
             history.synchronize(*arguments, _poll=True)
         assert files(store) == before
+
+
+def test_collection_cache_never_binds_a_post_unlock_unvalidated_common_observation(
+    store, monkeypatch
+):
+    from contextlib import contextmanager
+
+    from git_harness import session
+
+    selected_source(store)
+    adapter = SourceAdapter((event(0, 1),))
+    original_read = adapter.read_history
+    retained, replaced = [], []
+
+    def read(request):
+        if not retained:
+            retained.append(original_read(request))
+        return retained[0]
+
+    original_lock = session.mutation_lock
+
+    @contextmanager
+    def lock(target, timeout):
+        with original_lock(target, timeout):
+            yield
+        if target == store.lock_target and not replaced:
+            segments = tuple(store.root.glob("*.jsonl"))
+            if segments:
+                row = replace(
+                    event(0, 1), content=MessageContent("other writer's conflicting body"),
+                )
+                segments[0].write_bytes(history.encode_event(row))
+                replaced.append(True)
+
+    monkeypatch.setattr(session, "mutation_lock", lock)
+    monkeypatch.setattr(adapter, "read_history", read)
+    arguments = (store, {"synthetic": adapter}, {}, history.SyncRequest(5))
+    history.synchronize(*arguments, _poll=True)
+    assert replaced
+    with pytest.raises(HistoryConflict, match="identity"):
+        history.synchronize(*arguments, _poll=True)
