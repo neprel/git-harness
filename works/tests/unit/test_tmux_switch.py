@@ -1402,3 +1402,197 @@ with worker(spec,lambda:None) as (record,duplicate):
             case.finish_saved_worker(native, worker, original, captured, False)
         assert calls == []
     assert read_registration(target)["triggers"]["timers"][mcp_switch.SAVED_TIMER] == definition
+
+
+@pytest.fixture
+def closed_mcp_tool_graph(workspace, processes, monkeypatch):
+    """Actual owning read/final collection; no Native SDK/model process."""
+    import copy
+    import subprocess
+
+    import psutil
+
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.claude import read_context, storage, supervisor
+    from git_harness.history import HistoryStore
+    from tests.native.mcp_tools import ARGUMENTS
+    from tests.unit.test_claude_history import SID, raw, records
+
+    child = processes.spawn(
+        [sys.executable, "-c", "import sys;sys.stdin.buffer.read(1)"], stdin=subprocess.PIPE
+    )
+    owner = RuntimeOwner(
+        "mcp-final", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    )
+    home = storage.native_home(workspace.environment)
+    native = NativeSession(
+        "claude",
+        SID,
+        workspace.work,
+        {"socket": str(workspace.root / "ended-inbox.sock")},
+        owner=owner,
+    )
+    path = home / storage._relative({}, workspace.work, SID)
+    path.parent.mkdir(parents=True)
+    native = replace(native, history_context=read_context.encode(native, home), history_path=path)
+    rows = records()[:4]
+    for row in rows:
+        row["cwd"] = str(workspace.work)
+    from tests.native.cycle_protocol import REPLIES, USERS
+
+    rows[0]["message"]["content"] = USERS[1]
+    rows[1]["message"]["content"] = [rows[1]["message"]["content"][-1]]
+    rows[1]["message"]["content"][0]["input"] = ARGUMENTS
+    rows[2]["message"]["content"][0]["content"] = "controlled config preview"
+    rows[3]["message"]["content"][0]["text"] = REPLIES[1]
+    rows.append({"type": "last-prompt", "leafUuid": rows[3]["uuid"], "sessionId": SID})
+    path.write_bytes(raw(rows))
+    target = Target(workspace.work / "selected.json", workspace.work)
+    atomic_json(
+        target.path,
+        {
+            "agent_id": owner.agent_id,
+            "harness": "claude",
+            "claude": {
+                "session_id": SID,
+                **native.endpoints,
+                "history_context": native.history_context,
+                "history_path": str(path),
+                "history_cwd": str(workspace.work),
+            },
+        },
+    )
+    store = HistoryStore(target)
+    with store.writer(create=True) as writer:
+        writer.collect(None, ())
+    baseline = store.snapshot()
+    adapter = copy.copy(HARNESSES["claude"])
+    calls = []
+    actual_read = adapter.read_history
+
+    def read(request):
+        calls.append(request)
+        return actual_read(request)
+
+    def no_rpc(*args, **kwargs):
+        pytest.fail("final collection queried Native SDK/action")
+
+    monkeypatch.setattr(adapter, "read_history", read)
+    for name in ("discover", "probe", "send", "write_history"):
+        monkeypatch.setattr(adapter, name, no_rpc)
+    child.communicate(input=b"\n", timeout=3)
+    assert child.returncode == 0 and process_alive(owner.process) is False
+    receipt = supervisor.Receipt(target, SID, owner, native=native)
+    assert supervisor.finalize(receipt, {"claude": adapter}, workspace.environment, timeout=5)
+    assert len(calls) == 1 and len(store.snapshot().events) == 4
+    return native, store, baseline, path, home, calls
+
+
+@pytest.mark.parametrize(
+    "outcome",
+    ["success", "missing", "tool_pair", "observer_error", "report_error", "unsafe_source"],
+)
+def test_mcp_postexit_guard_captures_existing_dtos_and_selected_file_before_cleanup(
+    closed_mcp_tool_graph,
+    workspace,
+    monkeypatch,
+    outcome,
+):
+    import json
+    import stat
+    import tempfile
+
+    from scripts.run_native import retain_private_evidence
+    from tests.native import mcp_switch
+    from tests.native.cycle_protocol import REPLIES, USERS
+    from tests.support.native_isolation import record_failure
+
+    native, store, baseline, path, home, calls = closed_mcp_tool_graph
+    full = store.snapshot()
+    after = full
+    if outcome in {"missing", "observer_error", "report_error", "unsafe_source"}:
+        after = replace(full, events=full.events[:-1])
+    elif outcome == "tool_pair":
+        after = replace(
+            full,
+            events=tuple(
+                event for event in full.events if event.kind != mcp_switch.EventKind.TOOL_RESULT
+            ),
+        )
+    if outcome == "unsafe_source":
+        other = path.with_name("foreign.jsonl")
+        other.write_text("DO_NOT_CAPTURE_FOREIGN")
+        path.unlink()
+        path.symlink_to(other)
+    original_read_count = len(calls)
+    capture = mcp_switch.retain_closed_native_history
+    captures = []
+
+    def retained(*args):
+        assert args == (native, after, baseline, home, case.out)
+        captures.append(sys.exc_info()[1])
+        if outcome == "observer_error":
+            raise OSError("observer copy failed")
+        return capture(*args)
+
+    monkeypatch.setattr(mcp_switch, "retain_closed_native_history", retained)
+    known_pairs = mcp_switch.known_pairs
+
+    def checked(events):
+        facts = (
+            case.report["postexit_history"]
+            if outcome == "report_error"
+            else json.loads((case.out / "controller.json").read_text())["postexit_history"]
+        )
+        assert facts["after"] == [mcp_switch.event_record(event) for event in after.events]
+        assert facts["prior"] == [] and facts["native"]["session_id"] == native.session_id
+        if outcome != "report_error":
+            assert stat.S_IMODE((case.out / "controller.json").stat().st_mode) == 0o600
+        return known_pairs(events)
+
+    monkeypatch.setattr(mcp_switch, "known_pairs", checked)
+    if outcome == "report_error":
+
+        def report_error(*args):
+            raise OSError("private report failed")
+
+        monkeypatch.setattr(mcp_switch, "atomic_json", report_error)
+    retained_root = workspace.root / "retained.private"
+    with tempfile.TemporaryDirectory(dir=workspace.root) as temporary:
+        case = object.__new__(mcp_switch.Switch)
+        case.out = Path(temporary)
+        case.env, case.report = workspace.environment, {"result": "failed", "phases": []}
+        wanted = [("user", USERS[1]), ("assistant", REPLIES[1])]
+        if outcome == "success":
+            case.verify_postexit_history(
+                "claude", native, after, baseline, (), wanted, "toolu_fixture_1"
+            )
+            assert captures == [] and "postexit_history" not in case.report
+            assert not (case.out / "closed-native-history.private").exists()
+        else:
+            with pytest.raises(AssertionError) as primary:
+                case.verify_postexit_history(
+                    "claude", native, after, baseline, (), wanted, "toolu_fixture_1"
+                )
+            assert captures == [primary.value]
+            assert str(primary.value) in {
+                "postexit canonical conversation incomplete",
+                "postexit current config pair missing",
+            }
+            public = record_failure(case.out, "native-mcp-tmux", {"controller": case.report})
+            assert "postexit_history" not in json.dumps(
+                public
+            ) and native.session_id not in json.dumps(public)
+            retain_private_evidence(case.out, retained_root)
+    assert len(calls) == original_read_count
+    if outcome not in {"success", "observer_error"}:
+        evidence = retained_root / "closed-native-history.private"
+        if outcome == "unsafe_source":
+            assert not (evidence / "native.jsonl").exists()
+            assert json.loads((evidence / "basis.json").read_text())["native_read_error_type"]
+        else:
+            assert (evidence / "native.jsonl").read_bytes() == path.read_bytes()
+            assert (
+                json.loads((evidence / "basis.json").read_text())["current"]["checkpoint"] is None
+            )
+    assert not Path(temporary).exists()

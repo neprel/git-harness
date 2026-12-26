@@ -7,6 +7,7 @@ import time
 import tomllib
 import traceback
 from contextlib import suppress
+from dataclasses import asdict
 from pathlib import Path
 
 import psutil
@@ -14,7 +15,7 @@ import psutil
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.claude.storage import native_home
-from git_harness.history import EventKind
+from git_harness.history import EventKind, event_record
 from git_harness.history_origins import import_metadata
 from git_harness.processes import (
     ProcessIdentity,
@@ -36,7 +37,12 @@ from git_harness.session import (
 from git_harness.tmux import TmuxTransport
 from git_harness.triggers import summaries as saved_summaries
 from tests.native.claude.capsule import TITLE_TOOLS_PREFIX
-from tests.native.claude.controller import DIAGNOSTIC_LIMIT, Scenario, owned_startup_failed
+from tests.native.claude.controller import (
+    DIAGNOSTIC_LIMIT,
+    Scenario,
+    owned_startup_failed,
+    retain_closed_native_history,
+)
 from tests.native.cycle_controller import Cycle
 from tests.native.cycle_protocol import CLAUDE, REPLIES, TITLE_FORMAT, USERS, State, controlled
 from tests.native.mcp_tools import ARGUMENTS, NAME, config_tool, result_matches, standard_reply
@@ -344,6 +350,46 @@ class Switch(Cycle):
         assert self.target.path.read_bytes() == descriptor and self.store.pin() == pin
         return "external_fixture"
 
+    def verify_postexit_history(self, client, native, after, baseline, prior, wanted, call_id):
+        with suppress(Exception):
+            facts = {
+                "prior": [event_record(event) for event in prior],
+                "after": [event_record(event) for event in after.events],
+                "native": asdict(native),
+                "source": asdict(after.source) if after.source else None,
+                "losses": [asdict(loss) for loss in after.losses],
+                "prior_losses": [asdict(loss) for loss in baseline.losses],
+            }
+            encoded = json.dumps(facts, default=str)
+            assert len(encoded.encode()) <= DIAGNOSTIC_LIMIT
+            self.report["postexit_history"] = json.loads(encoded)
+            atomic_json(self.out / "controller.json", self.report)
+        try:
+            assert known_pairs(after.events) == wanted, "postexit canonical conversation incomplete"
+            assert after.events[: len(prior)] == prior
+            addition = after.events[len(prior) :]
+            calls = [event for event in addition if event.kind == EventKind.TOOL_CALL]
+            results = [event for event in addition if event.kind == EventKind.TOOL_RESULT]
+            calls = [event for event in calls if event.content.call_id == call_id]
+            results = [event for event in results if event.content.call_id == call_id]
+            assert len(calls) == len(results) == 1, "postexit current config pair missing"
+            assert calls[0].content.arguments == ARGUMENTS and not results[0].content.is_error
+            assert all(
+                event.provenance.harness == client
+                and event.provenance.session_id == native.session_id
+                for event in after.events[len(prior) :]
+            )
+        except BaseException:
+            if client == "claude":
+                with suppress(Exception):
+                    retain_closed_native_history(
+                        native, after, baseline, native_home(self.env), self.out
+                    )
+            raise
+        self.report.pop("postexit_history", None)
+        with suppress(Exception):
+            atomic_json(self.out / "controller.json", self.report)
+
     def trust_disposable_project(self):
         """Same exact-project prerequisite as the accepted Codex fixture."""
         root, cwd = self.workspace.root.resolve(), self.cwd.resolve()
@@ -505,20 +551,8 @@ class Switch(Cycle):
             after = self.store.snapshot()
             # Normal managed exit checkpoints the Native AFTER its child exits.
             # Live last-prompt selection can lag a completed tool/reply chain.
-            assert known_pairs(after.events) == wanted, "postexit canonical conversation incomplete"
-            assert after.events[: len(prior)] == prior
-            addition = after.events[len(prior) :]
-            call_id = self.server.state.call_ids[phase]
-            calls = [event for event in addition if event.kind == EventKind.TOOL_CALL]
-            results = [event for event in addition if event.kind == EventKind.TOOL_RESULT]
-            calls = [event for event in calls if event.content.call_id == call_id]
-            results = [event for event in results if event.content.call_id == call_id]
-            assert len(calls) == len(results) == 1, "postexit current config pair missing"
-            assert calls[0].content.arguments == ARGUMENTS and not results[0].content.is_error
-            assert all(
-                event.provenance.harness == client
-                and event.provenance.session_id == native.session_id
-                for event in after.events[len(prior) :]
+            self.verify_postexit_history(
+                client, native, after, snapshot, prior, wanted, self.server.state.call_ids[phase]
             )
             row["worker_cleanup"] = self.finish_saved_worker(
                 native, worker, original_worker, worker_handle, phase > 0
