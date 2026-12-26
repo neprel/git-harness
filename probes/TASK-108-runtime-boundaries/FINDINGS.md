@@ -210,3 +210,8 @@ R1 affected905c1716 found no concrete issue in the Pi directory-input correction
 ### Corrected Pi directory run retains B startup primary
 
 After115source/365TEST/7script/115installed parity,02f915b9's changed same-node905 fails1/exit1. Actual controller833 follows one saved-history yes with b.wait(idle), then current_session443 raises native_unavailable. That generic branch covers zero or multiple results; no ambiguity claim is supported. First closed discover fact is FileNotFoundError/errno2 at protocol._endpoint28, but its exact phase has not been proven. Actual A managed4 BEFOREsync, reload/current SDK/worker preservation, context edit, A0/exact external cleanup are retained positives. B was forced-9; provider2/no NEW receiving. Exact stoppedbca10a88981b and private controller remain retained. This establishes the intended same-context choice was reached, not a complete Pi pass. Pi route stops again; no next attempt or product/version cause inference.
+
+
+### Unexecuted Codex ordinary and MCP modes
+
+Current source115/TEST365/script7/installed115 parity precedes the filtered existing two modes. native-codex-unexecuted905 reports2tests/0failures/0errors/exit0/no private archive. Ordinary observations include actual queue/receiving, ordered history, zero-turn resume, two Native exits0/0/shared backend alive; MCP actual tool result/native0/fixed requests2/rejections0. Exact successful4b2d9316 was removed and absence verified. Original managed-composition outer pytest remainsF with scoped passed controller/capsule/offline projection evidence, not relabeled as a real corrected node pass. No replay of already passing controller or other clients occurred.
