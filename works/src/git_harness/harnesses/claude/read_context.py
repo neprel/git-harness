@@ -70,7 +70,14 @@ def resolve(native):
 
     if native.owner is not None or native.history_context is None:
         return native
-    value = _json(native.history_context)
-    restored = replace(native, launch_directory=_path(value["launch_directory"]))
-    home(restored)
-    return restored
+    try:
+        if not isinstance(native.history_context, str):
+            raise ValueError("source context is not text")
+        value = _json(native.history_context)
+        if not isinstance(value, dict):
+            raise ValueError("source context is not an object")
+        restored = replace(native, launch_directory=_path(value["launch_directory"]))
+        home(restored)
+        return restored
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError) as error:
+        raise HistoryConflict("Claude history origin cannot be verified") from error

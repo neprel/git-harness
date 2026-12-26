@@ -286,9 +286,6 @@ def read(request, environment):
                 if _locate(native, home, relative) != path:
                     raise HistoryConflict("Claude history path changed while reading") from None
                 return MissingHistory(resolved)
-        # An arbitrary UUID or supplied path does not attest native absence.
-        # A recorded import or exact saved context/cursor does; neither is
-        # writer inactivity or permission for another Native publication.
         # This exact supported SID/cwd/profile path is absent. That is not an
         # empty-history or writer-inactivity claim and grants no Native action.
         if _locate(native, home, relative) != path:

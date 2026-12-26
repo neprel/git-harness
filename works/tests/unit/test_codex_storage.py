@@ -6,7 +6,7 @@ import os
 import sqlite3
 import sys
 from contextlib import closing
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 from uuid import UUID, uuid4
 
@@ -87,8 +87,10 @@ def test_append_validates_original_import_prefix_and_does_not_repeat_projection(
     assert after.projection is None and len(after.events) == 1
     assert after.events[0].content.text == "new response"
     native.history_path.write_bytes(native.history_path.read_bytes().replace(b"same", b"evil", 1))
+    changed = storage.read(ReadHistoryRequest(native, 10), source.environment)
+    assert changed.events[0].content.text == "evil\n世界"
     with pytest.raises(HistoryConflict):
-        storage.read(ReadHistoryRequest(native, 10), source.environment)
+        storage.read(ReadHistoryRequest(native, 10, before.cursor), source.environment)
 
 
 def index_row(home, native, path=None, cwd=None, version="0.165.0"):
@@ -118,8 +120,7 @@ def test_exact_readonly_native_index_lookup_and_proved_missing_file(tmp_path):
     before = hashlib.sha256(database.read_bytes()).hexdigest()
     no_path = replace(native, history_path=None)
     assert (
-        storage.read(ReadHistoryRequest(no_path, 10), source.environment).projection
-        == source.projection
+        storage.read(ReadHistoryRequest(no_path, 10), source.environment).projection is None
     )
     assert hashlib.sha256(database.read_bytes()).hexdigest() == before
     native.history_path.unlink()
@@ -158,7 +159,7 @@ def test_unknown_or_contradictory_index_is_not_guessed(tmp_path, case):
 @pytest.mark.parametrize(
     "case", ["projection", "hash", "cursor", "path_escape", "duplicate", "symlink"]
 )
-def test_import_evidence_is_strict_and_does_not_silently_skip_content(tmp_path, case):
+def test_legacy_import_evidence_refuses_bad_recovery_without_blocking_full_read(tmp_path, case):
     source = request(tmp_path)
     native = storage.materialize(source).session
     path = (
@@ -166,7 +167,17 @@ def test_import_evidence_is_strict_and_does_not_silently_skip_content(tmp_path, 
         / ".git-harness-imports"
         / (native.session_id + ".json")
     )
-    value = json.loads(path.read_bytes())
+    home = storage.native_home(source.environment)
+    exported = storage.read(ReadHistoryRequest(native, 10), source.environment)
+    path.parent.mkdir()
+    value = {
+        "version": 1, "session_id": native.session_id,
+        "relative_path": str(native.history_path.relative_to(home)),
+        "prefix_sha256": exported.cursor.prefix_sha256,
+        "byte_offset": exported.cursor.byte_offset,
+        "record_count": exported.cursor.record_count,
+        "projection": asdict(source.projection),
+    }
     if case == "projection":
         value["projection"]["event_count"] = -1
     elif case == "hash":
@@ -175,6 +186,7 @@ def test_import_evidence_is_strict_and_does_not_silently_skip_content(tmp_path, 
         value["record_count"] += 1
     elif case == "path_escape":
         value["relative_path"] = "sessions/../../outside-" + native.session_id + ".jsonl"
+    path.write_text(json.dumps(value))
     if case == "duplicate":
         path.write_text(json.dumps(value)[:-1] + ',"version":1}')
     elif case == "symlink":
@@ -183,8 +195,13 @@ def test_import_evidence_is_strict_and_does_not_silently_skip_content(tmp_path, 
         path.symlink_to(other)
     else:
         path.write_text(json.dumps(value))
+    before = native.history_path.read_bytes()
     with pytest.raises(HistoryConflict):
-        storage.read(ReadHistoryRequest(native, 10), source.environment)
+        storage.legacy_import_evidence(native, 10)
+    assert storage.read(ReadHistoryRequest(native, 10), source.environment).events == (
+        exported.events
+    )
+    assert native.history_path.read_bytes() == before
 
 
 @pytest.mark.parametrize("timeout", [0, -1, float("inf"), float("nan")])
@@ -207,8 +224,7 @@ def test_collision_preserves_native_file_and_ownership_evidence(tmp_path, monkey
         storage.materialize(source)
     assert native.history_path.read_bytes() == original
     assert (
-        storage.read(ReadHistoryRequest(native, 10), source.environment).projection
-        == source.projection
+        storage.read(ReadHistoryRequest(native, 10), source.environment).projection is None
     )
 
 
@@ -242,8 +258,10 @@ def test_unattested_missing_path_is_not_reported_as_proved_absence(tmp_path):
         / ("rollout-2026-01-01T00-00-00-" + native_id + ".jsonl")
     )
     native = NativeSession("codex", native_id, tmp_path, history_path=native_path)
-    with pytest.raises(HistoryConflict, match="absence cannot be verified"):
-        storage.read(ReadHistoryRequest(native, 10), {"HOME": str(tmp_path / "private-home")})
+    missing = storage.read(
+        ReadHistoryRequest(native, 10), {"HOME": str(tmp_path / "private-home")},
+    )
+    assert isinstance(missing, MissingHistory) and missing.reason == "not_found"
     assert not (tmp_path / "private-home").exists()
 
 
@@ -292,11 +310,11 @@ def test_import_verification_refuses_changed_published_bytes_and_keeps_evidence(
             path.write_bytes(raw.replace(b"same", b"evil", 1))
 
     monkeypatch.setattr(storage, "_create", changed)
-    with pytest.raises(HistoryConflict, match="prefix changed"):
+    with pytest.raises(HistoryConflict, match="could not be verified"):
         storage.materialize(source)
     home = storage.native_home(source.environment)
     assert len(list(home.glob("sessions/**/*.jsonl"))) == 1
-    assert len(list((home / ".git-harness-imports").glob("*.json"))) == 1
+    assert not list((home / ".git-harness-imports").glob("*.json"))
 
 
 def test_repeated_canonical_identity_cannot_be_materialized(tmp_path):
@@ -398,13 +416,14 @@ def test_captured_history_home_survives_environment_change_without_supplied_path
     result = storage.materialize(source)
     native = result.session
     assert read_context.home(native) == storage.native_home(source.environment)
+    index_row(storage.native_home(source.environment), native)
     no_path = replace(native, history_path=None)
     # A first read has captured this storage choice. Subsequent reads do not
     # inspect even malformed ambient selectors, much less fall back to them.
     read = storage.read(ReadHistoryRequest(no_path, 10), {"CODEX_HOME": "relative-and-wrong"})
     assert read.session.history_path == native.history_path
     assert read.session.history_context == native.history_context
-    assert read.projection == source.projection
+    assert read.projection is None
     assert len(read.events) == len(source.events)
 
 
@@ -444,12 +463,15 @@ def test_malformed_origin_refuses_without_fallback(tmp_path, context):
 def test_context_is_bound_to_original_source_and_cwd_not_runtime_authority(tmp_path):
     native = storage.materialize(request(tmp_path)).session
     assert native.owner is None
-    for changed in (
-        replace(native, session_id=str(uuid4())),
-        replace(native, launch_directory=tmp_path / "other"),
-    ):
-        with pytest.raises(HistoryConflict):
-            storage.read(ReadHistoryRequest(changed, 10), request(tmp_path).environment)
+    with pytest.raises(HistoryConflict):
+        storage.read(
+            ReadHistoryRequest(replace(native, session_id=str(uuid4())), 10),
+            request(tmp_path).environment,
+        )
+    relocated_caller = replace(native, launch_directory=tmp_path / "other")
+    result = storage.read(ReadHistoryRequest(relocated_caller, 10), request(tmp_path).environment)
+    assert result.session.launch_directory == native.launch_directory
+    assert result.events
 
 
 def test_missing_captured_origin_does_not_search_other_home(tmp_path):
@@ -507,7 +529,7 @@ def test_origin_capture_preserves_existing_launch_directory_alias_support(tmp_pa
     assert native.launch_directory == alias
     assert read_context.home(native) == storage.native_home(source.environment)
     result = storage.read(ReadHistoryRequest(native, 10), {})
-    assert result.projection == source.projection
+    assert result.projection is None
 
 
 def test_materialized_header_uses_native_destination_provider(tmp_path, monkeypatch):
@@ -528,7 +550,7 @@ def test_materialized_header_uses_native_destination_provider(tmp_path, monkeypa
     assert header["payload"]["cli_version"] == "new-observed-release"
     assert calls == [(source.launch_directory, source.environment)]
     verified = storage.read(ReadHistoryRequest(result.session, 10), source.environment)
-    assert verified.projection == source.projection and verified.events
+    assert verified.projection is None and verified.events
     assert json.loads(verified.session.history_context)["client_version"] == "new-observed-release"
 
 
@@ -541,7 +563,7 @@ def test_index_and_opaque_context_release_change_do_not_reject_same_native_origi
     context["client_version"] = "previous-observed-release"
     native = replace(native, history_context=json.dumps(context))
     result = storage.read(ReadHistoryRequest(native, 10), source.environment)
-    assert result.events and result.projection == source.projection
+    assert result.events and result.projection is None
     assert result.session.history_context == native.history_context
 
 
@@ -552,7 +574,9 @@ def test_fresh_read_context_captures_rollout_release_without_a_pin(tmp_path):
     records[0]["payload"]["cli_version"] = "future-observed-release"
     # This is an ordinary source, not a sealed generated import: remove its
     # import sidecar before constructing a fresh unbound read request.
-    storage._sidecar_path(storage.native_home(source.environment), native.session_id).unlink()
+    assert not storage._sidecar_path(
+        storage.native_home(source.environment), native.session_id
+    ).exists()
     native.history_path.write_text("\n".join(json.dumps(row) for row in records) + "\n")
     native = replace(native, history_context=None)
     result = storage.read(ReadHistoryRequest(native, 10), source.environment)
