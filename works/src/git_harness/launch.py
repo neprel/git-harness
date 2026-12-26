@@ -536,8 +536,9 @@ def checkpoint_running(target, store, adapters, environment, captured, identity,
     selected = current_session(target, adapters, budget.remaining(), data=before,
                                environment=environment)
     observed = adapters[captured.harness].discover(DiscoverRequest(
-        target.launch_directory, environment, history_context=selected.history_context,
-        registration_path=target.path, timeout=budget.remaining(), launch_process=identity,
+        target.launch_directory, environment, selected.session_id, selected.endpoints,
+        history_context=selected.history_context, registration_path=target.path,
+        timeout=budget.remaining(), launch_process=identity,
     ))
     if not isinstance(observed, DiscoverResult) or not observed.evidence:
         raise failure("uncertain_owner", "managed frontend is unavailable for checkpoint")

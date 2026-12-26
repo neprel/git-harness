@@ -158,3 +158,47 @@ def test_actual_same_frontend_clear_reads_new_sid_without_reselecting(running):
     assert tick(case).added_count == 1
     assert case.target.path.read_bytes() == descriptor
     assert case.store.snapshot().events[-1].provenance.session_id == "clear-SID"
+
+
+@pytest.mark.parametrize("mismatch", [False, True])
+def test_claude_parent_tick_uses_real_inbox_dispatch_with_fresh_endpoint(
+    running, monkeypatch, mismatch,
+):
+    from git_harness.harnesses.base import MissingHistory
+    from git_harness.harnesses.claude import inbox
+    from git_harness.harnesses.claude.adapter import Adapter
+
+    case = running
+    sid = "11111111-1111-4111-8111-111111111111"
+    native = replace(case.native, harness="claude", session_id=sid)
+    adapter = Adapter()
+    session.atomic_json(case.target.path, {
+        "agent_id": native.owner.agent_id, "harness": "claude",
+        "claude": {"session_id": sid, "socket": native.endpoints["socket"]},
+    })
+    requests, reads = [], []
+    def native_inbox(request):
+        requests.append(request)
+        assert request.session_id == sid and request.endpoints == native.endpoints
+        return DiscoverResult(
+            replace(native, session_id="22222222-2222-4222-8222-222222222222")
+            if mismatch and len(requests) > 1 else native,
+            ("synthetic Inbox peer of actual owned Python process",),
+        )
+    monkeypatch.setattr(inbox, "discover", native_inbox)
+    def read(request):
+        reads.append(request)
+        return MissingHistory(request.session, "empty")
+    monkeypatch.setattr(adapter, "read_history", read)
+    before = case.store.pin()
+    if mismatch:
+        with pytest.raises(GitHarnessError):
+            launch.checkpoint_running(case.target, case.store, {"claude": adapter}, {}, native,
+                                      case.identity, 2, fresh=True)
+        assert not reads
+    else:
+        result = launch.checkpoint_running(
+            case.target, case.store, {"claude": adapter}, {}, native, case.identity, 2, fresh=True,
+        )
+        assert result.added_count == 0 and len(reads) == 1 and len(requests) == 2
+    assert case.store.pin() == before

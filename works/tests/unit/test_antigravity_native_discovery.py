@@ -10,6 +10,7 @@ import psutil
 import pytest
 
 from git_harness import session
+from git_harness.errors import GitHarnessError
 from git_harness.harnesses.antigravity import native, read_context, runtime
 from git_harness.harnesses.antigravity.adapter import Adapter
 from git_harness.harnesses.base import Activity, DiscoverRequest, Unsupported
@@ -142,3 +143,44 @@ def test_no_read_hint_uses_actual_native_profile_not_the_callers_home(selected):
     found = runtime.discover_current(request).session
     assert read_context.home(found) == selected.home
     assert found.owner.process.pid == selected.process.pid
+
+
+@pytest.mark.parametrize("mismatch", [False, True])
+def test_parent_tick_reaches_owning_discovery_with_observed_sid(selected, monkeypatch, mismatch):
+    from git_harness import launch
+    from git_harness.harnesses.base import MissingHistory
+    from git_harness.history import HistoryStore
+
+    native = runtime.discover_current(selected.request).session
+    adapter = Adapter()
+    store = HistoryStore(selected.target)
+    store.enable()
+    monkeypatch.setattr(session, "process_alive", lambda identity: selected.status["alive"])
+    actual_discover = adapter.discover
+    requests, reads = [], []
+    def discover(request):
+        requests.append(request)
+        if request.launch_process is not None:
+            assert request.session_id == selected.sid
+            assert request.endpoints == native.endpoints
+            if mismatch:
+                selected.status["port"] = 23456
+        return actual_discover(request)
+    monkeypatch.setattr(adapter, "discover", discover)
+    def read(request):
+        reads.append(request)
+        return MissingHistory(request.session, "empty")
+    monkeypatch.setattr(adapter, "read_history", read)
+    before = store.pin()
+    if mismatch:
+        with pytest.raises(GitHarnessError):
+            launch.checkpoint_running(selected.target, store, {"antigravity": adapter}, {}, native,
+                                      native.owner.process, 1, fresh=True)
+        assert not reads
+    else:
+        result = launch.checkpoint_running(
+            selected.target, store, {"antigravity": adapter}, {}, native,
+            native.owner.process, 1, fresh=True,
+        )
+        assert result.added_count == 0 and len(reads) == 1
+    assert len(requests) == 2 and store.pin() == before
