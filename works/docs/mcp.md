@@ -81,6 +81,14 @@ Each captured output stream retains up to 1 MiB and drains the remainder; a larg
 result sets `output_truncated` with an explicit no-blind-retry warning. It preserves
 the observed exit code and does not invent parsed metadata from partial JSON.
 
+Message accepted/exit0 now means completion of the supported Native submission,
+including a successful void API call or complete socket write without an extra
+application receipt. It does not promise Native policy acceptance, model completion
+or a reply. Known refusal remains failure; partial/failed or lost outcomes remain5
+and are never retried automatically. The existing structured field names, CLI exit
+categories and stdout/stderr capture remain unchanged; normal human messages are
+short, with safe details still available through existing verbose behavior.
+
 ## Workers and interactive run
 
 Watcher/timer tool calls start in the background and return their initialized
@@ -107,8 +115,8 @@ refusals, trigger restoration and finalization, and continues after MCP EOF.
 ## Cancellation and errors
 
 Schema/protocol errors do not invoke an operation. CLI failures are structured
-tool errors and retain their named diagnostics and original exit codes. Admission
-is not inference completion. Cancelling a call stops only the facade's actual
+tool errors and retain their named diagnostics and original exit codes. Completed submission
+is not policy acceptance or inference completion. Cancelling a call stops only the facade's actual
 in-flight CLI process group, not detached workers or a separately launched tmux
 window. Abrupt connection/process loss cannot promise that an operation was never
 admitted. After possible message/import admission or lost output, inspect existing

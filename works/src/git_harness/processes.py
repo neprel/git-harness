@@ -420,7 +420,7 @@ class WorkerSession:
                 "delivery_uncertain",
                 "trigger delivery is uncertain; no automatic retry",
                 ExitCode.UNCERTAIN,
-                user_message="Delivery not confirmed. Check the conversation before retrying.",
+                user_message="Message status unknown.",
             )
         if result.status == DeliveryStatus.UNSUPPORTED:
             raise GitHarnessError(
@@ -1277,12 +1277,10 @@ def run_foreground(
                 duplicate,
             ):
                 if not quiet:
-                    print(
-                        f"{spec.kind.removesuffix('s').capitalize()} "
-                        f"{record.name or record.identifier} "
-                        f"{'already running' if duplicate else 'started'} ({record.identifier}).",
-                        flush=True,
-                    )
+                    from .presentation import worker_message
+
+                    print(worker_message(spec.kind, record.name, record.identifier,
+                                         existing=duplicate), flush=True)
                     if verbose:
                         print(f"worker {record.identifier} PID {record.pid}", flush=True)
                 if not duplicate:

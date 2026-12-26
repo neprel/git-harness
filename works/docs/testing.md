@@ -41,6 +41,7 @@ that subprocess coverage is not merged into the parent coverage report.
 | --- | --- | --- |
 | FEATURE-001 R1/R4 distribution | `integration/test_entrypoints.py`; `scripts/verify_distribution.py` | Clean wheel/sdist installs, installed fake interface tests, local-wheel uvx, resources/licenses and repository-only test exclusion; release workflow is later. |
 | FEATURE-001 R2/R5 command modules/dispatch | `unit/test_cli.py`, `integration/test_interfaces.py` | Operational help/parser/explicit-unsupported paths and the MCP entry, fake command without dispatcher edits. |
+| FEATURE-001 R3 / FEATURE-003 short submission results | `unit/test_human_results.py`, `unit/test_native_message_output_oracles.py`, `integration/test_message.py`, `integration/test_timer.py`, `integration/test_watcher.py`, `unit/test_mcp_facade.py` | Completed submission0 versus unknown5 without receipt/model-completion claims, one attempt, brief typed human errors, actual initialized worker records/names/IDs/counts, quiet/verbose and stable machine fields. Native output remains unfiltered; no Native freshness execution is implied. |
 | FEATURE-001 R3 errors | `unit/test_cli.py::test_common_error_mapping`, `unit/test_values.py::test_delivery_results_preserve_uncertain_and_deferred_outcomes` | Exit codes and stderr mapping; real transport policy follows TASK-004. |
 | FEATURE-001 R6 defaults | `unit/test_cli.py`, `unit/test_values.py` | Every current parser default, explicit overrides, required/conflicting options, durations, cron/zone validation, help, environment snapshots/empty/invalid values and fixed policy values. Automatic discovery remains absent until verified. |
 | FEATURE-003 R1 adapter extension | `integration/test_interfaces.py` | Complete typed fake harness flow, native unsupported results and parser options from an adapter. No concrete native imports in core. |
@@ -351,6 +352,12 @@ and reset after errors. Essential field validation remains an error.
 
 ## Pi adapter acceptance
 
+The current source oracle expects accepted0/`Message sent.` for a completed
+supported SDK follow-up, preserving separate receiving/history/normal-exit gates.
+It does not require an extra acknowledgement. Prior installed uncertain-only
+observations remain historical; current actual Native/bothOS qualification stays
+with TASK-108, not these portable presentation checks.
+
 `tests/native/test_pi.py` and `tests/native/pi/` promote the accepted TASK-014
 oracles to the current Python package. They do not execute a frozen product,
 old wheel or passing report. Runtime path and current packaged Python/TypeScript
@@ -364,7 +371,7 @@ through uv inside the private provisioned Linux ARM container. Native tests rema
 explicit opt-in and are excluded from portable runs. This one composition uses
 two sequential interactive TUIs, exactly three fixed MAIN responses, zero AUX
 requests and one3600s timer. It covers selective configuration, actual owner/check,
-wrong-owner refusal, idle/busy uncertain delivery, same-SID reload/timer preservation,
+wrong-owner refusal, idle/busy completed submission, same-SID reload/timer preservation,
 normal shutdown, missing-source restore/reuse, nested explicit loading and Core
 B resume with ordered prior context, exact canonical suffix/source/no-op/finalizer.
 PTY input waits for new actual echo; unknown input gets no Enter/retyping. Owned

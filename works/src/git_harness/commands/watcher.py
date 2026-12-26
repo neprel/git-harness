@@ -21,7 +21,7 @@ from ..delivery import DeliveryStatus
 from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES
 from ..options import add_worker_options, saved_start, trigger_definition, validate_remove_options
-from ..presentation import delivery_message
+from ..presentation import delivery_message, worker_message
 from ..processes import (
     WorkerSession,
     WorkerSpec,
@@ -703,7 +703,7 @@ class WatcherCommand:
             settings = settings_from_definition(configuration, recipient)
         if existing is not None:
             if not args.quiet:
-                print(f"Watcher {args.name} already running ({existing['id']}).")
+                print(worker_message("watchers", args.name, existing["id"], existing=True))
             return ExitCode.SUCCESS
         invocation = tuple(sys.orig_argv)
         spec = WorkerSpec(
@@ -725,10 +725,10 @@ class WatcherCommand:
             if log_file is not None:
                 print(f"excluding own log: {log_file}", file=sys.stderr, flush=True)
             if not args.quiet:
-                print(
-                    f"Watcher {report['record'].get('name') or report['id']} "
-                    f"started ({report['id']})."
-                )
+                print(worker_message(
+                    "watchers", report["record"].get("name"), report["id"],
+                    existing=report.get("duplicate", False),
+                ))
             if args.verbose:
                 print(f"worker {report['id']} PID {report['record']['pid']}")
             return ExitCode.SUCCESS

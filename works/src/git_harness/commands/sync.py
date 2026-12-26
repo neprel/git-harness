@@ -10,6 +10,7 @@ from ..diagnostics import warn
 from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES, harness_names
 from ..history import HistoryStore, SourceIdentity, SyncRequest, synchronize
+from ..presentation import sync_message
 from ..session import discover_session, invalid, resolve_target
 from ..validation import nonempty
 
@@ -106,7 +107,7 @@ class SyncCommand:
                     f"revision {result.revision}, added {result.added_count}"
                 )
             else:
-                print(f"History synchronized. Added {result.added_count} event(s).")
+                print(sync_message(result.added_count))
             for label, counters in (
                 ("source", result.source_losses),
                 ("projection", result.projection_losses),

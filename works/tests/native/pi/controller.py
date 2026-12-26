@@ -578,8 +578,8 @@ try:
     )
     report["actions"].append({"busy-send-exit": result.returncode, "stderr": result.stderr})
     assert (
-        result.returncode == 5
-        and "Delivery not confirmed. Check the conversation before retrying." in result.stderr
+        result.returncode == 0
+        and result.stdout == "Message sent.\n"
     )
     (OUT / "release-main-1").write_text("release fixed first response")
     a.wait(

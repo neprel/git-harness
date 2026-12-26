@@ -182,8 +182,8 @@ def timer_log_facts(path):
         timer_send_count=sum(
             line.startswith("send: ")
             or line == "Message sent."
-            or line.startswith("Message not sent:")
-            or line.startswith("Delivery not confirmed.")
+            or line.startswith("Cannot send:")
+            or line == "Message status unknown."
             for line in lines
         ),
         timer_accepted_count=sum(
@@ -510,7 +510,7 @@ def watcher_log_facts(lines):
         result["watcher_send_" + status] = sum(
             (line == "Message sent." or line.startswith("send: accepted via "))
             if status == "accepted"
-            else line.startswith("Delivery not confirmed.")
+            else line == "Message status unknown."
             if status == "uncertain"
             else line.startswith("send: " + status + " via ")
             for line in lines

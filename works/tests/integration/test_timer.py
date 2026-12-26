@@ -142,7 +142,7 @@ def test_background_ready_actual_pid_original_cwd_duplicate_and_stop(
     assert process.returncode == 0 and not stderr
     record = read_workers(target, "timers")[0]
     assert record["status"] == "running" and record["pid"] != process.pid
-    assert b"Timer clock started" in stdout and record["id"].encode() in stdout
+    assert b"Timer initialized: clock" in stdout and record["id"].encode() in stdout
     assert record["cwd"] == str(workspace.work)
     assert record["created_at"] == psutil.Process(record["pid"]).create_time()
     assert record["command"][0] == psutil.Process(record["pid"]).cmdline()[0]
@@ -174,7 +174,7 @@ def test_confirmed_offline_or_uncertain_admission_exits_without_retry(
         assert stop_workers(target, 1) == [record["id"] for record in records]
     assert read_workers(target, "timers") == []
     assert len(admissions(workspace)) == (1 if code == 5 else 0)
-    assert b"Delivery not confirmed" in err if code == 5 else b"unavailable" in err
+    assert b"Message status unknown" in err if code == 5 else b"unavailable" in err
 
 
 def test_busy_unknown_and_offline_recover_same_owner_without_native_queue_flood(

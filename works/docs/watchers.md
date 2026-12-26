@@ -58,7 +58,7 @@ log. Normal output shows changes, batch counts and send outcomes. Verbose adds
 safe result diagnostics and process details without printing notification message
 payloads. Event paths and diagnostics may still be sensitive.
 Accepted sends say `Message sent.`; uncertainty says
-`Delivery not confirmed. Check the conversation before retrying.`
+`Message status unknown.`
 Failures remain visible on stderr with quiet.
 
 The shared worker service checks availability during initialization, every
@@ -118,3 +118,8 @@ associated execution before deletion. Unknown identity or failed stop keeps it.
 A new managed run restores missing definitions once after fresh registration;
 stop during the run does not cause an automatic restart. Plain watchers remain
 transient. See the [saved lifecycle](cli.md#saved-watcher-and-timer-definitions).
+
+Successful worker creation reports initialized with its actual name/ID; an existing
+equivalent worker reports already running. These results do not claim a delivered
+message or model completion. Counts, requested event paths and explicit log
+instructions remain useful; quiet suppresses routine successes, not failures.

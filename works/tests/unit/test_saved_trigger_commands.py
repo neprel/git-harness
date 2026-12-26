@@ -82,7 +82,7 @@ def test_start_failure_retains_saved_definition_and_original_named_error(
     assert invoke(command, *options, "--name", "named", "--save", "--background") == 5
     assert "named" in read_registration(current[0])["triggers"][command + "s"]
     error = capsys.readouterr().err
-    assert "Trigger named saved, but startup was not confirmed" in error
+    assert "Trigger named saved; startup status unknown." in error
     assert "worker_start_failed" not in error and "controlled original startup" not in error
     assert invoke(command, *options, "--name", "named", "--save", "--background", "--verbose") == 5
     detail = capsys.readouterr().err

@@ -177,7 +177,7 @@ def test_background_preserves_original_cwd_and_returns_existing_equivalent_worke
     assert parent.returncode == 0, stderr.decode()
     record = watcher.records()[0]
     assert record["pid"] != parent.pid and record["cwd"] == str(watcher.tasks.parent)
-    assert "Watcher first started" in stdout.decode() and record["id"] in stdout.decode()
+    assert "Watcher initialized: first" in stdout.decode() and record["id"] in stdout.decode()
     duplicate = watcher.start("-b", "--name", "other")
     duplicate_out, duplicate_err = duplicate.communicate()
     assert duplicate.returncode == 0, duplicate_err.decode()
@@ -291,7 +291,7 @@ def test_explicit_log_appends_once_and_does_not_record_default_message(
     if background:
         stdout, stderr = process.communicate()
         assert process.returncode == 0, stderr.decode()
-        assert "Watcher" in stdout.decode() and "started" in stdout.decode()
+        assert "Watcher initialized" in stdout.decode()
     until(watcher.records)
     (watcher.tasks / "logged.md").write_text("filesystem content must not be logged")
     until(watcher.captured)
@@ -314,7 +314,7 @@ def test_foreground_failure_is_logged_once_and_never_retried(watcher, workspace)
     _, stderr = process.communicate()
     assert process.returncode == 5 and len(watcher.captured()) == 1
     assert log.read_text().count("delivery_uncertain:") == 1
-    assert stderr.decode().count("Delivery not confirmed.") == 1
+    assert stderr.decode().count("Message status unknown.") == 1
 
 
 def test_explicitly_ignored_log_inside_watch_does_not_feed_back(watcher):

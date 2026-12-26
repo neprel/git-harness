@@ -1169,7 +1169,7 @@ def test_positive_core_invocation_uses_default_and_separate_startup_grace(argume
 
 
 @pytest.mark.parametrize("exit_code", [0, 5])
-def test_busy_cli_uses_same_default_grace_literal_stdin_and_uncertainty_oracle(exit_code):
+def test_busy_cli_uses_default_grace_literal_stdin_and_completed_submission_oracle(exit_code):
     from git_harness.defaults import DEFAULTS
 
     path = Path(__file__).parents[1] / "native/pi/controller.py"
@@ -1188,7 +1188,8 @@ def test_busy_cli_uses_same_default_grace_literal_stdin_and_uncertainty_oracle(e
         calls.append((argv, options))
         return SimpleNamespace(
             returncode=exit_code,
-            stderr="Delivery not confirmed. Check the conversation before retrying.\n",
+            stdout="Message sent.\n" if exit_code == 0 else "",
+            stderr="Message status unknown.\n" if exit_code == 5 else "",
         )
 
     namespace = {
@@ -1203,7 +1204,7 @@ def test_busy_cli_uses_same_default_grace_literal_stdin_and_uncertainty_oracle(e
     code = compile(
         ast.Module(body=main.body[index : index + 3], type_ignores=[]), str(path), "exec"
     )
-    if exit_code == 5:
+    if exit_code == 0:
         exec(code, namespace)
     else:
         with pytest.raises(AssertionError):

@@ -8,6 +8,7 @@ from ..defaults import DEFAULTS
 from ..errors import ExitCode
 from ..harnesses import HARNESSES
 from ..options import add_worker_options, saved_start, trigger_definition, validate_remove_options
+from ..presentation import worker_message
 from ..processes import (
     WorkerSession,
     WorkerSpec,
@@ -87,7 +88,7 @@ class TimerCommand:
                 require_definition(target, "timers", definition)
         if existing is not None:
             if not args.quiet:
-                print(f"Timer {args.name} already running ({existing['id']}).")
+                print(worker_message("timers", args.name, existing["id"], existing=True))
             return ExitCode.SUCCESS
         invocation = tuple(sys.orig_argv)
         spec = WorkerSpec(
@@ -107,10 +108,10 @@ class TimerCommand:
                     spec, child, args.timeout, log_file=log_file, cwd=args.launch_directory
                 )
             if not args.quiet:
-                print(
-                    f"Timer {report['record'].get('name') or report['id']} "
-                    f"started ({report['id']})."
-                )
+                print(worker_message(
+                    "timers", report["record"].get("name"), report["id"],
+                    existing=report.get("duplicate", False),
+                ))
             if args.verbose:
                 print(f"worker {report['id']} PID {report['record']['pid']}")
             return ExitCode.SUCCESS

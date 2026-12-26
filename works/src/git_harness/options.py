@@ -156,7 +156,6 @@ def saved_start(definition):
             "definition saved; worker startup not confirmed: " + detail,
             status,
             user_message=(
-                f"Trigger {definition['name']} saved, but startup was not confirmed. "
-                "Check existing workers before starting it again."
+                f"Trigger {definition['name']} saved; startup status unknown."
             ),
         ) from error

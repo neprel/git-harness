@@ -77,13 +77,15 @@ or a state change return uncertain; do not retry blindly. The private buffer is
 removed after the attempt, including failure paths. All tmux commands use `-N` to prevent server startup. Subprocess calls use
 argument arrays, stdin bytes encoded as UTF-8 text, and bounded timeouts.
 
-Accepted prints `Message sent.` without payloads. Possible admission prints
-`Delivery not confirmed. Check the conversation before retrying.`; definite
-refusals give a short readiness/offline/setup action on stderr, even with quiet.
+Completed Native submission prints `Message sent.` without payloads. A genuinely
+unknown/partial outcome prints `Message status unknown.`; definite refusals use a
+short `Cannot send:` result on stderr, even with quiet.
 Verbose adds safe selected target/transport/reason details; structured meanings
 and machine fields remain unchanged. Exit codes are 0
-accepted, 3 unavailable/deferred, 4 unsupported, and 5 uncertain. Admission is
-not proof of wake, processing, or task completion. Configured native support is
+accepted, 3 unavailable/deferred, 4 unsupported, and 5 uncertain. Accepted now
+means successful completion of the supported Native submission operation, including
+a void API call or full socket write without an extra application receipt. This
+is not proof of policy acceptance, wake, processing, reply or task completion. Configured native support is
 verified for the [configured modes](../README.md#five-harnesses-explicit-boundaries)
 on Linux ARM64 and hosted macOS ARM64; synthetic common-transport tests alone do not
 establish it. See the [CLI reference](cli.md#message) for syntax and next actions.
@@ -91,20 +93,18 @@ establish it. See the [CLI reference](cli.md#message) for syntax and next action
 
 ## Pi native follow-up
 
-Pi submits literal user text to the registered
-interactive TUI through its installed extension and `sendUserMessage` follow-up.
-Idle and busy delivery, Unicode/multiline text and leading slash text were
-verified with fixed local responses. The native API discards the asynchronous
-admission result. Therefore SEND is supported but returns UNCERTAIN (CLI exit5)
-even when a reply later appears. Do not retry or use tmux after this possible
-submission. This is not a positive admission acknowledgement. No safe-terminal
-attestation is provided, and other platforms or unverified native views fail
-closed. `check` observes the current native identity/activity without inference.
+Pi submits literal user text through its installed extension's supported
+`sendUserMessage` follow-up. A successful supported SDK call returns accepted0 and
+`Message sent.` even when that API returns void. Earlier observations that returned
+uncertain solely because no extra receipt existed retain their historical scope;
+that receipt-based interpretation is superseded. Known Native rejection is not
+success; partial/failed or genuinely unknown outcomes remain5 without retry or
+terminal fallback. Receiving, reply and persisted-history checks are independent
+of submission, and changed actual Native qualification remains TASK-108.
 
-Deferred output includes the observed activity and probe limitation. For example,
-`unknown` means current native readiness could not be verified; it is not proof
-of a busy turn or failed MCP consent. No message is typed in that state. Claude busy delivery remains deferred; a channel notification is not a positive
-native admission receipt.
+The current Native SDK still verifies the recipient and readiness. Unknown
+readiness does not mean a busy turn or failed MCP consent. Built-in messaging
+never types into a terminal or invents a model-completion acknowledgement.
 
 Registration rediscovers a tmux pane for a verified visible native TUI instead
 of carrying the previous runtime's pane through a switch. Codex managed run

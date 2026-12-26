@@ -54,8 +54,10 @@ git-harness message --target agents/developer/1 --from agents/manager/1   'Fix t
 `from` supplies a reply target; it is routing information, not authentication.
 Delivery uses the registered conversation and does not launch a replacement.
 Check availability with `git-harness check --target agents/developer/1 --json`.
-Accepted means admitted, not processed; uncertain delivery is never a reason to
-retry automatically. See [delivery](https://github.com/neprel/git-harness/blob/main/works/docs/delivery.md).
+Accepted/exit0 means the supported Native submission completed, including a
+successful void API call or complete socket submission without an extra receipt.
+It does not prove policy acceptance, a reply or model completion. Partial/unknown
+outcomes remain exit5 and are never retried automatically. See [delivery](https://github.com/neprel/git-harness/blob/main/works/docs/delivery.md).
 
 ## Save routine automation
 

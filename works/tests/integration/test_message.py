@@ -396,10 +396,10 @@ def test_common_delivery_output_streams_and_safe_details(
         assert stream.startswith("Message sent.\n")
     elif status is DeliveryStatus.UNCERTAIN:
         assert stream.startswith(
-            "Delivery not confirmed. Check the conversation before retrying.\n"
+            "Message status unknown.\n"
         )
     else:
-        assert stream.startswith("Message not sent:")
+        assert stream.startswith("Cannot send:")
     if mode == ["--verbose"]:
         assert detail in stream and str(recipient.path) in stream and "native" in stream
     else:
@@ -418,7 +418,7 @@ def test_busy_offline_and_missing_agent_have_distinct_actions(
         fake_harness, "probe", lambda r: ProbeResult(False, Activity.OFFLINE, "diagnosis")
     )
     assert main(["message", "--target", str(recipient.path), "text"]) == 3
-    assert "offline" in capsys.readouterr().err
+    assert "no running session" in capsys.readouterr().err
     recipient.path.unlink()
     assert main(["message", "--target", str(recipient.path), "text"]) == 2
     assert capsys.readouterr().err == "Agent not found. Start it in the target directory.\n"

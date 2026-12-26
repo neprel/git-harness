@@ -84,7 +84,7 @@ def deliver(
     if "session_id" not in data[data["harness"]]:
         return DeliveryResult(
             DeliveryStatus.UNAVAILABLE, "Native has not selected a conversation",
-            user_message="Message not sent: Native has not selected a conversation.",
+            user_message="Cannot send: no selected conversation.",
         )
     adapter = adapters.get(data["harness"])
     if adapter is None:
@@ -124,7 +124,7 @@ def deliver(
             DeliveryStatus.UNAVAILABLE,
             "session is offline",
             user_message=(
-                "Message not sent: the agent is offline. Start it in the target directory."
+                "Cannot send: no running session."
             ),
         )
     if state.status != Activity.IDLE and not state.safe_queue:
@@ -132,16 +132,14 @@ def deliver(
             DeliveryStatus.DEFERRED,
             f"session cannot safely accept input ({state.status}): {state.reason}",
             user_message=(
-                "Message not sent: the agent is busy. Wait for it to finish."
+                "Cannot send: agent busy."
                 if state.status == Activity.BUSY
                 else (
-                    "Message not sent: the agent connection could not be verified. "
-                    "Check the conversation."
+                    "Cannot send: readiness unknown."
                 )
                 if state.status == Activity.UNKNOWN
                 else (
-                    "Message not sent: the agent is not ready for input. "
-                    "Check the conversation."
+                    "Cannot send: agent not ready."
                 )
             ),
         )

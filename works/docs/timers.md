@@ -69,7 +69,7 @@ no persistent default log. `--log-file PATH` appends existing content in either
 mode; detached output uses that same file without duplicate tee writes. See
 [worker records and stop](workers.md) for ownership and bounded shutdown.
 Accepted sends say `Message sent.`; uncertainty says
-`Delivery not confirmed. Check the conversation before retrying.`
+`Message status unknown.`
 Failures remain visible on stderr with quiet.
 
 Timer verification uses real disposable workers and synthetic adapters on private
@@ -95,3 +95,8 @@ managed run restores missing triggers once after registration, with a new interv
 clock or next future cron instant. It does not restart a manually stopped timer
 during that run or backfill offline ticks. See the
 [saved-definition reference](cli.md#saved-watcher-and-timer-definitions).
+
+Successful worker creation reports initialized with its actual name/ID; an existing
+equivalent worker reports already running. These results do not claim a delivered
+message or model completion. Counts, requested event paths and explicit log
+instructions remain useful; quiet suppresses routine successes, not failures.

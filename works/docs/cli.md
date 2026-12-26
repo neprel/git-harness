@@ -95,7 +95,7 @@ parser errors print usage there. Inspect the exit status as well as the output.
 
 | Exit | Meaning/action |
 |---|---|
-| 0 | Success, no change needed, or equivalent trigger already running. Delivery admission is not inference/task completion |
+| 0 | Success, no change needed, or equivalent trigger already running. Completed Native submission is not policy/inference/task completion |
 | 1 | Other failure, including OS/I/O or worker stop failure; inspect the diagnostic and preserved state |
 | 2 | Invalid arguments/configuration/registration/history; correct the reported input |
 | 3 | Confirmed unavailable, or delivery deferred; inspect check/native state before a later attempt |
@@ -265,15 +265,18 @@ socket/current-session association refuses messaging without screen/input parsin
 Only future adapters without declared native SEND capability may use the shared
 guarded literal-paste plus separate-Enter transport. No fallback follows possible
 admission. Delivery never starts, resumes or switches a conversation.
-Accepted prints `Message sent.` on stdout. Uncertain prints
-`Delivery not confirmed. Check the conversation before retrying.` on stderr.
-Definite refusals give a short readiness/offline/setup action. Other delivery
-statuses also use stderr: unavailable/deferred 3, unsupported 4, uncertain 5.
-Busy without safe queue defers: wait for readiness. Unknown proof or possible
-write requires investigation, not resend. Claude returns accepted0 after a complete
-supported socket submission, without an additional acknowledgement; this is not
-model completion. A failed/partial write remains5. Other adapters keep their
-documented status until their owning change lands. See [delivery](delivery.md).
+A completed supported Native submission prints `Message sent.` on stdout and
+returns accepted/exit0. This explicitly updates the earlier receipt-based meaning:
+a successful void API call or complete supported socket submission does not need
+an additional application acknowledgement. It does not prove Native policy
+acceptance, model wake/completion or a reply. Known rejection is not success.
+A genuinely partial/failed write or lost outcome prints `Message status unknown.`
+on stderr and remains5 without retry/fallback. Unavailable/deferred returns3 and
+unsupported returns4 with a short `Cannot send:` result; quiet still shows failures.
+Verbose retains safe reason/target/transport details. JSON/MCP field names and exit
+categories do not change. Native-only routing and inbound policy remain in control;
+actual changed receiving/persistence and bothOS qualification remain TASK-108.
+See [delivery](delivery.md).
 
 ## run
 
