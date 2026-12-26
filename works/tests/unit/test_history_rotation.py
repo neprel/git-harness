@@ -1,6 +1,5 @@
 """Byte-exact size/date rotation, oversized records and rollback safety."""
 
-import hashlib
 from dataclasses import replace
 
 import pytest
@@ -12,7 +11,6 @@ from git_harness.history import (
     HistoryConflict,
     HistoryStore,
     MessageContent,
-    NativeCursor,
     PortableEvent,
     Provenance,
     Role,
@@ -28,7 +26,7 @@ SOURCE = SourceIdentity("fake", "rotation-source")
 
 def event(position, text):
     return PortableEvent(
-        "input",
+        canonical_event_id(Provenance(SOURCE.harness, SOURCE.session_id, position)),
         Provenance(SOURCE.harness, SOURCE.session_id, position),
         EventKind.MESSAGE,
         MessageContent(text),
@@ -36,14 +34,6 @@ def event(position, text):
     )
 
 
-def cursor(count):
-    return NativeCursor(
-        SOURCE.harness,
-        SOURCE.session_id,
-        "v1",
-        count,
-        hashlib.sha256(str(count).encode()).hexdigest(),
-    )
 
 
 def store_at(workspace, fake_clock, limit=None):
@@ -64,10 +54,10 @@ def test_default_256k_exact_boundary_and_next_record_rotates(workspace, fake_clo
     overhead = len(encode_event(canonical))
     exact = event(0, "x" * (262144 - overhead))
     with store.writer() as writer:
-        first = writer.checkpoint(SOURCE, (exact,), cursor(1))
+        first = writer.collect(SOURCE, (exact,))
         assert first.segments[0].size == 262144
         original = (store.root / first.segments[0].name).read_bytes()
-        second = writer.checkpoint(SOURCE, (event(1, "next"),), cursor(2), validated_from=cursor(1))
+        second = writer.collect(SOURCE, (event(1, 'next'),))
     assert len(second.segments) == 2
     assert (store.root / first.segments[0].name).read_bytes() == original
     assert first.segments[0].name == "2026-01-01.001.jsonl"
@@ -78,7 +68,7 @@ def test_override_oversized_record_is_never_split_or_truncated(workspace, fake_c
     store = store_at(workspace, fake_clock, "1K")
     events = (event(0, "small"), event(1, "世界" * 1000), event(2, "small"))
     with store.writer() as writer:
-        result = writer.checkpoint(SOURCE, events, cursor(3))
+        result = writer.collect(SOURCE, events)
     assert [segment.events for segment in result.segments] == [1, 1, 1]
     assert result.segments[1].size > 1024
     assert store.snapshot().events[1].content.text == "世界" * 1000
@@ -90,20 +80,16 @@ def test_utc_publication_date_ignores_event_timestamp_and_handles_rollback(works
     store = store_at(workspace, fake_clock)
     future_event = replace(event(0, "first"), timestamp="2099-12-31T23:59:59Z")
     with store.writer() as writer:
-        first = writer.checkpoint(SOURCE, (future_event,), cursor(1))
+        first = writer.collect(SOURCE, (future_event,))
     assert first.segments[0].name.startswith("2026-01-01.")
     fake_clock.advance(86400)
     with store.writer() as writer:
-        second = writer.checkpoint(
-            SOURCE, (event(1, "tomorrow"),), cursor(2), validated_from=cursor(1)
-        )
+        second = writer.collect(SOURCE, (event(1, 'tomorrow'),))
     assert second.segments[-1].name == "2026-01-02.001.jsonl"
     before = store.index_path.read_bytes()
     fake_clock.jump_wall(-86400)
     with store.writer() as writer, pytest.raises(HistoryConflict):
-        writer.checkpoint(
-            SOURCE, (event(2, "unsafe earlier date"),), cursor(3), validated_from=cursor(2)
-        )
+        writer.collect(SOURCE, (event(2, 'unsafe earlier date'),))
     assert store.index_path.read_bytes() == before and len(store.snapshot().events) == 2
 
 
@@ -116,7 +102,7 @@ def test_numeric_sequence_after_999_preserves_canonical_order(workspace, fake_cl
     store = store_at(workspace, fake_clock, "1")
     events = tuple(event(index, str(index)) for index in range(1001))
     with store.writer() as writer:
-        snapshot = writer.checkpoint(SOURCE, events, cursor(1001))
+        snapshot = writer.collect(SOURCE, events)
     assert snapshot.segments[998].name.endswith(".999.jsonl")
     assert snapshot.segments[999].name.endswith(".1000.jsonl")
     assert [item.content.text for item in store.snapshot().events] == [str(i) for i in range(1001)]

@@ -1429,6 +1429,8 @@ class HistoryStore:
         # Old progress fields are not admission requirements. Retain only the
         # non-derivable loss identity/counts from either index representation.
         for key, entry in value["sessions"].items():
+            if not isinstance(entry, dict):
+                raise _invalid("invalid history loss identity record")
             source = _source(entry.get("source"))
             if source.key != key:
                 raise _invalid("history loss identity is inconsistent")
@@ -1570,7 +1572,7 @@ class HistoryStore:
                 "events": len(snapshot.events),
                 "segments": len(snapshot.segments),
             }
-        except HistoryConflict:
+        except (GitHarnessError, OSError):
             return {"status": "recovery_required" if self.journal.exists() else "conflict"}
 
     @contextmanager
@@ -1587,16 +1589,11 @@ class HistoryStore:
             and not any(self.root.glob("*.jsonl"))
         ):
             raise HistoryConflict("history is not enabled")
-        missing, parent = [], self.root
-        while not parent.exists():
-            missing.append(parent)
-            parent = parent.parent
         self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
         if not self.index_path.exists():
-            # Establish new directory entries before the first opt-in record.
-            # Retry this preflight if an earlier attempt left only directories.
-            for directory in reversed(missing or [self.root]):
-                _fsync_directory(directory.parent)
+            # A prior interrupted mkdir may have left any ancestor visible but
+            # not durable. Flush bottom-up before the first opt-in publication.
+            for directory in (self.root, *self.root.parents):
                 _fsync_directory(directory)
         with mutation_lock(self.lock_target, timeout):
             if guard:
@@ -1721,6 +1718,8 @@ class HistoryWriter:
                 raise HistoryConflict("portable provenance differs from its Native source")
         elif events or losses:
             raise HistoryConflict("collected events require an exact source")
+        if any(event.event_id != canonical_event_id(event.provenance) for event in events):
+            raise HistoryConflict("collected events have invalid portable identity")
         old = self._snapshot
         existing = old.events if old else ()
         merged = chronological_union(existing, events)
@@ -1767,6 +1766,8 @@ class HistoryWriter:
             if not isinstance(now, datetime) or now.tzinfo is None:
                 raise _invalid("history publication clock must be timezone aware")
             day = now.astimezone(UTC).date().isoformat()
+            if segments and day < max(_segment_name(item["name"])[0] for item in segments):
+                raise HistoryConflict("history publication date moved backwards")
             for event in additions:
                 line = encode_event(event)
                 active = segments[-1] if segments else None
