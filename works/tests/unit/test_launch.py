@@ -1,5 +1,6 @@
 """Fail-closed launch planning and local spawn-proof recovery."""
 
+import json
 import os
 
 import psutil
@@ -145,7 +146,8 @@ def test_invalid_native_plan_is_rejected_without_launch(context, mode):
 def test_adapter_cannot_replace_enabled_history_with_a_fresh_launch(context):
     target, adapters = context
     from git_harness.history import SyncRequest, synchronize
-
+    from tests.unit.test_history_store import event
+    adapters["alpha"].create("A", (event(),))
     synchronize(HistoryStore(target), adapters, {}, SyncRequest(1))
     adapters["alpha"].launch = lambda _: LaunchPlan(
         ("native",), target.launch_directory, {}, fresh_session=True
@@ -244,8 +246,8 @@ def test_late_fresh_plan_cannot_replace_source_established_by_sync(context):
         )
     assert error.value.exit_code == 5 and calls == ["A", "A"]
     snapshot = HistoryStore(target).snapshot()
-    assert snapshot.source is not None and snapshot.sessions
-    assert target.path.read_bytes() == descriptor
+    assert snapshot.events == () and not HistoryStore(target).runtime.exists()
+    assert launch.registration(target)["agent_id"] == json.loads(descriptor)["agent_id"]
 
 
 def test_supported_adapter_preflight_reason_is_preserved_through_core(context):
@@ -376,7 +378,10 @@ def test_saved_context_choice_is_explicit_outside_locks_and_creates_once(
         assert error.value.code == ("cancelled" if answer == "no" else "saved_history_required")
         assert not adapter.writes and store.pin() == before
     assert len(questions) == (answer != "noninteractive")
-    assert target.path.read_bytes() == descriptor
+    saved = launch.registration(target)
+    assert saved["agent_id"] == json.loads(descriptor)["agent_id"]
+    assert saved["harness"] == "alpha"
+    assert saved["alpha"]["session_id"] == (adapter.writes[0] if answer == "yes" else "A")
 
 
 @pytest.mark.parametrize("change", ["canonical", "selection", "corrupt-source"])
@@ -404,9 +409,14 @@ def test_saved_choice_never_overrides_corruption_or_concurrent_selection(
             atomic_json(target.path, {**data, "harness": "other", "other": {"session_id": "B"}})
         else:
             # Exact known history basis changes while the choice is displayed.
-            with store.writer() as writer:
-                writer.pair()
-            store.local_path.write_bytes(store.local_path.read_bytes() + b" ")
+            from dataclasses import replace
+
+            from git_harness.history import MessageContent
+            original = store.snapshot().events[0]
+            path = store.root / store.snapshot().segments[0].name
+            from git_harness.history import encode_event
+            changed = replace(original, content=MessageContent("changed basis"))
+            path.write_bytes(encode_event(changed))
         return "yes"
     monkeypatch.setattr("builtins.input", choose)
     with pytest.raises((GitHarnessError, HistoryConflict)):

@@ -360,7 +360,7 @@ def test_selected_source_keeps_exact_directory_when_context_is_present(context, 
     sync(context)
     before = context[0].index_path.read_bytes()
     changed[0] = True
-    with pytest.raises(HistoryConflict, match="another session or launch target"):
+    with pytest.raises(HistoryConflict, match="another source or launch target"):
         sync(context)
     assert context[0].index_path.read_bytes() == before
 
@@ -381,7 +381,7 @@ def test_new_import_result_keeps_requested_directory_even_with_context(context, 
         )
 
     monkeypatch.setattr(beta, "write_history", wrong_directory)
-    with pytest.raises(HistoryConflict, match="another session or launch target"):
+    with pytest.raises(HistoryConflict, match="another source or launch target"):
         sync(context, harness="beta")
     assert context[0].import_path.exists() and len(beta.writes) == 1
 

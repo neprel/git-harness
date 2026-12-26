@@ -2102,7 +2102,11 @@ class _Synchronization:
             or not isinstance(actual.launch_directory, Path)
             or not actual.launch_directory.is_absolute()
             or actual.launch_directory.resolve() != actual.launch_directory
-            or (expected.owner is not None and actual.launch_directory != expected.launch_directory)
+            or (
+                (expected.owner is not None or expected.history_context is not None
+                 or expected.history_path is not None)
+                and actual.launch_directory != expected.launch_directory
+            )
         ):
             raise HistoryConflict("native history result has another source or launch target")
         if isinstance(result, MissingHistory):
@@ -2156,7 +2160,8 @@ class _Synchronization:
             return
         with (
             self.store.writer(
-                create=self.request.enable, timeout=self.budget.remaining()
+                create=self.request.enable, timeout=self.budget.remaining(),
+                guard=self.selection_guard,
             ) as writer,
             mutation_lock(self.store.target, self.budget.remaining()),
         ):
@@ -2980,7 +2985,10 @@ def synchronize(
     # Complete only an existing old save, under the short store lock. Native
     # reads and receiving creation never run inside this context.
     if not request.dry_run:
-        with store.writer(create=request.enable, timeout=request.timeout):
+        with store.writer(
+            create=request.enable, timeout=request.timeout,
+            guard=lambda: _sync_guard(store, data, request, adapters, _captured_read_source),
+        ):
             pass
     return _Synchronization(
         store,

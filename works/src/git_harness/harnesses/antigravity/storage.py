@@ -102,7 +102,6 @@ def read(request):
             snapshot.cursor,
             snapshot.losses,
             projection,
-            losses_cumulative=True,
         )
     except sqlite3.Error as error:
         name = getattr(error, "sqlite_errorname", "SQLITE_ERROR")

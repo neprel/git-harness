@@ -185,8 +185,7 @@ def validate_registration(data: dict) -> dict:
         selected = data[data["harness"]]
         if not (
             pending_record(selected)
-            or data["harness"] == "antigravity"
-            and set(selected) == {"api_address"}
+            or pending_address(data["harness"], selected)
         ):
             nonempty(selected["session_id"])
         if "triggers" in data:

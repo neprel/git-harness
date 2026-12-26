@@ -1176,3 +1176,37 @@ def test_known_candidate_survives_descriptor_fsync_failure_without_recreation(
         is None
     )
     assert not reopened.runtime.exists() and not reopened.target.runtime_directory.exists()
+
+
+def test_unbound_read_establishes_actual_cwd_then_known_ownerless_source_stays_exact(
+    store, tmp_path, monkeypatch,
+):
+    from git_harness import session
+
+    selected_source(store)
+    actual = tmp_path / "actual-native-cwd"
+    actual.mkdir()
+    adapter = SourceAdapter((event(0, 1),))
+    read = adapter.read_history
+    observed_cwd = [actual]
+
+    def source(request):
+        result = read(request)
+        if adapter.calls == 1:
+            assert request.session.history_context is None and request.session.owner is None
+            assert request.session.launch_directory != actual
+        return replace(result, session=replace(
+            result.session, launch_directory=observed_cwd[0],
+            history_context="owning source location",
+        ))
+
+    monkeypatch.setattr(adapter, "read_history", source)
+    history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5))
+    record = session.read_registration(store.target)["synthetic"]
+    assert record["history_cwd"] == str(actual)
+    assert record["history_context"] == "owning source location"
+    before = files(store), store.target.path.read_bytes()
+    observed_cwd[0] = actual.parent
+    with pytest.raises(HistoryConflict, match="another source or launch target"):
+        history.synchronize(store, {"synthetic": adapter}, {}, history.SyncRequest(5))
+    assert (files(store), store.target.path.read_bytes()) == before

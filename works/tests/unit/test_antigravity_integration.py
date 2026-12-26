@@ -173,10 +173,8 @@ def test_reader_uses_captured_history_not_later_home_and_returns_exact_events(so
     session.history_path.write_bytes(raw)
     result = storage.read(ReadHistoryRequest(session, 1))
     assert [event.content.text for event in result.events] == ["known"]
-    assert result.losses_cumulative is True
     continued = storage.read(ReadHistoryRequest(session, 1, result.cursor))
     assert continued.events == () and continued.losses == result.losses
-    assert continued.losses_cumulative is True
     assert isinstance(storage.read(ReadHistoryRequest(session, 1, dry_run=True)), Unsupported)
     with pytest.raises(HistoryConflict, match="path differs"):
         storage.read(ReadHistoryRequest(replace(session, history_path=Path("/unrelated")), 1))
@@ -495,7 +493,9 @@ def test_product_status_bridge_persists_core_origin_and_withdraws_changed_view(s
     data = read_registration(target)
     session = native_session(target, data)
     assert session.session_id == source.payload["conversation_id"]
-    assert session.history_path is None  # Core restores only its bound opaque context.
+    assert session.history_path == (
+        source.home / ".gemini/antigravity-cli/conversations" / (session.session_id + ".db")
+    )
     from git_harness.harnesses.antigravity import read_context
 
     assert read_context.home(session) == source.home
@@ -531,7 +531,14 @@ def test_product_status_bridge_persists_core_origin_and_withdraws_changed_view(s
     )
     withdrawn = read_registration(target)
     assert withdrawn["agent_id"] == data["agent_id"]
-    assert withdrawn["antigravity"] == {"api_address": current.endpoints["api_address"]}
+    record = withdrawn["antigravity"]
+    assert set(record) == {"api_address", "history_sources"}
+    assert record["api_address"] == current.endpoints["api_address"]
+    (former,) = sessions.retained_native_sessions(target, "antigravity", session.session_id)
+    assert former.history_path == path and former.owner is None
+    assert Adapter().read_history(ReadHistoryRequest(former, 1)).events[0].content.text == (
+        "persisted Core history"
+    )
 
 
 def test_inactive_profile_guard_checks_empty_id_known_owner_and_unknown_lifetime(
@@ -1133,9 +1140,10 @@ def test_fresh_live_zero_turn_requires_current_native_association(source, monkey
     if change == "unknown":
         source.alive[0] = None
     request = ReadHistoryRequest(selected, 1, allow_empty=change != "no-opt-in")
-    if change is None:
+    if change in {None, "no-opt-in"}:
         result = storage.read(request)
-        assert isinstance(result, MissingHistory) and result.reason == "empty"
+        assert isinstance(result, MissingHistory)
+        assert result.reason == ("empty" if change is None else "not_found")
     else:
         with pytest.raises(HistoryConflict):
             storage.read(request)

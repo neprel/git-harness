@@ -149,14 +149,13 @@ class ReadHistoryRequest:
 
 @dataclass(frozen=True)
 class ReadHistoryResult:
-    """New events plus suffix losses, or explicit full-prefix cumulative losses."""
+    """Selected Native events and observed source losses; positions are RAM-only."""
 
     session: NativeSession
     events: tuple[PortableEvent, ...]
     cursor: NativeCursor
     losses: tuple[LossCounter, ...] = ()
     projection: ProjectionBoundary | None = None
-    losses_cumulative: bool = False
 
 
 def cached_history(request, path, load, *, branch=None, verify=None):
