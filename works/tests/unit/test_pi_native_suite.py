@@ -1755,7 +1755,20 @@ def test_postexit_pair_precedes_exact_external_fixture_cleanup(mode):
     )
 
 
-@pytest.mark.parametrize("change", [None, "selection", "history", "process"])
+@pytest.mark.parametrize(
+    "change",
+    [
+        None,
+        "selection",
+        "history",
+        "process",
+        "receiving-foreign",
+        "receiving-map",
+        "receiving-action",
+        "receiving-ended",
+        "receiving-sdk-error",
+    ],
+)
 def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, workspace, change):
     import textwrap
 
@@ -1789,7 +1802,7 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
     actual_arguments = emitted["b"][4:]
     parsed = build_parser().parse_args(actual_arguments)
     program = textwrap.dedent("""
-        import json,os,sys
+        import json,os,sys,time
         from pathlib import Path
         sys.path.insert(0,sys.argv[1])
         from git_harness import launch
@@ -1811,6 +1824,12 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
         store=HistoryStore(target)
         synchronize(store,{'pi':adapter},dict(os.environ),SyncRequest(3))
         adapter.path('A').unlink()
+        original_write=adapter.write_history
+        def delayed_write(request):
+            (root/'import-entered').touch()
+            while not (root/'allow-import').exists():time.sleep(.01)
+            return original_write(request)
+        adapter.write_history=delayed_write
         print('CHOICE_READY',flush=True)
         arguments=build_parser().parse_args(sys.argv[2:])
         requested=resolve_target(arguments.target,root,Environment.from_environ(os.environ))
@@ -1818,6 +1837,7 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
             'pi',3,preview=False,warning=lambda text:None)
         (root/'result.json').write_text(json.dumps({'sid':prepared.session_id,
             'writes':len(adapter.writes)}))
+        while not (root/'finish').exists():time.sleep(.01)
     """)
     from git_harness.harnesses.pi import native
 
@@ -1857,13 +1877,144 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 writer.collect(SourceIdentity("pi", "other"), (), losses=(LossCounter("extra", 1),))
         elif change == "process":
             view.birth += 1
-        if change is None:
+        if change is None or change.startswith("receiving-"):
+            from git_harness import launch
+            from git_harness.errors import GitHarnessError
+            from git_harness.harnesses.base import (
+                Activity,
+                Capability,
+                DiscoverResult,
+                ProbeResult,
+                Unsupported,
+            )
+            from git_harness.session import NativeSession, RuntimeOwner, current_session, register
+            from tests.support.history_harness import HistoryHarness
+
             view.choose_saved_history(data, pin)
-            view.wait(lambda: (workspace.work / "result.json").exists())
-            result = json.loads((workspace.work / "result.json").read_text())
-            assert result["sid"] != "A" and result["writes"] == 1
-            view.wait(lambda: view.status is not None)
-            assert os.waitstatus_to_exitcode(view.status) == 0
+            view.wait(lambda: (workspace.work / "import-entered").exists())
+            canonical = [event.event_id for event in store.snapshot().events]
+            calls = {"old": False, "copied": False, "published": False, "sdk": 0}
+            original_read = read_registration
+            original_pump = view.pump
+            adapter = HistoryHarness("pi", workspace.work / "native")
+
+            def observe(target):
+                selected = original_read(target)
+                if selected["pi"]["session_id"] == "A":
+                    calls["old"] = True
+                else:
+                    calls["copied"] = True
+                return selected
+
+            view_class["read_registration"] = observe
+
+            def discovery(request):
+                selected = original_read(target)
+                if request.launch_process is None and not request.endpoints:
+                    return Unsupported(Capability.DISCOVER, "not published")
+                return DiscoverResult(
+                    NativeSession(
+                        "pi",
+                        selected["pi"]["session_id"],
+                        workspace.work,
+                        {"socket": str(workspace.work / "current.sock")},
+                        owner=RuntimeOwner("chosen", ProcessIdentity(view.pid, born)),
+                    ),
+                    ("actual owned Python frontend",),
+                )
+
+            adapter.discover = discovery
+
+            def publish_after_observation():
+                original_pump()
+                if calls["old"]:
+                    (workspace.work / "allow-import").touch()
+                if not calls["copied"] or calls["published"]:
+                    return
+                selected = original_read(target)
+                sid = selected["pi"]["session_id"]
+                adapter.active.add(sid)
+                observed = discovery(
+                    SimpleNamespace(launch_process=ProcessIdentity(view.pid, born))
+                )
+                # Callback cannot select a new action endpoint; the owning parent must publish it.
+                with pytest.raises(GitHarnessError) as rejected:
+                    register(target, observed.session, adapter, 3, select=False)
+                assert rejected.value.code == "owner_changed"
+                assert original_read(target) == selected
+                child = SimpleNamespace(poll=lambda: view.status)
+                captured = launch.wait_registration(
+                    target,
+                    selected,
+                    SimpleNamespace(harness="pi", session_id=sid),
+                    child,
+                    ProcessIdentity(view.pid, born),
+                    adapters={"pi": adapter},
+                    environment=environment,
+                    timeout=3,
+                )
+                assert captured.session_id == sid and captured.owner.process.pid == view.pid
+                calls["published"] = True
+                changed = original_read(target)
+                if change == "receiving-foreign":
+                    changed["pi"]["session_id"] = "third"
+                elif change == "receiving-map":
+                    metadata = import_metadata(changed["pi"])
+                    metadata["imports"][sid]["canonical"] = ["different"]
+                    changed["pi"]["history_import"] = json.dumps(metadata)
+                elif change == "receiving-action":
+                    changed["pi"]["unexpected_action"] = "foreign"
+                elif change == "receiving-ended":
+                    (workspace.work / "finish").touch()
+                    while view.status is None:
+                        original_pump()
+                if change in {"receiving-foreign", "receiving-map", "receiving-action"}:
+                    atomic_json(target.path, changed)
+
+            def actual_idle():
+                calls["sdk"] += 1
+                if change == "receiving-sdk-error":
+                    raise RuntimeError("actual SDK error remains fatal")
+                selected = original_read(target)
+                captured = current_session(
+                    target, {"pi": adapter}, 3, data=selected, environment=environment
+                )
+                return captured, ProbeResult(True, Activity.IDLE, "owning current observation")
+
+            view.pump = publish_after_observation
+            view_class["idle"] = actual_idle
+            if change is None:
+                receiving_call = next(
+                    n
+                    for n in ast.walk(ast.parse(path.read_text()))
+                    if isinstance(n, ast.Assign)
+                    and isinstance(n.targets[0], ast.Tuple)
+                    and any(
+                        isinstance(t, ast.Name) and t.id == "receiving" for t in n.targets[0].elts
+                    )
+                )
+                consumer = dict(
+                    view_class, b=view, chosen=data, choice_pin=pin, snapshot=store.snapshot()
+                )
+                exec(
+                    compile(ast.Module(body=[receiving_call], type_ignores=[]), str(path), "exec"),
+                    consumer,
+                )
+                receiving, result = consumer["receiving"], consumer["_"]
+                assert receiving.owner.process.pid == view.pid and result.available is True
+                assert calls == {"old": True, "copied": True, "published": True, "sdk": 1}
+                result = json.loads((workspace.work / "result.json").read_text())
+                assert result["sid"] == receiving.session_id != "A" and result["writes"] == 1
+                (workspace.work / "finish").touch()
+                view.wait(lambda: view.status is not None)
+                assert os.waitstatus_to_exitcode(view.status) == 0
+            else:
+                with pytest.raises(
+                    RuntimeError if change == "receiving-sdk-error" else AssertionError
+                ):
+                    view.wait_receiving(data, pin, canonical)
+                assert calls["published"]
+                assert calls["sdk"] == (1 if change == "receiving-sdk-error" else 0)
             assert view_class["report"]["actions"] == [
                 {"saved-history-choice": "B", "answer": "yes"}
             ]

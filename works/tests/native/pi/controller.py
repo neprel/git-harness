@@ -280,9 +280,7 @@ class View:
                 return result
             assert self.status is None, "TUI exited before required observation"
 
-    def choose_saved_history(self, data, pin):
-        prompt = b"Latest Native history is unavailable. Continue from saved history? [y/N] "
-        self.wait(lambda: prompt in self.output)
+    def current_process(self):
         identity = ProcessIdentity(self.pid, self.birth)
         assert self.status is None and process_alive(identity) is True
         process = psutil.Process(self.pid)
@@ -293,6 +291,11 @@ class View:
         for key in ("HOME", "PI_CODING_AGENT_DIR", "GIT_HARNESS_DIR", "GIT_HARNESS_FILE"):
             assert actual.get(key) == env.get(key)
         assert process.create_time() == self.birth
+
+    def choose_saved_history(self, data, pin):
+        prompt = b"Latest Native history is unavailable. Continue from saved history? [y/N] "
+        self.wait(lambda: prompt in self.output)
+        self.current_process()
         assert read_registration(target) == data
         store.check_pin(pin)
         metadata = import_metadata(data["pi"])
@@ -300,6 +303,56 @@ class View:
         assert data["pi"]["session_id"] not in metadata["imports"]
         assert os.write(self.master, b"yes\r") == 4
         report["actions"].append({"saved-history-choice": self.name, "answer": "yes"})
+
+    def wait_receiving(self, previous, pin, canonical):
+        from git_harness.session import action_endpoints
+
+        original = import_metadata(previous["pi"])
+        candidate = None
+
+        def ready():
+            nonlocal candidate
+            self.current_process()
+            store.check_pin(pin)
+            data = read_registration(target)
+            assert {k: v for k, v in data.items() if k != "pi"} == {
+                k: v for k, v in previous.items() if k != "pi"
+            }
+            section = data["pi"]
+            metadata = import_metadata(section)
+            addresses = action_endpoints(section)
+            sid = section["session_id"]
+            if sid == previous["pi"]["session_id"]:
+                assert candidate is None and addresses == action_endpoints(previous["pi"])
+                assert metadata["imports"] == original["imports"]
+                assert {k: v for k, v in section.items() if k != "history_import"} == {
+                    k: v for k, v in previous["pi"].items() if k != "history_import"
+                }
+                pending = metadata["unresolved"]
+                assert pending is None or (
+                    pending["canonical"] == canonical
+                    and pending["candidate"] is None
+                    and pending["location"] is None
+                )
+                return None  # Never query the known ended A endpoint during import.
+            assert metadata["unresolved"] is None
+            copied = metadata["imports"].get(sid)
+            assert copied is not None and copied["canonical"] == canonical and copied["native"]
+            assert metadata["imports"] == {**original["imports"], sid: copied}
+            if candidate is None:
+                candidate = (sid, copied)
+            assert candidate == (sid, copied)
+            if not addresses:
+                return None  # Verified copied data is not an action association.
+            assert addresses == {"socket": section.get("socket")} and section["socket"]
+            result = idle()  # Actual current SDK, owner, profile and target checks remain strict.
+            if result is not None:
+                assert result[0].session_id == sid and read_registration(target) == data
+                self.current_process()
+                store.check_pin(pin)
+            return result
+
+        return self.wait(ready)
 
     def command(self, text):
         assert self.status is None
@@ -830,7 +883,9 @@ try:
     )
     views.append(b)
     b.choose_saved_history(chosen, choice_pin)
-    receiving, _ = b.wait(idle)
+    receiving, _ = b.wait_receiving(
+        chosen, choice_pin, [event.event_id for event in snapshot.events]
+    )
     sid_b = receiving.session_id
     assert sid_b != initial.session_id
     copied = import_metadata(read_registration(target)["pi"])["imports"][sid_b]
