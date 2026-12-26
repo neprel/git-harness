@@ -481,6 +481,12 @@ try:
         }
 
     before_provider = json.loads((out / "provider-count.json").read_text())["requests"]
+    from git_harness.history_origins import import_metadata
+
+    identity = import_metadata(read_registration(target)["opencode"])
+    assert not identity["imports"] and identity["unresolved"] is None
+    preview_basis = store.snapshot()
+    assert preview_basis.events == canonical
     proof = (
         *registration_bytes(target),
         store.index_path.read_bytes(),
@@ -488,7 +494,12 @@ try:
     before_files = files()
     before_commands = commands()
     preview = cli(["run", "--target", str(target.path), "--print"], base, launch)
-    assert preview.returncode == 5, (preview.returncode, preview.stdout, preview.stderr)
+    assert preview.returncode == 0, (preview.returncode, preview.stdout, preview.stderr)
+    assert not preview.stderr
+    assert preview.stdout.splitlines()[-2:] == [
+        f"materialize revision {preview_basis.revision} into a new opencode session",
+        f"launch opencode with the verified returned native ID in {launch}",
+    ]
     assert files() == before_files and commands() == before_commands and not native_processes()
     assert proof == (
         *registration_bytes(target),

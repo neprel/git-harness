@@ -715,3 +715,103 @@ def test_cold_import_keeps_positive_inactivity_guard(native, monkeypatch):
             payload=b"{}",
         )
     assert calls(log) == []
+
+
+def test_plain_cold_source_prints_only_future_plan_without_native_calls_or_mutation(
+    native, workspace, monkeypatch, capsys
+):
+    import ast
+
+    from git_harness.cli import main
+    from git_harness.harnesses import HARNESSES
+    from git_harness.history import HistoryStore, SourceIdentity
+    from git_harness.history_origins import import_metadata
+    from git_harness.session import Target, read_registration, register
+    from tests.native.opencode.readiness import registration_bytes
+
+    _, request, _, log = native
+    destination = adapter.Adapter()
+    written = destination.write_history(request)
+    loaded = destination.read_history(ReadHistoryRequest(written.session, 3))
+    target = Target(workspace.work / "agent.json", workspace.work)
+    # Core collected this source's own Native IDs. No copied-ID map or unresolved
+    # Core import grants reuse or holds a candidate in this plain-source case.
+    register(target, written.session, destination, 1, descriptor_only=True)
+    store = HistoryStore(target)
+    store.enable()
+    with store.writer(timeout=1) as writer:
+        writer.collect(
+            SourceIdentity("opencode", written.session.session_id),
+            loaded.events,
+            losses=loaded.losses,
+        )
+    identity = import_metadata(read_registration(target)["opencode"])
+    assert not identity["imports"] and identity["unresolved"] is None
+    basis = store.snapshot()
+    before_commands = calls(log)
+
+    def files():
+        return {
+            p: ("file", p.stat().st_mtime_ns, p.read_bytes())
+            if p.is_file()
+            else ("dir", p.stat().st_mtime_ns)
+            for p in workspace.root.rglob("*")
+        }
+
+    before = files()
+    proof = (*registration_bytes(target), store.index_path.read_bytes())
+    monkeypatch.setitem(HARNESSES, "opencode", destination)
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("preview attempted Native command, creation or prompt")
+
+    monkeypatch.setattr(cold, "_call", forbidden)
+    monkeypatch.setattr(destination, "write_history", forbidden)
+    monkeypatch.setattr("builtins.input", forbidden)
+    calls_to_main = []
+
+    def cli(arguments, environment, cwd):
+        assert arguments == ["run", "--target", str(target.path), "--print"]
+        assert cwd == workspace.work and environment == workspace.environment
+        calls_to_main.append(arguments)
+        code = main(arguments)
+        output = capsys.readouterr()
+        return SimpleNamespace(returncode=code, stdout=output.out, stderr=output.err)
+
+    source = Path(__file__).parents[1] / "native/opencode/cold_controller.py"
+    lifecycle = next(n for n in ast.parse(source.read_text()).body if isinstance(n, ast.Try))
+    first = next(
+        i
+        for i, n in enumerate(lifecycle.body)
+        if isinstance(n, ast.Assign) and ast.unparse(n.targets[0]) == "preview"
+    )
+    last = next(
+        i
+        for i, n in enumerate(lifecycle.body)
+        if isinstance(n, ast.Expr)
+        and isinstance(n.value, ast.Call)
+        and ast.unparse(n.value.func) == "progress"
+        and n.value.args
+        and isinstance(n.value.args[0], ast.Constant)
+        and n.value.args[0].value == "history-read"
+    )
+    scope = dict(
+        cli=cli,
+        target=target,
+        base=workspace.environment,
+        launch=workspace.work,
+        preview_basis=basis,
+        files=files,
+        before_files=before,
+        commands=lambda: calls(log),
+        before_commands=before_commands,
+        native_processes=lambda: [],
+        proof=proof,
+        registration_bytes=registration_bytes,
+        store=store,
+    )
+    exec(
+        compile(ast.Module(body=lifecycle.body[first:last], type_ignores=[]), str(source), "exec"),
+        scope,
+    )
+    assert len(calls_to_main) == 1 and calls(log) == before_commands
