@@ -164,8 +164,10 @@ def orphan(target, record, proof):
     return (
         data["harness"] != recipient["harness"]
         or selected.get("session_id") != recipient["session_id"]
-        or {key: value for key, value in selected.items()
-            if key in {"socket", "url", "api_address"}} != recipient["endpoints"]
+        or {
+            key: value for key, value in selected.items() if key in {"socket", "url", "api_address"}
+        }
+        != recipient["endpoints"]
     )
 
 

@@ -247,8 +247,7 @@ def _inspect(value, parent, expected_cwd, selected):
     if not read_context.path(value["client_executable"]).samefile(executable):
         raise ValueError("Pi native actual executable differs")
     client_files(executable, entry)
-    if any(arg in {"--print", "-p", "--mode", "--export", "--no-session"}
-           for arg in arguments[2:]):
+    if any(arg in {"--print", "-p", "--mode", "--export", "--no-session"} for arg in arguments[2:]):
         raise ValueError("Pi native interactive mode is unverified")
     if selected is not None:
         # Pi discovers project extensions in its actual cwd. An ancestor's resource
@@ -272,9 +271,7 @@ def _inspect(value, parent, expected_cwd, selected):
 
 def verify(value, extension):
     """The Native startup pipe must name its actual configured resource."""
-    return _inspect(
-        value, psutil.Process(os.getppid()), Path.cwd(), read_context.path(extension)
-    )
+    return _inspect(value, psutil.Process(os.getppid()), Path.cwd(), read_context.path(extension))
 
 
 def observe(value, process, cwd):

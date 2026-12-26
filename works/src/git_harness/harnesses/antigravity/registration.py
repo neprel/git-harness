@@ -74,13 +74,19 @@ def main(arguments=None):
                 from .adapter import Adapter
 
                 stage = "register"
+
                 def prepare(selected):
                     runtime._parent_from_origin(origin)
                     return selected
+
                 adapter = Adapter()
                 register(
-                    target, result.session, adapter, budget.remaining(),
-                    adapters={**HARNESSES, adapter.name: adapter}, select=False,
+                    target,
+                    result.session,
+                    adapter,
+                    budget.remaining(),
+                    adapters={**HARNESSES, adapter.name: adapter},
+                    select=False,
                     _prepare_session=prepare,
                 )
         print(

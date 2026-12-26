@@ -41,7 +41,6 @@ def handle(raw):
     return None
 
 
-
 @warning_scope(new=True)
 def main():
     try:

@@ -72,7 +72,9 @@ def test_nonpoll_preview_and_legacy_suffix_reads_do_not_reuse_cache(tmp_path, mo
     cursor = NativeCursor("fixture", "A", "1", 0, "a" * 64)
     request = ReadHistoryRequest(native, 1, poll=True, cache={})
     request = replace(
-        request, poll=mode != "explicit", dry_run=mode == "preview",
+        request,
+        poll=mode != "explicit",
+        dry_run=mode == "preview",
         cursor=cursor if mode == "cursor" else None,
     )
     calls = []

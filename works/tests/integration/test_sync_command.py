@@ -243,6 +243,7 @@ def test_required_hook_owner_is_rechecked_after_history_lease_acquisition(contex
     store = HistoryStore(target)
     store.enable()
     from git_harness import history
+
     original = history._LegacyRecovery._recover
     called = []
 

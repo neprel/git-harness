@@ -296,8 +296,12 @@ def captured_launch(target, core, expected_sid=None):
     parent = psutil.Process(core.pid)
     if ProcessIdentity(parent.pid, parent.create_time()) != core:
         return None
-    expected = (*installed_invocation(module="git_harness.harnesses.codex.launch"),
-                str(target.path), str(target.launch_directory), expected_sid or "")
+    expected = (
+        *installed_invocation(module="git_harness.harnesses.codex.launch"),
+        str(target.path),
+        str(target.launch_directory),
+        expected_sid or "",
+    )
     home = Path(parent.environ()["CODEX_HOME"]).resolve(strict=True)
     if target.path.exists():
         data = read_registration(target)
@@ -315,7 +319,8 @@ def captured_launch(target, core, expected_sid=None):
                 or not Path(child.exe()).samefile(expected[0])
                 or child.uids().real != os.geteuid()
                 or Path(child.environ()["CODEX_HOME"]).resolve(strict=True) != home
-                or child.ppid() != core.pid or process_alive(captured) is not True
+                or child.ppid() != core.pid
+                or process_alive(captured) is not True
             ):
                 continue
             matches.append(captured)
@@ -324,9 +329,14 @@ def captured_launch(target, core, expected_sid=None):
     if len(matches) != 1 or process_alive(core) is not True:
         return None
     child = psutil.Process(matches[0].pid)
-    return matches[0] if (
-        child.ppid() == core.pid and ProcessIdentity(child.pid, child.create_time()) == matches[0]
-    ) else None
+    return (
+        matches[0]
+        if (
+            child.ppid() == core.pid
+            and ProcessIdentity(child.pid, child.create_time()) == matches[0]
+        )
+        else None
+    )
 
 
 def captured_worker_state(target, value):
@@ -374,27 +384,31 @@ class View:
             if target.path.exists():
                 data = read_registration(target)
                 try:
-                    selected = current_session(target, HARNESSES, min(DEFAULT_TIMEOUT, remaining()),
-                                               data=data)
+                    selected = current_session(
+                        target, HARNESSES, min(DEFAULT_TIMEOUT, remaining()), data=data
+                    )
                 except (OSError, ValueError, GitHarnessError):
                     selected = None
                 owner = selected.owner if selected is not None else None
                 alive = process_alive(owner.process) if owner is not None else None
-                helper_current = (
-                    self.helper is not None
-                    and process_alive(self.helper) is True
-                )
+                helper_current = self.helper is not None and process_alive(self.helper) is True
                 if owner and alive is True and helper_current:
-                    observed = ADAPTER.discover(DiscoverRequest(
-                        target.launch_directory, environment or dict(os.environ), expected_sid,
-                        registration_path=target.path, launch_process=self.core,
-                        timeout=min(DEFAULT_TIMEOUT, remaining()),
-                    ))
+                    observed = ADAPTER.discover(
+                        DiscoverRequest(
+                            target.launch_directory,
+                            environment or dict(os.environ),
+                            expected_sid,
+                            registration_path=target.path,
+                            launch_process=self.core,
+                            timeout=min(DEFAULT_TIMEOUT, remaining()),
+                        )
+                    )
                     if not isinstance(observed, DiscoverResult) or observed.frontend is None:
                         continue
-                    associated = replace(observed.session, owner=replace(
-                        observed.session.owner, agent_id=owner.agent_id
-                    ))
+                    associated = replace(
+                        observed.session,
+                        owner=replace(observed.session.owner, agent_id=owner.agent_id),
+                    )
                     if not same_native_recipient(associated, selected):
                         continue
                     self.data, self.owner = data, owner
@@ -434,12 +448,23 @@ class View:
         helper = self.helper
         backend = psutil.Process(self.owner.process.pid)
         capture_private_daemon(self.owner.process.pid, CONTROLLER_STARTED)
-        owned.server(self.owner.process, Path(self.native.endpoints["socket"]), self.cwd,
-                     HOME, Budget(remaining()), selected=target.path)
+        owned.server(
+            self.owner.process,
+            Path(self.native.endpoints["socket"]),
+            self.cwd,
+            HOME,
+            Budget(remaining()),
+            selected=target.path,
+        )
         tui = psutil.Process(self.tui.pid)
         assert tui.ppid() == helper.pid and Path(tui.exe()) == CLIENT
-        argv = [str(CLIENT), "--remote", "unix://" + self.native.endpoints["socket"],
-                "resume", self.native.session_id]
+        argv = [
+            str(CLIENT),
+            "--remote",
+            "unix://" + self.native.endpoints["socket"],
+            "resume",
+            self.native.session_id,
+        ]
         assert tui.cmdline() == argv and identity(tui.pid) == self.tui
         for process in (self.owner.process, self.tui):
             if asdict(process) not in report["known_native"]:
@@ -496,7 +521,10 @@ class View:
         if comparison:
             self.state["loaded_root_before_inference"] = False
         self.receipt = launch.Receipt(
-            target, self.native.session_id, self.owner, native=self.native,
+            target,
+            self.native.session_id,
+            self.owner,
+            native=self.native,
         )
         self.timer = None
         roots = OUT / "selected-root.json"
@@ -649,15 +677,29 @@ class View:
         else:
             name = self.name
             self.timer_scope = "fixture-external"
-            cli("timer", "--target", str(self.target.path), "--every", "1h",
-                "--background", "--name", name)
+            cli(
+                "timer",
+                "--target",
+                str(self.target.path),
+                "--every",
+                "1h",
+                "--background",
+                "--name",
+                name,
+            )
         rows = []
+
         def worker_ready():
-            rows[:] = [r for r in read_workers(self.target, "timers")
-                       if r["agent_id"] == self.owner.agent_id and r["status"] == "running"
-                       and r.get("name") == name]
+            rows[:] = [
+                r
+                for r in read_workers(self.target, "timers")
+                if r["agent_id"] == self.owner.agent_id
+                and r["status"] == "running"
+                and r.get("name") == name
+            ]
             assert len(rows) <= 1
             return bool(rows)
+
         self.wait(worker_ready)
         assert len(rows) == 1
         self.timer = ProcessIdentity(rows[0]["pid"], rows[0]["created_at"])
@@ -666,14 +708,26 @@ class View:
         assert proof["owner"] == asdict(self.owner)
         if self.timer_scope == "parent-restored":
             assert psutil.Process(self.timer.pid).ppid() == self.core.pid
-            assert all(view.get("timer", {}).get("id") != rows[0]["id"]
-                       for view in report["views"] if view is not self.state)
+            assert all(
+                view.get("timer", {}).get("id") != rows[0]["id"]
+                for view in report["views"]
+                if view is not self.state
+            )
         else:
             row = rows[0]
-            self.fixture_worker = (WorkerRecord(
-                row["id"], "timers", row["pid"], row["created_at"], row["agent_id"],
-                row["cwd"], tuple(row["command"]), row.get("name"),
-            ), proof)
+            self.fixture_worker = (
+                WorkerRecord(
+                    row["id"],
+                    "timers",
+                    row["pid"],
+                    row["created_at"],
+                    row["agent_id"],
+                    row["cwd"],
+                    tuple(row["command"]),
+                    row.get("name"),
+                ),
+                proof,
+            )
         self.state["timer"] = rows[0]
         self.state["timer_scope"] = self.timer_scope
         report.setdefault("known_workers", []).append(asdict(self.timer))
@@ -831,8 +885,14 @@ class View:
             report["failure_observation"] = observed
         assert timer_alive is False or observed["worker_ended_after_root_exit"] is True
         assert owned.endpoint_identity(Path(self.native.endpoints["socket"])) == self.endpoint
-        owned.server(self.owner.process, Path(self.native.endpoints["socket"]), self.cwd,
-                     HOME, Budget(remaining()), selected=self.target.path)
+        owned.server(
+            self.owner.process,
+            Path(self.native.endpoints["socket"]),
+            self.cwd,
+            HOME,
+            Budget(remaining()),
+            selected=self.target.path,
+        )
         self.state["shared_backend_preserved"] = True
         self.state["normal_exit_and_owned_resources_closed"] = True
         if self.timer is not None and self.timer_scope == "parent-restored":
@@ -1153,13 +1213,19 @@ def ordinary_gate():
             data = read_registration(target)
             try:
                 native = current_session(
-                    target, HARNESSES, min(DEFAULT_TIMEOUT, remaining()), data=data,
+                    target,
+                    HARNESSES,
+                    min(DEFAULT_TIMEOUT, remaining()),
+                    data=data,
                 )
             except (OSError, ValueError, GitHarnessError):
                 return False
             owner = native.owner
-            if (owner is None or process_alive(owner.process) is not True
-                    or data["harness"] != "codex"):
+            if (
+                owner is None
+                or process_alive(owner.process) is not True
+                or data["harness"] != "codex"
+            ):
                 return False
             if sid is not None and native.session_id != sid:
                 return False
@@ -1425,15 +1491,24 @@ try:
         )
         cli("sync", "--target", str(target_a.path), "--json")
         with api.Client(
-            a.endpoint.physical, a.owner.process, HOME, remaining(),
+            a.endpoint.physical,
+            a.owner.process,
+            HOME,
+            remaining(),
         ) as other_connection:
             a.finish()
             # Holding a connection across human/UI lifetime is not one RPC budget.
             other_connection.deadline = time.monotonic() + remaining()
             continued = other_connection.thread(a.native.session_id, a.cwd)
             assert continued.session_id == a.native.session_id
-            owned.server(a.owner.process, Path(a.native.endpoints["socket"]), a.cwd,
-                         HOME, Budget(remaining()), selected=target_a.path)
+            owned.server(
+                a.owner.process,
+                Path(a.native.endpoints["socket"]),
+                a.cwd,
+                HOME,
+                Budget(remaining()),
+                selected=target_a.path,
+            )
             assert owned.endpoint_identity(Path(a.native.endpoints["socket"])) == a.endpoint
             report["other_native_connection_survives_view_exit"] = True
         prefix_a = a.path.read_bytes()
@@ -1463,20 +1538,20 @@ try:
         absent_b = storage.absent_source(cold_first_b, remaining())
         with runtime.connection(first_b, Budget(remaining())) as reader:
             still_loaded_b = first_b.session_id in reader.loaded()
-        replace_empty = absent_b and not still_loaded_b and (
-            runtime.writer_active(cold_first_b, Budget(remaining())) is False
+        replace_empty = (
+            absent_b
+            and not still_loaded_b
+            and (runtime.writer_active(cold_first_b, Budget(remaining())) is False)
         )
         if not absent_b:
             assert not read_with_caller(cold_first_b, wrong).events
         b = View(
-            target_b, "reopen-zero-turn-b",
-            expected_sid=None if replace_empty else first_b.session_id
+            target_b,
+            "reopen-zero-turn-b",
+            expected_sid=None if replace_empty else first_b.session_id,
         )
         assert (b.native.session_id != first_b.session_id) is replace_empty
-        assert (
-            b.owner.agent_id == first_b_owner.agent_id
-            and b.tui != first_b_tui
-        )
+        assert b.owner.agent_id == first_b_owner.agent_id and b.tui != first_b_tui
         warning = "codex has no saved native history; starting a new empty session"
         assert (warning in (target_b.path.parent / "diagnostics.log").read_text()) is replace_empty
         assert b.target.path == target_b.path and http_count() == zero_turn_requests
@@ -1519,10 +1594,7 @@ try:
 
         checkpoint(OUT, "controller", "view_resume_a")
         resumed = View(target_a, "resume-a", expected_sid=a.native.session_id, environment=wrong)
-        assert (
-            resumed.owner.agent_id == a.owner.agent_id
-            and resumed.tui != a.tui
-        )
+        assert resumed.owner.agent_id == a.owner.agent_id and resumed.tui != a.tui
         resumed.timer_start()
         canonical_before_stale = HistoryStore(target_a).snapshot()
         late_clean = launch.finalize(a.receipt, HARNESSES, dict(os.environ))

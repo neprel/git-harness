@@ -206,6 +206,7 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
     readback = adapters[destination].read_history(ReadHistoryRequest(receiving, 5))
     assert meaningful(readback.events) == meaningful(values, destination)
     from git_harness.history_origins import import_metadata
+
     identity = import_metadata(read_registration(target)[destination])["imports"][
         receiving.session_id
     ]
@@ -350,9 +351,11 @@ def test_ended_import_with_appended_native_turn_checkpoints_once_and_switches(
         }
     before = store.snapshot()
     from git_harness.history_origins import import_metadata
+
     identity = import_metadata(read_registration(target)[name])["imports"][native.session_id]
-    physical = {store.root / part.name: (store.root / part.name).read_bytes()
-                for part in before.segments}
+    physical = {
+        store.root / part.name: (store.root / part.name).read_bytes() for part in before.segments
+    }
     with path.open("ab") as stream:
         stream.write((json.dumps(record) + "\n").encode())
     first = synchronize(store, adapters, request.environment, SyncRequest(5))

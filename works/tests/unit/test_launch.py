@@ -22,8 +22,6 @@ from tests.support.history_harness import HistoryHarness
 pytestmark = pytest.mark.unit
 
 
-
-
 @pytest.fixture
 def context(workspace):
     target = Target(workspace.work / "agent.json", workspace.work)
@@ -100,8 +98,6 @@ def test_preview_does_not_turn_old_activity_into_launch_admission(context, state
     assert planned.session_id == "A" and planned.plan.argv[-1] == "A"
 
 
-
-
 @pytest.mark.parametrize(
     "mode",
     [
@@ -147,6 +143,7 @@ def test_adapter_cannot_replace_enabled_history_with_a_fresh_launch(context):
     target, adapters = context
     from git_harness.history import SyncRequest, synchronize
     from tests.unit.test_history_store import event
+
     adapters["alpha"].create("A", (event(),))
     synchronize(HistoryStore(target), adapters, {}, SyncRequest(1))
     adapters["alpha"].launch = lambda _: LaunchPlan(
@@ -197,10 +194,6 @@ def test_registry_and_registration_changes_are_rejected(context):
     assert error.value.exit_code == 6
 
 
-
-
-
-
 def test_spawn_failure_creates_no_launch_receipt(context):
     target, adapters = context
     adapters["alpha"].launch = lambda req: LaunchPlan(
@@ -211,8 +204,6 @@ def test_spawn_failure_creates_no_launch_receipt(context):
             target, HistoryStore(target), adapters, {}, None, 1, warning=lambda _: None
         )
     assert not (target.runtime_directory / "launch.json").exists()
-
-
 
 
 def test_late_fresh_plan_cannot_replace_source_established_by_sync(context):
@@ -261,7 +252,10 @@ def test_supported_adapter_preflight_reason_is_preserved_through_core(context):
 @pytest.mark.parametrize("native_code", [0, 7])
 @pytest.mark.parametrize("restore_failure", [False, True])
 def test_parent_cleans_only_its_created_workers_after_child_exit(
-    workspace, monkeypatch, native_code, restore_failure,
+    workspace,
+    monkeypatch,
+    native_code,
+    restore_failure,
 ):
     from contextlib import nullcontext
     from types import SimpleNamespace
@@ -270,20 +264,25 @@ def test_parent_cleans_only_its_created_workers_after_child_exit(
 
     target = Target(workspace.work / "selected.json", workspace.work)
     identity = ProcessIdentity(os.getpid(), psutil.Process().create_time())
-    native = NativeSession("fake", "A", workspace.work,
-                           owner=RuntimeOwner("logical", identity))
+    native = NativeSession("fake", "A", workspace.work, owner=RuntimeOwner("logical", identity))
     plan = LaunchPlan(("synthetic",), workspace.work, {}, finalizes_history=True)
     pin = SimpleNamespace(index_sha256=None)
     prepared = launch.PreparedLaunch("fake", "A", plan, history_pin=pin)
-    before = {"agent_id": "logical", "harness": "fake", "fake": {"session_id": "A"},
-              "triggers": {"timers": {"named": {}}}}
+    before = {
+        "agent_id": "logical",
+        "harness": "fake",
+        "fake": {"session_id": "A"},
+        "triggers": {"timers": {"named": {}}},
+    }
     child = SimpleNamespace(pid=identity.pid, returncode=None)
     calls, warnings = [], []
     child.poll = lambda: child.returncode
+
     def wait(timeout=None):
         child.returncode = native_code
         calls.append("child-exited")
         return native_code
+
     child.wait = wait
     monkeypatch.setattr(launch.subprocess, "Popen", lambda *a, **kw: child)
     monkeypatch.setattr(launch, "prepare", lambda *a, **kw: (before, prepared))
@@ -291,6 +290,7 @@ def test_parent_cleans_only_its_created_workers_after_child_exit(
     monkeypatch.setattr(launch, "wait_registration", lambda *a, **kw: native)
     captured = (object(), {"full": "captured resource state"})
     created_list = []
+
     def restore(*args, created, **kwargs):
         assert child.poll() is None
         created_list.append(created)
@@ -298,18 +298,30 @@ def test_parent_cleans_only_its_created_workers_after_child_exit(
         calls.append("created-worker")
         if restore_failure:
             raise GitHarnessError("synthetic", "later restoration failed")
+
     monkeypatch.setattr(triggers, "restore", restore)
+
     def stop(selected, created, timeout):
         assert selected == target and timeout == 1
         assert child.poll() == native_code
         assert created is created_list[0] and created == [captured]
         calls.append("closed-exact-workers")
+
     monkeypatch.setattr(processes, "stop_captured_workers", stop)
     monkeypatch.setattr(processes, "stop_workers", lambda *a, **kw: pytest.fail("borrowed workers"))
     store = SimpleNamespace(unchanged=lambda *a: nullcontext())
-    assert launch.interactive(
-        target, store, {}, {}, "fake", 1, warning=warnings.append,
-    ) == native_code
+    assert (
+        launch.interactive(
+            target,
+            store,
+            {},
+            {},
+            "fake",
+            1,
+            warning=warnings.append,
+        )
+        == native_code
+    )
     assert calls == ["created-worker", "child-exited", "closed-exact-workers"]
     assert bool(warnings) == restore_failure
 
@@ -325,10 +337,16 @@ def unavailable_saved(context):
         SyncRequest,
         synchronize,
     )
+
     target, adapters = context
     adapter = adapters["alpha"]
-    event = PortableEvent("saved-event", Provenance("fixture", "source", 0),
-                          EventKind.MESSAGE, MessageContent("saved conversation"), Role.USER)
+    event = PortableEvent(
+        "saved-event",
+        Provenance("fixture", "source", 0),
+        EventKind.MESSAGE,
+        MessageContent("saved conversation"),
+        Role.USER,
+    )
     adapter.create("A", [event])
     store = HistoryStore(target)
     synchronize(store, adapters, {}, SyncRequest(1))
@@ -355,9 +373,11 @@ def test_saved_context_choice_is_explicit_outside_locks_and_creates_once(
     monkeypatch.setattr(sys.stdin, "isatty", lambda: answer != "noninteractive")
     monkeypatch.setattr(sys.stdout, "isatty", lambda: answer != "noninteractive")
     questions = []
+
     def unlocked():
         with mutation_lock(store.lock_target, 0.2), mutation_lock(target, 0.2):
             return True
+
     def choose(prompt):
         questions.append(prompt)
         assert "saved history" in prompt and "unavailable" in prompt
@@ -365,16 +385,19 @@ def test_saved_context_choice_is_explicit_outside_locks_and_creates_once(
             assert executor.submit(unlocked).result(timeout=1)
         assert not adapter.writes and store.pin() == before
         return answer
+
     monkeypatch.setattr("builtins.input", choose)
     if answer == "yes":
-        _, result = launch.prepare(target, store, adapters, {}, None, 1,
-                                   preview=False, warning=lambda _: None)
+        _, result = launch.prepare(
+            target, store, adapters, {}, None, 1, preview=False, warning=lambda _: None
+        )
         assert result.session_id == adapter.writes[0] != "A"
         assert len(adapter.writes) == 1 and len(store.snapshot().events) == 1
     else:
         with pytest.raises(GitHarnessError) as error:
-            launch.prepare(target, store, adapters, {}, None, 1,
-                           preview=False, warning=lambda _: None)
+            launch.prepare(
+                target, store, adapters, {}, None, 1, preview=False, warning=lambda _: None
+            )
         assert error.value.code == ("cancelled" if answer == "no" else "saved_history_required")
         assert not adapter.writes and store.pin() == before
     assert len(questions) == (answer != "noninteractive")
@@ -402,6 +425,7 @@ def test_saved_choice_never_overrides_corruption_or_concurrent_selection(
         adapter.path("A").unlink()
     monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
     monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+
     def choose(prompt):
         assert change != "corrupt-source"
         if change == "selection":
@@ -412,12 +436,15 @@ def test_saved_choice_never_overrides_corruption_or_concurrent_selection(
             from dataclasses import replace
 
             from git_harness.history import MessageContent
+
             original = store.snapshot().events[0]
             path = store.root / store.snapshot().segments[0].name
             from git_harness.history import encode_event
+
             changed = replace(original, content=MessageContent("changed basis"))
             path.write_bytes(encode_event(changed))
         return "yes"
+
     monkeypatch.setattr("builtins.input", choose)
     with pytest.raises((GitHarnessError, HistoryConflict)):
         launch.prepare(target, store, adapters, {}, None, 1, preview=False, warning=lambda _: None)
@@ -430,7 +457,8 @@ def test_saved_context_print_preview_never_prompts_or_materializes(unavailable_s
     adapter.path("A").unlink()
     before = store.pin()
     monkeypatch.setattr("builtins.input", lambda _: pytest.fail("preview prompt"))
-    _, result = launch.prepare(target, store, adapters, {}, None, 1,
-                               preview=True, warning=lambda _: None)
+    _, result = launch.prepare(
+        target, store, adapters, {}, None, 1, preview=True, warning=lambda _: None
+    )
     assert result.migration and result.plan is None
     assert not adapter.writes and store.pin() == before

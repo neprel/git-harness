@@ -338,7 +338,8 @@ def test_completed_send_survives_late_view_or_backend_change(workspace, monkeypa
         text = "Unicode 世界\nquotes ' and $(data)\n"
         result = Adapter().send(SendRequest(native, text, 1, owner))
         assert result.status == (
-            DeliveryStatus.UNCERTAIN if after in {"request-error", "ambiguous-receipt"}
+            DeliveryStatus.UNCERTAIN
+            if after in {"request-error", "ambiguous-receipt"}
             else DeliveryStatus.ACCEPTED
         )
         assert attempts == [(native.session_id, workspace.work, text)]
@@ -445,9 +446,13 @@ def test_current_discovery_uses_live_peer_and_backend_not_saved_owner(workspace,
         captured = []
         monkeypatch.setattr(origin, "capture", lambda process, url: captured.append((process, url)))
         request = DiscoverRequest(
-            workspace.work, {}, native.session_id, {"socket": metadata["endpoint"]},
+            workspace.work,
+            {},
+            native.session_id,
+            {"socket": metadata["endpoint"]},
             history_context="opaque read origin; no old runtime owner",
-            registration_path=workspace.work / "agent.json", timeout=1,
+            registration_path=workspace.work / "agent.json",
+            timeout=1,
         )
         result = service.discover(request)
         assert result.session.owner.process == native.owner.process
@@ -460,12 +465,15 @@ def test_current_discovery_uses_live_peer_and_backend_not_saved_owner(workspace,
         assert len(captured) == 1
 
 
-@pytest.mark.parametrize("response", [
-    {"backend_pid": True, "url": "http://127.0.0.1:12345"},
-    {"backend_pid": -1, "url": "http://127.0.0.1:12345"},
-    {"backend_pid": os.getpid()},
-    {"url": "http://127.0.0.1:12345"},
-])
+@pytest.mark.parametrize(
+    "response",
+    [
+        {"backend_pid": True, "url": "http://127.0.0.1:12345"},
+        {"backend_pid": -1, "url": "http://127.0.0.1:12345"},
+        {"backend_pid": os.getpid()},
+        {"url": "http://127.0.0.1:12345"},
+    ],
+)
 def test_current_discovery_refuses_incomplete_backend_reply(workspace, monkeypatch, response):
     from git_harness.harnesses.base import DiscoverRequest, Unsupported
     from git_harness.harnesses.opencode.adapter import Adapter
@@ -473,9 +481,12 @@ def test_current_discovery_refuses_incomplete_backend_reply(workspace, monkeypat
     with native_witness(workspace, monkeypatch) as (native, state):
         state["response"] = response
         request = DiscoverRequest(
-            workspace.work, {}, native.session_id,
+            workspace.work,
+            {},
+            native.session_id,
             {"socket": json.loads(native.runtime_context)["endpoint"]},
-            history_context="opaque read origin", registration_path=workspace.work / "agent.json",
+            history_context="opaque read origin",
+            registration_path=workspace.work / "agent.json",
             timeout=1,
         )
         assert isinstance(Adapter().discover(request), Unsupported)
@@ -483,7 +494,9 @@ def test_current_discovery_refuses_incomplete_backend_reply(workspace, monkeypat
 
 @pytest.mark.parametrize("requested", [None, "ses_owned"])
 def test_parent_discovers_unpublished_native_root_without_fabricating_sid(
-    workspace, monkeypatch, requested,
+    workspace,
+    monkeypatch,
+    requested,
 ):
     from git_harness import runtime
     from git_harness.harnesses.base import DiscoverRequest
@@ -494,12 +507,18 @@ def test_parent_discovers_unpublished_native_root_without_fabricating_sid(
         state["response"] = {"backend_pid": os.getpid(), "url": metadata["url"]}
         monkeypatch.setattr(origin, "capture", lambda *a: None)
         endpoint = Path(metadata["endpoint"])
-        monkeypatch.setattr(runtime, "child_sockets", lambda child, budget, **kw: (
-            (native.owner.process, endpoint),
-        ))
+        monkeypatch.setattr(
+            runtime,
+            "child_sockets",
+            lambda child, budget, **kw: ((native.owner.process, endpoint),),
+        )
         request = DiscoverRequest(
-            workspace.work, {}, requested, registration_path=workspace.work / "agent.json",
-            launch_process=native.owner.process, timeout=1,
+            workspace.work,
+            {},
+            requested,
+            registration_path=workspace.work / "agent.json",
+            launch_process=native.owner.process,
+            timeout=1,
         )
         assert not request.registration_path.exists()
         result = service.discover(request)
@@ -532,9 +551,12 @@ def test_parent_refuses_missing_ambiguous_or_changed_frontend(workspace, monkeyp
             candidates *= 2
         monkeypatch.setattr(runtime, "child_sockets", lambda *a, **kw: candidates)
         request = DiscoverRequest(
-            workspace.work, {}, "ses_other" if change == "sid" else None,
+            workspace.work,
+            {},
+            "ses_other" if change == "sid" else None,
             registration_path=workspace.work / "agent.json",
-            launch_process=native.owner.process, timeout=1,
+            launch_process=native.owner.process,
+            timeout=1,
         )
         with pytest.raises(service.APIError):
             service.discover(request)
@@ -542,7 +564,9 @@ def test_parent_refuses_missing_ambiguous_or_changed_frontend(workspace, monkeyp
 
 @pytest.mark.parametrize("selection", ["captured", "explicit", "alias", "foreign"])
 def test_send_honors_provided_native_target_before_client_or_queue(
-    workspace, monkeypatch, selection,
+    workspace,
+    monkeypatch,
+    selection,
 ):
     from unittest.mock import Mock
 
@@ -602,8 +626,10 @@ def test_actual_check_entry_preserves_closed_reason_and_private_capture_without_
             read_context, "bound_client", lambda native: (Client(), enrolled.owner.process)
         )
         actual = service.current
-        primary = service.APIError("PRIVATE_BODY_AUTH_PATH") if failure == "api" else OSError(
-            13, "PRIVATE_BODY_AUTH_PATH"
+        primary = (
+            service.APIError("PRIVATE_BODY_AUTH_PATH")
+            if failure == "api"
+            else OSError(13, "PRIVATE_BODY_AUTH_PATH")
         )
 
         def current(*args, **kwargs):
@@ -611,8 +637,14 @@ def test_actual_check_entry_preserves_closed_reason_and_private_capture_without_
             if failure in {"api", "os"}:
                 raise primary
             if failure == "selection-change":
-                session.atomic_json(target.path, {"agent_id": enrolled.owner.agent_id,
-                                    "harness": "opencode", "opencode": {"session_id": "ses_new"}})
+                session.atomic_json(
+                    target.path,
+                    {
+                        "agent_id": enrolled.owner.agent_id,
+                        "harness": "opencode",
+                        "opencode": {"session_id": "ses_new"},
+                    },
+                )
             return actual(*args, **kwargs)
 
         monkeypatch.setattr(service, "current", current)
@@ -622,10 +654,19 @@ def test_actual_check_entry_preserves_closed_reason_and_private_capture_without_
         for key, value in workspace.environment.items():
             monkeypatch.setenv(key, value)
         target = session.Target(workspace.work / "agent.json", workspace.work)
-        session.atomic_json(target.path, {"agent_id": enrolled.owner.agent_id,
-                            "harness": "opencode", "opencode": {"session_id": enrolled.session_id}})
-        before = {p.relative_to(workspace.root):p.read_bytes() for p in workspace.root.rglob("*")
-                  if p.is_file()}
+        session.atomic_json(
+            target.path,
+            {
+                "agent_id": enrolled.owner.agent_id,
+                "harness": "opencode",
+                "opencode": {"session_id": enrolled.session_id},
+            },
+        )
+        before = {
+            p.relative_to(workspace.root): p.read_bytes()
+            for p in workspace.root.rglob("*")
+            if p.is_file()
+        }
         code = main(["check", "--json", "--target", str(target.path)])
         captured = capsys.readouterr()
         result = json.loads(captured.out)
@@ -633,19 +674,25 @@ def test_actual_check_entry_preserves_closed_reason_and_private_capture_without_
         if failure in {"selection-change", "deadline"}:
             assert result["reason"] is None
         else:
-            expected = {"unknown": "view-state: unknown", "api": "view-current: api-error",
-                        "os": "view-current: permission"}[failure]
+            expected = {
+                "unknown": "view-state: unknown",
+                "api": "view-current: api-error",
+                "os": "view-current: permission",
+            }[failure]
             assert expected in result["reason"]
         assert captured.err == "" and "PRIVATE" not in captured.out
         expected_calls = ["busy"] if failure == "deadline" else ["busy", "current"]
         assert calls == expected_calls
-        after = {p.relative_to(workspace.root):p.read_bytes()
-                 for p in workspace.root.rglob("*") if p.is_file()}
+        after = {
+            p.relative_to(workspace.root): p.read_bytes()
+            for p in workspace.root.rglob("*")
+            if p.is_file()
+        }
         if failure == "selection-change":
             assert set(before) == set(after)
             key = target.path.relative_to(workspace.root)
-            assert {k:v for k,v in before.items() if k != key} == {
-                k:v for k,v in after.items() if k != key
+            assert {k: v for k, v in before.items() if k != key} == {
+                k: v for k, v in after.items() if k != key
             }
         else:
             assert before == after
@@ -653,8 +700,11 @@ def test_actual_check_entry_preserves_closed_reason_and_private_capture_without_
         retained = tmp_path / "retained"
         retained.mkdir()
         scope, _, _, _ = observer(retained)
-        scope["capture_readiness"](SimpleNamespace(
-            returncode=code, stdout=captured.out, stderr=captured.err), target, enrolled)
+        scope["capture_readiness"](
+            SimpleNamespace(returncode=code, stdout=captured.out, stderr=captured.err),
+            target,
+            enrolled,
+        )
         private = json.loads((retained / "controller.json").read_text())
         assert json.loads(private["readiness"]["stdout"])["reason"] == result["reason"]
         assert calls == expected_calls

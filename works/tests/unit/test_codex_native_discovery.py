@@ -41,9 +41,9 @@ def recipient(tmp_path, monkeypatch):
                 history_context=read_context.encode(native, home, "0.180.0"),
                 timeout=1,
             )
-            monkeypatch.setattr(owned, "endpoint_identity", lambda endpoint: owned.Endpoint(
-                (1, 1), path, (2, 2)
-            ))
+            monkeypatch.setattr(
+                owned, "endpoint_identity", lambda endpoint: owned.Endpoint((1, 1), path, (2, 2))
+            )
 
             def verify(identity, endpoint, cwd, profile, budget, *, selected=None):
                 assert identity.pid == os.getpid()

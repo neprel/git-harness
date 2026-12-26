@@ -46,8 +46,13 @@ def test_imported_core_context(request, monkeypatch, tmp_path):
 def test_channels_existing_tui(request, monkeypatch, tmp_path):
     # Stable existing node identity; Channels is the superseded fixture transport.
     with tempfile.TemporaryDirectory(prefix="gh-claude-inbox-", dir="/tmp") as directory:
-        report = exercise(request, monkeypatch, tmp_path / "inbox-evidence",
-                          Path(directory) / "native", direct=True)
+        report = exercise(
+            request,
+            monkeypatch,
+            tmp_path / "inbox-evidence",
+            Path(directory) / "native",
+            direct=True,
+        )
     assert report["result"] == "passed", report
     assert report["controller"]["native_exit"] == 0
     assert report["controller"]["explicit_history_pair"]

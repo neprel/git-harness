@@ -22,8 +22,6 @@ pytestmark = pytest.mark.unit
 A, B = SourceIdentity("fake", "source-A"), SourceIdentity("other", "source-B")
 
 
-
-
 def event(index=0):
     return PortableEvent(
         canonical_event_id(Provenance(A.harness, A.session_id, index)),
@@ -78,8 +76,6 @@ def test_existing_preview_rotates_and_rejects_rollback_without_mutating_files(
     assert tree(workspace.root) == before and len(store.snapshot().events) == 1
 
 
-
-
 def test_preview_detects_concurrent_index_change(store):
     with store.preview() as preview:
         store.enable()
@@ -88,19 +84,15 @@ def test_preview_detects_concurrent_index_change(store):
     assert store.snapshot().events == ()
 
 
-
-
-
-
 def test_cumulative_loss_only_preview_predicts_real_commit_without_writing(store, workspace):
     with store.writer(create=True) as writer:
-        first = writer.collect(A, (event(),), losses=(LossCounter('aux', 4),))
+        first = writer.collect(A, (event(),), losses=(LossCounter("aux", 4),))
     before = tree(workspace.root)
     with store.preview() as writer:
-        expected = writer.collect(A, (), losses=(LossCounter('aux', 8),))
+        expected = writer.collect(A, (), losses=(LossCounter("aux", 8),))
         assert expected.events == first.events and expected.revision == first.revision
         assert expected.losses == (LossCounter("aux", 8),)
     assert tree(workspace.root) == before and store.snapshot() == first
     with store.writer() as writer:
-        actual = writer.collect(A, (), losses=(LossCounter('aux', 8),))
+        actual = writer.collect(A, (), losses=(LossCounter("aux", 8),))
     assert actual == expected

@@ -75,11 +75,17 @@ def test_machine_and_hook_error_details_keep_existing_format(monkeypatch, capsys
     assert not result.out and result.err == "synthetic_code: bounded reason\n"
 
 
-@pytest.mark.parametrize("code,expected", [
-    (1, "Operation failed."), (2, "Invalid arguments or configuration."),
-    (3, "Session unavailable."), (4, "Operation unsupported."),
-    (5, "Operation status unknown."), (6, "Cannot continue: session or history conflict."),
-])
+@pytest.mark.parametrize(
+    "code,expected",
+    [
+        (1, "Operation failed."),
+        (2, "Invalid arguments or configuration."),
+        (3, "Session unavailable."),
+        (4, "Operation unsupported."),
+        (5, "Operation status unknown."),
+        (6, "Cannot continue: session or history conflict."),
+    ],
+)
 def test_common_error_text_is_brief_without_raw_reason_or_retry_sermon(code, expected):
     error = GitHarnessError("internal", "private receipt/owner/path", ExitCode(code))
     assert error_message(error) == expected
@@ -88,7 +94,10 @@ def test_common_error_text_is_brief_without_raw_reason_or_retry_sermon(code, exp
 
 @pytest.mark.parametrize("mode", [[], ["--quiet"], ["--verbose"]])
 def test_completed_void_submission_does_not_need_extra_receipt(
-    monkeypatch, capsys, workspace, mode,
+    monkeypatch,
+    capsys,
+    workspace,
+    mode,
 ):
     import io
 
@@ -96,10 +105,13 @@ def test_completed_void_submission_does_not_need_extra_receipt(
     from git_harness.delivery import DeliveryResult, DeliveryStatus
 
     calls = []
+
     def completed(*args):
         calls.append(args)
-        return DeliveryResult(DeliveryStatus.ACCEPTED,
-                              "complete supported void API call; no extra receipt", "native")
+        return DeliveryResult(
+            DeliveryStatus.ACCEPTED, "complete supported void API call; no extra receipt", "native"
+        )
+
     monkeypatch.setattr(message, "deliver", completed)
     monkeypatch.setattr("sys.stdin", io.StringIO(""))
     assert main(["message", "literal input", "--target", str(workspace.work), *mode]) == 0
@@ -119,17 +131,32 @@ def test_native_process_streams_are_not_reformatted(monkeypatch, capfd, workspac
 
     output = "\x1b[31mDelivery not confirmed. Native bytes stay literal.\x1b[0m\n"
     errors = "native receipt/owner text stays literal\n"
+
     def execute(args):
         child = subprocess.run(
-            [sys.executable, "-c", "import sys;sys.stdout.write(sys.argv[1]);"
-             "sys.stderr.write(sys.argv[2])", output, errors],
-            cwd=workspace.work, env=workspace.environment, check=False,
+            [
+                sys.executable,
+                "-c",
+                "import sys;sys.stdout.write(sys.argv[1]);sys.stderr.write(sys.argv[2])",
+                output,
+                errors,
+            ],
+            cwd=workspace.work,
+            env=workspace.environment,
+            check=False,
         )
         return child.returncode
-    monkeypatch.setitem(COMMANDS, "native-bytes", SimpleNamespace(
-        name="native-bytes", description="owned Python stream stand-in",
-        configure=lambda parser: None, execute=execute,
-    ))
+
+    monkeypatch.setitem(
+        COMMANDS,
+        "native-bytes",
+        SimpleNamespace(
+            name="native-bytes",
+            description="owned Python stream stand-in",
+            configure=lambda parser: None,
+            execute=execute,
+        ),
+    )
     assert main(["native-bytes", *mode]) == 0
     captured = capfd.readouterr()
     assert captured.out == output and captured.err == errors

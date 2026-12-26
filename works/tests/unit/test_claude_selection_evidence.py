@@ -15,11 +15,10 @@ pytestmark = pytest.mark.unit
 def model(monkeypatch, fail_at=None, failure=None):
     calls = []
     data = {}
-    owner = SimpleNamespace(
-        process=SimpleNamespace(pid=123, created_at=4.5)
+    owner = SimpleNamespace(process=SimpleNamespace(pid=123, created_at=4.5))
+    native = SimpleNamespace(
+        session_id=controller.SID, endpoints={"url": "controlled-endpoint"}, owner=owner
     )
-    native = SimpleNamespace(session_id=controller.SID, endpoints={"url": "controlled-endpoint"},
-                             owner=owner)
     state = SimpleNamespace(data=data, owner=owner, live=True, native=native)
     case = controller.Scenario.__new__(controller.Scenario)
     case.target = object()
@@ -33,6 +32,7 @@ def model(monkeypatch, fail_at=None, failure=None):
         return result
 
     monkeypatch.setattr(controller, "read_registration", lambda target: invoke(1, "read", data))
+
     def current(*args, **kwargs):
         native.owner = state.owner
         return invoke(2, "current", native)
@@ -59,8 +59,7 @@ def test_exact_first_existing_rejection_preserves_query_order(monkeypatch, predi
     else:
         state.data["tmux"] = {}
     assert case.selected() is None
-    assert calls == (["read", "current"] if predicate == 2
-                     else ["read", "current", "alive"])
+    assert calls == (["read", "current"] if predicate == 2 else ["read", "current", "alive"])
     observed = case.report["failure_observation"]
     assert observed["selection_reject_predicate"] == predicate
     assert observed["selection_observed"] is False

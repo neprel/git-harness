@@ -108,10 +108,14 @@ class TimerCommand:
                     spec, child, args.timeout, log_file=log_file, cwd=args.launch_directory
                 )
             if not args.quiet:
-                print(worker_message(
-                    "timers", report["record"].get("name"), report["id"],
-                    existing=report.get("duplicate", False),
-                ))
+                print(
+                    worker_message(
+                        "timers",
+                        report["record"].get("name"),
+                        report["id"],
+                        existing=report.get("duplicate", False),
+                    )
+                )
             if args.verbose:
                 print(f"worker {report['id']} PID {report['record']['pid']}")
             return ExitCode.SUCCESS

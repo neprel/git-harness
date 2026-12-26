@@ -103,14 +103,26 @@ def test_actual_probe_unknown_then_fully_verified_busy_with_original_owner(tmp_p
     monkeypatch.setattr(managed, "process_alive", lambda value: True)
     monkeypatch.setattr(managed.read_context, "home", lambda value: tmp_path)
     monkeypatch.setattr(managed.storage, "native_home", lambda environment: tmp_path)
-    monkeypatch.setattr(managed, "_process", lambda pid: SimpleNamespace(
-        environ=lambda: {}, create_time=lambda: 100, cwd=lambda: str(tmp_path),
-        uids=lambda: SimpleNamespace(real=os.geteuid()),
-    ))
-    monkeypatch.setattr(metadata, "observe", Mock(side_effect=[
-        metadata.MetadataUnknown("controlled transition, not hosted cause"),
-        SimpleNamespace(pid=123, session_id="controlled", status="busy", created_at=100),
-    ]))
+    monkeypatch.setattr(
+        managed,
+        "_process",
+        lambda pid: SimpleNamespace(
+            environ=lambda: {},
+            create_time=lambda: 100,
+            cwd=lambda: str(tmp_path),
+            uids=lambda: SimpleNamespace(real=os.geteuid()),
+        ),
+    )
+    monkeypatch.setattr(
+        metadata,
+        "observe",
+        Mock(
+            side_effect=[
+                metadata.MetadataUnknown("controlled transition, not hosted cause"),
+                SimpleNamespace(pid=123, session_id="controlled", status="busy", created_at=100),
+            ]
+        ),
+    )
     native.owner.process = SimpleNamespace(pid=123, created_at=100)
     native.launch_directory = tmp_path
     requests, results = [], []
@@ -218,9 +230,7 @@ def test_actual_view_retains_default_negative_budgets_and_clamps_only_supplied_b
     target.path.write_text("{}")
     target.runtime_directory.mkdir(exist_ok=True)
     (target.runtime_directory / "owners.json").write_text("{}")
-    owner = RuntimeOwner(
-        "controlled",
-        ProcessIdentity(11, 101.0))
+    owner = RuntimeOwner("controlled", ProcessIdentity(11, 101.0))
     native = SimpleNamespace(
         owner=owner,
         session_id="controlled",

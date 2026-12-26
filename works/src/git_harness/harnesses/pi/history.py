@@ -585,8 +585,7 @@ def decode(
             ("timestamp",),
         )
         stamp = (
-            _milliseconds(message["timestamp"], strict=False)
-            if "timestamp" in message else None
+            _milliseconds(message["timestamp"], strict=False) if "timestamp" in message else None
         )
         loss(
             "pi.native_metadata",

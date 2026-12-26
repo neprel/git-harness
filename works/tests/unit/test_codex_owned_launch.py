@@ -118,18 +118,19 @@ def test_idle_root_does_not_require_history_file_prompt_or_turn(workspace):
     assert calls == [SID]
 
 
-def test_private_startup_refuses_other_loaded_root_without_selecting_it(
-    workspace, fake_clock
-):
+def test_private_startup_refuses_other_loaded_root_without_selecting_it(workspace, fake_clock):
     calls = []
     loaded = [(OTHER,), (OTHER, SID)]
+
     def identities():
         calls.append("loaded")
         return loaded.pop(0)
+
     def thread(sid, cwd):
         assert sid == SID
         calls.append("requested")
         return row(cwd)
+
     client = SimpleNamespace(loaded=identities, thread=thread)
     tui = SimpleNamespace(poll=lambda: None)
     with pytest.raises(api.APIError, match="absent or ambiguous"):
@@ -441,17 +442,20 @@ def test_delayed_own_launch_never_republishes_over_new_selected_root(
     state = supervisor
     original = launch._bootstrap
     newer = {"agent_id": "selected-B", "harness": "codex", "codex": {"session_id": OTHER}}
+
     def bootstrap(*args):
         result = original(*args)
         session.atomic_json(state.target.path, newer)
         return result
+
     monkeypatch.setattr(launch, "_bootstrap", bootstrap)
-    other = NativeSession("codex", OTHER, workspace.work,
-                          owner=RuntimeOwner("selected-B", identity()))
+    other = NativeSession(
+        "codex", OTHER, workspace.work, owner=RuntimeOwner("selected-B", identity())
+    )
     monkeypatch.setattr(session, "current_session", lambda *a, **kw: other)
-    assert launch.run(
-        state.target, workspace.work, state.environment, None, {"codex": object()}
-    ) == 0
+    assert (
+        launch.run(state.target, workspace.work, state.environment, None, {"codex": object()}) == 0
+    )
     assert session.read_registration(state.target) == newer
     assert "register" not in state.events and not state.receipts
     assert "thread-start" not in state.events and not state.endpoint[0].parent.exists()
@@ -468,9 +472,9 @@ def test_failed_frontend_cleanup_is_uncertain_even_when_final_sync_succeeds(
         return actual and child.kind != "tui"
 
     monkeypatch.setattr(launch, "_stop", stop)
-    assert launch.run(
-        state.target, workspace.work, state.environment, SID, {"codex": object()}
-    ) == 5
+    assert (
+        launch.run(state.target, workspace.work, state.environment, SID, {"codex": object()}) == 5
+    )
     assert state.argv[1][0][-2:] == ("resume", SID)
     assert all(child.poll() is not None for child in state.children)
     assert len(state.receipts) == 1 and not state.endpoint[0].parent.exists()
@@ -1068,9 +1072,11 @@ def test_startup_connection_retries_only_not_yet_listening(workspace, monkeypatc
 
 def test_finalizer_still_runs_if_own_frontend_cleanup_raises(supervisor, workspace, monkeypatch):
     state = supervisor
+
     def stop(child, timeout):
         state.events.append("tui-stop-error")
         raise OSError("test cleanup failure")
+
     monkeypatch.setattr(launch, "_stop", stop)
     with pytest.raises(OSError):
         launch.run(state.target, workspace.work, state.environment, None, {"codex": object()})
@@ -1431,17 +1437,20 @@ def test_native_frontend_nonzero_exit_is_preserved_with_owned_backend_cleanup(
     supervisor, workspace, monkeypatch, code, expected, failure
 ):
     state = supervisor
+
     def wait(child, backend):
         child.returncode = code
         return code
+
     monkeypatch.setattr(launch, "_wait_native", wait)
     if failure == "sync":
         monkeypatch.setattr(launch, "finalize", lambda *args: False)
     elif failure == "cleanup":
         monkeypatch.setattr(launch, "_stop", lambda *args: False)
-    assert launch.run(
-        state.target, workspace.work, state.environment, SID, {"codex": object()}
-    ) == expected
+    assert (
+        launch.run(state.target, workspace.work, state.environment, SID, {"codex": object()})
+        == expected
+    )
     assert "thread-start" not in state.events
     if failure == "cleanup":
         assert state.endpoint[0].is_symlink()
@@ -1453,9 +1462,9 @@ def test_failed_frontend_cleanup_never_removes_native_endpoint(supervisor, works
     state = supervisor
     monkeypatch.setattr(launch, "_wait_native", lambda child, backend: 0)
     monkeypatch.setattr(launch, "_stop", lambda *args: False)
-    assert launch.run(
-        state.target, workspace.work, state.environment, SID, {"codex": object()}
-    ) == 5
+    assert (
+        launch.run(state.target, workspace.work, state.environment, SID, {"codex": object()}) == 5
+    )
     assert state.children[0].poll() is None and state.endpoint[0].is_symlink()
     assert state.events[-1] == "finalize"
 
@@ -1920,27 +1929,38 @@ def test_stopped_zero_turn_final_collection_does_not_need_a_checkpoint_or_hide_s
     provenance = Provenance("codex", SID, 0)
     if basis == "saved-content":
         event = PortableEvent(
-            canonical_event_id(provenance), provenance, EventKind.MESSAGE,
-            MessageContent("known saved contents"), Role.USER,
+            canonical_event_id(provenance),
+            provenance,
+            EventKind.MESSAGE,
+            MessageContent("known saved contents"),
+            Role.USER,
         )
         with store.writer(create=True) as writer:
             writer.collect(SourceIdentity("codex", SID), (event,))
     elif basis == "import-identity":
         data = session.read_registration(target)
-        data["codex"]["history_import"] = json.dumps({
-            "imports": {SID: {
-                "canonical": [canonical_event_id(provenance)], "native": {"copied": "a" * 64},
-                "location": {"cwd": str(workspace.work), "context": None, "path": None},
-            }}, "unresolved": None,
-        })
+        data["codex"]["history_import"] = json.dumps(
+            {
+                "imports": {
+                    SID: {
+                        "canonical": [canonical_event_id(provenance)],
+                        "native": {"copied": "a" * 64},
+                        "location": {"cwd": str(workspace.work), "context": None, "path": None},
+                    }
+                },
+                "unresolved": None,
+            }
+        )
         session.atomic_json(target.path, data)
     before = store.snapshot().events
     monkeypatch.setattr(
-        "git_harness.processes.stop_workers", lambda *a, **k: pytest.fail("borrowed workers"),
+        "git_harness.processes.stop_workers",
+        lambda *a, **k: pytest.fail("borrowed workers"),
     )
     assert launch.finalize(
         launch.Receipt(target, SID, native.owner, native=native),
-        {"codex": runtime.OwnedAdapter()}, workspace.environment,
+        {"codex": runtime.OwnedAdapter()},
+        workspace.environment,
     ) is (basis == "empty")
     assert store.snapshot().events == before
     assert not list(home.iterdir())

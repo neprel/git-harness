@@ -71,9 +71,14 @@ def starting(sid, cwd, timeout, *, source=None):
     from .inbox import bind_endpoint, preserve_endpoint
 
     if native.endpoints.get("socket"):
-        native = replace(native, endpoints=bind_endpoint(
-            native, native.endpoints["socket"], budget.remaining(),
-        ))
+        native = replace(
+            native,
+            endpoints=bind_endpoint(
+                native,
+                native.endpoints["socket"],
+                budget.remaining(),
+            ),
+        )
     before = read_registration(target) if target.path.exists() else None
     native = preserve_endpoint(native, target, budget.remaining())
     explicit_start = isinstance(source, str) and source in {"startup", "resume"}
@@ -90,15 +95,25 @@ def starting(sid, cwd, timeout, *, source=None):
             else:
                 if observed.owner.process != identity:
                     raise GitHarnessError(
-                        "live_owner", "another Native session is already open", ExitCode.CONFLICT,
-                        user_message=("Another session is open. "
-                                      "Run git-harness to choose whether to continue."),
+                        "live_owner",
+                        "another Native session is already open",
+                        ExitCode.CONFLICT,
+                        user_message=(
+                            "Another session is open. "
+                            "Run git-harness to choose whether to continue."
+                        ),
                     )
         if not same_registration(read_registration(target), before):
-            raise GitHarnessError("owner_changed", "selection changed during Native startup",
-                                  ExitCode.CONFLICT)
+            raise GitHarnessError(
+                "owner_changed", "selection changed during Native startup", ExitCode.CONFLICT
+            )
     register(
-        target, native, HARNESSES["claude"], budget.remaining(), adapters=HARNESSES,
-        select=explicit_start, expected_registration=before,
+        target,
+        native,
+        HARNESSES["claude"],
+        budget.remaining(),
+        adapters=HARNESSES,
+        select=explicit_start,
+        expected_registration=before,
     )
     return None

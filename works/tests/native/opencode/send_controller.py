@@ -91,6 +91,7 @@ def private_opener(path, flags):
 
 def capture_readiness(result, target, captured):
     """Overwrite only the last private observation before any state validation."""
+
     def bounded(value):
         raw = value.encode("utf-8")
         limit = FAILURE_REPORT_LIMIT // 2
@@ -104,9 +105,13 @@ def capture_readiness(result, target, captured):
             selected.decode("utf-8", errors="replace") if selected is not None else ""
         )
         report["readiness"] = {
-            "exit": result.returncode, "stdout": stdout, "stderr": stderr,
-            "stdout_truncated": stdout_cut, "stderr_truncated": stderr_cut,
-            "registration": descriptor, "registration_truncated": descriptor_cut,
+            "exit": result.returncode,
+            "stdout": stdout,
+            "stderr": stderr,
+            "stdout_truncated": stdout_cut,
+            "stderr_truncated": stderr_cut,
+            "registration": descriptor,
+            "registration_truncated": descriptor_cut,
             "captured_native": {
                 "session_id": captured.session_id,
                 "pid": captured.owner.process.pid,
@@ -117,7 +122,7 @@ def capture_readiness(result, target, captured):
         with open(out / "controller.json", "w", encoding="utf-8", opener=private_opener) as stream:
             json.dump(report, stream, ensure_ascii=False)
         with open(out / "tui.bin", "wb", opener=private_opener) as stream:
-            stream.write(transcript[-FAILURE_REPORT_LIMIT * 64:])
+            stream.write(transcript[-FAILURE_REPORT_LIMIT * 64 :])
     except Exception as error:
         report["readiness_observer_error_type"] = type(error).__name__
 
@@ -316,15 +321,20 @@ def exercise(url, sid, target, environment):
     timer_facts = {"original_record": workers[0], "original_proof": timer_handle[1]}
     try:
         timer_facts["current"] = [
-            row for row in read_workers(target, "timers")
+            row
+            for row in read_workers(target, "timers")
             if row.get("id") == timer_record.identifier
         ]
         timer_facts["current_proof"] = _worker_state(target, timer_record)
     except (OSError, ValueError, KeyError, GitHarnessError) as failure:
         timer_facts["read_error_type"] = type(failure).__name__
     try:
-        with open(out / "external-timer.private.json", "x", encoding="utf-8",
-                  opener=lambda name, flags: os.open(name, flags, 0o600)) as capture:
+        with open(
+            out / "external-timer.private.json",
+            "x",
+            encoding="utf-8",
+            opener=lambda name, flags: os.open(name, flags, 0o600),
+        ) as capture:
             json.dump(timer_facts, capture)
     except OSError as failure:
         report["timer_capture_error_type"] = type(failure).__name__
@@ -467,7 +477,7 @@ finally:
     with open(out / "controller.json", "w", encoding="utf-8", opener=private_opener) as stream:
         json.dump(report, stream, indent=2)
     with open(out / "tui.bin", "wb", opener=private_opener) as stream:
-        stream.write(transcript[-FAILURE_REPORT_LIMIT * 64:])
+        stream.write(transcript[-FAILURE_REPORT_LIMIT * 64 :])
 progress("controller-return")
 print(json.dumps(report, indent=2))
 raise SystemExit(

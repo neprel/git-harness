@@ -274,7 +274,8 @@ def idle_mcp_case(tmp_path, monkeypatch):
         lambda pid: SimpleNamespace(
             cmdline=lambda: ["claude"],
             environ=lambda: {
-                "DISABLE_TELEMETRY": "1", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+                "DISABLE_TELEMETRY": "1",
+                "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
             },
         ),
     )
@@ -587,11 +588,25 @@ def test_existing_startup_wait_reuses_permanent_failure_only_before_registration
 
 
 @pytest.mark.parametrize(
-    "change", ["current", "absent", "duplicate", "target", "home", "cwd", "sid", "mode",
-               "root-birth", "ended"],
+    "change",
+    [
+        "current",
+        "absent",
+        "duplicate",
+        "target",
+        "home",
+        "cwd",
+        "sid",
+        "mode",
+        "root-birth",
+        "ended",
+    ],
 )
 def test_pending_launch_matches_exact_actual_helper_without_saved_receipt(
-    workspace, processes, monkeypatch, change,
+    workspace,
+    processes,
+    monkeypatch,
+    change,
 ):
     import os
 
@@ -612,10 +627,14 @@ def test_pending_launch_matches_exact_actual_helper_without_saved_receipt(
         script += "os.chdir(" + repr(str(workspace.root)) + ");"
     script += "print('ready',flush=True);threading.Event().wait()"
     prefix = (sys.executable, "-I", "-c", script)
-    argv = (*prefix, str(target.path) + (".other" if change == "target" else ""),
-            str(workspace.work), str(binary),
-            "20000000-0000-4000-8000-000000000002" if change == "sid" else sid,
-            "new" if change == "mode" else "resume")
+    argv = (
+        *prefix,
+        str(target.path) + (".other" if change == "target" else ""),
+        str(workspace.work),
+        str(binary),
+        "20000000-0000-4000-8000-000000000002" if change == "sid" else sid,
+        "new" if change == "mode" else "resume",
+    )
     monkeypatch.setattr(controller, "installed_invocation", lambda **kwargs: prefix)
     monkeypatch.setattr(controller.shutil, "which", lambda name: str(binary))
     children = []
@@ -997,15 +1016,19 @@ def test_cleared_native_lifecycle_reuses_original_scope_and_actual_changed_metad
     binary = tmp_path / "official-claude"
     import os
 
-    case = SimpleNamespace(home=home, socket=str(tmp_path / "private.sock"), pane=600,
-                           known={600: 0.5})
+    case = SimpleNamespace(
+        home=home, socket=str(tmp_path / "private.sock"), pane=600, known={600: 0.5}
+    )
     child = ProcessIdentity(700, 1.0)
-    original = SimpleNamespace(session_id="original", launch_directory=tmp_path,
-                               owner=SimpleNamespace(process=child))
+    original = SimpleNamespace(
+        session_id="original", launch_directory=tmp_path, owner=SimpleNamespace(process=child)
+    )
     calls = []
-    monkeypatch.setattr(read_context, "home", lambda native: (
-        tmp_path / "foreign" if change == "profile" else home,
-    )[0])
+    monkeypatch.setattr(
+        read_context,
+        "home",
+        lambda native: (tmp_path / "foreign" if change == "profile" else home,)[0],
+    )
     monkeypatch.setattr(controller.shutil, "which", lambda _: str(binary))
     monkeypatch.setattr(controller, "process_alive", lambda identity: change != "owner")
     monkeypatch.setattr(controller, "process_descends", lambda *args: True)
@@ -1017,10 +1040,12 @@ def test_cleared_native_lifecycle_reuses_original_scope_and_actual_changed_metad
             create_time=lambda: 2.0 if replaced else child.created_at,
             exe=lambda: str(tmp_path / "foreign-exe" if change == "exe" else binary),
             uids=lambda: SimpleNamespace(real=os.geteuid()),
-            cwd=lambda: str(tmp_path), environ=lambda: {"CLAUDE_CONFIG_DIR": str(home)},
+            cwd=lambda: str(tmp_path),
+            environ=lambda: {"CLAUDE_CONFIG_DIR": str(home)},
         )
 
     monkeypatch.setattr(controller.psutil, "Process", process)
+
     def pane(transport, native, timeout):
         assert native is original
         calls.append("pane")
@@ -1154,7 +1179,9 @@ def test_clear_quit_keeps_original_scope_finite_echo_separate_enter_and_normal_z
 
 @pytest.mark.parametrize("change", ["none", "sid", "owner", "profile", "pane", "lookup"])
 def test_clear_refusal_targets_captured_recipient_before_adapter_write(
-    tmp_path, monkeypatch, change,
+    tmp_path,
+    monkeypatch,
+    change,
 ):
     from dataclasses import replace
     from unittest.mock import Mock
@@ -1165,7 +1192,10 @@ def test_clear_refusal_targets_captured_recipient_before_adapter_write(
     from tests.native.claude import controller
 
     old = session.NativeSession(
-        "claude", "old", tmp_path, {"socket": "actual-native-inbox"},
+        "claude",
+        "old",
+        tmp_path,
+        {"socket": "actual-native-inbox"},
         owner=session.RuntimeOwner("stable", ProcessIdentity(123, 1)),
     )
     current = replace(old, session_id="changed")
@@ -1173,33 +1203,43 @@ def test_clear_refusal_targets_captured_recipient_before_adapter_write(
         current = replace(current, session_id="another")
     if change == "owner":
         current = replace(
-            current, owner=session.RuntimeOwner("stable", ProcessIdentity(123, 2)),
+            current,
+            owner=session.RuntimeOwner("stable", ProcessIdentity(123, 2)),
         )
     target = session.Target(tmp_path / "selected.json", tmp_path)
     data = {"agent_id": "stable", "harness": "claude", "claude": {"session_id": "changed"}}
-    adapter = SimpleNamespace(probe=Mock(return_value=SimpleNamespace(
-        available=None, safe_terminal=False,
-    )), send=Mock(side_effect=AssertionError("wrong recipient reached Native write")))
+    adapter = SimpleNamespace(
+        probe=Mock(
+            return_value=SimpleNamespace(
+                available=None,
+                safe_terminal=False,
+            )
+        ),
+        send=Mock(side_effect=AssertionError("wrong recipient reached Native write")),
+    )
     monkeypatch.setitem(controller.HARNESSES, "claude", adapter)
     monkeypatch.setattr(controller, "read_registration", lambda *args: data)
     monkeypatch.setattr(session, "read_registration", lambda *args: data)
+
     def observe(*args, **kwargs):
         if change == "lookup":
             from git_harness.errors import GitHarnessError
+
             raise GitHarnessError("unknown", "current Native unavailable")
         return current
+
     monkeypatch.setattr(session, "current_session", observe)
-    monkeypatch.setattr(read_context, "home", lambda *args: (
-        tmp_path / "other" if change == "profile" else tmp_path,
-    )[0])
+    monkeypatch.setattr(
+        read_context,
+        "home",
+        lambda *args: (tmp_path / "other" if change == "profile" else tmp_path,)[0],
+    )
     case = controller.Scenario.__new__(controller.Scenario)
     case.target, case.home, case.socket, case.state = target, tmp_path, "private", {}
     case.adapter = adapter
     case.await_clear_publication = lambda *args: None
     case.view = lambda **kwargs: (current, None)
-    case.owned_pane = lambda native, timeout: (
-        "%1" if change == "pane" else "%0", "private"
-    )
+    case.owned_pane = lambda native, timeout: ("%1" if change == "pane" else "%0", "private")
     if change == "none":
         case.refuse_captured_recipient(old, "changed")
         assert case.state["captured_recipient_refused_after_clear"] is True
@@ -1215,13 +1255,20 @@ def test_clear_refusal_targets_captured_recipient_before_adapter_write(
 def test_inbox_native_gate_requires_actual_child_flags_off(idle_mcp_case, monkeypatch, flag):
     from tests.native.claude import controller
 
-    monkeypatch.setattr(controller.psutil, "Process", lambda pid: SimpleNamespace(
-        cmdline=lambda: ["claude"], environ=lambda: {
-            name: "0" if name == flag else "1" for name in (
-                "DISABLE_TELEMETRY", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
-            )
-        },
-    ))
+    monkeypatch.setattr(
+        controller.psutil,
+        "Process",
+        lambda pid: SimpleNamespace(
+            cmdline=lambda: ["claude"],
+            environ=lambda: {
+                name: "0" if name == flag else "1"
+                for name in (
+                    "DISABLE_TELEMETRY",
+                    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+                )
+            },
+        ),
+    )
     with pytest.raises(AssertionError):
         idle_mcp_case.case.verify_managed_inbox(idle_mcp_case.native)
     assert not idle_mcp_case.actions

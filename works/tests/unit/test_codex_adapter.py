@@ -243,8 +243,7 @@ def test_ordinary_init_preserves_existing_generic_discovery_fields_in_current_pr
         fake.name,
         "source-session",
         workspace.work,
-        owner=RuntimeOwner(
-            "", ProcessIdentity(process.pid, process.create_time())),
+        owner=RuntimeOwner("", ProcessIdentity(process.pid, process.create_time())),
         history_path=workspace.work / "private-native-history",
         history_context="opaque captured context",
     )

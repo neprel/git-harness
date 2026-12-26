@@ -248,12 +248,23 @@ def test_installed_interpreter_prefix_preserves_utf8_under_legacy_locale(facade)
     assert value["text"] == message and value["encoding"].replace("-", "").lower() == "utf8"
 
 
-@pytest.mark.parametrize("mode", [
-    "current-descendant", "unrelated-pane", "unavailable", "remote-view",
-    "remote-wrong-sid", "remote-foreign-view", "remote-selection-changed",
-])
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "current-descendant",
+        "unrelated-pane",
+        "unavailable",
+        "remote-view",
+        "remote-wrong-sid",
+        "remote-foreign-view",
+        "remote-selection-changed",
+    ],
+)
 def test_window_registration_uses_fresh_native_association_only(
-    facade, processes, monkeypatch, mode,
+    facade,
+    processes,
+    monkeypatch,
+    mode,
 ):
     import stat
     from pathlib import Path
@@ -264,36 +275,54 @@ def test_window_registration_uses_fresh_native_association_only(
     from git_harness.errors import GitHarnessError
     from git_harness.processes import ProcessIdentity
 
-    child = processes.spawn([
-        sys.executable, "-I", "-c", "import threading;threading.Event().wait()",
-    ])
+    child = processes.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            "import threading;threading.Event().wait()",
+        ]
+    )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     pane_pid = os.getpid()
     if mode.startswith("remote"):
         pane_pid = child.pid
     if mode == "unrelated-pane":
-        sibling = processes.spawn([
-            sys.executable, "-I", "-c", "import threading;threading.Event().wait()",
-        ])
+        sibling = processes.spawn(
+            [
+                sys.executable,
+                "-I",
+                "-c",
+                "import threading;threading.Event().wait()",
+            ]
+        )
         pane_pid = sibling.pid
     target = session.Target(facade.directory / "selected.json", facade.directory)
     data = {"agent_id": "stable-logical", "harness": "claude", "claude": {"session_id": "native"}}
     session.atomic_json(target.path, data)
     socket = Path("/tmp") / facade.tmux_name
     original = Path.lstat
-    monkeypatch.setattr(Path, "lstat", lambda path, **kwargs: (
-        type("SocketInfo", (), {"st_mode": stat.S_IFSOCK | 0o600, "st_uid": os.geteuid()})()
-        if path == socket else original(path, **kwargs)
-    ))
+    monkeypatch.setattr(
+        Path,
+        "lstat",
+        lambda path, **kwargs: (
+            type("SocketInfo", (), {"st_mode": stat.S_IFSOCK | 0o600, "st_uid": os.geteuid()})()
+            if path == socket
+            else original(path, **kwargs)
+        ),
+    )
     monkeypatch.setattr(mcp_server.shutil, "which", lambda *args, **kwargs: "/synthetic/tmux")
     stdout = f"{socket}\t$1\t@2\t%3\t{pane_pid}\n"
     calls = []
+
     async def execute(arguments, **kwargs):
         calls.append(arguments)
         return {"exit_code": 0, "stdout": stdout, "stderr": ""}
+
     facade.execute = execute
     captures = []
     native = None
+
     def current(selected, adapters, timeout, **kwargs):
         nonlocal native
         assert selected == target and 0 < timeout <= 1
@@ -301,19 +330,26 @@ def test_window_registration_uses_fresh_native_association_only(
         captures.append(selected)
         if mode == "unavailable":
             raise GitHarnessError("native_unavailable", "synthetic unavailable Native")
-        backend = (ProcessIdentity(os.getpid(), psutil.Process().create_time())
-                   if mode.startswith("remote") else identity)
+        backend = (
+            ProcessIdentity(os.getpid(), psutil.Process().create_time())
+            if mode.startswith("remote")
+            else identity
+        )
         native = session.NativeSession(
-            "claude", "native", facade.directory,
+            "claude",
+            "native",
+            facade.directory,
             owner=session.RuntimeOwner(data["agent_id"], backend),
         )
         return native
+
     monkeypatch.setattr(session, "current_session", current)
     if mode.startswith("remote"):
         from dataclasses import replace
 
         from git_harness.harnesses import HARNESSES
         from git_harness.harnesses.base import DiscoverResult
+
         def discover(request):
             assert request.launch_process == identity and request.registration_path == target.path
             assert request.session_id == "native" and 0 < request.timeout <= 1
@@ -326,10 +362,17 @@ def test_window_registration_uses_fresh_native_association_only(
             elif mode == "remote-selection-changed":
                 session.atomic_json(target.path, {**data, "claude": {"session_id": "new"}})
             return DiscoverResult(observed, ("owning observed remote view",), frontend)
+
         monkeypatch.setattr(HARNESSES["claude"], "discover", discover)
-    result = asyncio.run(facade.run_window(["git-harness", "run"], {
-        "target": str(target.path), "timeout": "1s",
-    }))
+    result = asyncio.run(
+        facade.run_window(
+            ["git-harness", "run"],
+            {
+                "target": str(target.path),
+                "timeout": "1s",
+            },
+        )
+    )
     confirmed = mode in {"current-descendant", "remote-view"}
     assert result["exit_code"] == (0 if confirmed else 5)
     assert result["status"] == ("registered" if confirmed else "starting")

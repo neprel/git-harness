@@ -228,7 +228,8 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
             content,
             role,
             _timestamp(records[index]["timestamp"], strict=False)
-            if "timestamp" in records[index] else None,
+            if "timestamp" in records[index]
+            else None,
         )
         try:
             encode_event(event)

@@ -100,7 +100,8 @@ def inbox_user(text, payload):
         return False
     prefix, suffix = text.split(payload)
     return (
-        len(prefix) == 39 and len(suffix) == 543
+        len(prefix) == 39
+        and len(suffix) == 543
         and hashlib.sha256(prefix.encode()).hexdigest()
         == "175c160f7750b0d6af1a569b23a6822b33e6d7bb6e5d27bc355c7a5edbf889bc"
         and hashlib.sha256(suffix.encode()).hexdigest()
@@ -111,8 +112,9 @@ def inbox_user(text, payload):
 def capture_request(output, sequence, request):
     """Private evidence BEFORE classification, through existing failure archive."""
     path = output / f"request-{sequence}.private.json"
-    with open(path, "x", encoding="utf-8",
-              opener=lambda name, flags: os.open(name, flags, 0o600)) as f:
+    with open(
+        path, "x", encoding="utf-8", opener=lambda name, flags: os.open(name, flags, 0o600)
+    ) as f:
         json.dump(request, f, ensure_ascii=False)
 
 
@@ -423,9 +425,7 @@ def exercise(request, monkeypatch, output, root, *, direct=False):
         monkeypatch.setattr(Handler, "do_HEAD", head, raising=False)
         monkeypatch.setattr(Handler, "_messages", messages)
         with (
-            offline_provider(
-                steps=(Step(),) * 4, max_requests=4
-            ) as provider,
+            offline_provider(steps=(Step(),) * 4, max_requests=4) as provider,
             startup(output, root, environment, monkeypatch, mac_confined=mac),
         ):
             environment["DISABLE_TELEMETRY"] = "1"
@@ -436,13 +436,20 @@ def exercise(request, monkeypatch, output, root, *, direct=False):
                 from git_harness.harnesses.base import ConfigureRequest
                 from git_harness.invocation import installed_invocation
 
-                environment.update(GIT_HARNESS_CHANNEL_CASE_ROOT=str(root),
-                                   GIT_HARNESS_DIR="selected", GIT_HARNESS_FILE="channel.json")
+                environment.update(
+                    GIT_HARNESS_CHANNEL_CASE_ROOT=str(root),
+                    GIT_HARNESS_DIR="selected",
+                    GIT_HARNESS_FILE="channel.json",
+                )
                 configure_managed_project(workspace.work, environment)
-                HARNESSES["claude"].configure(ConfigureRequest(
-                    workspace.work, workspace.work, environment,
-                    installed_invocation(module="git_harness"),
-                ))
+                HARNESSES["claude"].configure(
+                    ConfigureRequest(
+                        workspace.work,
+                        workspace.work,
+                        environment,
+                        installed_invocation(module="git_harness"),
+                    )
+                )
             home = Path(environment["CLAUDE_CONFIG_DIR"])
             merge_fixture_settings(
                 home / "settings.json",
@@ -452,9 +459,14 @@ def exercise(request, monkeypatch, output, root, *, direct=False):
                 report["audited_root_invocations"] += 1
                 try:
                     result = run_audited_client(
-                        [sys.executable, "-I", "-B", str(support / (
-                            "inbox_controller.py" if direct else "controller.py"
-                        )), str(output), *([str(client)] if direct else [])],
+                        [
+                            sys.executable,
+                            "-I",
+                            "-B",
+                            str(support / ("inbox_controller.py" if direct else "controller.py")),
+                            str(output),
+                            *([str(client)] if direct else []),
+                        ],
                         environment=environment,
                         cwd=workspace.work,
                     )
@@ -477,19 +489,25 @@ def exercise(request, monkeypatch, output, root, *, direct=False):
                 report["provider_rejections"] = provider.rejections
                 report["classified_requests"] = classes
                 provider.assert_clean()
-            state = json.loads((output / (
-                "controller.json" if direct else "owned-controller.json"
-            )).read_text())
+            state = json.loads(
+                (output / ("controller.json" if direct else "owned-controller.json")).read_text()
+            )
             report["controller"] = state
             assert result.returncode == 0
             if direct:
                 assert state["result"] == "passed" and state["native_exit"] == 0
                 assert not state["forced_fixture_cleanup"]
                 assert state["native_tuis"] == state["workers"] == state["timers"] == 1
-                assert all(state[key] is True for key in (
-                    "explicit_history_pair", "explicit_repeat_noop", "callbacks_no_bulk_history",
-                    "stale_recipient_refused", "external_timer_explicit_cleanup",
-                ))
+                assert all(
+                    state[key] is True
+                    for key in (
+                        "explicit_history_pair",
+                        "explicit_repeat_noop",
+                        "callbacks_no_bulk_history",
+                        "stale_recipient_refused",
+                        "external_timer_explicit_cleanup",
+                    )
+                )
                 assert state["busy_inbox_submission"] == 0
                 assert state["busy_receiving_context"] is True
                 require_channel_requests(classes, len(provider.requests))

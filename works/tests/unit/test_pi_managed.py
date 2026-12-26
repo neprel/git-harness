@@ -338,7 +338,8 @@ def test_test_only_observation_preserves_real_probe_path_and_first_failure(
     calls = []
 
     data = {
-        "agent_id": session.owner.agent_id, "harness": "pi",
+        "agent_id": session.owner.agent_id,
+        "harness": "pi",
         "pi": {"session_id": session.session_id, "socket": session.endpoints["socket"]},
     }
 
@@ -392,9 +393,11 @@ def test_test_only_observation_preserves_real_probe_path_and_first_failure(
 def test_completed_sdk_call_is_submission_without_receipt(scope, monkeypatch):
     session, value, _, _ = scope
     calls = []
+
     def completed(*args, **kwargs):
         calls.append((args, kwargs))
         return {"status": "submitted", "native": value}
+
     monkeypatch.setattr(protocol, "exchange", completed)
     result = managed.ManagedAdapter().send(SendRequest(session, "literal", 1, session.owner))
     assert result.status is DeliveryStatus.ACCEPTED
@@ -414,15 +417,19 @@ def test_live_zero_turn_waits_for_exact_empty_sdk_without_fabricated_cursor(
     if change == "changed-sdk":
         exchange = protocol.exchange
         seen = []
+
         def changing(*args, **kwargs):
             reply = exchange(*args, **kwargs)
             seen.append(True)
             if len(seen) == 2:
                 reply["native"]["leaf_id"] = "00000005"
             return reply
+
         monkeypatch.setattr(protocol, "exchange", changing)
     request = ReadHistoryRequest(
-        selected, 1, cursor=original.cursor if change == "prior-cursor" else None,
+        selected,
+        1,
+        cursor=original.cursor if change == "prior-cursor" else None,
         allow_empty=change != "no-opt-in",
     )
     if change is None:
@@ -441,9 +448,13 @@ def test_live_zero_turn_waits_for_exact_empty_sdk_without_fabricated_cursor(
 @pytest.mark.parametrize("change", [None, "suffix", "prefix"])
 def test_known_nonphysical_branch_can_only_noop_cold(scope, change):
     selected, _, path, _ = scope
-    inactive = dict(type="message", id="00000006", parentId=None,
-                    timestamp="2026-01-01T00:00:00Z",
-                    message=dict(role="user", content="inactive branch"))
+    inactive = dict(
+        type="message",
+        id="00000006",
+        parentId=None,
+        timestamp="2026-01-01T00:00:00Z",
+        message=dict(role="user", content="inactive branch"),
+    )
     path.write_bytes(path.read_bytes() + (json.dumps(inactive) + "\n").encode())
     live = managed.live_read(ReadHistoryRequest(selected, 1))
     assert live.cursor.branch_head == "00000005" and live.cursor.last_record_id == "00000006"
@@ -494,16 +505,26 @@ def test_selected_ancestor_can_collect_without_crediting_missing_copied_context(
     adapter = managed.ManagedAdapter()
     full = adapter.read_history(ReadHistoryRequest(session, 2))
     target = Target(session.launch_directory / "selected-branch.json", session.launch_directory)
-    record = {"agent_id": session.owner.agent_id, "harness": "pi",
-              "pi": {"session_id": SID, **session.endpoints}}
+    record = {
+        "agent_id": session.owner.agent_id,
+        "harness": "pi",
+        "pi": {"session_id": SID, **session.endpoints},
+    }
     record = history_origins.preserve(target, session, data=record)
-    record["pi"]["history_import"] = json.dumps({
-        "imports": {SID: {
-            "canonical": [event.event_id for event in full.events],
-            "native": {event.event_id: history._payload_digest(event) for event in full.events},
-            "location": history_origins.native_location(session),
-        }}, "unresolved": None,
-    })
+    record["pi"]["history_import"] = json.dumps(
+        {
+            "imports": {
+                SID: {
+                    "canonical": [event.event_id for event in full.events],
+                    "native": {
+                        event.event_id: history._payload_digest(event) for event in full.events
+                    },
+                    "location": history_origins.native_location(session),
+                }
+            },
+            "unresolved": None,
+        }
+    )
     atomic_json(target.path, record)
     store = history.HistoryStore(target)
     with store.writer(create=True) as writer:
@@ -526,10 +547,16 @@ def test_selected_ancestor_can_collect_without_crediting_missing_copied_context(
 
     monkeypatch.setattr(adapter, "read_history", read)
     history.synchronize(
-        store, {"pi": adapter}, {}, history.SyncRequest(
-            2, expected_owner=session.owner, expected_source=history.SourceIdentity("pi", SID),
+        store,
+        {"pi": adapter},
+        {},
+        history.SyncRequest(
+            2,
+            expected_owner=session.owner,
+            expected_source=history.SourceIdentity("pi", SID),
             require_owner=True,
-        ), _poll=True,
+        ),
+        _poll=True,
     )
     assert len(observed) == 1
     assert store.snapshot().events == original and file.read_bytes() == before_native

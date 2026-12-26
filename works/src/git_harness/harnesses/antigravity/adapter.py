@@ -30,7 +30,6 @@ class Adapter:
     def prepare_read_origin(self, selected, target, timeout):
         from dataclasses import replace
 
-
         if selected.history_context is None:
             return selected, lambda: None
         # Client release is observation data, not part of a source location.

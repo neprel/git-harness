@@ -26,18 +26,23 @@ def tree(monkeypatch):
             self.pid = pid
             self.uid = os.geteuid()
             self.connections = []
+
         def uids(self):
             return SimpleNamespace(real=self.uid)
+
         def create_time(self):
             return self.pid / 10
+
         def children(self, recursive):
             assert recursive is True and self.pid == 100
             return [processes[101]]
+
         def net_connections(self, kind):
             assert kind == "unix"
             if isinstance(self.connections, Exception):
                 raise self.connections
             return self.connections
+
     processes = {pid: Process(pid) for pid in (100, 101)}
     monkeypatch.setattr(psutil, "Process", lambda pid: processes[pid])
     monkeypatch.setattr(session, "process_alive", lambda identity: True)
@@ -50,18 +55,24 @@ def connection(path, kind=socket.SOCK_STREAM):
 
 def find():
     return runtime.child_sockets(
-        ProcessIdentity(100, 10), runtime.Budget(1),
-        directory_prefix="gh-pi-", filename="native.sock",
+        ProcessIdentity(100, 10),
+        runtime.Budget(1),
+        directory_prefix="gh-pi-",
+        filename="native.sock",
     )
 
 
 def test_only_kernel_reported_own_launch_tree_sockets_are_candidates(tree):
     tree[100].connections = [connection("/tmp/gh-pi-one/native.sock")]
     tree[101].connections = [
-        connection("/tmp/gh-pi-two/native.sock"), connection("/tmp/gh-pi-two/native.sock"),
-        connection("/tmp/other/native.sock"), connection("relative/gh-pi-x/native.sock"),
-        connection("/tmp/gh-pi-one/unrelated.sock"), connection("/tmp/gh-pi-x/native.sock", 2),
-        connection(""), connection(()),
+        connection("/tmp/gh-pi-two/native.sock"),
+        connection("/tmp/gh-pi-two/native.sock"),
+        connection("/tmp/other/native.sock"),
+        connection("relative/gh-pi-x/native.sock"),
+        connection("/tmp/gh-pi-one/unrelated.sock"),
+        connection("/tmp/gh-pi-x/native.sock", 2),
+        connection(""),
+        connection(()),
     ]
     assert find() == (
         (ProcessIdentity(100, 10), runtime.Path("/tmp/gh-pi-one/native.sock")),
@@ -111,9 +122,11 @@ def test_budget_applies_during_tree_lookup(tree):
     class Budget:
         def remaining(self):
             raise GitHarnessError("uncertain_owner", "expired", 5)
+
     with pytest.raises(GitHarnessError, match="expired"):
-        runtime.child_sockets(ProcessIdentity(100, 10), Budget(),
-                              directory_prefix="gh-pi-", filename="native.sock")
+        runtime.child_sockets(
+            ProcessIdentity(100, 10), Budget(), directory_prefix="gh-pi-", filename="native.sock"
+        )
 
 
 def test_actual_owned_python_child_socket_is_discovered_without_directory_search():
@@ -123,8 +136,12 @@ def test_actual_owned_python_child_socket_is_discovered_without_directory_search
             "import socket,sys; s=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM); "
             "s.bind(sys.argv[1]); s.listen(); print('ready',flush=True); sys.stdin.readline()"
         )
-        child = subprocess.Popen([sys.executable, "-c", script, str(endpoint)],
-                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        child = subprocess.Popen(
+            [sys.executable, "-c", script, str(endpoint)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
         try:
             with selectors.DefaultSelector() as selector:
                 selector.register(child.stdout, selectors.EVENT_READ)
@@ -132,7 +149,10 @@ def test_actual_owned_python_child_socket_is_discovered_without_directory_search
             assert child.stdout.readline() == "ready\n"
             identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
             assert runtime.child_sockets(
-                identity, runtime.Budget(1), directory_prefix="gh-pi-", filename="native.sock",
+                identity,
+                runtime.Budget(1),
+                directory_prefix="gh-pi-",
+                filename="native.sock",
             ) == ((identity, endpoint),)
         finally:
             child.stdin.close()

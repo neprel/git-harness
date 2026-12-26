@@ -39,7 +39,8 @@ def plan(request):
         for native in retained_native_sessions(target, "opencode", request.session_id):
             if native.history_context is not None:
                 context = read_context.parse(
-                    read_context.data_only(native).history_context, request.session_id,
+                    read_context.data_only(native).history_context,
+                    request.session_id,
                 )
                 origins.add((tuple(sorted(context.origin.items())), context.launch_directory))
         if len(origins) > 1:
@@ -50,7 +51,9 @@ def plan(request):
             if selected["database"] != ":memory:":
                 _, routed = profile.selected(request.environment, selected)
                 cold.metadata(
-                    selected, request.session_id, captured_cwd,
+                    selected,
+                    request.session_id,
+                    captured_cwd,
                     budget=Budget(request.timeout) if request.timeout is not None else None,
                 )
                 environment = {**routed, REGISTRATION: str(path)}

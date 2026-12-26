@@ -264,7 +264,9 @@ def test_timer_and_watcher_finally_keep_normal_checkpoint_but_skip_sigterm_dupli
 
 
 def test_unknown_native_process_keeps_pending_worker_without_counting_offline(
-    monitor, monkeypatch, fake_harness,
+    monitor,
+    monkeypatch,
+    fake_harness,
 ):
     from git_harness import session
 
@@ -277,7 +279,12 @@ def test_unknown_native_process_keeps_pending_worker_without_counting_offline(
 
 @pytest.mark.parametrize("kind", ["timer", "watcher"])
 def test_completed_trigger_clears_pending_and_logs_before_late_selection_refusal(
-    monitor, fake_harness, fake_clock, workspace, capsys, kind,
+    monitor,
+    fake_harness,
+    fake_clock,
+    workspace,
+    capsys,
+    kind,
 ):
     from watchdog.events import FileCreatedEvent
 
@@ -287,12 +294,14 @@ def test_completed_trigger_clears_pending_and_logs_before_late_selection_refusal
     from tests.unit.test_watcher_runtime import Observer
 
     original = fake_harness.send
+
     def accepted_then_changed(request):
         result = original(request)
         assert result.status == DeliveryStatus.ACCEPTED
         data = read_registration(monitor.spec.target)
         atomic_json(monitor.spec.target.path, {**data, "fake": {"session_id": "native-B"}})
         return result
+
     fake_harness.send = accepted_then_changed
     if kind == "timer":
         settings = TimerSettings(None, 1, None, None, 30, 600, 1, "literal")
@@ -301,8 +310,9 @@ def test_completed_trigger_clears_pending_and_logs_before_late_selection_refusal
         settings = WatchSettings(
             WatchPaths(workspace.work, ("tasks/**",)), DEFAULTS.events, 1, 60, 30, 600, 1
         )
-        runtime = WatchRuntime(settings, monitor, observer_factory=Observer,
-                               clock=fake_clock.monotonic)
+        runtime = WatchRuntime(
+            settings, monitor, observer_factory=Observer, clock=fake_clock.monotonic
+        )
     runtime.initialize()
     try:
         if kind == "watcher":
@@ -311,7 +321,7 @@ def test_completed_trigger_clears_pending_and_logs_before_late_selection_refusal
         runtime.tick()
         assert len(fake_harness.sent) == 1
         assert runtime.retry_at == 0
-        assert (runtime.pending is None if kind == "timer" else runtime.pending.deadline is None)
+        assert runtime.pending is None if kind == "timer" else runtime.pending.deadline is None
         output = capsys.readouterr()
         assert output.out.count("Message sent.") == 1 and not output.err
         with pytest.raises(GitHarnessError):

@@ -38,14 +38,18 @@ def arguments(workspace, target, *options):
 @pytest.mark.parametrize("quiet", [True, False])
 @pytest.mark.parametrize("duplicate", [True, False])
 def test_detached_invocation_preserves_cwd_and_only_removes_background_flag(
-    workspace, registered, monkeypatch, capsys, quiet, duplicate,
+    workspace,
+    registered,
+    monkeypatch,
+    capsys,
+    quiet,
+    duplicate,
 ):
     calls = []
 
     def start(spec, child, timeout, **options):
         calls.append((spec, child, timeout, options))
-        return {"id": "a" * 32, "record": {"pid": 42, "name": "observed"},
-                "duplicate": duplicate}
+        return {"id": "a" * 32, "record": {"pid": 42, "name": "observed"}, "duplicate": duplicate}
 
     monkeypatch.setattr(watcher, "start_background", start)
     options = ["-b"] + (["--quiet"] if quiet else [])

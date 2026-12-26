@@ -1239,7 +1239,8 @@ def test_new_uuid_is_never_adopted_by_captured_cleanup(worker_spec, closed_worke
 
 @pytest.mark.parametrize("saved_kind", [None, "timers", "watchers"])
 def test_legacy_resource_proof_consolidates_in_exact_pid_record_without_stopping_worker(
-    worker_spec, saved_kind,
+    worker_spec,
+    saved_kind,
 ):
     import os
 
@@ -1254,14 +1255,21 @@ def test_legacy_resource_proof_consolidates_in_exact_pid_record_without_stopping
             for field in ("cron", "every", "timezone"):
                 configuration.pop(field)
             configuration.update(
-                path=["."], ignore=[], events=["modified"],
-                debounce=1, max_wait=5, inactive_for=None,
+                path=["."],
+                ignore=[],
+                events=["modified"],
+                debounce=1,
+                max_wait=5,
+                inactive_for=None,
             )
         definition = {"name": "saved", "configuration": configuration}
         data = read_registration(target)
         atomic_json(target.path, {**data, "triggers": {saved_kind: {"saved": configuration}}})
         worker_spec = replace(
-            worker_spec, kind=saved_kind, configuration=configuration, definition=definition,
+            worker_spec,
+            kind=saved_kind,
+            configuration=configuration,
+            definition=definition,
         )
     with service.worker(worker_spec, lambda: None) as (record, duplicate):
         assert not duplicate
@@ -1326,7 +1334,8 @@ def test_legacy_worker_definition_error_preserves_exact_evidence(worker_spec, ch
         legacy = folder / (record.identifier + ".json")
         old = (
             {**proof, "definition": {**definition, "name": "other"}}
-            if change == "foreign" else proof
+            if change == "foreign"
+            else proof
         )
         atomic_json(legacy, old)
         before = path.read_bytes(), legacy.read_bytes()

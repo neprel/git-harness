@@ -307,7 +307,6 @@ class Client:
             raise APIError("Codex configured provider is unverified")
         return provider
 
-
     def empty(self, identifier: str, cwd: Path) -> bool:
         """Prove a complete empty legacy history, never infer omitted/page contents."""
         session_id(identifier)
@@ -317,10 +316,13 @@ class Client:
         if not isinstance(row, dict):
             return False
         complete = (
-            row.get("id") == identifier and row.get("sessionId") == identifier
+            row.get("id") == identifier
+            and row.get("sessionId") == identifier
             and _path(row.get("cwd")) == cwd.resolve()
-            and row.get("historyMode") == "legacy" and row.get("turns") == []
-            and "path" in row and row["path"] is None
+            and row.get("historyMode") == "legacy"
+            and row.get("turns") == []
+            and "path" in row
+            and row["path"] is None
             and row.get("parentThreadId", "missing") is None
             and row.get("ephemeral") is False
             and row.get("canAcceptDirectInput") is True

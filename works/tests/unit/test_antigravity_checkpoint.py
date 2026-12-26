@@ -91,9 +91,16 @@ def export(case):
 
     native, _ = observed(case)
     return synchronize(
-        case.store, {"antigravity": Adapter()}, {"HOME": str(case.state.home)},
-        SyncRequest(1, enable=False, require_owner=True, expected_owner=native.owner,
-                    expected_source=SourceIdentity("antigravity", native.session_id)),
+        case.store,
+        {"antigravity": Adapter()},
+        {"HOME": str(case.state.home)},
+        SyncRequest(
+            1,
+            enable=False,
+            require_owner=True,
+            expected_owner=native.owner,
+            expected_source=SourceIdentity("antigravity", native.session_id),
+        ),
     )
 
 
@@ -115,7 +122,7 @@ def test_sqlite_prefix_incremental_suffix_and_repeated_export_are_readonly(curre
     retained = file.read_bytes()
     assert export(current).added_count == 2
     future = current.store.snapshot()
-    assert future.events[:len(initial.events)] == initial.events and len(future.events) == 4
+    assert future.events[: len(initial.events)] == initial.events and len(future.events) == 4
     before = current.store.index_path.read_bytes()
     assert export(current).added_count == 0
     assert current.store.index_path.read_bytes() == before and file.read_bytes() == retained
@@ -131,8 +138,12 @@ def test_config_removes_only_owned_bulk_hook_and_preserves_user_events(tmp_path)
     path = work / configuration.LOCAL_HOOKS
     path.parent.mkdir()
     executable = installed_invocation(module="git_harness")
-    owned = {"type": "command", "command": "exec " + shlex.join(
-        (*configuration.invocation(executable), "--completed-turn")), "timeout": 3}
+    owned = {
+        "type": "command",
+        "command": "exec "
+        + shlex.join((*configuration.invocation(executable), "--completed-turn")),
+        "timeout": 3,
+    }
     user = {
         "user": {"Stop": [{"type": "command", "command": "printf user"}]},
         "git-harness": {
@@ -147,17 +158,22 @@ def test_config_removes_only_owned_bulk_hook_and_preserves_user_events(tmp_path)
     assert path.read_bytes() == before
     configuration.configure(request)
     value = json.loads(path.read_bytes())
-    assert value == {**user, "git-harness": {
-        **user["git-harness"], "Stop": user["git-harness"]["Stop"][:1],
-    }}
+    assert value == {
+        **user,
+        "git-harness": {
+            **user["git-harness"],
+            "Stop": user["git-harness"]["Stop"][:1],
+        },
+    }
     before = path.read_bytes()
     assert all(change.action == "unchanged" for change in configuration.configure(request).changes)
     assert path.read_bytes() == before
 
 
 def test_new_configuration_does_not_create_empty_hook_file(tmp_path):
-    request = ConfigureRequest(tmp_path, tmp_path, {"HOME": str(tmp_path)},
-                               installed_invocation(module="git_harness"))
+    request = ConfigureRequest(
+        tmp_path, tmp_path, {"HOME": str(tmp_path)}, installed_invocation(module="git_harness")
+    )
     configuration.configure(request)
     assert not (tmp_path / configuration.LOCAL_HOOKS).exists()
 
@@ -168,9 +184,11 @@ def test_old_installed_stop_is_noop_without_reading_history_workers_or_payload(m
     monkeypatch.setattr(history, "synchronize", lambda *a: pytest.fail("bulk callback export"))
     monkeypatch.setattr(processes, "read_workers", lambda *a: pytest.fail("borrowed workers"))
     monkeypatch.setattr(registration, "delegate", lambda *a: pytest.fail("status delegate"))
+
     class Input:
         def read(self, *args):
             pytest.fail("retired Stop must not consume/interpret payload")
+
     monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=Input()))
     assert registration.main(["--completed-turn"]) == 0
     output = capsys.readouterr()

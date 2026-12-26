@@ -25,8 +25,10 @@ def test_owned_core_composition(request, monkeypatch, tmp_path):
     assert controller["native_import_config_no_provider_HTTP"]
     assert controller["A_C_same_native_cwd_intentionally_shared_canonical_distinct_descriptors"]
     assert controller["other_native_connection_survives_view_exit"]
-    assert any(view.get("parent_restored_worker_stopped_with_backend_alive")
-               for view in controller["views"])
+    assert any(
+        view.get("parent_restored_worker_stopped_with_backend_alive")
+        for view in controller["views"]
+    )
 
 
 def test_ordinary_shared_daemon_gate(request, monkeypatch, tmp_path):

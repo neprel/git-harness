@@ -29,7 +29,7 @@ def verify(node: str, tmp_path: Path):
         ("process.getuid!()", "process.getuid()"),
     ):
         functions = functions.replace(before, after)
-    script = r'''
+    script = r"""
 const fs = require('node:fs'), path = require('node:path')
 const resolve = path.resolve
 const {closeSync, constants, fstatSync, lstatSync, openSync, readSync, realpathSync} = fs
@@ -99,9 +99,13 @@ run('wrong-logical-request',{...send,agent_id:'arbitrary-probe-sender'})
 failSubmission = true
 run('possible-submission',send)
 console.log(JSON.stringify(results))
-'''.replace("ROOT", json.dumps(str(tmp_path.resolve()))).replace("FUNCTIONS", functions)
+""".replace("ROOT", json.dumps(str(tmp_path.resolve()))).replace("FUNCTIONS", functions)
     completed = subprocess.run(
-        [node, "--input-type=commonjs"], input=script, capture_output=True, text=True, timeout=3,
+        [node, "--input-type=commonjs"],
+        input=script,
+        capture_output=True,
+        text=True,
+        timeout=3,
         env={"HOME": str(tmp_path), "LANG": "C.UTF-8"},
     )
     assert completed.returncode == 0, completed.stderr
@@ -116,8 +120,10 @@ console.log(JSON.stringify(results))
     assert results["possible-submission"]["writes"] == 1
     for name, row in results.items():
         if name not in {
-            "unpublished-probe", "readonly-before-switch",
-            "published-without-enable", "possible-submission",
+            "unpublished-probe",
+            "readonly-before-switch",
+            "published-without-enable",
+            "possible-submission",
         }:
             assert row["status"] in {"unknown", "revoked"} and row["writes"] == 0, name
 
@@ -144,7 +150,8 @@ def verify_listener(node: str, tmp_path: Path):
         root.chmod(0o700)
         endpoint = root / "rpc.sock"
         script = tmp_path / "listener.cjs"
-        script.write_text(r'''const {createServer} = require('node:net')
+        script.write_text(
+            r"""const {createServer} = require('node:net')
 const {chmodSync,lstatSync} = require('node:fs')
 const {TextDecoder} = require('node:util')
 const MAX_FRAME = 65536, FRAME_MS = 2000
@@ -158,10 +165,14 @@ const respond = (scope,socket,request) => {
 LISTENER
 const scope = {server:createServer(),endpoint:ENDPOINT,connections:new Set()}
 listen(scope).then(()=>console.log('ready'))
-'''.replace("LISTENER", listener).replace("ENDPOINT", json.dumps(str(endpoint))))
+""".replace("LISTENER", listener).replace("ENDPOINT", json.dumps(str(endpoint)))
+        )
         process = subprocess.Popen(
-            [node, str(script)], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE, env={"HOME": str(tmp_path), "LANG": "C.UTF-8"},
+            [node, str(script)],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env={"HOME": str(tmp_path), "LANG": "C.UTF-8"},
         )
         try:
             import selectors
@@ -171,9 +182,13 @@ listen(scope).then(()=>console.log('ready'))
                 assert selector.select(3), "Node listener did not start"
                 assert process.stdout.readline() == b"ready\n"
             identity = ProcessIdentity(process.pid, psutil.Process(process.pid).create_time())
-            native = NativeSession("pi", "10000000-0000-4000-8000-000000000000", root,
-                                   {"socket": str(endpoint)},
-                                   owner=RuntimeOwner("selected-logical", identity))
+            native = NativeSession(
+                "pi",
+                "10000000-0000-4000-8000-000000000000",
+                root,
+                {"socket": str(endpoint)},
+                owner=RuntimeOwner("selected-logical", identity),
+            )
             reply = protocol.inspect(str(endpoint), identity, 2)
             assert reply["status"] == "current" and reply["native"]["calls"] == 1
             reply = protocol.exchange(native, "probe", 2)
@@ -184,13 +199,16 @@ listen(scope).then(()=>console.log('ready'))
                 b'{"version":1,"operation":"probe","extra":true}\n',
                 b'{"operation":"probe","version":1}\n',
                 b'{"version":1,"version":1,"operation":"probe"}\n',
-                b'{"version":1}\n', b'{"version":2,"operation":"probe"}\n',
+                b'{"version":1}\n',
+                b'{"version":2,"operation":"probe"}\n',
                 b'{"version":1,"operation":"unknown"}\n',
                 b'{"version":1,"operation":"send","agent_id":"a","session_id":"s"}\n',
                 b'{"version":1,"operation":"probe","agent_id":null,"session_id":"s"}\n',
-                b'{"version":1, "operation":"probe"}\n', b'not-json\n',
-                b'{"version":1,"operation":"probe"}\n{}\n', b'\xff\n',
-                b'x' * 65537 + b'\n',
+                b'{"version":1, "operation":"probe"}\n',
+                b"not-json\n",
+                b'{"version":1,"operation":"probe"}\n{}\n',
+                b"\xff\n",
+                b"x" * 65537 + b"\n",
             ]
             for raw in invalid:
                 with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:

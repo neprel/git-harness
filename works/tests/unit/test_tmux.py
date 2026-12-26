@@ -190,9 +190,7 @@ def test_foreground_requires_owner_ancestry_tty_and_group(workspace, monkeypatch
     from git_harness.processes import ProcessIdentity
     from git_harness.session import RuntimeOwner
 
-    session = replace(
-        native(workspace), owner=RuntimeOwner("agent", ProcessIdentity(77, 100))
-    )
+    session = replace(native(workspace), owner=RuntimeOwner("agent", ProcessIdentity(77, 100)))
 
     class Process:
         pid = 77

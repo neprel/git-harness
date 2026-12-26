@@ -23,9 +23,14 @@ pytestmark = pytest.mark.unit
 
 def message(index, hour=None, *, source="A", text="same literal"):
     origin = Provenance("synthetic", source, index, f"record-{index}")
-    return PortableEvent(canonical_event_id(origin), origin, EventKind.MESSAGE,
-                         MessageContent(text), Role.USER,
-                         f"2026-12-26T{hour:02}:00:00Z" if hour is not None else None)
+    return PortableEvent(
+        canonical_event_id(origin),
+        origin,
+        EventKind.MESSAGE,
+        MessageContent(text),
+        Role.USER,
+        f"2026-12-26T{hour:02}:00:00Z" if hour is not None else None,
+    )
 
 
 def test_late_arrival_and_two_continuations_union_by_identity_not_text_or_tail():
@@ -50,10 +55,18 @@ def test_missing_and_invalid_clocks_retain_native_neighbors_without_fabricated_t
 
 
 def test_tool_result_cannot_sort_before_its_call_on_a_reversed_clock():
-    call = replace(message(0, 5), kind=EventKind.TOOL_CALL, role=None,
-                   content=ToolCallContent("call-A", "tool", {"literal": "kept"}))
-    result = replace(message(1, 1), kind=EventKind.TOOL_RESULT, role=Role.TOOL,
-                     content=ToolResultContent("call-A", "result"))
+    call = replace(
+        message(0, 5),
+        kind=EventKind.TOOL_CALL,
+        role=None,
+        content=ToolCallContent("call-A", "tool", {"literal": "kept"}),
+    )
+    result = replace(
+        message(1, 1),
+        kind=EventKind.TOOL_RESULT,
+        role=Role.TOOL,
+        content=ToolResultContent("call-A", "result"),
+    )
     other = message(0, 3, source="B")
     assert chronological_union((result, other, call)) == (other, call, result)
     with pytest.raises(HistoryConflict, match="no preceding call"):

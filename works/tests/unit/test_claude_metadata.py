@@ -320,9 +320,11 @@ def test_changed_native_messaging_field_invalidates_the_whole_observation(publis
     _, cwd, path, record = published
     record["messagingSocketPath"] = "/native/first.sock"
     path.write_text(json.dumps(record))
+
     def changed(pid, deadline):
         record["messagingSocketPath"] = "/native/replaced.sock"
         path.write_text(json.dumps(record))
         return 123.45, "linux::pid:[42]", EXECUTABLE, cwd
+
     monkeypatch.setattr(metadata, "_process", changed)
     unknown(published)

@@ -23,8 +23,7 @@ pytestmark = pytest.mark.unit
 def registered_target(workspace, fake_harness):
     process = psutil.Process()
     target = Target(workspace.work / "agent.json", workspace.work)
-    owner = RuntimeOwner(
-        "", ProcessIdentity(process.pid, process.create_time()))
+    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()))
     register(target, NativeSession("fake", "A", workspace.work, owner=owner), fake_harness, 1)
     return target
 
@@ -74,6 +73,9 @@ print(native.owner is None)
 """
     result = subprocess.run(
         [sys.executable, "-c", code, str(registered_target.path)],
-        env=workspace.environment, capture_output=True, text=True, check=True,
+        env=workspace.environment,
+        capture_output=True,
+        text=True,
+        check=True,
     )
     assert result.stdout.strip() == "True"

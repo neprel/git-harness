@@ -12,9 +12,17 @@ from tests.unit.test_current_native_session import current as current_fixture
 current = current_fixture
 
 
-@pytest.mark.parametrize("text", [None, "", "literal", capsule.channel_payload("literal"),
-                                  "X" * 39 + "literal" + "Y" * 543,
-                                  "literal" * 2])
+@pytest.mark.parametrize(
+    "text",
+    [
+        None,
+        "",
+        "literal",
+        capsule.channel_payload("literal"),
+        "X" * 39 + "literal" + "Y" * 543,
+        "literal" * 2,
+    ],
+)
 def test_observed_inbox_oracle_refuses_unknown_or_old_envelope(text):
     assert not capsule.inbox_user(text, "literal")
 
@@ -39,7 +47,10 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
     target = Target(tmp_path / "selected/agent.json", tmp_path)
     native = SimpleNamespace(
         owner=SimpleNamespace(agent_id="logical", process=ProcessIdentity(42, 1)),
-                             harness="claude", session_id="sid", endpoints={"socket": "native"})
+        harness="claude",
+        session_id="sid",
+        endpoints={"socket": "native"},
+    )
     descriptor = {"agent_id": "logical"}
     timer = {"id": "captured-uuid", "pid": 43, "created_at": 2}
     state = {"snapshot": None, "pin": 0}
@@ -56,8 +67,10 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
             calls.append(("launch", argv, cwd))
             self.status = None
             self.renderer = SimpleNamespace(capture=lambda: capsule.FIXED + capsule.RESUME_FIXED)
+
         def screen(self):
             return "❯/exit"
+
         def close(self):
             calls.append(("close", self.status))
 
@@ -74,8 +87,11 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
         if args[:2] == ("message", capsule.RESUME_PAYLOAD):
             assert not (tmp_path / "allow-response").exists() and case.view.status is None
         refused = args[0] == "message" and args[1] not in (capsule.PAYLOAD, capsule.RESUME_PAYLOAD)
-        return SimpleNamespace(returncode=5 if refused else 0,
-                               stdout="Message sent.\n" if not refused else "", stderr="")
+        return SimpleNamespace(
+            returncode=5 if refused else 0,
+            stdout="Message sent.\n" if not refused else "",
+            stderr="",
+        )
 
     def action(name, raw, expected=None):
         if expected is not None:
@@ -83,16 +99,24 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
         calls.append(("action", name, raw))
         if raw == b"\r":
             case.view.status = 0
+
     def start_timer():
         case.report.update(timer=timer, workers=1, timers=1)
-    monkeypatch.setattr(module, "refuse_foreign_capture", lambda *a, **kw: calls.append(
-        ("foreign-capture-negative",)
-    ))
+
+    monkeypatch.setattr(
+        module,
+        "refuse_foreign_capture",
+        lambda *a, **kw: calls.append(("foreign-capture-negative",)),
+    )
     monkeypatch.setattr(module, "View", View)
     monkeypatch.setattr(module, "read_registration", lambda target: descriptor)
     monkeypatch.setattr(module, "process_alive", lambda _: case.view.status is None)
-    monkeypatch.setattr(module, "HistoryStore", lambda _: SimpleNamespace(
-        snapshot=lambda: state["snapshot"], pin=lambda: state["pin"]))
+    monkeypatch.setattr(
+        module,
+        "HistoryStore",
+        lambda _: SimpleNamespace(snapshot=lambda: state["snapshot"], pin=lambda: state["pin"]),
+    )
+
     def pair(events, observed, payload, reply, *, source, output):
         assert observed is native and source is native
         if payload == capsule.PAYLOAD:
@@ -101,6 +125,7 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
             assert events == ("busy-user", "busy-reply") and reply == capsule.RESUME_FIXED
             assert payload == capsule.RESUME_PAYLOAD
         calls.append(("pair", case.view.status))
+
     monkeypatch.setattr(module, "require_channel_pair", pair)
     case.onboard = lambda **kwargs: calls.append(("onboard", kwargs))
     case.selected = lambda: native
@@ -115,7 +140,8 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
     case.run()
     assert calls[0] == ("launch", ["/actual/native", "--session-id", module.SID], tmp_path)
     assert [c for c in calls if c[0] == "core" and c[1][0] == "sync"] == [
-        ("core", ("sync", "--json"), 0), ("core", ("sync", "--json"), 0),
+        ("core", ("sync", "--json"), 0),
+        ("core", ("sync", "--json"), 0),
     ]
     assert case.report["explicit_history_pair"] and case.report["callbacks_no_bulk_history"]
     assert case.report["external_timer_explicit_cleanup"]
@@ -124,7 +150,8 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
 
 
 def test_busy_fixture_foreign_capture_runs_real_core_guard_without_probe_or_send(
-    current, monkeypatch,
+    current,
+    monkeypatch,
 ):
     from tests.native.claude import controller
 

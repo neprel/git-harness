@@ -184,9 +184,7 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
                 "launch_unavailable", "native launch plan could not be prepared"
             ) from error
         if isinstance(candidate, LaunchPlan):
-            if (
-                type(candidate.fresh_session) is not bool
-            ):
+            if type(candidate.fresh_session) is not bool:
                 raise failure(
                     "invalid_launch",
                     "adapter returned contradictory empty launch modes",

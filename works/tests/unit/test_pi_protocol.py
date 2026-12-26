@@ -274,17 +274,24 @@ def test_completed_native_api_submission_needs_no_private_receipt(endpoint):
     finally:
         thread.join()
     assert reply["status"] == "submitted" and not errors
-    assert observed == [{
-        "version": 1, "operation": "send", "agent_id": native.owner.agent_id,
-        "session_id": SID, "message": "literal",
-    }]
+    assert observed == [
+        {
+            "version": 1,
+            "operation": "send",
+            "agent_id": native.owner.agent_id,
+            "session_id": SID,
+            "message": "literal",
+        }
+    ]
 
 
 def test_known_completed_call_stays_submitted_when_its_endpoint_closes(endpoint):
     listener, native, path = endpoint
+
     def closed(reply):
         path.unlink()
         return reply
+
     thread, _, errors = serve(listener, closed, status="submitted")
     try:
         reply = protocol.exchange(native, "send", 1, message="literal")

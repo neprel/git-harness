@@ -116,7 +116,10 @@ def supervise(target, environment, client, sid, settings, adapters):
     before = read_registration(target) if target.path.exists() else None
     budget = Budget(duration(DEFAULTS.timeout))
     child = subprocess.Popen(
-        arguments, cwd=target.launch_directory, env=environment, close_fds=True,
+        arguments,
+        cwd=target.launch_directory,
+        env=environment,
+        close_fds=True,
     )
     receipt, clean = None, False
     try:
@@ -139,8 +142,9 @@ def supervise(target, environment, client, sid, settings, adapters):
                 if child.poll() is not None or latest != identity:
                     raise HistoryConflict("Antigravity child changed during endpoint observation")
                 budget.remaining()
-                selected = pin(target, endpoint, sid, timeout=budget.remaining(),
-                               expected_registration=before)
+                selected = pin(
+                    target, endpoint, sid, timeout=budget.remaining(), expected_registration=before
+                )
                 break
             except KeyboardInterrupt:
                 continue  # Native may only clear input; no invented process exit.
@@ -151,13 +155,19 @@ def supervise(target, environment, client, sid, settings, adapters):
                     continue
         if selected is not None:
             captured = wait_registration(
-                target, selected, SimpleNamespace(harness="antigravity", session_id=sid),
-                child, identity, adapters=adapters, environment=environment,
+                target,
+                selected,
+                SimpleNamespace(harness="antigravity", session_id=sid),
+                child,
+                identity,
+                adapters=adapters,
+                environment=environment,
                 timeout=duration(DEFAULTS.timeout),
             )
             if captured is not None:
                 if (
-                    captured.harness != "antigravity" or captured.owner is None
+                    captured.harness != "antigravity"
+                    or captured.owner is None
                     or captured.owner.process != identity
                     or (sid is not None and captured.session_id != sid)
                 ):

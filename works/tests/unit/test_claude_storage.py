@@ -170,7 +170,8 @@ def test_invalid_legacy_import_evidence_refuses_recovery_but_not_full_native_rea
     exported = storage.read(ReadHistoryRequest(native, 10), source.environment)
     path.parent.mkdir()
     record = {
-        "version": 1, "session_id": native.session_id,
+        "version": 1,
+        "session_id": native.session_id,
         "relative_path": str(native.history_path.relative_to(home)),
         "prefix_sha256": exported.cursor.prefix_sha256,
         "byte_offset": exported.cursor.byte_offset,
@@ -410,7 +411,8 @@ def test_known_missing_cold_source_reaches_core_saved_choice_without_old_owner(
     from git_harness.history_origins import preserve
 
     session.atomic_json(
-        target.path, preserve(target, native, data=session.read_registration(target)),
+        target.path,
+        preserve(target, native, data=session.read_registration(target)),
     )
     native.history_path.unlink()
     assert not storage._sidecar_path(home, native.session_id).exists()
@@ -511,6 +513,7 @@ def test_invalid_saved_context_never_falls_through_to_valid_ambient_source(
     monkeypatch.setattr(storage, "_locate", lambda *a: pytest.fail("ambient source fallback"))
     with pytest.raises(HistoryConflict):
         storage.read(
-            ReadHistoryRequest(replace(native, history_context=context), 2), source.environment,
+            ReadHistoryRequest(replace(native, history_context=context), 2),
+            source.environment,
         )
     assert native.history_path.read_bytes() == before

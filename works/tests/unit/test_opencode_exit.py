@@ -23,7 +23,6 @@ def identity(pid=None):
     return ProcessIdentity(process.pid, process.create_time())
 
 
-
 @pytest.fixture
 def managed(workspace, processes, monkeypatch):
     child = processes.spawn([sys.executable, "-I", "-c", "import time;time.sleep(60)"])
@@ -158,8 +157,16 @@ def test_nonsettling_session_exhausts_existing_budget_once(managed):
 
 
 @pytest.mark.parametrize(
-    "change", [
-        "logical-id", "session", "socket", "url", "backend", "origin", "live-frontend", "unknown",
+    "change",
+    [
+        "logical-id",
+        "session",
+        "socket",
+        "url",
+        "backend",
+        "origin",
+        "live-frontend",
+        "unknown",
     ],
 )
 def test_changed_or_unverified_association_refuses_before_interrupt(managed, monkeypatch, change):
@@ -182,12 +189,17 @@ def test_changed_or_unverified_association_refuses_before_interrupt(managed, mon
 
         monkeypatch.setattr(closing.origin, "recheck", changed)
     elif change in {"socket", "url"}:
-        state.native = replace(state.native, endpoints={
-            **state.native.endpoints, change: state.native.endpoints[change] + ".other",
-        })
+        state.native = replace(
+            state.native,
+            endpoints={
+                **state.native.endpoints,
+                change: state.native.endpoints[change] + ".other",
+            },
+        )
     elif change == "live-frontend":
         state.native = replace(
-            state.native, owner=replace(state.native.owner, process=state.backend),
+            state.native,
+            owner=replace(state.native.owner, process=state.backend),
         )
     else:
         monkeypatch.setattr(closing, "process_alive", lambda _: None)
@@ -200,9 +212,16 @@ def test_changed_selection_after_ready_refuses(managed):
     state = managed
     guard = prepare(state)
     data = session.read_registration(state.target)
-    session.atomic_json(state.target.path, {**data, "opencode": {
-        **data["opencode"], "session_id": "ses_new",
-    }})
+    session.atomic_json(
+        state.target.path,
+        {
+            **data,
+            "opencode": {
+                **data["opencode"],
+                "session_id": "ses_new",
+            },
+        },
+    )
     selected = state.target.path.read_bytes()
     with pytest.raises(GitHarnessError):
         guard()
@@ -219,7 +238,9 @@ def test_native_wait_releases_lock_and_refuses_after_new_selection(managed):
         with session.mutation_lock(state.target, 0.5):
             result.append("lock-free")
         candidate = replace(
-            state.native, session_id="ses_new", owner=session.RuntimeOwner("", state.backend),
+            state.native,
+            session_id="ses_new",
+            owner=session.RuntimeOwner("", state.backend),
         )
         session.register(state.target, candidate, state.adapter, 0.5)
         result.append("selected-new")
@@ -254,11 +275,15 @@ def test_guarded_checkpoint_rejects_restart_and_preserves_original_cleanup(
     reads, guards, stopped, warnings = [], [], [], []
     original_read = state.adapter.read_history
     provenance = history.Provenance("opencode", state.native.session_id, 0)
-    state.adapter.events = (history.PortableEvent(
-        history.canonical_event_id(provenance), provenance,
-        history.EventKind.MESSAGE, history.MessageContent("actual saved message"),
-        history.Role.USER,
-    ),)
+    state.adapter.events = (
+        history.PortableEvent(
+            history.canonical_event_id(provenance),
+            provenance,
+            history.EventKind.MESSAGE,
+            history.MessageContent("actual saved message"),
+            history.Role.USER,
+        ),
+    )
     original_write = history.HistoryWriter.collect
     original_publish = history._Synchronization.publish
 
@@ -375,10 +400,12 @@ def test_read_only_backend_status_after_foreground_exit_does_not_enable_delivery
         "offline": (False, Activity.OFFLINE),
         "unknown": (None, Activity.UNKNOWN),
     }[status]
+
     def backend_probe(request):
         assert request.session.owner is None and request.session.runtime_context is None
         assert request.session.session_id == state.native.session_id
         return ProbeResult(*expected, "verified backend", safe_queue=False)
+
     state.adapter.probe = backend_probe
     report = session.check_registration(state.target, {"opencode": state.adapter}, 1)
     assert report["status"] == status and report["available"] is expected[0]
@@ -533,12 +560,21 @@ def test_expired_whole_observation_clears_earlier_backend_reason(managed, monkey
 
 def test_selection_change_during_busy_query_refuses_before_any_interrupt(managed):
     state = managed
+
     def changed(sid, cwd, timeout):
         data = session.read_registration(state.target)
-        session.atomic_json(state.target.path, {**data, "opencode": {
-            **data["opencode"], "session_id": "ses_new",
-        }})
+        session.atomic_json(
+            state.target.path,
+            {
+                **data,
+                "opencode": {
+                    **data["opencode"],
+                    "session_id": "ses_new",
+                },
+            },
+        )
         return True
+
     state.client.busy = changed
     with pytest.raises(GitHarnessError):
         prepare(state)
@@ -551,8 +587,10 @@ def test_changed_selection_failure_cannot_fall_back_to_backend_probe(managed, mo
 
     state = managed
     state.adapter.capabilities = Capabilities(frozenset(Capability), probe_after_exit=True)
+
     def changed(*args, **kwargs):
         raise GitHarnessError("owner_changed", "selection changed")
+
     monkeypatch.setattr(session, "current_session", changed)
     state.adapter.probe = lambda request: pytest.fail("probe after changed selection")
     result = session.check_registration(state.target, {"opencode": state.adapter}, 1)

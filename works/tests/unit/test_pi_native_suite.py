@@ -659,7 +659,8 @@ def test_existing_state_facts_preserve_unknown_results_and_exact_query_order(
         "process_alive": lambda *args: calls.append("alive") or alive,
         "process_descends": lambda *args: calls.append("ancestry") or True,
         "ProcessIdentity": lambda *args: args,
-        "views": [SimpleNamespace(pid=10, birth=1.0, status=None)], "env": {},
+        "views": [SimpleNamespace(pid=10, birth=1.0, status=None)],
+        "env": {},
         "HARNESSES": {
             "pi": SimpleNamespace(
                 probe=lambda request: requests.append(request) or calls.append("probe") or probe
@@ -895,7 +896,9 @@ def test_state_observation_keeps_existing_exception_and_reload_read_rules(mode):
         "read_registration": read,
         "current_session": session,
         "_with_pty_pump": lambda callback, *args, **kwargs: callback(*args, **kwargs),
-        "env": {}, "budget": lambda value: value, "DEFAULT_TIMEOUT": 15,
+        "env": {},
+        "budget": lambda value: value,
+        "DEFAULT_TIMEOUT": 15,
         "GitHarnessError": GitHarnessError,
         "HARNESSES": {
             "pi": SimpleNamespace(probe=lambda request: pytest.fail("unexpected extra probe"))
@@ -908,9 +911,7 @@ def test_state_observation_keeps_existing_exception_and_reload_read_rules(mode):
         with pytest.raises(GitHarnessError) as result:
             namespace["state"]()
         assert result.value is error
-    assert calls == ["exists", "read", "session"] + (
-        [] if mode == "ordinary" else ["read"]
-    )
+    assert calls == ["exists", "read", "session"] + ([] if mode == "ordinary" else ["read"])
     facts = namespace["report"]["failure_observation"]
     assert facts["probe_available"] is None and facts["probe_idle"] is None
     assert "PRIVATE_PAYLOAD" not in json.dumps(facts)
@@ -1538,8 +1539,10 @@ def test_no_live_views_waits_for_same_completion_without_new_poll_or_deadline(pu
     assert waits and all(value == 0.02 for value in waits) and not workers[0].is_alive()
 
 
-@pytest.mark.parametrize("change", ["current", "root-birth", "foreign-root", "duplicate",
-                                    "absent", "ended", "native-birth"])
+@pytest.mark.parametrize(
+    "change",
+    ["current", "root-birth", "foreign-root", "duplicate", "absent", "ended", "native-birth"],
+)
 def test_current_state_requires_one_actual_captured_core_tree(workspace, processes, change):
     import psutil
 
@@ -1550,8 +1553,9 @@ def test_current_state_requires_one_actual_captured_core_tree(workspace, process
 
     path = Path(__file__).parents[1] / "native/pi/controller.py"
     tree = ast.parse(path.read_text())
-    function = next(node for node in tree.body
-                    if isinstance(node, ast.FunctionDef) and node.name == "state")
+    function = next(
+        node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "state"
+    )
     child = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     root = psutil.Process()
@@ -1566,8 +1570,9 @@ def test_current_state_requires_one_actual_captured_core_tree(workspace, process
         child.wait(timeout=2)
     if change == "native-birth":
         identity = ProcessIdentity(identity.pid, identity.created_at + 1)
-    selected = NativeSession("pi", "synthetic", workspace.work,
-                             owner=RuntimeOwner("stable", identity))
+    selected = NativeSession(
+        "pi", "synthetic", workspace.work, owner=RuntimeOwner("stable", identity)
+    )
     view = SimpleNamespace(pid=root_identity.pid, birth=root_identity.created_at, status=None)
     views = [] if change == "absent" else [view] * (2 if change == "duplicate" else 1)
     target_path = workspace.work / "selected.json"
@@ -1575,13 +1580,25 @@ def test_current_state_requires_one_actual_captured_core_tree(workspace, process
     target = SimpleNamespace(path=target_path)
     requests = []
     namespace = dict(
-        report={"failure_observation": {}}, target=target, views=views, env={},
-        read_registration=lambda target: {}, current_session=lambda *args, **kwargs: selected,
-        ProcessIdentity=ProcessIdentity, process_alive=process_alive,
+        report={"failure_observation": {}},
+        target=target,
+        views=views,
+        env={},
+        read_registration=lambda target: {},
+        current_session=lambda *args, **kwargs: selected,
+        ProcessIdentity=ProcessIdentity,
+        process_alive=process_alive,
         process_descends=process_descends,
-        HARNESSES={"pi": SimpleNamespace(probe=lambda request: requests.append(request)
-                                        or ProbeResult(True, Activity.IDLE, "synthetic SDK"))},
-        budget=lambda value: value, DEFAULT_TIMEOUT=15, GitHarnessError=GitHarnessError,
+        HARNESSES={
+            "pi": SimpleNamespace(
+                probe=lambda request: (
+                    requests.append(request) or ProbeResult(True, Activity.IDLE, "synthetic SDK")
+                )
+            )
+        },
+        budget=lambda value: value,
+        DEFAULT_TIMEOUT=15,
+        GitHarnessError=GitHarnessError,
         _with_pty_pump=lambda callback, *args, **kwargs: callback(*args, **kwargs),
     )
     exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), "exec"), namespace)
@@ -1601,22 +1618,32 @@ def test_seed_and_resumed_message_consume_actual_completed_cli_output(payload, e
     path = Path(__file__).parents[1] / "native/pi/controller.py"
     tree = ast.parse(path.read_text())
     core = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "core")
-    assertion = next(n for n in ast.walk(tree) if isinstance(n, ast.Assert)
-                     and isinstance(n.test, ast.Compare)
-                     and isinstance(n.test.left, ast.Call)
-                     and isinstance(n.test.left.func, ast.Name) and n.test.left.func.id == "core"
-                     and len(n.test.left.args) == 2
-                     and isinstance(n.test.left.args[1], ast.Name)
-                     and n.test.left.args[1].id == payload)
+    assertion = next(
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Assert)
+        and isinstance(n.test, ast.Compare)
+        and isinstance(n.test.left, ast.Call)
+        and isinstance(n.test.left.func, ast.Name)
+        and n.test.left.func.id == "core"
+        and len(n.test.left.args) == 2
+        and isinstance(n.test.left.args[1], ast.Name)
+        and n.test.left.args[1].id == payload
+    )
     calls = []
 
     def run(argv, **options):
         calls.append((argv, options))
         return SimpleNamespace(returncode=exit_code, stdout=text, stderr="")
 
-    namespace = {"sys": SimpleNamespace(executable="/synthetic/python"),
-                 "target": SimpleNamespace(path="/synthetic/target"), "DEFAULTS": DEFAULTS,
-                 "run_process": run, "report": {"actions": []}, payload: "literal-" + payload}
+    namespace = {
+        "sys": SimpleNamespace(executable="/synthetic/python"),
+        "target": SimpleNamespace(path="/synthetic/target"),
+        "DEFAULTS": DEFAULTS,
+        "run_process": run,
+        "report": {"actions": []},
+        payload: "literal-" + payload,
+    }
     program = compile(ast.Module(body=[core, assertion], type_ignores=[]), str(path), "exec")
     if exit_code == 0 and text == "Message sent.\n":
         exec(program, namespace)
@@ -1630,13 +1657,22 @@ def test_seed_and_resumed_message_consume_actual_completed_cli_output(payload, e
 def test_reload_completion_precedes_new_sdk_query_and_is_not_readiness(ready):
     path = Path(__file__).parents[1] / "native/pi/controller.py"
     main = next(n for n in ast.parse(path.read_text()).body if isinstance(n, ast.Try))
-    start = next(i for i,n in enumerate(main.body) if isinstance(n, ast.Assign)
-                 and any(isinstance(t,ast.Name) and t.id == "reload_offset" for t in n.targets))
-    end = next(i for i,n in enumerate(main.body[start:],start)
-               if isinstance(n,ast.Expr) and isinstance(n.value,ast.Call)
-               and isinstance(n.value.func,ast.Attribute) and n.value.func.attr == "quit")
+    start = next(
+        i
+        for i, n in enumerate(main.body)
+        if isinstance(n, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "reload_offset" for t in n.targets)
+    )
+    end = next(
+        i
+        for i, n in enumerate(main.body[start:], start)
+        if isinstance(n, ast.Expr)
+        and isinstance(n.value, ast.Call)
+        and isinstance(n.value.func, ast.Attribute)
+        and n.value.func.attr == "quit"
+    )
     events = []
-    native = SimpleNamespace(session_id="same", owner="same", endpoints={"socket":"old"})
+    native = SimpleNamespace(session_id="same", owner="same", endpoints={"socket": "old"})
 
     def completion(offset):
         assert events == ["command"] and offset == 3
@@ -1649,20 +1685,28 @@ def test_reload_completion_precedes_new_sdk_query_and_is_not_readiness(ready):
             raise RuntimeError("actual SDK unavailable after completion")
         return native, object()
 
-    namespace = {"a": SimpleNamespace(
-                 output=b"old", command=lambda command: events.append("command"),
-                 wait_reload_complete=completion, wait=lambda callback: callback()),
-                 "initial": SimpleNamespace(
-                     session_id="same", owner="same", endpoints={"socket":"old"}),
-                 "idle": idle, "original_endpoint": SimpleNamespace(exists=lambda: True),
-                 "read_workers": lambda *args: ["exact-worker"], "target": object(),
-                 "workers": ["exact-worker"], "asdict": lambda value: {}, "report": {}}
-    program = compile(ast.Module(body=main.body[start:end],type_ignores=[]), str(path), "exec")
+    namespace = {
+        "a": SimpleNamespace(
+            output=b"old",
+            command=lambda command: events.append("command"),
+            wait_reload_complete=completion,
+            wait=lambda callback: callback(),
+        ),
+        "initial": SimpleNamespace(session_id="same", owner="same", endpoints={"socket": "old"}),
+        "idle": idle,
+        "original_endpoint": SimpleNamespace(exists=lambda: True),
+        "read_workers": lambda *args: ["exact-worker"],
+        "target": object(),
+        "workers": ["exact-worker"],
+        "asdict": lambda value: {},
+        "report": {},
+    }
+    program = compile(ast.Module(body=main.body[start:end], type_ignores=[]), str(path), "exec")
     if ready:
-        exec(program,namespace)
+        exec(program, namespace)
     else:
-        with pytest.raises(RuntimeError,match="actual SDK unavailable"):
-            exec(program,namespace)
+        with pytest.raises(RuntimeError, match="actual SDK unavailable"):
+            exec(program, namespace)
     assert events == ["command", "complete", "sdk"]
 
 
@@ -1672,20 +1716,33 @@ def test_postexit_pair_precedes_exact_external_fixture_cleanup(mode):
 
     path = Path(__file__).parents[1] / "native/pi/controller.py"
     main = next(n for n in ast.parse(path.read_text()).body if isinstance(n, ast.Try))
-    start = next(i for i,n in enumerate(main.body) if isinstance(n, ast.Assign)
-                 and any(isinstance(t, ast.Name) and t.id == "post_exit" for t in n.targets))
-    end = next(i for i,n in enumerate(main.body[start+1:],start+1) if isinstance(n, ast.Assign)
-               and any(isinstance(t, ast.Name) and t.id == "snapshot" for t in n.targets))
-    events = [SimpleNamespace(role=role, content=SimpleNamespace(text=text)) for role,text in [
-        ("user","seed"),("assistant","TASK014_INSTALLED_REPLY_1"),
-        ("user","follow"),("assistant","TASK014_INSTALLED_REPLY_2"),
-    ]]
+    start = next(
+        i
+        for i, n in enumerate(main.body)
+        if isinstance(n, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "post_exit" for t in n.targets)
+    )
+    end = next(
+        i
+        for i, n in enumerate(main.body[start + 1 :], start + 1)
+        if isinstance(n, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "snapshot" for t in n.targets)
+    )
+    events = [
+        SimpleNamespace(role=role, content=SimpleNamespace(text=text))
+        for role, text in [
+            ("user", "seed"),
+            ("assistant", "TASK014_INSTALLED_REPLY_1"),
+            ("user", "follow"),
+            ("assistant", "TASK014_INSTALLED_REPLY_2"),
+        ]
+    ]
     if mode == "bad-pair":
         events.pop(0)
-    snapshot = SimpleNamespace(events=events,source=SourceIdentity("pi","same"))
-    state = {"snapshot":snapshot,"cleaned":False}
+    snapshot = SimpleNamespace(events=events, source=SourceIdentity("pi", "same"))
+    state = {"snapshot": snapshot, "cleaned": False}
     calls = []
-    capture = (object(),{"exact":"proof"})
+    capture = (object(), {"exact": "proof"})
 
     def ended(identity):
         calls.append("ended")
@@ -1703,18 +1760,29 @@ def test_postexit_pair_precedes_exact_external_fixture_cleanup(mode):
             state["snapshot"] = object()
         return True
 
-    namespace = {"store":SimpleNamespace(snapshot=lambda:state["snapshot"]),
-                 "SEED":"seed","FOLLOWUP":"follow","SourceIdentity":SourceIdentity,
-                 "initial":SimpleNamespace(session_id="same"),"ended_timer":ended,
-                 "timer_identity":object(),"report":{},"asdict":lambda value:{},
-                 "timer_record":SimpleNamespace(identifier="captured"),"timer_capture":capture,
-                 "read_workers":lambda *args:[] if state["cleaned"] else [{"id":"captured"}],
-                 "stop_captured_workers":cleanup,"target":object(),"budget":lambda seconds:seconds}
-    program = compile(ast.Module(body=main.body[start:end],type_ignores=[]),str(path),"exec")
+    namespace = {
+        "store": SimpleNamespace(snapshot=lambda: state["snapshot"]),
+        "SEED": "seed",
+        "FOLLOWUP": "follow",
+        "SourceIdentity": SourceIdentity,
+        "initial": SimpleNamespace(session_id="same"),
+        "ended_timer": ended,
+        "timer_identity": object(),
+        "report": {},
+        "asdict": lambda value: {},
+        "timer_record": SimpleNamespace(identifier="captured"),
+        "timer_capture": capture,
+        "read_workers": lambda *args: [] if state["cleaned"] else [{"id": "captured"}],
+        "stop_captured_workers": cleanup,
+        "target": object(),
+        "budget": lambda seconds: seconds,
+    }
+    program = compile(ast.Module(body=main.body[start:end], type_ignores=[]), str(path), "exec")
     if mode == "complete":
-        exec(program,namespace)
+        exec(program, namespace)
     else:
-        with pytest.raises((AssertionError,RuntimeError)):
-            exec(program,namespace)
-    assert calls == ([] if mode == "bad-pair" else ["ended"] if mode == "live"
-                     else ["ended","cleanup"])
+        with pytest.raises((AssertionError, RuntimeError)):
+            exec(program, namespace)
+    assert calls == (
+        [] if mode == "bad-pair" else ["ended"] if mode == "live" else ["ended", "cleanup"]
+    )

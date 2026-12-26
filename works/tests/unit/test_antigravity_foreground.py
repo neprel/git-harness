@@ -64,16 +64,22 @@ def owned(tmp_path, monkeypatch):
 
     monkeypatch.setattr(foreground.subprocess, "Popen", spawn)
     process = SimpleNamespace(
-        pid=42, create_time=lambda: 100.0, cwd=lambda: str(tmp_path),
-        uids=lambda: SimpleNamespace(real=os.geteuid()), environ=lambda: environment,
-        exe=lambda: str(client), cmdline=lambda: [str(client)],
+        pid=42,
+        create_time=lambda: 100.0,
+        cwd=lambda: str(tmp_path),
+        uids=lambda: SimpleNamespace(real=os.geteuid()),
+        environ=lambda: environment,
+        exe=lambda: str(client),
+        cmdline=lambda: [str(client)],
     )
     monkeypatch.setattr(foreground, "_process", lambda pid: process)
     monkeypatch.setattr(foreground.native, "_address", lambda *args: "localhost:12345")
+
     def capture(*args, **kwargs):
         assert child.poll() is None
         calls.append(("capture", args))
         return receipt.session
+
     monkeypatch.setattr(launch, "wait_registration", capture)
     monkeypatch.setattr(foreground, "HistoryStore", lambda target, env: (target, env))
 
@@ -135,9 +141,7 @@ def test_no_verified_identity_never_adopts_a_cleanup_owner(owned, monkeypatch):
     assert [call[0] for call in owned.calls] == ["spawn"]
 
 
-def test_native_id_is_captured_while_child_is_alive_without_an_input_prompt(
-    owned, monkeypatch
-):
+def test_native_id_is_captured_while_child_is_alive_without_an_input_prompt(owned, monkeypatch):
     def late_receipt(*args, **kwargs):
         assert owned.child.returncode is None
         owned.calls.append(("capture", args))
@@ -364,10 +368,12 @@ def test_superseded_helper_cannot_pin_endpoint_or_capture_another_launch(owned, 
     from git_harness.session import read_registration
 
     published = []
+
     def endpoint(*args):
         addressing.pin(owned.target, "localhost:23456", OTHER, timeout=1)
         published.append(owned.target.path.read_bytes())
         return "localhost:12345"
+
     monkeypatch.setattr(foreground.native, "_address", endpoint)
     assert execute(owned) == 1
     assert owned.target.path.read_bytes() == published[0]
@@ -393,11 +399,13 @@ def test_changed_child_association_never_pins_or_captures(owned, field):
 
 def test_ctrl_c_during_readonly_endpoint_observation_does_not_end_native(owned, monkeypatch):
     calls = []
+
     def endpoint(*args):
         calls.append(True)
         if len(calls) == 1:
             raise KeyboardInterrupt
         return "localhost:12345"
+
     monkeypatch.setattr(foreground.native, "_address", endpoint)
     assert execute(owned) == 0
     assert len(calls) == 2 and [call[0] for call in owned.calls].count("capture") == 1
@@ -411,6 +419,7 @@ def test_child_change_during_endpoint_read_cannot_publish(owned, monkeypatch, ch
         else:
             owned.process.create_time = lambda: 101.0
         return "localhost:12345"
+
     monkeypatch.setattr(foreground.native, "_address", endpoint)
     assert execute(owned) == 1
     assert not owned.target.path.exists()

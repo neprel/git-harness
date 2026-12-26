@@ -346,7 +346,8 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
                     release(record.get("version")),
                     record["messagingSocketPath"]
                     if isinstance(record.get("messagingSocketPath"), str)
-                    and record["messagingSocketPath"] and "\0" not in record["messagingSocketPath"]
+                    and record["messagingSocketPath"]
+                    and "\0" not in record["messagingSocketPath"]
                     else None,
                 )
             finally:

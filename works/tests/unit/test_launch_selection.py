@@ -20,18 +20,28 @@ pytestmark = pytest.mark.unit
 
 @pytest.fixture
 def sdk(workspace, processes, monkeypatch):
-    child = processes.spawn([
-        sys.executable, "-c", "import sys; print('ready',flush=True); sys.stdin.read()",
-    ], stdin=subprocess.PIPE)
+    child = processes.spawn(
+        [
+            sys.executable,
+            "-c",
+            "import sys; print('ready',flush=True); sys.stdin.read()",
+        ],
+        stdin=subprocess.PIPE,
+    )
     assert select.select([child.stdout], [], [], 3)[0]
     assert child.stdout.readline() == b"ready\n"
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     target = session.Target(workspace.work / "chosen.json", workspace.work)
     native = session.NativeSession(
-        "fixture", "new-SID", workspace.work, {"socket": "/synthetic/current.sock"},
-        owner=session.RuntimeOwner("", identity), history_context='{"origin":"synthetic SDK"}',
+        "fixture",
+        "new-SID",
+        workspace.work,
+        {"socket": "/synthetic/current.sock"},
+        owner=session.RuntimeOwner("", identity),
+        history_context='{"origin":"synthetic SDK"}',
     )
     requests = []
+
     def discover(request):
         requests.append(request)
         if request.launch_process is not None:
@@ -41,15 +51,28 @@ def sdk(workspace, processes, monkeypatch):
             assert request.session_id == native.session_id
             assert request.endpoints["socket"] == native.endpoints["socket"]
         return DiscoverResult(native, ("synthetic SDK for actual owned Python process",))
+
     adapter = SimpleNamespace(name="fixture", discover=discover)
-    return SimpleNamespace(child=child, identity=identity, target=target, native=native,
-                           adapter=adapter, requests=requests)
+    return SimpleNamespace(
+        child=child,
+        identity=identity,
+        target=target,
+        native=native,
+        adapter=adapter,
+        requests=requests,
+    )
 
 
 def observe(case, before=None, sid=None):
     return launch.wait_registration(
-        case.target, before, SimpleNamespace(harness="fixture", session_id=sid),
-        case.child, case.identity, adapters={"fixture": case.adapter}, environment={}, timeout=1,
+        case.target,
+        before,
+        SimpleNamespace(harness="fixture", session_id=sid),
+        case.child,
+        case.identity,
+        adapters={"fixture": case.adapter},
+        environment={},
+        timeout=1,
     )
 
 
@@ -77,9 +100,14 @@ def test_helper_already_published_same_child_is_captured_without_republication(s
 def test_remote_frontend_association_keeps_distinct_backend_owner(sdk, monkeypatch, published):
     backend = ProcessIdentity(os.getpid(), psutil.Process().create_time())
     sdk.native = replace(sdk.native, owner=session.RuntimeOwner("", backend))
+
     def discover(request):
-        return DiscoverResult(sdk.native, ("actual owned Python frontend",),
-                              sdk.identity if request.launch_process is not None else None)
+        return DiscoverResult(
+            sdk.native,
+            ("actual owned Python frontend",),
+            sdk.identity if request.launch_process is not None else None,
+        )
+
     sdk.adapter.discover = discover
     if published:
         session.register(sdk.target, sdk.native, sdk.adapter, 1)
@@ -97,10 +125,12 @@ def test_remote_frontend_association_keeps_distinct_backend_owner(sdk, monkeypat
 def test_foreign_frontend_cannot_borrow_same_backend_selection(sdk, monkeypatch):
     backend = ProcessIdentity(os.getpid(), psutil.Process().create_time())
     native = replace(sdk.native, owner=session.RuntimeOwner("", backend))
+
     def discover(request):
         sdk.child.stdin.close()
         sdk.child.stdin = None
         return DiscoverResult(native, ("foreign frontend",), backend)
+
     sdk.adapter.discover = discover
     monkeypatch.setattr(session, "register", lambda *a, **kw: pytest.fail("foreign publication"))
     assert observe(sdk) is None and not sdk.target.path.exists()
@@ -119,7 +149,9 @@ def test_new_explicit_selection_supersedes_waiting_parent_without_reselection(sd
     other = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
     identity = ProcessIdentity(other.pid, psutil.Process(other.pid).create_time())
     successor = replace(
-        sdk.native, session_id="successor", owner=session.RuntimeOwner("", identity),
+        sdk.native,
+        session_id="successor",
+        owner=session.RuntimeOwner("", identity),
         endpoints={"socket": "/synthetic/successor.sock"},
     )
     newer = session.register(sdk.target, successor, sdk.adapter, 1)
@@ -132,20 +164,28 @@ def test_new_explicit_selection_supersedes_waiting_parent_without_reselection(sd
 def test_wrong_or_unconfirmed_child_observation_cannot_publish(sdk, monkeypatch, change):
     native = sdk.native
     if change == "process":
-        native = replace(native, owner=session.RuntimeOwner(
-            "", ProcessIdentity(os.getpid(), psutil.Process().create_time())
-        ))
+        native = replace(
+            native,
+            owner=session.RuntimeOwner(
+                "", ProcessIdentity(os.getpid(), psutil.Process().create_time())
+            ),
+        )
     elif change == "sid":
         native = replace(native, session_id="wrong")
     elif change == "cwd":
         native = replace(native, launch_directory=sdk.target.launch_directory.parent)
     elif change == "harness":
         native = replace(native, harness="other")
+
     def discover(request):
         sdk.child.stdin.close()
         sdk.child.stdin = None
-        return (Unsupported(Capability.DISCOVER, "pending") if change == "unknown"
-                else DiscoverResult(native, ("synthetic changed context",)))
+        return (
+            Unsupported(Capability.DISCOVER, "pending")
+            if change == "unknown"
+            else DiscoverResult(native, ("synthetic changed context",))
+        )
+
     sdk.adapter.discover = discover
     monkeypatch.setattr(session, "register", lambda *a, **kw: pytest.fail("invalid publication"))
     assert observe(sdk, sid="new-SID" if change == "sid" else None) is None
@@ -164,17 +204,28 @@ def selected(tmp_path, monkeypatch):
     return target
 
 
-@pytest.mark.parametrize("answer,expected", [
-    ("y", True), ("YES", True), ("", False), ("no", False),
-])
+@pytest.mark.parametrize(
+    "answer,expected",
+    [
+        ("y", True),
+        ("YES", True),
+        ("", False),
+        ("no", False),
+    ],
+)
 def test_exactly_one_current_native_choice_leaves_files_unchanged(
-    selected, monkeypatch, answer, expected,
+    selected,
+    monkeypatch,
+    answer,
+    expected,
 ):
     original = selected.path.read_bytes()
     prompts = []
+
     def choose(prompt):
         prompts.append(prompt)
         return answer
+
     monkeypatch.setattr("builtins.input", choose)
     assert launch.confirm_running(selected, {}, {}, 1) is expected
     assert len(prompts) == 1 and selected.path.read_bytes() == original
@@ -191,6 +242,7 @@ def test_confirmed_current_native_without_terminal_refuses_without_takeover(sele
 def test_unknown_old_addressing_does_not_prompt_or_veto_run(selected, monkeypatch):
     def unknown(*args, **kwargs):
         raise GitHarnessError("native_unavailable", "synthetic unconfirmed old address")
+
     monkeypatch.setattr(session, "current_session", unknown)
     monkeypatch.setattr("builtins.input", lambda *a: pytest.fail("unknown prompted"))
     assert launch.confirm_running(selected, {}, {}, 1) is True
@@ -201,6 +253,7 @@ def test_choice_does_not_adopt_new_selection_while_user_answers(selected, monkey
         data = session.read_registration(selected)
         session.atomic_json(selected.path, {**data, "fixture": {"session_id": "B"}})
         return "yes"
+
     monkeypatch.setattr("builtins.input", choose)
     with pytest.raises(GitHarnessError, match="changed during choice"):
         launch.confirm_running(selected, {}, {}, 1)
@@ -211,11 +264,13 @@ def test_expired_discovery_budget_never_starts_another_publication(sdk, monkeypa
     from git_harness import runtime
 
     monkeypatch.setattr(runtime, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+
     def slow(request):
         fake_clock.advance(2)
         sdk.child.stdin.close()
         sdk.child.stdin = None
         return DiscoverResult(sdk.native, ("synthetic complete but expired SDK read",))
+
     sdk.adapter.discover = slow
     monkeypatch.setattr(session, "register", lambda *a, **kw: pytest.fail("expired publication"))
     assert observe(sdk) is None and not sdk.target.path.exists()
@@ -228,13 +283,20 @@ def test_cancel_happens_before_configuration_or_history_operations(tmp_path, mon
     target = session.Target(tmp_path.resolve() / "chosen.json", tmp_path.resolve())
     monkeypatch.setattr(run, "resolve_target", lambda *a, **kw: target)
     monkeypatch.setattr(run, "confirm_running", lambda *a: False)
-    monkeypatch.setattr(run, "configure_selected",
-                        lambda *a, **kw: pytest.fail("cancel configured"))
+    monkeypatch.setattr(
+        run, "configure_selected", lambda *a, **kw: pytest.fail("cancel configured")
+    )
     monkeypatch.setattr(run, "interactive", lambda *a, **kw: pytest.fail("cancel launched"))
     monkeypatch.setattr(run, "run_with_diagnostics", lambda target, operation, **kw: operation())
-    args = SimpleNamespace(target=".", launch_directory=tmp_path,
-                           environment=Environment.from_environ({}), harness="claude",
-                           print_only=False, timeout=1, verbose=False)
+    args = SimpleNamespace(
+        target=".",
+        launch_directory=tmp_path,
+        environment=Environment.from_environ({}),
+        harness="claude",
+        print_only=False,
+        timeout=1,
+        verbose=False,
+    )
     before = set(tmp_path.iterdir())
     assert run.RunCommand().execute(args) == 0
     assert set(tmp_path.iterdir()) == before
@@ -245,18 +307,25 @@ def test_pending_real_endpoint_waits_for_native_sid_without_placeholder(sdk, mon
 
     sid = "11111111-1111-4111-8111-111111111111"
     before = pin(sdk.target, "localhost:12345", timeout=1)
-    native = replace(sdk.native, harness="antigravity", session_id=sid,
-                     endpoints={"api_address": "localhost:12345"})
+    native = replace(
+        sdk.native,
+        harness="antigravity",
+        session_id=sid,
+        endpoints={"api_address": "localhost:12345"},
+    )
     requests = []
+
     def discover(request):
         requests.append(request)
         if request.session_id is None:
             return Unsupported(Capability.DISCOVER, "Native has not supplied its SID")
         assert request.session_id == sid
         return DiscoverResult(native, ("synthetic SDK for actual owned Python child",))
+
     adapter = SimpleNamespace(name="antigravity", discover=discover)
     original = sdk.child.wait
     published = []
+
     def wait(*args, **kwargs):
         if not published:
             data = {**before, "antigravity": {**before["antigravity"], "session_id": sid}}
@@ -264,10 +333,17 @@ def test_pending_real_endpoint_waits_for_native_sid_without_placeholder(sdk, mon
             published.append(data)
             raise subprocess.TimeoutExpired("fixture publication", kwargs.get("timeout"))
         return original(*args, **kwargs)
+
     monkeypatch.setattr(sdk.child, "wait", wait)
     result = launch.wait_registration(
-        sdk.target, before, SimpleNamespace(harness="antigravity", session_id=None),
-        sdk.child, sdk.identity, adapters={"antigravity": adapter}, environment={}, timeout=1,
+        sdk.target,
+        before,
+        SimpleNamespace(harness="antigravity", session_id=None),
+        sdk.child,
+        sdk.identity,
+        adapters={"antigravity": adapter},
+        environment={},
+        timeout=1,
     )
     assert result.session_id == sid and result.owner.process == sdk.identity
     assert requests[0].session_id is None and requests[-1].session_id == sid

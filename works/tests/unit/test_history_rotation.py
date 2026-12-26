@@ -34,8 +34,6 @@ def event(position, text):
     )
 
 
-
-
 def store_at(workspace, fake_clock, limit=None):
     target = Target(workspace.work / "agent.json", workspace.work)
     environment = Environment.from_environ(
@@ -57,7 +55,7 @@ def test_default_256k_exact_boundary_and_next_record_rotates(workspace, fake_clo
         first = writer.collect(SOURCE, (exact,))
         assert first.segments[0].size == 262144
         original = (store.root / first.segments[0].name).read_bytes()
-        second = writer.collect(SOURCE, (event(1, 'next'),))
+        second = writer.collect(SOURCE, (event(1, "next"),))
     assert len(second.segments) == 2
     assert (store.root / first.segments[0].name).read_bytes() == original
     assert first.segments[0].name == "2026-01-01.001.jsonl"
@@ -84,12 +82,12 @@ def test_utc_publication_date_ignores_event_timestamp_and_handles_rollback(works
     assert first.segments[0].name.startswith("2026-01-01.")
     fake_clock.advance(86400)
     with store.writer() as writer:
-        second = writer.collect(SOURCE, (event(1, 'tomorrow'),))
+        second = writer.collect(SOURCE, (event(1, "tomorrow"),))
     assert second.segments[-1].name == "2026-01-02.001.jsonl"
     before = store.index_path.read_bytes()
     fake_clock.jump_wall(-86400)
     with store.writer() as writer, pytest.raises(HistoryConflict):
-        writer.collect(SOURCE, (event(2, 'unsafe earlier date'),))
+        writer.collect(SOURCE, (event(2, "unsafe earlier date"),))
     assert store.index_path.read_bytes() == before and len(store.snapshot().events) == 2
 
 

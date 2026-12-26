@@ -763,10 +763,14 @@ def main(argv=None):
 
     try:
         if (
-            args.report and not args.isolation_only
+            args.report
+            and not args.isolation_only
             and (
-                args.inside and args.suite in {"acceptance", "cycle"}
-                or sys.platform == "darwin" and not args.inside and args.client == "codex"
+                args.inside
+                and args.suite in {"acceptance", "cycle"}
+                or sys.platform == "darwin"
+                and not args.inside
+                and args.client == "codex"
                 and args.suite in {"acceptance", "adapter"}
             )
         ):
@@ -945,7 +949,8 @@ def main(argv=None):
                             report["clients"] = {
                                 name: {
                                     key: record[key]
-                                    for key in CLIENT_REPORT_FIELDS if key in record
+                                    for key in CLIENT_REPORT_FIELDS
+                                    if key in record
                                 }
                                 for name, record in manifest["clients"].items()
                             }
@@ -966,8 +971,10 @@ def main(argv=None):
                     return result
                 finally:
                     if (
-                        args.report and (not completed or result != 0)
-                        and args.client in CLIENTS and args.suite in {"acceptance", "cycle"}
+                        args.report
+                        and (not completed or result != 0)
+                        and args.client in CLIENTS
+                        and args.suite in {"acceptance", "cycle"}
                     ):
                         # Preserve the existing private bytes before basetemp
                         # cleanup even when pytest was interrupted. One copy;

@@ -60,7 +60,8 @@ def read(request):
 
             if selected_origin["database"] != ":memory:":
                 return cached_history(
-                    replace(request, session=native), Path(selected_origin["database"]),
+                    replace(request, session=native),
+                    Path(selected_origin["database"]),
                     lambda: read(replace(request, cache=None)),
                 )
         if native.harness != "opencode":

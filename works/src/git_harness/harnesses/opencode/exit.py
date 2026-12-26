@@ -31,17 +31,21 @@ def prepare(request):
     try:
         if (
             request.registration_path is None
-            or native.harness != "opencode" or native.owner is None
+            or native.harness != "opencode"
+            or native.owner is None
             or process_alive(native.owner.process) is not False
         ):
             raise unavailable()
         target = Target(request.registration_path, native.launch_directory)
         before = read_registration(target)
         if (
-            before["agent_id"] != native.owner.agent_id or before["harness"] != "opencode"
+            before["agent_id"] != native.owner.agent_id
+            or before["harness"] != "opencode"
             or before["opencode"].get("session_id") != native.session_id
-            or any(before["opencode"].get(key) != native.endpoints.get(key)
-                   for key in ("socket", "url"))
+            or any(
+                before["opencode"].get(key) != native.endpoints.get(key)
+                for key in ("socket", "url")
+            )
         ):
             raise unavailable()
         value, backend = witness.reference(native)

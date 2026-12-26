@@ -518,7 +518,10 @@ def test_pi_fixture_retries_only_a_positively_changed_descriptor(tmp_path):
             "read_registration": lambda target, values=values: next(values),
             "current_session": refuse,
             "_with_pty_pump": lambda callback, *args, **kwargs: callback(*args, **kwargs),
-            "HARNESSES": {}, "budget": lambda value: value, "DEFAULT_TIMEOUT": 15, "env": {},
+            "HARNESSES": {},
+            "budget": lambda value: value,
+            "DEFAULT_TIMEOUT": 15,
+            "env": {},
             "GitHarnessError": GitHarnessError,
         }
         exec(code, namespace)

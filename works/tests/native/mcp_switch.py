@@ -483,9 +483,7 @@ def capture_failure(case, error):
 
         with suppress(Exception):
             case.report["retained_target_diagnostics_unattributed"] = {
-                "target_a": exported_close_details(
-                    case.target.path.parent / "diagnostics.log"
-                )
+                "target_a": exported_close_details(case.target.path.parent / "diagnostics.log")
             }
 
 

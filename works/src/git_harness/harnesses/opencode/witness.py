@@ -110,9 +110,12 @@ def _query_endpoint(endpoint, cwd, timeout, *, target=None):
         raise APIError("native root endpoint is invalid")
     parent, node = path.parent.lstat(), path.lstat()
     if (
-        not stat.S_ISDIR(parent.st_mode) or stat.S_IMODE(parent.st_mode) != 0o700
-        or parent.st_uid != os.getuid() or not stat.S_ISSOCK(node.st_mode)
-        or stat.S_IMODE(node.st_mode) != 0o600 or node.st_uid != os.getuid()
+        not stat.S_ISDIR(parent.st_mode)
+        or stat.S_IMODE(parent.st_mode) != 0o700
+        or parent.st_uid != os.getuid()
+        or not stat.S_ISSOCK(node.st_mode)
+        or stat.S_IMODE(node.st_mode) != 0o600
+        or node.st_uid != os.getuid()
     ):
         raise APIError("native root endpoint is not private")
     captured = (node.st_dev, node.st_ino)
@@ -138,7 +141,8 @@ def _query_endpoint(endpoint, cwd, timeout, *, target=None):
     row = json.loads(raw, object_pairs_hook=_object)
     after = path.lstat()
     if (
-        not isinstance(row, dict) or row.get("pid") != pid
+        not isinstance(row, dict)
+        or row.get("pid") != pid
         or row.get("cwd") != str(cwd)
         or (target is not None and row.get("target") != str(target))
         or row.get("state") not in {"root", "ended", "unknown"}
@@ -167,6 +171,7 @@ def current(native, timeout, *, target=None):
 def discover(request):
     """Capture current frontend/backend data without importing old owner fields."""
     from . import origin, read_context
+
     budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
     if request.launch_process is not None:
         from ...runtime import child_sockets
@@ -178,21 +183,31 @@ def discover(request):
             raise APIError("native launched root is unavailable or ambiguous")
         expected, endpoint = candidates[0]
         row, frontend = _query_endpoint(
-            str(endpoint), request.launch_directory.resolve(), budget.remaining(),
+            str(endpoint),
+            request.launch_directory.resolve(),
+            budget.remaining(),
             target=request.registration_path,
         )
-        if frontend != expected or row["state"] != "root" or (
-            request.session_id is not None and row["session_id"] != request.session_id
+        if (
+            frontend != expected
+            or row["state"] != "root"
+            or (request.session_id is not None and row["session_id"] != request.session_id)
         ):
             raise APIError("native launched root changed")
         selected = NativeSession(
-            "opencode", row["session_id"], request.launch_directory.resolve(),
-            {"socket": str(endpoint)}, history_context=request.history_context,
+            "opencode",
+            row["session_id"],
+            request.launch_directory.resolve(),
+            {"socket": str(endpoint)},
+            history_context=request.history_context,
         )
     else:
         selected = NativeSession(
-            "opencode", request.session_id, request.launch_directory.resolve(),
-            request.endpoints or {}, history_context=request.history_context,
+            "opencode",
+            request.session_id,
+            request.launch_directory.resolve(),
+            request.endpoints or {},
+            history_context=request.history_context,
         )
         row, frontend = _query(selected, budget.remaining(), target=request.registration_path)
         if row["state"] != "root" or row["session_id"] != selected.session_id:
@@ -213,23 +228,34 @@ def discover(request):
         client, backend = origin.connect(context.origin, instance=context.instance)
         captured_origin, url = context.origin, client.endpoint.url
     context = {
-        "version": 1, "target": str(request.registration_path),
-        "session_id": selected.session_id, "launch_directory": str(selected.launch_directory),
-        "view": selected.endpoints["socket"], "backend": {
-            "pid": backend.pid, "created_at": backend.created_at,
-        }, "url": url,
+        "version": 1,
+        "target": str(request.registration_path),
+        "session_id": selected.session_id,
+        "launch_directory": str(selected.launch_directory),
+        "view": selected.endpoints["socket"],
+        "backend": {
+            "pid": backend.pid,
+            "created_at": backend.created_at,
+        },
+        "url": url,
     }
     if captured_origin is not None:
         context["origin"] = captured_origin
     result = replace(
-        selected, endpoints={**selected.endpoints, "url": url},
+        selected,
+        endpoints={**selected.endpoints, "url": url},
         owner=RuntimeOwner("", frontend),
         runtime_context=json.dumps(context, separators=(",", ":")),
     )
     if result.history_context is None and captured_origin is not None:
-        result = replace(result, history_context=read_context.encode(
-            captured_origin, result.launch_directory, backend=backend,
-        ))
+        result = replace(
+            result,
+            history_context=read_context.encode(
+                captured_origin,
+                result.launch_directory,
+                backend=backend,
+            ),
+        )
     budget.remaining()
     return DiscoverResult(result, ("current Native frontend", "current Native backend"))
 
@@ -242,14 +268,25 @@ class WitnessAdapter(Adapter):
 
         def unknown(stage, error=None):
             # Finite producer facts use the existing reason field, never error text.
-            category = next((name for kind, name in (
-                (APIError, "api-error"), (GitHarnessError, "core-error"),
-                (FileNotFoundError, "missing"), (PermissionError, "permission"),
-                (TimeoutError, "timeout"), (OSError, "os-error"),
-                (psutil.Error, "process-error"),
-            ) if isinstance(error, kind)), "invalid" if error is not None else "unknown")
-            return ProbeResult(None, Activity.UNKNOWN,
-                               f"native root or backend is unknown ({stage}: {category})")
+            category = next(
+                (
+                    name
+                    for kind, name in (
+                        (APIError, "api-error"),
+                        (GitHarnessError, "core-error"),
+                        (FileNotFoundError, "missing"),
+                        (PermissionError, "permission"),
+                        (TimeoutError, "timeout"),
+                        (OSError, "os-error"),
+                        (psutil.Error, "process-error"),
+                    )
+                    if isinstance(error, kind)
+                ),
+                "invalid" if error is not None else "unknown",
+            )
+            return ProbeResult(
+                None, Activity.UNKNOWN, f"native root or backend is unknown ({stage}: {category})"
+            )
 
         native = request.session
         stage = "history-context"
@@ -321,8 +358,11 @@ class WitnessAdapter(Adapter):
             stage = "view-process"
             view_alive = process_alive(native.owner.process) if native.owner is not None else False
             if view_alive is None:
-                return (ProbeResult(True, Activity.BUSY, BACKEND_ACTIVE_REASON)
-                        if busy else unknown(stage))
+                return (
+                    ProbeResult(True, Activity.BUSY, BACKEND_ACTIVE_REASON)
+                    if busy
+                    else unknown(stage)
+                )
             if native.owner is not None and view_alive is True:
                 try:
                     stage = "view-current"

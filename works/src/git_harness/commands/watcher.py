@@ -725,10 +725,14 @@ class WatcherCommand:
             if log_file is not None:
                 print(f"excluding own log: {log_file}", file=sys.stderr, flush=True)
             if not args.quiet:
-                print(worker_message(
-                    "watchers", report["record"].get("name"), report["id"],
-                    existing=report.get("duplicate", False),
-                ))
+                print(
+                    worker_message(
+                        "watchers",
+                        report["record"].get("name"),
+                        report["id"],
+                        existing=report.get("duplicate", False),
+                    )
+                )
             if args.verbose:
                 print(f"worker {report['id']} PID {report['record']['pid']}")
             return ExitCode.SUCCESS

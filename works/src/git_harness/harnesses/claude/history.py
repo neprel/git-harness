@@ -115,9 +115,10 @@ def _inbox_user(record):
     return (
         record.get("type") == "user"
         and record.get("isMeta") is True
-        and not any(record.get(flag) is True for flag in (
-            "isSidechain", "isCompactSummary", "isVisibleInTranscriptOnly"
-        ))
+        and not any(
+            record.get(flag) is True
+            for flag in ("isSidechain", "isCompactSummary", "isVisibleInTranscriptOnly")
+        )
         and isinstance(message, dict)
         and message.get("role") == "user"
         and isinstance(message.get("content"), str)
@@ -667,7 +668,10 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
                 raise HistoryConflict("Claude graph-v2 cursor cannot adopt channel user history")
             output_format = _PREVIOUS_FORMAT
         previous = _all(
-            prefix, native_id, cwd, legacy=legacy,
+            prefix,
+            native_id,
+            cwd,
+            legacy=legacy,
             inbox=cursor.format_version != _CHANNEL_FORMAT,
         )
         if cursor.format_version == _CHANNEL_FORMAT:

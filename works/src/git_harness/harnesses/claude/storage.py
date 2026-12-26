@@ -223,7 +223,9 @@ def read(request, environment):
         from ..base import cached_history
 
         return cached_history(
-            request, path, lambda: read(replace(request, cache=None), environment),
+            request,
+            path,
+            lambda: read(replace(request, cache=None), environment),
         )
     resolved = replace(native, history_path=path)
     try:

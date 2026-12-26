@@ -12,10 +12,13 @@ def terminal(monkeypatch):
     monkeypatch.setattr(run.sys.stdout, "isatty", lambda: True)
 
 
-@pytest.mark.parametrize("explicit,saved,expected", [
-    ("pi", {"harness": "claude"}, "pi"),
-    (None, {"harness": "claude"}, "claude"),
-])
+@pytest.mark.parametrize(
+    "explicit,saved,expected",
+    [
+        ("pi", {"harness": "claude"}, "pi"),
+        (None, {"harness": "claude"}, "claude"),
+    ],
+)
 def test_known_selection_does_not_prompt(monkeypatch, explicit, saved, expected):
     monkeypatch.setattr("builtins.input", lambda _: pytest.fail("unexpected prompt"))
     assert run.select_harness(explicit, saved) == expected

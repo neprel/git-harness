@@ -173,8 +173,9 @@ def cached_history(request, path, load, *, branch=None, verify=None):
                 continue
             if not stat.S_ISREG(info.st_mode):
                 return None  # The actual reader retains its precise refusal.
-            result.append((info.st_dev, info.st_ino, info.st_size,
-                           info.st_mtime_ns, info.st_ctime_ns))
+            result.append(
+                (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+            )
         return tuple(result) if result[0] is not None else None
 
     cache = (

@@ -442,7 +442,8 @@ def _shared_end():
     if environment.get(REGISTRATION) is not None:
         selected_file(environment[REGISTRATION])
     if (
-        not _supported_platform() or uid != os.getuid()
+        not _supported_platform()
+        or uid != os.getuid()
         or process_alive(identity) is not True
         or not entry_matches(binary, arguments, cwd, environment)
         or native_home(environment) != native_home(os.environ)

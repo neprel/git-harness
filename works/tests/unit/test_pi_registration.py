@@ -100,20 +100,29 @@ def register_scope(runtime, tmp_path, endpoint_name, *, reload_context=None):
             server.listen(4)
             first = registration.handle(
                 "register",
-                {"extension": "/synthetic/extension.ts", "native": context, "socket": str(path),
-                 "target": environment[native.REGISTRATION]},
-                Budget(1), {"pi": Adapter()},
+                {
+                    "extension": "/synthetic/extension.ts",
+                    "native": context,
+                    "socket": str(path),
+                    "target": environment[native.REGISTRATION],
+                },
+                Budget(1),
+                {"pi": Adapter()},
             )
             if reload_context is None:
                 return first
             second = registration.handle(
                 "register",
-                {"extension": "/synthetic/extension.ts", "native": reload_context,
-                 "socket": str(path), "target": environment[native.REGISTRATION]},
-                Budget(1), {"pi": Adapter()},
+                {
+                    "extension": "/synthetic/extension.ts",
+                    "native": reload_context,
+                    "socket": str(path),
+                    "target": environment[native.REGISTRATION],
+                },
+                Budget(1),
+                {"pi": Adapter()},
             )
             return first, second
-
 
 
 def test_same_sid_reload_keeps_core_label_and_captured_origin(runtime, tmp_path):
@@ -446,7 +455,8 @@ def test_reload_rediscovers_tmux_and_drops_unverifiable_old_pane(runtime, tmp_pa
         calls.append(session)
         if len(calls) == 2:
             target = Target(
-                Path(environment[native.REGISTRATION]), Path(context["launch_directory"]),
+                Path(environment[native.REGISTRATION]),
+                Path(context["launch_directory"]),
             )
             assert read_registration(target)["tmux"]["pane_id"] == "%7"
         return (
@@ -461,15 +471,20 @@ def test_reload_rediscovers_tmux_and_drops_unverifiable_old_pane(runtime, tmp_pa
 
 @pytest.mark.parametrize("kind", ["history", "io", "origin"])
 def test_core_origin_failure_is_publication_only_after_verified_sdk(
-    runtime, tmp_path, monkeypatch, kind,
+    runtime,
+    tmp_path,
+    monkeypatch,
+    kind,
 ):
     error = {
         "history": GitHarnessError("invalid_history", "synthetic canonical failure"),
         "io": OSError("synthetic selected Core failure"),
         "origin": ValueError("synthetic captured import mismatch"),
     }[kind]
+
     def refused(*args, **kwargs):
         raise error
+
     monkeypatch.setattr(registration, "register", refused)
     with pytest.raises(registration.PublicationRefused) as caught:
         register_scope(runtime, tmp_path, "first")
@@ -480,6 +495,7 @@ def test_core_origin_failure_is_publication_only_after_verified_sdk(
 def test_native_verification_failure_is_not_relabelled_publication(runtime, tmp_path, monkeypatch):
     def refused(*args):
         raise ValueError("synthetic Native SDK verification failure")
+
     monkeypatch.setattr(native, "verify", refused)
     with pytest.raises(ValueError, match="Native SDK") as caught:
         register_scope(runtime, tmp_path, "first")

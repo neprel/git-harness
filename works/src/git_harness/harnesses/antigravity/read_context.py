@@ -79,8 +79,6 @@ def home(session):
     return _path(_origin(session)["home"])
 
 
-
-
 def resolve(session):
     """Restore a saved read directory; never replace a live owner's directory."""
     value = _origin(session)
@@ -100,8 +98,6 @@ class Origin:
     target: Target
     projection: ProjectionBoundary
     cursor: NativeCursor
-
-
 
 
 def origin(session):

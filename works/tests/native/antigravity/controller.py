@@ -300,8 +300,7 @@ class Actor:
         if not self.target.path.exists():
             return None, None
         data = read_registration(self.target)
-        if (data["harness"] == "antigravity"
-                and set(data["antigravity"]) == {"api_address"}):
+        if data["harness"] == "antigravity" and set(data["antigravity"]) == {"api_address"}:
             return None, None  # The validated parent's address is not a Native SID yet.
         try:
             session = current_session(self.target, HARNESSES, duration(DEFAULTS.timeout), data=data)
@@ -392,8 +391,12 @@ class Actor:
 
     def completed_idle(self, session, since):
         current, state = self.current()
-        idle = (current is not None and same_native_recipient(current, session)
-                and state.available is True and state.status.value == "idle")
+        idle = (
+            current is not None
+            and same_native_recipient(current, session)
+            and state.available is True
+            and state.status.value == "idle"
+        )
         if not idle:
             self.watch_facts.update(
                 completion_native_idle=False,
@@ -605,8 +608,10 @@ def configure(root, cwd, environment):
     assert original.read_bytes() == before
     hooks = cwd / ".agents/hooks.json"
     value = json.loads(hooks.read_text()) if hooks.exists() else {}
-    assert not any(configuration.checkpoint_hook(item.get("command")) for item in
-                   value.get("git-harness", {}).get("Stop", []))
+    assert not any(
+        configuration.checkpoint_hook(item.get("command"))
+        for item in value.get("git-harness", {}).get("Stop", [])
+    )
     value["current-native-test"] = {
         event: [
             {
@@ -915,18 +920,25 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                     write_incomplete_report(progress_report, progress_case, report["stage"])
                     continue
                 if watch is None:
-                    if (
-                        provider.main != (2 if checkpoint_only else 3)
-                        or not actor.replied(wire.IDLE_REPLY, session)
+                    if provider.main != (2 if checkpoint_only else 3) or not actor.replied(
+                        wire.IDLE_REPLY, session
                     ):
                         continue
                     if not delivery_only:
                         # Direct Native callbacks are lightweight. Explicit sync
                         # owns this direct-session export; the receiving managed
                         # view below proves automatic parent checkpoints.
-                        call(cwd, caller, [
-                            "sync", "--target", str(target.path), "--timeout", "3s",
-                        ])
+                        call(
+                            cwd,
+                            caller,
+                            [
+                                "sync",
+                                "--target",
+                                str(target.path),
+                                "--timeout",
+                                "3s",
+                            ],
+                        )
                         if len(events(actor)) != (4 if checkpoint_only else 6):
                             continue
                     if delivery_only:
@@ -1084,8 +1096,12 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                     assert sid != report["primary_sid"]
                 provider.allowed = 2 if checkpoint_only else 5
                 managed_environment = {
-                    key: value for key, value in environment.items() if key not in {
-                        "ANTIGRAVITY_SERVER_CSRF_TOKEN", "ANTIGRAVITY_CSRF_TOKEN",
+                    key: value
+                    for key, value in environment.items()
+                    if key
+                    not in {
+                        "ANTIGRAVITY_SERVER_CSRF_TOKEN",
+                        "ANTIGRAVITY_CSRF_TOKEN",
                     }
                 }
                 actor = Actor(root, binary, managed_environment, receive, sid, managed=True)

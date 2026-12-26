@@ -119,9 +119,7 @@ def test_exact_readonly_native_index_lookup_and_proved_missing_file(tmp_path):
     database = index_row(home, native)
     before = hashlib.sha256(database.read_bytes()).hexdigest()
     no_path = replace(native, history_path=None)
-    assert (
-        storage.read(ReadHistoryRequest(no_path, 10), source.environment).projection is None
-    )
+    assert storage.read(ReadHistoryRequest(no_path, 10), source.environment).projection is None
     assert hashlib.sha256(database.read_bytes()).hexdigest() == before
     native.history_path.unlink()
     assert isinstance(
@@ -171,7 +169,8 @@ def test_legacy_import_evidence_refuses_bad_recovery_without_blocking_full_read(
     exported = storage.read(ReadHistoryRequest(native, 10), source.environment)
     path.parent.mkdir()
     value = {
-        "version": 1, "session_id": native.session_id,
+        "version": 1,
+        "session_id": native.session_id,
         "relative_path": str(native.history_path.relative_to(home)),
         "prefix_sha256": exported.cursor.prefix_sha256,
         "byte_offset": exported.cursor.byte_offset,
@@ -223,9 +222,7 @@ def test_collision_preserves_native_file_and_ownership_evidence(tmp_path, monkey
     with pytest.raises(HistoryConflict, match="already exists"):
         storage.materialize(source)
     assert native.history_path.read_bytes() == original
-    assert (
-        storage.read(ReadHistoryRequest(native, 10), source.environment).projection is None
-    )
+    assert storage.read(ReadHistoryRequest(native, 10), source.environment).projection is None
 
 
 def test_invalid_projection_and_relative_home_never_publish(tmp_path):
@@ -259,7 +256,8 @@ def test_unattested_missing_path_is_not_reported_as_proved_absence(tmp_path):
     )
     native = NativeSession("codex", native_id, tmp_path, history_path=native_path)
     missing = storage.read(
-        ReadHistoryRequest(native, 10), {"HOME": str(tmp_path / "private-home")},
+        ReadHistoryRequest(native, 10),
+        {"HOME": str(tmp_path / "private-home")},
     )
     assert isinstance(missing, MissingHistory) and missing.reason == "not_found"
     assert not (tmp_path / "private-home").exists()

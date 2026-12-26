@@ -395,9 +395,7 @@ def test_common_delivery_output_streams_and_safe_details(
     elif status is DeliveryStatus.ACCEPTED:
         assert stream.startswith("Message sent.\n")
     elif status is DeliveryStatus.UNCERTAIN:
-        assert stream.startswith(
-            "Message status unknown.\n"
-        )
+        assert stream.startswith("Message status unknown.\n")
     else:
         assert stream.startswith("Cannot send:")
     if mode == ["--verbose"]:

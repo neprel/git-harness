@@ -125,7 +125,8 @@ def test_import_receipt_never_repairs_a_changed_or_malformed_origin(incoming, ch
         value["import"]["extra"] = "no"
     with pytest.raises(GitHarnessError):
         storage.legacy_import_evidence(
-            replace(session, history_context=json.dumps(value)), 2,
+            replace(session, history_context=json.dumps(value)),
+            2,
         )
 
 
@@ -377,12 +378,14 @@ def test_known_missing_pi_source_reaches_core_choice_without_old_process(incomin
     from git_harness.history_origins import preserve
 
     session.atomic_json(
-        target.path, preserve(target, native_session, data=session.read_registration(target)),
+        target.path,
+        preserve(target, native_session, data=session.read_registration(target)),
     )
     native_session.history_path.unlink()
     before = store.pin()
     monkeypatch.setattr(
-        "git_harness.session.process_alive", lambda _: pytest.fail("old-process read admission"),
+        "git_harness.session.process_alive",
+        lambda _: pytest.fail("old-process read admission"),
     )
     result = adapter.read_history(ReadHistoryRequest(native_session, 2, exported.cursor))
     assert result.reason == "not_found"

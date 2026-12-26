@@ -1397,9 +1397,8 @@ def migrate_legacy_workers(target):
                 continue
             if (
                 not isinstance(proof, dict)
-                or set(proof) - {
-                    "boot", "state", "argv", "fingerprint", "owner", "recipient", "definition"
-                }
+                or set(proof)
+                - {"boot", "state", "argv", "fingerprint", "owner", "recipient", "definition"}
                 or not valid_boot_proof(proof.get("boot"))
                 or proof.get("state") not in {"running", "closed"}
                 or not isinstance(proof.get("argv"), list)

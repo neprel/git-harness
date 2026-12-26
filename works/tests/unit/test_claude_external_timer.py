@@ -13,13 +13,33 @@ from git_harness.session import Target
 from tests.native.claude import controller
 
 
-@pytest.mark.parametrize("mode", ["closed", "missing", "unknown", "foreign", "replacement",
-                                  "alias", "refused", "liveness", "history-change",
-                                  "source-error", "capture-error"])
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "closed",
+        "missing",
+        "unknown",
+        "foreign",
+        "replacement",
+        "alias",
+        "refused",
+        "liveness",
+        "history-change",
+        "source-error",
+        "capture-error",
+    ],
+)
 def test_actual_fresh_run_order_and_exact_external_cleanup(tmp_path, monkeypatch, mode):
-    timer = {"id": "11111111111141118111111111111111", "pid": 43, "created_at": 2.0,
-             "agent_id": "logical", "command": ["captured-worker"], "cwd": str(tmp_path),
-             "name": "fixture", "status": "running"}
+    timer = {
+        "id": "11111111111141118111111111111111",
+        "pid": 43,
+        "created_at": 2.0,
+        "agent_id": "logical",
+        "command": ["captured-worker"],
+        "cwd": str(tmp_path),
+        "name": "fixture",
+        "status": "running",
+    }
     row = {**timer, "status": "stale"}
     if mode == "foreign":
         row["id"] = "22222222222242228222222222222222"
@@ -42,12 +62,15 @@ def test_actual_fresh_run_order_and_exact_external_cleanup(tmp_path, monkeypatch
         controller, "same_process", lambda *a: None if mode == "liveness" else False
     )
     monkeypatch.setattr(controller, "read_workers", lambda *a: copy.deepcopy(rows))
+
     def read_proof(*args):
         if mode == "alias":
             raise primary
         return proof
+
     monkeypatch.setattr(controller, "_worker_state", read_proof)
     monkeypatch.setattr(controller, "HistoryStore", lambda _: SimpleNamespace(pin=lambda: pin[0]))
+
     def stop(target, handles, timeout):
         calls.append("cleanup")
         assert target is case.target and handles == (case._external_timer_handle,) and timeout > 0
@@ -57,8 +80,10 @@ def test_actual_fresh_run_order_and_exact_external_cleanup(tmp_path, monkeypatch
         if mode == "history-change":
             pin[0] += 1
         return [timer["id"]]
+
     monkeypatch.setattr(controller, "stop_captured_workers", stop)
     case.exit = lambda: calls.append("Core0")
+
     def pair(native, payload, reply):
         calls.append("strict-pair")
         assert case.state["normal_core_exit"]["fresh"] == 0
@@ -67,13 +92,16 @@ def test_actual_fresh_run_order_and_exact_external_cleanup(tmp_path, monkeypatch
         if mode in {"source-error", "capture-error"}:
             raise primary
         return SimpleNamespace(events=("actual-user", "actual-assistant"))
+
     case.closed_channel_history = pair
     if mode == "capture-error":
         write = Path.write_text
+
         def broken(path, *args, **kwargs):
             if path.name == "owned-controller.json":
                 raise OSError("observer unavailable")
             return write(path, *args, **kwargs)
+
         monkeypatch.setattr(Path, "write_text", broken)
 
     # Execute the owning run's actual post-exit block, not a duplicate orchestration.
@@ -82,13 +110,13 @@ def test_actual_fresh_run_order_and_exact_external_cleanup(tmp_path, monkeypatch
     run = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "run")
     start = next(i for i, n in enumerate(run.body) if ast.unparse(n) == "self.exit()")
     finish = next(
-        i for i, n in enumerate(run.body)
-        if ast.unparse(n) == "self.verify_timer_stopped(timer)"
+        i for i, n in enumerate(run.body) if ast.unparse(n) == "self.verify_timer_stopped(timer)"
     )
-    fragment = ast.Module(body=copy.deepcopy(run.body[start:finish + 1]), type_ignores=[])
+    fragment = ast.Module(body=copy.deepcopy(run.body[start : finish + 1]), type_ignores=[])
     code = compile(ast.fix_missing_locations(fragment), str(controller.__file__), "exec")
-    namespace = dict(self=case, first=object(), timer=timer, PAYLOAD=controller.PAYLOAD,
-                     FIXED=controller.FIXED)
+    namespace = dict(
+        self=case, first=object(), timer=timer, PAYLOAD=controller.PAYLOAD, FIXED=controller.FIXED
+    )
     if mode in {"closed", "missing"}:
         exec(code, namespace)
         assert case.state["fresh_timer_exited_after_native_exit"]
@@ -110,6 +138,7 @@ def test_actual_fresh_run_order_and_exact_external_cleanup(tmp_path, monkeypatch
         assert observation["original"] == timer
         # Existing public failure projection must never export this private vector.
         from tests.support.native_isolation import record_failure
+
         public = record_failure(case.output, "claude-ordinary", {"controller": recorded})
         assert "captured-fixture-proof" not in json.dumps(public)
         assert timer["id"] not in json.dumps(public)

@@ -97,8 +97,10 @@ def server(workspace, monkeypatch):
                 "parentThreadId": None,
                 "ephemeral": False,
                 "canAcceptDirectInput": True,
-                "historyMode": "paginated", "turns": [],
-                "model": "receiving-model", "modelProvider": "receiving-provider",
+                "historyMode": "paginated",
+                "turns": [],
+                "model": "receiving-model",
+                "modelProvider": "receiving-provider",
             }
             row.update(overrides)
 
@@ -272,12 +274,20 @@ def client(path, backend, workspace, timeout=1):
     return api.Client(path, backend, Path(workspace.environment["CODEX_HOME"]), timeout)
 
 
-@pytest.mark.parametrize("changes,expected", [
-    ({}, True), ({"historyMode": "paginated"}, False), ({"historyMode": None}, False),
-    ({"turns": [{}]}, False), ({"turns": None}, False),
-    ({"parentThreadId": SID}, False), ({"ephemeral": True}, False),
-    ({"sessionId": "foreign"}, False), ({"status": {"type": "active"}}, False),
-])
+@pytest.mark.parametrize(
+    "changes,expected",
+    [
+        ({}, True),
+        ({"historyMode": "paginated"}, False),
+        ({"historyMode": None}, False),
+        ({"turns": [{}]}, False),
+        ({"turns": None}, False),
+        ({"parentThreadId": SID}, False),
+        ({"ephemeral": True}, False),
+        ({"sessionId": "foreign"}, False),
+        ({"status": {"type": "active"}}, False),
+    ],
+)
 def test_complete_empty_native_read_never_infers_missing_or_paginated_history(
     server, workspace, changes, expected
 ):

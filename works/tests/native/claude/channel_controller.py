@@ -1198,7 +1198,6 @@ class Scenario:
             self.save()
 
 
-
 # Legacy Channels fixture URL predicate only; not product transport code.
 def endpoint(url):
     from urllib.parse import urlsplit
@@ -1225,7 +1224,6 @@ def endpoint(url):
     if created <= 0:
         raise ValueError("Claude channel child birth is invalid")
     return parts, int(match[1]), created
-
 
 
 if __name__ == "__main__":

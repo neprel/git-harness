@@ -29,7 +29,8 @@ class DirectInbox(Scenario):
         except (GitHarnessError, OSError, ValueError):
             return None
         if (
-            native.owner is None or native.session_id != SID
+            native.owner is None
+            or native.session_id != SID
             or native.owner.process != ProcessIdentity(self.view.pid, self.view.birth)
             or process_alive(native.owner.process) is not True
             or not native.endpoints.get("socket")
@@ -38,8 +39,16 @@ class DirectInbox(Scenario):
         return native
 
     def start_timer(self):
-        self.core("timer", "--every", "1h", "--check-interval", "1h", "--background",
-                  "--name", "inbox-never-fires")
+        self.core(
+            "timer",
+            "--every",
+            "1h",
+            "--check-interval",
+            "1h",
+            "--background",
+            "--name",
+            "inbox-never-fires",
+        )
         records = read_workers(self.target, "timers")
         assert len(records) == 1 and records[0]["status"] == "running"
         record = records[0]
@@ -48,16 +57,24 @@ class DirectInbox(Scenario):
         self.save()
 
     def run(self):
-        assert all(os.environ.get(key) == "1" for key in (
-            "DISABLE_TELEMETRY", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
-        ))
+        assert all(
+            os.environ.get(key) == "1"
+            for key in (
+                "DISABLE_TELEMETRY",
+                "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+            )
+        )
         assert not self.target.path.exists()
-        self.report.update(scope="direct configured Inbox; explicit history/resource cleanup",
-                           forced_fixture_cleanup=False, forced_worker_cleanup=False)
+        self.report.update(
+            scope="direct configured Inbox; explicit history/resource cleanup",
+            forced_fixture_cleanup=False,
+            forced_worker_cleanup=False,
+        )
         timer = None
         try:
-            self.view = View([self.client, "--session-id", SID], dict(os.environ),
-                             self.target.launch_directory)
+            self.view = View(
+                [self.client, "--session-id", SID], dict(os.environ), self.target.launch_directory
+            )
             self.report["native_tuis"] = 1
             self.onboard(ordinary=True)
             native = self.wait(self.selected)
@@ -65,8 +82,10 @@ class DirectInbox(Scenario):
             self.report["original_descriptor"] = descriptor
             self.report["original_owner"] = {
                 "agent_id": native.owner.agent_id,
-                "process": {"pid": native.owner.process.pid,
-                            "created_at": native.owner.process.created_at},
+                "process": {
+                    "pid": native.owner.process.pid,
+                    "created_at": native.owner.process.created_at,
+                },
             }
             self.wait_ready(native)
             self.start_timer()
@@ -95,9 +114,11 @@ class DirectInbox(Scenario):
             assert read_registration(self.target) == descriptor
             self.action("type-native-exit", b"/exit")
             self.wait(lambda: "❯/exit" in "".join(self.view.screen().split()))
-            self.action("submit-native-exit", b"\r", expected=lambda frame: (
-                "❯/exit" in "".join(frame.split())
-            ))
+            self.action(
+                "submit-native-exit",
+                b"\r",
+                expected=lambda frame: "❯/exit" in "".join(frame.split()),
+            )
             while self.view.status is None:
                 self.view.pump()
             assert self.view.status == 0 and process_alive(native.owner.process) is False
@@ -108,25 +129,38 @@ class DirectInbox(Scenario):
             store = HistoryStore(self.target)
             snapshot = store.snapshot()
             try:
-                require_channel_pair(snapshot.events[:2] if snapshot else (), native,
-                                     capsule.PAYLOAD, capsule.FIXED,
-                                     source=snapshot.source if snapshot else None,
-                                     output=self.output)
-                require_channel_pair(snapshot.events[2:] if snapshot else (), native,
-                                     capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED,
-                                     source=snapshot.source if snapshot else None,
-                                     output=self.output)
+                require_channel_pair(
+                    snapshot.events[:2] if snapshot else (),
+                    native,
+                    capsule.PAYLOAD,
+                    capsule.FIXED,
+                    source=snapshot.source if snapshot else None,
+                    output=self.output,
+                )
+                require_channel_pair(
+                    snapshot.events[2:] if snapshot else (),
+                    native,
+                    capsule.RESUME_PAYLOAD,
+                    capsule.RESUME_FIXED,
+                    source=snapshot.source if snapshot else None,
+                    output=self.output,
+                )
             except AssertionError:
                 with suppress(Exception):
-                    retain_closed_native_history(native, snapshot, None,
-                                                 Path(os.environ["CLAUDE_CONFIG_DIR"]), self.output)
+                    retain_closed_native_history(
+                        native, snapshot, None, Path(os.environ["CLAUDE_CONFIG_DIR"]), self.output
+                    )
                 raise
             pin = store.pin()
             self.core("sync", "--json")
             assert store.pin() == pin
-            self.report.update(result="passed", explicit_history_pair=True,
-                               explicit_repeat_noop=True, callbacks_no_bulk_history=True,
-                               stale_recipient_refused=True)
+            self.report.update(
+                result="passed",
+                explicit_history_pair=True,
+                explicit_repeat_noop=True,
+                callbacks_no_bulk_history=True,
+                stale_recipient_refused=True,
+            )
         finally:
             (self.output / "allow-response").touch()
             (self.output / "allow-resume-response").touch()
@@ -135,9 +169,9 @@ class DirectInbox(Scenario):
             try:
                 if timer is not None:
                     self.core("stop", "--timer", timer["id"])
-                    assert process_alive(
-                        ProcessIdentity(timer["pid"], timer["created_at"])
-                    ) is False
+                    assert (
+                        process_alive(ProcessIdentity(timer["pid"], timer["created_at"])) is False
+                    )
                     self.report["external_timer_explicit_cleanup"] = True
             except Exception as error:
                 cleanup_error = error

@@ -98,8 +98,11 @@ def _launched(request):
             facts = registration._snapshot(process)
             identity, uid, binary, args, cwd, environment = facts
             if (
-                uid != os.getuid() or cwd != request.launch_directory.resolve()
-                or len(args) != 5 or args[1] != "--remote" or args[3] != "resume"
+                uid != os.getuid()
+                or cwd != request.launch_directory.resolve()
+                or len(args) != 5
+                or args[1] != "--remote"
+                or args[3] != "resume"
                 or not args[2].startswith("unix:///")
                 or not registration.entry_matches(binary, args, cwd, environment)
                 or environment.get(registration.REGISTRATION) is None
@@ -112,18 +115,23 @@ def _launched(request):
                 continue
             if not process_descends(identity, parent):
                 continue
-            candidates.append((process, facts, args[2][len("unix://"):], sid))
+            candidates.append((process, facts, args[2][len("unix://") :], sid))
         except (OSError, ValueError, GitHarnessError, psutil.Error):
             continue
     if len(candidates) != 1:
         raise api.APIError("Codex launched frontend is absent or ambiguous")
     process, facts, endpoint, sid = candidates[0]
     identity, _, _, _, cwd, environment = facts
-    result = discover(replace(
-        request, launch_process=None, session_id=sid, endpoints={"socket": endpoint},
-        history_context=request.history_context if request.session_id == sid else None,
-        timeout=budget.remaining(),
-    ))
+    result = discover(
+        replace(
+            request,
+            launch_process=None,
+            session_id=sid,
+            endpoints={"socket": endpoint},
+            history_context=request.history_context if request.session_id == sid else None,
+            timeout=budget.remaining(),
+        )
+    )
     if (
         read_context.home(result.session) != storage.native_home(environment)
         or registration._snapshot(process) != facts
@@ -313,7 +321,9 @@ class OwnedAdapter(Adapter):
         budget = Budget(request.timeout)
         native = request.session
         if (
-            request.allow_empty and request.cursor is None and native.owner is not None
+            request.allow_empty
+            and request.cursor is None
+            and native.owner is not None
             and process_alive(native.owner.process) is False
             and storage.absent_source(native, budget.remaining())
         ):
@@ -338,9 +348,12 @@ class OwnedAdapter(Adapter):
                     ):
                         raise api.APIError("Codex native history root is unavailable")
                     if row.path is None:
-                        if (request.allow_empty and request.cursor is None
-                                and storage.absent_source(native, budget.remaining())
-                                and client.empty(native.session_id, native.launch_directory)):
+                        if (
+                            request.allow_empty
+                            and request.cursor is None
+                            and storage.absent_source(native, budget.remaining())
+                            and client.empty(native.session_id, native.launch_directory)
+                        ):
                             return MissingHistory(native, "empty")
                         raise api.APIError("Codex native history root is unavailable")
                 native = replace(native, history_path=row.path)

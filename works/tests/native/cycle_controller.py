@@ -532,7 +532,8 @@ class Cycle:
                 return None
             native = current_session(self.target, HARNESSES, self.positive_timeout(), data=data)
             if native.owner is None or not process_descends(
-                native.owner.process, ProcessIdentity(self.view.pid, self.view.birth),
+                native.owner.process,
+                ProcessIdentity(self.view.pid, self.view.birth),
             ):
                 return None
             if self.receiving_idle(native):
@@ -555,17 +556,27 @@ class Cycle:
         if native.harness == "claude":
             data = read_registration(self.target)
             current = current_session(self.target, HARNESSES, self.positive_timeout(), data=data)
-            if current != native or native.owner is None or not process_descends(
-                native.owner.process, ProcessIdentity(self.view.pid, self.view.birth),
+            if (
+                current != native
+                or native.owner is None
+                or not process_descends(
+                    native.owner.process,
+                    ProcessIdentity(self.view.pid, self.view.birth),
+                )
             ):
                 return False
             observed = claude_metadata.observe(
-                claude_context.home(native), native.owner.process.pid, native.session_id,
-                native.launch_directory, self.positive_timeout(),
+                claude_context.home(native),
+                native.owner.process.pid,
+                native.session_id,
+                native.launch_directory,
+                self.positive_timeout(),
             )
-            if (read_registration(self.target) != data
-                    or current_session(self.target, HARNESSES, self.positive_timeout(), data=data)
-                    != native):
+            if (
+                read_registration(self.target) != data
+                or current_session(self.target, HARNESSES, self.positive_timeout(), data=data)
+                != native
+            ):
                 return False
             self.report["claude_receiving_state"] = {
                 "oracle": "exact-pin native metadata; no public probe/safe-terminal claim",

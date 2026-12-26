@@ -269,8 +269,12 @@ def test_actual_four_case_layout_keeps_independent_history_and_exact_file_select
         return target, {}
 
     namespace = dict(
-        root=tmp_path, launch_case=launch_case, DEFAULTS=DEFAULTS, report=report, Path=Path,
-        registration_bytes=registration_bytes
+        root=tmp_path,
+        launch_case=launch_case,
+        DEFAULTS=DEFAULTS,
+        report=report,
+        Path=Path,
+        registration_bytes=registration_bytes,
     )
     exec(
         compile(ast.Module(body=setup.body[start:end], type_ignores=[]), str(source), "exec"),
@@ -474,7 +478,9 @@ def test_actual_initial_prefix_waits_for_verified_available_busy_without_message
         a="controlled-session",
         data=data,
         read_registration=lambda target: data,
-        current_session=current_session, HARNESSES={}, pid=123,
+        current_session=current_session,
+        HARNESSES={},
+        pid=123,
         registration_bytes=registration_bytes,
         reference=lambda native: ({"view": "/tmp/view", "url": "http://127.0.0.1"}, "backend"),
         wait_initial=wait_initial,
@@ -538,10 +544,12 @@ def test_actual_launch_case_refuses_foreign_current_owner_before_readiness(case,
         launch_directory=tmp_path / "foreign" if change == "cwd" else tmp_path,
     )
     (case.target.runtime_directory / "owners.json").unlink()
+
     def current(*args, **kwargs):
         if change == "dead":
             raise GitHarnessError("owner_unavailable", "synthetic Native unavailable")
         return captured
+
     scope = dict(
         target=case.target,
         selected=case.target.path,
@@ -549,7 +557,9 @@ def test_actual_launch_case_refuses_foreign_current_owner_before_readiness(case,
         native={"pid": 123},
         record={},
         read_registration=lambda target: json.loads(case.target.path.read_text()),
-        current_session=current, HARNESSES={}, registration_bytes=registration_bytes,
+        current_session=current,
+        HARNESSES={},
+        registration_bytes=registration_bytes,
     )
     with pytest.raises((AssertionError, GitHarnessError)):
         exec(
@@ -642,7 +652,8 @@ def test_root_family_checks_actual_session_continuity_and_original_worker(case, 
         target=case.target,
         captured=captured,
         read_registration=lambda _: case.payload,
-        current_session=lambda *args, **kwargs: current, HARNESSES={},
+        current_session=lambda *args, **kwargs: current,
+        HARNESSES={},
         registration_bytes=registration_bytes,
         worker_id="original-worker",
         read_workers=lambda *args: [{"id": "original-worker", "status": "running"}],
@@ -704,17 +715,22 @@ def test_cold_resumed_view_cannot_adopt_old_native_owner_as_available(available,
     assert len(calls) == 1 and calls[0][0][0] is old
 
 
-
 def test_readiness_preserves_absent_retired_file_without_creating_it(case):
     retired = case.target.runtime_directory / "owners.json"
     retired.unlink()
     original = registration_bytes(case.target)
     calls = []
+
     def check():
         calls.append(True)
         return SimpleNamespace(returncode=0, stdout=json.dumps(case.payload))
+
     result = wait_initial(
-        case.target, json.loads(original[0]), "controlled-session", original, check,
+        case.target,
+        json.loads(original[0]),
+        "controlled-session",
+        original,
+        check,
     )
     assert result.returncode == 0 and calls == [True]
     assert original[1] is None and not retired.exists()

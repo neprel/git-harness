@@ -231,7 +231,8 @@ def exercise(url, ids, target, environment):
     assert (
         current["agent_id"] == first_label
         and second.owner == captured.owner
-        and second.session_id == b and second.session_id != captured.session_id
+        and second.session_id == b
+        and second.session_id != captured.session_id
     )
     second_reference, second_backend = reference(second)
     assert second_backend == first_backend and second_reference["url"] == first_reference["url"]
@@ -240,6 +241,7 @@ def exercise(url, ids, target, environment):
         assert not closed, "TUI ended before captured worker self-exit"
         time.sleep(0.02)
     from git_harness.processes import ProcessIdentity
+
     old_worker = initial_workers[0]
     assert process_alive(ProcessIdentity(old_worker["pid"], old_worker["created_at"])) is False
     report["unrelated_root_new_recipient_and_old_timer_clean"] = True
@@ -257,7 +259,8 @@ def exercise(url, ids, target, environment):
     assert (
         current["agent_id"] == first_label
         and last.owner == captured.owner
-        and last.session_id == captured.session_id and last.session_id != second.session_id
+        and last.session_id == captured.session_id
+        and last.session_id != second.session_id
     )
     check(target, a, caller)
     report["root_child_root_same_binding_trigger_endpoints"] = True

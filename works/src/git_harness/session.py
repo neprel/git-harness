@@ -183,10 +183,7 @@ def validate_registration(data: dict) -> dict:
         from .history_origins import pending_record
 
         selected = data[data["harness"]]
-        if not (
-            pending_record(selected)
-            or pending_address(data["harness"], selected)
-        ):
+        if not (pending_record(selected) or pending_address(data["harness"], selected)):
             nonempty(selected["session_id"])
         if "triggers" in data:
             from .triggers import validate_definitions
@@ -337,7 +334,13 @@ def same_registration(left: dict | None, right: dict | None) -> bool:
 
 
 def current_session(
-    target, adapters, timeout, *, data=None, environment=None, _use_saved_origins=True,
+    target,
+    adapters,
+    timeout,
+    *,
+    data=None,
+    environment=None,
+    _use_saved_origins=True,
 ):
     """Capture one fresh Native association; saved origins supply location only."""
     from . import history_origins

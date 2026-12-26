@@ -184,7 +184,8 @@ def test_actual_owned_refusal_survives_existing_failure_export_without_private_l
     path.write_text("PRIVATE_NATIVE_TEXT\n" + OWNED_METADATA_WARNING + "\n")
     state = {"error_type": "RuntimeError", "error_file": "controller.py", "error_line": 904}
     assert controller.owned_startup_failed(
-        SimpleNamespace(path=tmp_path / "target", runtime_directory=runtime), state,
+        SimpleNamespace(path=tmp_path / "target", runtime_directory=runtime),
+        state,
     )
     # Publication uses the captured warning, not a later reread after cleanup.
     path.unlink()
@@ -236,7 +237,8 @@ def test_unrecognized_latest_owned_warning_stays_unknown_without_leaking_or_stal
     state = {"failure_observation": {"retained_owned_startup_warning": OWNED_METADATA_WARNING}}
     # The permanent marker remains a refusal even when its suffix is not known.
     assert controller.owned_startup_failed(
-        SimpleNamespace(path=tmp_path / "target", runtime_directory=runtime), state,
+        SimpleNamespace(path=tmp_path / "target", runtime_directory=runtime),
+        state,
     )
     assert "retained_owned_startup_warning" not in state["failure_observation"]
     assert failure_projection.closed_text_facts({"retained_owned_startup_warning": warning}) == {}

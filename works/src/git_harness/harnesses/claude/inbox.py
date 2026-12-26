@@ -63,12 +63,13 @@ def hook_endpoint(environment):
 
 def discover(request, *, expected_process=None):
     """Refresh an exact Native socket and read origin without a saved owner record."""
-    budget = Budget(
-        duration(DEFAULTS.timeout) if request.timeout is None else request.timeout
-    )
+    budget = Budget(duration(DEFAULTS.timeout) if request.timeout is None else request.timeout)
     native = NativeSession(
-        "claude", request.session_id, request.launch_directory.resolve(),
-        request.endpoints or {}, history_context=request.history_context,
+        "claude",
+        request.session_id,
+        request.launch_directory.resolve(),
+        request.endpoints or {},
+        history_context=request.history_context,
     )
     home = read_context.home(native) if native.history_context is not None else None
     address = endpoint(native.endpoints.get("socket"))
@@ -101,14 +102,16 @@ def discover(request, *, expected_process=None):
             raise supervisor.OwnedUnknown("Claude Inbox recipient changed during discovery")
     return DiscoverResult(
         replace(
-            native, owner=RuntimeOwner("", identity),
-            history_context=native.history_context or read_context.encode(
-                native, home, client_version=state.client_version
-            ),
+            native,
+            owner=RuntimeOwner("", identity),
+            history_context=native.history_context
+            or read_context.encode(native, home, client_version=state.client_version),
         ),
-        ("native Inbox peer", "current native SID/profile/cwd",),
+        (
+            "native Inbox peer",
+            "current native SID/profile/cwd",
+        ),
     )
-
 
 
 def bind_endpoint(native, value, timeout):
@@ -122,10 +125,17 @@ def bind_endpoint(native, value, timeout):
         raise supervisor.OwnedUnknown("Claude Native socket changed during resolution")
     from ..base import DiscoverRequest
 
-    result = discover(DiscoverRequest(
-        native.launch_directory, {}, native.session_id, {"socket": canonical},
-        history_context=native.history_context, timeout=budget.remaining(),
-    ), expected_process=native.owner.process)
+    result = discover(
+        DiscoverRequest(
+            native.launch_directory,
+            {},
+            native.session_id,
+            {"socket": canonical},
+            history_context=native.history_context,
+            timeout=budget.remaining(),
+        ),
+        expected_process=native.owner.process,
+    )
     if result.session.owner.process != native.owner.process:
         raise supervisor.OwnedUnknown("Claude Native socket belongs to another child")
     if endpoint(value) != address or endpoint(canonical) != (canonical, address[1]):
@@ -144,9 +154,11 @@ def metadata_endpoint(native, observed, timeout):
     if value is None:
         return {}
     if (
-        native.owner is None or observed.pid != native.owner.process.pid
+        native.owner is None
+        or observed.pid != native.owner.process.pid
         or observed.created_at != native.owner.process.created_at
-        or observed.session_id != native.session_id or observed.cwd != native.launch_directory
+        or observed.session_id != native.session_id
+        or observed.cwd != native.launch_directory
     ):
         raise supervisor.OwnedUnknown("Claude Native socket observation belongs to another child")
     budget = Budget(timeout)
@@ -154,17 +166,22 @@ def metadata_endpoint(native, observed, timeout):
     result = bind_endpoint(native, value, budget.remaining())
     canonical = result["socket"]
     current = metadata.observe(
-        read_context.home(native), native.owner.process.pid, native.session_id,
-        native.launch_directory, budget.remaining(),
+        read_context.home(native),
+        native.owner.process.pid,
+        native.session_id,
+        native.launch_directory,
+        budget.remaining(),
     )
     latest = getattr(current, "messaging_socket", None)
     if (
-        latest is None or endpoint(latest) != address
+        latest is None
+        or endpoint(latest) != address
         or endpoint(canonical) != (canonical, address[1])
     ):
         raise supervisor.OwnedUnknown("Claude Native messaging publication changed")
     budget.remaining()
     return {"socket": canonical}
+
 
 def verify(native, timeout, *, registration_path=None):
     """Check actual Native process/profile/SID and the selected descriptor only."""
@@ -221,9 +238,12 @@ def probe(request):
             client.connect(address[0])
             if peer_identity(client) != (request.session.owner.process.pid, os.geteuid()):
                 raise supervisor.OwnedUnknown("Claude Inbox peer changed")
-            if verify(
-                request.session, budget.remaining(), registration_path=request.registration_path
-            )[0] != address:
+            if (
+                verify(
+                    request.session, budget.remaining(), registration_path=request.registration_path
+                )[0]
+                != address
+            ):
                 raise supervisor.OwnedUnknown("Claude Inbox endpoint changed")
         if request.registration_path is not None and request.registration_path != target.path:
             return ProbeResult(None, Activity.UNKNOWN, "Claude selected target changed")
@@ -265,9 +285,10 @@ def send(request):
             client.connect(address[0])
             if (
                 peer_identity(client) != (native.owner.process.pid, os.geteuid())
-                or verify(
-                    native, budget.remaining(), registration_path=request.registration_path
-                )[0] != address
+                or verify(native, budget.remaining(), registration_path=request.registration_path)[
+                    0
+                ]
+                != address
             ):
                 raise supervisor.OwnedUnknown("Claude Inbox Socket changed")
             client.settimeout(budget.remaining())
@@ -290,16 +311,15 @@ def preserve_endpoint(native, target, timeout=None):
     if not target.path.exists():
         return native
     data = read_registration(target)
-    if (
-        data["harness"] != "claude"
-        or data["claude"].get("session_id") != native.session_id
-    ):
+    if data["harness"] != "claude" or data["claude"].get("session_id") != native.session_id:
         return native
     context = native.history_context
     try:
         origins = {
-            saved.history_context for saved in history_origins.load(target)
-            if saved.harness == "claude" and saved.session_id == native.session_id
+            saved.history_context
+            for saved in history_origins.load(target)
+            if saved.harness == "claude"
+            and saved.session_id == native.session_id
             and saved.launch_directory == native.launch_directory
             and read_context.home(saved) == read_context.home(native)
         }
@@ -310,11 +330,16 @@ def preserve_endpoint(native, target, timeout=None):
     endpoints = dict(native.endpoints)
     if "socket" not in endpoints and data["claude"].get("socket") and native.owner is not None:
         try:
-            observed = discover(DiscoverRequest(
-                native.launch_directory, {}, native.session_id,
-                {"socket": data["claude"]["socket"]}, history_context=native.history_context,
-                timeout=timeout,
-            )).session
+            observed = discover(
+                DiscoverRequest(
+                    native.launch_directory,
+                    {},
+                    native.session_id,
+                    {"socket": data["claude"]["socket"]},
+                    history_context=native.history_context,
+                    timeout=timeout,
+                )
+            ).session
             if (
                 observed.owner.process == native.owner.process
                 and observed.session_id == native.session_id

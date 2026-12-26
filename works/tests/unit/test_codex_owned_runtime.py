@@ -67,20 +67,30 @@ def test_launched_remote_view_is_separate_from_backend_and_uses_exact_process_tr
     monkeypatch.setattr(registration, "_snapshot", snapshot)
     if change == "duplicate":
         original_children = psutil.Process.children
-        monkeypatch.setattr(psutil.Process, "children", lambda process, **kw: (
-            [psutil.Process(child.pid), psutil.Process(child.pid)]
-            if process.pid == os.getpid() else original_children(process, **kw)
-        ))
+        monkeypatch.setattr(
+            psutil.Process,
+            "children",
+            lambda process, **kw: (
+                [psutil.Process(child.pid), psutil.Process(child.pid)]
+                if process.pid == os.getpid()
+                else original_children(process, **kw)
+            ),
+        )
+
     def backend(request):
         assert request.launch_process is None and request.session_id == native.session_id
         assert request.endpoints == {"socket": "/exact/native.sock"}
         assert request.registration_path == target
         return DiscoverResult(native, ("separately checked backend",))
+
     monkeypatch.setattr(runtime, "discover", backend)
     request = DiscoverRequest(
-        workspace.work, workspace.environment, native.session_id if change != "sid" else
-        "01900000-0000-7000-8000-000000000099", registration_path=target,
-        launch_process=current(), timeout=1,
+        workspace.work,
+        workspace.environment,
+        native.session_id if change != "sid" else "01900000-0000-7000-8000-000000000099",
+        registration_path=target,
+        launch_process=current(),
+        timeout=1,
     )
     if change is None:
         result = runtime._launched(request)
@@ -136,9 +146,9 @@ def live(native, workspace, monkeypatch):
 
     monkeypatch.setattr(owned, "server", facts)
     physical = Path("/tmp/verified-native.sock")
-    monkeypatch.setattr(owned, "endpoint_identity", lambda endpoint: owned.Endpoint(
-        (1, 1), physical, (2, 2)
-    ))
+    monkeypatch.setattr(
+        owned, "endpoint_identity", lambda endpoint: owned.Endpoint((1, 1), physical, (2, 2))
+    )
 
     class Client:
         def __init__(self, endpoint, process, home, timeout):
@@ -606,14 +616,18 @@ def test_live_absent_rollout_needs_complete_sdk_empty_and_fresh_request(
     live.row = replace(live.row, path=None)
     selected = replace(native, history_path=None)
     checks = []
+
     def empty(client, sid, cwd):
         checks.append((sid, cwd))
         return change != "nonempty"
+
     monkeypatch.setattr(api.Client, "empty", empty, raising=False)
     if change == "known-source":
         selected = native
     request = ReadHistoryRequest(
-        selected, 1, cursor=before.cursor if change == "prior-cursor" else None,
+        selected,
+        1,
+        cursor=before.cursor if change == "prior-cursor" else None,
         allow_empty=change != "no-opt-in",
     )
     if change is None:

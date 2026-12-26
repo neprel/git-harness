@@ -172,9 +172,7 @@ def positive_message(tmp_path, monkeypatch):
     case.wait_screen = wait
     case.cli = Mock(return_value=subprocess.CompletedProcess([], 0, "Message sent.\n", ""))
     monkeypatch.setattr(controller, "read_registration", lambda _: identity["descriptor"].copy())
-    monkeypatch.setattr(
-        controller, "current_session", lambda *args, **kwargs: identity["native"]
-    )
+    monkeypatch.setattr(controller, "current_session", lambda *args, **kwargs: identity["native"])
     monkeypatch.setattr(controller, "process_alive", lambda *_: identity["alive"])
     return SimpleNamespace(case=case, native=native, identity=identity)
 

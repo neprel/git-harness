@@ -434,19 +434,26 @@ def _observe_probe_call(phase, callback):
                             break
                         name = frame.tb_frame.f_code.co_filename.replace("\\", "/")
                         if "/git_harness/" in name and 0 < frame.tb_lineno <= 999999:
-                            point = {"file": Path(name).name,
-                                     "function": frame.tb_frame.f_code.co_name[:80],
-                                     "line": frame.tb_lineno}
+                            point = {
+                                "file": Path(name).name,
+                                "function": frame.tb_frame.f_code.co_name[:80],
+                                "line": frame.tb_lineno,
+                            }
                         frame = frame.tb_next
                     code = getattr(error, "code", None)
                     errno = getattr(error, "errno", None)
-                    report.setdefault("discover_failure", {
-                        "class": type(error).__name__[:64],
-                        "code": code if isinstance(code, str) and re.fullmatch(
-                            r"[a-zA-Z_][a-zA-Z_0-9]{0,63}", code) else None,
-                        "errno": errno if type(errno) is int and 0 <= errno <= 65535 else None,
-                        "site": point,
-                    })
+                    report.setdefault(
+                        "discover_failure",
+                        {
+                            "class": type(error).__name__[:64],
+                            "code": code
+                            if isinstance(code, str)
+                            and re.fullmatch(r"[a-zA-Z_][a-zA-Z_0-9]{0,63}", code)
+                            else None,
+                            "errno": errno if type(errno) is int and 0 <= errno <= 65535 else None,
+                            "site": point,
+                        },
+                    )
                 facts = report["failure_observation"]
                 if facts.get("probe_error_phase") is None:
                     metadata = (None,) * 5
@@ -498,11 +505,15 @@ def _observe_probe_exchange(callback):
         selected = False
         try:
             if request.get("operation") == "probe" and set(request) == {
-                "version", "operation", "agent_id", "session_id"
+                "version",
+                "operation",
+                "agent_id",
+                "session_id",
             }:
                 data = read_registration(target)
                 selected = (
-                    data["harness"] == "pi" and data["agent_id"] == request["agent_id"]
+                    data["harness"] == "pi"
+                    and data["agent_id"] == request["agent_id"]
                     and data["pi"]["session_id"] == request["session_id"]
                     and data["pi"].get("socket") == endpoint
                 )
@@ -520,6 +531,7 @@ def _observe_probe_exchange(callback):
             if selected:
                 protocol.json = previous_json
             _probe_capture.selected = previous_flag
+
     return observed
 
 
@@ -553,8 +565,9 @@ def state():
 
     data = read_registration(target)
     try:
-        session = _with_pty_pump(current_session, target, HARNESSES,
-                                 budget(DEFAULT_TIMEOUT), data=data, environment=env)
+        session = _with_pty_pump(
+            current_session, target, HARNESSES, budget(DEFAULT_TIMEOUT), data=data, environment=env
+        )
         owner = session.owner
         alive = process_alive(owner.process) if owner is not None else None
         facts.update(owner_present=owner is not None, owner_alive=alive)
@@ -655,10 +668,7 @@ try:
         capture_output=True,
     )
     report["actions"].append({"busy-send-exit": result.returncode, "stderr": result.stderr})
-    assert (
-        result.returncode == 0
-        and result.stdout == "Message sent.\n"
-    )
+    assert result.returncode == 0 and result.stdout == "Message sent.\n"
     (OUT / "release-main-1").write_text("release fixed first response")
     a.wait(
         lambda: (
@@ -676,8 +686,14 @@ try:
     row = workers[0]
     timer_identity = ProcessIdentity(row["pid"], row["created_at"])
     timer_record = WorkerRecord(
-        row["id"], "timers", row["pid"], row["created_at"], row["agent_id"],
-        row["cwd"], tuple(row["command"]), row.get("name"),
+        row["id"],
+        "timers",
+        row["pid"],
+        row["created_at"],
+        row["agent_id"],
+        row["cwd"],
+        tuple(row["command"]),
+        row.get("name"),
     )
     timer_capture = (timer_record, _worker_state(target, timer_record))
     reload_offset = len(a.output)
@@ -694,14 +710,17 @@ try:
     assert not Path(reloaded.endpoints["socket"]).exists()
     post_exit = store.snapshot()
     assert [(str(e.role), e.content.text) for e in post_exit.events] == [
-        ("user", SEED), ("assistant", "TASK014_INSTALLED_REPLY_1"),
-        ("user", FOLLOWUP), ("assistant", "TASK014_INSTALLED_REPLY_2"),
+        ("user", SEED),
+        ("assistant", "TASK014_INSTALLED_REPLY_1"),
+        ("user", FOLLOWUP),
+        ("assistant", "TASK014_INSTALLED_REPLY_2"),
     ]
     assert post_exit.source == SourceIdentity("pi", initial.session_id)
     assert ended_timer(timer_identity), "captured timer PID/birth has not positively ended"
     report["timer_process_ended"] = True
     report["external_timer_before_fixture_cleanup"] = {
-        "record": asdict(timer_record), "proof": timer_capture[1],
+        "record": asdict(timer_record),
+        "proof": timer_capture[1],
         "rows": read_workers(target, "timers"),
     }
     assert stop_captured_workers(target, [timer_capture], budget(3))

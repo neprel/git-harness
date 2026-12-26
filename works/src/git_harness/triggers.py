@@ -225,10 +225,13 @@ def save(target, kind, name, configuration, owner, timeout, *, native=None):
                     not same_association(kind, state["definition"], definition)
                     or captured_owner(state["owner"]).agent_id != owner.agent_id
                     or captured_owner(state["owner"]).process != owner.process
-                    or state.get("recipient") != {
-                        "harness": native.harness, "session_id": native.session_id,
+                    or state.get("recipient")
+                    != {
+                        "harness": native.harness,
+                        "session_id": native.session_id,
                         "endpoints": {
-                            key: value for key, value in native.endpoints.items()
+                            key: value
+                            for key, value in native.endpoints.items()
                             if key in {"socket", "url", "api_address"}
                         },
                     }
@@ -385,10 +388,7 @@ def remove(target, kind, name, timeout):
         latest = read_registration(target)
         latest_groups = latest.get("triggers", {})
         latest_definitions = latest_groups.get(kind, {})
-        if (
-            not same_registration(latest, data)
-            or latest_definitions.get(name) != definitions[name]
-        ):
+        if not same_registration(latest, data) or latest_definitions.get(name) != definitions[name]:
             raise GitHarnessError(
                 "trigger_changed",
                 "configuration or owner changed during removal",
@@ -477,9 +477,9 @@ def restore(target, native, child, *, warning, created=None):
                 return
             try:
                 current = read_registration(target)
-                if not worker_is_current(WorkerSpec(
-                    target, kind, native.owner, {}, (), native=native
-                )):
+                if not worker_is_current(
+                    WorkerSpec(target, kind, native.owner, {}, (), native=native)
+                ):
                     return
                 association = {"name": name, "configuration": configuration}
                 require_definition(target, kind, association)
@@ -519,8 +519,7 @@ def summaries(target, data, reports):
 
     selected = data[data["harness"]]
     selected_endpoints = {
-        key: value for key, value in selected.items()
-        if key in {"socket", "url", "api_address"}
+        key: value for key, value in selected.items() if key in {"socket", "url", "api_address"}
     }
     result = {}
     for kind, named in data.get("triggers", {}).items():
@@ -541,7 +540,8 @@ def summaries(target, data, reports):
                             kind, association, {"name": name, "configuration": configuration}
                         )
                         and report.get("agent_id") == data["agent_id"]
-                        and state.get("recipient") == {
+                        and state.get("recipient")
+                        == {
                             "harness": data["harness"],
                             "session_id": selected.get("session_id"),
                             "endpoints": selected_endpoints,

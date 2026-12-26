@@ -90,7 +90,8 @@ def _fresh_session(request, *, budget=None, source=None):
         return False
     native = source if source is not None else native_session(target, data)
     if (
-        native.harness != "codex" or native.session_id != request.session_id
+        native.harness != "codex"
+        or native.session_id != request.session_id
         or native.history_context is None
     ):
         return False
@@ -259,10 +260,12 @@ def finalize(receipt, adapters, environment):
             adapters,
             environment,
             SyncRequest(
-                duration(DEFAULTS.timeout), enable=False,
+                duration(DEFAULTS.timeout),
+                enable=False,
                 expected_owner=receipt.owner,
                 expected_source=SourceIdentity("codex", receipt.session_id),
-                require_owner=True, allow_empty=True,
+                require_owner=True,
+                allow_empty=True,
             ),
         )
     except (GitHarnessError, OSError, ValueError, RuntimeError) as error:
@@ -272,6 +275,7 @@ def finalize(receipt, adapters, environment):
         )
         return False
     return True
+
 
 @contextmanager
 def _cleanup_signals():
@@ -373,9 +377,13 @@ def run(target, cwd, environment, requested, adapters):
                 raise api.APIError("Codex empty-session source changed during startup")
             sid = row.session_id
             native = owned.native(row, endpoint, identity, home)
-            native = replace(native, endpoints={
-                **native.endpoints, **_visible_endpoints(native, tui, environment, budget)
-            })
+            native = replace(
+                native,
+                endpoints={
+                    **native.endpoints,
+                    **_visible_endpoints(native, tui, environment, budget),
+                },
+            )
             from ...session import current_session, same_native_recipient
             from .runtime import OwnedAdapter
 
@@ -384,25 +392,33 @@ def run(target, cwd, environment, requested, adapters):
             publish = same_registration(latest, before)
             if not publish and latest is not None:
                 try:
-                    current = current_session(target, {**adapters, "codex": adapter},
-                                              budget.remaining(), data=latest,
-                                              environment=environment)
+                    current = current_session(
+                        target,
+                        {**adapters, "codex": adapter},
+                        budget.remaining(),
+                        data=latest,
+                        environment=environment,
+                    )
                     publish = same_native_recipient(
-                        replace(native, owner=replace(
-                            native.owner, agent_id=current.owner.agent_id
-                        )),
+                        replace(
+                            native, owner=replace(native.owner, agent_id=current.owner.agent_id)
+                        ),
                         current,
                     )
                 except (GitHarnessError, OSError, ValueError, psutil.Error):
                     publish = False
             if publish:
                 registered = register(
-                    target, native, adapter, budget.remaining(),
-                    adapters={**adapters, "codex": adapter}, expected_registration=latest,
+                    target,
+                    native,
+                    adapter,
+                    budget.remaining(),
+                    adapters={**adapters, "codex": adapter},
+                    expected_registration=latest,
                 )
-                captured = replace(native, owner=replace(
-                    native.owner, agent_id=registered["agent_id"]
-                ))
+                captured = replace(
+                    native, owner=replace(native.owner, agent_id=registered["agent_id"])
+                )
                 receipt = Receipt(target, sid, captured.owner, native=captured)
         code = _wait_native(tui, backend)
         code = code if code >= 0 else 128 - code

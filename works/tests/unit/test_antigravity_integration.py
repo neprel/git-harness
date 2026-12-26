@@ -410,10 +410,18 @@ def test_reconfigure_after_interpreter_relocation_keeps_one_original_delegate(wo
     configuration.configure(older)
     local = workspace.work / configuration.LOCAL_SETTINGS
     hooks = workspace.work / configuration.LOCAL_HOOKS
-    value = {"git-harness": {"Stop": [{
-        "type": "command", "command": "exec " + shlex.join(
-            (*configuration.invocation(older.executable), "--completed-turn")), "timeout": 3,
-    }]}}
+    value = {
+        "git-harness": {
+            "Stop": [
+                {
+                    "type": "command",
+                    "command": "exec "
+                    + shlex.join((*configuration.invocation(older.executable), "--completed-turn")),
+                    "timeout": 3,
+                }
+            ]
+        }
+    }
     foreign = {
         "type": "command",
         "command": value["git-harness"]["Stop"][0]["command"] + " --user-option",

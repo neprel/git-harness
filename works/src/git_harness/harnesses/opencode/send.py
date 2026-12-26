@@ -24,7 +24,8 @@ def send(request):
         value, _ = reference(native)
         target = (
             request.registration_path.resolve()
-            if request.registration_path is not None else Path(value["target"])
+            if request.registration_path is not None
+            else Path(value["target"])
         )
         before = current(native, budget.remaining(), target=target)
         if before["state"] != "root" or before["session_id"] != native.session_id:

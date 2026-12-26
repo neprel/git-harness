@@ -21,7 +21,8 @@ def assertion(site):
         node = next(
             node
             for node in ast.walk(tree)
-            if isinstance(node, ast.Assert) and "result.returncode == 0" in ast.unparse(node.test)
+            if isinstance(node, ast.Assert)
+            and "result.returncode == 0" in ast.unparse(node.test)
             and "Message sent." in ast.unparse(node.test)
         )
     else:

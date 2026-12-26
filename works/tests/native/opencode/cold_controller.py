@@ -410,7 +410,8 @@ try:
 
     before_provider = json.loads((out / "provider-count.json").read_text())["requests"]
     proof = (
-        *registration_bytes(target), store.index_path.read_bytes(),
+        *registration_bytes(target),
+        store.index_path.read_bytes(),
     )
     before_files = files()
     before_commands = commands()
@@ -418,14 +419,16 @@ try:
     assert preview.returncode == 5, (preview.returncode, preview.stdout, preview.stderr)
     assert files() == before_files and commands() == before_commands and not native_processes()
     assert proof == (
-        *registration_bytes(target), store.index_path.read_bytes(),
+        *registration_bytes(target),
+        store.index_path.read_bytes(),
     )
     progress("history-read")
     repeated = cli(["sync", "--target", str(target.path), "--json"], base, launch)
     assert repeated.returncode == 0, (repeated.stdout, repeated.stderr)
     assert json.loads(repeated.stdout)["added_count"] == 0
     assert proof == (
-        *registration_bytes(target), store.index_path.read_bytes(),
+        *registration_bytes(target),
+        store.index_path.read_bytes(),
     )
     assert service_bytes() == absent_service and not native_processes()
     assert any(
@@ -524,8 +527,12 @@ try:
     replacement = json.loads(service_file.read_text())
     assert replacement["pid"] != info["pid"] and psutil.Process(replacement["pid"]).is_running()
     api = Client(Endpoint(replacement["url"], password=replacement["password"]), replacement["pid"])
-    wait_for(lambda: read_registration(target)["opencode"].get("socket")
-             != old_data["opencode"].get("socket"))
+    wait_for(
+        lambda: (
+            read_registration(target)["opencode"].get("socket")
+            != old_data["opencode"].get("socket")
+        )
+    )
     current = read_registration(target)
     new = current_session(target, HARNESSES, 15, data=current)
     assert current["agent_id"] == old_data["agent_id"]

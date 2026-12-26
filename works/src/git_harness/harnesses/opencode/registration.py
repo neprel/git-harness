@@ -163,7 +163,8 @@ def _native(context, target):
     )
     if selected is not None and selected["database"] != ":memory:":
         native = replace(
-            native, history_context=read_context.encode(selected, target.launch_directory),
+            native,
+            history_context=read_context.encode(selected, target.launch_directory),
         )
     from ...tmux import TmuxTransport
 
@@ -191,12 +192,12 @@ def run(pipe):
         row = current(native, 5, target=target.path)
         if row["state"] != "root" or row["session_id"] != native.session_id:
             raise ValueError("OpenCode selected root changed before registration")
-        data = register(target, native, HARNESSES["opencode"], 5,
-                        adapters=HARNESSES, select=False)
+        data = register(target, native, HARNESSES["opencode"], 5, adapters=HARNESSES, select=False)
         row = current(native, 5, target=target.path)
         if (
             not same_registration(read_registration(target), data)
-            or row["state"] != "root" or row["session_id"] != native.session_id
+            or row["state"] != "root"
+            or row["session_id"] != native.session_id
         ):
             raise ValueError("OpenCode selected root changed during registration")
         pipe.write({"operation": "result", "descriptor": data})

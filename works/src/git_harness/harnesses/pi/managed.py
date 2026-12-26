@@ -201,7 +201,11 @@ def live_read(request):
             raise HistoryConflict("Pi SDK branch changed during cached observation")
 
     return cached_history(
-        request, path, lambda: _read_live(request, first, budget), branch=first, verify=verify,
+        request,
+        path,
+        lambda: _read_live(request, first, budget),
+        branch=first,
+        verify=verify,
     )
 
 

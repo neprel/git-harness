@@ -208,8 +208,9 @@ def pending_case(tmp_path):
 
 
 @pytest.mark.parametrize("available", [True, False])
-def test_pending_requires_actual_helper_and_preserves_closed_projection(monkeypatch, tmp_path,
-                                                                      available):
+def test_pending_requires_actual_helper_and_preserves_closed_projection(
+    monkeypatch, tmp_path, available
+):
     from git_harness.processes import ProcessIdentity
 
     case = pending_case(tmp_path)

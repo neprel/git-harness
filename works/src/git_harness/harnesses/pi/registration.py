@@ -23,6 +23,7 @@ from .history import _load
 class PublicationRefused(RuntimeError):
     """Native context is verified; only ordinary Core publication failed."""
 
+
 def selected_file(value):
     path = read_context.path(value)
     if path.is_symlink() or (path.exists() and not path.is_file()):
@@ -40,8 +41,6 @@ def target_for(context, environment):
     if target.launch_directory != launch:
         raise ValueError("Pi Core target launch directory differs")
     return target
-
-
 
 
 def registration(context, endpoint, target, identity, budget, adapters, environment):
@@ -83,7 +82,12 @@ def registration(context, endpoint, target, identity, budget, adapters, environm
             },
         )
         committed = register(
-            target, session, adapters["pi"], budget.remaining(), adapters=adapters, select=False,
+            target,
+            session,
+            adapters["pi"],
+            budget.remaining(),
+            adapters=adapters,
+            select=False,
         )
     except (GitHarnessError, OSError, ValueError) as error:
         raise PublicationRefused("Pi Core publication is unavailable") from error
@@ -113,8 +117,11 @@ def handle(mode, value, budget, adapters):
             f"{os.path.realpath('/tmp')}/gh-pi-{os.geteuid()}-{identity.pid}-"
             f"{int(identity.created_at * 1_000_000)}"
         )
-        return {"target": str(target.path), "launch_directory": str(target.launch_directory),
-                "directory": directory}
+        return {
+            "target": str(target.path),
+            "launch_directory": str(target.launch_directory),
+            "directory": directory,
+        }
     if mode == "register":
         if value["target"] != str(target.path) or context["closing"]:
             raise ValueError("Pi native registration target/state changed")
@@ -236,19 +243,23 @@ def main(arguments=None):
     ) as error:
         # Fixed codes only: never print native payloads, argv, paths or exception
         # details from the caller/OS into the TUI or a persisted diagnostic.
-        stage = "native_publication" if isinstance(error, PublicationRefused) else {
-            "Pi native context fields differ": "native_context",
-            "Pi native interactive mode differs": "native_mode",
-            "Pi native parent identity differs": "native_parent",
-            "Pi native parent command differs": "native_command",
-            "Pi native extension selection is unverified": "native_route",
-            "Pi native interactive extension route is unverified": "native_route",
-            "Pi installed extension differs": "native_resource",
-            "Pi native parent changed": "native_changed",
-            "Pi native Node build differs": "native_build",
-            "Pi native CLI build differs": "native_build",
-            "Pi native modules differ from the verified build": "native_build",
-        }.get(str(error), "native_operation")
+        stage = (
+            "native_publication"
+            if isinstance(error, PublicationRefused)
+            else {
+                "Pi native context fields differ": "native_context",
+                "Pi native interactive mode differs": "native_mode",
+                "Pi native parent identity differs": "native_parent",
+                "Pi native parent command differs": "native_command",
+                "Pi native extension selection is unverified": "native_route",
+                "Pi native interactive extension route is unverified": "native_route",
+                "Pi installed extension differs": "native_resource",
+                "Pi native parent changed": "native_changed",
+                "Pi native Node build differs": "native_build",
+                "Pi native CLI build differs": "native_build",
+                "Pi native modules differ from the verified build": "native_build",
+            }.get(str(error), "native_operation")
+        )
         print("git-harness Pi helper unverified: " + stage, file=sys.stderr)
         try:
             diagnostic = _error_diagnostic(error, args)

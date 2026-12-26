@@ -183,9 +183,13 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
                 candidates = []
                 for process in [pane, *pane.children(recursive=True)]:
                     argv = process.cmdline()
-                    if (process.uids().real != os.getuid() or str(directory) != process.cwd()
-                            or len(argv) != 4 or argv[1] != expected_program
-                            or argv[3] != "new-owned"):
+                    if (
+                        process.uids().real != os.getuid()
+                        or str(directory) != process.cwd()
+                        or len(argv) != 4
+                        or argv[1] != expected_program
+                        or argv[3] != "new-owned"
+                    ):
                         continue
                     plan = Path(argv[2])
                     assert plan.parent == root and plan.resolve() == plan

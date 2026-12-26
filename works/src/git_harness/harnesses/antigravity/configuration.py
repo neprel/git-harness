@@ -108,7 +108,8 @@ def configure(request):
     hooks_path = request.config_directory / LOCAL_HOOKS
     hooks = (
         json_edit(hooks_path, lambda value: merge_hooks(value, request.executable))
-        if hooks_path.exists() or hooks_path.is_symlink() else None
+        if hooks_path.exists() or hooks_path.is_symlink()
+        else None
     )
     if hooks is not None:
         hooks.validate()
@@ -123,9 +124,13 @@ def configure(request):
                 edit.path, edit.action, "Antigravity local session-only current-ID settings"
             ),
             *(
-                (ConfigurationChange(
-                    hooks.path, hooks.action, "Remove owned obsolete bulk-checkpoint hook"
-                ),) if hooks is not None else ()
+                (
+                    ConfigurationChange(
+                        hooks.path, hooks.action, "Remove owned obsolete bulk-checkpoint hook"
+                    ),
+                )
+                if hooks is not None
+                else ()
             ),
         ),
         (

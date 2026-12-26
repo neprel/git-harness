@@ -1816,8 +1816,9 @@ def test_private_loss_observer_error_never_replaces_original_assertion(tmp_path,
 
 
 @pytest.mark.parametrize("change", ["current", "owner", "pid", "birth", "sid", "ended"])
-def test_fixture_current_requires_the_exact_observed_native_child(workspace, processes,
-                                                                 monkeypatch, change):
+def test_fixture_current_requires_the_exact_observed_native_child(
+    workspace, processes, monkeypatch, change
+):
     import sys
     from types import SimpleNamespace
 
@@ -1840,20 +1841,34 @@ def test_fixture_current_requires_the_exact_observed_native_child(workspace, pro
         child.wait(timeout=2)
     target = Target(workspace.work / "agent.json", workspace.work)
     target.path.write_text("{}")
-    selected = NativeSession("antigravity", "another" if change == "sid" else "selected",
-                             workspace.work, owner=None if change == "owner"
-                             else RuntimeOwner("stable", observed))
+    selected = NativeSession(
+        "antigravity",
+        "another" if change == "sid" else "selected",
+        workspace.work,
+        owner=None if change == "owner" else RuntimeOwner("stable", observed),
+    )
     actor = controller.Actor.__new__(controller.Actor)
     actor.target, actor.native, actor.sid = target, identity, "selected"
-    monkeypatch.setattr(controller, "read_registration", lambda *args: {
-        "harness": "antigravity", "antigravity": {"session_id": "selected"},
-    })
+    monkeypatch.setattr(
+        controller,
+        "read_registration",
+        lambda *args: {
+            "harness": "antigravity",
+            "antigravity": {"session_id": "selected"},
+        },
+    )
     monkeypatch.setattr(controller, "current_session", lambda *args, **kwargs: selected)
     requests = []
-    monkeypatch.setitem(controller.HARNESSES, "antigravity", SimpleNamespace(
-        probe=lambda request: requests.append(request)
-        or ProbeResult(True, Activity.IDLE, "synthetic Native observation"),
-    ))
+    monkeypatch.setitem(
+        controller.HARNESSES,
+        "antigravity",
+        SimpleNamespace(
+            probe=lambda request: (
+                requests.append(request)
+                or ProbeResult(True, Activity.IDLE, "synthetic Native observation")
+            ),
+        ),
+    )
     if change == "current":
         assert actor.current()[0] is selected and actor.selected_native is selected
     else:
@@ -1866,7 +1881,11 @@ def test_fixture_current_requires_the_exact_observed_native_child(workspace, pro
 @pytest.mark.parametrize("foreign", [False, True])
 @pytest.mark.parametrize("changed", [False, True])
 def test_read_facts_uses_current_child_and_readonly_descriptor_basis(
-    workspace, processes, monkeypatch, foreign, changed,
+    workspace,
+    processes,
+    monkeypatch,
+    foreign,
+    changed,
 ):
     import sys
     from types import SimpleNamespace
@@ -1880,22 +1899,37 @@ def test_read_facts_uses_current_child_and_readonly_descriptor_basis(
     child = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
     process = psutil.Process(child.pid)
     identity = ProcessIdentity(process.pid, process.create_time())
-    selected = NativeSession("antigravity", "selected", workspace.work,
-                             owner=RuntimeOwner("stable", ProcessIdentity(
-                                 psutil.Process().pid, psutil.Process().create_time(),
-                             ) if foreign else identity))
+    selected = NativeSession(
+        "antigravity",
+        "selected",
+        workspace.work,
+        owner=RuntimeOwner(
+            "stable",
+            ProcessIdentity(
+                psutil.Process().pid,
+                psutil.Process().create_time(),
+            )
+            if foreign
+            else identity,
+        ),
+    )
     target = Target(workspace.work / "agent.json", workspace.work)
-    data = {"agent_id": "stable", "harness": "antigravity",
-            "antigravity": {"session_id": "selected"}}
+    data = {
+        "agent_id": "stable",
+        "harness": "antigravity",
+        "antigravity": {"session_id": "selected"},
+    }
     atomic_json(target.path, data)
     monkeypatch.setattr(hook.runtime, "selected", lambda *args: target)
     monkeypatch.setattr(hook, "current_session", lambda *args, **kwargs: selected)
     requests = []
+
     def read(request):
         requests.append(request)
         if changed:
             atomic_json(target.path, {**data, "triggers": {}})
         return SimpleNamespace(events=(), cursor=SimpleNamespace(record_count=0))
+
     monkeypatch.setitem(hook.HARNESSES, "antigravity", SimpleNamespace(read_history=read))
     facts = hook.read_facts(process, workspace.work)
     assert len(requests) == (not foreign)
@@ -1909,9 +1943,10 @@ def test_read_facts_uses_current_child_and_readonly_descriptor_basis(
     assert not target.runtime_directory.exists()
 
 
-
 def test_managed_pending_address_polls_without_probe_until_real_child_sid(
-    workspace, processes, monkeypatch,
+    workspace,
+    processes,
+    monkeypatch,
 ):
     import sys
     from types import SimpleNamespace
@@ -1926,48 +1961,70 @@ def test_managed_pending_address_polls_without_probe_until_real_child_sid(
     child = processes.spawn([sys.executable, "-c", "import threading;threading.Event().wait()"])
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     target = Target(workspace.work / "pending.json", workspace.work)
-    pending = {"agent_id": "stable", "harness": "antigravity",
-               "antigravity": {"api_address": "https://127.0.0.1:19999"}}
+    pending = {
+        "agent_id": "stable",
+        "harness": "antigravity",
+        "antigravity": {"api_address": "https://127.0.0.1:19999"},
+    }
     atomic_json(target.path, pending)
     actor = controller.Actor.__new__(controller.Actor)
     actor.target, actor.native, actor.sid = target, identity, None
     calls = []
-    selected = NativeSession("antigravity", "11111111-1111-4111-8111-111111111111",
-                             workspace.work, owner=RuntimeOwner("stable", identity))
-    monkeypatch.setattr(controller, "current_session", lambda *args, **kwargs:
-                        calls.append("current") or selected)
-    monkeypatch.setitem(controller.HARNESSES, "antigravity", SimpleNamespace(
-        probe=lambda request: calls.append("probe")
-        or ProbeResult(True, Activity.IDLE, "synthetic Native SDK"),
-    ))
+    selected = NativeSession(
+        "antigravity",
+        "11111111-1111-4111-8111-111111111111",
+        workspace.work,
+        owner=RuntimeOwner("stable", identity),
+    )
+    monkeypatch.setattr(
+        controller, "current_session", lambda *args, **kwargs: calls.append("current") or selected
+    )
+    monkeypatch.setitem(
+        controller.HARNESSES,
+        "antigravity",
+        SimpleNamespace(
+            probe=lambda request: (
+                calls.append("probe") or ProbeResult(True, Activity.IDLE, "synthetic Native SDK")
+            ),
+        ),
+    )
     before = target.path.read_bytes()
     assert actor.current() == (None, None)
     assert calls == [] and actor.sid is None and target.path.read_bytes() == before
-    ready = {**pending, "antigravity": {**pending["antigravity"],
-                                      "session_id": selected.session_id}}
+    ready = {
+        **pending,
+        "antigravity": {**pending["antigravity"], "session_id": selected.session_id},
+    }
     atomic_json(target.path, ready)
     assert actor.current()[0] is selected
     assert actor.sid == selected.session_id and actor.selected_native is selected
     assert calls == ["current", "probe"]
 
 
-@pytest.mark.parametrize("code", ["owner_changed", "native_pending", "invalid_registration",
-                                 "owner_unavailable"])
+@pytest.mark.parametrize(
+    "code", ["owner_changed", "native_pending", "invalid_registration", "owner_unavailable"]
+)
 def test_current_polls_only_closed_selection_change_and_preserves_other_errors(
-    tmp_path, monkeypatch, code,
+    tmp_path,
+    monkeypatch,
+    code,
 ):
     from git_harness.errors import GitHarnessError
     from git_harness.session import Target, atomic_json
     from tests.native.antigravity import controller
 
     target = Target(tmp_path / "selected.json", tmp_path)
-    atomic_json(target.path, {"agent_id": "stable", "harness": "antigravity",
-                             "antigravity": {"session_id": "selected"}})
+    atomic_json(
+        target.path,
+        {"agent_id": "stable", "harness": "antigravity", "antigravity": {"session_id": "selected"}},
+    )
     actor = controller.Actor.__new__(controller.Actor)
     actor.target = target
     error = GitHarnessError(code, "synthetic SDK refusal")
+
     def refuse(*args, **kwargs):
         raise error
+
     monkeypatch.setattr(controller, "current_session", refuse)
     if code == "owner_changed":
         assert actor.current() == (None, None)
@@ -1986,31 +2043,84 @@ def test_existing_receiving_actor_uses_managed_route_without_changing_native_sid
     from tests.native.antigravity import controller
 
     tree = ast.parse(Path(controller.__file__).read_text())
-    environment = {"HOME": "/private/fixture", "MODEL": "receiving-model",
-                   "ANTIGRAVITY_SERVER_CSRF_TOKEN": "old", "ANTIGRAVITY_CSRF_TOKEN": "old"}
-    start = next(node for node in ast.walk(tree) if isinstance(node, ast.Assign)
-                 and any(isinstance(t, ast.Name) and t.id == "managed_environment"
-                         for t in node.targets))
-    actor = next(node for node in ast.walk(tree) if isinstance(node, ast.Assign)
-                 and isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Name)
-                 and node.value.func.id == "Actor"
-                 and any(keyword.arg == "managed" and isinstance(keyword.value, ast.Constant)
-                         and keyword.value.value is True for keyword in node.value.keywords))
+    environment = {
+        "HOME": "/private/fixture",
+        "MODEL": "receiving-model",
+        "ANTIGRAVITY_SERVER_CSRF_TOKEN": "old",
+        "ANTIGRAVITY_CSRF_TOKEN": "old",
+    }
+    start = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "managed_environment" for t in node.targets)
+    )
+    actor = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Assign)
+        and isinstance(node.value, ast.Call)
+        and isinstance(node.value.func, ast.Name)
+        and node.value.func.id == "Actor"
+        and any(
+            keyword.arg == "managed"
+            and isinstance(keyword.value, ast.Constant)
+            and keyword.value.value is True
+            for keyword in node.value.keywords
+        )
+    )
     calls = []
-    namespace = dict(environment=environment, root="root", binary="binary", receive="receiver",
-                     sid=sid, Actor=lambda *args, **kwargs: calls.append((args, kwargs)))
-    exec(compile(ast.Module(body=[start, actor], type_ignores=[]), "<existing-receiving-route>",
-                 "exec"), namespace)
-    assert calls == [(('root', 'binary', {"HOME": "/private/fixture", "MODEL": "receiving-model"},
-                       'receiver', sid), {"managed": True})]
-    actor_class = next(node for node in tree.body if isinstance(node, ast.ClassDef)
-                       and node.name == "Actor")
-    arguments = next(node for node in ast.walk(actor_class) if isinstance(node, ast.Assign)
-                     and any(isinstance(t, ast.Name) and t.id == "arguments" for t in node.targets))
-    argv = eval(compile(ast.Expression(arguments.value), "<actual-managed-argv>", "eval"),
-                dict(managed=True, sys=SimpleNamespace(executable="python"), cwd="receiver"))
-    assert argv == ["python", "-I", "-B", "-m", "git_harness", "run", "--harness",
-                    "antigravity", "--target", "receiver"]
+    namespace = dict(
+        environment=environment,
+        root="root",
+        binary="binary",
+        receive="receiver",
+        sid=sid,
+        Actor=lambda *args, **kwargs: calls.append((args, kwargs)),
+    )
+    exec(
+        compile(
+            ast.Module(body=[start, actor], type_ignores=[]), "<existing-receiving-route>", "exec"
+        ),
+        namespace,
+    )
+    assert calls == [
+        (
+            (
+                "root",
+                "binary",
+                {"HOME": "/private/fixture", "MODEL": "receiving-model"},
+                "receiver",
+                sid,
+            ),
+            {"managed": True},
+        )
+    ]
+    actor_class = next(
+        node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "Actor"
+    )
+    arguments = next(
+        node
+        for node in ast.walk(actor_class)
+        if isinstance(node, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "arguments" for t in node.targets)
+    )
+    argv = eval(
+        compile(ast.Expression(arguments.value), "<actual-managed-argv>", "eval"),
+        dict(managed=True, sys=SimpleNamespace(executable="python"), cwd="receiver"),
+    )
+    assert argv == [
+        "python",
+        "-I",
+        "-B",
+        "-m",
+        "git_harness",
+        "run",
+        "--harness",
+        "antigravity",
+        "--target",
+        "receiver",
+    ]
 
 
 @pytest.mark.parametrize("count", [0, 4])
@@ -2023,31 +2133,57 @@ def test_receiving_periodic_pair_is_observed_before_any_explicit_repeat(count):
 
     tree = ast.parse(Path(controller.__file__).read_text())
     key = "regular_automatic_checkpoint_before_explicit_sync"
-    branch = next(node for node in ast.walk(tree) if isinstance(node, ast.If)
-                  and any(isinstance(child, ast.Assign) and any(
-                      isinstance(t, ast.Subscript) and isinstance(t.slice, ast.Constant)
-                      and t.slice.value == key for t in child.targets) for child in node.body))
+    branch = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.If)
+        and any(
+            isinstance(child, ast.Assign)
+            and any(
+                isinstance(t, ast.Subscript)
+                and isinstance(t.slice, ast.Constant)
+                and t.slice.value == key
+                for t in child.targets
+            )
+            for child in node.body
+        )
+    )
     report, calls = {}, []
-    actor = SimpleNamespace(replied=lambda *args: True, stops=lambda: ["fresh Native Stop"],
-                            target=SimpleNamespace(path="selected"))
+    actor = SimpleNamespace(
+        replied=lambda *args: True,
+        stops=lambda: ["fresh Native Stop"],
+        target=SimpleNamespace(path="selected"),
+    )
     index = SimpleNamespace(read_bytes=lambda: b"unchanged-index")
     prefix = ["prior-user", "prior-assistant"]
+
     def repeat(cwd, environment, args):
         # This statement must be unreachable when the parent has not published
         # the complete pair; explicit sync must never create its own positive.
         assert report[key] is True and count == 4
         calls.append(args)
-    namespace = dict(provider=SimpleNamespace(main=4), checkpoint_only=True, actor=actor,
-                     wire=SimpleNamespace(IDLE_REPLY="reply"), session=object(),
-                     state=SimpleNamespace(status=SimpleNamespace(value="idle")),
-                     events=lambda _: (prefix + ["new-user", "new-assistant"])[:count],
-                     prefix=prefix, report=report,
-                     store_for=lambda _: SimpleNamespace(index_path=index),
-                     receive="receiver", caller={}, call=repeat)
+
+    namespace = dict(
+        provider=SimpleNamespace(main=4),
+        checkpoint_only=True,
+        actor=actor,
+        wire=SimpleNamespace(IDLE_REPLY="reply"),
+        session=object(),
+        state=SimpleNamespace(status=SimpleNamespace(value="idle")),
+        events=lambda _: (prefix + ["new-user", "new-assistant"])[:count],
+        prefix=prefix,
+        report=report,
+        store_for=lambda _: SimpleNamespace(index_path=index),
+        receive="receiver",
+        caller={},
+        call=repeat,
+    )
     # Only the existing gate and its proof/repeat statements; final close is
     # covered by the real fixture's unchanged normal-exit assertions.
     gate = ast.If(test=branch.test, body=branch.body[:6], orelse=[])
     ast.fix_missing_locations(gate)
-    exec(compile(ast.Module(body=[gate], type_ignores=[]), "<actual-periodic-oracle>", "exec"),
-         namespace)
+    exec(
+        compile(ast.Module(body=[gate], type_ignores=[]), "<actual-periodic-oracle>", "exec"),
+        namespace,
+    )
     assert bool(calls) == (count == 4) and bool(report) == (count == 4)

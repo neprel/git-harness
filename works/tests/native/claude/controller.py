@@ -108,19 +108,22 @@ def captured_launch(target, core, home, expected_sid=None):
         try:
             identity = ProcessIdentity(child.pid, child.create_time())
             arguments = tuple(child.cmdline())
-            if len(arguments) != len(prefix) + 5 or arguments[:len(prefix)] != tuple(prefix):
+            if len(arguments) != len(prefix) + 5 or arguments[: len(prefix)] != tuple(prefix):
                 continue
-            selected, cwd, binary, sid, mode = arguments[len(prefix):]
+            selected, cwd, binary, sid, mode = arguments[len(prefix) :]
             if (
-                selected != str(target.path) or cwd != str(target.launch_directory)
-                or Path(binary) != client or session_id(sid) != sid
+                selected != str(target.path)
+                or cwd != str(target.launch_directory)
+                or Path(binary) != client
+                or session_id(sid) != sid
                 or (expected_sid is not None and sid != expected_sid)
                 or mode != ("resume" if expected_sid is not None else "new")
                 or Path(child.cwd()).resolve(strict=True) != target.launch_directory
                 or not Path(child.exe()).samefile(prefix[0])
                 or child.uids().real != os.geteuid()
                 or native_home(child.environ()) != home
-                or child.ppid() != core.pid or process_alive(identity) is not True
+                or child.ppid() != core.pid
+                or process_alive(identity) is not True
             ):
                 continue
             matches.append(identity)
@@ -129,9 +132,14 @@ def captured_launch(target, core, home, expected_sid=None):
     if len(matches) != 1 or process_alive(core) is not True:
         return None
     child = psutil.Process(matches[0].pid)
-    return matches[0] if (
-        child.ppid() == core.pid and ProcessIdentity(child.pid, child.create_time()) == matches[0]
-    ) else None
+    return (
+        matches[0]
+        if (
+            child.ppid() == core.pid
+            and ProcessIdentity(child.pid, child.create_time()) == matches[0]
+        )
+        else None
+    )
 
 
 def _core_launch_capture(arguments, path):
@@ -394,10 +402,16 @@ def refuse_foreign_capture(target, native, timeout, *, pump=None):
 
     foreign = native.session_id[:-1] + ("0" if native.session_id[-1] != "0" else "1")
     before = read_registration(target)
-    result = _with_pty_pump(pump, lambda: deliver(
-        target, "FOREIGN_RECIPIENT_MUST_NOT_SUBMIT", HARNESSES, timeout,
-        expected_session=replace(native, session_id=foreign),
-    ))
+    result = _with_pty_pump(
+        pump,
+        lambda: deliver(
+            target,
+            "FOREIGN_RECIPIENT_MUST_NOT_SUBMIT",
+            HARNESSES,
+            timeout,
+            expected_session=replace(native, session_id=foreign),
+        ),
+    )
     assert result.status is DeliveryStatus.UNAVAILABLE
     assert result.reason == "captured Native recipient changed"
     assert read_registration(target) == before
@@ -637,9 +651,9 @@ def prepare_native_project(target, home, output):
         assert observation.status == "idle"
         case.action("type-native-exit", b"/exit")
         case.wait(lambda: "❯/exit" in "".join(case.view.screen().split()))
-        case.action("submit-native-exit", b"\r", expected=lambda frame: (
-            "❯/exit" in "".join(frame.split())
-        ))
+        case.action(
+            "submit-native-exit", b"\r", expected=lambda frame: "❯/exit" in "".join(frame.split())
+        )
         while case.view.status is None:
             remaining()
             case.view.pump()
@@ -795,8 +809,15 @@ class Scenario:
                 ):
                     facts[field + "_count"] = sum(item[field] for item in association["native"])
                 facts["complete"] = True
-            except (OSError, ValueError, KeyError, TypeError, RuntimeError,
-                    GitHarnessError, psutil.Error):
+            except (
+                OSError,
+                ValueError,
+                KeyError,
+                TypeError,
+                RuntimeError,
+                GitHarnessError,
+                psutil.Error,
+            ):
                 pass  # Optional observation must never replace the original refusal.
             association["facts"] = facts
             row["startup_association"] = association
@@ -1079,8 +1100,14 @@ class Scenario:
         assert process_descends(owner.process, ProcessIdentity(self.pane, self.known[self.pane]))
         assert self.owned_pane(native, limit) == ("%0", self.socket)
         watched = (self.target.path, self.target.runtime_directory / "owners.json")
-        before = [(p, p.read_bytes() if p.exists() else None,
-                   p.stat().st_mtime_ns if p.exists() else None) for p in watched]
+        before = [
+            (
+                p,
+                p.read_bytes() if p.exists() else None,
+                p.stat().st_mtime_ns if p.exists() else None,
+            )
+            for p in watched
+        ]
         diagnostic = {}
         try:
             state = _probe_observer.observe(
@@ -1106,8 +1133,8 @@ class Scenario:
             except (OSError, ValueError) as error:
                 self.state["observer_export_error"] = type(error).__name__
         assert all(
-            (p.read_bytes() if p.exists() else None,
-             p.stat().st_mtime_ns if p.exists() else None) == (raw, mtime)
+            (p.read_bytes() if p.exists() else None, p.stat().st_mtime_ns if p.exists() else None)
+            == (raw, mtime)
             for p, raw, mtime in before
         ), "probe wrote Core state"
         self.state["views"].append(
@@ -1147,8 +1174,10 @@ class Scenario:
             raise RuntimeError("test-only probe observer failed; original result retained")
         self.track(owner.process.pid, owner.process.created_at)
         helper = captured_launch(
-            self.target, ProcessIdentity(self.pane, self.known[self.pane]),
-            self.home, self.expected_launch_sid(),
+            self.target,
+            ProcessIdentity(self.pane, self.known[self.pane]),
+            self.home,
+            self.expected_launch_sid(),
         )
         assert helper is not None and process_descends(owner.process, helper)
         self.track(helper.pid, helper.created_at)
@@ -1274,8 +1303,12 @@ class Scenario:
             pending = self.pending_launch()
             observe(self.state, owned_startup_pending=pending)
             return pending
-        observe(self.state, owned_owner_present=True, owned_owner_alive=True,
-                owned_startup_pending=False)
+        observe(
+            self.state,
+            owned_owner_present=True,
+            owned_owner_alive=True,
+            owned_startup_pending=False,
+        )
         return False
 
     def development_consent(self, row):
@@ -1508,8 +1541,10 @@ class Scenario:
             argument.startswith("--dangerously-load-development-channels")
             for argument in psutil.Process(native.owner.process.pid).cmdline()
         )
-        assert all(psutil.Process(native.owner.process.pid).environ().get(name) == "1"
-                   for name in ("DISABLE_TELEMETRY", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"))
+        assert all(
+            psutil.Process(native.owner.process.pid).environ().get(name) == "1"
+            for name in ("DISABLE_TELEMETRY", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC")
+        )
         assert isinstance(native.endpoints.get("socket"), str) and native.endpoints["socket"]
         original = read_registration(self.target)
         assert current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=original) == native
@@ -1684,10 +1719,16 @@ class Scenario:
         old = self.adapter.probe(ProbeRequest(original, 5, registration_path=self.target.path))
         assert old.available is None and not old.safe_terminal
         before = read_registration(self.target)
-        refused = _with_pty_pump(getattr(self, "client", None), lambda: deliver(
-            self.target, "DIFFERENT_SID_MUST_NOT_SUBMIT", HARNESSES, 5,
-            expected_session=original,
-        ))
+        refused = _with_pty_pump(
+            getattr(self, "client", None),
+            lambda: deliver(
+                self.target,
+                "DIFFERENT_SID_MUST_NOT_SUBMIT",
+                HARNESSES,
+                5,
+                expected_session=original,
+            ),
+        )
         assert refused.status == DeliveryStatus.UNAVAILABLE
         assert refused.reason == "captured Native recipient changed"
         assert read_registration(self.target) == before

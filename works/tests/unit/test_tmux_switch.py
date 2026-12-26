@@ -363,8 +363,9 @@ def test_saved_timer_requires_current_owner_definition_and_verified_execution(mo
     data = {"triggers": {"timers": {mcp_switch.SAVED_TIMER: dict(definition)}}}
     worker = {"id": "worker", "pid": 102, "created_at": 2, "status": "running"}
     reports = [worker]
-    native = NativeSession("claude", "selected", Path("/synthetic"),
-                           {"socket": "/synthetic/socket"}, owner=owner)
+    native = NativeSession(
+        "claude", "selected", Path("/synthetic"), {"socket": "/synthetic/socket"}, owner=owner
+    )
     current = native
     summary = {"name": mcp_switch.SAVED_TIMER, "status": "running", "worker_ids": ["worker"]}
     if damage == "owner":
@@ -580,9 +581,7 @@ def test_switch_checks_durable_history_after_normal_managed_exit(tmp_path, monke
     (tmp_path / ".codex/config.toml").write_text("[mcp_servers.git-harness-tools]\n")
     native = SimpleNamespace(
         session_id="owned",
-        owner=SimpleNamespace(
-            process=ProcessIdentity(101, 1), agent_id="fixture-label"
-        ),
+        owner=SimpleNamespace(process=ProcessIdentity(101, 1), agent_id="fixture-label"),
     )
     state = SimpleNamespace(
         begin=lambda *args: None,

@@ -28,27 +28,42 @@ def selected(tmp_path, monkeypatch):
     target = session.Target(work / "agent.json", work)
     config = home / ".gemini/antigravity-cli/settings.json"
     config.parent.mkdir(parents=True)
-    config.write_text(json.dumps({"statusLine": {
-        "command": "exec /synthetic/python -I -B -m "
-                   "git_harness.harnesses.antigravity.registration --delegate ''",
-        "enabled": True,
-    }}))
+    config.write_text(
+        json.dumps(
+            {
+                "statusLine": {
+                    "command": "exec /synthetic/python -I -B -m "
+                    "git_harness.harnesses.antigravity.registration --delegate ''",
+                    "enabled": True,
+                }
+            }
+        )
+    )
     sid = str(uuid4())
-    record = {"session_id": sid, "api_address": "localhost:12345",
-              "model_id": "selected-model", "agent_state": "idle"}
+    record = {
+        "session_id": sid,
+        "api_address": "localhost:12345",
+        "model_id": "selected-model",
+        "agent_state": "idle",
+    }
     data = {"agent_id": "keep-logical", "harness": "antigravity", "antigravity": record}
     session.atomic_json(target.path, data)
     status = {"port": 12345, "birth": 5.0, "home": home, "cwd": work, "alive": True}
     process = SimpleNamespace(
-        pid=1234, info={"name": "agy", "exe": str(executable),
-                        "uids": SimpleNamespace(real=os.getuid())},
-        exe=lambda: str(executable), cmdline=lambda: [str(executable)],
-        cwd=lambda: str(status["cwd"]), create_time=lambda: status["birth"],
+        pid=1234,
+        info={"name": "agy", "exe": str(executable), "uids": SimpleNamespace(real=os.getuid())},
+        exe=lambda: str(executable),
+        cmdline=lambda: [str(executable)],
+        cwd=lambda: str(status["cwd"]),
+        create_time=lambda: status["birth"],
         uids=lambda: SimpleNamespace(real=os.getuid()),
         environ=lambda: {"HOME": str(status["home"]), runtime.REGISTRATION: str(target.path)},
-        net_connections=lambda **kw: [SimpleNamespace(
-            status=psutil.CONN_LISTEN, laddr=SimpleNamespace(port=status["port"], ip="127.0.0.1"),
-        )],
+        net_connections=lambda **kw: [
+            SimpleNamespace(
+                status=psutil.CONN_LISTEN,
+                laddr=SimpleNamespace(port=status["port"], ip="127.0.0.1"),
+            )
+        ],
     )
     processes = [process]
     monkeypatch.setattr(runtime.psutil, "process_iter", lambda *a: processes)
@@ -60,8 +75,9 @@ def selected(tmp_path, monkeypatch):
     old = target.runtime_directory / "owners.json"
     old.write_text("unusable legacy process evidence")
     context = read_context.encode(session.NativeSession("antigravity", sid, work), home)
-    request = DiscoverRequest(work, {}, sid, record, history_context=context,
-                              registration_path=target.path, timeout=1)
+    request = DiscoverRequest(
+        work, {}, sid, record, history_context=context, registration_path=target.path, timeout=1
+    )
     return SimpleNamespace(**locals())
 
 
@@ -108,9 +124,13 @@ def test_current_action_refuses_new_selection_and_reused_pid(selected):
 
 def test_changed_model_and_activity_do_not_reuse_old_action_snapshot(selected):
     found = runtime.discover_current(selected.request).session
-    session.atomic_json(selected.target.path, {
-        **selected.data, "antigravity": {**selected.record, "model_id": "new-model"},
-    })
+    session.atomic_json(
+        selected.target.path,
+        {
+            **selected.data,
+            "antigravity": {**selected.record, "model_id": "new-model"},
+        },
+    )
     with pytest.raises(HistoryConflict, match="conversation changed"):
         runtime.current_selected(found, 1)
     # A bad read hint cannot veto an independently validated actual Native target.
@@ -138,7 +158,9 @@ def test_copied_descriptor_is_not_the_native_callback_target(selected):
 
 def test_no_read_hint_uses_actual_native_profile_not_the_callers_home(selected):
     request = replace(
-        selected.request, history_context=None, environment={"HOME": str(selected.work)},
+        selected.request,
+        history_context=None,
+        environment={"HOME": str(selected.work)},
     )
     found = runtime.discover_current(request).session
     assert read_context.home(found) == selected.home
@@ -158,6 +180,7 @@ def test_parent_tick_reaches_owning_discovery_with_observed_sid(selected, monkey
     monkeypatch.setattr(session, "process_alive", lambda identity: selected.status["alive"])
     actual_discover = adapter.discover
     requests, reads = [], []
+
     def discover(request):
         requests.append(request)
         if request.launch_process is not None:
@@ -166,21 +189,38 @@ def test_parent_tick_reaches_owning_discovery_with_observed_sid(selected, monkey
             if mismatch:
                 selected.status["port"] = 23456
         return actual_discover(request)
+
     monkeypatch.setattr(adapter, "discover", discover)
+
     def read(request):
         reads.append(request)
         return MissingHistory(request.session, "empty")
+
     monkeypatch.setattr(adapter, "read_history", read)
     before = store.pin()
     if mismatch:
         with pytest.raises(GitHarnessError):
-            launch.checkpoint_running(selected.target, store, {"antigravity": adapter}, {}, native,
-                                      native.owner.process, 1, fresh=True)
+            launch.checkpoint_running(
+                selected.target,
+                store,
+                {"antigravity": adapter},
+                {},
+                native,
+                native.owner.process,
+                1,
+                fresh=True,
+            )
         assert not reads
     else:
         result = launch.checkpoint_running(
-            selected.target, store, {"antigravity": adapter}, {}, native,
-            native.owner.process, 1, fresh=True,
+            selected.target,
+            store,
+            {"antigravity": adapter},
+            {},
+            native,
+            native.owner.process,
+            1,
+            fresh=True,
         )
         assert result.added_count == 0 and len(reads) == 1
     assert len(requests) == 2 and store.pin() == before

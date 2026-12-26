@@ -74,8 +74,10 @@ def exchange(native, operation, timeout, *, message=None):
     if not isinstance(endpoint, str) or not endpoint:
         raise ProtocolError("Pi native socket is missing")
     request = {
-        "version": 1, "operation": operation,
-        "agent_id": owner.agent_id, "session_id": native.session_id,
+        "version": 1,
+        "operation": operation,
+        "agent_id": owner.agent_id,
+        "session_id": native.session_id,
     }
     if operation == "send":
         request["message"] = message
@@ -85,9 +87,11 @@ def exchange(native, operation, timeout, *, message=None):
 def inspect(endpoint, process, timeout):
     """Read the actual SDK snapshot before Core publication; never enable SEND."""
     if (
-        type(process.pid) is not int or process.pid <= 0
+        type(process.pid) is not int
+        or process.pid <= 0
         or type(process.created_at) not in {int, float}
-        or not math.isfinite(process.created_at) or process.created_at <= 0
+        or not math.isfinite(process.created_at)
+        or process.created_at <= 0
         or process_alive(process) is not True
     ):
         raise ProtocolError("Pi captured Native process is unavailable")
@@ -138,9 +142,8 @@ def _exchange(endpoint, process, request, budget):
                 or set(reply) != {*expected, "status", "native"}
                 or type(reply.get("version")) is not int
                 or any(reply[name] != value for name, value in expected.items())
-                or reply["status"] not in {
-                    "current", "revoked", "unknown", "uncertain", "submitted"
-                }
+                or reply["status"]
+                not in {"current", "revoked", "unknown", "uncertain", "submitted"}
                 or operation == "send"
                 and reply["status"] == "current"
                 or operation == "probe"
