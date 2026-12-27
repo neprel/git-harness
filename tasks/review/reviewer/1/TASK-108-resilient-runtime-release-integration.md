@@ -38,7 +38,10 @@ Manager verifies existing agreed8/closed dependencies, R1 READYce4d50f3, and all
 
 Manager pushed exact reviewedce4d50f3 normally to main; developer/1 discovers and solely monitors its push-triggered CI, reports completed failures promptly to manager/R1 and retains exact public evidence. No manager observer or automatic next execution. Source stays frozen, all three-same-final-SHA greens/build-only/final independent readiness/spec/provenance/delivery gates remain. Owner authorizes publication1.0.10 after required proofs, not before. Mind: reused NORM001/observation-lifetime/result-retention lessons; no novel routine-selection capture.
 
-### Latest exact hosted outcome
+### Current authorized CI observation
+[CI52153694750](https://github.com/neprel/git-harness/actions/runs/52153694750), attempt1, discovered for exact reviewed **ce4d50f3c3b66192cda2648b6334bef5a7c68312**, created2026-12-27T18:38:08Z. Developer is sole observer. Initial actual state: lint161270312762P; Linux portable3.11/3.12/3.13 and LinuxNative161270312670 started; MacNative161270312575 and Macportable161270312673 queued/unallocated. Report any completed non-success promptly while independent jobs continue; no retry/source change. This run is active, not a seven-job green or final release proof.
+
+### Previous exact hosted outcome
 [CI52141121213](https://github.com/neprel/git-harness/actions/runs/52141121213) at reviewed **010b3e827d42ddcb6ec130125ccf720563f12972**, attempt1, is terminal failure (updated2026-12-27T17:27:31Z): **lint+three Linux portable jobsP, Linux NativeF, Mac NativeF, Mac portable ENV/unexecuted cancellation**. Developer was sole observer;81726/34744/78631 stopped promptly on each new non-success, all handles ended. Manager29e845ec authorized that single changed-source seven-job run; no retry/new execution occurred.
 
 | Group | Observed result and limit |
