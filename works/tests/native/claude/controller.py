@@ -25,6 +25,7 @@ import git_harness
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ProbeRequest
+from git_harness.harnesses.claude import read_context
 from git_harness.harnesses.claude.storage import _regular_file, native_home
 from git_harness.history import EventKind, HistoryStore, MessageContent, Role
 from git_harness.invocation import installed_invocation
@@ -38,10 +39,12 @@ from git_harness.processes import (
 from git_harness.session import (
     Target,
     action_endpoints,
+    atomic_json,
     current_session,
     process_alive,
     process_descends,
     read_registration,
+    same_native_recipient,
 )
 
 # Test support only; product imports above retain their installed origin.
@@ -1507,20 +1510,70 @@ class Scenario:
                 return row
             time.sleep(0.05)
 
+    def require_recipient(self, captured, observed):
+        # Keep the last computed comparison private before any strict assertion.
+        with suppress(Exception):
+            facts = {}
+            for label, native in (("captured", captured), ("observed", observed)):
+                facts[label] = {
+                    "harness": native.harness,
+                    "session_id": native.session_id,
+                    "cwd": str(native.launch_directory),
+                    "endpoints": dict(native.endpoints),
+                    "home_context": native.history_context,
+                    "history_path": str(native.history_path) if native.history_path else None,
+                    "agent_id": native.owner.agent_id,
+                    "pid": native.owner.process.pid,
+                    "birth": native.owner.process.created_at,
+                }
+            if len(json.dumps(facts).encode()) <= DIAGNOSTIC_LIMIT:
+                self.state["recipient_comparison"] = facts
+                atomic_json(self.output / "owned-controller.json", self.state)
+        assert getattr(observed, "harness", None) == "claude"
+        assert same_native_recipient(captured, observed)
+        assert observed.launch_directory == self.target.launch_directory
+        assert read_context.home(captured) == read_context.home(observed) == self.home
+        assert observed.runtime_context == captured.runtime_context
+        # Only Core's two declared terminal presentation fields are incidental.
+        presentation = {"tmux_socket", "tmux_pane_id"}
+        assert {k: v for k, v in observed.endpoints.items() if k not in presentation} == {
+            k: v for k, v in captured.endpoints.items() if k not in presentation
+        }
+
+    def require_selection(self, captured, current):
+        def actions(data):
+            assert data["harness"] == "claude"
+            assert set(action_endpoints(data["claude"])) == {"socket"}
+            result = {key: value for key, value in data.items() if key != "tmux"}
+            result["claude"] = {
+                "session_id": data["claude"]["session_id"],
+                **action_endpoints(data["claude"]),
+            }
+            return result
+
+        with suppress(Exception):
+            facts = {"captured": captured, "observed": current}
+            if len(json.dumps(facts).encode()) <= DIAGNOSTIC_LIMIT:
+                self.state["selection_comparison"] = facts
+                atomic_json(self.output / "owned-controller.json", self.state)
+        assert actions(current) == actions(captured)
+
     def message_when_ready(self, native, text):
         descriptor = read_registration(self.target)
         assert native.owner is not None and descriptor["agent_id"] == native.owner.agent_id
 
         def same_runtime():
             current = read_registration(self.target)
-            assert current == descriptor
+            self.require_selection(descriptor, current)
             observed = current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=current)
-            assert observed == native and process_alive(observed.owner.process) is True
+            self.require_recipient(native, observed)
+            assert process_alive(observed.owner.process) is True
+            self.require_selection(current, read_registration(self.target))
 
         def ready(_row):
             same_runtime()
             current, state = self.view()
-            assert current == native
+            self.require_recipient(native, current)
             same_runtime()
             return (
                 state.available is True and state.status == "idle" and "socket" in current.endpoints
@@ -1554,12 +1607,18 @@ class Scenario:
         )
         assert isinstance(native.endpoints.get("socket"), str) and native.endpoints["socket"]
         original = read_registration(self.target)
-        assert current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=original) == native
+        self.require_recipient(
+            native, current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=original)
+        )
         current, state = self.view()
-        assert current == native and current.endpoints["socket"] == native.endpoints["socket"]
+        self.require_recipient(native, current)
+        assert current.endpoints["socket"] == native.endpoints["socket"]
         assert state.available is True and state.status == "idle" and not state.safe_terminal
-        assert read_registration(self.target) == original
-        assert current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=original) == native
+        current = read_registration(self.target)
+        self.require_selection(original, current)
+        self.require_recipient(
+            native, current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=current)
+        )
         self.state.setdefault("managed_inbox", {})[self.phase] = {
             "legacy_channel_absent": True,
             "native_probe_idle": True,

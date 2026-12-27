@@ -258,15 +258,29 @@ def idle_mcp_case(tmp_path, monkeypatch):
     declaration.write_text(json.dumps({"mcpServers": {}}))
     native = SimpleNamespace(
         owner=SimpleNamespace(
-            runtime_id="claude-owned-v1:controlled", process=SimpleNamespace(pid=123)
+            agent_id="original",
+            runtime_id="claude-owned-v1:controlled",
+            process=SimpleNamespace(pid=123, created_at=1),
         ),
-        session_id="controlled-sid",
+        harness="claude",
+        launch_directory=tmp_path,
+        session_id="10000000-0000-4000-8000-000000000001",
         endpoints={"socket": "/tmp/owned-inbox.sock"},
+        history_path=None,
+        runtime_context=None,
     )
-    descriptor = {"agent_id": "original"}
+    from git_harness.harnesses.claude import read_context
+
+    native.history_context = read_context.encode(native, tmp_path)
+    descriptor = {
+        "agent_id": "original",
+        "harness": "claude",
+        "claude": {"session_id": native.session_id, **native.endpoints},
+    }
     case = controller.Scenario.__new__(controller.Scenario)
     case.remaining = lambda maximum: maximum
     case.target, case.state = SimpleNamespace(launch_directory=tmp_path), {}
+    case.home, case.output = tmp_path, tmp_path
     case.phase = "fresh"
     monkeypatch.setattr(
         controller.psutil,

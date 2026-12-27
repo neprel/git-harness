@@ -4,14 +4,21 @@ import os
 import subprocess
 import sys
 from dataclasses import replace
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
 
+from git_harness.harnesses.claude import read_context
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner
 from tests.native.claude import controller, import_controller
+from tests.unit.test_claude_inbox import recipient as recipient_fixture
+from tests.unit.test_claude_managed import owned as owned_fixture
+
+owned = owned_fixture
+recipient = recipient_fixture
 
 
 @pytest.mark.parametrize("kind", [controller.Scenario, import_controller.ImportedScenario])
@@ -156,11 +163,25 @@ def test_native_command_waits_for_input_echo_and_never_enters_after_terminal_end
 def positive_message(tmp_path, monkeypatch):
     owner = RuntimeOwner("original-agent", ProcessIdentity(101, 1))
     native = NativeSession(
-        "claude", "original-sid", tmp_path, {"socket": "/tmp/owned-inbox.sock"}, owner=owner
+        "claude",
+        "10000000-0000-4000-8000-000000000001",
+        tmp_path,
+        {"socket": "/tmp/owned-inbox.sock"},
+        owner=owner,
     )
-    identity = {"descriptor": {"agent_id": owner.agent_id}, "native": native, "alive": True}
+    native = replace(native, history_context=read_context.encode(native, tmp_path))
+    identity = {
+        "descriptor": {
+            "agent_id": owner.agent_id,
+            "harness": "claude",
+            "claude": {"session_id": native.session_id, **native.endpoints},
+        },
+        "native": native,
+        "alive": True,
+    }
     case = controller.Scenario.__new__(controller.Scenario)
-    case.target, case.state = SimpleNamespace(path=tmp_path / "target"), {"cli": []}
+    case.target = SimpleNamespace(path=tmp_path / "target", launch_directory=tmp_path)
+    case.state, case.home, case.output = {"cli": []}, tmp_path, tmp_path
     case.view = Mock(return_value=(native, SimpleNamespace(available=True, status="idle")))
 
     def wait(predicate):
@@ -182,6 +203,94 @@ def test_native_submission_once_without_claiming_receiving_or_model_completion(p
     result = f.case.message_when_ready(f.native, "PAYLOAD")
     assert result.returncode == 0
     f.case.cli.assert_called_once_with("message", "PAYLOAD", expected=0)
+
+
+def test_owning_callback_refresh_keeps_actual_inbox_recipient(recipient, monkeypatch):
+    import json
+    import threading
+
+    from git_harness.harnesses.claude.adapter import Adapter
+    from git_harness.session import current_session, read_registration, register
+
+    selected, listener = recipient.native, recipient.server
+    adapter = Adapter()
+    target, home = recipient.owned.target, recipient.owned.env["CLAUDE_CONFIG_DIR"]
+    stopped = threading.Event()
+
+    def accept():
+        while not stopped.is_set():
+            try:
+                peer, _ = listener.accept()
+            except TimeoutError:
+                continue
+            with peer:
+                assert peer.recv(1) == b""  # Discovery never submits an Inbox frame.
+
+    worker = threading.Thread(target=accept)
+    worker.start()
+    try:
+        register(
+            target,
+            replace(
+                selected,
+                endpoints={
+                    **selected.endpoints,
+                    "tmux_socket": str(recipient.path),
+                    "tmux_pane_id": "%0",
+                },
+            ),
+            adapter,
+            1,
+        )
+        before = read_registration(target)
+        captured = current_session(target, {"claude": adapter}, 1, data=before)
+        case = controller.Scenario.__new__(controller.Scenario)
+        case.target, case.home, case.output, case.state = (
+            target,
+            Path(home),
+            target.launch_directory,
+            {},
+        )
+        case.cli = Mock(return_value=subprocess.CompletedProcess([], 0, "Message sent.\n", ""))
+        refreshed = False
+
+        def wait(predicate):
+            nonlocal refreshed
+            if not refreshed:
+                # The real same-frontend callback adds data-only source coordinates
+                # and drops optional terminal presentation while preserving actions.
+                path = target.launch_directory / "captured.jsonl"
+                path.write_text(json.dumps({"sessionId": selected.session_id}) + "\n")
+                register(target, replace(selected, history_path=path), adapter, 1, select=False)
+                refreshed = True
+            return predicate({})
+
+        def current(*args, **kwargs):
+            data = kwargs.get("data", read_registration(target))
+            return current_session(target, {"claude": adapter}, 1, data=data)
+
+        case.wait_screen = wait
+        case.view = lambda: (current(), SimpleNamespace(available=True, status="idle"))
+        monkeypatch.setattr(controller, "current_session", current)
+        result = case.message_when_ready(captured, "PAYLOAD")
+        actual = current_session(target, {"claude": adapter}, 1)
+        assert captured != actual and before != read_registration(target)
+        assert actual.owner == captured.owner and actual.endpoints == selected.endpoints
+        assert result.returncode == 0
+        case.cli.assert_called_once_with("message", "PAYLOAD", expected=0)
+        report_path = case.output / "owned-controller.json"
+        assert report_path.stat().st_mode & 0o777 == 0o600
+        private = json.loads(report_path.read_bytes())
+        assert private["recipient_comparison"]["observed"]["pid"] == actual.owner.process.pid
+        from tests.support.native_isolation import record_failure
+
+        public = record_failure(case.output, "claude-ordinary", {"controller": private})
+        assert "recipient_comparison" not in json.dumps(public)
+        assert str(home) not in json.dumps(public) and str(recipient.path) not in json.dumps(public)
+    finally:
+        stopped.set()
+        worker.join(timeout=3)
+        assert not worker.is_alive()
 
 
 def test_waits_for_current_native_idle_not_terminal_readiness(positive_message):
@@ -260,6 +369,47 @@ def test_notification_error_is_never_retried(positive_message):
         f.case.message_when_ready(f.native, "PAYLOAD")
     assert caught.value is error
     f.case.cli.assert_called_once()
+
+
+@pytest.mark.parametrize("change", ["home", "cwd", "unknown-action", "malformed-context"])
+def test_data_refresh_never_changes_profile_or_action_target(positive_message, change):
+    from git_harness.history import HistoryConflict
+
+    f = positive_message
+
+    def alter(predicate):
+        if change == "home":
+            f.identity["native"] = replace(
+                f.native, history_context=read_context.encode(f.native, f.case.home / "foreign")
+            )
+        elif change == "cwd":
+            f.identity["native"] = replace(f.native, launch_directory=f.case.home / "foreign")
+        elif change == "unknown-action":
+            f.identity["descriptor"]["claude"]["unknown_action"] = "foreign"
+        else:
+            f.identity["native"] = replace(f.native, history_context="not an origin")
+        predicate({})
+
+    f.case.wait_screen = alter
+    with pytest.raises((AssertionError, HistoryConflict)):
+        f.case.message_when_ready(f.native, "PAYLOAD")
+    f.case.cli.assert_not_called()
+
+
+@pytest.mark.parametrize("foreign", [False, True])
+def test_comparison_export_error_cannot_replace_recipient_outcome(
+    positive_message, monkeypatch, foreign
+):
+    f = positive_message
+    monkeypatch.setattr(controller, "atomic_json", Mock(side_effect=OSError("private observer")))
+    if foreign:
+        f.identity["native"] = replace(f.native, endpoints={"socket": "/tmp/foreign.sock"})
+        with pytest.raises(AssertionError):
+            f.case.message_when_ready(f.native, "PAYLOAD")
+        f.case.cli.assert_not_called()
+    else:
+        assert f.case.message_when_ready(f.native, "PAYLOAD").returncode == 0
+        f.case.cli.assert_called_once()
 
 
 @pytest.mark.parametrize("stdout,stderr", [("Message sent.\n", ""), ("", "unexpected detail")])
