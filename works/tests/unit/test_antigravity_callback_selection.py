@@ -11,6 +11,7 @@ from git_harness import session
 from git_harness.harnesses.antigravity import addressing, native, registration, runtime
 from git_harness.history import HistoryConflict
 from git_harness.runtime import Budget
+from tests.native.antigravity import controller
 from tests.unit.test_antigravity_native_discovery import selected as selected_fixture
 
 selected = selected_fixture
@@ -403,11 +404,17 @@ def test_history_relation_defaults_exact_and_preserves_source_and_input_data():
     assert session.same_read_registration(foreign, foreign, {}) is True
 
 
+@pytest.mark.parametrize(
+    "damage", [None, "event", "aggregate", "projection", "foreign", "descriptor"]
+)
 def test_parent_checkpoint_then_public_sync_reconciles_sqlite_metadata_growth(
-    callback, monkeypatch, capsys
+    callback, monkeypatch, capsys, damage
 ):
+    import copy
+    import os
     import sqlite3
     from contextlib import closing
+    from dataclasses import replace
 
     from git_harness import launch
     from git_harness.cli import main
@@ -471,7 +478,50 @@ def test_parent_checkpoint_then_public_sync_reconciles_sqlite_metadata_growth(
         writer.commit()
     native_bytes = path.read_bytes()
     arguments = ["sync", "--target", str(state.target.path), "--timeout", "3s", "--verbose"]
-    assert main(arguments) == 0, capsys.readouterr().err
+    actor = SimpleNamespace(target=state.target, environment=dict(os.environ))
+    report = {}
+    evidence = state.work / "evidence"
+    evidence.mkdir()
+    observed = []
+
+    def public_call(cwd, environment, selected):
+        assert cwd == state.work and selected == arguments[:-1]
+        observed.append(tuple(selected))
+        assert main(selected) == 0, capsys.readouterr().err
+        if damage == "descriptor":
+            changed = session.read_registration(state.target)
+            changed["antigravity"]["session_id"] = str(uuid4())
+            session.atomic_json(state.target.path, changed)
+
+    monkeypatch.setattr(controller, "call", public_call)
+
+    def capture():
+        controller.write_report(state.work, report)
+
+    if damage == "descriptor":
+        from tests.support.native_isolation import record_failure
+
+        with pytest.raises(AssertionError):
+            controller.receiving_sync(
+                actor, captured, state.work, actor.environment, report, capture
+            )
+        private = evidence / "controller.json"
+        details = json.loads(private.read_bytes())["receiving_sync_comparison"]
+        assert details["before_index"] == before_index.decode()
+        assert details["before_registration"] != details["after_registration"]
+        assert private.stat().st_mode & 0o777 == 0o600
+        assert not report.get("public_sync_reconciles_history")
+        public = record_failure(evidence, "antigravity-checkpoint", {"controller": report})
+        assert "receiving_sync_comparison" not in json.dumps(public)
+        assert state.sid not in json.dumps(public)
+        assert store.snapshot().events == prior.events and path.read_bytes() == native_bytes
+        session.atomic_json(state.target.path, json.loads(descriptor))
+        return
+    controller.receiving_sync(actor, captured, state.work, actor.environment, report, capture)
+    assert report["public_sync_reconciles_history"] is True and len(observed) == 1
+    assert "receiving_sync_comparison" not in json.loads(
+        (evidence / "controller.json").read_bytes()
+    )
     after = store.snapshot()
     assert after.events == prior.events
     assert store.index_path.read_bytes() != before_index
@@ -479,17 +529,17 @@ def test_parent_checkpoint_then_public_sync_reconciles_sqlite_metadata_growth(
     source = SourceIdentity("antigravity", state.sid)
     previous = json.loads(before_index)
     source_losses = {
-        item["reason"]: item["count"]
-        for item in previous["sessions"][source.key]["source_losses"]
+        item["reason"]: item["count"] for item in previous["sessions"][source.key]["source_losses"]
     }
     source_losses["antigravity.omitted_auxiliary_records"] += 1
     expected_losses = [
         {"reason": reason, "count": count} for reason, count in sorted(source_losses.items())
     ]
     assert index["sessions"][source.key]["source_losses"] == expected_losses
-    assert index["sessions"][source.key]["projection_losses"] == previous["sessions"][source.key][
-        "projection_losses"
-    ]
+    assert (
+        index["sessions"][source.key]["projection_losses"]
+        == previous["sessions"][source.key]["projection_losses"]
+    )
     assert index["losses"] == expected_losses
     assert index["segments"] == previous["segments"]
     assert path.read_bytes() == native_bytes and state.target.path.read_bytes() == descriptor
@@ -497,3 +547,41 @@ def test_parent_checkpoint_then_public_sync_reconciles_sqlite_metadata_growth(
     assert main(arguments) == 0, capsys.readouterr().err
     assert store.index_path.read_bytes() == stable_index
     assert store.snapshot().events == prior.events and path.read_bytes() == native_bytes
+
+    changed, changed_index = after, copy.deepcopy(index)
+    if damage == "event":
+        changed = replace(
+            after,
+            events=(replace(after.events[0], content=MessageContent("mutated")), *after.events[1:]),
+        )
+    elif damage == "aggregate":
+        changed_index["losses"][0]["count"] += 1
+    elif damage == "projection":
+        changed_index["sessions"][source.key]["projection_losses"] = [
+            {"reason": "foreign.omission", "count": 1}
+        ]
+    elif damage == "foreign":
+        changed_index["sessions"][source.key]["source"]["session_id"] = "foreign"
+    if damage is None:
+        controller.verify_receiving_history(prior, changed, previous, changed_index, captured)
+        primary = AssertionError("original receiving guard")
+
+        def failed_observer():
+            raise OSError("private observer failed")
+
+        def refused(*args):
+            raise primary
+
+        failed_report = {}
+        with monkeypatch.context() as scoped:
+            scoped.setattr(controller, "call", lambda *args: None)
+            scoped.setattr(controller, "verify_receiving_history", refused)
+            with pytest.raises(AssertionError) as caught:
+                controller.receiving_sync(
+                    actor, captured, state.work, actor.environment, failed_report, failed_observer
+                )
+        assert caught.value is primary and not failed_report.get("public_sync_reconciles_history")
+    else:
+        with pytest.raises(AssertionError):
+            controller.verify_receiving_history(prior, changed, previous, changed_index, captured)
+    assert path.read_bytes() == native_bytes and store.index_path.read_bytes() == stable_index

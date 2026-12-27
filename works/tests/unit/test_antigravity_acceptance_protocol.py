@@ -2194,14 +2194,14 @@ def test_receiving_periodic_pair_is_observed_before_any_explicit_repeat(count):
         stops=lambda: ["fresh Native Stop"],
         target=SimpleNamespace(path="selected"),
     )
-    index = SimpleNamespace(read_bytes=lambda: b"unchanged-index")
     prefix = ["prior-user", "prior-assistant"]
 
-    def repeat(cwd, environment, args):
+    def repeat(actor, native, cwd, environment, observed, capture):
         # This statement must be unreachable when the parent has not published
         # the complete pair; explicit sync must never create its own positive.
         assert report[key] is True and count == 4
-        calls.append(args)
+        assert observed is report
+        calls.append("one existing sync")
 
     namespace = dict(
         provider=SimpleNamespace(main=4),
@@ -2213,14 +2213,22 @@ def test_receiving_periodic_pair_is_observed_before_any_explicit_repeat(count):
         events=lambda _: (prefix + ["new-user", "new-assistant"])[:count],
         prefix=prefix,
         report=report,
-        store_for=lambda _: SimpleNamespace(index_path=index),
         receive="receiver",
         caller={},
-        call=repeat,
+        receiving_sync=repeat,
+        capture_report=lambda: None,
     )
     # Only the existing gate and its proof/repeat statements; final close is
     # covered by the real fixture's unchanged normal-exit assertions.
-    gate = ast.If(test=branch.test, body=branch.body[:6], orelse=[])
+    until_sync = next(
+        index
+        for index, statement in enumerate(branch.body)
+        if isinstance(statement, ast.Expr)
+        and isinstance(statement.value, ast.Call)
+        and isinstance(statement.value.func, ast.Name)
+        and statement.value.func.id == "receiving_sync"
+    )
+    gate = ast.If(test=branch.test, body=branch.body[: until_sync + 1], orelse=[])
     ast.fix_missing_locations(gate)
     exec(
         compile(ast.Module(body=[gate], type_ignores=[]), "<actual-periodic-oracle>", "exec"),

@@ -779,6 +779,71 @@ def install_history(root, cwd, environment):
     return result.target_session_id, tuple(prefix)
 
 
+def verify_receiving_history(before, after, previous, current, native):
+    """Content is fixed; authoritative source omissions may grow independently."""
+    from collections import Counter
+
+    from git_harness.history import _losses, chronological_union
+
+    assert len({event.event_id for event in before.events}) == len(before.events)
+    assert after.events == before.events == chronological_union(before.events)
+    assert {key: value for key, value in current.items() if key not in {"sessions", "losses"}} == {
+        key: value for key, value in previous.items() if key not in {"sessions", "losses"}
+    }
+    source = SourceIdentity(native.harness, native.session_id)
+    old, now = previous["sessions"], current["sessions"]
+    assert old.keys() == now.keys() and source.key in old
+    assert all(now[key] == row for key, row in old.items() if key != source.key)
+    assert {key: value for key, value in old[source.key].items() if key != "source_losses"} == {
+        key: value for key, value in now[source.key].items() if key != "source_losses"
+    }
+    assert now[source.key]["source"] == {"harness": native.harness, "session_id": native.session_id}
+
+    def counts(values):
+        return Counter({value.reason: value.count for value in _losses(values)})
+
+    prior, observed = (
+        counts(old[source.key]["source_losses"]),
+        counts(now[source.key]["source_losses"]),
+    )
+    assert all(observed[reason] >= count for reason, count in prior.items())
+    assert counts(current["losses"]) == counts(previous["losses"]) + (observed - prior)
+
+
+def receiving_sync(actor, native, cwd, environment, report, capture_report):
+    """One existing public sync, preserving its already published event identities."""
+    from git_harness.history import event_record
+    from git_harness.session import same_read_registration
+
+    store = store_for(actor)
+    before, before_index = store.snapshot(), store.index_path.read_bytes()
+    registration = read_registration(actor.target)
+    call(cwd, environment, ["sync", "--target", str(actor.target.path), "--timeout", "3s"])
+    after, after_index = store.snapshot(), store.index_path.read_bytes()
+    current = read_registration(actor.target)
+    with suppress(Exception):
+        comparison = {
+            "before_index": before_index.decode(),
+            "after_index": after_index.decode(),
+            "before_events": [event_record(value) for value in before.events],
+            "after_events": [event_record(value) for value in after.events],
+            "before_registration": registration,
+            "after_registration": current,
+        }
+        candidate = {**report, "receiving_sync_comparison": comparison}
+        if len(json.dumps(candidate).encode()) <= 2 * 1024**2:
+            report["receiving_sync_comparison"] = comparison
+            capture_report()
+    assert same_read_registration(registration, current, HARNESSES)
+    verify_receiving_history(
+        before, after, json.loads(before_index), json.loads(after_index), native
+    )
+    report.pop("receiving_sync_comparison", None)
+    report["public_sync_reconciles_history"] = True
+    with suppress(Exception):
+        capture_report()
+
+
 def write_report(root, report):
     """Replace the same bounded private report; never append a transcript."""
     if len(json.dumps(report).encode()) > 2 * 1024**2:
@@ -1227,14 +1292,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                     ):
                         assert events(actor)[: len(prefix)] == prefix
                         report["regular_automatic_checkpoint_before_explicit_sync"] = True
-                        before = store_for(actor).index_path.read_bytes()
-                        call(
-                            receive,
-                            caller,
-                            ["sync", "--target", str(actor.target.path), "--timeout", "3s"],
-                        )
-                        assert store_for(actor).index_path.read_bytes() == before
-                        report["public_sync_repeat_noop"] = True
+                        receiving_sync(actor, session, receive, caller, report, capture_report)
                         actor.close_normally()
                         report["receiving_reply_sources"] = actor.reply_sources
                         report["receiving_native_exit"] = 0
