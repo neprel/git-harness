@@ -232,6 +232,14 @@ class Actor:
             assert (
                 not {"ANTIGRAVITY_SERVER_CSRF_TOKEN", "ANTIGRAVITY_CSRF_TOKEN"} & environment.keys()
             )
+        native_arguments = arguments
+        if managed:
+            settings = configuration.find_local_settings(cwd)
+            native_arguments = [
+                str(binary),
+                *(["--conversation", sid] if sid else []),
+                *(["--settings", str(settings)] if settings else []),
+            ]
         self.view = View(arguments, environment, cwd)
         while True:
             self.view.pump()
@@ -241,22 +249,47 @@ class Actor:
             parent = psutil.Process(self.view.pid)
             assert parent.create_time() == self.view.birth
             candidates = parent.children(recursive=True) if managed else [parent]
-            selected = [
-                process
-                for process in candidates
-                if Path(process.exe()).resolve() == binary
-                and process.cwd() == str(cwd)
-                and process.uids().real == os.geteuid()
-            ]
-            assert len(selected) <= 1, "ambiguous native child"
-            if selected:
-                process = selected[0]
-                self.native = ProcessIdentity(process.pid, process.create_time())
+            selected = []
+            for process in candidates:
+                qualified = False
+                try:
+                    if managed:
+                        birth = process.create_time()
+                        if process.cmdline() != native_arguments:
+                            continue
+                        qualified = True
+                    if Path(process.exe()).resolve() != binary:
+                        assert not managed, "planned Native executable changed"
+                        continue
+                except (psutil.NoSuchProcess, psutil.ZombieProcess):
+                    if not managed or qualified:
+                        raise
+                    continue  # A positively ended descendant never became our Native.
+                assert process.cwd() == str(cwd)
+                assert process.uids().real == os.geteuid()
                 if managed:
                     native_environment = process.environ()
+                    assert Path(native_environment["HOME"]).resolve(strict=True) == Path(
+                        environment["HOME"]
+                    ).resolve(strict=True)
                     server = native_environment.get("ANTIGRAVITY_SERVER_CSRF_TOKEN")
                     assert server and server == native_environment.get("ANTIGRAVITY_CSRF_TOKEN")
                     assert native_environment.get(runtime.REGISTRATION) == str(self.target.path)
+                    assert any(
+                        ancestor.pid == self.view.pid and ancestor.create_time() == self.view.birth
+                        for ancestor in process.parents()
+                    )
+                    current = psutil.Process(process.pid)
+                    assert current.create_time() == birth
+                    assert current.cmdline() == native_arguments
+                    assert Path(current.exe()).resolve() == binary
+                    assert current.status() != psutil.STATUS_ZOMBIE
+                selected.append(process)
+            assert len(selected) <= 1, "ambiguous native child"
+            assert parent.create_time() == self.view.birth
+            if selected:
+                process = selected[0]
+                self.native = ProcessIdentity(process.pid, process.create_time())
                 break
         with binary.open("rb") as stream:
             observed_hash = hashlib.file_digest(stream, "sha256").hexdigest()

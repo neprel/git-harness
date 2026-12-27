@@ -1605,7 +1605,19 @@ def test_auxiliary_body_pairs_remain_finite_and_length_specific(monkeypatch):
 
 
 @pytest.mark.parametrize(
-    "invalid", [None, "fixture_token", "ambiguous", "wrong_token", "wrong_target", "foreign_child"]
+    "invalid",
+    [
+        None,
+        "fixture_token",
+        "ambiguous",
+        "wrong_token",
+        "wrong_target",
+        "foreign_child",
+        "wrong_home",
+        "unknown",
+        "qualified_death",
+        "birth",
+    ],
 )
 def test_managed_actor_uses_public_launch_and_exact_default_native_child(
     tmp_path, monkeypatch, invalid
@@ -1620,6 +1632,7 @@ def test_managed_actor_uses_public_launch_and_exact_default_native_child(
     cwd.mkdir(exist_ok=True)
     target = cwd / ".sessions/chosen.json"
     child_environment = {
+        "HOME": str(tmp_path),
         "ANTIGRAVITY_SERVER_CSRF_TOKEN": "synthetic-matching-pair",
         "ANTIGRAVITY_CSRF_TOKEN": "synthetic-matching-pair",
         controller.runtime.REGISTRATION: str(target),
@@ -1628,19 +1641,41 @@ def test_managed_actor_uses_public_launch_and_exact_default_native_child(
         child_environment["ANTIGRAVITY_CSRF_TOKEN"] = "different"
     if invalid == "wrong_target":
         child_environment[controller.runtime.REGISTRATION] = str(cwd / "other.json")
+    if invalid == "wrong_home":
+        child_environment["HOME"] = str(cwd)
+
+    def cmdline():
+        if invalid == "unknown":
+            raise controller.psutil.AccessDenied(22)
+        return [str(binary)]
+
+    def child_environ():
+        if invalid == "qualified_death":
+            raise controller.psutil.NoSuchProcess(22)
+        return child_environment
+
+    def child_birth():
+        child_birth.calls += 1
+        return 3.0 if invalid == "birth" and child_birth.calls > 1 else 2.0
+
+    child_birth.calls = 0
     child = SimpleNamespace(
         pid=22,
-        create_time=lambda: 2.0,
+        create_time=child_birth,
+        cmdline=cmdline,
+        status=lambda: "running",
+        parents=lambda: [parent],
         exe=lambda: str(binary),
         cwd=lambda: str(cwd if invalid != "foreign_child" else tmp_path),
         uids=lambda: SimpleNamespace(real=controller.os.geteuid()),
-        environ=lambda: child_environment,
+        environ=child_environ,
     )
     parent = SimpleNamespace(
+        pid=11,
         create_time=lambda: 1.0,
         children=lambda recursive: [child, child] if invalid == "ambiguous" else [child],
     )
-    monkeypatch.setattr(controller.psutil, "Process", lambda pid: parent)
+    monkeypatch.setattr(controller.psutil, "Process", lambda pid: child if pid == 22 else parent)
     launches = []
     view = SimpleNamespace(pid=11, birth=1.0, status=None)
 
@@ -1655,9 +1690,11 @@ def test_managed_actor_uses_public_launch_and_exact_default_native_child(
     view.pump = pump
     monkeypatch.setattr(controller, "View", lambda *args: (launches.append(args), view)[1])
     environment = {} if invalid != "fixture_token" else {"ANTIGRAVITY_CSRF_TOKEN": "forbidden"}
-    environment.update(GIT_HARNESS_DIR=".sessions", GIT_HARNESS_FILE="chosen.json")
+    environment.update(
+        HOME=str(tmp_path), GIT_HARNESS_DIR=".sessions", GIT_HARNESS_FILE="chosen.json"
+    )
     if invalid is not None:
-        with pytest.raises((AssertionError, RuntimeError)):
+        with pytest.raises((AssertionError, RuntimeError, controller.psutil.Error)):
             controller.Actor(tmp_path, binary, environment, cwd, managed=True)
         assert not (tmp_path / "owner.json").exists()
     else:
