@@ -29,6 +29,11 @@ Own integrated meaningful portable/coverage, actual Native receiving/history/nor
 ## Progress
 Returned corrections are implemented and frozen at **product287dafe5 / TESTa4e4099d**. This is a normal corrected-source readiness submission for manager-owned necessary hosted qualification/classification, not TASK108 ACCEPT, a new hosted green or final release readiness. AC4–6 remain open. No product/test/docs/workflow/configuration changes follow this submission absent a concrete finding or authorized delivery action.
 
+### Manager integration disposition — 2026-12-27
+Manager verifies agreed8, closed dependencies103/107/109/110 and R1 corrected-source READYabef8a9d. All502 tracked works/workflow entries match that HEAD; product287/TESTa4e and package73b4 retain the reviewed checks above. Select **abef8a9dbf80d201db8efc00065aab678f1dd5ed** for ONE necessary changed-source normal main CI qualification/classification using the unchanged seven-job workflow. This includes the reviewed AG correction, MCP optional-hint correction and strict Claude/Pi diagnostics; it is not an unchanged retry, a parser/guard waiver or a final green.
+
+Manager alone pushes that exact reviewed SHA and observes completed jobs promptly; a completed failure routes its actual source/projection to the original reviewer/developer while independent jobs continue. No automatic next run, Native replay, publication or requirement removal follows. AC4–6 remain open. Mind: recalled NORM001 and native-oracle/result-retention lessons; no novel capture from this routine integration selection.
+
 ### Current results and limits
 [CI52081144857](https://github.com/neprel/git-harness/actions/runs/52081144857) remains terminal **FAIL5/7** at14d53e01/productc5/TEST9e: all four portable cells and lint pass. Linux Claude4/Codex3/OC5/Pi2/cycle3/foundations pass; AG nested sync6/history_conflict was the only Linux Native failure. Mac Codex3/OC5/AG3 pass; Claude has3 pair/cardinality failures plus MCP pass, Pi has a receiving composition failure plus MCP pass, and cycle2P/MCPswitchF. Historical image paths, Claude failed source DTO/birth representation and Pi failed433 conjunct remain unknown; no oldF is relabeled.
 
