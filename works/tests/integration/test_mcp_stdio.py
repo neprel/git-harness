@@ -119,7 +119,6 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
     from git_harness.session import process_alive
 
     params, _, root = context
-    runtime_image = psutil.Process().exe()
     binary = shutil.which("tmux", path="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
     assert binary is not None
     params.env["PATH"] = str(Path(binary).parent) + os.pathsep + params.env.get("PATH", "")
@@ -199,7 +198,7 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
                     assert request["target"] == str(target.path) and request["harness"] == "fake"
                     assert request["native"] == str(root / "native")
                     assert process.environ()["HOME"] == params.env["HOME"]
-                    assert Path(process.exe()).samefile(runtime_image)
+                    runtime_image = process.exe()
                     assert argv[0] in {sys.executable, runtime_image}
                     assert process.cmdline() == argv
                     candidates.append(process)

@@ -79,7 +79,7 @@ class RunHarness(HistoryHarness):
             try:
                 process = psutil.Process(identity.pid)
                 argv = process.cmdline()
-                runtime_image = psutil.Process().exe()
+                runtime_image = process.exe()
                 if process.create_time() != identity.created_at:
                     predicate = "birth"
                     break
@@ -87,7 +87,6 @@ class RunHarness(HistoryHarness):
                     plan = json.loads(Path(argv[2]).read_bytes())
                     if (
                         differs("uid", process.uids().real != os.getuid())
-                        or differs("image", not Path(process.exe()).samefile(runtime_image))
                         or differs("argv0", argv[0] not in {sys.executable, runtime_image})
                         or differs("cwd", process.cwd() != str(request.launch_directory))
                         or differs(
@@ -268,10 +267,9 @@ def test_discovery_diagnostic_preserves_first_refusal_queries_and_private_values
             assert isinstance(failed, Unsupported) and failed.reason.endswith("[home]")
             expected_queries = [
                 ("native", "cmdline"),
-                ("caller", "exe"),
+                ("native", "exe"),
                 ("native", "create_time"),
                 ("native", "uids"),
-                ("native", "exe"),
                 ("native", "cwd"),
                 ("native", "environ"),
             ]

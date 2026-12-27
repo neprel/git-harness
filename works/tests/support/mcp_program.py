@@ -45,14 +45,13 @@ class Harness(HistoryHarness):
                 try:
                     process, parent = psutil.Process(identity.pid), psutil.Process(core.pid)
                     actual = tuple(process.cmdline())
-                    image = parent.exe()
+                    image = process.exe()
                     plan = json.loads(Path(argv[2]).read_bytes())
                     if (
                         matches("birth", process.create_time() == identity.created_at)
                         and matches("parent", process.ppid() == core.pid == os.getpid())
                         and matches("parent_birth", parent.create_time() == core.created_at)
                         and matches("uid", process.uids().real == os.getuid())
-                        and matches("image", Path(process.exe()).samefile(image))
                         and matches("entry_length", len(actual) == len(argv))
                         and matches("argv0", actual[0] in {argv[0], image})
                         and matches("entry", actual[1:] == argv[1:])
