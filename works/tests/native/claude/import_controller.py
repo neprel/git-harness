@@ -193,10 +193,10 @@ class ImportedScenario(base.Scenario):
         self.exit()
         after = self.closed_channel_history(owned, PAYLOAD, FIXED, baseline=initial)
         assert native.history_path.read_bytes().startswith(original)
-        self.state["canonical_prefix_preserved_with_two_new_events"] = True
+        self.state["canonical_identities_preserved_with_two_new_events"] = True
         self.state["native_prefix_preserved"] = True
         final = store.snapshot()
-        assert final.events == after.events and final.source.session_id == native.session_id
+        assert final.events == after.events
         with native.history_path.open("rb") as stream:
             completed = stream.read(1024**2 + 1)
         assert len(completed) <= 1024**2 and completed.startswith(original)

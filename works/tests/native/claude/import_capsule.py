@@ -407,7 +407,7 @@ def exercise(request, monkeypatch, output, root):
             )
             assert state["normal_core_exit"] == {"import": 0}
             assert state["import_admitted_and_reused"] is True
-            assert state["canonical_prefix_preserved_with_two_new_events"] is True
+            assert state["canonical_identities_preserved_with_two_new_events"] is True
             assert state["native_prefix_preserved"] is True
             assert state["reuse_after_normal_finalization"] is True
             assert classes.count("main") == 1 and classes.count("title") <= 1

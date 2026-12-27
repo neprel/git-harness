@@ -41,7 +41,12 @@ def test_request_capture_precedes_interpretation_and_is_private_exclusive(tmp_pa
     assert json.loads(path.read_text()) == body
 
 
-def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, monkeypatch):
+@pytest.mark.parametrize("outcome", ["success", "echo", "observer", "cleanup"])
+def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(
+    tmp_path, monkeypatch, outcome
+):
+    import json
+
     module = inbox_controller
     calls = []
     target = Target(tmp_path / "selected/agent.json", tmp_path)
@@ -53,7 +58,8 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
     )
     descriptor = {"agent_id": "logical"}
     timer = {"id": "captured-uuid", "pid": 43, "created_at": 2}
-    state = {"snapshot": None, "pin": 0}
+    state = {"snapshot": None, "pin": 0, "timer_alive": True}
+    primary = RuntimeError("PRIVATE_ECHO_NOT_OBSERVED")
     case = module.DirectInbox.__new__(module.DirectInbox)
     case.target, case.output, case.client = target, tmp_path, "/actual/native"
     case.report = {}
@@ -66,13 +72,17 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
         def __init__(self, argv, environment, cwd):
             calls.append(("launch", argv, cwd))
             self.status = None
+            self.output = b"PRIVATE_TERMINAL" + b"x" * (1024**2 + 32)
             self.renderer = SimpleNamespace(capture=lambda: capsule.FIXED + capsule.RESUME_FIXED)
 
         def screen(self):
-            return "❯/exit"
+            calls.append(("exit-frame",))
+            return "❯/exit" if outcome == "success" else "PRIVATE_ECHO_FRAME"
 
         def close(self):
             calls.append(("close", self.status))
+            if outcome == "cleanup":
+                raise ValueError("PRIVATE_CLEANUP")
 
     def command(*args, expected=0):
         calls.append(("core", args, case.view.status))
@@ -84,6 +94,7 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
             state["pin"] = 1
         if args[:2] == ("stop", "--timer"):
             assert args[2] == timer["id"]
+            state["timer_alive"] = False
         if args[:2] == ("message", capsule.RESUME_PAYLOAD):
             assert not (tmp_path / "allow-response").exists() and case.view.status is None
         refused = args[0] == "message" and args[1] not in (capsule.PAYLOAD, capsule.RESUME_PAYLOAD)
@@ -110,7 +121,13 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
     )
     monkeypatch.setattr(module, "View", View)
     monkeypatch.setattr(module, "read_registration", lambda target: descriptor)
-    monkeypatch.setattr(module, "process_alive", lambda _: case.view.status is None)
+    monkeypatch.setattr(
+        module,
+        "process_alive",
+        lambda identity: (
+            state["timer_alive"] if identity.pid == timer["pid"] else case.view.status is None
+        ),
+    )
     monkeypatch.setattr(
         module,
         "HistoryStore",
@@ -129,7 +146,14 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
     monkeypatch.setattr(module, "require_channel_pair", pair)
     case.onboard = lambda **kwargs: calls.append(("onboard", kwargs))
     case.selected = lambda: native
-    case.wait = lambda predicate: predicate()
+
+    def wait(predicate):
+        result = predicate()
+        if not result:
+            raise primary
+        return result
+
+    case.wait = wait
     case.wait_ready = lambda *a, **kw: calls.append(("ready", kw))
     case.start_timer = start_timer
     case.core = command
@@ -137,6 +161,38 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
     case.save = lambda: None
     (tmp_path / "main-seen").touch()
     (tmp_path / "resume-main-seen").touch()
+    if outcome == "observer":
+        monkeypatch.setattr(
+            module, "atomic_json", lambda *args: (_ for _ in ()).throw(OSError("PRIVATE_OBSERVER"))
+        )
+    if outcome != "success":
+        with pytest.raises(RuntimeError) as caught:
+            case.run()
+        assert caught.value is primary
+        assert sum(row == ("exit-frame",) for row in calls) == 1
+        assert not any(row[:2] == ("action", "submit-native-exit") for row in calls)
+        assert not any(row[:2] == ("core", ("sync", "--json")) for row in calls)
+        assert not case.report.get("explicit_history_pair") and "native_exit" not in case.report
+        assert case.report["error_type"] == "RuntimeError"
+        assert case.report["error_file"] == "test_claude_inbox_native_suite.py"
+        if outcome == "cleanup":
+            assert case.report["cleanup_error_type"] == "ValueError"
+        assert (tmp_path / "last-frame.txt").read_text() == "PRIVATE_ECHO_FRAME"
+        assert len((tmp_path / "terminal.bin").read_bytes()) == 1024**2
+        assert (tmp_path / "last-frame.txt").stat().st_mode & 0o777 == 0o600
+        assert (tmp_path / "terminal.bin").stat().st_mode & 0o777 == 0o600
+        if outcome == "observer":
+            assert not (tmp_path / "controller.json").exists()
+        else:
+            assert (
+                json.loads((tmp_path / "controller.json").read_bytes())["error_type"]
+                == "RuntimeError"
+            )
+        from tests.support.native_isolation import record_failure
+
+        public = record_failure(tmp_path, "claude-ordinary", {"controller": case.report})
+        assert "PRIVATE" not in json.dumps(public)
+        return
     case.run()
     assert calls[0] == ("launch", ["/actual/native", "--session-id", module.SID], tmp_path)
     assert [c for c in calls if c[0] == "core" and c[1][0] == "sync"] == [
@@ -147,6 +203,7 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(tmp_path, 
     assert case.report["external_timer_explicit_cleanup"]
     assert not case.report["forced_fixture_cleanup"]
     assert calls[-2:] == [("core", ("stop", "--timer", "captured-uuid"), 0), ("close", 0)]
+    assert not (tmp_path / "last-frame.txt").exists() and not (tmp_path / "terminal.bin").exists()
 
 
 def test_busy_fixture_foreign_capture_runs_real_core_guard_without_probe_or_send(

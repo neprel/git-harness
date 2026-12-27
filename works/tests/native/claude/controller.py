@@ -27,7 +27,14 @@ from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ProbeRequest
 from git_harness.harnesses.claude import read_context
 from git_harness.harnesses.claude.storage import _regular_file, native_home
-from git_harness.history import EventKind, HistoryStore, MessageContent, Role
+from git_harness.history import (
+    EventKind,
+    HistoryStore,
+    MessageContent,
+    Role,
+    chronological_union,
+    event_record,
+)
 from git_harness.invocation import installed_invocation
 from git_harness.processes import (
     ProcessIdentity,
@@ -454,13 +461,11 @@ def require_channel_pair(
         source is not None and source.harness == "claude" and source.session_id == native.session_id
     )
     try:
-        assert (
-            native.harness == "claude"
-            and user_matches
-            and source_matches
-            and prefix_matches is True
-            and actual == expected
-        )
+        assert native.harness == "claude", "captured harness"
+        assert user_matches, "Inbox USER envelope"
+        assert source_matches, "saved source identity"
+        assert prefix_matches is True, "saved prior prefix"
+        assert actual == expected, "exact saved pair"
     except AssertionError:
         if output is not None:
             # Existing failed-case private retention only; never copy event text or IDs.
@@ -483,17 +488,16 @@ def require_channel_pair(
                             ).hexdigest(),
                         }
                     )
-                (output / "canonical-comparison.private.json").write_text(
-                    json.dumps(
-                        {
-                            "expected_count": len(expected),
-                            "actual_count": len(actual),
-                            "source_matches": source_matches,
-                            "user_matches": user_matches,
-                            "prefix_matches": prefix_matches is True,
-                            "rows": rows,
-                        }
-                    )
+                atomic_json(
+                    output / "canonical-comparison.private.json",
+                    {
+                        "expected_count": len(expected),
+                        "actual_count": len(actual),
+                        "source_matches": source_matches,
+                        "user_matches": user_matches,
+                        "prefix_matches": prefix_matches is True,
+                        "rows": rows,
+                    },
                 )
         raise
 
@@ -1843,17 +1847,41 @@ class Scenario:
         assert type(code) is int and code == 0, "durable check requires actual normal Core exit"
         prefix = baseline.events if baseline else ()
         snapshot = HistoryStore(self.target).snapshot()
+        events = snapshot.events if snapshot else ()
+        prior = {event.event_id: event for event in prefix}
+        current = {event.event_id: event for event in events}
+        added = tuple(event for event in events if event.event_id not in prior)
         try:
+            assert len(prior) == len(prefix), "prior identities are unique"
+            assert len(current) == len(events), "saved identities are unique"
+            assert all(current.get(identity) == event for identity, event in prior.items()), (
+                "prior full identities"
+            )
+            assert len(added) == 2, "exact two new identities"
+            assert events == chronological_union(prefix, added), "chronological common order"
             require_channel_pair(
-                snapshot.events[len(prefix) :] if snapshot else (),
+                added,
                 native,
                 payload,
                 reply,
-                source=snapshot.source if snapshot else None,
+                source=added[0].provenance,
                 output=self.output,
-                prefix_matches=bool(snapshot and snapshot.events[: len(prefix)] == prefix),
             )
         except AssertionError:
+            with suppress(Exception):
+                path = self.output / "canonical-comparison.private.json"
+                comparison = (
+                    json.loads(path.read_bytes())
+                    if path.exists() and path.stat().st_size <= DIAGNOSTIC_LIMIT
+                    else {}
+                )
+                comparison.update(
+                    prior_events=[event_record(event) for event in prefix],
+                    current_events=[event_record(event) for event in events],
+                    new_events=[event_record(event) for event in added],
+                )
+                if len(json.dumps(comparison).encode()) <= DIAGNOSTIC_LIMIT:
+                    atomic_json(path, comparison)
             with suppress(Exception):
                 retain_closed_native_history(native, snapshot, baseline, self.home, self.output)
             raise

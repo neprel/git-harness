@@ -36,7 +36,7 @@ def test_imported_core_context(request, monkeypatch, tmp_path):
     controller = report["controller"]
     assert controller["normal_core_exit"] == {"import": 0}
     assert controller["import_admitted_and_reused"]
-    assert controller["canonical_prefix_preserved_with_two_new_events"]
+    assert controller["canonical_identities_preserved_with_two_new_events"]
     assert controller["native_prefix_preserved"]
     assert controller["reuse_after_normal_finalization"]
     assert controller["known_remaining"] == []

@@ -32,6 +32,14 @@ class Harness(HistoryHarness):
         ):
             identity = request.launch_process or getattr(self, "observed", None)
             launched = getattr(self, "launched", None)
+            predicate = "unbound"
+
+            def matches(label, accepted):
+                nonlocal predicate
+                if not accepted:
+                    predicate = label
+                return accepted
+
             if identity is not None and launched is not None:
                 argv, core = launched
                 try:
@@ -40,26 +48,30 @@ class Harness(HistoryHarness):
                     image = parent.exe()
                     plan = json.loads(Path(argv[2]).read_bytes())
                     if (
-                        process.create_time() == identity.created_at
-                        and process.ppid() == core.pid == os.getpid()
-                        and parent.create_time() == core.created_at
-                        and process.uids().real == os.getuid()
-                        and Path(process.exe()).samefile(image)
-                        and len(actual) == len(argv)
-                        and actual[0] in {argv[0], image}
-                        and actual[1:] == argv[1:]
-                        and process.cwd() == str(request.launch_directory)
-                        and process.environ().get("HOME") == request.environment.get("HOME")
-                        and process.environ().get("GIT_HARNESS_MCP_TEST_ROOT") == str(root)
-                        and plan["target"] == str(request.registration_path)
-                        and plan["harness"] == "fake"
-                        and plan["native"] == str(root / "native")
-                        and request.session_id in (None, argv[3])
-                        and process.create_time() == identity.created_at
-                        and tuple(process.cmdline()) == actual
-                        and Path(process.exe()).samefile(image)
-                        and process.ppid() == core.pid
-                        and parent.create_time() == core.created_at
+                        matches("birth", process.create_time() == identity.created_at)
+                        and matches("parent", process.ppid() == core.pid == os.getpid())
+                        and matches("parent_birth", parent.create_time() == core.created_at)
+                        and matches("uid", process.uids().real == os.getuid())
+                        and matches("image", Path(process.exe()).samefile(image))
+                        and matches("entry_length", len(actual) == len(argv))
+                        and matches("argv0", actual[0] in {argv[0], image})
+                        and matches("entry", actual[1:] == argv[1:])
+                        and matches("cwd", process.cwd() == str(request.launch_directory))
+                        and matches(
+                            "home", process.environ().get("HOME") == request.environment.get("HOME")
+                        )
+                        and matches(
+                            "root", process.environ().get("GIT_HARNESS_MCP_TEST_ROOT") == str(root)
+                        )
+                        and matches("target", plan["target"] == str(request.registration_path))
+                        and matches("harness", plan["harness"] == "fake")
+                        and matches("native_path", plan["native"] == str(root / "native"))
+                        and matches("sid", request.session_id in (None, argv[3]))
+                        and matches("birth_recheck", process.create_time() == identity.created_at)
+                        and matches("entry_recheck", tuple(process.cmdline()) == actual)
+                        and matches("image_recheck", Path(process.exe()).samefile(image))
+                        and matches("parent_recheck", process.ppid() == core.pid)
+                        and matches("parent_birth_recheck", parent.create_time() == core.created_at)
                     ):
                         self.observed = identity
                         return DiscoverResult(
@@ -71,9 +83,24 @@ class Harness(HistoryHarness):
                             ),
                             ("actual owned window child and complete entry arguments",),
                         )
-                except (OSError, ValueError, KeyError, psutil.Error):
-                    pass
-            return Unsupported(Capability.DISCOVER, "owned window child is not current")
+                except (OSError, ValueError, KeyError, psutil.Error) as error:
+                    category = type(error).__name__
+                    if category not in {
+                        "NoSuchProcess",
+                        "AccessDenied",
+                        "ZombieProcess",
+                        "FileNotFoundError",
+                        "PermissionError",
+                    }:
+                        category = next(
+                            kind.__name__
+                            for kind in (OSError, ValueError, KeyError, psutil.Error)
+                            if isinstance(error, kind)
+                        )
+                    predicate = "observation_" + category
+            return Unsupported(
+                Capability.DISCOVER, "owned window child is not current [" + predicate + "]"
+            )
 
         state = json.loads((root / "owner.json").read_text())
         sid = "owned-synthetic"

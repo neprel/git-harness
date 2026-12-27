@@ -324,6 +324,7 @@ def test_window_sdk_revalidates_current_child_without_borrowing_static_owner(
             found = adapter.discover(request)
             if change == "entry":
                 assert isinstance(found, Unsupported)
+                assert found.reason == "owned window child is not current [entry_length]"
             else:
                 assert isinstance(found, DiscoverResult) and found.session.owner.process == identity
                 current = replace(request, launch_process=None, session_id="new-owned")
@@ -345,6 +346,13 @@ def test_window_sdk_revalidates_current_child_without_borrowing_static_owner(
                     )
                 else:
                     assert isinstance(result, Unsupported)
+                    predicate = {
+                        "sid": "sid",
+                        "birth": "birth",
+                        "target": "target",
+                        "home": "home",
+                    }[change]
+                    assert result.reason == "owned window child is not current [" + predicate + "]"
             assert (root / "owner.json").read_bytes() == static
         finally:
             fcntl.flock(gate, fcntl.LOCK_UN)

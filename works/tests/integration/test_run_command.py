@@ -52,6 +52,13 @@ class RunHarness(HistoryHarness):
         self.settings = {"init": True, "duration": 0.01, "exit": 0}
         self.capture = root / f"capture-{name}.json"
         self.observed = None
+        self.first_discovery_refusal = self.last_discovery_refusal = None
+
+    def __repr__(self):
+        return (
+            f"RunHarness(first_refusal={self.first_discovery_refusal!r}, "
+            f"last_refusal={self.last_discovery_refusal!r})"
+        )
 
     def discover(self, request):
         identity = request.launch_process or (
@@ -60,26 +67,39 @@ class RunHarness(HistoryHarness):
         if identity is None or not self.settings["init"]:
             return Unsupported(Capability.DISCOVER, "synthetic Native integration is absent")
         deadline = time.monotonic() + (request.timeout or 1)
+        predicate = "entry"
+
+        def differs(label, rejected):
+            nonlocal predicate
+            if rejected:
+                predicate = label
+            return rejected
+
         while time.monotonic() < deadline:
             try:
                 process = psutil.Process(identity.pid)
                 argv = process.cmdline()
                 runtime_image = psutil.Process().exe()
                 if process.create_time() != identity.created_at:
+                    predicate = "birth"
                     break
                 if len(argv) == 4 and Path(argv[1]) == PROGRAM:
                     plan = json.loads(Path(argv[2]).read_bytes())
                     if (
-                        process.uids().real != os.getuid()
-                        or not Path(process.exe()).samefile(runtime_image)
-                        or argv[0] not in {sys.executable, runtime_image}
-                        or process.cwd() != str(request.launch_directory)
-                        or Path(argv[2]) != self.root / "launch-request.json"
-                        or process.environ().get("HOME") != request.environment.get("HOME")
-                        or plan["target"] != str(self.target.path)
-                        or plan["harness"] != self.name
-                        or request.registration_path != self.target.path
-                        or request.session_id not in (None, argv[3])
+                        differs("uid", process.uids().real != os.getuid())
+                        or differs("image", not Path(process.exe()).samefile(runtime_image))
+                        or differs("argv0", argv[0] not in {sys.executable, runtime_image})
+                        or differs("cwd", process.cwd() != str(request.launch_directory))
+                        or differs(
+                            "request_path", Path(argv[2]) != self.root / "launch-request.json"
+                        )
+                        or differs(
+                            "home", process.environ().get("HOME") != request.environment.get("HOME")
+                        )
+                        or differs("target", plan["target"] != str(self.target.path))
+                        or differs("harness", plan["harness"] != self.name)
+                        or differs("registration", request.registration_path != self.target.path)
+                        or differs("sid", request.session_id not in (None, argv[3]))
                     ):
                         break
                     self.observed = NativeSession(
@@ -89,10 +109,29 @@ class RunHarness(HistoryHarness):
                         owner=RuntimeOwner("", identity),
                     )
                     return DiscoverResult(self.observed, ("actual synthetic Native argv/process",))
-            except (OSError, ValueError, KeyError, psutil.Error):
+            except (OSError, ValueError, KeyError, psutil.Error) as error:
+                category = type(error).__name__
+                if category not in {
+                    "NoSuchProcess",
+                    "AccessDenied",
+                    "ZombieProcess",
+                    "FileNotFoundError",
+                    "PermissionError",
+                }:
+                    category = next(
+                        kind.__name__
+                        for kind in (OSError, ValueError, KeyError, psutil.Error)
+                        if isinstance(error, kind)
+                    )
+                predicate = "observation_" + category
                 break
             time.sleep(0.001)
-        return Unsupported(Capability.DISCOVER, "synthetic Native process is not current")
+        if self.first_discovery_refusal is None:
+            self.first_discovery_refusal = predicate
+        self.last_discovery_refusal = predicate
+        return Unsupported(
+            Capability.DISCOVER, "synthetic Native process is not current [" + predicate + "]"
+        )
 
     def launch(self, request):
         self.requests.append(request)
@@ -162,7 +201,11 @@ def native_spawn(monkeypatch, launch, spawn):
     monkeypatch.setattr(
         launch,
         "subprocess",
-        SimpleNamespace(Popen=spawn, SubprocessError=subprocess.SubprocessError),
+        SimpleNamespace(
+            Popen=spawn,
+            SubprocessError=subprocess.SubprocessError,
+            TimeoutExpired=subprocess.TimeoutExpired,
+        ),
     )
 
 
@@ -171,6 +214,115 @@ def wait_for(path):
     while not path.exists() and time.monotonic() < deadline:
         time.sleep(0.01)
     assert path.exists()
+
+
+def test_discovery_diagnostic_preserves_first_refusal_queries_and_private_values(
+    context, workspace, processes, monkeypatch
+):
+    import fcntl
+
+    from git_harness.harnesses.base import DiscoverRequest, LaunchRequest
+
+    target, adapter, _ = context
+    release = workspace.work / "release"
+    release.touch()
+    adapter.settings.update(release=str(release), duration=0)
+    plan = adapter.launch(
+        LaunchRequest(target.launch_directory, target.path, workspace.environment)
+    )
+    actual_psutil = psutil
+    calls = []
+
+    class Trace:
+        def __init__(self, pid):
+            self.process = actual_psutil.Process(pid)
+            self.label = "caller" if pid is None else "native"
+
+        def __getattr__(self, name):
+            value = getattr(self.process, name)
+            if name in {"cmdline", "exe", "create_time", "uids", "cwd", "environ"}:
+
+                def observe(*args, **kwargs):
+                    calls.append((self.label, name))
+                    return value(*args, **kwargs)
+
+                return observe
+            return value
+
+    observed = SimpleNamespace(**vars(actual_psutil))
+    observed.Process = lambda pid=None: Trace(pid)
+    with release.open("rb") as gate:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+        child = processes.spawn(plan.argv)
+        try:
+            wait_for(adapter.capture)  # Existing Native startup output, not association proof.
+            identity = ProcessIdentity(child.pid, actual_psutil.Process(child.pid).create_time())
+            request = DiscoverRequest(
+                target.launch_directory,
+                workspace.environment,
+                registration_path=target.path,
+                launch_process=identity,
+            )
+            monkeypatch.setattr(sys.modules[RunHarness.__module__], "psutil", observed)
+            failed = adapter.discover(replace(request, environment={"HOME": "PRIVATE_HOME"}))
+            assert isinstance(failed, Unsupported) and failed.reason.endswith("[home]")
+            expected_queries = [
+                ("native", "cmdline"),
+                ("caller", "exe"),
+                ("native", "create_time"),
+                ("native", "uids"),
+                ("native", "exe"),
+                ("native", "cwd"),
+                ("native", "environ"),
+            ]
+            assert calls == expected_queries
+            calls.clear()
+            failed = adapter.discover(replace(request, session_id="PRIVATE_SID"))
+            assert isinstance(failed, Unsupported) and failed.reason.endswith("[sid]")
+            assert calls == expected_queries
+            assert (adapter.first_discovery_refusal, adapter.last_discovery_refusal) == (
+                "home",
+                "sid",
+            )
+            calls.clear()
+            positive = adapter.discover(request)
+            assert (
+                isinstance(positive, DiscoverResult) and positive.session.owner.process == identity
+            )
+            assert calls == expected_queries
+            (adapter.root / "launch-request.json").write_text('{"PRIVATE_BODY":')
+            failed = adapter.discover(request)
+            assert isinstance(failed, Unsupported) and failed.reason.endswith(
+                "[observation_ValueError]"
+            )
+            assert adapter.first_discovery_refusal == "home"
+            rendered = repr(adapter) + repr(failed)
+            assert "PRIVATE" not in rendered and str(target.path) not in rendered
+            assert str(child.pid) not in rendered
+        finally:
+            fcntl.flock(gate, fcntl.LOCK_UN)
+            child.wait(timeout=5)
+
+
+def test_partial_subprocess_standin_preserves_uncaptured_child_result(context, monkeypatch):
+    from git_harness import launch
+
+    target, adapter, _ = context
+    adapter.discover = lambda request: Unsupported(
+        Capability.DISCOVER, "controlled absent observation"
+    )
+    children = []
+    actual = subprocess.Popen
+
+    def spawn(*args, **kwargs):
+        child = actual(*args, **kwargs)
+        children.append(child)
+        return child
+
+    native_spawn(monkeypatch, launch, spawn)
+    assert invoke(target, "--harness", "alpha") == 1  # Unconfirmed capture remains failure.
+    assert len(children) == 1 and children[0].returncode == 0
+    assert adapter.observed is None
 
 
 def test_new_target_requires_explicit_harness_and_launches_in_target_cwd(context, capsys):
@@ -981,6 +1133,7 @@ def test_normal_run_enables_lifecycle_checkpoint_and_unchanged_resume_has_no_dup
         wait_for(adapter.capture)
         data = read_registration(target)
         sid = data["alpha"]["session_id"]
+        assert adapter.observed is not None, repr(adapter)
         owner = replace(adapter.observed.owner, agent_id=data["agent_id"])
         assert psutil.Process(owner.process.pid).create_time() == owner.process.created_at
         assert store.index_path.exists()

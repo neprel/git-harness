@@ -485,7 +485,7 @@ def test_channel_history_oracle_refuses_nonliteral_or_foreign_pairs(tmp_path, ch
         events.append(events[1])
     elif change == "missing":
         events = []
-    with pytest.raises(AssertionError):
+    with pytest.raises(AssertionError) as refused:
         module.require_channel_pair(
             events,
             SimpleNamespace(harness="claude", session_id=SID),
@@ -496,6 +496,16 @@ def test_channel_history_oracle_refuses_nonliteral_or_foreign_pairs(tmp_path, ch
             else SimpleNamespace(harness="claude", session_id=SID),
             prefix_matches=change != "prefix",
         )
+    expected_predicate = (
+        "Inbox USER envelope"
+        if change in {"bare", "foreign-envelope", "payload", "order", "missing"}
+        else "saved source identity"
+        if change == "source"
+        else "saved prior prefix"
+        if change == "prefix"
+        else "exact saved pair"
+    )
+    assert str(refused.value) == expected_predicate
 
 
 def test_private_canonical_comparison_survives_existing_retainer_cleanup_and_stays_private(
@@ -532,6 +542,7 @@ def test_private_canonical_comparison_survives_existing_retainer_cleanup_and_sta
                 output=output,
             )
         private = (output / "canonical-comparison.private.json").read_bytes()
+        assert (output / "canonical-comparison.private.json").stat().st_mode & 0o777 == 0o600
         vector = json.loads(private)
         assert vector["actual_count"] == vector["expected_count"] == 2
         assert vector["source_matches"] is False
@@ -563,7 +574,7 @@ def test_private_comparison_write_error_preserves_exact_primary_assertion(tmp_pa
         observed.append(sys.exc_info()[1])
         raise PermissionError("synthetic private observer error")
 
-    monkeypatch.setattr(Path, "write_text", refuse_write)
+    monkeypatch.setattr(controller, "atomic_json", refuse_write)
     with pytest.raises(AssertionError) as captured:
         controller.require_channel_pair(
             events, native, "wrong payload", capsule.FIXED, source=native, output=tmp_path
@@ -598,6 +609,14 @@ def test_closed_checkpoint_requires_normal_exit_and_captured_original_sid(
     snapshot = SimpleNamespace(events=events, source=source)
     if mode == "missing":
         snapshot.events = prefix
+    elif mode == "sid":
+        snapshot.events = (
+            *events[:2],
+            *(
+                replace(event, provenance=replace(event.provenance, session_id="foreign"))
+                for event in events[2:]
+            ),
+        )
     elif mode == "prefix":
         snapshot.events = (
             replace(events[0], content=replace(events[0].content, text="changed")),
@@ -970,3 +989,189 @@ def test_fresh_exit_flag_cannot_authorize_resumed_failure_capture(tmp_path, monk
     )
     with pytest.raises(AssertionError, match="actual normal Core exit"):
         controller.Scenario.closed_channel_history(case, object(), "payload", "reply")
+
+
+def chronological_closed_pair_case(tmp_path, different_source=False):
+    from dataclasses import replace
+    from types import SimpleNamespace
+
+    from git_harness.harnesses.base import ReadHistoryRequest
+    from git_harness.harnesses.claude import read_context, storage
+    from git_harness.harnesses.claude.adapter import Adapter
+    from git_harness.history import HistoryStore, SourceIdentity
+    from git_harness.session import NativeSession, Target
+    from tests.unit.test_claude_channel_history import ASSISTANT, SID, raw, records
+
+    root = tmp_path.resolve() / "chronological-control"
+    root.mkdir()
+    home, cwd, output = (root / name for name in ("home", "work", "evidence"))
+    for folder in (home, cwd, output):
+        folder.mkdir()
+    native = NativeSession("claude", SID, cwd)
+    path = home / storage._relative({}, cwd, SID)
+    path.parent.mkdir(parents=True)
+    native = replace(native, history_path=path, history_context=read_context.encode(native, home))
+    rows = records(cwd)
+    rows[0]["message"]["content"] = capsule.channel_payload(capsule.PAYLOAD)
+    rows[1]["message"]["content"][0]["text"] = capsule.FIXED
+    rows[0]["timestamp"] = "2026-12-01T12:00:00Z"
+    rows[1]["timestamp"] = "2026-12-01T12:00:01Z"
+    path.write_bytes(raw(rows))
+    original = path.read_bytes()
+    target = Target(cwd / "agent.json", cwd)
+    store = HistoryStore(target)
+    store.enable(timeout=2)
+    first = Adapter().read_history(ReadHistoryRequest(native, 2))
+    with store.writer(timeout=2) as writer:
+        writer.collect(SourceIdentity("claude", SID), first.events, losses=first.losses)
+    baseline = store.snapshot()
+    resumed = copy.deepcopy(rows)
+    resumed[0].update(
+        uuid="37000000-0000-4000-8000-000000000003",
+        parentUuid=ASSISTANT,
+        timestamp="2025-12-01T12:00:00Z",
+    )
+    resumed[0]["message"]["content"] = capsule.channel_payload(capsule.RESUME_PAYLOAD)
+    resumed[1].update(
+        uuid="37000000-0000-4000-8000-000000000004",
+        parentUuid=resumed[0]["uuid"],
+        timestamp="2025-12-01T12:00:01Z",
+    )
+    resumed[1]["message"]["content"][0]["text"] = capsule.RESUME_FIXED
+    if different_source:
+        receiving = "47000000-0000-4000-8000-000000000001"
+        for row in resumed:
+            row["sessionId"] = receiving
+        resumed[0]["parentUuid"] = None
+        native = NativeSession("claude", receiving, cwd)
+        selected = home / storage._relative({}, cwd, receiving)
+        selected.write_bytes(raw(resumed))
+        native = replace(
+            native, history_path=selected, history_context=read_context.encode(native, home)
+        )
+    else:
+        path.write_bytes(original + raw(resumed))
+        selected = path
+    selected_bytes = selected.read_bytes()
+    readback = Adapter().read_history(ReadHistoryRequest(native, 2))
+    with store.writer(timeout=2) as writer:
+        writer.collect(
+            SourceIdentity("claude", native.session_id), readback.events, losses=readback.losses
+        )
+    current = store.snapshot()
+    assert current.events[: len(baseline.events)] != baseline.events
+    assert len(current.events) == len(baseline.events) + 2
+    assert all(event in current.events for event in baseline.events)
+    assert path.read_bytes().startswith(original) and selected.read_bytes() == selected_bytes
+    case = SimpleNamespace(
+        phase="resume",
+        state={"normal_core_exit": {"resume": 0}},
+        target=target,
+        output=output,
+        home=home,
+    )
+    return SimpleNamespace(
+        case=case,
+        baseline=baseline,
+        current=current,
+        native=native,
+        path=selected,
+        native_bytes=selected_bytes,
+    )
+
+
+@pytest.mark.parametrize("different_source", [False, True])
+def test_owning_file_core_union_qualifies_pair_by_identity_not_common_tail(
+    tmp_path, monkeypatch, different_source
+):
+    from tests.native.claude import controller
+
+    value = chronological_closed_pair_case(tmp_path, different_source)
+    if different_source:
+        assert value.current.source.session_id != value.native.session_id
+    monkeypatch.setattr(
+        controller,
+        "retain_closed_native_history",
+        lambda *args: pytest.fail("successful union copied Native evidence"),
+    )
+    actual = controller.Scenario.closed_channel_history(
+        value.case,
+        value.native,
+        capsule.RESUME_PAYLOAD,
+        capsule.RESUME_FIXED,
+        baseline=value.baseline,
+    )
+    assert actual.events == value.current.events
+    assert value.path.read_bytes() == value.native_bytes
+    assert not tuple(value.case.output.iterdir())
+
+
+@pytest.mark.parametrize(
+    "damage", ["missing", "mutation", "duplicate", "extra", "source", "content", "order"]
+)
+def test_identity_pair_keeps_independent_preservation_and_receiving_refusals(
+    tmp_path, monkeypatch, damage
+):
+    from dataclasses import replace
+    from types import SimpleNamespace
+
+    from git_harness.history import MessageContent, canonical_event_id
+    from tests.native.claude import controller
+
+    value = chronological_closed_pair_case(tmp_path)
+    events = value.current.events
+    prior_id = value.baseline.events[0].event_id
+    if damage == "missing":
+        events = tuple(event for event in events if event.event_id != prior_id)
+    elif damage == "mutation":
+        events = tuple(
+            replace(event, content=MessageContent("PRIVATE_MUTATION"))
+            if event.event_id == prior_id
+            else event
+            for event in events
+        )
+    elif damage == "duplicate":
+        events = (*events, events[0])
+    elif damage == "extra":
+        origin = replace(
+            events[0].provenance, source_id="57000000-0000-4000-8000-000000000001", record_index=9
+        )
+        events = (
+            *events,
+            replace(events[0], event_id=canonical_event_id(origin), provenance=origin),
+        )
+    elif damage == "source":
+        origin = replace(events[0].provenance, session_id="foreign")
+        events = (
+            replace(events[0], event_id=canonical_event_id(origin), provenance=origin),
+            *events[1:],
+        )
+    elif damage == "content":
+        events = (
+            events[0],
+            replace(events[1], content=MessageContent("PRIVATE_WRONG_REPLY")),
+            *events[2:],
+        )
+    else:
+        events = tuple(reversed(events))
+    damaged = replace(value.current, events=events)
+    monkeypatch.setattr(
+        controller, "HistoryStore", lambda target: SimpleNamespace(snapshot=lambda: damaged)
+    )
+    monkeypatch.setattr(controller, "retain_closed_native_history", lambda *args: None)
+    with pytest.raises(AssertionError):
+        controller.Scenario.closed_channel_history(
+            value.case,
+            value.native,
+            capsule.RESUME_PAYLOAD,
+            capsule.RESUME_FIXED,
+            baseline=value.baseline,
+        )
+    private = value.case.output / "canonical-comparison.private.json"
+    assert private.stat().st_mode & 0o777 == 0o600
+    assert len(json.loads(private.read_bytes())["prior_events"]) == 2
+    assert value.path.read_bytes() == value.native_bytes
+    from tests.support.native_isolation import record_failure
+
+    public = record_failure(value.case.output, "claude-ordinary", {"controller": value.case.state})
+    assert "PRIVATE" not in json.dumps(public) and value.native.session_id not in json.dumps(public)

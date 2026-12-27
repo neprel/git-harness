@@ -1,7 +1,9 @@
 """Existing direct-TUI case migrated to Inbox; history and cleanup are explicit."""
 
+import json
 import os
 import sys
+import traceback
 from contextlib import suppress
 from pathlib import Path
 
@@ -9,7 +11,7 @@ from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.history import HistoryStore
 from git_harness.processes import ProcessIdentity, read_workers
-from git_harness.session import current_session, process_alive, read_registration
+from git_harness.session import atomic_json, current_session, process_alive, read_registration
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tests.native.claude import capsule  # noqa: E402
@@ -20,9 +22,41 @@ from tests.native.claude.controller import (  # noqa: E402
     require_channel_pair,
     retain_closed_native_history,
 )
+from tests.native.claude.failure_projection import frame_facts  # noqa: E402
 
 
 class DirectInbox(Scenario):
+    def exit_echo(self):
+        frame = self.view.screen()
+        self._exit_frame = frame
+        with suppress(Exception):
+            self.report.setdefault("failure_observation", {}).update(frame_facts(frame))
+            self.report["failure_observation"]["pane_dead"] = self.view.status is not None
+        return "❯/exit" in "".join(frame.split())
+
+    def retain_primary(self, error):
+        # Reuse the base fixture's selected private outputs; no extra frame query.
+        with suppress(Exception):
+            last = traceback.extract_tb(error.__traceback__)[-1]
+            self.report.update(
+                result="failed",
+                error_type=type(error).__name__,
+                error_file=Path(last.filename).name,
+                error_line=last.lineno,
+            )
+            if hasattr(self, "_exit_frame"):
+                frame = self._exit_frame.encode()
+                output = bytes(self.view.output)
+                for name, data in (("last-frame.txt", frame), ("terminal.bin", output)):
+                    with open(
+                        self.output / name,
+                        "wb",
+                        opener=lambda path, flags: os.open(path, flags, 0o600),
+                    ) as stream:
+                        stream.write(data[-(1024**2) :])
+            if len(json.dumps(self.report).encode()) <= 2 * 1024**2:
+                atomic_json(self.output / "controller.json", self.report)
+
     def selected(self):
         try:
             native = current_session(self.target, HARNESSES, 15)
@@ -113,7 +147,7 @@ class DirectInbox(Scenario):
             assert after is None or not after.events
             assert read_registration(self.target) == descriptor
             self.action("type-native-exit", b"/exit")
-            self.wait(lambda: "❯/exit" in "".join(self.view.screen().split()))
+            self.wait(self.exit_echo)
             self.action(
                 "submit-native-exit",
                 b"\r",
@@ -162,28 +196,39 @@ class DirectInbox(Scenario):
                 stale_recipient_refused=True,
             )
         finally:
-            (self.output / "allow-response").touch()
-            (self.output / "allow-resume-response").touch()
-            primary = sys.exc_info()[0]
-            cleanup_error = None
+            primary = sys.exc_info()[1]
+            if primary is not None:
+                self.retain_primary(primary)
             try:
-                if timer is not None:
-                    self.core("stop", "--timer", timer["id"])
-                    assert (
-                        process_alive(ProcessIdentity(timer["pid"], timer["created_at"])) is False
-                    )
-                    self.report["external_timer_explicit_cleanup"] = True
-            except Exception as error:
-                cleanup_error = error
-                self.report["worker_cleanup_error"] = type(error).__name__
-            finally:
-                if self.view is not None:
-                    if self.view.status is None:
-                        self.report["forced_fixture_cleanup"] = True
-                    self.view.close()
-                self.save()
-            if cleanup_error is not None and primary is None:
-                raise cleanup_error
+                (self.output / "allow-response").touch()
+                (self.output / "allow-resume-response").touch()
+                cleanup_error = None
+                try:
+                    if timer is not None:
+                        self.core("stop", "--timer", timer["id"])
+                        assert (
+                            process_alive(ProcessIdentity(timer["pid"], timer["created_at"]))
+                            is False
+                        )
+                        self.report["external_timer_explicit_cleanup"] = True
+                except Exception as error:
+                    cleanup_error = error
+                    self.report["worker_cleanup_error"] = type(error).__name__
+                finally:
+                    if self.view is not None:
+                        if self.view.status is None:
+                            self.report["forced_fixture_cleanup"] = True
+                        self.view.close()
+                    self.save()
+                if cleanup_error is not None and primary is None:
+                    raise cleanup_error
+            except BaseException as cleanup_failure:
+                with suppress(Exception):
+                    self.report.setdefault("cleanup_error_type", type(cleanup_failure).__name__)
+                    self.save()
+                if primary is not None:
+                    raise primary from primary.__cause__
+                raise
 
 
 def main():
@@ -191,7 +236,8 @@ def main():
     try:
         case.run()
     except Exception as error:
-        case.report.update(result="failed", error_type=type(error).__name__)
+        case.report["result"] = "failed"
+        case.report.setdefault("error_type", type(error).__name__)
         case.save()
         raise
     return 0
