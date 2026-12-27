@@ -6,6 +6,7 @@ import platform
 import shutil
 import sys
 import tempfile
+from contextlib import suppress
 from pathlib import Path
 
 import pytest
@@ -35,7 +36,7 @@ def record_cycle_failure(out, report, state):
         key: state.get(key) for key in ("error_type", "error_file", "error_line")
     }
     report["controller"].update(
-        stage=phases[-1].get("stage") if phases else "startup",
+        stage=state.get("stage") or (phases[-1].get("stage") if phases else "startup"),
         failure_observation={
             "cycle_phases": len(phases),
             "wait_call_line": state.get("wait_call_line"),
@@ -216,12 +217,27 @@ def exercise(
                 assert not state["provider_rejections"] and not state.get("forced_cleanup")
                 report["result"] = "passed"
         finally:
-            checkpoint("workspace-teardown")
-            if evidence.exists():
-                shutil.copytree(evidence, out / "observations")
-            report["runtime_unchanged"] = current_runtime() == before
-
-            (out / "report.json").write_text(json.dumps(report, indent=2))
+            primary = sys.exception()
+            try:
+                checkpoint("workspace-teardown")
+                if evidence.exists():
+                    shutil.copytree(evidence, out / "observations")
+                    if report["result"] != "passed":
+                        retained = out / "observations/controller.json"
+                        if retained.is_file():
+                            if retained.stat().st_size > 2 * 1024**2:
+                                raise ValueError("bounded private cycle report exceeded")
+                            retained_state = json.loads(retained.read_bytes())
+                            record_cycle_failure(out, report, retained_state)
+                            checkpoint(retained_state.get("stage"))
+                report["runtime_unchanged"] = current_runtime() == before
+                (out / "report.json").write_text(json.dumps(report, indent=2))
+            except BaseException as error:
+                report.update(result="failed", cleanup_error=type(error).__name__)
+                with suppress(Exception):
+                    (out / "report.json").write_text(json.dumps(report, indent=2))
+                if primary is None:
+                    raise
         assert report["runtime_unchanged"]
 
 

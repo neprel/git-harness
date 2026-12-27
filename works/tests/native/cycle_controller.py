@@ -43,6 +43,8 @@ from git_harness.history_origins import import_metadata
 from git_harness.processes import ProcessIdentity
 from git_harness.session import (
     Target,
+    _bytes,
+    atomic_json,
     current_session,
     process_alive,
     process_descends,
@@ -1072,7 +1074,16 @@ class Cycle:
             registration_present=(self.cwd / ".sessions/initialize.json").exists(),
         )
 
+    def capture_report(self):
+        if len(_bytes(self.report)) > DIAGNOSTIC_LIMIT:
+            raise ValueError("bounded private cycle report exceeded")
+        atomic_json(self.out / "controller.json", self.report)
+
     def progress(self, phase):
+        if phase not in {"cleanup-view", "cleanup-export"}:
+            self.report["stage"] = phase
+        with suppress(Exception):
+            self.capture_report()
         path = getattr(self, "progress_report", None)
         if path is None:
             return
@@ -1107,7 +1118,7 @@ class Cycle:
         self.select_workspace(receiving)
         self.initialize_antigravity()
         self.select_workspace(source)
-        self.progress("fresh-source")
+        self.progress("source-seed")
         assert self.store.snapshot() is None, "cycle must start without common history"
         assert not self.server.requests, "setup made a model request"
         selectors = (
@@ -1317,65 +1328,93 @@ def main():
         root, out, manifest_path = (path.resolve() for path in (root, out, manifest_path))
     out.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(manifest_path.read_text())
-    case = None
-    with provider(progress_report=progress_report) if progress_report else provider() as server:
-        try:
-            case = Cycle(root, out, manifest, server)
-            case.progress_report = progress_report
-            if observe_startup and sys.argv[4] == "--observe-codex-completion":
-                case.observe_codex_completion()
-            elif observe_startup and sys.argv[4] == "--observe-opencode-startup":
-                case.observe_opencode_startup()
-            elif observe_startup:
-                case.observe_claude_startup()
-            else:
-                case.run()
-        except Exception as error:
-            if case is None:
-                raise
-            site = error.__traceback__
-            while site.tb_next is not None:
-                site = site.tb_next
-            case.report.update(
-                result="failed",
-                error_type=type(error).__name__,
-                error_site=[site.tb_frame.f_code.co_name, site.tb_lineno],
-                error_file=Path(site.tb_frame.f_code.co_filename).name,
-                error_line=site.tb_lineno,
-            )
-            raise
-        finally:
-            cleanup_complete = False
+    case, primary = None, None
+    try:
+        with provider(progress_report=progress_report) if progress_report else provider() as server:
             try:
-                if case is not None:
-                    if progress_report is not None:
-                        case.progress("cleanup-view")
-                    if case.view is not None:
-                        case.report["forced_cleanup"] = case.view.close()
-                    if progress_report is not None:
-                        case.progress("cleanup-export")
-                    case.report.update(
-                        main=server.state.main,
-                        aux=server.state.aux,
-                        provider_facts=server.state.facts,
-                        provider_rejections=server.rejections,
-                        protocol_refusals=server.refusal_facts,
-                        model_discovery=server.discoveries,
-                    )
-                    case.report["provider_json_facts"] = [
-                        {
-                            "endpoint": path,
-                            "normalized_body_sha256": hashlib.sha256(
-                                json.dumps(body, sort_keys=True, ensure_ascii=False).encode()
-                            ).hexdigest(),
-                        }
-                        for path, body in server.requests
-                    ]
-                    (out / "controller.json").write_text(json.dumps(case.report, indent=2))
-                    cleanup_complete = True
+                case = Cycle(root, out, manifest, server)
+                case.progress_report = progress_report
+                if observe_startup and sys.argv[4] == "--observe-codex-completion":
+                    case.observe_codex_completion()
+                elif observe_startup and sys.argv[4] == "--observe-opencode-startup":
+                    case.observe_opencode_startup()
+                elif observe_startup:
+                    case.observe_claude_startup()
+                else:
+                    case.run()
+            except BaseException as error:
+                primary = error
+                if case is None:
+                    raise
+                site = error.__traceback__
+                while site.tb_next is not None:
+                    site = site.tb_next
+                case.report.update(
+                    result="failed",
+                    error_type=type(error).__name__,
+                    error_site=[site.tb_frame.f_code.co_name, site.tb_lineno],
+                    error_file=Path(site.tb_frame.f_code.co_filename).name,
+                    error_line=site.tb_lineno,
+                )
+                raise
             finally:
-                export_diagnostics(case, out, cleanup_complete=cleanup_complete)
-                write_incomplete_report(progress_report, "shared-cycle", "controller-return")
+                cleanup_complete = False
+                if case is not None:
+                    with suppress(Exception):
+                        case.capture_report()
+                try:
+                    if case is not None:
+                        case.progress("cleanup-view")
+                        if case.view is not None:
+                            case.report["forced_cleanup"] = case.view.close()
+                        case.progress("cleanup-export")
+                        case.report.update(
+                            main=server.state.main,
+                            aux=server.state.aux,
+                            provider_facts=server.state.facts,
+                            provider_rejections=server.rejections,
+                            protocol_refusals=server.refusal_facts,
+                            model_discovery=server.discoveries,
+                        )
+                        case.report["provider_json_facts"] = [
+                            {
+                                "endpoint": path,
+                                "normalized_body_sha256": hashlib.sha256(
+                                    json.dumps(body, sort_keys=True, ensure_ascii=False).encode()
+                                ).hexdigest(),
+                            }
+                            for path, body in server.requests
+                        ]
+                        case.capture_report()
+                        cleanup_complete = True
+                except BaseException as error:
+                    previous = primary
+                    if primary is None:
+                        primary = error
+                    if case is not None:
+                        with suppress(Exception):
+                            case.report["cleanup_error"] = type(error).__name__
+                            if previous is None:
+                                case.report.update(result="failed", error_type=type(error).__name__)
+                            case.capture_report()
+                    if previous is None:
+                        raise
+                finally:
+                    if primary is None:
+                        export_diagnostics(case, out, cleanup_complete=cleanup_complete)
+                        write_incomplete_report(
+                            progress_report, "shared-cycle", "controller-return"
+                        )
+                    else:
+                        with suppress(Exception):
+                            export_diagnostics(case, out, cleanup_complete=cleanup_complete)
+                            write_incomplete_report(
+                                progress_report, "shared-cycle", "controller-return"
+                            )
+    except BaseException:
+        if primary is not None:
+            raise primary from primary.__cause__
+        raise
 
 
 if __name__ == "__main__":

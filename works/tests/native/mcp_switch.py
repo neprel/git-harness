@@ -641,16 +641,27 @@ def main():
                 capture_failure(case, error)
                 (out / "provider-requests.json").write_text(json.dumps(server.requests))
                 raise
+    except BaseException:
+        if primary is not None:
+            raise primary from primary.__cause__
+        raise
     finally:
         if case is not None:
+            with suppress(Exception):
+                case.capture_report()
             try:
                 case.pane.dispose()
             except Exception as error:
                 case.report["cleanup_failed"] = type(error).__name__
                 if primary is None:
+                    primary = error
                     raise
             finally:
-                (out / "controller.json").write_text(json.dumps(case.report))
+                if primary is None:
+                    case.capture_report()
+                else:
+                    with suppress(Exception):
+                        case.capture_report()
 
 
 if __name__ == "__main__":

@@ -134,8 +134,13 @@ def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path)
                     )
                 )
             finally:
-                if evidence.exists():
-                    shutil.copytree(evidence, out / "observations")
+                primary = sys.exception()
+                try:
+                    if evidence.exists():
+                        shutil.copytree(evidence, out / "observations")
+                except BaseException:
+                    if primary is None:
+                        raise
     except BaseException:
         report["traceback"] = traceback.format_exc()
         if (out / "observations/controller.json").exists():

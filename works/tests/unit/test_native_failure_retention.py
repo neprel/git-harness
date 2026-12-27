@@ -719,3 +719,136 @@ def test_antigravity_actual_entry_retains_closed_primary_before_cleanup_error(
     assert caught.value is cleanup
     assert path.stat().st_mode & 0o777 == 0o600
     assert json.loads(path.read_bytes())["error_type"] == "OSError"
+
+
+@pytest.mark.parametrize("copy_error", [False, True])
+def test_cycle_default_controller_term_keeps_semantic_phase_through_actual_chain(
+    workspace, copy_error
+):
+    """No Native client: actual runner/capsule/provider/capture/default TERM path."""
+    import sys
+    import textwrap
+
+    from tests.support.workspace import Processes
+
+    program = textwrap.dedent('''
+        import json, os, signal, sys, threading, time
+        from pathlib import Path
+        from types import SimpleNamespace
+        sys.path.insert(0,sys.argv[1])
+        import pytest
+        from scripts import run_native
+        from tests.native import test_cross_harness_cycle as capsule
+        from tests.support.workspace import Processes
+        root=Path(sys.argv[2]);os.chdir(run_native.ROOT)
+        run_native.enable_loopback=lambda:None
+        run_native.verify_isolation=lambda:{}
+        capsule.sys=SimpleNamespace(platform='darwin',executable=sys.executable,exception=sys.exception)
+        capsule.platform=SimpleNamespace(machine=lambda:'arm64')
+        capsule.current_runtime=lambda:{'controlled':'unchanged'}
+        capsule.verify_client=lambda value:None
+        capsule.verify_node=lambda *args:None
+        capsule.enable_loopback=lambda:None
+        capsule.verify_isolation=lambda:{}
+        actual_copy=capsule.shutil.copytree
+        def copy(source,destination):
+            if sys.argv[3]=='copy-error': raise OSError('PRIVATE_COPY_ERROR')
+            return actual_copy(source,destination)
+        capsule.shutil=SimpleNamespace(copytree=copy)
+        manifest=root/'manifest.json'
+        manifest.write_text(json.dumps({'schema_version':1,'clients':{
+            name:{'executable':sys.executable,'version':'controlled'}
+            for name in capsule.CLIENT_NAMES},'node':{'version':'22.19.0'}}))
+        def capture(argv,*,environment,cwd):
+            selected=Path(argv[7]).parent
+            evidence=Path(argv[8])
+            (root/'selected-native').write_text(str(selected))
+            code="""
+        import signal,sys
+        from pathlib import Path
+        from types import SimpleNamespace
+        sys.path.insert(0,sys.argv[1])
+        from tests.native import cycle_controller as controller
+        actual=controller.Cycle
+        class HeldCycle(actual):
+            def __init__(self,root,out,manifest,server):
+                root.mkdir(parents=True,exist_ok=True)
+                self.out,self.server=out,server
+                self.target=SimpleNamespace(path=root/'agent.json')
+                self.env={};self.view=None
+                self.report={'result':'incomplete','phases':[],
+                             'private':'PRIVATE_CYCLE_CONTEXT'}
+            def run(self):
+                self.progress('completion-wait')
+                signal.pause()
+        controller.Cycle=HeldCycle
+        controller.git_harness=SimpleNamespace(__file__='/fixture/site-packages/git_harness/__init__.py')
+        controller.sys=SimpleNamespace(platform='darwin',argv=['controller',*sys.argv[2:]])
+        controller.platform=SimpleNamespace(machine=lambda:'arm64')
+        controller.main()
+        """
+            def ready():
+                while not (evidence/'controller.json').exists(): time.sleep(.01)
+                print('HELD',flush=True)
+            threading.Thread(target=ready,daemon=True).start()
+            owned=Processes(SimpleNamespace(work=cwd,environment=dict(os.environ)))
+            return owned.capture([sys.executable,'-I','-c',code,str(run_native.ROOT),
+                                  argv[7],argv[8],str(manifest)])
+        capsule.run_audited_client=capture
+        def exercise(arguments):
+            base=Path(arguments[arguments.index('--basetemp')+1])
+            (root/'selected-base').write_text(str(base))
+            output=base/'test-case';output.mkdir(parents=True)
+            request=SimpleNamespace(config=SimpleNamespace(
+                option=SimpleNamespace(native_progress_report=root/'report.json'),
+                getoption=lambda key,default=None:{'--native-manifest':manifest}.get(key,default)))
+            capsule.exercise(request,output)
+        pytest.main=exercise
+        previous=signal.getsignal(signal.SIGTERM)
+        status=run_native.main(['--inside','--client','codex','--suite','cycle',
+            '--manifest',str(manifest),'--report',str(root/'report.json')])
+        (root/'status.json').write_text(json.dumps({'exit':status,
+            'restored':signal.getsignal(signal.SIGTERM)==previous}))
+        raise SystemExit(status)
+    ''')
+    owned = Processes(workspace)
+    child = owned.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            "-c",
+            program,
+            str(run_native.ROOT),
+            str(workspace.root),
+            "copy-error" if copy_error else "copy-success",
+        ]
+    )
+    try:
+        while child.stdout.readline() != b"HELD\n":
+            assert child.poll() is None, child.stderr.read().decode()
+        selected = Path((workspace.root / "selected-native").read_text())
+        base = Path((workspace.root / "selected-base").read_text())
+        owned.close()  # Existing TERM→one second→KILL, no new handler or grace.
+        assert child.returncode == 143, child.stderr.read().decode()
+        assert json.loads((workspace.root / "status.json").read_bytes()) == {
+            "exit": 143,
+            "restored": True,
+        }
+        assert not selected.exists() and not base.exists()
+        archive = workspace.root / "report.private/test-case"
+        retained = archive / "cycle-evidence/observations/controller.json"
+        public = (workspace.root / "report.json").read_text()
+        assert "PRIVATE_CYCLE_CONTEXT" not in public and "PRIVATE_COPY_ERROR" not in public
+        if copy_error:
+            assert not retained.exists()
+            assert json.loads(public).get("inner_progress", {}).get("phase") == "workspace-teardown"
+        else:
+            state = json.loads(retained.read_bytes())
+            assert state["stage"] == "completion-wait" and state["result"] == "incomplete"
+            assert retained.stat().st_mode & 0o777 == 0o600
+            projected = json.loads((archive / "native-failure.json").read_bytes())
+            assert projected["stage"] == "completion-wait"
+            assert json.loads(public).get("inner_progress", {}).get("phase") == "completion-wait"
+    finally:
+        owned.close()

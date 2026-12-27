@@ -1117,3 +1117,80 @@ def test_delivery_stage_replaces_prior_checkpoint_facts_without_inheritance(tmp_
         "case": "antigravity-delivery",
         "phase": phase,
     }
+
+
+@pytest.mark.parametrize(
+    "inside,change",
+    [
+        (True, None),
+        (False, None),
+        (True, "client"),
+        (False, "case"),
+        (True, "suite"),
+        (False, "phase"),
+        (True, "result"),
+        (False, "request-suite"),
+    ],
+)
+def test_cycle_interrupt_progress_uses_same_closed_scope_at_both_boundaries(
+    monkeypatch, tmp_path, inside, change
+):
+    monkeypatch.chdir(run_native.ROOT)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
+    monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
+    monkeypatch.setattr(run_native, "confinement_command", lambda *args, **kwargs: ["unexecuted"])
+    path = tmp_path / "report.json"
+    suite = "acceptance" if change == "request-suite" else "cycle"
+    original = run_native.NativeInterrupted(15)
+
+    def interrupt(*args, **kwargs):
+        prior = {
+            "result": "incomplete",
+            "case": "shared-cycle",
+            "phase": "completion-wait",
+            "private": "SECRET",
+        }
+        if change in {"client", "suite", "case", "phase", "result"}:
+            prior[change] = {
+                "client": "claude",
+                "suite": "acceptance",
+                "case": "codex-ordinary",
+                "phase": "PRIVATE_PHASE",
+                "result": "passed",
+            }[change]
+        path.write_text(json.dumps(prior))
+        raise original
+
+    class Processes:
+        def __init__(self, workspace):
+            pass
+
+        capture = interrupt
+
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    monkeypatch.setattr(pytest, "main", interrupt)
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"clients": {"codex": {}}, "node": {}}))
+    argv = [
+        "--client",
+        "codex",
+        "--suite",
+        suite,
+        "--manifest",
+        str(manifest),
+        "--report",
+        str(path),
+    ]
+    assert run_native.main((["--inside"] if inside else []) + argv) == 143
+    value = json.loads(path.read_bytes())
+    assert value["exit"] == 143 and value["interrupted_signal"] == 15
+    if change is None:
+        assert value["inner_progress"] == {
+            "result": "incomplete",
+            "case": "shared-cycle",
+            "phase": "completion-wait",
+        }
+    else:
+        assert "inner_progress" not in value
+    assert "SECRET" not in path.read_text() and "PRIVATE_PHASE" not in path.read_text()

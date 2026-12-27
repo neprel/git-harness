@@ -166,6 +166,31 @@ def codex_manifest_pin(manifest):
 
 
 def progress_phases(case):
+    if case == "shared-cycle":
+        return {
+            "pytest",
+            "entry",
+            "controller-wait",
+            "controller-return",
+            "oracles",
+            "workspace-teardown",
+            "setup",
+            "source-seed",
+            "phase-start",
+            "registration-wait",
+            "registered",
+            "input",
+            "completion-wait",
+            "checkpointed",
+            "normal-close",
+            "closed",
+            "cleanup-view",
+            "cleanup-export",
+            "provider-shutdown",
+            "provider-close",
+            "provider-join",
+            "provider-closed",
+        }
     if case == "claude":
         return {"pytest", "entry", "collected"}
     if case in ("claude-ordinary", "claude-channels", "claude-imported"):
@@ -248,30 +273,6 @@ def write_incomplete_report(
     }
     for case_name in ("family", "cases", "send", "cold"):
         phases.setdefault("opencode-" + case_name, set()).update(opencode_phases)
-    phases["shared-cycle"] = {
-        "pytest",
-        "entry",
-        "controller-wait",
-        "controller-return",
-        "oracles",
-        "workspace-teardown",
-        "setup",
-        "source-seed",
-        "phase-start",
-        "registration-wait",
-        "registered",
-        "input",
-        "completion-wait",
-        "checkpointed",
-        "normal-close",
-        "closed",
-        "cleanup-view",
-        "cleanup-export",
-        "provider-shutdown",
-        "provider-close",
-        "provider-join",
-        "provider-closed",
-    }
     if selected := progress_phases(case):
         phases[case] = selected
     if path is None:
@@ -1080,16 +1081,25 @@ def main(argv=None):
                 with suppress(OSError, ValueError):
                     prior = json.loads(args.report.read_text())
                     if (
-                        not args.inside
-                        and args.client in {"codex", "claude"}
-                        and args.suite in {"adapter", "acceptance"}
-                        and type(prior) is dict
+                        type(prior) is dict
                         and prior.get("result") == "incomplete"
                         and prior.get("client", args.client) == args.client
                         and prior.get("suite", args.suite) == args.suite
                         and type(prior.get("case")) is str
                         and type(prior.get("phase")) is str
-                        and prior["case"].split("-", 1)[0] == args.client
+                        and (
+                            (
+                                not args.inside
+                                and args.client in {"codex", "claude"}
+                                and args.suite in {"adapter", "acceptance"}
+                                and prior["case"].split("-", 1)[0] == args.client
+                            )
+                            or (
+                                args.client == "codex"
+                                and args.suite == "cycle"
+                                and prior["case"] == "shared-cycle"
+                            )
+                        )
                         and prior["phase"] in progress_phases(prior["case"])
                     ):
                         failure["inner_progress"] = {

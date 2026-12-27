@@ -449,12 +449,22 @@ def test_cycle_diagnostic_export_write_failure_does_not_replace_original_error(
             export_diagnostics(None, tmp_path)
 
 
-@pytest.mark.parametrize("outcome", ["passed", "run-failure", "cleanup-failure", "init-failure"])
+@pytest.mark.parametrize(
+    "outcome",
+    [
+        "passed",
+        "run-failure",
+        "cleanup-failure",
+        "init-failure",
+        "run-cleanup-failure",
+        "run-provider-failure",
+    ],
+)
 def test_actual_cycle_main_finally_exports_log_and_preserves_original_outcome(
     tmp_path, monkeypatch, outcome
 ):
     import json
-    from contextlib import nullcontext
+    from contextlib import contextmanager, nullcontext
 
     from git_harness.session import Target
     from tests.native import cycle_controller as controller
@@ -465,12 +475,17 @@ def test_actual_cycle_main_finally_exports_log_and_preserves_original_outcome(
     manifest = tmp_path / "manifest.json"
     manifest.write_text("{}")
     out = tmp_path / "controlled"
-    case = SimpleNamespace(target=target, env={}, report={}, view=None)
+    case = SimpleNamespace(target=target, env={}, report={}, view=None, out=out)
+    actual_cycle = controller.Cycle
+    case.capture_report = lambda: actual_cycle.capture_report(case)
+    case.progress = lambda phase: actual_cycle.progress(case, phase)
+    primary = RuntimeError("original-run")
 
     def run():
+        case.progress("completion-wait")
         case.report["result"] = "passed"
-        if outcome == "run-failure":
-            raise RuntimeError("original-run")
+        if outcome in {"run-failure", "run-cleanup-failure", "run-provider-failure"}:
+            raise primary
 
     def close():
         raise RuntimeError("original-cleanup")
@@ -478,7 +493,7 @@ def test_actual_cycle_main_finally_exports_log_and_preserves_original_outcome(
     def construct(*args):
         if outcome == "init-failure":
             raise RuntimeError("original-init")
-        if outcome == "cleanup-failure":
+        if outcome in {"cleanup-failure", "run-cleanup-failure"}:
             case.view = SimpleNamespace(close=close)
         return case
 
@@ -497,19 +512,38 @@ def test_actual_cycle_main_finally_exports_log_and_preserves_original_outcome(
         controller.sys, "argv", ["controller", str(tmp_path), str(out), str(manifest)]
     )
     monkeypatch.setattr(controller, "Cycle", construct)
-    monkeypatch.setattr(controller, "provider", lambda: nullcontext(server))
+
+    @contextmanager
+    def provider():
+        try:
+            yield server
+        finally:
+            if outcome == "run-provider-failure":
+                raise RuntimeError("secondary-provider")
+
+    monkeypatch.setattr(
+        controller,
+        "provider",
+        provider if outcome == "run-provider-failure" else lambda: nullcontext(server),
+    )
     if outcome == "passed":
         controller.main()
     else:
-        with pytest.raises(RuntimeError, match="original-" + outcome.split("-")[0]):
+        with pytest.raises(RuntimeError, match="original-" + outcome.split("-")[0]) as caught:
             controller.main()
+        if outcome.startswith("run-"):
+            assert caught.value is primary
     value = json.loads((out / "diagnostics.json").read_text())
     if outcome == "init-failure":
         assert value == {"status": "unavailable"}
     else:
         assert value["text"] == "warning: fixture\n"
-    if outcome in {"run-failure", "cleanup-failure"}:
+    if outcome in {"run-failure", "cleanup-failure", "run-cleanup-failure", "run-provider-failure"}:
         assert value["status"] == "incomplete"
+    if outcome != "init-failure":
+        report = json.loads((out / "controller.json").read_bytes())
+        assert report["stage"] == "completion-wait"
+        assert (out / "controller.json").stat().st_mode & 0o777 == 0o600
 
 
 def test_failed_cycle_exports_primary_site_without_private_child_data(tmp_path):
@@ -1806,3 +1840,123 @@ def test_failed_cycle_guard_retains_same_computed_inputs_privately(
             value.identity,
             value.before_losses,
         )
+
+
+def test_cycle_private_atomic_bound_and_observer_failure_preserve_original(tmp_path, monkeypatch):
+    from tests.native import cycle_controller
+
+    case = Cycle.__new__(Cycle)
+    case.out, case.report = tmp_path, {"stage": "completion-wait"}
+    case.capture_report()
+    path = tmp_path / "controller.json"
+    before = path.read_bytes()
+    assert path.stat().st_mode & 0o777 == 0o600
+    case.report["private"] = "X" * cycle_controller.DIAGNOSTIC_LIMIT
+    with pytest.raises(ValueError, match="bounded private cycle report exceeded"):
+        case.capture_report()
+    assert path.read_bytes() == before
+    case.report = {"stage": "completion-wait"}
+    primary = RuntimeError("original objective failure")
+
+    def unavailable(*args):
+        raise OSError("private observer unavailable")
+
+    monkeypatch.setattr(cycle_controller, "atomic_json", unavailable)
+    with pytest.raises(RuntimeError) as caught:
+        try:
+            raise primary
+        finally:
+            case.progress("normal-close")
+    assert caught.value is primary and path.read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    "mode", ["success", "success-copy-error", "primary", "primary-copy-error", "primary-malformed"]
+)
+def test_actual_cycle_capsule_finally_copy_and_projection_preserve_primary(tmp_path, mode):
+    import ast
+    import copy
+    import json
+    import shutil
+    import sys
+    import tempfile
+    from contextlib import suppress
+
+    from tests.native import test_cross_harness_cycle as capsule
+
+    tree = ast.parse(Path(capsule.__file__).read_text())
+    wrapper = copy.deepcopy(
+        next(
+            node
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Try)
+            and any(
+                isinstance(item, ast.Constant) and item.value == "workspace-teardown"
+                for statement in node.finalbody
+                for item in ast.walk(statement)
+            )
+        )
+    )
+    wrapper.body = ast.parse("operation()").body
+    program = compile(
+        ast.fix_missing_locations(ast.Module(body=[wrapper], type_ignores=[])),
+        capsule.__file__,
+        "exec",
+    )
+    primary, copy_error = RuntimeError("original objective"), OSError("copy unavailable")
+    out = tmp_path / "out"
+    out.mkdir()
+    with tempfile.TemporaryDirectory(dir=tmp_path) as temporary:
+        private = Path(temporary)
+        evidence = private / "controlled"
+        evidence.mkdir()
+        case = Cycle.__new__(Cycle)
+        case.out = evidence
+        case.report = {"stage": "completion-wait", "private": "SECRET", "phases": []}
+        case.capture_report()
+        if mode == "primary-malformed":
+            (evidence / "controller.json").write_text("invalid SECRET JSON")
+        report = {"result": "passed" if mode.startswith("success") else "incomplete"}
+
+        def operation():
+            if not mode.startswith("success"):
+                raise primary
+
+        def retain(source, destination):
+            if mode.endswith("copy-error"):
+                raise copy_error
+            return shutil.copytree(source, destination)
+
+        phases = []
+        namespace = dict(
+            operation=operation,
+            sys=sys,
+            suppress=suppress,
+            checkpoint=phases.append,
+            evidence=evidence,
+            out=out,
+            shutil=SimpleNamespace(copytree=retain),
+            report=report,
+            current_runtime=lambda: {"unchanged": True},
+            before={"unchanged": True},
+            json=json,
+            record_cycle_failure=capsule.record_cycle_failure,
+        )
+        if mode == "success":
+            exec(program, namespace)
+            assert report["result"] == "passed" and report["runtime_unchanged"] is True
+        else:
+            expected = copy_error if mode == "success-copy-error" else primary
+            with pytest.raises(type(expected)) as caught:
+                exec(program, namespace)
+            assert caught.value is expected
+            assert report["result"] != "passed"
+        if mode == "primary":
+            assert report["failure_facts"]["stage"] == "completion-wait"
+            assert phases == ["workspace-teardown", "completion-wait"]
+        if mode.endswith("copy-error"):
+            assert not (out / "observations").exists()
+        else:
+            assert (out / "observations/controller.json").is_file()
+        assert "SECRET" not in (out / "report.json").read_text()
+    assert not private.exists()

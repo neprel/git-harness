@@ -996,7 +996,10 @@ def test_existing_closed_startup_reason_is_captured_before_cleanup(tmp_path):
     assert "retained_owned_startup_warning" not in case.report["failure_observation"]
 
 
-def test_controller_captures_primary_receipt_before_pane_cleanup(tmp_path, monkeypatch):
+@pytest.mark.parametrize("cleanup_error", [False, True])
+def test_controller_captures_primary_receipt_before_pane_cleanup(
+    tmp_path, monkeypatch, cleanup_error
+):
     import json
     from types import SimpleNamespace
 
@@ -1014,9 +1017,20 @@ def test_controller_captures_primary_receipt_before_pane_cleanup(tmp_path, monke
     def refuse():
         raise primary
 
+    output = tmp_path / "out"
+    from tests.native.cycle_controller import Cycle
+
+    def dispose():
+        retained = json.loads((output / "controller.json").read_bytes())
+        assert retained["error_type"] == "AssertionError"
+        log.unlink()
+        if cleanup_error:
+            raise OSError("secondary cleanup")
+
     case = SimpleNamespace(
-        target=target, report=report, run=refuse, pane=SimpleNamespace(dispose=log.unlink)
+        target=target, report=report, run=refuse, pane=SimpleNamespace(dispose=dispose), out=output
     )
+    case.capture_report = lambda: Cycle.capture_report(case)
     monkeypatch.setattr(mcp_switch, "Switch", lambda *args: case)
     manifest = tmp_path / "manifest.json"
     manifest.write_text("{}")
@@ -1093,6 +1107,10 @@ def test_codex_failure_reuses_closed_diagnostics_before_cleanup(tmp_path, monkey
         run=run,
         pane=SimpleNamespace(dispose=lambda: log.unlink(missing_ok=True)),
     )
+    from tests.native.cycle_controller import Cycle
+
+    case.out = tmp_path / "out"
+    case.capture_report = lambda: Cycle.capture_report(case)
     monkeypatch.setattr(mcp_switch, "Switch", lambda *args: case)
     manifest = tmp_path / "manifest.json"
     manifest.write_text("{}")
