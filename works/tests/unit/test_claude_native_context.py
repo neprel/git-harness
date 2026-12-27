@@ -1241,6 +1241,7 @@ def test_actual_closed_guard_records_zero_new_without_changing_cardinality(tmp_p
         "missing",
         "nonstring",
         "empty",
+        "nul",
         "blocks",
         "foreign",
         "multiple",
@@ -1276,6 +1277,8 @@ def test_selected_retained_user_predicates_do_not_depend_on_codec_admission(
         row["origin"]["verifiedPeerProcStart"] = 12
     elif shape == "empty":
         row["origin"]["verifiedPeerProcStart"] = ""
+    elif shape == "nul":
+        row["origin"]["verifiedPeerProcStart"] = "PRIVATE\0START"
     elif shape == "blocks":
         row["message"]["content"] = [{"type": "text", "text": capsule.RESUME_PAYLOAD}]
     elif shape == "foreign":
@@ -1303,11 +1306,15 @@ def test_selected_retained_user_predicates_do_not_depend_on_codec_admission(
     count = 0 if shape == "foreign" else 2 if shape == "multiple" else 1
     assert facts["native_candidate_count"] == count
     assert type(facts["native_candidate_count"]) is int
+    assert facts["native_candidate_user_count"] == count
+    assert facts["native_candidate_assistant_count"] == facts["native_candidate_other_count"] == 0
+    assert facts["native_candidate_duplicate_uuid"] is (shape == "multiple")
     if count != 1:
-        assert facts == {"native_candidate_count": count}
+        assert "native_candidate_birth_present" not in facts
     else:
+        assert all(type(value) is int for key, value in facts.items() if key.endswith("_count"))
         assert all(
-            type(value) is bool for key, value in facts.items() if key != "native_candidate_count"
+            type(value) is bool for key, value in facts.items() if not key.endswith("_count")
         )
         assert facts["native_candidate_birth_present"] is (shape != "missing")
         assert facts["native_candidate_birth_string"] is (shape not in {"missing", "nonstring"})
@@ -1315,7 +1322,10 @@ def test_selected_retained_user_predicates_do_not_depend_on_codec_admission(
             shape not in {"missing", "nonstring", "empty"}
         )
         assert facts["native_candidate_birth_decimal"] is (
-            shape not in {"opaque", "missing", "nonstring", "empty"}
+            shape not in {"opaque", "missing", "nonstring", "empty", "nul"}
+        )
+        assert facts["native_candidate_birth_nul_free"] is (
+            shape not in {"missing", "nonstring", "nul"}
         )
         assert facts["native_candidate_content_string"] is (shape != "blocks")
         assert facts["native_candidate_meta"] is (shape != "near-family")
@@ -1402,3 +1412,97 @@ def test_candidate_observer_failure_preserves_closed_history_primary(tmp_path, m
         )
     assert not any(key.startswith("native_candidate_") for key in case.state["failure_observation"])
     assert (output / "closed-native-history.private/native.jsonl").read_bytes() == path.read_bytes()
+
+
+@pytest.mark.parametrize(
+    "shape",
+    ["echo", "two-users", "duplicate-user", "role-conflict", "foreign", "missing-uuid", "no-user"],
+)
+def test_retained_witness_roles_and_identities_preserve_user_ambiguity(
+    tmp_path, monkeypatch, shape
+):
+    from git_harness.harnesses.claude import history as codec
+    from git_harness.history import HistoryConflict
+    from tests.native.claude import controller
+    from tests.support.native_isolation import record_failure
+    from tests.unit.test_claude_failure_stdout import emit, fact
+
+    native, baseline, current, _, path, output = closed_native_capture_case(tmp_path)
+    original = [json.loads(line) for line in path.read_bytes().splitlines()]
+    user, assistant = copy.deepcopy(original[0]), copy.deepcopy(original[1])
+    payload = capsule.RESUME_PAYLOAD
+    user.update(
+        type="user",
+        isMeta=True,
+        turnOrigin="peer",
+        promptSource="system",
+        origin={
+            "kind": "peer",
+            "from": "PRIVATE_FROM",
+            "verifiedPeerPid": 12,
+            "verifiedPeerProcStart": "PRIVATE_OPAQUE_START",
+        },
+        message={"role": "user", "content": payload},
+    )
+    assistant["message"]["content"] = [{"type": "text", "text": payload}]
+    if shape in {"two-users", "duplicate-user"}:
+        assistant = copy.deepcopy(user)
+        if shape == "two-users":
+            assistant["uuid"] = original[1]["uuid"]
+            assistant["parentUuid"] = user["uuid"]
+    elif shape == "role-conflict":
+        assistant["message"]["role"] = "user"
+    elif shape == "foreign":
+        assistant["sessionId"] = "foreign-session"
+    elif shape == "missing-uuid":
+        assistant.pop("uuid")
+    rows = [assistant] if shape == "no-user" else [user, assistant]
+    raw = b"".join(json.dumps(row).encode() + b"\n" for row in rows)
+    path.write_bytes(raw)
+    monkeypatch.setattr(controller, "process_alive", lambda _: False)
+    state = {}
+    controller.retain_closed_native_history(
+        native,
+        current,
+        baseline,
+        path.parents[2],
+        output,
+        payload=payload,
+        state=state,
+    )
+    facts = state["failure_observation"]
+    users = 0 if shape == "no-user" else 2 if shape in {"two-users", "duplicate-user"} else 1
+    assistants = int(shape in {"echo", "missing-uuid", "no-user"})
+    other = int(shape == "role-conflict")
+    assert facts["native_candidate_count"] == users + assistants + other
+    assert facts["native_candidate_user_count"] == users
+    assert facts["native_candidate_assistant_count"] == assistants
+    assert facts["native_candidate_other_count"] == other
+    assert facts["native_candidate_uuid_count"] == (
+        2 if shape in {"echo", "two-users", "role-conflict"} else 1
+    )
+    assert facts["native_candidate_unknown_uuid_count"] == int(shape == "missing-uuid")
+    assert facts["native_candidate_duplicate_uuid"] is (shape == "duplicate-user")
+    if users == 1:
+        assert facts["native_candidate_user"] is facts["native_candidate_role_user"] is True
+        assert facts["native_candidate_birth_nonempty"] is True
+        assert facts["native_candidate_birth_decimal"] is False
+    else:
+        assert "native_candidate_birth_present" not in facts
+    if shape == "duplicate-user":
+        with pytest.raises(HistoryConflict, match="reuses a record UUID"):
+            codec.decode(raw, native.session_id, native.launch_directory)
+    for case in ("claude-ordinary", "claude-channels"):
+        public = record_failure(output, case, {"controller": state})
+        assert public["observation"] == facts
+        rendered = json.dumps(public)
+        assert payload not in rendered and "PRIVATE" not in rendered
+        assert native.session_id not in rendered and str(path) not in rendered
+    row = fact()
+    row["observation"] = facts
+    observed = json.loads(emit(monkeypatch, [row]))["native_failure_facts"][0]["observation"]
+    assert observed == facts
+    assert all(type(value) is int for key, value in facts.items() if key.endswith("_count"))
+    assert all(type(value) is bool for key, value in facts.items() if not key.endswith("_count"))
+    assert path.read_bytes() == raw
+    assert (output / "closed-native-history.private/native.jsonl").read_bytes() == raw

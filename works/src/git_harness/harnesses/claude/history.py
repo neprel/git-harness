@@ -131,8 +131,8 @@ def _inbox_user(record):
         and type(origin.get("verifiedPeerPid")) is int
         and origin["verifiedPeerPid"] > 0
         and isinstance(origin.get("verifiedPeerProcStart"), str)
-        and origin["verifiedPeerProcStart"].isascii()
-        and origin["verifiedPeerProcStart"].isdecimal()
+        and bool(origin["verifiedPeerProcStart"].strip())
+        and "\0" not in origin["verifiedPeerProcStart"]
         and record.get("turnOrigin") == "peer"
         and record.get("promptSource") == "system"
     )

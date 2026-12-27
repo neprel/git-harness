@@ -352,6 +352,11 @@ def _history_facts(facts):
         "history_new_count",
         "pair_event_count",
         "native_candidate_count",
+        "native_candidate_user_count",
+        "native_candidate_assistant_count",
+        "native_candidate_other_count",
+        "native_candidate_uuid_count",
+        "native_candidate_unknown_uuid_count",
     ):
         if type(number := facts.get(key)) is int and 0 <= number <= 1_000_000:
             values[key] = number
@@ -367,6 +372,7 @@ def _history_facts(facts):
         "envelope_suffix_length_match",
         "envelope_prefix_digest_match",
         "envelope_suffix_digest_match",
+        "native_candidate_duplicate_uuid",
         "native_candidate_message",
         "native_candidate_user",
         "native_candidate_meta",
@@ -379,6 +385,7 @@ def _history_facts(facts):
         "native_candidate_birth_present",
         "native_candidate_birth_string",
         "native_candidate_birth_nonempty",
+        "native_candidate_birth_nul_free",
         "native_candidate_birth_ascii",
         "native_candidate_birth_decimal",
         "native_candidate_turn_peer",

@@ -53,8 +53,11 @@ def v3(raw_bytes, cwd):
     return replace(codec.decode(raw_bytes, SID, cwd).cursor, format_version=codec._CHANNEL_FORMAT)
 
 
-def test_full_inbox_literal_provenance_and_repeat_without_live_peer(tmp_path):
-    content = raw(inbox(tmp_path))
+@pytest.mark.parametrize("start", ["1234", "opaque-start", "起動-start"])
+def test_full_inbox_literal_provenance_and_repeat_without_live_peer(tmp_path, start):
+    rows = inbox(tmp_path)
+    rows[0]["origin"]["verifiedPeerProcStart"] = start
+    content = raw(rows)
     snapshot = codec.decode(content, SID, tmp_path)
     assert [(x.role.value, x.content.text) for x in snapshot.events] == [
         ("user", TEXT),
@@ -105,8 +108,11 @@ def test_only_supported_native_peer_family_is_promoted(tmp_path, field, value):
         ("verifiedPeerPid", True),
         ("verifiedPeerPid", 0),
         ("verifiedPeerProcStart", 1234),
-        ("verifiedPeerProcStart", "unknown"),
-        ("verifiedPeerProcStart", "１２３"),
+        ("verifiedPeerProcStart", None),
+        ("verifiedPeerProcStart", ""),
+        ("verifiedPeerProcStart", " \t\n"),
+        ("verifiedPeerProcStart", "start\0value"),
+        ("from", "peer\0value"),
     ],
 )
 def test_malformed_peer_origin_remains_metadata(tmp_path, field, value):
@@ -180,7 +186,10 @@ def test_incomplete_physical_tail_does_not_advance_then_complete_suffix(tmp_path
     assert len(codec.decode(initial + addition, SID, tmp_path, previous).events) == 2
 
 
-def test_real_core_full_unread_inbox_union_reload_and_repeat(workspace):
+@pytest.mark.parametrize(
+    "shape", ["opaque", "unicode", "missing", "blank", "nul", "nonstring", "near-family"]
+)
+def test_real_core_full_unread_inbox_union_reload_and_repeat(workspace, shape):
     adapter, store, path, _ = core_source(workspace)
     initial = raw(ordinary(workspace.work))
     path.write_bytes(initial)
@@ -188,12 +197,36 @@ def test_real_core_full_unread_inbox_union_reload_and_repeat(workspace):
     with store.writer(create=True) as writer:
         writer.collect(source, codec.decode(initial, SID, workspace.work).events)
     before = store.snapshot()
-    content = initial + raw(inbox(workspace.work, parent=ASSISTANT, suffix=True))
+    rows = inbox(workspace.work, parent=ASSISTANT, suffix=True)
+    start = {
+        "opaque": "opaque-start",
+        "unicode": "起動-start",
+        "missing": None,
+        "blank": " \t\n",
+        "nul": "start\0value",
+        "nonstring": 1234,
+        "near-family": "opaque-start",
+    }[shape]
+    if shape == "missing":
+        rows[0]["origin"].pop("verifiedPeerProcStart")
+    else:
+        rows[0]["origin"]["verifiedPeerProcStart"] = start
+    if shape == "near-family":
+        rows[0]["origin"]["kind"] = "other"
+    promoted = shape in {"opaque", "unicode"}
+    content = initial + raw(rows)
     path.write_bytes(content)
     result = synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2))
-    assert result.added_count == 2
+    assert result.added_count == (2 if promoted else 1)
     after = HistoryStore(store.target).snapshot()
-    assert after.events[:2] == before.events and after.losses == before.losses
+    assert after.events[:2] == before.events
+    if promoted:
+        assert after.losses == before.losses
+        assert after.events[2].role.value == "user" and after.events[2].content.text == TEXT
+        assert after.events[2].provenance.source_id == rows[0]["uuid"]
+    else:
+        assert all(event.role.value != "user" for event in after.events[2:])
+        assert after.losses and all(loss in after.losses for loss in before.losses)
     assert after.sessions == {} and "cursor" not in store.index_path.read_text()
     assert (
         synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
@@ -373,4 +406,13 @@ def test_complete_user_prefix_then_assistant_has_same_identity_as_full_read(tmp_
     assert [x.role.value for x in suffix.events] == ["assistant"]
     assert tuple(map(encode_event, (*first.events, *suffix.events))) == tuple(
         map(encode_event, full.events)
+    )
+
+
+def test_missing_persisted_peer_birth_is_not_promoted(tmp_path):
+    rows = inbox(tmp_path)
+    rows[0]["origin"].pop("verifiedPeerProcStart")
+    assert codec._inbox_user(rows[0]) is False
+    assert all(
+        event.role.value != "user" for event in codec.decode(raw(rows), SID, tmp_path).events
     )

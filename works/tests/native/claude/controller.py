@@ -513,6 +513,8 @@ def require_channel_pair(
 def retained_user_facts(raw, sid, payload):
     """Closed predicates from the one retained source, independent of admission."""
     from git_harness.harnesses.claude.history import _json
+    from git_harness.harnesses.claude.history import session_id as record_id
+    from git_harness.history import HistoryConflict
 
     assert isinstance(payload, str) and payload and len(raw) <= 4 * 1024 * 1024
     assert raw.endswith(b"\n"), "incomplete selected Native record"
@@ -539,10 +541,32 @@ def retained_user_facts(raw, sid, payload):
         )
         if any(payload in text for text in texts):
             candidates.append(record)
-    facts = {"native_candidate_count": min(len(candidates), 1_000_000)}
-    if len(candidates) != 1:
+    users, assistants, other, identities, unknown_identities = [], 0, 0, [], 0
+    for record in candidates:
+        message = record["message"]
+        if record.get("type") == "user" and message.get("role") == "user":
+            users.append(record)
+        elif record.get("type") == "assistant" and message.get("role") == "assistant":
+            assistants += 1
+        else:
+            other += 1
+        try:
+            identities.append(record_id(record.get("uuid")))
+        except HistoryConflict:
+            unknown_identities += 1
+    unique_identities = set(identities)
+    facts = {
+        "native_candidate_count": min(len(candidates), 1_000_000),
+        "native_candidate_user_count": min(len(users), 1_000_000),
+        "native_candidate_assistant_count": min(assistants, 1_000_000),
+        "native_candidate_other_count": min(other, 1_000_000),
+        "native_candidate_uuid_count": min(len(unique_identities), 1_000_000),
+        "native_candidate_unknown_uuid_count": min(unknown_identities, 1_000_000),
+        "native_candidate_duplicate_uuid": len(identities) != len(unique_identities),
+    }
+    if len(users) != 1:
         return facts
-    record = candidates[0]
+    record = users[0]  # Exactly one structural USER; never choose among ambiguous users.
     message = record.get("message")
     origin = record.get("origin")
     origin = origin if isinstance(origin, dict) else {}
@@ -565,6 +589,7 @@ def retained_user_facts(raw, sid, payload):
         native_candidate_birth_present="verifiedPeerProcStart" in origin,
         native_candidate_birth_string=isinstance(birth, str),
         native_candidate_birth_nonempty=isinstance(birth, str) and bool(birth.strip()),
+        native_candidate_birth_nul_free=isinstance(birth, str) and "\0" not in birth,
         native_candidate_birth_ascii=isinstance(birth, str) and birth.isascii(),
         native_candidate_birth_decimal=isinstance(birth, str) and birth.isdecimal(),
         native_candidate_turn_peer=record.get("turnOrigin") == "peer",
