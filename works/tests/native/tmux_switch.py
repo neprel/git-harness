@@ -234,20 +234,19 @@ def visible_owner(native, pane, binary, target, observe=None):
                     }
                 )
         assert set(declared_tmux) <= {"pane_id", "socket"}
+        presentation = {"tmux_socket", "tmux_pane_id"}
         current_selection = (
             selected["agent_id"],
             selected["harness"],
             selected[native.harness]["session_id"],
-            actions,
-            declared_tmux,
+            {key: value for key, value in actions.items() if key not in presentation},
         )
         if selection is None:
             selection = current_selection
         else:
             assert current_selection == selection
-        # These two fields describe the qualified pane. They may have been
-        # added/dropped by a completed callback before this observation.
-        presentation = {"tmux_socket", "tmux_pane_id"}
+        # Optional hints may change shape while every observed value still
+        # identifies this same qualified pane. Actual recipient actions stay exact.
         assert {key: value for key, value in actions.items() if key not in presentation} == {
             key: value for key, value in native.endpoints.items() if key not in presentation
         }

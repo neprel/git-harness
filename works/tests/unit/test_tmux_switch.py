@@ -346,8 +346,7 @@ def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, m
 
         with monkeypatch.context() as scoped:
             scoped.setattr(TmuxTransport, "discover_current", callback_drop)
-            with pytest.raises(AssertionError):
-                visible_owner(native, pane, sys.executable, target, observations.append)
+            assert visible_owner(native, pane, sys.executable, target, observations.append) == bound
         assert "tmux" not in read_registration(target)
 
         def callback_add(transport, current, environment, timeout):
@@ -357,8 +356,10 @@ def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, m
 
         with monkeypatch.context() as scoped:
             scoped.setattr(TmuxTransport, "discover_current", callback_add)
-            with pytest.raises(AssertionError):
+            assert (
                 visible_owner(socket_only, pane, sys.executable, target, observations.append)
+                == bound
+            )
         target.path.write_bytes(descriptor)
 
         def changed_top(transport, current, environment, timeout):
@@ -370,6 +371,32 @@ def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, m
 
         with monkeypatch.context() as scoped:
             scoped.setattr(TmuxTransport, "discover_current", changed_top)
+            with pytest.raises(AssertionError):
+                visible_owner(native, pane, sys.executable, target, observations.append)
+        target.path.write_bytes(descriptor)
+
+        def changed_action(transport, current, environment, timeout):
+            result = actual_discover(transport, current, environment, timeout)
+            changed = read_registration(target)
+            changed["claude"]["socket"] = str(workspace.root / "different-inbox.sock")
+            atomic_json(target.path, changed)
+            return result
+
+        with monkeypatch.context() as scoped:
+            scoped.setattr(TmuxTransport, "discover_current", changed_action)
+            with pytest.raises(AssertionError):
+                visible_owner(native, pane, sys.executable, target, observations.append)
+        target.path.write_bytes(descriptor)
+
+        def changed_recipient(transport, current, environment, timeout):
+            result = actual_discover(transport, current, environment, timeout)
+            changed = read_registration(target)
+            changed["claude"]["session_id"] = "20000000-0000-4000-8000-000000000000"
+            atomic_json(target.path, changed)
+            return result
+
+        with monkeypatch.context() as scoped:
+            scoped.setattr(TmuxTransport, "discover_current", changed_recipient)
             with pytest.raises(AssertionError):
                 visible_owner(native, pane, sys.executable, target, observations.append)
         target.path.write_bytes(descriptor)
