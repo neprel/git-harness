@@ -284,3 +284,253 @@ def test_closed_exit_and_boolean_fields_refuse_wrong_types_or_bounds(tmp_path, v
         },
     )
     assert facts["observation"] == {}
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "valid",
+        "empty",
+        "missing",
+        "symlink",
+        "directory",
+        "fifo",
+        "permission",
+        "overbound",
+        "changed",
+        "replaced",
+        "unknown-target",
+    ],
+)
+def test_owned_window_failure_reads_only_bounded_known_diagnostics(tmp_path, monkeypatch, mode):
+    import os
+
+    from git_harness.session import Target
+    from tests.integration.test_mcp_stdio import owned_window_failure_observation
+
+    target = Target(tmp_path / ".harness/agent.json", tmp_path)
+    target.path.parent.mkdir()
+    path = target.path.parent / "diagnostics.log"
+    raw = (
+        b"PRIVATE_VALUE\nwarning: Native integration did not confirm the launched selection\n"
+        b"warning: launched Native capture unconfirmed [child_ended]\n"
+    )
+    if mode == "directory":
+        path.mkdir()
+    elif mode == "fifo":
+        os.mkfifo(path)
+    elif mode == "symlink":
+        other = tmp_path / "PRIVATE_OTHER"
+        other.write_bytes(raw)
+        path.symlink_to(other)
+    elif mode != "missing":
+        path.write_bytes(b"" if mode == "empty" else raw)
+    reads = []
+    original_open = os.fdopen
+
+    class Observed:
+        def __init__(self, stream):
+            self.stream = stream
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            self.stream.close()
+
+        def fileno(self):
+            return self.stream.fileno()
+
+        def read(self, size):
+            reads.append(size)
+            if mode == "permission":
+                raise PermissionError("PRIVATE_ERROR")
+            value = self.stream.read(size)
+            if mode == "changed":
+                path.write_bytes(raw + b"PRIVATE_NEW")
+            elif mode == "replaced":
+                path.unlink()
+                path.write_bytes(raw)
+            return b"x" * size if mode == "overbound" else value
+
+    monkeypatch.setattr(
+        os, "fdopen", lambda *args, **kwargs: Observed(original_open(*args, **kwargs))
+    )
+    facts = owned_window_failure_observation(
+        [] if mode == "unknown-target" else [target], ["1:1", "1:0"]
+    )
+    category = {
+        "valid": "readable",
+        "empty": "readable",
+        "missing": "missing",
+        "symlink": "unsafe",
+        "directory": "unsafe",
+        "fifo": "unsafe",
+        "permission": "read_error",
+        "overbound": "overbound",
+        "changed": "unknown",
+        "replaced": "unknown",
+        "unknown-target": "unknown",
+    }[mode]
+    assert facts["first_diagnostic_" + category] is True
+    assert (
+        sum(value is True for key, value in facts.items() if key.startswith("first_diagnostic_"))
+        == 1
+    )
+    assert facts["first_retained_capture_unconfirmed"] == (
+        True if mode == "valid" else False if mode == "empty" else None
+    )
+    assert (
+        facts["first_retained_capture_child_ended"] == facts["first_retained_capture_unconfirmed"]
+    )
+    assert facts["second_diagnostic_unknown"] is True
+    assert (facts["first_core_exit_status"], facts["second_core_exit_status"]) == (1, 0)
+    assert reads == (
+        [2 * 1024 * 1024 + 1]
+        if mode in {"valid", "empty", "permission", "overbound", "changed", "replaced"}
+        else []
+    )
+    public = record_failure(
+        tmp_path, "mcp-owned-windows", {"controller": {"failure_observation": facts}}
+    )
+    assert public["observation"] == facts
+    assert "PRIVATE" not in json.dumps(public) and str(tmp_path) not in json.dumps(public)
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "pass",
+        "failed",
+        "observer-error",
+        "observer-interrupt",
+        "cleanup-error",
+        "success-cleanup-error",
+    ],
+)
+def test_actual_owned_window_failure_consumer_preserves_primary_and_success(
+    tmp_path, monkeypatch, mode
+):
+    import ast
+    import asyncio
+    import fcntl
+    import inspect
+    from contextlib import suppress
+    from types import SimpleNamespace
+
+    from git_harness.session import Target
+    from tests.integration import test_mcp_stdio
+
+    tree = ast.parse(
+        inspect.getsource(
+            test_mcp_stdio.test_explicit_run_owns_new_windows_and_continues_after_mcp_eof
+        )
+    )
+    outer = next(node for node in tree.body[0].body if isinstance(node, ast.Try))
+    consumer = next(node for node in outer.body if isinstance(node, ast.With))
+    code = ast.parse(
+        "def consume():\n"
+        "    last_states = []\n"
+        "    failure_observation = {}\n"
+        "    try:\n"
+        "        pass\n"
+        "    finally:\n"
+        "        exported.update(failure_observation=failure_observation)\n"
+    )
+    code.body[0].body[2].body = [
+        ast.Try(body=consumer.body, handlers=outer.handlers, orelse=[], finalbody=[])
+    ]
+    ast.fix_missing_locations(code)
+    target = Target(tmp_path / ".harness/agent.json", tmp_path)
+    target.path.parent.mkdir()
+    (target.path.parent / "diagnostics.log").write_text("PRIVATE_DIAGNOSTIC\n")
+    root = tmp_path / "evidence"
+    root.mkdir()
+    calls, observed = [], []
+    failed = mode not in {"pass", "success-cleanup-error"}
+
+    async def exercise():
+        return None
+
+    async def sleep(_):
+        raise TimeoutError("PRIVATE_WAIT")
+
+    def observe(targets, states):
+        observed.append((targets, states.copy()))
+        if mode == "observer-error":
+            raise OSError("PRIVATE_OBSERVER")
+        if mode == "observer-interrupt":
+            raise KeyboardInterrupt("PRIVATE_OBSERVER")
+        return test_mcp_stdio.owned_window_failure_observation(targets, states)
+
+    cleanup = RuntimeError("PRIVATE_CLEANUP")
+
+    def run(arguments, **kwargs):
+        calls.append(arguments)
+        if mode in {"cleanup-error", "success-cleanup-error"}:
+            raise cleanup
+
+    monkeypatch.setattr(fcntl, "flock", lambda *args: None)
+    namespace = dict(
+        asyncio=SimpleNamespace(run=asyncio.run, timeout=asyncio.timeout, sleep=sleep),
+        fcntl=fcntl,
+        gate=SimpleNamespace(),
+        exercise=exercise,
+        checkpoint=lambda *args: None,
+        subprocess=SimpleNamespace(
+            check_output=lambda *args, **kwargs: "1:1" if failed else "1:0", run=run
+        ),
+        binary="/owned/tmux",
+        socket="/owned/private/socket",
+        windows=["@1", "@2"],
+        targets=[target, target],
+        last_states=[],
+        failure_observation={},
+        exported={},
+        root=root,
+        owned_window_failure_observation=observe,
+        suppress=suppress,
+        traceback=__import__("traceback"),
+        record_failure=record_failure,
+    )
+    exec(compile(code, "actual_owned_window_consumer", "exec"), namespace)
+    if mode == "pass":
+        namespace["consume"]()
+        assert observed == [] and not (tmp_path / "native-failure.json").exists()
+    else:
+        with pytest.raises(
+            RuntimeError if mode == "success-cleanup-error" else AssertionError
+        ) as caught:
+            namespace["consume"]()
+        if mode == "success-cleanup-error":
+            assert caught.value is cleanup and observed == []
+        else:
+            assert str(caught.value) == "owned window exit states: ['1:1', '1:1']"
+            assert len(observed) == 1 and observed[0][1] == ["1:1", "1:1"]
+        facts = json.loads((tmp_path / "native-failure.json").read_text())
+        assert facts["observation"] == namespace["exported"]["failure_observation"]
+        assert "PRIVATE" not in json.dumps(facts) and str(tmp_path) not in json.dumps(facts)
+    assert len(calls) == 1 and calls[0][-1] == "kill-server"
+
+
+@pytest.mark.parametrize(
+    "state,dead,code",
+    [
+        ("1:0", True, 0),
+        ("1:-15", True, -15),
+        ("1:255", True, 255),
+        ("1:256", True, None),
+        ("0:", False, None),
+        (True, None, None),
+        ("PRIVATE", None, None),
+    ],
+)
+def test_owned_window_observation_keeps_closed_signed_exit_bounds(state, dead, code):
+    from tests.integration.test_mcp_stdio import owned_window_failure_observation
+
+    facts = owned_window_failure_observation([], [state])
+    assert facts["first_core_dead"] is dead
+    assert facts["first_core_exit_status"] == code
+    assert facts["first_diagnostic_unknown"] is True
+    assert facts["first_retained_capture_unconfirmed"] is None
+    assert "PRIVATE" not in json.dumps(facts)

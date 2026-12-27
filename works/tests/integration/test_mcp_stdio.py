@@ -3,6 +3,8 @@
 import asyncio
 import json
 import os
+import re
+import stat
 import sys
 import traceback
 from contextlib import suppress
@@ -17,6 +19,76 @@ from git_harness.session import RuntimeOwner, Target, atomic_json, process_alive
 
 pytestmark = pytest.mark.integration
 PROGRAM = Path(__file__).parents[1] / "support/mcp_program.py"
+
+
+def owned_window_failure_observation(targets, states):
+    """Read only the two known target logs; values never admit a recipient or exit."""
+    facts = {}
+    for index, label in enumerate(("first", "second")):
+        state = states[index] if index < len(states) else None
+        matched = re.fullmatch(r"([01]):(-?[0-9]{1,3})", state) if type(state) is str else None
+        facts[label + "_core_dead"] = (
+            True if matched and matched[1] == "1" else False if state == "0:" else None
+        )
+        facts[label + "_core_exit_status"] = (
+            int(matched[2])
+            if matched and matched[1] == "1" and -255 <= int(matched[2]) <= 255
+            else None
+        )
+        for category in ("missing", "unsafe", "read_error", "overbound", "unknown", "readable"):
+            facts[label + "_diagnostic_" + category] = False
+        markers = {
+            "retained_capture_unconfirmed": (
+                b"warning: Native integration did not confirm the launched selection"
+            ),
+            "retained_checkpoint_failed": b"warning: original native history checkpoint failed",
+            "retained_capture_child_ended": (
+                b"warning: launched Native capture unconfirmed [child_ended]"
+            ),
+        }
+        for key in markers:
+            facts[label + "_" + key] = None
+        if index >= len(targets):
+            facts[label + "_diagnostic_unknown"] = True
+            continue
+        path = targets[index].path.parent / "diagnostics.log"
+        try:
+            before = path.lstat()
+            if (
+                not stat.S_ISREG(before.st_mode)
+                or before.st_uid != os.geteuid()
+                or path.resolve() != path
+            ):
+                facts[label + "_diagnostic_unsafe"] = True
+                continue
+            flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+            with os.fdopen(os.open(path, flags), "rb") as stream:
+                opened = os.fstat(stream.fileno())
+                if (opened.st_dev, opened.st_ino) != (before.st_dev, before.st_ino):
+                    facts[label + "_diagnostic_unknown"] = True
+                    continue
+                raw = stream.read(2 * 1024 * 1024 + 1)
+                after = os.fstat(stream.fileno())
+            if len(raw) > 2 * 1024 * 1024:
+                facts[label + "_diagnostic_overbound"] = True
+                continue
+            final = path.lstat()
+            if any(
+                (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+                != (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
+                for info in (opened, after, final)
+            ):
+                facts[label + "_diagnostic_unknown"] = True
+                continue
+            facts[label + "_diagnostic_readable"] = True
+            lines = raw.splitlines()
+            for key, marker in markers.items():
+                facts[label + "_" + key] = marker in lines
+        except FileNotFoundError:
+            facts[label + "_diagnostic_missing"] = True
+        except OSError:
+            facts[label + "_diagnostic_read_error"] = True
+    return facts
 
 
 @pytest.fixture
@@ -137,6 +209,7 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context, requ
     from tests.support.native_isolation import record_failure
 
     progress = request.config.getoption("--native-progress-report", default=None)
+    failure_observation = {}
 
     def checkpoint(phase, controller=None):
         with suppress(Exception):
@@ -150,6 +223,7 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context, requ
         release.touch()
         socket = None
         owners = []
+        targets = []
         windows = []
         last_states = []
 
@@ -186,6 +260,7 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context, requ
                     )
                     results.append(result)
                     target = Target(directory / ".harness/agent.json", directory)
+                    targets.append(target)
                     async with asyncio.timeout(10):
                         while not target.path.exists():
                             await asyncio.sleep(0.01)
@@ -288,6 +363,8 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context, requ
                     raise AssertionError(f"owned window exit states: {last_states!r}") from error
             except BaseException as error:
                 primary = error
+                with suppress(BaseException):
+                    failure_observation = owned_window_failure_observation(targets, last_states)
                 raise
             finally:
                 checkpoint("workspace-teardown")
@@ -306,7 +383,11 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context, requ
             facts = record_failure(
                 root,
                 "mcp-owned-windows",
-                {"error": type(error).__name__, "traceback": traceback.format_exc()},
+                {
+                    "error": type(error).__name__,
+                    "traceback": traceback.format_exc(),
+                    "controller": {"failure_observation": failure_observation},
+                },
             )
             checkpoint("workspace-teardown", facts)
         raise
@@ -619,6 +700,24 @@ def test_owned_window_core_exit_is_distinct_from_actual_native_exit(
             warning = b"Native integration did not confirm the launched selection"
             assert warning not in output
             assert (warning in retained) == (refuse_capture)
+            facts = owned_window_failure_observation(
+                [Target(Path(params.cwd) / ".harness/agent.json", Path(params.cwd))],
+                ["1:1" if refuse_capture else "1:0"],
+            )
+            assert facts["first_diagnostic_readable"] is True
+            assert facts["first_retained_capture_unconfirmed"] is refuse_capture
+            assert facts["first_core_exit_status"] == int(refuse_capture)
+            assert facts["second_diagnostic_unknown"] is True
+            if refuse_capture:
+                from scripts.run_native import retain_private_evidence
+
+                # The existing whole-basetemp archive already includes this log.
+                archive = tmp_path.with_name(tmp_path.name + "-private-archive")
+                try:
+                    retain_private_evidence(tmp_path, archive)
+                    assert (archive / diagnostic.relative_to(tmp_path)).read_bytes() == retained
+                finally:
+                    shutil.rmtree(archive)
         finally:
             fcntl.flock(gate, fcntl.LOCK_UN)
             if selected is not None:
