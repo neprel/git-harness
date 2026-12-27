@@ -546,7 +546,8 @@ def test_actual_own_report_producer_meets_watchdog_with_legal_aggregate(
                 {'tmp_path':case_root,'json':json})
             target=Target(case_root/'target/.harness/agent.json',case_root)
             def warnings():
-                for unused in range(100 if MODE in {'completed-diagnostics','completed-interruption'} else 0):
+                count=100 if MODE in {'completed-diagnostics','completed-interruption'} else 0
+                for unused in range(count):
                     try:
                         raise ValueError('PRIVATE_DETAIL')
                     except ValueError as error:

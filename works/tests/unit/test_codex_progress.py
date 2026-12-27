@@ -2133,12 +2133,21 @@ def test_external_cancellation_recovers_ordinary_live_state_and_restores_handler
                             "exit": 0,
                             "tests": 2,
                             "failures": 0,
+                            "errors": 0,
+                            "skipped": 0,
+                            "platform": "darwin",
+                            "architecture": "controlled",
+                            "os_release": "controlled",
+                            "pin": {},
+                            "node": {},
+                            "failure_facts": [],
+                            "observations": [],
                         }
                     )
                 )
             handler = signal.getsignal(signum)
             assert handler is run_native.interrupted
-            handler(signum, None)
+            handler(int(signum), None)
 
     monkeypatch.setattr(run_native, "Processes", Processes)
     code = run_native.main(
