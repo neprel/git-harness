@@ -419,14 +419,15 @@ def exercise(request, monkeypatch, out, client):
                     provider_rejections=len(provider.rejections),
                     observed_tool_result=observed == ["config-dry-run-result"],
                 )
-                if result.returncode != 0 or not report["observed_tool_result"]:
-                    # Existing failure-only retention: synthetic fixture requests, no owner data.
-                    (out / "provider-requests.json").write_text(json.dumps(provider.requests))
                 with suppress(Exception):
                     report["failure_observation"] = {
                         "host_exit_status": result.returncode,
                         "host_tool_observed": report["observed_tool_result"],
                     }
+                if result.returncode != 0 or not report["observed_tool_result"]:
+                    # Existing failure-only retention cannot replace the known host/tool failure.
+                    with suppress(Exception):
+                        (out / "provider-requests.json").write_text(json.dumps(provider.requests))
                 assert result.returncode == 0, "native host did not exit normally"
                 assert observed == ["config-dry-run-result"], (
                     "native host did not return the real MCP config preview"

@@ -154,10 +154,16 @@ def test_codex_fixture_requires_selected_server_without_changing_product_config(
 
 @pytest.mark.parametrize(
     "exit_code,tool,observer_error",
-    [(0, True, False), (1, False, False), (-15, True, False), (1, False, True)],
+    [
+        (0, True, None),
+        (1, False, None),
+        (-15, True, None),
+        (1, False, "observe"),
+        (1, False, "copy"),
+    ],
 )
 def test_actual_host_exit_guard_records_known_result_before_refusal(
-    tmp_path, exit_code, tool, observer_error
+    tmp_path, monkeypatch, exit_code, tool, observer_error
 ):
     import ast
     from pathlib import Path
@@ -186,13 +192,26 @@ def test_actual_host_exit_guard_records_known_result_before_refusal(
 
     class Report(dict):
         def __setitem__(self, key, value):
-            if observer_error and key == "failure_observation":
+            if observer_error == "observe" and key == "failure_observation":
                 raise OSError("private observer unavailable")
             return super().__setitem__(key, value)
 
+    out = tmp_path / "case"
+    out.mkdir()
+    original_write = Path.write_text
+
+    def write(path, *args, **kwargs):
+        if observer_error == "copy" and path.name == "provider-requests.json":
+            raise OSError("private copy unavailable")
+        return original_write(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "write_text", write)
     namespace = {
         "report": Report(observed_tool_result=tool),
         "result": SimpleNamespace(returncode=exit_code),
+        "out": out,
+        "json": json,
+        "provider": SimpleNamespace(requests=[{"PRIVATE": "FIXTURE_ONLY"}]),
     }
     observation = next(
         node for node in ast.walk(tree) if isinstance(node, ast.With) and assignment in node.body
@@ -200,8 +219,28 @@ def test_actual_host_exit_guard_records_known_result_before_refusal(
     from contextlib import suppress
 
     namespace["suppress"] = suppress
+    retention = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.If)
+        and isinstance(node.test, ast.BoolOp)
+        and any(
+            isinstance(item, ast.Constant) and item.value == "provider-requests.json"
+            for item in ast.walk(node)
+        )
+    )
+    tool_guard = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Assert)
+        and isinstance(node.msg, ast.Constant)
+        and node.msg.value == "native host did not return the real MCP config preview"
+    )
+    namespace["observed"] = ["config-dry-run-result"] if tool else []
     code = compile(
-        ast.Module(body=[observation, guard], type_ignores=[]), mcp_tools.__file__, "exec"
+        ast.Module(body=[observation, retention, guard, tool_guard], type_ignores=[]),
+        mcp_tools.__file__,
+        "exec",
     )
     if exit_code:
         with pytest.raises(AssertionError, match="native host did not exit normally"):
@@ -218,8 +257,13 @@ def test_actual_host_exit_guard_records_known_result_before_refusal(
     namespace.update(out=tmp_path / "case", record_failure=record_failure)
     facts = eval(compile(ast.Expression(failure_call), mcp_tools.__file__, "eval"), namespace)
     assert facts["observation"] == (
-        {} if observer_error else {"host_exit_status": exit_code, "host_tool_observed": tool}
+        {}
+        if observer_error == "observe"
+        else {"host_exit_status": exit_code, "host_tool_observed": tool}
     )
+    retained = out / "provider-requests.json"
+    assert retained.exists() is (exit_code != 0 and observer_error != "copy")
+    assert "PRIVATE" not in json.dumps(facts)
 
 
 @pytest.mark.parametrize("value", [True, 256, "PRIVATE_EXIT"])
