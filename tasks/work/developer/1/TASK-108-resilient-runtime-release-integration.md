@@ -303,6 +303,14 @@ CI52141121213 remains terminal4P/2F/one ENV-unexecuted portable cancellation. Ac
 
 Mind: reused source-representation versus recipient authority, actual observation lifetime and primary/retention lessons. Existing scoped shared notes/probe preserve the causal controls and uncertainty; no duplicate knowledge capture.
 
+
+### RETURN — Linux3.11 owning-parent witness control
+**RETURN to developer/1: BLOCKER.** CI52153694750 Linux3.11 job161270312651 records1F/7958P/45D at reviewed/pushedce4d50f3 (TEST93d5/productc0ab). Exact test_opencode_witness::test_actual_controller_quit_waits_for_owning_parent_history[cold-resumed] records actor_errors containing HistoryConflict("history changed during read-only inspection"), while child0, result0, one owning parent read and ready/tick true. Independently inspected `/tmp/task108-ci52153694750-python311.txt` and tested source. This is an early concrete failure return; other jobs continue under the developer's sole observer14048. No terminal workflow or product-root claim is inferred.
+
+The extracted actual cold managed_history predicate already handles both finite concurrent-publication consistency refusals. Its mocked explicit_sync immediately calls unguarded store.snapshot(), unlike real public sync's short writer serialization before collection. A barrier can observe complete events while a parent is still publishing derived index data; this is a source-supported TEST overlap candidate, not a reconstructed hosted caller stack. Minimum next control deterministically interleaves the existing parent save and actual barrier/mock command boundary, identifies the thrown site, and proves the old mock can fail on legitimate publication. If confirmed, prefer modeling the existing short store writer serialization and inspecting writer.snapshot rather than ignoring errors, sleeping or adding a generic retry. No Native I/O goes under that lock. Keep exact events/identities, real parent publication, normal child/Core0, command/read/receiving gates and corruption/foreign-selection refusals; no assertion or timeout relaxation.
+
+No product, fixture-policy or source correction is justified merely by the exception string. Return the demonstrated mechanism and minimal affected TEST delta directly to original R1 with appropriate owning controls; reuse unchanged packages and unrelated passing proof. No new Native/CI run, unchanged retry, handler/grace change or publication is authorized. All final gates remain open. Mind: reused read-only observation consistency versus short publication serialization; no new root cause is yet proved for capture.
+
 ## Decisions and history
 Owner's operative goals include runtime-family removal, Claude socket and five-second timestamp-oriented collection WITHOUT persistent source checkpoints. Preserve behavior/data rather than restoring the removed owner ledger. Chronological common merge does not alter native files or guarantee native shared-view synchronization.
 
