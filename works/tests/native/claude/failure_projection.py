@@ -344,6 +344,34 @@ def closed_owned_startup_warning(line):
     return line
 
 
+def _history_facts(facts):
+    values = {}
+    for key in (
+        "history_prior_count",
+        "history_current_count",
+        "history_new_count",
+        "pair_event_count",
+    ):
+        if type(number := facts.get(key)) is int and 0 <= number <= 1_000_000:
+            values[key] = number
+    for key in (
+        "history_prior_unique",
+        "history_current_unique",
+        "history_prior_retained",
+        "history_chronological",
+        "pair_first_message",
+        "pair_first_user",
+        "envelope_payload_once",
+        "envelope_prefix_length_match",
+        "envelope_suffix_length_match",
+        "envelope_prefix_digest_match",
+        "envelope_suffix_digest_match",
+    ):
+        if type(flag := facts.get(key)) is bool:
+            values[key] = flag
+    return values
+
+
 def closed_channel_wait(state):
     """Existing controller observations only; never a live-stack or success claim."""
     if type(state) is not dict:
@@ -379,6 +407,7 @@ def closed_channel_wait(state):
         for key in ("cli_expected_exit", "cli_actual_exit"):
             if type(number := facts.get(key)) is int and -255 <= number <= 255:
                 observation[key] = number
+        observation.update(_history_facts(facts))
         for key in (
             "selection_observed",
             "selection_missing_file_cause",
@@ -414,7 +443,7 @@ def closed_channel_wait(state):
 
 def closed_text_facts(observation):
     """Same privacy contract for the artifact and duplicate stdout projection."""
-    values = {}
+    values = _history_facts(observation)
     association = observation.get("startup_association")
     if type(association) is dict:
         closed = {}

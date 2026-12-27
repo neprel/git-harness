@@ -90,6 +90,12 @@ def channel_payload(text):
     return '<channel source="git-harness">\n' + text + "\n</channel>"
 
 
+_INBOX_PREFIX_LENGTH = 39
+_INBOX_SUFFIX_LENGTH = 543
+_INBOX_PREFIX_DIGEST = "175c160f7750b0d6af1a569b23a6822b33e6d7bb6e5d27bc355c7a5edbf889bc"
+_INBOX_SUFFIX_DIGEST = "cf678e57e50d5b586186df5ef480e35a155feab2915acb2e0644c5a81484b881"
+
+
 def inbox_user(text, payload):
     """Exact .358 peer envelope observed in TASK102; lengths count Unicode chars.
 
@@ -100,13 +106,26 @@ def inbox_user(text, payload):
         return False
     prefix, suffix = text.split(payload)
     return (
-        len(prefix) == 39
-        and len(suffix) == 543
-        and hashlib.sha256(prefix.encode()).hexdigest()
-        == "175c160f7750b0d6af1a569b23a6822b33e6d7bb6e5d27bc355c7a5edbf889bc"
-        and hashlib.sha256(suffix.encode()).hexdigest()
-        == "cf678e57e50d5b586186df5ef480e35a155feab2915acb2e0644c5a81484b881"
+        len(prefix) == _INBOX_PREFIX_LENGTH
+        and len(suffix) == _INBOX_SUFFIX_LENGTH
+        and hashlib.sha256(prefix.encode()).hexdigest() == _INBOX_PREFIX_DIGEST
+        and hashlib.sha256(suffix.encode()).hexdigest() == _INBOX_SUFFIX_DIGEST
     )
+
+
+def inbox_user_facts(text, payload):
+    """Finite comparisons only; neither private envelope bytes nor their hashes."""
+    once = isinstance(text, str) and bool(payload) and text.count(payload) == 1
+    prefix, suffix = text.split(payload) if once else ("", "")
+    return {
+        "envelope_payload_once": once,
+        "envelope_prefix_length_match": once and len(prefix) == _INBOX_PREFIX_LENGTH,
+        "envelope_suffix_length_match": once and len(suffix) == _INBOX_SUFFIX_LENGTH,
+        "envelope_prefix_digest_match": once
+        and hashlib.sha256(prefix.encode()).hexdigest() == _INBOX_PREFIX_DIGEST,
+        "envelope_suffix_digest_match": once
+        and hashlib.sha256(suffix.encode()).hexdigest() == _INBOX_SUFFIX_DIGEST,
+    }
 
 
 def capture_request(output, sequence, request):

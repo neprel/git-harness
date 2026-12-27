@@ -187,8 +187,10 @@ def visible_owner(native, pane, binary, target, observe=None):
         assert matches[0] != native.owner.process, "backend is not the visible TUI"
         visible = replace(native, owner=replace(native.owner, process=matches[0]))
     child = visible.owner.process
+    selection = None
 
     def observed_environment():
+        nonlocal selection
         assert ProcessIdentity(pane.pid, pane.birth) == pane_identity
         assert pane.pane == expected["tmux_pane_id"]
         assert str(pane.socket.resolve()) == expected["tmux_socket"]
@@ -231,20 +233,35 @@ def visible_owner(native, pane, binary, target, observe=None):
                         "actual": dict(native.endpoints),
                     }
                 )
-        assert expected_actions == dict(native.endpoints)
+        current_selection = (
+            selected["agent_id"],
+            selected["harness"],
+            selected[native.harness]["session_id"],
+            actions,
+            declared_tmux,
+        )
+        if selection is None:
+            selection = current_selection
+        else:
+            assert current_selection == selection
+        # These two fields describe the qualified pane. They may have been
+        # added/dropped by a completed callback before this observation.
+        presentation = {"tmux_socket", "tmux_pane_id"}
+        assert {key: value for key, value in actions.items() if key not in presentation} == {
+            key: value for key, value in native.endpoints.items() if key not in presentation
+        }
+        for hints in (actions, expected_actions, native.endpoints):
+            for key in presentation & hints.keys():
+                value = hints[key]
+                assert (str(Path(value).resolve()) if key == "tmux_socket" else value) == expected[
+                    key
+                ]
         return environment
 
     environment = observed_environment()
     transport = TmuxTransport()
     observed = transport.discover_current(visible, environment, budget.remaining())
     assert observed == expected
-    for key, value in expected.items():
-        if key in native.endpoints:
-            assert (
-                str(Path(native.endpoints[key]).resolve())
-                if key == "tmux_socket"
-                else native.endpoints[key]
-            ) == value
     # Pane fields qualify only this RAM presentation copy, never the Native
     # action recipient, saved descriptor or SDK readiness.
     visible = replace(visible, endpoints={**native.endpoints, **observed})

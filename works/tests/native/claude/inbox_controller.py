@@ -170,6 +170,7 @@ class DirectInbox(Scenario):
                     capsule.FIXED,
                     source=snapshot.source if snapshot else None,
                     output=self.output,
+                    state=self.report,
                 )
                 require_channel_pair(
                     snapshot.events[2:] if snapshot else (),
@@ -178,6 +179,7 @@ class DirectInbox(Scenario):
                     capsule.RESUME_FIXED,
                     source=snapshot.source if snapshot else None,
                     output=self.output,
+                    state=self.report,
                 )
             except AssertionError:
                 with suppress(Exception):

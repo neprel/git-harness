@@ -134,8 +134,9 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(
         lambda _: SimpleNamespace(snapshot=lambda: state["snapshot"], pin=lambda: state["pin"]),
     )
 
-    def pair(events, observed, payload, reply, *, source, output):
+    def pair(events, observed, payload, reply, *, source, output, state):
         assert observed is native and source is native
+        assert state is case.report
         if payload == capsule.PAYLOAD:
             assert events == ("first-user", "first-reply") and reply == capsule.FIXED
         else:
@@ -217,3 +218,82 @@ def test_busy_fixture_foreign_capture_runs_real_core_guard_without_probe_or_send
     current.adapter.send = lambda _: pytest.fail("foreign capture reached Native write")
     controller.refuse_foreign_capture(current.target, current.native, 1)
     assert len(current.calls) == 1
+
+
+def test_direct_owning_record_envelope_failure_emits_only_measured_facts(tmp_path, monkeypatch):
+    import hashlib
+    import json
+
+    from git_harness.history import MessageContent
+    from tests.native.claude import failure_projection
+    from tests.support.native_isolation import record_failure
+    from tests.unit.test_claude_native_context import chronological_closed_pair_case
+
+    value = chronological_closed_pair_case(tmp_path)
+    events = value.current.events[:2]
+    payload, reply = capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED
+    from dataclasses import replace
+
+    prefix, suffix = "P" * 39, "S" * 543
+    events = (replace(events[0], content=MessageContent(prefix + payload + suffix)), events[1])
+    state = {}
+    with pytest.raises(AssertionError, match="Inbox USER envelope") as original:
+        inbox_controller.require_channel_pair(
+            events, value.native, payload, reply, source=events[0].provenance, state=state
+        )
+    facts = state["failure_observation"]
+    assert facts["pair_event_count"] == 2 and type(facts["pair_event_count"]) is int
+    assert facts["pair_first_message"] is facts["pair_first_user"] is True
+    assert facts["envelope_payload_once"] is True
+    assert facts["envelope_prefix_length_match"] is facts["envelope_suffix_length_match"] is True
+    assert facts["envelope_prefix_digest_match"] is facts["envelope_suffix_digest_match"] is False
+    # Controlled expected bytes qualify through the SAME strict decision; no Native claim.
+    monkeypatch.setattr(
+        capsule, "_INBOX_PREFIX_DIGEST", hashlib.sha256(prefix.encode()).hexdigest()
+    )
+    monkeypatch.setattr(
+        capsule, "_INBOX_SUFFIX_DIGEST", hashlib.sha256(suffix.encode()).hexdigest()
+    )
+    inbox_controller.require_channel_pair(
+        events, value.native, payload, reply, source=events[0].provenance
+    )
+    assert str(original.value) == "Inbox USER envelope"
+    for case in ("claude-channels", "claude-ordinary"):
+        public = record_failure(tmp_path / case, case, {"controller": state})
+        assert all(public["observation"][key] == flag for key, flag in facts.items())
+        rendered = json.dumps(public)
+        assert (
+            payload not in rendered
+            and prefix not in rendered
+            and value.native.session_id not in rendered
+        )
+    from tests.unit.test_claude_failure_stdout import emit, fact
+
+    row = fact()
+    row["observation"] = facts
+    stdout = json.loads(emit(monkeypatch, [row]))["native_failure_facts"][0]["observation"]
+    assert all(stdout[key] == flag for key, flag in facts.items())
+    malformed = {
+        "failure_observation": {
+            "history_prior_count": True,
+            "history_current_count": -1,
+            "history_new_count": 1_000_001,
+            "pair_event_count": 0,
+            "pair_first_user": 1,
+            "envelope_payload_once": True,
+        }
+    }
+    assert failure_projection.closed_channel_wait(malformed)["observation"] == {
+        "pair_event_count": 0,
+        "envelope_payload_once": True,
+    }
+    assert value.path.read_bytes() == value.native_bytes
+    with pytest.raises(AssertionError, match="exact saved pair"):
+        inbox_controller.require_channel_pair(
+            events,
+            value.native,
+            payload,
+            "wrong reply",
+            source=events[0].provenance,
+            state={"failure_observation": None},
+        )

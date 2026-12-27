@@ -267,6 +267,31 @@ def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, m
         assert visible_owner(native, pane, sys.executable, target, observations.append) == bound
         assert observations[-1]["expected"] == observations[-1]["actual"] == native.endpoints
         assert observations[-1]["declared_tmux"] == {"pane_id": pane.pane}
+        from git_harness.session import read_registration, register
+
+        register(
+            target,
+            replace(native, endpoints={"socket": native.endpoints["socket"]}),
+            SimpleNamespace(name="claude"),
+            5,
+            select=False,
+        )
+        assert "tmux" not in read_registration(target)
+        assert visible_owner(native, pane, sys.executable, target, observations.append) == bound
+        socket_only = replace(native, endpoints={"socket": native.endpoints["socket"]})
+        register(target, native, SimpleNamespace(name="claude"), 5, select=False)
+        assert read_registration(target)["tmux"] == {"pane_id": pane.pane}
+        assert (
+            visible_owner(socket_only, pane, sys.executable, target, observations.append) == bound
+        )
+        target.path.write_bytes(descriptor)
+        with pytest.raises(AssertionError):
+            visible_owner(
+                replace(native, endpoints={**native.endpoints, "tmux_pane_id": "%999999"}),
+                pane,
+                sys.executable,
+                target,
+            )
         with pytest.raises(AssertionError):
             visible_owner(
                 replace(native, endpoints={**native.endpoints, "tmux_unknown": "foreign"}),
@@ -276,8 +301,6 @@ def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, m
                 observations.append,
             )
         assert observations[-1]["actual"]["tmux_unknown"] == "foreign"
-        from git_harness.session import read_registration
-
         changed = read_registration(target)
         changed["tmux"]["pane_id"] = "%999999"
         atomic_json(target.path, changed)
@@ -285,6 +308,11 @@ def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, m
             visible_owner(native, pane, sys.executable, target, observations.append)
         changed = read_registration(target)
         changed["tmux"]["pane_id"] = pane.pane
+        changed["claude"]["tmux_pane_id"] = "%999999"
+        atomic_json(target.path, changed)
+        with pytest.raises(AssertionError):
+            visible_owner(native, pane, sys.executable, target, observations.append)
+        changed["claude"].pop("tmux_pane_id")
         changed["claude"]["foreign_action"] = "unexpected"
         atomic_json(target.path, changed)
         with pytest.raises(AssertionError):
@@ -304,6 +332,28 @@ def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, m
                 observer_error,
             )
         actual_discover = TmuxTransport.discover_current
+
+        def callback_drop(transport, current, environment, timeout):
+            result = actual_discover(transport, current, environment, timeout)
+            register(target, socket_only, SimpleNamespace(name="claude"), 5, select=False)
+            return result
+
+        with monkeypatch.context() as scoped:
+            scoped.setattr(TmuxTransport, "discover_current", callback_drop)
+            with pytest.raises(AssertionError):
+                visible_owner(native, pane, sys.executable, target, observations.append)
+        assert "tmux" not in read_registration(target)
+
+        def callback_add(transport, current, environment, timeout):
+            result = actual_discover(transport, current, environment, timeout)
+            register(target, native, SimpleNamespace(name="claude"), 5, select=False)
+            return result
+
+        with monkeypatch.context() as scoped:
+            scoped.setattr(TmuxTransport, "discover_current", callback_add)
+            with pytest.raises(AssertionError):
+                visible_owner(socket_only, pane, sys.executable, target, observations.append)
+        target.path.write_bytes(descriptor)
 
         def changed_top(transport, current, environment, timeout):
             result = actual_discover(transport, current, environment, timeout)

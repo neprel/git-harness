@@ -435,9 +435,9 @@ def refuse_foreign_capture(target, native, timeout, *, pump=None):
 
 
 def require_channel_pair(
-    events, native, payload, reply, *, source, output=None, prefix_matches=True
+    events, native, payload, reply, *, source, output=None, prefix_matches=True, state=None
 ):
-    from tests.native.claude.capsule import inbox_user
+    from tests.native.claude.capsule import inbox_user, inbox_user_facts
 
     user = (
         events[0].content.text if events and isinstance(events[0].content, MessageContent) else ""
@@ -467,6 +467,14 @@ def require_channel_pair(
         assert prefix_matches is True, "saved prior prefix"
         assert actual == expected, "exact saved pair"
     except AssertionError:
+        if state is not None:
+            with suppress(Exception):
+                state.setdefault("failure_observation", {}).update(
+                    pair_event_count=min(len(events), 1_000_000),
+                    pair_first_message=bool(events and events[0].kind is EventKind.MESSAGE),
+                    pair_first_user=bool(events and events[0].role is Role.USER),
+                    **inbox_user_facts(user, payload),
+                )
         if output is not None:
             # Existing failed-case private retention only; never copy event text or IDs.
             with suppress(Exception):
@@ -1866,8 +1874,21 @@ class Scenario:
                 reply,
                 source=added[0].provenance,
                 output=self.output,
+                state=self.state,
             )
         except AssertionError:
+            with suppress(Exception):
+                self.state.setdefault("failure_observation", {}).update(
+                    history_prior_count=min(len(prefix), 1_000_000),
+                    history_current_count=min(len(events), 1_000_000),
+                    history_new_count=min(len(added), 1_000_000),
+                    history_prior_unique=len(prior) == len(prefix),
+                    history_current_unique=len(current) == len(events),
+                    history_prior_retained=all(
+                        current.get(identity) == event for identity, event in prior.items()
+                    ),
+                    history_chronological=events == chronological_union(prefix, added),
+                )
             with suppress(Exception):
                 path = self.output / "canonical-comparison.private.json"
                 comparison = (

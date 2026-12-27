@@ -485,6 +485,7 @@ def test_channel_history_oracle_refuses_nonliteral_or_foreign_pairs(tmp_path, ch
         events.append(events[1])
     elif change == "missing":
         events = []
+    state = {}
     with pytest.raises(AssertionError) as refused:
         module.require_channel_pair(
             events,
@@ -495,6 +496,7 @@ def test_channel_history_oracle_refuses_nonliteral_or_foreign_pairs(tmp_path, ch
             if change == "source"
             else SimpleNamespace(harness="claude", session_id=SID),
             prefix_matches=change != "prefix",
+            state=state,
         )
     expected_predicate = (
         "Inbox USER envelope"
@@ -506,6 +508,13 @@ def test_channel_history_oracle_refuses_nonliteral_or_foreign_pairs(tmp_path, ch
         else "exact saved pair"
     )
     assert str(refused.value) == expected_predicate
+    from tests.native.claude.failure_projection import closed_channel_wait
+
+    facts = closed_channel_wait(state)["observation"]
+    assert type(facts["pair_event_count"]) is int and facts["pair_event_count"] == len(events)
+    assert type(facts["pair_first_message"]) is bool
+    assert type(facts["pair_first_user"]) is bool
+    assert facts["envelope_payload_once"] is (bool(events) and change not in {"payload", "order"})
 
 
 def test_private_canonical_comparison_survives_existing_retainer_cleanup_and_stays_private(
@@ -1175,3 +1184,37 @@ def test_identity_pair_keeps_independent_preservation_and_receiving_refusals(
 
     public = record_failure(value.case.output, "claude-ordinary", {"controller": value.case.state})
     assert "PRIVATE" not in json.dumps(public) and value.native.session_id not in json.dumps(public)
+    facts = public["observation"]
+    assert facts["history_prior_count"] == 2
+    assert facts["history_current_count"] == len(events)
+    assert facts["history_new_count"] == len(
+        [
+            event
+            for event in events
+            if event.event_id not in {row.event_id for row in value.baseline.events}
+        ]
+    )
+    assert facts["history_prior_retained"] is (damage not in {"missing", "mutation"})
+
+
+def test_actual_closed_guard_records_zero_new_without_changing_cardinality(tmp_path, monkeypatch):
+    from tests.native.claude import controller
+    from tests.support.native_isolation import record_failure
+
+    value = chronological_closed_pair_case(tmp_path)
+    monkeypatch.setattr(controller, "retain_closed_native_history", lambda *args: None)
+    with pytest.raises(AssertionError, match="exact two new identities"):
+        controller.Scenario.closed_channel_history(
+            value.case,
+            value.native,
+            capsule.RESUME_PAYLOAD,
+            capsule.RESUME_FIXED,
+            baseline=value.current,
+        )
+    facts = record_failure(value.case.output, "claude-ordinary", {"controller": value.case.state})[
+        "observation"
+    ]
+    assert facts["history_current_count"] == facts["history_prior_count"] == 4
+    assert facts["history_new_count"] == 0 and type(facts["history_new_count"]) is int
+    assert facts["history_prior_retained"] is True and facts["history_chronological"] is True
+    assert value.path.read_bytes() == value.native_bytes
