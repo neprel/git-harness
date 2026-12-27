@@ -317,7 +317,7 @@ class View:
         from git_harness.harnesses.base import ReadHistoryRequest, ReadHistoryResult
         from git_harness.harnesses.pi import history as pi_history
         from git_harness.history import HistoryConflict, SourceIdentity
-        from git_harness.session import action_endpoints
+        from git_harness.session import HISTORY_FIELDS, action_endpoints
 
         canonical = [event.event_id for event in before.events]
         original = import_metadata(previous["pi"])
@@ -430,7 +430,38 @@ class View:
             if result is None:
                 return None
             receiving = result[0]
-            assert receiving.session_id == sid and read_registration(target) == data
+            sid_matches = receiving.session_id == sid
+            with suppress(Exception):
+                report.setdefault("failure_observation", {}).update(
+                    receiving_sid_matches=sid_matches
+                )
+            assert sid_matches
+            observed_registration = read_registration(target)
+            registration_matches = observed_registration == data
+            with suppress(Exception):
+                observed_section = observed_registration.get("pi", {})
+                source_fields = HISTORY_FIELDS - {"history_import"}
+                report.setdefault("failure_observation", {}).update(
+                    receiving_registration_matches=registration_matches,
+                    receiving_logical_matches=observed_registration.get("agent_id")
+                    == data.get("agent_id"),
+                    receiving_harness_matches=observed_registration.get("harness") == "pi",
+                    receiving_selected_sid_matches=observed_section.get("session_id") == sid,
+                    receiving_actions_match=action_endpoints(observed_section) == addresses,
+                    receiving_import_matches=observed_section.get("history_import")
+                    == section.get("history_import"),
+                    receiving_source_matches={
+                        key: value
+                        for key, value in observed_section.items()
+                        if key in source_fields
+                    }
+                    == {key: value for key, value in section.items() if key in source_fields},
+                    receiving_top_matches={
+                        key: value for key, value in observed_registration.items() if key != "pi"
+                    }
+                    == {key: value for key, value in data.items() if key != "pi"},
+                )
+            assert registration_matches
             self.current_process()
             actual = HARNESSES["pi"].read_history(
                 ReadHistoryRequest(receiving, budget(DEFAULT_TIMEOUT))
@@ -446,7 +477,12 @@ class View:
                 (event.kind, event.role, event.content) for event in before.events
             ]
             assert common(sid, actual.losses) == observation
-            assert read_registration(target) == data
+            read_registration_matches = read_registration(target) == data
+            with suppress(Exception):
+                report.setdefault("failure_observation", {}).update(
+                    receiving_read_registration_matches=read_registration_matches
+                )
+            assert read_registration_matches
             self.current_process()
             return receiving, result[1], actual.losses
 

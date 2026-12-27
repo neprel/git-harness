@@ -1772,6 +1772,13 @@ def test_postexit_pair_precedes_exact_external_fixture_cleanup(mode):
         "receiving-canonical",
         "receiving-read-map",
         "receiving-parent-catchup",
+        "receiving-idle-callback",
+        "receiving-sdk-sid",
+        "receiving-idle-selection",
+        "receiving-idle-action",
+        "receiving-idle-import",
+        "receiving-idle-source",
+        "receiving-idle-config",
         "receiving-underbaseline",
         "receiving-overread",
         "receiving-unknown-loss",
@@ -1942,6 +1949,8 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 "read": 0,
             }
             original_read = read_registration
+            registration_observations = []
+            sdk_observation_end = []
             original_pump = view.pump
             adapter = Adapter()
             owning_read = adapter.read_history
@@ -1967,6 +1976,7 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
             view_class["HARNESSES"] = {"pi": adapter}
 
             def observe(target):
+                registration_observations.append(None)
                 selected = original_read(target)
                 if selected["pi"]["session_id"] == data["pi"]["session_id"]:
                     calls["old"] = True
@@ -2144,11 +2154,46 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 captured = current_session(
                     target, {"pi": adapter}, 3, data=selected, environment=environment
                 )
-                return captured, ProbeResult(True, Activity.IDLE, "owning current observation")
+                if change == "receiving-idle-callback":
+                    before_callback = original_read(target)
+                    register(target, captured, adapter, 3, select=False)
+                    assert original_read(target) == before_callback, (
+                        "owning callback changed the verified receiving basis"
+                    )
+                if change == "receiving-idle-selection":
+                    changed = original_read(target)
+                    changed["pi"]["session_id"] = "foreign"
+                    atomic_json(target.path, changed)
+                if change in {
+                    "receiving-idle-action",
+                    "receiving-idle-import",
+                    "receiving-idle-source",
+                    "receiving-idle-config",
+                }:
+                    changed = original_read(target)
+                    if change == "receiving-idle-action":
+                        changed["pi"]["socket"] += ".foreign"
+                    elif change == "receiving-idle-import":
+                        metadata = import_metadata(changed["pi"])
+                        imported = metadata["imports"][captured.session_id]
+                        imported["native"][next(iter(imported["native"]))] = "0" * 64
+                        changed["pi"]["history_import"] = json.dumps(metadata)
+                    elif change == "receiving-idle-source":
+                        changed["pi"]["history_path"] += ".foreign"
+                    else:
+                        changed["unrelated"] = {"session_id": "foreign"}
+                    atomic_json(target.path, changed)
+                sdk_observation_end.append(len(registration_observations))
+                return (
+                    replace(captured, session_id="foreign")
+                    if change == "receiving-sdk-sid"
+                    else captured,
+                    ProbeResult(True, Activity.IDLE, "owning current observation"),
+                )
 
             view.pump = publish_after_observation
             view_class["idle"] = actual_idle
-            if change in {None, "receiving-parent-catchup"}:
+            if change in {None, "receiving-parent-catchup", "receiving-idle-callback"}:
                 receiving_call = next(
                     n
                     for n in ast.walk(ast.parse(path.read_text()))
@@ -2221,6 +2266,12 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     if change
                     in {
                         "receiving-sdk-error",
+                        "receiving-sdk-sid",
+                        "receiving-idle-selection",
+                        "receiving-idle-action",
+                        "receiving-idle-import",
+                        "receiving-idle-source",
+                        "receiving-idle-config",
                         "receiving-read-map",
                         "receiving-overread",
                         "receiving-unknown-loss",
@@ -2233,6 +2284,53 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     in {"receiving-read-map", "receiving-overread", "receiving-unknown-loss"}
                     else 0
                 )
+                facts = view_class["report"]["failure_observation"]
+                if change == "receiving-sdk-sid":
+                    assert facts["receiving_sid_matches"] is False
+                    assert "receiving_registration_matches" not in facts
+                    assert len(registration_observations) == sdk_observation_end[-1]
+                elif change == "receiving-idle-selection":
+                    assert facts["receiving_sid_matches"] is True
+                    assert facts["receiving_registration_matches"] is False
+                    assert facts["receiving_selected_sid_matches"] is False
+                    assert (
+                        facts["receiving_actions_match"]
+                        is facts["receiving_source_matches"]
+                        is True
+                    )
+                elif change in {
+                    "receiving-idle-action",
+                    "receiving-idle-import",
+                    "receiving-idle-source",
+                    "receiving-idle-config",
+                }:
+                    assert facts["receiving_sid_matches"] is True
+                    assert facts["receiving_registration_matches"] is False
+                    component = {
+                        "receiving-idle-action": "receiving_actions_match",
+                        "receiving-idle-import": "receiving_import_matches",
+                        "receiving-idle-source": "receiving_source_matches",
+                        "receiving-idle-config": "receiving_top_matches",
+                    }[change]
+                    assert facts[component] is False
+                if change == "receiving-sdk-sid" or change.startswith("receiving-idle-"):
+                    from tests.support.native_isolation import record_failure
+
+                    public = record_failure(
+                        workspace.root, "pi", {"controller": view_class["report"]}
+                    )
+                    assert (
+                        public["observation"]["receiving_sid_matches"]
+                        is facts["receiving_sid_matches"]
+                    )
+                    assert all(
+                        type(value) is bool
+                        for key, value in public["observation"].items()
+                        if key.startswith("receiving_")
+                    )
+                    assert "foreign" not in json.dumps(public) and str(
+                        target.path
+                    ) not in json.dumps(public)
             assert view_class["report"]["actions"] == [
                 {"saved-history-choice": "B", "answer": "yes"}
             ]
@@ -2374,3 +2472,71 @@ def test_managed_common_turns_are_required_before_explicit_sync(tmp_path, monkey
         with pytest.raises(TimeoutError, match="managed publication"):
             exec(program, namespace)
         assert not calls
+
+
+@pytest.mark.parametrize("sid_matches", [False, True])
+def test_receiving_guard_diagnostic_failure_preserves_short_circuit_and_primary(sid_matches):
+    from git_harness.session import HISTORY_FIELDS, action_endpoints
+
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    tree = ast.parse(path.read_text())
+    wait = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef) and node.name == "wait_receiving"
+    )
+    ready = next(
+        node for node in wait.body if isinstance(node, ast.FunctionDef) and node.name == "ready"
+    )
+    start = next(
+        index
+        for index, node in enumerate(ready.body)
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name) and target.id == "receiving" for target in node.targets
+        )
+    )
+    end = next(
+        index
+        for index, node in enumerate(ready.body[start:], start)
+        if isinstance(node, ast.Expr)
+        and isinstance(node.value, ast.Call)
+        and isinstance(node.value.func, ast.Attribute)
+        and node.value.func.attr == "current_process"
+    )
+
+    class FailedObserver(dict):
+        def setdefault(self, *args):
+            raise OSError("PRIVATE_OBSERVER_FAILURE")
+
+    expected = {
+        "agent_id": "expected",
+        "harness": "pi",
+        "pi": {"session_id": "expected", "socket": "one"},
+    }
+    reads = []
+
+    def current(target):
+        reads.append(target)
+        return {**expected, "pi": {"session_id": "expected", "socket": "different"}}
+
+    namespace = dict(
+        result=(SimpleNamespace(session_id="expected" if sid_matches else "foreign"), None),
+        sid="expected",
+        report=FailedObserver(),
+        suppress=contextlib.suppress,
+        read_registration=current,
+        target=object(),
+        data=expected,
+        section=expected["pi"],
+        addresses=action_endpoints(expected["pi"]),
+        HISTORY_FIELDS=HISTORY_FIELDS,
+        action_endpoints=action_endpoints,
+    )
+    with pytest.raises(AssertionError) as primary:
+        exec(
+            compile(ast.Module(body=ready.body[start:end], type_ignores=[]), str(path), "exec"),
+            namespace,
+        )
+    assert primary.value.__context__ is None
+    assert len(reads) == int(sid_matches)
