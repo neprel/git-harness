@@ -233,6 +233,7 @@ def visible_owner(native, pane, binary, target, observe=None):
                         "actual": dict(native.endpoints),
                     }
                 )
+        assert set(declared_tmux) <= {"pane_id", "socket"}
         current_selection = (
             selected["agent_id"],
             selected["harness"],

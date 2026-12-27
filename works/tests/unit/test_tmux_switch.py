@@ -285,6 +285,12 @@ def test_real_pane_replaces_owned_python_and_refuses_stale_identity(workspace, m
             visible_owner(socket_only, pane, sys.executable, target, observations.append) == bound
         )
         target.path.write_bytes(descriptor)
+        changed = read_registration(target)
+        changed["tmux"]["unknown"] = "unexpected"
+        atomic_json(target.path, changed)
+        with pytest.raises(AssertionError):
+            visible_owner(native, pane, sys.executable, target, observations.append)
+        target.path.write_bytes(descriptor)
         with pytest.raises(AssertionError):
             visible_owner(
                 replace(native, endpoints={**native.endpoints, "tmux_pane_id": "%999999"}),
