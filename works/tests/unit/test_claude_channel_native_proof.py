@@ -133,7 +133,7 @@ def test_optional_mcp_decline_survives_late_or_repeated_startup_frames(
         screen=screen,
         keys=lambda *a: actions.append(a),
         remaining=lambda _: None,
-        startup_pending=lambda: current[0] != "ready",
+        startup_pending=lambda observed=None: current[0] != "ready",
         view=probe,
     )
     case.development_consent = MethodType(ordinary.Scenario.development_consent, case)

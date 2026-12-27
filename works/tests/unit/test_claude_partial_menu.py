@@ -37,7 +37,7 @@ def test_imported_startup_waits_for_complete_decline_frame_without_premature_inp
         accepted[0] = True
 
     case.keys = keys
-    case.startup_pending = lambda: False
+    case.startup_pending = lambda observed=None: False
     case.view = Mock(
         return_value=(native, SimpleNamespace(available=True, status="idle", safe_terminal=False))
     )
