@@ -1,7 +1,7 @@
 ---
 type: Lesson
 title: Validate persisted peer attribution for its READ purpose
-description: A saved Native peer start string does not become current-process authority by requiring one platform clock encoding.
+description: Persisted peer PID/start hints are historical diagnostics, not live READ permission.
 generated:
   by: developer/1
   at: "2026-12-27T11:02:25.699288+00:00"
@@ -13,6 +13,6 @@ x-workspace-sources:
 
 TASK108's persisted peer USER reader required verifiedPeerProcStart to be ASCIIdecimal even though the operation reads historical Native attribution and uses no current process proof. The same owning record and Core full collect lost its USER for opaque/Unicode strings. R1/manager reassessment found no approved READ observable depending on the numeric encoding; lack of a readable producer definition limited historical cause attribution, rather than justifying that additional constraint.
 
-The authorized minimum keeps a typed nonblank/NUL-free string and every independent positivePID/peer/from/USER/isMeta/source/branch/identity/completion rule. Actual literal/provenance/union/reload/repeat controls pass; missing/blank/NUL/nonstring/near-family records remain unpromoted. This is specific to that persisted READ field and does not weaken live PID/birth, canonical UUID, endpoint, SEND or other defined schema checks.
+The intermediate5c correction retained positive PID and typed nonblank/NUL-free start constraints. Actual allocated Mac qualification later showed a unique structural USER satisfying the strict peer family with birth absent and PID validity false; the latter does not establish PID absence/type. R1/manager necessity reassessment found no historical READ observable depending on either process hint. Current authorized minimum removes ONLY PID/start admission: absent, partial or unusable diagnostics preserve the exact USER. Peer/from/USER/isMeta/source/branch/identity/tool/completion rules remain strict. Actual codec/Core literal/provenance/union/reload/repeat/Native-byte controls distinguish this from near-family and malformed graph refusal. Live PID/birth, canonical UUID, endpoint and SEND permission checks are unaffected.
 
-Retain the distinction between a demonstrated contract counterexample and the original hosted cause. Two raw payload witnesses revealed ambiguity, not an actual birth value. Role/identity diagnostic counts account for every witness and expose a family bitmap only for a unique structural USER; they never choose the first record, collapse duplicate identities or authorize promotion. The actual Mac value and failure cause remained unknown at this correction.
+Retain the distinction between a demonstrated contract counterexample and the original hosted cause. Two raw payload witnesses revealed ambiguity, not an actual birth value. Role/identity diagnostic counts account for every witness and expose a family bitmap only for a unique structural USER; they never choose the first record, collapse duplicate identities or authorize promotion. Actual Mac PID values and USER-specific UUID remain unknown; the supported semantic correction does not reconstruct the original complete graph or claim a hosted pass.
