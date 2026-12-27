@@ -202,3 +202,132 @@ def test_real_pytest_stack_dump_is_diagnostic_and_released_test_still_passes(tmp
     child.stdin.flush()
     output, _ = child.communicate(timeout=10)
     assert child.returncode == 0 and b"1 passed" in output
+
+
+@pytest.mark.darwin_kernel
+@pytest.mark.parametrize("mode", ["valid", "writer_error", "invalid_prior"])
+def test_actual_darwin_watchdog_outer_inner_share_ci_relative_report(tmp_path, monkeypatch, mode):
+    """Real helper processes/policy; hold before isolation, never invoke a Native client."""
+    import shutil
+    import tempfile
+    import textwrap
+    import time
+
+    assert sys.platform == "darwin"
+    assert shutil.which("sandbox-exec", path="/usr/bin:/bin")
+    monkeypatch.chdir(run_native.ROOT)
+    monkeypatch.setenv("PATH", str(Path(sys.executable).parent) + ":/usr/bin:/bin")
+    reports = run_native.ROOT / "reports"
+    reports.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="gh108-report-path-", dir=reports) as directory:
+        absolute = Path(directory).resolve() / "cycle.json"
+        relative = absolute.relative_to(run_native.ROOT)
+        ready = absolute.with_suffix(".pid")
+        driver = tmp_path / "controlled-runner.py"
+        driver.write_text(
+            textwrap.dedent("""
+                import json,os,signal,sys
+                from pathlib import Path
+                sys.path.insert(0,SOURCE)
+                from scripts import run_native as runner
+                from git_harness import session
+                runner.__file__=__file__
+                report=Path(sys.argv[sys.argv.index('--report')+1]).resolve()
+                write=runner.write_incomplete_report
+                if MODE=='writer_error':
+                    actual_text=Path.write_text
+                    def text(path,*args,**kwargs):
+                        if path.resolve()==report.with_name(report.name+'.incomplete.tmp'):
+                            raise PermissionError('controlled progress write failure')
+                        return actual_text(path,*args,**kwargs)
+                    Path.write_text=text
+                    actual_atomic=session.atomic_json
+                    def atomic(path,*args,**kwargs):
+                        if Path(path).resolve()==report:
+                            raise PermissionError('controlled interruption write failure')
+                        return actual_atomic(path,*args,**kwargs)
+                    session.atomic_json=atomic
+                def observed(path,case,phase,**kwargs):
+                    assert Path(path).resolve()==report
+                    write(path,case,phase,**kwargs)
+                    if '--inside' in sys.argv and phase=='before-isolation':
+                        report.with_suffix('.pid').write_text(str(os.getpid()))
+                        signal.pause()
+                runner.write_incomplete_report=observed
+                raise SystemExit(runner.main())
+            """)
+            .replace("SOURCE", repr(str(run_native.ROOT)))
+            .replace("MODE", repr(mode))
+        )
+        monkeypatch.setattr(run_native, "__file__", str(driver))
+        manifest = tmp_path / "manifest.json"
+        manifest.write_text(json.dumps({"clients": {"codex": {}}, "node": {}}))
+        initial, inner = [], []
+        final_read = [False]
+        original_read = Path.read_text
+
+        def read(path, *args, **kwargs):
+            value = original_read(path, *args, **kwargs)
+            if final_read[0] and path.resolve() == absolute and mode == "invalid_prior":
+                # Inject only the input to the actual watchdog reader, not a file-policy change.
+                return json.dumps({"client": "claude", "suite": "cycle", "case": "inner-runner"})
+            return value
+
+        monkeypatch.setattr(Path, "read_text", read)
+
+        class Ready(Processes):
+            def spawn(self, arguments, **kwargs):
+                assert arguments[arguments.index("--report") + 1] == str(relative)
+                process = super().spawn(arguments, **kwargs)
+                deadline = time.monotonic() + 10
+                while not ready.exists():
+                    assert process.poll() is None, process.stderr.read() if process.stderr else ""
+                    assert time.monotonic() < deadline
+                    time.sleep(0.01)
+                inner.append(psutil.Process(int(original_read(ready))))
+                assert inner[0].pid != process.pid
+                if mode == "writer_error":
+                    assert not absolute.exists()
+                else:
+                    value = json.loads(original_read(absolute))
+                    assert value == {
+                        "result": "incomplete",
+                        "case": "inner-runner",
+                        "phase": "before-isolation",
+                        "client": "codex",
+                        "suite": "cycle",
+                    }
+                    initial.append(value)
+                os.kill(os.getpid(), signal.SIGTERM)
+                return process
+
+            def capture(self, *args, **kwargs):
+                try:
+                    return super().capture(*args, **kwargs)
+                except run_native.NativeInterrupted:
+                    final_read[0] = True
+                    raise
+
+        monkeypatch.setattr(run_native, "Processes", Ready)
+        args = SimpleNamespace(
+            suite="cycle",
+            client="codex",
+            manifest=manifest,
+            report=relative,
+            case_timeout=900,
+            inside=False,
+            isolation_only=False,
+            linux_sudo=False,
+            task059_comparison=False,
+        )
+        previous = {s: signal.getsignal(s) for s in (signal.SIGTERM, signal.SIGINT)}
+        assert run_native.bounded_case(args) == 143
+        value = json.loads(original_read(absolute))
+        assert value["case_watchdog"]["exit"] == 143
+        assert value["case_watchdog"]["captured_cleanup_complete"] is True
+        if mode == "valid":
+            assert initial and value["phase"] == "before-isolation"
+        else:
+            assert "case" not in value and "phase" not in value
+        assert {s: signal.getsignal(s) for s in previous} == previous
+        assert inner and not inner[0].is_running()
