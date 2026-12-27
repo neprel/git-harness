@@ -165,6 +165,18 @@ Selected sanitized log/artifact17964308086 are `/tmp/task108-ci52081144857-nativ
 
 Mind: recalled source/presentation separation, primary-result/retention and short serialization around Native collection. Closed error narrows the boundary but no new root cause is proved; no duplicate capture.
 
+
+### Current RETURN extended — terminal macOS facts, CI52081144857
+The workflow is now terminal FAIL5/7: all four portable cells and lint pass. Actual macOS portable success qualifies the simplified owned-child TEST model; old image-path/root hypotheses remain unknown and no prior failure is relabeled. Linux AG nested synchronization remains the separately returned blocker above.
+
+Selected macOS artifact17964469795 (`/tmp/task108-ci52081144857-native-macos.zip`/`.txt`) adds three independently scoped blockers. Mac Codex3/OpenCode5/AG3 and general MCP positives remain valid; Pi has one composition failure and MCP pass; cycle has two passes and switch failure.
+
+- **Claude pair/cardinality:** ordinary0→1/current/new1 and imported2→3/new1 retain prior identities, uniqueness and chronological order. Direct pair_event_count2 starts with MESSAGE but not USER and payload-once/envelope comparisons are false. Exact source code1868 is two-new-identities; direct465 is USER envelope. These actual guard facts narrow pair-shape/cardinality failure without proving Native-source omission, decoder/filtering, timestamp ordering or which missing role. Raw hosted DTO/source is unavailable. Preserve cardinality, exact USER/reply/provenance and Native prefix; use the owning source/codec/Core boundary for causal classification before semantic changes. Postcleanup metadata absence supplies no cause.
+- **Pi receiving:** exact controller433 combines actual receiving SDK SID equality with full descriptor equality after idle/current validation. The failed conjunct/delta is not retained; this is not evidence of native_unavailable. Preserve exact receiving/import/copied identity/action guards. Classify legitimate same-recipient data enrichment versus actual SID/action/source change through the existing owning Core/import publication control and retain finite conjunct facts if needed.
+- **MCP switch:** exact tmux_switch247 fails first/second structural selection projection. Historical changed fields are unavailable. NORM001 reassessment finds no independent required guarantee in optional tmux-hint SHAPE stability if every present hint at both observations independently matches the same qualified pane/socket/env/foreground and actual logical/SID/owner/actions/process/profile remain stable. Minimum proposed semantic projection keeps exact logical/harness/SID and nonpresentation actions, separating only the two literal validated hints. Actual callback-during real-pane add/drop control must establish qualification; foreign/unknown hint, pane, action or recipient changes still refuse. This is a bounded source assessment, not blanket CAS removal, a historical-cause claim or execution authority.
+
+These findings extend the existing RETURN in place; no new assignment, estimate, repeated failed-log copy or standalone evidence store is created. Manager owns any later execution disposition. No Native/CI retry or guard relaxation follows merely from terminal facts. Mind: existing data/presentation and exact-result lessons reused; no newly proved root cause to capture.
+
 ## Decisions and history
 Owner's operative goals include runtime-family removal, Claude socket and five-second timestamp-oriented collection WITHOUT persistent source checkpoints. Preserve behavior/data rather than restoring the removed owner ledger. Chronological common merge does not alter native files or guarantee native shared-view synchronization.
 
