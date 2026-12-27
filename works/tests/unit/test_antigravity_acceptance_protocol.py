@@ -1498,6 +1498,7 @@ def test_capsule_capture_observations_identify_each_mode_and_keep_real_exit(
     tmp_path, monkeypatch, checkpoint_only, delivery_only
 ):
     import subprocess
+    import sys
     from pathlib import Path
     from types import SimpleNamespace
 
@@ -1513,7 +1514,9 @@ def test_capsule_capture_observations_identify_each_mode_and_keep_real_exit(
     )
     public = tmp_path / "public.json"
     monkeypatch.setattr(
-        capsule, "sys", SimpleNamespace(platform="darwin", executable="/unused-python")
+        capsule,
+        "sys",
+        SimpleNamespace(platform="darwin", executable="/unused-python", exc_info=sys.exc_info),
     )
     monkeypatch.setattr(capsule, "platform", SimpleNamespace(machine=lambda: "x86_64"))
     monkeypatch.setattr(capsule, "current_runtime", lambda: {})
