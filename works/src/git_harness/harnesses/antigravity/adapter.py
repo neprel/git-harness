@@ -37,6 +37,9 @@ class Adapter:
             selected, history_context=read_context.encode(selected, read_context.home(selected))
         ), lambda: None
 
+    def same_read_registration(self, before, after):
+        return read_context.same_selection(before, after)
+
     def discover(self, request):
         if not native.SUPPORTED:
             return Unsupported(Capability.DISCOVER, "Antigravity native platform is unverified")

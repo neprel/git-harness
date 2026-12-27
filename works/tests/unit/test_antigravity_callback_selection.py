@@ -179,3 +179,225 @@ def test_native_status_has_no_bulk_history_or_worker_lookup(callback, monkeypatc
     assert session.read_registration(callback.selected.target)["antigravity"]["session_id"] == (
         callback.selected.sid
     )
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        None,
+        "state",
+        "sid",
+        "endpoint",
+        "model",
+        "logical",
+        "context",
+        "unknown",
+        "invalid-state",
+        "missing-state",
+        "destination",
+        "managed",
+        "managed-owner",
+    ],
+)
+def test_actual_status_callback_overlaps_known_sqlite_public_sync(
+    callback, monkeypatch, change, capsys
+):
+    import sqlite3
+    from contextlib import closing
+
+    from git_harness.cli import main
+    from git_harness.errors import GitHarnessError
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.antigravity import history as codec
+    from git_harness.harnesses.antigravity import storage
+    from git_harness.harnesses.antigravity.adapter import Adapter
+    from git_harness.history import (
+        EventKind,
+        HistoryStore,
+        MessageContent,
+        PortableEvent,
+        Provenance,
+        Role,
+        canonical_event_id,
+    )
+
+    state = callback.selected
+    # Remove only this fixture's deliberately unusable legacy owner record.
+    state.old.unlink()
+    state.old.parent.rmdir()
+    values = []
+    for i in range(4):
+        provenance = Provenance("controlled", "source", i)
+        values.append(
+            PortableEvent(
+                canonical_event_id(provenance),
+                provenance,
+                EventKind.MESSAGE,
+                MessageContent("controlled SQLite line " + str(i)),
+                Role.USER if i % 2 == 0 else Role.ASSISTANT,
+            )
+        )
+    trajectory = "22222222-2222-4222-8222-222222222222"
+    stamp = "2026-12-01T00:00:00Z"
+    path = state.home / ".gemini/antigravity-cli/conversations" / (state.sid + ".db")
+    path.parent.mkdir(parents=True)
+    path.write_bytes(
+        codec.serialize_candidate(tuple(values[:2]), state.sid, trajectory, state.work, stamp)[0]
+    )
+    monkeypatch.setitem(HARNESSES, "antigravity", Adapter())
+    callback.invoke({**callback.payload, "agent_state": "working"})
+    arguments = ["sync", "--target", str(state.target.path), "--timeout", "3s", "--verbose"]
+    assert main(arguments) == 0
+    store = HistoryStore(state.target)
+    baseline = store.snapshot()
+    assert len(baseline.events) == 2
+    before = session.read_registration(state.target)
+    with (
+        closing(sqlite3.connect(path)) as writer,
+        closing(sqlite3.connect(":memory:")) as generated,
+    ):
+        generated.deserialize(
+            codec.serialize_candidate(tuple(values), state.sid, trajectory, state.work, stamp)[0]
+        )
+        rows = generated.execute("SELECT * FROM steps ORDER BY rowid").fetchall()
+        assert writer.execute("SELECT * FROM steps ORDER BY rowid").fetchall() == rows[:2]
+        writer.executemany("INSERT INTO steps VALUES(?,?,?,?,?,?,?,?,?,?,?)", rows[2:])
+        writer.commit()
+    native_bytes = path.read_bytes()
+    original = storage.read
+    reads = []
+    managed = change in {"managed", "managed-owner"}
+    if managed:
+        from git_harness import launch
+        from git_harness.processes import ProcessIdentity
+
+        captured = session.current_session(state.target, HARNESSES, 3)
+        identity = captured.owner.process
+        monkeypatch.setattr(
+            launch, "process_descends", lambda frontend, parent: frontend == parent == identity
+        )
+        monkeypatch.setattr(
+            session,
+            "process_alive",
+            lambda actual: actual == ProcessIdentity(state.process.pid, state.status["birth"]),
+        )
+
+    def invoke():
+        if managed:
+            return launch.checkpoint_running(
+                state.target, store, HARNESSES, {}, captured, identity, 3
+            )
+        selected = (
+            [*arguments, "--harness", "antigravity"] if change == "destination" else arguments
+        )
+        return main(selected)
+
+    monkeypatch.setattr(
+        Adapter, "write_history", lambda *args: pytest.fail("state change authorized Native write")
+    )
+
+    def after_source_read(request):
+        if request.cache is not None:
+            return original(request)  # Count the actual owning backup, not its RAM-cache wrapper.
+        result = original(request)
+        reads.append(result)
+        assert len(result.events) == 4
+        if change in {"state", "destination", "managed", "managed-owner"}:
+            if change == "managed-owner":
+                state.status["birth"] += 1
+            callback.invoke(callback.payload)
+        elif change == "sid":
+            other = str(uuid4())
+            callback.invoke({**callback.payload, "session_id": other, "conversation_id": other})
+        elif change == "model":
+            callback.invoke({**callback.payload, "model": {"id": "other-model"}})
+        elif change == "endpoint":
+            addressing.pin(state.target, "localhost:23456", state.sid, timeout=1)
+        elif change is not None:
+            changed = session.read_registration(state.target)
+            if change == "logical":
+                changed["agent_id"] = "other-logical"
+            elif change == "context":
+                context = json.loads(changed["antigravity"]["history_context"])
+                context["home"] = str(state.work)
+                changed["antigravity"]["history_context"] = json.dumps(context)
+            elif change == "unknown":
+                changed["antigravity"]["unknown"] = "other"
+            elif change == "missing-state":
+                changed["antigravity"].pop("agent_state")
+            else:
+                changed["antigravity"]["agent_state"] = "not-a-state"
+            session.atomic_json(state.target.path, changed)
+        return result
+
+    monkeypatch.setattr(storage, "read", after_source_read)
+    capsys.readouterr()
+    error = None
+    try:
+        result = invoke()
+    except GitHarnessError as failure:
+        error, result = failure, failure.exit_code
+    output = capsys.readouterr()
+    after = session.read_registration(state.target)
+    if change in {None, "state", "destination", "managed", "managed-owner"}:
+        expected = {**before, "antigravity": {**before["antigravity"], "agent_state": "idle"}}
+        assert after == (before if change is None else expected)
+    assert len(reads) == 1 and path.read_bytes() == native_bytes
+    assert (
+        tuple(
+            event
+            for event in store.snapshot().events
+            if event.event_id in {value.event_id for value in baseline.events}
+        )
+        == baseline.events
+    )
+    if change in {None, "state", "managed"}:
+        assert error is None
+        assert result.added_count == 2 if managed else result == 0, output.err
+        assert len(store.snapshot().events) == 4
+        pin = store.pin()
+        repeated = invoke()
+        assert repeated.changed is False if managed else repeated == 0
+        assert store.pin() == pin and path.read_bytes() == native_bytes
+        assert len(reads) == 2  # One owning read per invocation, including the changed status DTO.
+    else:
+        assert result != 0, output.err
+        assert len(store.snapshot().events) == 2
+
+
+def test_history_relation_defaults_exact_and_preserves_source_and_input_data():
+    import copy
+
+    from git_harness.harnesses.antigravity.adapter import Adapter
+
+    before = {
+        "agent_id": "logical",
+        "harness": "antigravity",
+        "antigravity": {
+            "session_id": "source",
+            "api_address": "localhost:12345",
+            "agent_state": "working",
+            "model_id": "model",
+            "unknown": "unchanged",
+        },
+    }
+    after = copy.deepcopy(before)
+    after["antigravity"]["agent_state"] = "idle"
+    original = copy.deepcopy((before, after))
+    assert session.same_read_registration(before, after, {"antigravity": Adapter()}) is True
+    assert session.same_registration(before, after) is False
+    assert (before, after) == original
+    assert session.same_read_registration(before, after, {}) is False
+    assert (
+        session.same_read_registration(before, after, {"antigravity": SimpleNamespace()}) is False
+    )
+    changed = copy.deepcopy(after)
+    changed["antigravity"]["unknown"] = "different"
+    assert session.same_read_registration(before, changed, {"antigravity": Adapter()}) is False
+    foreign = {"agent_id": "logical", "harness": "other", "other": {"session_id": "source"}}
+    different = {**foreign, "other": {"session_id": "different"}}
+    assert (
+        session.same_read_registration(foreign, different, {"other": SimpleNamespace(name="other")})
+        is False
+    )
+    assert session.same_read_registration(foreign, foreign, {}) is True

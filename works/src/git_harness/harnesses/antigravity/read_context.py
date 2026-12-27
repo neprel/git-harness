@@ -40,6 +40,31 @@ def encode(session, home, *, client_version=None):
     )
 
 
+def same_selection(left, right):
+    """A validated activity phase is advisory to this exact persisted source READ."""
+    from ...session import registration_identity
+    from .addressing import STATES
+
+    if (
+        not isinstance(left, dict)
+        or not isinstance(right, dict)
+        or left.get("harness") != "antigravity"
+        or right.get("harness") != "antigravity"
+    ):
+        return False
+    before, after = left.get("antigravity"), right.get("antigravity")
+    if not isinstance(before, dict) or not isinstance(after, dict):
+        return False
+    if any(
+        type(record.get("agent_state")) is not str or record["agent_state"] not in STATES
+        for record in (before, after)
+    ):
+        return False
+    return registration_identity({**left, "antigravity": {**before, "agent_state": None}}) == (
+        registration_identity({**right, "antigravity": {**after, "agent_state": None}})
+    )
+
+
 def _origin(session):
     try:
         value = json.loads(session.history_context or "null", object_pairs_hook=_object)

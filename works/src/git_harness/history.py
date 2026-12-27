@@ -1874,10 +1874,15 @@ def _sync_guard(
     adapters=None,
     captured_read_source: NativeSession | None = None,
 ) -> None:
-    from .session import NativeSession, read_registration, same_registration
+    from .session import NativeSession, read_registration, same_read_registration, same_registration
 
     actual = read_registration(store.target) if store.target.path.exists() else None
-    if not same_registration(actual, data):
+    # No destination harness means collection only: execute cannot materialize
+    # or write a Native session. Creation/import paths retain exact action CAS.
+    unchanged = same_registration(actual, data)
+    if not unchanged and request.harness is None:
+        unchanged = same_read_registration(actual, data, adapters)
+    if not unchanged:
         raise HistoryConflict("registration changed during synchronization")
     expected = request.expected_owner
     if request.require_owner and expected is None:

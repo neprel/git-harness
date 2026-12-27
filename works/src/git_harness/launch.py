@@ -589,7 +589,12 @@ def checkpoint_running(
     """One bounded read from this foreground view, never adopt another selection."""
     from .harnesses.base import DiscoverRequest, DiscoverResult
     from .runtime import Budget
-    from .session import current_session, process_alive, same_native_recipient
+    from .session import (
+        current_session,
+        process_alive,
+        same_native_recipient,
+        same_read_registration,
+    )
 
     budget = Budget(timeout)
     before = registration(target)
@@ -625,7 +630,7 @@ def checkpoint_running(
         raise failure("owner_changed", "another frontend owns the history selection")
 
     def guard():
-        if not same_registration(registration(target), before):
+        if not same_read_registration(registration(target), before, adapters):
             raise failure("owner_changed", "managed history selection changed")
         if process_alive(frontend) is not True or process_alive(identity) is not True:
             raise failure("uncertain_owner", "managed frontend lifetime is unavailable")

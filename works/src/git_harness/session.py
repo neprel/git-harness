@@ -333,6 +333,22 @@ def same_registration(left: dict | None, right: dict | None) -> bool:
     return registration_identity(left) == registration_identity(right)
 
 
+def same_read_registration(left, right, adapters):
+    """Only a pure owning READ relation may relax an otherwise exact selection."""
+    if same_registration(left, right):
+        return True
+    if not isinstance(left, dict) or not isinstance(right, dict):
+        return False
+    harness = left.get("harness")
+    if not isinstance(harness, str) or right.get("harness") != harness:
+        return False
+    adapter = (adapters or {}).get(harness)
+    if adapter is None or getattr(adapter, "name", None) != harness:
+        return False
+    compare = getattr(adapter, "same_read_registration", None)
+    return callable(compare) and compare(left, right) is True
+
+
 def current_session(
     target,
     adapters,
