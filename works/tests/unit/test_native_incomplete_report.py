@@ -1218,6 +1218,22 @@ def test_exact_later_cycle_node_progress_and_closed_primary(tmp_path, case):
     run_native.write_incomplete_report(path, case, "workspace-teardown")
     assert json.loads(path.read_bytes())["controller"] == primary
     assert "PRIVATE" not in path.read_text() and "123" not in path.read_text()
+    for client, suite in (("codex", "cycle"), ("claude", "cycle"), ("codex", "acceptance")):
+        path.write_text(
+            json.dumps(
+                {
+                    "result": "incomplete",
+                    "case": case,
+                    "phase": "oracles",
+                    "client": client,
+                    "suite": suite,
+                    "controller": primary,
+                }
+            )
+        )
+        run_native.write_incomplete_report(path, case, "workspace-teardown")
+        current = json.loads(path.read_bytes())
+        assert (current.get("controller") == primary) is (client == "codex" and suite == "cycle")
     # Cleanup may preserve only this exact node's validated prior primary.
     other = "native-mcp-tmux" if case == "mcp-owned-windows" else "mcp-owned-windows"
     run_native.write_incomplete_report(path, other, "oracles", controller=primary)

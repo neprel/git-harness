@@ -400,6 +400,8 @@ def write_incomplete_report(
                         and prior.get("result") == "incomplete"
                         and prior.get("case") == case
                         and prior.get("phase") in progress_phases(case)
+                        and prior.get("client", "codex") == "codex"
+                        and prior.get("suite", "cycle") == "cycle"
                     ):
                         controller = prior.get("controller")
         if details := closed_cycle_primary(controller):
