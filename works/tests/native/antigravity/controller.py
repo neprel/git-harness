@@ -42,6 +42,7 @@ from git_harness.processes import ProcessIdentity, read_workers  # noqa: E402
 from git_harness.session import (  # noqa: E402
     NativeSession,
     Target,
+    atomic_json,
     current_session,
     process_alive,
     read_registration,
@@ -738,6 +739,13 @@ def install_history(root, cwd, environment):
     return result.target_session_id, tuple(prefix)
 
 
+def write_report(root, report):
+    """Replace the same bounded private report; never append a transcript."""
+    if len(json.dumps(report).encode()) > 2 * 1024**2:
+        raise ValueError("Antigravity private report exceeds its existing bound")
+    atomic_json(root / "evidence/controller.json", report)
+
+
 def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_report=None):
     assert not (checkpoint_only and delivery_only)
     progress_case = "antigravity-delivery" if delivery_only else "antigravity-checkpoint"
@@ -806,6 +814,11 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
         },
         None,
     )
+
+    def capture_report():
+        with suppress(Exception):
+            write_report(root, report)
+
     setup_started = time.monotonic()
     active_started = None
     with wire.fixture(
@@ -815,12 +828,14 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
         caller = {**environment, "HOME": str(root / "caller")}
         try:
             report["stage"] = "configure-primary"
+            capture_report()
             write_incomplete_report(progress_report, progress_case, report["stage"])
             configure(root, cwd, environment)
             assert "Git Harness" in call(cwd, caller, ["prime"]).stdout
             actor = Actor(root, binary, environment, cwd, managed=delivery_only)
             active_started = time.monotonic()
             report["stage"] = "seed-primary"
+            capture_report()
             write_incomplete_report(progress_report, progress_case, report["stage"])
             sent, enabled = checkpoint_only, False
             watch = timer = None
@@ -854,6 +869,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                     ):
                         continue
                     report["stage"] = "busy-from"
+                    capture_report()
                     write_incomplete_report(progress_report, progress_case, report["stage"])
                     provider.allowed = 1
                     response = call(
@@ -895,6 +911,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                         actor.submission = {}
                         enabled = True
                         report["stage"] = "nested-checkpoint"
+                        capture_report()
                         write_incomplete_report(progress_report, progress_case, report["stage"])
                         continue
                     provider.allowed = 2
@@ -913,6 +930,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                     assert response.stdout == "Message sent.\n"
                     enabled = True
                     report["stage"] = "nested-checkpoint"
+                    capture_report()
                     write_incomplete_report(progress_report, progress_case, report["stage"])
                     continue
                 if watch is None:
@@ -954,6 +972,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                         actor = None
                         break
                     report["stage"] = "watcher"
+                    capture_report()
                     write_incomplete_report(progress_report, progress_case, report["stage"])
                     actor.pretrigger_events = actor.last_read_events
                     assert len(actor.pretrigger_events) == 6
@@ -1001,6 +1020,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                     stopped(actor, watch, caller)
                     timer_stop_floor = len(actor.stops())
                     report["stage"] = "timer"
+                    capture_report()
                     write_incomplete_report(progress_report, progress_case, report["stage"])
                     provider.allowed, provider.timer_started = 4, time.time()
                     call(
@@ -1036,11 +1056,13 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                         assert store_for(actor).index_path.exists()
                         report["managed_history_enabled"] = True
                     report["stage"] = "primary-exit"
+                    capture_report()
                     write_incomplete_report(progress_report, progress_case, report["stage"])
                     actor.close_normally()
                     if delivery_only:
                         assert store_for(actor).index_path.exists()
                     report["stage"] = "final-sync"
+                    capture_report()
                     write_incomplete_report(progress_report, progress_case, report["stage"])
                     call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
                     actual = HARNESSES["antigravity"].read_history(
@@ -1084,6 +1106,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
             call(cwd, caller, ["stop", "--gc", "--target", str(target.path), "--timeout", "3s"])
             if not delivery_only:
                 report["stage"] = "prepare-receiver"
+                capture_report()
                 write_incomplete_report(progress_report, progress_case, report["stage"])
                 receive = root / "work/receiver"
                 receive.mkdir()
@@ -1105,6 +1128,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                 }
                 actor = Actor(root, binary, managed_environment, receive, sid, managed=True)
                 report["stage"] = "receiving-checkpoint"
+                capture_report()
                 write_incomplete_report(progress_report, progress_case, report["stage"])
                 regular_enabled = False
                 while True:
@@ -1187,6 +1211,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                 error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
             )
         finally:
+            capture_report()
             observed_at = time.monotonic()
             provider.release_first.set()
             report["failure_observation"] = {
@@ -1358,7 +1383,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                 "requests": provider.requests,
                 "rejected": provider.rejected,
             }
-    (root / "evidence/controller.json").write_text(json.dumps(report, indent=2))
+    write_report(root, report)
     write_incomplete_report(
         progress_report,
         progress_case,

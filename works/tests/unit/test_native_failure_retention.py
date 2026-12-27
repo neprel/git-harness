@@ -474,3 +474,248 @@ def test_owned_sigterm_unwinds_held_opencode_provider_and_both_private_copies(tm
         assert "PRIVATE" not in (workspace.root / "report.json").read_text()
     finally:
         owned.close()
+
+
+@pytest.mark.parametrize(
+    "outcome,copy_error",
+    [("success", False), ("failed", False), ("interrupt", False), ("interrupt", True)],
+)
+def test_antigravity_same_report_is_copied_before_temporary_cleanup(
+    tmp_path, monkeypatch, outcome, copy_error
+):
+    import subprocess
+    import sys
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import capsule, controller
+
+    monkeypatch.setattr(
+        capsule,
+        "sys",
+        SimpleNamespace(platform="darwin", executable=sys.executable, exc_info=sys.exc_info),
+    )
+    monkeypatch.setattr(capsule, "platform", SimpleNamespace(machine=lambda: "arm64"))
+    monkeypatch.setattr(capsule, "current_runtime", lambda: {"controlled": "unchanged"})
+    monkeypatch.setattr(capsule, "verify_client", lambda _: None)
+    monkeypatch.setattr(capsule, "enable_loopback", lambda: None)
+    monkeypatch.setattr(capsule, "verify_isolation", lambda: {})
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {"schema_version": 1, "clients": {"antigravity": {"executable": sys.executable}}}
+        )
+    )
+    request = SimpleNamespace(
+        config=SimpleNamespace(
+            getoption=lambda key, default=None: manifest if key == "--native-manifest" else None
+        )
+    )
+    selected, copies = [], []
+    primary = run_native.NativeInterrupted(15)
+
+    def exercise(argv, **kwargs):
+        root = Path(argv[4])
+        selected.append(root)
+        (root / "evidence").mkdir(parents=True)
+        controller.write_report(
+            root,
+            {
+                "stage": "busy-from",
+                "result": "passed" if outcome == "success" else "failed",
+                "error_type": "OSError",
+            },
+        )
+        if outcome == "interrupt":
+            raise primary
+        return subprocess.CompletedProcess(argv, int(outcome == "failed"), b"", b"")
+
+    actual = capsule.shutil.copytree
+
+    def copy(source, destination):
+        copies.append(Path(source))
+        assert Path(source).is_dir()
+        assert json.loads((Path(source) / "controller.json").read_bytes())["stage"] == "busy-from"
+        if copy_error:
+            raise OSError("PRIVATE_OBSERVER")
+        return actual(source, destination)
+
+    monkeypatch.setattr(capsule, "run_audited_client", exercise)
+    monkeypatch.setattr(capsule, "shutil", SimpleNamespace(copytree=copy))
+    out = tmp_path / "antigravity-evidence"
+    if outcome == "interrupt":
+        with pytest.raises(run_native.NativeInterrupted) as caught:
+            capsule.exercise(request, out, checkpoint_only=True)
+        assert caught.value is primary
+    else:
+        result = capsule.exercise(request, out, checkpoint_only=True)
+        assert result["result"] == ("passed" if outcome == "success" else "failed")
+    assert len(copies) == 1 and not selected[0].exists()
+    if not copy_error:
+        retained = out / "observations/controller.json"
+        assert retained.stat().st_mode & 0o777 == 0o600
+        assert json.loads(retained.read_bytes())["stage"] == "busy-from"
+
+
+def test_antigravity_report_bound_preserves_last_observation_on_error(tmp_path):
+    from tests.native.antigravity.controller import write_report
+
+    root = tmp_path / "native"
+    (root / "evidence").mkdir(parents=True)
+    write_report(root, {"stage": "busy-from"})
+    path = root / "evidence/controller.json"
+    before = path.read_bytes()
+    with pytest.raises(ValueError, match="existing bound"):
+        write_report(root, {"stage": "X" * (2 * 1024**2)})
+    assert path.read_bytes() == before and path.stat().st_mode & 0o777 == 0o600
+
+
+@pytest.mark.parametrize("copy_error", [False, True])
+def test_antigravity_owned_term_preserves_stage_through_nested_capture_and_archive(
+    workspace, copy_error
+):
+    import sys
+    import textwrap
+
+    from tests.support.workspace import Processes
+
+    program = textwrap.dedent('''
+        import json, os, signal, sys, threading, time
+        from pathlib import Path
+        from types import SimpleNamespace
+        sys.path.insert(0,sys.argv[1])
+        import pytest
+        from scripts import run_native
+        from tests.native.antigravity import capsule
+        from tests.support.workspace import Processes
+        root=Path(sys.argv[2]);os.chdir(run_native.ROOT)
+        run_native.enable_loopback=lambda:None
+        run_native.verify_isolation=lambda:{}
+        capsule.sys=SimpleNamespace(platform='darwin',executable=sys.executable,exc_info=sys.exc_info)
+        capsule.platform=SimpleNamespace(machine=lambda:'arm64')
+        capsule.current_runtime=lambda:{'controlled':'unchanged'}
+        capsule.verify_client=lambda value:None
+        capsule.enable_loopback=lambda:None
+        capsule.verify_isolation=lambda:{}
+        manifest=root/'manifest.json'
+        manifest.write_text(json.dumps({'schema_version':1,'clients':{
+            'antigravity':{'executable':sys.executable}},'node':{}}))
+        actualcopy=capsule.shutil.copytree
+        def copy(source,destination):
+            if sys.argv[3]=='copy-error': raise OSError('PRIVATE_OBSERVER')
+            return actualcopy(source,destination)
+        capsule.shutil=SimpleNamespace(copytree=copy)
+        def capture(argv,*,environment,cwd,progress):
+            selected=Path(argv[4]);(selected/'evidence').mkdir(parents=True)
+            (root/'selected-native').write_text(str(selected))
+            code="""
+        import signal,sys
+        from pathlib import Path
+        sys.path.insert(0,sys.argv[1])
+        from tests.native.antigravity.controller import write_report
+        write_report(Path(sys.argv[2]),{'stage':'busy-from','private':'PRIVATE_CONTEXT'})
+        signal.pause()
+        """
+            def ready():
+                while not (selected/'evidence/controller.json').exists(): time.sleep(.01)
+                print('HELD',flush=True)
+            threading.Thread(target=ready,daemon=True).start()
+            owned=Processes(SimpleNamespace(work=cwd,environment=dict(os.environ)))
+            return owned.capture([sys.executable,'-I','-c',code,str(run_native.ROOT),str(selected)],
+                                 progress=progress)
+        capsule.run_audited_client=capture
+        def exercise(arguments):
+            base=Path(arguments[arguments.index('--basetemp')+1]);(root/'selected-base').write_text(str(base))
+            out=base/'test-case/antigravity-evidence';out.parent.mkdir(parents=True)
+            request=SimpleNamespace(config=SimpleNamespace(getoption=lambda key,default=None:{
+                '--native-manifest':manifest,'--native-progress-report':root/'report.json'}.get(key,default)))
+            capsule.exercise(request,out,delivery_only=True)
+        pytest.main=exercise
+        previous=signal.getsignal(signal.SIGTERM)
+        status=run_native.main(['--inside','--client','antigravity','--suite','acceptance',
+            '--manifest',str(manifest),'--report',str(root/'report.json')])
+        (root/'status.json').write_text(json.dumps({'exit':status,
+            'restored':signal.getsignal(signal.SIGTERM)==previous}))
+        raise SystemExit(status)
+    ''')
+    owned = Processes(workspace)
+    child = owned.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            "-c",
+            program,
+            str(run_native.ROOT),
+            str(workspace.root),
+            "copy-error" if copy_error else "copy-success",
+        ]
+    )
+    try:
+        while child.stdout.readline() != b"HELD\n":
+            assert child.poll() is None, child.stderr.read().decode()
+        selected = Path((workspace.root / "selected-native").read_text())
+        base = Path((workspace.root / "selected-base").read_text())
+        owned.close()  # The existing TERM→one second→KILL boundary, unchanged.
+        assert child.returncode == 143, child.stderr.read().decode()
+        assert json.loads((workspace.root / "status.json").read_bytes()) == {
+            "exit": 143,
+            "restored": True,
+        }
+        assert not selected.exists() and not base.exists()
+        report = (
+            workspace.root
+            / "report.private/test-case/antigravity-evidence/observations/controller.json"
+        )
+        if copy_error:
+            assert not report.exists()
+        else:
+            state = json.loads(report.read_bytes())
+            assert state == {"stage": "busy-from", "private": "PRIVATE_CONTEXT"}
+            assert report.stat().st_mode & 0o777 == 0o600
+            assert "result" not in state  # A retained stage is not a functional outcome.
+        assert "PRIVATE" not in (workspace.root / "report.json").read_text()
+    finally:
+        owned.close()
+
+
+def test_antigravity_actual_entry_retains_closed_primary_before_cleanup_error(
+    tmp_path, monkeypatch
+):
+    import sys
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import controller
+
+    root = tmp_path / "native"
+    path = root / "evidence/controller.json"
+    primary = OSError("PRIVATE_PRIMARY_MESSAGE")
+    cleanup = RuntimeError("PRIVATE_CLEANUP_MESSAGE")
+    monkeypatch.setattr(
+        controller, "sys", SimpleNamespace(platform="linux", executable=sys.executable)
+    )
+    monkeypatch.setattr(controller.resource, "setrlimit", lambda *args: None)
+
+    def configure(*args):
+        initial = json.loads(path.read_bytes())
+        assert initial["stage"] == "configure-primary" and "error_type" not in initial
+        raise primary
+
+    def release():
+        retained = json.loads(path.read_bytes())
+        assert retained["stage"] == "configure-primary"
+        assert retained["result"] == "failed" and retained["error_type"] == "OSError"
+        assert "PRIVATE" not in path.read_text()
+        raise cleanup
+
+    @contextmanager
+    def provider(*args, **kwargs):
+        yield SimpleNamespace(server_port=1, release_first=SimpleNamespace(set=release))
+
+    monkeypatch.setattr(controller, "configure", configure)
+    monkeypatch.setattr(controller.wire, "fixture", provider)
+    with pytest.raises(RuntimeError) as caught:
+        controller.main(root, Path(sys.executable), delivery_only=True)
+    assert caught.value is cleanup
+    assert path.stat().st_mode & 0o777 == 0o600
+    assert json.loads(path.read_bytes())["error_type"] == "OSError"

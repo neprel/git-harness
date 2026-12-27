@@ -107,30 +107,44 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
                 controller=capture_facts,
             )
 
-        result = run_audited_client(
-            [
-                sys.executable,
-                "-I",
-                "-B",
-                str(support / "controller.py"),
-                str(root),
-                str(binary),
-                *(["--checkpoint-only"] if checkpoint_only else []),
-                *(["--delivery-only"] if delivery_only else []),
-                *(
-                    ["--progress-report", str(progress)]
-                    if (checkpoint_only or delivery_only) and progress
-                    else []
-                ),
-            ],
-            environment={"HOME": temporary, "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin"},
-            cwd=Path(temporary),
-            **({"progress": checkpoint} if checkpoint_only or delivery_only else {}),
-        )
-        checkpoint("return")
-        if (root / "evidence").exists():
-            shutil.copytree(root / "evidence", out / "observations")
-        checkpoint("evidence-copied")
+        returned = False
+        try:
+            result = run_audited_client(
+                [
+                    sys.executable,
+                    "-I",
+                    "-B",
+                    str(support / "controller.py"),
+                    str(root),
+                    str(binary),
+                    *(["--checkpoint-only"] if checkpoint_only else []),
+                    *(["--delivery-only"] if delivery_only else []),
+                    *(
+                        ["--progress-report", str(progress)]
+                        if (checkpoint_only or delivery_only) and progress
+                        else []
+                    ),
+                ],
+                environment={
+                    "HOME": temporary,
+                    "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin",
+                },
+                cwd=Path(temporary),
+                **({"progress": checkpoint} if checkpoint_only or delivery_only else {}),
+            )
+            returned = True
+            checkpoint("return")
+        finally:
+            unwinding = sys.exc_info()[0] is not None
+            try:
+                if (root / "evidence").exists():
+                    shutil.copytree(root / "evidence", out / "observations")
+            except Exception:
+                if not unwinding:
+                    raise
+            else:
+                if returned and not unwinding:
+                    checkpoint("evidence-copied")
         report["controller_exit"] = result.returncode
         report["os_confinement_passed"] = True  # Actual child denials recorded above.
         report["current_runtime_unchanged"] = current_runtime() == report["current_runtime"]
