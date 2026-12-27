@@ -52,6 +52,7 @@ from git_harness.session import (
     process_descends,
     read_registration,
     same_native_recipient,
+    same_registration,
 )
 
 # Test support only; product imports above retain their installed origin.
@@ -1208,12 +1209,16 @@ class Scenario:
         assert all(current.get(key) == environment.get(key) for key in ("TMUX", "TMUX_PANE"))
         return "%0", self.socket
 
-    def view(self, *, negative=False, timeout=None):
+    def view(self, *, negative=False, timeout=None, observed=None):
         limit = 5 if negative else DEFAULT_TIMEOUT
         if timeout is not None:
             limit = min(limit, timeout)
         data = read_registration(self.target)
-        native = current_session(self.target, HARNESSES, limit, data=data)
+        if observed is None:
+            native = current_session(self.target, HARNESSES, limit, data=data)
+        else:
+            captured, native = observed
+            assert same_registration(data, captured), "selection changed before startup probe"
         owner = native.owner
         assert owner is not None and process_alive(owner.process) is True
         assert self.pane in self.known
@@ -1375,7 +1380,7 @@ class Scenario:
             )
             raise
 
-    def startup_pending(self):
+    def startup_pending(self, observed=None):
         observe(
             self.state,
             owned_startup_pending=None,
@@ -1429,6 +1434,8 @@ class Scenario:
             owned_owner_alive=True,
             owned_startup_pending=False,
         )
+        if observed is not None:
+            observed.append((data, native))
         return False
 
     def development_consent(self, row):
@@ -1476,7 +1483,8 @@ class Scenario:
                 managed_mcp_consent(row["text"], self)
                 time.sleep(0.15)
                 continue
-            if startup and self.startup_pending():
+            observed = []
+            if startup and self.startup_pending(observed):
                 if owned_startup_failed(self.target, self.state):
                     self.state["owned_startup_failure"] = "claude"
                     with suppress(Exception):
@@ -1484,7 +1492,7 @@ class Scenario:
                     raise RuntimeError("Claude owning helper permanently refused init")
                 time.sleep(0.15)
                 continue
-            native, state = self.view()
+            native, state = self.view(observed=observed[0]) if observed else self.view()
             if state.available is True and state.status == "idle" and "socket" in native.endpoints:
                 with suppress(Exception):
                     self._failure_native = (

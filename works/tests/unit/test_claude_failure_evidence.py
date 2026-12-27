@@ -79,7 +79,7 @@ def test_owned_python_refusal_captures_association_before_cleanup_and_closed_exp
         case.pane, case.previous, case.import_sid = child.pid, None, "known-import-sid"
         case.state, case.started, case.phase = {}, module.time.monotonic(), "import"
         case.remaining = lambda maximum: maximum
-        case.startup_pending = lambda: True
+        case.startup_pending = lambda observed=None: True
         case.screen = lambda: {"fields": ["0", "0", "", "0", "0", "120", "40", "0", ""], "text": ""}
         with pytest.raises(RuntimeError, match="permanently refused init"):
             case.wait_empty(startup=True)
@@ -159,7 +159,7 @@ def test_association_capture_error_never_replaces_primary_refusal(tmp_path, monk
     case.target = SimpleNamespace(path=tmp_path / "target", runtime_directory=runtime)
     case.state = {}
     case.remaining = lambda maximum: maximum
-    case.startup_pending = lambda: True
+    case.startup_pending = lambda observed=None: True
     case.screen = lambda: {"fields": ["0", "0", "", "0", "0", "120", "40", "0", ""], "text": ""}
 
     def denied(*args, **kwargs):

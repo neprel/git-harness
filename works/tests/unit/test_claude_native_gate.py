@@ -579,7 +579,7 @@ def test_existing_startup_wait_reuses_permanent_failure_only_before_registration
     case.target, case.state, case.phase = target, {}, kind
     case.remaining = lambda _: None
     case.screen = lambda: {"text": "live TUI", "fields": ["1", "0", "", "2", "9", "120", "40"]}
-    case.startup_pending = lambda: pending
+    case.startup_pending = lambda observed=None: pending
     native = SimpleNamespace(
         owner=SimpleNamespace(process=SimpleNamespace(pid=1)),
         session_id="controlled",

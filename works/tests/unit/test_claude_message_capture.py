@@ -455,3 +455,155 @@ def test_wrong_native_result_text_is_not_success(positive_message, stdout, stder
     with pytest.raises(AssertionError):
         f.case.message_when_ready(f.native, "PAYLOAD")
     f.case.cli.assert_called_once()
+
+
+@pytest.mark.parametrize("change", [None, "sid", "socket", "source", "import", "config", "helper"])
+def test_actual_startup_pending_then_one_fresh_observation_before_probe_and_send(
+    recipient, monkeypatch, change
+):
+    import json
+    import threading
+
+    import psutil
+
+    from git_harness import session
+    from git_harness.harnesses.claude import history
+    from git_harness.harnesses.claude.adapter import Adapter
+    from tests.unit.test_claude_inbox_history import inbox, raw
+
+    target, selected = recipient.owned.target, recipient.native
+    adapter = Adapter()
+    session.register(target, selected, adapter, 1)
+    recipient.owned.data = session.read_registration(target)
+    home = Path(recipient.owned.env["CLAUDE_CONFIG_DIR"])
+    directory = home / "projects" / history.project_directory_name(target.launch_directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / (selected.session_id + ".jsonl")
+    rows = inbox(target.launch_directory)
+    for row in rows:
+        row["sessionId"] = selected.session_id
+    contents = raw(rows)
+    path.write_bytes(contents)
+    assert len(history.decode(contents, selected.session_id, target.launch_directory).events) == 2
+    identity = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+    stopped, calls, probes = threading.Event(), [], []
+
+    def accept():
+        while not stopped.is_set():
+            try:
+                peer, _ = recipient.server.accept()
+            except TimeoutError:
+                continue
+            with peer:
+                assert peer.recv(1) == b""
+
+    worker = threading.Thread(target=accept)
+    worker.start()
+    try:
+        discover = adapter.discover
+
+        def callback(request):
+            result = discover(request)
+            calls.append(request)
+            if len(calls) == 1:
+                session.register(
+                    target, replace(selected, history_path=path), adapter, 1, select=False
+                )
+                recipient.owned.data = session.read_registration(target)
+            return result
+
+        adapter.discover = callback
+        monkeypatch.setitem(controller.HARNESSES, "claude", adapter)
+        current = session.current_session
+
+        def observe(*args, **kwargs):
+            native = current(*args, **kwargs)
+            if len(calls) == 2 and change not in {None, "helper"}:
+                changed = session.read_registration(target)
+                if change == "sid":
+                    changed["claude"]["session_id"] = "30000000-0000-4000-8000-000000000000"
+                elif change == "socket":
+                    changed["claude"]["socket"] = "/foreign/inbox.sock"
+                elif change == "source":
+                    changed["claude"]["history_context"] = "foreign source"
+                elif change == "import":
+                    from git_harness.history_origins import native_location
+
+                    changed["claude"]["history_import"] = json.dumps(
+                        {
+                            "imports": {
+                                selected.session_id: {
+                                    "canonical": ["foreign-canonical"],
+                                    "native": {"foreign-native": "0" * 64},
+                                    "location": native_location(
+                                        replace(selected, history_path=path)
+                                    ),
+                                }
+                            },
+                            "unresolved": None,
+                        }
+                    )
+                else:
+                    changed["foreign_configuration"] = {"session_id": "other", "setting": "changed"}
+                session.atomic_json(target.path, changed)
+            return native
+
+        monkeypatch.setattr(controller, "current_session", observe)
+        case = controller.Scenario.__new__(controller.Scenario)
+        case.target, case.home, case.adapter = target, home, adapter
+        case.output = target.launch_directory / "startup-observation"
+        case.output.mkdir()
+        case.state = {"views": []}
+        case.phase, case.previous = "fresh", None
+        case.started = controller.time.monotonic()
+        case.pane, case.known, case.socket = (
+            identity.pid,
+            {identity.pid: identity.created_at},
+            str(recipient.path),
+        )
+        case.remaining = lambda _: None
+        frames = iter([{"text": "live TUI", "fields": ["1", "0", "", "2", "9", "120", "40"]}] * 3)
+        case.screen = lambda: next(frames)
+        case.owned_pane = lambda *args: ("%0", case.socket)
+        # Full helper argv qualification is independent; this controlled seam
+        # binds the real peer's current process for the startup flow itself.
+        monkeypatch.setattr(
+            controller,
+            "captured_launch",
+            lambda *args: None if change == "helper" and len(calls) >= 2 else identity,
+        )
+        monkeypatch.setattr(controller.time, "sleep", lambda _: None)
+        probe = adapter.probe
+
+        def observe_probe(request):
+            probes.append(request)
+            return probe(request)
+
+        adapter.probe = observe_probe
+
+        def observe_existing_probe(callback, diagnostic, package_root):
+            diagnostic.update(events=[], errors=[])
+            return callback()
+
+        # The separate profiler's module-path oracle is outside this controlled
+        # discovery flow; the actual owning Inbox probe still runs unchanged.
+        monkeypatch.setattr(controller._probe_observer, "observe", observe_existing_probe)
+        case.cli = Mock(return_value=subprocess.CompletedProcess([], 0, "Message sent.\n", ""))
+        if change is not None:
+            with pytest.raises(AssertionError):
+                case.wait_empty(startup=True)
+            assert len(calls) == 2
+            assert len(probes) == int(change == "helper")
+            case.cli.assert_not_called()
+        else:
+            native = case.wait_empty(startup=True)
+            assert len(calls) == 2 and len(probes) == 1
+            assert native.owner.process == identity
+            assert session.read_registration(target)["claude"]["history_path"] == str(path)
+            case.message_when_ready(native, "ONE_CONTROLLED_SUBMISSION")
+            case.cli.assert_called_once_with("message", "ONE_CONTROLLED_SUBMISSION", expected=0)
+        assert path.read_bytes() == contents
+    finally:
+        stopped.set()
+        worker.join(timeout=3)
+        assert not worker.is_alive()
