@@ -568,21 +568,21 @@ def test_sdk_cancellation_stops_only_inflight_cli_not_target_worker(context, mod
     asyncio.run(exercise())
 
 
-@pytest.mark.darwin_kernel
 @pytest.mark.parametrize("refuse_capture", [False, True])
-def test_owned_window_core_exit_is_distinct_from_actual_native_exit(
-    context, tmp_path, refuse_capture
+def test_public_core_exit_is_distinct_from_actual_native_exit(
+    context, tmp_path, processes, monkeypatch, refuse_capture
 ):
-    """Real SDK/tmux/Core/helper; only the parent capture boundary is controlled."""
+    """Actual public Core/helper; renderer/window/EOF belong to the Native case."""
     import fcntl
     import shutil
-    import subprocess
     import textwrap
 
     params, _, root = context
-    binary = shutil.which("tmux", path="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
-    assert binary is not None
-    params.env["PATH"] = str(Path(binary).parent) + os.pathsep + params.env.get("PATH", "")
+
+    def no_renderer_lookup(*args, **kwargs):
+        raise AssertionError("this public-Core control has no renderer prerequisite")
+
+    monkeypatch.setattr(shutil, "which", no_renderer_lookup)
     program = tmp_path / "controlled-core.py"
     program.write_text(
         textwrap.dedent("""
@@ -593,7 +593,7 @@ def test_owned_window_core_exit_is_distinct_from_actual_native_exit(
             source=Path(PROGRAM).read_text()
             assert source.endswith('raise SystemExit(main())\\n')
             exec(compile(source.rsplit('raise SystemExit(main())',1)[0],PROGRAM,'exec'),namespace)
-            from git_harness import launch,mcp_server
+            from git_harness import launch
             from git_harness.session import atomic_json
             root=namespace['root']
             original_capture=launch.wait_registration
@@ -608,110 +608,55 @@ def test_owned_window_core_exit_is_distinct_from_actual_native_exit(
                 atomic_json(root/'native-exit.json',{'exit':result})
                 return result
             launch.wait_with_checkpoints=wait
-            mcp_server.installed_invocation=lambda:(sys.executable,__file__)
             raise SystemExit(namespace['main']())
         """)
         .replace("SOURCE", repr(str(PROGRAM.parents[2])))
         .replace("PROGRAM", repr(str(PROGRAM)))
         .replace("REFUSE", repr(refuse_capture))
     )
-    params.args = [str(program), "mcp"]
     release = root / "release"
     release.touch()
-    selected = None
+    processes.workspace.environment.update(params.env)
 
-    async def exercise():
-        nonlocal selected
-        async with Client(params, mode="2026-07-28") as client:
-            reply = await client.call_tool(
-                "run", {"target": str(Path(params.cwd)), "harness": "fake"}
-            )
-            selected = reply.structured_content
-            assert selected["exit_code"] in (0, 5)
-            subprocess.run(
-                [
-                    binary,
-                    "-S",
-                    selected["socket"],
-                    "set-window-option",
-                    "-t",
-                    selected["window"],
-                    "remain-on-exit",
-                    "on",
-                ],
-                check=True,
-                capture_output=True,
-            )
-            async with asyncio.timeout(10):
-                while not (root / "parent-capture.json").exists():
-                    await asyncio.sleep(0.01)
-            assert json.loads((root / "parent-capture.json").read_bytes()) == {
-                "captured": not refuse_capture
-            }
-        assert not (root / "native-exit.json").exists()
-
-    async def completed():
+    async def captured(core):
         async with asyncio.timeout(10):
-            while True:
-                state = subprocess.check_output(
-                    [
-                        binary,
-                        "-S",
-                        selected["socket"],
-                        "display-message",
-                        "-p",
-                        "-t",
-                        selected["pane"],
-                        "#{pane_dead}:#{pane_dead_status}",
-                    ],
-                    text=True,
-                ).strip()
-                if state.startswith("1:"):
-                    return state
+            while not (root / "parent-capture.json").exists():
+                assert core.poll() is None
                 await asyncio.sleep(0.01)
+        assert json.loads((root / "parent-capture.json").read_bytes()) == {
+            "captured": not refuse_capture
+        }
+        assert not (root / "native-exit.json").exists()
 
     with release.open("rb") as gate:
         fcntl.flock(gate, fcntl.LOCK_EX)
         try:
-            asyncio.run(exercise())
-            fcntl.flock(gate, fcntl.LOCK_UN)
-            assert asyncio.run(completed()) == ("1:1" if refuse_capture else "1:0")
-            assert json.loads((root / "native-exit.json").read_bytes()) == {"exit": 0}
-            output = subprocess.check_output(
-                [
-                    binary,
-                    "-S",
-                    selected["socket"],
-                    "capture-pane",
-                    "-p",
-                    "-S",
-                    "-200",
-                    "-t",
-                    selected["pane"],
-                ]
+            core = processes.spawn(
+                [sys.executable, str(program), "run", "--target", params.cwd, "--harness", "fake"]
             )
-            assert len(output) <= 2 * 1024 * 1024
-            # Core warnings already belong to the target diagnostic file, not
-            # the detached pane's final screen. No new terminal collector.
+            asyncio.run(captured(core))
+            fcntl.flock(gate, fcntl.LOCK_UN)
+            code = core.wait(timeout=10)
+            assert code == int(refuse_capture)
+            assert json.loads((root / "native-exit.json").read_bytes()) == {"exit": 0}
             diagnostic = Path(params.cwd) / ".harness/diagnostics.log"
             retained = diagnostic.read_bytes()
             assert len(retained) <= 2 * 1024 * 1024
             assert diagnostic.stat().st_mode & 0o777 == 0o600
             warning = b"Native integration did not confirm the launched selection"
-            assert warning not in output
-            assert (warning in retained) == (refuse_capture)
+            assert (warning in retained) is refuse_capture
+            # Adapt the actual ended Core status to the existing observation format;
+            # this direct-process control does not attest a physical pane.
             facts = owned_window_failure_observation(
-                [Target(Path(params.cwd) / ".harness/agent.json", Path(params.cwd))],
-                ["1:1" if refuse_capture else "1:0"],
+                [Target(Path(params.cwd) / ".harness/agent.json", Path(params.cwd))], [f"1:{code}"]
             )
             assert facts["first_diagnostic_readable"] is True
             assert facts["first_retained_capture_unconfirmed"] is refuse_capture
-            assert facts["first_core_exit_status"] == int(refuse_capture)
+            assert facts["first_core_exit_status"] == code
             assert facts["second_diagnostic_unknown"] is True
             if refuse_capture:
                 from scripts.run_native import retain_private_evidence
 
-                # The existing whole-basetemp archive already includes this log.
                 archive = tmp_path.with_name(tmp_path.name + "-private-archive")
                 try:
                     retain_private_evidence(tmp_path, archive)
@@ -720,9 +665,3 @@ def test_owned_window_core_exit_is_distinct_from_actual_native_exit(
                     shutil.rmtree(archive)
         finally:
             fcntl.flock(gate, fcntl.LOCK_UN)
-            if selected is not None:
-                subprocess.run(
-                    [binary, "-S", selected["socket"], "kill-server"],
-                    capture_output=True,
-                    check=False,
-                )

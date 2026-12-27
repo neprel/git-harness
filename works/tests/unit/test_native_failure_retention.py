@@ -936,6 +936,10 @@ def test_later_cycle_wrapper_term_replaces_completed_prior_case(workspace, case)
                 capsule.test_generated_mcp_and_native_tmux_survive_managed_switch(request,output)
             else:
                 from tests.integration import test_mcp_stdio as capsule
+                import shutil
+                # Body transport is controlled below; this unused prerequisite
+                # is modeled without looking up or executing a host renderer.
+                shutil.which=lambda name,**kwargs:'/controlled/tmux' if name=='tmux' else None
                 workspace=Workspace(output)
                 owned=Processes(workspace)
                 fixture=contextmanager(capsule.context.__wrapped__)
@@ -1024,6 +1028,12 @@ def test_owned_window_wrapper_keeps_body_primary_through_cleanup_and_observer_er
     def failed_observer(*args, **kwargs):
         raise OSError("PRIVATE_OBSERVER")
 
+    import shutil
+
+    # No renderer is used: the body is replaced before its first action.
+    monkeypatch.setattr(
+        shutil, "which", lambda name, **kwargs: "/controlled/tmux" if name == "tmux" else None
+    )
     monkeypatch.setattr(capsule.asyncio, "run", failed_body)
     monkeypatch.setattr(fcntl, "flock", failed_cleanup)
     monkeypatch.setattr(native_isolation, "record_failure", failed_observer)
