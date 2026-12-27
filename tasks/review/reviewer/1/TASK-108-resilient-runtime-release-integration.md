@@ -67,7 +67,7 @@ Developer/1 proposes **8 points unchanged** for remaining108 in the ONE TASK111/
 Reviewer/1 agrees **8 points unchanged** for remaining108 in the ONE TASK111/remaining108 response, 2026-12-26. The scope remains actual integrated receiving/history/restart/responsiveness, bothOS/four-cell coverage, offline packages/privacy and exact-source readiness, comparable with completed100/095 (8 each). Exclude accepted110 implementation and earlier diagnostics or elapsed execution;111 owns only its bounded test reduction and adds no108 dependency/gate by this estimate. No product or qualification obligation is removed, and old Native retry routes are not reactivated. This is the single response to befabe3b, not a second vote on completed work or deliverable acceptance. Manager verifies the settled prerequisites before activation.
 
 ## Review
-Historical R1 verdicts remain binding at their actual scope; full original bodies are preserved at the exact e401d422 Git pin above:
+Historical R1 verdicts remain binding at their actual scope; full original bodies and earlier e401d422 provenance are preserved at the exact88c9bd62 history pin above:
 - **0c062707:** READY for manager-owned hosted integration; NOT formal108 ACCEPT/final release readiness, AC4–6 open.
 - **8d17311e:** RETURN, hosted Linux3.12 signal test fails before SIGTERM. This is not evidence of signal-status remapping; strict CAS/143/foreign-selection proof required.
 - **ecae3990:** affected finding resolved at48695537; READY for corrected-source CI only. Deterministic parent/child control proves optional synthetic callback modeling defect; other errors still propagate and product guards are unchanged.
