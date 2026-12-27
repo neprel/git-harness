@@ -56,6 +56,7 @@ def test_premature_core_bytes_survive_cleanup_privately_and_not_public(tmp_path)
         public.mkdir()
         report = {}
         record_cycle_failure(public, report, case.report)
+        assert report["failure_facts"]["cycle_details"]["premature_foreground_exit"] == 4
         assert token.decode() not in json.dumps(report)
         assert token not in (tmp_path / "native-failure.json").read_bytes()
     assert (retained / "evidence/premature-core.private.txt").read_bytes() == token

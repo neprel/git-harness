@@ -205,7 +205,8 @@ def test_native_submission_once_without_claiming_receiving_or_model_completion(p
     f.case.cli.assert_called_once_with("message", "PAYLOAD", expected=0)
 
 
-def test_owning_callback_refresh_keeps_actual_inbox_recipient(recipient, monkeypatch):
+@pytest.mark.parametrize("when", ["before", "during"])
+def test_owning_callback_refresh_keeps_actual_inbox_recipient(recipient, monkeypatch, when):
     import json
     import threading
 
@@ -254,15 +255,39 @@ def test_owning_callback_refresh_keeps_actual_inbox_recipient(recipient, monkeyp
         case.cli = Mock(return_value=subprocess.CompletedProcess([], 0, "Message sent.\n", ""))
         refreshed = False
 
-        def wait(predicate):
+        def publish_callback():
             nonlocal refreshed
-            if not refreshed:
-                # The real same-frontend callback adds data-only source coordinates
-                # and drops optional terminal presentation while preserving actions.
-                path = target.launch_directory / "captured.jsonl"
-                path.write_text(json.dumps({"sessionId": selected.session_id}) + "\n")
-                register(target, replace(selected, history_path=path), adapter, 1, select=False)
-                refreshed = True
+            from git_harness.harnesses.claude import history
+            from tests.unit.test_claude_inbox_history import inbox, raw
+
+            directory = (
+                Path(home) / "projects" / history.project_directory_name(target.launch_directory)
+            )
+            directory.mkdir(parents=True, exist_ok=True)
+            path = directory / (selected.session_id + ".jsonl")
+            records = inbox(target.launch_directory)
+            for record in records:
+                record["sessionId"] = selected.session_id
+            contents = raw(records)
+            path.write_bytes(contents)
+            decoded = history.decode(contents, selected.session_id, target.launch_directory)
+            assert [event.role.value for event in decoded.events] == ["user", "assistant"]
+            register(target, replace(selected, history_path=path), adapter, 1, select=False)
+            refreshed = True
+
+        discover = adapter.discover
+
+        def discover_with_callback(request):
+            observed = discover(request)
+            if when == "during" and not refreshed:
+                publish_callback()
+            return observed
+
+        adapter.discover = discover_with_callback
+
+        def wait(predicate):
+            if when == "before" and not refreshed:
+                publish_callback()
             return predicate({})
 
         def current(*args, **kwargs):
@@ -272,6 +297,17 @@ def test_owning_callback_refresh_keeps_actual_inbox_recipient(recipient, monkeyp
         case.wait_screen = wait
         case.view = lambda: (current(), SimpleNamespace(available=True, status="idle"))
         monkeypatch.setattr(controller, "current_session", current)
+        if when == "during":
+            from git_harness.errors import GitHarnessError
+            from git_harness.session import same_native_recipient
+
+            with pytest.raises(GitHarnessError) as refusal:
+                case.message_when_ready(captured, "PAYLOAD")
+            assert refusal.value.code == "owner_changed"
+            case.cli.assert_not_called()
+            actual = current_session(target, {"claude": adapter}, 1)
+            assert same_native_recipient(captured, actual)
+            return  # A refused inconsistent GET never becomes permission to SEND.
         result = case.message_when_ready(captured, "PAYLOAD")
         actual = current_session(target, {"claude": adapter}, 1)
         assert captured != actual and before != read_registration(target)

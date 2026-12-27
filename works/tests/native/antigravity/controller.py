@@ -465,6 +465,12 @@ class Actor:
             elif not self.exit_requested and input_equals(self.view, frame, ""):
                 self.exit_requested = True
                 assert os.write(self.view.master, b"\x04") == 1
+        with suppress(Exception):
+            self.exit_observation = {
+                "foreground_exit_status": self.view.status,
+                "exit_requested": self.exit_requested,
+                "exit_confirmed": self.exit_confirmed,
+            }
         assert self.view.status == 0 and self.exit_requested and self.exit_confirmed
         # Keep observer resources for post-exit checks and original-error cleanup.
 
@@ -589,11 +595,17 @@ def call(cwd, environment, arguments):
         lines = stderr.splitlines()
         status_line = lines[-1] if lines else ""
         # Closed CLI error enum: 0 unknown, 1 lock_timeout, 2 uncertain_worker,
-        # 3 history_conflict. Detailed text stays in the existing private result.
+        # 3 history_conflict, 4 owner_changed. Details stay in the private result.
         command_error = 0
         if result is not None and len(stderr) <= 65536 and len(lines) == 1:
             for index, (code, expected_exit) in enumerate(
-                (("lock_timeout", 5), ("uncertain_worker", 5), ("history_conflict", 6)), 1
+                (
+                    ("lock_timeout", 5),
+                    ("uncertain_worker", 5),
+                    ("history_conflict", 6),
+                    ("owner_changed", 6),
+                ),
+                1,
             ):
                 prefix = code + ": "
                 if (
@@ -1092,6 +1104,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                         caller,
                         [
                             "watcher",
+                            "--verbose",
                             "--message",
                             wire.WATCH,
                             "--path",
@@ -1352,6 +1365,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                         "history_read_result": actor.read_result,
                         "history_read_events": actor.read_events,
                         "native_exited": actor.view.status is not None,
+                        **getattr(actor, "exit_observation", {}),
                     }
                 )
             if actor is not None and not checkpoint_only:

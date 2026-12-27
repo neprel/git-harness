@@ -828,6 +828,11 @@ def test_normal_native_exit_keeps_observer_resources_for_postexit_failure():
     actor.exit_requested = actor.exit_confirmed = True
     try:
         actor.close_normally()
+        assert actor.exit_observation == {
+            "foreground_exit_status": 0,
+            "exit_requested": True,
+            "exit_confirmed": True,
+        }
         try:
             raise AssertionError("original postexit history refusal")
         except AssertionError as error:
@@ -924,6 +929,11 @@ def test_normal_close_uses_relevant_current_frame_and_actual_child_exit(
     assert writes == expected
     if condition == "nonzero":
         assert view.status == child.returncode == 7
+        assert actor.exit_observation == {
+            "foreground_exit_status": 7,
+            "exit_requested": True,
+            "exit_confirmed": True,
+        }
 
 
 @pytest.mark.parametrize("role,expected", [("assistant", "native_history"), ("user", None)])
@@ -2235,3 +2245,36 @@ def test_receiving_periodic_pair_is_observed_before_any_explicit_repeat(count):
         namespace,
     )
     assert bool(calls) == (count == 4) and bool(report) == (count == 4)
+
+
+@pytest.mark.parametrize("observer_error", [False, True])
+def test_normal_exit_composite_retains_unconfirmed_flags_before_refusal(tmp_path, observer_error):
+    from types import SimpleNamespace
+
+    from tests.native.antigravity.controller import Actor
+    from tests.support.native_isolation import record_failure
+
+    class ObservedActor(Actor):
+        def __setattr__(self, key, value):
+            if observer_error and key == "exit_observation":
+                raise OSError("private observer unavailable")
+            return super().__setattr__(key, value)
+
+    actor = ObservedActor.__new__(ObservedActor)
+    actor.view = SimpleNamespace(status=0)
+    actor.exit_requested, actor.exit_confirmed = True, False
+    with pytest.raises(AssertionError):
+        actor.close_normally()
+    if observer_error:
+        assert not hasattr(actor, "exit_observation")
+        return
+    facts = record_failure(
+        tmp_path / "case",
+        "antigravity-checkpoint",
+        {"controller": {"failure_observation": actor.exit_observation}},
+    )
+    assert facts["observation"] == {
+        "foreground_exit_status": 0,
+        "exit_requested": True,
+        "exit_confirmed": False,
+    }

@@ -286,3 +286,12 @@ def test_closed_foreground_refuses_invalid_exit_or_identity(change):
     record = dict(harness="opencode", pid=123, created_at=4.0, expected_exit=0, exit=5)
     record.update(change)
     assert "closing_foreground" not in closed_cycle_details({"closing_foreground": record})
+
+
+@pytest.mark.parametrize("value", [-15, 0, 1, True, 256, "PRIVATE_EXIT"])
+def test_premature_exit_projection_preserves_only_signed_status(value):
+    details = closed_cycle_details({"premature_foreground_exit": value})
+    if type(value) is int and -255 <= value <= 255:
+        assert details["premature_foreground_exit"] == value
+    else:
+        assert "premature_foreground_exit" not in details

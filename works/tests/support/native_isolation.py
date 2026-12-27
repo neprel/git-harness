@@ -181,10 +181,14 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
         if re.fullmatch(r"[a-z_]{1,48}", key)
         and (isinstance(value, (int, bool)) or value is None)
         and (
-            key != "original_timer_exit_status"
+            key not in {"original_timer_exit_status", "foreground_exit_status", "host_exit_status"}
             or value is None
             or type(value) is int
             and -255 <= value <= 255
+        )
+        and (
+            key not in {"exit_requested", "exit_confirmed", "host_tool_observed"}
+            or type(value) is bool
         )
     }
     if isinstance(observation.get("failed_command"), str) and observation["failed_command"] in {

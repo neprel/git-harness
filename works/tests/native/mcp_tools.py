@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import traceback
+from contextlib import suppress
 from dataclasses import replace
 from pathlib import Path
 
@@ -421,6 +422,11 @@ def exercise(request, monkeypatch, out, client):
                 if result.returncode != 0 or not report["observed_tool_result"]:
                     # Existing failure-only retention: synthetic fixture requests, no owner data.
                     (out / "provider-requests.json").write_text(json.dumps(provider.requests))
+                with suppress(Exception):
+                    report["failure_observation"] = {
+                        "host_exit_status": result.returncode,
+                        "host_tool_observed": report["observed_tool_result"],
+                    }
                 assert result.returncode == 0, "native host did not exit normally"
                 assert observed == ["config-dry-run-result"], (
                     "native host did not return the real MCP config preview"
@@ -428,6 +434,7 @@ def exercise(request, monkeypatch, out, client):
                 assert not (directory / "tool-preview").exists()
                 assert len(provider.requests) == 2
                 provider.assert_clean()
+            report.pop("failure_observation", None)
             report.update(
                 result="passed",
                 nested_local_discovery=True,
@@ -437,7 +444,14 @@ def exercise(request, monkeypatch, out, client):
             )
     except Exception as error:
         report.update(error=type(error).__name__, traceback=traceback.format_exc())
-        record_failure(out, "mcp-tools", report)
+        record_failure(
+            out,
+            "mcp-tools",
+            {
+                **report,
+                "controller": {"failure_observation": report.get("failure_observation", {})},
+            },
+        )
         raise
     finally:
         (out / "report.json").write_text(json.dumps(report, indent=2))

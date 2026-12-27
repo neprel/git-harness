@@ -174,6 +174,11 @@ def closed_cycle_details(state):
         ):
             record["service_stop_exit"] = closing["service_stop_exit"]
         values["closing_foreground"] = record
+    if "premature_foreground_exit" in state and (
+        state["premature_foreground_exit"] is None
+        or integer(state["premature_foreground_exit"], -255, 255)
+    ):
+        values["premature_foreground_exit"] = state["premature_foreground_exit"]
     return (
         values
         if any(value is not None for key, value in values.items() if key != "cached_state")

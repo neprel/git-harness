@@ -9,8 +9,10 @@ import pytest
 from tests.integration.test_sync_command import context as sync_context_fixture
 from tests.native.antigravity import controller
 from tests.support.native_isolation import record_failure
+from tests.unit.test_watcher_command import registered as watcher_context_fixture
 
 sync_context = sync_context_fixture
+watcher_context = watcher_context_fixture
 
 
 @pytest.mark.parametrize("code,expected", [("lock_timeout", 1), ("uncertain_worker", 2)])
@@ -119,6 +121,8 @@ def test_actual_sync_conflict_preserves_primary_and_closed_code(
         and node.func.id == "call"
         and len(node.args) == 3
         and isinstance(node.args[2], ast.List)
+        and isinstance(node.args[2].elts[0], ast.Constant)
+        and node.args[2].elts[0].value == "sync"
         and any(
             isinstance(arg, ast.Constant) and arg.value == "--verbose" for arg in node.args[2].elts
         )
@@ -197,3 +201,78 @@ def test_sync_unknown_reason_and_malformed_code_stay_closed(monkeypatch, tmp_pat
     )
     assert caught.value.observation["command_reason"] == 0
     assert "PRIVATE" not in json.dumps(caught.value.observation)
+
+
+def test_actual_watcher_callback_conflict_stays_six_without_start_or_definition_write(
+    workspace, watcher_context, fake_harness, monkeypatch
+):
+    import ast
+    import io
+    from contextlib import redirect_stderr, redirect_stdout
+    from pathlib import Path
+
+    from git_harness import session
+    from git_harness.cli import main
+    from git_harness.commands import watcher
+
+    target = watcher_context
+    tree = ast.parse(Path(controller.__file__).read_text())
+    emitted = next(
+        eval(
+            compile(ast.Expression(node.args[2]), controller.__file__, "eval"),
+            {**vars(controller), "target": target, "root": workspace.root},
+        )
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "call"
+        and len(node.args) == 3
+        and isinstance(node.args[2], ast.List)
+        and isinstance(node.args[2].elts[0], ast.Constant)
+        and node.args[2].elts[0].value == "watcher"
+    )
+    assert emitted.count("--verbose") == 1
+    original = fake_harness.discover
+    before = session.read_registration(target)
+    discoveries, calls = [], []
+
+    def callback(request):
+        discoveries.append(request)
+        result = original(request)
+        changed = session.read_registration(target)
+        changed["agent_id"] = "foreign-logical-selection"
+        session.atomic_json(target.path, changed)
+        return result
+
+    fake_harness.discover = callback
+    start = Mock(side_effect=AssertionError("foreign callback must not launch worker"))
+    monkeypatch.setattr(watcher, "start_background", start)
+
+    def actual_cli(command, **options):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            status = main(command[5:])
+        result = subprocess.CompletedProcess(command, status, out.getvalue(), err.getvalue())
+        calls.append(result)
+        return result
+
+    monkeypatch.setattr(controller.subprocess, "run", actual_cli)
+    with pytest.raises(AssertionError, match="public command failed: watcher") as caught:
+        controller.call(target.launch_directory, workspace.environment, emitted)
+    assert len(calls) == len(discoveries) == 1
+    assert calls[0].returncode == 6
+    assert calls[0].stderr == "owner_changed: selected conversation changed\n"
+    assert caught.value.observation["command_error_code"] == 4
+    start.assert_not_called()
+    data = session.read_registration(target)
+    assert data == {**before, "agent_id": "foreign-logical-selection"}
+    assert not (workspace.root / "watcher.log").exists()
+    facts = record_failure(
+        workspace.root / "evidence",
+        "antigravity-delivery",
+        {"controller": {"failure_observation": caught.value.observation}},
+    )
+    assert facts["observation"]["command_returncode"] == 6
+    assert facts["observation"]["command_error_code"] == 4
+    assert "foreign-logical-selection" not in json.dumps(facts)
+    assert str(workspace.root) not in json.dumps(facts)
