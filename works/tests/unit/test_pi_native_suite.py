@@ -1773,11 +1773,14 @@ def test_postexit_pair_precedes_exact_external_fixture_cleanup(mode):
         "receiving-read-map",
         "receiving-parent-catchup",
         "receiving-idle-callback",
+        "receiving-idle-sdk-callback",
         "receiving-sdk-sid",
         "receiving-idle-selection",
         "receiving-idle-action",
         "receiving-idle-import",
         "receiving-idle-source",
+        "receiving-idle-profile",
+        "receiving-idle-file",
         "receiving-idle-config",
         "receiving-underbaseline",
         "receiving-overread",
@@ -1970,6 +1973,11 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     copied["native"][next(iter(copied["native"]))] = "0" * 64
                     changed["pi"]["history_import"] = json.dumps(metadata)
                     atomic_json(target.path, changed)
+                if change == "receiving-idle-sdk-callback":
+                    return replace(
+                        result,
+                        session=replace(request.session, history_path=result.session.history_path),
+                    )
                 return replace(result, session=request.session)
 
             adapter.read_history = read_receiving
@@ -2000,7 +2008,11 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                         {"socket": str(workspace.work / "current.sock")},
                         owner=RuntimeOwner("chosen", ProcessIdentity(view.pid, born)),
                         history_context=selected["pi"]["history_context"],
-                        history_path=Path(selected["pi"]["history_path"]),
+                        history_path=(
+                            None
+                            if change == "receiving-idle-sdk-callback"
+                            else Path(selected["pi"]["history_path"])
+                        ),
                     ),
                     ("actual owned Python frontend",),
                 )
@@ -2021,6 +2033,11 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     return
                 selected = original_read(target)
                 sid = selected["pi"]["session_id"]
+                if (
+                    change == "receiving-idle-sdk-callback"
+                    and not (workspace.work / "result.json").exists()
+                ):
+                    return  # Real launch cannot publish its frontend before prepare returns.
                 # Native may append context after Core's import readback, before its next tick.
                 native_path = Path(selected["pi"]["history_path"])
                 records = [json.loads(line) for line in native_path.read_text().splitlines()]
@@ -2055,7 +2072,8 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 )
                 assert captured.session_id == sid and captured.owner.process.pid == view.pid
                 calls["published"] = True
-                if change == "receiving-parent-catchup":
+                if change in {"receiving-parent-catchup", "receiving-idle-sdk-callback"}:
+                    before_checkpoint = original_read(target)
                     launch.checkpoint_running(
                         target,
                         store,
@@ -2065,6 +2083,7 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                         ProcessIdentity(view.pid, born),
                         3,
                     )
+                    assert original_read(target) == before_checkpoint
                 changed = original_read(target)
                 if change == "receiving-foreign":
                     changed["pi"]["session_id"] = "third"
@@ -2154,6 +2173,63 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 captured = current_session(
                     target, {"pi": adapter}, 3, data=selected, environment=environment
                 )
+                if change == "receiving-idle-sdk-callback":
+                    before_callback = original_read(target)
+                    from git_harness.harnesses.pi import read_context, registration
+
+                    # Execute the real callback's pure session construction.
+                    # Its endpoint transport qualification is controlled here;
+                    # the owning registration suite covers that boundary itself.
+                    callback_tree = ast.parse(Path(registration.__file__).read_text())
+                    callback_function = next(
+                        node
+                        for node in callback_tree.body
+                        if isinstance(node, ast.FunctionDef) and node.name == "registration"
+                    )
+                    construction = [
+                        node
+                        for node in callback_function.body
+                        if isinstance(node, ast.Assign)
+                        and any(
+                            isinstance(name, ast.Name) and name.id == "session"
+                            for name in node.targets
+                        )
+                    ]
+                    producer = dict(
+                        vars(registration),
+                        context={
+                            key: str(value) if isinstance(value, Path) else value
+                            for key, value in read_context.decode(captured).items()
+                        },
+                        path=Path(captured.endpoints["socket"]),
+                        target=target,
+                        identity=captured.owner.process,
+                    )
+                    exec(
+                        compile(
+                            ast.Module(body=construction, type_ignores=[]),
+                            registration.__file__,
+                            "exec",
+                        ),
+                        producer,
+                    )
+                    assert (
+                        producer["session"].history_path
+                        == read_context.decode(captured)["session_file"]
+                    )
+                    register(target, producer["session"], adapter, 3, select=False)
+                    after_callback = original_read(target)
+                    assert set(after_callback["pi"]) - set(before_callback["pi"]) == {
+                        "history_path"
+                    }
+                    assert {
+                        key: value
+                        for key, value in after_callback["pi"].items()
+                        if key != "history_path"
+                    } == before_callback["pi"]
+                    assert after_callback["pi"]["history_path"] == str(
+                        read_context.decode(captured)["session_file"]
+                    )
                 if change == "receiving-idle-callback":
                     before_callback = original_read(target)
                     register(target, captured, adapter, 3, select=False)
@@ -2168,6 +2244,8 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     "receiving-idle-action",
                     "receiving-idle-import",
                     "receiving-idle-source",
+                    "receiving-idle-profile",
+                    "receiving-idle-file",
                     "receiving-idle-config",
                 }:
                     changed = original_read(target)
@@ -2180,6 +2258,14 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                         changed["pi"]["history_import"] = json.dumps(metadata)
                     elif change == "receiving-idle-source":
                         changed["pi"]["history_path"] += ".foreign"
+                    elif change in {"receiving-idle-profile", "receiving-idle-file"}:
+                        origin = json.loads(changed["pi"]["history_context"])
+                        if change == "receiving-idle-profile":
+                            origin["agent_directory"] += ".foreign"
+                        else:
+                            origin["session_file"] += ".foreign"
+                            changed["pi"]["history_path"] = origin["session_file"]
+                        changed["pi"]["history_context"] = json.dumps(origin)
                     else:
                         changed["unrelated"] = {"session_id": "foreign"}
                     atomic_json(target.path, changed)
@@ -2193,7 +2279,12 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
 
             view.pump = publish_after_observation
             view_class["idle"] = actual_idle
-            if change in {None, "receiving-parent-catchup", "receiving-idle-callback"}:
+            if change in {
+                None,
+                "receiving-parent-catchup",
+                "receiving-idle-callback",
+                "receiving-idle-sdk-callback",
+            }:
                 receiving_call = next(
                     n
                     for n in ast.walk(ast.parse(path.read_text()))
@@ -2217,13 +2308,22 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                 )
                 receiving, result = consumer["receiving"], consumer["_"]
                 assert receiving.owner.process.pid == view.pid and result.available is True
+                if change == "receiving-idle-sdk-callback":
+                    facts = view_class["report"]["failure_observation"]
+                    assert facts["receiving_registration_matches"] is False
+                    assert facts["receiving_source_matches"] is False
+                    assert facts["receiving_source_equivalent"] is True
+                    assert facts["receiving_read_registration_matches"] is False
+                    assert facts["receiving_read_source_equivalent"] is True
                 assert calls == {
                     "old": True,
                     "candidate": True,
                     "copied": True,
                     "published": True,
                     "sdk": 1,
-                    "read": 2 if change == "receiving-parent-catchup" else 1,
+                    "read": 2
+                    if change in {"receiving-parent-catchup", "receiving-idle-sdk-callback"}
+                    else 1,
                 }
                 from git_harness.history import SyncRequest, synchronize
 
@@ -2271,6 +2371,8 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                         "receiving-idle-action",
                         "receiving-idle-import",
                         "receiving-idle-source",
+                        "receiving-idle-profile",
+                        "receiving-idle-file",
                         "receiving-idle-config",
                         "receiving-read-map",
                         "receiving-overread",
@@ -2302,6 +2404,8 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                     "receiving-idle-action",
                     "receiving-idle-import",
                     "receiving-idle-source",
+                    "receiving-idle-profile",
+                    "receiving-idle-file",
                     "receiving-idle-config",
                 }:
                     assert facts["receiving_sid_matches"] is True
@@ -2310,6 +2414,8 @@ def test_saved_choice_uses_real_core_pty_and_refuses_changed_basis(view_class, w
                         "receiving-idle-action": "receiving_actions_match",
                         "receiving-idle-import": "receiving_import_matches",
                         "receiving-idle-source": "receiving_source_matches",
+                        "receiving-idle-profile": "receiving_source_matches",
+                        "receiving-idle-file": "receiving_source_matches",
                         "receiving-idle-config": "receiving_top_matches",
                     }[change]
                     assert facts[component] is False
@@ -2522,6 +2628,7 @@ def test_receiving_guard_diagnostic_failure_preserves_short_circuit_and_primary(
 
     namespace = dict(
         result=(SimpleNamespace(session_id="expected" if sid_matches else "foreign"), None),
+        same_source_registration=lambda *args: False,
         sid="expected",
         report=FailedObserver(),
         suppress=contextlib.suppress,

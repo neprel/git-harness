@@ -312,10 +312,11 @@ class View:
 
     def wait_receiving(self, previous, pin, before, original_index):
         from collections import Counter
-        from dataclasses import asdict
+        from dataclasses import asdict, replace
 
         from git_harness.harnesses.base import ReadHistoryRequest, ReadHistoryResult
         from git_harness.harnesses.pi import history as pi_history
+        from git_harness.harnesses.pi import read_context
         from git_harness.history import HistoryConflict, SourceIdentity
         from git_harness.session import HISTORY_FIELDS, action_endpoints
 
@@ -324,6 +325,41 @@ class View:
         candidate = None
         projection_losses = None
         source_baseline = None
+
+        def same_source_registration(left, right, native):
+            # SDK discovery may omit the explicit path while the owning callback
+            # publishes it. Both spellings must resolve to this SAME SDK file.
+            try:
+                expected = read_context.data_only(native)
+                comparable = []
+                for data in (left, right):
+                    record = data["pi"]
+                    origin = read_context.data_only(
+                        replace(
+                            native,
+                            launch_directory=Path(record["history_cwd"]),
+                            history_context=record["history_context"],
+                            history_path=Path(record["history_path"])
+                            if "history_path" in record
+                            else None,
+                        )
+                    )
+                    if (origin.launch_directory, origin.history_context) != (
+                        expected.launch_directory,
+                        expected.history_context,
+                    ):
+                        return False
+                    comparable.append(
+                        {
+                            **data,
+                            "pi": {
+                                key: value for key, value in record.items() if key != "history_path"
+                            },
+                        }
+                    )
+                return comparable[0] == comparable[1]
+            except (HistoryConflict, KeyError, TypeError, ValueError, OSError):
+                return False
 
         def common(sid, actual_losses=None):
             observation = store._observation()
@@ -438,11 +474,13 @@ class View:
             assert sid_matches
             observed_registration = read_registration(target)
             registration_matches = observed_registration == data
+            source_equivalent = same_source_registration(data, observed_registration, receiving)
             with suppress(Exception):
                 observed_section = observed_registration.get("pi", {})
                 source_fields = HISTORY_FIELDS - {"history_import"}
                 report.setdefault("failure_observation", {}).update(
                     receiving_registration_matches=registration_matches,
+                    receiving_source_equivalent=source_equivalent,
                     receiving_logical_matches=observed_registration.get("agent_id")
                     == data.get("agent_id"),
                     receiving_harness_matches=observed_registration.get("harness") == "pi",
@@ -461,7 +499,7 @@ class View:
                     }
                     == {key: value for key, value in data.items() if key != "pi"},
                 )
-            assert registration_matches
+            assert source_equivalent
             self.current_process()
             actual = HARNESSES["pi"].read_history(
                 ReadHistoryRequest(receiving, budget(DEFAULT_TIMEOUT))
@@ -477,12 +515,15 @@ class View:
                 (event.kind, event.role, event.content) for event in before.events
             ]
             assert common(sid, actual.losses) == observation
-            read_registration_matches = read_registration(target) == data
+            after_read = read_registration(target)
+            read_registration_matches = after_read == data
+            read_source_equivalent = same_source_registration(data, after_read, receiving)
             with suppress(Exception):
                 report.setdefault("failure_observation", {}).update(
-                    receiving_read_registration_matches=read_registration_matches
+                    receiving_read_registration_matches=read_registration_matches,
+                    receiving_read_source_equivalent=read_source_equivalent,
                 )
-            assert read_registration_matches
+            assert read_source_equivalent
             self.current_process()
             return receiving, result[1], actual.losses
 
