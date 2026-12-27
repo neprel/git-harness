@@ -119,6 +119,7 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
     from git_harness.session import process_alive
 
     params, _, root = context
+    runtime_image = psutil.Process().exe()
     binary = shutil.which("tmux", path="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
     assert binary is not None
     params.env["PATH"] = str(Path(binary).parent) + os.pathsep + params.env.get("PATH", "")
@@ -127,6 +128,7 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
     socket = None
     owners = []
     windows = []
+    last_states = []
 
     async def exercise():
         nonlocal socket
@@ -197,7 +199,8 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
                     assert request["target"] == str(target.path) and request["harness"] == "fake"
                     assert request["native"] == str(root / "native")
                     assert process.environ()["HOME"] == params.env["HOME"]
-                    assert process.exe() == str(Path(sys.executable).resolve())
+                    assert Path(process.exe()).samefile(runtime_image)
+                    assert argv[0] in {sys.executable, runtime_image}
                     assert process.cmdline() == argv
                     candidates.append(process)
                 assert len(candidates) == 1
@@ -224,6 +227,7 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
             fcntl.flock(gate, fcntl.LOCK_UN)
 
             async def completed():
+                nonlocal last_states
                 async with asyncio.timeout(10):
                     while True:
                         states = [
@@ -242,17 +246,109 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
                             ).strip()
                             for window in windows
                         ]
+                        last_states = states
                         if all(state == "1:0" for state in states):
                             return
                         await asyncio.sleep(0.01)
 
-            asyncio.run(completed())
+            try:
+                asyncio.run(completed())
+            except TimeoutError as error:
+                raise AssertionError(f"owned window exit states: {last_states!r}") from error
         finally:
             fcntl.flock(gate, fcntl.LOCK_UN)
             if socket is not None:
                 subprocess.run(
                     [binary, "-S", socket, "kill-server"], capture_output=True, check=False
                 )
+
+
+@pytest.mark.parametrize("change", [None, "sid", "birth", "target", "home", "entry"])
+def test_window_sdk_revalidates_current_child_without_borrowing_static_owner(
+    context, processes, change
+):
+    import ast
+    import fcntl
+    import uuid
+    from dataclasses import replace
+
+    from git_harness.harnesses.base import (
+        DiscoverRequest,
+        DiscoverResult,
+        LaunchPlan,
+        LaunchRequest,
+        Unsupported,
+    )
+    from git_harness.session import NativeSession
+    from tests.support.history_harness import HistoryHarness
+
+    params, target, root = context
+    tree = ast.parse(PROGRAM.read_text())
+    definition = next(node for node in tree.body if isinstance(node, ast.ClassDef))
+    namespace = dict(
+        root=root,
+        psutil=psutil,
+        os=os,
+        json=json,
+        sys=sys,
+        uuid=uuid,
+        Path=Path,
+        __file__=str(PROGRAM),
+        HistoryHarness=HistoryHarness,
+        LaunchPlan=LaunchPlan,
+        ProcessIdentity=ProcessIdentity,
+        RuntimeOwner=RuntimeOwner,
+        NativeSession=NativeSession,
+    )
+    exec(compile(ast.Module(body=[definition], type_ignores=[]), str(PROGRAM), "exec"), namespace)
+    adapter = namespace["Harness"]("fake", root / "native")
+    static = (root / "owner.json").read_bytes()
+    release = root / "release"
+    release.touch()
+    plan = adapter.launch(LaunchRequest(target.launch_directory, target.path, params.env))
+    processes.workspace.environment["GIT_HARNESS_MCP_TEST_ROOT"] = str(root)
+    with release.open("rb") as gate:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+        argv = (*plan.argv, "foreign-entry") if change == "entry" else plan.argv
+        child = processes.spawn(argv)
+        try:
+            process = psutil.Process(child.pid)
+            identity = ProcessIdentity(child.pid, process.create_time())
+            request = DiscoverRequest(
+                target.launch_directory,
+                params.env,
+                registration_path=target.path,
+                launch_process=identity,
+            )
+            # A real launch observation binds the subsequent no-launch current lookup.
+            found = adapter.discover(request)
+            if change == "entry":
+                assert isinstance(found, Unsupported)
+            else:
+                assert isinstance(found, DiscoverResult) and found.session.owner.process == identity
+                current = replace(request, launch_process=None, session_id="new-owned")
+                if change == "sid":
+                    current = replace(current, session_id="foreign")
+                elif change == "birth":
+                    adapter.observed = ProcessIdentity(identity.pid, identity.created_at + 1)
+                elif change == "target":
+                    current = replace(
+                        current, registration_path=target.path.with_name("other.json")
+                    )
+                elif change == "home":
+                    current = replace(current, environment={**params.env, "HOME": str(root)})
+                result = adapter.discover(current)
+                if change is None:
+                    assert (
+                        isinstance(result, DiscoverResult)
+                        and result.session.owner.process == identity
+                    )
+                else:
+                    assert isinstance(result, Unsupported)
+            assert (root / "owner.json").read_bytes() == static
+        finally:
+            fcntl.flock(gate, fcntl.LOCK_UN)
+            child.wait(timeout=5)
 
 
 @pytest.mark.parametrize("bad_version", [False, True])

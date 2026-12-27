@@ -6,6 +6,8 @@ import sys
 import uuid
 from pathlib import Path
 
+import psutil
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from git_harness.cli import main  # noqa: E402
@@ -21,7 +23,57 @@ root = Path(os.environ["GIT_HARNESS_MCP_TEST_ROOT"])
 
 class Harness(HistoryHarness):
     def discover(self, request):
-        from git_harness.harnesses.base import DiscoverResult
+        from git_harness.harnesses.base import Capability, DiscoverResult, Unsupported
+
+        if (
+            request.launch_process is not None
+            or request.session_id == "new-owned"
+            or getattr(self, "launched", None) is not None
+        ):
+            identity = request.launch_process or getattr(self, "observed", None)
+            launched = getattr(self, "launched", None)
+            if identity is not None and launched is not None:
+                argv, core = launched
+                try:
+                    process, parent = psutil.Process(identity.pid), psutil.Process(core.pid)
+                    actual = tuple(process.cmdline())
+                    image = parent.exe()
+                    plan = json.loads(Path(argv[2]).read_bytes())
+                    if (
+                        process.create_time() == identity.created_at
+                        and process.ppid() == core.pid == os.getpid()
+                        and parent.create_time() == core.created_at
+                        and process.uids().real == os.getuid()
+                        and Path(process.exe()).samefile(image)
+                        and len(actual) == len(argv)
+                        and actual[0] in {argv[0], image}
+                        and actual[1:] == argv[1:]
+                        and process.cwd() == str(request.launch_directory)
+                        and process.environ().get("HOME") == request.environment.get("HOME")
+                        and process.environ().get("GIT_HARNESS_MCP_TEST_ROOT") == str(root)
+                        and plan["target"] == str(request.registration_path)
+                        and plan["harness"] == "fake"
+                        and plan["native"] == str(root / "native")
+                        and request.session_id in (None, argv[3])
+                        and process.create_time() == identity.created_at
+                        and tuple(process.cmdline()) == actual
+                        and Path(process.exe()).samefile(image)
+                        and process.ppid() == core.pid
+                        and parent.create_time() == core.created_at
+                    ):
+                        self.observed = identity
+                        return DiscoverResult(
+                            NativeSession(
+                                "fake",
+                                argv[3],
+                                request.launch_directory,
+                                owner=RuntimeOwner("", identity),
+                            ),
+                            ("actual owned window child and complete entry arguments",),
+                        )
+                except (OSError, ValueError, KeyError, psutil.Error):
+                    pass
+            return Unsupported(Capability.DISCOVER, "owned window child is not current")
 
         state = json.loads((root / "owner.json").read_text())
         sid = "owned-synthetic"
@@ -65,7 +117,7 @@ class Harness(HistoryHarness):
         if (root / "release").exists():
             value["release"] = str(root / "release")
         path.write_text(json.dumps(value))
-        return LaunchPlan(
+        plan = LaunchPlan(
             (
                 sys.executable,
                 str(Path(__file__).with_name("run_program.py")),
@@ -75,6 +127,9 @@ class Harness(HistoryHarness):
             request.launch_directory,
             dict(request.environment),
         )
+        core = psutil.Process()
+        self.launched = (plan.argv, ProcessIdentity(core.pid, core.create_time()))
+        return plan
 
 
 HARNESSES["fake"] = Harness("fake", root / "native")
