@@ -27,7 +27,10 @@ Own integrated meaningful portable/coverage, actual Native receiving/history/nor
 - [ ]Manager-only spec application/archive, tag/publication/PyPI provenance and exact owned cleanup are checked only after actual delivery.
 
 ## Progress
-**Corrected-source candidate8f035d79c2a327fc14c458037fc6966c780f5ed0, productc0ab4172573e6e61f8f7f4cfbad854a540f458a1, scripts2c03e2bf. Local qualification complete; submitted for original R1 readiness, NOT108 acceptance/final release.** Source/docs/workflows/config/dependencies remain frozen. No current Native/build/CI/observer process; source work stops after this handoff absent a concrete finding/manager action.
+**Corrected-source candidate8f035d79c2a327fc14c458037fc6966c780f5ed0, productc0ab4172573e6e61f8f7f4cfbad854a540f458a1, scripts2c03e2bf. Local qualification complete; submitted for original R1 readiness, NOT108 acceptance/final release.** Source/docs/workflows/config/dependencies remain frozen. Source work remains stopped; only the newly manager-authorized remaining local qualification below is active.
+
+### Authorized remaining local qualification
+After original R1 READYf2368ffe, manager explicitly authorizes ONE still-unexecuted **test_explicit_run_owns_new_windows_and_continues_after_mcp_eof ONLY**. Starting with existing filter/fresh network-none prepared784/current75a333/install115+scripts7/tests357/activehelper parity BEFORE execution, same fixed900TOTAL/inputs/mocks/quotas. Source stays8f035/productc0ab/scripts2c03. No shared-five, passedMCPswitch or individual replay, no new workflow/method/threshold, no nextCI/tag/publication. Developer solely monitors; F/incomplete retains exactprivate and STOPmanager/R1 before another attempt. No result claimed yet.
 
 ### Current checks and exact source scope
 - Final FROZEN coherent **7981P/32NativeD/263.44s**, actual branches **5596/6568=85.2009744214%** (combined90.3505%).499 selected source/tests/scripts/docs/workflow/config liveHEAD bytes match before/after. The earlier shared-live4932/2c03 mixed run is NOT used as exact-revision coherence evidence. `/tmp/task108-core6-frozen-{default.txt,coverage.json,before.txt,after.txt}`.
