@@ -477,7 +477,9 @@ def test_actual_darwin_watchdog_outer_inner_share_ci_relative_report(
         assert observations == ["native_watchdog_prior: " + outcome]
 
 
-@pytest.mark.parametrize("mode", ["progress", "completed-small", "completed-diagnostics"])
+@pytest.mark.parametrize(
+    "mode", ["progress", "completed-small", "completed-diagnostics", "completed-interruption"]
+)
 def test_actual_own_report_producer_meets_watchdog_with_legal_aggregate(
     tmp_path, monkeypatch, capsys, mode
 ):
@@ -499,6 +501,7 @@ def test_actual_own_report_producer_meets_watchdog_with_legal_aggregate(
         manifest=Path(sys.argv[sys.argv.index('--manifest')+1])
         report=Path(sys.argv[sys.argv.index('--report')+1])
         ready_fd=json.loads(manifest.read_text())['ready_fd']
+        runner.sys=SimpleNamespace(**vars(sys));runner.sys.platform='darwin'
         runner.enable_loopback=lambda:None
         runner.verify_isolation=lambda:{}
         runner.tempfile.tempdir=str(report.parent)
@@ -508,6 +511,8 @@ def test_actual_own_report_producer_meets_watchdog_with_legal_aggregate(
                 try:
                     signal.pause()
                 except runner.NativeInterrupted:
+                    if MODE=='completed-interruption':
+                        raise  # Return through the actual existing interruption writer.
                     # Model an uncompleted postwrite cleanup through the existing
                     # TERM/one-second/KILL route; no runtime handler/grace changes.
                     pass
@@ -541,7 +546,7 @@ def test_actual_own_report_producer_meets_watchdog_with_legal_aggregate(
                 {'tmp_path':case_root,'json':json})
             target=Target(case_root/'target/.harness/agent.json',case_root)
             def warnings():
-                for unused in range(100 if MODE=='completed-diagnostics' else 0):
+                for unused in range(100 if MODE in {'completed-diagnostics','completed-interruption'} else 0):
                     try:
                         raise ValueError('PRIVATE_DETAIL')
                     except ValueError as error:
@@ -594,7 +599,9 @@ def test_actual_own_report_producer_meets_watchdog_with_legal_aggregate(
     finally:
         os.close(reader)
     assert len(before) == len(children) == 1
-    assert children[0].returncode == -signal.SIGKILL
+    assert children[0].returncode == (
+        128 + signal.SIGTERM if mode == "completed-interruption" else -signal.SIGKILL
+    )
     assert not psutil.pid_exists(children[0].pid)
     assert {s: signal.getsignal(s) for s in previous} == previous
     produced = json.loads(before[0])
@@ -624,10 +631,16 @@ def test_actual_own_report_producer_meets_watchdog_with_legal_aggregate(
         assert produced["diagnostics"]["status"] == "incomplete"
         assert produced["diagnostics"]["text_bytes"] <= 2 * 1024**2
     captured = capsys.readouterr()
-    if mode == "completed-diagnostics":
+    if mode in {"completed-diagnostics", "completed-interruption"}:
         assert len(before[0]) > run_native.FAILURE_REPORT_LIMIT
     else:
         assert len(before[0]) <= run_native.FAILURE_REPORT_LIMIT
+    if mode == "completed-interruption":
+        interruption = final.pop("outer_interruption")
+        assert interruption["error_type"] == "NativeInterrupted"
+        assert interruption["exit"] == 128 + signal.SIGTERM
+        assert interruption["interrupted_signal"] == signal.SIGTERM
+        assert interruption["error_scope"] == "inner_entrypoint"
     assert final == produced  # Counts/status/closed primary/observations/diagnostics all survive.
     assert "native_watchdog_prior: accepted" in captured.err
     assert "PRIVATE" not in captured.out + captured.err
@@ -752,6 +765,10 @@ def test_completed_report_maximum_components_utf8_escaping_and_framing(tmp_path)
         "counts-bool",
         "item-type",
         "watchdog",
+        "interruption-type",
+        "interruption-scope",
+        "interruption-exit",
+        "interruption-metadata",
         "nan",
     ],
 )
@@ -796,6 +813,26 @@ def test_completed_report_contract_refuses_invalid_publication_and_prior(
         report["failure_facts"] = ["PRIVATE_ITEM"]
     elif change == "watchdog":
         report["case_watchdog"] = {"exit": 124, "error_type": "PRIVATE BODY"}
+    elif change.startswith("interruption-"):
+        interruption = {
+            "client": "codex",
+            "suite": "cycle",
+            "exit": 143,
+            "platform": "darwin",
+            "architecture": "controlled",
+            "error_scope": "inner_entrypoint",
+            "error_type": "NativeInterrupted",
+            "interrupted_signal": 15,
+        }
+        report["outer_interruption"] = interruption
+        if change == "interruption-type":
+            report["outer_interruption"] = "PRIVATE_INVALID"
+        elif change == "interruption-scope":
+            interruption["suite"] = "PRIVATE_FOREIGN"
+        elif change == "interruption-exit":
+            interruption["exit"] = 0
+        else:
+            interruption["phase"] = "x" * (16 * 1024)
     else:
         report["node"] = {"invalid": float("nan")}
     path = tmp_path / "report.json"

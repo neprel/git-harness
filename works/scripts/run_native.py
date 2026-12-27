@@ -185,7 +185,11 @@ def completed_report_bytes(report, client, suite):
     if type(report) is not dict or type(client) is not str or type(suite) is not str:
         raise ValueError(invalid)
     metadata = {key: value for key, value in report.items() if key not in _COMPLETED_PARTS}
-    expected_meta = _COMPLETED_META | ({"clients"} if suite == "cycle" else set())
+    expected_meta = (
+        _COMPLETED_META
+        | ({"clients"} if suite == "cycle" else set())
+        | ({"outer_interruption"} if "outer_interruption" in report else set())
+    )
     expected_parts = {"failure_facts", "observations"} | (
         {"diagnostics"} if suite == "cycle" else set()
     )
@@ -206,6 +210,33 @@ def completed_report_bytes(report, client, suite):
         and type(report["clients"]) is not dict
     ):
         raise ValueError(invalid)
+    if "outer_interruption" in report:
+        interruption = report["outer_interruption"]
+        required = {
+            "client",
+            "suite",
+            "exit",
+            "platform",
+            "architecture",
+            "error_scope",
+            "error_type",
+            "interrupted_signal",
+        }
+        if (
+            type(interruption) is not dict
+            or not required <= set(interruption)
+            or set(interruption) - required - {"phase", "pin", "progress", "inner_progress"}
+            or interruption["client"] != client
+            or interruption["suite"] != suite
+            or interruption["error_type"] != "NativeInterrupted"
+            or interruption["error_scope"] not in ("inner_entrypoint", "outer_runner")
+            or any(type(interruption[key]) is not str for key in ("platform", "architecture"))
+            or type(interruption["interrupted_signal"]) is not int
+            or not 0 < interruption["interrupted_signal"] < 128
+            or type(interruption["exit"]) is not int
+            or interruption["exit"] != 128 + interruption["interrupted_signal"]
+        ):
+            raise ValueError(invalid)
     try:
         if len(_report_json(metadata)) > FAILURE_REPORT_LIMIT:
             raise ValueError(invalid)
@@ -1337,8 +1368,11 @@ def main(argv=None):
                             prior["outer_interruption"] = failure
                             failure = prior
                 args.report.parent.mkdir(parents=True, exist_ok=True)
-                atomic_json(args.report, failure)
-            except OSError:
+                if "tests" in failure:
+                    write_completed_report(args.report, failure, args.client, args.suite)
+                else:
+                    atomic_json(args.report, failure)
+            except (OSError, ValueError):
                 print("native_runner_report_unavailable", file=sys.stderr)
         label = (
             "native_interrupted"
