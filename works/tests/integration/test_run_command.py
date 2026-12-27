@@ -486,7 +486,7 @@ def test_empty_missing_saved_context_never_becomes_a_new_session(context):
     assert not a.requests and not b.requests and not b.writes
 
 
-def test_launch_lease_blocks_concurrent_attempt_and_allows_child_init(context):
+def test_confirmed_live_session_blocks_concurrent_launch_and_allows_child_init(context):
     target, a, _ = context
     import fcntl
 
@@ -501,8 +501,8 @@ def test_launch_lease_blocks_concurrent_attempt_and_allows_child_init(context):
                 wait_for(a.capture)
                 assert target.path.exists()  # Child init acquired its own target mutation lease.
                 assert not (target.runtime_directory / "launch.json").exists()
-                # Only the first child waits. A broken lease must fail with a
-                # second launch, rather than deadlock another child on this gate.
+                # Only the original child waits. Lost current-session evidence
+                # must expose a second launch rather than deadlock it on this gate.
                 a.settings.pop("release")
                 assert not running.done()
                 assert invoke(target, "--harness", "alpha", "--timeout", "10ms") == 6
