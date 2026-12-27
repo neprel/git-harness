@@ -78,3 +78,93 @@ def test_public_supported_launch_uses_exact_file(workspace, monkeypatch):
     assert Adapter().launch(request) == plan(request)
     monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform="win32"))
     assert isinstance(Adapter().launch(request), Unsupported)
+
+
+@pytest.mark.parametrize("failure", [None, "environment", "native-error"])
+def test_actual_cases_configuration_guard_retains_owning_caller_conjunct(
+    workspace, monkeypatch, failure
+):
+    import ast
+    import contextlib
+    from pathlib import Path
+
+    from git_harness.session import atomic_json
+    from tests.support.native_isolation import record_failure
+
+    source = Path(__file__).parents[1] / "native/opencode/cases_controller.py"
+    function = next(
+        node
+        for node in ast.parse(source.read_text()).body
+        if isinstance(node, ast.FunctionDef) and node.name == "launch_case"
+    )
+    start = next(
+        i
+        for i, node in enumerate(function.body)
+        if isinstance(node, ast.Assign) and ast.unparse(node.targets[0]) == "configuration_rows"
+    )
+    consumer = compile(
+        ast.Module(body=function.body[start : start + 4], type_ignores=[]), str(source), "exec"
+    )
+    environment = dict(workspace.environment)
+    before = dict(environment)
+    request = LaunchRequest(workspace.work, workspace.work / "record.json", environment)
+    prepared = plan(request)
+    completed = subprocess.run(
+        helper_invocation(installed_invocation(module="git_harness"), "prepare"),
+        cwd=workspace.work,
+        env=prepared.environment,
+        capture_output=True,
+        text=True,
+    )
+    assert completed.returncode == 0 and environment == before
+    actual_rows = [{"pid": 123, "directory": str(workspace.work)}]
+    if failure == "environment":
+        environment["OPENCODE_PASSWORD"] = "PRIVATE_CHANGED"
+    elif failure == "native-error":
+        # Controlled Native console boundary, using an actual rejected owning helper result.
+        rejected = subprocess.run(
+            helper_invocation(installed_invocation(module="git_harness"), "prepare"),
+            cwd=workspace.work,
+            env={**prepared.environment, REGISTRATION: "relative.json"},
+            capture_output=True,
+            text=True,
+        )
+        assert rejected.returncode != 0 and rejected.stderr
+        actual_rows.append({"error": rejected.stderr})
+    reads = []
+    report = {"cases": []}
+    output = workspace.root / "evidence"
+    output.mkdir()
+    scope = dict(
+        rows=lambda: reads.append(True) or actual_rows,
+        contextlib=contextlib,
+        report=report,
+        env=environment,
+        before=before,
+        atomic_json=atomic_json,
+        out=output,
+    )
+    if failure is None:
+        exec(consumer, scope)
+    else:
+        message = (
+            "caller environment changed"
+            if failure == "environment"
+            else "Native reported Core error rows"
+        )
+        with pytest.raises(AssertionError, match=message):
+            exec(consumer, scope)
+        scope["atomic_json"] = lambda *args: (_ for _ in ()).throw(OSError("PRIVATE_OBSERVER"))
+        with pytest.raises(AssertionError, match=message):
+            exec(consumer, scope)
+    assert len(reads) == (1 if failure is None else 2)
+    private = output / "controller.json"
+    assert private.stat().st_mode & 0o777 == 0o600
+    assert json.loads(private.read_text())["failure_observation"] == {
+        "launch_environment_unchanged": failure != "environment",
+        "launch_error_count": int(failure == "native-error"),
+    }
+    public = record_failure(output, "opencode-cases", {"controller": report})
+    assert public["observation"] == report["failure_observation"]
+    assert "PRIVATE" not in json.dumps(public) and str(workspace.root) not in json.dumps(public)
+    assert not request.registration_path.exists() and not (workspace.work / ".harness").exists()

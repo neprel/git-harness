@@ -120,6 +120,7 @@ def launch_case(label, cwd, argument, selected, names):
     from git_harness.session import (
         Target,
         action_endpoints,
+        atomic_json,
         current_session,
         process_alive,
         read_registration,
@@ -237,7 +238,15 @@ def launch_case(label, cwd, argument, selected, names):
     progress("reply")
     wait_for(lambda: texts() == [text, message])
     wait_for(lambda: not api.busy(sid, cwd, 3))
-    assert env == before and not any("error" in row for row in rows()), rows()
+    configuration_rows = rows()
+    with contextlib.suppress(Exception):
+        report["failure_observation"] = {
+            "launch_environment_unchanged": env == before,
+            "launch_error_count": min(sum("error" in row for row in configuration_rows), 1_000_000),
+        }
+        atomic_json(out / "controller.json", report)
+    assert env == before, "caller environment changed"
+    assert not any("error" in row for row in configuration_rows), "Native reported Core error rows"
 
     def managed_history():
         assert process_alive(launcher) is True and process_alive(owner.process) is True

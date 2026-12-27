@@ -6,8 +6,11 @@ from unittest.mock import Mock
 
 import pytest
 
+from tests.integration.test_sync_command import context as sync_context_fixture
 from tests.native.antigravity import controller
 from tests.support.native_isolation import record_failure
+
+sync_context = sync_context_fixture
 
 
 @pytest.mark.parametrize("code,expected", [("lock_timeout", 1), ("uncertain_worker", 2)])
@@ -91,3 +94,106 @@ def test_success_result_is_unchanged_without_failure_collection(tmp_path, monkey
     monkeypatch.setattr(controller.subprocess, "run", run)
     assert controller.call(tmp_path, {}, ["stop"]) is result
     run.assert_called_once()
+
+
+@pytest.mark.parametrize("verbose", [False, True])
+def test_actual_sync_conflict_preserves_primary_and_closed_code(
+    workspace, monkeypatch, sync_context, verbose
+):
+    import ast
+    import io
+    from contextlib import redirect_stderr, redirect_stdout
+    from pathlib import Path
+
+    from git_harness.cli import main
+    from git_harness.history import HistoryStore
+
+    target, adapter, _ = sync_context
+    argv = ["sync", "--target", str(target.path), "--timeout", "3s"]
+    tree = ast.parse(Path(controller.__file__).read_text())
+    emitted = [
+        eval(compile(ast.Expression(node.args[2]), controller.__file__, "eval"), {"target": target})
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "call"
+        and len(node.args) == 3
+        and isinstance(node.args[2], ast.List)
+        and any(
+            isinstance(arg, ast.Constant) and arg.value == "--verbose" for arg in node.args[2].elts
+        )
+    ]
+    assert emitted == [[*argv, "--verbose"], [*argv, "--verbose"]]
+    calls = []
+
+    def actual_cli(command, **kwargs):
+        assert command[1:5] == ["-I", "-B", "-m", "git_harness"]
+        assert kwargs["cwd"] == target.launch_directory
+        assert kwargs["env"] == workspace.environment
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            status = main(command[5:])
+        result = subprocess.CompletedProcess(command, status, out.getvalue(), err.getvalue())
+        calls.append(result)
+        return result
+
+    monkeypatch.setattr(controller.subprocess, "run", actual_cli)
+    controller.call(target.launch_directory, workspace.environment, emitted[0])
+    store = HistoryStore(target)
+    pin, descriptor = store.pin(), target.path.read_bytes()
+    before_reads = len(adapter.reads)
+    controller.call(target.launch_directory, workspace.environment, emitted[1])
+    assert len(adapter.reads) == before_reads + 1 and store.pin() == pin
+    changed = adapter.data("A")
+    changed["records"][0]["content"]["text"] = "PRIVATE_CHANGED_NATIVE_CONTENT"
+    adapter.save("A", changed)
+    native_bytes = adapter.path("A").read_bytes()
+    before_reads = len(adapter.reads)
+    selected = emitted[0] if verbose else argv
+    with pytest.raises(AssertionError, match="public command failed: sync") as caught:
+        controller.call(target.launch_directory, workspace.environment, selected)
+    assert len(calls) == 3 and len(adapter.reads) == before_reads + 1
+    assert calls[-1].returncode == 6 and store.pin() == pin
+    assert target.path.read_bytes() == descriptor and adapter.path("A").read_bytes() == native_bytes
+    if verbose:
+        assert (
+            calls[-1].stderr
+            == "history_conflict: event identity has conflicting content or provenance\n"
+        )
+        assert caught.value.observation["command_error_code"] == 3
+        assert caught.value.observation["command_reason"] > 0
+    else:
+        assert calls[-1].stderr == "Cannot continue: session or history conflict.\n"
+        assert caught.value.observation["command_error_code"] == 0
+        assert caught.value.observation["command_reason"] == 0
+    saved = record_failure(
+        workspace.root / "evidence",
+        "antigravity-checkpoint",
+        {"controller": {"failure_observation": caught.value.observation}},
+    )
+    assert saved["observation"]["command_returncode"] == 6
+    assert "PRIVATE" not in json.dumps(saved) and str(workspace.root) not in json.dumps(saved)
+
+
+@pytest.mark.parametrize(
+    "status,stderr",
+    [
+        (6, "history_conflict: PRIVATE_REASON"),
+        (5, "history_conflict: PRIVATE_REASON"),
+        (6, "history_conflict:"),
+        (6, "history_conflict: PRIVATE\nPRIVATE"),
+    ],
+)
+def test_sync_unknown_reason_and_malformed_code_stay_closed(monkeypatch, tmp_path, status, stderr):
+    monkeypatch.setattr(
+        controller.subprocess,
+        "run",
+        Mock(return_value=subprocess.CompletedProcess([], status, "PRIVATE", stderr)),
+    )
+    with pytest.raises(AssertionError) as caught:
+        controller.call(tmp_path, {}, ["sync", "--verbose"])
+    assert caught.value.observation["command_error_code"] == (
+        3 if status == 6 and stderr == "history_conflict: PRIVATE_REASON" else 0
+    )
+    assert caught.value.observation["command_reason"] == 0
+    assert "PRIVATE" not in json.dumps(caught.value.observation)

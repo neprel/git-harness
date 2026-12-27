@@ -555,18 +555,19 @@ def call(cwd, environment, arguments):
         stderr = result.stderr if result is not None else ""
         lines = stderr.splitlines()
         status_line = lines[-1] if lines else ""
-        # Closed CLI error enum: 0 unknown, 1 lock_timeout, 2 uncertain_worker.
-        # These errors both exit 5; callback diagnostics cannot identify them.
+        # Closed CLI error enum: 0 unknown, 1 lock_timeout, 2 uncertain_worker,
+        # 3 history_conflict. Detailed text stays in the existing private result.
         command_error = 0
-        if (
-            result is not None
-            and result.returncode == 5
-            and len(stderr) <= 65536
-            and len(lines) == 1
-        ):
-            for index, code in enumerate(("lock_timeout", "uncertain_worker"), 1):
+        if result is not None and len(stderr) <= 65536 and len(lines) == 1:
+            for index, (code, expected_exit) in enumerate(
+                (("lock_timeout", 5), ("uncertain_worker", 5), ("history_conflict", 6)), 1
+            ):
                 prefix = code + ": "
-                if status_line.startswith(prefix) and status_line[len(prefix) :].strip():
+                if (
+                    result.returncode == expected_exit
+                    and status_line.startswith(prefix)
+                    and status_line[len(prefix) :].strip()
+                ):
                     command_error = index
         error.observation = {
             "failed_command": arguments[0],
@@ -583,6 +584,12 @@ def call(cwd, environment, arguments):
                 0,
             ),
         }
+        if (
+            command_error == 3
+            and status_line
+            == "history_conflict: event identity has conflicting content or provenance"
+        ):
+            error.observation["command_reason"] = len(reasons) + 1
         error.observation.update(native_send_facts(lines))
         raise
     return result
@@ -951,6 +958,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                                 str(target.path),
                                 "--timeout",
                                 "3s",
+                                "--verbose",
                             ],
                         )
                         if len(events(actor)) != (4 if checkpoint_only else 6):
@@ -961,7 +969,11 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_r
                         report["nested_explicit_checkpoint_before_repeat_sync"] = True
                     if checkpoint_only:
                         before = store_for(actor).index_path.read_bytes()
-                        call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
+                        call(
+                            cwd,
+                            caller,
+                            ["sync", "--target", str(target.path), "--timeout", "3s", "--verbose"],
+                        )
                         assert store_for(actor).index_path.read_bytes() == before
                         report["nested_public_sync_repeat_noop"] = True
                         report["primary_sid"] = session.session_id
