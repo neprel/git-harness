@@ -451,3 +451,172 @@ def test_actual_darwin_watchdog_outer_inner_share_ci_relative_report(
             if line.startswith("native_watchdog_prior:")
         ]
         assert observations == ["native_watchdog_prior: " + outcome]
+
+
+@pytest.mark.parametrize("mode", ["progress", "completed-small", "completed-diagnostics"])
+def test_actual_own_report_producer_meets_watchdog_with_legal_aggregate(
+    tmp_path, monkeypatch, capsys, mode
+):
+    """Actual report/exporters/summarizer; only pytest and held cleanup are controlled."""
+    import textwrap
+
+    body = (
+        textwrap.dedent("""
+        import ast,signal,traceback
+        import xml.etree.ElementTree as ET
+        from types import SimpleNamespace
+        sys.path.insert(0,SOURCE)
+        import pytest
+        from scripts import run_native as runner
+        from git_harness.diagnostics import run_with_diagnostics,warn_exception
+        from git_harness.session import Target
+        from tests.native.cycle_controller import export_diagnostics
+        from tests.support.native_isolation import record_failure
+        manifest=Path(sys.argv[sys.argv.index('--manifest')+1])
+        report=Path(sys.argv[sys.argv.index('--report')+1])
+        ready_fd=json.loads(manifest.read_text())['ready_fd']
+        runner.enable_loopback=lambda:None
+        runner.verify_isolation=lambda:{}
+        runner.tempfile.tempdir=str(report.parent)
+        def held(*args):
+            os.write(ready_fd,b'ready')
+            while True:
+                try:
+                    signal.pause()
+                except runner.NativeInterrupted:
+                    # Model an uncompleted postwrite cleanup through the existing
+                    # TERM/one-second/KILL route; no runtime handler/grace changes.
+                    pass
+        def exercise(arguments):
+            directory=Path(arguments[arguments.index('--basetemp')+1])
+            case_root=directory/'controlled-case';case_root.mkdir()
+            junit=Path(arguments[arguments.index('--junitxml')+1])
+            suite=ET.Element('testsuite')
+            for name in ('first','second','third'):
+                case=ET.SubElement(suite,'testcase',name=name)
+                if name=='third':
+                    ET.SubElement(case,'failure',type='AssertionError').text='PRIVATE_PRIMARY'
+            ET.ElementTree(suite).write(junit,encoding='utf-8')
+            try:
+                raise AssertionError('PRIVATE_PRIMARY')
+            except AssertionError as error:
+                facts=record_failure(case_root/'control','mcp-owned-windows',{
+                    'error':type(error).__name__,'traceback':traceback.format_exc()})
+            if MODE=='progress':
+                runner.write_incomplete_report(report,'mcp-owned-windows','oracles',controller=facts)
+                held()
+            # Reuse the actual existing observation producer. These are controlled
+            # report inputs, never an assertion that a Native case executed here.
+            source=ast.parse((Path(SOURCE)/'tests/native/test_mcp_switch.py').read_text())
+            observation=next(node for node in ast.walk(source)
+                if isinstance(node,ast.Expr) and isinstance(node.value,ast.Call)
+                and isinstance(node.value.func,ast.Attribute)
+                and node.value.func.attr=='write_text'
+                and 'native-observation.json' in ast.unparse(node.value.func.value))
+            exec(compile(ast.Module(body=[observation],type_ignores=[]),'observation-producer','exec'),
+                {'tmp_path':case_root,'json':json})
+            target=Target(case_root/'target/.harness/agent.json',case_root)
+            def warnings():
+                for unused in range(100 if MODE=='completed-diagnostics' else 0):
+                    try:
+                        raise ValueError('PRIVATE_DETAIL')
+                    except ValueError as error:
+                        warn_exception('warning: managed history checkpoint failed',error)
+            run_with_diagnostics(target,warnings)
+            out=case_root/'cycle-evidence/observations';out.mkdir(parents=True)
+            export_diagnostics(SimpleNamespace(target=target,env={},report={'result':'failed'}),out)
+            return 1
+        pytest.main=exercise
+        runner.retain_private_evidence=held
+        raise SystemExit(runner.main())
+    """)
+        .replace("SOURCE", repr(str(run_native.ROOT)))
+        .replace("MODE", repr(mode))
+    )
+    args, reader = invocation(tmp_path, monkeypatch, body)
+    driver = Path(run_native.__file__)
+    qualified_driver = driver.with_name("owned_case.py")
+    driver.rename(qualified_driver)
+    monkeypatch.setattr(run_native, "__file__", str(qualified_driver))
+    ready_fd = int(str(args.manifest))
+    args.manifest = tmp_path / "manifest.json"
+    args.manifest.write_text(
+        json.dumps(
+            {
+                "clients": {
+                    name: {"version": "controlled", "executable": sys.executable}
+                    for name in ("claude", "codex", "opencode", "pi", "antigravity")
+                },
+                "node": {"version": "controlled", "sha256": "0" * 64, "archive_sha256": "0" * 64},
+                "ready_fd": ready_fd,
+            }
+        )
+    )
+    args.inside, args.client, args.suite = True, "codex", "cycle"
+    before, children = [], []
+    ready_processes = run_native.Processes
+
+    class Observed(ready_processes):
+        def spawn(self, arguments, **kwargs):
+            process = super().spawn(arguments, **kwargs)
+            children.append(process)
+            before.append(args.report.read_bytes())
+            return process
+
+    monkeypatch.setattr(run_native, "Processes", Observed)
+    previous = {s: signal.getsignal(s) for s in (signal.SIGTERM, signal.SIGINT)}
+    try:
+        assert run_native.bounded_case(args) == 124
+    finally:
+        os.close(reader)
+    assert len(before) == len(children) == 1
+    assert children[0].returncode == -signal.SIGKILL
+    assert not psutil.pid_exists(children[0].pid)
+    assert {s: signal.getsignal(s) for s in previous} == previous
+    produced = json.loads(before[0])
+    final = json.loads(args.report.read_bytes())
+    facts = final.pop("case_watchdog")
+    assert facts == {
+        "exit": 124,
+        "error_type": "TimeoutExpired",
+        "captured_cleanup_complete": True,
+        "timeout_seconds": args.case_timeout,
+    }
+    if mode == "progress":
+        assert produced["case"] == "mcp-owned-windows"
+        assert produced["controller"]["error_type"] == "AssertionError"
+        assert produced["controller"]["error_file"] == "owned_case.py"
+    else:
+        assert {k: produced[k] for k in ("tests", "failures", "errors", "skipped", "exit")} == {
+            "tests": 3,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "exit": 1,
+        }
+        assert produced["failure_facts"][0]["error_type"] == "AssertionError"
+        assert produced["observations"][0]["case"] == "native-mcp-tmux"
+        assert produced["observations"][0]["real_tool_results"] == [True, True]
+        assert produced["diagnostics"]["status"] == "incomplete"
+        assert produced["diagnostics"]["text_bytes"] <= 2 * 1024**2
+    captured = capsys.readouterr()
+    if mode == "completed-diagnostics":
+        assert len(before[0]) > run_native.FAILURE_REPORT_LIMIT
+        assert final == {"result": "incomplete", "client": "codex", "suite": "cycle"}
+        assert "native_watchdog_prior: overbound" in captured.err
+    else:
+        assert len(before[0]) <= run_native.FAILURE_REPORT_LIMIT
+        assert final == produced
+        assert "native_watchdog_prior: accepted" in captured.err
+    assert "PRIVATE" not in captured.out + captured.err
+    print(
+        {
+            "mode": mode,
+            "own_report_bytes": len(before[0]),
+            "json_value_bytes": {
+                key: len(json.dumps(produced[key], indent=2).encode())
+                for key in ("failure_facts", "observations", "diagnostics")
+                if key in produced
+            },
+        }
+    )
