@@ -562,3 +562,10 @@ Two actual ownedPython nested capture TERM controls use the real runner signal h
 ### Combined default / partial sys stand-in correction
 
 First combined default at6f08 gives7835P/3F/32NativeD (226.18s). All three failures are the existing AG protocol capture projection test's partial sys stand-in missing exc_info, now used by capsule finally to preserve an active primary. Supply the real sys.exc_info in that TEST stand-in; all original phase/root-exit/public-private projection assertions remain unchanged.209 affected protocol+retention checks pass. No product, source matcher, Native policy, timer or result mapping changes; no full-green claim from the failed run. Targeted Python3.12 already passed161 exact run/setup/helper/Pi PTY/MCP-window/retention checks (43.72s); its standalone interpreter does not substitute for exact Framework hosted qualification. Full coherent repeat is necessary after this concrete failure, before Native.
+
+
+### Corrected coherent candidate aefcab2c
+
+Exact default7838P/32NativeD/225.29s; actual branch5583/6552=85.2106%, combined90.3577. `/tmp/task108-hosted-corrections-final-{default.txt,coverage.json}`. Global Ruff/403-format/Native requirement map pass. Targeted standalone Python3.12 passed161 current process/lifecycle/PTY/MCP-window/retention checks; the corrected protocol stand-in also passes its three cases under3.12. This is not exact Framework3.12 hosted qualification. Prior6f08 default7835P/3F remains failed; no relabel.
+
+Product source tree still byte-identical to c5; verified wheel SHA remainsdaaf70f6d57e4617a9f920c1a8be9399b21a922433b2ef001b5ec93a877572ba, so existing fresh offline29 distributions/source115/package provenance are reused within unchanged product scope. R1 affected checks forf66/b3/3990/6f08 report no concrete issue. Next only the already authorized filtered Claude ordinary/imported pair and failed LinuxAG delivery diagnostic, each fresh owned container/current wheel+read-only helpers/source parity before Native, existing900s/mocks/quotas/no paid inference. NewF/incomplete/missingprimary stops that route; no other passing case replay or hosted-readiness claim.
