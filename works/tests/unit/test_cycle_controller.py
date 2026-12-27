@@ -1871,7 +1871,15 @@ def test_cycle_private_atomic_bound_and_observer_failure_preserve_original(tmp_p
 
 
 @pytest.mark.parametrize(
-    "mode", ["success", "success-copy-error", "primary", "primary-copy-error", "primary-malformed"]
+    "mode",
+    [
+        "success",
+        "observed",
+        "success-copy-error",
+        "primary",
+        "primary-copy-error",
+        "primary-malformed",
+    ],
 )
 def test_actual_cycle_capsule_finally_copy_and_projection_preserve_primary(tmp_path, mode):
     import ast
@@ -1916,10 +1924,16 @@ def test_actual_cycle_capsule_finally_copy_and_projection_preserve_primary(tmp_p
         case.capture_report()
         if mode == "primary-malformed":
             (evidence / "controller.json").write_text("invalid SECRET JSON")
-        report = {"result": "passed" if mode.startswith("success") else "incomplete"}
+        report = {
+            "result": "observed"
+            if mode == "observed"
+            else "passed"
+            if mode.startswith("success")
+            else "incomplete"
+        }
 
         def operation():
-            if not mode.startswith("success"):
+            if not (mode.startswith("success") or mode == "observed"):
                 raise primary
 
         def retain(source, destination):
@@ -1942,9 +1956,10 @@ def test_actual_cycle_capsule_finally_copy_and_projection_preserve_primary(tmp_p
             json=json,
             record_cycle_failure=capsule.record_cycle_failure,
         )
-        if mode == "success":
+        if mode in {"success", "observed"}:
             exec(program, namespace)
-            assert report["result"] == "passed" and report["runtime_unchanged"] is True
+            assert report["result"] == ("observed" if mode == "observed" else "passed")
+            assert report["runtime_unchanged"] is True and "failure_facts" not in report
         else:
             expected = copy_error if mode == "success-copy-error" else primary
             with pytest.raises(type(expected)) as caught:

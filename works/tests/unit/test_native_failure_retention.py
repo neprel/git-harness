@@ -743,6 +743,8 @@ def test_cycle_default_controller_term_keeps_semantic_phase_through_actual_chain
         root=Path(sys.argv[2]);os.chdir(run_native.ROOT)
         run_native.enable_loopback=lambda:None
         run_native.verify_isolation=lambda:{}
+        # Only the reporting policy is controlled; kernel signals remain native to this host.
+        run_native.sys=SimpleNamespace(**dict(vars(sys),platform='darwin'))
         capsule.sys=SimpleNamespace(platform='darwin',executable=sys.executable,exception=sys.exception)
         capsule.platform=SimpleNamespace(machine=lambda:'arm64')
         capsule.current_runtime=lambda:{'controlled':'unchanged'}

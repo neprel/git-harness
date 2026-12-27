@@ -641,10 +641,13 @@ def main():
                 capture_failure(case, error)
                 (out / "provider-requests.json").write_text(json.dumps(server.requests))
                 raise
-    except BaseException:
-        if primary is not None:
-            raise primary from primary.__cause__
-        raise
+    except BaseException as error:
+        if primary is None:
+            primary = error
+            if case is not None:
+                with suppress(Exception):
+                    case.report.update(result="failed", error_type=type(error).__name__)
+        raise primary from primary.__cause__
     finally:
         if case is not None:
             with suppress(Exception):

@@ -1731,3 +1731,58 @@ def test_actual_inbox_finalization_survives_same_frontend_presentation_callback(
     native, store, baseline, path, home, calls = closed_mcp_tool_graph
     assert len(calls) == 1 and baseline.events == ()
     assert known_pairs(store.snapshot().events) == [("user", USERS[1]), ("assistant", REPLIES[1])]
+
+
+def test_actual_mcp_main_keeps_provider_primary_through_pane_and_capture_failure(
+    tmp_path, monkeypatch
+):
+    import json
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+
+    from tests.native import mcp_switch
+    from tests.native.cycle_controller import Cycle
+
+    original = RuntimeError("original provider exit")
+    cause = ValueError("original cause")
+    original.__cause__ = cause
+    out = tmp_path / "out"
+    report = {"phases": [], "stage": "completion-wait"}
+    disposed = []
+    case = SimpleNamespace(report=report, out=out)
+
+    def capture():
+        if disposed:
+            raise OSError("secondary report observer")
+        Cycle.capture_report(case)
+
+    def dispose():
+        saved = json.loads((out / "controller.json").read_bytes())
+        assert saved["error_type"] == "RuntimeError" and saved["result"] == "failed"
+        disposed.append(True)
+        raise OSError("secondary pane cleanup")
+
+    case.capture_report = capture
+    case.pane = SimpleNamespace(dispose=dispose)
+    case.run = lambda: report.update(result="passed")
+
+    @contextmanager
+    def provider(server):
+        try:
+            yield server
+        finally:
+            server.server_close()
+            raise original
+
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text("{}")
+    monkeypatch.setattr(mcp_switch, "Switch", lambda *args: case)
+    monkeypatch.setattr(mcp_switch, "running_provider", provider)
+    monkeypatch.setattr(sys, "argv", ["controller", str(tmp_path), str(out), str(manifest)])
+    with pytest.raises(RuntimeError) as caught:
+        mcp_switch.main()
+    assert caught.value is original and caught.value.__cause__ is cause
+    assert disposed == [True]
+    saved = json.loads((out / "controller.json").read_bytes())
+    assert saved["result"] == "failed" and saved["error_type"] == "RuntimeError"
+    assert (out / "controller.json").stat().st_mode & 0o777 == 0o600

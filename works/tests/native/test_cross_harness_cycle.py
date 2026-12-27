@@ -222,7 +222,7 @@ def exercise(
                 checkpoint("workspace-teardown")
                 if evidence.exists():
                     shutil.copytree(evidence, out / "observations")
-                    if report["result"] != "passed":
+                    if report["result"] not in {"passed", "observed"}:
                         retained = out / "observations/controller.json"
                         if retained.is_file():
                             if retained.stat().st_size > 2 * 1024**2:
