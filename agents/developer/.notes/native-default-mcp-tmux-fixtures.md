@@ -4,8 +4,9 @@ title: Verify default MCP and real tmux at actual lifecycle boundaries
 description: Real native switching fixtures must separate discovery, visible ownership and post-exit durability without replacing native defaults.
 generated:
   by: developer/1
-  at: "2026-12-27T19:40:32.511368+00:00"
+  at: "2026-12-27T21:49:48.972817+00:00"
 x-workspace-sources:
+  - {task: TASK-108, path: works/tests/integration/test_mcp_stdio.py}
   - {task: TASK-108, path: works/tests/unit/test_tmux_switch.py}
   - {task: TASK-108, path: probes/TASK-108-runtime-boundaries/FINDINGS.md}
   - {task: TASK-087, revision: 3a4dd5e4b9438575b566c3df94a1870102b40139, path: works/tests/native/mcp_switch.py}
@@ -23,3 +24,5 @@ Fixture trust is only the exact disposable project/private Native profile; prese
 Applicability: named Linux and Darwin ARM64 composition passed strict actual tool/history/exit/worker gates in CI51313079679 (public1ad/works=c6). No all-pairs/universal readiness or historical-owner-cause claim. Raw synthetic buffers remain local; Git holds safe findings/controls.
 
 TASK-108 owned Python/tmux controls on Linux3.12 and Darwin show a distinct diagnostic boundary: restoring the alternate screen can leave capture-pane with only a dead-pane banner even though the qualified attached client's already-buffered PTY bytes contain the fixed error. The final screen is not the whole terminal stream. Reuse the existing bounded private failure file for those buffered bytes when available, falling back to the original direct-View bytes; select once and hash exactly the bytes successfully retained. Keep normal-exit/recipient assertions, bounds,0600, exclusive destination and observer-primary behavior. The stream can span earlier phases and is diagnostic data, not live process authority or proof of a historical Native cause. The actual failing Native Core6 remains unattributed until its own recoverable code exists; no retry or output reconstruction follows from this control.
+
+Run Python warnings have a different existing sink from Native terminal bytes: run_with_diagnostics redirects Python sys.stderr into the exact target diagnostics.log, even when the Core foreground is a detached tmux pane. An owned Darwin SDK→Facade→Core/helper control proves actual Native child0 can accompany Core1 when parent capture is unconfirmed; the final screen lacks the known warning but the existing0600 target log retains it. Prefer that already-known bounded source for failure classification before adding verbose or another terminal collector. Preserve actual Core and Native statuses separately, original primary, private archive and finite public categories; an unavailable or empty diagnostic is not success or a historical-cause proof. Existing whole-basetemp retention already includes original target logs; do not add duplicate raw files solely to retain them.
