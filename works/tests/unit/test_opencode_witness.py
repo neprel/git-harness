@@ -1053,6 +1053,42 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
     )
     pending = threading.Event()
     actor_errors = []
+    pending_index, release_index, published_index = (threading.Event() for _ in range(3))
+    inspecting_sync = [False]
+    if ordering == "cold-resumed":
+        from git_harness import history
+
+        private_write, scan, writer_context = history._private_write, store._scan, store.writer
+
+        def paused_index(path, *args, **kwargs):
+            if path == store.index_path and read_calls and gate["tick"]:
+                pending_index.set()
+                assert release_index.wait(3), "mock sync did not reach publication boundary"
+                result = private_write(path, *args, **kwargs)
+                published_index.set()
+                return result
+            return private_write(path, *args, **kwargs)
+
+        # An unguarded inspection deterministically spans the pending index write.
+        def scan_during_publication(*args, **kwargs):
+            if threading.current_thread() is actor and inspecting_sync[0]:
+                assert pending_index.wait(3)
+                release_index.set()
+                assert published_index.wait(3)
+            return scan(*args, **kwargs)
+
+        # Let the parent finish before the mock acquires the real writer context.
+        @contextmanager
+        def serialized_sync(*args, **kwargs):
+            if threading.current_thread() is actor and inspecting_sync[0]:
+                assert pending_index.wait(3)
+                release_index.set()
+            with writer_context(*args, **kwargs) as writer:
+                yield writer
+
+        monkeypatch.setattr(history, "_private_write", paused_index)
+        monkeypatch.setattr(store, "_scan", scan_during_publication)
+        monkeypatch.setattr(store, "writer", serialized_sync)
 
     def wait_for(predicate):
         deadline = time.monotonic() + 3
@@ -1070,7 +1106,15 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
 
     def explicit_sync(arguments, environment, cwd):
         assert arguments[0] == "sync" and cwd == workspace.work
-        assert gate["tick"] and read_calls and store.snapshot().events == events
+        assert gate["tick"] and read_calls
+        inspecting_sync[0] = True
+        try:
+            # Public sync serializes its saved-state inspection with publication.
+            # Native receiving IO has already completed outside this context.
+            with store.writer(timeout=3) as writer:
+                assert writer.snapshot.events == events
+        finally:
+            inspecting_sync[0] = False
         synchronized.append(arguments)
         return SimpleNamespace(returncode=0)
 
@@ -1156,6 +1200,8 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
             assert len(synchronized) == int(cold)
             assert len(verification_reads) == int(ordering == "cold-resumed")
             assert store.snapshot().events[: len(baseline)] == baseline
+            if ordering == "cold-resumed":
+                assert pending_index.is_set() and published_index.is_set()
         else:
             assert (
                 result == 1 and not store.snapshot().events and not read_calls and not finalizations
@@ -1166,6 +1212,7 @@ def test_actual_controller_quit_waits_for_owning_parent_history(
             else:
                 assert not actor_errors
     finally:
+        release_index.set()
         quit_file.touch()
         if actor.ident is not None:
             actor.join(3)
