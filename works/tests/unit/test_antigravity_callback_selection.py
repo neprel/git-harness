@@ -401,3 +401,99 @@ def test_history_relation_defaults_exact_and_preserves_source_and_input_data():
         is False
     )
     assert session.same_read_registration(foreign, foreign, {}) is True
+
+
+def test_parent_checkpoint_then_public_sync_reconciles_sqlite_metadata_growth(
+    callback, monkeypatch, capsys
+):
+    import sqlite3
+    from contextlib import closing
+
+    from git_harness import launch
+    from git_harness.cli import main
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.antigravity import history as codec
+    from git_harness.harnesses.antigravity.adapter import Adapter
+    from git_harness.history import (
+        EventKind,
+        HistoryStore,
+        MessageContent,
+        PortableEvent,
+        Provenance,
+        Role,
+        SourceIdentity,
+        canonical_event_id,
+    )
+
+    state = callback.selected
+    state.old.unlink()
+    state.old.parent.rmdir()
+    values = []
+    for i in range(4):
+        origin = Provenance("controlled", "source", i)
+        values.append(
+            PortableEvent(
+                canonical_event_id(origin),
+                origin,
+                EventKind.MESSAGE,
+                MessageContent("controlled parent line " + str(i)),
+                Role.USER if i % 2 == 0 else Role.ASSISTANT,
+            )
+        )
+    path = state.home / ".gemini/antigravity-cli/conversations" / (state.sid + ".db")
+    path.parent.mkdir(parents=True)
+    path.write_bytes(
+        codec.serialize_candidate(
+            tuple(values),
+            state.sid,
+            "22222222-2222-4222-8222-222222222222",
+            state.work,
+            "2026-12-01T00:00:00Z",
+        )[0]
+    )
+    monkeypatch.setitem(HARNESSES, "antigravity", Adapter())
+    callback.invoke(callback.payload)
+    captured = session.current_session(state.target, HARNESSES, 3)
+    identity = captured.owner.process
+    monkeypatch.setattr(
+        launch, "process_descends", lambda child, parent: child == parent == identity
+    )
+    monkeypatch.setattr(session, "process_alive", lambda actual: actual == identity)
+    store = HistoryStore(state.target)
+    store.enable()
+    result = launch.checkpoint_running(state.target, store, HARNESSES, {}, captured, identity, 3)
+    assert result.added_count == 4
+    prior = store.snapshot()
+    before_index = store.index_path.read_bytes()
+    descriptor = state.target.path.read_bytes()
+    with closing(sqlite3.connect(path)) as writer:
+        writer.execute("INSERT INTO gen_metadata(idx,data,size) VALUES(?,?,?)", (37, b"aux", 3))
+        writer.commit()
+    native_bytes = path.read_bytes()
+    arguments = ["sync", "--target", str(state.target.path), "--timeout", "3s", "--verbose"]
+    assert main(arguments) == 0, capsys.readouterr().err
+    after = store.snapshot()
+    assert after.events == prior.events
+    assert store.index_path.read_bytes() != before_index
+    index = json.loads(store.index_path.read_bytes())
+    source = SourceIdentity("antigravity", state.sid)
+    previous = json.loads(before_index)
+    source_losses = {
+        item["reason"]: item["count"]
+        for item in previous["sessions"][source.key]["source_losses"]
+    }
+    source_losses["antigravity.omitted_auxiliary_records"] += 1
+    expected_losses = [
+        {"reason": reason, "count": count} for reason, count in sorted(source_losses.items())
+    ]
+    assert index["sessions"][source.key]["source_losses"] == expected_losses
+    assert index["sessions"][source.key]["projection_losses"] == previous["sessions"][source.key][
+        "projection_losses"
+    ]
+    assert index["losses"] == expected_losses
+    assert index["segments"] == previous["segments"]
+    assert path.read_bytes() == native_bytes and state.target.path.read_bytes() == descriptor
+    stable_index = store.index_path.read_bytes()
+    assert main(arguments) == 0, capsys.readouterr().err
+    assert store.index_path.read_bytes() == stable_index
+    assert store.snapshot().events == prior.events and path.read_bytes() == native_bytes
