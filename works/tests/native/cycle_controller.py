@@ -568,12 +568,17 @@ class Cycle:
 
     def _retain_failed_core(self):
         """Existing owned PTY bytes, private and failure-only; never affect failure."""
+        self.report.pop("premature_output_sha256", None)
         with suppress(Exception):
             if self.view is None or type(self.view.status) is not int:
                 return
-            if not isinstance(self.view.output, bytes | bytearray):
+            # The qualified attached client keeps bytes erased from the final screen.
+            raw = getattr(getattr(self.view, "client", None), "output", None)
+            if not isinstance(raw, bytes | bytearray) or not raw:
+                raw = self.view.output
+            if not isinstance(raw, bytes | bytearray):
                 return
-            raw = bytes(self.view.output)
+            raw = bytes(raw)
             if len(raw) > DIAGNOSTIC_LIMIT:
                 return
             descriptor = os.open(
@@ -583,6 +588,7 @@ class Cycle:
             )
             with os.fdopen(descriptor, "wb") as stream:
                 stream.write(raw)
+            self.report["premature_output_sha256"] = hashlib.sha256(raw).hexdigest()
 
     def wait(self, name, actions, seen, predicate):
         self.report["wait_call_line"] = sys._getframe(1).f_lineno
@@ -603,9 +609,6 @@ class Cycle:
                 raise AssertionError("Claude owning helper permanently refused init")
             if self.view.status is not None:
                 self.report["premature_foreground_exit"] = self.view.status
-                self.report["premature_output_sha256"] = hashlib.sha256(
-                    self.view.output
-                ).hexdigest()
                 # Verbose Core diagnostics stay in the private retainer, not
                 # in the existing public controlled-frame projection.
                 if isinstance(self.report.get("last_frame"), dict):

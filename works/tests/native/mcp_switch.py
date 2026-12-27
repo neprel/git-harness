@@ -451,6 +451,7 @@ class Switch(Cycle):
                     "-m",
                     "git_harness",
                     "run",
+                    *(["--verbose"] if client == "codex" else []),
                     "--target",
                     str(self.cwd),
                     "--harness",

@@ -51,6 +51,9 @@ def test_premature_core_bytes_survive_cleanup_privately_and_not_public(tmp_path)
             case.wait("antigravity", [], {}, lambda _: False)
         private = case.out / "premature-core.private.txt"
         assert private.read_bytes() == token and stat.S_IMODE(private.stat().st_mode) == 0o600
+        import hashlib
+
+        assert case.report["premature_output_sha256"] == hashlib.sha256(token).hexdigest()
         retain_private_evidence(root, retained)
         public = tmp_path / "public"
         public.mkdir()
@@ -82,6 +85,7 @@ def test_core_capture_error_preserves_primary_failure(tmp_path, monkeypatch):
     with pytest.raises(AssertionError, match="Core/native exited before required evidence"):
         case.wait("antigravity", [], {}, lambda _: False)
     assert not (case.out / "premature-core.private.txt").exists()
+    assert "premature_output_sha256" not in case.report
 
 
 def test_core_capture_refuses_oversize_and_existing_destination(tmp_path):
@@ -91,7 +95,13 @@ def test_core_capture_refuses_oversize_and_existing_destination(tmp_path):
     with pytest.raises(AssertionError):
         case.wait("antigravity", [], {}, lambda _: False)
     destination = case.out / "premature-core.private.txt"
-    assert not destination.exists()
+    assert not destination.exists() and "premature_output_sha256" not in case.report
+    case.view.output = bytearray(b"bounded screen must not hide an oversized stream")
+    case.view.client = SimpleNamespace(output=bytearray(b"x" * (DIAGNOSTIC_LIMIT + 1)))
+    with pytest.raises(AssertionError):
+        case.wait("antigravity", [], {}, lambda _: False)
+    assert not destination.exists() and "premature_output_sha256" not in case.report
+    del case.view.client
     destination.write_bytes(b"existing private evidence")
     case.view.output = bytearray(b"replacement must not overwrite")
     with pytest.raises(AssertionError):
@@ -1975,3 +1985,82 @@ def test_actual_cycle_capsule_finally_copy_and_projection_preserve_primary(tmp_p
             assert (out / "observations/controller.json").is_file()
         assert "SECRET" not in (out / "report.json").read_text()
     assert not private.exists()
+
+
+def test_mcp_codex_core_verbose_preserves_same_cli_conflict(
+    tmp_path, workspace, monkeypatch, capsys
+):
+    import ast
+    import importlib
+
+    from git_harness.cli import build_parser, main
+    from git_harness.errors import ExitCode, GitHarnessError
+    from tests.native import mcp_switch
+
+    calls = []
+    case = SimpleNamespace(
+        cwd=workspace.work, pane=SimpleNamespace(start=lambda *args: calls.append(args))
+    )
+    tree = ast.parse(Path(mcp_switch.__file__).read_text())
+    run = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "run")
+    launch = next(
+        n
+        for n in ast.walk(run)
+        if isinstance(n, ast.Expr)
+        and isinstance(n.value, ast.Call)
+        and ast.unparse(n.value.func) == "self.pane.start"
+    )
+    exec(
+        compile(ast.Module(body=[launch], type_ignores=[]), mcp_switch.__file__, "exec"),
+        {"self": case, "sys": __import__("sys"), "client": "codex"},
+    )
+    ((argv, cwd),) = calls
+    assert cwd == workspace.work
+    command = importlib.import_module("git_harness.commands.run")
+    monkeypatch.chdir(workspace.work)
+    for key, value in workspace.environment.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.setattr(command, "confirm_running", lambda *args, **kwargs: True)
+    monkeypatch.setattr(
+        command,
+        "configure_selected",
+        lambda *args, **kwargs: SimpleNamespace(setup_actions=(), warnings=()),
+    )
+    observed = []
+    conflict = GitHarnessError("owner_changed", "controlled conflict", ExitCode.CONFLICT)
+
+    def refused(target, store, adapters, environment, selected, timeout, **kwargs):
+        observed.append((target.path, selected))
+        raise conflict
+
+    monkeypatch.setattr(command, "interactive", refused)
+    plain = [value for value in argv[5:] if value != "--verbose"]
+    assert main(plain) == 6
+    ordinary = capsys.readouterr().err
+    assert "owner_changed" not in ordinary
+    assert main([plain[0], "--verbose", *plain[1:]]) == 6
+    verbose = capsys.readouterr().err
+    assert "owner_changed: controlled conflict" in verbose
+    assert len(observed) == 2 and observed[0] == observed[1]
+    assert observed[0][1] == "codex" and not observed[0][0].exists()
+    assert build_parser().parse_args(argv[5:]).verbose is True
+
+
+def test_premature_stream_is_selected_once_and_hashes_the_retained_bytes(tmp_path):
+    import hashlib
+
+    case = ended_cycle(tmp_path, output=b"final screen")
+    samples = []
+
+    class AttachedClient:
+        @property
+        def output(self):
+            samples.append(True)
+            return bytearray(b"PRIVATE_STREAM" if len(samples) == 1 else b"DIFFERENT_STREAM")
+
+    case.view.client = AttachedClient()
+    with pytest.raises(AssertionError, match="Core/native exited before required evidence"):
+        case.wait("codex", [], {}, lambda _: False)
+    raw = (case.out / "premature-core.private.txt").read_bytes()
+    assert raw == b"PRIVATE_STREAM" and samples == [True]
+    assert case.report["premature_output_sha256"] == hashlib.sha256(raw).hexdigest()

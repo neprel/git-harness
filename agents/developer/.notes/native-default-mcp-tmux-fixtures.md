@@ -4,8 +4,10 @@ title: Verify default MCP and real tmux at actual lifecycle boundaries
 description: Real native switching fixtures must separate discovery, visible ownership and post-exit durability without replacing native defaults.
 generated:
   by: developer/1
-  at: "2026-12-23T11:08:59.658695+00:00"
+  at: "2026-12-27T19:40:32.511368+00:00"
 x-workspace-sources:
+  - {task: TASK-108, path: works/tests/unit/test_tmux_switch.py}
+  - {task: TASK-108, path: probes/TASK-108-runtime-boundaries/FINDINGS.md}
   - {task: TASK-087, revision: 3a4dd5e4b9438575b566c3df94a1870102b40139, path: works/tests/native/mcp_switch.py}
   - {task: TASK-087, path: probes/TASK-087-realistic-mcp-and-native-tmux-switching/FINDINGS.md}
 ---
@@ -19,3 +21,5 @@ An attached owned tmux client/privatePTY is a different physical terminal precon
 Fixture trust is only the exact disposable project/private Native profile; preserve unrelated/untrusted decisions and generated optional startup/exposure defaults. It is not production auto-trust or prior catalog-absence cause proof. Required-server standalone controls do not substitute for default workflow proof.
 
 Applicability: named Linux and Darwin ARM64 composition passed strict actual tool/history/exit/worker gates in CI51313079679 (public1ad/works=c6). No all-pairs/universal readiness or historical-owner-cause claim. Raw synthetic buffers remain local; Git holds safe findings/controls.
+
+TASK-108 owned Python/tmux controls on Linux3.12 and Darwin show a distinct diagnostic boundary: restoring the alternate screen can leave capture-pane with only a dead-pane banner even though the qualified attached client's already-buffered PTY bytes contain the fixed error. The final screen is not the whole terminal stream. Reuse the existing bounded private failure file for those buffered bytes when available, falling back to the original direct-View bytes; select once and hash exactly the bytes successfully retained. Keep normal-exit/recipient assertions, bounds,0600, exclusive destination and observer-primary behavior. The stream can span earlier phases and is diagnostic data, not live process authority or proof of a historical Native cause. The actual failing Native Core6 remains unattributed until its own recoverable code exists; no retry or output reconstruction follows from this control.

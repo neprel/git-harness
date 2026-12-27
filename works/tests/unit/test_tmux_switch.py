@@ -185,6 +185,38 @@ def test_owned_attached_client_preserves_pane_foreground_and_logical_input(works
         pane.write(b"\x1b[B")
         asyncio.run(wait(lambda: pane.status is not None))
         assert pane.status == 0 and "GOT:1b4f42" in pane.capture()
+        # A later foreground can erase its error from the final alternate screen.
+        # The same attached, owned PTY still contains the already observed bytes.
+        clear = workspace.root / "clear-alternate-screen"
+        marker = b"SYNTHETIC_PRIVATE_TERMINAL_CONFLICT"
+        program = (
+            "import os,sys,time;from pathlib import Path;"
+            "os.write(1,b'\\x1b[?1049h\\x1b[2J" + marker.decode() + "');"
+            "clear=Path(sys.argv[1])\n"
+            "while not clear.exists():time.sleep(.01)\n"
+            "os.write(1,b'\\x1b[2J\\x1b[?1049l');raise SystemExit(6)"
+        )
+        pane.start([sys.executable, "-I", "-c", program, str(clear)], workspace.work)
+        asyncio.run(wait(lambda: marker in pane.client.output))
+        clear.touch()
+        asyncio.run(wait(lambda: pane.status is not None))
+        assert pane.status == 6 and marker.decode() not in pane.capture()
+        from tests.native.cycle_controller import Cycle
+
+        case = object.__new__(Cycle)
+        case.out = workspace.root / "evidence"
+        case.out.mkdir()
+        case.view, case.server, case.report = pane, SimpleNamespace(rejections=[]), {}
+        case.frame = lambda *_: ""
+        with pytest.raises(AssertionError, match="Core/native exited before required evidence"):
+            case.wait("codex", [], {}, lambda _: False)
+        private = case.out / "premature-core.private.txt"
+        retained = private.read_bytes()
+        assert marker in retained
+        import hashlib
+
+        assert case.report["premature_output_sha256"] == hashlib.sha256(retained).hexdigest()
+        assert private.stat().st_mode & 0o777 == 0o600
     finally:
         pane.dispose()
 
