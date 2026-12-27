@@ -122,6 +122,22 @@ Correct these affected claims directly and return to the original reviewer with 
 
 Mind: recalled native-result-retention and existing runtime-image/source-presentation lessons. These logs establish new boundaries, not a reusable proven cause; no duplicate capture.
 
+
+### Corrected diagnostic-source readiness — 2026-12-27
+**READY for the manager-owned combined changed-source hosted qualification at fa2e1fde. No concrete blocker remains in this bounded correction packet.** This is readiness for the necessary hosted classification under b508837b/53d7fdf3, NOT formal108 ACCEPT, resolved macOS qualification, a hosted green or final release readiness. AC4–6 remain open.
+
+Independently inspected the exact ten-TEST-path delta and causal controls. Existing Run/MCP discovery conditions retain short-circuit getter order, outcomes and strict identity/profile/target/entry checks; only finite predicate/closed exception categories enter existing reasons/context. The partial subprocess stand-in supplies the real TimeoutExpired type, preserving actual uncaptured Core1 rather than masking it with AttributeError. The actual Framework venv controls pass, so no conjectured matcher relaxation is present and the hosted refusal remains unknown.
+
+Claude's common-history oracle now preserves every prior ID/full DTO, requires unique identities and exactly two new events, checks existing chronological_union order/dependencies and the strict original Inbox USER/reply/content/provenance/receiving source. The owning selected-file→Adapter→Core same/different-source late-clock controls demonstrate the old slice counterexample; independent missing/mutation/duplicate/extra/source/content/order negatives retain refusal. Native byte-prefix assertions remain unchanged. Snapshot.source may identify the last chronological prior event, so new-pair provenance supplies receiving identity without imposing a false common-tail source invariant. Producer/consumer labels match this identity guarantee. This proves a TEST contract correction, not the historical failed conjunct.
+
+Direct Inbox keeps its exact /exit echo and fresh Enter guards. Already-computed frame/output and closed primary location are saved through the same bounded private outputs before cleanup; success behavior, observer-error primary identity, cleanup separation and public omission have focused controls. No additional screen/SDK query, key, deadline, UI parsing policy, product change, logger, workflow or diagnostic framework is introduced.
+
+Verified final log7852P/32D/224.96s and coverage JSON5583/6552 actual branches (85.2106%; combined90.3577%). The affected standalone3.12 log records276P/1D; the ownedPython/MCP/tmux window records1P/1.58s under the original ten-second oracle. Reused adequate197/287 affected results, global lint/403format/map and unchanged fresh29/source115 package checks. Direct filesystem blob comparison of496 selected product/TEST/docs/scripts/workflow/config entries equals frozenfa2e1fde; committed product/docs/workflows/configuration remain c5. Shared index artifacts do not alter this direct-byte verification; no peer staging was changed.
+
+CI52033089046 remains FAIL with its actual full Linux Native and scoped macOS passes retained. The original macOS current-recognition refusal, Claude composite failure and direct echo cause remain unknown; no original failed result is relabeled or private payload reconstructed. Manager may proceed with the ONE combined standard seven-job changed-source run already authorized. No extra Native execution, unchanged retry, gate waiver or publication is authorized here. Three exact-final-SHA greens, build-only Release, final independent readiness and manager delivery remain required. Task stays in review pending manager disposition; worker remains stopped absent a concrete finding.
+
+Mind: reused native-result-retention, chronological identity and runtime-image lessons. Existing probe records the causal controls and uncertainty; no duplicate knowledge capture.
+
 ## Decisions and history
 Owner's operative goals include runtime-family removal, Claude socket and five-second timestamp-oriented collection WITHOUT persistent source checkpoints. Preserve behavior/data rather than restoring the removed owner ledger. Chronological common merge does not alter native files or guarantee native shared-view synchronization.
 
