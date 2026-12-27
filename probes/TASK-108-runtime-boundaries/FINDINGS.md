@@ -856,3 +856,6 @@ Manager0ee70a44 selected the preceding12,819,546byte derived COMPLETE contract. 
 
 
 Frozen4b8d full check completed2F/8046P/32D with502unchanged/85.200974%branch. Exact failures were old cancellation COMPLETE mocks missing required normalpublisher fields; after those were filled, the manually passed signal.Signals enum still differed from actualOS integer. 93230d5e fixes only mockshape/callbackargument plus helper E501 split, all originalprimary/progress/cleanup assertions unchanged. Intermediate2F444P and earlier E501 are not pass claims. Final446affectedP/globalRuff403formatP; current312/coherent replacement pending. No runtime/admission change or NativeCIexecution.
+
+
+Final corrected93230d5e verification:8048P/32NativeD/254.88s, actual5596/6568branch=85.2009744214%;502selected source/workflow bytes equalcommitted before/after/current.446affectedP EACH3.13/3.12/globalRuff403formatP. `/tmp/task108-complete-report-{default.txt,coverage.json,frozen-before.json,frozen-after.json,final-affected,final-py312,final-ruff,final-format,parity.json}`. Currentunchanged75a333wheel115resources/sdist134existinglocalfiles/privateomission verified; unchangedfresh29 offline package proofs reused at runtime scope. Temporary312envremoved/noactivehandles. OriginalR1 source-readiness submission only, no NativeCI/retry/publication or actualhostedcause claim.
