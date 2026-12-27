@@ -155,6 +155,16 @@ CI52076236837 remains terminal FAIL4/7 with its actual client/cycle positives an
 
 Mind: recalled minimum sufficient complexity, actual synthetic-child origin and primary-result/retention separation. Existing scoped developer capture8f2d8bf4 and probe preserve causal evidence/unknowns; no duplicate note capture.
 
+
+### RETURN — AG nested public synchronization, CI52081144857, 2026-12-27
+**RETURN to developer/1: BLOCKER.** Reviewed/pushed14d53e01 (TEST9e94401b/productc5) fails required Linux Native job161037932923 in AG nested checkpoint/controller536. Exact public command returns6 with closed error_code3=history_conflict, reason0; actual Native available/idle, core_events2/read_events4, provider2+aux1. Thus the code category is now known, but the inner HistoryConflict branch is not. Readable Native events do not waive required public sync0 or saved-history correctness. Prior source readiness and old failures remain scoped history.
+
+Minimum next work is one bounded causal-root proposal/control using actual Core periodic checkpoint_running and explicit public main sync against the owning AG SQLite known source. Coordinate overlap through an existing read/publication seam and observe the actual thrown conflict in the control. Distinguish common snapshot consistency, registration/source-location changes, owning backup/input changes and conflicting event identities; retain exact Native rows/IDs/provenance and descriptor/action identity. Separate legitimate collector publication from foreign selection/source mutation, with independent refusal controls. Do not add a logger, string registry, automatic retry, long lock around Native I/O or expected6 to bypass the failure. No product or fixture semantic correction follows merely from the error category; return a demonstrated mechanism and minimum correction before implementation.
+
+Selected sanitized log/artifact17964308086 are `/tmp/task108-ci52081144857-native-linux.txt` and `.zip`. Linux Claude4/Codex3/OpenCode5/Pi2/cycle3/foundations pass in this run. Other jobs, including macOS, are still manager-observed; this is an early concrete failure return, not a terminal workflow claim. Preserve all actual scoped positives and historical unknowns. No new Native/CI run, unchanged retry, timeout/exit/recipient guard relaxation or publication is authorized by this verdict. Corrective source returns directly to original R1 after applicable causal checks; manager retains execution disposition.
+
+Mind: recalled source/presentation separation, primary-result/retention and short serialization around Native collection. Closed error narrows the boundary but no new root cause is proved; no duplicate capture.
+
 ## Decisions and history
 Owner's operative goals include runtime-family removal, Claude socket and five-second timestamp-oriented collection WITHOUT persistent source checkpoints. Preserve behavior/data rather than restoring the removed owner ledger. Chronological common merge does not alter native files or guarantee native shared-view synchronization.
 
