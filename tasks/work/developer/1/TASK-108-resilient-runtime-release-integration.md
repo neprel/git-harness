@@ -303,6 +303,16 @@ Codex3/Pi2, other Claude3/OpenCode4 and AG foundation positives remain scoped ev
 
 Mind: recalled primary result versus retention, source/presentation authority and minimum sufficient complexity. New failure sites establish separate boundaries, not a reusable root cause; no duplicate capture.
 
+
+### Current RETURN extended — terminal macOS source/retention boundaries
+CI52141121213 is terminal4P/2F/one ENV/unexecuted macOS portable cancellation. The cancelled cell has runner_id0/steps[] and capacity annotations; it is not a portable source failure or green. Independently inspected macOS artifact17990496449 (`/tmp/task108-ci52141121213-native-macos.{zip,txt}`). Mac Claude4 now PASS atc0ab, providing actual USER/history qualification for that source; Mac Codex3/OpenCode5/AG3 also pass. Preserve these scoped positives and the separate Linux RETURN groups; no common cause or old-failure relabeling.
+
+**Pi remains BLOCKER:** controller464 full registration equality fails, with receiving SID/logical/harness/actions/import/top comparisons true and source-coordinate comparison false. The exact source field/value remains unknown; SDK idle and owner-live facts do not authorize ignoring it. Minimum causal assessment uses existing actual Core import/parent publication/SDK callback with a parent checkpoint/finish source-retention observation during idle, comparing exact deltas through owning data-origin/preserve semantics. Known canonical monotonic enrichment may justify a minimal pure relation only after proof; changed source/profile/import/context/unknown fields must remain refusal. No blanket HISTORY_FIELDS exclusion, stale SDK success or pin reset.
+
+**Cycle remains BLOCKER/evidence gap:** macOS900/watchdog124/incomplete report has no inner stage/primary. Source writes controller.json only after cleanup and overwrites progress through cleanup/provider stages; outer copying is already in finally. Minimum retention proposal reuses the same bounded atomic controller output at existing semantic boundaries and beginning cleanup, preserving the last meaningful phase separately from cleanup. Actual nested owned TERM/copy-error/primary-before-tempdelete controls must prove the existing private-copy/closed-projection chain before execution; no new collector, timer, query, watchdog/grace, raw public data or guessed startup/cleanup cause.
+
+a5147dd7 resolves the narrow reviewed MCP failure-copy ordering gap; the 954 exit/watcher/cycle finite diagnostics preserve required outcomes at their affected scope. Startup observation-sharing is separately bounded and unsubmitted. This update extends the existing RETURN once in place; no new move, task, estimate, Native/CI execution or unchanged retry is granted. All watchers are stopped. Developer retains observation authority when authorized; manager dispositions execution/delivery. Mind: existing source-coordinate and primary-retention lessons reused, no new root cause capture.
+
 ## Decisions and history
 Owner's operative goals include runtime-family removal, Claude socket and five-second timestamp-oriented collection WITHOUT persistent source checkpoints. Preserve behavior/data rather than restoring the removed owner ledger. Chronological common merge does not alter native files or guarantee native shared-view synchronization.
 
