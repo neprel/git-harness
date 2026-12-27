@@ -716,15 +716,30 @@ def bounded_case(args):
                 from git_harness.session import atomic_json
 
                 report = {"result": "incomplete", "client": args.client, "suite": args.suite}
-                with suppress(OSError, ValueError):
+                prior_outcome = "read-error"
+                try:
                     if args.report.stat().st_size <= FAILURE_REPORT_LIMIT:
                         prior = json.loads(args.report.read_text())
-                        if (
-                            type(prior) is dict
-                            and prior.get("client", args.client) == args.client
+                        if type(prior) is not dict:
+                            prior_outcome = "JSON-invalid"
+                        elif (
+                            prior.get("client", args.client) == args.client
                             and prior.get("suite", args.suite) == args.suite
                         ):
                             report = prior  # Preserve the existing functional/progress result.
+                            prior_outcome = "accepted"
+                        else:
+                            prior_outcome = "scope-rejected"
+                    else:
+                        prior_outcome = "overbound"
+                except FileNotFoundError:
+                    prior_outcome = "absent"
+                except ValueError:
+                    prior_outcome = "JSON-invalid"
+                except OSError:
+                    pass
+                with suppress(Exception):
+                    print("native_watchdog_prior: " + prior_outcome, file=sys.stderr, flush=True)
                 report["case_watchdog"] = facts
                 try:
                     args.report.parent.mkdir(parents=True, exist_ok=True)

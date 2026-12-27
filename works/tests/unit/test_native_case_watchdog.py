@@ -112,8 +112,10 @@ def test_real_case_timeout_preserves_prior_result_output_and_reaps_detached_chil
     assert report["case_watchdog"] == expected
     assert args.report.stat().st_mode & 0o777 == 0o644
     assert not psutil.pid_exists(int(args.report.with_suffix(".pid").read_text()))
+    captured = capsys.readouterr()
+    assert captured.err.splitlines().count("native_watchdog_prior: accepted") == 1
     if interruption == "timeout":
-        assert "owned partial output" in capsys.readouterr().out
+        assert "owned partial output" in captured.out
     assert {s: signal.getsignal(s) for s in old_handlers} == old_handlers
 
 
@@ -169,6 +171,111 @@ def test_capture_error_before_spawn_reports_closed_incomplete_without_masking_er
     assert args.report.stat().st_mode & 0o777 == 0o644
 
 
+@pytest.mark.parametrize(
+    ("mode", "outcome"),
+    [
+        ("absent", "absent"),
+        ("permission", "read-error"),
+        ("malformed", "JSON-invalid"),
+        ("invalid-type", "JSON-invalid"),
+        ("overbound", "overbound"),
+        ("foreign-client", "scope-rejected"),
+        ("foreign-suite", "scope-rejected"),
+        ("accepted", "accepted"),
+        ("stderr-error", "accepted"),
+    ],
+)
+def test_watchdog_prior_observation_is_closed_once_and_preserves_report_and_primary(
+    tmp_path, monkeypatch, capsys, mode, outcome
+):
+    report = tmp_path / "PRIVATE-report.json"
+    prior = {"exit": 1, "failures": 1, "private": "PRIVATE_VALUE"}
+    contents = {
+        "malformed": "PRIVATE_INVALID_JSON",
+        "invalid-type": '["PRIVATE_VALUE"]',
+        "foreign-client": '{"client":"PRIVATE_CLIENT"}',
+        "foreign-suite": '{"suite":"PRIVATE_SUITE"}',
+        "overbound": " " * (run_native.FAILURE_REPORT_LIMIT + 1),
+    }.get(mode, json.dumps(prior))
+    if mode != "absent":
+        report.write_text(contents)
+    reads, stats = [], []
+    original_read, original_stat = Path.read_text, Path.stat
+
+    def read(path, *args, **kwargs):
+        if path == report:
+            reads.append(path)
+            if mode == "permission":
+                raise PermissionError("PRIVATE_ERROR")
+        return original_read(path, *args, **kwargs)
+
+    def stat(path, *args, **kwargs):
+        if path == report:
+            stats.append(path)
+        return original_stat(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", read)
+    monkeypatch.setattr(Path, "stat", stat)
+
+    def capture(*args, **kwargs):
+        raise subprocess.TimeoutExpired(["PRIVATE_COMMAND"], 900)
+
+    monkeypatch.setattr(run_native.Processes, "capture", capture)
+    stderr = sys.stderr
+    writes = []
+    if mode == "stderr-error":
+
+        class FailedObservation:
+            def write(self, value):
+                if value.startswith("native_watchdog_prior:"):
+                    writes.append(value)
+                    raise OSError("PRIVATE_OBSERVER_ERROR")
+                return stderr.write(value)
+
+            def flush(self):
+                stderr.flush()
+
+        monkeypatch.setattr(sys, "stderr", FailedObservation())
+    args = SimpleNamespace(
+        suite="cycle",
+        client="codex",
+        manifest=None,
+        report=report,
+        case_timeout=900,
+        inside=False,
+        isolation_only=False,
+        linux_sudo=False,
+        task059_comparison=False,
+    )
+    assert run_native.bounded_case(args) == 124
+    assert len(stats) == 1
+    assert len(reads) == (0 if mode in {"absent", "overbound"} else 1)
+    value = json.loads(original_read(report))
+    expected = (
+        prior
+        if outcome == "accepted"
+        else {"result": "incomplete", "client": "codex", "suite": "cycle"}
+    )
+    assert value == {
+        **expected,
+        "case_watchdog": {
+            "exit": 124,
+            "error_type": "TimeoutExpired",
+            "captured_cleanup_complete": True,
+            "timeout_seconds": 900,
+        },
+    }
+    captured = capsys.readouterr()
+    observations = [
+        line for line in captured.err.splitlines() if line.startswith("native_watchdog_prior:")
+    ]
+    if mode == "stderr-error":
+        assert writes == ["native_watchdog_prior: accepted"] and observations == []
+    else:
+        assert observations == ["native_watchdog_prior: " + outcome]
+    assert "PRIVATE" not in captured.out + captured.err
+
+
 def test_real_pytest_stack_dump_is_diagnostic_and_released_test_still_passes(tmp_path, processes):
     test = tmp_path / "test_diagnostic.py"
     test.write_text("import os\ndef test_wait():\n    assert os.read(0,1)==b'r'\n")
@@ -206,7 +313,9 @@ def test_real_pytest_stack_dump_is_diagnostic_and_released_test_still_passes(tmp
 
 @pytest.mark.darwin_kernel
 @pytest.mark.parametrize("mode", ["valid", "writer_error", "invalid_prior"])
-def test_actual_darwin_watchdog_outer_inner_share_ci_relative_report(tmp_path, monkeypatch, mode):
+def test_actual_darwin_watchdog_outer_inner_share_ci_relative_report(
+    tmp_path, monkeypatch, capsys, mode
+):
     """Real helper processes/policy; hold before isolation, never invoke a Native client."""
     import shutil
     import tempfile
@@ -331,3 +440,14 @@ def test_actual_darwin_watchdog_outer_inner_share_ci_relative_report(tmp_path, m
             assert "case" not in value and "phase" not in value
         assert {s: signal.getsignal(s) for s in previous} == previous
         assert inner and not inner[0].is_running()
+        outcome = {
+            "valid": "accepted",
+            "writer_error": "absent",
+            "invalid_prior": "scope-rejected",
+        }[mode]
+        observations = [
+            line
+            for line in capsys.readouterr().err.splitlines()
+            if line.startswith("native_watchdog_prior:")
+        ]
+        assert observations == ["native_watchdog_prior: " + outcome]
