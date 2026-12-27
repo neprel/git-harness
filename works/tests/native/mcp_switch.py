@@ -266,7 +266,8 @@ class Switch(Cycle):
 
     def progress(self, phase):
         self.report["stage"] = phase
-        (self.out / "controller.json").write_text(json.dumps(self.report))
+        with suppress(Exception):
+            self.capture_report()
 
     def visible_selection(self, facts):
         assert len(json.dumps(facts).encode()) <= DIAGNOSTIC_LIMIT

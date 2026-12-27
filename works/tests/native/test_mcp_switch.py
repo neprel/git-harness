@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 import traceback
+from contextlib import suppress
 from pathlib import Path
 
 import pytest
@@ -18,6 +19,15 @@ pytestmark = pytest.mark.native
 
 
 def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path):
+    from scripts.run_native import write_incomplete_report
+
+    progress = getattr(getattr(request.config, "option", None), "native_progress_report", None)
+
+    def checkpoint(phase, controller=None):
+        with suppress(Exception):
+            write_incomplete_report(progress, "native-mcp-tmux", phase, controller=controller)
+
+    checkpoint("entry")
     assert (
         sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
     ) or (sys.platform == "darwin" and platform.machine() in {"arm64", "x86_64"})
@@ -45,6 +55,7 @@ def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path)
                 "sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name='__main__')"
             )
             try:
+                checkpoint("controller-wait")
                 result = run_audited_client(
                     [
                         sys.executable,
@@ -65,11 +76,13 @@ def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path)
                     },
                     cwd=private,
                 )
+                checkpoint("controller-return")
                 (out / "stdout").write_bytes(result.stdout)
                 (out / "stderr").write_bytes(result.stderr)
                 report["audited_exit"] = result.returncode
                 state = json.loads((evidence / "controller.json").read_text())
                 report["controller"] = state
+                checkpoint("oracles")
                 assert result.returncode == 0
                 assert state["result"] == "passed" and not state.get("cleanup_failed")
                 assert state["native_search"] in ([False, False], [True, False])
@@ -135,15 +148,21 @@ def test_generated_mcp_and_native_tmux_survive_managed_switch(request, tmp_path)
                 )
             finally:
                 primary = sys.exception()
+                checkpoint("workspace-teardown")
                 try:
                     if evidence.exists():
                         shutil.copytree(evidence, out / "observations")
                 except BaseException:
                     if primary is None:
                         raise
-    except BaseException:
+    except BaseException as error:
+        report["error"] = type(error).__name__
         report["traceback"] = traceback.format_exc()
-        if (out / "observations/controller.json").exists():
-            report["controller"] = json.loads((out / "observations/controller.json").read_text())
-        record_failure(out, "native-mcp-tmux", report)
+        with suppress(Exception):
+            retained = out / "observations/controller.json"
+            if retained.exists() and retained.stat().st_size <= 2 * 1024**2:
+                report["controller"] = json.loads(retained.read_text())
+        with suppress(Exception):
+            facts = record_failure(out, "native-mcp-tmux", report)
+            checkpoint("workspace-teardown", facts)
         raise

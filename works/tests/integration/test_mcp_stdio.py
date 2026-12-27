@@ -4,6 +4,8 @@ import asyncio
 import json
 import os
 import sys
+import traceback
+from contextlib import suppress
 from pathlib import Path
 
 import psutil
@@ -18,7 +20,14 @@ PROGRAM = Path(__file__).parents[1] / "support/mcp_program.py"
 
 
 @pytest.fixture
-def context(workspace, processes):
+def context(workspace, processes, request):
+    from scripts.run_native import write_incomplete_report
+
+    progress = request.config.getoption("--native-progress-report", default=None)
+    observed = request.node.name == "test_explicit_run_owns_new_windows_and_continues_after_mcp_eof"
+    if observed:
+        with suppress(Exception):
+            write_incomplete_report(progress, "mcp-owned-windows", "entry")
     owner = processes.spawn(
         [sys.executable, "-I", "-c", "import signal;print('ready',flush=True);signal.pause()"]
     )
@@ -34,9 +43,14 @@ def context(workspace, processes):
     params = StdioServerParameters(
         command=sys.executable, args=[str(PROGRAM), "mcp"], cwd=str(workspace.work), env=environment
     )
-    yield params, target, root
-    if target.path.exists():
-        stop_workers(target, 5)
+    try:
+        yield params, target, root
+    finally:
+        if observed:
+            with suppress(Exception):
+                write_incomplete_report(progress, "mcp-owned-windows", "workspace-teardown")
+        if target.path.exists():
+            stop_workers(target, 5)
 
 
 @pytest.mark.parametrize("mode", ["2026-07-28", "legacy"])
@@ -111,7 +125,7 @@ def test_real_protocol_and_cli_tools_preserve_data_then_workers_survive_eof(
 
 
 @pytest.mark.native
-def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
+def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context, request):
     import fcntl
     import shutil
     import subprocess
@@ -119,147 +133,183 @@ def test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(context):
     from git_harness.session import process_alive
 
     params, _, root = context
-    binary = shutil.which("tmux", path="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
-    assert binary is not None
-    params.env["PATH"] = str(Path(binary).parent) + os.pathsep + params.env.get("PATH", "")
-    release = root / "release"
-    release.touch()
-    socket = None
-    owners = []
-    windows = []
-    last_states = []
+    from scripts.run_native import write_incomplete_report
+    from tests.support.native_isolation import record_failure
 
-    async def exercise():
-        nonlocal socket
-        results = []
-        async with Client(params, mode="2026-07-28") as client:
-            for name in ("recipient $(touch injected)", "another recipient"):
-                directory = Path(params.cwd) / name
-                directory.mkdir()
-                reply = await client.call_tool("run", {"target": str(directory), "harness": "fake"})
-                result = reply.structured_content
-                assert result["exit_code"] in (0, 5) and result["status"] in (
-                    "starting",
-                    "registered",
-                ), result
-                socket = result["socket"]
-                windows.append(result["window"])
-                subprocess.run(
-                    [
-                        binary,
-                        "-S",
-                        socket,
-                        "set-window-option",
-                        "-t",
-                        result["window"],
-                        "remain-on-exit",
-                        "on",
-                    ],
-                    check=True,
-                    capture_output=True,
-                )
-                results.append(result)
-                target = Target(directory / ".harness/agent.json", directory)
-                async with asyncio.timeout(10):
-                    while not target.path.exists():
-                        await asyncio.sleep(0.01)
-                pane_pid = int(
-                    subprocess.check_output(
+    progress = request.config.getoption("--native-progress-report", default=None)
+
+    def checkpoint(phase, controller=None):
+        with suppress(Exception):
+            write_incomplete_report(progress, "mcp-owned-windows", phase, controller=controller)
+
+    try:
+        binary = shutil.which("tmux", path="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
+        assert binary is not None
+        params.env["PATH"] = str(Path(binary).parent) + os.pathsep + params.env.get("PATH", "")
+        release = root / "release"
+        release.touch()
+        socket = None
+        owners = []
+        windows = []
+        last_states = []
+
+        async def exercise():
+            nonlocal socket
+            results = []
+            async with Client(params, mode="2026-07-28") as client:
+                for name in ("recipient $(touch injected)", "another recipient"):
+                    directory = Path(params.cwd) / name
+                    directory.mkdir()
+                    reply = await client.call_tool(
+                        "run", {"target": str(directory), "harness": "fake"}
+                    )
+                    result = reply.structured_content
+                    assert result["exit_code"] in (0, 5) and result["status"] in (
+                        "starting",
+                        "registered",
+                    ), result
+                    socket = result["socket"]
+                    windows.append(result["window"])
+                    subprocess.run(
                         [
                             binary,
                             "-S",
                             socket,
-                            "display-message",
-                            "-p",
+                            "set-window-option",
                             "-t",
-                            result["pane"],
-                            "#{pane_pid}",
+                            result["window"],
+                            "remain-on-exit",
+                            "on",
                         ],
-                        text=True,
+                        check=True,
+                        capture_output=True,
                     )
+                    results.append(result)
+                    target = Target(directory / ".harness/agent.json", directory)
+                    async with asyncio.timeout(10):
+                        while not target.path.exists():
+                            await asyncio.sleep(0.01)
+                    pane_pid = int(
+                        subprocess.check_output(
+                            [
+                                binary,
+                                "-S",
+                                socket,
+                                "display-message",
+                                "-p",
+                                "-t",
+                                result["pane"],
+                                "#{pane_pid}",
+                            ],
+                            text=True,
+                        )
+                    )
+                    pane = psutil.Process(pane_pid)
+                    pane_identity = ProcessIdentity(pane.pid, pane.create_time())
+                    expected_program = str(PROGRAM.with_name("run_program.py"))
+                    candidates = []
+                    for process in [pane, *pane.children(recursive=True)]:
+                        argv = process.cmdline()
+                        if (
+                            process.uids().real != os.getuid()
+                            or str(directory) != process.cwd()
+                            or len(argv) != 4
+                            or argv[1] != expected_program
+                            or argv[3] != "new-owned"
+                        ):
+                            continue
+                        plan = Path(argv[2])
+                        assert plan.parent == root and plan.resolve() == plan
+                        request = json.loads(plan.read_bytes())
+                        assert (
+                            request["target"] == str(target.path) and request["harness"] == "fake"
+                        )
+                        assert request["native"] == str(root / "native")
+                        assert process.environ()["HOME"] == params.env["HOME"]
+                        runtime_image = process.exe()
+                        assert argv[0] in {sys.executable, runtime_image}
+                        assert process.cmdline() == argv
+                        candidates.append(process)
+                    assert len(candidates) == 1
+                    process = candidates[0]
+                    identity = ProcessIdentity(process.pid, process.create_time())
+                    from git_harness.session import process_descends
+
+                    assert process_descends(identity, pane_identity)
+                    assert process_alive(identity) is True
+                    assert read_registration(target)["fake"]["session_id"] == "new-owned"
+                    owners.append(RuntimeOwner(read_registration(target)["agent_id"], identity))
+                assert (
+                    results[0]["session"] == results[1]["session"]
+                    and results[0]["window"] != results[1]["window"]
                 )
-                pane = psutil.Process(pane_pid)
-                pane_identity = ProcessIdentity(pane.pid, pane.create_time())
-                expected_program = str(PROGRAM.with_name("run_program.py"))
-                candidates = []
-                for process in [pane, *pane.children(recursive=True)]:
-                    argv = process.cmdline()
-                    if (
-                        process.uids().real != os.getuid()
-                        or str(directory) != process.cwd()
-                        or len(argv) != 4
-                        or argv[1] != expected_program
-                        or argv[3] != "new-owned"
-                    ):
-                        continue
-                    plan = Path(argv[2])
-                    assert plan.parent == root and plan.resolve() == plan
-                    request = json.loads(plan.read_bytes())
-                    assert request["target"] == str(target.path) and request["harness"] == "fake"
-                    assert request["native"] == str(root / "native")
-                    assert process.environ()["HOME"] == params.env["HOME"]
-                    runtime_image = process.exe()
-                    assert argv[0] in {sys.executable, runtime_image}
-                    assert process.cmdline() == argv
-                    candidates.append(process)
-                assert len(candidates) == 1
-                process = candidates[0]
-                identity = ProcessIdentity(process.pid, process.create_time())
-                from git_harness.session import process_descends
+                assert results[0]["pane"] != results[1]["pane"]
+                assert not (Path(params.cwd) / "injected").exists()
+            assert all(process_alive(owner.process) is True for owner in owners)
 
-                assert process_descends(identity, pane_identity)
-                assert process_alive(identity) is True
-                assert read_registration(target)["fake"]["session_id"] == "new-owned"
-                owners.append(RuntimeOwner(read_registration(target)["agent_id"], identity))
-            assert (
-                results[0]["session"] == results[1]["session"]
-                and results[0]["window"] != results[1]["window"]
-            )
-            assert results[0]["pane"] != results[1]["pane"]
-            assert not (Path(params.cwd) / "injected").exists()
-        assert all(process_alive(owner.process) is True for owner in owners)
-
-    with release.open("rb") as gate:
-        fcntl.flock(gate, fcntl.LOCK_EX)
-        try:
-            asyncio.run(exercise())
-            fcntl.flock(gate, fcntl.LOCK_UN)
-
-            async def completed():
-                nonlocal last_states
-                async with asyncio.timeout(10):
-                    while True:
-                        states = [
-                            subprocess.check_output(
-                                [
-                                    binary,
-                                    "-S",
-                                    socket,
-                                    "display-message",
-                                    "-p",
-                                    "-t",
-                                    window,
-                                    "#{pane_dead}:#{pane_dead_status}",
-                                ],
-                                text=True,
-                            ).strip()
-                            for window in windows
-                        ]
-                        last_states = states
-                        if all(state == "1:0" for state in states):
-                            return
-                        await asyncio.sleep(0.01)
-
+        with release.open("rb") as gate:
+            fcntl.flock(gate, fcntl.LOCK_EX)
+            primary = None
             try:
-                asyncio.run(completed())
-            except TimeoutError as error:
-                raise AssertionError(f"owned window exit states: {last_states!r}") from error
-        finally:
-            fcntl.flock(gate, fcntl.LOCK_UN)
-            if socket is not None:
-                subprocess.run(
-                    [binary, "-S", socket, "kill-server"], capture_output=True, check=False
-                )
+                checkpoint("controller-wait")
+                asyncio.run(exercise())
+                checkpoint("controller-return")
+                fcntl.flock(gate, fcntl.LOCK_UN)
+
+                async def completed():
+                    nonlocal last_states
+                    async with asyncio.timeout(10):
+                        while True:
+                            states = [
+                                subprocess.check_output(
+                                    [
+                                        binary,
+                                        "-S",
+                                        socket,
+                                        "display-message",
+                                        "-p",
+                                        "-t",
+                                        window,
+                                        "#{pane_dead}:#{pane_dead_status}",
+                                    ],
+                                    text=True,
+                                ).strip()
+                                for window in windows
+                            ]
+                            last_states = states
+                            if all(state == "1:0" for state in states):
+                                return
+                            await asyncio.sleep(0.01)
+
+                try:
+                    checkpoint("oracles")
+                    asyncio.run(completed())
+                except TimeoutError as error:
+                    raise AssertionError(f"owned window exit states: {last_states!r}") from error
+            except BaseException as error:
+                primary = error
+                raise
+            finally:
+                checkpoint("workspace-teardown")
+                try:
+                    fcntl.flock(gate, fcntl.LOCK_UN)
+                    if socket is not None:
+                        subprocess.run(
+                            [binary, "-S", socket, "kill-server"], capture_output=True, check=False
+                        )
+                except BaseException:
+                    if primary is None:
+                        raise
+
+    except BaseException as error:
+        with suppress(Exception):
+            facts = record_failure(
+                root,
+                "mcp-owned-windows",
+                {"error": type(error).__name__, "traceback": traceback.format_exc()},
+            )
+            checkpoint("workspace-teardown", facts)
+        raise
 
 
 @pytest.mark.parametrize("change", [None, "sid", "birth", "target", "home", "entry"])

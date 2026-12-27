@@ -1130,6 +1130,8 @@ def test_delivery_stage_replaces_prior_checkpoint_facts_without_inheritance(tmp_
         (False, "phase"),
         (True, "result"),
         (False, "request-suite"),
+        (False, "native-mcp-tmux"),
+        (False, "mcp-owned-windows"),
     ],
 )
 def test_cycle_interrupt_progress_uses_same_closed_scope_at_both_boundaries(
@@ -1143,14 +1145,18 @@ def test_cycle_interrupt_progress_uses_same_closed_scope_at_both_boundaries(
     path = tmp_path / "report.json"
     suite = "acceptance" if change == "request-suite" else "cycle"
     original = run_native.NativeInterrupted(15)
+    selected_case = change if change in {"native-mcp-tmux", "mcp-owned-windows"} else "shared-cycle"
+    selected_phase = "workspace-teardown" if selected_case != "shared-cycle" else "completion-wait"
 
     def interrupt(*args, **kwargs):
         prior = {
             "result": "incomplete",
-            "case": "shared-cycle",
-            "phase": "completion-wait",
+            "case": selected_case,
+            "phase": selected_phase,
             "private": "SECRET",
         }
+        if selected_case != "shared-cycle":
+            prior["controller"] = {"error_type": "NativeInterrupted", "raw": "SECRET"}
         if change in {"client", "suite", "case", "phase", "result"}:
             prior[change] = {
                 "client": "claude",
@@ -1185,12 +1191,44 @@ def test_cycle_interrupt_progress_uses_same_closed_scope_at_both_boundaries(
     assert run_native.main((["--inside"] if inside else []) + argv) == 143
     value = json.loads(path.read_bytes())
     assert value["exit"] == 143 and value["interrupted_signal"] == 15
-    if change is None:
-        assert value["inner_progress"] == {
-            "result": "incomplete",
-            "case": "shared-cycle",
-            "phase": "completion-wait",
-        }
+    if change is None or selected_case != "shared-cycle":
+        expected = {"result": "incomplete", "case": selected_case, "phase": selected_phase}
+        if selected_case != "shared-cycle":
+            expected["controller"] = {"error_type": "NativeInterrupted"}
+        assert value["inner_progress"] == expected
     else:
         assert "inner_progress" not in value
     assert "SECRET" not in path.read_text() and "PRIVATE_PHASE" not in path.read_text()
+
+
+@pytest.mark.parametrize("case", ["native-mcp-tmux", "mcp-owned-windows"])
+def test_exact_later_cycle_node_progress_and_closed_primary(tmp_path, case):
+    path = tmp_path / "report.json"
+    run_native.write_incomplete_report(path, "shared-cycle", "workspace-teardown")
+    run_native.write_incomplete_report(path, case, "entry")
+    assert json.loads(path.read_bytes()) == {"result": "incomplete", "case": case, "phase": "entry"}
+    raw = path.read_bytes()
+    for wrong_case, wrong_phase in (("unknown-node", "entry"), (case, "PRIVATE_UNKNOWN_PHASE")):
+        run_native.write_incomplete_report(path, wrong_case, wrong_phase)
+        assert path.read_bytes() == raw
+    primary = {"error_type": "NativeInterrupted", "error_file": "run_native.py", "error_line": 12}
+    run_native.write_incomplete_report(
+        path, case, "controller-return", controller={**primary, "raw": "PRIVATE_BODY", "pid": 123}
+    )
+    run_native.write_incomplete_report(path, case, "workspace-teardown")
+    assert json.loads(path.read_bytes())["controller"] == primary
+    assert "PRIVATE" not in path.read_text() and "123" not in path.read_text()
+    # Cleanup may preserve only this exact node's validated prior primary.
+    other = "native-mcp-tmux" if case == "mcp-owned-windows" else "mcp-owned-windows"
+    run_native.write_incomplete_report(path, other, "oracles", controller=primary)
+    run_native.write_incomplete_report(path, case, "workspace-teardown")
+    assert "controller" not in json.loads(path.read_bytes())
+    assert (
+        run_native.closed_cycle_primary(
+            {"error_type": "PRIVATE /path", "error_file": "/private/path.py", "error_line": True}
+        )
+        == {}
+    )
+    assert run_native.closed_cycle_primary(
+        {"error_type": "TimeoutError", "frames": [{"file": "test_mcp_stdio.py", "line": 256}]}
+    ) == {"error_type": "TimeoutError", "error_file": "test_mcp_stdio.py", "error_line": 256}

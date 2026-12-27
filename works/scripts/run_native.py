@@ -165,7 +165,28 @@ def codex_manifest_pin(manifest):
         return {}
 
 
+def closed_cycle_primary(controller):
+    """Existing closed failure fields for the two explicit MCP integration nodes."""
+    if type(controller) is not dict:
+        return {}
+    facts = {}
+    kind = controller.get("error_type")
+    if type(kind) is str and re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,63}", kind):
+        facts["error_type"] = kind
+    frames = controller.get("frames")
+    frame = frames[-1] if type(frames) is list and frames and type(frames[-1]) is dict else {}
+    filename = controller.get("error_file", frame.get("file"))
+    line = controller.get("error_line", frame.get("line"))
+    if type(filename) is str and re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,75}\.py", filename):
+        facts["error_file"] = filename
+    if type(line) is int and 0 < line <= 1_000_000:
+        facts["error_line"] = line
+    return facts
+
+
 def progress_phases(case):
+    if case in ("native-mcp-tmux", "mcp-owned-windows"):
+        return {"entry", "controller-wait", "controller-return", "oracles", "workspace-teardown"}
     if case == "shared-cycle":
         return {
             "pytest",
@@ -368,6 +389,20 @@ def write_incomplete_report(
                 ):
                     controller = prior.get("controller")
         if details := closed_channel_wait(controller):
+            value["controller"] = details
+    if case in {"native-mcp-tmux", "mcp-owned-windows"}:
+        if controller is None and phase == "workspace-teardown":
+            with suppress(OSError, ValueError, TypeError):
+                if Path(path).stat().st_size <= FAILURE_REPORT_LIMIT:
+                    prior = json.loads(Path(path).read_text())
+                    if (
+                        type(prior) is dict
+                        and prior.get("result") == "incomplete"
+                        and prior.get("case") == case
+                        and prior.get("phase") in progress_phases(case)
+                    ):
+                        controller = prior.get("controller")
+        if details := closed_cycle_primary(controller):
             value["controller"] = details
     if type(counts) is dict:
         limits = {
@@ -1097,7 +1132,8 @@ def main(argv=None):
                             or (
                                 args.client == "codex"
                                 and args.suite == "cycle"
-                                and prior["case"] == "shared-cycle"
+                                and prior["case"]
+                                in {"shared-cycle", "native-mcp-tmux", "mcp-owned-windows"}
                             )
                         )
                         and prior["phase"] in progress_phases(prior["case"])
@@ -1109,6 +1145,9 @@ def main(argv=None):
                             from tests.support.codex_progress import closed_controller_details
 
                             if details := closed_controller_details(prior.get("controller")):
+                                failure["inner_progress"]["controller"] = details
+                        elif prior["case"] in {"native-mcp-tmux", "mcp-owned-windows"}:
+                            if details := closed_cycle_primary(prior.get("controller")):
                                 failure["inner_progress"]["controller"] = details
                         elif prior["case"] == "claude-channels":
                             from tests.native.claude.failure_projection import closed_channel_wait

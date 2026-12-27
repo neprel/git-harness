@@ -854,3 +854,182 @@ def test_cycle_default_controller_term_keeps_semantic_phase_through_actual_chain
             assert json.loads(public).get("inner_progress", {}).get("phase") == "completion-wait"
     finally:
         owned.close()
+
+
+@pytest.mark.parametrize("case", ["native-mcp-tmux", "mcp-owned-windows"])
+def test_later_cycle_wrapper_term_replaces_completed_prior_case(workspace, case):
+    """Actual runner and selected wrapper; controlled Python/SDK boundary, no Native."""
+    import sys
+    import textwrap
+
+    from tests.support.workspace import Processes
+
+    program = textwrap.dedent('''
+        import json, os, signal, sys, threading, time
+        from contextlib import contextmanager
+        from pathlib import Path
+        from types import SimpleNamespace
+        sys.path.insert(0,sys.argv[1])
+        import pytest
+        from scripts import run_native
+        from tests.support.workspace import Processes, Workspace
+        root=Path(sys.argv[2]);case=sys.argv[3];os.chdir(run_native.ROOT)
+        run_native.enable_loopback=lambda:None
+        run_native.verify_isolation=lambda:{}
+        manifest=root/'manifest.json'
+        manifest.write_text(json.dumps({'schema_version':1,'clients':{
+            name:{'executable':sys.executable,'version':'controlled'}
+            for name in ('claude','codex','opencode','pi','antigravity')},
+            'node':{'version':'22.19.0'}}))
+        report=root/'report.json'
+        def exercise(arguments):
+            base=Path(arguments[arguments.index('--basetemp')+1])
+            (root/'selected-base').write_text(str(base))
+            output=base/'test-case';output.mkdir(parents=True)
+            request=SimpleNamespace(
+                node=SimpleNamespace(name='test_explicit_run_owns_new_windows_and_continues_after_mcp_eof'),
+                config=SimpleNamespace(option=SimpleNamespace(native_progress_report=report),
+                    getoption=lambda key,default=None:{'--native-manifest':manifest,
+                        '--native-progress-report':report}.get(key,default)))
+            # The prior suite node has completed. A later node must replace it.
+            run_native.write_incomplete_report(report,'shared-cycle','workspace-teardown')
+            if case=='native-mcp-tmux':
+                from tests.native import test_mcp_switch as capsule
+                capsule.sys=SimpleNamespace(**dict(vars(sys),platform='darwin'))
+                capsule.platform=SimpleNamespace(machine=lambda:'arm64')
+                capsule.verify_client=lambda value:None
+                capsule.verify_node=lambda *args:None
+                capsule.current_runtime=lambda:{'controlled':'unchanged'}
+                capsule.verify_isolation=lambda:{}
+                def capture(argv,*,environment,cwd):
+                    evidence=Path(argv[8]);selected=evidence.parent
+                    (root/'selected-private').write_text(str(selected))
+                    code="""
+        import signal,sys
+        from pathlib import Path
+        from types import SimpleNamespace
+        sys.path.insert(0,sys.argv[1])
+        from tests.native import mcp_switch as controller
+        from tests.native.cycle_controller import Cycle
+        class HeldSwitch:
+            def __init__(self,root,out,manifest,server):
+                self.out=out
+                self.report={'result':'incomplete','phases':[],
+                    'stage':'registration-wait','private':'PRIVATE_CYCLE_BODY'}
+                self.pane=SimpleNamespace(dispose=lambda:None)
+            capture_report=Cycle.capture_report
+            def run(self):
+                self.capture_report()
+                signal.pause()
+        controller.Switch=HeldSwitch
+        controller.sys=SimpleNamespace(argv=['controller',*sys.argv[2:]])
+        controller.main()
+        """
+                    def ready():
+                        while not (evidence/'controller.json').exists(): time.sleep(.01)
+                        print('HELD',flush=True)
+                    threading.Thread(target=ready,daemon=True).start()
+                    owned=Processes(SimpleNamespace(work=cwd,environment=dict(os.environ)))
+                    return owned.capture([sys.executable,'-I','-c',code,str(run_native.ROOT),
+                        argv[7],argv[8],str(manifest)])
+                capsule.run_audited_client=capture
+                capsule.test_generated_mcp_and_native_tmux_survive_managed_switch(request,output)
+            else:
+                from tests.integration import test_mcp_stdio as capsule
+                workspace=Workspace(output)
+                owned=Processes(workspace)
+                fixture=contextmanager(capsule.context.__wrapped__)
+                def held(coroutine):
+                    coroutine.close()
+                    print('HELD',flush=True)
+                    signal.pause()
+                capsule.asyncio.run=held
+                try:
+                    with fixture(workspace,owned,request) as context:
+                        capsule.test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(
+                            context,request)
+                finally:
+                    owned.close()
+        pytest.main=exercise
+        previous=signal.getsignal(signal.SIGTERM)
+        status=run_native.main(['--inside','--client','codex','--suite','cycle',
+            '--manifest',str(manifest),'--report',str(report)])
+        (root/'status.json').write_text(json.dumps({'exit':status,
+            'restored':signal.getsignal(signal.SIGTERM)==previous}))
+        raise SystemExit(status)
+    ''')
+    owned = Processes(workspace)
+    child = owned.spawn(
+        [sys.executable, "-I", "-B", "-c", program, str(run_native.ROOT), str(workspace.root), case]
+    )
+    try:
+        while child.stdout.readline() != b"HELD\n":
+            assert child.poll() is None, child.stderr.read().decode()
+        base = Path((workspace.root / "selected-base").read_text())
+        before = json.loads((workspace.root / "report.json").read_bytes())
+        owned.close()  # Existing TERM→one second→KILL and actual host reporting policy.
+        assert child.returncode == 143, child.stderr.read().decode()
+        assert json.loads((workspace.root / "status.json").read_bytes()) == {
+            "exit": 143,
+            "restored": True,
+        }
+        assert not base.exists()
+        archive = workspace.root / "report.private/test-case"
+        failure = json.loads((archive / "native-failure.json").read_bytes())
+        assert failure["case"] == case and failure["error_type"] == "NativeInterrupted"
+        if case == "native-mcp-tmux":
+            selected = Path((workspace.root / "selected-private").read_text())
+            assert not selected.exists()
+            private = archive / "mcp-switch-evidence/observations/controller.json"
+            assert json.loads(private.read_bytes())["private"] == "PRIVATE_CYCLE_BODY"
+            assert private.stat().st_mode & 0o777 == 0o600
+        public = json.loads((workspace.root / "report.json").read_bytes())
+        current = public["inner_progress"] if sys.platform == "darwin" else public
+        assert before["case"] == current["case"] == case
+        assert before["phase"] == "controller-wait"
+        assert current["phase"] == "workspace-teardown"
+        assert current["controller"]["error_type"] == "NativeInterrupted"
+        assert "PRIVATE" not in (workspace.root / "report.json").read_text()
+    finally:
+        owned.close()
+
+
+def test_owned_window_wrapper_keeps_body_primary_through_cleanup_and_observer_error(
+    tmp_path, monkeypatch
+):
+    from types import SimpleNamespace
+
+    from tests.integration import test_mcp_stdio as capsule
+    from tests.support import native_isolation
+
+    root = tmp_path / "control"
+    root.mkdir()
+    original = RuntimeError("PRIVATE_ORIGINAL")
+    cause = ValueError("PRIVATE_CAUSE")
+    original.__cause__ = cause
+    params = SimpleNamespace(env={}, cwd=str(tmp_path))
+    progress = tmp_path / "public.json"
+    request = SimpleNamespace(config=SimpleNamespace(getoption=lambda *args, **kwargs: progress))
+
+    def failed_body(coroutine):
+        coroutine.close()
+        raise original
+
+    import fcntl
+
+    def failed_cleanup(gate, operation):
+        if operation == fcntl.LOCK_UN:
+            raise OSError("PRIVATE_CLEANUP")
+
+    def failed_observer(*args, **kwargs):
+        raise OSError("PRIVATE_OBSERVER")
+
+    monkeypatch.setattr(capsule.asyncio, "run", failed_body)
+    monkeypatch.setattr(fcntl, "flock", failed_cleanup)
+    monkeypatch.setattr(native_isolation, "record_failure", failed_observer)
+    with pytest.raises(RuntimeError) as caught:
+        capsule.test_explicit_run_owns_new_windows_and_continues_after_mcp_eof(
+            (params, None, root), request
+        )
+    assert caught.value is original and caught.value.__cause__ is cause
+    assert "PRIVATE" not in progress.read_text()
