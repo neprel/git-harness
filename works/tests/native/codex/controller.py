@@ -294,6 +294,7 @@ def captured_launch(target, core, expected_sid=None):
     parent = psutil.Process(core.pid)
     if ProcessIdentity(parent.pid, parent.create_time()) != core:
         return None
+    runtime_image = parent.exe()
     expected = (
         *installed_invocation(module="git_harness.harnesses.codex.launch"),
         str(target.path),
@@ -311,10 +312,13 @@ def captured_launch(target, core, expected_sid=None):
     for child in parent.children():
         try:
             captured = ProcessIdentity(child.pid, child.create_time())
+            arguments = tuple(child.cmdline())
             if (
-                tuple(child.cmdline()) != expected
+                len(arguments) != len(expected)
+                or arguments[0] not in {expected[0], runtime_image}
+                or arguments[1:] != expected[1:]
                 or Path(child.cwd()).resolve(strict=True) != target.launch_directory
-                or not Path(child.exe()).samefile(expected[0])
+                or not Path(child.exe()).samefile(runtime_image)
                 or child.uids().real != os.geteuid()
                 or Path(child.environ()["CODEX_HOME"]).resolve(strict=True) != home
                 or child.ppid() != core.pid
@@ -331,6 +335,7 @@ def captured_launch(target, core, expected_sid=None):
         matches[0]
         if (
             child.ppid() == core.pid
+            and Path(psutil.Process(core.pid).exe()).samefile(runtime_image)
             and ProcessIdentity(child.pid, child.create_time()) == matches[0]
         )
         else None

@@ -600,6 +600,8 @@ def test_existing_startup_wait_reuses_permanent_failure_only_before_registration
         "mode",
         "root-birth",
         "ended",
+        "argv0",
+        "extra-entry",
     ],
 )
 def test_pending_launch_matches_exact_actual_helper_without_saved_receipt(
@@ -635,6 +637,10 @@ def test_pending_launch_matches_exact_actual_helper_without_saved_receipt(
         "20000000-0000-4000-8000-000000000002" if change == "sid" else sid,
         "new" if change == "mode" else "resume",
     )
+    if change == "argv0":
+        argv = (str(Path(sys.executable).with_name("foreign-python")), *argv[1:])
+    elif change == "extra-entry":
+        argv = (*argv, "foreign-entry")
     monkeypatch.setattr(controller, "installed_invocation", lambda **kwargs: prefix)
     monkeypatch.setattr(controller.shutil, "which", lambda name: str(binary))
     children = []
@@ -645,7 +651,7 @@ def test_pending_launch_matches_exact_actual_helper_without_saved_receipt(
                 workspace.root if change == "home" else home,
             )
             try:
-                child = processes.spawn(argv)
+                child = processes.spawn(argv, executable=parent.exe())
             finally:
                 if previous is None:
                     del workspace.environment["CLAUDE_CONFIG_DIR"]

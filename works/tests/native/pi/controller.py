@@ -286,11 +286,17 @@ class View:
         process = psutil.Process(self.pid)
         assert process.uids().real == os.getuid()
         assert Path(process.cwd()).resolve() == target.launch_directory
-        assert process.cmdline() == self.record["argv"]
+        runtime_image = psutil.Process().exe()
+        arguments, expected = process.cmdline(), self.record["argv"]
+        assert expected[0] == sys.executable
+        assert Path(process.exe()).samefile(runtime_image)
+        assert len(arguments) == len(expected)
+        assert arguments[0] in {expected[0], runtime_image} and arguments[1:] == expected[1:]
         actual = runtime_environment(identity)
         for key in ("HOME", "PI_CODING_AGENT_DIR", "GIT_HARNESS_DIR", "GIT_HARNESS_FILE"):
             assert actual.get(key) == env.get(key)
         assert process.create_time() == self.birth
+        assert Path(psutil.Process().exe()).samefile(runtime_image)
 
     def choose_saved_history(self, data, pin):
         prompt = b"Latest Native history is unavailable. Continue from saved history? [y/N] "

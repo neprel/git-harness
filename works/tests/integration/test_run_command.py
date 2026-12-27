@@ -64,13 +64,15 @@ class RunHarness(HistoryHarness):
             try:
                 process = psutil.Process(identity.pid)
                 argv = process.cmdline()
+                runtime_image = psutil.Process().exe()
                 if process.create_time() != identity.created_at:
                     break
                 if len(argv) == 4 and Path(argv[1]) == PROGRAM:
                     plan = json.loads(Path(argv[2]).read_bytes())
                     if (
                         process.uids().real != os.getuid()
-                        or process.exe() != str(Path(sys.executable).resolve())
+                        or not Path(process.exe()).samefile(runtime_image)
+                        or argv[0] not in {sys.executable, runtime_image}
                         or process.cwd() != str(request.launch_directory)
                         or Path(argv[2]) != self.root / "launch-request.json"
                         or process.environ().get("HOME") != request.environment.get("HOME")

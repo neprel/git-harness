@@ -100,6 +100,7 @@ def captured_launch(target, core, home, expected_sid=None):
     if ProcessIdentity(parent.pid, parent.create_time()) != core:
         return None
     prefix = installed_invocation(module="git_harness.harnesses.claude.launch")
+    runtime_image = parent.exe()
     client = shutil.which("claude")
     if client is None:
         return None
@@ -109,7 +110,11 @@ def captured_launch(target, core, home, expected_sid=None):
         try:
             identity = ProcessIdentity(child.pid, child.create_time())
             arguments = tuple(child.cmdline())
-            if len(arguments) != len(prefix) + 5 or arguments[: len(prefix)] != tuple(prefix):
+            if (
+                len(arguments) != len(prefix) + 5
+                or arguments[0] not in {prefix[0], runtime_image}
+                or arguments[1 : len(prefix)] != tuple(prefix[1:])
+            ):
                 continue
             selected, cwd, binary, sid, mode = arguments[len(prefix) :]
             if (
@@ -120,7 +125,7 @@ def captured_launch(target, core, home, expected_sid=None):
                 or (expected_sid is not None and sid != expected_sid)
                 or mode != ("resume" if expected_sid is not None else "new")
                 or Path(child.cwd()).resolve(strict=True) != target.launch_directory
-                or not Path(child.exe()).samefile(prefix[0])
+                or not Path(child.exe()).samefile(runtime_image)
                 or child.uids().real != os.geteuid()
                 or native_home(child.environ()) != home
                 or child.ppid() != core.pid
@@ -137,6 +142,7 @@ def captured_launch(target, core, home, expected_sid=None):
         matches[0]
         if (
             child.ppid() == core.pid
+            and Path(psutil.Process(core.pid).exe()).samefile(runtime_image)
             and ProcessIdentity(child.pid, child.create_time()) == matches[0]
         )
         else None

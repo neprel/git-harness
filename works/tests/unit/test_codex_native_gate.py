@@ -814,6 +814,8 @@ def test_ordinary_public_observation_cannot_turn_unknown_or_failed_order_into_pa
         "sid",
         "root-birth",
         "ended",
+        "argv0",
+        "extra-entry",
     ],
 )
 def test_native_fixture_matches_one_actual_helper_in_captured_core_tree(
@@ -848,13 +850,17 @@ def test_native_fixture_matches_one_actual_helper_in_captured_core_tree(
         str(workspace.work),
         "other" if state == "sid" else "",
     )
+    if state == "argv0":
+        argv = (str(Path(sys.executable).with_name("foreign-python")), *argv[1:])
+    elif state == "extra-entry":
+        argv = (*argv, "foreign-entry")
     children = []
     if state != "absent":
         for _ in range(2 if state == "duplicate" else 1):
             prior = workspace.environment["CODEX_HOME"]
             workspace.environment["CODEX_HOME"] = str(workspace.root if state == "home" else home)
             try:
-                child = processes.spawn(argv)
+                child = processes.spawn(argv, executable=parent.exe())
             finally:
                 workspace.environment["CODEX_HOME"] = prior
             assert child.stdout.readline() == b"ready\n"
