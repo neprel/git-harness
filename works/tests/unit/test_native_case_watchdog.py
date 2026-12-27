@@ -195,26 +195,39 @@ def test_watchdog_prior_observation_is_closed_once_and_preserves_report_and_prim
         "invalid-type": '["PRIVATE_VALUE"]',
         "foreign-client": '{"client":"PRIVATE_CLIENT"}',
         "foreign-suite": '{"suite":"PRIVATE_SUITE"}',
-        "overbound": " " * (run_native.FAILURE_REPORT_LIMIT + 1),
+        "overbound": " " * (run_native.COMPLETED_REPORT_LIMIT + 1),
     }.get(mode, json.dumps(prior))
     if mode != "absent":
         report.write_text(contents)
     reads, stats = [], []
-    original_read, original_stat = Path.read_text, Path.stat
+    original_read, original_stat, original_open = Path.read_text, Path.stat, Path.open
 
-    def read(path, *args, **kwargs):
-        if path == report:
-            reads.append(path)
+    class Reader:
+        def __init__(self, stream):
+            self.stream = stream
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            self.stream.close()
+
+        def read(self, size):
+            reads.append(size)
             if mode == "permission":
                 raise PermissionError("PRIVATE_ERROR")
-        return original_read(path, *args, **kwargs)
+            return self.stream.read(size)
+
+    def opened(path, *args, **kwargs):
+        stream = original_open(path, *args, **kwargs)
+        return Reader(stream) if path == report and args == ("rb",) else stream
 
     def stat(path, *args, **kwargs):
         if path == report:
             stats.append(path)
         return original_stat(path, *args, **kwargs)
 
-    monkeypatch.setattr(Path, "read_text", read)
+    monkeypatch.setattr(Path, "open", opened)
     monkeypatch.setattr(Path, "stat", stat)
 
     def capture(*args, **kwargs):
@@ -249,7 +262,9 @@ def test_watchdog_prior_observation_is_closed_once_and_preserves_report_and_prim
     )
     assert run_native.bounded_case(args) == 124
     assert len(stats) == 1
-    assert len(reads) == (0 if mode in {"absent", "overbound"} else 1)
+    assert reads == (
+        [] if mode in {"absent", "overbound"} else [run_native.COMPLETED_REPORT_LIMIT + 1]
+    )
     value = json.loads(original_read(report))
     expected = (
         prior
@@ -373,16 +388,25 @@ def test_actual_darwin_watchdog_outer_inner_share_ci_relative_report(
         manifest.write_text(json.dumps({"clients": {"codex": {}}, "node": {}}))
         initial, inner = [], []
         final_read = [False]
-        original_read = Path.read_text
+        original_read, original_open = Path.read_text, Path.open
 
-        def read(path, *args, **kwargs):
-            value = original_read(path, *args, **kwargs)
-            if final_read[0] and path.resolve() == absolute and mode == "invalid_prior":
-                # Inject only the input to the actual watchdog reader, not a file-policy change.
-                return json.dumps({"client": "claude", "suite": "cycle", "case": "inner-runner"})
-            return value
+        def opened(path, *args, **kwargs):
+            if (
+                final_read[0]
+                and path.resolve() == absolute
+                and mode == "invalid_prior"
+                and args == ("rb",)
+            ):
+                import io
 
-        monkeypatch.setattr(Path, "read_text", read)
+                return io.BytesIO(
+                    json.dumps(
+                        {"client": "claude", "suite": "cycle", "case": "inner-runner"}
+                    ).encode()
+                )
+            return original_open(path, *args, **kwargs)
+
+        monkeypatch.setattr(Path, "open", opened)
 
         class Ready(Processes):
             def spawn(self, arguments, **kwargs):
@@ -602,12 +626,10 @@ def test_actual_own_report_producer_meets_watchdog_with_legal_aggregate(
     captured = capsys.readouterr()
     if mode == "completed-diagnostics":
         assert len(before[0]) > run_native.FAILURE_REPORT_LIMIT
-        assert final == {"result": "incomplete", "client": "codex", "suite": "cycle"}
-        assert "native_watchdog_prior: overbound" in captured.err
     else:
         assert len(before[0]) <= run_native.FAILURE_REPORT_LIMIT
-        assert final == produced
-        assert "native_watchdog_prior: accepted" in captured.err
+    assert final == produced  # Counts/status/closed primary/observations/diagnostics all survive.
+    assert "native_watchdog_prior: accepted" in captured.err
     assert "PRIVATE" not in captured.out + captured.err
     print(
         {
@@ -620,3 +642,312 @@ def test_actual_own_report_producer_meets_watchdog_with_legal_aggregate(
             },
         }
     )
+
+
+def complete_report():
+    return {
+        "tests": 3,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 1,
+        "client": "codex",
+        "suite": "cycle",
+        "platform": "controlled",
+        "architecture": "controlled",
+        "os_release": "",
+        "pin": {"version": "controlled"},
+        "node": {"version": "controlled", "sha256": "0" * 64, "archive_sha256": "0" * 64},
+        "clients": {"codex": {"version": "controlled"}},
+        "failure_facts": [
+            {"case": "mcp-owned-windows", "error_type": "AssertionError", "frames": []}
+        ],
+        "observations": [{"case": "native-mcp-tmux", "result": "passed"}],
+        "diagnostics": {"status": "missing"},
+    }
+
+
+def diagnostic_value(text):
+    import hashlib
+
+    raw = text.encode("utf-8")
+    digest = hashlib.sha256(raw).hexdigest()
+    return {
+        "status": "incomplete",
+        "bytes": len(raw),
+        "sha256": digest,
+        "text": text,
+        "text_bytes": len(raw),
+        "text_sha256": digest,
+        "redacted": False,
+    }
+
+
+def encoded_value(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
+
+
+def fill_member(value, key, limit, character="x"):
+    value[key] = ""
+    remaining = limit - len(encoded_value(value))
+    cost = len(encoded_value(character)) - 2
+    value[key] = character * (remaining // cost) + "x" * (remaining % cost)
+    assert len(encoded_value(value)) == limit
+
+
+def test_completed_report_maximum_components_utf8_escaping_and_framing(tmp_path):
+    report = complete_report()
+    metadata = {
+        key: value
+        for key, value in report.items()
+        if key not in {"failure_facts", "observations", "diagnostics", "case_watchdog"}
+    }
+    fill_member(metadata, "os_release", 16 * 1024, "Ω")
+    report.update(metadata)
+    fact = {"case": "", "error_type": "AssertionError", "frames": []}
+    fill_member(fact, "case", 16 * 1024)
+    observation = {"case": "", "result": "passed"}
+    fill_member(observation, "case", 2048)
+    report["failure_facts"] = [fact] * 11
+    report["observations"] = [observation] * 11
+    report["diagnostics"] = diagnostic_value("\0" * (2 * 1024**2))
+    report["case_watchdog"] = {
+        "exit": 124,
+        "error_type": "TimeoutExpired",
+        "captured_cleanup_complete": True,
+        "timeout_seconds": 900,
+    }
+    raw = run_native.completed_report_bytes(report, "codex", "cycle")
+    assert run_native.COMPLETED_REPORT_LIMIT == 12_819_546
+    assert len(raw) <= run_native.COMPLETED_REPORT_LIMIT
+    assert b"\xce\xa9" in raw and b"\\u03a9" not in raw and b"\\u0000" in raw
+    assert raw.count(b"\n") == 1 and raw.endswith(b"\n")
+    assert json.loads(raw) == report
+    names = ("failure_facts", "observations", "diagnostics", "case_watchdog")
+    assert (
+        len(raw)
+        == len(encoded_value(metadata))
+        + sum(len(encoded_value(name)) + 2 + len(encoded_value(report[name])) for name in names)
+        + 1
+    )
+    path = tmp_path / "report.json"
+    run_native.write_completed_report(path, report, "codex", "cycle")
+    assert path.read_bytes() == raw and not path.with_name(path.name + ".incomplete.tmp").exists()
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "metadata",
+        "fact",
+        "observation",
+        "fact-count",
+        "observation-count",
+        "diagnostic",
+        "diagnostic-hash",
+        "foreign-client",
+        "foreign-suite",
+        "unknown",
+        "progress",
+        "counts-bool",
+        "item-type",
+        "watchdog",
+        "nan",
+    ],
+)
+def test_completed_report_contract_refuses_invalid_publication_and_prior(
+    tmp_path, monkeypatch, capsys, change
+):
+    report = complete_report()
+    if change == "metadata":
+        metadata = {
+            key: value
+            for key, value in report.items()
+            if key not in {"failure_facts", "observations", "diagnostics"}
+        }
+        fill_member(metadata, "os_release", 16 * 1024, "Ω")
+        metadata["os_release"] += "x"
+        report.update(metadata)
+    elif change in {"fact", "observation"}:
+        key, limit = ("failure_facts", 16 * 1024) if change == "fact" else ("observations", 2048)
+        item = {"case": ""}
+        fill_member(item, "case", limit)
+        item["case"] += "x"
+        report[key] = [item]
+    elif change.endswith("-count"):
+        key = "failure_facts" if change == "fact-count" else "observations"
+        report[key] = [{}] * 12
+    elif change == "diagnostic":
+        report["diagnostics"] = diagnostic_value("x" * (2 * 1024**2 + 1))
+    elif change == "diagnostic-hash":
+        report["diagnostics"] = diagnostic_value("PRIVATE_DIAGNOSTIC")
+        report["diagnostics"]["text_sha256"] = "0" * 64
+    elif change == "foreign-client":
+        report["client"] = "claude"
+    elif change == "foreign-suite":
+        report["suite"] = "acceptance"
+    elif change == "unknown":
+        report["PRIVATE_UNKNOWN"] = "PRIVATE_VALUE"
+    elif change == "progress":
+        report.update(result="incomplete", case="mcp-owned-windows", phase="oracles")
+    elif change == "counts-bool":
+        report["tests"] = True
+    elif change == "item-type":
+        report["failure_facts"] = ["PRIVATE_ITEM"]
+    elif change == "watchdog":
+        report["case_watchdog"] = {"exit": 124, "error_type": "PRIVATE BODY"}
+    else:
+        report["node"] = {"invalid": float("nan")}
+    path = tmp_path / "report.json"
+    path.write_text("KEEP_PREVIOUS")
+    with pytest.raises(ValueError):
+        run_native.write_completed_report(path, report, "codex", "cycle")
+    assert path.read_text() == "KEEP_PREVIOUS"
+    assert not path.with_name(path.name + ".incomplete.tmp").exists()
+    path.write_text(json.dumps(report))
+    monkeypatch.setattr(
+        run_native.Processes,
+        "capture",
+        lambda *args, **kwargs: (_ for _ in ()).throw(
+            subprocess.TimeoutExpired(["PRIVATE_COMMAND"], 900)
+        ),
+    )
+    args = SimpleNamespace(
+        suite="cycle",
+        client="codex",
+        manifest=None,
+        report=path,
+        case_timeout=900,
+        inside=False,
+        isolation_only=False,
+        linux_sudo=False,
+        task059_comparison=False,
+    )
+    assert run_native.bounded_case(args) == 124
+    final = json.loads(path.read_text())
+    assert final["case_watchdog"] == {
+        "exit": 124,
+        "error_type": "TimeoutExpired",
+        "captured_cleanup_complete": True,
+        "timeout_seconds": 900,
+    }
+    assert {key: value for key, value in final.items() if key != "case_watchdog"} == {
+        "result": "incomplete",
+        "client": "codex",
+        "suite": "cycle",
+    }
+    captured = capsys.readouterr()
+    assert "PRIVATE" not in captured.out + captured.err + json.dumps(final)
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        OSError("PRIVATE_IO"),
+        ValueError("PRIVATE_ENCODING"),
+        RuntimeError("PRIVATE_OBSERVER"),
+        "replace-error",
+    ],
+)
+def test_watchdog_completed_publication_error_preserves_original_primary(
+    tmp_path, monkeypatch, capsys, error
+):
+    path = tmp_path / "report.json"
+    report = complete_report()
+    run_native.write_completed_report(path, report, "codex", "cycle")
+    before = path.read_bytes()
+
+    def failed(*args, **kwargs):
+        if error == "replace-error":
+            raise OSError("PRIVATE_REPLACE")
+        raise error
+
+    if error == "replace-error":
+        monkeypatch.setattr(Path, "replace", failed)
+    else:
+        monkeypatch.setattr(run_native, "write_completed_report", failed)
+    monkeypatch.setattr(
+        run_native.Processes,
+        "capture",
+        lambda *args, **kwargs: (_ for _ in ()).throw(
+            subprocess.TimeoutExpired(["PRIVATE_COMMAND"], 900)
+        ),
+    )
+    args = SimpleNamespace(
+        suite="cycle",
+        client="codex",
+        manifest=None,
+        report=path,
+        case_timeout=900,
+        inside=False,
+        isolation_only=False,
+        linux_sudo=False,
+        task059_comparison=False,
+    )
+    assert run_native.bounded_case(args) == 124
+    assert path.read_bytes() == before
+    captured = capsys.readouterr()
+    assert "native_runner_report_unavailable" in captured.err
+    assert "PRIVATE" not in captured.out + captured.err
+
+
+def test_watchdog_raw_read_bound_handles_growth_after_stat_and_oversized_progress(
+    tmp_path, monkeypatch, capsys
+):
+    path = tmp_path / "report.json"
+    path.write_text("{}")
+    original_open = Path.open
+    reads = []
+
+    class Growing:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+        def read(self, size):
+            reads.append(size)
+            return b"x" * size
+
+    def opened(target, *args, **kwargs):
+        if target == path and args == ("rb",):
+            return Growing()
+        return original_open(target, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", opened)
+    monkeypatch.setattr(
+        run_native.Processes,
+        "capture",
+        lambda *args, **kwargs: (_ for _ in ()).throw(
+            subprocess.TimeoutExpired(["PRIVATE_COMMAND"], 900)
+        ),
+    )
+    args = SimpleNamespace(
+        suite="cycle",
+        client="codex",
+        manifest=None,
+        report=path,
+        case_timeout=900,
+        inside=False,
+        isolation_only=False,
+        linux_sudo=False,
+        task059_comparison=False,
+    )
+    assert run_native.bounded_case(args) == 124
+    assert reads == [run_native.COMPLETED_REPORT_LIMIT + 1]
+    assert "native_watchdog_prior: overbound" in capsys.readouterr().err
+    monkeypatch.setattr(Path, "open", original_open)
+    progress = {
+        "result": "incomplete",
+        "client": "codex",
+        "suite": "cycle",
+        "case": "mcp-owned-windows",
+        "phase": "oracles",
+        "padding": "x" * 17000,
+    }
+    path.write_text(json.dumps(progress))
+    assert run_native.bounded_case(args) == 124
+    final = json.loads(path.read_text())
+    assert final["case_watchdog"]["exit"] == 124 and "padding" not in final
+    assert "native_watchdog_prior: overbound" in capsys.readouterr().err

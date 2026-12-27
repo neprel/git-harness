@@ -81,9 +81,82 @@ CLIENT_REPORT_FIELDS = (
 )
 
 
+REPORT_ITEMS = 11
+OBSERVATION_REPORT_LIMIT = 2048
+DIAGNOSTIC_TEXT_LIMIT = 2 * 1024**2
+DIAGNOSTIC_REPORT_LIMIT = 6 * DIAGNOSTIC_TEXT_LIMIT + 1024
+_COMPLETED_PARTS = ("failure_facts", "observations", "diagnostics", "case_watchdog")
+_COMPLETED_META = {
+    "tests",
+    "failures",
+    "errors",
+    "skipped",
+    "client",
+    "suite",
+    "exit",
+    "platform",
+    "architecture",
+    "os_release",
+    "pin",
+    "node",
+}
+# Residual metadata and the optional watchdog each have the existing record budget.
+# Compact arrays/members and the final newline contribute exactly 90 further bytes.
+COMPLETED_REPORT_LIMIT = (
+    2 * FAILURE_REPORT_LIMIT
+    + REPORT_ITEMS * FAILURE_REPORT_LIMIT
+    + REPORT_ITEMS * OBSERVATION_REPORT_LIMIT
+    + DIAGNOSTIC_REPORT_LIMIT
+    + 2 * (2 + REPORT_ITEMS - 1)
+    + sum(len(json.dumps(key).encode()) + 2 for key in _COMPLETED_PARTS)
+    + 1
+)
+
+
+def _report_json(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode(
+        "utf-8"
+    )
+
+
+def _valid_cycle_diagnostic(value):
+    if type(value) is not dict:
+        return False
+    status = value.get("status")
+    if status in {"missing", "unavailable", "overbound"} and set(value) == {"status"}:
+        return True
+    if (
+        status not in {"captured", "incomplete"}
+        or set(value)
+        != {"status", "bytes", "sha256", "text", "text_bytes", "text_sha256", "redacted"}
+        or type(value["text"]) is not str
+        or type(value["bytes"]) is not int
+        or not 0 <= value["bytes"] <= DIAGNOSTIC_TEXT_LIMIT
+        or type(value["text_bytes"]) is not int
+        or type(value["redacted"]) is not bool
+        or type(value["sha256"]) is not str
+        or len(value["sha256"]) != 64
+        or any(c not in "0123456789abcdef" for c in value["sha256"])
+    ):
+        return False
+    try:
+        text = value["text"].encode("utf-8")
+    except UnicodeError:
+        return False
+    return (
+        len(text) <= DIAGNOSTIC_TEXT_LIMIT
+        and len(text) == value["text_bytes"]
+        and hashlib.sha256(text).hexdigest() == value["text_sha256"]
+        and (
+            value["redacted"]
+            or value["bytes"] == len(text)
+            and value["sha256"] == value["text_sha256"]
+        )
+    )
+
+
 def cycle_diagnostics(directory):
     """Project one bounded controlled log, separately from closed failure facts."""
-    limit = 2 * 1024 * 1024
     try:
         paths = {
             path.parent.resolve() / path.name
@@ -97,41 +170,100 @@ def cycle_diagnostics(directory):
         with os.fdopen(os.open(paths.pop(), flags), "rb") as stream:
             if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
                 return {"status": "unavailable"}
-            raw = stream.read(6 * limit + 1024 + 1)
-        if len(raw) > 6 * limit + 1024:
+            raw = stream.read(DIAGNOSTIC_REPORT_LIMIT + 1)
+        if len(raw) > DIAGNOSTIC_REPORT_LIMIT:
             return {"status": "overbound"}
         value = json.loads(raw)
-        if type(value) is not dict:
-            return {"status": "unavailable"}
-        status = value.get("status")
-        if status in {"missing", "unavailable", "overbound"} and set(value) == {"status"}:
-            return value
-        if (
-            status not in {"captured", "incomplete"}
-            or set(value)
-            != {"status", "bytes", "sha256", "text", "text_bytes", "text_sha256", "redacted"}
-            or type(value["text"]) is not str
-            or type(value["bytes"]) is not int
-            or not 0 <= value["bytes"] <= limit
-            or type(value["text_bytes"]) is not int
-            or type(value["redacted"]) is not bool
-            or type(value["sha256"]) is not str
-            or len(value["sha256"]) != 64
-            or any(c not in "0123456789abcdef" for c in value["sha256"])
-        ):
-            return {"status": "unavailable"}
-        text = value["text"].encode("utf-8")
-        if (
-            len(text) > limit
-            or len(text) != value["text_bytes"]
-            or hashlib.sha256(text).hexdigest() != value["text_sha256"]
-            or not value["redacted"]
-            and (value["bytes"] != len(text) or value["sha256"] != value["text_sha256"])
-        ):
-            return {"status": "unavailable"}
-        return value
+        return value if _valid_cycle_diagnostic(value) else {"status": "unavailable"}
     except (OSError, ValueError, UnicodeError, TypeError, RecursionError):
         return {"status": "unavailable"}
+
+
+def completed_report_bytes(report, client, suite):
+    """The one encoded contract for an own completed result, never for progress."""
+    invalid = "native completed report violates its encoded contract"
+    if type(report) is not dict or type(client) is not str or type(suite) is not str:
+        raise ValueError(invalid)
+    metadata = {key: value for key, value in report.items() if key not in _COMPLETED_PARTS}
+    expected_meta = _COMPLETED_META | ({"clients"} if suite == "cycle" else set())
+    expected_parts = {"failure_facts", "observations"} | (
+        {"diagnostics"} if suite == "cycle" else set()
+    )
+    if (
+        set(metadata) != expected_meta
+        or set(report) - set(metadata) - {"case_watchdog"} != expected_parts
+        or report["client"] != client
+        or report["suite"] != suite
+        or any(
+            type(report[key]) is not int or report[key] < 0
+            for key in ("tests", "failures", "errors", "skipped")
+        )
+        or type(report["exit"]) is not int
+        or not -255 <= report["exit"] <= 255
+        or any(type(report[key]) is not str for key in ("platform", "architecture", "os_release"))
+        or any(type(report[key]) is not dict for key in ("pin", "node"))
+        or suite == "cycle"
+        and type(report["clients"]) is not dict
+    ):
+        raise ValueError(invalid)
+    try:
+        if len(_report_json(metadata)) > FAILURE_REPORT_LIMIT:
+            raise ValueError(invalid)
+        for key, limit in (
+            ("failure_facts", FAILURE_REPORT_LIMIT),
+            ("observations", OBSERVATION_REPORT_LIMIT),
+        ):
+            values = report[key]
+            if (
+                type(values) is not list
+                or len(values) > REPORT_ITEMS
+                or any(
+                    type(value) is not dict or len(_report_json(value)) > limit for value in values
+                )
+            ):
+                raise ValueError(invalid)
+        if suite == "cycle" and (
+            not _valid_cycle_diagnostic(report["diagnostics"])
+            or len(_report_json(report["diagnostics"])) > DIAGNOSTIC_REPORT_LIMIT
+        ):
+            raise ValueError(invalid)
+        if "case_watchdog" in report:
+            watchdog = report["case_watchdog"]
+            required = {"exit", "error_type", "captured_cleanup_complete"}
+            if (
+                type(watchdog) is not dict
+                or not required <= set(watchdog)
+                or set(watchdog) - required - {"timeout_seconds"}
+                or type(watchdog["exit"]) is not int
+                or not -255 <= watchdog["exit"] <= 255
+                or type(watchdog["error_type"]) is not str
+                or not watchdog["error_type"].isascii()
+                or not watchdog["error_type"].isidentifier()
+                or len(watchdog["error_type"]) > 80
+                or type(watchdog["captured_cleanup_complete"]) is not bool
+                or "timeout_seconds" in watchdog
+                and (
+                    type(watchdog["timeout_seconds"]) not in (int, float)
+                    or watchdog["timeout_seconds"] <= 0
+                )
+                or len(_report_json(watchdog)) > FAILURE_REPORT_LIMIT
+            ):
+                raise ValueError(invalid)
+        encoded = _report_json(report) + b"\n"
+    except (TypeError, UnicodeError, RecursionError, OverflowError) as error:
+        raise ValueError(invalid) from error
+    if len(encoded) > COMPLETED_REPORT_LIMIT:
+        raise ValueError(invalid)
+    return encoded
+
+
+def write_completed_report(path, report, client, suite):
+    """Reuse the existing report temporary/replace path with the shared encoding."""
+    encoded = completed_report_bytes(report, client, suite)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".incomplete.tmp")
+    temporary.write_bytes(encoded)
+    temporary.replace(path)
 
 
 def codex_manifest_pin(manifest):
@@ -717,24 +849,36 @@ def bounded_case(args):
 
                 report = {"result": "incomplete", "client": args.client, "suite": args.suite}
                 prior_outcome = "read-error"
+                completed_prior = False
                 try:
-                    if args.report.stat().st_size <= FAILURE_REPORT_LIMIT:
-                        prior = json.loads(args.report.read_text())
-                        if type(prior) is not dict:
-                            prior_outcome = "JSON-invalid"
-                        elif (
-                            prior.get("client", args.client) == args.client
-                            and prior.get("suite", args.suite) == args.suite
-                        ):
-                            report = prior  # Preserve the existing functional/progress result.
-                            prior_outcome = "accepted"
+                    if args.report.stat().st_size <= COMPLETED_REPORT_LIMIT:
+                        with args.report.open("rb") as stream:
+                            raw = stream.read(COMPLETED_REPORT_LIMIT + 1)
+                        if len(raw) > COMPLETED_REPORT_LIMIT:
+                            prior_outcome = "overbound"
                         else:
-                            prior_outcome = "scope-rejected"
+                            prior = json.loads(raw)
+                            if type(prior) is not dict:
+                                prior_outcome = "JSON-invalid"
+                            elif (
+                                prior.get("client", args.client) != args.client
+                                or prior.get("suite", args.suite) != args.suite
+                            ):
+                                prior_outcome = "scope-rejected"
+                            elif "tests" in prior:
+                                completed_report_bytes(prior, args.client, args.suite)
+                                report, completed_prior = prior, True
+                                prior_outcome = "accepted"
+                            elif len(raw) <= FAILURE_REPORT_LIMIT:
+                                report = prior
+                                prior_outcome = "accepted"
+                            else:
+                                prior_outcome = "overbound"
                     else:
                         prior_outcome = "overbound"
                 except FileNotFoundError:
                     prior_outcome = "absent"
-                except ValueError:
+                except (ValueError, UnicodeError, TypeError, RecursionError):
                     prior_outcome = "JSON-invalid"
                 except OSError:
                     pass
@@ -743,10 +887,13 @@ def bounded_case(args):
                 report["case_watchdog"] = facts
                 try:
                     args.report.parent.mkdir(parents=True, exist_ok=True)
-                    atomic_json(args.report, report)
+                    if completed_prior:
+                        write_completed_report(args.report, report, args.client, args.suite)
+                    else:
+                        atomic_json(args.report, report)
                     # This sanitized report crosses the container/runner UID boundary.
                     args.report.chmod(0o644)
-                except OSError:
+                except Exception:
                     print("native_runner_report_unavailable", file=sys.stderr)
             print("native_case_failed: " + json.dumps(facts), file=sys.stderr, flush=True)
             return code
@@ -962,7 +1109,7 @@ def main(argv=None):
                                 for path in Path(directory).glob("*/native-failure.json")
                             }
                         )
-                        if len(paths) > 11 or any(
+                        if len(paths) > REPORT_ITEMS or any(
                             path.stat().st_size > FAILURE_REPORT_LIMIT for path in paths
                         ):
                             raise ValueError(
@@ -975,8 +1122,8 @@ def main(argv=None):
                                 for path in Path(directory).glob("*/native-observation.json")
                             }
                         )
-                        if len(observations) > 11 or any(
-                            path.stat().st_size > 2048 for path in observations
+                        if len(observations) > REPORT_ITEMS or any(
+                            path.stat().st_size > OBSERVATION_REPORT_LIMIT for path in observations
                         ):
                             raise ValueError(
                                 "native observation summaries exceed finite case bounds"
@@ -1011,8 +1158,7 @@ def main(argv=None):
                             key: manifest["node"][key]
                             for key in ("version", "sha256", "archive_sha256")
                         }
-                        args.report.parent.mkdir(parents=True, exist_ok=True)
-                        args.report.write_text(json.dumps(report, indent=2) + "\n")
+                        write_completed_report(args.report, report, args.client, args.suite)
                         if (
                             sys.platform == "darwin"
                             and args.client == "claude"
