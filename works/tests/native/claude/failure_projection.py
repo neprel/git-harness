@@ -351,6 +351,7 @@ def _history_facts(facts):
         "history_current_count",
         "history_new_count",
         "pair_event_count",
+        "native_candidate_count",
     ):
         if type(number := facts.get(key)) is int and 0 <= number <= 1_000_000:
             values[key] = number
@@ -366,6 +367,25 @@ def _history_facts(facts):
         "envelope_suffix_length_match",
         "envelope_prefix_digest_match",
         "envelope_suffix_digest_match",
+        "native_candidate_message",
+        "native_candidate_user",
+        "native_candidate_meta",
+        "native_candidate_role_user",
+        "native_candidate_content_string",
+        "native_candidate_content_nonempty",
+        "native_candidate_peer",
+        "native_candidate_from_valid",
+        "native_candidate_pid_valid",
+        "native_candidate_birth_present",
+        "native_candidate_birth_string",
+        "native_candidate_birth_nonempty",
+        "native_candidate_birth_ascii",
+        "native_candidate_birth_decimal",
+        "native_candidate_turn_peer",
+        "native_candidate_prompt_system",
+        "native_candidate_sidechain",
+        "native_candidate_summary",
+        "native_candidate_transcript_only",
     ):
         if type(flag := facts.get(key)) is bool:
             values[key] = flag

@@ -162,6 +162,7 @@ class DirectInbox(Scenario):
             self.core("sync", "--json")
             store = HistoryStore(self.target)
             snapshot = store.snapshot()
+            failed_payload = capsule.PAYLOAD
             try:
                 require_channel_pair(
                     snapshot.events[:2] if snapshot else (),
@@ -172,6 +173,7 @@ class DirectInbox(Scenario):
                     output=self.output,
                     state=self.report,
                 )
+                failed_payload = capsule.RESUME_PAYLOAD
                 require_channel_pair(
                     snapshot.events[2:] if snapshot else (),
                     native,
@@ -184,7 +186,13 @@ class DirectInbox(Scenario):
             except AssertionError:
                 with suppress(Exception):
                     retain_closed_native_history(
-                        native, snapshot, None, Path(os.environ["CLAUDE_CONFIG_DIR"]), self.output
+                        native,
+                        snapshot,
+                        None,
+                        Path(os.environ["CLAUDE_CONFIG_DIR"]),
+                        self.output,
+                        payload=failed_payload,
+                        state=self.report,
                     )
                 raise
             pin = store.pin()

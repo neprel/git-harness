@@ -828,6 +828,8 @@ def test_selected_native_failure_capture_precedes_cleanup_and_replays_without_pr
         bundle = output / "closed-native-history.private"
         assert {p.name for p in bundle.iterdir()} == {"native.jsonl", "basis.json"}
         assert (bundle / "native.jsonl").read_bytes() == path.read_bytes()
+        assert case.state["failure_observation"]["native_candidate_count"] == 1
+        assert case.state["failure_observation"]["native_candidate_birth_present"] is False
         basis = json.loads((bundle / "basis.json").read_text())
         assert basis["baseline"]["checkpoint"]["cursor"] == asdict(
             baseline.sessions[current.source.key].cursor
@@ -936,7 +938,17 @@ def test_unavailable_or_unstable_selected_native_file_is_not_copied(tmp_path, mo
             return info
 
         monkeypatch.setattr(Path, "stat", changed)
-    controller.retain_closed_native_history(native, current, baseline, path.parents[2], output)
+    state = {}
+    controller.retain_closed_native_history(
+        native,
+        current,
+        baseline,
+        path.parents[2],
+        output,
+        payload=capsule.RESUME_PAYLOAD,
+        state=state,
+    )
+    assert not state.get("failure_observation")
     bundle = output / "closed-native-history.private"
     assert not (bundle / "native.jsonl").exists()
     assert json.loads((bundle / "basis.json").read_text())["native_read_error_type"]
@@ -963,7 +975,8 @@ def test_failed_native_capture_preserves_exact_primary_and_missing_baseline_is_n
     )
     seen = []
 
-    def failed_capture(*args):
+    def failed_capture(*args, **kwargs):
+        assert kwargs["payload"] == capsule.RESUME_PAYLOAD and kwargs["state"] is case.state
         seen.append(sys.exc_info()[1])
         raise PermissionError("synthetic capture write failure")
 
@@ -1218,3 +1231,174 @@ def test_actual_closed_guard_records_zero_new_without_changing_cardinality(tmp_p
     assert facts["history_new_count"] == 0 and type(facts["history_new_count"]) is int
     assert facts["history_prior_retained"] is True and facts["history_chronological"] is True
     assert value.path.read_bytes() == value.native_bytes
+
+
+@pytest.mark.parametrize(
+    "shape",
+    [
+        "numeric",
+        "opaque",
+        "missing",
+        "nonstring",
+        "empty",
+        "blocks",
+        "foreign",
+        "multiple",
+        "near-family",
+    ],
+)
+def test_selected_retained_user_predicates_do_not_depend_on_codec_admission(
+    tmp_path, monkeypatch, shape
+):
+    from tests.native.claude import controller, failure_projection
+    from tests.support.native_isolation import record_failure
+
+    native, baseline, current, _, path, output = closed_native_capture_case(tmp_path)
+    row = json.loads(path.read_bytes().splitlines()[0])
+    row.update(
+        type="user",
+        isMeta=True,
+        turnOrigin="peer",
+        promptSource="system",
+        origin={
+            "kind": "peer",
+            "from": "PRIVATE_SENDER",
+            "verifiedPeerPid": 12,
+            "verifiedPeerProcStart": "12345",
+        },
+        message={"role": "user", "content": "PRIVATE_PREFIX" + capsule.RESUME_PAYLOAD},
+    )
+    if shape == "opaque":
+        row["origin"]["verifiedPeerProcStart"] = "PRIVATE_OPAQUE_START"
+    elif shape == "missing":
+        row["origin"].pop("verifiedPeerProcStart")
+    elif shape == "nonstring":
+        row["origin"]["verifiedPeerProcStart"] = 12
+    elif shape == "empty":
+        row["origin"]["verifiedPeerProcStart"] = ""
+    elif shape == "blocks":
+        row["message"]["content"] = [{"type": "text", "text": capsule.RESUME_PAYLOAD}]
+    elif shape == "foreign":
+        row["sessionId"] = "foreign-selected-SID"
+    elif shape == "near-family":
+        row["isMeta"] = False
+        row["origin"].update(kind="other", verifiedPeerPid=True, **{"from": ""})
+        row["isSidechain"] = True
+    rows = [row, copy.deepcopy(row)] if shape == "multiple" else [row]
+    raw = b"".join(json.dumps(value).encode() + b"\n" for value in rows)
+    path.write_bytes(raw)
+    monkeypatch.setattr(controller, "process_alive", lambda _: False)
+    state = {}
+    controller.retain_closed_native_history(
+        native,
+        current,
+        baseline,
+        path.parents[2],
+        output,
+        payload=capsule.RESUME_PAYLOAD,
+        state=state,
+    )
+    assert (output / "closed-native-history.private/native.jsonl").read_bytes() == raw
+    facts = state["failure_observation"]
+    count = 0 if shape == "foreign" else 2 if shape == "multiple" else 1
+    assert facts["native_candidate_count"] == count
+    assert type(facts["native_candidate_count"]) is int
+    if count != 1:
+        assert facts == {"native_candidate_count": count}
+    else:
+        assert all(
+            type(value) is bool for key, value in facts.items() if key != "native_candidate_count"
+        )
+        assert facts["native_candidate_birth_present"] is (shape != "missing")
+        assert facts["native_candidate_birth_string"] is (shape not in {"missing", "nonstring"})
+        assert facts["native_candidate_birth_nonempty"] is (
+            shape not in {"missing", "nonstring", "empty"}
+        )
+        assert facts["native_candidate_birth_decimal"] is (
+            shape not in {"opaque", "missing", "nonstring", "empty"}
+        )
+        assert facts["native_candidate_content_string"] is (shape != "blocks")
+        assert facts["native_candidate_meta"] is (shape != "near-family")
+        assert facts["native_candidate_peer"] is (shape != "near-family")
+        assert facts["native_candidate_pid_valid"] is (shape != "near-family")
+        assert facts["native_candidate_sidechain"] is (shape == "near-family")
+    for case in ("claude-ordinary", "claude-channels"):
+        public = record_failure(output, case, {"controller": state})
+        assert public["observation"] == facts
+        rendered = json.dumps(public)
+        assert "PRIVATE" not in rendered and capsule.RESUME_PAYLOAD not in rendered
+        assert native.session_id not in rendered and str(path) not in rendered
+    from tests.unit.test_claude_failure_stdout import emit, fact
+
+    row = fact()
+    row["observation"] = facts
+    stdout = json.loads(emit(monkeypatch, [row]))["native_failure_facts"][0]["observation"]
+    assert all(stdout[key] == value for key, value in facts.items())
+    assert (
+        failure_projection.closed_channel_wait(
+            {"failure_observation": {"native_candidate_count": True, "native_candidate_user": 1}}
+        )
+        == {}
+    )
+    assert path.read_bytes() == raw
+
+
+@pytest.mark.parametrize("damage", ["malformed", "duplicate", "truncated"])
+def test_retained_user_diagnostic_errors_do_not_replace_original_guard(
+    tmp_path, monkeypatch, damage
+):
+    from tests.native.claude import controller
+
+    native, baseline, current, _, path, output = closed_native_capture_case(tmp_path)
+    raw = path.read_bytes()
+    if damage == "malformed":
+        raw = b"{malformed}\n"
+    elif damage == "duplicate":
+        raw = b'{"sessionId":"one","sessionId":"two"}\n'
+    else:
+        raw = raw[:-1]
+    path.write_bytes(raw)
+    monkeypatch.setattr(controller, "process_alive", lambda _: False)
+    state = {}
+    controller.retain_closed_native_history(
+        native,
+        current,
+        baseline,
+        path.parents[2],
+        output,
+        payload=capsule.RESUME_PAYLOAD,
+        state=state,
+    )
+    assert not state.get("failure_observation")
+    assert (output / "closed-native-history.private/native.jsonl").read_bytes() == raw
+    assert path.read_bytes() == raw
+
+
+def test_candidate_observer_failure_preserves_closed_history_primary(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from tests.native.claude import controller
+
+    native, baseline, current, _, path, output = closed_native_capture_case(tmp_path)
+    case = SimpleNamespace(
+        phase="resume",
+        state={"normal_core_exit": {"resume": 0}},
+        target=object(),
+        home=path.parents[2],
+        output=output,
+    )
+    monkeypatch.setattr(
+        controller, "HistoryStore", lambda _: SimpleNamespace(snapshot=lambda: current)
+    )
+    monkeypatch.setattr(controller, "process_alive", lambda _: False)
+
+    def failed_observer(*args):
+        raise OSError("PRIVATE_OBSERVER_FAILURE")
+
+    monkeypatch.setattr(controller, "retained_user_facts", failed_observer)
+    with pytest.raises(AssertionError, match="exact two new identities"):
+        controller.Scenario.closed_channel_history(
+            case, native, capsule.RESUME_PAYLOAD, capsule.RESUME_FIXED, baseline=baseline
+        )
+    assert not any(key.startswith("native_candidate_") for key in case.state["failure_observation"])
+    assert (output / "closed-native-history.private/native.jsonl").read_bytes() == path.read_bytes()

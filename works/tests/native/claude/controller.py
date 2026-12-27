@@ -510,7 +510,75 @@ def require_channel_pair(
         raise
 
 
-def retain_closed_native_history(native, snapshot, baseline, home, output):
+def retained_user_facts(raw, sid, payload):
+    """Closed predicates from the one retained source, independent of admission."""
+    from git_harness.harnesses.claude.history import _json
+
+    assert isinstance(payload, str) and payload and len(raw) <= 4 * 1024 * 1024
+    assert raw.endswith(b"\n"), "incomplete selected Native record"
+    candidates = []
+    for line in raw.splitlines():
+        record = _json(line)
+        assert isinstance(record, dict)
+        if record.get("sessionId") != sid:
+            continue
+        message = record.get("message")
+        content = message.get("content") if isinstance(message, dict) else None
+        texts = (
+            [content]
+            if isinstance(content, str)
+            else [
+                block["text"]
+                for block in content
+                if isinstance(block, dict)
+                and block.get("type") == "text"
+                and isinstance(block.get("text"), str)
+            ]
+            if isinstance(content, list)
+            else []
+        )
+        if any(payload in text for text in texts):
+            candidates.append(record)
+    facts = {"native_candidate_count": min(len(candidates), 1_000_000)}
+    if len(candidates) != 1:
+        return facts
+    record = candidates[0]
+    message = record.get("message")
+    origin = record.get("origin")
+    origin = origin if isinstance(origin, dict) else {}
+    content = message.get("content") if isinstance(message, dict) else None
+    birth = origin.get("verifiedPeerProcStart")
+    sender = origin.get("from")
+    facts.update(
+        native_candidate_message=isinstance(message, dict),
+        native_candidate_user=record.get("type") == "user",
+        native_candidate_meta=record.get("isMeta") is True,
+        native_candidate_role_user=isinstance(message, dict) and message.get("role") == "user",
+        native_candidate_content_string=isinstance(content, str),
+        native_candidate_content_nonempty=isinstance(content, str) and bool(content.strip()),
+        native_candidate_peer=origin.get("kind") == "peer",
+        native_candidate_from_valid=isinstance(sender, str)
+        and bool(sender.strip())
+        and "\0" not in sender,
+        native_candidate_pid_valid=type(origin.get("verifiedPeerPid")) is int
+        and origin["verifiedPeerPid"] > 0,
+        native_candidate_birth_present="verifiedPeerProcStart" in origin,
+        native_candidate_birth_string=isinstance(birth, str),
+        native_candidate_birth_nonempty=isinstance(birth, str) and bool(birth.strip()),
+        native_candidate_birth_ascii=isinstance(birth, str) and birth.isascii(),
+        native_candidate_birth_decimal=isinstance(birth, str) and birth.isdecimal(),
+        native_candidate_turn_peer=record.get("turnOrigin") == "peer",
+        native_candidate_prompt_system=record.get("promptSource") == "system",
+        native_candidate_sidechain=record.get("isSidechain") is True,
+        native_candidate_summary=record.get("isCompactSummary") is True,
+        native_candidate_transcript_only=record.get("isVisibleInTranscriptOnly") is True,
+    )
+    return facts
+
+
+def retain_closed_native_history(
+    native, snapshot, baseline, home, output, *, payload=None, state=None
+):
     """One selected failed source only, before the existing private archive/cleanup."""
     from dataclasses import asdict
 
@@ -580,6 +648,11 @@ def retain_closed_native_history(native, snapshot, baseline, home, output):
 
     if raw is not None:
         write("native.jsonl", raw)
+        if payload is not None and isinstance(state, dict):
+            with suppress(Exception):
+                state.setdefault("failure_observation", {}).update(
+                    retained_user_facts(raw, native.session_id, payload)
+                )
     write("basis.json", json.dumps(details).encode())
 
 
@@ -1904,7 +1977,15 @@ class Scenario:
                 if len(json.dumps(comparison).encode()) <= DIAGNOSTIC_LIMIT:
                     atomic_json(path, comparison)
             with suppress(Exception):
-                retain_closed_native_history(native, snapshot, baseline, self.home, self.output)
+                retain_closed_native_history(
+                    native,
+                    snapshot,
+                    baseline,
+                    self.home,
+                    self.output,
+                    payload=payload,
+                    state=self.state,
+                )
             raise
         return snapshot
 

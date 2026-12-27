@@ -41,7 +41,9 @@ def test_request_capture_precedes_interpretation_and_is_private_exclusive(tmp_pa
     assert json.loads(path.read_text()) == body
 
 
-@pytest.mark.parametrize("outcome", ["success", "echo", "observer", "cleanup"])
+@pytest.mark.parametrize(
+    "outcome", ["success", "echo", "observer", "cleanup", "pair-first", "pair-second"]
+)
 def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(
     tmp_path, monkeypatch, outcome
 ):
@@ -77,7 +79,11 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(
 
         def screen(self):
             calls.append(("exit-frame",))
-            return "❯/exit" if outcome == "success" else "PRIVATE_ECHO_FRAME"
+            return (
+                "❯/exit"
+                if outcome == "success" or outcome.startswith("pair-")
+                else "PRIVATE_ECHO_FRAME"
+            )
 
         def close(self):
             calls.append(("close", self.status))
@@ -143,7 +149,19 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(
             assert events == ("busy-user", "busy-reply") and reply == capsule.RESUME_FIXED
             assert payload == capsule.RESUME_PAYLOAD
         calls.append(("pair", case.view.status))
+        if (
+            outcome == "pair-first"
+            and payload == capsule.PAYLOAD
+            or (outcome == "pair-second" and payload == capsule.RESUME_PAYLOAD)
+        ):
+            raise AssertionError("strict pair refused")
 
+    retained = []
+    monkeypatch.setattr(
+        module,
+        "retain_closed_native_history",
+        lambda *args, **kwargs: retained.append((args, kwargs)),
+    )
     monkeypatch.setattr(module, "require_channel_pair", pair)
     case.onboard = lambda **kwargs: calls.append(("onboard", kwargs))
     case.selected = lambda: native
@@ -166,6 +184,21 @@ def test_direct_case_manual_sync_and_exact_cleanup_are_not_end_claims(
         monkeypatch.setattr(
             module, "atomic_json", lambda *args: (_ for _ in ()).throw(OSError("PRIVATE_OBSERVER"))
         )
+    if outcome.startswith("pair-"):
+        with pytest.raises(AssertionError, match="strict pair refused"):
+            case.run()
+        assert len(retained) == 1
+        args, kwargs = retained[0]
+        assert args[0] is native and args[1] is state["snapshot"]
+        assert kwargs["state"] is case.report
+        assert kwargs["payload"] == (
+            capsule.PAYLOAD if outcome == "pair-first" else capsule.RESUME_PAYLOAD
+        )
+        assert case.view.status == 0
+        assert case.report["error_type"] == "AssertionError"
+        assert not case.report.get("explicit_history_pair")
+        assert sum(row[0] == "pair" for row in calls) == (1 if outcome == "pair-first" else 2)
+        return
     if outcome != "success":
         with pytest.raises(RuntimeError) as caught:
             case.run()
