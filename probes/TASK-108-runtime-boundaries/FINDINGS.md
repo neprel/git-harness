@@ -941,3 +941,14 @@ Allthree returnedcomponents b548/01abe/889 have affectednoflags. Combined460Pyth
 Final combined889fae93 coherent result:8155P32NativeD/280.56s,5597/6568branches=85.2161997564%;502committed+beforeafter source/workflow bytes unchanged.460combinedPython3.12P/globalRuff403formatP; targeted54portable/56MCP/288ordinary+96final controls and R1affectednoflags reused. `/tmp/task108-macos-return-*`. Current75a333wheel115/134local sdistsource/privateomission/499Git-live parity, unchangedpackagefresh29bothPython reused. Temporary312envremoved/noactivehandles.
 
 Source-readiness handoff only: explicitCOMPLETE30TESTresource/no inferredlatencycause, exactpostprobeactionprojection/read-authorityseparation, MCPsame-evaluation diagnostic have their selectedscopes. CurrentCI5220925P2F/unknownchangedwriter/MCPconjunct/controlinnerwait remain historicalfacts; no fullgreen/Nativequalification/stability/108ACCEPT/publicationornewrun granted. All lastsuccessfulNativecases retained onlyatactualsource/guard scopes. OriginalR1 correctionqueue next.
+
+
+## CI522170 terminal findings at reviewed31cd — keep three mechanisms separate
+
+Whole4P3F. Linuxportable311/312/3138139P each/>85%branch/exact31cd pluslintP. MacNativeONLYOCcases260 zeroerrorrow guard fails: envTrue/error1/owningrefusedprefix1/others0. TWO source producers shareprefix (attach/setup or ANYqueuedhelperrejection), so no code/reason/benignity fromthatcount; rawrowunavailable. Actualowningqueued-root/helper control and stable/foreign negatives are needed before any oracle/product change. AllMacClaude4/Codex3/Pi2/AG3/CYCLE3+other4OC P; oldcausesnotreconstructed. Artifact18019246942/log/summary `/tmp/task108-ci52217095328-native-macos.*`.
+
+Macportable2F8153P32D/1018.62s/85.2162%: complete-False and orderingentry-None communicate30. SAMEnewnote inboth shows selected_base read, selected_native/controllerstatus/report/outerstatus/archive absent. Onlypre-auditedentry ORpreauditerrorunwind is established, NOTactiveinnercontroller/slowhost/deadlock/rootop. Actualprework includes package provenanceinventory and proxy/provider/context setup. No anotherbudgetincrease orblindfullCI. Artifact18017899926 `/tmp/task108-ci52217095328-macos312.*`.
+
+LinuxNativeONLYAGinvocation900: currentpubliccase antigravity-delivery/phasecapture-cleanup-complete/root_exit-15/watchdog124/cleanupTrue. Innersemanticstage/primarynotpublic; no cleanuphang/prior2AGP inference. Allotherclients/foundations/cycle3 P. Actualexistingprivate6f state/copy and publicprogress chain mustbeclassifiedbeforeminimalretentionproposal; no newcollector/query/Nativeexecution. Artifact18019197757/log/linux-public-summary.
+
+Allwatchers25091/51040/35492 collected/alljobsended. No source/codechanged, no rerun/newNative/passingreplay/tag/publication; originalR1groupedRETURNnext. CI/publicproofsremainonlytheir exactscope, no successfulprivatepayload reconstruction.
