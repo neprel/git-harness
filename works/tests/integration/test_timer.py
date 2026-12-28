@@ -283,3 +283,48 @@ def test_shared_bootstrap_rejects_recursive_application_background_without_a_sec
         start_background(spec, ("-b", str(PROGRAM), "timer", "--every", "1m", "-bv"), 3)
     assert error.value.exit_code == 2
     assert read_workers(target, "timers") == []
+
+
+def test_delaying_only_parent_observer_exposes_regular_ticks_after_recovery(
+    native, target, workspace, processes, monkeypatch
+):
+    """The live worker keeps its original schedule while its parent observes later."""
+    import traceback
+
+    actual = admissions
+    snapshots = []
+    delayed = False
+
+    def observe(selected):
+        nonlocal delayed
+        state = json.loads((workspace.root / "timer-state.json").read_text())
+        if not delayed and state.get("available") is True and state.get("activity") == "idle":
+            delayed = True
+            while len(actual(selected)) < 3:
+                assert processes.children[-1].poll() is None
+                time.sleep(0.01)
+            snapshots.append(actual(selected))
+        return actual(selected)
+
+    monkeypatch.setattr(sys.modules[__name__], "admissions", observe)
+    try:
+        with pytest.raises(AssertionError) as caught:
+            test_busy_unknown_and_offline_recover_same_owner_without_native_queue_flood(
+                native, target, workspace, processes
+            )
+        site = traceback.extract_tb(caught.value.__traceback__)[-1]
+        assert site.line == "assert len(admissions(workspace)) <= 2"
+        assert len(snapshots) == 1 and len(snapshots[0]) >= 3
+        instants = [datetime.fromisoformat(row["payload"]["timestamp"]) for row in snapshots[0]]
+        gaps = [
+            (right - left).total_seconds() * 1_000_000
+            for left, right in zip(instants, instants[1:])
+        ]
+        assert all(gap > 0 and round(gap) % 100_000 == 0 for gap in gaps)
+        assert all("message" not in row["payload"] for row in snapshots[0])
+    finally:
+        stop_workers(target, 2)
+        for child in processes.children:
+            child.wait(timeout=5)
+    assert processes.children[-1].returncode == 0
+    print({"sampled_admissions": len(snapshots[0]), "scheduled_gaps_us": gaps})
