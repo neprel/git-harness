@@ -1310,7 +1310,8 @@ def main(argv=None):
                 from git_harness.session import atomic_json
 
                 with suppress(OSError, ValueError):
-                    prior = json.loads(args.report.read_text())
+                    prior_text = args.report.read_text()
+                    prior = json.loads(prior_text)
                     if (
                         type(prior) is dict
                         and prior.get("result") == "incomplete"
@@ -1417,6 +1418,7 @@ def main(argv=None):
                                 "pin",
                                 "progress",
                             }
+                            and len(prior_text.encode("utf-8")) <= FAILURE_REPORT_LIMIT
                             and prior.get("error_scope") == "inner_entrypoint"
                             and prior.get("error_type") == "NativeInterrupted"
                             and prior.get("platform") == sys.platform

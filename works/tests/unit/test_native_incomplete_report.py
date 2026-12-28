@@ -1263,6 +1263,7 @@ def test_exact_later_cycle_node_progress_and_closed_primary(tmp_path, case):
         "exit",
         "unknown",
         "foreign nested",
+        "overbound",
     ],
 )
 def test_actual_inner_interruption_published_before_outer_read_keeps_only_its_boundary(
@@ -1317,6 +1318,8 @@ def test_actual_inner_interruption_published_before_outer_read_keeps_only_its_bo
                 prior["PRIVATE_UNKNOWN"] = "PRIVATE_VALUE"
             elif change == "foreign nested":
                 prior["inner_progress"] = {"case": "PRIVATE_FOREIGN", "phase": "call"}
+            elif change == "overbound":
+                prior["pin"] = {"version": "x" * run_native.FAILURE_REPORT_LIMIT}
             elif change is not None:
                 prior[key] = 0 if change == "exit" else "PRIVATE_FOREIGN"
             public.write_text(json.dumps(prior))
