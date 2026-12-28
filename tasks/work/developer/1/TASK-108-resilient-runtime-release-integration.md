@@ -54,6 +54,11 @@ Select the minimum synthetic portable-control correction: model ONLY unnecessary
 
 AG same-file semantic projection remains eligible bounded source assessment with original reviewer; its concrete selection follows source fit, without holding these independent corrections. Consolidate all three groups into one corrected-source handoff and next execution proposal. Existing agreed8/RETURNecb7048e authorizes routine implementation/affected review/coherent/parity; no Native/CI run, retry, publication, gate waiver or historical cause closure is granted. At normal handoff replace current Progress with concise current evidence and Git/probe pins, preserving all authority/estimates/verdicts/unknowns.
 
+### Manager AG evidence selection — existing semantic state
+Select the 621a/R1 minimum same-file AG evidence repair: preserve the existing finite owning semantic stage and existing closed error_type/file/line alongside current result/root facts through the same capsule capture read/write. Keep capture-cleanup progress distinct; retained last semantic stage does not assert that work was still active. Both existing interruption readers may retain this only for exact Antigravity/acceptance checkpoint-or-delivery context. Reuse one small closed projection at producer/readers, no registry/generic policy, phase/file/query addition or runtime change. Keep private2MiB/progress16KiB bounds, original primary/copy/cleanup/privacy and required success/failure gates.
+
+Require actual nested main→capsule→copy→runner old-loss counterexample corrected with observed semantic/error fields, and foreign scope, unknown stage/error, unsafe/missing/copy/context-cleanup negatives. Hosted private-state availability, blocked stage and cause remain UNKNOWN. Combine this repair with e1d025ba OC/numeric-loopback corrections into one affected/coherent/parity handoff and concrete next execution proposal; no Native/CI run or retry/publication is selected.
+
 ## Review request
 WORK correction under original R1 RETURN ecb7048e. Causal controls and minimum proposals are ready for affected source assessment; no corrected-source readiness or new execution is requested yet. Keep three current failure groups independent and all final gates open.
 
