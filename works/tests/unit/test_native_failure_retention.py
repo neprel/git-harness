@@ -1045,6 +1045,103 @@ def test_owned_window_wrapper_keeps_body_primary_through_cleanup_and_observer_er
     assert "PRIVATE" not in progress.read_text()
 
 
+def _imported_complete_timeout_note(root):
+    """Closed facts from this owned control's existing files, before its cleanup."""
+    import os
+    import stat
+
+    facts = {}
+
+    def read(name, path, limit=16384):
+        try:
+            descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+            with os.fdopen(descriptor, "rb") as stream:
+                before = os.fstat(stream.fileno())
+                if not stat.S_ISREG(before.st_mode) or before.st_uid != os.geteuid():
+                    facts[name] = "unsafe"
+                    return None
+                if before.st_size > limit:
+                    facts[name] = "overbound"
+                    return None
+                raw = stream.read(limit + 1)
+                after = os.fstat(stream.fileno())
+            if len(raw) > limit:
+                facts[name] = "overbound"
+            elif (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) != (
+                after.st_dev,
+                after.st_ino,
+                after.st_size,
+                after.st_mtime_ns,
+            ):
+                facts[name] = "changed"
+            else:
+                facts[name] = "read"
+                return raw
+        except FileNotFoundError:
+            facts[name] = "missing"
+        except OSError:
+            facts[name] = "read-error"
+        return None
+
+    def document(name, path, limit=16384):
+        raw = read(name, path, limit)
+        if raw is not None:
+            try:
+                return json.loads(raw)
+            except (ValueError, UnicodeError, RecursionError):
+                facts[name] = "malformed"
+        return None
+
+    raw_base = read("selected_base", root / "selected-base")
+    base = None
+    if raw_base is not None:
+        try:
+            candidate = Path(raw_base.decode())
+            if (
+                "\0" not in str(candidate)
+                and candidate.is_relative_to(root / "tmpdir")
+                and candidate.resolve().is_relative_to((root / "tmpdir").resolve())
+            ):
+                base = candidate
+            else:
+                facts["selected_base"] = "unsafe"
+        except (UnicodeError, ValueError, OSError):
+            facts["selected_base"] = "malformed"
+    read("selected_native", root / "selected-native")  # Never dereference this external path.
+    controller = document("controller_status", root / "controller-status.json")
+    facts["controller_exit_one"] = (
+        controller[0] == 1
+        if type(controller) is list and len(controller) == 1 and type(controller[0]) is int
+        else None
+    )
+    outer = document("outer_status", root / "status.json")
+    facts["outer_exit_one"] = (
+        outer["exit"] == 1 if type(outer) is dict and type(outer.get("exit")) is int else None
+    )
+    facts["controller_report"] = "unavailable"
+    if base is not None:
+        state = document(
+            "controller_report",
+            base / "test-case/claude-import-evidence/owned-controller.json",
+            2 * 1024 * 1024,
+        )
+        facts["controller_cleanup_started"] = (
+            state.get("cleanup_started") is True if type(state) is dict else None
+        )
+        facts["controller_value_error"] = (
+            state.get("error_type") == "ValueError" if type(state) is dict else None
+        )
+    archive = document(
+        "archive_report",
+        root / "report.private/test-case/claude-import-evidence/owned-controller.json",
+        2 * 1024 * 1024,
+    )
+    facts["archived_value_error"] = (
+        archive.get("error_type") == "ValueError" if type(archive) is dict else None
+    )
+    return "imported_complete_timeout: " + json.dumps(facts, sort_keys=True)
+
+
 @pytest.mark.parametrize(
     "boundary,copy_error",
     [("prepare", False), ("cleanup", False), ("complete", False), ("cleanup", True)],
@@ -1053,6 +1150,8 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(
     workspace, boundary, copy_error
 ):
     """Actual ImportedScenario/wrapper; only Native prepare/metadata entry is controlled."""
+    import contextlib
+    import subprocess
     import sys
     import textwrap
 
@@ -1178,7 +1277,13 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(
     )
     try:
         if boundary == "complete":
-            stdout, stderr = child.communicate(timeout=10)
+            try:
+                stdout, stderr = child.communicate(timeout=30)
+            except subprocess.TimeoutExpired as error:
+                # Optional evidence cannot replace this known primary or skip cleanup.
+                with contextlib.suppress(BaseException):
+                    error.add_note(_imported_complete_timeout_note(workspace.root))
+                raise
             assert child.returncode == 1, stderr.decode()
         else:
             while child.stdout.readline() != b"HELD\n":
@@ -1236,9 +1341,20 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(
         owned.close()
 
 
-@pytest.mark.parametrize("boundary", ["entry", "controller-complete", "provider-teardown"])
+@pytest.mark.parametrize(
+    "boundary,fault",
+    [
+        ("entry", None),
+        ("controller-complete", None),
+        ("provider-teardown", None),
+        ("entry", "timeout"),
+        ("controller-complete", "timeout"),
+        ("provider-teardown", "timeout"),
+        ("provider-teardown", "observer-interrupt"),
+    ],
+)
 def test_imported_complete_control_wait_spans_actual_ordered_boundaries(
-    workspace, monkeypatch, boundary
+    workspace, monkeypatch, boundary, fault
 ):
     """Observe the existing complete consumer while its real outer child is gated."""
     import contextlib
@@ -1250,6 +1366,16 @@ def test_imported_complete_control_wait_spans_actual_ordered_boundaries(
     spawn = Processes.spawn
     observed = []
     descriptors = []
+    children = []
+    primary = subprocess.TimeoutExpired("controlled owned program", 30)
+    cause = ValueError("PRIVATE_CAUSE")
+    primary.__cause__ = cause
+    if fault == "observer-interrupt":
+
+        def unavailable(_root):
+            raise KeyboardInterrupt("PRIVATE_OBSERVER")
+
+        monkeypatch.setitem(globals(), "_imported_complete_timeout_note", unavailable)
 
     def controlled_spawn(self, argv, **kwargs):
         arguments = list(argv)
@@ -1275,6 +1401,7 @@ def test_imported_complete_control_wait_spans_actual_ordered_boundaries(
         assert program.count(anchor) == 1
         arguments[program_index] = program.replace(anchor, replacement)
         child = spawn(self, arguments, pass_fds=(ready_write, release_read), **kwargs)
+        children.append(child)
         os.close(ready_write)
         os.close(release_read)
         descriptors.remove(ready_write)
@@ -1287,7 +1414,7 @@ def test_imported_complete_control_wait_spans_actual_ordered_boundaries(
             if sampled:
                 return communicate(*args, **kwargs)
             sampled = True
-            assert kwargs == {"timeout": 10} and not args
+            assert kwargs == {"timeout": 30} and not args
             try:
                 assert os.read(ready_read, 1) == b"R"
                 root = workspace.root
@@ -1302,11 +1429,16 @@ def test_imported_complete_control_wait_spans_actual_ordered_boundaries(
                     "archived": (root / "report.private").exists(),
                 }
                 observed.append(snapshot)
+                if fault:
+                    # Model expiry at the supplied bound without a30-second sleep.
+                    assert child.poll() is None and kwargs["timeout"] == primary.timeout
+                    raise primary
                 # A held root is not complete even if its actual controller is.
                 with pytest.raises(subprocess.TimeoutExpired):
                     communicate(timeout=0)
             finally:
-                os.write(release_write, b"x")
+                if not fault:
+                    os.write(release_write, b"x")
             return communicate(*args, **kwargs)
 
         child.communicate = observe
@@ -1314,9 +1446,28 @@ def test_imported_complete_control_wait_spans_actual_ordered_boundaries(
 
     monkeypatch.setattr(Processes, "spawn", controlled_spawn)
     try:
-        test_imported_claude_actual_scenario_report_reaches_runner_boundary(
-            workspace, "complete", False
-        )
+        if fault:
+            with pytest.raises(subprocess.TimeoutExpired) as caught:
+                test_imported_claude_actual_scenario_report_reaches_runner_boundary(
+                    workspace, "complete", False
+                )
+            assert caught.value is primary and caught.value.__cause__ is cause
+            if fault == "observer-interrupt":
+                assert not getattr(primary, "__notes__", [])
+            else:
+                assert len(primary.__notes__) == 1
+                note = primary.__notes__[0]
+                assert note.startswith("imported_complete_timeout: ")
+                facts = json.loads(note.partition(": ")[2])
+                assert facts["controller_status"] == ("missing" if boundary == "entry" else "read")
+                assert facts["controller_exit_one"] is (None if boundary == "entry" else True)
+                assert facts["outer_status"] == facts["archive_report"] == "missing"
+                assert str(workspace.root) not in note and "PRIVATE" not in note
+        else:
+            test_imported_claude_actual_scenario_report_reaches_runner_boundary(
+                workspace, "complete", False
+            )
+        assert children and all(child.poll() is not None for child in children)
     finally:
         for descriptor in descriptors:
             with contextlib.suppress(OSError):
@@ -1331,3 +1482,54 @@ def test_imported_complete_control_wait_spans_actual_ordered_boundaries(
             "archived": False,
         }
     ]
+
+
+@pytest.mark.parametrize(
+    "change", ["missing", "symlink", "foreign-base", "malformed", "overbound", "fifo", "private"]
+)
+def test_imported_timeout_note_is_bounded_closed_and_data_only(workspace, change):
+    import os
+
+    root = workspace.root
+    if change == "symlink":
+        source = root / "PRIVATE_MARKER"
+        source.write_text("PRIVATE_VALUE")
+        (root / "selected-base").symlink_to(source)
+    elif change == "foreign-base":
+        (root / "selected-base").write_text(str(workspace.work))
+    elif change == "malformed":
+        (root / "controller-status.json").write_text("PRIVATE_NOT_JSON")
+    elif change == "overbound":
+        (root / "controller-status.json").write_text(" " * 16385)
+    elif change == "fifo":
+        os.mkfifo(root / "controller-status.json")
+    elif change == "private":
+        base = root / "tmpdir/native-tests-controlled"
+        evidence = base / "test-case/claude-import-evidence"
+        evidence.mkdir(parents=True)
+        (root / "selected-base").write_text(str(base))
+        (root / "selected-native").write_text("/PRIVATE_EXTERNAL_PATH")
+        (root / "controller-status.json").write_text("[1]")
+        (root / "status.json").write_text(json.dumps({"exit": 1, "PRIVATE": str(root)}))
+        state = {"error_type": "ValueError", "cleanup_started": True, "error": "PRIVATE_BODY"}
+        (evidence / "owned-controller.json").write_text(json.dumps(state))
+        archive = root / "report.private/test-case/claude-import-evidence"
+        archive.mkdir(parents=True)
+        (archive / "owned-controller.json").write_text(json.dumps(state))
+    note = _imported_complete_timeout_note(root)
+    assert "PRIVATE" not in note and str(root) not in note and len(note.encode()) < 16384
+    facts = json.loads(note.partition(": ")[2])
+    if change in {"symlink", "foreign-base"}:
+        assert facts["selected_base"] in {"read-error", "unsafe"}
+        assert facts["controller_report"] == "unavailable"
+    elif change in {"malformed", "overbound", "fifo"}:
+        assert (
+            facts["controller_status"]
+            == {"malformed": "malformed", "overbound": "overbound", "fifo": "unsafe"}[change]
+        )
+        assert facts["controller_exit_one"] is None
+    elif change == "private":
+        assert facts["controller_exit_one"] is facts["outer_exit_one"] is True
+        assert facts["controller_value_error"] is facts["archived_value_error"] is True
+    else:
+        assert facts["controller_status"] == "missing" and facts["controller_exit_one"] is None
