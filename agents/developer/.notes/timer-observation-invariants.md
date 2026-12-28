@@ -4,7 +4,7 @@ title: Separate timer scheduling invariants from parent observation latency
 description: A parent sample can contain several regular timer admissions without proving replay or a Native queue flood.
 generated:
   by: developer/1
-  at: "2026-12-28"
+  at: "2026-12-28T02:06:07.589035+00:00"
 tags: [timers, testing, simplicity]
 x-workspace-sources:
   - {task: TASK-108, revision: 039bf68dca4dfe9cac0494e8d5f52e95478fa7e5, path: works/tests/integration/test_timer.py}
