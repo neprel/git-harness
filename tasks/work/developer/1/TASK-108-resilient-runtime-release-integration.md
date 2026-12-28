@@ -158,6 +158,11 @@ Manager selects the refined TEST-only proposal after the real observer-delay and
 
 Demonstrate the old total-cap false rejection and corrected property on delayed-parent execution; preserve duplicate/out-of-order/off-phase/malformed payload refusal and exact unit no-replay proof. Affected R1, coherent/static/source parity and normal handoff follow; historical hosted cause remains unknown, not retrospectively passed. This is the existing integration correction, not a new SLO/gate/estimate or Native/CI retry grant. Other Claude/OC groups remain independent; all actual current Mac Native passes are retained.
 
+### Manager OpenCode evidence selection — 2026-12-28
+Manager selects the R1-fit evidence-only corrections for the two separate OpenCode guards. For cases249, classify the SAME already-computed console-error rows disjointly as the owning plugin's exact registration-refused/known static helper-argument category or unclassified, with counts bounded by the unchanged total. Use actual TypeScript producer→consumer controls and existing private retention/closed failure_observation; no raw suffix/value, guessed string registry or new Native query. Strict zero-error/environment/receiving/history/normal0 assertions remain unchanged; a category is not permission to ignore an error, and the hosted row is unknown.
+
+For family155, retain SAME already-computed row count/status/liveness/proof category facts before the unchanged count/status guard. Do not normalize history or treat UNKNOWN as inactivity/signal/cleanup authority; adjacent descriptor/history pin passed at the reported failure. Preserve original primary and observer/privacy controls. Implement bounded diagnostic controls, affected R1 and coherent/static/source parity under the existing task. No runtime/SDK policy, timer, gate/estimate, Native/CI retry or publication is authorized; Claude/timer work and these groups remain distinct.
+
 ## Review request
 RETURN to developer/1 for the separate current timer/Claude/OpenCode findings below. Source READYfe7 remains historical scoped evidence, not these hosted passes. Existing developer-only observation of independent jobs continues; no new run/retry, common cause, numeric/status waiver or product CAS change follows. Corrected work returns directly to original R1 after the bounded causal controls.
 
