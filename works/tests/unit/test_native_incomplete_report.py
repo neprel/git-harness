@@ -1343,3 +1343,112 @@ def test_actual_inner_interruption_published_before_outer_read_keeps_only_its_bo
     else:
         assert "inner_progress" not in result
     assert "outer_interruption" not in result and "PRIVATE" not in public.read_text()
+
+
+@pytest.mark.parametrize("case", ["antigravity-checkpoint", "antigravity-delivery"])
+@pytest.mark.parametrize("inside,nested", [(True, False), (False, False), (False, True)])
+@pytest.mark.parametrize("change", [None, "client", "suite", "case", "phase", "bound"])
+def test_antigravity_existing_capture_state_survives_only_its_own_readers(
+    tmp_path, monkeypatch, case, inside, nested, change
+):
+    monkeypatch.chdir(run_native.ROOT)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
+    monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
+    monkeypatch.setattr(run_native, "confinement_command", lambda *a, **k: ["unexecuted"])
+    path = tmp_path / "report.json"
+    primary = run_native.NativeInterrupted(15)
+    expected = {
+        "stage": "configure-primary",
+        "error_type": "ValueError",
+        "error_file": "controller.py",
+        "error_line": 123,
+        "root_exit": -15,
+    }
+
+    def interrupt(*args, **kwargs):
+        run_native.write_incomplete_report(
+            path, case, "capture-cleanup-complete", controller={**expected, "raw": "PRIVATE"}
+        )
+        prior = json.loads(path.read_bytes())
+        if change in {"client", "suite", "case", "phase"}:
+            prior[change] = {
+                "client": "claude",
+                "suite": "adapter",
+                "case": "claude-imported",
+                "phase": ["PRIVATE"],
+            }[change]
+        if change == "bound":
+            prior["raw"] = "PRIVATE" * run_native.FAILURE_REPORT_LIMIT
+        if nested:
+            prior = {
+                "client": "antigravity",
+                "suite": "acceptance",
+                "exit": 143,
+                "error_type": "NativeInterrupted",
+                "inner_progress": prior,
+            }
+        path.write_text(json.dumps(prior))
+        raise primary
+
+    class Capture:
+        def __init__(self, workspace):
+            pass
+
+        capture = interrupt
+
+    monkeypatch.setattr(run_native, "Processes", Capture)
+    monkeypatch.setattr(pytest, "main", interrupt)
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"clients": {"antigravity": {}}, "node": {}}))
+    argv = [
+        "--client",
+        "antigravity",
+        "--suite",
+        "acceptance",
+        "--manifest",
+        str(manifest),
+        "--report",
+        str(path),
+    ]
+    assert run_native.main((["--inside"] if inside else []) + argv) == 143
+    result = json.loads(path.read_bytes())
+    assert result["exit"] == 143 and result["error_type"] == "NativeInterrupted"
+    if change is None:
+        assert result["inner_progress"] == {
+            "result": "incomplete",
+            "case": case,
+            "phase": "capture-cleanup-complete",
+            "controller": expected,
+        }
+    else:
+        assert "inner_progress" not in result
+    assert "PRIVATE" not in path.read_text()
+
+
+@pytest.mark.parametrize("change", ["unknown-stage", "capture-stage", "error", "error-type", "raw"])
+def test_antigravity_closed_details_do_not_promote_unknown_private_data(change):
+    state = {
+        "stage": "watcher",
+        "error_type": "ValueError",
+        "error_file": "controller.py",
+        "error_line": 1,
+        "raw": "PRIVATE_BODY",
+    }
+    if change in {"unknown-stage", "capture-stage"}:
+        state["stage"] = "PRIVATE" if change == "unknown-stage" else "capture-cleanup-complete"
+    if change in {"error", "error-type"}:
+        state["error_type"] = "PRIVATE" if change == "error" else ["PRIVATE"]
+    details = run_native.closed_antigravity_details(state, "antigravity-delivery")
+    if change in {"unknown-stage", "capture-stage"}:
+        assert details == {}
+    elif change in {"error", "error-type"}:
+        assert details == {"stage": "watcher"}
+    else:
+        assert details == {
+            key: state[key] for key in ("stage", "error_type", "error_file", "error_line")
+        }
+    assert "PRIVATE" not in json.dumps(details)
+    assert run_native.closed_antigravity_details(state, "claude-imported") == {}
+    assert run_native.closed_antigravity_details(state, []) == {}
+    assert run_native.closed_antigravity_details([], "antigravity-delivery") == {}

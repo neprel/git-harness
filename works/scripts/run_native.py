@@ -348,6 +348,24 @@ def closed_cycle_primary(controller):
 
 
 def progress_phases(case):
+    if case in ("antigravity-checkpoint", "antigravity-delivery"):
+        phases = {
+            "configure-primary",
+            "seed-primary",
+            "nested-checkpoint",
+            "prepare-receiver",
+            "receiving-checkpoint",
+            "controller-return",
+            "capture-root-started",
+            "capture-root-exited",
+            "capture-cleanup-started",
+            "capture-cleanup-complete",
+            "capture-return",
+            "evidence-copied",
+        }
+        if case == "antigravity-delivery":
+            phases |= {"busy-from", "watcher", "timer", "primary-exit", "final-sync"}
+        return phases
     if case in ("native-mcp-tmux", "mcp-owned-windows"):
         return {"entry", "controller-wait", "controller-return", "oracles", "workspace-teardown"}
     if case == "shared-cycle":
@@ -390,6 +408,51 @@ def progress_phases(case):
     return set()
 
 
+def closed_antigravity_details(controller, case):
+    """Same existing AG private state, closed independently of capture cleanup."""
+    if (
+        type(controller) is not dict
+        or type(case) is not str
+        or case
+        not in {
+            "antigravity-checkpoint",
+            "antigravity-delivery",
+        }
+    ):
+        return {}
+    facts = {}
+    if controller.get("result") in ("passed", "failed"):
+        facts["result"] = controller["result"]
+    if type(pid := controller.get("root_pid")) is int and 0 < pid < 2**31:
+        facts["root_pid"] = pid
+    if type(code := controller.get("root_exit")) is int and -255 <= code <= 255:
+        facts["root_exit"] = code
+    semantic = {
+        phase
+        for phase in progress_phases(case)
+        if not phase.startswith("capture-")
+        and phase not in {"controller-return", "evidence-copied"}
+    } | {"complete"}
+    if type(stage := controller.get("stage")) is str and stage in semantic:
+        facts["stage"] = stage
+        if type(controller.get("error_type")) is str and controller["error_type"] in {
+            "AssertionError",
+            "RuntimeError",
+            "TimeoutError",
+            "OSError",
+            "ValueError",
+            "KeyError",
+            "TypeError",
+            "GitHarnessError",
+            "HistoryConflict",
+            "AccessDenied",
+            "NoSuchProcess",
+            "ZombieProcess",
+        }:
+            facts.update(closed_cycle_primary(controller))
+    return facts
+
+
 def write_incomplete_report(
     path, case, phase, *, controller=None, counts=None, client=None, suite=None, manifest=None
 ):
@@ -399,20 +462,6 @@ def write_incomplete_report(
         "inner-runner": {"entry", "before-isolation", "before-pytest"},
         "antigravity": {"pytest"},
         "opencode": {"pytest"},
-        "antigravity-checkpoint": {
-            "configure-primary",
-            "seed-primary",
-            "nested-checkpoint",
-            "prepare-receiver",
-            "receiving-checkpoint",
-            "controller-return",
-            "capture-root-started",
-            "capture-root-exited",
-            "capture-cleanup-started",
-            "capture-cleanup-complete",
-            "capture-return",
-            "evidence-copied",
-        },
         "opencode-family": {
             "configure",
             "backend-start",
@@ -426,13 +475,6 @@ def write_incomplete_report(
             "cleanup",
             "controller-return",
         },
-    }
-    phases["antigravity-delivery"] = phases["antigravity-checkpoint"] | {
-        "busy-from",
-        "watcher",
-        "timer",
-        "primary-exit",
-        "final-sync",
     }
     opencode_phases = {
         "entry",
@@ -491,13 +533,7 @@ def write_incomplete_report(
         )
         and type(controller) is dict
     ):
-        facts = {}
-        if controller.get("result") in ("passed", "failed"):
-            facts["result"] = controller["result"]
-        if type(pid := controller.get("root_pid")) is int and 0 < pid < 2**31:
-            facts["root_pid"] = pid
-        if type(code := controller.get("root_exit")) is int and -255 <= code <= 255:
-            facts["root_exit"] = code
+        facts = closed_antigravity_details(controller, case)
         if facts:
             value["controller"] = facts
     if case == "opencode-family" and phase == "controller-return" and controller is not None:
@@ -1337,6 +1373,13 @@ def main(argv=None):
                                 and prior["case"]
                                 in {"shared-cycle", "native-mcp-tmux", "mcp-owned-windows"}
                             )
+                            or (
+                                args.client == "antigravity"
+                                and args.suite == "acceptance"
+                                and prior["case"]
+                                in {"antigravity-checkpoint", "antigravity-delivery"}
+                                and len(prior_text.encode("utf-8")) <= FAILURE_REPORT_LIMIT
+                            )
                         )
                         and prior["phase"] in progress_phases(prior["case"])
                     ):
@@ -1350,6 +1393,11 @@ def main(argv=None):
                                 failure["inner_progress"]["controller"] = details
                         elif prior["case"] in {"native-mcp-tmux", "mcp-owned-windows"}:
                             if details := closed_cycle_primary(prior.get("controller")):
+                                failure["inner_progress"]["controller"] = details
+                        elif args.client == "antigravity":
+                            if details := closed_antigravity_details(
+                                prior.get("controller"), prior["case"]
+                            ):
                                 failure["inner_progress"]["controller"] = details
                         elif prior["case"] in {"claude-channels", "claude-imported"}:
                             from tests.native.claude.failure_projection import closed_channel_wait
@@ -1372,13 +1420,26 @@ def main(argv=None):
                                 for key in ("result", "case", "phase", "client", "suite")
                             }
                         elif (
-                            args.client == "claude"
-                            and args.suite in {"adapter", "acceptance"}
-                            and type(prior.get("inner_progress")) is dict
+                            type(prior.get("inner_progress")) is dict
                             and prior["inner_progress"].get("result") == "incomplete"
-                            and prior["inner_progress"].get("case") == "claude-imported"
-                            and prior["inner_progress"].get("phase")
-                            in progress_phases("claude-imported")
+                            and (
+                                (
+                                    args.client == "claude"
+                                    and args.suite in {"adapter", "acceptance"}
+                                    and prior["inner_progress"].get("case") == "claude-imported"
+                                )
+                                or (
+                                    args.client == "antigravity"
+                                    and args.suite == "acceptance"
+                                    and type(prior["inner_progress"].get("case")) is str
+                                    and prior["inner_progress"].get("case")
+                                    in {"antigravity-checkpoint", "antigravity-delivery"}
+                                    and len(prior_text.encode("utf-8")) <= FAILURE_REPORT_LIMIT
+                                )
+                            )
+                            and type(prior["inner_progress"].get("phase")) is str
+                            and prior["inner_progress"]["phase"]
+                            in progress_phases(prior["inner_progress"]["case"])
                             and prior["inner_progress"].get("client", args.client) == args.client
                             and prior["inner_progress"].get("suite", args.suite) == args.suite
                         ):
@@ -1388,7 +1449,14 @@ def main(argv=None):
                             failure["inner_progress"] = {
                                 key: observed[key] for key in ("result", "case", "phase")
                             }
-                            if details := closed_channel_wait(observed.get("controller")):
+                            details = (
+                                closed_antigravity_details(
+                                    observed.get("controller"), observed["case"]
+                                )
+                                if args.client == "antigravity"
+                                else closed_channel_wait(observed.get("controller"))
+                            )
+                            if details:
                                 failure["inner_progress"]["controller"] = details
                         elif (
                             not args.inside

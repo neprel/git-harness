@@ -589,6 +589,8 @@ def test_antigravity_owned_term_preserves_stage_through_nested_capture_and_archi
         from tests.native.antigravity import capsule
         from tests.support.workspace import Processes
         root=Path(sys.argv[2]);os.chdir(run_native.ROOT)
+        # Report policy only; actual host signals/owned processes remain unchanged.
+        run_native.sys=SimpleNamespace(**dict(vars(sys),platform='darwin'))
         run_native.enable_loopback=lambda:None
         run_native.verify_isolation=lambda:{}
         capsule.sys=SimpleNamespace(platform='darwin',executable=sys.executable,exc_info=sys.exc_info)
@@ -660,8 +662,18 @@ def test_antigravity_owned_term_preserves_stage_through_nested_capture_and_archi
         previous=signal.getsignal(signal.SIGTERM)
         status=run_native.main(['--inside','--client','antigravity','--suite','acceptance',
             '--manifest',str(manifest),'--report',str(root/'report.json')])
+        inner=json.loads((root/'report.json').read_bytes())
+        run_native.confinement_command=lambda *args,**kwargs:['controlled-inner-transport']
+        class OuterCapture:
+            def __init__(self,workspace):pass
+            def capture(self,*args,**kwargs):
+                (root/'report.json').write_text(json.dumps(inner))
+                raise run_native.NativeInterrupted(15)
+        run_native.Processes=OuterCapture
+        outer=run_native.main(['--client','antigravity','--suite','acceptance',
+            '--manifest',str(manifest),'--report',str(root/'report.json')])
         (root/'status.json').write_text(json.dumps({'exit':status,'capsule_progress':capsule_progress,
-            'restored':signal.getsignal(signal.SIGTERM)==previous}))
+            'outer_exit':outer,'inner':inner,'restored':signal.getsignal(signal.SIGTERM)==previous}))
         raise SystemExit(status)
     ''')
     owned = Processes(workspace)
@@ -686,7 +698,7 @@ def test_antigravity_owned_term_preserves_stage_through_nested_capture_and_archi
         owned.close()  # The existing TERM→one second→KILL boundary, unchanged.
         assert child.returncode == 143, child.stderr.read().decode()
         status = json.loads((workspace.root / "status.json").read_bytes())
-        assert status["exit"] == 143 and status["restored"] is True
+        assert status["exit"] == status["outer_exit"] == 143 and status["restored"] is True
         assert not selected.exists() and not base.exists()
         report = (
             workspace.root
@@ -704,12 +716,20 @@ def test_antigravity_owned_term_preserves_stage_through_nested_capture_and_archi
             assert report.stat().st_mode & 0o777 == 0o600
         capsule_progress = status["capsule_progress"]
         public = json.loads((workspace.root / "report.json").read_text())
-        # Current loss seam: actual semantic/primary state exists privately, but the
-        # capsule's capture facts and runner projection carry neither into this report.
         assert capsule_progress["case"] == "antigravity-delivery"
         assert capsule_progress["phase"] == "capture-cleanup-complete"
-        assert "stage" not in capsule_progress.get("controller", {})
-        assert "inner_progress" not in public
+        for observed in (
+            capsule_progress,
+            status["inner"]["inner_progress"],
+            public["inner_progress"],
+        ):
+            assert observed["case"] == "antigravity-delivery"
+            assert observed["phase"] == "capture-cleanup-complete"
+            assert observed["controller"]["stage"] == "configure-primary"
+            assert observed["controller"]["root_exit"] == -15
+            assert (observed["controller"].get("error_type") == "ValueError") == (
+                boundary == "cleanup"
+            )
         assert "PRIVATE" not in json.dumps(public)
     finally:
         owned.close()
@@ -1195,7 +1215,7 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(
     from tests.support.workspace import Processes
 
     program = textwrap.dedent('''
-        import json,os,signal,sys,threading,time
+        import json,os,signal,socket,sys,threading,time
         from contextlib import contextmanager
         from pathlib import Path
         from types import SimpleNamespace
@@ -1219,6 +1239,9 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(
         capsule.platform=SimpleNamespace(machine=lambda:'arm64')
         capsule.verify_client=lambda record:None
         capsule.verify_node=lambda *args:None
+        # Numeric private HTTP servers need no host name resolution in this control.
+        control_name=socket.getfqdn
+        socket.getfqdn=lambda name='':name if name=='127.0.0.1' else control_name(name)
         @contextmanager
         def startup(*args,**kwargs):
             yield
@@ -1423,6 +1446,22 @@ def test_imported_complete_control_wait_spans_actual_ordered_boundaries(
         program_index = arguments.index("-c") + 1
         program = arguments[program_index]
         assert "actual_audited=native_isolation.run_audited_client" in program
+        resolver_check = """
+        native_lookup=socket.gethostbyaddr
+        def checked_lookup(name):
+            assert name!='127.0.0.1','synthetic private server attempted name resolution'
+            return native_lookup(name)
+        socket.gethostbyaddr=checked_lookup
+        saved_name=control_name
+        control_name=lambda name:'controlled-delegate'
+        assert socket.getfqdn('127.0.0.1')=='127.0.0.1'
+        assert socket.getfqdn('fixed.invalid')=='controlled-delegate'
+        control_name=saved_name
+        """
+        import textwrap
+
+        anchor = "previous=signal.getsignal(signal.SIGTERM)"
+        program = program.replace(anchor, textwrap.dedent(resolver_check) + anchor)
         ready_read, ready_write = os.pipe()
         release_read, release_write = os.pipe()
         descriptors.extend((ready_read, ready_write, release_read, release_write))
@@ -1611,3 +1650,31 @@ def test_imported_timeout_note_is_bounded_closed_and_data_only(workspace, change
         assert facts["controller_value_error"] is facts["archived_value_error"] is True
     else:
         assert facts["controller_status"] == "missing" and facts["controller_exit_one"] is None
+
+
+@pytest.mark.parametrize(
+    "change", ["missing", "symlink", "fifo", "malformed", "overbound", "valid"]
+)
+def test_antigravity_same_private_snapshot_read_is_bounded_and_nonblocking(tmp_path, change):
+    import os
+
+    from tests.native.antigravity.capsule import read_controller_state
+
+    path = tmp_path / "controller.json"
+    if change == "symlink":
+        foreign = tmp_path / "PRIVATE"
+        foreign.write_text('{"stage":"watcher"}')
+        path.symlink_to(foreign)
+    elif change == "fifo":
+        os.mkfifo(path)
+    elif change == "malformed":
+        path.write_text("PRIVATE_INVALID")
+    elif change == "overbound":
+        path.write_bytes(b" " * (2 * 1024**2 + 1))
+    elif change == "valid":
+        path.write_text('{"stage":"watcher","raw":"PRIVATE"}')
+    if change == "valid":
+        assert read_controller_state(path) == {"stage": "watcher", "raw": "PRIVATE"}
+    else:
+        with pytest.raises((OSError, ValueError)):
+            read_controller_state(path)

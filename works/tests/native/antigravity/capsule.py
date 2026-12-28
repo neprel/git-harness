@@ -2,8 +2,10 @@
 
 import hashlib
 import json
+import os
 import platform
 import shutil
+import stat
 import sys
 import tempfile
 from contextlib import suppress
@@ -52,6 +54,26 @@ def failure_summary(report):
     }
 
 
+def read_controller_state(path):
+    """Read only the same owned regular private snapshot, within its existing bound."""
+    descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+    with os.fdopen(descriptor, "rb") as stream:
+        before = os.fstat(stream.fileno())
+        if not stat.S_ISREG(before.st_mode) or before.st_uid != os.getuid():
+            raise ValueError("unsafe private controller report")
+        limit = 2 * 1024**2
+        if before.st_size > limit:
+            raise ValueError("private controller report exceeds existing bound")
+        data = stream.read(limit + 1)
+        after = os.fstat(stream.fileno())
+        if len(data) > limit or (before.st_size, before.st_mtime_ns) != (
+            after.st_size,
+            after.st_mtime_ns,
+        ):
+            raise ValueError("private controller report changed while reading")
+    return json.loads(data)
+
+
 def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
     assert not (checkpoint_only and delivery_only)
     assert (sys.platform, platform.machine()) in {
@@ -88,14 +110,12 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
         def checkpoint(stage, pid=None, code=None):
             if not (checkpoint_only or delivery_only):
                 return
-            from scripts.run_native import write_incomplete_report
+            from scripts.run_native import closed_antigravity_details, write_incomplete_report
 
             with suppress(OSError, ValueError, TypeError):
                 path = root / "evidence/controller.json"
-                if path.stat().st_size <= 2 * 1024**2:
-                    state = json.loads(path.read_text())
-                    if type(state) is dict and state.get("result") in ("passed", "failed"):
-                        capture_facts["result"] = state["result"]
+                state = read_controller_state(path)
+                capture_facts.update(closed_antigravity_details(state, progress_case))
             if pid is not None:
                 capture_facts["root_pid"] = pid
             if code is not None:

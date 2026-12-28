@@ -7,15 +7,16 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { stripTypeScriptTypes } from 'node:module';
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gh-oc-queue-control-'));
-const source = fs.readFileSync('src/git_harness/harnesses/opencode/registration.ts', 'utf8');
+const source = fs.readFileSync(process.argv[2] ?? 'src/git_harness/harnesses/opencode/registration.ts', 'utf8');
 const plugin = fs.readFileSync('src/git_harness/harnesses/opencode/plugin.ts', 'utf8');
 assert(plugin.includes('console.error("git-harness registration refused: " + value.reason)'));
 const body = stripTypeScriptTypes(source.replace(/^import .*\n/gm, '')
   .replace('export function registration', 'function registration'));
 const result = [];
 try {
-  for (const change of ['stable', 'queued-root', 'helper-refusal']) {
-    let effect, selected = 'ses_first', spawned = 0;
+  for (const change of ['stable', 'queued-root', 'queued-aba', 'helper-refusal', 'unknown-active',
+    'foreign-active', 'disposed', 'backend-invalid', 'invalid-json', 'foreign-descriptor']) {
+    let effect, selected = 'ses_first', spawned = 0, unknown = false;
     const events = [], consoleRows = [];
     const sandbox = {
       ...Object.fromEntries(['realpathSync', 'mkdtempSync', 'chmodSync', 'lstatSync',
@@ -37,7 +38,8 @@ try {
                   ? { operation: 'error', reason: 'CONTROLLED_HELPER_REFUSAL' }
                   : { operation: 'result', descriptor: { harness: 'opencode', agent_id: 'owned',
                       opencode: { session_id: input.context.session_id } } };
-                publish.enqueue(new TextEncoder().encode(JSON.stringify(reply)));
+                if (change === 'foreign-descriptor') reply.descriptor.opencode.session_id = 'ses_foreign';
+                publish.enqueue(new TextEncoder().encode(change === 'invalid-json' ? 'NOT_JSON' : JSON.stringify(reply)));
                 publish.close();
               },
               async flush() {}, end() {},
@@ -50,9 +52,9 @@ try {
     };
     const registration = vm.runInNewContext(body + '\nregistration', sandbox);
     const context = { location: { directory: root },
-      data: { session: { get(id) { return { id }; } } },
+      data: { session: { get(id) { return unknown ? undefined : { id }; } } },
       ui: { router: { current() { return { type: 'session', sessionID: selected }; } } },
-      client: { server: { async info() { return { pid: process.pid, urls: ['http://127.0.0.1'] }; } } },
+      client: { server: { async info() { return { pid: change === 'backend-invalid' ? 0 : process.pid, urls: ['http://127.0.0.1'] }; } } },
     };
     const current = registration(context, { target: path.join(root, 'target.json'),
       launchDirectory: root, helper: ['CONTROLLED_HELPER'],
@@ -61,22 +63,28 @@ try {
         if (event === 'refused') consoleRows.push('git-harness registration refused: ' + value.reason);
       },
     });
-    if (change === 'queued-root') { selected = 'ses_second'; effect(); }
+    if (change === 'queued-root' || change === 'queued-aba') { selected = 'ses_second'; effect(); }
+    if (change === 'queued-aba') { selected = 'ses_first'; effect(); }
+    if (change === 'unknown-active') unknown = true;
+    if (change === 'foreign-active') selected = 'ses_foreign';
+    if (change === 'disposed') current.dispose();
     await current.settled();
     current.dispose();
-    if (change === 'stable') {
-      assert.deepEqual(events.map(row => row.event), ['init']); assert.equal(consoleRows.length, 0);
-    } else if (change === 'queued-root') {
-      assert.deepEqual(events.map(row => row.event), ['refused', 'init']);
-      assert.equal(events[0].value.reason, 'Error: OpenCode root changed before init');
-      assert.equal(events[1].value.descriptor.opencode.session_id, 'ses_second');
-      assert.equal(consoleRows.length, 1);
+    if (['stable', 'queued-root', 'queued-aba'].includes(change)) {
+      assert.deepEqual(events.map(row => row.event), ['init']);
+      assert.equal(events[0].value.descriptor.opencode.session_id, selected);
+      assert.equal(consoleRows.length, 0);
     } else {
       assert.deepEqual(events.map(row => row.event), ['refused']);
-      assert.equal(events[0].value.reason, 'Error: CONTROLLED_HELPER_REFUSAL');
       assert.equal(consoleRows.length, 1);
+      if (change === 'helper-refusal')
+        assert.equal(events[0].value.reason, 'Error: CONTROLLED_HELPER_REFUSAL');
+      if (['unknown-active', 'foreign-active'].includes(change))
+        assert.equal(events[0].value.reason, 'Error: OpenCode root changed before init');
+      if (change === 'disposed')
+        assert.equal(events[0].value.reason, 'Error: OpenCode registration disposed');
     }
-    assert.equal(spawned, 1); // obsolete queued root never launches the helper
+    assert.equal(spawned, ['unknown-active', 'foreign-active', 'disposed', 'backend-invalid'].includes(change) ? 0 : 1);
     result.push({ change, spawned, refused: consoleRows.length,
       initialized: events.filter(row => row.event === 'init').length });
   }

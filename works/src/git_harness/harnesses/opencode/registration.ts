@@ -133,7 +133,10 @@ export function registration(context: Plugin.Context, options: Options) {
   }
 
   function enqueue(view: View) {
-    const work = chain.then(() => helper(view))
+    const work = chain.then(() => {
+      if (!disposed && current !== view) return
+      return helper(view)
+    })
     chain = work.then(() => {}, (error) => observe("refused", { reason: String(error) }))
     return work
   }
