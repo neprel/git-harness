@@ -4,8 +4,9 @@ title: Verify default MCP and real tmux at actual lifecycle boundaries
 description: Real native switching fixtures must separate discovery, visible ownership and post-exit durability without replacing native defaults.
 generated:
   by: developer/1
-  at: "2026-12-27T22:28:47.339272+00:00"
+  at: "2026-12-28T03:15:19.376412+00:00"
 x-workspace-sources:
+  - {task: TASK-108, revision: ef733aaf8a45b611c5ae566cbaa12e66b84b1878, path: works/tests/unit/test_claude_message_capture.py}
   - {task: TASK-108, path: works/tests/integration/test_mcp_stdio.py}
   - {task: TASK-108, path: works/tests/unit/test_tmux_switch.py}
   - {task: TASK-108, path: probes/TASK-108-runtime-boundaries/FINDINGS.md}
@@ -28,3 +29,6 @@ TASK-108 owned Python/tmux controls on Linux3.12 and Darwin show a distinct diag
 Run Python warnings have a different existing sink from Native terminal bytes: run_with_diagnostics redirects Python sys.stderr into the exact target diagnostics.log, even when the Core foreground is a detached tmux pane. An owned Darwin SDK→Facade→Core/helper control proves actual Native child0 can accompany Core1 when parent capture is unconfirmed; the final screen lacks the known warning but the existing0600 target log retains it. Prefer that already-known bounded source for failure classification before adding verbose or another terminal collector. Preserve actual Core and Native statuses separately, original primary, private archive and finite public categories; an unavailable or empty diagnostic is not success or a historical-cause proof. Existing whole-basetemp retention already includes original target logs; do not add duplicate raw files solely to retain them.
 
 An OS/kernel selector does not supply an external renderer. Hosted Mac portable workflow had no tmux while the explicit Native workflow installs it: default controls failed before their intended bodies. Preserve only the necessary causal boundary in portable checks: actual owned public Core plus its planned helper can attest Native0 with capture+/Core0 versus captureNone/Core1, target diagnostics and archive without another facade/tmux window. The required Native window/EOF contract remains independent, and earlier physical-renderer proof is not erased. Mocks that stop before renderer use must model that unused prerequisite explicitly rather than rely on the developer host. Do not add dependencies, skip/move required oracles or fake a renderer to recover such tests.
+
+
+Global file equality over an observation interval does not identify the writer. TASK108 ef733 runs the unchanged owning Inbox probe, then a separate actual same-child register callback inside the observer interval: registration bytes change although the probe itself remains readonly and the actual captured/fresh Native recipient is unchanged. Baseline with no callback remains stable; valid foreign SID/socket/config mutations remain refusals at their actual gates. Real Unix/source/current/register paths execute; native process/SDK observation, pane and profiling boundaries are controlled, not an AppNative proof. Do not infer a hosted writer or introduce global writer tracing from this counterexample. Preserve the owning readonly obligation and operation-specific identity/configuration checks; durable-read source validation is a separate contract. Exact oracle selection follows approved task/spec disposition, not this lesson.
