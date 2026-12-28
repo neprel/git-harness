@@ -453,6 +453,9 @@ The proposed existing -x/-k filter selects only root_family and launch_configura
 
 CI522026 remains terminal4P/2F/1ENV. Actual Mac five-client/cycle passes retain scope; Linux timer/Claude/OpenCode historical causes and raw failed rows remain UNKNOWN, and Mac portable capacity cancellation has no test credit. Neither current source readiness nor a future local pass retrospectively solves those failures. All exact-final-SHA full-seven/three-green, bothOS/build-only/package/license/privacy/provenance/final independent readiness and manager publication gates remain mandatory. Mind: reused shared observer-latency versus schedule, read-only refusal versus actuation, and same-computed private-facts lessons; no duplicate capture or new requirement.
 
+### Scoped local qualification assessment — two OpenCode nodes
+Independently read the existing opencode-hosted-b403 public report:2 tests,0 failures/errors/skips,exit0,empty failure_facts/observations. Confirmed no works/workflow revision delta from cbeb40bd to current outcome38616d9e. No new qualification blocker; source READY9917906d remains applicable without another source review or passing-case replay. This is scoped local qualification only, not reconstruction of private success payloads, diagnosis of the prior hosted rows, full hosted green/stability or release acceptance. All remaining gates and manager execution authority remain unchanged; no new run/retry is granted.
+
 ## Decisions and history
 Owner's operative goals include runtime-family removal, Claude socket and five-second timestamp-oriented collection WITHOUT persistent source checkpoints. Preserve behavior/data rather than restoring the removed owner ledger. Chronological common merge does not alter native files or guarantee native shared-view synchronization.
 
