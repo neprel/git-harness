@@ -570,8 +570,9 @@ def test_antigravity_report_bound_preserves_last_observation_on_error(tmp_path):
 
 
 @pytest.mark.parametrize("copy_error", [False, True])
+@pytest.mark.parametrize("boundary", ["configure", "cleanup"])
 def test_antigravity_owned_term_preserves_stage_through_nested_capture_and_archive(
-    workspace, copy_error
+    workspace, copy_error, boundary
 ):
     import sys
     import textwrap
@@ -605,35 +606,61 @@ def test_antigravity_owned_term_preserves_stage_through_nested_capture_and_archi
             return actualcopy(source,destination)
         capsule.shutil=SimpleNamespace(copytree=copy)
         def capture(argv,*,environment,cwd,progress):
-            selected=Path(argv[4]);(selected/'evidence').mkdir(parents=True)
+            selected=Path(argv[4])
             (root/'selected-native').write_text(str(selected))
             code="""
         import signal,sys
+        from contextlib import contextmanager
         from pathlib import Path
+        from types import SimpleNamespace
         sys.path.insert(0,sys.argv[1])
-        from tests.native.antigravity.controller import write_report
-        write_report(Path(sys.argv[2]),{'stage':'busy-from','private':'PRIVATE_CONTEXT'})
-        signal.pause()
+        from tests.native.antigravity import controller
+        root=Path(sys.argv[2]);boundary=sys.argv[3]
+        controller.sys=SimpleNamespace(platform='linux',executable=sys.executable)
+        controller.resource.setrlimit=lambda *args:None
+        def configure(*args):
+            if boundary=='configure':signal.pause()
+            raise ValueError('PRIVATE_PRIMARY')
+        def release():
+            assert boundary=='cleanup'
+            signal.pause()
+        @contextmanager
+        def provider(*args,**kwargs):
+            yield SimpleNamespace(server_port=1,release_first=SimpleNamespace(set=release))
+        controller.configure=configure
+        controller.wire.fixture=provider
+        raise SystemExit(controller.main(root,Path(sys.executable),delivery_only=True))
         """
             def ready():
-                while not (selected/'evidence/controller.json').exists(): time.sleep(.01)
+                path=selected/'evidence/controller.json'
+                while True:
+                    if path.exists():
+                        state=json.loads(path.read_bytes())
+                        if sys.argv[4]=='configure' or state.get('error_type')=='ValueError':break
+                    time.sleep(.01)
                 print('HELD',flush=True)
             threading.Thread(target=ready,daemon=True).start()
             owned=Processes(SimpleNamespace(work=cwd,environment=dict(os.environ)))
-            return owned.capture([sys.executable,'-I','-c',code,str(run_native.ROOT),str(selected)],
+            return owned.capture([sys.executable,'-I','-c',code,str(run_native.ROOT),str(selected),
+                                  sys.argv[4]],
                                  progress=progress)
         capsule.run_audited_client=capture
+        capsule_progress=None
         def exercise(arguments):
+            global capsule_progress
             base=Path(arguments[arguments.index('--basetemp')+1]);(root/'selected-base').write_text(str(base))
             out=base/'test-case/antigravity-evidence';out.parent.mkdir(parents=True)
             request=SimpleNamespace(config=SimpleNamespace(getoption=lambda key,default=None:{
                 '--native-manifest':manifest,'--native-progress-report':root/'report.json'}.get(key,default)))
-            capsule.exercise(request,out,delivery_only=True)
+            try:
+                capsule.exercise(request,out,delivery_only=True)
+            finally:
+                capsule_progress=json.loads((root/'report.json').read_bytes())
         pytest.main=exercise
         previous=signal.getsignal(signal.SIGTERM)
         status=run_native.main(['--inside','--client','antigravity','--suite','acceptance',
             '--manifest',str(manifest),'--report',str(root/'report.json')])
-        (root/'status.json').write_text(json.dumps({'exit':status,
+        (root/'status.json').write_text(json.dumps({'exit':status,'capsule_progress':capsule_progress,
             'restored':signal.getsignal(signal.SIGTERM)==previous}))
         raise SystemExit(status)
     ''')
@@ -648,6 +675,7 @@ def test_antigravity_owned_term_preserves_stage_through_nested_capture_and_archi
             str(run_native.ROOT),
             str(workspace.root),
             "copy-error" if copy_error else "copy-success",
+            boundary,
         ]
     )
     try:
@@ -657,10 +685,8 @@ def test_antigravity_owned_term_preserves_stage_through_nested_capture_and_archi
         base = Path((workspace.root / "selected-base").read_text())
         owned.close()  # The existing TERM→one second→KILL boundary, unchanged.
         assert child.returncode == 143, child.stderr.read().decode()
-        assert json.loads((workspace.root / "status.json").read_bytes()) == {
-            "exit": 143,
-            "restored": True,
-        }
+        status = json.loads((workspace.root / "status.json").read_bytes())
+        assert status["exit"] == 143 and status["restored"] is True
         assert not selected.exists() and not base.exists()
         report = (
             workspace.root
@@ -670,10 +696,21 @@ def test_antigravity_owned_term_preserves_stage_through_nested_capture_and_archi
             assert not report.exists()
         else:
             state = json.loads(report.read_bytes())
-            assert state == {"stage": "busy-from", "private": "PRIVATE_CONTEXT"}
+            assert state["stage"] == "configure-primary"
+            if boundary == "cleanup":
+                assert state["result"] == "failed" and state["error_type"] == "ValueError"
+            else:
+                assert "result" not in state and "error_type" not in state
             assert report.stat().st_mode & 0o777 == 0o600
-            assert "result" not in state  # A retained stage is not a functional outcome.
-        assert "PRIVATE" not in (workspace.root / "report.json").read_text()
+        capsule_progress = status["capsule_progress"]
+        public = json.loads((workspace.root / "report.json").read_text())
+        # Current loss seam: actual semantic/primary state exists privately, but the
+        # capsule's capture facts and runner projection carry neither into this report.
+        assert capsule_progress["case"] == "antigravity-delivery"
+        assert capsule_progress["phase"] == "capture-cleanup-complete"
+        assert "stage" not in capsule_progress.get("controller", {})
+        assert "inner_progress" not in public
+        assert "PRIVATE" not in json.dumps(public)
     finally:
         owned.close()
 
@@ -1345,6 +1382,10 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(
     "boundary,fault",
     [
         ("entry", None),
+        ("hash-complete", None),
+        ("proxy-name", None),
+        ("provider-entry", None),
+        ("audited-entry", None),
         ("controller-complete", None),
         ("provider-teardown", None),
         ("entry", "timeout"),
@@ -1386,9 +1427,34 @@ def test_imported_complete_control_wait_spans_actual_ordered_boundaries(
         release_read, release_write = os.pipe()
         descriptors.extend((ready_read, ready_write, release_read, release_write))
         gate = f"os.write({ready_write},b'R');os.read({release_read},1)"
-        if boundary == "entry":
+        if boundary in {"entry", "hash-complete", "proxy-name", "provider-entry"}:
             anchor = "previous=signal.getsignal(signal.SIGTERM)"
-            replacement = gate + "\n" + anchor
+            if boundary == "entry":
+                installed = gate
+            elif boundary == "hash-complete":
+                installed = (
+                    "def verified(record):\n    " + gate + "\ncapsule.verify_client=verified"
+                )
+            elif boundary == "proxy-name":
+                installed = (
+                    "import socket\nactual_name=socket.getfqdn\nname_seen=False\n"
+                    "def named(host):\n    global name_seen\n"
+                    "    if not name_seen:\n        assert host=='127.0.0.1'\n"
+                    "        name_seen=True\n        " + gate + "\n"
+                    "    return actual_name(host)\nsocket.getfqdn=named"
+                )
+            else:
+                installed = (
+                    "from tests.support import offline_provider as provider_module\n"
+                    "actual_provider=provider_module.offline_provider\n"
+                    "@contextmanager\ndef provider(*args,**kwargs):\n    " + gate + "\n"
+                    "    with actual_provider(*args,**kwargs) as current: yield current\n"
+                    "provider_module.offline_provider=provider"
+                )
+            replacement = installed + "\n" + anchor
+        elif boundary == "audited-entry":
+            anchor = "output=Path(argv[-1]);selected=Path(cwd).parent"
+            replacement = gate + "\n    " + anchor
         elif boundary == "controller-complete":
             anchor = "[child.returncode for child in children]))"
             replacement = anchor + "\n        " + gate
@@ -1429,6 +1495,18 @@ def test_imported_complete_control_wait_spans_actual_ordered_boundaries(
                     "archived": (root / "report.private").exists(),
                 }
                 observed.append(snapshot)
+                if boundary in {"hash-complete", "proxy-name", "provider-entry", "audited-entry"}:
+                    note = _imported_complete_timeout_note(root)
+                    facts = json.loads(note.partition(": ")[2])
+                    assert facts["selected_base"] == "read"
+                    for key in (
+                        "selected_native",
+                        "controller_status",
+                        "controller_report",
+                        "outer_status",
+                        "archive_report",
+                    ):
+                        assert facts[key] == "missing"
                 if fault:
                     # Model expiry at the supplied bound without a30-second sleep.
                     assert child.poll() is None and kwargs["timeout"] == primary.timeout
@@ -1476,8 +1554,8 @@ def test_imported_complete_control_wait_spans_actual_ordered_boundaries(
         {
             "root_running": True,
             "base_selected": boundary != "entry",
-            "native_selected": boundary != "entry",
-            "controller_complete": boundary != "entry",
+            "native_selected": boundary in {"controller-complete", "provider-teardown"},
+            "controller_complete": boundary in {"controller-complete", "provider-teardown"},
             "outer_complete": False,
             "archived": False,
         }
