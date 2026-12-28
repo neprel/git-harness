@@ -4,7 +4,7 @@ title: Verify default MCP and real tmux at actual lifecycle boundaries
 description: Real native switching fixtures must separate discovery, visible ownership and post-exit durability without replacing native defaults.
 generated:
   by: developer/1
-  at: "2026-12-28T03:15:19.376412+00:00"
+  at: "2026-12-28T03:26:21.569157+00:00"
 x-workspace-sources:
   - {task: TASK-108, revision: 889fae93e9eacb67757fef72367b2c772c263de9, path: works/tests/native/claude/controller.py}
   - {task: TASK-108, revision: ef733aaf8a45b611c5ae566cbaa12e66b84b1878, path: works/tests/unit/test_claude_message_capture.py}
