@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import sys
 import time
 from contextlib import suppress
 from dataclasses import replace
@@ -22,12 +23,18 @@ from git_harness.history import (
     SourceIdentity,
     event_record,
 )
+from git_harness.session import _bytes, atomic_json
 
 _spec = importlib.util.spec_from_file_location(
     "task012_ordinary_controller", Path(__file__).with_name("controller.py")
 )
 base = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(base)
+
+from tests.native.claude.failure_projection import (  # noqa: E402
+    IMPORTED_STAGES,
+    IMPORTED_STATE_LIMIT,
+)
 
 PRIOR_USER = "TASK012_IMPORTED_CONTEXT_世界"
 PRIOR_REPLY = "TASK012_IMPORTED_PRIOR_REPLY"
@@ -94,6 +101,23 @@ def seed_pending_import(target, environment, timeout):
 class ImportedScenario(base.Scenario):
     case = "imported"
 
+    def __init__(self):
+        super().__init__()
+        self.progress("entry")
+
+    def capture_report(self):
+        if len(_bytes(self.state)) > IMPORTED_STATE_LIMIT:
+            raise ValueError("bounded imported Claude report exceeded")
+        atomic_json(self.output / "owned-controller.json", self.state)
+
+    def progress(self, stage=None):
+        if stage is not None:
+            if stage not in IMPORTED_STAGES:
+                raise ValueError("unknown imported Claude stage")
+            self.state["stage"] = stage
+        with suppress(Exception):
+            self.capture_report()
+
     def expected_launch_sid(self):
         sid = getattr(self, "import_sid", None)
         if not isinstance(sid, str) or not sid:
@@ -112,9 +136,11 @@ class ImportedScenario(base.Scenario):
         from tests.native.claude.import_capsule import configure_imported_project
 
         assert "CLAUDE_CONFIG_DIR" not in os.environ
+        self.progress("native preparation")
         preparation_sid, decision = base.prepare_native_project(
             self.target, self.home, self.output / "native-preparation"
         )
+        self.progress("project configuration")
         self.state["configuration_preserved_user_entries"] = configure_imported_project(
             self.target.launch_directory, dict(os.environ)
         )
@@ -124,6 +150,7 @@ class ImportedScenario(base.Scenario):
             "forced_cleanup": False,
             "descriptor_absent": True,
         }
+        self.progress("import seed")
         seed, written, initial = seed_pending_import(
             self.target, dict(os.environ), self.remaining(base.DEFAULT_TIMEOUT)
         )
@@ -143,6 +170,7 @@ class ImportedScenario(base.Scenario):
             "pending_sid": native.session_id,
             "method": "canonical fixture union; Core known-candidate readback recovery",
         }
+        self.progress("candidate probe")
         activity = self.adapter.probe(ProbeRequest(native, self.remaining(base.DEFAULT_TIMEOUT)))
         self.state["candidate_before_launch"] = {
             "available": activity.available,
@@ -150,6 +178,7 @@ class ImportedScenario(base.Scenario):
             "reason": activity.reason,
         }
         assert activity.available is None and not activity.safe_queue
+        self.progress("import admission")
         admitted = json.loads(self.cli("sync", "--harness", "claude", "--json").stdout)
         assert admitted["target_session_id"] == native.session_id
         store = HistoryStore(self.target)
@@ -158,6 +187,7 @@ class ImportedScenario(base.Scenario):
 
         assert import_metadata(read_registration(self.target)["claude"])["unresolved"] is None
         before_files = sorted((self.home / "projects").glob("*/*.jsonl"))
+        self.progress("import reuse")
         reused = json.loads(self.cli("sync", "--harness", "claude", "--json").stdout)
         assert reused["target_session_id"] == native.session_id
         assert sorted((self.home / "projects").glob("*/*.jsonl")) == before_files
@@ -167,6 +197,7 @@ class ImportedScenario(base.Scenario):
         # This existing import case verifies genuine default-profile delivery.
         # Wrong ambient routing remains in the owned custom-profile resume case.
         assert "CLAUDE_CONFIG_DIR" not in os.environ
+        self.progress("launch")
         owned = self.launch("import")
         assert owned.session_id == native.session_id and owned.owner is not None
         assert owned.session_id != preparation_sid
@@ -174,6 +205,7 @@ class ImportedScenario(base.Scenario):
         assert read_context.home(owned) == self.home == storage.native_home(os.environ)
         assert "CLAUDE_CONFIG_DIR" not in base.psutil.Process(owned.owner.process.pid).environ()
         self.state["imported_default_selector_unset"] = True
+        self.progress("receiving probe")
         activity = self.adapter.probe(ProbeRequest(native, self.remaining(base.DEFAULT_TIMEOUT)))
         self.state["candidate_during_native"] = {
             "available": activity.available,
@@ -182,15 +214,21 @@ class ImportedScenario(base.Scenario):
         }
         assert activity.available is not False
         self.state["import_owner_label"] = owned.owner.agent_id
+        self.progress("inbox delivery")
         self.message_when_ready(owned, PAYLOAD)
         (self.output / "allow-response").touch()
+        self.progress("reply wait")
         while FIXED not in self.screen()["text"]:
             self.remaining(1)
             time.sleep(0.1)
         assert FIXED in self.screen()["text"]
+        self.progress("idle")
         self.wait_empty()
+        self.progress("history sync")
         self.cli("sync", "--json")
+        self.progress("native exit")
         self.exit()
+        self.progress("history check")
         after = self.closed_channel_history(owned, PAYLOAD, FIXED, baseline=initial)
         assert native.history_path.read_bytes().startswith(original)
         self.state["canonical_identities_preserved_with_two_new_events"] = True
@@ -210,18 +248,22 @@ class ImportedScenario(base.Scenario):
             "after_bytes": len(completed),
             "after_sha256": hashlib.sha256(completed).hexdigest(),
         }
+        self.progress("reuse check")
         again = json.loads(self.cli("sync", "--harness", "claude", "--json").stdout)
         assert again["target_session_id"] == native.session_id
         assert sorted((self.home / "projects").glob("*/*.jsonl")) == before_files
         self.state["reuse_after_normal_finalization"] = True
         self.state["result"] = "passed"
+        self.progress("complete")
 
 
 def main():
     scenario = ImportedScenario()
+    primary = None
     try:
         scenario.run()
     except Exception as error:
+        primary = error
         site = base.traceback.extract_tb(error.__traceback__)[-1]
         scenario.state.update(
             result="failed",
@@ -231,11 +273,28 @@ def main():
             error_line=site.lineno,
         )
         with suppress(Exception):
-            base.observe_timeout(scenario.state, error)
-        with suppress(Exception):
-            scenario.project_failed_metadata()
+            scenario.progress()  # Known primary is durable BEFORE optional observers.
+        for observe in (
+            lambda error=error: base.observe_timeout(scenario.state, error),
+            lambda: scenario.project_failed_metadata(),
+        ):
+            try:
+                observe()
+            except BaseException as observer:
+                error.add_note(
+                    "Optional failure observation also raised " + type(observer).__name__
+                )
     finally:
-        scenario.cleanup()
+        active = primary or sys.exception()
+        scenario.state["cleanup_started"] = True
+        with suppress(Exception):
+            scenario.progress()  # Keep the last semantic stage at BEGIN cleanup.
+        try:
+            scenario.cleanup()
+        except BaseException as cleanup:
+            if active is None:
+                raise
+            active.add_note("Cleanup also raised " + type(cleanup).__name__)
     print(json.dumps(scenario.state, indent=2))
     return 0 if scenario.state.get("result") == "passed" else 1
 

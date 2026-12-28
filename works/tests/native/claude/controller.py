@@ -2118,6 +2118,9 @@ class Scenario:
         assert read_registration(self.target)["agent_id"] == resumed.owner.agent_id
         self.state["result"] = "passed"
 
+    def capture_report(self):
+        (self.output / "owned-controller.json").write_text(json.dumps(self.state, indent=2) + "\n")
+
     def cleanup(self):
         def identities():
             self.reap_client()
@@ -2221,7 +2224,7 @@ class Scenario:
         self.release_client()
         if self.state["forced_cleanup"] or remaining:
             self.state["result"] = "failed"
-        (self.output / "owned-controller.json").write_text(json.dumps(self.state, indent=2) + "\n")
+        self.capture_report()
 
 
 def main():

@@ -8,10 +8,12 @@ import sys
 import threading
 import time
 import traceback
+from contextlib import nullcontext, suppress
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from tests.native.claude.channel_fixture import startup
+from tests.native.claude.failure_projection import IMPORTED_STATE_LIMIT
 from tests.support.provisioning import verify_client, verify_node
 
 PAYLOAD = "TASK012_IMPORTED_NEW_世界\nexact new line"
@@ -23,7 +25,11 @@ PRIOR_REPLY = "TASK012_IMPORTED_PRIOR_REPLY"
 def controller_report(path, returncode):
     """Existing child evidence is optional on nonzero exit, never a success substitute."""
     try:
-        state = json.loads(path.read_text())
+        with path.open("rb") as stream:
+            raw = stream.read(IMPORTED_STATE_LIMIT + 1)
+        if len(raw) > IMPORTED_STATE_LIMIT:
+            raise ValueError("bounded imported Claude report exceeded")
+        state = json.loads(raw)
         if not isinstance(state, dict):
             raise ValueError("controller report must be an object")
         return state
@@ -176,6 +182,7 @@ def exercise(request, monkeypatch, output, root):
         "native_foreground_limit": 2,
     }
     proxy = proxy_thread = None
+    primary = None
     proxy_requests = []
     support = Path(__file__).resolve().parent
     fixture = json.loads((support / "import_wire.json").read_text())
@@ -362,6 +369,7 @@ def exercise(request, monkeypatch, output, root):
             home.joinpath("settings.json").write_text(
                 json.dumps({"forceLoginMethod": "gateway", "forceLoginGatewayUrl": provider.url})
             )
+            result = state = None
             try:
                 report["audited_root_invocations"] += 1
                 try:
@@ -386,17 +394,36 @@ def exercise(request, monkeypatch, output, root):
                 (output / "owned.stderr").write_bytes(result.stderr)
                 report["audited_exit"] = result.returncode
             finally:
-                (output / "allow-response").touch()
-                (output / "provider-requests.json").write_text(
-                    json.dumps(provider.requests, indent=2) + "\n"
-                )
-                report["provider_requests"] = len(provider.requests)
-                report["provider_rejections"] = provider.rejections
-                report["classified_requests"] = classes
-                provider.assert_clean()
-            state = controller_report(output / "owned-controller.json", result.returncode)
-            if state is not None:
-                report["controller"] = state
+                primary = sys.exception()
+                with suppress(Exception) if primary is not None else nullcontext():
+                    (output / "allow-response").touch()
+                failed = primary is not None or result is not None and result.returncode != 0
+                # Read the SAME existing state before provider/proxy teardown.
+                with suppress(Exception) if failed else nullcontext():
+                    state = controller_report(
+                        output / "owned-controller.json", result.returncode if result else None
+                    )
+                    if state is not None:
+                        from scripts.run_native import write_incomplete_report
+                        from tests.support.native_isolation import record_failure
+
+                        report["controller"] = state
+                        if failed:
+                            record_failure(output, "claude-imported", report)
+                        write_incomplete_report(
+                            request.config.getoption("--native-progress-report", default=None),
+                            "claude-imported",
+                            "call",
+                            controller=state,
+                        )
+                with suppress(Exception) if primary is not None else nullcontext():
+                    (output / "provider-requests.json").write_text(
+                        json.dumps(provider.requests, indent=2) + "\n"
+                    )
+                    report["provider_requests"] = len(provider.requests)
+                    report["provider_rejections"] = provider.rejections
+                    report["classified_requests"] = classes
+                    provider.assert_clean()
             assert result.returncode == 0
             assert state["configuration_preserved_user_entries"] is True
             report["configuration_preserved_user_entries"] = True
@@ -415,6 +442,14 @@ def exercise(request, monkeypatch, output, root):
             assert not (output / "unexpected-request").exists()
         report["result"] = "passed"
     except Exception as error:
+        if primary is not None:
+            if error is not primary:
+                primary.add_note("Cleanup also raised " + type(error).__name__)
+            if not isinstance(primary, Exception):
+                raise primary from primary.__cause__
+            error = primary
+        else:
+            primary = error
         site = traceback.extract_tb(error.__traceback__)[-1]
         report.update(
             result="failed",
@@ -426,10 +461,15 @@ def exercise(request, monkeypatch, output, root):
     finally:
         report["all_http"] = all_http
         report["proxy_requests"] = proxy_requests
+        active = primary or sys.exception()
         if proxy is not None:
-            proxy.shutdown()
-            proxy.server_close()
-            proxy_thread.join()
+            for close in (proxy.shutdown, proxy.server_close, proxy_thread.join):
+                try:
+                    close()
+                except Exception as cleanup:
+                    if active is None:
+                        raise
+                    active.add_note("Proxy cleanup also raised " + type(cleanup).__name__)
             report["proxy_thread_stopped"] = not proxy_thread.is_alive()
         from tests.support.native_isolation import record_failure
 
@@ -448,6 +488,7 @@ def exercise(request, monkeypatch, output, root):
                 mock_prior_user_blocks_match=rejected["prior_user_blocks_match"],
                 mock_prior_assistant_blocks_match=rejected["prior_assistant_blocks_match"],
             )
-        report["failure_facts"] = record_failure(output, "claude-imported", report)
-        (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+        with suppress(Exception) if active is not None else nullcontext():
+            report["failure_facts"] = record_failure(output, "claude-imported", report)
+            (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     return report

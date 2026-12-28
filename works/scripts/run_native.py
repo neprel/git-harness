@@ -537,7 +537,7 @@ def write_incomplete_report(
                     controller = prior.get("controller")
         if details := closed_controller_details(controller):
             value["controller"] = details
-    if case == "claude-channels":
+    if case in {"claude-channels", "claude-imported"}:
         from tests.native.claude.failure_projection import closed_channel_wait
 
         if controller is None and phase == "teardown":
@@ -549,6 +549,8 @@ def write_incomplete_report(
                     and prior.get("case") == case
                     and type(prior.get("phase")) is str
                     and prior["phase"] in progress_phases(case)
+                    and prior.get("client", "claude") == "claude"
+                    and prior.get("suite", "acceptance") in {"adapter", "acceptance"}
                 ):
                     controller = prior.get("controller")
         if details := closed_channel_wait(controller):
@@ -1324,6 +1326,11 @@ def main(argv=None):
                                 and prior["case"].split("-", 1)[0] == args.client
                             )
                             or (
+                                args.client == "claude"
+                                and args.suite in {"adapter", "acceptance"}
+                                and prior["case"] == "claude-imported"
+                            )
+                            or (
                                 args.client == "codex"
                                 and args.suite == "cycle"
                                 and prior["case"]
@@ -1343,7 +1350,7 @@ def main(argv=None):
                         elif prior["case"] in {"native-mcp-tmux", "mcp-owned-windows"}:
                             if details := closed_cycle_primary(prior.get("controller")):
                                 failure["inner_progress"]["controller"] = details
-                        elif prior["case"] == "claude-channels":
+                        elif prior["case"] in {"claude-channels", "claude-imported"}:
                             from tests.native.claude.failure_projection import closed_channel_wait
 
                             if details := closed_channel_wait(prior.get("controller")):
@@ -1363,7 +1370,30 @@ def main(argv=None):
                                 key: prior[key]
                                 for key in ("result", "case", "phase", "client", "suite")
                             }
-                        elif isinstance(exc, NativeInterrupted) and type(prior.get("exit")) is int:
+                        elif (
+                            args.client == "claude"
+                            and args.suite in {"adapter", "acceptance"}
+                            and type(prior.get("inner_progress")) is dict
+                            and prior["inner_progress"].get("result") == "incomplete"
+                            and prior["inner_progress"].get("case") == "claude-imported"
+                            and prior["inner_progress"].get("phase")
+                            in progress_phases("claude-imported")
+                            and prior["inner_progress"].get("client", args.client) == args.client
+                            and prior["inner_progress"].get("suite", args.suite) == args.suite
+                        ):
+                            from tests.native.claude.failure_projection import closed_channel_wait
+
+                            observed = prior["inner_progress"]
+                            failure["inner_progress"] = {
+                                key: observed[key] for key in ("result", "case", "phase")
+                            }
+                            if details := closed_channel_wait(observed.get("controller")):
+                                failure["inner_progress"]["controller"] = details
+                        elif (
+                            isinstance(exc, NativeInterrupted)
+                            and type(prior.get("tests")) is int
+                            and type(prior.get("exit")) is int
+                        ):
                             # Preserve a completed inner result if cancellation follows it.
                             prior["outer_interruption"] = failure
                             failure = prior

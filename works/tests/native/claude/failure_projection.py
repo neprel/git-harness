@@ -13,6 +13,30 @@ from pathlib import Path
 from git_harness.harnesses.claude import metadata
 from git_harness.harnesses.claude.history import _json
 
+IMPORTED_STATE_LIMIT = 2 * 1024**2
+IMPORTED_STAGES = frozenset(
+    {
+        "entry",
+        "native preparation",
+        "project configuration",
+        "import seed",
+        "candidate probe",
+        "import admission",
+        "import reuse",
+        "launch",
+        "receiving probe",
+        "inbox delivery",
+        "reply wait",
+        "idle",
+        "history sync",
+        "native exit",
+        "history check",
+        "reuse check",
+        "complete",
+    }
+)
+
+
 _CLI_REASONS = {
     "registered runtime is obsolete",
     "runtime ownership is unverified",
@@ -405,6 +429,10 @@ def closed_channel_wait(state):
         return {}
     facts = state.get("failure_observation", state.get("observation", {}))
     value = {}
+    if type(state.get("stage")) is str and state["stage"] in IMPORTED_STAGES:
+        value["stage"] = state["stage"]
+    if type(state.get("cleanup_started")) is bool:
+        value["cleanup_started"] = state["cleanup_started"]
     if type(facts) is dict:
         text = closed_text_facts(facts)
         observation = {
@@ -465,6 +493,13 @@ def closed_channel_wait(state):
         value["error_type"] = state["error_type"]
     if type(number := state.get("error_line")) is int and 1 <= number <= 1_000_000:
         value["error_line"] = number
+    filename = state.get("error_file")
+    if (
+        "stage" in value
+        and type(filename) is str
+        and re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,75}\.py", filename)
+    ):
+        value["error_file"] = filename
     return value
 
 

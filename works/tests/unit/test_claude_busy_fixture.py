@@ -3,7 +3,8 @@
 import ast
 import copy
 import json
-from contextlib import contextmanager
+import sys
+from contextlib import contextmanager, nullcontext, suppress
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -61,7 +62,17 @@ def test_actual_capsule_finally_releases_before_provider_cleanup(tmp_path, capsu
     program.body[0].body = [wrapper]
     code = compile(ast.fix_missing_locations(program), str(source), "exec")
     namespace = dict(operation=operation, cleanup_context=cleanup_context, output=tmp_path)
-    namespace.update(json=json, report={}, classes={})
+    namespace.update(
+        json=json,
+        report={},
+        classes={},
+        sys=sys,
+        result=None,
+        state=None,
+        controller_report=lambda *args: None,
+        suppress=suppress,
+        nullcontext=nullcontext,
+    )
     if fails:
         with pytest.raises(RuntimeError) as caught:
             exec(code, namespace)
@@ -331,3 +342,48 @@ def test_gateway_request_observer_does_not_reclassify_normal_policy_routes(tmp_p
     gateway.path = "/unknown-model-route"
     assert namespace["parse"](gateway)
     assert (tmp_path / "unexpected-request").exists()
+
+
+def test_imported_required_report_error_still_releases_provider_latch(tmp_path):
+    from tests.native.claude import import_capsule
+
+    tree = ast.parse(Path(import_capsule.__file__).read_text())
+    scope = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.With) and "offline_provider(" in ast.unparse(node.items[0])
+    )
+    wrapper = copy.deepcopy(next(node for node in scope.body if isinstance(node, ast.Try)))
+    wrapper.body = [ast.Pass()]
+    failure = ValueError("PRIVATE_REQUIRED_REPORT")
+
+    def read(*args):
+        raise failure
+
+    @contextmanager
+    def cleanup_context():
+        try:
+            yield SimpleNamespace(requests=[], rejections=[], assert_clean=lambda: None)
+        finally:
+            assert (tmp_path / "allow-response").exists()
+
+    program = ast.parse("with cleanup_context() as provider:\n pass")
+    program.body[0].body = [wrapper]
+    namespace = dict(
+        sys=sys,
+        json=json,
+        output=tmp_path,
+        report={},
+        classes=[],
+        state=None,
+        result=SimpleNamespace(returncode=0),
+        controller_report=read,
+        suppress=suppress,
+        nullcontext=nullcontext,
+        cleanup_context=cleanup_context,
+    )
+    with pytest.raises(ValueError) as caught:
+        exec(
+            compile(ast.fix_missing_locations(program), import_capsule.__file__, "exec"), namespace
+        )
+    assert caught.value is failure

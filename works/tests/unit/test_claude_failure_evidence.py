@@ -248,31 +248,41 @@ pytestmark = pytest.mark.unit
 
 
 def child_result_block(output, returncode, report):
-    """Execute the actual capsule's read/attach/nonzero assertion without setup or Native."""
+    from contextlib import nullcontext, suppress
+
     tree = ast.parse(inspect.getsource(import_capsule.exercise))
-    candidates = []
-    for node in ast.walk(tree):
-        body = getattr(node, "body", [])
-        if not isinstance(body, list):
-            continue
-        for index, statement in enumerate(body):
-            if (
-                isinstance(statement, ast.Assign)
-                and isinstance(statement.value, ast.Call)
-                and isinstance(statement.value.func, ast.Name)
-                and statement.value.func.id == "controller_report"
-            ):
-                candidates.append(body[index : index + 3])
-    assert len(candidates) == 1
-    assert isinstance(candidates[0][-1], ast.Assert)
+    wrapper = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Try)
+        and node.finalbody
+        and "primary = sys.exception()" in ast.unparse(node.finalbody)
+    )
+    guard = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Assert) and ast.unparse(node.test) == "result.returncode == 0"
+    )
     scope = {
         "output": output,
         "result": subprocess.CompletedProcess(["ordinary"], returncode),
         "report": report,
+        "state": None,
+        "sys": sys,
+        "json": json,
+        "suppress": suppress,
+        "nullcontext": nullcontext,
+        "provider": SimpleNamespace(requests=[], rejections=[], assert_clean=lambda: None),
+        "classes": [],
+        "request": SimpleNamespace(config=SimpleNamespace(getoption=lambda *args, **kwargs: None)),
         "controller_report": import_capsule.controller_report,
     }
     exec(
-        compile(ast.Module(body=candidates[0], type_ignores=[]), import_capsule.__file__, "exec"),
+        compile(
+            ast.Module(body=[*wrapper.finalbody, guard], type_ignores=[]),
+            import_capsule.__file__,
+            "exec",
+        ),
         scope,
     )
 
@@ -317,7 +327,7 @@ def test_report_read_error_cannot_mask_nonzero_exit(returncode):
     failure = OSError("private synthetic file error")
 
     class Unreadable:
-        def read_text(self):
+        def open(self, *args):
             raise failure
 
     if returncode:
@@ -395,3 +405,231 @@ def test_both_native_trust_headers_are_closed_visibility_without_consent(
     else:
         assert projected == {}
     assert "PRIVATE" not in json.dumps(channels) + json.dumps(projected)
+
+
+@pytest.fixture
+def imported_report_case(tmp_path, monkeypatch):
+    home, output = tmp_path / "report-home", tmp_path / "output"
+    (home / ".claude").mkdir(parents=True)
+    output.mkdir()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.delenv("CLAUDE_CONFIG_DIR", raising=False)
+    monkeypatch.setattr(sys, "argv", ["import_controller.py", str(output)])
+    return import_controller.ImportedScenario()
+
+
+@pytest.mark.parametrize("write_error", [False, True])
+def test_imported_atomic_state_keeps_last_valid_snapshot_at_bound_or_observer_error(
+    imported_report_case, monkeypatch, write_error
+):
+    from git_harness.session import _bytes
+    from tests.native.claude.failure_projection import IMPORTED_STATE_LIMIT
+
+    case = imported_report_case
+    path = case.output / "owned-controller.json"
+    assert path.stat().st_mode & 0o777 == 0o600
+    assert json.loads(path.read_bytes())["stage"] == "entry"
+    case.state = {"stage": "native preparation", "text": ""}
+    case.state["text"] = "x" * (IMPORTED_STATE_LIMIT - len(_bytes(case.state)))
+    case.capture_report()
+    before = path.read_bytes()
+    assert len(before) == IMPORTED_STATE_LIMIT
+    if write_error:
+
+        def failed(*args):
+            raise OSError("PRIVATE_OBSERVER")
+
+        monkeypatch.setattr(import_controller, "atomic_json", failed)
+        case.state["text"] = "PRIVATE_SMALL"
+    else:
+        case.state["text"] += "x"
+    case.progress("native preparation")
+    assert path.read_bytes() == before
+    with pytest.raises(OSError if write_error else ValueError):
+        case.capture_report()
+    with pytest.raises(ValueError):
+        case.progress("PRIVATE_UNKNOWN_STAGE")
+    assert path.read_bytes() == before
+
+
+@pytest.mark.parametrize("observer_type", [OSError, KeyboardInterrupt])
+@pytest.mark.parametrize("cleanup_error", [False, True])
+def test_imported_actual_primary_is_durable_before_observers_and_cleanup(
+    imported_report_case, monkeypatch, capsys, observer_type, cleanup_error
+):
+    case = imported_report_case
+    path = case.output / "owned-controller.json"
+    original = ValueError("PRIVATE_ORIGINAL")
+
+    def prepare(*args):
+        raise original
+
+    def observe(state, error):
+        assert error is original
+        retained = json.loads(path.read_bytes())
+        assert retained["error"] == repr(original)
+        assert retained["stage"] == "native preparation"
+        raise observer_type("PRIVATE_OBSERVER")
+
+    monkeypatch.setattr(import_controller.base, "prepare_native_project", prepare)
+    monkeypatch.setattr(import_controller.base, "observe_timeout", observe)
+    if cleanup_error:
+
+        def cleanup(self):
+            retained = json.loads(path.read_bytes())
+            assert retained["cleanup_started"] is True and retained["error"] == repr(original)
+            raise RuntimeError("PRIVATE_CLEANUP")
+
+        monkeypatch.setattr(import_controller.ImportedScenario, "cleanup", cleanup)
+    assert import_controller.main() == 1
+    retained = json.loads(path.read_bytes())
+    assert retained["error_type"] == "ValueError" and retained["error"] == repr(original)
+    state = json.loads(capsys.readouterr().out)
+    assert state["error"] == repr(original)
+    assert any("Optional failure observation" in note for note in original.__notes__)
+    facts = record_failure(case.output, "claude-imported", {"controller": retained})
+    assert facts["error_type"] == "ValueError" and facts["stage"] == "native preparation"
+    assert "PRIVATE" not in json.dumps(facts)
+
+
+def test_imported_success_cannot_hide_required_cleanup_failure(imported_report_case, monkeypatch):
+    failure = OSError("PRIVATE_REQUIRED_CLEANUP")
+    monkeypatch.setattr(
+        import_controller.ImportedScenario, "run", lambda self: self.state.update(result="passed")
+    )
+
+    def cleanup(self):
+        raise failure
+
+    monkeypatch.setattr(import_controller.ImportedScenario, "cleanup", cleanup)
+    with pytest.raises(OSError) as caught:
+        import_controller.main()
+    assert caught.value is failure
+
+
+@pytest.mark.parametrize("returncode", [0, 1])
+@pytest.mark.parametrize("body", ["overbound", "array", "malformed"])
+def test_imported_controller_reader_enforces_resource_and_shape(tmp_path, returncode, body):
+    from tests.native.claude.failure_projection import IMPORTED_STATE_LIMIT
+
+    path = tmp_path / "owned-controller.json"
+    path.write_bytes(
+        b"x" * (IMPORTED_STATE_LIMIT + 1)
+        if body == "overbound"
+        else b"[]"
+        if body == "array"
+        else b"{"
+    )
+    if returncode:
+        assert import_capsule.controller_report(path, returncode) is None
+    else:
+        with pytest.raises(ValueError):
+            import_capsule.controller_report(path, returncode)
+
+
+@pytest.mark.parametrize("foreign", [None, "client", "suite", "case", "phase", "stage"])
+def test_imported_closed_state_survives_outer_reader_with_exact_context(
+    tmp_path, monkeypatch, foreign
+):
+    from scripts import run_native
+
+    public = tmp_path / "report.json"
+    observed = {
+        "result": "incomplete",
+        "case": "claude-imported",
+        "phase": "call",
+        "controller": {
+            "stage": "native preparation",
+            "cleanup_started": True,
+            "error_type": "ValueError",
+            "error_file": "import_controller.py",
+            "error_line": 123,
+            "PRIVATE_UNKNOWN": "PRIVATE_BODY",
+        },
+    }
+    prior = {
+        "client": "claude",
+        "suite": "acceptance",
+        "exit": 143,
+        "error_type": "NativeInterrupted",
+        "inner_progress": observed,
+    }
+    if foreign in {"client", "suite"}:
+        prior[foreign] = "PRIVATE_FOREIGN"
+    elif foreign in {"case", "phase"}:
+        observed[foreign] = "PRIVATE_FOREIGN"
+    elif foreign == "stage":
+        observed["controller"]["stage"] = "PRIVATE_FOREIGN"
+
+    class Processes:
+        def __init__(self, workspace):
+            pass
+
+        def capture(self, *args, **kwargs):
+            public.write_text(json.dumps(prior))
+            raise run_native.NativeInterrupted(15)
+
+    monkeypatch.chdir(run_native.ROOT)
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    monkeypatch.setattr(run_native, "sys", SimpleNamespace(**dict(vars(sys), platform="darwin")))
+    monkeypatch.setattr(run_native, "confinement_command", lambda *args, **kwargs: ["unexecuted"])
+    assert (
+        run_native.main(
+            [
+                "--client",
+                "claude",
+                "--suite",
+                "acceptance",
+                "--manifest",
+                str(tmp_path / "unused"),
+                "--report",
+                str(public),
+            ]
+        )
+        == 143
+    )
+    value = json.loads(public.read_bytes())
+    assert value["exit"] == 143 and value["error_type"] == "NativeInterrupted"
+    if foreign in {"client", "suite", "case", "phase"}:
+        assert "inner_progress" not in value
+    else:
+        facts = value["inner_progress"]["controller"]
+        assert facts["error_type"] == "ValueError"
+        assert (facts.get("error_file") == "import_controller.py") == (foreign is None)
+        assert (facts.get("stage") == "native preparation") == (foreign is None)
+    assert "PRIVATE" not in public.read_text()
+
+
+@pytest.mark.parametrize("foreign", [None, "client", "suite"])
+def test_imported_teardown_preserves_only_matching_prior_controller(tmp_path, foreign):
+    from scripts import run_native
+
+    path = tmp_path / "report.json"
+    prior = {
+        "result": "incomplete",
+        "case": "claude-imported",
+        "phase": "call",
+        "client": "claude",
+        "suite": "acceptance",
+        "controller": {
+            "stage": "native preparation",
+            "cleanup_started": True,
+            "error_type": "ValueError",
+            "PRIVATE": "PRIVATE_BODY",
+        },
+    }
+    if foreign:
+        prior[foreign] = "PRIVATE_FOREIGN"
+    path.write_text(json.dumps(prior))
+    run_native.write_incomplete_report(path, "claude-imported", "teardown")
+    value = json.loads(path.read_bytes())
+    if foreign:
+        assert "controller" not in value
+    else:
+        assert value["controller"] == {
+            "stage": "native preparation",
+            "cleanup_started": True,
+            "error_type": "ValueError",
+        }
+    assert "PRIVATE" not in path.read_text()

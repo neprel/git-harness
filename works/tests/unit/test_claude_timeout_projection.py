@@ -279,7 +279,11 @@ def test_success_never_projects_timeout(monkeypatch, capsys, entry):
     monkeypatch.setattr(
         observer_module, "observe_timeout", lambda *a: pytest.fail("successful case")
     )
-    assert module.main() == 0 and json.loads(capsys.readouterr().out) == {"result": "passed"}
+    assert module.main() == 0
+    expected = {"result": "passed"}
+    if entry == "imported":
+        expected["cleanup_started"] = True
+    assert json.loads(capsys.readouterr().out) == expected
 
 
 def test_existing_stdout_fixed_allowlist_transports_only_new_closed_fields(monkeypatch):

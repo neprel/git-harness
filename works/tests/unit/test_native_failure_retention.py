@@ -1045,8 +1045,13 @@ def test_owned_window_wrapper_keeps_body_primary_through_cleanup_and_observer_er
     assert "PRIVATE" not in progress.read_text()
 
 
-@pytest.mark.parametrize("boundary", ["prepare", "cleanup", "complete"])
-def test_imported_claude_actual_scenario_report_reaches_runner_boundary(workspace, boundary):
+@pytest.mark.parametrize(
+    "boundary,copy_error",
+    [("prepare", False), ("cleanup", False), ("complete", False), ("cleanup", True)],
+)
+def test_imported_claude_actual_scenario_report_reaches_runner_boundary(
+    workspace, boundary, copy_error
+):
     """Actual ImportedScenario/wrapper; only Native prepare/metadata entry is controlled."""
     import sys
     import textwrap
@@ -1066,6 +1071,9 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(workspac
         from tests.support import native_isolation
         from tests.support.workspace import Processes
         root=Path(sys.argv[2]);mode=sys.argv[3];os.chdir(run_native.ROOT)
+        if sys.argv[4]=='copy-error':
+            def unavailable(*args):raise OSError('PRIVATE_COPY_ERROR')
+            run_native.retain_private_evidence=unavailable
         run_native.sys=SimpleNamespace(**dict(vars(sys),platform='darwin'))
         run_native.enable_loopback=lambda:None
         run_native.verify_isolation=lambda:{}
@@ -1135,7 +1143,7 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(workspac
             output=base/'test-case';output.mkdir()
             request=SimpleNamespace(config=SimpleNamespace(
                 getoption=lambda key,default=None:{'--native-manifest':manifest,
-                    '--native-client':'claude'}.get(key,default)))
+                    '--native-client':'claude','--native-progress-report':root/'report.json'}.get(key,default)))
             run_native.write_incomplete_report(root/'report.json','claude-imported','call')
             try:
                 test_claude.test_imported_core_context(request,pytest.MonkeyPatch(),output)
@@ -1165,6 +1173,7 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(workspac
             str(run_native.ROOT),
             str(workspace.root),
             boundary,
+            "copy-error" if copy_error else "copy-valid",
         ]
     )
     try:
@@ -1194,8 +1203,27 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(workspac
             retained = json.loads(state.read_text())
             assert retained["error_type"] == "ValueError"
             assert retained["error"] == "ValueError('PRIVATE_FIXED_PRIMARY')"
+        elif copy_error:
+            assert not archive.exists()
+            assert public["inner_progress"]["controller"]["stage"] == "native preparation"
+            assert public["inner_progress"]["controller"]["error_type"] == "ValueError"
+            assert public["exit"] == 143 and public["error_type"] == "NativeInterrupted"
         else:
-            assert not state.exists()  # Actual report is written only after cleanup.
+            retained = json.loads(state.read_text())
+            assert state.stat().st_mode & 0o777 == 0o600
+            assert retained["stage"] == "native preparation"
+            assert retained.get("cleanup_started", False) == (boundary == "cleanup")
+            if boundary == "cleanup":
+                assert retained["error_type"] == "ValueError"
+                assert retained["error"] == "ValueError('PRIVATE_FIXED_PRIMARY')"
+            else:
+                assert "error_type" not in retained
+            observed = public["inner_progress"]
+            assert observed["case"] == "claude-imported" and observed["phase"] == "call"
+            assert observed["controller"]["stage"] == "native preparation"
+            assert (observed["controller"].get("error_type") == "ValueError") == (
+                boundary == "cleanup"
+            )
             witness = json.loads((archive / "owned-probe-stages.jsonl").read_text())
             assert witness == {
                 "stage": boundary,

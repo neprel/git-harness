@@ -435,4 +435,4 @@ def test_imported_actual_success_keeps_projection_unexecuted(monkeypatch, capsys
     monkeypatch.setattr(imported, "ImportedScenario", Scenario)
     assert imported.main() == 0
     assert events == ["run", "cleanup"]
-    assert json.loads(capsys.readouterr().out) == {"result": "passed"}
+    assert json.loads(capsys.readouterr().out) == {"result": "passed", "cleanup_started": True}

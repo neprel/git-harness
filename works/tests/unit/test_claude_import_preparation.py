@@ -117,7 +117,12 @@ def test_imported_prep_precedes_actual_configure_then_seed_and_blocks_failures(
     monkeypatch.setattr(import_capsule, "configure_imported_project", configured)
     monkeypatch.setattr(import_controller, "seed_pending_import", seed)
     case = SimpleNamespace(
-        target=target, home=home, output=tmp_path, state={}, remaining=lambda seconds: seconds
+        target=target,
+        home=home,
+        output=tmp_path,
+        state={},
+        remaining=lambda seconds: seconds,
+        progress=lambda *args: None,
     )
     expected = (
         ValueError if failure == "prepare" else ReachedSeed if failure == "none" else AssertionError
