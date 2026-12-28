@@ -6,7 +6,7 @@ import select
 import signal
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import psutil
@@ -191,9 +191,16 @@ def test_busy_unknown_and_offline_recover_same_owner_without_native_queue_flood(
     atomic_json(workspace.root / "timer-state.json", {"available": False})
     time.sleep(0.04)
     atomic_json(workspace.root / "timer-state.json", {"available": True, "activity": "idle"})
-    wait_for(lambda: admissions(workspace))
-    assert len(admissions(workspace)) <= 2
-    assert all("message" not in entry["payload"] for entry in admissions(workspace))
+    snapshot = wait_for(lambda: admissions(workspace))
+    assert all(set(entry["payload"]) == {"event", "timestamp"} for entry in snapshot)
+    assert all(entry["payload"]["event"] == "timer.tick" for entry in snapshot)
+    instants = [datetime.fromisoformat(entry["payload"]["timestamp"]) for entry in snapshot]
+    assert all(instant.utcoffset() == timedelta(0) for instant in instants)
+    assert instants == sorted(set(instants))
+    assert all(
+        (instant - instants[0]) % timedelta(milliseconds=100) == timedelta(0)
+        for instant in instants
+    )
     stop_workers(target, 2)
     process.wait()
     assert process.returncode == 0
@@ -289,8 +296,6 @@ def test_delaying_only_parent_observer_exposes_regular_ticks_after_recovery(
     native, target, workspace, processes, monkeypatch
 ):
     """The live worker keeps its original schedule while its parent observes later."""
-    import traceback
-
     actual = admissions
     snapshots = []
     delayed = False
@@ -308,12 +313,10 @@ def test_delaying_only_parent_observer_exposes_regular_ticks_after_recovery(
 
     monkeypatch.setattr(sys.modules[__name__], "admissions", observe)
     try:
-        with pytest.raises(AssertionError) as caught:
-            test_busy_unknown_and_offline_recover_same_owner_without_native_queue_flood(
-                native, target, workspace, processes
-            )
-        site = traceback.extract_tb(caught.value.__traceback__)[-1]
-        assert site.line == "assert len(admissions(workspace)) <= 2"
+        test_busy_unknown_and_offline_recover_same_owner_without_native_queue_flood(
+            native, target, workspace, processes
+        )
+        # The old total-at-parent-observation cap would fail on these regular ticks.
         assert len(snapshots) == 1 and len(snapshots[0]) >= 3
         instants = [datetime.fromisoformat(row["payload"]["timestamp"]) for row in snapshots[0]]
         gaps = [
@@ -328,3 +331,47 @@ def test_delaying_only_parent_observer_exposes_regular_ticks_after_recovery(
             child.wait(timeout=5)
     assert processes.children[-1].returncode == 0
     print({"sampled_admissions": len(snapshots[0]), "scheduled_gaps_us": gaps})
+
+
+@pytest.mark.parametrize("change", ["duplicate", "order", "phase", "event", "message"])
+def test_recovery_snapshot_rejects_invalid_ticks(
+    native, target, workspace, processes, monkeypatch, change
+):
+    actual = admissions
+
+    def observe(selected):
+        rows = actual(selected)
+        if not rows:
+            return rows
+        first = rows[0]
+        instant = datetime.fromisoformat(first["payload"]["timestamp"])
+        later = {
+            **first,
+            "payload": {
+                **first["payload"],
+                "timestamp": (instant + timedelta(milliseconds=100)).isoformat(),
+            },
+        }
+        if change == "duplicate":
+            return [first, first]
+        if change == "order":
+            return [later, first]
+        if change == "phase":
+            later["payload"]["timestamp"] = (instant + timedelta(microseconds=1)).isoformat()
+        elif change == "event":
+            later["payload"]["event"] = "other"
+        else:
+            later["payload"]["message"] = "unexpected"
+        return [first, later]
+
+    monkeypatch.setattr(sys.modules[__name__], "admissions", observe)
+    try:
+        with pytest.raises(AssertionError):
+            test_busy_unknown_and_offline_recover_same_owner_without_native_queue_flood(
+                native, target, workspace, processes
+            )
+    finally:
+        stop_workers(target, 2)
+        for child in processes.children:
+            child.wait(timeout=5)
+    assert processes.children[-1].returncode == 0
