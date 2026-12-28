@@ -240,9 +240,20 @@ def launch_case(label, cwd, argument, selected, names):
     wait_for(lambda: not api.busy(sid, cwd, 3))
     configuration_rows = rows()
     with contextlib.suppress(Exception):
+        errors = [row["error"] for row in configuration_rows if "error" in row][:1_000_000]
+        refused = sum(
+            isinstance(error, str) and error.startswith("git-harness registration refused: ")
+            for error in errors
+        )
+        arguments = sum(
+            error == "git-harness: OpenCode helper arguments are invalid" for error in errors
+        )
         report["failure_observation"] = {
             "launch_environment_unchanged": env == before,
-            "launch_error_count": min(sum("error" in row for row in configuration_rows), 1_000_000),
+            "launch_error_count": len(errors),
+            "launch_registration_refused_count": refused,
+            "launch_helper_arguments_count": arguments,
+            "launch_unclassified_error_count": len(errors) - refused - arguments,
         }
         atomic_json(out / "controller.json", report)
     assert env == before, "caller environment changed"

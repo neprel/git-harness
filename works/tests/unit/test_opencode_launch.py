@@ -80,7 +80,17 @@ def test_public_supported_launch_uses_exact_file(workspace, monkeypatch):
     assert isinstance(Adapter().launch(request), Unsupported)
 
 
-@pytest.mark.parametrize("failure", [None, "environment", "native-error"])
+@pytest.mark.parametrize(
+    "failure",
+    [
+        None,
+        "environment",
+        "native-error",
+        "registration-refused",
+        "helper-arguments",
+        "unknown-shape",
+    ],
+)
 def test_actual_cases_configuration_guard_retains_owning_caller_conjunct(
     workspace, monkeypatch, failure
 ):
@@ -131,6 +141,22 @@ def test_actual_cases_configuration_guard_retains_owning_caller_conjunct(
         )
         assert rejected.returncode != 0 and rejected.stderr
         actual_rows.append({"error": rejected.stderr})
+    elif failure == "registration-refused":
+        plugin = (source.parents[3] / "src/git_harness/harnesses/opencode/plugin.ts").read_text()
+        assert 'console.error("git-harness registration refused: " + value.reason)' in plugin
+        actual_rows.append({"error": "git-harness registration refused: PRIVATE_REASON"})
+    elif failure == "helper-arguments":
+        import io
+        from contextlib import redirect_stderr
+
+        from git_harness.harnesses.opencode import registration
+
+        errors = io.StringIO()
+        with redirect_stderr(errors):
+            assert registration.main(["invalid"]) == 4
+        actual_rows.append({"error": errors.getvalue().rstrip("\n")})
+    elif failure == "unknown-shape":
+        actual_rows.append({"error": {"PRIVATE_NATIVE": "unrecognized"}})
     reads = []
     report = {"cases": []}
     output = workspace.root / "evidence"
@@ -162,7 +188,10 @@ def test_actual_cases_configuration_guard_retains_owning_caller_conjunct(
     assert private.stat().st_mode & 0o777 == 0o600
     assert json.loads(private.read_text())["failure_observation"] == {
         "launch_environment_unchanged": failure != "environment",
-        "launch_error_count": int(failure == "native-error"),
+        "launch_error_count": int(failure not in {None, "environment"}),
+        "launch_registration_refused_count": int(failure == "registration-refused"),
+        "launch_helper_arguments_count": int(failure == "helper-arguments"),
+        "launch_unclassified_error_count": int(failure in {"native-error", "unknown-shape"}),
     }
     public = record_failure(output, "opencode-cases", {"controller": report})
     assert public["observation"] == report["failure_observation"]
