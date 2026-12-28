@@ -1229,15 +1229,6 @@ class Scenario:
         assert self.pane in self.known
         assert process_descends(owner.process, ProcessIdentity(self.pane, self.known[self.pane]))
         assert self.owned_pane(native, limit) == ("%0", self.socket)
-        watched = (self.target.path, self.target.runtime_directory / "owners.json")
-        before = [
-            (
-                p,
-                p.read_bytes() if p.exists() else None,
-                p.stat().st_mtime_ns if p.exists() else None,
-            )
-            for p in watched
-        ]
         diagnostic = {}
         try:
             state = _probe_observer.observe(
@@ -1262,11 +1253,7 @@ class Scenario:
                     )
             except (OSError, ValueError) as error:
                 self.state["observer_export_error"] = type(error).__name__
-        assert all(
-            (p.read_bytes() if p.exists() else None, p.stat().st_mtime_ns if p.exists() else None)
-            == (raw, mtime)
-            for p, raw, mtime in before
-        ), "probe wrote Core state"
+        self.require_selection(data, read_registration(self.target))
         self.state["views"].append(
             {
                 "phase": self.phase,

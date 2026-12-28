@@ -268,7 +268,15 @@ def test_actual_view_retains_default_negative_budgets_and_clamps_only_supplied_b
         return ProbeResult(True, Activity.IDLE, "controlled", safe_terminal=True)
 
     case.adapter = SimpleNamespace(probe=probe)
-    monkeypatch.setattr(module, "read_registration", lambda value: {})
+    monkeypatch.setattr(
+        module,
+        "read_registration",
+        lambda value: {
+            "agent_id": owner.agent_id,
+            "harness": "claude",
+            "claude": {"session_id": native.session_id, **native.endpoints},
+        },
+    )
     monkeypatch.setattr(module, "current_session", lambda *args, **kwargs: native)
     monkeypatch.setattr(module, "process_alive", lambda *args: True)
     monkeypatch.setattr(module, "captured_launch", lambda *args: ProcessIdentity(12, 102.0))

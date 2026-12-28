@@ -567,7 +567,13 @@ def test_actual_startup_pending_then_one_fresh_observation_before_probe_and_send
         monkeypatch.setattr(
             controller,
             "captured_launch",
-            lambda *args: None if change == "helper" and len(calls) >= 2 else identity,
+            lambda *args: (
+                None
+                if change == "helper" and len(calls) >= 2
+                else ProcessIdentity(identity.pid, identity.created_at + 1)
+                if probe_change == "aba" and probes
+                else identity
+            ),
         )
         monkeypatch.setattr(controller.time, "sleep", lambda _: None)
         probe = adapter.probe
@@ -576,8 +582,19 @@ def test_actual_startup_pending_then_one_fresh_observation_before_probe_and_send
 
         def observe_probe(request):
             probes.append(request)
+            watched = (target.path, target.runtime_directory / "owners.json")
+
+            def stable_snapshot():
+                return tuple(
+                    (item.read_bytes(), item.stat().st_mtime_ns) if item.exists() else None
+                    for item in watched
+                )
+
+            readonly_before = stable_snapshot()
             state = probe(request)
-            if probe_change is not None:
+            # This unit controls all writers: the separate callback is below.
+            assert stable_snapshot() == readonly_before
+            if probe_change is not None and not callback_changes:
                 before_probe_callback = target.path.read_bytes()
                 # A separate same-child callback runs inside the observation
                 # interval, after the actual owning readonly probe returned.
@@ -588,8 +605,11 @@ def test_actual_startup_pending_then_one_fresh_observation_before_probe_and_send
                         history_path=path,
                         endpoints={
                             **selected.endpoints,
-                            "tmux_socket": str(recipient.path),
-                            "tmux_pane_id": "%0",
+                            **(
+                                {"tmux_socket": str(recipient.path), "tmux_pane_id": "%0"}
+                                if probe_change == "presentation"
+                                else {}
+                            ),
                         },
                     ),
                     adapter,
@@ -601,8 +621,10 @@ def test_actual_startup_pending_then_one_fresh_observation_before_probe_and_send
                     changed["claude"]["session_id"] = "30000000-0000-4000-8000-000000000000"
                 elif probe_change == "socket":
                     changed["claude"]["socket"] = str(path.with_name("foreign.sock"))
-                elif probe_change == "source":
-                    changed["claude"]["history_path"] = str(path.with_name("foreign.jsonl"))
+                elif probe_change == "history":
+                    changed["claude"]["history_context"] = read_context.encode(
+                        selected, home, client_version="2.1.358"
+                    )
                 elif probe_change == "config":
                     changed["foreign_configuration"] = {"session_id": "other", "setting": "changed"}
                 if probe_change != "presentation":
@@ -623,15 +645,19 @@ def test_actual_startup_pending_then_one_fresh_observation_before_probe_and_send
         # discovery flow; the actual owning Inbox probe still runs unchanged.
         monkeypatch.setattr(controller._probe_observer, "observe", observe_existing_probe)
         case.cli = Mock(return_value=subprocess.CompletedProcess([], 0, "Message sent.\n", ""))
-        if probe_change is not None:
-            with pytest.raises(AssertionError, match="probe wrote Core state"):
+        if probe_change in {"presentation", "history"}:
+            native = case.wait_empty(startup=True)
+            case.message_when_ready(native, "ONE_CONTROLLED_SUBMISSION")
+            assert len(callback_changes) == 1
+            assert callback_changes[0][0] != callback_changes[0][1]
+            actual = session.current_session(target, {"claude": adapter}, 1)
+            assert session.same_native_recipient(callback_changes[0][2], actual)
+            case.cli.assert_called_once_with("message", "ONE_CONTROLLED_SUBMISSION", expected=0)
+        elif probe_change is not None:
+            with pytest.raises(AssertionError):
                 case.wait_empty(startup=True)
             assert len(probes) == len(callback_changes) == 1
-            assert callback_changes[0][0] != callback_changes[0][1]
             case.cli.assert_not_called()
-            if probe_change == "presentation":
-                actual = session.current_session(target, {"claude": adapter}, 1)
-                assert session.same_native_recipient(callback_changes[0][2], actual)
         elif change is not None:
             with pytest.raises(AssertionError):
                 case.wait_empty(startup=True)
@@ -720,8 +746,8 @@ def test_owner_changed_during_actuation_is_never_pending_or_resent(
     f.case.cli.assert_called_once()
 
 
-@pytest.mark.parametrize("change", ["presentation", "sid", "socket", "source", "config"])
-def test_separate_callback_during_owning_probe_changes_global_watch_without_send(
+@pytest.mark.parametrize("change", ["presentation", "history", "sid", "socket", "config", "aba"])
+def test_separate_callback_during_owning_probe_rechecks_action_selection(
     recipient, monkeypatch, change
 ):
     test_actual_startup_pending_then_one_fresh_observation_before_probe_and_send(
