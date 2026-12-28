@@ -7,6 +7,8 @@ import json
 import os
 import socket
 import struct
+import subprocess
+import sys
 import threading
 from pathlib import Path
 from types import SimpleNamespace
@@ -103,6 +105,7 @@ def server(workspace, monkeypatch):
                 "modelProvider": "receiving-provider",
             }
             row.update(overrides)
+            state.row = row
 
             def run():
                 try:
@@ -181,6 +184,8 @@ def server(workspace, monkeypatch):
                                     result["data"] = [False]
                                 elif mode == "invalid_loaded_cursor":
                                     result["nextCursor"] = ""
+                            elif method == "thread/queue/list":
+                                result = {"data": [], "nextCursor": None}
                             elif method == "thread/queue/add":
                                 params = request["params"]
                                 assert set(params) == {"threadId", "input", "clientUserMessageId"}
@@ -793,3 +798,233 @@ def test_relative_rpc_origins_refuse_before_opening_a_socket(workspace, monkeypa
     monkeypatch.setattr(api.socket, "socket", lambda *a: pytest.fail("relative origin connected"))
     with pytest.raises(api.APIError, match="identity is unsupported"):
         api.Client(path, backend, home, 1)
+
+
+@pytest.mark.usefixtures("codex_import_provider")
+@pytest.mark.parametrize(
+    "change",
+    [
+        "rewrite",
+        "foreign-root",
+        "foreign-source",
+        "birth",
+        "no-positive",
+        "other-error",
+        "postexit",
+    ],
+)
+def test_completion_poll_reobserves_actual_api_and_rollout_after_owned_replacement(
+    server, workspace, monkeypatch, processes, change
+):
+    """Actual completion/Adapter/codec/UDS; Native argv/probe context is controlled."""
+    import ast
+    from dataclasses import asdict, replace
+    from uuid import UUID
+
+    from git_harness.defaults import DEFAULTS
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import (
+        Activity,
+        ProbeResult,
+        ReadHistoryRequest,
+        WriteHistoryRequest,
+    )
+    from git_harness.harnesses.codex import read_context, runtime, storage
+    from git_harness.history import (
+        EventKind,
+        HistoryConflict,
+        MessageContent,
+        PortableEvent,
+        ProjectionBoundary,
+        Provenance,
+        Role,
+        event_record,
+    )
+    from git_harness.session import RuntimeOwner, process_alive
+    from git_harness.validation import duration
+    from tests.native.codex import protocol
+
+    monkeypatch.setattr(storage.uuid, "uuid4", lambda: UUID(SID))
+    marker = protocol.MARKERS[0]
+    timeout = duration(DEFAULTS.timeout)
+    events = tuple(
+        PortableEvent(
+            "source-" + role.value,
+            Provenance("fake", "source", index),
+            EventKind.MESSAGE,
+            MessageContent(text),
+            role,
+            "2026-11-27T00:00:00Z",
+        )
+        for index, (role, text) in enumerate(
+            [(Role.USER, marker), (Role.ASSISTANT, protocol.REPLIES[marker])]
+        )
+    )
+    native = storage.materialize(
+        WriteHistoryRequest(
+            workspace.work,
+            workspace.environment,
+            events,
+            ProjectionBoundary(1, 2, events[-1].event_id),
+            10,
+        )
+    ).session
+    captured_only = native
+    rollout = native.history_path
+    original = rollout.read_bytes()
+    tree = ast.parse((Path(__file__).parents[1] / "native/codex/controller.py").read_text())
+    completed = next(
+        n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "completed"
+    )
+    durable = next(
+        n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "read_with_caller"
+    )
+    view_type = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "View")
+    wait = next(n for n in view_type.body if isinstance(n, ast.FunctionDef) and n.name == "wait")
+    regular = storage._regular_file
+    mutations = []
+    primary = (
+        ValueError("controlled non-history read failure")
+        if change == "other-error"
+        else subprocess.TimeoutExpired("existing outer completion case", 900)
+    )
+    cause = RuntimeError("controlled outer/read cause")
+    primary.__cause__ = cause
+
+    @contextlib.contextmanager
+    def rewritten(path):
+        if Path(path) == rollout and change == "other-error":
+            raise primary
+        with regular(path) as stream:
+
+            class Reader:
+                def fileno(self):
+                    return stream.fileno()
+
+                def read(self, count):
+                    data = stream.read(count)
+                    if Path(path) == rollout and (not mutations or change == "no-positive"):
+                        replacement = rollout.with_suffix(".pending")
+                        replacement.write_bytes(original)
+                        replacement.replace(rollout)
+                        mutations.append("same-content-new-inode")
+                    return data
+
+            yield Reader() if Path(path) == rollout else stream
+
+    monkeypatch.setattr(storage, "_regular_file", rewritten)
+    with (
+        server(path=str(rollout)) as (endpoint, backend, state),
+        client(endpoint, backend, workspace, timeout=10) as peer,
+    ):
+        native = replace(
+            native,
+            history_path=None,
+            owner=RuntimeOwner("owned", backend),
+            endpoints={"socket": str(endpoint)},
+        )
+        captures = []
+        if change == "foreign-root":
+            state.row["sessionId"] = "01900000-0000-7000-8000-000000000002"
+        if change == "foreign-source":
+            state.row["path"] = str(workspace.root / "outside-native-home.jsonl")
+        if change == "birth":
+            native = replace(
+                native,
+                owner=RuntimeOwner("owned", replace(backend, created_at=backend.created_at + 1)),
+            )
+
+        @contextlib.contextmanager
+        def connection(selected, budget, **kwargs):
+            # Actual local peer/protocol; only Native executable qualification is modeled.
+            if selected.owner.process != backend or process_alive(backend) is not True:
+                raise api.APIError("controlled changed native process")
+            assert selected.session_id == SID and read_context.home(selected) == Path(
+                workspace.environment["CODEX_HOME"]
+            )
+            captures.append(selected)
+            yield peer
+
+        monkeypatch.setattr(runtime, "connection", connection)
+        view = SimpleNamespace(
+            native=native,
+            path=None,
+            name="owned",
+            cwd=workspace.work,
+            status=None,
+            probe=lambda: ProbeResult(True, Activity.IDLE, "owned"),
+        )
+        pumps = []
+
+        def pump():
+            pumps.append(None)
+            if len(pumps) == 3:
+                # Model the existing OUTER900 expiry, not a new local wait budget.
+                raise primary
+
+        view.pump = pump
+        scope = dict(
+            storage=storage,
+            ADAPTER=HARNESSES["codex"],
+            ReadHistoryRequest=ReadHistoryRequest,
+            HistoryConflict=HistoryConflict,
+            remaining=lambda cap=timeout: cap,
+            DEFAULT_TIMEOUT=timeout,
+            EventKind=EventKind,
+            Role=Role,
+            REPLIES=protocol.REPLIES,
+            Activity=Activity,
+            runtime=runtime,
+            Budget=runtime.Budget,
+            asdict=asdict,
+            report={},
+            OUT=workspace.root,
+            event_record=event_record,
+            json=json,
+            os=os,
+            checkpoint=lambda *a, **k: None,
+            provider_state=lambda: {"unknown": []},
+        )
+        exec(
+            compile(
+                ast.Module(body=[completed, wait, durable], type_ignores=[]),
+                "<actual completion>",
+                "exec",
+            ),
+            scope,
+        )
+        if change == "postexit":
+            child = processes.spawn(
+                [
+                    sys.executable,
+                    "-I",
+                    "-c",
+                    "import sys;print('READY',flush=True);sys.stdin.read(1)",
+                ]
+            )
+            assert child.stdout.readline() == b"READY\n"
+            ended = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+            child.communicate(b"x", timeout=timeout)
+            assert child.returncode == 0 and process_alive(ended) is False
+            historical = replace(captured_only, owner=RuntimeOwner("owned", ended))
+            with pytest.raises(HistoryConflict, match="replaced while reading"):
+                scope["read_with_caller"](historical, workspace.environment)
+            assert captures == [] and view.path is None
+        elif change == "rewrite":
+            scope["wait"](view, lambda: scope["completed"](view, [marker]))
+            assert len(pumps) == 2 and len(captures) == 3
+            assert mutations == ["same-content-new-inode"]
+            assert view.path == rollout and rollout.read_bytes() == original
+            assert (workspace.root / "owned-selected-events.json").is_file()
+        else:
+            with pytest.raises(type(primary)) as caught:
+                scope["wait"](view, lambda: scope["completed"](view, [marker]))
+            assert caught.value is primary and caught.value.__cause__ is cause
+            assert view.path is None
+            assert not (workspace.root / "owned-selected-events.json").exists()
+        methods = [row["method"] for row in state.calls]
+        if change == "rewrite":
+            assert methods.count("thread/read") == 3 and methods.count("thread/queue/list") == 1
+        else:
+            assert "thread/queue/list" not in methods
+        assert "thread/queue/add" not in methods

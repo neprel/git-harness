@@ -982,7 +982,10 @@ def read_with_caller(native, environment, timeout=DEFAULT_TIMEOUT):
 def completed(view, markers, *, users=None):
     if storage.absent_source(view.native, remaining()):
         return False  # Known zero-turn absence is pending, never fabricated history.
-    result = ADAPTER.read_history(ReadHistoryRequest(view.native, remaining()))
+    try:
+        result = ADAPTER.read_history(ReadHistoryRequest(view.native, remaining()))
+    except HistoryConflict:
+        return False  # A refused read admits nothing; the wait needs a fresh full result.
     view.path = result.session.history_path
     assert view.path is not None
     events = result.events
