@@ -1115,9 +1115,18 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(workspac
                     while not (output/'owned-probe-stages.jsonl').exists():time.sleep(.01)
                     print('HELD',flush=True)
                 threading.Thread(target=ready,daemon=True).start()
-            return actual_audited([sys.executable,'-I','-B','-c',code,
-                                   str(run_native.ROOT),str(output),mode],
-                                  environment=environment,cwd=cwd)
+            children=[];spawn=Processes.spawn
+            def observe_spawn(self,*args,**kwargs):
+                child=spawn(self,*args,**kwargs);children.append(child);return child
+            Processes.spawn=observe_spawn
+            try:
+                return actual_audited([sys.executable,'-I','-B','-c',code,
+                                       str(run_native.ROOT),str(output),mode],
+                                      environment=environment,cwd=cwd)
+            finally:
+                Processes.spawn=spawn
+                (root/'controller-status.json').write_text(json.dumps(
+                    [child.returncode for child in children]))
         native_isolation.run_audited_client=audited
         def exercise(arguments):
             import xml.etree.ElementTree as ET
@@ -1167,6 +1176,9 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(workspac
                 assert child.poll() is None, child.stderr.read().decode()
             owned.close()  # Unchanged actual TERM/one-second/KILL route.
             assert child.returncode == 143, child.stderr.read().decode()
+        assert json.loads((workspace.root / "controller-status.json").read_text()) == [
+            1 if boundary == "complete" else -15
+        ]
         assert json.loads((workspace.root / "status.json").read_text()) == {
             "exit": 1 if boundary == "complete" else 143,
             "restored": True,
