@@ -295,3 +295,112 @@ def test_premature_exit_projection_preserves_only_signed_status(value):
         assert details["premature_foreground_exit"] == value
     else:
         assert "premature_foreground_exit" not in details
+
+
+@pytest.mark.parametrize(
+    "tool,reply,idle",
+    [
+        (False, False, False),
+        (True, False, False),
+        (True, True, False),
+        (True, True, None),
+        (True, True, True),
+        (True, True, "error"),
+    ],
+)
+@pytest.mark.parametrize("observer_error", [False, True])
+def test_mcp_completed_same_evaluation_retains_shortcircuit_and_primary(
+    tmp_path, tool, reply, idle, observer_error
+):
+    import contextlib
+
+    from tests.native import mcp_switch
+
+    source = Path(mcp_switch.__file__)
+    tree = ast.parse(source.read_text())
+    function = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef) and node.name == "completed"
+    )
+    primary = ValueError("PRIVATE_IDLE_PRIMARY")
+    cause = OSError("PRIVATE_CAUSE")
+    primary.__cause__ = cause
+    called = []
+
+    class Frame:
+        def __contains__(self, expected):
+            assert tool and expected == "FIXED_REPLY"
+            called.append("reply")
+            return reply
+
+    class Unavailable(dict):
+        def __setitem__(self, key, value):
+            if observer_error and key == "completion_observation":
+                raise OSError("PRIVATE_OBSERVER")
+            super().__setitem__(key, value)
+
+    case = SimpleNamespace(
+        report=Unavailable(), server=SimpleNamespace(state=SimpleNamespace(results=[tool]))
+    )
+    native = object()
+
+    def receiving(value):
+        assert value is native and tool and reply
+        called.append("idle")
+        if idle == "error":
+            raise primary
+        return idle
+
+    case.receiving_idle = receiving
+    scope = dict(
+        self=case,
+        client="claude",
+        native=native,
+        phase=0,
+        REPLIES=["FIXED_REPLY"],
+        INDICES=[0],
+        suppress=contextlib.suppress,
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), scope)
+    if idle == "error":
+        with pytest.raises(ValueError) as caught:
+            scope["completed"](Frame())
+        assert caught.value is primary and caught.value.__cause__ is cause
+    else:
+        result = scope["completed"](Frame())
+        assert result is (False if not tool or not reply else idle)
+    assert called == (["reply"] if tool and not reply else ["reply", "idle"] if tool else [])
+    if observer_error:
+        assert "completion_observation" not in case.report
+        return
+    expected = {
+        "tool_result": tool,
+        "reply_visible": reply if tool else None,
+        "receiving_idle": idle if tool and reply and type(idle) is bool else None,
+    }
+    assert case.report["completion_observation"] == expected
+    case.out = tmp_path
+    mcp_switch.Switch.capture_report(case)
+    private = tmp_path / "controller.json"
+    assert private.stat().st_mode & 0o777 == 0o600
+    public = record_failure(
+        tmp_path, "native-mcp-tmux", {"controller": json.loads(private.read_bytes())}
+    )
+    assert public["cycle_details"]["completion_observation"] == expected
+    assert "PRIVATE" not in json.dumps(public) and "FIXED_REPLY" not in json.dumps(public)
+
+
+@pytest.mark.parametrize(
+    "record",
+    [
+        None,
+        {},
+        {"tool_result": 1, "reply_visible": None, "receiving_idle": None},
+        {"tool_result": False, "reply_visible": True, "receiving_idle": None},
+        {"tool_result": True, "reply_visible": False, "receiving_idle": True},
+        {"tool_result": True, "reply_visible": True, "receiving_idle": "PRIVATE"},
+    ],
+)
+def test_completion_projection_refuses_foreign_or_inconsistent_facts(record):
+    assert closed_cycle_details({"completion_observation": record}) == {}

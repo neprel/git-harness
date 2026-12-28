@@ -440,6 +440,7 @@ class Switch(Cycle):
         prior, predecessor = (), None
         timer_definition = previous_worker = previous_native = previous_worker_id = None
         for phase, client in enumerate(ORDER):
+            self.report.pop("completion_observation", None)
             row = {"harness": client, "stage": "starting"}
             self.report["phases"].append(row)
             self.view, self.responses = self.pane, set()
@@ -534,11 +535,23 @@ class Switch(Cycle):
                 wanted += [("user", USERS[0]), ("assistant", REPLIES[0])]
 
             def completed(frame, client=client, native=native, phase=phase):
-                return (
-                    self.server.state.results[phase]
-                    and REPLIES[INDICES[phase]] in frame
-                    and self.receiving_idle(native)
-                )
+                result = self.server.state.results[phase]
+                facts = {
+                    "tool_result": result if type(result) is bool else None,
+                    "reply_visible": None,
+                    "receiving_idle": None,
+                }
+                with suppress(Exception):
+                    self.report["completion_observation"] = facts
+                if not result:
+                    return result
+                reply = REPLIES[INDICES[phase]] in frame
+                facts["reply_visible"] = reply
+                if not reply:
+                    return reply
+                idle = self.receiving_idle(native)
+                facts["receiving_idle"] = idle if type(idle) is bool else None
+                return idle
 
             self.wait(client, actions, seen, completed)
             assert self.server.state.results[phase] and not (self.cwd / "tool-preview").exists()

@@ -69,6 +69,7 @@ def closed_cycle_details(state):
         "last_current_error": None,
         "last_current_code": None,
         "last_probe": None,
+        "completion_observation": None,
     }
     frame = state.get("last_frame")
     if type(frame) is dict and frame.get("harness") in harnesses and digest(frame.get("sha256")):
@@ -152,6 +153,19 @@ def closed_cycle_details(state):
         and probe["activity"] in {"idle", "busy", "waiting", "offline", "unknown"}
     ):
         values["last_probe"] = probe
+    completed = state.get("completion_observation")
+    if (
+        type(completed) is dict
+        and set(completed) == {"tool_result", "reply_visible", "receiving_idle"}
+        and type(completed["tool_result"]) is bool
+        and all(value is None or type(value) is bool for value in completed.values())
+        and (
+            completed["tool_result"]
+            or completed["reply_visible"] is completed["receiving_idle"] is None
+        )
+        and (completed["reply_visible"] is True or completed["receiving_idle"] is None)
+    ):
+        values["completion_observation"] = completed
     closing = state.get("closing_foreground")
     if (
         type(closing) is dict
