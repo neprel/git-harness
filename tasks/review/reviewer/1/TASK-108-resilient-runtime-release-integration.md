@@ -207,6 +207,11 @@ Clarify earlier source-zeroSEND wording: durable history location/import data is
 
 Routine bounded implementation, affected original-R1 review and combined coherent/parity checks continue within existing assignment/estimate. Portable b548 COMPLETE-only30 safety guard and cycle01abe same-evaluation diagnostic retain their independent scopes. No new Native/CI run, retry, publication, technical acceptance or gate waiver is selected. Developer remains sole monitor of any subsequently authorized CI; current522092 is terminal.
 
+### Manager corrected-source qualification — 31cd93fa
+R1 READY31cd93fa clears corrected TEST889/productc0ab:8155P32D,85.2161997564% actualbranches,460 current3.12/static/package/privacy parity and committed/live source equality. Select ONE necessary normal seven-job changed-source hosted qualification at exact reviewed31cd93fa. It qualifies the COMPLETE-only30 composite control allowance and corrected postprobe action-association oracle; MCP completion facts classify any recurrence without changing its required tool/history/idle result. Existing isolation/latest clients/mocks/quotas/Native900 and all required receiving/history/normal0/EOF/privacy guards remain.
+
+Manager pushes only exact reviewed SHA; developer/1 discovers its run and solely monitors, reports new completed failure/ENV promptly with exact evidence to originalR1/manager, and continues independent jobs. No duplicate manager observer, local passing replay, automatic retry or subsequent execution. Prior5220925P2F and unknown writers/conjunct/causes remain historical. Three actual same-final-main-SHA full greens, bothOS/fourportable coverage, build-only/offline/provenance/privacy and final independent readiness/spec/delivery remain required before owner-authorized publication. No tag/publication now.
+
 ## Review request
 Original R1: assess corrected-source readiness at889fae93, reusing affected b548/01abe/889 verdicts and exact8155P/460Python3.12/static/currentpackage/privacy/source-parity evidence. All three returned criteria remain strict at their selected scopes; no historicalcause or AppNative pass is fabricated. READY would authorize only normal manager disposition of necessary changed-source qualification/classification, NOT TASK108ACCEPT, fullhostedgreen/stability/release or automaticNativeCIretry/publication. All final gates remain open.
 
