@@ -1678,3 +1678,94 @@ def test_antigravity_same_private_snapshot_read_is_bounded_and_nonblocking(tmp_p
     else:
         with pytest.raises((OSError, ValueError)):
             read_controller_state(path)
+
+
+@pytest.mark.parametrize("boundary", ["prepare", "cleanup"])
+def test_imported_state_projects_before_real_capture_close_returns(workspace, boundary):
+    """Actual nested capture; only its completed close return is held before unwind."""
+    import ast
+    import inspect
+    import shutil
+    import signal
+    import sys
+    import textwrap
+
+    from tests.support.workspace import Processes
+
+    tree = ast.parse(
+        inspect.getsource(test_imported_claude_actual_scenario_report_reaches_runner_boundary)
+    )
+    assignment = next(
+        node
+        for node in tree.body[0].body
+        if isinstance(node, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "program" for t in node.targets)
+    )
+    program = eval(
+        compile(ast.Expression(assignment.value), "<existing imported program>", "eval"),
+        {"textwrap": textwrap},
+    )
+    anchor = "child=spawn(self,*args,**kwargs);children.append(child);return child"
+    assert program.count(anchor) == 1
+    program = program.replace(
+        anchor,
+        """child=spawn(self,*args,**kwargs);children.append(child)
+        actual_close=self.close
+        def held_close():
+            actual_close()
+            (output/'owned-probe-stages.jsonl').write_text(json.dumps({
+                'stage':'actual-close-return-held','native_exit':child.returncode}))
+            while True: signal.pause()
+        self.close=held_close
+        return child""",
+    )
+    owned = Processes(workspace)
+    child = owned.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            "-c",
+            program,
+            str(run_native.ROOT),
+            str(workspace.root),
+            boundary,
+            "copy-valid",
+        ]
+    )
+    selected = base = None
+    try:
+        while child.stdout.readline() != b"HELD\n":
+            assert child.poll() is None, child.stderr.read().decode()
+        selected = Path((workspace.root / "selected-native").read_text()).resolve()
+        base = Path((workspace.root / "selected-base").read_text()).resolve()
+        assert selected.parent.parent == Path("/tmp").resolve()
+        assert selected.parent.name.startswith("gh-claude-import-")
+        assert base.is_relative_to(workspace.root.resolve()) and base.name.startswith(
+            "native-tests-"
+        )
+        evidence = base / "test-case/claude-import-evidence"
+        owned.close()  # Existing TERM→1s→KILL; no new handler or grace.
+        assert child.returncode == -signal.SIGKILL
+        assert json.loads((evidence / "owned-probe-stages.jsonl").read_bytes()) == {
+            "stage": "actual-close-return-held",
+            "native_exit": -signal.SIGTERM,
+        }
+        state = json.loads((evidence / "owned-controller.json").read_bytes())
+        assert state["stage"] == "native preparation"
+        assert (state.get("error_type") == "ValueError") == (boundary == "cleanup")
+        assert not (workspace.root / "controller-status.json").exists()
+        assert not (workspace.root / "status.json").exists()
+        assert not (workspace.root / "report.private").exists()
+        public = json.loads((workspace.root / "report.json").read_bytes())
+        assert public["case"] == "claude-imported" and public["phase"] == "call"
+        assert public["controller"]["stage"] == "native preparation"
+        assert (public["controller"].get("error_type") == "ValueError") == (boundary == "cleanup")
+        assert "PRIVATE" not in json.dumps(public)
+    finally:
+        owned.close()
+        # Root KILL cannot run its TemporaryDirectory exits; the test owns these paths.
+        if base is not None:
+            shutil.rmtree(base)
+        if selected is not None:
+            shutil.rmtree(selected.parent)
