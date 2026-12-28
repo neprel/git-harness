@@ -633,3 +633,159 @@ def test_imported_teardown_preserves_only_matching_prior_controller(tmp_path, fo
             "error_type": "ValueError",
         }
     assert "PRIVATE" not in path.read_text()
+
+
+@pytest.mark.parametrize("boundary", ["strict exit", "required read"])
+def test_actual_import_capsule_keeps_body_primary_when_provider_exit_also_fails(
+    tmp_path, monkeypatch, boundary
+):
+    from contextlib import contextmanager
+
+    from tests.support import native_isolation
+    from tests.support.offline_provider import offline_provider
+
+    original = (
+        AssertionError("PRIVATE_STRICT_EXIT")
+        if boundary == "strict exit"
+        else ValueError("PRIVATE_REQUIRED_READ")
+    )
+    cause = LookupError("PRIVATE_ORIGINAL_CAUSE")
+    original.__cause__ = cause
+    cleanup = RuntimeError("PRIVATE_PROVIDER_EXIT")
+    seen = []
+
+    @contextmanager
+    def provider(**kwargs):
+        with offline_provider(**kwargs) as owned:
+            try:
+                yield owned
+            except BaseException as error:
+                seen.append(error)
+                raise cleanup from error
+
+    @contextmanager
+    def startup(*args, **kwargs):
+        yield
+
+    class Exit(int):
+        def __eq__(self, other):
+            raise original
+
+        def __ne__(self, other):
+            return int(self) != other
+
+    result = subprocess.CompletedProcess(
+        ["controlled"], Exit(1) if boundary == "strict exit" else 0, b"", b""
+    )
+
+    def audited(*args, **kwargs):
+        return result
+
+    if boundary == "required read":
+
+        def read(*args):
+            raise original
+
+        monkeypatch.setattr(import_capsule, "controller_report", read)
+    monkeypatch.setattr(
+        import_capsule, "sys", SimpleNamespace(**dict(vars(sys), platform="darwin"))
+    )
+    monkeypatch.setattr(import_capsule, "platform", SimpleNamespace(machine=lambda: "arm64"))
+    monkeypatch.setattr(import_capsule, "verify_client", lambda *args: None)
+    monkeypatch.setattr(import_capsule, "verify_node", lambda *args: None)
+    monkeypatch.setattr(import_capsule, "startup", startup)
+    monkeypatch.setattr(import_capsule, "offline_provider", provider, raising=False)
+    # exercise imports the existing provider at its call boundary.
+    monkeypatch.setattr(sys.modules[offline_provider.__module__], "offline_provider", provider)
+    monkeypatch.setattr(native_isolation, "enable_loopback", lambda: None)
+    monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})
+    monkeypatch.setattr(native_isolation, "run_audited_client", audited)
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "clients": {
+                    "claude": {
+                        "executable": sys.executable,
+                        "version": "controlled",
+                        "sha256": "0" * 64,
+                        "lock_sha256": "0" * 64,
+                    }
+                },
+                "node": {
+                    "version": "22.19.0",
+                    "directory": str(tmp_path),
+                    "sha256": "0" * 64,
+                    "archive_sha256": "0" * 64,
+                },
+            }
+        )
+    )
+    request = SimpleNamespace(
+        config=SimpleNamespace(
+            getoption=lambda key, default=None: {
+                "--native-manifest": manifest,
+                "--native-client": "claude",
+            }.get(key, default)
+        )
+    )
+    report = import_capsule.exercise(
+        request, monkeypatch, tmp_path / "evidence", tmp_path / "native"
+    )
+    assert seen == [original]
+    assert report["result"] == "failed" and report["error_type"] == type(original).__name__
+    assert report["error"] == repr(original) and original.__cause__ is cause
+    assert (tmp_path / "evidence/allow-response").exists()
+    facts = json.loads((tmp_path / "native-failure.json").read_text())
+    assert facts["error_type"] == type(original).__name__ and "PRIVATE" not in json.dumps(facts)
+
+
+def test_imported_provider_cleanup_after_successful_body_is_still_failure():
+    import copy
+    import traceback
+    from contextlib import contextmanager
+
+    tree = ast.parse(inspect.getsource(import_capsule.exercise))
+    outer = copy.deepcopy(next(node for node in tree.body[0].body if isinstance(node, ast.Try)))
+    scope = next(
+        node
+        for node in outer.body
+        if isinstance(node, ast.With) and "offline_provider(" in ast.unparse(node.items[0])
+    )
+    body = scope.body[0]
+    assert isinstance(body, ast.Try) and body.handlers
+    body.body = [ast.Pass()]
+    scope.items = [
+        ast.withitem(
+            context_expr=ast.Call(
+                func=ast.Name(id="provider", ctx=ast.Load()), args=[], keywords=[]
+            )
+        )
+    ]
+    passed = next(
+        node
+        for node in outer.body
+        if isinstance(node, ast.Assign)
+        and ast.unparse(node).startswith("report['result'] = 'passed'")
+    )
+    outer.body, outer.finalbody = [scope, passed], []
+    failure = RuntimeError("PRIVATE_PROVIDER_CLEANUP")
+
+    @contextmanager
+    def provider():
+        yield
+        raise failure
+
+    report = {}
+    namespace = dict(primary=None, report=report, provider=provider, traceback=traceback, Path=Path)
+    exec(
+        compile(
+            ast.fix_missing_locations(ast.Module(body=[outer], type_ignores=[])),
+            import_capsule.__file__,
+            "exec",
+        ),
+        namespace,
+    )
+    assert report["result"] == "failed" and report["error_type"] == "RuntimeError"
+    assert report["error"] == repr(failure) and namespace["primary"] is failure

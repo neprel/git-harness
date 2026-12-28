@@ -362,84 +362,94 @@ def exercise(request, monkeypatch, output, root):
             offline_provider(steps=(Step(), Step()), max_requests=2) as provider,
             startup(output, root, environment, monkeypatch, mac_confined=mac),
         ):
-            environment["DISABLE_TELEMETRY"] = "1"
-            environment["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
-            environment["ANTHROPIC_BASE_URL"] = provider.url
-            home = native_home(environment)
-            home.joinpath("settings.json").write_text(
-                json.dumps({"forceLoginMethod": "gateway", "forceLoginGatewayUrl": provider.url})
-            )
-            result = state = None
             try:
-                report["audited_root_invocations"] += 1
+                environment["DISABLE_TELEMETRY"] = "1"
+                environment["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
+                environment["ANTHROPIC_BASE_URL"] = provider.url
+                home = native_home(environment)
+                home.joinpath("settings.json").write_text(
+                    json.dumps(
+                        {"forceLoginMethod": "gateway", "forceLoginGatewayUrl": provider.url}
+                    )
+                )
+                result = state = None
                 try:
-                    result = run_audited_client(
-                        [
-                            sys.executable,
-                            "-I",
-                            "-B",
-                            str(support / "import_controller.py"),
-                            str(output),
-                        ],
-                        environment=environment,
-                        cwd=workspace.work,
-                    )
-                except subprocess.TimeoutExpired as error:
-                    report["audited_timed_out"] = True
-                    for suffix, value in (("stdout", error.output), ("stderr", error.stderr)):
-                        raw = value if isinstance(value, bytes) else (value or "").encode()
-                        (output / ("owned." + suffix)).write_bytes(raw)
-                    raise
-                (output / "owned.stdout").write_bytes(result.stdout)
-                (output / "owned.stderr").write_bytes(result.stderr)
-                report["audited_exit"] = result.returncode
-            finally:
-                primary = sys.exception()
-                with suppress(Exception) if primary is not None else nullcontext():
-                    (output / "allow-response").touch()
-                failed = primary is not None or result is not None and result.returncode != 0
-                # Read the SAME existing state before provider/proxy teardown.
-                with suppress(Exception) if failed else nullcontext():
-                    state = controller_report(
-                        output / "owned-controller.json", result.returncode if result else None
-                    )
-                    if state is not None:
-                        from scripts.run_native import write_incomplete_report
-                        from tests.support.native_isolation import record_failure
-
-                        report["controller"] = state
-                        if failed:
-                            record_failure(output, "claude-imported", report)
-                        write_incomplete_report(
-                            request.config.getoption("--native-progress-report", default=None),
-                            "claude-imported",
-                            "call",
-                            controller=state,
+                    report["audited_root_invocations"] += 1
+                    try:
+                        result = run_audited_client(
+                            [
+                                sys.executable,
+                                "-I",
+                                "-B",
+                                str(support / "import_controller.py"),
+                                str(output),
+                            ],
+                            environment=environment,
+                            cwd=workspace.work,
                         )
-                with suppress(Exception) if primary is not None else nullcontext():
-                    (output / "provider-requests.json").write_text(
-                        json.dumps(provider.requests, indent=2) + "\n"
-                    )
-                    report["provider_requests"] = len(provider.requests)
-                    report["provider_rejections"] = provider.rejections
-                    report["classified_requests"] = classes
-                    provider.assert_clean()
-            assert result.returncode == 0
-            assert state["configuration_preserved_user_entries"] is True
-            report["configuration_preserved_user_entries"] = True
-            assert (
-                state["result"] == "passed"
-                and not state["forced_cleanup"]
-                and state["known_remaining"] == []
-            )
-            assert state["normal_core_exit"] == {"import": 0}
-            assert state["import_admitted_and_reused"] is True
-            assert state["canonical_identities_preserved_with_two_new_events"] is True
-            assert state["native_prefix_preserved"] is True
-            assert state["reuse_after_normal_finalization"] is True
-            assert classes.count("main") == 1 and classes.count("title") <= 1
-            assert 1 <= len(provider.requests) <= 2
-            assert not (output / "unexpected-request").exists()
+                    except subprocess.TimeoutExpired as error:
+                        report["audited_timed_out"] = True
+                        for suffix, value in (("stdout", error.output), ("stderr", error.stderr)):
+                            raw = value if isinstance(value, bytes) else (value or "").encode()
+                            (output / ("owned." + suffix)).write_bytes(raw)
+                        raise
+                    (output / "owned.stdout").write_bytes(result.stdout)
+                    (output / "owned.stderr").write_bytes(result.stderr)
+                    report["audited_exit"] = result.returncode
+                finally:
+                    primary = sys.exception()
+                    with suppress(Exception) if primary is not None else nullcontext():
+                        (output / "allow-response").touch()
+                    failed = primary is not None or result is not None and result.returncode != 0
+                    # Read the SAME existing state before provider/proxy teardown.
+                    with suppress(Exception) if failed else nullcontext():
+                        state = controller_report(
+                            output / "owned-controller.json", result.returncode if result else None
+                        )
+                        if state is not None:
+                            from scripts.run_native import write_incomplete_report
+                            from tests.support.native_isolation import record_failure
+
+                            report["controller"] = state
+                            if failed:
+                                record_failure(output, "claude-imported", report)
+                            write_incomplete_report(
+                                request.config.getoption("--native-progress-report", default=None),
+                                "claude-imported",
+                                "call",
+                                controller=state,
+                            )
+                    with suppress(Exception) if primary is not None else nullcontext():
+                        (output / "provider-requests.json").write_text(
+                            json.dumps(provider.requests, indent=2) + "\n"
+                        )
+                        report["provider_requests"] = len(provider.requests)
+                        report["provider_rejections"] = provider.rejections
+                        report["classified_requests"] = classes
+                        provider.assert_clean()
+                assert result.returncode == 0
+                assert state["configuration_preserved_user_entries"] is True
+                report["configuration_preserved_user_entries"] = True
+                assert (
+                    state["result"] == "passed"
+                    and not state["forced_cleanup"]
+                    and state["known_remaining"] == []
+                )
+                assert state["normal_core_exit"] == {"import": 0}
+                assert state["import_admitted_and_reused"] is True
+                assert state["canonical_identities_preserved_with_two_new_events"] is True
+                assert state["native_prefix_preserved"] is True
+                assert state["reuse_after_normal_finalization"] is True
+                assert classes.count("main") == 1 and classes.count("title") <= 1
+                assert 1 <= len(provider.requests) <= 2
+                assert not (output / "unexpected-request").exists()
+            except BaseException as error:
+                if primary is None:
+                    primary = error
+                elif error is not primary:
+                    primary.add_note("Body cleanup also raised " + type(error).__name__)
+                    raise primary from primary.__cause__
+                raise
         report["result"] = "passed"
     except Exception as error:
         if primary is not None:

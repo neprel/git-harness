@@ -27,7 +27,15 @@ def test_actual_capsule_finally_releases_before_provider_cleanup(tmp_path, capsu
         for node in ast.walk(tree)
         if isinstance(node, ast.With) and "offline_provider(" in ast.unparse(node.items[0])
     )
-    wrapper = copy.deepcopy(next(node for node in scope.body if isinstance(node, ast.Try)))
+    wrapper = copy.deepcopy(
+        next(
+            node
+            for node in ast.walk(scope)
+            if isinstance(node, ast.Try)
+            and node.finalbody
+            and "allow-response" in ast.unparse(node.finalbody)
+        )
+    )
     wrapper.body = ast.parse("operation()").body
     original = RuntimeError("controlled controller failure before response release")
     observed = []
@@ -353,7 +361,15 @@ def test_imported_required_report_error_still_releases_provider_latch(tmp_path):
         for node in ast.walk(tree)
         if isinstance(node, ast.With) and "offline_provider(" in ast.unparse(node.items[0])
     )
-    wrapper = copy.deepcopy(next(node for node in scope.body if isinstance(node, ast.Try)))
+    wrapper = copy.deepcopy(
+        next(
+            node
+            for node in ast.walk(scope)
+            if isinstance(node, ast.Try)
+            and node.finalbody
+            and "allow-response" in ast.unparse(node.finalbody)
+        )
+    )
     wrapper.body = [ast.Pass()]
     failure = ValueError("PRIVATE_REQUIRED_REPORT")
 
