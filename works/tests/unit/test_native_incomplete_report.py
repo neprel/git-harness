@@ -1248,3 +1248,95 @@ def test_exact_later_cycle_node_progress_and_closed_primary(tmp_path, case):
     assert run_native.closed_cycle_primary(
         {"error_type": "TimeoutError", "frames": [{"file": "test_mcp_stdio.py", "line": 256}]}
     ) == {"error_type": "TimeoutError", "error_file": "test_mcp_stdio.py", "error_line": 256}
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        None,
+        "client",
+        "suite",
+        "phase",
+        "scope",
+        "kind",
+        "signal",
+        "exit",
+        "unknown",
+        "foreign nested",
+    ],
+)
+def test_actual_inner_interruption_published_before_outer_read_keeps_only_its_boundary(
+    tmp_path, monkeypatch, change
+):
+    from types import SimpleNamespace
+
+    monkeypatch.chdir(run_native.ROOT)
+    monkeypatch.setattr(run_native, "sys", SimpleNamespace(**dict(vars(sys), platform="darwin")))
+    monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
+    monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
+    monkeypatch.setattr(run_native, "confinement_command", lambda *args, **kwargs: ["unexecuted"])
+    manifest, public = tmp_path / "manifest.json", tmp_path / "report.json"
+    manifest.write_text(
+        json.dumps(
+            {"clients": {"codex": {"version": "controlled"}}, "node": {"version": "controlled"}}
+        )
+    )
+
+    def interrupted(arguments):
+        raise run_native.NativeInterrupted(15)
+
+    monkeypatch.setattr(pytest, "main", interrupted)
+    produced = []
+    arguments = [
+        "--client",
+        "codex",
+        "--suite",
+        "acceptance",
+        "--manifest",
+        str(manifest),
+        "--report",
+        str(public),
+    ]
+
+    class Processes:
+        def __init__(self, workspace):
+            pass
+
+        def capture(self, *args, **kwargs):
+            assert run_native.main(["--inside", *arguments]) == 143
+            prior = json.loads(public.read_bytes())
+            assert prior["error_scope"] == "inner_entrypoint"
+            assert prior["phase"] == "before-pytest" and "tests" not in prior
+            produced.append(prior.copy())
+            key = {
+                "scope": "error_scope",
+                "kind": "error_type",
+                "signal": "interrupted_signal",
+            }.get(change, change)
+            if change == "unknown":
+                prior["PRIVATE_UNKNOWN"] = "PRIVATE_VALUE"
+            elif change == "foreign nested":
+                prior["inner_progress"] = {"case": "PRIVATE_FOREIGN", "phase": "call"}
+            elif change is not None:
+                prior[key] = 0 if change == "exit" else "PRIVATE_FOREIGN"
+            public.write_text(json.dumps(prior))
+            raise run_native.NativeInterrupted(15)
+
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    assert run_native.main(arguments) == 143
+    result = json.loads(public.read_bytes())
+    assert len(produced) == 1
+    assert result["exit"] == 143 and result["error_scope"] == "outer_runner"
+    assert result["error_type"] == "NativeInterrupted" and result["interrupted_signal"] == 15
+    if change is None:
+        inner = result["inner_progress"]
+        assert inner["case"] == "inner-runner" and inner["phase"] == produced[0]["phase"]
+        assert inner["controller"] == {
+            "error_type": "NativeInterrupted",
+            "error_scope": "inner_entrypoint",
+            "exit": 143,
+            "interrupted_signal": 15,
+        }
+    else:
+        assert "inner_progress" not in result
+    assert "outer_interruption" not in result and "PRIVATE" not in public.read_text()

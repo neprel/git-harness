@@ -1390,6 +1390,67 @@ def main(argv=None):
                             if details := closed_channel_wait(observed.get("controller")):
                                 failure["inner_progress"]["controller"] = details
                         elif (
+                            not args.inside
+                            and set(prior)
+                            >= {
+                                "client",
+                                "suite",
+                                "exit",
+                                "platform",
+                                "architecture",
+                                "phase",
+                                "error_scope",
+                                "error_type",
+                                "interrupted_signal",
+                            }
+                            and not set(prior)
+                            - {
+                                "client",
+                                "suite",
+                                "exit",
+                                "platform",
+                                "architecture",
+                                "phase",
+                                "error_scope",
+                                "error_type",
+                                "interrupted_signal",
+                                "pin",
+                                "progress",
+                            }
+                            and prior.get("error_scope") == "inner_entrypoint"
+                            and prior.get("error_type") == "NativeInterrupted"
+                            and prior.get("platform") == sys.platform
+                            and type(prior.get("architecture")) is str
+                            and 0 < len(prior["architecture"]) <= 80
+                            and prior.get("phase") in ("entry", "before-isolation", "before-pytest")
+                            and type(prior.get("interrupted_signal")) is int
+                            and prior["interrupted_signal"] in (signal.SIGINT, signal.SIGTERM)
+                            and type(prior.get("exit")) is int
+                            and prior["exit"] == 128 + prior["interrupted_signal"]
+                            and all(
+                                type(prior[key]) is dict
+                                for key in ("pin", "progress")
+                                if key in prior
+                            )
+                        ):
+                            # A closed inner interruption is not a completed pytest result.
+                            failure["inner_progress"] = {
+                                "result": "incomplete",
+                                "case": "inner-runner",
+                                "phase": prior["phase"],
+                                "client": args.client,
+                                "suite": args.suite,
+                                "controller": {
+                                    key: prior[key]
+                                    for key in (
+                                        "error_type",
+                                        "error_scope",
+                                        "exit",
+                                        "interrupted_signal",
+                                    )
+                                },
+                            }
+                        elif (
                             isinstance(exc, NativeInterrupted)
                             and type(prior.get("tests")) is int
                             and type(prior.get("exit")) is int
