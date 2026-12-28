@@ -47,6 +47,13 @@ History: superseded Progress and exact evidence/decisions are recoverable at `ec
 
 Mind: recalled native-report-component-bounds, synthetic child identity and action-versus-READ notes. Material control findings are in the existing runtime-boundaries FINDINGS; no hosted root inferred and no new generic mechanism.
 
+### Manager bounded correction selection — queued root and numeric loopback
+Select the minimum 621a/R1 owning OpenCode correction: cancel only queued work whose captured view is no longer current BEFORE helper spawn or publication. This produces no descriptor, initialization, retry or implicit reselection; the new current root proceeds through its ordinary initialization. Keep disposed/current-but-root-mismatch/backend/frame/JSON/helper/CAS rejection behavior and strict Native zero-error/environment/receiving/history/normal0 gates. Actual same-source TS controls must show obsolete A has no refusal/spawn/publication while B initializes once, stable success, and active/foreign/helper failure negatives stay refusals. This repairs a demonstrated obsolete-work counterexample, not a diagnosis of the hosted prefix's exact branch.
+
+Select the minimum synthetic portable-control correction: model ONLY unnecessary name resolution for the known numeric private loopback address, using that numeric address as its name in this control. Retain real HTTP server/provider, actual imported controller/wrapper, lifecycle/archive/status/primary/cleanup paths and the selected single30 composite guard. No production network behavior, default resolver policy, budget increase, marker, extra collector or new dependency changes. Existing pre-audit gate evidence does not identify the historical blocked operation; validate controlled name-lookup isolation and all successful/failure/interruption worlds at the same actual consumer boundary.
+
+AG same-file semantic projection remains eligible bounded source assessment with original reviewer; its concrete selection follows source fit, without holding these independent corrections. Consolidate all three groups into one corrected-source handoff and next execution proposal. Existing agreed8/RETURNecb7048e authorizes routine implementation/affected review/coherent/parity; no Native/CI run, retry, publication, gate waiver or historical cause closure is granted. At normal handoff replace current Progress with concise current evidence and Git/probe pins, preserving all authority/estimates/verdicts/unknowns.
+
 ## Review request
 WORK correction under original R1 RETURN ecb7048e. Causal controls and minimum proposals are ready for affected source assessment; no corrected-source readiness or new execution is requested yet. Keep three current failure groups independent and all final gates open.
 
