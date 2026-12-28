@@ -1209,13 +1209,18 @@ class Scenario:
         assert all(current.get(key) == environment.get(key) for key in ("TMUX", "TMUX_PANE"))
         return "%0", self.socket
 
-    def view(self, *, negative=False, timeout=None, observed=None):
+    def view(self, *, negative=False, timeout=None, observed=None, pending=False):
         limit = 5 if negative else DEFAULT_TIMEOUT
         if timeout is not None:
             limit = min(limit, timeout)
         data = read_registration(self.target)
         if observed is None:
-            native = current_session(self.target, HARNESSES, limit, data=data)
+            try:
+                native = current_session(self.target, HARNESSES, limit, data=data)
+            except GitHarnessError as error:
+                if not pending or error.code != "owner_changed":
+                    raise
+                return None
         else:
             captured, native = observed
             assert same_registration(data, captured), "selection changed before startup probe"
@@ -1312,7 +1317,11 @@ class Scenario:
     def wait_busy(self, expected):
         while True:
             self.remaining(1)
-            native, state = self.view()
+            observed = self.view(pending=True)
+            if observed is None:
+                time.sleep(0.05)
+                continue
+            native, state = observed
             assert native.session_id == expected.session_id and native.owner == expected.owner
             if state.available is True and state.status == "busy" and not state.safe_terminal:
                 return native, state
@@ -1492,7 +1501,15 @@ class Scenario:
                     raise RuntimeError("Claude owning helper permanently refused init")
                 time.sleep(0.15)
                 continue
-            native, state = self.view(observed=observed[0]) if observed else self.view()
+            current = (
+                self.view(observed=observed[0], pending=True)
+                if observed
+                else self.view(pending=True)
+            )
+            if current is None:
+                time.sleep(0.15)
+                continue
+            native, state = current
             if state.available is True and state.status == "idle" and "socket" in native.endpoints:
                 with suppress(Exception):
                     self._failure_native = (
@@ -1680,19 +1697,30 @@ class Scenario:
         descriptor = read_registration(self.target)
         assert native.owner is not None and descriptor["agent_id"] == native.owner.agent_id
 
-        def same_runtime():
+        def same_runtime(*, pending=False):
             current = read_registration(self.target)
             self.require_selection(descriptor, current)
-            observed = current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=current)
+            try:
+                observed = current_session(self.target, HARNESSES, DEFAULT_TIMEOUT, data=current)
+            except GitHarnessError as error:
+                if not pending or error.code != "owner_changed":
+                    raise
+                return False
             self.require_recipient(native, observed)
             assert process_alive(observed.owner.process) is True
             self.require_selection(current, read_registration(self.target))
+            return True
 
         def ready(_row):
-            same_runtime()
-            current, state = self.view()
+            if not same_runtime(pending=True):
+                return False
+            observed = self.view(pending=True)
+            if observed is None:
+                return False
+            current, state = observed
             self.require_recipient(native, current)
-            same_runtime()
+            if not same_runtime(pending=True):
+                return False
             return (
                 state.available is True and state.status == "idle" and "socket" in current.endpoints
             )

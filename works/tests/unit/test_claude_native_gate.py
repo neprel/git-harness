@@ -586,7 +586,7 @@ def test_existing_startup_wait_reuses_permanent_failure_only_before_registration
         launch_directory=tmp_path,
         endpoints={"socket": "/tmp/owned-inbox.sock"},
     )
-    case.view = lambda: (
+    case.view = lambda **kwargs: (
         native,
         SimpleNamespace(available=True, status="idle", safe_terminal=False),
     )

@@ -146,7 +146,7 @@ def test_actual_probe_unknown_then_fully_verified_busy_with_original_owner(tmp_p
     native.launch_directory = tmp_path
     requests, results = [], []
 
-    def view(*, timeout=15):
+    def view(*, timeout=15, pending=False):
         request = ProbeRequest(native, timeout)
         requests.append(request)
         result = managed.probe(request)
@@ -178,7 +178,7 @@ def test_nonverified_busy_never_passes_before_controlled_observation_ends(
     case, native, clock, until = fixture(tmp_path, monkeypatch, until=2)
     calls = []
 
-    def view(*, timeout=15):
+    def view(*, timeout=15, pending=False):
         calls.append(timeout)
         if len(calls) == 2:
             raise RuntimeError("controlled observation ended")
@@ -198,7 +198,7 @@ def test_ready_busy_ignores_obsolete_fixture_time_markers(
     case, native, clock, until = fixture(tmp_path, monkeypatch, controller_end=controller_end)
     calls = []
 
-    def view(*, timeout=15):
+    def view(*, timeout=15, pending=False):
         calls.append(timeout)
         clock[0] = until + 1
         return native, ProbeResult(True, Activity.BUSY, "late")
@@ -285,7 +285,7 @@ def test_busy_proof_uses_product_default_without_fixture_clamping(tmp_path, monk
     case, native, clock, until = fixture(tmp_path, monkeypatch, controller_end=0.6)
     calls = []
 
-    def view(*, timeout=15):
+    def view(*, timeout=15, pending=False):
         calls.append(timeout)
         clock[0] += 0.1
         return native, ProbeResult(
@@ -403,3 +403,35 @@ def test_imported_required_report_error_still_releases_provider_latch(tmp_path):
             compile(ast.fix_missing_locations(program), import_capsule.__file__, "exec"), namespace
         )
     assert caught.value is failure
+
+
+@pytest.mark.parametrize(
+    "pending,code", [(True, "owner_changed"), (False, "owner_changed"), (True, "other")]
+)
+def test_view_only_defers_owner_changed_from_readonly_current_get(
+    tmp_path, monkeypatch, pending, code
+):
+    from git_harness.errors import GitHarnessError
+
+    case = module.Scenario.__new__(module.Scenario)
+    case.target = object()
+    error = GitHarnessError(code, "controlled getter conflict")
+    read = Mock(return_value={})
+    get = Mock(side_effect=error)
+    monkeypatch.setattr(module, "read_registration", read)
+    monkeypatch.setattr(module, "current_session", get)
+    if pending and code == "owner_changed":
+        assert case.view(pending=True) is None
+    else:
+        with pytest.raises(GitHarnessError) as caught:
+            case.view(pending=pending)
+        assert caught.value is error
+    read.assert_called_once_with(case.target)
+    get.assert_called_once()
+
+
+def test_busy_receive_wait_requires_fresh_positive_after_pending_get(tmp_path, monkeypatch):
+    case, native, clock, until = fixture(tmp_path, monkeypatch, controller_end=0.6)
+    case.view = Mock(side_effect=[None, (native, ProbeResult(True, Activity.BUSY, "controlled"))])
+    assert case.wait_busy(native)[0] is native
+    assert case.view.call_args_list == [(((), {"pending": True})), (((), {"pending": True}))]

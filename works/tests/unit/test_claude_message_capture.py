@@ -285,31 +285,28 @@ def test_owning_callback_refresh_keeps_actual_inbox_recipient(recipient, monkeyp
 
         adapter.discover = discover_with_callback
 
+        pending = []
+
         def wait(predicate):
             if when == "before" and not refreshed:
                 publish_callback()
-            return predicate({})
+            for _ in range(3):
+                if predicate({}):
+                    return
+                pending.append(True)
+                case.cli.assert_not_called()
+            raise AssertionError("no fresh positive observation")
 
         def current(*args, **kwargs):
             data = kwargs.get("data", read_registration(target))
             return current_session(target, {"claude": adapter}, 1, data=data)
 
         case.wait_screen = wait
-        case.view = lambda: (current(), SimpleNamespace(available=True, status="idle"))
+        case.view = lambda **kwargs: (current(), SimpleNamespace(available=True, status="idle"))
         monkeypatch.setattr(controller, "current_session", current)
-        if when == "during":
-            from git_harness.errors import GitHarnessError
-            from git_harness.session import same_native_recipient
-
-            with pytest.raises(GitHarnessError) as refusal:
-                case.message_when_ready(captured, "PAYLOAD")
-            assert refusal.value.code == "owner_changed"
-            case.cli.assert_not_called()
-            actual = current_session(target, {"claude": adapter}, 1)
-            assert same_native_recipient(captured, actual)
-            return  # A refused inconsistent GET never becomes permission to SEND.
         result = case.message_when_ready(captured, "PAYLOAD")
         actual = current_session(target, {"claude": adapter}, 1)
+        assert pending == ([True] if when == "during" else [])
         assert captured != actual and before != read_registration(target)
         assert actual.owner == captured.owner and actual.endpoints == selected.endpoints
         assert result.returncode == 0
@@ -607,3 +604,71 @@ def test_actual_startup_pending_then_one_fresh_observation_before_probe_and_send
         stopped.set()
         worker.join(timeout=3)
         assert not worker.is_alive()
+
+
+@pytest.mark.parametrize(
+    "outcome", ["fresh", "no-positive", "foreign", "aba", "source", "config", "other-error"]
+)
+def test_pending_current_get_requires_new_positive_original_recipient(
+    positive_message, monkeypatch, outcome
+):
+    from git_harness.errors import GitHarnessError
+
+    f = positive_message
+    calls = []
+    conflict = GitHarnessError("owner_changed", "controlled readonly conflict")
+    other = GitHarnessError("controlled", "other failure")
+
+    def current(*args, **kwargs):
+        calls.append(True)
+        if len(calls) == 1 or outcome == "no-positive":
+            raise conflict
+        if outcome == "other-error":
+            raise other
+        if outcome == "foreign":
+            return replace(f.native, session_id="foreign")
+        if outcome == "aba":
+            return replace(
+                f.native,
+                owner=replace(
+                    f.native.owner, process=ProcessIdentity(f.native.owner.process.pid, 2)
+                ),
+            )
+        if outcome in {"source", "config"}:
+            f.identity["descriptor"][outcome] = "foreign"
+        return f.native
+
+    monkeypatch.setattr(controller, "current_session", current)
+    if outcome == "fresh":
+        assert f.case.message_when_ready(f.native, "PAYLOAD").returncode == 0
+        f.case.cli.assert_called_once()
+        assert len(calls) == 4  # pending GET, fresh pre/probe/post pair, post-SEND GET
+    else:
+        with pytest.raises((AssertionError, RuntimeError, GitHarnessError)) as caught:
+            f.case.message_when_ready(f.native, "PAYLOAD")
+        f.case.cli.assert_not_called()
+        if outcome == "other-error":
+            assert caught.value is other
+
+
+@pytest.mark.parametrize("site", ["send", "post-send"])
+def test_owner_changed_during_actuation_is_never_pending_or_resent(
+    positive_message, monkeypatch, site
+):
+    from git_harness.errors import GitHarnessError
+
+    f = positive_message
+    error = GitHarnessError("owner_changed", "controlled actuation conflict")
+    if site == "send":
+        f.case.cli.side_effect = error
+    else:
+
+        def sent(*args, **kwargs):
+            monkeypatch.setattr(controller, "current_session", Mock(side_effect=error))
+            return subprocess.CompletedProcess([], 0, "Message sent.\n", "")
+
+        f.case.cli.side_effect = sent
+    with pytest.raises(GitHarnessError) as caught:
+        f.case.message_when_ready(f.native, "PAYLOAD")
+    assert caught.value is error
+    f.case.cli.assert_called_once()
