@@ -418,3 +418,30 @@ def test_timer_requires_schedule_at_execution_except_remove():
     assert main(["timer"]) == 2
     parsed = build_parser().parse_args(["timer", "--remove", "saved"])
     assert parsed.remove == "saved" and parsed.cron is None and parsed.every is None
+
+
+def test_long_check_may_admit_inflight_then_latest_without_replaying_backlog(fake_clock):
+    timer, session = runtime(fake_clock)
+    checked = session.check
+    idle_markers = []
+
+    def delayed_check():
+        checked()
+        fake_clock.advance(3615)
+        idle_markers.append(fake_clock.now())  # Mid-interval, not a due instant.
+        fake_clock.advance(15)
+
+    session.check = delayed_check
+    fake_clock.advance(60)
+    timer.tick()  # due was computed at60, before the long readiness check.
+    assert session.sent == [{"event": "timer.tick", "timestamp": "2026-01-01T00:01:00Z"}]
+    assert timer.pending is None and fake_clock.monotonic() == 3690
+    timer.tick()  # Coalesce directly to latest3660, not every missed interval.
+    assert session.sent == [
+        {"event": "timer.tick", "timestamp": "2026-01-01T00:01:00Z"},
+        {"event": "timer.tick", "timestamp": "2026-01-01T01:01:00Z"},
+    ]
+    assert idle_markers == [instant("2026-01-01T01:01:15Z")]
+    assert all(instant(event["timestamp"]) < idle_markers[0] for event in session.sent)
+    timer.tick()
+    assert len(session.sent) == 2 and timer.pending is None
