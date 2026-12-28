@@ -109,7 +109,7 @@ def test_optional_mcp_decline_survives_late_or_repeated_startup_frames(
         current[0] = next(screens)
         return {"text": current[0], "fields": ["1", "0", "", "2", "9", "120", "40"]}
 
-    def probe():
+    def probe(*, pending=False):
         assert current[0] == "ready" and actions[-1] == (
             "decline-optional-managed-mcp-server",
             "Enter",
