@@ -803,6 +803,109 @@ def test_absent_descriptor_preserves_source_without_old_activity_admission(
         assert read_registration(target)["beta"]["session_id"] == b.writes[0]
 
 
+@pytest.mark.parametrize("ended_before_discovery", [True, False])
+def test_absent_descriptor_capture_uses_actual_child_lifetime(
+    context, workspace, monkeypatch, ended_before_discovery
+):
+    """Actual helper/Core: ended observation versus a gate held through capture."""
+    import fcntl
+
+    from git_harness import launch
+
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    target.path.unlink()
+    source, events = a.path("A").read_bytes(), store.snapshot().events
+    a.probe = lambda request: pytest.fail("old source activity became a launch veto")
+    release = workspace.work / "capture-release"
+    release.touch()
+    b.settings.update(duration=0, release=str(release))
+    children, captured, outcomes = [], [], {}
+    discover, waiting, popen = b.discover, launch.wait_registration, launch.subprocess.Popen
+    actual_psutil = psutil
+
+    def spawn(*args, **kwargs):
+        child = popen(*args, **kwargs)
+        children.append(child)
+        return child
+
+    with release.open("rb") as gate:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+
+        def observe(request):
+            if request.launch_process is None or outcomes:
+                return discover(request)
+            wait_for(b.capture)
+            child = children[0]
+            process = actual_psutil.Process(child.pid)
+            assert process.create_time() == request.launch_process.created_at
+            assert process.status() not in (actual_psutil.STATUS_ZOMBIE, actual_psutil.STATUS_DEAD)
+            if ended_before_discovery:
+                fcntl.flock(gate, fcntl.LOCK_UN)
+                assert child.wait(timeout=5) == 0
+                assert not actual_psutil.pid_exists(child.pid)
+            for name in ("cmdline", "exe", "create_time", "uids", "cwd", "environ", "status"):
+                try:
+                    getattr(process, name)()
+                    outcomes[name] = "returned"
+                except actual_psutil.Error as error:
+                    outcomes[name] = type(error).__name__
+            if not ended_before_discovery:
+                assert set(outcomes.values()) == {"returned"}
+                foreign = discover(replace(request, session_id="foreign-session"))
+                assert isinstance(foreign, Unsupported) and foreign.reason.endswith("[sid]")
+
+                class Denied:
+                    def __getattr__(self, name):
+                        if name == "environ":
+                            raise actual_psutil.AccessDenied(child.pid)
+                        return getattr(process, name)
+
+                observed = SimpleNamespace(**vars(actual_psutil))
+                observed.Process = lambda pid: Denied()
+                with monkeypatch.context() as scoped:
+                    scoped.setattr(sys.modules[RunHarness.__module__], "psutil", observed)
+                    failed = discover(request)
+                assert isinstance(failed, Unsupported)
+                assert failed.reason.endswith("[observation_AccessDenied]")
+                assert process.is_running() and child.poll() is None
+            result = discover(request)
+            assert isinstance(result, Unsupported if ended_before_discovery else DiscoverResult)
+            return result
+
+        def capture(*args, **kwargs):
+            native = waiting(*args, **kwargs)
+            captured.append(native)
+            if not ended_before_discovery:
+                assert native is not None
+                assert native.owner.process.pid == children[0].pid
+                assert (
+                    native.owner.process.created_at
+                    == actual_psutil.Process(children[0].pid).create_time()
+                )
+                assert children[0].poll() is None
+            fcntl.flock(gate, fcntl.LOCK_UN)
+            return native
+
+        monkeypatch.setattr(b, "discover", observe)
+        monkeypatch.setattr(launch, "wait_registration", capture)
+        native_spawn(monkeypatch, launch, spawn)
+        try:
+            code = invoke(target, "--harness", "beta")
+        finally:
+            fcntl.flock(gate, fcntl.LOCK_UN)
+            for child in children:
+                child.wait(timeout=5)
+    assert len(children) == len(captured) == len(b.requests) == len(b.writes) == 1
+    assert children[0].returncode == 0
+    assert (captured[0] is None) == ended_before_discovery
+    assert code == (1 if ended_before_discovery else 0)
+    assert a.path("A").read_bytes() == source and store.snapshot().events == events
+    assert read_registration(target)["beta"]["session_id"] == b.writes[0]
+    print({"ended_before_discovery": ended_before_discovery, "getter_outcomes": outcomes})
+
+
 def test_absent_descriptor_inactive_source_can_restore_and_launch(context):
     target, a, b = context
     store = saved(context)
