@@ -784,7 +784,7 @@ def test_restored_descriptor_launch_uses_live_handoff_and_old_adapter_recheck(co
 
 @pytest.mark.parametrize("preview", [False, True])
 def test_absent_descriptor_preserves_source_without_old_activity_admission(
-    context, workspace, preview
+    context, workspace, monkeypatch, preview
 ):
     target, a, b = context
     store = saved(context)
@@ -793,7 +793,39 @@ def test_absent_descriptor_preserves_source_without_old_activity_admission(
     before = files(workspace.root)
     events = store.snapshot().events
     a.probe = lambda request: pytest.fail("old source activity became a launch veto")
-    assert invoke(target, "--harness", "beta", *(["--print"] if preview else [])) == 0
+    if preview:
+        assert invoke(target, "--harness", "beta", "--print") == 0
+    else:
+        import fcntl
+        from threading import Event
+
+        from git_harness import launch
+
+        release = workspace.work / "receiving-release"
+        release.touch()
+        b.settings["release"] = str(release)
+        returned, captured = Event(), []
+        waiting = launch.wait_registration
+
+        def capture(*args, **kwargs):
+            native = waiting(*args, **kwargs)
+            captured.append((native, args[3], args[4]))
+            returned.set()
+            return native
+
+        monkeypatch.setattr(launch, "wait_registration", capture)
+        with release.open("rb") as gate, ThreadPoolExecutor(1) as executor:
+            fcntl.flock(gate, fcntl.LOCK_EX)
+            running = executor.submit(invoke, target, "--harness", "beta")
+            try:
+                assert returned.wait(5), "parent capture did not return"
+                assert len(captured) == 1
+                native, child, identity = captured[0]
+                assert native is not None and native.owner.process == identity
+                assert native.session_id == b.writes[0] and child.poll() is None
+            finally:
+                fcntl.flock(gate, fcntl.LOCK_UN)
+            assert running.result(timeout=5) == 0
     assert a.path("A").read_bytes() == before[a.path("A")][2]
     assert store.snapshot().events == events
     if preview:
