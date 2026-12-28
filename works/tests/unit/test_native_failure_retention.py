@@ -1234,3 +1234,100 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(
         assert "PRIVATE_FIXED_PRIMARY" not in json.dumps(public)
     finally:
         owned.close()
+
+
+@pytest.mark.parametrize("boundary", ["entry", "controller-complete", "provider-teardown"])
+def test_imported_complete_control_wait_spans_actual_ordered_boundaries(
+    workspace, monkeypatch, boundary
+):
+    """Observe the existing complete consumer while its real outer child is gated."""
+    import contextlib
+    import os
+    import subprocess
+
+    from tests.support.workspace import Processes
+
+    spawn = Processes.spawn
+    observed = []
+    descriptors = []
+
+    def controlled_spawn(self, argv, **kwargs):
+        arguments = list(argv)
+        program_index = arguments.index("-c") + 1
+        program = arguments[program_index]
+        assert "actual_audited=native_isolation.run_audited_client" in program
+        ready_read, ready_write = os.pipe()
+        release_read, release_write = os.pipe()
+        descriptors.extend((ready_read, ready_write, release_read, release_write))
+        gate = f"os.write({ready_write},b'R');os.read({release_read},1)"
+        if boundary == "entry":
+            anchor = "previous=signal.getsignal(signal.SIGTERM)"
+            replacement = gate + "\n" + anchor
+        elif boundary == "controller-complete":
+            anchor = "[child.returncode for child in children]))"
+            replacement = anchor + "\n        " + gate
+        else:
+            anchor = "def startup(*args,**kwargs):\n    yield"
+            replacement = (
+                "def startup(*args,**kwargs):\n    try:\n        yield\n    finally:\n        "
+                + gate
+            )
+        assert program.count(anchor) == 1
+        arguments[program_index] = program.replace(anchor, replacement)
+        child = spawn(self, arguments, pass_fds=(ready_write, release_read), **kwargs)
+        os.close(ready_write)
+        os.close(release_read)
+        descriptors.remove(ready_write)
+        descriptors.remove(release_read)
+        communicate = child.communicate
+        sampled = False
+
+        def observe(*args, **kwargs):
+            nonlocal sampled
+            if sampled:
+                return communicate(*args, **kwargs)
+            sampled = True
+            assert kwargs == {"timeout": 10} and not args
+            try:
+                assert os.read(ready_read, 1) == b"R"
+                root = workspace.root
+                status = root / "controller-status.json"
+                snapshot = {
+                    "root_running": child.poll() is None,
+                    "base_selected": (root / "selected-base").exists(),
+                    "native_selected": (root / "selected-native").exists(),
+                    "controller_complete": status.exists()
+                    and json.loads(status.read_bytes()) == [1],
+                    "outer_complete": (root / "status.json").exists(),
+                    "archived": (root / "report.private").exists(),
+                }
+                observed.append(snapshot)
+                # A held root is not complete even if its actual controller is.
+                with pytest.raises(subprocess.TimeoutExpired):
+                    communicate(timeout=0)
+            finally:
+                os.write(release_write, b"x")
+            return communicate(*args, **kwargs)
+
+        child.communicate = observe
+        return child
+
+    monkeypatch.setattr(Processes, "spawn", controlled_spawn)
+    try:
+        test_imported_claude_actual_scenario_report_reaches_runner_boundary(
+            workspace, "complete", False
+        )
+    finally:
+        for descriptor in descriptors:
+            with contextlib.suppress(OSError):
+                os.close(descriptor)
+    assert observed == [
+        {
+            "root_running": True,
+            "base_selected": boundary != "entry",
+            "native_selected": boundary != "entry",
+            "controller_complete": boundary != "entry",
+            "outer_complete": False,
+            "archived": False,
+        }
+    ]
