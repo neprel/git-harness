@@ -2,7 +2,9 @@
 
 import hashlib
 import json
+import os
 import platform
+import stat
 import subprocess
 import sys
 import threading
@@ -25,8 +27,17 @@ PRIOR_REPLY = "TASK012_IMPORTED_PRIOR_REPLY"
 def controller_report(path, returncode):
     """Existing child evidence is optional on nonzero exit, never a success substitute."""
     try:
-        with path.open("rb") as stream:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+        with os.fdopen(descriptor, "rb") as stream:
+            before = os.fstat(stream.fileno())
+            if not stat.S_ISREG(before.st_mode) or before.st_uid != os.getuid():
+                raise ValueError("unsafe imported Claude report")
+            if before.st_size > IMPORTED_STATE_LIMIT:
+                raise ValueError("bounded imported Claude report exceeded")
             raw = stream.read(IMPORTED_STATE_LIMIT + 1)
+            after = os.fstat(stream.fileno())
+            if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+                raise ValueError("imported Claude report changed while reading")
         if len(raw) > IMPORTED_STATE_LIMIT:
             raise ValueError("bounded imported Claude report exceeded")
         state = json.loads(raw)
@@ -188,6 +199,23 @@ def exercise(request, monkeypatch, output, root):
     fixture = json.loads((support / "import_wire.json").read_text())
     classes = []
     all_http = []
+
+    def project_controller(state):
+        if state is not None:
+            from scripts.run_native import write_incomplete_report
+
+            write_incomplete_report(
+                request.config.getoption("--native-progress-report", default=None),
+                "claude-imported",
+                "call",
+                controller=state,
+            )
+
+    def capture_progress(stage, _pid=None, _code=None):
+        if stage == "cleanup-started":
+            # The capsule finally can be later than the outer owner's cleanup window.
+            project_controller(controller_report(output / "owned-controller.json", None))
+
     try:
         package = Path(git_harness.__file__).resolve().parent
         report["current_runtime_origin"] = str(package)
@@ -386,6 +414,7 @@ def exercise(request, monkeypatch, output, root):
                             ],
                             environment=environment,
                             cwd=workspace.work,
+                            progress=capture_progress,
                         )
                     except subprocess.TimeoutExpired as error:
                         report["audited_timed_out"] = True
@@ -407,18 +436,12 @@ def exercise(request, monkeypatch, output, root):
                             output / "owned-controller.json", result.returncode if result else None
                         )
                         if state is not None:
-                            from scripts.run_native import write_incomplete_report
                             from tests.support.native_isolation import record_failure
 
                             report["controller"] = state
                             if failed:
                                 record_failure(output, "claude-imported", report)
-                            write_incomplete_report(
-                                request.config.getoption("--native-progress-report", default=None),
-                                "claude-imported",
-                                "call",
-                                controller=state,
-                            )
+                            project_controller(state)
                     with suppress(Exception) if primary is not None else nullcontext():
                         (output / "provider-requests.json").write_text(
                             json.dumps(provider.requests, indent=2) + "\n"

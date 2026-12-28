@@ -56,10 +56,14 @@ def test_real_output_bytes_and_nonzero_root_result_are_preserved(workspace, monk
         "import sys;sys.stdout.buffer.write(b'\\xffout\\x00');"
         "sys.stderr.buffer.write(b'\\xfeerr\\x00');sys.exit(" + str(code) + ")"
     )
-    result = owned.capture([sys.executable, "-I", "-c", program])
+    stages = []
+    result = owned.capture(
+        [sys.executable, "-I", "-c", program], progress=lambda stage, *_: stages.append(stage)
+    )
     assert result.returncode == code
     assert result.stdout == b"\xffout\x00" and result.stderr == b"\xfeerr\x00"
     assert len(owned.children) == 1 and owned.children[0].poll() == code
+    assert stages == ["root-started", "root-exited", "cleanup-started", "cleanup-complete"]
 
 
 def test_real_timeout_keeps_exact_budget_partial_bytes_and_reaps_root(workspace, monkeypatch):
@@ -395,3 +399,71 @@ def test_optional_capture_observation_error_preserves_real_result(workspace):
         [sys.executable, "-I", "-c", "raise SystemExit(9)"], progress=unavailable
     )
     assert result.returncode == 9 and owned.children[0].poll() == 9
+
+
+@pytest.mark.parametrize(
+    "stage,active_primary",
+    [
+        ("root-started", False),
+        ("root-exited", False),
+        ("cleanup-started", False),
+        ("cleanup-complete", False),
+        ("cleanup-started", True),
+        ("cleanup-complete", True),
+        ("cleanup-started", "base"),
+        ("cleanup-complete", "base"),
+    ],
+)
+def test_progress_baseexception_preserves_primary_and_finishes_real_owned_cleanup(
+    workspace, monkeypatch, stage, active_primary
+):
+    owned = module.Processes(workspace)
+    observer = KeyboardInterrupt("PRIVATE_OBSERVER")
+    original = (
+        KeyboardInterrupt("PRIVATE_ORIGINAL_INTERRUPT")
+        if active_primary == "base"
+        else subprocess.TimeoutExpired("owned wait", 15)
+    )
+    cause = ValueError("PRIVATE_ORIGINAL_CAUSE")
+    original.__cause__ = cause
+    observer.__cause__ = cause
+    spawn = owned.spawn
+    close = owned.close
+    closes, observed = [], []
+
+    def capture_spawn(argv, **kwargs):
+        child = spawn(argv, **kwargs)
+        actual_wait = child.wait
+        first = True
+
+        def wait(*args, **kwargs):
+            nonlocal first
+            if active_primary and first:
+                first = False
+                raise original
+            return actual_wait(*args, **kwargs)
+
+        child.wait = wait
+        return child
+
+    def closed():
+        close()
+        closes.append(True)
+
+    def progress(current, *_):
+        observed.append(current)
+        if current == stage:
+            raise observer
+
+    monkeypatch.setattr(owned, "spawn", capture_spawn)
+    monkeypatch.setattr(owned, "close", closed)
+    program = "import sys;sys.stdin.read(1)" if active_primary else "print('root complete')"
+    try:
+        with pytest.raises(type(original) if active_primary else KeyboardInterrupt) as caught:
+            owned.capture([sys.executable, "-I", "-c", program], timeout=15, progress=progress)
+        assert caught.value is (original if active_primary else observer)
+        assert caught.value.__cause__ is cause
+        assert stage in observed and closes == [True]
+        assert len(owned.children) == 1 and owned.children[0].poll() is not None
+    finally:
+        close()

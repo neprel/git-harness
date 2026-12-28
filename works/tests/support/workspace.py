@@ -5,7 +5,6 @@ import signal
 import subprocess
 import sys
 import tempfile
-from contextlib import suppress
 from pathlib import Path
 
 
@@ -80,10 +79,20 @@ class Processes:
                 process = self.spawn(argv, stdout=output, stderr=errors)
 
                 def checkpoint(stage):
+                    nonlocal failure
                     if progress is not None:
                         # Optional observation cannot replace the owned result.
-                        with suppress(Exception):
+                        try:
                             progress(stage, process.pid, process.returncode)
+                        except Exception:
+                            pass
+                        except BaseException as error:
+                            if failure is not None:
+                                return
+                            if stage in ("cleanup-started", "cleanup-complete"):
+                                failure = error  # Finish owned cleanup before cancellation escapes.
+                            else:
+                                raise
 
                 try:
                     checkpoint("root-started")

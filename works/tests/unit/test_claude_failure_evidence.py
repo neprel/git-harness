@@ -323,18 +323,20 @@ def test_zero_exit_still_requires_valid_controller_evidence(tmp_path, body):
 
 
 @pytest.mark.parametrize("returncode", [0, 1])
-def test_report_read_error_cannot_mask_nonzero_exit(returncode):
+def test_report_read_error_cannot_mask_nonzero_exit(returncode, tmp_path, monkeypatch):
     failure = OSError("private synthetic file error")
 
-    class Unreadable:
-        def open(self, *args):
-            raise failure
+    def unreadable(*args):
+        raise failure
+
+    monkeypatch.setattr(import_capsule, "os", SimpleNamespace(**dict(vars(os), open=unreadable)))
+    path = tmp_path / "owned-controller.json"
 
     if returncode:
-        assert import_capsule.controller_report(Unreadable(), returncode) is None
+        assert import_capsule.controller_report(path, returncode) is None
     else:
         with pytest.raises(OSError) as caught:
-            import_capsule.controller_report(Unreadable(), returncode)
+            import_capsule.controller_report(path, returncode)
         assert caught.value is failure
 
 
@@ -840,3 +842,19 @@ def test_actual_imported_snapshot_interrupt_guarantees_cleanup_and_preserves_pri
         assert any("KeyboardInterrupt" in note for note in original.__notes__)
     else:
         assert escaped is interruption and code is None
+
+
+@pytest.mark.parametrize("kind", ["missing", "symlink", "fifo"])
+def test_imported_optional_reader_does_not_follow_or_block_unsafe_state(tmp_path, kind):
+    import os
+
+    path = tmp_path / "owned-controller.json"
+    if kind == "symlink":
+        target = tmp_path / "PRIVATE"
+        target.write_text('{"stage":"entry"}')
+        path.symlink_to(target)
+    elif kind == "fifo":
+        os.mkfifo(path)
+    assert import_capsule.controller_report(path, None) is None
+    with pytest.raises((OSError, ValueError)):
+        import_capsule.controller_report(path, 0)

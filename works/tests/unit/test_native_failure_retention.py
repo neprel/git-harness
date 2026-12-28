@@ -1252,7 +1252,7 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(
             'node':{'version':'22.19.0','directory':str(root),
                     'sha256':'0'*64,'archive_sha256':'0'*64}}))
         actual_audited=native_isolation.run_audited_client
-        def audited(argv,*,environment,cwd):
+        def audited(argv,*,environment,cwd,progress=None):
             output=Path(argv[-1]);selected=Path(cwd).parent
             (root/'selected-native').write_text(str(selected))
             code="""
@@ -1289,7 +1289,7 @@ def test_imported_claude_actual_scenario_report_reaches_runner_boundary(
             try:
                 return actual_audited([sys.executable,'-I','-B','-c',code,
                                        str(run_native.ROOT),str(output),mode],
-                                      environment=environment,cwd=cwd)
+                                      environment=environment,cwd=cwd,progress=progress)
             finally:
                 Processes.spawn=spawn
                 (root/'controller-status.json').write_text(json.dumps(
@@ -1681,7 +1681,8 @@ def test_antigravity_same_private_snapshot_read_is_bounded_and_nonblocking(tmp_p
 
 
 @pytest.mark.parametrize("boundary", ["prepare", "cleanup"])
-def test_imported_state_projects_before_real_capture_close_returns(workspace, boundary):
+@pytest.mark.parametrize("fault", [None, "missing", "observer"])
+def test_imported_state_projects_before_real_capture_close_returns(workspace, boundary, fault):
     """Actual nested capture; only its completed close return is held before unwind."""
     import ast
     import inspect
@@ -1719,6 +1720,21 @@ def test_imported_state_projects_before_real_capture_close_returns(workspace, bo
         self.close=held_close
         return child""",
     )
+    if fault is not None:
+        anchor = "children=[];spawn=Processes.spawn"
+        before = (
+            "(output/'owned-controller.json').unlink()"
+            if fault == "missing"
+            else "raise OSError('PRIVATE_OBSERVER')"
+        )
+        program = program.replace(
+            anchor,
+            "actual_progress=progress\n"
+            "    def observed_progress(stage,*facts):\n"
+            "        if stage=='cleanup-started': " + before + "\n"
+            "        if actual_progress is not None: actual_progress(stage,*facts)\n"
+            "    progress=observed_progress\n    " + anchor,
+        )
     owned = Processes(workspace)
     child = owned.spawn(
         [
@@ -1745,22 +1761,28 @@ def test_imported_state_projects_before_real_capture_close_returns(workspace, bo
             "native-tests-"
         )
         evidence = base / "test-case/claude-import-evidence"
+        state = json.loads((evidence / "owned-controller.json").read_bytes())
+        assert state["stage"] == "native preparation"
+        assert (state.get("error_type") == "ValueError") == (boundary == "cleanup")
         owned.close()  # Existing TERM→1s→KILL; no new handler or grace.
         assert child.returncode == -signal.SIGKILL
         assert json.loads((evidence / "owned-probe-stages.jsonl").read_bytes()) == {
             "stage": "actual-close-return-held",
             "native_exit": -signal.SIGTERM,
         }
-        state = json.loads((evidence / "owned-controller.json").read_bytes())
-        assert state["stage"] == "native preparation"
-        assert (state.get("error_type") == "ValueError") == (boundary == "cleanup")
+        assert (evidence / "owned-controller.json").exists() is (fault != "missing")
         assert not (workspace.root / "controller-status.json").exists()
         assert not (workspace.root / "status.json").exists()
         assert not (workspace.root / "report.private").exists()
         public = json.loads((workspace.root / "report.json").read_bytes())
         assert public["case"] == "claude-imported" and public["phase"] == "call"
-        assert public["controller"]["stage"] == "native preparation"
-        assert (public["controller"].get("error_type") == "ValueError") == (boundary == "cleanup")
+        if fault is None:
+            assert public["controller"]["stage"] == "native preparation"
+            assert (public["controller"].get("error_type") == "ValueError") == (
+                boundary == "cleanup"
+            )
+        else:
+            assert "controller" not in public
         assert "PRIVATE" not in json.dumps(public)
     finally:
         owned.close()
