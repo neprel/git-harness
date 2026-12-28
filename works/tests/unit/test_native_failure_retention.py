@@ -1043,3 +1043,154 @@ def test_owned_window_wrapper_keeps_body_primary_through_cleanup_and_observer_er
         )
     assert caught.value is original and caught.value.__cause__ is cause
     assert "PRIVATE" not in progress.read_text()
+
+
+@pytest.mark.parametrize("boundary", ["prepare", "cleanup", "complete"])
+def test_imported_claude_actual_scenario_report_reaches_runner_boundary(workspace, boundary):
+    """Actual ImportedScenario/wrapper; only Native prepare/metadata entry is controlled."""
+    import sys
+    import textwrap
+
+    from tests.support.workspace import Processes
+
+    program = textwrap.dedent('''
+        import json,os,signal,sys,threading,time
+        from contextlib import contextmanager
+        from pathlib import Path
+        from types import SimpleNamespace
+        sys.path.insert(0,sys.argv[1])
+        import pytest
+        from scripts import run_native
+        from tests.native import test_claude
+        from tests.native.claude import import_capsule as capsule
+        from tests.support import native_isolation
+        from tests.support.workspace import Processes
+        root=Path(sys.argv[2]);mode=sys.argv[3];os.chdir(run_native.ROOT)
+        run_native.sys=SimpleNamespace(**dict(vars(sys),platform='darwin'))
+        run_native.enable_loopback=lambda:None
+        run_native.verify_isolation=lambda:{}
+        native_isolation.enable_loopback=lambda:None
+        native_isolation.verify_isolation=lambda:{}
+        capsule.sys=SimpleNamespace(**dict(vars(sys),platform='darwin'))
+        capsule.platform=SimpleNamespace(machine=lambda:'arm64')
+        capsule.verify_client=lambda record:None
+        capsule.verify_node=lambda *args:None
+        @contextmanager
+        def startup(*args,**kwargs):
+            yield
+        capsule.startup=startup
+        manifest=root/'manifest.json'
+        manifest.write_text(json.dumps({'schema_version':1,'clients':{'claude':{
+            'executable':sys.executable,'version':'controlled','sha256':'0'*64,'lock_sha256':'0'*64}},
+            'node':{'version':'22.19.0','directory':str(root),
+                    'sha256':'0'*64,'archive_sha256':'0'*64}}))
+        actual_audited=native_isolation.run_audited_client
+        def audited(argv,*,environment,cwd):
+            output=Path(argv[-1]);selected=Path(cwd).parent
+            (root/'selected-native').write_text(str(selected))
+            code="""
+        import json,os,signal,sys
+        from pathlib import Path
+        sys.path.insert(0,sys.argv[1])
+        from tests.native.claude import import_controller as controller
+        mode=sys.argv[3];output=Path(sys.argv[2])
+        sys.argv=['import_controller.py',str(output)]
+        def held(caller):
+            (output/'owned-probe-stages.jsonl').write_text(json.dumps({'stage':mode,'caller':caller}))
+            while True: signal.pause()
+        def prepare(*args):
+            if mode=='prepare':held('prepare_native_project')
+            raise ValueError('PRIVATE_FIXED_PRIMARY')
+        controller.base.prepare_native_project=prepare
+        original=controller.base.Scenario.capture_metadata
+        def metadata(self,*args,**kwargs):
+            caller=sys._getframe(1).f_code.co_name
+            if mode=='cleanup' and caller=='cleanup':held(caller)
+            return original(self,*args,**kwargs)
+        controller.base.Scenario.capture_metadata=metadata
+        raise SystemExit(controller.main())
+        """
+            if mode!='complete':
+                def ready():
+                    while not (output/'owned-probe-stages.jsonl').exists():time.sleep(.01)
+                    print('HELD',flush=True)
+                threading.Thread(target=ready,daemon=True).start()
+            return actual_audited([sys.executable,'-I','-B','-c',code,
+                                   str(run_native.ROOT),str(output),mode],
+                                  environment=environment,cwd=cwd)
+        native_isolation.run_audited_client=audited
+        def exercise(arguments):
+            import xml.etree.ElementTree as ET
+            base=Path(arguments[arguments.index('--basetemp')+1])
+            (root/'selected-base').write_text(str(base))
+            output=base/'test-case';output.mkdir()
+            request=SimpleNamespace(config=SimpleNamespace(
+                getoption=lambda key,default=None:{'--native-manifest':manifest,
+                    '--native-client':'claude'}.get(key,default)))
+            run_native.write_incomplete_report(root/'report.json','claude-imported','call')
+            try:
+                test_claude.test_imported_core_context(request,pytest.MonkeyPatch(),output)
+            except AssertionError:
+                junit=Path(arguments[arguments.index('--junitxml')+1])
+                suite=ET.Element('testsuite');case=ET.SubElement(suite,'testcase',name='controlled-import')
+                ET.SubElement(case,'failure',type='AssertionError').text='strict failure retained'
+                ET.ElementTree(suite).write(junit)
+                return 1
+            raise AssertionError('controlled Native preparation failure became a pass')
+        pytest.main=exercise
+        previous=signal.getsignal(signal.SIGTERM)
+        code=run_native.main(['--inside','--client','claude','--suite','acceptance',
+            '--manifest',str(manifest),'--report',str(root/'report.json')])
+        (root/'status.json').write_text(json.dumps({'exit':code,
+            'restored':signal.getsignal(signal.SIGTERM)==previous}))
+        raise SystemExit(code)
+    ''')
+    owned = Processes(workspace)
+    child = owned.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            "-c",
+            program,
+            str(run_native.ROOT),
+            str(workspace.root),
+            boundary,
+        ]
+    )
+    try:
+        if boundary == "complete":
+            stdout, stderr = child.communicate(timeout=10)
+            assert child.returncode == 1, stderr.decode()
+        else:
+            while child.stdout.readline() != b"HELD\n":
+                assert child.poll() is None, child.stderr.read().decode()
+            owned.close()  # Unchanged actual TERM/one-second/KILL route.
+            assert child.returncode == 143, child.stderr.read().decode()
+        assert json.loads((workspace.root / "status.json").read_text()) == {
+            "exit": 1 if boundary == "complete" else 143,
+            "restored": True,
+        }
+        selected = Path((workspace.root / "selected-native").read_text())
+        base = Path((workspace.root / "selected-base").read_text())
+        assert not selected.parent.exists() and not base.exists()
+        archive = workspace.root / "report.private/test-case/claude-import-evidence"
+        public = json.loads((workspace.root / "report.json").read_text())
+        state = archive / "owned-controller.json"
+        if boundary == "complete":
+            assert public["tests"] == public["failures"] == public["exit"] == 1
+            retained = json.loads(state.read_text())
+            assert retained["error_type"] == "ValueError"
+            assert retained["error"] == "ValueError('PRIVATE_FIXED_PRIMARY')"
+        else:
+            assert not state.exists()  # Actual report is written only after cleanup.
+            witness = json.loads((archive / "owned-probe-stages.jsonl").read_text())
+            assert witness == {
+                "stage": boundary,
+                "caller": "cleanup" if boundary == "cleanup" else "prepare_native_project",
+            }
+            assert public["exit"] == 143
+            assert public["error_type"] == "NativeInterrupted"
+        assert "PRIVATE_FIXED_PRIMARY" not in json.dumps(public)
+    finally:
+        owned.close()
