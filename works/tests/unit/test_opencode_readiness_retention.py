@@ -168,6 +168,7 @@ def test_existing_send_readiness_wires_actual_target_and_captured_native(tmp_pat
     [
         None,
         "unknown-process",
+        "unknown-status",
         "replacement",
         "foreign-row",
         "refused",
@@ -222,6 +223,13 @@ def test_family_timer_retirement_requires_exact_ended_fixture_resource(
         session.atomic_json(pid_path, value)
     if change == "unknown-process":
         monkeypatch.setattr(session, "process_alive", lambda _: None)
+    if change == "unknown-status":
+        read = service.read_workers
+        monkeypatch.setattr(
+            service,
+            "read_workers",
+            lambda *args: [{**row, "status": "unknown"} for row in read(*args)],
+        )
     sleeps = []
 
     def sleep(seconds):
@@ -280,6 +288,18 @@ def test_family_timer_retirement_requires_exact_ended_fixture_resource(
         assert (
             pid_path.exists() and "external_timer_explicit_fixture_cleanup" not in scope["report"]
         )
+    observed = scope["report"]["failure_observation"]
+    assert observed["timer_row_count"] == scope["report"]["external_timer_observation"]["row_count"]
+    assert (
+        observed["timer_process_alive"]
+        is scope["report"]["external_timer_observation"]["process_alive"]
+    )
+    assert observed["timer_unknown_count"] == (1 if change in {"unknown-status", "unclosed"} else 0)
+    public = record_failure(private, "opencode-family", {"controller": scope["report"]})
+    assert public["observation"] == observed
+    assert original["id"] not in json.dumps(public) and str(
+        worker_spec.target.path
+    ) not in json.dumps(public)
     assert worker_spec.target.path.read_bytes() == descriptor
 
 

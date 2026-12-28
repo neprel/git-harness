@@ -149,6 +149,24 @@ def retire_external_timer(target, original, captured):
             raise
         finally:
             with contextlib.suppress(Exception):
+                report["failure_observation"] = {
+                    "timer_row_count": min(len(rows), 1_000_000),
+                    "timer_running_count": min(
+                        sum(row["status"] == "running" for row in rows), 1_000_000
+                    ),
+                    "timer_stale_count": min(
+                        sum(row["status"] == "stale" for row in rows), 1_000_000
+                    ),
+                    "timer_unknown_count": min(
+                        sum(row["status"] == "unknown" for row in rows), 1_000_000
+                    ),
+                    "timer_process_alive": alive,
+                    "timer_proof_closed": (
+                        facts["current_proof"]["state"] == "closed"
+                        if "current_proof" in facts
+                        else None
+                    ),
+                }
                 atomic_json(out / "controller.json", report)
         assert not closed, "TUI ended before captured worker self-exit"
         assert registration_bytes(target) == descriptor and store.pin() == pin
