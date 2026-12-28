@@ -272,9 +272,8 @@ def main():
             error_file=Path(site.filename).name,
             error_line=site.lineno,
         )
-        with suppress(Exception):
-            scenario.progress()  # Known primary is durable BEFORE optional observers.
         for observe in (
+            lambda: scenario.progress(),  # Attempt the primary snapshot BEFORE other observers.
             lambda error=error: base.observe_timeout(scenario.state, error),
             lambda: scenario.project_failed_metadata(),
         ):
@@ -287,14 +286,24 @@ def main():
     finally:
         active = primary or sys.exception()
         scenario.state["cleanup_started"] = True
-        with suppress(Exception):
-            scenario.progress()  # Keep the last semantic stage at BEGIN cleanup.
+        snapshot_interrupt = None
+        try:
+            with suppress(Exception):
+                scenario.progress()  # Keep semantic stage; never skip cleanup for an observer.
+        except BaseException as observer:
+            if active is None:
+                snapshot_interrupt = observer
+            else:
+                active.add_note("Cleanup snapshot also raised " + type(observer).__name__)
         try:
             scenario.cleanup()
         except BaseException as cleanup:
-            if active is None:
+            first = active or snapshot_interrupt
+            if first is None:
                 raise
-            active.add_note("Cleanup also raised " + type(cleanup).__name__)
+            first.add_note("Cleanup also raised " + type(cleanup).__name__)
+        if snapshot_interrupt is not None:
+            raise snapshot_interrupt from snapshot_interrupt.__cause__
     print(json.dumps(scenario.state, indent=2))
     return 0 if scenario.state.get("result") == "passed" else 1
 

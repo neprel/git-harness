@@ -789,3 +789,54 @@ def test_imported_provider_cleanup_after_successful_body_is_still_failure():
     )
     assert report["result"] == "failed" and report["error_type"] == "RuntimeError"
     assert report["error"] == repr(failure) and namespace["primary"] is failure
+
+
+@pytest.mark.parametrize("known_primary", [False, True])
+def test_actual_imported_snapshot_interrupt_guarantees_cleanup_and_preserves_primary(
+    imported_report_case, monkeypatch, capsys, known_primary
+):
+    original = ValueError("PRIVATE_ORIGINAL")
+    interruption = KeyboardInterrupt("PRIVATE_SNAPSHOT")
+    called = []
+    actual_write = import_controller.atomic_json
+    actual_cleanup = import_controller.ImportedScenario.cleanup
+
+    def write(path, data):
+        if data.get("error_type") == "ValueError" or data.get("cleanup_started"):
+            raise interruption
+        return actual_write(path, data)
+
+    def cleanup(self):
+        called.append(True)
+        return actual_cleanup(self)
+
+    if known_primary:
+
+        def prepare(*args):
+            raise original
+
+        monkeypatch.setattr(import_controller.base, "prepare_native_project", prepare)
+        monkeypatch.setattr(import_controller.base, "observe_timeout", lambda *args: None)
+        monkeypatch.setattr(
+            import_controller.ImportedScenario, "project_failed_metadata", lambda self: None
+        )
+    else:
+        monkeypatch.setattr(
+            import_controller.ImportedScenario,
+            "run",
+            lambda self: self.state.update(result="passed"),
+        )
+    monkeypatch.setattr(import_controller, "atomic_json", write)
+    monkeypatch.setattr(import_controller.ImportedScenario, "cleanup", cleanup)
+    escaped = code = None
+    try:
+        code = import_controller.main()
+    except BaseException as error:
+        escaped = error
+    assert called == [True]
+    if known_primary:
+        assert escaped is None and code == 1
+        assert json.loads(capsys.readouterr().out)["error"] == repr(original)
+        assert any("KeyboardInterrupt" in note for note in original.__notes__)
+    else:
+        assert escaped is interruption and code is None
