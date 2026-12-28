@@ -456,7 +456,7 @@ def test_wrong_native_result_text_is_not_success(positive_message, stdout, stder
 
 @pytest.mark.parametrize("change", [None, "sid", "socket", "source", "import", "config", "helper"])
 def test_actual_startup_pending_then_one_fresh_observation_before_probe_and_send(
-    recipient, monkeypatch, change
+    recipient, monkeypatch, change, probe_change=None
 ):
     import json
     import threading
@@ -572,9 +572,46 @@ def test_actual_startup_pending_then_one_fresh_observation_before_probe_and_send
         monkeypatch.setattr(controller.time, "sleep", lambda _: None)
         probe = adapter.probe
 
+        callback_changes = []
+
         def observe_probe(request):
             probes.append(request)
-            return probe(request)
+            state = probe(request)
+            if probe_change is not None:
+                before_probe_callback = target.path.read_bytes()
+                # A separate same-child callback runs inside the observation
+                # interval, after the actual owning readonly probe returned.
+                session.register(
+                    target,
+                    replace(
+                        selected,
+                        history_path=path,
+                        endpoints={
+                            **selected.endpoints,
+                            "tmux_socket": str(recipient.path),
+                            "tmux_pane_id": "%0",
+                        },
+                    ),
+                    adapter,
+                    1,
+                    select=False,
+                )
+                changed = session.read_registration(target)
+                if probe_change == "sid":
+                    changed["claude"]["session_id"] = "30000000-0000-4000-8000-000000000000"
+                elif probe_change == "socket":
+                    changed["claude"]["socket"] = str(path.with_name("foreign.sock"))
+                elif probe_change == "source":
+                    changed["claude"]["history_path"] = str(path.with_name("foreign.jsonl"))
+                elif probe_change == "config":
+                    changed["foreign_configuration"] = {"session_id": "other", "setting": "changed"}
+                if probe_change != "presentation":
+                    session.atomic_json(target.path, changed)
+                recipient.owned.data = session.read_registration(target)
+                callback_changes.append(
+                    (before_probe_callback, target.path.read_bytes(), request.session)
+                )
+            return state
 
         adapter.probe = observe_probe
 
@@ -586,7 +623,16 @@ def test_actual_startup_pending_then_one_fresh_observation_before_probe_and_send
         # discovery flow; the actual owning Inbox probe still runs unchanged.
         monkeypatch.setattr(controller._probe_observer, "observe", observe_existing_probe)
         case.cli = Mock(return_value=subprocess.CompletedProcess([], 0, "Message sent.\n", ""))
-        if change is not None:
+        if probe_change is not None:
+            with pytest.raises(AssertionError, match="probe wrote Core state"):
+                case.wait_empty(startup=True)
+            assert len(probes) == len(callback_changes) == 1
+            assert callback_changes[0][0] != callback_changes[0][1]
+            case.cli.assert_not_called()
+            if probe_change == "presentation":
+                actual = session.current_session(target, {"claude": adapter}, 1)
+                assert session.same_native_recipient(callback_changes[0][2], actual)
+        elif change is not None:
             with pytest.raises(AssertionError):
                 case.wait_empty(startup=True)
             assert len(calls) == 2
@@ -672,3 +718,12 @@ def test_owner_changed_during_actuation_is_never_pending_or_resent(
         f.case.message_when_ready(f.native, "PAYLOAD")
     assert caught.value is error
     f.case.cli.assert_called_once()
+
+
+@pytest.mark.parametrize("change", ["presentation", "sid", "socket", "source", "config"])
+def test_separate_callback_during_owning_probe_changes_global_watch_without_send(
+    recipient, monkeypatch, change
+):
+    test_actual_startup_pending_then_one_fresh_observation_before_probe_and_send(
+        recipient, monkeypatch, None, probe_change=change
+    )
