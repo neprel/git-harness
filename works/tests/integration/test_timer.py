@@ -318,7 +318,7 @@ def test_delaying_only_parent_observer_exposes_regular_ticks_after_recovery(
         instants = [datetime.fromisoformat(row["payload"]["timestamp"]) for row in snapshots[0]]
         gaps = [
             (right - left).total_seconds() * 1_000_000
-            for left, right in zip(instants, instants[1:])
+            for left, right in zip(instants, instants[1:], strict=False)
         ]
         assert all(gap > 0 and round(gap) % 100_000 == 0 for gap in gaps)
         assert all("message" not in row["payload"] for row in snapshots[0])
